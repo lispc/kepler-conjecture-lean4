@@ -1,0 +1,252 @@
+# NLI 接口与状态（INTERFACES-NLI）
+
+> 状态：**DRAFT / 接口文档**（2026-11-27）。不是账本；实时数字以
+> `docs/priority-queue.md` 文件头/§1/§8 为准，路线与判词以
+> `docs/nli-campaign.md` 为准（本文只做接手索引）。
+> 用途：让未来的农场车道从这一页就能接手 47 条 `nli*`：名字在哪、路线是什么、
+> 已有什么资产、哪些负结果不要再试、重启门槛在哪。
+> 来源：`nli-campaign.md`（§1–§10）、`Kepler.Assembly` 源、`capstone-probe-w1`
+> （2026-11-27，条件 capstone = 585 native + 标准三）。
+
+---
+
+## 1. NLI 在主定理里的位置
+
+`Assembly.TheNonlinearInequalities`（`lean/Kepler/Assembly.lean:332`）是六分量合取：
+
+```lean
+def TheNonlinearInequalities : Prop :=
+  pack_nonlinear_non_ox3q1h ∧ ox3q1hP25 ∧ main_nonlinear_terminal_v11 ∧ LpIneqs ∧
+    PackIneqDefA ∧ KcblrqcIneqDef
+```
+
+对应 HOL `mk_all_ineq.hl:92-94` 的六项合取。装配点
+`nonlinearInequalities : TheNonlinearInequalities`（`Assembly.lean:7178`）逐项给出：
+
+| 分量 | Lean 装配件 | 当前状态 |
+|---|---|---|
+| 1 `pack_nonlinear_non_ox3q1h` | `nliPackNonlinearNonOx3q1h`（四切片：cell3 / tsk / grk / rest） | 开放 43 条（1 + 4 + 38） |
+| 2 `ox3q1hP25` | `nliOx3q1h` | 开放 1 条（230 条逐条证书） |
+| 3 `main_nonlinear_terminal_v11` | `nliMainNonlinearTerminalV11` | 开放 1 条（109 支） |
+| 4 `LpIneqs` | `nliLpIneqs` | 开放 1 条（127 条，与 LP 同批） |
+| 5 `PackIneqDefA` | `nliPackIneqDefA` | **已闭**（WIRE，`a09ad494`） |
+| 6 `KcblrqcIneqDef` | `nliKcblrqcIneqDef` | 开放 1 条（28 条，等 LP/解冻） |
+
+**47 = 38 rest + 4 tsk + 1 cell3（wt0）+ 4 直挂**（Ox3q1h / TerminalV11 /
+LpIneqs / Kcblrqc）；hLP 另计。条件 capstone 的公理面已验证：把这 47 条 + hLP
+作为结构字段时，`kepler_of_computational_half` = **585 native + 标准三，无
+`sorryAx`**（`capstone-probe-w1`）。根面 589 = 588 + `sorryAx`。
+
+---
+
+## 2. 47 条总表（2026-11-27 口径）
+
+路线含义：**MATH** = 可本地数学/证书；**MATH-FARM** = 数学归约 + 局部农场；
+**FARM** = 宽盒叶树量产（需农场授权）；**LP** = 等 LP 证书层。
+
+### 2.1 `nliRest` 开放 38 条（总 62 条，已闭 24 条）
+
+| 债名 | 家族/卡位 | 路线 | 状态与资产/负结果（详见 campaign） |
+|---|---|---|---|
+| `nliRestQITNPEA1_1_2` | QITNPEA F2a | MATH-FARM | **暂停（2026-11-27）**：SAFE-CSE 首叶 + 六维 kit；Lean 叶与原 f1 桥未闭，case/bank 0（§10.3） |
+| `nliRestQITNPEA1_2_0` | QITNPEA F2a | FARM | 等解冻①②；§1.23 分母勘误 |
+| `nliRestQITNPEA1_1_0` | QITNPEA F2a | FARM | 等解冻①② |
+| `nliRestQITNPEA1_1_1` | QITNPEA F2a | FARM | 等解冻①② |
+| `nliRestQITNPEA2134082733` | QITNPEA F2a | FARM | 等解冻①② |
+| `nliRestQITNPEA3848804089` | QITNPEA F2a | FARM | 等解冻①② |
+| `nliRestQITNPEA5653753305` | QITNPEA F2a | FARM | 等解冻①② |
+| `nliRestQITNPEA5814748276` | QITNPEA F2a | FARM | 等解冻①② |
+| `nliRestQITNPEA6206775865` | QITNPEA F2a | FARM | 等解冻①② |
+| `nliRestQITNPEA9939613598` | QITNPEA F2a | FARM | 等解冻①② |
+| `nliRestQITNPEA5400790175a` | QITNPEA F2c | FARM | 等解冻①② |
+| `nliRestQITNPEA5400790175b` | QITNPEA F1 | FARM | 等解冻①② |
+| `nliRestQITNPEAv24003532128` | QITNPEA F1 | FARM | 等解冻①②；33.8 CPU·h 档 |
+| `nliRestBIXPCGW7274157868a` | BIXPCGW F1 | FARM | 等解冻①② |
+| `nliRestBIXPCGW9455898160` | BIXPCGW F2a | FARM | 等解冻①②；共享下界可覆盖但余量薄 |
+| `nliRestFHBVYXZa` | FHB 双车道 | MATH | **可启动**（§1.11–1.14）；凹性+端点归约 |
+| `nliRestFHBVYXZv2a` | FHB 等前置 | MATH | 等 FHBa |
+| `nliRestFHBVYXZb` | FHB F2b | FARM | 等解冻①② |
+| `nliRestGLFVCVK4` | GLFVCVK4 F2b | FARM | 等解冻①②；γ4/dihY 套件 |
+| `nliRestGLFVCVK4a8328676778` | GLFVCVK4 F2b | FARM | 等解冻①② |
+| `nliRestGLFVCVK4y4crit` | GLFVCVK4 F2b | FARM | 等解冻①② |
+| `nliRestGLFVCVK4y4subcrit` | GLFVCVK4 F2b | FARM | 等解冻①② |
+| `nliRestGLFVCVK4y4supercrit` | GLFVCVK4 F2b | FARM | 等解冻①② |
+| `nliRestZTGIJCF4_0_0_0_0` | ZTGIJCF4 W1 | MATH-FARM | 96 角 + L1 支撑落库 `53c9a79a`；二阶符号双片 UNRESOLVED，4 辅助 `4fad4b72`；七条全盒证书未闭 |
+| `nliRestZTGIJCF4_0_0_0_1` | ZTGIJCF4 W1 trio | MATH | 可启动（共享角点表，−3） |
+| `nliRestZTGIJCF4_0_0_1_0` | ZTGIJCF4 W1 trio | MATH | 可启动（共享角点表，−3） |
+| `nliRestZTGIJCF4_1_0_0_0` | ZTGIJCF4 W1 trio | MATH | 可启动（共享角点表，−3） |
+| `nliRestZTGIJCF4_0_0_1_1` | ZTGIJCF4 G4CORNER | MATH | hD 双证已闭；缺 hG=γ4≥0.065 |
+| `nliRestZTGIJCF4_1_1_0_0` | ZTGIJCF4 G4CORNER | MATH | hD 双证已闭；缺 hG=γ4≥0.05 |
+| `nliRestZTGIJCF4_0_1_0_1` | ZTGIJCF4 G4CORNER | MATH | 缺 γ4 半边角点表（摊销） |
+| `nliRestZTGIJCF4_0_1_1_0` | ZTGIJCF4 G4CORNER | MATH | 缺 γ4 半边角点表（摊销） |
+| `nliRestZTGIJCF4_1_0_0_1` | ZTGIJCF4 W2 | MATH | 可启动（−4） |
+| `nliRestZTGIJCF4_0_1_0_0` | ZTGIJCF4 W4 | MATH | 可启动（2.2 一刀全 mono-up，−6） |
+| `nliRestIXPOTPA` | 单件 | MATH | **NUMERICAL_ONLY**：γ23-y2 角点归约有精确反例；完整外证 0%；旧 0.59 CPU·h 撤回 |
+| `nliRestTXQTPVC` | 单件 F1 | FARM | 等解冻①②；常数权重消析取否证（§1.21） |
+| `nliRestPEMKWU` | 单件 F1 | FARM | 等解冻①②；27.8 CPU·h 档 |
+| `nliRestTEWNSCJ` | 单件 F1 | FARM | 等解冻①②；27.8 CPU·h 档 |
+| `nliRestRQWUDDU` | 单件 | FARM | 生成器根修 `537ed78d`；剩 1 件 spurious slice（真域外），债未闭 |
+
+`nliPackNonlinearRest`（`Assembly.lean:1857`）是 62 条显式合取装配（真推导）；
+上方 38 条的 `sorry` 是唯一债务来源。上方条目的 HOL 出处 = `ineq.hl` 各
+bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cases_narrow/`，
+不要用 `out/cases` 的 `hminus` 展开（§1.3）。
+
+### 2.2 `nliTsk` 开放 4 条（总 10 条，已闭 6 条）
+
+| 债名 | 状态 | 说明 |
+|---|---|---|
+| `nliTskIYOUOBFsharpv2` | **BLOCKED-forensics** | 三重机器证据（kernel 8/12 叶假 / TWOP 不终止 / ~27% 病态子域）；32 件波侧已落库；翻案需 replica 暗区定界或新谓词 |
+| `nliTskIYOUOBFsym` | FARM（等解冻①②） | `var_lt` 数据债已修复（`sym-face-math-w1`，11-20） |
+| `nliTskRIBCYXUsym` | FARM（等解冻①②） | `var_lt` 同上 |
+| `nliTskWKGUESBsym` | FARM（等解冻①②） | 数学归约 GO；旁路 P0 判 NO-GO（74 片 ≫30，总 1,680–1,920 CPU·h，更差 1.6–1.8×）；主路 F2b 1,045 CPU·h |
+
+已闭 6 条：`GXSA`（`NliBanks16.bank_TSKAJXYGXSA_proved`）、
+`RIBCYXUsharp`、`TADIAMB`、`XLLIPLS`、`dx4`、`eulerA`。
+
+### 2.3 `nliCell3` 开放 1 条
+
+| 债名 | 状态 | 说明 |
+|---|---|---|
+| `nliCell3QZECFICwt0` | **暂停（2026-11-27 用户裁决）** | route R 冻结；HOL 复刻保留 80 pass / 79 glue Python 候选树 + 439 行标准三二阶 kit（`Wt0HOL2Kit`）；两个 Lean 单叶路线未过；Lean 0/80、0/79；不得续调一阶 dcT2 或 52.8 MB 发射器（§10.2） |
+
+已闭 4 条：`wt0corner`、`wt0sqrt8`（`8c7dfc34`）、`wt1`（`4bcbd7ad`）、
+`wt2A`（`1ec06b28`）；`CIHTIUM` / `CJFZZDW` 亦已闭。根面口径见 pq。
+
+### 2.4 直挂 4 条
+
+| 债名 | Assembly | 状态 | 说明 |
+|---|---|---|---|
+| `nliOx3q1h` | :1916 | **PAUSED（S2b）** | P0 已闭；S2a 代表仍 BLOCKED，chain_idx2/y4 外证未闭；S2b 量产方案暂不采用（pq 续1384）；完整签名 = 22 dihY / 44 (γ4,dih) / 71 (盒,对) / 125 全签名 / 144 (盒,全签名) |
+| `nliMainNonlinearTerminalV11` | :1938 | 3 MATH + 粘合可启动；85 支等农场 | 109 支普查（§1.9）；`get_main_nonlinear` 109 显式分支 ↔ 109 ids（编排者复核） |
+| `nliLpIneqs` | :1956 | **LP** | 127 条不等式库；与 `nliKcblrqcIneqDef` 同批等 LP 证书层 |
+| `nliKcblrqcIneqDef` | :2015 | **LP/解冻④** | 28 条（`tame_lemmas-compiled.hl:45-46`）；无 LP 合取项可先收 |
+
+---
+
+## 3. 已闭件与排除项（不要重复劳动）
+
+- `nliPackIneqDefA`（WIRE，`a09ad494`）：三组件全在库。
+- `nliRestQITNPEA4003532128a`（MATH，`06285994`）。
+- 24 条 rest 已闭（含 `6096597438a/b`、`1965189142a/x34`、`JSPEVYT`、
+  `QITNPEA3725403817`、`FWGKMBZ`、`BIXPCGWb`、`MKFKQWU` 等）。
+- 6 条 tsk、4 条 cell3（见 §2.2/§2.3）。
+- `GRKIBMP A V2` / `B V2` 两半已 PA21 手证闭合（`nliGrkBank` 一行装配）。
+- **三条锥外影子 `*Ids` 是 VACUOUS**：`nliOx3q1hIds` 230/230、
+  `nliPackIneqDefAIds` 5/5、`nliMainNonlinearTerminalV11Ids` 100/109
+  （`certLookupDomain → True` 支）；**不要**把这三条接进主波，否则假绿。
+  `nliLpIneqsIds`（127/127）与 `nliKcblrqcIneqDefIds`（28/28）是真债。
+
+---
+
+## 4. 成本与农场门槛
+
+- **34 条 FARM = 30 case-mapped + 4 接口级**；≤10 CPU·h 只有 1 条
+  （`IXPOTPA` 0.59，且已被 NUMERICAL_ONLY 撤回），10–50 三条
+  （`PEMKWU`/`TEWNSCJ` 27.8、`QITNPEAv24003532128` 33.8），50–200 三条，
+  **>200 共 20 条**（19 条 case-mapped 典型 1,100–1,170 + `Ox3q1h` ≈64.6k）。
+- 26 条实测合计 **21,156 CPU·h**；外推 30 条 **≈25.6k**（单核 ≈2.9 年）。
+- 根因：宽盒叶树是 **~10⁵ 量级**，不是 10³（二叉树 `leaves=(nodes+1)/2`，
+  TSKAJXY 6,512/13,023 交叉验证）。Rule P 单叶生成 6.7–13.4 s、内核 27–50 s。
+  TSKAJXY 便宜只因盒宽 0.01；一般 FARM 盒宽 0.4–0.65 ⇒ 差两个数量级。
+- **3 条 cell3 曾判 BLOCKED（规则缺失，不是贵）**：`log` 负分支无
+  `tmexact.transOn` kind；`bb_arb` ~50% `sqrt/log` 底非正；`TskWKGUESBsym`
+  1200 s TIMEOUT。这些是当前引擎边界，不是数学否证（§7.2 口径）。
+
+---
+
+## 5. 资产索引（可直接复用）
+
+| 资产 | 位置 | 用途/状态 |
+|---|---|---|
+| `NliBanks1..27` | `lean/Kepler/NliBanks*.lean` | 24 条已闭 rest + 6 条已闭 tsk 的证明主体；新波先复用 |
+| `NliBanksZTGIJCF4{Dih,G4Residual,Bounds}` | `lean/Kepler/` | ZTGIJCF4 角点/二阶/界套件 |
+| `ZTGJoint0000*` | `lean/Kepler/Text/`（Bank/DihSecond/Concave/MainSecond/Continuous/CornersHM/FinalWIP/SignPilot） | γ4/dihY 联合对象；96 角 + L1 支撑已落库 |
+| `NliBanks9.boxInf_le_of_piecewise_concave` | `lean/Kepler/NliBanks9.lean:221` | 逐片凹性 → 盒下界归约骨架；`#print axioms` 标准三（:265） |
+| `Gamma4Concave` / `Gamma4DerivSecond` / `ZTGJoint0000DihSecond` | `lean/Kepler/Text/` | γ4 二阶导闭式已落库；缺的只是 11 片 `ConcaveOn` 收口（卡 ERRATA #1 已作废） |
+| `Ox3q1hS2aSupplyKit` / `Ox3q1hConcaveKit` / `Ox3q1hSliceRebate` | `lean/Kepler/Text/` | S2a/S2b 供给与凹性/切片工具 |
+| `NliWt0Corner` / `NliWt0LogKit` / `NliHminus` | `lean/Kepler/` | wt0 角点/log 工具；`hminus` 窄盒 |
+| `QitnpeaTaylor6` / `QitnpeaKit6` | 快照 `qitnpea-hol2-lean-leaf-w1/` | 六变量 Taylor/Fin-6 jet/`mem_VBq6`/`pos_of_slack6`，30 条公理输出全标准三；**未入仓** |
+| `Wt0HOL2Kit`（439 行） | 快照 `wt0-hol2-cse-leaf-w1/` | 二阶复放 pp=3 与存档逐位一致；10 定理标准三；**未入仓** |
+| `PackingAuto25.lean:94` | `lean/Kepler/Text/` | `ox3q1hP25` = 230 条合取（DEF-FIX `b85eaade`） |
+| HOL 侧 | `reference/flyspeck/text_formalization/nonlinear/` | `mk_all_ineq.hl:92-94`（六项）、`:157`（TerminalV11）、`:192`（pack）、`:214`（lp_ineqs）；`merge_ineq.hl:92`（ox3q1h=230）；`ineq.hl` 逐 bank；`ineqdata3q1h.hl` 46×5；`YSSKQOY.hl:31`（pack_ineq_def_a）；`tame_lemmas-compiled.hl:45-46`（kcblrqc） |
+
+---
+
+## 6. 负结果索引（不要再试）
+
+- **rad2 望远镜**已用尽：39 条 rest 中带 rad2 析取支的 min rad2 1.674–1.944 < 2；
+  带 `<2` 支的 max 2.463–2.783 > 2（§1.2）。
+- `RQWUDDU` dih/η 双支贴边（最小余量 4.7e−3），数值路线不便宜。
+- `IYOUOBFsharpv2` 的 `h2d`：sharp corner + 2 维非单调，单点规则不够。
+- `IXPOTPA`：γ23-y2 单调角点归约有精确反例（原定理未反证，但旧施工 GO 撤回）。
+- FHB floor：三轴一阶导全盒为正有高精度数值反例；不得续走旧单调路线。
+- Hessian 整盒量化三路均否证/不可行；逐坐标凹性有精确反例。
+- QITNPEA 角点电池：OVER-BAND（D1 12.7×；456 角点不可剪），未获明批不放行；
+  单表样品已收线（D1 3/37、D5 0.14× HOL、D3 2.11× 待口径裁决）。
+- wt0：一阶 dcT2 栈溢出/递归深度失败；T2 发射形态 D5 10.36–16.89×
+  OVER-BAND；route R 已冻结。
+- 旧「0.59 CPU·h」、旧「108 分支」、旧「19 签名/67 组合」均为勘误对象
+  （§1.3、§1.9、§1.3 ERRATA）。
+
+---
+
+## 7. 未来重启入口（不在本次收工内）
+
+### 7.1 先做哪条
+
+1. **ZTGIJCF4 W1 trio**（`0_0_0_1` / `0_0_1_0` / `1_0_0_0`）：共享角点表，
+   预计一次 −3；资产最全（96 角 + L1 + `NliBanks9` 骨架 + γ4 二阶闭式）。
+2. **ZTGIJCF4 W2/W4/G4CORNER**：`1_0_0_1`（−4）、`0_1_0_0`（−6）、
+   `0_0_1_1` / `1_1_0_0` / `0_1_0_1` / `0_1_1_0`（角点表摊销）。
+3. **FHBVYXZa → v2a**：两车道可启动；先 FHBa 再 v2a。
+4. **MainNonlinearTerminalV11 的 3 MATH + 粘合**：109 支里先收非农场件。
+5. 其余 34 条 FARM：**必须农场**，按 `FARM_PLAN`/`DEBTS` 排产；没有农场授权
+   不要起本地量产。
+
+### 7.2 必须农场 / 不要本地硬跑
+
+- QITNPEA 11 条（除 1_1_2 暂停）、BIXPCGW 2、FHBVYXZb、GLFVCVK4 5、
+  PEMKWU / TEWNSCJ / TXQTPVC / RQWUDDU、Tsk sym 3、TerminalV11 85 支。
+- 宽盒叶树 ~10⁵；本地 1–3 条 Lean 进程做不到，且会顶破 24 GB 护栏。
+
+### 7.3 重启门槛（硬）
+
+- **wt0**：另立新卡；先给一个可审计的小表示单叶；优先用 439 行 kit 与
+  kit-true 数值；**禁止**续调一阶 dcT2 / 52.8 MB 生成器；不得直接量产 80 叶。
+- **QITNPEA**：先把 `hev`、`hw6`、`slack6` 分别做成最小独立探针，全部通过后
+  才允许重发同一首叶；六维 kit 不动；原 f1 桥另列义务。
+- 两条都遵守：陈述不改、零新增禁造边、原 pp/分裂/终止参数、三轮结构性止损、
+  parity 超带宽只能用户明批（§7.3）。
+- **当前没有这两条的授权在飞车道；不自动 resume**（§10.4）。
+
+### 7.4 替代路线
+
+把 48 条按 Flyspeck 同信任类别（LCF/求值）进基座 ⇒ 根面 636 = 585 + 48 +
+标准三（改 `AGENTS.md` §1 验收式，需用户明批）。这是“不做农场”的另一条
+显式信任路线，不是零公理。
+
+---
+
+## 8. 停止条件（硬）
+
+- 任一 `nli*` 叶出现 `sorryAx` / `native_decide` / `ofReduceBool` → 停，保日志。
+- 盒形状对不上（`out/cases` 超集 vs `cases_narrow`）→ 停，先修数据，不要硬证。
+- 陈述需要改动 → 走 SF 通道；定义需要改动 → 走 DEF-FIX 通道；不许就地改。
+- `get_main_nonlinear` 出现 `| _ => True` 命中 → 停，先对表（109 分支）。
+- kit 编译通过 ≠ 叶通过；错误文件里的 `#print axioms` 含 `sorryAx` 只是错误污染。
+- parity >2× 且未获用户明批 → 停，不量产。
+
+---
+
+## 9. 未决 / 口径
+
+| 项 | 状态 |
+|---|---|
+| 当前 47 条精确名单 | 已按 `Assembly.lean` 源核对（2026-11-27）；`docs/e2e-reachability-map.tsv` 仍是 AQ 基线（51），待仪器重跑 |
+| ZTGIJCF4 七条全盒证书 | 未闭；角点表待批 |
+| QITNPEA 单表 D3 2.11× | 待用户裁决口径（逐波/家族） |
+| wt0 原树唯一性 | 隐形分裂放置不唯一，只能称候选树 |
+| SAFE-CSE 是否等于原版 CSE | UNRESOLVED；只保证语义保持 |
+| 3 条 `*Ids` 影子 | VACUOUS，已排除出主波 |
+| 48 条进基座的 636 版 | 未批 |
