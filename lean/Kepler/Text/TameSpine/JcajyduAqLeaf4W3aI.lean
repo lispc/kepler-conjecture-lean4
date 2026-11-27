@@ -55,9 +55,11 @@ theorem aq4_ndSpinePowNe (L : fgraph ℕ) {d : ℕ × ℕ}
     have hpos : k - 1 < (ndSpine L d).length := by
       rw [hdef, List.length_map, List.length_range']
       omega
+    have hposM : k - 1 < ((List.range' 1 ((List.filter (fun t => decide (t = d.1))
+        (List.flatten L)).length - 1)).map (fun j => (nList L)^[j] d)).length := hpos
     have hget : (ndSpine L d)[k - 1] = (nList L)^[k] d := by
       show ((List.range' 1 ((List.filter (fun t => decide (t = d.1))
-        (List.flatten L)).length - 1)).map (fun j => (nList L)^[j] d))[k - 1]
+        (List.flatten L)).length - 1)).map (fun j => (nList L)^[j] d))[k - 1]'hposM
         = (nList L)^[k] d
       rw [List.getElem_map, List.getElem_range']
       show (nList L)^[1 + 1 * (k - 1)] d = (nList L)^[k] d
