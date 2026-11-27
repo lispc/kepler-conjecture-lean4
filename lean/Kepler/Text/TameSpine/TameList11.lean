@@ -115,7 +115,8 @@ private theorem listPairsMapFst (l : List ℕ) : (listPairs l).map Prod.fst = l 
   · rw [List.length_map]; exact hlen
   · have hi : i < (listPairs l).length := List.length_map (f := Prod.fst) ▸ h1
     have hi2 : i < l.length := hlen ▸ hi
-    show ((l.zip (l.drop 1 ++ List.take 1 l)).map Prod.fst)[i] = l[i]
+    have hiZip : i < (List.map Prod.fst (l.zip (l.drop 1 ++ List.take 1 l))).length := h1
+    show ((l.zip (l.drop 1 ++ List.take 1 l)).map Prod.fst)[i]'hiZip = l[i]'h2
     rw [List.getElem_map, List.getElem_zip]
 
 private theorem listPairsInj {l1 l2 : List ℕ} (h : listPairs l1 = listPairs l2) : l1 = l2 :=
