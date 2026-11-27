@@ -17,7 +17,7 @@
 |---|---|---|
 | 验收闭包 | **9,137 模块**（`Kepler.Final`） | `scripts/check_acceptance_targets.py`，2026-11-26 |
 | 全仓 Lean 文件 | 11,241（`Interval/Cases` 7,600、`LP` 1,150、`Graphs` 951、`Text` 1,097） | 2026-11-21 基线；TskXLLIPLS 已含 |
-| 4.36 census | **完成：OK 1,008 / REUSED 100 / BLOCKED 14 / BUDGET_CAP 3 / DEFERRED 1,011 / SAMPLED-OUT 7,001**（9,137 行；lean wall **12.73 h**）；**17 个 Text blocker 已修落库（`50b37b04`/`78f87cda`/SF-113/`1af316e0`）⇒ 剩 1 = `CQITNPEA…CertP`（N=2000 试验成功，待批落库）** | `lean436-census-w1/census.tsv`（2026-11-27 完成） |
+| 4.36 census | **完成：OK 1,008 / REUSED 100 / BLOCKED 14 / BUDGET_CAP 3 / DEFERRED 1,011 / SAMPLED-OUT 7,001**（9,137 行；lean wall **12.73 h**）；**20 个 blocker 已修落库（含 CertP `aa154f55`；round-2/3 新增 6 件 `1af316e0`/`c27de576`）** | `lean436-census-w1/census.tsv`（2026-11-27 完成） |
 | 最大单族成本 | **TskXLLIPLS 6,819 模块 × 29 s ≈ 55 CPU·h** | parity card / census 实测 |
 | 第二大族 | **W1DC 221 箱 L1 = 3.73 CPU·h**（55–67 s/箱） | `fe1ec17f` 实测 |
 | 固定 import 费 | **3.4 s CPU / 5.5 GB RSS**；9,858/11,241（87.7%）模块付此费 | §1 勘误 |
@@ -415,9 +415,10 @@ native-all 是 kill 上限，不是完整时间。
   模块合并（C，`[EST]` −6 h import）按用户 2026-11-27 裁决不做。
 - **4.36 census 完成（2026-11-27）**：9,137 行 = **OK 1,008 + REUSED 100 + BLOCKED 14 +
   BUDGET_CAP 3 + DEFERRED 1,011 + SAMPLED-OUT 7,001**；lean wall **12.73 h**。
-  **17 个 Text blocker 已修落库（`50b37b04` / `78f87cda` / SF-113 / `1af316e0`）⇒ 剩 1**：
-  `CQITNPEA…CertP`（`set_option maxRecDepth 2000` 试验全文件 rc=0 / 673.61 s / 23.84 GiB；
-  patch 待用户批落库）；1,011 件 DBB 由 round 3 复跑。叶族 83/6,412（`HOMOGENEOUS-SAMPLED`）；T\* 3/199
+  **20 个 blocker 已修落库（含 CertP `aa154f55`；round-2/3 新增 6 件
+  `1af316e0`/`c27de576`）**：CertP `set_option maxRecDepth 2000`
+  （4.32 rc=0 / 847.61 s / 23.87 GiB；4.36 rc=0 / 673.61 s / 23.84 GiB；
+  标准三、0 sorryAx）；1,001 件 DBB 由 round 3 复跑。叶族 83/6,412（`HOMOGENEOUS-SAMPLED`）；T\* 3/199
   （T1/T63/T150，叶并集 102）；**196 个 SAMPLED-OUT T\* 的叶并集 = 6,310**，
   **199 个 = 6,412 = 全部 PLeaf**（deps.tsv 精确去重）。全量 6,412 叶重放
   （≈51.6 h 串行 / 10.3 GB 每叶）属 acceptance，见 §1.1。

@@ -73,9 +73,9 @@
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
 | `tsk-opt-m2b-w1`（SUBCELL） | **在飞（2026-11-27 用户选 C；同一 `agent_136ccdb4`；零 Lean）** | K=2/4/8 单轴 slab 子格；每 shard 试 6 轴取最优；表数 199×K、20 s/表；目标 **≥95% lb>0 且总 ≤25 h**；8× 仍 <50% 或 >30 h ⇒ **C-FAIL → D**；不写 Lean/不落库 |
-| `lean436-fixer-w1`（watcher / CertP） | **在飞（2026-11-27；同一 `agent_dcedc2c8`；≤1 Lean）** | CertP 试验完成：`set_option maxRecDepth 2000`，全文件 rc=0、673.61 s / 23.84 GiB、标准三、0 sorryAx；**patch 未落库，等用户批**（风险：RSS 余量 ~160 MB 需独占槽；4.32 未实测）。round-2 4 件已落库 `1af316e0`，**4.36 fresh HEAD 复核 4/4 rc=0（PA13 262.86 s）**；watcher 等 round 3 新 BLOCKED |
-| `lean436-census-w1`（round 3） | **暂停中（2026-11-27；CertP 4.32 独占窗口；同一 `agent_3759e7dc`）** | `round3.tsv` 26 行：OK 8 / **BLOCKED 2**（ConformingAuto16、MatanDDNegTransport，fixer 已修待落）/ 其余 DBB；PackingAuto13 已 OK 260.06 s；Wt1MatanDDAnti 已 OK；恢复后从断点续跑（含 231 W1DC） |
-| `lean436-precompile-w1`（Phase 2） | **暂停中（2026-11-27；CertP 4.32 独占窗口；同一 `agent_7e945d65`）** | 580 已到 **93/580**（全部 ax=1 hash=1）；`full580.tsv` 93 行已落盘，bundle v3 原样；等 resume 从断点续跑（剩 487 件） |
+| `lean436-fixer-w1`（watcher） | **在飞（2026-11-27；同一 `agent_dcedc2c8`）** | **CertP 已落库 `aa154f55`**（4.32 独占 847.61 s / 23.87 GiB；4.36 673.61 s / 23.84 GiB；标准三、0 sorryAx）；round-2 4 件 `1af316e0`、round-3 2 件 `c27de576` 均已落库；watcher 等 round 3 新 BLOCKED；W1DC 冒烟等 kit olean |
+| `lean436-census-w1`（round 3） | **已恢复（2026-11-27；同一 `agent_3759e7dc`；≤1 Lean）** | 从 `round3.tsv` 26 行续跑；同步 ConformingAuto16 / MatanDDNegTransport 两件 patched 源；CertP 已落库，3 个下游加入本轮；重跑剩余 DBB（含 231 W1DC） |
+| `lean436-precompile-w1`（Phase 2） | **已恢复（2026-11-27；同一 `agent_7e945d65`；≤1 Lean）** | 从 **93/580** 断点续跑（`full580.tsv` 93 行、bundle v3 原样）；全部 ax=1 hash=1；剩 487 件 |
 
 ### 最近完成（仅作导航；完整结果见 §8 最近日志）
 
@@ -259,6 +259,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 > 当前仅保留最近 **20 个日期条目**；迁出的旧窗口原文见
 > [`history/changelog-archive-3.md`](history/changelog-archive-3.md)。
 > 续号有缺号与历史重叠，以日期条目和 commit 为准，不按续号推测完整性。
+
+- **2026-11-27（CertP 落库 `aa154f55`；round-3 2 件落库 `c27de576`；round 3/580 恢复；续1645）**：
+  ① **CertP**：用户批；`set_option maxRecDepth 2000`；**4.32 独占 rc=0 / 0 error / 847.61 s / 25,635,405,824 B = 23.87 GiB**；4.36 rc=0 / 673.61 s / 23.84 GiB；`peel4`/`pos_of_pos_mul`/`certP_pos` 标准三、0 sorryAx；一行 option，无陈述/证明改动。
+  ② **round-3 2 件**：`ConformingAuto16`（rewrite 位 `have hface` + `rw`；4.32 14.37 s）、`TaylorSecond/MatanDDNegTransport`（typed `ContinuousAt` haves；5.14 s）；4.32 **2/2 RC=0**；落库 `c27de576`。
+  ③ **恢复**：census round 3 从 26 行续跑（同步 2 件 patched 源；CertP 3 下游加入）；580 从 **93/580** 续跑。
+  ④ native 调研已收线：**维持 585**（见 §1/§3.5）；SORRIED 48 / AXIOM 585 不变。
 
 - **2026-11-27（native 调研收线：维持 585；CertP 4.32 独占验证启动；round 3/580 暂停；续1644）**：
   ① **native 调研**：85–91 h 只省 **1.4–2.5 h（2–3%）**，最好 6.4 h（7%）；Tsk native 367/384 s（**12× / 3.66× 慢**，IR 解释器）；W1DC 0.71=0.71；Shard1/Hull 负收益；全族 ~715 h（8× 更差）、**+~44k 公理**。Top\* 10–16×、GoodList 10.4×，但 +305 公理且把 2026-11-06 内核化倒回。**维持 585，不做**。
