@@ -3515,7 +3515,7 @@ private theorem lmfunContinuous : Continuous lmfun := by
   rw [hfun]
   exact ((continuous_const.sub continuous_id).div
     (continuous_const.sub continuous_const)
-    (fun _ => sub_ne_zero.mpr (by norm_num [h0]))).max continuous_const
+    (fun _ => sub_ne_zero.mpr (by norm_num [h0] : h0 ≠ 1))).max continuous_const
 
 /-- 配置泛函连续：有限和 + 范数连续 + 求值连续。 -/
 private theorem configScriptLContinuous (k : ℕ) :
@@ -3577,7 +3577,7 @@ private theorem packingConfigCompact (k : ℕ) : IsCompact (packingConfig k) := 
     exact (isClosed_Ici : IsClosed {r : ℝ | 2 ≤ r}).preimage
       (Continuous.dist (continuous_apply p.1) (continuous_apply p.2))
   unfold packingConfig
-  exact hKcpt.of_isClosed_subset (h1.inter h2) Set.inter_subset_left
+  exact hKcpt.of_isClosed_subset (h1.inter h2) (by intro f hf; exact hf.1)
 
 /-- **枚举**（card k 的 packing 配置可实现为 k 元组）：card k 的 annulus packing
 V 可枚举为单射 `f : Fin k → V3`，`range f = V` 且 `f` 是合法配置
@@ -5173,7 +5173,7 @@ private theorem fnxChainProps {k : ℕ} {R : Set (Fin k → V3)} {c : ℕ → (F
         exact IsClosed.inter hcpt.isClosed
           (isClosed_iInter fun y => isClosed_iInter fun _ =>
             (isClosed_Ici (a := c j y)).preimage (hc j))
-      exact hcpt.of_isClosed_subset hclosed Set.inter_subset_left
+      exact hcpt.of_isClosed_subset hclosed (by intro z hz; exact hz.1)
 
 /-- 双点集等式的端点互换（四情形统一引理）。 -/
 private theorem fnxPairEnds {a b x y : V3} (hab : ({a, b} : Set V3) = ({x, y} : Set V3))
