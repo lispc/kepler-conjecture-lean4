@@ -35,7 +35,7 @@ theorem containsInstEq (c : Dart) (as : List Dart) :
     rw [Bool.eq_iff_iff,
       @List.contains_iff_mem Dart instBEqOfDecidableEq inferInstance c as]
     exact decide_eq_true_iff.symm
-  rw [h1, h2]
+  exact h1.trans h2.symm
 
 /-- **`between` 跨实例逐点等式**（BEq 世界第 5 例桥）：
 `@between Dart instBEqProd r a b = @between Dart instBEqOfDecidableEq r a b`。 -/
@@ -44,10 +44,6 @@ theorem betweenInstEq (r : List Dart) (a b : Dart) :
       = @Kepler.Graphs.between Dart instBEqOfDecidableEq r a b := by
   unfold Kepler.Graphs.between
   rw [splitAtInstEq a r]
-  cases h : @Kepler.Graphs.splitAt Dart instBEqOfDecidableEq a r with
-  | mk pre₁ post₁ =>
-    dsimp only
-    rw [containsInstEq b post₁, splitAtInstEq b post₁, splitAtInstEq b pre₁]
 
 end Kepler.Text.Reduction5
 
