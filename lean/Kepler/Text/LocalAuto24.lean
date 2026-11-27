@@ -521,6 +521,7 @@ private theorem la24stab_mm (d : ℝ) (a b : ℕ → ℕ → ℝ)
     if psort 5 (i, j) = psort 5 (x, y) then cstab else b x y with hb'def
   have hS : scsStabDiagV39 (mkUnadornedV39 5 d a b) i j = mkUnadornedV39 5 d a b' := by
     simp only [scsStabDiagV39, mkUnadornedV39, hb'def]
+    rfl
   have hunadS : unadornedV39 (scsStabDiagV39 (mkUnadornedV39 5 d a b) i j) := by
     rw [hS]; exact ⟨rfl, rfl, rfl, rfl, rfl⟩
   rw [unadorned_MMs_concl _ hunadS, hS]
@@ -644,7 +645,11 @@ theorem SCS_5I3_STAB_DIAG (v : ℕ → V3) (i j : ℕ) (h : v ∈ MMsV39 scs5I3)
       have hzi : i % 5 < 5 := Nat.mod_lt i (by omega)
       have hzj : j % 5 < 5 := Nat.mod_lt j (by omega)
       interval_cases i % 5 <;> interval_cases j % 5 <;>
-        simp_all [funlistV39, psort, assocdV39] <;> norm_num
+        simp only [funlistV39, psort, assocdV39] <;>
+        first
+          | rfl
+          | (exfalso; omega)
+          | norm_num [h0, cstab]
     rcases psort_eq_cases_p20 hcls with ⟨e1, e2⟩ | ⟨e1, e2⟩
     · rw [← e1, ← e2]
       exact core
@@ -680,7 +685,11 @@ theorem SCS_5M1_STAB_DIAG (v : ℕ → V3) (i j : ℕ) (h : v ∈ MMsV39 scs5M1)
       have hzi : i % 5 < 5 := Nat.mod_lt i (by omega)
       have hzj : j % 5 < 5 := Nat.mod_lt j (by omega)
       interval_cases i % 5 <;> interval_cases j % 5 <;>
-        simp_all [funlistV39, psort, assocdV39] <;> norm_num
+        simp only [funlistV39, psort, assocdV39] <;>
+        first
+          | rfl
+          | (exfalso; omega)
+          | norm_num [h0, cstab]
     rcases psort_eq_cases_p20 hcls with ⟨e1, e2⟩ | ⟨e1, e2⟩
     · rw [← e1, ← e2]
       exact core
@@ -965,17 +974,11 @@ private theorem swb_prop_opp_5M1_13_p24 :
   simp only [scsStabDiagV39, scs5M1, mkUnadornedV39, scsPropEquV39, scsOppV39, peropp2]
   rw [ScsV39.mk.injEq]
   refine ⟨rfl, rfl, ?_, ?_, ?_, ?_, rfl, rfl, rfl, rfl⟩
-  all_goals
-    funext j j'
+  · funext j j'
     have h1 : j % 5 < 5 := Nat.mod_lt j (by omega)
     have h2 : j' % 5 < 5 := Nat.mod_lt j' (by omega)
-    try rw [← funlist_mod_p20
-      [((0, 1), 2 * h0), ((0, 2), 2 * h0), ((0, 3), 2 * h0), ((1, 3), 2 * h0),
+    try rw [← funlist_mod_p20 [((0, 1), 2 * h0), ((0, 2), 2 * h0), ((0, 3), 2 * h0), ((1, 3), 2 * h0),
         ((1, 4), 2 * h0), ((2, 4), 2 * h0)] 2 5 j j' (by omega)]
-    try rw [← PSORT_MOD 5 j j' (by omega)]
-    try rw [← funlist_mod_p20
-      [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6), ((1, 4), 6),
-        ((2, 4), 6)] (2 * h0) 5 j j' (by omega)]
     rw [Nat.add_mod 3 j 5, Nat.add_mod 3 j' 5]
     interval_cases j % 5 <;> interval_cases j' % 5 <;>
       (first
@@ -984,6 +987,53 @@ private theorem swb_prop_opp_5M1_13_p24 :
         | norm_num
         | norm_num [h0, cstab]
         | omega)
+  · funext j j'
+    have h1 : j % 5 < 5 := Nat.mod_lt j (by omega)
+    have h2 : j' % 5 < 5 := Nat.mod_lt j' (by omega)
+    try rw [← funlist_mod_p20 [((0, 1), 2 * h0), ((0, 2), 2 * h0), ((0, 3), 2 * h0), ((1, 3), 2 * h0),
+        ((1, 4), 2 * h0), ((2, 4), 2 * h0)] 2 5 j j' (by omega)]
+    rw [Nat.add_mod 3 j 5, Nat.add_mod 3 j' 5]
+    interval_cases j % 5 <;> interval_cases j' % 5 <;>
+      (first
+        | rfl
+        | simp [funlistV39, psort, assocdV39]
+        | norm_num
+        | norm_num [h0, cstab]
+        | omega)
+  · funext j j'
+    have h1 : j % 5 < 5 := Nat.mod_lt j (by omega)
+    have h2 : j' % 5 < 5 := Nat.mod_lt j' (by omega)
+    try rw [← funlist_mod_p20 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+              ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 j j' (by omega)]
+    rw [Nat.add_mod 3 j 5, Nat.add_mod 3 j' 5]
+    show (if psort 5 (3, 0) = psort 5 (j, j') then cstab
+          else funlistV39 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+              ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 (j % 5) (j' % 5)) =
+        (if psort 5 (3, 1) = psort 5 (5 - ((3 % 5 + j % 5) % 5 + 1),
+              5 - ((3 % 5 + j' % 5) % 5 + 1)) then cstab
+          else funlistV39 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+              ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 (5 - ((3 % 5 + j % 5) % 5 + 1))
+            (5 - ((3 % 5 + j' % 5) % 5 + 1)))
+    rw [← PSORT_MOD 5 j j' (by omega)]
+    interval_cases j % 5 <;> interval_cases j' % 5 <;>
+      simp [funlistV39, psort, assocdV39] <;> norm_num [h0, cstab]
+  · funext j j'
+    have h1 : j % 5 < 5 := Nat.mod_lt j (by omega)
+    have h2 : j' % 5 < 5 := Nat.mod_lt j' (by omega)
+    try rw [← funlist_mod_p20 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+              ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 j j' (by omega)]
+    rw [Nat.add_mod 3 j 5, Nat.add_mod 3 j' 5]
+    show (if psort 5 (3, 0) = psort 5 (j, j') then cstab
+          else funlistV39 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+              ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 (j % 5) (j' % 5)) =
+        (if psort 5 (3, 1) = psort 5 (5 - ((3 % 5 + j % 5) % 5 + 1),
+              5 - ((3 % 5 + j' % 5) % 5 + 1)) then cstab
+          else funlistV39 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+              ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 (5 - ((3 % 5 + j % 5) % 5 + 1))
+            (5 - ((3 % 5 + j' % 5) % 5 + 1)))
+    rw [← PSORT_MOD 5 j j' (by omega)]
+    interval_cases j % 5 <;> interval_cases j' % 5 <;>
+      simp [funlistV39, psort, assocdV39] <;> norm_num [h0, cstab]
 
 -- The `(1,4)` twin: the stabilised `(0,2)` system is the `3`-reindexed
 -- opposite of the stabilised `(1,4)` one (HOL `PROP_OPP_DIAG_5M1_02`,
@@ -996,17 +1046,11 @@ private theorem swb_prop_opp_5M1_02_p24 :
   simp only [scsStabDiagV39, scs5M1, mkUnadornedV39, scsPropEquV39, scsOppV39, peropp2]
   rw [ScsV39.mk.injEq]
   refine ⟨rfl, rfl, ?_, ?_, ?_, ?_, rfl, rfl, rfl, rfl⟩
-  all_goals
-    funext j j'
+  · funext j j'
     have h1 : j % 5 < 5 := Nat.mod_lt j (by omega)
     have h2 : j' % 5 < 5 := Nat.mod_lt j' (by omega)
-    try rw [← funlist_mod_p20
-      [((0, 1), 2 * h0), ((0, 2), 2 * h0), ((0, 3), 2 * h0), ((1, 3), 2 * h0),
+    try rw [← funlist_mod_p20 [((0, 1), 2 * h0), ((0, 2), 2 * h0), ((0, 3), 2 * h0), ((1, 3), 2 * h0),
         ((1, 4), 2 * h0), ((2, 4), 2 * h0)] 2 5 j j' (by omega)]
-    try rw [← PSORT_MOD 5 j j' (by omega)]
-    try rw [← funlist_mod_p20
-      [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6), ((1, 4), 6),
-        ((2, 4), 6)] (2 * h0) 5 j j' (by omega)]
     rw [Nat.add_mod 3 j 5, Nat.add_mod 3 j' 5]
     interval_cases j % 5 <;> interval_cases j' % 5 <;>
       (first
@@ -1015,6 +1059,53 @@ private theorem swb_prop_opp_5M1_02_p24 :
         | norm_num
         | norm_num [h0, cstab]
         | omega)
+  · funext j j'
+    have h1 : j % 5 < 5 := Nat.mod_lt j (by omega)
+    have h2 : j' % 5 < 5 := Nat.mod_lt j' (by omega)
+    try rw [← funlist_mod_p20 [((0, 1), 2 * h0), ((0, 2), 2 * h0), ((0, 3), 2 * h0), ((1, 3), 2 * h0),
+        ((1, 4), 2 * h0), ((2, 4), 2 * h0)] 2 5 j j' (by omega)]
+    rw [Nat.add_mod 3 j 5, Nat.add_mod 3 j' 5]
+    interval_cases j % 5 <;> interval_cases j' % 5 <;>
+      (first
+        | rfl
+        | simp [funlistV39, psort, assocdV39]
+        | norm_num
+        | norm_num [h0, cstab]
+        | omega)
+  · funext j j'
+    have h1 : j % 5 < 5 := Nat.mod_lt j (by omega)
+    have h2 : j' % 5 < 5 := Nat.mod_lt j' (by omega)
+    try rw [← funlist_mod_p20 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+              ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 j j' (by omega)]
+    rw [Nat.add_mod 3 j 5, Nat.add_mod 3 j' 5]
+    show (if psort 5 (2, 0) = psort 5 (j, j') then cstab
+          else funlistV39 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+              ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 (j % 5) (j' % 5)) =
+        (if psort 5 (4, 1) = psort 5 (5 - ((3 % 5 + j % 5) % 5 + 1),
+              5 - ((3 % 5 + j' % 5) % 5 + 1)) then cstab
+          else funlistV39 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+              ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 (5 - ((3 % 5 + j % 5) % 5 + 1))
+            (5 - ((3 % 5 + j' % 5) % 5 + 1)))
+    rw [← PSORT_MOD 5 j j' (by omega)]
+    interval_cases j % 5 <;> interval_cases j' % 5 <;>
+      simp [funlistV39, psort, assocdV39] <;> norm_num [h0, cstab]
+  · funext j j'
+    have h1 : j % 5 < 5 := Nat.mod_lt j (by omega)
+    have h2 : j' % 5 < 5 := Nat.mod_lt j' (by omega)
+    try rw [← funlist_mod_p20 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+              ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 j j' (by omega)]
+    rw [Nat.add_mod 3 j 5, Nat.add_mod 3 j' 5]
+    show (if psort 5 (2, 0) = psort 5 (j, j') then cstab
+          else funlistV39 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+              ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 (j % 5) (j' % 5)) =
+        (if psort 5 (4, 1) = psort 5 (5 - ((3 % 5 + j % 5) % 5 + 1),
+              5 - ((3 % 5 + j' % 5) % 5 + 1)) then cstab
+          else funlistV39 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+              ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 (5 - ((3 % 5 + j % 5) % 5 + 1))
+            (5 - ((3 % 5 + j' % 5) % 5 + 1)))
+    rw [← PSORT_MOD 5 j j' (by omega)]
+    interval_cases j % 5 <;> interval_cases j' % 5 <;>
+      simp [funlistV39, psort, assocdV39] <;> norm_num [h0, cstab]
 
 /-- `psort` equality from unordered residue congruence (backward direction
 of `la1psort_cases`). -/
@@ -2890,13 +2981,20 @@ private theorem w1continuous_dFun3 (s : ScsV39) :
         cstab - ‖rowSy_p23 l (x.1 - 1) - rowSy_p23 l (x.2 - 1)‖) := fun x _ =>
     Continuous.sub continuous_const
       (((continuous_rowSy_p23 (x.1 - 1)).sub (continuous_rowSy_p23 (x.2 - 1))).norm)
-  unfold dFun3_p24
+  have hfin : (J1_TS_p24 (scsJSet_p23 s) (fun i : ℕ => (1 + i) % s.k)).Finite :=
+    FINITE_J1_TS_p24 _ _
+  have hfun : (fun l : FinVec 3 3 =>
+      dFun3_p24 s.d (isEarV39 s) (scsJSet_p23 s) (fun i : ℕ => (1 + i) % s.k) l) =
+      (fun l : FinVec 3 3 => s.d + (1 : ℝ) / 10 * (if isEarV39 s then 1 else -1) *
+        ∑ x ∈ hfin.toFinset,
+          (cstab - ‖rowSy_p23 l (x.1 - 1) - rowSy_p23 l (x.2 - 1)‖)) := by
+    funext l
+    unfold dFun3_p24
+    rw [setSum]
+    rw [dif_pos hfin]
+  rw [hfun]
   refine Continuous.add continuous_const (Continuous.const_mul ?_ _)
-  simp only [setSum]
-  split
-  · rename_i h
-    exact continuous_finsetSum _ (fun x hx => hterms x (h.mem_toFinset.mp hx))
-  · exact continuous_const
+  exact continuous_finsetSum _ (fun x hx => hterms x (hfin.mem_toFinset.mp hx))
 
 /-- HOL `CONTINUOUS_ON_D_FUN3` (UXCKFPE.hl:1813): `d_fun3` is continuous
 on the k = 3 body set (sum over the finite `J1_TS_p24` of row differences).
