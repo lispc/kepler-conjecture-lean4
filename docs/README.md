@@ -86,9 +86,9 @@
   38 rest + 4 tsk + 1 cell3 + 4 直挂；路线/资产/负结果/重启门槛）。
 - [`wrapup/REPRODUCE.md`](wrapup/REPRODUCE.md) — 复现指南（4.32 根面 589、
   条件 capstone 588、补池、585 复核；4.36 CQITNPEA/CertP 边界）。
-- [`wrapup/TEXT-ONLY-BUDGET.md`](wrapup/TEXT-ONLY-BUDGET.md) — **Text-only 全量重编预算**
-  （`textCapstone` 743 模块 / 0 sorry / 0 Kepler 公理；收窄两处 import 后 ≈867 模块、
-  5–8.5 CPU·h、2 车道 3–5 h；Pent/PackingAuto21 单槽峰值）。
+- [`wrapup/TEXT-ONLY-BUDGET.md`](wrapup/TEXT-ONLY-BUDGET.md) — **Text-only 入口/预算**
+  （**已落库 `9cd83ba4`**：`Kepler.TextCapstone` 868 模块 / 11.06 s / 6.38 GB；
+  `textCapstone` 标准三、0 sorry；`Assembly` 7,409→1,972 行；Pent/PackingAuto21 单槽峰值）。
 - [`wrapup/TOP-KERNEL-106.tsv`](wrapup/TOP-KERNEL-106.tsv) — 106 个 `Top*Shard`
   逐件表（104 OK + 2 BUDGET_CAP；9 件抽样公理）。
 - [`obligations.tsv`](obligations.tsv) — 48 条义务 DRAFT（47 `nli*` + hLP；

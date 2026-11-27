@@ -85,6 +85,7 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `textcap-split-w1`（Text-only） | **完成/落库 `9cd83ba4`（2026-11-27；根面 589 复验；三道闸 PASS）** | `Kepler.TextCapstone`（6,195 行 / 741 imports）承接 Text 章；`Assembly` 7,409→1,972；窄闭包 **868 模块**、无 CertShards/Top/Tsk/TaylorSecond；`textCapstone` 标准三、`assembly` 588（0 sorryAx）、`e2e` 589；TextCapstone 11.06 s / 6.38 GB |
 | `capstone-probe-w1`（Probe A） | **完成：PASS（2026-11-27；`bba8fa76`/`8f8c06ab`；证据快照 capstone-probe-w1）** | 条件 capstone `kepler_of_computational_half` / `assembly` = **588 = 585 native + 标准三、无 `sorryAx`**；`textCapstone` = 标准三。`ComputationalHalf` 保持 2 字段、48 义务不变。主仓 4.32 `.lake` 补 `Pent` + `HullT5..T15`；fresh Assembly 49.19 s / 9.50 GB，装回 `.lake`（旧件备份 `/tmp`） |
 | `native-decide-research-w1` | **完成：维持 585；不做（2026-11-27；主仓零改动；快照 63 文件 / SHA）** | 85–91 h 只省 **1.4–2.5 h（2–3%）**，最好 6.4 h（7%）；Tsk native **12× 慢**（IR 解释器）、W1DC 无差、重件负收益；全族 ~715 h（8× 更差）、**+~44k 公理**；Top+GoodList +305 公理省 2.5 h 但信任回退。结论：**维持 585**；UNRESOLVED：W1DC 整箱未硬测、Shard1/Hull native-all 为 kill 上限 |
 | `tsk-opt-m2b-w1`（S1/S2 WORKORDER） | **完成：S2 核内义务判死（2026-11-27；零 Lean；主仓零改动）** | cell 粒度 4,575 叶 **84.1% `lb ≤ 0`**（中位 −1.77e-2）+ **64/199 shard d2 fail**（2,037 叶无表）；叶粒度 **+36.7 h → 52 h（8.2×）**；S2 只能核外/条件 ⇒ 与 589 无条件验收冲突；S1 可闭（200–280 行）；T0/T1 暂缓；等用户裁 A/B/C/D |
@@ -266,6 +267,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 > 当前仅保留最近 **20 个日期条目**；迁出的旧窗口原文见
 > [`history/changelog-archive-3.md`](history/changelog-archive-3.md)。
 > 续号有缺号与历史重叠，以日期条目和 commit 为准，不按续号推测完整性。
+
+- **2026-11-27（Text-only 入口落库 `9cd83ba4`：Assembly 7,409→1,972；TextCapstone 868 模块；根面 589 不变；续1651）**：
+  ① **结构**：`Assembly.lean` 的 Text 章（接口 defs + helper 块 + `textCapstone`）逐字搬入新模块 `lean/Kepler/TextCapstone.lean`（6,195 行 / 741 imports / namespace `Kepler.Assembly`）；Assembly 7,409→1,972 行并 `import Kepler.TextCapstone`。NLI/LP 骨架与全根保留。
+  ② **import 收窄**：`Text/TameSpine/TameList1`、`GoodGraph` 的 `import Kepler.Graphs` 换成 21 个核心 Graph import（import-only）；窄闭包 **868 模块**，不含 CertShards / Top* / Tsk / TaylorSecond / Archive shard。
+  ③ **验证**：`TextCapstone` **11.06 s / 6.38 GB / 0 error**；`Assembly` **36.20 s / 8.84 GB / 0 error**；`#print axioms textCapstone` = 标准三；`assembly` = **588**（585 native + 标准三，0 sorryAx）；`the_kepler_conjecture_e2e` = **589**（585 + 标准三 + sorryAx）。Final 闭包 9,138（+1 新模块），根面不变。
+  ④ **闸**：`check_acceptance_targets` / `sorry_census`（repo-token 43421、cone 498、asm∩map=48）/ `trust_manifest`（585/585）全 PASS。证据见 `docs/wrapup/TEXT-ONLY-BUDGET.md` §2.2 与 `/tmp/textcap_split/`。
 
 - **2026-11-27（e2e 地图重跑：基线 AR；SORRIED 51→48；仪器 506.43 s / 10.10 GB；续1650）**：
   ① **换装**：`docs/e2e-reachability-map.tsv` **9,686 行**（旧 12,795）；`K_REACH 315,346` / `SORRIED 48` / `K_AXIOM 585` / `MODULES 9,034` / `UNIVERSE 387,267` / `COVERAGE 81.4286%`；口径 II **290,368 / 48 / 585 / 335,356**。

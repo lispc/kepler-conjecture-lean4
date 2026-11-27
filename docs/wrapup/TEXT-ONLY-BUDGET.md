@@ -1,6 +1,6 @@
 # Text-only 全量重编预算（TEXT-ONLY-BUDGET）
 
-> 状态：**DRAFT / 预算**（2026-11-27）。零 Lean 分析；不改变任何 artifact 定义。
+> 状态：**已落库（2026-11-27，`9cd83ba4`）**。本文保留预算口径；落地形态见 §2.2。
 > 目标：在“只交 Text、不带 NLI/LP/tame-graph 完整计算”的口径下，估算
 > `textCapstone` 的可编译闭包、族级成本、单件峰值与拆分选项。
 > 实时账本仍以 `docs/priority-queue.md` 为准。
@@ -78,9 +78,9 @@ REACH_ROOT=Kepler.Assembly.textCapstone \
 |---|---:|---|
 | 直接编 `Assembly.lean` | **9,136** | Assembly 的 import 扇出包含 NLI/Tsk/CertShards/LP 等；不是 Text-only |
 | 证明项 742 模块的 import 闭包（去掉 `Kepler.Assembly`） | **1,781** | 仍被 `Text.TameSpine.TameList1` / `GoodGraph` 的 `import Kepler.Graphs` 拖入 580 CertShards + 118 Top + 206 Archive + 25 Cases |
-| **收缩两个 umbrella import 后的估计闭包** | **≈867** | 把上述两个文件的 `import Kepler.Graphs` 改成所需的窄 import；不含 Tsk/TaylorSecond/CertShards/Top/Archive shard |
+| **收缩两个 umbrella import 后的实测闭包** | **868** | 两处 `import Kepler.Graphs` 已换成窄 import（`9cd83ba4`）；不含 Tsk/TaylorSecond/CertShards/Top/Archive shard |
 
-### 2.1 867 模块的族级构成（模拟值，实测源码）
+### 2.1 868 模块的族级构成（实测源码）
 
 | 族 | 模块 | 行数 | 源码 | 备注 |
 |---|---:|---:|---:|---|
@@ -95,10 +95,22 @@ REACH_ROOT=Kepler.Assembly.textCapstone \
 | Interval.other | 9 | 5k | 0.2 MB | `Interval.Trans` 等 |
 | NLI.banks | 3 | 1k | 0.1 MB | 仅被 Text 引用的 1–2 个声明 |
 | 其它 | 16 | 9k | 0.4 MB | Assembly 辅助/ `IdLists` 等 |
-| **合计** | **≈867** | **~670k** | **~36 MB** | `[EST ± 核心 Graphs 缺口]` |
+| **合计** | **868** | **~670k** | **~36 MB** | 实测（deps 闭包，2026-11-27） |
 
-> 867 是“模拟”值：实际把 `TameList1`/`GoodGraph` 改成窄 import 后，可能还需补
-> 5–15 个核心 Graphs 模块；需要一次 import 探针定案（§5）。
+> 868 是实际闭包（`Kepler.TextCapstone` 的 741 个 import + 依赖；两处
+> `Kepler.Graphs` umbrella 已收窄）。无 CertShards / Top / Tsk / TaylorSecond。
+
+### 2.2 落地形态（`9cd83ba4`）
+
+| 项 | 内容 |
+|---|---|
+| 新模块 | `lean/Kepler/TextCapstone.lean`（6,195 行，741 imports，namespace `Kepler.Assembly`） |
+| 搬迁 | 接口 defs + Text/tame helper 块 + `textCapstone`，从 `Assembly.lean` 逐字搬入（保留 `copied from Assembly.lean:a-b` 行号标记） |
+| Assembly | 7,409 → 1,972 行；顶部 `import Kepler.TextCapstone`；NLI/LP 骨架与全根保留 |
+| TameSpine | `TameList1` / `GoodGraph` 的 `import Kepler.Graphs` 换成 21 个核心 Graph import（import-only） |
+| 公理面 | `#print axioms Kepler.Assembly.textCapstone` = 标准三；`assembly` = **588**（585 native + 标准三，0 sorryAx）；根面 `the_kepler_conjecture_e2e` = **589**（585 + 标准三 + sorryAx） |
+| 编译 | `TextCapstone` 11.06 s / 6.38 GB；`Assembly` 36.20 s / 8.84 GB（4.32，岛协议） |
+| 静态闸 | `check_acceptance_targets` / `sorry_census` / `trust_manifest` 全 PASS |
 
 ---
 
@@ -160,7 +172,7 @@ REACH_ROOT=Kepler.Assembly.textCapstone \
 
 ---
 
-## 5. 要让 867 成立，必须先做的 import 探针
+## 5. 已完成的 import 探针（`9cd83ba4`）
 
 两个 Text 模块 import 了 `Kepler.Graphs` umbrella，而 umbrella 经
 `Kepler.Graphs.TameClassification` 拉入 CertHex/CertTri/CertPent/CertQuad →
@@ -173,14 +185,13 @@ import Kepler.Graphs
 import Kepler.Graphs
 ```
 
-**动作**：把这两行换成它们真正使用的窄 import（如 `Kepler.Graphs.Graph`/
-`GraphProps`/`ListAux`/`Plane1` 等），然后：
+**动作（已完成）**：两行已换成 21 个核心 Graph import，并重编两件：
 
-1. 单文件 `lake env lean -M 24576` 重编两件，RC=0/0 error；
-2. 用 `closure_budget.py` 重算闭包，确认 ≈867 且不含 CertShards/Top/Archive shard；
-3. 静态度量 `#print axioms` 对 `textCapstone` 不变（标准三）。
+1. `GoodGraph` / `TameList1` 单文件 `lake env lean -M 8192` 均 RC=0 / 0 error；
+2. 闭包实测 **868**，不含 CertShards / Top / Tsk / TaylorSecond / Archive shard；
+3. `textCapstone` = 标准三；`assembly` = 588（0 sorryAx）；根面 = 589。
 
-**这是 import-only 改动**，不碰陈述/证明；预计 0.5 天（含一次 867 模块全链重编验证）。
+**这是 import-only 改动**，不碰陈述/证明；已随 `9cd83ba4` 落库。
 
 ---
 
@@ -188,7 +199,7 @@ import Kepler.Graphs
 
 | 口径 | 需要什么 | 成本 |
 |---|---|---|
-| **Text-only（本文）** | `textCapstone` + 867 模块闭包 | **≈5–8.5 CPU·h / 2 车道 3–5 h**；零 sorry、零 Kepler 公理 |
+| **Text-only（本文，已落库）** | `textCapstone` + **868** 模块闭包 | **≈5–8.5 CPU·h / 2 车道 3–5 h**；零 sorry、零 Kepler 公理 |
 | 完整 589 | Text + NLI（47 条）+ LP（hLP）+ 585 native + tame/graph | 现账 48 sorry；Tsk/W1DC/CertShards 等 |
 | 带 Tsk 的 Text | 不需要：Tsk 不在 `textCapstone` 锥 | — |
 | 带 W1DC 的 Text | 不需要：W1DC 只被 Assembly 的 NLI 分支 import | — |
@@ -202,16 +213,17 @@ import Kepler.Graphs
 
 ---
 
-## 7. 判词与下一步
+## 7. 判词
 
-- **Text-only 可行，且比预想便宜**：`textCapstone` 是 743 模块、0 sorry、0 Kepler
-  公理的证明项；收窄两个 umbrella import 后，编译闭包约 **867 模块 / 36 MB /
-  5–8.5 CPU·h**，2 车道 3–5 h。不需要 Tsk/W1DC/CertShards。
-- **前置**：0.5 天 import 探针（§5）——这是唯一的结构性改动，import-only。
+- **Text-only 已落库（`9cd83ba4`）**：`textCapstone` 是 743 模块、0 sorry、0 Kepler
+  公理的证明项；`Kepler.TextCapstone` 编译 **11.06 s / 6.38 GB**，闭包 **868 模块 /
+  36 MB**，2 车道 3–5 h。不需要 Tsk/W1DC/CertShards。
+- **入口**：`Kepler.TextCapstone` 模块 / `Kepler.Assembly.textCapstone`（namespace
+  不变）。`Assembly.lean` 7,409→1,972 行并 import 它；全根 589 不变。
 - **风险**：`ArchiveData.Pent` 20.86 GB 与 `PackingAuto21` 16.3 GB 必须单槽；
   `LocalAuto35` 10 GB 需配对 ≤10 GB。违反就会顶破 24 GB。
 - **拆分**：`LocalAuto35`/`PackingAuto21` 都能按源序拆 + umbrella，但 private
   跨段与单定理峰值未归因；Text-only 不需要先拆。若未来要压墙钟/内存，先做
   prefix-compile 归因（0.5 天），再决定是否投入 1–2 天拆分。
-- **结论**：这条路线可以作为“优雅收工”的 Text-only 备选；与当前 589 条件
+- **结论**：这条路线可以作为“优雅收工”的 Text-only 交付；与当前 589 条件
   capstone 方案不冲突，二者共用 `textCapstone`。

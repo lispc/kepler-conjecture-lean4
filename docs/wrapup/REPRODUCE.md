@@ -96,6 +96,36 @@ lake env lean -M 8192 -o /tmp/capstone_probe/Probe.olean /tmp/capstone_probe/Pro
 
 ---
 
+## 2.1 Text-only 入口（`Kepler.TextCapstone`，2026-11-27 `9cd83ba4`）
+
+`Assembly.lean` 已把 Text 章搬到独立模块，自身 7,409→1,972 行并
+`import Kepler.TextCapstone`。窄入口 = `Kepler.TextCapstone` 模块 /
+`Kepler.Assembly.textCapstone`（namespace 不变）。
+
+```bash
+cd lean
+lake env lean -M 24576 \
+  -o .lake/build/lib/lean/Kepler/TextCapstone.olean Kepler/TextCapstone.lean
+```
+
+2026-11-27 实测：**11.06 s / 6.38 GB / 0 error**。探针：
+
+```lean
+import Kepler.TextCapstone
+#print axioms Kepler.Assembly.textCapstone
+```
+
+期望：`[propext, Classical.choice, Quot.sound]`，**无 `sorryAx` / native**。
+同轮：`assembly` = **588**（585 native + 标准三，0 `sorryAx`）；
+`the_kepler_conjecture_e2e` = **589**（585 + 标准三 + `sorryAx`）。
+
+窄闭包：**868 模块**（`TextCapstone` 的 741 imports + 依赖），**不含**
+CertShards / Top* / Tsk / TaylorSecond / Archive shard；两处
+`Kepler.Graphs` umbrella 已在 `Text/TameSpine/TameList1`、`GoodGraph` 收窄为
+21 个核心 Graph import。完整闭包口径仍是 9,138（`Final`），不受影响。
+
+---
+
 ## 3. 4.32 `.lake` 缺池补齐
 
 主仓 `.lake` 不是完整验收池。2026-11-27 实际缺两类：
