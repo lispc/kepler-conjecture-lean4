@@ -134,7 +134,8 @@ private theorem listPairsGetElemD {l : List ℕ} {j : ℕ} (hj : j < l.length)
       = l[(j + 1) % l.length]'(Nat.mod_lt (j + 1) hpos) :=
     (getElemCongrListD hid (Nat.lt_of_lt_of_eq hj (la7_length_rotOne l).symm)
       hhl').symm.trans hrot'
-  show (l.zip (l.drop 1 ++ l.take 1))[j]'hl = _
+  have hjZip : j < (l.zip (l.drop 1 ++ l.take 1)).length := hl
+  show (l.zip (l.drop 1 ++ l.take 1))[j]'hjZip = _
   rw [List.getElem_zip]
   show (l[j]'hj, (l.drop 1 ++ l.take 1)[j]'hhl')
       = (l[j]'hj, l[(j + 1) % l.length]'hm)
