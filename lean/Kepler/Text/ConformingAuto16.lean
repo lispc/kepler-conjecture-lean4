@@ -1120,10 +1120,11 @@ theorem INTERS_HALF_SPACE_DS_FANADD2 (x : V3) (V : Set V3)
   have hfm1 : ∀ p ∈ dart1OfFan V E1,
       (hypermapOfFan x V E1 hfan1).faceMap p = f1Fan x V E1 p := by
     intro p hp
-    unfold hypermapOfFan extendPerm
-    simp only [Equiv.ofBijective_apply]
-    unfold Kepler.Text.Fan.res
-    rw [if_pos (by simpa [(finite_dart1_fan hfan1).coe_toFinset] using hp)]
+    have hface : (hypermapOfFan x V E1 hfan1).faceMap p = fFanPair x V E1 p := by
+      unfold hypermapOfFan extendPerm
+      unfold Kepler.Text.Fan.res
+      exact if_pos (by simpa [(finite_dart1_fan hfan1).coe_toFinset] using hp)
+    rw [hface]
     exact (hbridge p hp).symm
   have hf1mem1 : ∀ (k : ℕ) (p : V3 × V3), p ∈ dart1OfFan V E1 →
       (f1Fan x V E1)^[k] p ∈ dart1OfFan V E1 := by

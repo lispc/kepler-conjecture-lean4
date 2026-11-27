@@ -279,9 +279,13 @@ theorem lkB_matanDD_tendsto_zero :
       (𝓝[≠] (0 : ℝ)) (𝓝 (2 / 5)) := by
     have hcont : ContinuousAt
         (fun t : ℝ => (2 / 5 + t / 20 + 3 * t ^ 2 / 20) / (1 + t) ^ 2) 0 := by
-      refine ContinuousAt.div ?_ ?_ (by norm_num)
-      · fun_prop
-      · fun_prop
+      refine ContinuousAt.div ?_ ?_ ?_
+      · have h1 : ContinuousAt (fun t : ℝ => 2 / 5 + t / 20 + 3 * t ^ 2 / 20) 0 := by fun_prop
+        exact h1
+      · have h2 : ContinuousAt (fun t : ℝ => (1 + t) ^ 2) 0 := by fun_prop
+        exact h2
+      · have hden : (1 + (0:ℝ)) ^ 2 ≠ 0 := by norm_num
+        exact hden
     have h0 : (2 / 5 + (0 : ℝ) / 20 + 3 * (0 : ℝ) ^ 2 / 20) / (1 + 0) ^ 2 = 2 / 5 := by
       norm_num
     have h := hcont.tendsto
