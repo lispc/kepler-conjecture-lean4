@@ -4161,7 +4161,7 @@ theorem DEFORMATION_LUNAR_AFFINE_HULL_MK_p28 (s : ScsV39) (k : ℕ) (w : ℕ →
     · exact hmem_w'
   have hgoal : (Submodule.span ℝ ({v, w1, v2} : Set V3) : Set V3)
       = (affineSpan ℝ ({0, v, w1, v2} : Set V3) : Set V3) := by
-    rw [affineSpan_insert_zero]
+    simpa using (affineSpan_insert_zero (k := ℝ) (V := V3) ({v, w1, v2} : Set V3))
   rw [← SetLike.mem_coe, ← hgoal]
   exact SetLike.mem_coe.mpr hspan'
 
@@ -6793,7 +6793,7 @@ theorem DEFORMATION_LUNAR_AFFINE_HULL_MK_TWO_CASES_p28 (s : ScsV39) (k : ℕ) (w
     · exact hmem_w'
   have hgoal : (Submodule.span ℝ ({v, w1, v2} : Set V3) : Set V3)
       = (affineSpan ℝ ({0, v, w1, v2} : Set V3) : Set V3) := by
-    rw [affineSpan_insert_zero]
+    simpa using (affineSpan_insert_zero (k := ℝ) (V := V3) ({v, w1, v2} : Set V3))
   rw [← SetLike.mem_coe, ← hgoal]
   exact SetLike.mem_coe.mpr hspan'
 

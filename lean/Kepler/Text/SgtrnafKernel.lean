@@ -1205,13 +1205,19 @@ private theorem w1continuous_dFun3 (s : ScsV39) :
         cstab - ‖rowSy_p23 l (x.1 - 1) - rowSy_p23 l (x.2 - 1)‖) := fun x _ =>
     Continuous.sub continuous_const
       (((continuous_rowSy_p23 (x.1 - 1)).sub (continuous_rowSy_p23 (x.2 - 1))).norm)
-  unfold dFun3_krnl
+  have hfin := FINITE_J1_TS_krnl (scsJSet_p23 s) (fun i => (1 + i) % s.k)
+  have hdFun : (fun l : FinVec 3 3 =>
+      dFun3_krnl s.d (isEarV39 s) (scsJSet_p23 s) (fun i => (1 + i) % s.k) l) =
+      (fun l : FinVec 3 3 => s.d + (1 : ℝ) / 10 * (if isEarV39 s then 1 else -1) *
+        ∑ x ∈ hfin.toFinset,
+          (cstab - ‖rowSy_p23 l (x.1 - 1) - rowSy_p23 l (x.2 - 1)‖)) := by
+    funext l
+    unfold dFun3_krnl
+    rw [setSum]
+    rw [dif_pos hfin]
+  rw [hdFun]
   refine Continuous.add continuous_const (Continuous.const_mul ?_ _)
-  simp only [setSum]
-  split
-  · rename_i h
-    exact continuous_finsetSum _ (fun x hx => hterms x (h.mem_toFinset.mp hx))
-  · exact continuous_const
+  exact continuous_finsetSum _ (fun x hx => hterms x (hfin.mem_toFinset.mp hx))
 
 /-- HOL `CONTINUOUS_ON_D_FUN3` (UXCKFPE.hl:1813): `d_fun3` is continuous
 on the k = 3 body set (sum over the finite `J1_TS_krnl` of row differences).
