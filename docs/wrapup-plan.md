@@ -38,7 +38,7 @@
 | 根面 | `#print axioms Kepler.the_kepler_conjecture_e2e` = **589** = 585 native + 标准三 + `sorryAx` |
 | 仓面 SORRIED | **48** = Assembly 48（47 `nli*` + 1 hLP）+ Text 0 |
 | 585 构成 | `CertShards.*_shard_*` 580（shard-range）+ `tri_shard_0..4` 5（tri-single-seed） |
-| 另有的 kernel 族 | 106 个 `Top*Shard`（`decide +kernel`，无 native 公理；census 104 OK + 2 BUDGET_CAP） |
+| 另有的 kernel 族 | 106 个 `Top*Shard`（`decide +kernel`，无 native 公理；census 104 OK + 2 BUDGET_CAP）；逐件表 `docs/wrapup/TOP-KERNEL-106.tsv`（9 件 `#print axioms` 抽样全标准三/`propext`；其余未逐件测 `sorryAx`） |
 | Text | 0 sorry；标准三 |
 | 工具链 | 4.32.2（复现基线）；4.36 为工程升级，CQITNPEA 记 `DEPTH-EXCEEDS` 边界 |
 | 信任基座 | 585 native 已定格（基线 T `52275a1c`，2026-11-09）；`docs/trust-base.tsv` 逐条钉名 |
@@ -145,7 +145,7 @@ theorem kepler_of_computational_half (h : ComputationalHalf) :
 |---|---|---|---|---|
 | **W1** `kepler-reduction-w1` | `Reduction.lean` + Probe A 复跑 + 岛验收 | 1 个新 Lean 文件 | 1–2 周 | `patch.diff` + `#print axioms` |
 | **W2** `obligation-manifest-w1` | 48 行 TSV + HOL 映射 + 陈述 hash | 零 Lean | 2–3 周 | `obligations.tsv` + 脚本 + `--check` |
-| **W3** `trust-base-audit-w1` | 585 复核 + 106 Top\* + 数据/生成器 hash | 零/极少 Lean | 1–2 周 | `trust-base.tsv` 增补 + PASS 日志 |
+| **W3** `trust-base-audit-w1` | 585 复核 + 106 Top\* + 数据/生成器 hash | 零/极少 Lean | 1–2 周 | `trust-base.tsv` 增补 + `TOP-KERNEL-106.tsv` + PASS 日志 |
 | **W4** `composition-doc-w1` | `COMPOSITION.md` + paper outline + parity cards | 零 Lean | 2–3 周 | 文档 + 卡片 |
 | **W5** `surface-polish-w1` | LP/NLI 半成品模块的表层卫生（§5） | 注释/文档为主 | 2–3 周 | `INTERFACES-LP.md` / `INTERFACES-NLI.md` + 模块头 |
 | **W6** release | 复现、审计、打包 | 文档 | 1 周 | tag + README + SHA |

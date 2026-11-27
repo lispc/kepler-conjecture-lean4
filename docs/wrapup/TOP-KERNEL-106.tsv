@@ -1,0 +1,120 @@
+# TOP-KERNEL-106.tsv — 106 Top* kernel shards (`decide +kernel`)
+#
+# source: ~/c17_backup/lane_snapshots/lean436-census-w1/census.tsv
+# sha256: ce6c275e334e3c2d951bdd637b6487d8cd3ddb925fce492e5682c0e9f8d26877
+# generated: 2026-11-27 (orchestrator, zero Lean)
+# count: 106 = 2 BUDGET_CAP + 104 OK
+# families: BoundsHex 14, ReplayHex 55, ReplayPent 31, ReplayQuad 6
+# wall: 5884.4 s = 1.63 h (caps included); max RSS: 24576 MB
+# caps: TopBoundsHexShardS000 = 60 min wall cap; TopReplayPentShardS013 = -M 24 GiB cap.
+# axiom_audit: 9 sampled modules with #print axioms; all sampled = standard three or [propext].
+#   Other rows NOT-SAMPLED: kernel `decide` has no native_decide axioms by construction,
+#   but sorryAx was not measured per-module. Do not claim zero sorryAx for unsampled rows.
+# status: census status; BUDGET_CAP = resource cap, not an acceptance failure.
+module	family	status	wall_s	max_rss_MB	pass	axiom_audit	note
+Kepler.Graphs.TopBoundsHexShardS000	BoundsHex	BUDGET_CAP	3682	0.0	1	NOT-SAMPLED	60 min wall cap
+Kepler.Graphs.TopBoundsHexShardS001	BoundsHex	OK	3.90	1874.4	1	propext	sampled: #print axioms
+Kepler.Graphs.TopBoundsHexShardS002	BoundsHex	OK	1.97	1945.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopBoundsHexShardS003	BoundsHex	OK	2.16	2044.0	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopBoundsHexShardS004	BoundsHex	OK	2.29	2139.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopBoundsHexShardS005	BoundsHex	OK	2.57	2234.1	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopBoundsHexShardS006	BoundsHex	OK	2.81	2327.8	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopBoundsHexShardS007	BoundsHex	OK	3.02	2417.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopBoundsHexShardS008	BoundsHex	OK	3.26	2511.1	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopBoundsHexShardS009	BoundsHex	OK	3.46	2602.4	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopBoundsHexShardS010	BoundsHex	OK	3.65	2694.8	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopBoundsHexShardS011	BoundsHex	OK	3.86	2786.5	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopBoundsHexShardS012	BoundsHex	OK	4.28	2889.9	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopBoundsHexShardS013	BoundsHex	OK	3.18	2499.4	1	propext	sampled: #print axioms
+Kepler.Graphs.TopReplayHexShardS000	ReplayHex	OK	33.20	11181.7	1	Classical.choice;Quot.sound;propext	sampled: #print axioms
+Kepler.Graphs.TopReplayHexShardS001	ReplayHex	OK	9.70	4534.4	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS002	ReplayHex	OK	5.49	3232.9	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS003	ReplayHex	OK	4.22	2793.3	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS004	ReplayHex	OK	4.47	2695.0	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS005	ReplayHex	OK	39.76	12111.1	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS006	ReplayHex	OK	15.06	6267.3	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS007	ReplayHex	OK	10.05	4712.3	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS008	ReplayHex	OK	7.24	3762.8	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS009	ReplayHex	OK	4.15	2729.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS010	ReplayHex	OK	5.70	3283.8	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS011	ReplayHex	OK	4.69	2921.7	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS012	ReplayHex	OK	4.45	2856.7	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS013	ReplayHex	OK	39.62	13618.4	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS014	ReplayHex	OK	12.00	5362.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS015	ReplayHex	OK	11.04	5120.9	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS016	ReplayHex	OK	20.90	8351.2	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS017	ReplayHex	OK	56.75	18682.7	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS018	ReplayHex	OK	13.15	5928.1	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS019	ReplayHex	OK	41.59	14853.2	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS020	ReplayHex	OK	30.02	11070.9	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS021	ReplayHex	OK	11.12	5235.5	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS022	ReplayHex	OK	12.31	5255.5	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS023	ReplayHex	OK	8.22	4194.7	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS024	ReplayHex	OK	17.18	7239.4	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS025	ReplayHex	OK	42.82	14242.5	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS026	ReplayHex	OK	17.14	7198.7	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS027	ReplayHex	OK	21.07	8759.8	1	Classical.choice;Quot.sound;propext	sampled: #print axioms
+Kepler.Graphs.TopReplayHexShardS028	ReplayHex	OK	28.34	11099.3	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS029	ReplayHex	OK	10.13	4945.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS030	ReplayHex	OK	23.80	9488.1	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS031	ReplayHex	OK	24.25	9749.7	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS032	ReplayHex	OK	24.78	9966.9	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS033	ReplayHex	OK	32.06	11860.5	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS034	ReplayHex	OK	34.79	12710.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS035	ReplayHex	OK	25.65	10198.9	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS036	ReplayHex	OK	19.76	8186.8	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS037	ReplayHex	OK	37.77	13062.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS038	ReplayHex	OK	20.11	8364.5	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS039	ReplayHex	OK	26.24	9357.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS040	ReplayHex	OK	23.85	9462.7	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS041	ReplayHex	OK	36.58	13419.2	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS042	ReplayHex	OK	25.47	10147.4	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS043	ReplayHex	OK	19.98	8332.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS044	ReplayHex	OK	24.10	9709.1	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS045	ReplayHex	OK	24.37	9670.2	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS046	ReplayHex	OK	27.03	10638.4	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS047	ReplayHex	OK	20.57	8385.9	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS048	ReplayHex	OK	16.99	7163.4	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS049	ReplayHex	OK	16.13	6714.3	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS050	ReplayHex	OK	17.65	7435.7	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS051	ReplayHex	OK	17.33	7391.4	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS052	ReplayHex	OK	13.83	6307.4	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS053	ReplayHex	OK	15.16	6602.8	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayHexShardS054	ReplayHex	OK	8.71	4446.1	1	Classical.choice;Quot.sound;propext	sampled: #print axioms
+Kepler.Graphs.TopReplayPentShardS000	ReplayPent	OK	17.17	6492.7	1	Classical.choice;Quot.sound;propext	sampled: #print axioms
+Kepler.Graphs.TopReplayPentShardS001	ReplayPent	OK	16.22	6191.7	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS002	ReplayPent	OK	25.14	9287.2	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS003	ReplayPent	OK	20.05	8014.8	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS004	ReplayPent	OK	25.92	9809.4	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS005	ReplayPent	OK	51.29	17931.5	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS006	ReplayPent	OK	23.21	9310.4	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS007	ReplayPent	OK	19.51	7949.9	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS008	ReplayPent	OK	22.26	8999.2	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS009	ReplayPent	OK	39.05	14209.3	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS010	ReplayPent	OK	41.73	15198.4	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS011	ReplayPent	OK	28.19	11023.5	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS012	ReplayPent	OK	40.18	14620.1	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS013	ReplayPent	BUDGET_CAP	160.86	24576.1	1	NOT-SAMPLED	-M 24 GiB cap
+Kepler.Graphs.TopReplayPentShardS014	ReplayPent	OK	24.61	10039.3	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS015	ReplayPent	OK	12.51	6035.1	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS016	ReplayPent	OK	9.41	4888.0	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS017	ReplayPent	OK	17.36	7688.5	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS018	ReplayPent	OK	40.98	15747.8	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS019	ReplayPent	OK	37.44	14172.9	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS020	ReplayPent	OK	10.48	5358.0	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS021	ReplayPent	OK	28.06	11488.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS022	ReplayPent	OK	26.47	11099.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS023	ReplayPent	OK	44.04	16676.2	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS024	ReplayPent	OK	50.09	18714.8	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS025	ReplayPent	OK	11.98	5812.7	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS026	ReplayPent	OK	31.74	12209.7	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS027	ReplayPent	OK	27.26	11117.2	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS028	ReplayPent	OK	32.70	12751.5	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS029	ReplayPent	OK	30.75	11872.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayPentShardS030	ReplayPent	OK	2.86	2370.9	1	Classical.choice;Quot.sound;propext	sampled: #print axioms
+Kepler.Graphs.TopReplayQuadShardS000	ReplayQuad	OK	7.23	3510.8	1	Classical.choice;Quot.sound;propext	sampled: #print axioms
+Kepler.Graphs.TopReplayQuadShardS001	ReplayQuad	OK	8.70	4220.7	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayQuadShardS002	ReplayQuad	OK	13.24	5675.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayQuadShardS003	ReplayQuad	OK	18.59	7614.1	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayQuadShardS004	ReplayQuad	OK	16.55	6930.6	1	NOT-SAMPLED	kernel decide; sorryAx not measured
+Kepler.Graphs.TopReplayQuadShardS005	ReplayQuad	OK	9.64	4534.5	1	Classical.choice;Quot.sound;propext	sampled: #print axioms
