@@ -210,7 +210,9 @@ private theorem listPairsGetElem {s : List ℕ} {j : ℕ} (hj : j < s.length) :
   have hlenTk : (List.take 1 s).length = min 1 s.length := List.length_take
   have htot : j < ((s.drop 1) ++ List.take 1 s).length := by
     rw [List.length_append, hlenDr, hlenTk]; omega
-  show (s.zip (s.drop 1 ++ List.take 1 s))[j]'(Nat.lt_of_lt_of_eq hj (la7_length_listPairs s).symm) = _
+  have hjZip : j < (s.zip (s.drop 1 ++ List.take 1 s)).length :=
+    Nat.lt_of_lt_of_eq hj (la7_length_listPairs s).symm
+  show (s.zip (s.drop 1 ++ List.take 1 s))[j]'hjZip = _
   rw [List.getElem_zip]
   by_cases hj1 : j + 1 < s.length
   · have hrot : ((s.drop 1) ++ List.take 1 s)[j] = (s.drop 1)[j] :=
