@@ -79,7 +79,12 @@ set_option maxHeartbeats 5000000
 
 namespace Kepler.Text
 
+-- 4.36: `Set` is a structure, so `s x` no longer elaborates (no `CoeFun (Set α) …`).
+-- Restore the 4.32 application reading file-locally (HOL quotes `mcell_set V X`).
+private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
+
 open Kepler.Geom Set Classical MeasureTheory
+open scoped Pointwise
 
 /-! ## Opaque / copied upstream constants (`_p25`; see header) -/
 
@@ -691,7 +696,7 @@ theorem CARD_INSERT_INTER {α : Type*} (a : α) (A B : Set α) (hB : B.Finite) :
       · rintro (rfl | ⟨hxA, hxB⟩)
         · exact ⟨Or.inl rfl, h1.1⟩
         · exact ⟨Or.inr hxA, hxB⟩
-    rw [hset, Set.ncard_insert_of_notMem (fun hm => absurd hm.1 h1.2)
+    rw [hset, Set.ncard_insert_of_notMem (fun (hm : a ∈ A ∩ B) => absurd hm.1 h1.2)
       (hB.subset Set.inter_subset_right), if_pos h1]
   · have hset : (insert a A) ∩ B = A ∩ B := by
       refine Set.ext fun x => ?_
@@ -14500,7 +14505,14 @@ theorem CC_3_SUM_fn (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i :
     exact hd.2.2.2.2
   rw [CC_3_SUM_SET V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hno4 hnc hcey hr]
   exact p25w1_setSum_insert_insert hne
-    (fun h => h.2.2.2.1 rfl) (fun h => h.2.2.2.2 rfl) hfinR fn
+    (fun (h : ccCell V [u0, u1, f i] ∈ {X : Set V3 | mcellSet V X ∧
+        {u0, u1} ∈ edgeX V X ∧ X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
+        X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]}) =>
+      h.2.2.2.1 rfl)
+    (fun (h : ccCell V [u1, u0, f (i + 1)] ∈ {X : Set V3 | mcellSet V X ∧
+        {u0, u1} ∈ edgeX V X ∧ X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
+        X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]}) =>
+      h.2.2.2.2 rfl) hfinR fn
 
 /-- HOL `EDGE_IMP_K23`: every wedge cell over the stem edge is a 2- or
 3-cell. -/
@@ -15763,10 +15775,13 @@ private theorem p25_arctan_ge_taylor6 (t : ℝ) (ht : 0 ≤ t) :
   have hdiff : ∀ x ∈ uIcc (0:ℝ) t, DifferentiableAt ℝ (fun u => Real.arctan u
       - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11)) x := by
     intro x _
-    exact DifferentiableAt.sub (Real.differentiableAt_arctan x) (by fun_prop)
-  have hcont : Continuous (fun u : ℝ => u ^ 12 / (1 + u ^ 2)) :=
-    Continuous.div (by fun_prop) (by fun_prop)
-      (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))
+    have hp : DifferentiableAt ℝ (fun u : ℝ =>
+        u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11) x := by fun_prop
+    exact DifferentiableAt.sub (Real.differentiableAt_arctan x) hp
+  have hcont : Continuous (fun u : ℝ => u ^ 12 / (1 + u ^ 2)) := by
+    have hnum : Continuous (fun u : ℝ => u ^ 12) := by fun_prop
+    have hden : Continuous (fun u : ℝ => 1 + u ^ 2) := by fun_prop
+    exact Continuous.div hnum hden (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))
   have hftc := intervalIntegral.integral_deriv_eq_sub'
     (fun u => Real.arctan u
       - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11)) hf' hdiff
@@ -15818,10 +15833,13 @@ private theorem p25_arctan_le_taylor5 (t : ℝ) (ht : 0 ≤ t) :
   have hdiff : ∀ x ∈ uIcc (0:ℝ) t, DifferentiableAt ℝ (fun u => Real.arctan u
       - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9)) x := by
     intro x _
-    exact DifferentiableAt.sub (Real.differentiableAt_arctan x) (by fun_prop)
-  have hcont : Continuous (fun u : ℝ => -(u ^ 10 / (1 + u ^ 2))) :=
-    (Continuous.div (by fun_prop) (by fun_prop)
-      (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))).neg
+    have hp : DifferentiableAt ℝ (fun u : ℝ =>
+        u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9) x := by fun_prop
+    exact DifferentiableAt.sub (Real.differentiableAt_arctan x) hp
+  have hcont : Continuous (fun u : ℝ => -(u ^ 10 / (1 + u ^ 2))) := by
+    have hnum : Continuous (fun u : ℝ => u ^ 10) := by fun_prop
+    have hden : Continuous (fun u : ℝ => 1 + u ^ 2) := by fun_prop
+    exact (Continuous.div hnum hden (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))).neg
   have hftc := intervalIntegral.integral_deriv_eq_sub'
     (fun u => Real.arctan u
       - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9)) hf' hdiff hcont.continuousOn

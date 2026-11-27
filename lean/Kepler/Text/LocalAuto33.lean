@@ -2196,7 +2196,7 @@ private theorem upsX_pos_of_noncollinear_p33 {v1 v2 : V3}
       linarith
     have hinner : ‖inner ℝ v1 v2‖ = ‖v1‖ * ‖v2‖ := by
       rw [inner_eq_dot, Real.norm_eq_abs]; exact habs
-    rcases ((norm_inner_eq_norm_tfae ℝ v1 v2).out 0 2).mp hinner with h0 | ⟨c, hc⟩
+    rcases ((norm_inner_eq_norm_tfae ℝ v1 v2).out 1 3).mp hinner with h0 | ⟨c, hc⟩
     · exact hv1 h0
     · exact hnc (collinear3_iff_smul (v := (0:V3)) (w := v1) (w1 := v2) hv1 |>.mpr
         ⟨c, by simpa using hc⟩)

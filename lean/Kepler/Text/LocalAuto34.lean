@@ -5426,7 +5426,7 @@ private theorem w8_card_ff_p34 (s : ScsV39) (w : ℕ → V3) (k : ℕ) (hkk : s.
       hs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (i % s.k) (j % s.k)
         ⟨Nat.mod_lt _ hk0, Nat.mod_lt _ hk0, hne'⟩
     linarith
-  rw [hrange, Set.ncard_image_of_injOn hinj]
+  rw [hrange, Set.InjOn.ncard_image hinj]
   exact Set.ncard_Iio_nat k
 
 /-- HOL `CARD_FF_EQ_V3_DEFOR_DEFORMATION` (IMJXPHR.hl:5808). -/

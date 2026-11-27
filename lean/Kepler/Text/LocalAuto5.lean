@@ -7909,7 +7909,7 @@ theorem NEXT_OPOSITE_POINT_IS_NOT_IN_AFF_GT (h : convexLocalFan_p2 V E FF)
         push_neg at hml
         have hme : m = i + 1 := by omega
         exact hz1 (by rw [hme])
-      exact HALF_CIRCULAR_IN_PLANE h hlun hiV harc.1 (Set.mem_image_of_mem _ hm')
+      exact HALF_CIRCULAR_IN_PLANE h hlun hiV harc.1 ⟨m, hm', rfl⟩
   have hPplane : plane_p2 P := by
     rw [← hP]
     exact ⟨(0:V3), v, rhoNode1_p2 FF v, hcharV.2.2, rfl⟩

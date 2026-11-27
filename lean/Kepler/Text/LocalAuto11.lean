@@ -917,10 +917,13 @@ private theorem la11_arctan_ge_taylor6 (t : ℝ) (ht : 0 ≤ t) :
   have hdiff : ∀ x ∈ uIcc (0:ℝ) t, DifferentiableAt ℝ (fun u => Real.arctan u
       - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11)) x := by
     intro x _
-    exact DifferentiableAt.sub (Real.differentiableAt_arctan x) (by fun_prop)
-  have hcont : Continuous (fun u : ℝ => u ^ 12 / (1 + u ^ 2)) :=
-    Continuous.div (by fun_prop) (by fun_prop)
-      (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))
+    have hp : DifferentiableAt ℝ (fun u : ℝ =>
+        u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11) x := by fun_prop
+    exact DifferentiableAt.sub (Real.differentiableAt_arctan x) hp
+  have hcont : Continuous (fun u : ℝ => u ^ 12 / (1 + u ^ 2)) := by
+    have hnum : Continuous (fun u : ℝ => u ^ 12) := by fun_prop
+    have hden : Continuous (fun u : ℝ => 1 + u ^ 2) := by fun_prop
+    exact Continuous.div hnum hden (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))
   have hftc := intervalIntegral.integral_deriv_eq_sub'
     (fun u => Real.arctan u
       - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11)) hf' hdiff
@@ -973,10 +976,13 @@ private theorem la11_arctan_le_taylor5 (t : ℝ) (ht : 0 ≤ t) :
   have hdiff : ∀ x ∈ uIcc (0:ℝ) t, DifferentiableAt ℝ (fun u => Real.arctan u
       - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9)) x := by
     intro x _
-    exact DifferentiableAt.sub (Real.differentiableAt_arctan x) (by fun_prop)
-  have hcont : Continuous (fun u : ℝ => -(u ^ 10 / (1 + u ^ 2))) :=
-    (Continuous.div (by fun_prop) (by fun_prop)
-      (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))).neg
+    have hp : DifferentiableAt ℝ (fun u : ℝ =>
+        u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9) x := by fun_prop
+    exact DifferentiableAt.sub (Real.differentiableAt_arctan x) hp
+  have hcont : Continuous (fun u : ℝ => -(u ^ 10 / (1 + u ^ 2))) := by
+    have hnum : Continuous (fun u : ℝ => u ^ 10) := by fun_prop
+    have hden : Continuous (fun u : ℝ => 1 + u ^ 2) := by fun_prop
+    exact (Continuous.div hnum hden (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))).neg
   have hftc := intervalIntegral.integral_deriv_eq_sub'
     (fun u => Real.arctan u
       - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9)) hf' hdiff hcont.continuousOn
@@ -1662,6 +1668,7 @@ private theorem w11_continuous_cross :
   intro i
   fin_cases i <;> simp [cross_apply, Matrix.cons_val] <;> fun_prop
 
+set_option maxHeartbeats 20000000 in
 private theorem w11_continuousWithinAt_crossV {u w : ℝ → V3} {s : Set ℝ} {a : ℝ}
     (hu : ContinuousWithinAt u s a) (hw : ContinuousWithinAt w s a) :
     ContinuousWithinAt (fun t => (WithLp.toLp 2 (crossProduct (WithLp.ofLp (u t))
@@ -1721,7 +1728,7 @@ private theorem w11_upsX_pos_of_noncollinear {v0 v1 v2 : V3} {x1 x2 x6 : ℝ}
     have hinner : ‖inner ℝ u w‖ = ‖u‖ * ‖w‖ := by
       rw [inner_eq_dot, Real.norm_eq_abs]
       exact habs
-    rcases ((norm_inner_eq_norm_tfae ℝ u w).out 0 2).mp hinner with h0 | ⟨c, hc⟩
+    rcases ((norm_inner_eq_norm_tfae ℝ u w).out 1 3).mp hinner with h0 | ⟨c, hc⟩
     · exact hu_ne h0
     · exact hnc' c hc
   have hups_gram : upsX (‖u‖ * ‖u‖) (‖w‖ * ‖w‖) (dist u w * dist u w)

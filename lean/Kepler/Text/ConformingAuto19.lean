@@ -563,13 +563,15 @@ theorem inverse1_sigma_fan_FANADD3 (x : V3) (V : Set V3)
 private theorem faceMap_eq_f1Fan_of_dart_aux {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) {d : V3 × V3} (hd : d ∈ dart1OfFan V E) :
     (hypermapOfFan x V E hfan).faceMap d = f1Fan x V E d := by
-  unfold hypermapOfFan extendPerm
-  simp only [Equiv.ofBijective_apply]
-  unfold Kepler.Text.Fan.res
-  rw [if_pos (by simpa [(finite_dart1_fan hfan).coe_toFinset] using hd)]
+  have hD := finite_dart1_fan hfan
+  have hs : (↑hD.toFinset : Set (V3 × V3)) = dart1OfFan V E := hD.coe_toFinset
+  have hd' : d ∈ (↑hD.toFinset : Set (V3 × V3)) := by rw [hs]; exact hd
   have he : ({d.2, d.1} : Set V3) ∈ E := by
     rw [Set.pair_comm]
     exact hd
+  unfold hypermapOfFan
+  dsimp only
+  rw [apply_extendPerm_of_mem hd']
   unfold fFanPair f1Fan
   rw [inverse_sigma_fan_eq_inverse1 hfan he]
 

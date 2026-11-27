@@ -1622,7 +1622,7 @@ private theorem graphSymFb (vv : ℕ → V3)
 
 private theorem reflSymFb (A : Set V3) :
     Set.image (fun x : V3 => -x) (Set.image (fun x : V3 => -x) A) = A := by
-  simp
+  ext x; simp
 
 private theorem imageESymFb (vv : ℕ → V3) {e : Set V3}
     (h : e ∈ Set.image (fun i : ℕ => {-(vv i), -(vv (i + 1))}) Set.univ) :

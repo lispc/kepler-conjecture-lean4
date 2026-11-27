@@ -139,6 +139,10 @@ set_option maxHeartbeats 5000000
 
 namespace Kepler.Text
 
+-- 4.36: `Set` is a structure, so `s x` no longer elaborates (no `CoeFun (Set α) …`).
+-- Restore the 4.32 application reading file-locally (HOL quotes `mcell_set V X`).
+private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
+
 open Kepler.Geom Set Classical MeasureTheory
 open scoped Matrix
 
@@ -7746,7 +7750,7 @@ private theorem p21w_lintegral_frust (a h θ : ℝ) (u : ℂ) (hu : u ≠ 0) (ha
     · exact if_neg (fun hc => hth hc.2)
   have hsplit := lintegral_add_compl
     (f := fun t : ℝ => if 0 < t ∧ t ≤ h then ENNReal.ofReal ((1 - a ^ 2) / a ^ 2 * t ^ 2 * θ / 2) else 0)
-    (μ := volume) (A := Set.Ioc 0 h) measurableSet_Ioc
+    (μ := volume) (s := Set.Ioc 0 h) measurableSet_Ioc
   rw [hcompl] at hsplit
   rw [add_zero] at hsplit
   rw [← hsplit]

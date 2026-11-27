@@ -1436,7 +1436,7 @@ private theorem p38_upsX_pos_noncollinear {v1 v2 : V3}
       linarith
     have hinner : ‖inner ℝ v1 v2‖ = ‖v1‖ * ‖v2‖ := by
       rw [inner_eq_dot, Real.norm_eq_abs]; exact habs
-    rcases ((norm_inner_eq_norm_tfae ℝ v1 v2).out 0 2).mp hinner with h0 | ⟨c, hc⟩
+    rcases ((norm_inner_eq_norm_tfae ℝ v1 v2).out 1 3).mp hinner with h0 | ⟨c, hc⟩
     · exact hv1 h0
     · exact hnc (collinear3_iff_smul (v := (0:V3)) (w := v1) (w1 := v2) hv1 |>.mpr
         ⟨c, by simpa using hc⟩)
@@ -3122,6 +3122,7 @@ theorem muR_ALT (y1 y2 y3 y4 y5 y6 y7 y8 y9 : ℝ) :
         (y8 * y8) (y3 * y3) (y9 * y9) :=
   rfl
 
+set_option linter.constructorNameAsVariable false in
 /-- HOL `enclosed4_lemma` (terminal.hl:1623-1740). DISCHARGED 2026-11-14:
 `muR` is a quadratic in the squared `dist v1 v3` with leading coefficient
 `ups_x (‖v0‖²) (‖v2‖²) (dist v0 v2²)` (HOL `LTCTBAN`, coefficient inlined
@@ -3545,21 +3546,25 @@ theorem vv_enclosed4 (vv : ℕ → V3) (i : ℕ)
 theorem enclosed_sym (y1 y2 y3 y4 y5 y6 y7 y8 y9 : ℝ) :
     enclosedP38 y1 y5 y6 y4 y2 y3 y7 y8 y9 =
       enclosedP38 y1 y6 y5 y4 y3 y2 y7 y9 y8 := by
-  set_option maxRecDepth 65536 in
-  unfold enclosedP38
-  congr 1
-  congr 1
-  all_goals simp only [abcOfQuadraticP38, muRP38, cayleyRP38, cayleyR]; ring
+  have h : abcOfQuadraticP38 (muRP38 y1 y5 y6 y4 y2 y3 y7 y8 y9) =
+      abcOfQuadraticP38 (muRP38 y1 y6 y5 y4 y3 y2 y7 y9 y8) := by
+    set_option maxRecDepth 65536 in
+    unfold abcOfQuadraticP38 muRP38 cayleyRP38 cayleyR
+    ext <;> ring
+  exact congrArg (fun a : ℝ × ℝ × ℝ =>
+    Real.sqrt (quadraticRootPlus a.1 a.2.1 a.2.2)) h
 
 /-- HOL `enclosed_sym2` (terminal.hl:1946). -/
 theorem enclosed_sym2 (y1 y2 y3 y4 y5 y6 y7 y8 y9 : ℝ) :
     enclosedP38 y1 y5 y6 y4 y2 y3 y7 y8 y9 =
       enclosedP38 y7 y8 y9 y4 y2 y3 y1 y5 y6 := by
-  set_option maxRecDepth 65536 in
-  unfold enclosedP38
-  congr 1
-  congr 1
-  all_goals simp only [abcOfQuadraticP38, muRP38, cayleyRP38, cayleyR]; ring
+  have h : abcOfQuadraticP38 (muRP38 y1 y5 y6 y4 y2 y3 y7 y8 y9) =
+      abcOfQuadraticP38 (muRP38 y7 y8 y9 y4 y2 y3 y1 y5 y6) := by
+    set_option maxRecDepth 65536 in
+    unfold abcOfQuadraticP38 muRP38 cayleyRP38 cayleyR
+    ext <;> ring
+  exact congrArg (fun a : ℝ × ℝ × ℝ =>
+    Real.sqrt (quadraticRootPlus a.1 a.2.1 a.2.2)) h
 
 /-- HOL `convex_local_fan_azim_le_pi` (terminal.hl:1962). DISCHARGED
 2026-09-28: the second `convex_local_fan` conjunct gives
@@ -4569,6 +4574,7 @@ theorem cayleyR_disc (x12 x13 x14 x15 x23 x24 x25 x34 x35 : ℝ) :
       16 * deltaP x12 x13 x14 x23 x24 x34 * deltaP x12 x13 x15 x23 x25 x35 := by
   sorry -- DISCHARGES: the cayleyR discriminant identity
 
+set_option linter.constructorNameAsVariable false in
 /-- HOL `quad_cross_diag2_x_bound` (terminal.hl:3551). -/
 theorem quad_cross_diag2_x_bound (x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 : ℝ)
     (_ : 0 ≤ x1) (_ : 0 ≤ x2) (_ : 0 ≤ x3) (_ : 0 ≤ x4) (_ : 0 ≤ x5) (_ : 0 ≤ x6)

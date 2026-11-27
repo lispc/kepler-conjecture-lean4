@@ -920,7 +920,7 @@ noncomputable def wedgeInFanGt_p36 (d : V3 × V3) (E : Set (Set V3)) : Set V3 :=
 /-- HOL `slicev` (localization.hl:149) — statement-level twin of
 LocalAuto2 `slicev_p2` (same import caveat); body = the LocalAuto8
 rendering `slicev_p8` (same shape); NEEDS dedup at merge. -/
-def slicev_p36 (E : Set (Set V3)) (FF : Set (V3 × V3)) (v w : V3) : Set V3 :=
+noncomputable def slicev_p36 (E : Set (Set V3)) (FF : Set (V3 × V3)) (v w : V3) : Set V3 :=
   slicev_p8 E FF v w
 
 /-- HOL `CARD_SLICE_EQ` (XWITCCN.hl:63). -/

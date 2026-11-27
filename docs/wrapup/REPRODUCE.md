@@ -126,6 +126,56 @@ CertShards / Top* / Tsk / TaylorSecond / Archive shard；两处
 
 ---
 
+## 2.2 4.36 Text-only（2026-11-27 迁移后的默认）
+
+工具链：`lean/lean-toolchain` = `leanprover/lean4:v4.36.0`；Mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`（`lakefile.toml` 已钉 rev；
+`lake-manifest.json` version 1.3.0 为本地生成，gitignored）。4.32 整棵 `.lake`
+保留在 `lean/.lake-432/`（54 GB，gitignored）；回退见 §2.3。
+
+4.36 的 package 构建在 `mathlib/.lake/packages/*`（嵌套），而 `lake env lean` 生成的
+LEAN_PATH 只覆盖顶层 packages（大多为空壳），故编译走**显式 LEAN_PATH + 4.36 lean 二进制**：
+
+```bash
+cd lean
+export LEAN_PATH="$PWD/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/batteries/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/Qq/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/aesop/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/plausible/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/build/lib/lean:\
+$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean"
+LEAN=$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean
+
+$LEAN -M 24576 -j 1 -o .lake/build/lib/lean/Kepler/TextCapstone.olean Kepler/TextCapstone.lean
+```
+
+探针（在 Text 锥 868 模块全部有 olean 后）：
+
+```lean
+import Kepler.TextCapstone
+#print axioms Kepler.Assembly.textCapstone
+```
+
+期望：`[propext, Classical.choice, Quot.sound]`，无 `sorryAx` / native 公理。
+
+### 2.3 回退到 4.32（legacy 589）
+
+```bash
+cd lean
+mv .lake .lake-436 && mv .lake-432 .lake
+printf 'leanprover/lean4:v4.32.2\n' > lean-toolchain
+# lake-manifest 需恢复 4.32 pin（git 历史 98cd86c8 之前）
+```
+
+`trust_manifest.py --check`（585 基座）是 4.32 legacy gate；在 4.36 默认 tree 下会因
+`Kepler.Assembly.olean` 不存在而 FATAL。迁移细节见 `docs/MIGRATION-436.md`。
+
+---
+
 ## 3. 4.32 `.lake` 缺池补齐
 
 主仓 `.lake` 不是完整验收池。2026-11-27 实际缺两类：

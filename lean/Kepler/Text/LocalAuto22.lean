@@ -1154,7 +1154,7 @@ theorem real_open_contains_real_interval_p22 (x : ℝ) (s : Set ℝ) (hx : x ∈
     obtain ⟨h1, h2⟩ := hz
     rw [Real.dist_eq, abs_lt]
     exact ⟨by linarith, by linarith⟩
-  exact hsub ((Metric.mem_ball).mp hz')
+  exact hsub ((Metric.mem_ball).mpr hz')
 
 /-- HOL `SECOND_DERIVATIVE_TEST_TAUM` (NEEDS the taum/num1/chain kit). -/
 theorem SECOND_DERIVATIVE_TEST_TAUM_p22 (a b y1 y2 y3 y4 y5 y6 : ℝ)
@@ -5020,10 +5020,13 @@ private theorem ocb_arctan_le_taylor9 (t : ℝ) (ht : 0 ≤ t) :
   have hdiff : ∀ x ∈ uIcc (0:ℝ) t, DifferentiableAt ℝ (fun u => (u - u ^ 3 / 3 + u ^ 5 / 5
       - u ^ 7 / 7 + u ^ 9 / 9) - Real.arctan u) x := by
     intro x _
-    exact DifferentiableAt.sub (by fun_prop) (Real.differentiableAt_arctan x)
-  have hcont : Continuous (fun u : ℝ => u ^ 10 / (1 + u ^ 2)) :=
-    Continuous.div (by fun_prop) (by fun_prop)
-      (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))
+    have hp : DifferentiableAt ℝ (fun u : ℝ =>
+        u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9) x := by fun_prop
+    exact DifferentiableAt.sub hp (Real.differentiableAt_arctan x)
+  have hcont : Continuous (fun u : ℝ => u ^ 10 / (1 + u ^ 2)) := by
+    have hnum : Continuous (fun u : ℝ => u ^ 10) := by fun_prop
+    have hden : Continuous (fun u : ℝ => 1 + u ^ 2) := by fun_prop
+    exact Continuous.div hnum hden (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))
   have hftc := intervalIntegral.integral_deriv_eq_sub'
     (fun u => (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9) - Real.arctan u) hf' hdiff
     hcont.continuousOn
@@ -5753,7 +5756,7 @@ private theorem la22_taum_hasDerivAt (y1 y2 y3 y4 y5 y6 : ℝ)
   refine hcomp.congr_of_eventuallyEq ?_
   have hev : ∀ᶠ q in 𝓝 y4, 0 < deltaY y1 y2 y3 q y5 y6 :=
     (la22_deltaY_continuous y1 y2 y3 y5 y6).continuousAt.eventually_mem
-      (isOpen_Ioi.mem_nhds hd)
+      (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr hd))
   filter_upwards [hev] with q hq
   have hc1 : Real.pi + sol0 = (1 + const1) * Real.pi := by
     rw [la22_const1_eq]

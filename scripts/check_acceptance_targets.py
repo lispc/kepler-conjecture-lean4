@@ -4,7 +4,8 @@
 零编译、零 lake、只读。断言：
 1. `lean/lakefile.toml` 存在一个 `[[lean_lib]]`，其 `roots` 含 `"Kepler.Final"`
    （即命名验收 target `KeplerAcceptance`）；
-2. `defaultTargets` 仍是 `["Kepler"]`——P0-1 明确不改 defaultTargets；
+2. `defaultTargets` 是 4.36 的 Text-only 入口 `["KeplerText"]`
+   （2026-11-27 用户裁决：默认只编 Text，其余为 legacy；验收 root 仍不进默认）；
 3. `lean/Kepler/Final.lean` 存在且含根定理探针
    `#print axioms ... the_kepler_conjecture_e2e`（唯一验收语言，AGENTS §1/§5）；
 4. 验收文档三处注明验收 root：`AGENTS.md` §5、`docs/tools.md` §4、`Makefile`；
@@ -57,8 +58,14 @@ def main() -> int:
     check("lakefile 存在 roots 含 Kepler.Final 的 lean_lib（KeplerAcceptance）",
           bool(acc), "; ".join(lib.get("name", "?") for lib in acc) or "无")
     default_targets = lf.get("defaultTargets")
-    check("defaultTargets 未改（== [\"Kepler\"]）", default_targets == ["Kepler"],
+    check("defaultTargets == [\"KeplerText\"]（4.36 Text-only 默认）",
+          default_targets == ["KeplerText"],
           f"当前 = {default_targets}")
+    text_lib = [lib for lib in libs
+                if lib.get("name") == "KeplerText"
+                and (lib.get("roots") or []) == ["Kepler.TextCapstone"]]
+    check("Text-only target 名为 KeplerText 且 roots = [Kepler.TextCapstone]",
+          len(text_lib) == 1, f"当前 = {text_lib or '无'}")
     acc_names = [lib.get("name") for lib in acc]
     check("验收 target 名为 KeplerAcceptance", acc_names == ["KeplerAcceptance"],
           f"当前 = {acc_names}")
@@ -109,7 +116,8 @@ def main() -> int:
     mod2imports: dict[str, list[str]] = {}
     mods: set[str] = set()
     for dirpath, dirnames, filenames in os.walk(lean_dir):
-        dirnames[:] = [d for d in dirnames if d not in (".lake", ".git", "_distfiles")]
+        dirnames[:] = [d for d in dirnames
+                       if not d.startswith(".lake") and d not in (".git", "_distfiles")]
         for fn in filenames:
             if not fn.endswith(".lean"):
                 continue
@@ -138,8 +146,8 @@ def main() -> int:
     cone = closure(final_mod)
     check("Kepler.Final import 闭包规模 ≥ 1000 模块", len(cone) >= 1000,
           f"closure = {len(cone)}")
-    default_cone = closure("Kepler") if "Kepler" in mods else set()
-    check("Kepler.Final 不在 defaultTargets（Kepler）闭包内 —— default build ≠ 验收",
+    default_cone = closure("Kepler.TextCapstone") if "Kepler.TextCapstone" in mods else set()
+    check("Kepler.Final 不在 defaultTargets（KeplerText/TextCapstone）闭包内 —— default build ≠ 验收",
           final_mod not in default_cone,
           f"default closure = {len(default_cone)}, Final closure = {len(cone)}")
 

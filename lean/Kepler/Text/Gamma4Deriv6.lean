@@ -25,9 +25,10 @@ namespace Kepler.Text
 theorem g4d_lmfun_hasDerivAt_of_lt {x : ℝ} (hx : x < h0) :
     HasDerivAt lmfun (-1 / (h0 - 1)) x := by
   have he : lmfun =ᶠ[𝓝 x] fun q : ℝ => (h0 - q) / (h0 - 1) := by
-    filter_upwards [isOpen_Iio.mem_nhds hx] with q hq
+    filter_upwards [isOpen_Iio.mem_nhds (Set.mem_Iio.mpr hx)] with q hq
     simp only [Set.mem_Iio] at hq
-    simp only [lmfun, if_pos (le_of_lt hq)]
+    simp only [lmfun]
+    rw [if_pos (le_of_lt hq)]
   have h : HasDerivAt (fun q : ℝ => (h0 - q) / (h0 - 1)) ((0 - 1) / (h0 - 1)) x :=
     ((hasDerivAt_const (x := x) (c := h0)).sub (hasDerivAt_id x)).div_const (h0 - 1)
   have h' : HasDerivAt (fun q : ℝ => (h0 - q) / (h0 - 1)) (-1 / (h0 - 1)) x :=
@@ -38,9 +39,10 @@ theorem g4d_lmfun_hasDerivAt_of_lt {x : ℝ} (hx : x < h0) :
 theorem g4d_lmfun_hasDerivAt_of_gt {x : ℝ} (hx : h0 < x) :
     HasDerivAt lmfun 0 x := by
   have he : lmfun =ᶠ[𝓝 x] fun _ : ℝ => 0 := by
-    filter_upwards [isOpen_Ioi.mem_nhds hx] with q hq
+    filter_upwards [isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr hx)] with q hq
     simp only [Set.mem_Ioi] at hq
-    simp only [lmfun, if_neg (not_le.mpr hq)]
+    simp only [lmfun]
+    rw [if_neg (not_le.mpr hq)]
   exact (hasDerivAt_const (x := x) (c := 0)).congr_of_eventuallyEq he
 
 /-- `t ↦ lmfun (t/2)`, chain rule: the point is `x`, the inner value `x/2`. -/

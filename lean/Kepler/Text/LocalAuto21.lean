@@ -1649,9 +1649,9 @@ theorem mk_planar2_continuous_p21 (v0 v1 v2 : ℝ → V3) (x1 x2 x3 x5 x6 : ℝ 
   have hu1ne : upsX (x1 a) (x2 a) (x6 a) ≠ 0 := ne_of_gt hu1
   have h2x1 : (2 : ℝ) * x1 a ≠ 0 := by positivity
   have hcoef : ContinuousAt (fun t => (x1 t + x3 t - x5 t) / (2 * x1 t)) a := by
-    refine ContinuousAt.div ?_ ?_ h2x1
-    · fun_prop
-    · fun_prop
+    have hnum : ContinuousAt (fun t : ℝ => x1 t + x3 t - x5 t) a := by fun_prop
+    have hden : ContinuousAt (fun t : ℝ => 2 * x1 t) a := by fun_prop
+    exact ContinuousAt.div hnum hden h2x1
   have hN : ContinuousAt (fun t => upsX (x1 t) (x3 t) (x5 t)) a := by
     simp only [upsX]; fun_prop
   have hD : ContinuousAt (fun t => upsX (x1 t) (x2 t) (x6 t)) a := by
@@ -5214,6 +5214,7 @@ theorem g482w3_taum_lt (y1 y2 y3 y4 y4a y5 y6 a b : ℝ)
     taum y1 y2 y3 y4a y5 y6 < taum y1 y2 y3 y4 y5 y6 :=
   hmono y4a y4 ⟨hlo, hhi⟩ hmem hlt
 
+set_option maxHeartbeats 20000000 in
 /-- HOL `general_482_deformation` (CUXVZOZ.hl:3649, 640 lines): the master
 482-cell deformation theorem. -/
 theorem general_482_deformation_p21 (h : mainNonlinearTerminalV11_p21)

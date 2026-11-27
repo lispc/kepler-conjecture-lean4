@@ -146,6 +146,10 @@ set_option linter.unusedVariables false
 
 namespace Kepler.Text
 
+-- 4.36: `Set` is a structure, so `s x` no longer elaborates (no `CoeFun (Set α) …`).
+-- Restore the 4.32 application reading file-locally (HOL quotes `mcell_set V X`).
+private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
+
 open Kepler.Geom Set Classical MeasureTheory
 
 /-! ## `_p24` definition copies (`PackingAuto15.olean` now builds in this
@@ -158,7 +162,7 @@ PackingAuto15 lane) -/
 copy): `conic_cap v0 v1 r a = normball v0 r INTER rcone_gt v0 v1 a`.
 The HOL open `wedge` needs no copy: `Kepler.Geom.wedge` (Azim.lean:63)
 is definitionally the PackingAuto15:113 `wedge`. -/
-def conicCapP24 (v0 v1 : V3) (r a : ℝ) : Set V3 :=
+noncomputable def conicCapP24 (v0 v1 : V3) (r a : ℝ) : Set V3 :=
   Metric.closedBall v0 r ∩ rconeGt v0 v1 a
 
 /-! ## Private glue lemmas (azim degeneracy, list kit) -/
@@ -1492,6 +1496,10 @@ private theorem p24_measSet_wedgeGe (v0 v1 w1 w2 : V3) :
               (p24_collinear3_zero_sub.not.mp hnc)]
             exact ⟨ha1, ha2⟩
       rw [hset]
+      change MeasurableSet ((fun y => zOf e1 e2 (y - v0)) ⁻¹'
+        (({0} : Set ℂ) ∪
+          {ζ : ℂ | ζ ≠ 0 ∧ 0 ≤ ang ((zOf e1 e2 (w1 - v0))⁻¹ * ζ) ∧
+            ang ((zOf e1 e2 (w1 - v0))⁻¹ * ζ) ≤ azim v0 v1 w1 w2}))
       refine hcont.measurable
         (((measurableSet_singleton (0:ℂ)).union ?_))
       exact (((measurableSet_singleton (0:ℂ)).compl).inter
@@ -4986,10 +4994,9 @@ private theorem p24_wedge_setSum_eq_azim (V : Set V3) (u0 u1 n1 n2 : V3) (e : Se
   have hpair' : ∀ X ∈ s, ∀ Y ∈ s, X ≠ Y →
       volume ((X ∩ conicCapP24 u0 u1 r d) ∩ (Y ∩ conicCapP24 u0 u1 r d)) = 0 := by
     intro X hX Y hY hne
-    exact measure_mono_null
-      (fun z hz => ⟨hz.1.1, hz.2.1⟩ :
-        (X ∩ conicCapP24 u0 u1 r d) ∩ (Y ∩ conicCapP24 u0 u1 r d) ⊆ X ∩ Y)
-      (hpair X hX Y hY hne)
+    have hsub : (X ∩ conicCapP24 u0 u1 r d) ∩ (Y ∩ conicCapP24 u0 u1 r d) ⊆ X ∩ Y :=
+      fun z hz => ⟨hz.1.1, hz.2.1⟩
+    exact measure_mono_null hsub (hpair X hX Y hY hne)
   -- the trace family's union is exactly `cap ∩ wedgeGe` (set identity + D-COVER)
   have huniteq : ⋃₀ ((fun X => X ∩ conicCapP24 u0 u1 r d) '' s)
       = conicCapP24 u0 u1 r d ∩ wedgeGe u0 u1 n1 n2 := by
@@ -5833,7 +5840,7 @@ noncomputable def p24_f1 (V : Set V3) (u0 u1 : V3) (ul : List V3) : ℝ :=
 
 /-- HL :1707-1710 `P1`：f1 在叶表族（barV + trunc 1 = 边 + mcell3 ∩ Cst
 非零测门）上的像。 -/
-private def p24_P1 (V : Set V3) (u0 u1 : V3) (Cst : Set V3) : Set ℝ :=
+private noncomputable def p24_P1 (V : Set V3) (u0 u1 : V3) (Cst : Set V3) : Set ℝ :=
   p24_f1 V u0 u1 '' {ul : List V3 | barV V 3 ul ∧
     ¬ nullSet (mcell 3 V ul ∩ Cst) ∧ truncateSimplex 1 ul = [u0, u1]}
 
@@ -7666,10 +7673,9 @@ private theorem p24_wedge_setSum_eq_azim_msr (V : Set V3) (u0 u1 n1 n2 : V3)
   have hpair' : ∀ X ∈ s, ∀ Y ∈ s, X ≠ Y →
       volume ((X ∩ conicCapP24 u0 u1 r d) ∩ (Y ∩ conicCapP24 u0 u1 r d)) = 0 := by
     intro X hX Y hY hne
-    exact measure_mono_null
-      (fun z hz => ⟨hz.1.1, hz.2.1⟩ :
-        (X ∩ conicCapP24 u0 u1 r d) ∩ (Y ∩ conicCapP24 u0 u1 r d) ⊆ X ∩ Y)
-      (hpair X hX Y hY hne)
+    have hsub : (X ∩ conicCapP24 u0 u1 r d) ∩ (Y ∩ conicCapP24 u0 u1 r d) ⊆ X ∩ Y :=
+      fun z hz => ⟨hz.1.1, hz.2.1⟩
+    exact measure_mono_null hsub (hpair X hX Y hY hne)
   -- SF-46 核：迹并（W1-交形）的体积 = E 的体积（null-diff 可加性读出）
   set E : Set V3 := conicCapP24 u0 u1 r d ∩ wedgeGe u0 u1 n1 n2 with hEdef
   set U : Set V3 := ⋃₀ ((fun X : Set V3 =>
@@ -12911,7 +12917,7 @@ private theorem p24_nondeg_leaf_exists (V : Set V3) (u0 u1 : V3)
     {vl : List V3 | (barV V 3 vl ∧ truncateSimplex 1 vl = [u0, u1]) ∧ e vl ≠ p}
     with hFdef
   have hFfin : F.Finite :=
-    (Set.Finite.subset hLfin (fun _ hvl => ⟨hvl.1.1, hvl.1.2⟩)).image
+    (Set.Finite.subset hLfin (fun vl (hvl : vl ∈ {vl : List V3 | (barV V 3 vl ∧ truncateSimplex 1 vl = [u0, u1]) ∧ e vl ≠ p}) => ⟨hvl.1.1, hvl.1.2⟩)).image
       (fun vl : List V3 => e vl - p)
   have hFD : ∀ z ∈ F, z ∈ LinearMap.ker (p24_dotR (u1 - u0)) := by
     intro z hz

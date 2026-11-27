@@ -1151,7 +1151,7 @@ theorem bijOn_res {α : Type*} [DecidableEq α] {f : α → α} {s : Set α}
 /-- `res f ↑s` bij → Equiv.Perm（by_cases 直接对 Set 命题分情形）。 -/
 noncomputable def extendPerm {α : Type*} [DecidableEq α] (s : Finset α) (f : α → α)
     (hf : Set.BijOn (res f ↑s) ↑s ↑s) : Equiv.Perm α :=
-  Equiv.ofBijective (res f ↑s) (by
+  Equiv.ofBijective (res f ↑s) (show Function.Bijective (res f ↑s) from by
     constructor
     · intro a b h
       by_cases ha : a ∈ (↑s : Set α) <;> by_cases hb : b ∈ (↑s : Set α)
@@ -1208,6 +1208,7 @@ noncomputable def hypermapOfFan (x : V3) (V : Set V3) (E : Set (Set V3))
   have hs : ↑hD.toFinset = dart1OfFan V E := hD.coe_toFinset
   -- dart1OfFan 层的 Set 级 BijOn（e/n/f 各一）
   have hset_e : Set.BijOn (eFanPair V E) (dart1OfFan V E) (dart1OfFan V E) :=
+    show Set.BijOn (eFanPair V E) (dart1OfFan V E) (dart1OfFan V E) from
     ⟨fun d hd => eFanPair_mem_dart1 hd,
      fun a ha b hb heq => by
        have heq2 : eFanPair V E (eFanPair V E a) = eFanPair V E (eFanPair V E b) :=
@@ -1215,10 +1216,12 @@ noncomputable def hypermapOfFan (x : V3) (V : Set V3) (E : Set (Set V3))
        rw [← eFanPair_sq a ha, heq2, eFanPair_sq b hb],
      fun y hy => ⟨eFanPair V E y, eFanPair_mem_dart1 hy, eFanPair_sq y hy⟩⟩
   have hset_n : Set.BijOn (nFanPair x V E) (dart1OfFan V E) (dart1OfFan V E) :=
+    show Set.BijOn (nFanPair x V E) (dart1OfFan V E) (dart1OfFan V E) from
     ⟨fun d hd => nFanPair_mem_dart1 hfan hd,
      fun a ha b hb heq => mono_nFanPair hfan ha hb heq,
      fun y hy => sur_nFanPair hfan hy⟩
   have hset_f : Set.BijOn (fFanPair x V E) (dart1OfFan V E) (dart1OfFan V E) :=
+    show Set.BijOn (fFanPair x V E) (dart1OfFan V E) (dart1OfFan V E) from
     ⟨fun d hd => fFanPair_mem_dart1 hfan hd,
      fun a ha b hb heq => mono_fFanPair hfan ha hb heq,
      fun y hy => sur_fFanPair hfan hy⟩

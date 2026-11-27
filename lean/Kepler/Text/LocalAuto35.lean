@@ -29604,8 +29604,8 @@ private theorem vplDartNe_p35 {v w : V3} (hnc : ¬ Collinear ℝ ({(0:V3), v, w}
 private theorem vplSpan3_p35 (v w : V3) :
     (affineSpan ℝ ({(0:V3), v, w} : Set V3) : Set V3)
       = (Submodule.span ℝ ({v, w} : Set V3) : Set V3) := by
-  rw [show ({(0:V3), v, w} : Set V3) = insert (0:V3) ({v, w} : Set V3) from rfl,
-    affineSpan_insert_zero]
+  rw [show ({(0:V3), v, w} : Set V3) = insert (0:V3) ({v, w} : Set V3) from rfl]
+  simpa using (affineSpan_insert_zero (k := ℝ) (V := V3) ({v, w} : Set V3))
 
 /-- 二元集去重（0 或等点三元组的 collinear_pair 桥）。 -/
 private theorem vplSetPairOfTrip_p35 {x y : V3} :
@@ -40500,7 +40500,6 @@ private theorem tausplit_le4 (s s' s'' : ScsV39) (p q : ℕ) (d' d'' : ℝ) (mkj
     rw [hk'3, Nat.zero_mod, Nat.zero_add]
     refine slots3_le4 rfl hscs hBB hk3s hconv hper hinjM hMM hbm hdiag1 hdiag2 hpq2 E' ?_
     rw [hE'def]
-    funext i
     rw [hk'3]
   have hslot'' : s''.k = 3 → tau3 (vv (0 % s''.k + q % s.k)) (vv (1 % s''.k + q % s.k))
       (vv (2 % s''.k + q % s.k))
@@ -40535,7 +40534,6 @@ private theorem tausplit_le4 (s s' s'' : ScsV39) (p q : ℕ) (d' d'' : ℝ) (mkj
     refine slots3_le4 rfl hscs hBB hk3s hconv hper hinjM hMM (by rw [hsyml]; exact hbm)
       (fun h => hdiag1 h.symm) (fun h => hdiag3 h.symm) hpq2 E'' ?_
     rw [hE''def]
-    funext i
     rw [hk''3]
   -- the three halfTau instances
   have hm : taustarV39 s vv

@@ -121,6 +121,10 @@ set_option linter.unusedVariables false
 
 namespace Kepler.Text
 
+-- 4.36: `Set` is a structure, so `s x` no longer elaborates (no `CoeFun (Set α) …`).
+-- Restore the 4.32 application reading file-locally.
+private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
+
 open Kepler.Geom Set Classical
 
 /-! ## Encoding layer (planar section, notation wrappers) -/
@@ -210,10 +214,10 @@ def polyhedronC (P : Set ℂ) : Prop :=
     ∀ h ∈ F, ∃ a : ℂ, ∃ b : ℝ, a ≠ 0 ∧ h = {x : ℂ | dot2 a x ≤ b}
 
 /-- HOL `P hull S` = convex hull of `P ∪ S`. -/
-def hullP22 (P S : Set V3) : Set V3 := convexHull ℝ (P ∪ S)
+noncomputable def hullP22 (P S : Set V3) : Set V3 := convexHull ℝ (P ∪ S)
 
 /-- HOL `normball p r` (measure.hl): the (open) ball, as in flyspeck `ball`. -/
-def normballP22 (p : V3) (r : ℝ) : Set V3 := Metric.ball p r
+noncomputable def normballP22 (p : V3) (r : ℝ) : Set V3 := Metric.ball p r
 
 /-- HOL `is_realinterval s` (Calc_derivative). -/
 def isRealIntervalP22 (s : Set ℝ) : Prop := ∃ a b : ℝ, s = Icc a b
@@ -282,10 +286,10 @@ def verticesP22 (p : Set V3) : Set V3 := Set.extremePoints ℝ p
 
 /-- HOL `edges p` (flyspeck_multivariate.ml:6887) = `Polytope.edges`
 (`{e | ∃ v w, e = {v,w} ∧ edgeOf (segment ℝ v w) p}`). -/
-def edgesP22 (p : Set V3) : Set (Set V3) := edges p
+noncomputable def edgesP22 (p : Set V3) : Set (Set V3) := edges p
 
 /-- HOL `dartset_leads_into_fan (x,V,E) f` (fan.hl): `dartsetLeadsIntoFan`. -/
-def dartsetLeadsIntoFanP22 (x : V3) (V : Set V3) (E : Set (Set V3))
+noncomputable def dartsetLeadsIntoFanP22 (x : V3) (V : Set V3) (E : Set (Set V3))
     (f : Set Dart3) : Set V3 :=
   dartsetLeadsIntoFan x V E f
 
@@ -3146,11 +3150,11 @@ private theorem p22_ukb_base3 : (2.097 - 0.0331 * 3 : ℝ)
     calc (Real.sqrt (1 - v ^ 2))⁻¹ / (1 + Real.sqrt (1 - v ^ 2))
         = (Real.sqrt (1 - v ^ 2))⁻¹ * (1 + Real.sqrt (1 - v ^ 2))⁻¹ := by ring
       _ ≤ ((79:ℝ) / 100)⁻¹ * ((179:ℝ) / 100)⁻¹ := mul_le_mul ha hb (by positivity)
-          (by positivity)
+          (by norm_num)
       _ ≤ 5 / 7 := by norm_num
   have hub := p22_asn_le_add hv0 hv1
   have hdiv : v * (v * v) / 3 ≤ (49 / 80) * ((49 / 80) * (49 / 80)) / 3 :=
-    mul_le_mul_of_nonneg_right hv3 (by positivity)
+    div_le_div_of_nonneg_right hv3 (by norm_num : (0:ℝ) ≤ 3)
   have hbound : v + (Real.sqrt (1 - v ^ 2))⁻¹ / (1 + Real.sqrt (1 - v ^ 2)) * (v ^ 3 / 3)
       ≤ 49 / 80 + (5 / 7) * ((49 / 80) ^ 3 / 3) := by
     have hprod : (Real.sqrt (1 - v ^ 2))⁻¹ / (1 + Real.sqrt (1 - v ^ 2)) * (v ^ 3 / 3)
@@ -7231,7 +7235,8 @@ private theorem p22_FacetOf_of_facetOfC {P : Set V3} (hz : ∀ u ∈ P, (u : Fin
   obtain ⟨bsub, bconv, bseg⟩ :=
     p22_faceBody_image padLin ⊤ hdsub (fun _ _ => Submodule.mem_top)
       (fun u _hu v _hv h => padLin_inj h) hdf.1.2.1 hdf.1.2.2
-  simp only [padLin_apply] at bsub bseg
+  have hpad : (padLin : ℂ → V3) = pad2d3dP22 := rfl
+  rw [hpad] at bsub bseg
   rw [hQpad] at bsub bseg
   refine ⟨⟨bsub, bconv, bseg⟩, ?_, ?_⟩
   · have h1 : d.Nonempty := Set.nonempty_iff_ne_empty.mpr hdf.2.1
@@ -10121,8 +10126,6 @@ theorem FCHANGED_MEASURABLE (p f : Set V3) (r : ℝ) (hb : Bornology.IsBounded p
     have h3 : ContinuousOn ((fun x : V3 => b / (a ⬝ᵥ x)) • (fun x : V3 => x)) U :=
       h1.smul h2
     convert h3 using 1
-    ext x
-    rfl
   have hSopen : IsOpen (U ∩ g ⁻¹' O) := hgcont.isOpen_inter_preimage hUopen hOopen
   have hSeq : fchanged f = U ∩ g ⁻¹' O := by
     ext x

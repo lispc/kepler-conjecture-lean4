@@ -173,7 +173,7 @@ private theorem cross3_ne_zero_p17 {v1 v2 : V3}
       (by rw [abs_mul_abs_self]; exact hD)
   have hinner : ‖inner ℝ v1 v2‖ = ‖v1‖ * ‖v2‖ := by
     rw [inner_eq_dot, Real.norm_eq_abs]; exact habs
-  rcases ((norm_inner_eq_norm_tfae ℝ v1 v2).out 0 2).mp hinner with h0 | ⟨c, hc⟩
+  rcases ((norm_inner_eq_norm_tfae ℝ v1 v2).out 1 3).mp hinner with h0 | ⟨c, hc⟩
   · exact absurd h0 hv1
   · exact collinear3_iff_smul (v := (0:V3)) (w := v1) (w1 := v2) hv1 |>.mpr
       ⟨c, by simpa using hc⟩

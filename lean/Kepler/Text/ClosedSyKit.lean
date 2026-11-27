@@ -173,7 +173,8 @@ theorem bcw2b_bodyClosed_of_SYset_cs {m : ℕ} (aR bR : Fin m → Fin m → ℝ)
       funext (hrows v)
     constructor
     · rintro ⟨hann, hc1, hc2⟩
-      refine Set.mem_preimage.mp ⟨⟨?_, ?_⟩, ?_⟩
+      rw [Set.mem_preimage]
+      refine ⟨⟨?_, ?_⟩, ?_⟩
       · intro j
         rw [hrows v j]
         exact hann j
@@ -2864,16 +2865,18 @@ theorem w6bcs_faceMap_apply {V : Set V3} {E : Set (Set V3)} (hfan : Fan.FAN 0 V 
     (Fan.hypermapOfFan 0 V E hfan).faceMap d = Fan.fFanPair 0 V E d := by
   have hmem : d ∈ (((Fan.finite_dart1_fan hfan).toFinset : Finset (V3 × V3)) : Set (V3 × V3)) := by
     rw [Set.Finite.coe_toFinset]; exact hd
-  simp only [Fan.hypermapOfFan, Fan.extendPerm, Equiv.ofBijective_apply, Fan.res, hmem,
-    if_true]
+  unfold Fan.hypermapOfFan
+  dsimp only
+  rw [Fan.apply_extendPerm_of_mem hmem]
 
 theorem w6bcs_edgeMap_apply {V : Set V3} {E : Set (Set V3)} (hfan : Fan.FAN 0 V E)
     (d : V3 × V3) (hd : d ∈ Fan.dart1OfFan V E) :
     (Fan.hypermapOfFan 0 V E hfan).edgeMap d = (d.2, d.1) := by
   have hmem : d ∈ (((Fan.finite_dart1_fan hfan).toFinset : Finset (V3 × V3)) : Set (V3 × V3)) := by
     rw [Set.Finite.coe_toFinset]; exact hd
-  simp only [Fan.hypermapOfFan, Fan.extendPerm, Equiv.ofBijective_apply, Fan.res, hmem,
-    if_true]
+  unfold Fan.hypermapOfFan
+  dsimp only
+  rw [Fan.apply_extendPerm_of_mem hmem]
   rfl
 
 theorem w6bcs_nodeMap_apply {V : Set V3} {E : Set (Set V3)} (hfan : Fan.FAN 0 V E)
@@ -2881,8 +2884,9 @@ theorem w6bcs_nodeMap_apply {V : Set V3} {E : Set (Set V3)} (hfan : Fan.FAN 0 V 
     (Fan.hypermapOfFan 0 V E hfan).nodeMap d = Fan.nFanPair 0 V E d := by
   have hmem : d ∈ (((Fan.finite_dart1_fan hfan).toFinset : Finset (V3 × V3)) : Set (V3 × V3)) := by
     rw [Set.Finite.coe_toFinset]; exact hd
-  simp only [Fan.hypermapOfFan, Fan.extendPerm, Equiv.ofBijective_apply, Fan.res, hmem,
-    if_true]
+  unfold Fan.hypermapOfFan
+  dsimp only
+  rw [Fan.apply_extendPerm_of_mem hmem]
 
 theorem w6bcs_map_apply_out {V : Set V3} {E : Set (Set V3)} (hfan : Fan.FAN 0 V E)
     (d : V3 × V3) (hd : d ∉ Fan.dart1OfFan V E) :
@@ -2891,9 +2895,11 @@ theorem w6bcs_map_apply_out {V : Set V3} {E : Set (Set V3)} (hfan : Fan.FAN 0 V 
       (Fan.hypermapOfFan 0 V E hfan).nodeMap d = d := by
   have hnc : d ∉ (((Fan.finite_dart1_fan hfan).toFinset : Finset (V3 × V3)) : Set (V3 × V3)) := by
     rw [Set.Finite.coe_toFinset]; exact hd
-  refine ⟨?_, ?_, ?_⟩ <;>
-    simp only [Fan.hypermapOfFan, Fan.extendPerm, Equiv.ofBijective_apply, Fan.res, hnc,
-      if_false]
+  refine ⟨?_, ?_, ?_⟩
+  all_goals
+    unfold Fan.hypermapOfFan
+    dsimp only
+    rw [Fan.apply_extendPerm_of_not_mem hnc]
 
 theorem w6bcs_faceMap_iterate_fwd {k : ℕ} (l : FinVec k 3)
     (hsoe : ∀ i : Fin k,

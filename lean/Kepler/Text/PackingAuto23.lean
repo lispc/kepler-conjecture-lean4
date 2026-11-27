@@ -213,13 +213,17 @@ set_option maxHeartbeats 5000000
 
 namespace Kepler.Text
 
+-- 4.36: `Set` is a structure, so `s x` no longer elaborates (no `CoeFun (Set α) …`).
+-- Restore the 4.32 application reading file-locally (HOL quotes `mcell_set V X`).
+private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
+
 open Kepler.Geom Set Classical MeasureTheory
 
 /-! ## The edge-cell family (HL GRUTOTI.hl:7227 `s`) -/
 
 /-- HOL `conic_cap` (marchal3.hl; Auto15:109 `conicCap`, no olean yet —
 private copy). -/
-private def grutotiConicCap (v0 v1 : V3) (r a : ℝ) : Set V3 :=
+private noncomputable def grutotiConicCap (v0 v1 : V3) (r a : ℝ) : Set V3 :=
   Metric.closedBall v0 r ∩ rconeGt v0 v1 a
 
 /-- marchal3.hl `RCONE_GT_SUBSET` (Auto15:289, proved; private copy). -/
@@ -1465,7 +1469,7 @@ private theorem p23_region_exists_c (V : Set V3) (u0 u1 : V3)
     (hs : saturated V) (hp : Packing V) (hu0 : u0 ∈ V) (hu1 : u1 ∈ V)
     (hne : u0 ≠ u1) (hhl : hl [u0, u1] < Real.sqrt 2) :
     ∃ c : ℝ, 0 < c ∧ c < 1 ∧
-      rconeGt u0 u1 c ⊆ affGeAlt {u0} (voronoiList V [u0, u1]) ∧
+      rconeGt u0 u1 c ⊆ Set.ofPred (affGeAlt {u0} (voronoiList V [u0, u1])) ∧
       rconeGt u0 u1 c ⊆ rconeGt u0 u1 (hl [u0, u1] / Real.sqrt 2) := by
   obtain ⟨δ, hδcrit, hcrit⟩ := p23_region_exists_delta V u0 u1 hs hp hu0 hu1 hne hhl
   have hdpos : 0 < dist u0 u1 := dist_pos.mpr (fun hcc => hne hcc)
@@ -2678,9 +2682,9 @@ private theorem grutoti_region (V : Set V3) (u0 u1 : V3) (e : Set V3)
       obtain ⟨hzball, hzr⟩ := hz
       refine ⟨?_, grutoti_rconeGt_subset u0 u1 c (max c (max d1 d2)) (le_max_left _ _) hzr⟩
       exact Metric.mem_ball.mp (Metric.closedBall_subset_ball hr1' hzball)
-    exact hB5 X hX (fun h0 => hn (measure_mono_null
-      (fun z hz => ⟨hz.1, hDC hz.2⟩ : X ∩ grutotiConicCap u0 u1 (1 / 2)
-        (max c (max d1 d2)) ⊆ X ∩ C) h0))
+    have hsub : X ∩ grutotiConicCap u0 u1 (1 / 2) (max c (max d1 d2)) ⊆ X ∩ C :=
+      fun z hz => ⟨hz.1, hDC hz.2⟩
+    exact hB5 X hX (fun h0 => hn (measure_mono_null hsub h0))
 
 /-! ## GT-4 wave: the `grutoti_region` B5-B7 extreme-data export kit
 (2026-10-08; feeds the SF 项 28 premises of `grutoti_cell_vol`) -/
@@ -2983,18 +2987,18 @@ private theorem p23_region_data (V : Set V3) (u0 u1 : V3) (e : Set V3)
       ¬ nullSet (mcell k V vl ∩ grutotiConicCap u0 u1 (min (1 / 2) (min r3 r4)) d) →
       ¬ nullSet (mcell k V vl ∩ C) := by
     intro k vl hnnD h0
-    exact hnnD (measure_mono_null
-      (show mcell k V vl ∩ grutotiConicCap u0 u1 (min (1 / 2) (min r3 r4)) d ⊆
-        mcell k V vl ∩ C from fun z hz => ⟨hz.1, hDC hz.2⟩) h0)
+    have hsub : mcell k V vl ∩ grutotiConicCap u0 u1 (min (1 / 2) (min r3 r4)) d ⊆
+        mcell k V vl ∩ C := fun z hz => ⟨hz.1, hDC hz.2⟩
+    exact hnnD (measure_mono_null hsub h0)
   refine ⟨c, min (1 / 2) (min r3 r4), d, hc0, hc1,
     lt_min (by norm_num : (0 : ℝ) < 1 / 2) (lt_min hr3pos hr4pos),
     le_trans (min_le_left _ _) (by norm_num : (1 : ℝ) / 2 ≤ 1),
     hc0.trans_le (le_max_left _ _), hdlt1, le_max_left _ _, ?_, ?_, ?_, ?_⟩
   · -- the mcell cover, transported along D ⊆ C (verbatim from grutoti_region)
     rintro X ⟨hX, hn⟩
-    exact hB5 X hX (fun h0 => hn (measure_mono_null
-      (fun z hz => ⟨hz.1, hDC hz.2⟩ : X ∩ grutotiConicCap u0 u1
-        (min (1 / 2) (min r3 r4)) d ⊆ X ∩ C) h0))
+    have hsub : X ∩ grutotiConicCap u0 u1 (min (1 / 2) (min r3 r4)) d ⊆ X ∩ C :=
+      fun z hz => ⟨hz.1, hDC hz.2⟩
+    exact hB5 X hX (fun h0 => hn (measure_mono_null hsub h0))
   · -- hw1 (SF 项 28): hl/√2 enters d's maximum
     exact le_trans (le_max_left _ _) (le_max_right _ _)
   · -- hw3 (SF 项 28): face data from the r3-minimum, cone data from the
@@ -3183,18 +3187,18 @@ private theorem p23_region_data_full (V : Set V3) (u0 u1 : V3) (e : Set V3)
       ¬ nullSet (mcell k V vl ∩ grutotiConicCap u0 u1 (min (1 / 2) (min r3 r4)) d) →
       ¬ nullSet (mcell k V vl ∩ C) := by
     intro k vl hnnD h0
-    exact hnnD (measure_mono_null
-      (show mcell k V vl ∩ grutotiConicCap u0 u1 (min (1 / 2) (min r3 r4)) d ⊆
-        mcell k V vl ∩ C from fun z hz => ⟨hz.1, hDC hz.2⟩) h0)
+    have hsub : mcell k V vl ∩ grutotiConicCap u0 u1 (min (1 / 2) (min r3 r4)) d ⊆
+        mcell k V vl ∩ C := fun z hz => ⟨hz.1, hDC hz.2⟩
+    exact hnnD (measure_mono_null hsub h0)
   refine ⟨c, min (1 / 2) (min r3 r4), d, hc0, hc1,
     lt_min (by norm_num : (0 : ℝ) < 1 / 2) (lt_min hr3pos hr4pos),
     le_trans (min_le_left _ _) (by norm_num : (1 : ℝ) / 2 ≤ 1),
     hc0.trans_le (le_max_left _ _), hdlt1, le_max_left _ _, ?_, ?_, hcW, hcHl, ?_, ?_⟩
   · -- the mcell cover, transported along D ⊆ C (verbatim from grutoti_region)
     rintro X ⟨hX, hn⟩
-    exact hB5 X hX (fun h0 => hn (measure_mono_null
-      (fun z hz => ⟨hz.1, hDC hz.2⟩ : X ∩ grutotiConicCap u0 u1
-        (min (1 / 2) (min r3 r4)) d ⊆ X ∩ C) h0))
+    have hsub : X ∩ grutotiConicCap u0 u1 (min (1 / 2) (min r3 r4)) d ⊆ X ∩ C :=
+      fun z hz => ⟨hz.1, hDC hz.2⟩
+    exact hB5 X hX (fun h0 => hn (measure_mono_null hsub h0))
   · -- hw1 (SF 项 28): hl/√2 enters d's maximum
     exact le_trans (le_max_left _ _) (le_max_right _ _)
   · -- hw3 (SF 项 28): face data from the r3-minimum, cone data from the

@@ -81,6 +81,10 @@ set_option maxHeartbeats 5000000
 
 namespace Kepler.Text
 
+-- 4.36: `Set` is a structure, so `s x` no longer elaborates (no `CoeFun (Set α) …`).
+-- Restore the 4.32 application reading file-locally.
+private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
+
 open Kepler.Geom Kepler.Text.Fan Set Classical
 
 /-! ## Local-fan primitives quoted by the appendix conclusions
@@ -3073,7 +3077,8 @@ private theorem la1shift_ncard {Q P : ℕ → Prop} {k i : ℕ} (hk : 0 < k)
       have hm' : m < k := by rw [← hjm]; exact Nat.mod_lt _ hk
       have hPm : P m := by rw [← hjm]; exact (hiff j hj).mp hQ
       exact ⟨hm', hPm⟩
-  rw [himg, Set.InjOn.ncard_image ((la1shift_inj (k := k) (i := i)).mono fun j hj => hj.1)]
+  rw [himg, Set.InjOn.ncard_image ((la1shift_inj (k := k) (i := i)).mono
+    fun j (hj : j ∈ {j | j < k ∧ Q j}) => hj.1)]
 
 private theorem la1isScs_propEqu (s : ScsV39) (i : ℕ) (his : isScsV39 s) :
     isScsV39 (scsPropEquV39 s i) := by
@@ -4932,6 +4937,7 @@ theorem PEDSLGV1_concl : ∀ (v : ℕ → V3) (i j : ℕ), v ∈ MMsV39 scs6I1 �
   have hS : scsStabDiagV39 scs6I1 i j =
       mkUnadornedV39 6 (dTame 6) (csAdj 6 2 (2 * h0)) b' := by
     simp only [scsStabDiagV39, scs6I1, mkUnadornedV39, hb'def]
+    try rfl
   have hunadS : unadornedV39 (scsStabDiagV39 scs6I1 i j) := by rw [hS]; exact ⟨rfl, rfl, rfl, rfl, rfl⟩
   rw [unadorned_MMs_concl _ hunadS, hS]
   -- class transport of the required diagonal bound

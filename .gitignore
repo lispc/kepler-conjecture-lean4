@@ -1,5 +1,6 @@
 # Lean / Lake
 .lake/
+lean/.lake-432/
 lake-manifest.json
 *.olean
 *.ilean

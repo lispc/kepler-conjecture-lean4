@@ -73,6 +73,7 @@ set_option maxHeartbeats 5000000
 namespace Kepler.Text
 
 open Kepler.Geom Set Classical
+open scoped Pointwise
 open Kepler.Text.V3Coe
 
 /-! ## Section 0: `_p14` encoding kit -/

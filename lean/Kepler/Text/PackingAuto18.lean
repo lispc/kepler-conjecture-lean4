@@ -183,6 +183,18 @@ namespace Kepler.Text
 
 open Kepler.Geom Set Classical ComplexConjugate
 
+-- 4.36: `Set` is a structure, so `s x` no longer elaborates (no `CoeFun (Set α) …`).
+-- Restore the 4.32 reading file-locally so statements quoting HOL's application form
+-- `mcell_set V X` stay verbatim.
+local instance instCoeFunSet18 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
+
+-- 4.36: `Matrix.det ![a,b,c]` no longer matches `det_fin_three` under implicit
+-- transparency (the function→matrix coercion is not unfolded). Bridge to the explicit
+-- `Matrix.of` form definitionally (`rfl`), so `simp only [det3_of, Matrix.det_fin_three, Matrix.of_apply, …]`
+-- reduces exactly as in 4.32.
+private theorem det3_of (a b c : Fin 3 → ℝ) :
+    Matrix.det ![a, b, c] = Matrix.det (Matrix.of ![a, b, c]) := rfl
+
 -- atn2-merge (docs/atn2-merge-plan.md §5.1): the kit bodies live in the
 -- canonical module Kepler.Text.SphereKit, which declares them in this same
 -- `Kepler.Text` namespace (`atn2`, `chiMsb`, `deltaP`, `deltaX`, `upsX`).
@@ -890,7 +902,7 @@ private theorem p18cc_AFFINE_IMP_CHI_MSB_0 (ul : List V3) (p : V3) (hlen : ul.le
     simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, p18cc_coe_sub18]
     ring
   rw [p18cc_chiMsb_det, hrow]
-  simp only [Matrix.det_fin_three, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
+  simp only [det3_of, Matrix.det_fin_three, Matrix.of_apply, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_succ, Matrix.cons_val',
     p18cc_coe_sub18, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   ring
@@ -2717,7 +2729,7 @@ theorem FUZBZGI_1 {V : Set V3} {ul : List V3} (hp : Packing V)
 theorem chi_msb_swap_01 (a b c d : V3) :
     chiMsb [a, b, c] d = -chiMsb [b, a, c] d := by
   rw [chiMsb_det, chiMsb_det]
-  simp only [Matrix.det_fin_three, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
+  simp only [det3_of, Matrix.det_fin_three, Matrix.of_apply, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_succ, Matrix.cons_val',
     coe_sub18, Pi.sub_apply]
   ring
@@ -2726,7 +2738,7 @@ theorem chi_msb_swap_01 (a b c d : V3) :
 theorem chi_msb_swap_23 (a b c d : V3) :
     chiMsb [a, b, c] d = -chiMsb [a, b, d] c := by
   rw [chiMsb_det, chiMsb_det]
-  simp only [Matrix.det_fin_three, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
+  simp only [det3_of, Matrix.det_fin_three, Matrix.of_apply, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_succ, Matrix.cons_val',
     coe_sub18, Pi.sub_apply]
   ring
@@ -2735,7 +2747,7 @@ theorem chi_msb_swap_23 (a b c d : V3) :
 theorem chi_msb_swap_12 (a b c d : V3) :
     chiMsb [a, b, c] d = -chiMsb [a, c, b] d := by
   rw [chiMsb_det, chiMsb_det]
-  simp only [Matrix.det_fin_three, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
+  simp only [det3_of, Matrix.det_fin_three, Matrix.of_apply, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_succ, Matrix.cons_val',
     coe_sub18, Pi.sub_apply]
   ring
@@ -2747,7 +2759,7 @@ theorem chi_msb_additive_a (a b c d : V3) (t1 t2 t3 t4 : ℝ) (ht : t1 + t2 + t3
   have ht4 : t4 = 1 - t1 - t2 - t3 := by linarith
   subst ht4
   rw [chiMsb_det, chiMsb_det]
-  simp only [Matrix.det_fin_three, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
+  simp only [det3_of, Matrix.det_fin_three, Matrix.of_apply, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_succ, Matrix.cons_val',
     coe_sub18, coe_smul18, coe_add18, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
   ring
@@ -2759,7 +2771,7 @@ theorem chi_msb_additive_d (a b c d : V3) (t1 t2 t3 t4 : ℝ) (ht : t1 + t2 + t3
   have ht4 : t4 = 1 - t1 - t2 - t3 := by linarith
   subst ht4
   rw [chiMsb_det, chiMsb_det]
-  simp only [Matrix.det_fin_three, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
+  simp only [det3_of, Matrix.det_fin_three, Matrix.of_apply, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_succ, Matrix.cons_val',
     coe_sub18, coe_smul18, coe_add18, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
   ring
@@ -2828,7 +2840,7 @@ theorem AFFINE_IMP_CHI_MSB_0 (ul : List V3) (p : V3) (hlen : ul.length = 3)
     simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, coe_sub18]
     ring
   rw [chiMsb_det, hrow]
-  simp only [Matrix.det_fin_three, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
+  simp only [det3_of, Matrix.det_fin_three, Matrix.of_apply, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_succ, Matrix.cons_val',
     coe_sub18, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   ring
@@ -4534,7 +4546,7 @@ theorem CHI_MSB_POS2 (a b c d p : V3) (hd : a ≠ b ∧ b ≠ c)
       module
     have hadd : chiMsb [a, b, p] d = t3 * chiMsb [a, b, p] c := by
       rw [chiMsb_det a b p d, chiMsb_det a b p c, hdvec]
-      simp only [Matrix.det_fin_three, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
+      simp only [det3_of, Matrix.det_fin_three, Matrix.of_apply, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_succ, Matrix.cons_val',
         WithLp.ofLp_add, WithLp.ofLp_smul, coe_sub18, Pi.sub_apply, Pi.add_apply,
         Pi.smul_apply, smul_eq_mul]
@@ -6876,7 +6888,7 @@ private theorem pa18e_affDim_bis2 {u v w : V3} (huv : u ≠ v) (huw : u ≠ w)
       ↑(AffineSubspace.mk' ((2⁻¹ : ℝ) • (u + v)) (LinearMap.ker (pa18e_dotR (v - u))) ⊓
         AffineSubspace.mk' ((2⁻¹ : ℝ) • (u + w)) (LinearMap.ker (pa18e_dotR (w - u)))) := by
     rw [← hK1, ← hK2, ← AffineSubspace.coe_inf]
-    rfl
+    try rfl
   have hdirEq : (AffineSubspace.mk' ((2⁻¹ : ℝ) • (u + v))
       (LinearMap.ker (pa18e_dotR (v - u))) ⊓
       AffineSubspace.mk' ((2⁻¹ : ℝ) • (u + w))

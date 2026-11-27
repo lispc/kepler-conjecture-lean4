@@ -273,7 +273,10 @@ def list_lean_files(lean_dir: str, tracked_only: bool) -> list[str]:
         return sorted(files)
     files = []
     for dirpath, dirnames, filenames in os.walk(lean_dir):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        # `.lake-432` is the preserved 4.32 build tree (2026-11-27 4.36 migration);
+        # any `.lake*` dir is build output, never source.
+        dirnames[:] = [d for d in dirnames
+                       if not d.startswith(".lake") and d not in SKIP_DIRS]
         for fn in filenames:
             if fn.endswith(".lean"):
                 files.append(os.path.join(dirpath, fn))

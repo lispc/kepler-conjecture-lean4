@@ -1246,7 +1246,8 @@ theorem CONTINUOUS_ON_TAU_FUN_p9 (s : StableSyP9) {m : ℕ}
         (Real.pi + sol0) * ((m - 2 : ℕ) : ℝ)) (B_SY1_p9 m s.a_sy s.b_sy) :=
       continuousOn_const
     exact CONTINUOUS_ON_SAME_DOMAIN_p9 (fun l hl => by
-      rw [CARD_F_SY_EQ l (fw6_fin_inj s hm l hl)]) hcard
+      rw [CARD_F_SY_EQ l (fw6_fin_inj s hm l hl)]
+      try rfl) hcard
 
 /-- HOL `CONTINUOUS_ON_TAU_STAR` (Hdplygy.hl:1805): `tau_star` is the
 difference of the two continuous terms. -/

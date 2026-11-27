@@ -4285,7 +4285,7 @@ private theorem w_b14_affSpan_zero_eq_span {A B : V3} :
       (Submodule.span ℝ ({A, B} : Set V3) : Set V3) := by
   rw [show ({0, A, B} : Set V3) = insert 0 ({A, B} : Set V3) from by
     ext z; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]]
-  exact affineSpan_insert_zero _
+  simpa using (affineSpan_insert_zero (k := ℝ) (V := V3) ({A, B} : Set V3))
 
 /-- B-1 泛用系数窗：`u_t` 在 `affineSpan {0, p, u}` 内连续、`u_0 = u` ⇒ 窗口内
 `u_t = c • u + h • p`（`c > 0`）。 -/
