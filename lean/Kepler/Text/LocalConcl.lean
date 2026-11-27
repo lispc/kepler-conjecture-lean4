@@ -2413,7 +2413,10 @@ private theorem l20es_half_6I1_02_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq02, l20es_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2422,7 +2425,10 @@ private theorem l20es_half_6I1_02_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq02, l20es_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2431,7 +2437,10 @@ private theorem l20es_half_6I1_02_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq02, l20es_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2440,13 +2449,14 @@ private theorem l20es_half_6I1_02_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq02, l20es_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -2466,7 +2476,10 @@ private theorem l20es_half_6I1_02_hi :
     have e1 : (1 + i) % 5 = (i % 5 + 1) % 5 := by omega
     have e2 : (1 + j) % 5 = (j % 5 + 1) % 5 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 5 <;> interval_cases j % 5 <;>
+    have hc : i % 5 = 0 ∨ i % 5 = 1 ∨ i % 5 = 2 ∨ i % 5 = 3 ∨ i % 5 = 4 := by omega
+    have hd : j % 5 = 0 ∨ j % 5 = 1 ∨ j % 5 = 2 ∨ j % 5 = 3 ∨ j % 5 = 4 := by omega
+    rcases hc with h | h | h | h | h <;> rcases hd with h' | h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq04, l20es_sing_ne04,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2475,7 +2488,10 @@ private theorem l20es_half_6I1_02_hi :
     have e1 : (1 + i) % 5 = (i % 5 + 1) % 5 := by omega
     have e2 : (1 + j) % 5 = (j % 5 + 1) % 5 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 5 <;> interval_cases j % 5 <;>
+    have hc : i % 5 = 0 ∨ i % 5 = 1 ∨ i % 5 = 2 ∨ i % 5 = 3 ∨ i % 5 = 4 := by omega
+    have hd : j % 5 = 0 ∨ j % 5 = 1 ∨ j % 5 = 2 ∨ j % 5 = 3 ∨ j % 5 = 4 := by omega
+    rcases hc with h | h | h | h | h <;> rcases hd with h' | h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq04, l20es_sing_ne04,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2484,7 +2500,10 @@ private theorem l20es_half_6I1_02_hi :
     have e1 : (1 + i) % 5 = (i % 5 + 1) % 5 := by omega
     have e2 : (1 + j) % 5 = (j % 5 + 1) % 5 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 5 <;> interval_cases j % 5 <;>
+    have hc : i % 5 = 0 ∨ i % 5 = 1 ∨ i % 5 = 2 ∨ i % 5 = 3 ∨ i % 5 = 4 := by omega
+    have hd : j % 5 = 0 ∨ j % 5 = 1 ∨ j % 5 = 2 ∨ j % 5 = 3 ∨ j % 5 = 4 := by omega
+    rcases hc with h | h | h | h | h <;> rcases hd with h' | h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq04, l20es_sing_ne04,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2493,13 +2512,14 @@ private theorem l20es_half_6I1_02_hi :
     have e1 : (1 + i) % 5 = (i % 5 + 1) % 5 := by omega
     have e2 : (1 + j) % 5 = (j % 5 + 1) % 5 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 5 <;> interval_cases j % 5 <;>
+    have hc : i % 5 = 0 ∨ i % 5 = 1 ∨ i % 5 = 2 ∨ i % 5 = 3 ∨ i % 5 = 4 := by omega
+    have hd : j % 5 = 0 ∨ j % 5 = 1 ∨ j % 5 = 2 ∨ j % 5 = 3 ∨ j % 5 = 4 := by omega
+    rcases hc with h | h | h | h | h <;> rcases hd with h' | h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq04, l20es_sing_ne04,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 5, j % 5} : Set ℕ) = {0, 4} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -2519,7 +2539,10 @@ private theorem l20es_half_6I1_03_lo :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq03, l20es_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2528,7 +2551,10 @@ private theorem l20es_half_6I1_03_lo :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq03, l20es_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2537,7 +2563,10 @@ private theorem l20es_half_6I1_03_lo :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq03, l20es_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2546,13 +2575,14 @@ private theorem l20es_half_6I1_03_lo :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq03, l20es_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 4, j % 4} : Set ℕ) = {0, 3} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -2572,7 +2602,10 @@ private theorem l20es_half_6I1_03_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq03, l20es_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2581,7 +2614,10 @@ private theorem l20es_half_6I1_03_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq03, l20es_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2590,7 +2626,10 @@ private theorem l20es_half_6I1_03_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq03, l20es_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2599,13 +2638,14 @@ private theorem l20es_half_6I1_03_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, l20es_pair_eq03, l20es_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 4, j % 4} : Set ℕ) = {0, 3} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -2941,7 +2981,10 @@ private theorem wd_half_5I1_02_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -2950,7 +2993,10 @@ private theorem wd_half_5I1_02_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -2959,7 +3005,10 @@ private theorem wd_half_5I1_02_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -2968,13 +3017,14 @@ private theorem wd_half_5I1_02_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -2994,7 +3044,10 @@ private theorem wd_half_5I1_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3003,7 +3056,10 @@ private theorem wd_half_5I1_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3012,7 +3068,10 @@ private theorem wd_half_5I1_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3021,13 +3080,14 @@ private theorem wd_half_5I1_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 4, j % 4} : Set ℕ) = {0, 3} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3047,7 +3107,10 @@ private theorem wd_half_5I2_02_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3056,7 +3119,10 @@ private theorem wd_half_5I2_02_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3065,7 +3131,10 @@ private theorem wd_half_5I2_02_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3074,13 +3143,14 @@ private theorem wd_half_5I2_02_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3100,7 +3170,10 @@ private theorem wd_half_5I2_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3109,7 +3182,10 @@ private theorem wd_half_5I2_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3118,7 +3194,10 @@ private theorem wd_half_5I2_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3127,13 +3206,14 @@ private theorem wd_half_5I2_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 4, j % 4} : Set ℕ) = {0, 3} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3153,7 +3233,10 @@ private theorem wd_half_5M1_02_lo :
     have e1 : (2 + i) % 3 = (i % 3 + 2) % 3 := by omega
     have e2 : (2 + j) % 3 = (j % 3 + 2) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (2 + i) (2 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3162,7 +3245,10 @@ private theorem wd_half_5M1_02_lo :
     have e1 : (2 + i) % 3 = (i % 3 + 2) % 3 := by omega
     have e2 : (2 + j) % 3 = (j % 3 + 2) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (2 + i) (2 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3171,7 +3257,10 @@ private theorem wd_half_5M1_02_lo :
     have e1 : (2 + i) % 3 = (i % 3 + 2) % 3 := by omega
     have e2 : (2 + j) % 3 = (j % 3 + 2) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (2 + i) (2 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3180,13 +3269,14 @@ private theorem wd_half_5M1_02_lo :
     have e1 : (2 + i) % 3 = (i % 3 + 2) % 3 := by omega
     have e2 : (2 + j) % 3 = (j % 3 + 2) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (2 + i) (2 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3206,7 +3296,10 @@ private theorem wd_half_5M1_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3215,7 +3308,10 @@ private theorem wd_half_5M1_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3224,7 +3320,10 @@ private theorem wd_half_5M1_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3233,13 +3332,14 @@ private theorem wd_half_5M1_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 4, j % 4} : Set ℕ) = {0, 3} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3259,7 +3359,10 @@ private theorem wd_half_5M1_03_lo :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3268,7 +3371,10 @@ private theorem wd_half_5M1_03_lo :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3277,7 +3383,10 @@ private theorem wd_half_5M1_03_lo :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3286,13 +3395,14 @@ private theorem wd_half_5M1_03_lo :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 4, j % 4} : Set ℕ) = {0, 3} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3312,7 +3422,10 @@ private theorem wd_half_5M1_03_hi :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3321,7 +3434,10 @@ private theorem wd_half_5M1_03_hi :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3330,7 +3446,10 @@ private theorem wd_half_5M1_03_hi :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3339,13 +3458,14 @@ private theorem wd_half_5M1_03_hi :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3365,7 +3485,10 @@ private theorem wd_half_5M1_24_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3374,7 +3497,10 @@ private theorem wd_half_5M1_24_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3383,7 +3509,10 @@ private theorem wd_half_5M1_24_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3392,13 +3521,14 @@ private theorem wd_half_5M1_24_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq02, wd_sing_ne02, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3418,7 +3548,10 @@ private theorem wd_half_5M1_24_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3427,7 +3560,10 @@ private theorem wd_half_5M1_24_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3436,7 +3572,10 @@ private theorem wd_half_5M1_24_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
@@ -3445,13 +3584,14 @@ private theorem wd_half_5M1_24_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [csAdj, funlistV39, psort, assocdV39, wd_pair_eq03, wd_sing_ne03, Set.mem_insert_iff,
         Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 4, j % 4} : Set ℕ) = {0, 3} <;> simp [h]
   · rfl
   · rfl
   · rfl
