@@ -178,7 +178,8 @@ private theorem fstMemListOfElements {L : fgraph ℕ} {d : ℕ × ℕ}
   have hi2 : i < (l₀.zip (l₀.drop 1 ++ l₀.take 1)).length := hi
   rw [List.length_zip] at hi2
   have hii : i < l₀.length := by omega
-  have hdz2 : (l₀.zip (l₀.drop 1 ++ l₀.take 1))[i]'hi = d := hdz
+  have hiZip : i < (l₀.zip (l₀.drop 1 ++ l₀.take 1)).length := hi
+  have hdz2 : (l₀.zip (l₀.drop 1 ++ l₀.take 1))[i]'hiZip = d := hdz
   rw [List.getElem_zip] at hdz2
   have h1 : l₀[i]'hii = d.1 := congrArg Prod.fst hdz2
   have h2 : d.1 ∈ l₀ := by

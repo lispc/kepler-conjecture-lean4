@@ -139,8 +139,8 @@ private theorem idxOf_append_of_not_mem {a b : List α} {x : α} (hx : x ∉ a) 
     have hbc : (c == x) = false :=
       beq_eq_false_iff_ne.mpr (fun h => hx (by rw [← h]; exact List.mem_cons_self))
     have hxt : x ∉ t := fun h' => hx (List.mem_cons_of_mem _ h')
-    simp only [List.cons_append, List.idxOf_cons, hbc, cond_false, ih hxt,
-      List.length_cons]
+    simp only [List.cons_append, List.idxOf_cons, hbc, Bool.false_eq_true, ite_false,
+      ih hxt, List.length_cons]
     omega
 
 /-- 三段分解 `s = A ++ x :: B`（`Nodup s`）的端点归属事实。 -/
@@ -170,7 +170,8 @@ private theorem idxOf_of_split_mem_B {s : List α} (hnd : s.Nodup) {A B : List �
   have hxy : x ≠ y := fun h => hdB (h ▸ hyB)
   have hyA : y ∉ A := fun hmem => hdisjAB y hmem hyB
   have hbeq : (x == y) = false := beq_eq_false_iff_ne.mpr hxy
-  rw [hAB, List.idxOf_append, if_neg hyA, List.idxOf_cons, hbeq, cond_false]
+  rw [hAB, List.idxOf_append, if_neg hyA, List.idxOf_cons]
+  simp only [hbeq, Bool.false_eq_true, ite_false]
   omega
 
 /-- `s = A ++ x :: B`、`y ∈ A` ⇒ `s.idxOf y = A.idxOf y`（且 `< A.length`）。 -/
@@ -204,7 +205,8 @@ private theorem idxOf_le_of_getElem? {s : List α} {z : α} {p : ℕ}
         exact absurd (Option.some.inj hpz) hac
       | succ q =>
         rw [List.getElem?_cons_succ] at hpz
-        rw [List.idxOf_cons, hbc, cond_false]
+        rw [List.idxOf_cons]
+        simp only [hbc, Bool.false_eq_true, ite_false]
         exact Nat.succ_le_succ (ih hpz)
 
 /-- `take` 到自身首现位置为止：`z ∉ s.take (s.idxOf z)`。 -/
