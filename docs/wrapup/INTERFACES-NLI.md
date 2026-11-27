@@ -110,8 +110,9 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 |---|---|---|
 | `nliCell3QZECFICwt0` | **暂停（2026-11-27 用户裁决）** | route R 冻结；HOL 复刻保留 80 pass / 79 glue Python 候选树 + 439 行标准三二阶 kit（`Wt0HOL2Kit`）；两个 Lean 单叶路线未过；Lean 0/80、0/79；不得续调一阶 dcT2 或 52.8 MB 发射器（§10.2） |
 
-已闭 4 条：`wt0corner`、`wt0sqrt8`（`8c7dfc34`）、`wt1`（`4bcbd7ad`）、
-`wt2A`（`1ec06b28`）；`CIHTIUM` / `CJFZZDW` 亦已闭。根面口径见 pq。
+已闭 6 条：`nliCell3QZECFICwt0corner`、`nliCell3QZECFICwt0sqrt8`（`8c7dfc34`）、
+`nliCell3QZECFICwt1`（`4bcbd7ad`）、`nliCell3QZECFICwt2A`（`1ec06b28`）；
+`nliCell3CIHTIUM` / `nliCell3CJFZZDW` 亦已闭。根面口径见 pq。
 
 ### 2.4 直挂 4 条
 

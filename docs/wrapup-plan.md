@@ -147,7 +147,7 @@ theorem kepler_of_computational_half (h : ComputationalHalf) :
 | **W2** `obligation-manifest-w1` | 48 行 TSV + HOL 映射 + 陈述 hash | 零 Lean | 2–3 周 | `obligations.tsv` + 脚本 + `--check` |
 | **W3** `trust-base-audit-w1` | 585 复核 + 106 Top\* + 数据/生成器 hash | 零/极少 Lean | 1–2 周 | `trust-base.tsv` 增补 + `TOP-KERNEL-106.tsv` + PASS 日志 |
 | **W4** `composition-doc-w1` | `COMPOSITION.md` + paper outline + parity cards | 零 Lean | 2–3 周 | 文档 + 卡片 |
-| **W5** `surface-polish-w1` | LP/NLI 半成品模块的表层卫生（§5） | 注释/文档为主 | 2–3 周 | `INTERFACES-LP.md` / `INTERFACES-NLI.md` + 模块头 |
+| **W5** `surface-polish-w1` | LP/NLI 半成品模块的表层卫生（§5） | 注释/文档为主 | 2–3 周 | `INTERFACES-LP.md` / `INTERFACES-NLI.md` **已落库**（`6193c13b` / `8f8c06ab`）；模块头注释与 `#check` 表待做 |
 | **W6** release | 复现、审计、打包 | 文档 | 1 周 | tag + README + SHA |
 
 W1–W5 可并行；主仓只有 W1 的新文件与 W5 的注释改动，逐笔走
@@ -159,6 +159,8 @@ W1–W5 可并行；主仓只有 W1 的新文件与 W5 的注释改动，逐笔�
 
 > 用户 2026-11-27：不放弃未来农场完全体；半成品模块至少表层代码/文档/接口要清晰。
 > 原则：**只动注释、文档、模块头、签名表；不改陈述、不改证明、不加 sorry/axiom。**
+> 状态：`INTERFACES-LP.md`（`6193c13b`）与 `INTERFACES-NLI.md`（`8f8c06ab`）已落库；
+> 下一步是模块头注释与 `#check` 签名表批次（尚未开工）。
 
 ### 5.1 LP
 
