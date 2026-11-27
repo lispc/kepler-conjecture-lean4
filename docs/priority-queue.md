@@ -72,6 +72,7 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `tsk-opt-m2b-w1`（SUBCELL） | **在飞（2026-11-27 用户选 C；同一 `agent_136ccdb4`；零 Lean）** | K=2/4/8 单轴 slab 子格；每 shard 试 6 轴取最优；表数 199×K、20 s/表；目标 **≥95% lb>0 且总 ≤25 h**；8× 仍 <50% 或 >30 h ⇒ **C-FAIL → D**；不写 Lean/不落库 |
 | `lean436-fixer-w1`（CertP + round-2 blockers） | **在飞（2026-11-27 用户明批 CertP 试验；同一 `agent_dcedc2c8`；≤1 Lean）** | CertP `nnL6_10110` 局部 `set_option maxRecDepth` 2k→5k→10k；**round 2 新增 4 件**：PackingAuto13(979) / ConformingAuto8(553) / ConformingAuto14(552) / Wt1MatanDDAnti(250, 门住 231 W1DC)；双版本/公理/patch；优先 PackingAuto13 + Wt1MatanDDAnti |
 | `lean436-precompile-w1`（Phase 2） | **在飞（2026-11-27 用户明批「575 按你建议批」；同一 `agent_7e945d65`；≤1 Lean）** | 先补 `CertData.PentTop`/`QuadTop` 进 bundle + `QuadR.K000` dyn 对照；PASS 后全量 **575** `CertShards` 串行重放（`-M 24576 -j 1 --load-dynlib`），per-shard tsv（RC/errors/wall/RSS/axioms/statement-hash）；不改源/不接生产/`BUDGET_CAP` 单列；全量投影 19.1–23.3 h |
 | `native-decide-research-w1` | **在飞（2026-11-27 用户明批；ZCode `agent_3b69e406`；≤1 Lean）** | 调研放开 `native_decide` + precompile 的编译时间收益：基线 85–91 h；probe TskXLLIPLS 2 叶 / W1DC 1 箱 / Cases 典型 + 重件 / Hull 1 件；三档 + 公理代价（逐族件数 = 新增公理）+ bundle 构建成本/峰值；不改契约/不落库 |
@@ -181,7 +182,7 @@ D 的 `lp-packed-single-leaf-w2` 已于 2026-11-19 获批发车；E 已收线，
 | 农场解冻 5 项（nli 农场 / Rule P 规模化 / certtm 特性 / LP 证书层 / 磁盘算力） | 未批；全部保持 EST 与 hold |
 | certtm TM3 量产、Mono*、D 其它项、585 信任基座 | 保持 hold；零新增 axiom/sorry/native_decide |
 | **TskXLLIPLS Design P 一盒原型** | **完成：WALL-FAIL / CONDITIONAL（2026-11-27）**：`PointTM.lean` 558 行；其余硬指标全 PASS（标准三、RSS 6.194 GiB、K 150.6–301.8、34/34 lb>0、12/12 含 straddle 回落）；wall 8.61–8.82 s > 3.4 s，根因 Fixed-Grid 未实现（75.6 vs 31 µs/op，op 数 1.047×）；S1/S2 仍为 Prop 假设 |
-| **TskXLLIPLS M2b Fixed-Grid 一盒 v2** | **S1/S2 工单回（2026-11-27）：S2 核内义务判死**——cell 84.1% lb≤0 + 64/199 d2 fail；叶粒度 +36.7 h → 52 h（8.2×）；S2 只能核外/条件，与 589 冲突。**等用户裁 A 外部 S2 / B 叶粒度 52 h / C 中间子格 / D 止损用 M1 P3 28.1 h**；T0/T1 暂缓；S1 可闭 200–280 行 |
+| **TskXLLIPLS M2b Fixed-Grid 一盒 v2** | **用户选 C（2026-11-27）：2×/4×/8× 子格 S2 研究在飞**（零 Lean）。定义：每 shard 根盒单轴切 K slab、试 6 轴取最优；表数 199×K、20 s/表；目标 **≥95% lb>0 且总 ≤25 h**；8× <50% 或 >30 h ⇒ **C-FAIL → D**（M1 P3 28.1 h）。A 外部 S2 不推荐；B 叶粒度 52 h 更差 |
 | **CertShards 全量 4.36 重放（237–465 h）** | **全量 575 已批（2026-11-27「575 按你建议批」）**：先补 Pent/Quad 两模块 + `QuadR.K000` dyn 对照，再全量 575；pilot 已 GO（Hex 非 R 12.97× / HexR 12.96×；投影 19.1–23.3 h；axioms/陈述哈希/olean 三同）。2A 正在闭环；B（按族抽样 + 585 逐名审计）保留 fallback |
 | **主仓 LP 构建池恢复** | **等用户裁决**：`lp-packed-single-leaf-w2` farm 穿透事故见文件头警示；源码无损但 LP 产物不可用，根验收暂不可复跑。不得擅自全量重建；先确定恢复范围/串行 shard 方案与备份 |
 | push | 未批；`origin/main..HEAD = 68`（实测 HEAD `4f9e12cd`，2026-11-18） |
@@ -257,6 +258,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 > 当前仅保留最近 **20 个日期条目**；迁出的旧窗口原文见
 > [`history/changelog-archive-3.md`](history/changelog-archive-3.md)。
 > 续号有缺号与历史重叠，以日期条目和 commit 为准，不按续号推测完整性。
+
+- **2026-11-27（用户选 C：2×/4×/8× 子格 S2 研究发车；续1642）**：
+  ① **定义**：每 shard 根盒沿单轴切 K 等宽 slab，叶按中心归入；每 shard 试 6 轴取最优；表数 199×K，kernel 20 s/表；可选自适应二分。
+  ② **目标**：**≥95% lb>0 且总 ≤25 h**；K=8 仍 <50% 或总 >30 h ⇒ **C-FAIL → D（M1 P3 28.1 h）**。
+  ③ **交付**：`SUBCELL.md` + CSV + 脚本 + SHA；零 Lean、主仓零改动；结果等用户裁决。
+  ④ 其他：fixer 4 blockers + CertP 在飞；580 precompile 38/580；SORRIED 48 / AXIOM 585 不变。
 
 - **2026-11-27（wt0 与 QITNPEA 整体状态入战役文档；用户暂停；续1641）**：
   ① **用户裁决**：暂停 wt0 与 QITNPEA 两条任务，不启动新 agent、不自动 resume。`docs/nli-campaign.md` 新增 §10，汇总 route R/旧角点路线冻结、HOL 复刻、SAFE-CSE 首叶、二阶 kit、全部 Lean 未闭合边界与重启门槛；§0.2、§8、§9.3–9.5 的当前指针已同步，历史路线卡不再视为现行派单。
