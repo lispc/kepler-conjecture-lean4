@@ -104,7 +104,8 @@ theorem flattenIndexl (R : List (List α)) (px py : List α) (x y : α)
       · have hbeq : (h == py) = false :=
           beq_eq_false_iff_ne.mpr (fun hh => hne_h_of_mem_t py hpyt hh.symm)
         have h2 : (h :: t).idxOf py = t.idxOf py + 1 := by
-          rw [List.idxOf_cons, hbeq, cond_false]
+          rw [List.idxOf_cons]
+          simp only [hbeq, Bool.false_eq_true, ite_false]
         have hxi : (h ++ t.flatten).idxOf x = h.idxOf x := by
           rw [List.idxOf_append, if_pos hx']
         have hyT : y ∈ t.flatten := List.mem_flatten.mpr ⟨py, hpyt, hy⟩
@@ -120,7 +121,8 @@ theorem flattenIndexl (R : List (List α)) (px py : List α) (x y : α)
         have hbeq : (h == px) = false :=
           beq_eq_false_iff_ne.mpr (fun hh => hne_h_of_mem_t px hpxt hh.symm)
         have h1 : (h :: t).idxOf px = t.idxOf px + 1 := by
-          rw [List.idxOf_cons, hbeq, cond_false]
+          rw [List.idxOf_cons]
+          simp only [hbeq, Bool.false_eq_true, ite_false]
         have hxi : (h ++ t.flatten).idxOf x = t.flatten.idxOf x + h.length := by
           have hxT : x ∈ t.flatten := List.mem_flatten.mpr ⟨px, hpxt, hx⟩
           rw [List.idxOf_append, if_neg (fun hxh => hdisj (a := x) hxh hxT)]
@@ -135,11 +137,13 @@ theorem flattenIndexl (R : List (List α)) (px py : List α) (x y : α)
         have hbeq1 : (h == px) = false :=
           beq_eq_false_iff_ne.mpr (fun hh => hpxnh hh.symm)
         have h1 : (h :: t).idxOf px = t.idxOf px + 1 := by
-          rw [List.idxOf_cons, hbeq1, cond_false]
+          rw [List.idxOf_cons]
+          simp only [hbeq1, Bool.false_eq_true, ite_false]
         have hbeq2 : (h == py) = false :=
           beq_eq_false_iff_ne.mpr (fun hh => hpynh hh.symm)
         have h2 : (h :: t).idxOf py = t.idxOf py + 1 := by
-          rw [List.idxOf_cons, hbeq2, cond_false]
+          rw [List.idxOf_cons]
+          simp only [hbeq2, Bool.false_eq_true, ite_false]
         have hxT : x ∈ t.flatten := List.mem_flatten.mpr ⟨px, hpxt, hx⟩
         have hyT : y ∈ t.flatten := List.mem_flatten.mpr ⟨py, hpyt, hy⟩
         have hxi : (h ++ t.flatten).idxOf x = t.flatten.idxOf x + h.length := by

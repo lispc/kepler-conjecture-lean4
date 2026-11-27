@@ -846,6 +846,13 @@ theorem partitionIntoAtom0rConsAcc (n : ℕ × ℕ → ℕ × ℕ) (r : List (�
   rw [(partitionIntoAtom0rCases n (a0 :: a) t h).2,
       (partitionIntoAtom0rCases n [a0] t h).2]
   simp only [List.head!_cons, List.tail_cons]
+  show (if a0 :: a = [] then partitionIntoAtom0r n [[h]] t
+      else
+        if n h = a0.head! then partitionIntoAtom0r n ((h :: a0) :: a) t
+        else partitionIntoAtom0r n ([h] :: a0 :: a) t) =
+    (if [a0] = [] then partitionIntoAtom0r n [[h]] t
+      else if n h = a0.head! then partitionIntoAtom0r n [h :: a0] t
+      else partitionIntoAtom0r n [[h], a0] t) ++ a
   by_cases hn0 : n h = a0.head!
   · rw [if_pos hn0, if_pos hn0, ih (h :: a0) a]
     simp only [show (a0 :: a = []) ↔ [a0] = [] from by simp]

@@ -119,7 +119,7 @@ theorem subdivSingleStepBetwn (b : List ℕ) (f : Face) (g : Graph)
         ((between f.vertices u v).map some) = ((some (prevEl f.vertices v), 0), f, g) := by
     intro N
     induction N using Nat.strong_induction_on with
-    | h N ih =>
+    | ind N ih =>
       intro f g u v hlen hnd hu hv hne hnext
       -- 首元 = next_el u，且属于 between u v
       have hmem : nextEl f.vertices u ∈ between f.vertices u v := by

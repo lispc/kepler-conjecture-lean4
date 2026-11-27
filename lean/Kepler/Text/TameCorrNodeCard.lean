@@ -107,7 +107,8 @@ private theorem getElem_listPairs {l : List ℕ} {i : ℕ}
             have hlt := hi
             rw [la7_length_listPairs] at hlt
             exact Nat.mod_lt _ (by omega))) := by
-  show (l.zip (l.drop 1 ++ l.take 1))[i]'hi = _
+  have hiZip : i < (l.zip (l.drop 1 ++ l.take 1)).length := hi
+  show (l.zip (l.drop 1 ++ l.take 1))[i]'hiZip = _
   rw [List.getElem_zip]
   refine Prod.ext ?_ ?_
   · rfl
