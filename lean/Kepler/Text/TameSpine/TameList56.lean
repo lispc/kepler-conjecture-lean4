@@ -137,6 +137,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList55
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -180,12 +181,6 @@ theorem finalListSndIsFst (L : fgraph ℕ) {hL : GoodList L}
      :596/:1081 越章首落） -/
 
 /-! #### §2.0 face-轨道私有引擎（批 7/8/14 私件不跨文件，惯例同证重推导） -/
-
-/-- 同表两下标相等则取元相等（proof-irrelevant getElem 换形器；泛用版）。 -/
-private theorem getElemCon {α : Type*} {l : List α} {a b : ℕ}
-    (ha : a < l.length) (hb : b < l.length) (hab : a = b) :
-    l[a]'ha = l[b]'hb := by
-  subst hab; rfl
 
 /-- 单步轨道：nodup 表第 `j` 项的 `next_el` = 第 `(j+1) mod len` 项。 -/
 private theorem nextElStep {s : List (ℕ × ℕ)} (hsn : s.Nodup) {j : ℕ}

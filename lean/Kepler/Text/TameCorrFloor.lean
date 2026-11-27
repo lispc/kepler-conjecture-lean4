@@ -40,6 +40,7 @@
 
 import Kepler.Text.TameLp
 import Kepler.Graphs.Tame
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -373,21 +374,6 @@ theorem sumnNsum {α : Type*} [DecidableEq α] (s : List α) (f : α → ℕ) (h
     have hat : a ∉ ({x : α | x ∈ t} : Set α) := by
       simp [h'.1]
     rw [hset, nsum_insert hat (List.finite_toSet t) f]
-
-/-- `List.flatten` 的 `uniq` 提升（HOL `List_hypermap.uniq_flatten` 路线；
-`uniq` ↦ `List.Nodup`，全非空成员前提来自 `good_list` 第 2 合取）。 -/
-private theorem uniqFlatten {α : Type*} {L : List (List α)}
-    (hun : L.flatten.Nodup) (hn : ∀ l ∈ L, l ≠ []) : L.Nodup := by
-  induction L with
-  | nil => exact List.nodup_nil
-  | cons a t ih =>
-    rw [List.flatten_cons] at hun
-    obtain ⟨_, h2, h3⟩ := List.nodup_append.mp hun
-    rw [List.nodup_cons]
-    refine ⟨?_, ih h2 (fun x hx => hn x (List.mem_cons_of_mem _ hx))⟩
-    intro ha
-    obtain ⟨z, hz⟩ := List.exists_mem_of_ne_nil a (hn a (List.mem_cons_self ..))
-    exact (h3 z hz z (List.mem_flatten.mpr ⟨a, ha, hz⟩)) rfl
 
 /-- `list_pairs` 非空（HOL `list_pairs_empty` 槽；WMLNYMD.hl:1326
 `good_list_uniq` 的 `~(h = [])` 前提）。 -/

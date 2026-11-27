@@ -38,6 +38,7 @@ import Kepler.Text.TameSpine.JcajyduBetwnBase
 import Kepler.Text.ChainBridgeParts
 import Kepler.Text.ChainSpineBridge
 import Kepler.Text.MoreLemma2Island3
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -50,12 +51,6 @@ open Kepler.Graphs (fgraph between)
 open Kepler.Assembly (GoodList nextEl prevEl findFaceDarts listOfDarts)
 open Kepler.Text.Reduction5 (Dart ztrans ytrans transformCount core finalList parts splitNormalList)
 open Kepler.Text.TameLp (elementsOfList)
-
-/-- `getLast!` 与非空证明版 `getLast` 一致（私有克隆）。 -/
-private theorem getLastBangEqGetLast {α : Type*} [Inhabited α] {l : List α}
-    (h : l ≠ []) : l.getLast! = l.getLast h := by
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_some_getLast h]
-  rfl
 
 /-- **HOL `HOJODCM.z_not_eq_ytrans_v0`**（HOJODCM.hl:89）：
 `ztrans 0 ≠ ytrans 0`。 -/

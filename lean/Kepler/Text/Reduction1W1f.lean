@@ -17,6 +17,7 @@
 import Kepler.Assembly.GoodListDefs
 import Kepler.Graphs.FaceDivisionProps1
 import Kepler.Text.TameLp
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -28,12 +29,6 @@ open Kepler.Assembly (listPairs)
 open Kepler.Graphs (is_nextElem is_sublist)
 
 /-! ## §1 zip 引擎私件 -/
-
-/-- 界内 `getElem!` 与 `getElem` 逐点相等（泛型）。 -/
-private theorem getElemBangH {α : Type} [Inhabited α] {l : List α} {i : ℕ}
-    (h : i < l.length) : l[i]! = l[i]'h := by
-  rw [List.getElem!_eq_getElem?_getD, List.getElem?_eq_some_iff.mpr ⟨h, rfl⟩]
-  simp
 
 /-- 同表 getElem 换证明（证明 arg 是 Prop，证不可区分）。 -/
 private theorem getElemCongrList {α : Type} {l₁ l₂ : List α} (h : l₁ = l₂) {j : ℕ}

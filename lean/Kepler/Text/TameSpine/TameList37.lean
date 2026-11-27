@@ -93,6 +93,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList36
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -102,12 +103,6 @@ open Kepler.Text.TameLp (hypermapOfList listOfElements elementsOfList)
 
 /-! ### §0 私件：darts↔elements 桥面（HOL mem_list_of_elements 面，
 惯例同证重推导，非新领土） -/
-
-/-- 非空表 `getLast!` 即 `getLast`（getLast? 桥双向转换）。 -/
-private theorem getLast!_eq_getLast {α : Type*} [Inhabited α] {l : List α}
-    (h : l ≠ []) : l.getLast! = l.getLast h := by
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_some_getLast h]
-  simp
 
 /-- 非空表 `getLast!` 必是成员（批 10/11 私件同证重推导）。 -/
 private theorem getLastMem {α : Type*} [Inhabited α] {l : List α}

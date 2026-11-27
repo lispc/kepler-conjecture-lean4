@@ -31,6 +31,7 @@
 import Kepler.Text.Reduction1W1g
 import Kepler.Text.TameSpine.TameList53
 import Kepler.Graphs.Plane
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -43,12 +44,6 @@ open Kepler.Graphs (Face Graph Vertex between is_nextElem is_sublist)
 open Kepler.Text.TameCorrList (GoodFacesV3 VerticesSet2Eq verticesSet2)
 
 /-! ## §1 `nextVertex` ↔ `next_el` 点桥（本版无公开件） -/
-
-/-- 界内 `getElem!` 与 `getElem` 逐点相等（W1f `getElemBangH` 同款私件）。 -/
-private theorem getElemBangH {α : Type} [Inhabited α] {l : List α} {i : ℕ}
-    (h : i < l.length) : l[i]! = l[i]'h := by
-  rw [List.getElem!_eq_getElem?_getD, List.getElem?_eq_some_iff.mpr ⟨h, rfl⟩]
-  simp
 
 /-- **`nextVertex` ↔ `next_el` 点桥**：`f.nextVertex v = next_el (FST f) v`
 在 `Nodup` + 成员下成立。路线：`nextElem_is_nextElem` 把 `nextElem` 侧化为

@@ -24,6 +24,7 @@
 
 import Kepler.Text.Reduction3Thm6D
 import Kepler.Text.TameSpine.TameList3
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -66,16 +67,6 @@ private theorem getElem_eq_of_eq {α : Type} {l₁ l₂ : List α} (h : l₁ = l
     (h₁ : i < l₁.length) (h₂ : i < l₂.length) : l₁[i]'h₁ = l₂[i]'h₂ := by
   subst h
   rfl
-
-private theorem getLastD_append_of_ne {α : Type} (d : α) (a : List α) {b : List α}
-    (h : b ≠ []) : (a ++ b).getLastD d = b.getLastD d := by
-  induction a generalizing d with
-  | nil => rfl
-  | cons x xs ih =>
-    rw [List.cons_append, List.getLastD_cons, ih]
-    cases b with
-    | nil => exact (h rfl).elim
-    | cons y ys => rw [List.getLastD_cons, List.getLastD_cons]
 
 private theorem destTriple0NeNil (f : List ℕ) (uvns : List (ℕ × ℕ × ℕ))
     (sofar : List (Option ℕ)) (h : sofar ≠ []) :

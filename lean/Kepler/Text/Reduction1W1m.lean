@@ -30,6 +30,7 @@ import Kepler.Text.Reduction1W1l
 import Kepler.Text.Reduction1W1h
 import Kepler.Text.Reduction1W1e
 import Kepler.Text.TameSpine.TameList4
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -43,21 +44,6 @@ open Kepler.Text.TameCorrList (GoodFacesV3 VerticesSet2Eq)
 open Kepler.Text.TameSpine (showDups showDups0 enumOfVertexList indexf)
 
 /-! ## §0 通用私件 -/
-
-/-- 界内 `getElem!` 与依赖式 `getElem` 同值（W1f `getElemBangH` 同款）。 -/
-private theorem getElemBangH {α : Type} [Inhabited α] {l : List α} {i : Nat}
-    (h : i < l.length) : l[i]! = l[i]'h := by
-  rw [List.getElem!_eq_getElem?_getD, List.getElem?_eq_some_iff.mpr ⟨h, rfl⟩]
-  simp
-
-/-- `map` 的 `getElem!` 取值（`List.getElem!_map` 树内 0 命中）。 -/
-private theorem getElemBangMap {α β : Type} [Inhabited α] [Inhabited β]
-    {l : List α} {g : α → β} {i : Nat} (h : i < l.length) :
-    (l.map g)[i]! = g (l[i]!) := by
-  rw [List.getElem!_eq_getElem?_getD, List.getElem?_map,
-    List.getElem?_eq_some_iff.mpr ⟨h, rfl⟩]
-  simp only [Option.map_some, Option.getD_some]
-  rw [getElemBangH h]
 
 /-- `o` 为 some 时等于 `some o.getD 0`。 -/
 private theorem eqSomeGetD {o : Option Nat} (h : o.isSome = true) :

@@ -38,6 +38,7 @@ import Kepler.Text.Reduction5
 import Kepler.Text.ChainListsL1
 import Kepler.Text.MoreLemma2Island2
 import Kepler.Text.MoreLemma2Island3
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -58,12 +59,6 @@ open Kepler.Text.TameLp (hypermapOfList dart_in_face findFaceDarts_ex_of_self
 variable {n : Dart → Dart}
 
 /-! ## §1 小件（getElem 运输 / 末元 machinery / listPairs FST 半边） -/
-
-/-- 下标相等时的 getElem 运输（证明无关）。 -/
-private theorem getElemCon {α : Type*} {l : List α} {a b : ℕ}
-    (ha : a < l.length) (hb : b < l.length) (hab : a = b) :
-    l[a]'ha = l[b]'hb := by
-  subst hab; rfl
 
 /-- `list_pairs` 的逐项式（Spine listPairsGetElem TameList10:217 链岛重落）：
 `(list_pairs s)[j] = (s[j], s[(j+1) % sizel s])`。 -/
@@ -137,21 +132,6 @@ private theorem fListFstOfDarts (L : fgraph ℕ) {x : Dart}
   show (nextEl (findFaceDarts L x) x).1 = x.2
   rw [hff]
   exact nextElListPairsFst hxl
-
-/-- 非空表 `getLast!` 成员。 -/
-private theorem getLastMem {l : List Dart} (h : l ≠ []) : l.getLast! ∈ l := by
-  have hpos : 0 < l.length := List.length_pos_of_ne_nil h
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_getElem?,
-    List.getElem?_eq_getElem (by omega)]
-  simp
-
-/-- `l[len-1]` 与 `getLast!` 项级换形。 -/
-private theorem getElemLastGetLast! {l : List Dart} (hpos : 0 < l.length) :
-    l[l.length - 1]'(by omega) = l.getLast! := by
-  have h1 : (l[l.length - 1]? : Option Dart).getD default = l[l.length - 1]'(by omega) := by
-    rw [List.getElem?_eq_getElem (by omega)]
-    rfl
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_getElem?, h1]
 
 /-! ## §2 atom 内相邻链不变量（替代 Spine partsInductLemma 的 unlast 分量） -/
 

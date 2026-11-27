@@ -68,6 +68,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList10
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -89,13 +90,6 @@ def setOfListSpine (r : List (ℕ × ℕ)) : Set (ℕ × ℕ) := {x | x ∈ r}
 
 theorem setOfListSpine_mem {r : List (ℕ × ℕ)} (x : ℕ × ℕ) :
     x ∈ setOfListSpine r ↔ x ∈ r := Iff.rfl
-
-/-- 非空表 `getLast!` 必是成员（批 10 私件同证重推导）。 -/
-private theorem getLastMem {l : List (ℕ × ℕ)} (h : l ≠ []) : l.getLast! ∈ l := by
-  have hpos : 0 < l.length := List.length_pos_of_ne_nil h
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_getElem?,
-    List.getElem?_eq_getElem (by omega)]
-  simp
 
 /-- HOL `find_pair_list`（list_hypermap-compiled.hl:51-52）。 -/
 def findPairListSpine (L : List (List ℕ)) (d : ℕ × ℕ) : List ℕ :=

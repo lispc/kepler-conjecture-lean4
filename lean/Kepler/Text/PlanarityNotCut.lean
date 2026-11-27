@@ -41,6 +41,7 @@ Conventions: HOL line numbers in the head comment of each item; zero
 -/
 import Kepler.Text.Planarity
 import Kepler.Geom.Coplanar
+import Kepler.Text.ListKit
 
 set_option maxHeartbeats 5000000
 
@@ -2032,17 +2033,6 @@ HOL planarity.hl:9170-9295。四点不共面 ⇒ 三个三点不共线，进而
 `properties_of_fully_surrounded1_fan`（反射方位角）、`in_aff_2_2_fan`
 （弦点入 `aff_gt {x,v} {u,w}`）、`inequality4_aim_in_convex_fan`
 （弦点方位角严格夹在 0 与 `azim x v u w` 之间）。 -/
-
-/-- 实数纯虚指数的实部/虚部（`azim_cone_of_combo` 移植所需的受控重写）。
-HOL `WEDGE_LUNE_GT`（Multivariate-flyspeck.ml:3805）的解析核心在轴向标架下
-做极坐标提取时使用（本文件从 `Kepler.Text.Planarity` 私有复制）。 -/
-private theorem cexp_cos_re (r : ℝ) : (Complex.exp ((r : ℂ) * I)).re = Real.cos r := by
-  have h := congrArg Complex.re (Complex.exp_mul_I (r : ℂ))
-  simpa using h
-
-private theorem cexp_sin_im (r : ℝ) : (Complex.exp ((r : ℂ) * I)).im = Real.sin r := by
-  have h := congrArg Complex.im (Complex.exp_mul_I (r : ℂ))
-  simpa using h
 
 /-- 两点集含于三点集（`{a,b} ⊆ {a,b,c}`）。 -/
 private theorem subset_pair3 {a b c : V3} : ({a, b} : Set V3) ⊆ {a, b, c} := by

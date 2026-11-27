@@ -11,6 +11,7 @@ import Kepler.Text.TameSpine.Reduction3NcvibwuGateFirst
 import Kepler.Text.TameSpine.Reduction3NcvibwuIndexFirst
 import Kepler.Text.TameSpine.JcajyduRed2Trans
 import Kepler.Text.TameSpine.Reduction3BetwnIdxAux
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -23,12 +24,6 @@ open Kepler.Graphs (fgraph between)
 open Kepler.Assembly (GoodList nextEl findFaceDarts fList prevEl)
 open Kepler.Text.TameLp (GoodListNodesTl getElem_idxOf findFaceDarts_nodup)
 open Kepler.Text.Reduction5 (Dart)
-
-/-- 界内 `getElem!` 与依赖式 `getElem` 同值。 -/
-private theorem getElemBangH {α : Type} [Inhabited α] {l : List α} {i : Nat}
-    (h : i < l.length) : l[i]! = l[i]'h := by
-  rw [List.getElem!_eq_getElem?_getD, List.getElem?_eq_some_iff.mpr ⟨h, rfl⟩]
-  simp
 
 /-- **NCVIBWU i=0 index 半（槽版）**：`j ≤ indexf w l'z f ⇒
 indexf w ((nextEl f)^[j] w) (rtransSpine 1) = j`。 -/
@@ -254,7 +249,6 @@ theorem ncvibwuV0IdxSpine (L : fgraph ℕ) (hL : GoodList L)
         rw [hd, hZidx]
         exact heqZ.symm
 
-
 /-! ## §2 槽填充：`hZw` / `hYw`（本轮两条；其余 7 槽修法表见 DELIVERY） -/
 
 /-- 槽 `hZw` 填充：`(nextEl f)^[indexf w z f] w = z`（`indexfN` on f + 换名）。 -/
@@ -293,7 +287,6 @@ private theorem fillHYw (L : fgraph ℕ) (hL : GoodList L) (hgn : GoodListNodesT
   rw [hMLm] at h2
   exact h2
 
-
 /-- 槽 `hZlt` 填充（依赖 `hZidx`；w,z ∈ r' + `indexfLtSizel`）。 -/
 private theorem fillHZlt (L : fgraph ℕ) (hL : GoodList L) (hgn : GoodListNodesTl L hL)
     {N : List (List (ℕ × ℕ))} {r : List (ℕ × ℕ)} {x : ℕ × ℕ}
@@ -317,7 +310,6 @@ private theorem fillHZlt (L : fgraph ℕ) (hL : GoodList L) (hgn : GoodListNodes
     exact List.mem_append_left _ (List.mem_append_left _ (List.mem_cons_self ..))
   rw [← hZidx]
   exact indexfLtSizel hwr' hzr'
-
 
 /-! ## §3 共用步引理（段 A：hBoff / hBlen 的换名与轨道桥） -/
 

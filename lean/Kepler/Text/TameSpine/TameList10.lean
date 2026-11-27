@@ -85,6 +85,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList9
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -108,13 +109,6 @@ private theorem getElemConN {α : Type*} {l : List α} {a b : ℕ} (ha : a < l.l
 private theorem getElemCon {l : List (ℕ × ℕ)} {a b : ℕ} (ha : a < l.length)
     (hb : b < l.length) (hab : a = b) : l[a]'ha = l[b]'hb := by
   subst hab; rfl
-
-/-- 非空表 `getLast!` 必是成员（批 9 私件同证重推导）。 -/
-private theorem getLastMem {l : List (ℕ × ℕ)} (h : l ≠ []) : l.getLast! ∈ l := by
-  have hpos : 0 < l.length := List.length_pos_of_ne_nil h
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_getElem?,
-    List.getElem?_eq_getElem (by omega)]
-  simp
 
 /-- 表外 `next_el` 恒等（junk 支；含空表，批 8/9 私件同证重推导）。 -/
 private theorem nextElOfNotMem {s : List (ℕ × ℕ)} {x : ℕ × ℕ}
@@ -1128,4 +1122,3 @@ theorem isNodeGoingLast2Lemma (L : fgraph ℕ) (hL : GoodList L)
     exact (indexfN hdR hlastR hr1).symm
 
 end Kepler.Text.TameSpine
-

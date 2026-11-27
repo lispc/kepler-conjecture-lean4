@@ -20,6 +20,7 @@ each commit.
 -/
 import Kepler.Text.TopologyFan
 import Kepler.Geom.Coplanar
+import Kepler.Text.ListKit
 
 set_option maxHeartbeats 5000000
 
@@ -1792,15 +1793,6 @@ theorem extension_in_aff_2_2_fan (hfan : FAN x V E) (hvu : {v, u} ∈ E)
   · linarith
   · rw [smul_add, smul_smul, smul_smul]
     module
-
-/-- 实数纯虚指数的实部/虚部（cos/sin 提取的受控重写形式）。 -/
-private theorem cexp_cos_re (r : ℝ) : (Complex.exp ((r : ℂ) * I)).re = Real.cos r := by
-  have h := congrArg Complex.re (Complex.exp_mul_I (r : ℂ))
-  simpa using h
-
-private theorem cexp_sin_im (r : ℝ) : (Complex.exp ((r : ℂ) * I)).im = Real.sin r := by
-  have h := congrArg Complex.im (Complex.exp_mul_I (r : ℂ))
-  simpa using h
 
 /-- 三角恒等式 1（`sin (α-γ)`、`sin (β-γ)` 展开；锥引理 E1/E2 的代数骨架）。 -/
 private theorem sin_sub_combo1 (A B α β γ : ℝ) :
@@ -5545,7 +5537,6 @@ theorem fan_run_in_small1_not0_is_fan (hfan : FAN x V E)
       exact hzall
     · have hgt : a < t := lt_of_le_of_ne (le_of_not_gt hlt) (Ne.symm hta)
       exact hsmall t hgt hth
-
 
 /-- HOL planarity.hl:6479 `fan_run_in_small2_not0_is_fan`：存在 `t1 ∈ (a,1]`
 使 `t ∈ (0,t1)` 时扰动扇区 `aff_gt {x} {v,(1-t)•u+t•w}` 与边锥

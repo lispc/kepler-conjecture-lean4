@@ -62,6 +62,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList17
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -76,11 +77,6 @@ open Kepler.Text.TameLp (hypermapOfList nextEl_eq_getD getD_eq_getElem_of_lt
   faceMap_hypermapOfList nodeMap_hypermapOfList GoodListNodesTl)
 
 /-! ### §0 私件引擎 -/
-
-/-- 批 10 私件不跨文件，§0 同证重推导（批 7→18 惯例）。 -/
-private theorem getLastMem {l : List (ℕ × ℕ)} (h : l ≠ []) : l.getLast! ∈ l := by
-  rw [getLast!EqGetLast h]
-  exact List.getLast_mem h
 
 /-! ### §1 marked_lemma_yz_in_face + mem_l_z_dart（tame_list.hl:10214-:10241） -/
 

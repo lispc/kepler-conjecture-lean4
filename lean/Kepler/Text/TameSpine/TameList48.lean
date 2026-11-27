@@ -139,6 +139,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList47
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -148,12 +149,6 @@ open Kepler.Text.TameLp (hypermapOfList nextEl_eq_getD getD_eq_getElem_of_lt
   getElem_idxOf)
 
 /-! ### §0 next_el 旋转私件重落（批 8 私件同证；private 不跨文件） -/
-
-/-- 同表两下标相等则取元相等（proof-irrelevant getElem 换形器；
-批 8/14 私件同款重落）。 -/
-private theorem getElemCon {α : Type*} {l : List α} {a b : ℕ} (ha : a < l.length)
-    (hb : b < l.length) (hab : a = b) : l[a]'ha = l[b]'hb := by
-  subst hab; rfl
 
 /-- 表外 `next_el` 恒等（junk 支；非空表；批 8 私件同证重落）。 -/
 private theorem nextElOfNotMem' {s : List (ℕ × ℕ)} (hne : s ≠ []) {x : ℕ × ℕ}

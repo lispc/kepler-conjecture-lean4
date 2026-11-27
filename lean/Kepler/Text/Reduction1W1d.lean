@@ -24,6 +24,7 @@
   `sizel` ↦ `List.length`。
 -/
 import Kepler.Text.TameSpine.TameList53
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -34,20 +35,6 @@ namespace Kepler.Text.Reduction1
 open Kepler.Text.TameSpine (showDups0 showDups indexf enumOfVertexList)
 
 /-! ## §0 通用私件 -/
-
-/-- 界内 `getElem!` 与依赖式 `getElem` 同值（W1f `getElemBangH` 同款）。 -/
-private theorem getElemBangH {α : Type} [Inhabited α] {l : List α} {i : ℕ}
-    (h : i < l.length) : l[i]! = l[i]'h := by
-  rw [List.getElem!_eq_getElem?_getD, List.getElem?_eq_some_iff.mpr ⟨h, rfl⟩]
-  simp
-
-/-- `map` 的 `getElem!` 取值（`List.getElem!_map` 树内 0 命中）。 -/
-private theorem getElemBangMap {α β : Type} [Inhabited α] [Inhabited β] {l : List α} {g : α → β} {i : ℕ}
-    (h : i < l.length) : (l.map g)[i]! = g (l[i]!) := by
-  rw [List.getElem!_eq_getElem?_getD, List.getElem?_map,
-    List.getElem?_eq_some_iff.mpr ⟨h, rfl⟩]
-  simp only [Option.map_some, Option.getD_some]
-  rw [getElemBangH h]
 
 /-- `showDups` 的 cons 展开（构造子 `rfl` 桥，`get!`/`getD 0` 在 ℕ 上同值）。 -/
 private theorem showDupsConsEq (b : Option ℕ) (bs : List (Option ℕ)) :

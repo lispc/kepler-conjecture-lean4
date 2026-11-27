@@ -37,6 +37,7 @@ import Kepler.Text.TameSpine.TameList10
 import Kepler.Text.TameSpine.TameList14
 import Kepler.Text.TameSpine.TameList34
 import Kepler.Text.TameSpine.TameList58
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -81,16 +82,6 @@ private theorem headD_append {α : Type} (d : α) (a b : List α) :
   cases a with
   | nil => rfl
   | cons x xs => rfl
-
-private theorem getLastD_append_of_ne {α : Type} (d : α) (a : List α) {b : List α}
-    (h : b ≠ []) : (a ++ b).getLastD d = b.getLastD d := by
-  induction a generalizing d with
-  | nil => rfl
-  | cons x xs ih =>
-    rw [List.cons_append, List.getLastD_cons, ih]
-    cases b with
-    | nil => exact (h rfl).elim
-    | cons y ys => rw [List.getLastD_cons, List.getLastD_cons]
 
 private theorem getLast!_mem_of_ne {α : Type} [Inhabited α] {l : List α}
     (h : l ≠ []) : l.getLast! ∈ l := by
@@ -229,7 +220,6 @@ theorem minimalFaceCore (L : fgraph ℕ) (hL : GoodList L)
     exact Kepler.Text.TameSpine.findListUniq hnun hx_core hcq'
   exact (listPairsInj (hfind1.symm.trans hfind2)).symm
 
-
 /-! ## §B `hd_vs_some_v`（reduction3.hl:998）
 
 `destTripleFull` 展开后按 `initialSeg` 分情形：
@@ -318,7 +308,6 @@ theorem lastVsSomePrev (L : fgraph ℕ) (N : List (List Dart)) (r : List Dart)
     rw [List.getLastD_concat]
 
 end Kepler.Text.Reduction3
-
 
 -- 探针（编译即执行）
 #print axioms Kepler.Text.Reduction3.minimalFaceCore

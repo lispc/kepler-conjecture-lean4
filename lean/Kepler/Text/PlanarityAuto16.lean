@@ -73,6 +73,7 @@ import Kepler.Text.PlanarityAuto15
 import Kepler.Geom.Volume
 import Kepler.Geom.SolidAngle
 import Mathlib
+import Kepler.Text.ListKit
 
 set_option maxHeartbeats 5000000
 
@@ -314,14 +315,6 @@ private theorem coe_smul (t : ℝ) (a : V3) :
     ((t • a : V3) : Fin 3 → ℝ) = t • (a : Fin 3 → ℝ) := rfl
 
 private theorem coe_zero : ((0 : V3) : Fin 3 → ℝ) = 0 := rfl
-
-private theorem cexp_cos_re (r : ℝ) : (Complex.exp ((r : ℂ) * I)).re = Real.cos r := by
-  have h := congrArg Complex.re (Complex.exp_mul_I (r : ℂ))
-  simpa using h
-
-private theorem cexp_sin_im (r : ℝ) : (Complex.exp ((r : ℂ) * I)).im = Real.sin r := by
-  have h := congrArg Complex.im (Complex.exp_mul_I (r : ℂ))
-  simpa using h
 
 /-- `AZIM_DIVH`（sphere.hl）的轴向标架证明：`azim a b c d` 与把 `c-a`、`d-a`
 投影到轴 `b-a` 的正交补后所得向量的夹角（即 `dihV`）相等，前提是

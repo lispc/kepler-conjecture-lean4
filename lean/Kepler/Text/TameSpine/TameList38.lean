@@ -92,6 +92,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList37
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -100,21 +101,6 @@ open Kepler.Graphs (fgraph)
 open Kepler.Text.TameLp (hypermapOfList elementsOfList)
 
 /-! ### §0 私件：getLast! / getElem! 换形器（惯例同证重推导 + map 槽新面） -/
-
-/-- 非空表 `getLast!` 即 `getLast`（批 37 私件同证重推导）。 -/
-private theorem getLast!_eq_getLast {α : Type*} [Inhabited α] {l : List α}
-    (h : l ≠ []) : l.getLast! = l.getLast h := by
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_some_getLast h]
-  simp
-
-/-- `l[i]!` 与 `l[i]'h` 的换形器（下标在界内时 getElem! 消歧；批 13 私件
-同证重推导）。 -/
-private theorem getElem!Eq {l : List (ℕ × ℕ)} {i : ℕ} (hi : i < l.length) :
-    l[i]! = l[i]'hi := by
-  refine Eq.trans (List.getElem!_eq_getElem?_getD ..) ?_
-  refine Eq.trans (congrArg (fun o : Option (ℕ × ℕ) => o.getD default)
-    ((List.getElem_eq_iff hi).mp rfl)) ?_
-  rfl
 
 /-- 界内 `getElem!` 是成员（getElem!Eq + getElem_mem）。 -/
 private theorem getElem!Mem {l : List (ℕ × ℕ)} {i : ℕ} (hi : i < l.length) :

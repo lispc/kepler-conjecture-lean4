@@ -27,6 +27,7 @@ import Kepler.Text.Reduction1W1m
 import Kepler.Text.Reduction1W1g
 import Kepler.Text.TameSpine.TameList54
 import Kepler.Text.TameSpine.JcajyduRed2Trans
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -41,16 +42,6 @@ open Kepler.Text.TameSpine (enumOfVertexList indexf ImageHideDups Unadj
   nextElPrevElUniq indexfPrev unadjAlt)
 
 /-! ## §0 私件 -/
-
-/-- `map` 的 `getElem!`（泛型版；W1m 私件跨文件不可见）。 -/
-private theorem getElemBangMap {α β : Type} [Inhabited α] [Inhabited β]
-    {l : List α} {g : α → β} {i : Nat} (h : i < l.length) :
-    (l.map g)[i]! = g (l[i]!) := by
-  rw [List.getElem!_eq_getElem?_getD, List.getElem?_map,
-    List.getElem?_eq_some_iff.mpr ⟨h, rfl⟩]
-  simp only [Option.map_some, Option.getD_some]
-  rw [List.getElem!_eq_getElem?_getD, List.getElem?_eq_some_iff.mpr ⟨h, rfl⟩]
-  simp
 
 /-- `o` 为 some 时等于 `some (o.getD 0)`。 -/
 private theorem eqSomeGetD {o : Option Nat} (h : o.isSome = true) :

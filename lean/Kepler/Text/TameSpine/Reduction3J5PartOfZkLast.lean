@@ -35,6 +35,7 @@ import Kepler.Text.TameLp
 import Kepler.Text.Reduction4
 import Kepler.Text.Reduction3Thm6B
 import Kepler.Text.MoreLemma2a23
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -46,12 +47,6 @@ namespace Kepler.Text.TameSpine
 open Kepler.Graphs (fgraph between)
 open Kepler.Assembly (GoodList nextEl fList eList findFaceDarts listOfDarts)
 open Kepler.Text.Reduction5 (Dart ztrans transformCount parts)
-
-/-- `getLast!` 与非空证明版 `getLast` 一致（`Reduction3CoreSplitNormal:128` 私件克隆）。 -/
-private theorem getLastBangEqGetLast {α : Type*} [Inhabited α] {l : List α}
-    (h : l ≠ []) : l.getLast! = l.getLast h := by
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_some_getLast h]
-  rfl
 
 /-- `next_el` 步进的 `indexf` 模移位（`TameSpine.indexf` 形；同款私件第 4 份）。 -/
 private theorem indexfTNextEl {f : List Dart} {y d : Dart}

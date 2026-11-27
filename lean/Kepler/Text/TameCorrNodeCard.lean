@@ -36,6 +36,7 @@
 -/
 
 import Kepler.Text.TameCorrG4b
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -57,13 +58,6 @@ open Kepler.Text.TameCorrG4 (mem_facesAtList fst_mem_of_mem_listPairs listPairs_
 open Kepler.Graphs (fgraph)
 
 /-! ## §0 `list_pairs` 逐下标引擎（本文件私有重落，供唯一性用） -/
-
-/-- 同表两下标相等则取元相等（proof-irrelevant `getElem` 换形器）。 -/
-private theorem getElem_congr_idx {α : Type*} {l : List α} {i j : ℕ}
-    (hi : i < l.length) (hj : j < l.length) (h : i = j) :
-    l[i]'hi = l[j]'hj := by
-  subst h
-  rfl
 
 /-- `drop 1 ++ take 1` 第 `i` 项的 `getElem?` 形态（无依赖证据，mod 下标）。 -/
 private theorem getElem?_drop_take (l : List ℕ) {i : ℕ} (hi : i < l.length) :

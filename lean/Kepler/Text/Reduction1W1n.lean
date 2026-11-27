@@ -9,6 +9,7 @@ import Kepler.Text.Reduction1W1d
 import Kepler.Text.Reduction1W1j
 import Kepler.Text.TameSpine.TameList4
 import Kepler.Text.TameSpine.TameList3
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -20,12 +21,6 @@ open Kepler.Text.TameSpine (showDups0 showDups indexf enumOfVertexList memShowDu
   indexfLtSizel indexfRefl)
 
 /-! ## §0 私件 -/
-
-/-- `!` 形与依赖式 `getElem` 在界内同值。 -/
-theorem getElemBangH {α : Type} [Inhabited α] {l : List α} {i : Nat}
-    (h : i < l.length) : l[i]! = l[i]'h := by
-  rw [List.getElem!_eq_getElem?_getD, List.getElem?_eq_some_iff.mpr ⟨h, rfl⟩]
-  simp
 
 /-- `l.drop (l.length-1) = [l.getLast!]`。 -/
 theorem dropLastIsLast {α : Type} [Inhabited α] {l : List α} (h : l ≠ []) :
@@ -294,7 +289,7 @@ theorem enumerationVertexListEnumMem {f : List Nat} {v : Nat} {vs : List (Option
 end Kepler.Text.Reduction1
 
 /-! 公理审计锚（编译即执行；预期 ⊆ 标准三，零未证公理） -/
-#print axioms Kepler.Text.Reduction1.getElemBangH
+#print axioms Kepler.Text.getElemBangH
 #print axioms Kepler.Text.Reduction1.dropLastIsLast
 #print axioms Kepler.Text.Reduction1.showDups0Length'
 #print axioms Kepler.Text.Reduction1.getElemBangMap'

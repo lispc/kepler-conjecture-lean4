@@ -81,6 +81,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList32
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -89,15 +90,6 @@ open Kepler.Graphs (fgraph)
 open Kepler.Text.TameLp (hypermapOfList)
 
 /-! ### §0 LAST-成员私件（批 9 同款重推导） -/
-
-/-- 非空表 `getLast!` 成员（junk 吸收后的 LAST-成员载体件；批 9 私件
-`getLastMem`（TameList9.lean:129）同证重推导，private 不跨文件可见）。 -/
-private theorem getLastMem {l : List (ℕ × ℕ)} (h : l ≠ []) : l.getLast! ∈ l := by
-  cases l with
-  | nil => exact absurd rfl h
-  | cons a t =>
-    rw [List.getLast!_cons_eq_getLastD]
-    exact List.getLastD_mem_cons
 
 /-! ### 主件 parts_impure（tame_list.hl:11369-:11412） + 同章收口件 -/
 

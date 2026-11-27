@@ -28,6 +28,7 @@
 -/
 
 import Kepler.Text.TameCorrList
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -45,13 +46,6 @@ open Kepler.Text.TameLp (hypermapOfList faceMap_hypermapOfList dart_in_face
 open Kepler.Graphs (fgraph)
 
 /-! ## §1 列表/`next_el` 算术引擎（自证） -/
-
-/-- 同表两下标相等则取元相等（proof-irrelevant `getElem` 换形器）。 -/
-private theorem getElem_congr_idx {α : Type*} {l : List α} {i j : ℕ}
-    (hi : i < l.length) (hj : j < l.length) (h : i = j) :
-    l[i]'hi = l[j]'hj := by
-  subst h
-  rfl
 
 /-- `list_pairs` 非空（HOL `list_pairs_empty` 的逆否形）。 -/
 private theorem listPairs_ne_nil {α : Type*} {l : List α} (h : l ≠ []) :
@@ -222,7 +216,6 @@ theorem cardFaceOfList {L : fgraph ℕ} (hL : GoodList L) {d : ℕ × ℕ}
     simp
   rw [hset, Set.ncard_coe_finset,
     List.toFinset_card_of_nodup (findFaceDarts_nodup hL.1 d)]
-
 
 /-! ## §4 顺带：G1 第一件（HOL WMLNYMD.hl:42） -/
 

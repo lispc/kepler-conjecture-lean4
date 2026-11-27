@@ -56,6 +56,7 @@ import Kepler.Text.FanBaseKit
 -- (`inNotEmpty_core_p36` / `inB1_core_p36`); acyclic (LA36 imports LA23, no LA24).
 import Kepler.Text.LocalAuto36
 import Mathlib
+import Kepler.Text.ListKit
 
 set_option maxHeartbeats 5000000
 
@@ -1389,7 +1390,6 @@ private theorem swbopp_key {k : ℕ} {g : ℕ → ℕ → ℝ}
     have hw : (i + 1) % k < k := Nat.mod_lt (i + 1) (by omega)
     omega]
 
-
 /-- HOL `OPP_IS_SCS` (Ocbicby.hl:2536 / YXIONXL2.hl:2536).  See the
 docstring above for the discharge note. -/
 private theorem swb_opp_isscs_p24 (s : ScsV39) (hs : isScsV39 s) : isScsV39 (scsOppV39 s) := by
@@ -1832,7 +1832,6 @@ the `dih2k` row kit of `Kepler.Text.LocalAuto4`):
 The HOL giants (each a 100-300 line tactic block over the row/periodicity
 bookkeeping) are `sorry` with DISCHARGES chains; `FINITE_J1_TS`,
 `tri_sy_explicit` and the case assembly `UXCKFPE` are PROVED. -/
-
 
 private theorem periodic2_left_p24 {f : ℕ → ℕ → ℝ} {n : ℕ} (hp : Periodic2 f n)
     (q i j : ℕ) : f (n * q + i) j = f i j := by
@@ -2699,17 +2698,6 @@ private theorem w1not_collinear3 (aR bR : Fin 3 → Fin 3 → ℝ) (v : Fin 3 �
 /-- `dihV 0 · · ·` first projection vector (LA9 `fw5_proj` clone). -/
 private def w1proj (u v : V3) : V3 := (u ⬝ᵥ u) • v - (v ⬝ᵥ u) • u
 
-private theorem w1cont_dot {X : Type*} [TopologicalSpace X] {p r : X → V3}
-    (hp : Continuous p) (hr : Continuous r) : Continuous (fun x => p x ⬝ᵥ r x) := by
-  have h : Continuous (fun x => inner ℝ (p x) (r x)) := hp.inner hr
-  simpa only [inner_eq_dot] using h
-
-private theorem w1cont_smul {X : Type*} [TopologicalSpace X] {k : X → ℝ} {v : X → V3}
-    (hk : Continuous k) (hv : Continuous v) : Continuous (fun x => k x • v x) := hk.smul hv
-
-private theorem w1cont_sub {X : Type*} [TopologicalSpace X] {p q : X → V3}
-    (hp : Continuous p) (hq : Continuous q) : Continuous (fun x => p x - q x) := hp.sub hq
-
 private theorem w1proj_ne_zero (u v : V3)
     (huv : ¬ Collinear ℝ ({0, u, v} : Set V3)) : w1proj u v ≠ 0 := by
   have hu : u ≠ 0 := fun hu0 => huv (collinear3_of_eq hu0)
@@ -2846,8 +2834,6 @@ private theorem w1setBounded (aR bR : Fin 3 → Fin 3 → ℝ) :
   w1body3_bounded aR bR
 
 /-! ### the eight fills as test lemmas -/
-
-
 
 /-- HOL `IN_IS_SCS_CASE_3` (UXCKFPE.hl:1502): the k = 3 flattening
 `matvec (vector[vv 1; vv 2; vv 0])` lies in the (CONDITION2-free) body.
@@ -3506,7 +3492,6 @@ theorem STAB_5I3_ARROW_STAB_5M1_DIAG :
   -- EXPAND_STAB_DIAG_5I3 + EXPAND_STAB_DIAG_5M1 + STAB_5I3_ARROW_STAB_5M1
   -- + FZIOTEF_UNION.
 
-
 /-! ## Section B6.5 (sweep-b24-w2): the `5x → 5M2` transfers and the moved
 `MM`/`BERAK`/`OTMTOTJ1`/`OTMTOTJ2` blocks
 
@@ -3705,7 +3690,6 @@ private theorem swb_bb_5M1_5M2_p24 (v : ℕ → V3) (h : BBsV39 scs5M1 v)
       exact swb_hc_diag_p24 v hp hc i j h1 h2
   · exact le_trans (hbd i j).2 (le_of_eq rfl)
 
-
 /-- HOL `MM_5I1_IMP_MM_5M2` (OTMTOTJ.hl:223). -/
 theorem MM_5I1_IMP_MM_5M2 (v : ℕ → V3) (h : v ∈ MMsV39 scs5I1)
     (hc : ∀ i j : ℕ, scsDiag 5 i j → cstab ≤ dist (v i) (v j)) :
@@ -3869,7 +3853,6 @@ theorem SCS_5M1_BERAK_BY_CSTAB :
           rw [Set.eq_empty_iff_forall_notMem] at hcon
           exact hcon v (SCS_5M1_STAB_DIAG v i j hv hdij hle)
 
-
 /-! ### B6. The four master arrows (OTMTOTJ.hl:1156/1169/1500/1520)
 
 Skeleton restatements (2026-09-21): faithful verbatim statements of the HOL
@@ -3913,14 +3896,12 @@ theorem OTMTOTJ2 :
         subst s
         exact SCS_5M2_IS_SCS)))
 
-
 /-! ## Section B8 (la24-b3masters-w3): the master arrows `OTMTOTJ3`/`OTMTOTJ4`
 
 The Section B6 skeleton items `OTMTOTJ3` and `OTMTOTJ4` are MOVED here
 verbatim (statements byte-identical to their Section B6 forms): their
 discharges consume `STAB_5I3_ARROW_STAB_5M1_DIAG` (Section B7, which
 `OTMTOTJ1`/`OTMTOTJ2` sit in the sweep-b24-w2 transfer section above (moved with the `BERAK` arrows they consume; statements byte-identical). -/
-
 
 /-- The `scs_5M2` reflexivity twin (singleton `isScs` membership), shared by
 the master arrows `OTMTOTJ1`-`OTMTOTJ4`. -/
@@ -4011,8 +3992,6 @@ theorem OTMTOTJ4 :
       scsStabDiagV39 scs5M1 2 4, scs5M2} := by
   rw [← la24diag4_rotate_p24]
   exact la24otj4_chain_p24
-
-
 
 -- sweep-b24-w2: axiom tails of the seven discharged arrows.
 #print axioms Kepler.Text.MM_5I1_IMP_MM_5M2

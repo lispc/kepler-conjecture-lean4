@@ -35,6 +35,7 @@ import Kepler.Text.LocalAuto22
 import Kepler.Text.LocalAuto23
 import Kepler.Text.AzimBridge
 import Mathlib
+import Kepler.Text.ListKit
 
 set_option maxHeartbeats 5000000
 
@@ -215,7 +216,6 @@ theorem fSy_eq_range_p36 {k : ℕ} (hk : 0 < k) {vv : ℕ → V3} (hper : Period
   · rintro _ ⟨n, rfl⟩
     obtain ⟨i, hi1, hi2⟩ := cycRow_shift_p36 hk hper n
     exact ⟨i, Set.mem_univ i, by simp only; rw [hi1, hi2]⟩
-
 
 /-! ## Section 0.5: shared helpers (succ-torsor kit, table symm, concrete
 stable-system builders for the eight `s_init_list_v39` tables) -/
@@ -459,7 +459,6 @@ private theorem taustar_eq_tauStar_gen_p36 {k : ℕ} (hk3 : ¬(k ≤ 3)) (s : Sc
   unfold tauStar_p23 dFun_p23
   rw [hvb, hV, hE, hF, hJ1, setSum_empty_p36, mul_zero, add_zero]
   rfl
-
 
 /-! ## Section 0.6: the registry-`ConvexLocalFan` ↔ `convexLocalFan_p4`
 def-bridge (AzimBridge-fuelled).  Under `Fan.FAN x V E` the LA4 `hyp_p4 x V E`
@@ -843,9 +842,6 @@ theorem inB1_core_p36 {k : ℕ} (hk : 4 ≤ k) {s : ScsV39} {vv : ℕ → V3}
     rw [(hmod ((i % k + k - 1) % k + 1) ((j % k + k - 1) % k + 1)).2, hii, hjj] at hb2
     exact ⟨hb1, hb2⟩
 
-
-
-
 end X36
 
 open X36
@@ -873,9 +869,7 @@ theorem LE_sqrt8_2h0_xw6 : 2 * h0 ≤ Real.sqrt 8 :=
 theorem LT_sqrt8_2h0_xw6 : 2 * h0 < Real.sqrt 8 :=
   Real.lt_sqrt_of_sq_lt (by norm_num [h0] : (2 * h0) ^ 2 < 8)
 
-
 theorem two_lt_two_h0_p20_xw6 : (2 : ℝ) < 2 * h0 := by norm_num [h0]
-
 
 /-- Numeric strict facts for the M-row edge sets. -/
 theorem two_h0_lt_cstab_p20_xw6 : 2 * h0 < cstab := by norm_num [h0, cstab]
@@ -895,7 +889,6 @@ theorem periodic2_funlist_p20_xw6 (data : List ((ℕ × ℕ) × ℝ)) (d : ℝ) 
 
 /-- The strict `2 < 2*h0` edge fact. -/
 theorem two_lt_two_h0'_xw6 : (2 : ℝ) < 2 * h0 := two_lt_two_h0_p20_xw6
-
 
 /-- HOL `SCS_5I3_IS_SCS_xw6` (hexagons.hl:565). Direct `is_scs_v39` verification of
 the funlist tables (the strict `2*h0 < sqrt8` edge fact enters the card bound). -/
@@ -1145,8 +1138,6 @@ theorem s_init_scs_xw6 (s : ScsV39) (hs : s ∈ sInitListV39) : isScsV39 s := by
     exact init8_isScs_xw6
   · exact absurd he (by simp)
 
-
-
 /-! ## Part 3: LocalAuto24 Section C (`UXCKFPE.hl`) case bank, `_krnl` -> `_xw6` -/
 
 open Kepler.Geom Set Classical
@@ -1172,7 +1163,6 @@ The HOL giants (each a 100-300 line tactic block over the row/periodicity
 bookkeeping) are carried verbatim from LocalAuto24, where they are PROVED
 (standard three axioms); this file changes only the declaration names
 (`_p24` -> `_xw6`). -/
-
 
 private theorem periodic2_left_p24 {f : ℕ → ℕ → ℝ} {n : ℕ} (hp : Periodic2 f n)
     (q i j : ℕ) : f (n * q + i) j = f i j := by
@@ -2039,17 +2029,6 @@ private theorem w1not_collinear3 (aR bR : Fin 3 → Fin 3 → ℝ) (v : Fin 3 �
 /-- `dihV 0 · · ·` first projection vector (LA9 `fw5_proj` clone). -/
 private def w1proj (u v : V3) : V3 := (u ⬝ᵥ u) • v - (v ⬝ᵥ u) • u
 
-private theorem w1cont_dot {X : Type*} [TopologicalSpace X] {p r : X → V3}
-    (hp : Continuous p) (hr : Continuous r) : Continuous (fun x => p x ⬝ᵥ r x) := by
-  have h : Continuous (fun x => inner ℝ (p x) (r x)) := hp.inner hr
-  simpa only [inner_eq_dot] using h
-
-private theorem w1cont_smul {X : Type*} [TopologicalSpace X] {k : X → ℝ} {v : X → V3}
-    (hk : Continuous k) (hv : Continuous v) : Continuous (fun x => k x • v x) := hk.smul hv
-
-private theorem w1cont_sub {X : Type*} [TopologicalSpace X] {p q : X → V3}
-    (hp : Continuous p) (hq : Continuous q) : Continuous (fun x => p x - q x) := hp.sub hq
-
 private theorem w1proj_ne_zero (u v : V3)
     (huv : ¬ Collinear ℝ ({0, u, v} : Set V3)) : w1proj u v ≠ 0 := by
   have hu : u ≠ 0 := fun hu0 => huv (collinear3_of_eq hu0)
@@ -2186,8 +2165,6 @@ private theorem w1setBounded (aR bR : Fin 3 → Fin 3 → ℝ) :
   w1body3_bounded aR bR
 
 /-! ### the eight fills as test lemmas -/
-
-
 
 /-- HOL `IN_IS_SCS_CASE_3` (UXCKFPE.hl:1502): the k = 3 flattening
 `matvec (vector[vv 1; vv 2; vv 0])` lies in the (CONDITION2-free) body.

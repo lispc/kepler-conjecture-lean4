@@ -22,6 +22,7 @@
 -/
 
 import Kepler.Text.TameCorrG5
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -51,20 +52,6 @@ theorem listPairs_ne_nil {l : List ℕ} (h : l ≠ []) : listPairs l ≠ [] := b
   rw [hc] at hlen
   have h0 : l.length = 0 := by simpa using hlen.symm
   exact h (List.length_eq_zero_iff.mp h0)
-
-/-- `flatten` 无重复 + 全非空成员 ⇒ 列表本身无重复。 -/
-private theorem uniqFlatten {α : Type*} {L : List (List α)}
-    (hun : L.flatten.Nodup) (hn : ∀ l ∈ L, l ≠ []) : L.Nodup := by
-  induction L with
-  | nil => exact List.nodup_nil
-  | cons a t ih =>
-    rw [List.flatten_cons] at hun
-    obtain ⟨_, h2, h3⟩ := List.nodup_append.mp hun
-    rw [List.nodup_cons]
-    refine ⟨?_, ih h2 (fun x hx => hn x (List.mem_cons_of_mem _ hx))⟩
-    intro ha
-    obtain ⟨z, hz⟩ := List.exists_mem_of_ne_nil a (hn a (List.mem_cons_self ..))
-    exact (h3 z hz z (List.mem_flatten.mpr ⟨a, ha, hz⟩)) rfl
 
 /-- HOL `uniq_faces_of_list`（list_hypermap-compiled.hl:863）：
 `good_list L ⇒ uniq (list_of_faces L)`（`uniq` ↦ `List.Nodup`）。 -/

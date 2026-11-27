@@ -85,6 +85,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList7
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -862,14 +863,6 @@ def ContourListSpine (L : fgraph ℕ) (s : List (ℕ × ℕ)) : Prop :=
 /-- HOL `support_of_sequence`（Hypermap 层按其头注裁定不移植）的列表层镜像：
 `support_of_sequence f n = {f i | i ≤ n}`。 -/
 def supportOfSequenceSpine (f : ℕ → ℕ × ℕ) (n : ℕ) : Set (ℕ × ℕ) := {f i | i ≤ n}
-
-/-- `l[i]!` 与 `l[i]'h` 的换形器（下标在界内时 getElem! 消歧）。 -/
-private theorem getElem!Eq {l : List (ℕ × ℕ)} {i : ℕ} (hi : i < l.length) :
-    l[i]! = l[i]'hi := by
-  refine Eq.trans (List.getElem!_eq_getElem?_getD ..) ?_
-  refine Eq.trans (congrArg (fun o : Option (ℕ × ℕ) => o.getD default)
-    ((List.getElem_eq_iff hi).mp rfl)) ?_
-  rfl
 
 /-- **HOL `support_of_sequence_list`**（tame_list.hl:5561-:5578）
 `~(s = []) ==> support_of_sequence (\i. EL i s) (PRE (sizel s)) = set_of_list s`

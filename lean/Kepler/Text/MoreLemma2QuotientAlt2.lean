@@ -30,6 +30,7 @@ import Kepler.Text.MoreLemma2Island3
 import Kepler.Text.MoreLemma2PartsFst
 import Kepler.Text.MoreLemma2Naming
 import Kepler.Text.MoreLemma2QuotientAlt
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -86,21 +87,6 @@ private theorem getElem_zero_head! {α : Type*} [Inhabited α] {l : List α} (h 
   | cons a t => rfl
 
 /-! ## §1 末元 machinery（私件；补 QuotientAlt 私有区的 getLast! 族） -/
-
-/-- 非空表 `getLast!` 成员。 -/
-private theorem getLastMem {l : List Dart} (h : l ≠ []) : l.getLast! ∈ l := by
-  have hpos : 0 < l.length := List.length_pos_of_ne_nil h
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_getElem?,
-    List.getElem?_eq_getElem (by omega)]
-  simp
-
-/-- `l[len-1]` 与 `getLast!` 项级换形。 -/
-private theorem getElemLastGetLast! {l : List Dart} (hpos : 0 < l.length) :
-    l[l.length - 1]'(by omega) = l.getLast! := by
-  have h1 : (l[l.length - 1]? : Option Dart).getD default = l[l.length - 1]'(by omega) := by
-    rw [List.getElem?_eq_getElem (by omega)]
-    rfl
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_getElem?, h1]
 
 /-- `indexl (getLast!) = len - 1`（Nodup）。 -/
 private theorem idxOfGetLast! {s : List Dart} (hun : s.Nodup) (hne : s ≠ []) :

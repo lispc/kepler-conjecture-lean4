@@ -28,6 +28,7 @@ Consumers:
 import Kepler.Text.LocalAuto23
 import Kepler.Text.LocalAuto36
 import Mathlib
+import Kepler.Text.ListKit
 
 set_option maxHeartbeats 5000000
 
@@ -56,7 +57,6 @@ The HOL giants (each a 100-300 line tactic block over the row/periodicity
 bookkeeping) are carried verbatim from LocalAuto24, where they are PROVED
 (standard three axioms); this file changes only the declaration names
 (`_p24` -> `_krnl`). -/
-
 
 private theorem periodic2_left_p24 {f : ℕ → ℕ → ℝ} {n : ℕ} (hp : Periodic2 f n)
     (q i j : ℕ) : f (n * q + i) j = f i j := by
@@ -923,17 +923,6 @@ private theorem w1not_collinear3 (aR bR : Fin 3 → Fin 3 → ℝ) (v : Fin 3 �
 /-- `dihV 0 · · ·` first projection vector (LA9 `fw5_proj` clone). -/
 private def w1proj (u v : V3) : V3 := (u ⬝ᵥ u) • v - (v ⬝ᵥ u) • u
 
-private theorem w1cont_dot {X : Type*} [TopologicalSpace X] {p r : X → V3}
-    (hp : Continuous p) (hr : Continuous r) : Continuous (fun x => p x ⬝ᵥ r x) := by
-  have h : Continuous (fun x => inner ℝ (p x) (r x)) := hp.inner hr
-  simpa only [inner_eq_dot] using h
-
-private theorem w1cont_smul {X : Type*} [TopologicalSpace X] {k : X → ℝ} {v : X → V3}
-    (hk : Continuous k) (hv : Continuous v) : Continuous (fun x => k x • v x) := hk.smul hv
-
-private theorem w1cont_sub {X : Type*} [TopologicalSpace X] {p q : X → V3}
-    (hp : Continuous p) (hq : Continuous q) : Continuous (fun x => p x - q x) := hp.sub hq
-
 private theorem w1proj_ne_zero (u v : V3)
     (huv : ¬ Collinear ℝ ({0, u, v} : Set V3)) : w1proj u v ≠ 0 := by
   have hu : u ≠ 0 := fun hu0 => huv (collinear3_of_eq hu0)
@@ -1070,8 +1059,6 @@ private theorem w1setBounded (aR bR : Fin 3 → Fin 3 → ℝ) :
   w1body3_bounded aR bR
 
 /-! ### the eight fills as test lemmas -/
-
-
 
 /-- HOL `IN_IS_SCS_CASE_3` (UXCKFPE.hl:1502): the k = 3 flattening
 `matvec (vector[vv 1; vv 2; vv 0])` lies in the (CONDITION2-free) body.

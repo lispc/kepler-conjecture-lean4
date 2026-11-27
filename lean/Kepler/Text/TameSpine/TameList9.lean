@@ -78,6 +78,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList8
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -118,20 +119,6 @@ private theorem nextElOfNotMem {s : List (ℕ × ℕ)} {x : ℕ × ℕ}
 private theorem getLast!EqGet {l : List (ℕ × ℕ)} (hpos : 0 < l.length) :
     l.getLast! = (l[l.length - 1]? : Option (ℕ × ℕ)).getD default := by
   rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_getElem?]
-
-/-- `l[len-1]` 与 `getLast!` 的项级换形器（calc 收尾用）。 -/
-private theorem getElemLastGetLast! {l : List (ℕ × ℕ)} (hpos : 0 < l.length) :
-    l[l.length - 1]'(by omega) = l.getLast! := by
-  rw [getLast!EqGet hpos, List.getElem?_eq_getElem (by omega)]
-  rfl
-
-/-- 非空表 `getLast!` 成员（junk 吸收后的 `LAST`-成员载体件）。 -/
-private theorem getLastMem {l : List (ℕ × ℕ)} (h : l ≠ []) : l.getLast! ∈ l := by
-  cases l with
-  | nil => exact absurd rfl h
-  | cons a t =>
-    rw [List.getLast!_cons_eq_getLastD]
-    exact List.getLastD_mem_cons
 
 /-- **HOL `indexl_last`/`indexl_LAST`**（tame_list.hl:5591-:5611，两陈述在
 getLast! 载体下同形，合并记账见头注）
@@ -625,7 +612,6 @@ theorem lastFindList {N : List (List (ℕ × ℕ))} {x : ℕ × ℕ}
         rw [hx, lastCat htfne]
       exact ih hx' htfne hun'
 
-
 /-- **HOL** 词典推论：`x = LAST (flatten L)` 时含 `x` 的成员表以 `x` 收尾
 （flattenLastMem = lastFindList + findListUniq 推论）。 -/
 private theorem flattenLastMem {L : List (List (ℕ × ℕ))} (hun : L.flatten.Nodup)
@@ -666,7 +652,6 @@ theorem nextElFlattenUnlast {L : List (List (ℕ × ℕ))} {r : List (ℕ × ℕ
         (List.mem_flatten.mpr ⟨r, hmem, hxr⟩) hx2']
       exact ih
         (List.Sublist.nodup (List.sublist_append_right h t.flatten) hun) hmem
-
 
 /-! ### §3 partition_into_atom0r 块（tame_list.hl:6007-:6356） -/
 
@@ -810,7 +795,6 @@ theorem partitionIntoAtom0rPure (n : ℕ × ℕ → ℕ × ℕ) (a : List (List 
           ih htne htn hpT ([h] :: a'), if_neg (by rw [hnkey]; simp [List.head!_cons])]
         simp only [List.head!_cons, List.tail_cons] at *
 
-
 /-- **HOL `parts_pure`**（tame_list.hl:6111-:6122）
 `~(r = []) /\ uniq r /\ (!x. MEM x r ==> x = LAST r \/ next_el r x = f_list L (e_list x))
   ==> parts L r = [r]`。 -/
@@ -893,7 +877,6 @@ theorem partsInductLemma {r u v : List (ℕ × ℕ)} (hun : r.Nodup) (hruv : r =
     exact (List.nodup_append.mp hun).1
   · rw [hruv] at hun
     exact (List.nodup_append.mp hun).2.1
-
 
 /-- 非空表的 `getLast!`-分解：`l = l' ++ [l.getLast!]`。 -/
 private theorem existsAppendGetLast! {l : List (ℕ × ℕ)} (hne : l ≠ []) :
@@ -1441,5 +1424,3 @@ nodeMap 保 FST 迭代不变量；parts_last_as_fst_hd :6744 起亦同）。本�
 纯列表簇自然边界收批（见交付报告）。 -/
 
 end Kepler.Text.TameSpine
-
-

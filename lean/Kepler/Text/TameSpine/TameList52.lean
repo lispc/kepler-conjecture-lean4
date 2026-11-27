@@ -123,6 +123,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList51
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -214,13 +215,6 @@ theorem memEnumAppend {nmax : ℕ} {iss : List (List ℕ)} {a : List ℕ} {u : �
 
 /-! ### §4 Seq append/rcons/butlast 家族（tame_list.hl:13304-:13407；
 hd_cat/last_cat 零镜像记档见头注） -/
-
-/-- 非空表 `getLast!` 即 `getLast`（批 37 私件同证重落，private
-不跨文件雷区既档）。 -/
-private theorem getLast!_eq_getLast {α : Type*} [Inhabited α] {l : List α}
-    (h : l ≠ []) : l.getLast! = l.getLast h := by
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_some_getLast h]
-  simp
 
 open Classical in
 /-- **HOL `hd_rcons`**（tame_list.hl:13304 `HD (rcons t h) =

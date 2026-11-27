@@ -46,6 +46,7 @@ import Kepler.Text.Reduction3Thm6B
 import Kepler.Text.TameSpine.JcajyduAqSnd
 import Kepler.Text.TameSpine.JcajyduAqLeaf8W0
 import Kepler.Text.TameSpine.JcajyduAqLeaf12A
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -123,12 +124,6 @@ theorem nextElInj {α : Type*} [BEq α] [LawfulBEq α] [DecidableEq α]
     rw [h]
 
 /-! ## §3 `eq_HD_LAST_betwn`（more_lemma1.hl:1618）+ MEM/LAST/next 三推论 -/
-
-/-- `getLast!` 的 `getLast` 形（非空时；`getLast?` 路线）。 -/
-private theorem getLastBangEqGetLast {α : Type*} [Inhabited α] {l : List α}
-    (h : l ≠ []) : l.getLast! = l.getLast h := by
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_some_getLast h]
-  rfl
 
 /-- **HOL `Tame_list.eq_HD_LAST_betwn`**（more_lemma1.hl:1618）：
 `¬(r=[]) ∧ uniq r ∧ ¬(HD r = LAST r) ⇒
@@ -292,7 +287,6 @@ theorem betwnCat {α : Type*} [DecidableEq α] [Inhabited α]
     omega
   rw [hk, hd]
 
-
 /-! ## §5 `HD_BETWN2`（DANGEYJ.hl:709）：`betwn` 段的头 = `next_el r r1` -/
 
 /-- `take` 的头 = 父列表头（`0 < n`）。 -/
@@ -382,7 +376,6 @@ theorem hdBetwn2 {α : Type*} [DecidableEq α] [Inhabited α] {r : List α} {r1 
       cases r with
       | nil => simp at hr1
       | cons a t => rfl
-
 
 /-! ## §6 `EQ_MEM_NEXT_EL_LAST`（AQ4.hl:60）与 `next_el_betwn_same`（NCVIBWU.hl:131）
 
@@ -533,7 +526,6 @@ theorem nextElBetwnSame {α : Type} [DecidableEq α] [Inhabited α]
     ((getElemEqOfEqIdx (l := between f y z) hidxeq.symm (by omega)
       hidxnextlt).trans (Kepler.Text.TameLp.getElem_idxOf hnext))
 
-
 /-! ## §7 cat 族（more_lemma1.hl:1631-:1985）：
 `next_cat_betwn_same_power` / `indexf_cat_betwn_same(_1)` /
 `mem_cat_betwn_same` / `LAST_cat_betwn_same` / `cat_betwn_same`
@@ -668,7 +660,6 @@ theorem indexfCatBetwnSame1 {r s : List Dart} {y z lx lz : Dart}
     omega
   have hfin := Kepler.Text.TameSpine.nextElnIndexf hlx hlz hsnd hiterS hlt
   rwa [← Kepler.Text.Reduction3.indexf_eq_spine lx lz s] at hfin
-
 
 /-! ## §8 cat 族本体（more_lemma1.hl:1769/:1840/:1941）：
 `mem_cat_betwn_same` / `LAST_cat_betwn_same` / `cat_betwn_same`
@@ -1357,7 +1348,6 @@ private theorem notMemPzOfMemBetwn {r : List Dart} {sp : List (List Dart)}
     rw [hval, hD] at hltx
     omega
 
-
 /-- **HOL `betwn_LAST_HD_parts`**（more_lemma1.hl:39）：
 `s = parts L r ∧ py,pz ∈ s ∧ y∈py ∧ z∈pz ∧ FST y ≠ FST z ⇒
 (∀x, x∈betwn r (LAST py) (HD pz) ↔ x∈flatten (betwn s py pz))`。
@@ -1683,7 +1673,6 @@ private theorem takeIdxOfEq {α : Type*} [BEq α] [LawfulBEq α] [DecidableEq α
   conv_rhs => rw [← h2]
   exact (Kepler.Text.TameLp.idxOf_getElem hn hj2).symm
 
-
 /-- `l.take (i + k) = l.take i ++ (l.drop i).take k`。 -/
 private theorem takeAdd {α : Type*} (l : List α) (i k : ℕ) :
     l.take (i + k) = l.take i ++ (l.drop i).take k := by
@@ -1711,7 +1700,6 @@ private theorem takeFlatLenMono {α : Type*} {l : List (List α)} {i j : ℕ} (h
     (l.take i).flatten.length ≤ (l.take j).flatten.length := by
   rw [← Kepler.Text.TameSpine.takeTake h]
   exact flatLenTakeLe (l.take j) i
-
 
 /-! ## §9.5 b2a-3d 弧前缀块偏移（`:250` 主引理前置）。
 

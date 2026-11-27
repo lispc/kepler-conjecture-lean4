@@ -58,6 +58,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList12
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -67,14 +68,6 @@ open Kepler.Text.TameLp (hypermapOfList GoodListNodesTl faceMap_hypermapOfList
   edgeMap_hypermapOfList)
 
 /-! ### §0 私有 getElem! 引擎（批 8/9/12 私件不跨文件，惯例同证重推导） -/
-
-/-- `l[i]!` 与 `l[i]'h` 的换形器（下标在界内时 getElem! 消歧；批 8 同证）。 -/
-private theorem getElem!Eq {l : List (ℕ × ℕ)} {i : ℕ} (hi : i < l.length) :
-    l[i]! = l[i]'hi := by
-  refine Eq.trans (List.getElem!_eq_getElem?_getD ..) ?_
-  refine Eq.trans (congrArg (fun o : Option (ℕ × ℕ) => o.getD default)
-    ((List.getElem_eq_iff hi).mp rfl)) ?_
-  rfl
 
 /-- 界内下标的 `getElem!` 成员性（HOL `MEM_EL` 的 getElem! 折算）。 -/
 private theorem getElem!Mem {l : List (ℕ × ℕ)} {i : ℕ} (hi : i < l.length) :
@@ -87,13 +80,6 @@ private theorem getElem!Zero {l : List (ℕ × ℕ)} (h : l ≠ []) : l[0]! = l.
   cases l with
   | nil => exact absurd rfl h
   | cons a t => rfl
-
-/-- 非空表 `l.getLast! ∈ l`（批 12 私件同证重推导）。 -/
-private theorem getLastMem {l : List (ℕ × ℕ)} (h : l ≠ []) : l.getLast! ∈ l := by
-  have hpos : 0 < l.length := List.length_pos_of_ne_nil h
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_getElem?,
-    List.getElem?_eq_getElem (by omega)]
-  simp
 
 /-! ### §1 contour_list 基础件（:8868-:8944） -/
 

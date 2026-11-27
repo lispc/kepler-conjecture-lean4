@@ -52,6 +52,7 @@
 -/
 
 import Kepler.Text.TameSpine.TameList15
+import Kepler.Text.ListKit
 
 namespace Kepler.Text.TameSpine
 
@@ -68,16 +69,6 @@ open Kepler.Text.TameLp (hypermapOfList nextEl_eq_getD getD_eq_getElem_of_lt
   listOfElements nodesOfListSet)
 
 /-! ### §0 私件引擎（getElem 换形器 + list-pairs 结构 + face/node 轨道 + iso 共轭） -/
-
-/-- 批 10 私件不跨文件，§0 同证重推导（批 7→16 惯例）。 -/
-private theorem getLastMem {l : List (ℕ × ℕ)} (h : l ≠ []) : l.getLast! ∈ l := by
-  rw [getLast!EqGetLast h]
-  exact List.getLast_mem h
-
-private theorem getElemCon {α : Type*} {l : List α} {a b : ℕ}
-    (ha : a < l.length) (hb : b < l.length) (hab : a = b) :
-    l[a]'ha = l[b]'hb := by
-  subst hab; rfl
 
 /-- 同构表的 getElem 换形（表等价 + 证明无关；rw 跨 list-等价的 motive 问题的免疫器）。 -/
 private theorem getElem_congr_list {l₁ l₂ : List ℕ} {j : ℕ} (h : l₁ = l₂)

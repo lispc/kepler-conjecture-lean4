@@ -44,6 +44,7 @@
 import Kepler.Text.Reduction5Base
 import Kepler.Text.MoreLemma2Island2
 import Kepler.Text.ChainListsL1
+import Kepler.Text.ListKit
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -64,12 +65,6 @@ open Kepler.Text.TameLp (hypermapOfList hypermapOfList_iso_refl
 open Kepler.Assembly (fList eList listOfDarts listPairs GoodList nextEl findFaceDarts)
 
 /-! ## §1 listPairs 私有机器（next_el_list_pairs 的 FST 半边链岛重落） -/
-
-/-- 下标相等时的 getElem 运输（证明无关；rw 跨 index-等式的免疫器）。 -/
-private theorem getElemCon {α : Type*} {l : List α} {a b : ℕ}
-    (ha : a < l.length) (hb : b < l.length) (hab : a = b) :
-    l[a]'ha = l[b]'hb := by
-  subst hab; rfl
 
 /-- `list_pairs` 的逐项式（HOL `nth_list_pairs` 的 rot-1 位移；任意表成立）：
 `(list_pairs s)[j] = (s[j], s[(j+1) % sizel s])`。 -/
@@ -234,21 +229,6 @@ tame_list.hl:5580-5790 的 next_el_cat 族链岛重落（Spine TameList9:123-200
 的直接归纳（少 ~60 行且零 findList 依赖）。 -/
 
 section NextElCatMachine
-
-/-- 非空表 `getLast!` 必是成员（Spine getLastMem TameList10:113）。 -/
-private theorem getLastMem {l : List Dart} (h : l ≠ []) : l.getLast! ∈ l := by
-  have hpos : 0 < l.length := List.length_pos_of_ne_nil h
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_getElem?,
-    List.getElem?_eq_getElem (by omega)]
-  simp
-
-/-- `l[len-1]` 与 `getLast!` 的项级换形（Spine getElemLastGetLast! TameList9:123）。 -/
-private theorem getElemLastGetLast! {l : List Dart} (hpos : 0 < l.length) :
-    l[l.length - 1]'(by omega) = l.getLast! := by
-  have h1 : (l[l.length - 1]? : Option Dart).getD default = l[l.length - 1]'(by omega) := by
-    rw [List.getElem?_eq_getElem (by omega)]
-    rfl
-  rw [List.getLast!_eq_getLast?_getD, List.getLast?_eq_getElem?, h1]
 
 /-- **HOL `indexl_LAST`**（tame_list.hl:5591-:5611；Spine idxOfGetLast TameList9:139）：
 `uniq s ∧ s ≠ [] ⇒ indexl (LAST s) s = sizel s - 1`。 -/
