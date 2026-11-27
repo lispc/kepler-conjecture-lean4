@@ -1771,7 +1771,7 @@ theorem STAB_5I1_SCS_p29 (i j : ℕ) : scsDiag scs5I1.k i j →
     · intro p q
       dsimp only
       have h6 : Periodic2 (csAdj 5 (2 * h0) 6) 5 := periodic2_cs_adj_p22
-      rw [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
+      simp only [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         h6 p q |>.1,
         show psort 5 (p, q + 5) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         h6 p q |>.2]
@@ -1779,7 +1779,7 @@ theorem STAB_5I1_SCS_p29 (i j : ℕ) : scsDiag scs5I1.k i j →
     · intro p q
       dsimp only
       have h6 : Periodic2 (csAdj 5 (2 * h0) 6) 5 := periodic2_cs_adj_p22
-      rw [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
+      simp only [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         h6 p q |>.1,
         show psort 5 (p, q + 5) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         h6 p q |>.2]
@@ -1787,9 +1787,9 @@ theorem STAB_5I1_SCS_p29 (i j : ℕ) : scsDiag scs5I1.k i j →
     · intro p q
       refine ⟨csAdj_swap_p22, csAdj_swap_p22, ?_, ?_⟩
       · have hps : psort 5 (q, p) = psort 5 (p, q) := psort_swap_p20 5 q p
-        rw [hps, csAdj_swap_p22]
+        simp only [hps, csAdj_swap_p22] <;> rfl
       · have hps : psort 5 (q, p) = psort 5 (p, q) := psort_swap_p20 5 q p
-        rw [hps, csAdj_swap_p22]
+        simp only [hps, csAdj_swap_p22]
         exact ⟨rfl, trivial⟩
     · intro p q
       refine ⟨le_refl _, ?_, le_refl _⟩
@@ -1854,7 +1854,7 @@ theorem STAB_5I2_SCS_p29 (i j : ℕ) : scsDiag scs5I2.k i j →
     · intro p q
       dsimp only
       have h6 : Periodic2 (csAdj 5 (2 * h0) 6) 5 := periodic2_cs_adj_p22
-      rw [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
+      simp only [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         h6 p q |>.1,
         show psort 5 (p, q + 5) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         h6 p q |>.2]
@@ -1862,7 +1862,7 @@ theorem STAB_5I2_SCS_p29 (i j : ℕ) : scsDiag scs5I2.k i j →
     · intro p q
       dsimp only
       have h6 : Periodic2 (csAdj 5 (2 * h0) 6) 5 := periodic2_cs_adj_p22
-      rw [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
+      simp only [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         h6 p q |>.1,
         show psort 5 (p, q + 5) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         h6 p q |>.2]
@@ -1870,9 +1870,9 @@ theorem STAB_5I2_SCS_p29 (i j : ℕ) : scsDiag scs5I2.k i j →
     · intro p q
       refine ⟨csAdj_swap_p22, csAdj_swap_p22, ?_, ?_⟩
       · have hps : psort 5 (q, p) = psort 5 (p, q) := psort_swap_p20 5 q p
-        rw [hps, csAdj_swap_p22]
+        simp only [hps, csAdj_swap_p22] <;> rfl
       · have hps : psort 5 (q, p) = psort 5 (p, q) := psort_swap_p20 5 q p
-        rw [hps, csAdj_swap_p22]
+        simp only [hps, csAdj_swap_p22]
         exact ⟨rfl, trivial⟩
     · intro p q
       refine ⟨le_refl _, ?_, le_refl _⟩
@@ -1964,14 +1964,14 @@ theorem STAB_5M3_SCS_p29 (i j : ℕ) : scsDiag scs5M3.k i j →
       fun _ _ hj => False.elim hj, fun _ _ hj => False.elim hj, ?_⟩
     · intro p q
       dsimp only
-      rw [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
+      simp only [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         pb p q |>.1,
         show psort 5 (p, q + 5) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         pb p q |>.2]
       exact ⟨rfl, rfl⟩
     · intro p q
       dsimp only
-      rw [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
+      simp only [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         pb p q |>.1,
         show psort 5 (p, q + 5) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         pb p q |>.2]
@@ -1979,9 +1979,9 @@ theorem STAB_5M3_SCS_p29 (i j : ℕ) : scsDiag scs5M3.k i j →
     · intro p q
       refine ⟨funlist_symm_p29 _ _ _ _ _, funlist_symm_p29 _ _ _ _ _, ?_, ?_, trivial⟩
       · have hps : psort 5 (q, p) = psort 5 (p, q) := psort_swap_p20 5 q p
-        rw [hps, funlist_symm_p29]
+        simp only [hps, funlist_symm_p29] <;> rfl
       · have hps : psort 5 (q, p) = psort 5 (p, q) := psort_swap_p20 5 q p
-        rw [hps, funlist_symm_p29]
+        simp only [hps, funlist_symm_p29] <;> rfl
     · intro p q
       refine ⟨le_refl _, ?_, le_refl _⟩
       show funlistV39 [((0, 1), 2 * h0), ((0, 2), cstab), ((0, 3), cstab),
@@ -2008,6 +2008,9 @@ theorem STAB_5M3_SCS_p29 (i j : ℕ) : scsDiag scs5M3.k i j →
     · intro p h3
       omega
     · intro p hk5
+      show (if psort 5 (i, j) = psort 5 (p, p + 1) then cstab
+        else funlistV39 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+          ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 p (p + 1)) ≤ cstab
       rw [stab5M3_edge_p29 i j p hdd,
         funlist_mod5_p29 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
           ((1, 4), 6), ((2, 4), 6)] (2 * h0) p (p + 1),
@@ -2033,14 +2036,20 @@ theorem STAB_5M3_SCS_p29 (i j : ℕ) : scsDiag scs5M3.k i j →
               p (p + 1))} = {0} := by
         ext p
         simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
-        rw [stab5M3_edge_p29 i j p hdd,
-          ← funlist_mod_p20 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
+        simp only [stab5M3_edge_p29 i j p hdd]
+        rw [← funlist_mod_p20 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
             ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 p (p + 1) (by omega),
           ← funlist_mod_p20 [((0, 1), 2 * h0), ((0, 2), cstab), ((0, 3), cstab),
             ((1, 3), cstab), ((1, 4), cstab), ((2, 4), cstab)] 2 5 p (p + 1) (by omega),
           ← Nat.mod_add_mod p 5 1]
         rw [key (p % 5) (Nat.mod_lt p (by omega))]
         omega
+      show ({p | p < 5 ∧ (2 * h0 < (if psort 5 (i, j) = psort 5 (p, p + 1) then
+              cstab else funlistV39 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6),
+                ((1, 3), 6), ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 p (p + 1)) ∨
+            2 < funlistV39 [((0, 1), 2 * h0), ((0, 2), cstab), ((0, 3), cstab),
+              ((1, 3), cstab), ((1, 4), cstab), ((2, 4), cstab)] 2 5
+              p (p + 1))}.ncard + 5 ≤ 6)
       rw [hS]
       simp
       all_goals norm_num
@@ -2399,7 +2408,10 @@ private theorem la29w2_half_02_lo :
     have e1 : (2 + i) % 3 = (i % 3 + 2) % 3 := by omega
     have e2 : (2 + j) % 3 = (j % 3 + 2) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (2 + i) (2 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq02, la29w2_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2408,7 +2420,10 @@ private theorem la29w2_half_02_lo :
     have e1 : (2 + i) % 3 = (i % 3 + 2) % 3 := by omega
     have e2 : (2 + j) % 3 = (j % 3 + 2) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (2 + i) (2 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq02, la29w2_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2417,7 +2432,10 @@ private theorem la29w2_half_02_lo :
     have e1 : (2 + i) % 3 = (i % 3 + 2) % 3 := by omega
     have e2 : (2 + j) % 3 = (j % 3 + 2) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (2 + i) (2 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq02, la29w2_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2426,13 +2444,14 @@ private theorem la29w2_half_02_lo :
     have e1 : (2 + i) % 3 = (i % 3 + 2) % 3 := by omega
     have e2 : (2 + j) % 3 = (j % 3 + 2) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (2 + i) (2 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq02, la29w2_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -2452,7 +2471,10 @@ private theorem la29w2_half_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq03, la29w2_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2461,7 +2483,10 @@ private theorem la29w2_half_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq03, la29w2_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2470,7 +2495,10 @@ private theorem la29w2_half_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq03, la29w2_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2479,13 +2507,14 @@ private theorem la29w2_half_02_hi :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq03, la29w2_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 4, j % 4} : Set ℕ) = {0, 3} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -2505,7 +2534,10 @@ private theorem la29w2_half_03_lo :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq03, la29w2_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2514,7 +2546,10 @@ private theorem la29w2_half_03_lo :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq03, la29w2_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2523,7 +2558,10 @@ private theorem la29w2_half_03_lo :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq03, la29w2_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2532,13 +2570,14 @@ private theorem la29w2_half_03_lo :
     have e1 : (1 + i) % 4 = (i % 4 + 1) % 4 := by omega
     have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq03, la29w2_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 4, j % 4} : Set ℕ) = {0, 3} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -2559,7 +2598,10 @@ private theorem la29w2_half_03_hi :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq02, la29w2_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2568,7 +2610,10 @@ private theorem la29w2_half_03_hi :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq02, la29w2_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2577,7 +2622,10 @@ private theorem la29w2_half_03_hi :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq02, la29w2_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2586,13 +2634,14 @@ private theorem la29w2_half_03_hi :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq02, la29w2_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -2613,7 +2662,10 @@ private theorem la29w2_half_24_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq02, la29w2_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2622,7 +2674,10 @@ private theorem la29w2_half_24_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq02, la29w2_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2631,7 +2686,10 @@ private theorem la29w2_half_24_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq02, la29w2_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2640,13 +2698,14 @@ private theorem la29w2_half_24_lo :
     have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
     have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
     rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-    interval_cases i % 3 <;> interval_cases j % 3 <;>
+    have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+    have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+    rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq02, la29w2_sing_ne02,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -2666,7 +2725,10 @@ private theorem la29w2_half_24_hi :
     have e1 : (3 + i) % 4 = (i % 4 + 3) % 4 := by omega
     have e2 : (3 + j) % 4 = (j % 4 + 3) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (3 + i) (3 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq03, la29w2_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2675,7 +2737,10 @@ private theorem la29w2_half_24_hi :
     have e1 : (3 + i) % 4 = (i % 4 + 3) % 4 := by omega
     have e2 : (3 + j) % 4 = (j % 4 + 3) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (3 + i) (3 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq03, la29w2_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2684,7 +2749,10 @@ private theorem la29w2_half_24_hi :
     have e1 : (3 + i) % 4 = (i % 4 + 3) % 4 := by omega
     have e2 : (3 + j) % 4 = (j % 4 + 3) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (3 + i) (3 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq03, la29w2_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
@@ -2693,13 +2761,14 @@ private theorem la29w2_half_24_hi :
     have e1 : (3 + i) % 4 = (i % 4 + 3) % 4 := by omega
     have e2 : (3 + j) % 4 = (j % 4 + 3) % 4 := by omega
     rw [← funlist_mod_p20 _ _ _ (3 + i) (3 + j) (by omega), e1, e2]
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;>
       simp [funlistV39, psort, assocdV39, la29w2_pair_eq03, la29w2_sing_ne03,
         Set.mem_insert_iff, Set.mem_singleton_iff]
   · funext i j
-    split
-    · rfl
-    · rfl
+    by_cases h : ({i % 4, j % 4} : Set ℕ) = {0, 3} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -2995,7 +3064,7 @@ theorem PROP_OPP_DIAG_5M3_03_p29 :
     simp only [scs5M3, mkUnadornedV39, peropp2, peropp]
     have e1 := Nat.add_mod 3 i 5
     have e2 := Nat.add_mod 3 j 5
-    rw [e1, e2]
+    simp only [e1, e2]
     try rw [psort5_val_p29]
     try rw [psort5_val_p29]
     try rw [funlist_mod5_p29 [((0, 1), 2 * h0), ((0, 2), cstab), ((0, 3), cstab),
@@ -3005,7 +3074,7 @@ theorem PROP_OPP_DIAG_5M3_03_p29 :
     rcases penta_p29 i with hi | hi | hi | hi | hi <;>
     rcases penta_p29 j with hj | hj | hj | hj | hj <;>
     simp only [hi, hj] <;>
-    simp [funlistV39, psort, assocdV39] <;>
+    simp [funlistV39, psort, assocdV39, hi, hj] <;>
     omega
   -- DISCHARGED: HL definitional expansion of `scs_stab_diag_v39` /
   -- `scs_opp_v39` / `scs_prop_equ_v39` with the `psort` tables
@@ -3023,7 +3092,7 @@ theorem PROP_OPP_DIAG_5M3_02_p29 :
     simp only [scs5M3, mkUnadornedV39, peropp2, peropp]
     have e1 := Nat.add_mod 3 i 5
     have e2 := Nat.add_mod 3 j 5
-    rw [e1, e2]
+    simp only [e1, e2]
     try rw [psort5_val_p29]
     try rw [psort5_val_p29]
     try rw [funlist_mod5_p29 [((0, 1), 2 * h0), ((0, 2), cstab), ((0, 3), cstab),
@@ -3033,7 +3102,7 @@ theorem PROP_OPP_DIAG_5M3_02_p29 :
     rcases penta_p29 i with hi | hi | hi | hi | hi <;>
     rcases penta_p29 j with hj | hj | hj | hj | hj <;>
     simp only [hi, hj] <;>
-    simp [funlistV39, psort, assocdV39] <;>
+    simp [funlistV39, psort, assocdV39, hi, hj] <;>
     omega
   -- DISCHARGED: HL definitional expansion as for the 0-3 twin.
 
