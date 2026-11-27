@@ -119,7 +119,7 @@ import Kepler.TextCapstone
 同轮：`assembly` = **588**（585 native + 标准三，0 `sorryAx`）；
 `the_kepler_conjecture_e2e` = **589**（585 + 标准三 + `sorryAx`）。
 
-窄闭包：**868 模块**（`TextCapstone` 的 741 imports + 依赖），**不含**
+窄闭包：**892 模块**（2026-11-28 结构拆分后；迁移日 868）（`TextCapstone` 的 741 imports + 依赖），**不含**
 CertShards / Top* / Tsk / TaylorSecond / Archive shard；两处
 `Kepler.Graphs` umbrella 已在 `Text/TameSpine/TameList1`、`GoodGraph` 收窄为
 21 个核心 Graph import。完整闭包口径仍是 9,138（`Final`），不受影响。
@@ -153,7 +153,7 @@ LEAN=$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean
 $LEAN -M 24576 -j 1 -o .lake/build/lib/lean/Kepler/TextCapstone.olean Kepler/TextCapstone.lean
 ```
 
-探针（在 Text 锥 868 模块全部有 olean 后）：
+探针（在 Text 锥 892 模块全部有 olean 后）：
 
 ```lean
 import Kepler.TextCapstone

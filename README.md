@@ -85,8 +85,8 @@ in `PLAN.md` §5. Pure Lean compilation work runs on the baseline laptop.
 
 > **2026-11-27 toolchain switch (user ruling)**: the repo now defaults to
 > **Lean 4.36.0 + Mathlib `fc4f59e`**, with a **Text-only** default target
-> (`KeplerText`, root `Kepler.TextCapstone`, 868-module closure). The **Text cone
-> is fully compiled (868/868 oleans)** and
+> (`KeplerText`, root `Kepler.TextCapstone`, 892-module closure). The **Text cone
+> is fully compiled (892/892 oleans)** and
 > `#print axioms Kepler.Assembly.textCapstone` =
 > `[propext, Classical.choice, Quot.sound]` (no `sorryAx`, no native). The
 > 589-face / 48-sorry figures below are the **4.32 legacy artifact** (preserved in
@@ -96,8 +96,8 @@ in `PLAN.md` §5. Pure Lean compilation work runs on the baseline laptop.
 The end-to-end object `Kepler.the_kepler_conjecture_e2e` stands. Its live axiom
 face is **589 lines** = **585 `native_decide` graph shard axioms** (the declared
 trust base, frozen 2026-11-09: 580 shard-range + 5 tri-single-seed, two shapes
-only) + `propext` + `Classical.choice` + `Quot.sound` + `sorryAx` (**53 cone
-sorries = 52 `nli*` + 1 hLP, all in Assembly; Text layer 0** — the only real
+only) + `propext` + `Classical.choice` + `Quot.sound` + `sorryAx` (**48 cone
+sorries = 47 `nli*` + 1 hLP, all in Assembly; Text layer 0** — the only real
 debt; baseline AO `06285994`, 2026-11-15).
 
 **Terminal standard (user ruling 2026-11-06, `AGENTS.md` §1)**: no worse than

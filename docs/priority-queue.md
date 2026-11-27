@@ -17,11 +17,11 @@
 > 本文件只保留当前基线、真实在飞、可执行队列、待裁决和最近日志。
 
 > **2026-11-27 工具链迁移（用户裁决）**：默认已切 **Lean 4.36.0** + Mathlib
-> `fc4f59e`；默认构建 = Text-only `KeplerText`（`Kepler.TextCapstone`，闭包 868
-> 模块）。本文件下述 589 / 48-sorry 指标是 **4.32 legacy artifact** 的口径
+> `fc4f59e`；默认构建 = Text-only `KeplerText`（`Kepler.TextCapstone`，闭包 892
+> 模块；2026-11-28 结构重构前为 868）。本文件下述 589 / 48-sorry 指标是 **4.32 legacy artifact** 的口径
 > （`lean/.lake-432/` 保留 + git 历史），4.36 下 NLI/LP/Tsk/CertShards 不默认编译。
 > 迁移细节与构建账本见 [`MIGRATION-436.md`](MIGRATION-436.md)。
-> **2026-11-27 收线**：4.36 Text 锥 **868/868 oleans**；
+> **2026-11-27 收线**：4.36 Text 锥 **892/892 oleans**（2026-11-28 结构重构后）；
 > `#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`。
 
 **当前实测（2026-11-27 仪器重跑，基线 AR）：仓面 SORRIED 48（`4bcbd7ad`），根面 589 = 585 native + 标准三 + `sorryAx`。历史：基线 AQ @`e4c384e6`（2026-11-18）51；wt2A 49（`1ec06b28`）；wt1 48（`4bcbd7ad`）**：
@@ -270,6 +270,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-28（代码整理五连：A3 / B5 / B3 / C1a / C1b；用户指示「你自己安排 sub agents 做」）**：
+  ① **A3 `42812b30`**：删 `reprove-legacy-unsafe`（唯一 `rm -rf .lake/build`，4.36 下会清空 868 个锥 olean）；`Kepler` lib 保留（单模块 target 提供者），lakefile 明写 DO NOT BUILD；`check_acceptance_targets.py` 守卫强化为 5 条断言（22 PASS）。
+  ② **B5 `976ad111`**：95 个零引用死叶模块（111,483 行）`git mv` → `lean/legacy/`（全 R100）；13 个候选因被生成物/生成器/`auto_gate` 根引用而保留；悬空 import 0，闭包逐元素不变。
+  ③ **B3 `d3c952df`**：16 组重复引理 → `Kepler.Text.ListKit`；47 模块 +243/−510，净删 53 条声明；49/49 编译目标 PASS，探针标准三。
+  ④ **C1a `cbe8273d` / C1b `64634c92`**：8 个 >10k 行文件拆成 23 个 part + 8 个 shim，模块名与下游 import 不变；声明多重集逐文件相等；310 条 private 提升；22+10 模块编译 PASS。
+  ⑤ **口径**：Text 锥 **892 模块 / 681,376 行 / 892 oleans**（迁移日 868 / 680,239）；`Kepler.TextCapstone` 重编 7.0 s，`#print axioms` 仍 `[propext, Classical.choice, Quot.sound]`；SORRIED 48 / 根面 589 不变。4.32 仪器基线未重跑（B3 净删 37 声明，复跑时可能小幅漂移）。
 
 
 > 当前仅保留最近 **20 个日期条目**；迁出的旧窗口原文见

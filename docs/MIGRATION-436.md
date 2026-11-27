@@ -1,6 +1,7 @@
 # Lean 4.36 迁移报告（MIGRATION-436）
 
-> 状态：**切换完成；Text 锥 868/868 全部编译通过，`textCapstone` 验收 = 标准三**
+> 状态：**切换完成（2026-11-27）；Text 锥 868/868 全部编译通过，`textCapstone` 验收 = 标准三；
+> 2026-11-28 结构重构后为 892/892，见 §9**
 > （2026-11-27）。用户裁决：停掉 4.36 precompile / Tsk replay，直接升级 4.36；
 > 默认只编 Text；NLI/LP/Tsk/CertShards/tame-graph 视作 legacy。
 > 本文只记录迁移本身；实时账本仍是 `docs/priority-queue.md`。
@@ -11,7 +12,7 @@
 
 主仓从 **Lean 4.32.2 + Mathlib v4.32.2** 切到 **Lean 4.36.0 + Mathlib `fc4f59e`**
 （master-2026-11-14-46），默认构建目标改为 `KeplerText`（root = `Kepler.TextCapstone`，
-闭包 **868 模块 / 680,239 行**）。**Text 锥 868/868 oleans 已齐**；
+闭包 **868 模块 / 680,239 行**；2026-11-28 结构重构后 **892 模块 / 681,376 行**，见 §9）。**Text 锥 868/868 oleans 已齐**；
 `#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`
 （无 `sorryAx` / native）。4.32 的 589 根面 / 48 sorry 体系完整保留在
 `lean/.lake-432/` 与 git 历史里，不默认编译。
@@ -270,3 +271,25 @@ $LEAN -M 8192 /tmp/textcap436.lean
   若未来把 capstone 的证明路径接到这些文件上，需要重新审计。
 - `state.tsv` 里 60 条 FAIL 记录是历史（首轮 4.36 语义差异），全部已修复并重编；
   当前状态以 868 个 olean + 探针输出为准。
+
+---
+
+## 9. 2026-11-28 结构重构（迁移后变更）
+
+迁移完成后按用户指示做五项代码整理（A3 / B5 / B3 / C1a / C1b），均不改变任何陈述、定义或信任类别。
+
+| 项 | commit | 内容 | 结果 |
+|---|---|---|---|
+| A3 | `42812b30` | 拆除全树构建误触扳机 | 删 `reprove-legacy-unsafe`（唯一 `rm -rf .lake/build` 配方）；`Kepler` lib 保留为单模块 target 提供者，lakefile 明写 DO NOT BUILD；静态闸强化为 5 条断言 |
+| B5 | `976ad111` | 95 个零引用死叶模块 `git mv` → `lean/legacy/` | 111,483 行，全 R100；`lean/legacy/README.md` 映射表；13 个候选因被生成物/生成器/闸根引用而保留 |
+| B3 | `d3c952df` | 16 组重复引理去重到 `Kepler.Text.ListKit` | 47 模块 +243/−510，净删 53 条声明；公开 API 仅删 `Reduction1.getElemBangH`（唯一消费者已改） |
+| C1a | `cbe8273d` | LocalAuto35 / PackingAuto25 / PackingAuto22 / PackingAuto24 / PackingAuto21 拆 16 个 part | 模块名与下游 import 不变；296 条 private 提升；声明多重集逐文件相等 |
+| C1b | `64634c92` | Hypermap / LocalConcl / TameLp 拆 7 个 part | 声明多重集 681 / 188 / 485 相等；14 条 private 提升 |
+
+结果口径（2026-11-28 实测）：
+
+- Text 锥：**892 模块 / 681,376 行 / 892 oleans**（迁移日 868 / 680,239；差 = 23 个 part + `ListKit` 的头部/前导行，净删重复声明 53 条）。
+- `Kepler.TextCapstone` 重编 **7.0 s**；`#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`（无 `sorryAx`）。
+- 静态闸：`check_acceptance_targets.py` PASS（default closure 892、Final closure 9,162）；`sorry_census.py --check` PASS（SORRIED=48 不变）。
+- 4.32 根面 589/48 不受影响；NLI / Interval / LP 代码零语义改动。
+- 4.32 仪器基线（`docs/e2e-reachability-map.tsv` 的 K_REACH 315,346 等）未重跑；B3 净删 37 个声明，复跑时可能有小幅漂移。

@@ -18,10 +18,13 @@
      —— 我们这半边已于 2026-11-06 追平；Isabelle 用 8 条 `by eval` 做枚举）。
 > **2026-11-27 迁移（用户裁决）**：主仓默认工具链 = **Lean 4.36.0**（Mathlib
 > `fc4f59e577fe`），默认构建 = Text-only `KeplerText`（root `Kepler.TextCapstone`，
-> 闭包 868 模块）。本节 589 / 48-sorry 验收式是 **4.32 legacy artifact** 的口径
+> 闭包 892 模块）。本节 589 / 48-sorry 验收式是 **4.32 legacy artifact** 的口径
 > （`lean/.lake-432/` 保留 + git 历史）；NLI/LP/Tsk/CertShards 不再默认编译。
-> **Text 锥 868/868 oleans 已编过**；`#print axioms Kepler.Assembly.textCapstone`
+> **Text 锥 892/892 oleans 已编过**；`#print axioms Kepler.Assembly.textCapstone`
 > = `[propext, Classical.choice, Quot.sound]`（无 `sorryAx`）。详见 `docs/MIGRATION-436.md`。
+> **2026-11-28 结构重构（A3/B3/B5/C1a/C1b，陈述与信任零变化）**：Text 锥 868→**892** 模块
+> （23 个 part + `Kepler.Text.ListKit`；95 个零引用死叶移入 `lean/legacy/`），净删 53 条重复
+> 声明；`#print axioms` 仍为标准三。
 
 - 当前根面 **589 = 585 native + 标准三 + `sorryAx`**。**585 是信任基座，不是债**
   （基线 T `52275a1c`，2026-11-09 定格：580 shard-range + 5 tri-single-seed，仅 2 种形状；
