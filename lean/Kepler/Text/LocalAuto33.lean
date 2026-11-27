@@ -3212,6 +3212,9 @@ private theorem STAB_PE_ROT_p33 :
     exact csAdj_rot_p33 2 (2 * h0) i j
   · funext i j
     simp only [scsPropEquV39, scsStabDiagV39, scs4I1, mkUnadornedV39]
+    show (if psort 4 (1, 3) = psort 4 (1 + i, 1 + j) then cstab
+        else csAdj 4 (2 * h0) 6 (1 + i) (1 + j)) =
+      (if psort 4 (0, 2) = psort 4 (i, j) then cstab else csAdj 4 (2 * h0) 6 i j)
     by_cases hps : psort 4 (0, 2) = psort 4 (i, j)
     · rw [if_pos ((psort_shift_p33 i j).mpr hps), if_pos hps]
     · rw [if_neg (fun hc => hps ((psort_shift_p33 i j).mp hc)), if_neg hps]
@@ -3376,7 +3379,10 @@ private theorem la33slice_cA_4I1_02 (i j : ℕ) :
   have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
   have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02,
         la33slice_set02s]
 
@@ -3391,7 +3397,10 @@ private theorem la33slice_cB_4I1_02 (i j : ℕ) :
   have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
   have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02,
         la33slice_set02s]
 
@@ -3406,7 +3415,7 @@ private theorem la33slice_half_4I1_02_lo :
   · funext i j; exact la33slice_cA_4I1_02 i j
   · funext i j; exact la33slice_cB_4I1_02 i j
   · funext i j; exact la33slice_cB_4I1_02 i j
-  · funext i j; split <;> rfl
+  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3422,7 +3431,10 @@ private theorem la33slice_cA_4I1_02hi (i j : ℕ) :
   have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
   have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02,
         la33slice_set02s]
 
@@ -3437,7 +3449,10 @@ private theorem la33slice_cB_4I1_02hi (i j : ℕ) :
   have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
   have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02,
         la33slice_set02s]
 
@@ -3452,7 +3467,7 @@ private theorem la33slice_half_4I1_02_hi :
   · funext i j; exact la33slice_cA_4I1_02hi i j
   · funext i j; exact la33slice_cB_4I1_02hi i j
   · funext i j; exact la33slice_cB_4I1_02hi i j
-  · funext i j; split <;> rfl
+  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3470,7 +3485,10 @@ private theorem la33slice_cA_4M2_13 (i j : ℕ) :
   have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
   have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02,
         la33slice_set02s]
 
@@ -3485,7 +3503,10 @@ private theorem la33slice_cB_4M2_13 (i j : ℕ) :
   have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
   have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02,
         la33slice_set02s]
 
@@ -3500,7 +3521,7 @@ private theorem la33slice_half_4M2_13_lo :
   · funext i j; exact la33slice_cA_4M2_13 i j
   · funext i j; exact la33slice_cB_4M2_13 i j
   · funext i j; exact la33slice_cB_4M2_13 i j
-  · funext i j; split <;> rfl
+  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3512,7 +3533,10 @@ private theorem la33slice_cA_4M2_13hi (i j : ℕ) :
   have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
   have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
   rw [← funlist_mod_p20 _ _ _ i j (by omega)]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02,
         la33slice_set02s]
 
@@ -3523,7 +3547,10 @@ private theorem la33slice_cB_4M2_13hi (i j : ℕ) :
   have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
   have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
   rw [← funlist_mod_p20 _ _ _ i j (by omega)]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02,
         la33slice_set02s]
 
@@ -3537,7 +3564,7 @@ private theorem la33slice_half_4M2_13_hi :
   · funext i j; exact la33slice_cA_4M2_13hi i j
   · funext i j; exact la33slice_cB_4M2_13hi i j
   · funext i j; exact la33slice_cB_4M2_13hi i j
-  · funext i j; split <;> rfl
+  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3556,7 +3583,10 @@ private theorem la33slice_cA_4M3_13 (i j : ℕ) :
   have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
   have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_cB_4M3_13 (i j : ℕ) :
@@ -3569,7 +3599,10 @@ private theorem la33slice_cB_4M3_13 (i j : ℕ) :
   have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
   have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_half_4M3_13_lo :
@@ -3583,7 +3616,7 @@ private theorem la33slice_half_4M3_13_lo :
   · funext i j; exact la33slice_cA_4M3_13 i j
   · funext i j; exact la33slice_cB_4M3_13 i j
   · funext i j; exact la33slice_cB_4M3_13 i j
-  · funext i j; split <;> rfl
+  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3598,7 +3631,10 @@ private theorem la33slice_cA_4M3_13hi (i j : ℕ) :
   have e1 : (2 + i) % 3 = (i % 3 + 2) % 3 := by omega
   have e2 : (2 + j) % 3 = (j % 3 + 2) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (2 + i) (2 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_cB_4M3_13hi (i j : ℕ) :
@@ -3611,7 +3647,10 @@ private theorem la33slice_cB_4M3_13hi (i j : ℕ) :
   have e1 : (2 + i) % 3 = (i % 3 + 2) % 3 := by omega
   have e2 : (2 + j) % 3 = (j % 3 + 2) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (2 + i) (2 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_half_4M3_13_hi :
@@ -3625,7 +3664,7 @@ private theorem la33slice_half_4M3_13_hi :
   · funext i j; exact la33slice_cA_4M3_13hi i j
   · funext i j; exact la33slice_cB_4M3_13hi i j
   · funext i j; exact la33slice_cB_4M3_13hi i j
-  · funext i j; split <;> rfl
+  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3641,7 +3680,10 @@ private theorem la33slice_cA_4M4_13 (i j : ℕ) :
   have e1 : (2 + i) % 3 = (i % 3 + 2) % 3 := by omega
   have e2 : (2 + j) % 3 = (j % 3 + 2) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (2 + i) (2 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_cB_4M4_13 (i j : ℕ) :
@@ -3654,7 +3696,10 @@ private theorem la33slice_cB_4M4_13 (i j : ℕ) :
   have e1 : (2 + i) % 3 = (i % 3 + 2) % 3 := by omega
   have e2 : (2 + j) % 3 = (j % 3 + 2) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (2 + i) (2 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_half_4M4_13_lo :
@@ -3668,7 +3713,7 @@ private theorem la33slice_half_4M4_13_lo :
   · funext i j; exact la33slice_cA_4M4_13 i j
   · funext i j; exact la33slice_cB_4M4_13 i j
   · funext i j; exact la33slice_cB_4M4_13 i j
-  · funext i j; split <;> rfl
+  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3681,7 +3726,10 @@ private theorem la33slice_cA_4M4_13hi (i j : ℕ) :
   have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
   have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
   rw [← funlist_mod_p20 _ _ _ i j (by omega)]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_cB_4M4_13hi (i j : ℕ) :
@@ -3692,7 +3740,10 @@ private theorem la33slice_cB_4M4_13hi (i j : ℕ) :
   have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
   have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
   rw [← funlist_mod_p20 _ _ _ i j (by omega)]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_half_4M4_13_hi :
@@ -3705,7 +3756,7 @@ private theorem la33slice_half_4M4_13_hi :
   · funext i j; exact la33slice_cA_4M4_13hi i j
   · funext i j; exact la33slice_cB_4M4_13hi i j
   · funext i j; exact la33slice_cB_4M4_13hi i j
-  · funext i j; split <;> rfl
+  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3719,7 +3770,10 @@ private theorem la33slice_cA_4M4_02 (i j : ℕ) :
   have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
   have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
   rw [← funlist_mod_p20 _ _ _ i j (by omega)]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_cB_4M4_02 (i j : ℕ) :
@@ -3730,7 +3784,10 @@ private theorem la33slice_cB_4M4_02 (i j : ℕ) :
   have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
   have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
   rw [← funlist_mod_p20 _ _ _ i j (by omega)]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_half_4M4_02_lo :
@@ -3743,7 +3800,7 @@ private theorem la33slice_half_4M4_02_lo :
   · funext i j; exact la33slice_cA_4M4_02 i j
   · funext i j; exact la33slice_cB_4M4_02 i j
   · funext i j; exact la33slice_cB_4M4_02 i j
-  · funext i j; split <;> rfl
+  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3758,7 +3815,10 @@ private theorem la33slice_cA_4M4_02hi (i j : ℕ) :
   have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
   have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_cB_4M4_02hi (i j : ℕ) :
@@ -3771,7 +3831,10 @@ private theorem la33slice_cB_4M4_02hi (i j : ℕ) :
   have e1 : (1 + i) % 3 = (i % 3 + 1) % 3 := by omega
   have e2 : (1 + j) % 3 = (j % 3 + 1) % 3 := by omega
   rw [← funlist_mod_p20 _ _ _ (1 + i) (1 + j) (by omega), e1, e2]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_half_4M4_02_hi :
@@ -3785,7 +3848,7 @@ private theorem la33slice_half_4M4_02_hi :
   · funext i j; exact la33slice_cA_4M4_02hi i j
   · funext i j; exact la33slice_cB_4M4_02hi i j
   · funext i j; exact la33slice_cB_4M4_02hi i j
-  · funext i j; split <;> rfl
+  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3799,7 +3862,10 @@ private theorem la33slice_cA_4M5_13 (i j : ℕ) :
   have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
   have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
   rw [← funlist_mod_p20 _ _ _ i j (by omega)]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_cB_4M5_13 (i j : ℕ) :
@@ -3810,7 +3876,10 @@ private theorem la33slice_cB_4M5_13 (i j : ℕ) :
   have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
   have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
   rw [← funlist_mod_p20 _ _ _ i j (by omega)]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_half_4M5_13_lo :
@@ -3823,7 +3892,7 @@ private theorem la33slice_half_4M5_13_lo :
   · funext i j; exact la33slice_cA_4M5_13 i j
   · funext i j; exact la33slice_cB_4M5_13 i j
   · funext i j; exact la33slice_cB_4M5_13 i j
-  · funext i j; split <;> rfl
+  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3836,7 +3905,10 @@ private theorem la33slice_cA_4M5_13hi (i j : ℕ) :
   have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
   have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
   rw [← funlist_mod_p20 _ _ _ i j (by omega)]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_cB_4M5_13hi (i j : ℕ) :
@@ -3847,7 +3919,10 @@ private theorem la33slice_cB_4M5_13hi (i j : ℕ) :
   have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
   have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
   rw [← funlist_mod_p20 _ _ _ i j (by omega)]
-  interval_cases i % 3 <;> interval_cases j % 3 <;>
+  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
+  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
+  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
+    simp only [h, h'] <;>
     simp [csAdj, funlistV39, psort, assocdV39, la33slice_set02, la33slice_set02s]
 
 private theorem la33slice_half_4M5_13_hi :
@@ -3860,7 +3935,7 @@ private theorem la33slice_half_4M5_13_hi :
   · funext i j; exact la33slice_cA_4M5_13hi i j
   · funext i j; exact la33slice_cB_4M5_13hi i j
   · funext i j; exact la33slice_cB_4M5_13hi i j
-  · funext i j; split <;> rfl
+  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
   · rfl
   · rfl
   · rfl
@@ -3935,7 +4010,10 @@ theorem BB_4I3_IMP_4T4_p33 (v : ℕ → V3)
     simp only [scsStabDiagV39, scs4I3, scs4T4, mkUnadornedV39, funlistV39, psort]
     have h1 : i % 4 < 4 := Nat.mod_lt i (by omega)
     have h2 : j % 4 < 4 := Nat.mod_lt j (by omega)
-    interval_cases i % 4 <;> interval_cases j % 4 <;> simp [assocdV39]
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;> simp [assocdV39, h, h']
 
 /-- HOL `STAB_4I3_SCS` (AUEAHEH.hl:274). -/
 theorem STAB_4I3_SCS_p33 (i j : ℕ) (h : scsDiag scs4I3.k i j) :
@@ -4191,7 +4269,10 @@ theorem BB_4I3_IMP_BB_4M6_p33 (v : ℕ → V3) (hbb : BBsV39 scs4I3 v)
     simp only [scs4M6', scs4I3, mkUnadornedV39, funlistV39, psort]
     have h1 : i % 4 < 4 := Nat.mod_lt i (by omega)
     have h2 : j % 4 < 4 := Nat.mod_lt j (by omega)
-    interval_cases i % 4 <;> interval_cases j % 4 <;> simp [assocdV39] <;>
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;> simp [assocdV39, h, h'] <;>
       first | exact sqrt8_LE_CSTAB | simp
 
 /-- HOL `MM_4I3_IMP_4M6` (AUEAHEH.hl:581). Proved modulo
@@ -4300,7 +4381,10 @@ theorem BB_4M2_IMP_BB_4M6_p33 (v : ℕ → V3) (hbb : BBsV39 scs4M2 v)
     simp only [scs4M6', scs4M2, mkUnadornedV39, funlistV39, psort]
     have h1 : i % 4 < 4 := Nat.mod_lt i (by omega)
     have h2 : j % 4 < 4 := Nat.mod_lt j (by omega)
-    interval_cases i % 4 <;> interval_cases j % 4 <;> simp [assocdV39]
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;> simp [assocdV39, h, h']
 
 /-- HOL `MM_4M2_IMP_4M6` (AUEAHEH.hl:836). Proved modulo
 `BB_4M2_IMP_BB_4M6_p33`. -/
@@ -4507,7 +4591,10 @@ theorem BB_4M3_IMP_BB_4M6_p33 (v : ℕ → V3) (hbb : BBsV39 scs4M3' v)
     simp only [scs4M6', scs4M3', mkUnadornedV39, funlistV39, psort]
     have h1 : i % 4 < 4 := Nat.mod_lt i (by omega)
     have h2 : j % 4 < 4 := Nat.mod_lt j (by omega)
-    interval_cases i % 4 <;> interval_cases j % 4 <;> simp [assocdV39]
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;> simp [assocdV39, h, h']
 
 /-- HOL `MM_4M3_IMP_4M6` (AUEAHEH.hl:1292). Proved modulo
 `BB_4M3_IMP_BB_4M6_p33`. -/
@@ -4719,7 +4806,10 @@ theorem BB_4M4_IMP_BB_4M7_p33 (v : ℕ → V3) (hbb : BBsV39 scs4M4' v)
     simp only [scs4M7, scs4M4', mkUnadornedV39, funlistV39, psort]
     have h1 : i % 4 < 4 := Nat.mod_lt i (by omega)
     have h2 : j % 4 < 4 := Nat.mod_lt j (by omega)
-    interval_cases i % 4 <;> interval_cases j % 4 <;> simp [assocdV39]
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;> simp [assocdV39, h, h']
 
 /-- HOL `MM_4M4_IMP_4M7` (AUEAHEH.hl:2347). Proved modulo
 `BB_4M4_IMP_BB_4M7_p33`. -/
@@ -4914,7 +5004,10 @@ theorem BB_4M5_IMP_BB_4M8_p33 (v : ℕ → V3) (hbb : BBsV39 scs4M5' v)
     simp only [scs4M8, scs4M5', mkUnadornedV39, funlistV39, psort]
     have h1 : i % 4 < 4 := Nat.mod_lt i (by omega)
     have h2 : j % 4 < 4 := Nat.mod_lt j (by omega)
-    interval_cases i % 4 <;> interval_cases j % 4 <;> simp [assocdV39]
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;> simp [assocdV39, h, h']
 
 /-- HOL `MM_4M5_IMP_4M8` (AUEAHEH.hl:2729). Proved modulo
 `BB_4M5_IMP_BB_4M8_p33`. -/
@@ -5107,7 +5200,10 @@ theorem BB_4M6_IMP_4T5_p33 (v : ℕ → V3)
     simp only [scsStabDiagV39, scs4M6', scs4T5, mkUnadornedV39, funlistV39, psort]
     have h1 : i % 4 < 4 := Nat.mod_lt i (by omega)
     have h2 : j % 4 < 4 := Nat.mod_lt j (by omega)
-    interval_cases i % 4 <;> interval_cases j % 4 <;> simp [assocdV39]
+    have hc : i % 4 = 0 ∨ i % 4 = 1 ∨ i % 4 = 2 ∨ i % 4 = 3 := by omega
+    have hd : j % 4 = 0 ∨ j % 4 = 1 ∨ j % 4 = 2 ∨ j % 4 = 3 := by omega
+    rcases hc with h | h | h | h <;> rcases hd with h' | h' | h' | h' <;>
+      simp only [h, h'] <;> simp [assocdV39, h, h']
 
 /-- HOL `MM_4M6_IMP_4T5` (AUEAHEH.hl:2729). Proved modulo
 `BB_4M6_IMP_4T5_p33`. -/
