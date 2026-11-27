@@ -66,15 +66,6 @@ theorem beqProdDerivedEq (b a : Dart) :
     @BEq.beq Dart instBEqProd b a = @BEq.beq Dart instBEqOfDecidableEq b a := by
   have h2 : @BEq.beq Dart instBEqOfDecidableEq b a = decide (b = a) := rfl
   rw [h2]
-  by_cases h : b = a
-  · have h1 : @BEq.beq Dart instBEqProd b a = true :=
-      (@beq_iff_eq Dart instBEqProd _ b a).mpr h
-    rw [h1]
-    exact (decide_eq_true h).symm
-  · have h1 : @BEq.beq Dart instBEqProd b a = false :=
-      (@beq_eq_false_iff_ne Dart instBEqProd _ b a).mpr h
-    have hd : decide (b = a) = false := decide_eq_false_iff_not.mpr h
-    rw [h1, hd]
 
 /-- `idxOf` 跨实例逐元素等式。 -/
 theorem idxOfInstEq (a : Dart) (s : List Dart) :
@@ -94,7 +85,7 @@ theorem iterateInstEq (s : List Dart) (x : Dart) :
       = (@nextEl Dart instBEqOfDecidableEq s)^[n] x
   | 0 => rfl
   | n + 1 => by
-    rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
+    rw [Function.iterate_succ_apply',
       iterateInstEq s x n,
       nextElInstEq s ((@nextEl Dart instBEqOfDecidableEq s)^[n] x)]
 
