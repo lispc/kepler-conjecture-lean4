@@ -49,10 +49,6 @@ theorem splitAtRecInstEq (c : Dart) (bs as : List Dart) :
       = (if @BEq.beq Dart instBEqOfDecidableEq a c then (bs, as)
         else @Kepler.Graphs.splitAtRec Dart instBEqOfDecidableEq c (bs ++ [a]) as)
     rw [beqProdDerivedEq a c]
-    by_cases h : @BEq.beq Dart instBEqOfDecidableEq a c = true
-    · rw [if_pos h, if_pos h]
-    · rw [if_neg h, if_neg h]
-      exact ih (bs ++ [a])
 
 /-- `splitAt` 的跨实例逐点等式。 -/
 theorem splitAtInstEq (c : Dart) (as : List Dart) :
