@@ -76,6 +76,21 @@
 - [`statement-fix-proposals.md`](statement-fix-proposals.md) — SF 通道提案账本
   （顶部有编号索引；正文 6,121 行，拆分延后）。
 
+### 收工准备（wrapup，2026-11-27）
+
+- [`wrapup-plan.md`](wrapup-plan.md) — **收工步骤规划**（方向已批；条件 capstone +
+  跨系统组合 + 48 条义务 manifest；Probe A = PASS，§3）。
+- [`wrapup/INTERFACES-LP.md`](wrapup/INTERFACES-LP.md) — LP 接口/状态（43,078 终端、
+  42,889 bound 0 闭合、189 infeas 已闭、b2 49×、池 193、未来 P0–P5）。
+- [`wrapup/INTERFACES-NLI.md`](wrapup/INTERFACES-NLI.md) — NLI 接口/状态（47 条 =
+  38 rest + 4 tsk + 1 cell3 + 4 直挂；路线/资产/负结果/重启门槛）。
+- [`wrapup/REPRODUCE.md`](wrapup/REPRODUCE.md) — 复现指南（4.32 根面 589、
+  条件 capstone 588、补池、585 复核；4.36 CQITNPEA/CertP 边界）。
+- [`wrapup/TOP-KERNEL-106.tsv`](wrapup/TOP-KERNEL-106.tsv) — 106 个 `Top*Shard`
+  逐件表（104 OK + 2 BUDGET_CAP；9 件抽样公理）。
+- [`obligations.tsv`](obligations.tsv) — 48 条义务 DRAFT（47 `nli*` + hLP；
+  HOL 映射与 hash 待 W2 填）。
+
 ### 数学架构 / 陈述保真
 
 - [`architecture.md`](architecture.md) — 证书格式、流水线、信任模型。
