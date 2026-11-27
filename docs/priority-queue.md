@@ -82,6 +82,7 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `capstone-probe-w1`（Probe A） | **完成：PASS（2026-11-27；`bba8fa76`/`8f8c06ab`；证据快照 capstone-probe-w1）** | 条件 capstone `kepler_of_computational_half` / `assembly` = **588 = 585 native + 标准三、无 `sorryAx`**；`textCapstone` = 标准三。`ComputationalHalf` 保持 2 字段、48 义务不变。主仓 4.32 `.lake` 补 `Pent` + `HullT5..T15`；fresh Assembly 49.19 s / 9.50 GB，装回 `.lake`（旧件备份 `/tmp`） |
 | `native-decide-research-w1` | **完成：维持 585；不做（2026-11-27；主仓零改动；快照 63 文件 / SHA）** | 85–91 h 只省 **1.4–2.5 h（2–3%）**，最好 6.4 h（7%）；Tsk native **12× 慢**（IR 解释器）、W1DC 无差、重件负收益；全族 ~715 h（8× 更差）、**+~44k 公理**；Top+GoodList +305 公理省 2.5 h 但信任回退。结论：**维持 585**；UNRESOLVED：W1DC 整箱未硬测、Shard1/Hull native-all 为 kill 上限 |
 | `tsk-opt-m2b-w1`（S1/S2 WORKORDER） | **完成：S2 核内义务判死（2026-11-27；零 Lean；主仓零改动）** | cell 粒度 4,575 叶 **84.1% `lb ≤ 0`**（中位 −1.77e-2）+ **64/199 shard d2 fail**（2,037 叶无表）；叶粒度 **+36.7 h → 52 h（8.2×）**；S2 只能核外/条件 ⇒ 与 589 无条件验收冲突；S1 可闭（200–280 行）；T0/T1 暂缓；等用户裁 A/B/C/D |
 | `lean436-census-w1`（round 2） | **完成（2026-11-27；1,024 目标）** | 13/13 修复重编 RC=0 + 6 直接下游 OK = **19 OK**；新增 **4 blockers**：PackingAuto13(979)、ConformingAuto8(553)、ConformingAuto14(552)、Wt1MatanDDAnti(250，门住 231 W1DC)；CertP 仍 BLOCKED；round 3 待这批修完 |
@@ -262,6 +263,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 > 当前仅保留最近 **20 个日期条目**；迁出的旧窗口原文见
 > [`history/changelog-archive-3.md`](history/changelog-archive-3.md)。
 > 续号有缺号与历史重叠，以日期条目和 commit 为准，不按续号推测完整性。
+
+- **2026-11-27（Probe A PASS；W5 LP/NLI 接口文档落库；续1649）**：
+  ① **条件 capstone 实测**：`kepler_of_computational_half` / `assembly` = **588 = 585 native + 标准三**，**无 `sorryAx`**；`textCapstone` = 标准三。⇒ `ComputationalHalf` 保持 `hNL`/`hLP` 两字段，48 条义务不变；589 根面的 `sorryAx` 恰被条件化移除。证据 `~/c17_backup/lane_snapshots/capstone-probe-w1/`（`DELIVERY.md`、`Probe.lean`、`evidence/`）。
+  ② **环境修复**：主仓 4.32 `.lake` 缺 `Graphs/ArchiveData/Pent.olean`（重编 1,756 s / 20.86 GB 峰值，单槽）与 `C1965189142aHullT5..T15.olean`（串行：T5 1,032 / T6 1,298 / T7 850 / T8 620 / T9 222 / T10 318 / T11 436 / T12 404 / T13 407 / T14 308 / T15 131 s；峰值 8.8–11.8 GB）。fresh `Assembly.olean` **49.19 s / 9.50 GB / 12,766,368 B**，装回 `.lake`（旧件备份 `/tmp/capstone_probe/backup/`；`LEAN_PATH` 岛因 §7.1-19 独占解析不可直喂）。后续大件缺失先报告，不无界重建整池。
+  ③ **文档**：`docs/wrapup-plan.md` §3 回填 PASS（`bba8fa76`）；`docs/wrapup/INTERFACES-LP.md`（W5，`6193c13b`，含 b2 ERRATA E8）；`docs/wrapup/INTERFACES-NLI.md`（W5，`8f8c06ab`，47/47 名单与 `obligations.tsv` 对表）。
+  ④ **账不动**：SORRIED 48 / AXIOM 585 / 根面 589 不变；`obligations.tsv` 仍为 DRAFT，等仪器重跑后由 W2 填 HOL 映射与 hash。
 
 - **2026-11-27（LP scout 收线：NO-GO-NOW；42,889 叶 0 闭合 / 715 CPU·h / 987 GB / +1 TB 闭包；续1648）**：
   ① **判词**：`NO-GO-NOW`。不是预算不足，是**验收方式自毁**——全关后根面 import 闭包 +1 TB，`#print axioms` 跑不起来；部分关减 `sorryAx` 恒为 0（全有全无）。**推荐不带 LP 收工**，hLP 作为 48 条义务之一。
