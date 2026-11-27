@@ -43,7 +43,7 @@ kepler-conjecture-lean4/
 ├── README.md / README.zh.md
 ├── PLAN.md                 # 2026-10-10 plan snapshot (not current status)
 ├── DECISIONS.md            # decision log (the only current root-level doc)
-├── lean/                   # the Lean 4 project (toolchain v4.32.2, elan-pinned)
+├── lean/                   # the Lean 4 project (toolchain v4.36.0 default; v4.32.2 legacy in .lake-432/)
 │   ├── Kepler/Statement.lean     # Phase 1: the theorem statement
 │   ├── Kepler/Final.lean         # Phase 6: end-to-end theorem `the_kepler_conjecture_e2e`
 │   ├── Kepler/Assembly.lean      # Phase 6: assembly spine (four interfaces)
@@ -82,6 +82,16 @@ currently deferred pending a strong machine; see the compute-constraint table
 in `PLAN.md` §5. Pure Lean compilation work runs on the baseline laptop.
 
 ## Status (as of 2026-11-16)
+
+> **2026-11-27 toolchain switch (user ruling)**: the repo now defaults to
+> **Lean 4.36.0 + Mathlib `fc4f59e`**, with a **Text-only** default target
+> (`KeplerText`, root `Kepler.TextCapstone`, 868-module closure). The **Text cone
+> is fully compiled (868/868 oleans)** and
+> `#print axioms Kepler.Assembly.textCapstone` =
+> `[propext, Classical.choice, Quot.sound]` (no `sorryAx`, no native). The
+> 589-face / 48-sorry figures below are the **4.32 legacy artifact** (preserved in
+> `lean/.lake-432/`); NLI/LP/Tsk/CertShards no longer build by default. See
+> [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md).
 
 The end-to-end object `Kepler.the_kepler_conjecture_e2e` stands. Its live axiom
 face is **589 lines** = **585 `native_decide` graph shard axioms** (the declared

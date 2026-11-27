@@ -81,8 +81,10 @@
 - [`MIGRATION-436.md`](MIGRATION-436.md) — **Lean 4.36 迁移报告（2026-11-27）**：
   默认工具链 4.36.0 + Mathlib `fc4f59e`；默认 target 改为 Text-only
   `KeplerText`（`Kepler.TextCapstone`，闭包 **868 模块 / 680,239 行**）；
+  **Text 锥 868/868 oleans 已编过**，`#print axioms Kepler.Assembly.textCapstone`
+  = `[propext, Classical.choice, Quot.sound]`（无 `sorryAx`）；
   4.32 的 589/48-sorry 体系保留在 `lean/.lake-432/`（gitignored），不默认编译；
-  含 4.36 proof-level 修法表与构建账本。
+  含 4.36 proof-level 修法表（两批）与最终构建账本。
 - [`wrapup-plan.md`](wrapup-plan.md) — **收工步骤规划**（方向已批；条件 capstone +
   跨系统组合 + 48 条义务 manifest；Probe A = PASS，§3）。
 - [`wrapup/INTERFACES-LP.md`](wrapup/INTERFACES-LP.md) — LP 接口/状态（43,078 终端、

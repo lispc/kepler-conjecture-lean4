@@ -1,7 +1,8 @@
 # Lean 4.36 迁移报告（MIGRATION-436）
 
-> 状态：**切换完成；Text 锥构建进行中**（2026-11-27）。用户裁决：停掉 4.36 precompile / Tsk replay，
-> 直接升级 4.36；默认只编 Text；NLI/LP/Tsk/CertShards/tame-graph 视作 legacy。
+> 状态：**切换完成；Text 锥 868/868 全部编译通过，`textCapstone` 验收 = 标准三**
+> （2026-11-27）。用户裁决：停掉 4.36 precompile / Tsk replay，直接升级 4.36；
+> 默认只编 Text；NLI/LP/Tsk/CertShards/tame-graph 视作 legacy。
 > 本文只记录迁移本身；实时账本仍是 `docs/priority-queue.md`。
 
 ---
@@ -10,7 +11,9 @@
 
 主仓从 **Lean 4.32.2 + Mathlib v4.32.2** 切到 **Lean 4.36.0 + Mathlib `fc4f59e`**
 （master-2026-11-14-46），默认构建目标改为 `KeplerText`（root = `Kepler.TextCapstone`，
-闭包 **868 模块 / 680,239 行**）。4.32 的 589 根面 / 48 sorry 体系完整保留在
+闭包 **868 模块 / 680,239 行**）。**Text 锥 868/868 oleans 已齐**；
+`#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`
+（无 `sorryAx` / native）。4.32 的 589 根面 / 48 sorry 体系完整保留在
 `lean/.lake-432/` 与 git 历史里，不默认编译。
 
 ---
@@ -113,7 +116,12 @@ Text.* 小计：779 模块 / 621,303 行；非 Text 依赖 89 模块 / 58,936 �
 
 ## 4. 4.36 编译结果
 
-（待填：总 wall / CPU / 峰值 / 每族）
+**Text 锥 868/868 oleans 已齐（2026-11-27）。** 构建记录：694 次调度器编译
+（含首轮失败后重试），其中 634 直接 OK；60 条 FAIL 记录均已人工修复并重编装 olean
+（`state.tsv` 的 FAIL 是历史记录，不是当前状态——以 olean 存在性 + `#print axioms` 为准）。
+成功编译的串行墙钟 **≈ 3,323 s ≈ 0.92 h**（平均 5.2 s/模块），单进程峰值 RSS
+**6.4 GB**；最重件 `PackingAuto20` 166.9 s。全锥用 3 槽并行（`-M 24576 -j 1`
++ `nice -n 19`，护栏 ≤3 lean / ≤24 GB / pressure<2）。
 
 ### 4.1 已修的 4.36 兼容点（proof-level，不改数学陈述）
 
@@ -160,39 +168,48 @@ Text.* 小计：779 模块 / 621,303 行；非 Text 依赖 89 模块 / 58,936 �
 > `PackingAuto23` 的 `p23_region_exists_c` 是 private theorem，`Set.ofPred` 是 4.36 类型适配（4.32 下同义）。
 > `Fan.lean` 的 `show` 是证明项类型标注（proof irrelevance，陈述不变）。
 
-### 4.2 构建账本（截至 2026-11-27 20:40）
+### 4.2 构建账本（最终，2026-11-27）
 
 | 项 | 值 |
 |---|---:|
 | Text 锥闭包 | 868 模块 / 680,239 行 |
 | 复用 4.36 olean（源码 sha256 一致） | 170 |
-| 当前已有 olean | **310** |
-| 累计失败并修复 | PackingAuto18/21/22/23/24/25、LocalAuto1/5/9/11/14/17/21/22/34/35/36/37/38、LocalAuto23Jotswix、ClosedSyKit、FanBaseKit、AzimBridge、ConformingAuto19/20、Gamma4Deriv6、XwitccnKernel 等 |
-| 当前 failed 清单 | `LocalAuto20`（24 错：12 `generalize` 类型不 correct、4 `split`（setSum/Bool.rec）、4 `rewrite` motive）——下一批修复入口 |
+| 新编 | **698** |
+| 当前 olean | **868 / 868（100%）** |
+| 调度器编译记录 | 694 次尝试（634 OK + 60 FAIL→修复后重编） |
+| 串行成功墙钟 / 峰值 RSS | ≈ 3,323 s（0.92 h）/ 6.4 GB |
+| 累计修复模块 | LocalAuto16/18/20/24/27/29/32/33、LocalAuto22Close、LocalAuto26（直接过）、LocalAuto19/19Euler/19Four、LocalConcl、LocalAuto32/36 等；TameLp、TameList3/7/9/10/11/16/19/21/37、TameCorrNode/Card、MoreLemma2Island3/PartsFst、Reduction3Thm5C、Reduction4/4Idx、Reduction5Kbwpbhq/5J5InstBridges/5J5BetweenInst、JcajyduAqLeaf4W3aI、JcajyduRxBridge、TextCapstone |
 | 构建脚本 | `/tmp/lean436-migration/build_text.py`（DAG 调度、失败持久化、失败不重试、3 槽、重件单槽、`-M 24576 -j 1`） |
 | 日志/状态 | `~/c17_backup/lane_snapshots/lean436-migration-w1/`（`state.tsv` / `failed.txt` / `logs/`） |
 
-> 310/868 = 35.7%；剩余主要是 LocalAuto 链尾（~20）、TameLp、TameSpine 268（线性链）
-> 与 Text.other 小件。每个失败模块的修法都已归入上表；失败率随 Set/Real/FunProp 三类
-> 修法扩散而下降。
+> 失败-修复主要来自三类 4.36 语义漂移：①`Set`/`Real` 结构导致 proof 项的
+> 隐式透明检查变严（stale `Decidable` 实例）；②`interval_cases`/`split` 的
+> generalize/拆解在新透明度下拒收；③Mathlib/Lean core API 改名与签名变化
+> （`List.idxOf_cons` 条件形状、`List.getElem_zip` 的 index proof、
+> `Nat.strong_induction_on` case 名、`Finset.card_filter_add_card_filter_not` 等）。
+> 全部为 proof-body / option 标注修复；没有改数学陈述。
 
 ---
 
 ## 5. 验收
 
-**当前状态（2026-11-27 20:20，commit `a5f45bbc`）**：
+**当前状态（2026-11-27，Text 锥完成）**：
 
 | 项 | 值 |
 |---|---|
-| Text 锥 olean | **305 / 868**（35.1%） |
-| `textCapstone` 探针 | **未跑**（root 尚未编译；依赖闭包未全） |
-| 期望 | `#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`，无 `sorryAx` / native |
-| 静态闸 | `check_acceptance_targets` PASS；`sorry_census --check` PASS |
+| Text 锥 olean | **868 / 868（100%）** |
+| `#print axioms Kepler.Assembly.textCapstone` | **`[propext, Classical.choice, Quot.sound]`** |
+| `sorryAx` / native | **无**（探针输出仅标准三） |
+| 静态闸 | `check_acceptance_targets` PASS（0 FAIL；defaultClosure=868，Final closure=9,138，Final 不在默认闭包）；`sorry_census --check` PASS（SORRIED=48 基线） |
 | 4.32 根面 | 589（585 native + 标准三 + `sorryAx`）——legacy，未动 |
 
 验收口径不变：唯一语言是 `#print axioms`。`textCapstone` 的条件性未变
 （`TextCapstone := ∀ a, TameClassification a ∧ GoodLinearProgrammingResults a
 ∧ TheNonlinearInequalities → TheKeplerConjecture`）。
+
+> 注：Text 锥内个别文件仍有与 capstone 证明无关的 legacy `sorry`（如
+> `LocalAuto27.JLXFDMJ_p27`）；`textCapstone` 的 axioms 探针表明它们不在其
+> 证明项里。验收以探针输出为准，不以文件级 `sorry` 计数为准。
 
 **静态闸口径变化**：`check_acceptance_targets.py` 与 `sorry_census.py --check` 在 4.36
 默认 tree 下 PASS（前者断言 `defaultTargets = ["KeplerText"]` 且 `Final` 不在其闭包；
@@ -248,5 +265,8 @@ $LEAN -M 8192 /tmp/textcap436.lean
 - 4.36 的 `Real`/`Set` 结构变化导致一批 proof-level 补丁；已逐文件记录。
 - `lake env lean` 的 LEAN_PATH 指向顶层 packages，但 4.36 构建的嵌套 packages 在
   `mathlib/.lake/packages/*`；本报告的编译命令用显式 LEAN_PATH（见 §7）。
-- 4.36 census 的 13 个旧 blocker 已在 `50b37b04` 等落库；本次新发现的是 census
-  修后未重跑 Text 全量导致的第二批。
+- Text 锥内的 legacy `sorry`（如 `LocalAuto27.JLXFDMJ_p27`、部分 Reduction5）
+  仍在源码里，但不在 `textCapstone` 的证明项；`#print axioms` 无 `sorryAx`。
+  若未来把 capstone 的证明路径接到这些文件上，需要重新审计。
+- `state.tsv` 里 60 条 FAIL 记录是历史（首轮 4.36 语义差异），全部已修复并重编；
+  当前状态以 868 个 olean + 探针输出为准。

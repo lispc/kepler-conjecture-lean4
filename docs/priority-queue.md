@@ -21,6 +21,8 @@
 > 模块）。本文件下述 589 / 48-sorry 指标是 **4.32 legacy artifact** 的口径
 > （`lean/.lake-432/` 保留 + git 历史），4.36 下 NLI/LP/Tsk/CertShards 不默认编译。
 > 迁移细节与构建账本见 [`MIGRATION-436.md`](MIGRATION-436.md)。
+> **2026-11-27 收线**：4.36 Text 锥 **868/868 oleans**；
+> `#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`。
 
 **当前实测（2026-11-27 仪器重跑，基线 AR）：仓面 SORRIED 48（`4bcbd7ad`），根面 589 = 585 native + 标准三 + `sorryAx`。历史：基线 AQ @`e4c384e6`（2026-11-18）51；wt2A 49（`1ec06b28`）；wt1 48（`4bcbd7ad`）**：
 
@@ -273,6 +275,22 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 > 当前仅保留最近 **20 个日期条目**；迁出的旧窗口原文见
 > [`history/changelog-archive-3.md`](history/changelog-archive-3.md)。
 > 续号有缺号与历史重叠，以日期条目和 commit 为准，不按续号推测完整性。
+
+- **2026-11-27（4.36 Text 锥收线：868/868 oleans；`textCapstone` = 标准三）**：
+  ① **构建**：`KeplerText`（root `Kepler.TextCapstone`）闭包 868 模块全部编过；复用源码一致的
+  4.36 olean 170 个，新编 698；调度器 694 次尝试（634 直接 OK，60 首轮 FAIL 全部修复后重编），
+  成功串行墙钟 ≈0.92 h / 峰值 RSS 6.4 GB（3 槽并行，`-M 24576 -j 1`）。
+  ② **验收**：`#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`
+  （无 `sorryAx`/native）。
+  ③ **闸**：`check_acceptance_targets` PASS（defaultClosure=868、Final closure=9,138、Final 不在
+  默认闭包）；`sorry_census --check` PASS（SORRIED=48 基线）；`docs/sorry-census.tsv` 已按 4.36
+  Text-only 口径重生成。
+  ④ **修法**：两批 proof-level 4.36 兼容（Set/Real 结构、stale Decidable 实例的 show 重述、
+  `interval_cases` generalize→omega/rcases、J 表 ite split→by_cases、`setSum`/Bool.rec、List API
+  漂移）；明细 `docs/MIGRATION-436.md` §4.1。无数学陈述改动。关键 commit：`6fb8178e`（LocalAuto20）、
+  `5fff234d`（LocalAuto24）、`8682e5e4`（LocalAuto33）、`7b45b06f`（LocalAuto29）、
+  `0cdd035a`（LocalAuto18）、`1a96a193`（LocalConcl）、`59c4167e`/`6400002d`（List API）、
+  `9886085f`（TextCapstone）。
 
 - **2026-11-27（Text-only 入口落库 `9cd83ba4`：Assembly 7,409→1,972；TextCapstone 868 模块；根面 589 不变；续1651）**：
   ① **结构**：`Assembly.lean` 的 Text 章（接口 defs + helper 块 + `textCapstone`）逐字搬入新模块 `lean/Kepler/TextCapstone.lean`（6,195 行 / 741 imports / namespace `Kepler.Assembly`）；Assembly 7,409→1,972 行并 `import Kepler.TextCapstone`。NLI/LP 骨架与全根保留。

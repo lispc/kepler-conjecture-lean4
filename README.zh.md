@@ -34,7 +34,7 @@ kepler-conjecture-lean4/
 ├── README.md / README.zh.md
 ├── PLAN.md                 # 2026-10-10 计划快照（不是当前状态）
 ├── DECISIONS.md            # 决策日志（根级唯一 current 文档）
-├── lean/                   # Lean 4 工程（toolchain v4.32.2，elan 锁定）
+├── lean/                   # Lean 4 工程（默认 toolchain v4.36.0；v4.32.2 legacy 保留在 .lake-432/）
 │   ├── Kepler/Statement.lean     # Phase 1：定理陈述
 │   ├── Kepler/Final.lean         # Phase 6：端到端定理 the_kepler_conjecture_e2e
 │   ├── Kepler/Assembly.lean      # Phase 6：装配脊柱（四接口）
@@ -71,6 +71,13 @@ make reprove   # 从零重建 + 审计——Definition of Done
 §5 计算约束表；纯 Lean 编译工作在本机基线（笔记本）上全部可行。
 
 ## 状态（2026-11-16）
+
+> **2026-11-27 工具链切换（用户裁决）**：默认 **Lean 4.36.0 + Mathlib `fc4f59e`**，
+> 默认构建 **Text-only**（`KeplerText`，root `Kepler.TextCapstone`，闭包 868 模块）。
+> **Text 锥已全量编过（868/868 oleans）**，`#print axioms Kepler.Assembly.textCapstone`
+> = `[propext, Classical.choice, Quot.sound]`（无 `sorryAx`、无 native）。下文 589 根面 /
+> 48-sorry 是 **4.32 legacy artifact** 口径（`lean/.lake-432/` 保留）；NLI/LP/Tsk/CertShards
+> 不再默认编译。详见 [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md)。
 
 端到端对象 `Kepler.the_kepler_conjecture_e2e` 已立。实时公理面 = **589 行**
 = **585 个 `native_decide` 图枚举 shard 公理**（信任基座，2026-11-09 定格：
