@@ -154,13 +154,13 @@ Text.* 小计：779 模块 / 621,303 行；非 Text 依赖 89 模块 / 58,936 �
 |---|---:|
 | Text 锥闭包 | 868 模块 / 680,239 行 |
 | 复用 4.36 olean（源码 sha256 一致） | 170 |
-| 当前已有 olean | **308** |
+| 当前已有 olean | **310** |
 | 累计失败并修复 | PackingAuto18/21/22/23/24/25、LocalAuto1/5/9/11/14/17/21/22/34/35/36/37/38、LocalAuto23Jotswix、ClosedSyKit、FanBaseKit、AzimBridge、ConformingAuto19/20、Gamma4Deriv6、XwitccnKernel 等 |
-| 当前 failed 清单 | 空（`LocalAuto23Vas` 20M-心跳后已过） |
+| 当前 failed 清单 | `LocalAuto20`（24 错：12 `generalize` 类型不 correct、4 `split`（setSum/Bool.rec）、4 `rewrite` motive）——下一批修复入口 |
 | 构建脚本 | `/tmp/lean436-migration/build_text.py`（DAG 调度、失败持久化、失败不重试、3 槽、重件单槽、`-M 24576 -j 1`） |
 | 日志/状态 | `~/c17_backup/lane_snapshots/lean436-migration-w1/`（`state.tsv` / `failed.txt` / `logs/`） |
 
-> 308/868 = 35.5%；剩余主要是 LocalAuto 链尾（~20）、TameLp、TameSpine 268（线性链）
+> 310/868 = 35.7%；剩余主要是 LocalAuto 链尾（~20）、TameLp、TameSpine 268（线性链）
 > 与 Text.other 小件。每个失败模块的修法都已归入上表；失败率随 Set/Real/FunProp 三类
 > 修法扩散而下降。
 
