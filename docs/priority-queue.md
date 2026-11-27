@@ -73,8 +73,8 @@
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
 | `tsk-opt-m2b-w1`（SUBCELL） | **在飞（2026-11-27 用户选 C；同一 `agent_136ccdb4`；零 Lean）** | K=2/4/8 单轴 slab 子格；每 shard 试 6 轴取最优；表数 199×K、20 s/表；目标 **≥95% lb>0 且总 ≤25 h**；8× 仍 <50% 或 >30 h ⇒ **C-FAIL → D**；不写 Lean/不落库 |
-| `lean436-fixer-w1`（watcher） | **在飞（2026-11-27；同一 `agent_dcedc2c8`）** | **CertP 已落库 `aa154f55`**（4.32 独占 847.61 s / 23.87 GiB；4.36 673.61 s / 23.84 GiB；标准三、0 sorryAx）；round-2 4 件 `1af316e0`、round-3 2 件 `c27de576` 均已落库；watcher 等 round 3 新 BLOCKED；W1DC 冒烟等 kit olean |
-| `lean436-census-w1`（round 3） | **已恢复（2026-11-27；同一 `agent_3759e7dc`；≤1 Lean）** | 从 `round3.tsv` 26 行续跑；同步 ConformingAuto16 / MatanDDNegTransport 两件 patched 源；CertP 已落库，3 个下游加入本轮；重跑剩余 DBB（含 231 W1DC） |
+| `lean436-fixer-w1`（watcher） | **在飞（2026-11-27；同一 `agent_dcedc2c8`）** | **台账闭合：24/24 LANDED、24 patches**；链条 `dc5410c5`(3) → `9b973d29`(1) → `50b37b04`(9) → `78f87cda`(3) → `27131f24`(1, SF-113) → `1af316e0`(4) → `c27de576`(2) → `aa154f55`(1, CertP)。round 3 早期 **BLOCKED=0**；W1DC 8 kit 仍无 olean，冒烟 `NOT_READY` 未起 lean；watcher 继续 |
+| `lean436-census-w1`（round 3） | **已恢复（2026-11-27；同一 `agent_3759e7dc`；≤1 Lean）** | 从 `round3.tsv` 26 行续跑；同步 ConformingAuto16 / MatanDDNegTransport 两件 patched 源；CertP 已落库，3 个下游加入本轮；早期 `OK 8 / DEFERRED 4 / DBB 4 / BLOCKED 0`；重跑剩余 DBB（含 231 W1DC） |
 | `lean436-precompile-w1`（Phase 2） | **已恢复（2026-11-27；同一 `agent_7e945d65`；≤1 Lean）** | 从 **93/580** 断点续跑（`full580.tsv` 93 行、bundle v3 原样）；全部 ax=1 hash=1；剩 487 件 |
 
 ### 最近完成（仅作导航；完整结果见 §8 最近日志）
@@ -259,6 +259,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 > 当前仅保留最近 **20 个日期条目**；迁出的旧窗口原文见
 > [`history/changelog-archive-3.md`](history/changelog-archive-3.md)。
 > 续号有缺号与历史重叠，以日期条目和 commit 为准，不按续号推测完整性。
+
+- **2026-11-27（fixer 台账闭合 24/24；round 3 早期 BLOCKED=0；W1DC 冒烟 NOT_READY；续1646）**：
+  ① **台账**：`fixed.tsv` 24 行 = 24 LANDED / 0 pending；`fixes/` 24 patch；链条 `dc5410c5`(3) → `9b973d29`(1) → `50b37b04`(9) → `78f87cda`(3) → `27131f24`(1, SF-113) → `1af316e0`(4) → `c27de576`(2) → `aa154f55`(1, CertP)。
+  ② **round 3 早期**：`BLOCKED=0`（CertP 落库后最后一条清掉）；`OK 8 / DEFERRED 4 / DBB 4`，仍在早期；剩余阻塞为采样/预算边界（TskXLLIPLS、TopBoundsHex、TopReplayPent、CertHex/Pent/Quad），按既定裁定不动。
+  ③ **W1DC**：8 kit 仍无 olean，`w1dc_smoke.sh` 预检 `NOT_READY` 退出（未起 lean）；等 round 3 编出 kit 段再跑最小盒 `W1DC_15873_RRLR_zero_2`。
+  ④ 580 从 93/580 续跑；C 子格研究在飞；SORRIED 48 / AXIOM 585 不变。
 
 - **2026-11-27（CertP 落库 `aa154f55`；round-3 2 件落库 `c27de576`；round 3/580 恢复；续1645）**：
   ① **CertP**：用户批；`set_option maxRecDepth 2000`；**4.32 独占 rc=0 / 0 error / 847.61 s / 25,635,405,824 B = 23.87 GiB**；4.36 rc=0 / 673.61 s / 23.84 GiB；`peel4`/`pos_of_pos_mul`/`certP_pos` 标准三、0 sorryAx；一行 option，无陈述/证明改动。
