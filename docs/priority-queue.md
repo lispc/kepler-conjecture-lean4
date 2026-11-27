@@ -73,7 +73,8 @@
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
 | `tsk-opt-m2b-w1`（SUBCELL） | **在飞（2026-11-27 用户选 C；同一 `agent_136ccdb4`；零 Lean）** | K=2/4/8 单轴 slab 子格；每 shard 试 6 轴取最优；表数 199×K、20 s/表；目标 **≥95% lb>0 且总 ≤25 h**；8× 仍 <50% 或 >30 h ⇒ **C-FAIL → D**；不写 Lean/不落库 |
-| `lean436-fixer-w1`（CertP + round-2 blockers） | **在飞（2026-11-27 用户明批 CertP 试验；同一 `agent_dcedc2c8`；≤1 Lean）** | CertP `nnL6_10110` 局部 `set_option maxRecDepth` 2k→5k→10k；**round 2 新增 4 件**：PackingAuto13(979) / ConformingAuto8(553) / ConformingAuto14(552) / Wt1MatanDDAnti(250, 门住 231 W1DC)；双版本/公理/patch；优先 PackingAuto13 + Wt1MatanDDAnti |
+| `lean436-fixer-w1`（watcher / CertP） | **在飞（2026-11-27；同一 `agent_dcedc2c8`；≤1 Lean）** | CertP 试验完成：`set_option maxRecDepth 2000`，全文件 rc=0、673.61 s / 23.84 GiB、标准三、0 sorryAx；**patch 未落库，等用户批**（风险：RSS 余量 ~160 MB 需独占槽；4.32 未实测）。round-2 4 件已落库 `1af316e0`；watcher 等 round 3 新 BLOCKED |
+| `lean436-census-w1`（round 3） | **在飞（2026-11-27 编排者恢复；同一 `agent_3759e7dc`；≤1 Lean）** | 同步 4 件 patched 源，重跑 **997 DBB + 4 DEFERRED**（含 **231 个 W1DC**，Wt1MatanDDAnti 已解锁）；CertP 3 下游仍 DBB；输出 `round3.tsv` + `SUMMARY-round3.md`；不改主仓/不落库 |
 | `lean436-precompile-w1`（Phase 2） | **在飞（2026-11-27 用户明批「575 按你建议批」；同一 `agent_7e945d65`；≤1 Lean）** | 先补 `CertData.PentTop`/`QuadTop` 进 bundle + `QuadR.K000` dyn 对照；PASS 后全量 **575** `CertShards` 串行重放（`-M 24576 -j 1 --load-dynlib`），per-shard tsv（RC/errors/wall/RSS/axioms/statement-hash）；不改源/不接生产/`BUDGET_CAP` 单列；全量投影 19.1–23.3 h |
 | `native-decide-research-w1` | **在飞（2026-11-27 用户明批；ZCode `agent_3b69e406`；≤1 Lean）** | 调研放开 `native_decide` + precompile 的编译时间收益：基线 85–91 h；probe TskXLLIPLS 2 叶 / W1DC 1 箱 / Cases 典型 + 重件 / Hull 1 件；三档 + 公理代价（逐族件数 = 新增公理）+ bundle 构建成本/峰值；不改契约/不落库 |
 
@@ -258,6 +259,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 > 当前仅保留最近 **20 个日期条目**；迁出的旧窗口原文见
 > [`history/changelog-archive-3.md`](history/changelog-archive-3.md)。
 > 续号有缺号与历史重叠，以日期条目和 commit 为准，不按续号推测完整性。
+
+- **2026-11-27（round-2 4 件落库 `1af316e0`；CertP 试验 N=2000 成功，待批落库；round 3 发车；续1643）**：
+  ① **4 件落库**：`PackingAuto13`（`private noncomputable def sltZ` + `open scoped Pointwise`；4.32 203.85 s）、`ConformingAuto8`（5.19 s）、`ConformingAuto14`（4.74 s）、`Wt1MatanDDAnti`（5.00 s，**解锁 231 W1DC**）；编排者 4.32 **4/4 RC=0 / 0 error**，4.36 fixer 双验；纯 proof-body/def 修饰/scope，无陈述/生成器改动。
+  ② **CertP 试验**：`set_option maxRecDepth 2000`（文件级），**全文件 rc=0 / 0 error、673.61 s / 23.84 GiB**；`peel4`/`pos_of_pos_mul`/`certP_pos` = 标准三、0 sorryAx；patch 未落库。**风险：RSS 仅余 ~160 MB（必须独占槽）；4.32 未实测**。待用户批准落库。
+  ③ **round 3 发车**：census 同步 4 件 patched 源，重跑 **997 DBB + 4 DEFERRED**（含 231 W1DC）；CertP 3 下游仍 DBB。
+  ④ 580 precompile 38/580；C 子格 S2 研究在飞；SORRIED 48 / AXIOM 585 不变。
 
 - **2026-11-27（用户选 C：2×/4×/8× 子格 S2 研究发车；续1642）**：
   ① **定义**：每 shard 根盒沿单轴切 K 等宽 slab，叶按中心归入；每 shard 试 6 轴取最优；表数 199×K，kernel 20 s/表；可选自适应二分。
