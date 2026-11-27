@@ -695,9 +695,8 @@ private theorem hypermapOfFan_faceMap_eq_f1Fan_ca18 {x : V3} {V : Set V3}
     (hypermapOfFan x V E hfan).faceMap d = f1Fan x V E d := by
   have hface : (hypermapOfFan x V E hfan).faceMap d = fFanPair x V E d := by
     unfold hypermapOfFan extendPerm
-    simp only [Equiv.ofBijective_apply]
     unfold Kepler.Text.Fan.res
-    rw [if_pos (by simpa [(finite_dart1_fan hfan).coe_toFinset] using hd)]
+    exact if_pos (by simpa [(finite_dart1_fan hfan).coe_toFinset] using hd)
   rw [hface, f1Fan_eq_fFanPair_of_dart1_ca18 hfan hd]
 
 /-- `hypermapOfFan` 的 `faceMap` 幂在 `dart1OfFan` 上等于 `f1Fan` 的迭代。 -/

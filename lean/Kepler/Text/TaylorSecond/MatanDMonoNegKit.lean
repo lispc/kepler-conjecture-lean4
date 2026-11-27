@@ -96,10 +96,13 @@ theorem lkB_arctan_gt_matanDD_bound {s : ℝ} (hs : 0 < s) :
       (Set.Ici 0) := by
     refine Real.continuous_arctan.continuousOn.sub ?_
     refine ContinuousOn.div ?_ ?_ ?_
-    · fun_prop
-    · fun_prop
+    · have hnum : Continuous (fun x : ℝ => x * (3 + 5 * x ^ 2)) := by fun_prop
+      exact hnum.continuousOn
+    · have hden : Continuous (fun x : ℝ => 3 * (1 + x ^ 2) ^ 2) := by fun_prop
+      exact hden.continuousOn
     · intro x hx
-      positivity
+      have hpos : (0 : ℝ) < 3 * (1 + x ^ 2) ^ 2 := by positivity
+      exact ne_of_gt hpos
   have h := strictMonoOn_of_deriv_pos (D := Set.Ici (0 : ℝ))
     (f := fun x : ℝ => Real.arctan x - x * (3 + 5 * x ^ 2) / (3 * (1 + x ^ 2) ^ 2))
     (convex_Ici 0) hcont (fun x hx => by

@@ -104,6 +104,11 @@ namespace Kepler.Text
 
 open Kepler.Geom Set Classical MeasureTheory
 
+-- 4.36: `Set` is a structure, so `s x` no longer elaborates (there is no `CoeFun (Set α) …`).
+-- Restore the 4.32 reading file-locally, so the statements below (which quote HOL's application
+-- form `mcell_set V X`) stay verbatim.
+local instance instCoeFunSet (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
+
 /-! ## Support kit (private, `p15_` prefix; plus the new chapter defs) -/
 
 /-- HOL `int_ball` (mirror of `PackingAuto1.lean:84`; that olean is not
@@ -114,7 +119,7 @@ def intBall (c : V3) (r : ℝ) : Set V3 :=
 
 /-- HOL `conic_cap` (flyspeck_multivariate.ml:4832):
 `conic_cap v0 v1 r a = normball v0 r INTER rcone_gt v0 v1 a`. -/
-def conicCap (v0 v1 : V3) (r a : ℝ) : Set V3 :=
+noncomputable def conicCap (v0 v1 : V3) (r a : ℝ) : Set V3 :=
   Metric.closedBall v0 r ∩ rconeGt v0 v1 a
 
 /-- HOL `wedge` (flyspeck_multivariate.ml:3714), the OPEN wedge; distinct
@@ -4885,10 +4890,10 @@ private theorem p15_leftActionList_getD {α : Type*} [Inhabited α] (p : Equiv.P
     (leftActionList p ul).getD i default = ul.getD (p.symm i) default := by
   have h1 : i < (leftActionList p ul).length := by
     rw [p15_leftActionList_length]; exact hi
-  rw [List.getD_eq_getElem (l := leftActionList p ul) (d := default) (n := i) h1]
+  rw [List.getD_eq_getElem (l := leftActionList p ul) (d := default) (n := i)
+    (by simpa [leftActionList] using h1)]
   unfold leftActionList
-  rw [List.getElem_map]
-  simp only [List.getElem_range]
+  simp only [List.getElem_map, List.getElem_range]
 
 /-! ### Generic `leftActionList` realization -/
 
@@ -5681,11 +5686,11 @@ private theorem p15_leftActionList_getD_zero (p : Equiv.Perm ℕ) (ul : List V3)
     (leftActionList p ul).getD i (0:V3) = ul.getD (p.symm i) (0:V3) := by
   have h1 : i < (leftActionList p ul).length := by
     rw [LENGTH_LEFT_ACTION_LIST]; exact hi
-  rw [List.getD_eq_getElem (l := leftActionList p ul) (d := (0:V3)) (n := i) h1]
+  rw [List.getD_eq_getElem (l := leftActionList p ul) (d := (0:V3)) (n := i)
+    (by simpa [leftActionList] using h1)]
   unfold leftActionList
-  rw [List.getElem_map]
-  simp only [List.getElem_range]
-  rfl
+  simp only [List.getElem_map, List.getElem_range]
+  rw [show (default : V3) = 0 from rfl]
 
 private theorem p15_leftActionList_initialSublist (p : Equiv.Perm ℕ) (ul : List V3)
     {u v : V3} {iu iv : ℕ} (hlen : ul.length = 4)
@@ -6363,9 +6368,11 @@ theorem gamma_y_pos_le (V : Set V3) (X : Set V3) (e : Set V3) (hp : Packing V)
     (hs : saturated V) (hm : mcellSet V X) (he : edgeX V X e) :
     0 ≤ gammaY V X lmfun e := by
   unfold gammaY
-  split_ifs with hX
-  · exact mul_nonneg (DIHX_RANGE V X _ _).1 (lmfun_pos_le _)
-  · exact le_refl 0
+  by_cases hX : e ∈ edgeX V X
+  · simp only [if_pos hX]
+    exact mul_nonneg (DIHX_RANGE V X _ _).1 (lmfun_pos_le _)
+  · simp only [if_neg hX]
+    exact le_refl 0
 
 /-- marchal3.hl:5944 `CARD_LIST_klemma`. -/
 theorem CARD_LIST_klemma {α : Type*} (s : Set α) (t : Set (List α)) (hs : s.Finite)
@@ -6760,14 +6767,16 @@ theorem gamma_y_lmfun_bound2 :
   refine ⟨Real.pi * (h0 / (h0 - 1)), ?_⟩
   intro V X e _ _ _ he
   unfold gammaY
-  split_ifs with hX
-  · have h1 : dihX V X (pairOf e) ≤ Real.pi := DIHX_LE_PI V X _ _
+  by_cases hX : e ∈ edgeX V X
+  · simp only [if_pos hX]
+    have h1 : dihX V X (pairOf e) ≤ Real.pi := DIHX_LE_PI V X _ _
     have h2 : lmfun (hl [(pairOf e).1, (pairOf e).2]) ≤ h0 / (h0 - 1) := by
       refine lmfun_bounded ?_
       rw [HL_2]
       positivity
     exact mul_le_mul h1 h2 (lmfun_pos_le _) Real.pi_pos.le
-  · exact mul_nonneg Real.pi_pos.le (by norm_num [h0])
+  · simp only [if_neg hX]
+    exact mul_nonneg Real.pi_pos.le (by norm_num [h0])
 
 /-! ### pa15-residual-w1 kit C: gammaX constant bound
 
