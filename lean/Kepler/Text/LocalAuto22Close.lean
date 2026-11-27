@@ -501,6 +501,7 @@ theorem abc_of_quadratic_cayleyR_c (x12 x13 x14 x15 x23 x24 x25 x34 x35 : ℝ) :
   simp only [abcOfQuadraticP38, hfun]
   ring
 
+set_option linter.constructorNameAsVariable false in
 /-- HOL `quad_cross_diag2_x_bound` (terminal.hl:3551; LA38:4573 twin with the
 real `cayleytr_t11`). -/
 theorem quad_cross_diag2_x_bound_c (x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 : ℝ)
@@ -527,6 +528,7 @@ theorem quad_cross_diag2_x_bound_c (x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 : ℝ)
   · rw [hups']; exact hups
   · rw [hups']; exact hlin
   · have hcon := cayleyR_conic_c x3 x2 x1 x7 x4 x5 x8 x6 x9 x10
+    set_option maxRecDepth 65536 in
     linarith
   · have hdisc := cayleyR_disc_c x3 x2 x1 x7 x4 x5 x8 x6 x9
     have e1 : deltaP x3 x2 x1 x4 x5 x6 = deltaX x1 x2 x3 x4 x5 x6 := by
@@ -541,6 +543,7 @@ theorem quad_cross_diag2_x_bound_c (x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 : ℝ)
     have := mul_nonneg hd1 hd2
     linarith
 
+set_option linter.constructorNameAsVariable false in
 /-- HOL `quad_4680581274_delta_issue` (terminal.hl:3639; LA38:4655 twin with
 the real-bodied `unit6'`; the six registry ids and `LEMMA_…_delta_issue_ups` +
 `quad_cross_diag2_x_bound_c` are the whole proof). -/
@@ -665,12 +668,14 @@ theorem quad_4680581274_delta_issue' (h : main_nonlinear_terminal_v11) :
     have hreg : mainEstimate_4680581274_delta_issue_cayleyR :=
       h "4680581274 delta issue-cayleyR" (by simp [mainNonlinearTerminalV11Ids_t11])
     unfold mainEstimate_4680581274_delta_issue_cayleyR at hreg
+    set_option maxRecDepth 65536 in
     rcases hreg x1 x2 x3 x4 x5 x6 x7 x8 x9 (3.01 * 3.01) h1l h1u h2l h2u h3l h3u
       h4l h4u h5l h5u h6l h6u h7l h7u h8l h8u h9l h9u
       (le_refl (3.01 * 3.01)) (le_refl (3.01 * 3.01)) with hlt | hA' | hB'
     · rwa [cayleyR_t11_eq_cayleyR] at hlt
     · exact absurd hA' hA
     · exact absurd hB' hB
+  set_option maxRecDepth 65536 in
   have hbnd := quad_cross_diag2_x_bound_c x1 x2 x3 x4 x5 x6 x7 x8 x9
     (3.01 * 3.01) (by linarith) (by linarith) (by linarith) (by linarith)
     (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
