@@ -72,9 +72,9 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
-| `tsk-opt-m2b-w1`（SUBCELL） | **在飞（2026-11-27 用户选 C；同一 `agent_136ccdb4`；零 Lean）** | K=2/4/8 单轴 slab 子格；每 shard 试 6 轴取最优；表数 199×K、20 s/表；目标 **≥95% lb>0 且总 ≤25 h**；8× 仍 <50% 或 >30 h ⇒ **C-FAIL → D**；不写 Lean/不落库 |
-| `lean436-fixer-w1`（watcher） | **在飞（2026-11-27；同一 `agent_dcedc2c8`）** | **台账闭合：24/24 LANDED、24 patches**；链条 `dc5410c5`(3) → `9b973d29`(1) → `50b37b04`(9) → `78f87cda`(3) → `27131f24`(1, SF-113) → `1af316e0`(4) → `c27de576`(2) → `aa154f55`(1, CertP)。round 3 早期 **BLOCKED=0**；W1DC 8 kit 仍无 olean，冒烟 `NOT_READY` 未起 lean；watcher 继续 |
-| `lean436-census-w1`（round 3） | **已恢复（2026-11-27；同一 `agent_3759e7dc`；≤1 Lean）** | 从 `round3.tsv` 26 行续跑；同步 ConformingAuto16 / MatanDDNegTransport 两件 patched 源；CertP 已落库，3 个下游加入本轮；早期 `OK 8 / DEFERRED 4 / DBB 4 / BLOCKED 0`；重跑剩余 DBB（含 231 W1DC） |
+| `tsk-opt-m2b-w1`（SUBCELL） | **完成：C-FAIL（2026-11-27 用户选 C；同一 `agent_136ccdb4`；零 Lean）** | K=2/4/8 单轴 slab 子格；containment **6.8% / 91.0% / 99.7%** 叶不落在所属 slab ⇒ 中心归属不 sound；**sound 重放 K=8 = 44.4% < 50%** 触发判据；唯一 sound 的树节点盒 d=2 **61.3% / 24.72 h**、d=3 **86.0% / 25.85 h**，均 <95%；建议 **D（M1 P3 28.1 h）**，**待用户 §7.3 OVER-BAND 明批**；不写 Lean/不落库 |
+| `lean436-fixer-w1`（watcher） | **完成（2026-11-27；同一 `agent_dcedc2c8`；快照 251 文件 / SHA）** | **台账 27/27 LANDED、0 pending**；本轮修 **12 个 blocker**（`1af316e0` 4 + `c27de576` 2 + `5383762d` 3 + `aa154f55` CertP；另有此前 12 笔）。链条 `dc5410c5` → `9b973d29` → `50b37b04` → `78f87cda` → `27131f24`(SF-113) → `1af316e0` → `c27de576` → `aa154f55`(CertP) → `5383762d`。**W1DC 冒烟等 round 4**：闭包 **117 模块**（池 81 + 缺 35 + 目标），缺 **35 / 43,497 行**（PackingAuto18 10,899 / PackingAuto21 11,603 两个 GB 级；`W1DC-KIT-CLOSURE.tsv` 36 行）；**CQITNPEA = DEPTH-EXCEEDS**（1e6 失败、≥1.5e6 栈爆）留 acceptance 边界；`known_blocked` 29 条；本轮结束后未起 Lean，等 round 4 |
+| `lean436-census-w1`（round 3） | **完成（2026-11-27；同一 `agent_3759e7dc`；1,006 目标）** | 6 件已落库修复 **6/6 RC=0** 复现；**OK 12 / BLOCKED 4 / DBB 986 / DEFERRED 4**；新 blocker：PackingAuto15(977)、ConformingAuto18(548)、MatanDMonoNegKit(234)、CQITNPEA…3817（门 Assembly/Final，maxRecDepth）；231 W1DC 仍全 DBB，但无 W1DC 专属失败点；**CertP 4.36 = 750.92 s / 26.28 GB，需 `-M 28672`（24,576 不足）** |
 | `lean436-precompile-w1`（Phase 2） | **已恢复（2026-11-27；同一 `agent_7e945d65`；≤1 Lean）** | 从 **93/580** 断点续跑（`full580.tsv` 93 行、bundle v3 原样）；全部 ax=1 hash=1；剩 487 件 |
 
 ### 最近完成（仅作导航；完整结果见 §8 最近日志）
@@ -183,9 +183,11 @@ D 的 `lp-packed-single-leaf-w2` 已于 2026-11-19 获批发车；E 已收线，
 | 农场解冻 5 项（nli 农场 / Rule P 规模化 / certtm 特性 / LP 证书层 / 磁盘算力） | 未批；全部保持 EST 与 hold |
 | certtm TM3 量产、Mono*、D 其它项、585 信任基座 | 保持 hold；零新增 axiom/sorry/native_decide |
 | **TskXLLIPLS Design P 一盒原型** | **完成：WALL-FAIL / CONDITIONAL（2026-11-27）**：`PointTM.lean` 558 行；其余硬指标全 PASS（标准三、RSS 6.194 GiB、K 150.6–301.8、34/34 lb>0、12/12 含 straddle 回落）；wall 8.61–8.82 s > 3.4 s，根因 Fixed-Grid 未实现（75.6 vs 31 µs/op，op 数 1.047×）；S1/S2 仍为 Prop 假设 |
-| **TskXLLIPLS M2b Fixed-Grid 一盒 v2** | **用户选 C（2026-11-27）：2×/4×/8× 子格 S2 研究在飞**（零 Lean）。定义：每 shard 根盒单轴切 K slab、试 6 轴取最优；表数 199×K、20 s/表；目标 **≥95% lb>0 且总 ≤25 h**；8× <50% 或 >30 h ⇒ **C-FAIL → D**（M1 P3 28.1 h）。A 外部 S2 不推荐；B 叶粒度 52 h 更差 |
+| **TskXLLIPLS M2b Fixed-Grid 一盒 v2** | **C-FAIL；用户 2026-11-27 明批「走 D」**。C：sound K=8 **44.4% < 50%**（containment 99.7% 跨 slab）；树盒 d=3 86.0% / 25.85 h。D = 现行 landed `checkPosTMHullP`，零新代码、无条件 589。**成本订正：28.1 h 是 checker-only 地板（15.3 s/叶）；整模块验收按 census 实测 29 s/叶 = 51.6 h 串行，2 车道 ≈25.8 h 墙钟**。FG 15.14 h 仍不可用（S2 核外 ⇒ 根面条件化） |
 | **CertShards 全量 4.36 重放（237–465 h）** | **全量 575 已批（2026-11-27「575 按你建议批」）**：先补 Pent/Quad 两模块 + `QuadR.K000` dyn 对照，再全量 575；pilot 已 GO（Hex 非 R 12.97× / HexR 12.96×；投影 19.1–23.3 h；axioms/陈述哈希/olean 三同）。2A 正在闭环；B（按族抽样 + 585 逐名审计）保留 fallback |
-| **主仓 LP 构建池恢复** | **等用户裁决**：`lp-packed-single-leaf-w2` farm 穿透事故见文件头警示；源码无损但 LP 产物不可用，根验收暂不可复跑。不得擅自全量重建；先确定恢复范围/串行 shard 方案与备份 |
+| **CertP 4.36 acceptance 内存例外** | **用户 2026-11-27 明批「先批了吧」**：**仅 CertP 单件**，独占窗口 / 单槽，`-M 28672`，pressure <2，记录峰值 RSS；**不推广到其他件**。依据：census 4.36 实测 **750.92 s / 26.28 GB（24.47 GiB）**，`-M 24576` 不足；单件超 AGENTS §4 的 24 GB 总 RSS 护栏 |
+| **LP 是否带入收工** | **scout 判 `NO-GO-NOW`（2026-11-27），但磁盘理由已 ERRATA**：42,889 bound 叶 **0 条闭合**；**27.3 MB 是旧 A0/PilotCM 模板**；尺寸优化 `lp-packed-single-leaf-w2`（2026-11-19）b2 单叶 **395,784 B vs A0 19,404,032 B = 2.04% / 49.0×**（wall 1.055× 编排者同窗 / 1.213× 车道；字段/公理逐字节同、0 新公理）⇒ 42,889 × 0.396 MB ≈ **17 GB，不是 987 GB/1 TB**；`#print axioms` 闭包 17 GB 可行。修正后成本：**750–1,250 CPU·h / 2 车道 16–26 天 / 覆盖桥 2,500–5,000 行不变 / b2 车队化 2–4 周 ⇒ 3–4 个月**。**仍推荐不带 LP 进“有限资源收工”，理由是时间/桥，不是磁盘**；若带，b2 是可行路径，或走 LP 信任类版（改契约）。部分关减 sorry 恒为 0 |
+| **主仓 LP 构建池恢复** | **等用户裁决**：`lp-packed-single-leaf-w2` farm 穿透事故见文件头警示；源码无损但 LP 产物不可用，根验收暂不可复跑。**scout 实测**：`Kepler/LP` 仅 6 olean、`Text/LP` 空、`T*.olean` 0；无副本，copy-only 不存在，只能重编（4–6 h / 5.2 GB）；`find .lake -type l` = 7 全无害 |
 | push | 未批；`origin/main..HEAD = 68`（实测 HEAD `4f9e12cd`，2026-11-18） |
 
 ### 3.1 shard 压缩三候选（2026-11-21 用户：先记录，以后再说）
@@ -259,6 +261,21 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 > 当前仅保留最近 **20 个日期条目**；迁出的旧窗口原文见
 > [`history/changelog-archive-3.md`](history/changelog-archive-3.md)。
 > 续号有缺号与历史重叠，以日期条目和 commit 为准，不按续号推测完整性。
+
+- **2026-11-27（LP scout 收线：NO-GO-NOW；42,889 叶 0 闭合 / 715 CPU·h / 987 GB / +1 TB 闭包；续1648）**：
+  ① **判词**：`NO-GO-NOW`。不是预算不足，是**验收方式自毁**——全关后根面 import 闭包 +1 TB，`#print axioms` 跑不起来；部分关减 `sorryAx` 恒为 0（全有全无）。**推荐不带 LP 收工**，hLP 作为 48 条义务之一。
+  ② **好消息（机制全通）**：39 文件 / 423,745,951 B 证书齐备；在库 `parse_lpcert.py` 全量重放 = 19,715 图 / 43,078 终端 / 189 infeas / 19,237 单终端图，`LPIds` 43,078 唯一、零缺零重；**189 infeasible 已闭**（Farkas checker + 189 模块 + 标准三，`7ba6b5b7b`）；单记录端到端 `PilotCM204880136538` = **87.03 s / 27.3 MB olean / 标准三 / 0 sorryAx**；id 钉定 schema 已落库（`LPSchema:333/358/362`，`LPAll:553` 未接）；覆盖桥 `LPCoverage.lean` 267 行 / 10 条真证在快照未入仓（成环）。
+  ③ **缺的只有 42,889 bound 叶**：中值 **715 CPU·h**（下 369 / 上 1,036）、**987 GB** olean（832–1,171）、2 车道 **≈15 天**；覆盖桥 2,500–5,000 Lean 行（中值 4,000；HOL 2,333 行）、8–13 车道周；全关 **3–5 个月**。`STRUCTURAL-DIFF`：HOL 15 h 求值 vs 本仓 715 CPU·h 内核重放 ≈48×，产物字节 ∞。
+  ④ **池**：`Kepler/LP` 仅 6 olean、`Text/LP` 空、`T*.olean` 0；无副本，copy-only 不存在，只能重编（4–6 h / 5.2 GB）；`find .lake -type l` = 7 全无害（farm 死链已清）。
+  ⑤ **ERRATA**：E1 `LpTerminalInfeasibleCertified := True` 已过期（现 Farkas 存在形）；E2 `Text/LP` = 185 项（174 叶 + 11）；E3 bound 分段 = 4,362 + 19,290（189 infeas 另计）；E5 `binary/` = 39 文件；E6 `git ls-files reference/flyspeck` = 0（404 MB 在盘不在 git）。产物在 `~/c17_backup/lane_snapshots/lp-hLP-scout-w1/`（`LP-SCOUT.md` / `cost-model.md` / `inventory.tsv` / SHA）。
+  ⑥ **ERRATA E8（用户 2026-11-27 指出；编排者 brief 遗漏）**：27.3 MB 是旧 A0/PilotCM 模板，不是已做过的尺寸优化形态。`lp-packed-single-leaf-w2`（2026-11-19）b2 单叶 = **395,784 B vs A0 19,404,032 B（2.04% / 49.0×）**；wall/A0 1.055×（编排者同窗两轮）/ 1.213×（车道自测），六声明/字段等价/公理逐字节同、0 新公理、RSS 8.25 GB；但它是**单叶 bounded GO，未车队化**（目标源 `T114084514923t0000` 不在主仓 tracked 集，无可落 patch；生成器/解码器只在快照 `gen_arm2.py` + `b2/`）。⇒ 42,889 × 0.396 MB ≈ **17 GB**（不是 987 GB/1 TB），`#print axioms` 闭包可行；CPU 修正 **750–1,250 h**（b2 1.05–1.21× × 715 h 中值）、2 车道 **16–26 天**；覆盖桥 2,500–5,000 行不变；b2 车队化 2–4 周 ⇒ **3–4 个月**。**LP 判词仍 `NO-GO-NOW` 进“有限资源收工”，但理由是 3–4 个月的时间/桥，不是“1 TB 磁盘不可行”**。池恢复范围 = **193 个模块**（189 T* + 4 顶层；源全 tracked），不是重放 42,889 叶。
+
+- **2026-11-27（round 3 收线：OK 12 / 新 BLOCKED 4；CertP 4.36 26.28 GB 破 24 GB 护栏；C-FAIL；续1647）**：
+  ① **round 3（1,006 目标）**：**OK 12 / BLOCKED 4 / DEFERRED_BY_BLOCKER 986 / DEFERRED 4**；6 件已落库修复 **6/6 RC=0** 复现（`PackingAuto13` 260.06 s、`Wt1MatanDDAnti` 4.96 s、`ConformingAuto8` 4.35 s、`ConformingAuto14` 4.59 s、`ConformingAuto16`、`TaylorSecond.MatanDDNegTransport`）。
+  ② **CertP 专项**：4.36 **OK 750.92 s / 峰值 RSS 26.28 GB（24.47 GiB）**，`-M 24576` 不足、需 **`-M 28672`**。**单件突破 AGENTS §4 的 24 GB 总 RSS 护栏** ⇒ acceptance 必须**独占窗口、单槽**，并单列记录。**用户 2026-11-27 明批「先批了吧」**：仅 CertP 单件、`-M 28672`、pressure <2、记录峰值；不推广到其他件。
+  ③ **4 个新 blocker（已转 fixer，`agent_dcedc2c8`）**：`PackingAuto15`（下游 977，37 errors：`dependsOnNoncomputable` `rogers` + `Function expected at` ×29 + simp ×5 + rewrite ×2）、`ConformingAuto18`（548，`:700:8` `if_pos` 同族）、`TaylorSecond.MatanDMonoNegKit`（234，`:99:6` `fun_prop`/`ContinuousOn` 同族）、`CQITNPEA…3817`（门 Assembly/Final，`:129:58` maxRecDepth，先试 2000）。**231 W1DC 仍全 DBB，但无 W1DC 专属失败点**；门在 1)/3)。
+  ④ **C-FAIL**：轴网格 K=8 sound **44.4% < 50%**（containment 99.7% 叶跨 slab）；树盒 d=2 61.3% / 24.72 h、d=3 86.0% / 25.85 h，均 <95%。**用户 2026-11-27 明批「走 d」**：D = 现行 landed `checkPosTMHullP`（M1 P3），零新代码、无条件 589；`OVER-BAND` 4.4× HOL 明批入账。**成本订正**：28.1 h 是 checker-only 地板（15.3 s/叶）；**整模块验收按 census 实测 29 s/叶 = 51.6 h 串行，2 车道 ≈25.8 h 墙钟**；FG 15.14 h 仍因 S2 核外不可用。
+  ⑤ 580 仍在 93/580 后续跑；主仓 zero 改动。
 
 - **2026-11-27（fixer 台账闭合 24/24；round 3 早期 BLOCKED=0；W1DC 冒烟 NOT_READY；续1646）**：
   ① **台账**：`fixed.tsv` 24 行 = 24 LANDED / 0 pending；`fixes/` 24 patch；链条 `dc5410c5`(3) → `9b973d29`(1) → `50b37b04`(9) → `78f87cda`(3) → `27131f24`(1, SF-113) → `1af316e0`(4) → `c27de576`(2) → `aa154f55`(1, CertP)。

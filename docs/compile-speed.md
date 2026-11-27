@@ -17,7 +17,7 @@
 |---|---|---|
 | 验收闭包 | **9,137 模块**（`Kepler.Final`） | `scripts/check_acceptance_targets.py`，2026-11-26 |
 | 全仓 Lean 文件 | 11,241（`Interval/Cases` 7,600、`LP` 1,150、`Graphs` 951、`Text` 1,097） | 2026-11-21 基线；TskXLLIPLS 已含 |
-| 4.36 census | **完成：OK 1,008 / REUSED 100 / BLOCKED 14 / BUDGET_CAP 3 / DEFERRED 1,011 / SAMPLED-OUT 7,001**（9,137 行；lean wall **12.73 h**）；**20 个 blocker 已修落库（含 CertP `aa154f55`；round-2/3 新增 6 件 `1af316e0`/`c27de576`）** | `lean436-census-w1/census.tsv`（2026-11-27 完成） |
+| 4.36 census | **完成：OK 1,008 / REUSED 100 / BLOCKED 14 / BUDGET_CAP 3 / DEFERRED 1,011 / SAMPLED-OUT 7,001**（9,137 行；lean wall **12.73 h**）；**20 个 blocker 已修落库（含 CertP `aa154f55`；round-2/3 新增 6 件 `1af316e0`/`c27de576`）**。**round 3**（1,006 目标）：**OK 12 / 新 BLOCKED 4 / DBB 986 / DEFERRED 4**；6 件落库修复 6/6 RC=0 复现 | `lean436-census-w1/census.tsv` + `round3.tsv`（2026-11-27 完成） |
 | 最大单族成本 | **TskXLLIPLS 6,819 模块 × 29 s ≈ 55 CPU·h** | parity card / census 实测 |
 | 第二大族 | **W1DC 221 箱 L1 = 3.73 CPU·h**（55–67 s/箱） | `fe1ec17f` 实测 |
 | 固定 import 费 | **3.4 s CPU / 5.5 GB RSS**；9,858/11,241（87.7%）模块付此费 | §1 勘误 |
@@ -25,7 +25,7 @@
 | 4.36 全量重放预算 | TskXLLIPLS 51.6 h + **CertShards 237–465 h** + **Top\*Shard ≈1–2 h** + W1DC 3.7 h + 其余重件 ~10 h ≈ **303–532 CPU·h 串行**（import 已含在每模块时间，不再另加） | 2026-11-27 实测外推（R 360 件 37–75 min；Top\* 106 件 census 全编：104 OK、S000 >60 min、S013 顶 24 GiB `-M` 上限） |
 | precompile 4.36 pilot | **GO：Hex 非 R 12.97× / HexR 12.96×**；bundle 1,041 模块 53.7 min / 19.40 GB；全量 575 投影 **19.1–23.3 h**（含一次性构建）；**全量 575 已批（2026-11-27），Phase 2A/2B 执行中** | `lean436-precompile-w1`（2026-11-27；oleans 与 census 池逐字节同） |
 | Top\* kernel vs native | **kernel 106 件 1.63 h**（capped）vs **native 同件 ≈0.1–0.15 h**（+106 公理，不可用）；S013 >24 GiB→4.51 s、BoundsS000 >60 min→2.03 s | `kn-native-ab-20261127`（2026-11-27 A/B） |
-| **FG 方案（2026-11-27 初选）** | TskXLLIPLS **15.14 h**（8.245 s/叶；**2.39× HOL，明批超带宽**）替代 51.6 h；**但 S2 核内义务实测不可行**：cell 84.1% lb≤0 + 64/199 d2 fail；叶粒度 +36.7 h → 52 h（8.2×）。**15.14 h 需 S2 核外义务/条件定理，与 589 无条件验收冲突**；验收计划 ≈49–54 h 仅在外部 S2 下成立 | `WORKORDER.md`（2026-11-27）；**待用户裁 A/B/C/D** |
+| **FG 方案（2026-11-27 初选）** | TskXLLIPLS **15.14 h**（8.245 s/叶；**2.39× HOL**）替代 51.6 h；**但 S2 核内义务实测不可行**：cell 84.1% lb≤0 + 64/199 d2 fail；叶粒度 +36.7 h → 52 h（8.2×）。**15.14 h 需 S2 核外义务/条件定理，与 589 无条件验收冲突**；**C 子格读已 C-FAIL**（sound K=8 44.4% < 50%；树盒 d=3 86.0% / 25.85 h）⇒ **用户 2026-11-27 明批走 D**（M1 P3 = 现行 landed `checkPosTMHullP`；`OVER-BAND` 4.4× HOL 明批入账）。**成本订正：28.1 h 是 checker-only 地板（15.3 s/叶）；整模块验收按 census 实测 29 s/叶 = 51.6 h 串行（2 车道 ≈25.8 h 墙钟）** | `WORKORDER.md` + `SUBCELL.md`（2026-11-27） |
 | **native 全开调研（2026-11-27）** | 在 85–91 h 上只省 **1.4–2.5 h（2–3%）**，最好 **6.4 h（7%）**；Tsk native **12× 慢**（IR 解释器）、W1DC 无差、重件负收益；全族改 native **≈715 h（8× 更差）**，**+ ~44k 公理** | **维持 585；不做**（详见 §3.5） |
 
 ## 1. 三个基线数
@@ -422,6 +422,13 @@ native-all 是 kill 上限，不是完整时间。
   （T1/T63/T150，叶并集 102）；**196 个 SAMPLED-OUT T\* 的叶并集 = 6,310**，
   **199 个 = 6,412 = 全部 PLeaf**（deps.tsv 精确去重）。全量 6,412 叶重放
   （≈51.6 h 串行 / 10.3 GB 每叶）属 acceptance，见 §1.1。
+- **CertP 4.36 census 复测（2026-11-27，round 3）**：**OK 750.92 s / 峰值 RSS
+  26.28 GB（24.47 GiB）**；`-M 24576` 不足，**需 `-M 28672`**。**单件突破 AGENTS §4
+  的 24 GB 总 RSS 护栏** ⇒ acceptance 必须**独占窗口、单槽**。**用户 2026-11-27 明批
+  「先批了吧」**：仅 CertP 单件、`-M 28672`、pressure <2、记录峰值；不推广到其他件。
+  round 3 另有 4 个新 blocker（PackingAuto15 下游 977、ConformingAuto18 548、
+  MatanDMonoNegKit 234、`CQITNPEA…3817` 门 Assembly/Final 的 maxRecDepth），
+  已转 fixer；231 W1DC 仍全 DBB 但无 W1DC 专属失败点。
 - **CertShards 的抽样边界（2026-11-27）**：非 R Hex/Pent 已 9 件全绿；**R 变体 37–75 min/件**
   （HexR.K001 2,216 s、QuadR.K000 4,478 s、PentR.K001 >70 min）⇒ 抽样降为 **R 族各 1 件**
   （HexR/QuadR/PentR/PentR2/PentR3/HexR2，样本 ≥15–16），其余 `SAMPLED-OUT`；
