@@ -123,6 +123,13 @@ theorem kepler_of_computational_half (h : ComputationalHalf) :
 4. 结果回填本节；若 `textCapstone` 带 `sorryAx`，改设计（见 §2 第 1 层）。
 5. 清理 `/tmp` 与主仓未跟踪文件；主仓 tracked 零改动。
 
+**环境阻塞（2026-11-27 实测）**：主仓 4.32 `.lake` 不是完整验收池。
+`Kepler/Graphs/ArchiveData/Pent.olean` 缺失（已重编：**1,756 s / 20.86 GB 峰值**，
+344,802,152 B）；`Kepler/Interval/Cases/C1965189142aHullT5.olean` 也缺失（重编中，
+~8.3 GB）。Pent 与 D/580 并发时总 RSS 一度逼近/超过 24 GB 护栏 ⇒ **重型数据模块
+必须单槽**，这条记入环境坑。探针继续按“补缺 → 新 Assembly 到 /tmp → Probe”推进；
+若再出现大件缺失，先报告，不无界重建整池。
+
 **判词记录**：`PROBE-PENDING` → 回填后改 `PASS` / `ADJUST`。
 
 ---
