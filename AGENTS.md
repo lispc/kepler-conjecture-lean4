@@ -16,6 +16,12 @@
   3. 与原文形式化的 `same*`/`pre_iso_test*` **同数据、同信任类别**（见
      `docs/handoff-2026-11-06.md` §0.1：HOL 跳过分类定理；HOL 零公理真证 `good_list`
      —— 我们这半边已于 2026-11-06 追平；Isabelle 用 8 条 `by eval` 做枚举）。
+> **2026-11-27 迁移（用户裁决）**：主仓默认工具链 = **Lean 4.36.0**（Mathlib
+> `fc4f59e577fe`），默认构建 = Text-only `KeplerText`（root `Kepler.TextCapstone`，
+> 闭包 868 模块）。本节 589 / 48-sorry 验收式是 **4.32 legacy artifact** 的口径
+> （`lean/.lake-432/` 保留 + git 历史）；NLI/LP/Tsk/CertShards 不再默认编译。
+> 详见 `docs/MIGRATION-436.md`。
+
 - 当前根面 **589 = 585 native + 标准三 + `sorryAx`**。**585 是信任基座，不是债**
   （基线 T `52275a1c`，2026-11-09 定格：580 shard-range + 5 tri-single-seed，仅 2 种形状；
   `docs/priority-queue.md` 文件头）。

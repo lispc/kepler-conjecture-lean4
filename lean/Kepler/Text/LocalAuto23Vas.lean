@@ -28,7 +28,7 @@ import Kepler.Text.LocalAuto22
 import Kepler.Text.LocalAuto23
 import Mathlib
 
-set_option maxHeartbeats 5000000
+set_option maxHeartbeats 20000000
 set_option linter.unusedVariables false
 
 namespace Kepler.Text
@@ -1382,7 +1382,7 @@ theorem NEHXMWH_p23 (h : main_nonlinear_terminal_v11) (s : ScsV39)
     linarith [hstep]
   linarith [hy4'lt]
 
-set_option maxHeartbeats 6000000 in
+set_option maxHeartbeats 20000000 in
 /-- HOL `BZQNDMN` (JOTSWIX.hl:1679): the `NEHXMWH` twin for the
 `(p+3)`-opposite interior angles. NEEDS: same kit as `NEHXMWH_p23`. -/
 theorem BZQNDMN_p23 (h : main_nonlinear_terminal_v11) (s : ScsV39)
@@ -2002,7 +2002,7 @@ theorem BZQNDMN_p23 (h : main_nonlinear_terminal_v11) (s : ScsV39)
     linarith [hstep]
   linarith [hy4'lt]
 
-set_option maxHeartbeats 6000000 in
+set_option maxHeartbeats 20000000 in
 /-- HOL `JOTSWIX` (JOTSWIX.hl:2204): the master quad lemma — under the
 xrr bound at least one of the two edges of the quad is under `cstab`.
 NEEDS: `NEHXMWH_p23` + the `xrr` registry bounds. -/
@@ -3384,10 +3384,13 @@ private theorem vas12_arctan_ge_taylor6 (t : ℝ) (ht : 0 ≤ t) :
   have hdiff : ∀ x ∈ uIcc (0:ℝ) t, DifferentiableAt ℝ (fun u => Real.arctan u
       - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11)) x := by
     intro x _
-    exact DifferentiableAt.sub (Real.differentiableAt_arctan x) (by fun_prop)
-  have hcont : Continuous (fun u : ℝ => u ^ 12 / (1 + u ^ 2)) :=
-    Continuous.div (by fun_prop) (by fun_prop)
-      (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))
+    have hp : DifferentiableAt ℝ (fun u : ℝ =>
+        u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11) x := by fun_prop
+    exact DifferentiableAt.sub (Real.differentiableAt_arctan x) hp
+  have hcont : Continuous (fun u : ℝ => u ^ 12 / (1 + u ^ 2)) := by
+    have hnum : Continuous (fun u : ℝ => u ^ 12) := by fun_prop
+    have hden : Continuous (fun u : ℝ => 1 + u ^ 2) := by fun_prop
+    exact Continuous.div hnum hden (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))
   have hftc := intervalIntegral.integral_deriv_eq_sub'
     (fun u => Real.arctan u
       - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11)) hf' hdiff

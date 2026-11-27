@@ -168,7 +168,19 @@ Text.* 小计：779 模块 / 621,303 行；非 Text 依赖 89 模块 / 58,936 �
 
 ## 5. 验收
 
-（待填：`#print axioms` / 0 sorry / olean 数 / wall）
+**当前状态（2026-11-27 20:20，commit `a5f45bbc`）**：
+
+| 项 | 值 |
+|---|---|
+| Text 锥 olean | **305 / 868**（35.1%） |
+| `textCapstone` 探针 | **未跑**（root 尚未编译；依赖闭包未全） |
+| 期望 | `#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`，无 `sorryAx` / native |
+| 静态闸 | `check_acceptance_targets` PASS；`sorry_census --check` PASS |
+| 4.32 根面 | 589（585 native + 标准三 + `sorryAx`）——legacy，未动 |
+
+验收口径不变：唯一语言是 `#print axioms`。`textCapstone` 的条件性未变
+（`TextCapstone := ∀ a, TameClassification a ∧ GoodLinearProgrammingResults a
+∧ TheNonlinearInequalities → TheKeplerConjecture`）。
 
 **静态闸口径变化**：`check_acceptance_targets.py` 与 `sorry_census.py --check` 在 4.36
 默认 tree 下 PASS（前者断言 `defaultTargets = ["KeplerText"]` 且 `Final` 不在其闭包；
@@ -192,7 +204,29 @@ Text.* 小计：779 模块 / 621,303 行；非 Text 依赖 89 模块 / 58,936 �
 
 ## 7. 复现
 
-（待填：10 行命令）
+```bash
+cd lean
+export LEAN_PATH="$PWD/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/batteries/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/Qq/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/aesop/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/packages/plausible/.lake/build/lib/lean:\
+$PWD/.lake/packages/mathlib/.lake/build/lib/lean:\
+$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean"
+LEAN=$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean
+$LEAN -M 24576 -j 1 -o .lake/build/lib/lean/Kepler/TextCapstone.olean Kepler/TextCapstone.lean
+cat > /tmp/textcap436.lean <<'EOF2'
+import Kepler.TextCapstone
+#print axioms Kepler.Assembly.textCapstone
+EOF2
+$LEAN -M 8192 /tmp/textcap436.lean
+```
+
+4.32 回退：`mv .lake .lake-436 && mv .lake-432 .lake`，`lean-toolchain` 改回
+`v4.32.2`，恢复 4.32 `lake-manifest`（git 历史 `98cd86c8` 之前）。
 
 ---
 
