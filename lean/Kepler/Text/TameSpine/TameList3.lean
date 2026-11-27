@@ -993,7 +993,7 @@ theorem betwnTakeDrop [BEq α] [LawfulBEq α] {f : List α} {u v : α}
   have hnd2 : (f.take (f.idxOf u)).Nodup := uniqTake hnd
   rw [between_def]
   simp only [splitAt]
-  rw [fstSplitAtTake f u [], sndSplitAtDrop f u [], List.nil_append]
+  simp only [fstSplitAtTake f u [], sndSplitAtDrop f u [], List.nil_append]
   split
   · rename_i hc
     have hmem : v ∈ f.drop (f.idxOf u + 1) := List.contains_iff_mem.mp hc
@@ -1090,7 +1090,7 @@ theorem notBetwn2 [BEq α] [LawfulBEq α] {s : List α} {x z : α} (hnd : s.Nodu
   · intro hm
     rw [between_def] at hm
     simp only [splitAt] at hm
-    rw [fstSplitAtTake s x [], sndSplitAtDrop s x [], List.nil_append] at hm
+    simp only [fstSplitAtTake s x [], sndSplitAtDrop s x [], List.nil_append] at hm
     rw [if_neg (by
       intro hc
       exact hz (List.mem_of_mem_drop (List.contains_iff_mem.mp hc)))] at hm
