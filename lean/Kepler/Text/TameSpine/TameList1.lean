@@ -35,7 +35,26 @@
   红线遵守：本模块零 sorry、零既有文件触碰、零 git 写操作。
 -/
 import Kepler.Assembly.GoodListDefs
-import Kepler.Graphs
+import Kepler.Graphs.Graph
+import Kepler.Graphs.GraphProps
+import Kepler.Graphs.Plane
+import Kepler.Graphs.Plane1
+import Kepler.Graphs.PlaneProps
+import Kepler.Graphs.Plane1Props
+import Kepler.Graphs.PlaneGraphIso
+import Kepler.Graphs.RelativeCompleteness
+import Kepler.Graphs.ListAux
+import Kepler.Graphs.ListAuxLemmas
+import Kepler.Graphs.Tame
+import Kepler.Graphs.TameProps
+import Kepler.Graphs.FaceDivision
+import Kepler.Graphs.FaceDivisionProps1
+import Kepler.Graphs.FaceDivisionProps2
+import Kepler.Graphs.FaceDivisionProps3
+import Kepler.Graphs.FaceDivisionProps4
+import Kepler.Graphs.InvariantsA
+import Kepler.Graphs.InvariantsB
+import Kepler.Graphs.InvariantsC
 import Kepler.Text.TameLp
 import Kepler.Text.Hypermap
 import Kepler.Text.TameSpine.Keystone
