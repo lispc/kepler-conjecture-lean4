@@ -27,6 +27,7 @@ import Mathlib
 import Kepler.Text.SphereKit
 
 set_option maxHeartbeats 4000000
+set_option maxRecDepth 2000
 
 namespace Kepler.Interval.Cases.CQITNPEAx3725403817.CertP
 
