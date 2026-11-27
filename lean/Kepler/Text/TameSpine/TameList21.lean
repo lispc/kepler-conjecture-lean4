@@ -88,14 +88,34 @@ open Kepler.Graphs (fgraph Seed maxGon)
 `l[i]`（`List.getElem_zip` 投影），nodup 表 getElem 单射逼 i = j。 -/
 private theorem listPairsNodupD {l : List ℕ} (hnd : l.Nodup) :
     (listPairs l).Nodup := by
+  have hfstOpt : ∀ (l₁ l₂ : List ℕ), l₂.length = l₁.length → ∀ (i : ℕ),
+      ((l₁.zip l₂)[i]?).map Prod.fst = l₁[i]? := by
+    intro l₁
+    induction l₁ with
+    | nil => intro l₂ _ i; rfl
+    | cons a t ih =>
+      intro l₂ hlen i
+      cases l₂ with
+      | nil => simp at hlen
+      | cons b u =>
+        have hlen' : u.length = t.length := by simpa using hlen
+        cases i with
+        | zero => rfl
+        | succ k => simpa using ih u hlen' k
   rw [List.nodup_iff_getElem?_ne_getElem?]
   intro i j hij hjl hopt
-  rw [List.getElem?_eq_getElem (hij.trans hjl), List.getElem?_eq_getElem hjl] at hopt
-  have hpair := Option.some.inj hopt
-  unfold listPairs at hpair
-  rw [List.getElem_zip, List.getElem_zip] at hpair
-  have hijeq : i = j :=
-    (List.Nodup.getElem_inj_iff hnd).mp (congrArg Prod.fst hpair)
+  have hlen0 : (listPairs l).length = l.length := Kepler.Text.TameLp.la7_length_listPairs l
+  have hpos : 0 < l.length := by omega
+  have hlen : (l.drop 1 ++ l.take 1).length = l.length := by
+    rw [List.length_append, List.length_drop, List.length_take, Nat.min_eq_left (by omega)]
+    omega
+  have hi : i < l.length := by omega
+  have hj : j < l.length := by omega
+  have hfst := congrArg (Option.map Prod.fst) hopt
+  simp only [listPairs, hfstOpt l (l.drop 1 ++ l.take 1) hlen] at hfst
+  rw [List.getElem?_eq_getElem hi, List.getElem?_eq_getElem hj] at hfst
+  have hle : l[i] = l[j] := Option.some.inj hfst
+  have hijeq : i = j := (List.Nodup.getElem_inj_iff hnd).mp hle
   omega
 
 /-- Seed 两面 dart 互斥（HOL `uniq_list_of_darts_seed` 证明体 :10623-:10635
