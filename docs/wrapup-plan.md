@@ -1,6 +1,6 @@
 # 收工步骤规划（Wrap-up Plan）
 
-> 状态：**方向已批（2026-11-27）；执行择机**。Probe A 结果见 §3（待回填）。
+> 状态：**方向已批（2026-11-27）；执行择机**。Probe A = **PASS**（§3）。
 > 定位：把当前 589 根面、48 条具名义务、585 信任基座打包成**条件 capstone +
 > 跨系统组合 + 48 条义务 manifest**的收工交付；**不放弃未来重启农场完全体**。
 > 数字只引用：实时状态以 `docs/priority-queue.md` 文件头/§1/§8 为准，本文不另存账本。
@@ -68,8 +68,8 @@ theorem kepler_of_computational_half (h : ComputationalHalf) :
 ```
 
 - 期望 `#print axioms` = `[propext, Classical.choice, Quot.sound]`，**无 `sorryAx`**。
-- 若 `textCapstone` 自己带 `sorryAx`（Probe A 会告诉我们），把 `hTC : TextCapstone`
-  也放进结构；仍然条件化，但义务数从 48 变 49，账要重算。
+- **Probe A 已确认无需 `hTC`**：`textCapstone` 本身 = 标准三；因此结构保持 2 字段、
+  义务数保持 48。若未来 Text 侧回退才需要重新评估。
 - **不改** `the_kepler_conjecture_e2e` 的陈述/证明；`Final.lean` 一行不动。
 
 ### 第 2 层：48 条义务 manifest
@@ -107,30 +107,35 @@ theorem kepler_of_computational_half (h : ComputationalHalf) :
 
 ---
 
-## 3. Probe A（条件 capstone 公理面）
+## 3. Probe A（条件 capstone 公理面）—— PASS
 
-**状态：进行中（2026-11-27）**。步骤：
+**状态：PASS（2026-11-27）**。证据快照
+`~/c17_backup/lane_snapshots/capstone-probe-w1/`（`DELIVERY.md`、`Probe.lean`、
+`evidence/assembly-build.log`、`evidence/probe.log`）。
 
-1. 4.32 主仓 `.lake` 缺 `Kepler/Graphs/ArchiveData/Pent.olean`；先重编该数据模块
-   （3.8 MB 源，峰值 ~6.3 GB）。
-2. 把 `Kepler/Assembly.lean` 重编到 `/tmp/capstone_probe/Kepler/Assembly.olean`
-   （避开陈旧 `.lake` olean 的 pitfall 14）。
-3. 在 `/tmp` 岛建 `Probe.lean`（`ComputationalHalf` + `kepler_of_computational_half`），
-   `LEAN_PATH=/tmp/capstone_probe:...` 编译，读：
-   - `#print axioms kepler_of_computational_half`
-   - `#print axioms assembly`
-   - `#print axioms textCapstone`
-4. 结果回填本节；若 `textCapstone` 带 `sorryAx`，改设计（见 §2 第 1 层）。
-5. 清理 `/tmp` 与主仓未跟踪文件；主仓 tracked 零改动。
+| `#print axioms` | 公理数 | 构成 | `sorryAx` |
+|---|---:|---|---|
+| `kepler_of_computational_half` | **588** | 585 native + 标准三 | **无** |
+| `assembly` | **588** | 同上 | **无** |
+| `textCapstone` | **3** | 标准三 | **无** |
 
-**环境阻塞（2026-11-27 实测）**：主仓 4.32 `.lake` 不是完整验收池。
-`Kepler/Graphs/ArchiveData/Pent.olean` 缺失（已重编：**1,756 s / 20.86 GB 峰值**，
-344,802,152 B）；`Kepler/Interval/Cases/C1965189142aHullT5.olean` 也缺失（重编中，
-~8.3 GB）。Pent 与 D/580 并发时总 RSS 一度逼近/超过 24 GB 护栏 ⇒ **重型数据模块
-必须单槽**，这条记入环境坑。探针继续按“补缺 → 新 Assembly 到 /tmp → Probe”推进；
-若再出现大件缺失，先报告，不无界重建整池。
+结论：条件 capstone 的设计成立。`ComputationalHalf` 保持 `hNL`/`hLP` 两字段；
+48 条义务不变；589 根面的 `sorryAx` 恰被条件化移除，585 信任基座原样保留。
 
-**判词记录**：`PROBE-PENDING` → 回填后改 `PASS` / `ADJUST`。
+复现要点（细节见快照 `DELIVERY.md`）：
+
+1. 主仓 4.32 `.lake` 补缺：`Pent.olean`（1,756 s / 20.86 GB 峰值，必须单槽）、
+   `C1965189142aHullT5..T15.olean`（串行，T5 1,032 s / T6 1,298 s / T7 850 s /
+   T8 620 s / T9 222 s / T10 318 s / T11 436 s / T12 404 s / T13 407 s /
+   T14 308 s / T15 131 s；峰值 8.8–11.8 GB）。
+2. fresh `Assembly.olean`：`49.19 s / 9.50 GB 峰值 / 12,766,368 B`。
+3. `/tmp` 岛不能直接喂 `LEAN_PATH`：首个含 `Kepler/` 的 entry 会独占解析
+   （§7.1-19），故把**当前源新编**的 `Assembly.olean` 装回
+   `.lake/build/lib/lean/Kepler/`（旧件备份 `/tmp/capstone_probe/backup/`）。
+4. `Probe.lean` 编译 RC=0；三条 `#print axioms` 全部无 `sorryAx`。
+
+**环境注记**：主仓 `.lake` 不是完整验收池；重型数据模块必须单槽。后续若再出现
+大件缺失，先报告，不无界重建整池。
 
 ---
 
@@ -217,7 +222,7 @@ W1–W5 可并行；主仓只有 W1 的新文件与 W5 的注释改动，逐笔�
 
 | 风险 | 处理 |
 |---|---|
-| `textCapstone` 带 `sorryAx` | Probe A 先测；若带，`ComputationalHalf` 加 `hTC` 字段，义务数 49，账重算 |
+| `textCapstone` 带 `sorryAx` | **Probe A 已排除**（`textCapstone` = 标准三）；此风险关闭 |
 | `Reduction.lean` 触发 import 环/重复接口 | 只 import `Kepler.Assembly`；不改既有声明；>450 行或 3 轮卡死 ⇒ 止损交班 |
 | 48 条中 Lean/HOL 陈述不一致 | 标 `DIFFERS`/`UNRESOLVED`，不粉饰；不为了让映射好看改陈述 |
 | 585 manifest 有 stale hash | release 前 `--check` 必须 PASS；不 PASS 不打包 |
@@ -255,4 +260,5 @@ W1–W5 可并行；主仓只有 W1 的新文件与 W5 的注释改动，逐笔�
 | 2026-11-27 | 收工方向 = 条件 capstone + 跨系统组合 + 48 条义务 manifest；不放弃未来农场 | 用户本会话 |
 | 2026-11-27 | Probe A 启动 | 用户本会话 |
 | 2026-11-27 | D（M1 P3）明批；CertP 单槽 `-M 28672` 例外明批 | 用户本会话 |
+| 2026-11-27 | Probe A **PASS**：条件 capstone = 585 native + 标准三，无 `sorryAx`；48 义务不变 | `capstone-probe-w1` |
 | 2026-11-27 | LP 不带入本次收工；b2 路线留作未来重启 | 用户本会话 + `lp-hLP-scout-w1` E8 |
