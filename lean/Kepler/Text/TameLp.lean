@@ -3596,6 +3596,7 @@ private theorem arcPhi_mem_Ioo (hb : 2 ≤ b) (hb' : b ≤ 2.52) (ht : 2 ≤ t) 
 
 /-! ### 件③：凹性（arcLen x b 2 对 x 凹） -/
 
+set_option maxHeartbeats 4000000 in
 private theorem concaveOn_arcLen_x {b : ℝ} (hb : 2 ≤ b) (hb' : b ≤ 2.52) :
     ConcaveOn ℝ (Set.Icc 2 2.52) (fun x => arcLen x b 2) := by
   have hb0 : (b:ℝ) ≠ 0 := fun hc => absurd (hb.trans_eq hc) (by norm_num)
@@ -7055,7 +7056,7 @@ private theorem yk2_gen_interleave_bw {α : Type*} [DecidableEq α] (H : Hyperma
 /-! ### 探针 2：轨道闭包 + 像交换 + vPrime/ePrime 簿记 -/
 
 /-- 面轨道缩写（@-钉定实例；b = 基 dart）。 -/
-private def yk2_faceOrbit (x : V3) (V : Set V3) (E : Set (Set V3)) (hfan : FAN x V E)
+private noncomputable def yk2_faceOrbit (x : V3) (V : Set V3) (E : Set (Set V3)) (hfan : FAN x V E)
     (b : V3 × V3) : Set (V3 × V3) :=
   orbitMap (@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
     (hypermapOfFan x V E hfan)) b
