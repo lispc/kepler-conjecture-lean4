@@ -73,7 +73,7 @@
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
 | `tsk-opt-m2b-w1`（SUBCELL） | **在飞（2026-11-27 用户选 C；同一 `agent_136ccdb4`；零 Lean）** | K=2/4/8 单轴 slab 子格；每 shard 试 6 轴取最优；表数 199×K、20 s/表；目标 **≥95% lb>0 且总 ≤25 h**；8× 仍 <50% 或 >30 h ⇒ **C-FAIL → D**；不写 Lean/不落库 |
-| `lean436-fixer-w1`（watcher / CertP） | **在飞（2026-11-27；同一 `agent_dcedc2c8`；≤1 Lean）** | CertP 试验完成：`set_option maxRecDepth 2000`，全文件 rc=0、673.61 s / 23.84 GiB、标准三、0 sorryAx；**patch 未落库，等用户批**（风险：RSS 余量 ~160 MB 需独占槽；4.32 未实测）。round-2 4 件已落库 `1af316e0`；watcher 等 round 3 新 BLOCKED |
+| `lean436-fixer-w1`（watcher / CertP） | **在飞（2026-11-27；同一 `agent_dcedc2c8`；≤1 Lean）** | CertP 试验完成：`set_option maxRecDepth 2000`，全文件 rc=0、673.61 s / 23.84 GiB、标准三、0 sorryAx；**patch 未落库，等用户批**（风险：RSS 余量 ~160 MB 需独占槽；4.32 未实测）。round-2 4 件已落库 `1af316e0`，**4.36 fresh HEAD 复核 4/4 rc=0（PA13 262.86 s）**；watcher 等 round 3 新 BLOCKED |
 | `lean436-census-w1`（round 3） | **在飞（2026-11-27 编排者恢复；同一 `agent_3759e7dc`；≤1 Lean）** | 同步 4 件 patched 源，重跑 **997 DBB + 4 DEFERRED**（含 **231 个 W1DC**，Wt1MatanDDAnti 已解锁）；CertP 3 下游仍 DBB；输出 `round3.tsv` + `SUMMARY-round3.md`；不改主仓/不落库 |
 | `lean436-precompile-w1`（Phase 2） | **在飞（2026-11-27 用户明批「575 按你建议批」；同一 `agent_7e945d65`；≤1 Lean）** | 先补 `CertData.PentTop`/`QuadTop` 进 bundle + `QuadR.K000` dyn 对照；PASS 后全量 **575** `CertShards` 串行重放（`-M 24576 -j 1 --load-dynlib`），per-shard tsv（RC/errors/wall/RSS/axioms/statement-hash）；不改源/不接生产/`BUDGET_CAP` 单列；全量投影 19.1–23.3 h |
 | `native-decide-research-w1` | **在飞（2026-11-27 用户明批；ZCode `agent_3b69e406`；≤1 Lean）** | 调研放开 `native_decide` + precompile 的编译时间收益：基线 85–91 h；probe TskXLLIPLS 2 叶 / W1DC 1 箱 / Cases 典型 + 重件 / Hull 1 件；三档 + 公理代价（逐族件数 = 新增公理）+ bundle 构建成本/峰值；不改契约/不落库 |
