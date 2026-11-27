@@ -70,7 +70,7 @@
   - `nliPackIneqDefA`（WIRE，`a09ad494`）：UKBRPFE/WAZLDCD/BIEFJHU 三组件全在库，
     Assembly 1 import + 1 body；
   - `nliRestQITNPEA4003532128a`（MATH，`06285994`）：纯代数，见 §2。
-- 当前剩余 = 50 条 `nli*` + hLP（基线 AQ `e4c384e6`；见 pq 文件头；SORRIED 构成以 pq 为准）。
+- **基线 AQ** 剩余 = 50 条 `nli*` + hLP（`e4c384e6`）；**现役（2026-11-27）= 47 条 `nli*` + hLP**（见 pq 文件头；SORRIED 构成以 pq 为准；本节其余「50 条」均为 AQ 历史口径）。
 
 ### 1.1 审计结论（重要）
 
