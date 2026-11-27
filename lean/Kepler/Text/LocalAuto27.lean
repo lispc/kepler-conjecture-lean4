@@ -2127,6 +2127,7 @@ private theorem jlx_element2_neg (a b : V3) :
 /-- HOL `REFL_SYM_0`. (LA16 `reflNeg_p16`.) -/
 private theorem jlx_refl_neg (A : Set V3) :
     Set.image (fun x : V3 => -x) (Set.image (fun x : V3 => -x) A) = A := by
+  ext x
   simp
 
 /-- HOL `INTER_SYM_0`. (LA16 `interNeg_p16`.) -/
