@@ -235,6 +235,10 @@ W1–W5 可并行；主仓只有 W1 的新文件与 W5 的注释改动，逐笔�
 
 ## 8. 时间表（择机执行）
 
+> 进度（2026-11-27）：Probe A **PASS**；W3 `TOP-KERNEL-106.tsv`、W5
+> `INTERFACES-LP/NLI.md`、`REPRODUCE.md` 已落库；W1 `Reduction.lean`、
+> W2 manifest 填全、W4 `COMPOSITION.md`、W6 release **未开工**。
+
 | 周 | 事项 |
 |---|---|
 | 1 | Probe A + 结果回填；W1 工单；W3 复核；W5 清单 |
