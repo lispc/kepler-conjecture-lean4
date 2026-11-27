@@ -61,9 +61,9 @@
 
 ### 债在哪
 
-- **现役**：`priority-queue.md` 文件头（基线 AQ：SORRIED 51 = 50 `nli*` + 1 hLP；
-  wt2A 小模块验收后 2026-11-20 为 49 = 48 `nli*` + 1 hLP；**wt1 全量证书闭合后
-  2026-11-26 `4bcbd7ad` 为 48 = 47 `nli*` + 1 hLP**；Text 0、AXIOM 585）+
+- **现役**：`priority-queue.md` 文件头（基线 AR @工作树 2026-11-27：SORRIED 48 =
+  47 `nli*` + 1 hLP；Text 0、AXIOM 585；仪器 `K_REACH 315,346` / `K_SORRIED 48` /
+  `K_UNIVERSE 387,267`。历史 AQ 51 / wt2A 49 / wt1 48）+
   [`trust-base.md`](trust-base.md)（信任基座依据与逐类对照）+
   [`e2e-reachability-map.md`](e2e-reachability-map.md)（逐基线 SORRIED/AXIOM 清单，
   tsv 为仪器原样输出）。
@@ -107,9 +107,10 @@
 - [`global-reachability-map.md`](global-reachability-map.md) — union 多根快照。
 - [`e2e-tree-visualization.md`](e2e-tree-visualization.md) — 本地树页面数据口径与重建。
 - [`e2e-reachability-map.tsv`](e2e-reachability-map.tsv) — 生成物；
-  **当前 = 基线 AQ @`e4c384e6`（2026-11-18：K_REACH 2,108,657 / SORRIED 51 /
-  AXIOM 585；Text 0）**，与 `docs/priority-queue.md` 文件头同口径；
-  历史基线叙事看 md 的对应节。
+  **当前 = 基线 AR @工作树（2026-11-27：K_REACH 315,346 / SORRIED 48 /
+  AXIOM 585 / UNIVERSE 387,267；Text 0）**，与 `docs/priority-queue.md` 文件头同口径；
+  历史基线叙事看 md 的对应节。**跨基线不可比**：cases 压缩 + wt1 闭合使
+  全口径树从 AQ 2,108,657 降到 315,346，债务轴看 SORRIED/AXIOM。
 
 ### 怎么跑闸 / 怎么开工
 

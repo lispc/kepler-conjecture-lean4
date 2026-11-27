@@ -244,7 +244,7 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 
 | 项 | 状态 |
 |---|---|
-| 当前 47 条精确名单 | 已按 `Assembly.lean` 源核对（2026-11-27）；`docs/e2e-reachability-map.tsv` 仍是 AQ 基线（51），待仪器重跑 |
+| 当前 47 条精确名单 | 已按 `Assembly.lean` 源核对；2026-11-27 仪器重跑 SORRIED=48，与 `docs/obligations.tsv` 48 行精确相等 |
 | ZTGIJCF4 七条全盒证书 | 未闭；角点表待批 |
 | QITNPEA 单表 D3 2.11× | 待用户裁决口径（逐波/家族） |
 | wt0 原树唯一性 | 隐形分裂放置不唯一，只能称候选树 |

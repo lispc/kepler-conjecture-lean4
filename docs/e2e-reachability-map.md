@@ -797,6 +797,37 @@ K_UNIVERSE +28 = `la22ee_vv` + 3 个 mod-arith helper 等私有件（不可达�
 300 叶证书树 + TFITSKC/JCYFMRP_V2/V3/jkqewgv1 证明体入锥；MODULES +20 = 证书模块首次可达。
 剩余 **67** = Assembly 55（54 `nli*` + 1 hLP）+ **Text 12**。
 
+### 基线 AR：cases 压缩 + wt1 闭合后仪器重跑（SORRIED 51→48）@ 工作树（2026-11-27）
+
+> 触发：两件结构性变化 + 一次仪器重跑。① 2026-11-19 `cases-swap-p0-w1` 把
+> `CQITNPEAx3725403817` 的 **2,777-shard G4 replay 树**（1,996,635 行）换成 3 张
+> x-space Bernstein 叶 + arctan 桥（~47k 行，−97.6%）；② 2026-11-26 `4bcbd7ad`
+> wt1 全量证书闭合（SORRIED 49→48），`Kepler.Text.TaylorSecond` 生成证书模块入锥；
+> ③ 2026-11-27 Probe A 补池（Pent + HullT5–T15）后用 fresh `Assembly.olean`
+> 重跑仪器。
+>
+> 实测（`e2e_reach_map` 原样，TSV **9,686 行**；已换装
+> `docs/e2e-reachability-map.tsv`）：`K_REACH` **315,346** / `SORRIED` **48**
+> （−3；清单 diff：closed 恰 `{nliCell3QZECFICwt0sqrt8, nliCell3QZECFICwt1,
+> nliCell3QZECFICwt2A}`、added ∅）/ `K_AXIOM` **585**（0/0，名单逐行同序）/
+> `K_MODULES` **9,034** / `K_UNIVERSE` **387,267** / COVERAGE **81.4286%** /
+> 口径 II **290,368 / 48 / 585 / 335,356**；`TOTAL_VALUE_DECLS` 314,639。
+>
+> 构成：**SORRIED 48 = Assembly 48（47 `nli*` + 1 hLP），Text 0**；
+> 48/48 与 `docs/obligations.tsv` 名单精确相等。
+>
+> **跨基线不可比警告**：全口径 `K_REACH` 2,108,657→315,346（−1,793,311）主要来自
+> ①的机械树压缩，不是证明回退；`K_UNIVERSE` 2,140,793→387,267 同因。口径 II
+> 39,125→290,368 来自 ②的 wt1 生成证书入锥（`Kepler.Text.TaylorSecond` ~251k
+> 声明），不是人工数学树突然变大。COVERAGE 98.5%→81.43% 是压缩后旧 Cases
+> 声明仍留在 import universe、但已不在 proof-term 树内的结果；覆盖率不是单调
+> 质量指标，SORRIED / AXIOM 才是债务轴。
+>
+> 仪器命令（**不要加 `--run`**：脚本没有 `main`，`--run` 会在脚本执行完后报
+> `unknown declaration 'main'` 并 rc=1）：
+> `cd lean && nice -n 19 lake env lean -M 24576 scripts/e2e_reach_map.lean > /tmp/reachmap.out`。
+> 本次 wall **506.43 s** / 峰值 RSS **10.10 GB**（`/usr/bin/time -l`）。
+
 ### 基线 AQ：`nliTskXLLIPLS` 真证（SORRIED 52→51）@ `e4c384e6`（2026-11-18）
 
 > 触发：`tskasm-land-w1` 三笔落地——`58ade83a`（6,612 leaf 源：5,012 old + 200

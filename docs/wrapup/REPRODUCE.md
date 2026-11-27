@@ -32,7 +32,7 @@ python3 -I scripts/sorry_census.py --check --no-tsv
 |---|---|---|
 | `check_acceptance_targets.py` | **PASS（0 FAIL）** | `KeplerAcceptance` roots 含 `Kepler.Final`；defaultTargets=`["Kepler"]`（闭包 1,249）≠ 验收（Final 闭包 9,137） |
 | `trust_manifest.py --check` | **PASS** | axioms 585；ground 585/585；tiling Quad/Pent/Hex gaps=0 dups=no；data/gen pins OK |
-| `sorry_census.py --check --no-tsv` | **PASS** | cone-decl 496；asm-decl 53；asm∩map（当前仪器口径债）= **48**；stale-豁免 3；允许项 5 |
+| `sorry_census.py --check --no-tsv` | **PASS** | cone-decl 496；asm-decl 53；asm∩map（当前仪器口径债）= **48**；stale-豁免 **0**（地图 2026-11-27 重跑为 48）；允许项 5 |
 
 ---
 
@@ -217,5 +217,8 @@ CHECK: PASS
 - 106 Top\*：`docs/wrapup/TOP-KERNEL-106.tsv`
 - 48 义务：`docs/obligations.tsv`（DRAFT）、`docs/wrapup/INTERFACES-NLI.md`、
   `docs/wrapup/INTERFACES-LP.md`
+- 可达图：`docs/e2e-reachability-map.tsv`（9,686 行，基线 AR 2026-11-27；
+  `K_SORRIED 48` / `K_AXIOM 585`）；命令见 `docs/e2e-reachability-map.md` 基线 AR 节
+  （**不要加 `--run`**）。
 - 4.36 census / 成本：`docs/compile-speed.md`、`~/c17_backup/lane_snapshots/lean436-census-w1/`
 - 根面/账本：`docs/priority-queue.md` 文件头与 §8

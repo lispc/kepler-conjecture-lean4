@@ -16,12 +16,15 @@
 > 全文日志已移至 [`archive/priority-queue-2026-11-18-pre-nli-math.md`](archive/priority-queue-2026-11-18-pre-nli-math.md)。
 > 本文件只保留当前基线、真实在飞、可执行队列、待裁决和最近日志。
 
-**当前实测（2026-11-26）：wt1 全量证书闭合后仓面 SORRIED 48（`4bcbd7ad`）。历史：基线 AQ @`e4c384e6`（2026-11-18，`nliTskXLLIPLS` 真证）时为 51；wt2A 小模块验收后 49（`1ec06b28`，2026-11-20；根面复跑池后）**：
+**当前实测（2026-11-27 仪器重跑，基线 AR）：仓面 SORRIED 48（`4bcbd7ad`），根面 589 = 585 native + 标准三 + `sorryAx`。历史：基线 AQ @`e4c384e6`（2026-11-18）51；wt2A 49（`1ec06b28`）；wt1 48（`4bcbd7ad`）**：
 
-- cone `K_REACH 2,108,657`（基线实测；P0/P1/P2 置换的锥缩记账随池复跑仪器，见 §8 续1310/1312）/ **SORRIED 49→48**（2026-11-26 wt1 关闭）/ **`K_AXIOM 585`**；
-  MODULES 12,140 / UNIVERSE 2,140,793 / COVERAGE 98.4989%；
-  口径 II 39,125 / 51 / 585 / 49,868（仪器口径池后复跑；**49,868 = 仪器口径，未随 wt1 关闭重跑**，见续1563）。
-- **SORRIED 48（2026-11-26：`nliCell3QZECFICwt1` 真证，49→48；`1ec06b28` 时为 49）
+- cone **`K_REACH 315,346` / `SORRIED 48` / `K_AXIOM 585` / MODULES 9,034 / UNIVERSE 387,267 / COVERAGE 81.4286%**；
+  口径 II **290,368 / 48 / 585 / 335,356**（2026-11-27 重跑；TSV 9,686 行）。
+- **跨基线不可比**：`K_REACH` 从 AQ 2,108,657 降到 315,346 是 2026-11-19 cases 压缩
+  （`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；
+  口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
+  入锥。债务轴看 SORRIED/AXIOM，不看树大小。
+- **SORRIED 48（2026-11-26 wt1 真证；2026-11-27 仪器确认）
   = Assembly 48（47 `nli*` + 1 hLP）+ Text 0**。
   47 `nli*` = 38 `nliRest*` + 4 `nliTsk*` + **1 `nliCell3*`**（sqrt8 / wt2A / **wt1** 已闭）+ 4 直挂
   （`nliKcblrqcIneqDef` / `nliLpIneqs` / `nliMainNonlinearTerminalV11` / `nliOx3q1h`）。
@@ -34,7 +37,7 @@
   死链已全清、**v4 重编链在跑**（PID 31920，3,331 件断点续跑、3 槽并行，ETA 今晚；§8 续1308–1312）；
   根面/Assembly/Final 验收 2026-11-23 起可复跑：池 missing=0（恢复链 13:53 收线），编排者亲跑根面探针 589 同集（续1425）。
   修复链由编排者跑；禁止擅自 `lake build` 全量重建。事故报告在车道快照 `INCIDENT.md` 与登记册 PR-49。
-- 仪器原样：[`e2e-reachability-map.tsv`](e2e-reachability-map.tsv)（12,795 行）；
+- 仪器原样：[`e2e-reachability-map.tsv`](e2e-reachability-map.tsv)（9,686 行；基线 AR 2026-11-27）；
   历史基线叙事：[`e2e-reachability-map.md`](e2e-reachability-map.md)。
 
 核心阅读：[`hf-proof-map.md`](hf-proof-map.md)（证明主线）、
@@ -263,6 +266,13 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 > 当前仅保留最近 **20 个日期条目**；迁出的旧窗口原文见
 > [`history/changelog-archive-3.md`](history/changelog-archive-3.md)。
 > 续号有缺号与历史重叠，以日期条目和 commit 为准，不按续号推测完整性。
+
+- **2026-11-27（e2e 地图重跑：基线 AR；SORRIED 51→48；仪器 506.43 s / 10.10 GB；续1650）**：
+  ① **换装**：`docs/e2e-reachability-map.tsv` **9,686 行**（旧 12,795）；`K_REACH 315,346` / `SORRIED 48` / `K_AXIOM 585` / `MODULES 9,034` / `UNIVERSE 387,267` / `COVERAGE 81.4286%`；口径 II **290,368 / 48 / 585 / 335,356**。
+  ② **SORRIED 51→48**：closed 恰 `{nliCell3QZECFICwt0sqrt8, nliCell3QZECFICwt1, nliCell3QZECFICwt2A}`、added ∅；48/48 与 `docs/obligations.tsv` 精确相等；AXIOM 585 名单逐行同序 0/0。
+  ③ **跨基线不可比**：全口径 `K_REACH` 2,108,657→315,346 是 2026-11-19 cases 压缩（`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；口径 II 39,125→290,368 是 wt1 `Text.TaylorSecond` 生成证书（~251k 声明）入锥；COVERAGE 98.5%→81.43% 是旧 Cases 声明留在 import universe 但不在 proof-term 树内。债务轴看 SORRIED/AXIOM。
+  ④ **闸**：`trust_manifest.py --check` PASS（585/585、tiling、pins）；`sorry_census.py --check` PASS（map 48、stale-豁免 0、asm∩map=48）；`check_acceptance_targets.py` PASS。仪器命令**不要加 `--run`**（脚本无 `main`，`--run` 在脚本执行完后 rc=1）。
+  ⑤ **文档联动**：pq 头、README、map md 基线 AR、`INTERFACES-NLI`、`REPRODUCE`、`obligations.tsv` 头；`sorry_census.py` 的 `EXPECT_MAP_SORRIED` 51→48。证据 `/tmp/reachmap_20261127.out`（已换装为 map TSV）。
 
 - **2026-11-27（Probe A PASS；W5 LP/NLI 接口文档落库；续1649）**：
   ① **条件 capstone 实测**：`kepler_of_computational_half` / `assembly` = **588 = 585 native + 标准三**，**无 `sorryAx`**；`textCapstone` = 标准三。⇒ `ComputationalHalf` 保持 `hNL`/`hLP` 两字段，48 条义务不变；589 根面的 `sorryAx` 恰被条件化移除。证据 `~/c17_backup/lane_snapshots/capstone-probe-w1/`（`DELIVERY.md`、`Probe.lean`、`evidence/`）。

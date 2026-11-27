@@ -23,10 +23,11 @@
 
 `--check` 退出码语义：0 = 全部对账通过；1 = 任一 pin/对账失败。任何新增/删除
 非 comment sorry 都会改变 token 总数从而触发非 0（即“新增 sorry 使 --check 非 0”）。
-仪器 `docs/e2e-reachability-map.tsv` SORRIED 段 51 行是 AQ 基线 `e4c384e6` 时点的
-stale 口径；本脚本要求其中每一名要么仍带静态 sorry、要么属于下方 EXEMPT_STALE_SORRIED
-（wt2A 验收 `1ec06b28` 已证的 2 条）；并要求 Assembly 静态债声明不得超出
-（仪器名单 ∪ ASM_STATIC_EXTRA_ALLOW）。
+仪器 `docs/e2e-reachability-map.tsv` SORRIED 段当前 = 48 行（2026-11-27 重跑，
+与 47 `nli*` + hLP 对齐）；历史 AQ 基线 `e4c384e6` 的 51 行是旧口径，仍可由
+EXEMPT_STALE_SORRIED 容忍（三分片 wt2A/sqrt8/wt1 已证）。本脚本要求仪器名单
+每一名要么仍带静态 sorry、要么属于下方 EXEMPT_STALE_SORRIED；并要求 Assembly
+静态债声明不得超出（仪器名单 ∪ ASM_STATIC_EXTRA_ALLOW）。
 
 本脚本纯文本扫描，不做任何编译、不写除 `--out` 指定 TSV 之外的任何文件。
 """
@@ -69,16 +70,14 @@ LP_DIR_PREFIX = "Kepler/Text/LP/"
 # （untracked 文件的非 comment token 贡献为 0）。
 # ERRATA（2026-11-26）：wt1 全量证书闭合 `4bcbd7ad` 把 `nliCell3QZECFICwt1` 的
 # `:= sorry` 换成证明 ⇒ repo/cone 各 −1（43422→43421、499→498）；sorries 48 = 47 nli*
-# + 1 hLP。该条仪器 SORRIED 仍在（地图是 AQ 基线 stale），入 EXEMPT_STALE_SORRIED。
+# + 1 hLP。2026-11-27 仪器重跑后地图 SORRIED 已同步为 48，stale 豁免归 0。
 EXPECT_REPO_TOKEN = 43421   # 基线 6b5aa7da 为 43422；wt1 闭合 −1
 EXPECT_CONE_TOKEN = 498     # 基线 6b5aa7da 为 499；wt1 闭合 −1
 EXPECT_LP_TOKEN = 42889     # 全在 Kepler/Text/LP/，不在 Final 锥内
-# 仪器 SORRIED 行数（e2e-reachability-map.tsv = AQ 基线 e4c384e6 时点，stale）。
-EXPECT_MAP_SORRIED = 51
-# 显式豁免清单：仪器列出、但当前树已无静态 sorry 的声明名（= 仪器 stale 差额）。
-# 依据：AGENTS §1 —— wt2A 小模块验收 `1ec06b28`（2026-11-20）后账本 49 = 48 nli*
-# + 1 hLP；wt1 全量证书闭合 `4bcbd7ad`（2026-11-26）后 48 = 47 nli* + 1 hLP；
-# 基线 e4c384e6 时为 51。census 实测恰好这 3 条无 sorry，独立复现 48。
+# 仪器 SORRIED 行数（e2e-reachability-map.tsv，2026-11-27 重跑；历史 AQ 51）。
+EXPECT_MAP_SORRIED = 48
+# 历史兼容豁免清单：仅当使用旧 AQ 地图（51 行）时，仪器列出、但当前树已无静态
+# sorry 的 3 条声明名。当前地图（48 行）下 stale-豁免 = 0；保留集合不改变对账逻辑。
 EXEMPT_STALE_SORRIED: frozenset[str] = frozenset({
     "Kepler.Assembly.nliCell3QZECFICwt2A",
     "Kepler.Assembly.nliCell3QZECFICwt0sqrt8",

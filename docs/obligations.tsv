@@ -2,7 +2,7 @@
 # source: names verified against lean/Kepler/Assembly.lean (2026-11-27);
 #   original list from docs/e2e-reachability-map.tsv baseline AQ (e4c384e6, 2026-11-18, K_SORRIED 51)
 # closed since AQ and excluded: nliCell3QZECFICwt0sqrt8, nliCell3QZECFICwt1, nliCell3QZECFICwt2A
-# stale-map reconciliation: sorry_census --check (2026-11-27) asm∩map=48, stale-exempt=3
+# instrument 2026-11-27 rerun: SORRIED=48; set equals these 48 rows exactly (stale-exempt=0)
 # status=open; route/ HOL file:line / statement_sha256 / data_* to be filled by W2
 id	lean_name	module	status	route	hol_file	hol_line	statement_sha256	data_source	data_sha256	note
 lpArchiveCertificatesDebt	Kepler.Assembly.lpArchiveCertificatesDebt	Kepler.Assembly	open	TODO						parent=Kepler.Assembly.lpArchiveCertificates ; names verified against Assembly.lean 2026-11-27; list from AQ-2026-11-18
