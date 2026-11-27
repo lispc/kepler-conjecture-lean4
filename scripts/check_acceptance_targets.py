@@ -94,10 +94,33 @@ def main() -> int:
           "Kepler.Final" in makefile and "KeplerAcceptance" in makefile)
 
     # ---- 5 遗留入口隔离（P0-2） ----
-    guard_ok = ("禁止全树构建" in makefile and "exit 1" in makefile
-                and "legacy-unsafe" in makefile)
-    check("Makefile build/check/reprove 为闸门（exit 1）且保留 *-legacy-unsafe",
-          guard_ok)
+    # 2026-11-28 refactor-a3：拆除全树误触扳机后的强化断言。
+    # (a) build/check/reprove 仍是闸门（exit 1）；
+    # (b) Makefile 不再含任何 rm -rf（旧 reprove 配方会清空 .lake/build，已删除）；
+    # (c) legacy-unsafe 目标只允许 defaultTargets（KeplerText）语义，唯一裸
+    #     `lake build` 必须伴随「不是 legacy 全树」警告。
+    gate = re.search(r"^build check reprove:.*?(?=^\S)", makefile, re.M | re.S)
+    check("Makefile build/check/reprove 为闸门（exit 1）",
+          gate is not None and "exit 1" in gate.group(0))
+    check("Makefile 保留 legacy-unsafe 考古入口且含「禁止全树构建」",
+          "legacy-unsafe" in makefile and "禁止全树构建" in makefile)
+    check("Makefile 不再含 rm -rf（禁止清空 .lake/build）",
+          re.search(r"rm\s+-rf", makefile) is None)
+    check("Makefile 已删除 reprove-legacy-unsafe 目标",
+          "reprove-legacy-unsafe" not in makefile)
+    build_legacy = re.search(r"^build-legacy-unsafe:.*?(?=^\S)",
+                             makefile, re.M | re.S)
+    check("build-legacy-unsafe 明示只构建 defaultTargets（非 legacy 全树）",
+          build_legacy is not None
+          and "defaultTargets" in build_legacy.group(0)
+          and "不是 legacy 全树" in build_legacy.group(0))
+    recipe_builds = [ln.strip() for ln in makefile.splitlines()
+                     if "lake build" in ln
+                     and not ln.lstrip().startswith(("#", "@echo"))]
+    check("Makefile 仅允许一条裸 lake build（legacy-unsafe 的 defaultTargets 语义）",
+          recipe_builds == ["cd lean && lake build"], f"当前 = {recipe_builds}")
+    check("Makefile 无显式 lake build <target>（不得点名 legacy/验收 lib）",
+          re.search(r"lake\s+build\s+\S", "\n".join(recipe_builds)) is None)
     ci_path = os.path.join(repo, ".github", "workflows", "ci.yml")
     ci = read(ci_path)
     check("ci.yml 不再包含 lake build", "lake build" not in ci)

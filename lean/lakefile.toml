@@ -9,22 +9,31 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"   # 4.36 环境（2026-11-14 master+46）
 
-# Text-only 入口 target（默认）。root = Kepler.TextCapstone；
+# 默认构建 target（defaultTargets 的唯一成员）：root = Kepler.TextCapstone，
+# 闭包 868 模块 —— 这是 4.36 下唯一允许的常规构建面。
 # 验收语言仍是 `#print axioms Kepler.Assembly.textCapstone`（期望标准三、0 sorryAx）。
 [[lean_lib]]
 name = "KeplerText"
 roots = ["Kepler.TextCapstone"]
 
+# DO NOT BUILD: glob 全树 + lean/Kepler.lean 聚合器 = 11k 模块全树；AGENTS §4 禁止。
 # LEGACY（4.32 时代的全库 target）：包含 NLI/LP/Tsk/CertShards 全部分支。
-# 4.36 下不可全编（CQITNPEA 深度墙、shard 全量重放成本），仅保留源码与 target 名。
+# 显式 glob 全树：Lake 4.36 的 TOML 键是 `globs`（没有布尔 `glob` 键），
+# `"Kepler.*"` = Glob.andSubmodules ⇒ Kepler 自身 + 全部 Kepler/** 子模块。
+# 因此 `lake build Kepler` 会拖出 11,385 模块 + 聚合器全树，是 AGENTS §4
+# 明令禁止的入口。4.36 下不可全编（CQITNPEA 深度墙、shard 全量重放成本），
+# 仅保留源码与 target 名。
+# 保留本 lib 是为了让单模块 target（lake build Foo.Bar）仍有 glob 成员资格；
+# 删除它会让 auto_gate.sh 的模块 build 报 unknown target。见 docs/MIGRATION-436.md。
 [[lean_lib]]
 name = "Kepler"
+globs = ["Kepler.*"]
 
-# LEGACY（P0-1 验收 target，4.32 artifact）：root = Kepler.Final，
+# 验收 target（P0-1，4.32 artifact）：root = Kepler.Final，
 # 唯一验收语言 `#print axioms Kepler.the_kepler_conjecture_e2e` = 589（585 native
 # + 标准三 + sorryAx），闭包 9,137 模块。4.36 下同样不可全编；见
 # docs/wrapup/REPRODUCE.md §5 与 docs/MIGRATION-436.md。
-# 本 target 不进 defaultTargets；全树构建仍被 AGENTS §4 禁止。
+# 本 target 不进 defaultTargets（默认 = KeplerText）；全树构建仍被 AGENTS §4 禁止。
 # 静态自检：python3 scripts/check_acceptance_targets.py
 [[lean_lib]]
 name = "KeplerAcceptance"
