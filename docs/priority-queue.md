@@ -74,14 +74,14 @@
 |---|---|---|
 | `tsk-opt-m2b-w1`（SUBCELL） | **在飞（2026-11-27 用户选 C；同一 `agent_136ccdb4`；零 Lean）** | K=2/4/8 单轴 slab 子格；每 shard 试 6 轴取最优；表数 199×K、20 s/表；目标 **≥95% lb>0 且总 ≤25 h**；8× 仍 <50% 或 >30 h ⇒ **C-FAIL → D**；不写 Lean/不落库 |
 | `lean436-fixer-w1`（watcher / CertP） | **在飞（2026-11-27；同一 `agent_dcedc2c8`；≤1 Lean）** | CertP 试验完成：`set_option maxRecDepth 2000`，全文件 rc=0、673.61 s / 23.84 GiB、标准三、0 sorryAx；**patch 未落库，等用户批**（风险：RSS 余量 ~160 MB 需独占槽；4.32 未实测）。round-2 4 件已落库 `1af316e0`，**4.36 fresh HEAD 复核 4/4 rc=0（PA13 262.86 s）**；watcher 等 round 3 新 BLOCKED |
-| `lean436-census-w1`（round 3） | **在飞（2026-11-27 编排者恢复；同一 `agent_3759e7dc`；≤1 Lean）** | 同步 4 件 patched 源，重跑 **997 DBB + 4 DEFERRED**（含 **231 个 W1DC**，Wt1MatanDDAnti 已解锁）；CertP 3 下游仍 DBB；输出 `round3.tsv` + `SUMMARY-round3.md`；不改主仓/不落库 |
-| `lean436-precompile-w1`（Phase 2） | **在飞（2026-11-27 用户明批「575 按你建议批」；同一 `agent_7e945d65`；≤1 Lean）** | 先补 `CertData.PentTop`/`QuadTop` 进 bundle + `QuadR.K000` dyn 对照；PASS 后全量 **575** `CertShards` 串行重放（`-M 24576 -j 1 --load-dynlib`），per-shard tsv（RC/errors/wall/RSS/axioms/statement-hash）；不改源/不接生产/`BUDGET_CAP` 单列；全量投影 19.1–23.3 h |
-| `native-decide-research-w1` | **在飞（2026-11-27 用户明批；ZCode `agent_3b69e406`；≤1 Lean）** | 调研放开 `native_decide` + precompile 的编译时间收益：基线 85–91 h；probe TskXLLIPLS 2 叶 / W1DC 1 箱 / Cases 典型 + 重件 / Hull 1 件；三档 + 公理代价（逐族件数 = 新增公理）+ bundle 构建成本/峰值；不改契约/不落库 |
+| `lean436-census-w1`（round 3） | **暂停中（2026-11-27；CertP 4.32 独占窗口；同一 `agent_3759e7dc`）** | `round3.tsv` 26 行：OK 8 / **BLOCKED 2**（ConformingAuto16、MatanDDNegTransport，fixer 已修待落）/ 其余 DBB；PackingAuto13 已 OK 260.06 s；Wt1MatanDDAnti 已 OK；恢复后从断点续跑（含 231 W1DC） |
+| `lean436-precompile-w1`（Phase 2） | **暂停中（2026-11-27；CertP 4.32 独占窗口；同一 `agent_7e945d65`）** | 580 已到 **93/580**（全部 ax=1 hash=1）；`full580.tsv` 93 行已落盘，bundle v3 原样；等 resume 从断点续跑（剩 487 件） |
 
 ### 最近完成（仅作导航；完整结果见 §8 最近日志）
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `native-decide-research-w1` | **完成：维持 585；不做（2026-11-27；主仓零改动；快照 63 文件 / SHA）** | 85–91 h 只省 **1.4–2.5 h（2–3%）**，最好 6.4 h（7%）；Tsk native **12× 慢**（IR 解释器）、W1DC 无差、重件负收益；全族 ~715 h（8× 更差）、**+~44k 公理**；Top+GoodList +305 公理省 2.5 h 但信任回退。结论：**维持 585**；UNRESOLVED：W1DC 整箱未硬测、Shard1/Hull native-all 为 kill 上限 |
 | `tsk-opt-m2b-w1`（S1/S2 WORKORDER） | **完成：S2 核内义务判死（2026-11-27；零 Lean；主仓零改动）** | cell 粒度 4,575 叶 **84.1% `lb ≤ 0`**（中位 −1.77e-2）+ **64/199 shard d2 fail**（2,037 叶无表）；叶粒度 **+36.7 h → 52 h（8.2×）**；S2 只能核外/条件 ⇒ 与 589 无条件验收冲突；S1 可闭（200–280 行）；T0/T1 暂缓；等用户裁 A/B/C/D |
 | `lean436-census-w1`（round 2） | **完成（2026-11-27；1,024 目标）** | 13/13 修复重编 RC=0 + 6 直接下游 OK = **19 OK**；新增 **4 blockers**：PackingAuto13(979)、ConformingAuto8(553)、ConformingAuto14(552)、Wt1MatanDDAnti(250，门住 231 W1DC)；CertP 仍 BLOCKED；round 3 待这批修完 |
 | `lean436-census-w1` | **完成（2026-11-27；9,137 行全 final；主仓零改动；快照 1.9 GB / 13,735 哈希 / 0 symlink）** | OK 1,008 / REUSED 100 / **BLOCKED 14** / BUDGET_CAP 3 / DBB 1,011 / SAMPLED-OUT 7,001；lean wall **12.73 h**；30 OK 公理样本全标准、0 sorryAx；5 叶 4.32↔4.36 形状 5/5 same；CertShards 12/12 逐名对 trust-base；Top\* 9 件无 native 公理。14 blocker 中 **13 件已修落库（`50b37b04`/`78f87cda`/SF-113 `27131f24`）**，剩 1：`CQITNPEA…CertP`（maxRecDepth 待用户裁决）；1,011 DBB 待修后复跑 |
@@ -259,6 +259,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 > 当前仅保留最近 **20 个日期条目**；迁出的旧窗口原文见
 > [`history/changelog-archive-3.md`](history/changelog-archive-3.md)。
 > 续号有缺号与历史重叠，以日期条目和 commit 为准，不按续号推测完整性。
+
+- **2026-11-27（native 调研收线：维持 585；CertP 4.32 独占验证启动；round 3/580 暂停；续1644）**：
+  ① **native 调研**：85–91 h 只省 **1.4–2.5 h（2–3%）**，最好 6.4 h（7%）；Tsk native 367/384 s（**12× / 3.66× 慢**，IR 解释器）；W1DC 0.71=0.71；Shard1/Hull 负收益；全族 ~715 h（8× 更差）、**+~44k 公理**。Top\* 10–16×、GoodList 10.4×，但 +305 公理且把 2026-11-06 内核化倒回。**维持 585，不做**。
+  ② **CertP**：用户批；patch `set_option maxRecDepth 2000` 已 apply 主仓（**未 commit**）；4.32 独占验证在跑（约 12+ min、RSS ~11 GB 仍升），pass 后 commit。
+  ③ **为腾窗口**：census round 3 暂停在 26 行（OK 8 / BLOCKED 2：ConformingAuto16、MatanDDNegTransport；fixer 已修待落）；580 暂停在 **93/580**；CertP 后落 2 件 + 恢复两车道。
+  ④ SORRIED 48 / AXIOM 585 不变。
 
 - **2026-11-27（round-2 4 件落库 `1af316e0`；CertP 试验 N=2000 成功，待批落库；round 3 发车；续1643）**：
   ① **4 件落库**：`PackingAuto13`（`private noncomputable def sltZ` + `open scoped Pointwise`；4.32 203.85 s）、`ConformingAuto8`（5.19 s）、`ConformingAuto14`（4.74 s）、`Wt1MatanDDAnti`（5.00 s，**解锁 231 W1DC**）；编排者 4.32 **4/4 RC=0 / 0 error**，4.36 fixer 双验；纯 proof-body/def 修饰/scope，无陈述/生成器改动。
