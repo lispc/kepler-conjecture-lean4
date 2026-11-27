@@ -1044,7 +1044,7 @@ private theorem continuousAt_atn2_comp_p16 {f g : ℝ → ℝ} {q0 : ℝ}
   have hcont : ContinuousAt (fun q => Real.arctan (g q / f q)) q0 :=
     Real.continuous_arctan.continuousAt.comp' (hg.div hf hpos.ne')
   refine hcont.congr ?_
-  filter_upwards [hf.eventually (isOpen_Ioi.mem_nhds hpos)] with q hq
+  filter_upwards [hf.eventually (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr hpos))] with q hq
   exact (atn2_eq_arctan_div_p16 hq).symm
 
 /-- `dihXf` is continuous in its fourth slot at points where the `atn2` first
@@ -1325,6 +1325,7 @@ private theorem element2Neg_p16 (a b : V3) :
 /-- HOL `REFL_SYM_0`: negation is an involution on sets. -/
 private theorem reflNeg_p16 (A : Set V3) :
     Set.image (fun x : V3 => -x) (Set.image (fun x : V3 => -x) A) = A := by
+  ext x
   simp
 
 /-- HOL `INTER_SYM_0`: negation distributes over `∩` (it is injective). -/
