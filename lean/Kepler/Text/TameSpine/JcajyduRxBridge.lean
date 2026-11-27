@@ -496,21 +496,22 @@ theorem rxNumTransportBridge {α : Type*} [DecidableEq α] : rxNumTransport α :
       have h5 : x ∈ (↑(hypermapOfListG L hL).darts : Set (Set α × Set α)) := hx
       rw [darts_hypermapOfListG] at h5
       exact h5
+    have hGL : GoodList (List.map (List.map φ) L) := rxMapGoodList hinj' hL
     have hx2 : (φ x.1, φ x.2) ∈
-        (hypermapOfList (L.map (List.map φ)) (rxMapGoodList hinj' hL)).darts := by
+        (hypermapOfList (L.map (List.map φ)) hGL).darts := by
       have h6 : (φ x.1, φ x.2) ∈
-          (↑(hypermapOfList (L.map (List.map φ)) (rxMapGoodList hinj' hL)).darts :
+          (↑(hypermapOfList (L.map (List.map φ)) hGL).darts :
             Set (ℕ × ℕ)) := by
         rw [darts_hypermapOfList]
         show (φ x.1, φ x.2) ∈ {d | d ∈ rxListOfDarts (L.map (List.map φ))}
         rw [rxListOfDartsMap]
         exact List.mem_map.mpr ⟨x, hxd, rfl⟩
       exact h6
-    show (hypermapOfList (L.map (List.map φ)) (rxMapGoodList hinj' hL)).nodeMap
+    show (hypermapOfList (L.map (List.map φ)) hGL).nodeMap
         (φ x.1, φ x.2)
       = (φ ((hypermapOfListG L hL).nodeMap x).1,
         φ ((hypermapOfListG L hL).nodeMap x).2)
-    rw [nodeMap_hypermapOfList (L.map (List.map φ)) (rxMapGoodList hinj' hL) hx2,
+    rw [nodeMap_hypermapOfList (L.map (List.map φ)) hGL hx2,
       nodeMap_hypermapOfListG L hL hx]
     exact (rxHypermapListOfListMap hinj' hL).2 x hxd |>.1
   calc (hypermapOfList (L.map (List.map φ)) (rxMapGoodList hinj' hL)).nodeSet
