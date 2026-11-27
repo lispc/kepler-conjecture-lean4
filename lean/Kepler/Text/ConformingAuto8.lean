@@ -434,10 +434,9 @@ private theorem hypermapOfFan_faceMap_eq_auto8 {x : V3} {V : Set V3}
     (hd : d ∈ dart1OfFan V E) :
     (hypermapOfFan x V E hfan).faceMap d = fFanPair x V E d := by
   unfold hypermapOfFan extendPerm
-  simp only [Equiv.ofBijective_apply]
   unfold Kepler.Text.Fan.res
-  rw [if_pos (by
-    simpa [(finite_dart1_fan hfan).coe_toFinset] using hd)]
+  exact if_pos (by
+    simpa [(finite_dart1_fan hfan).coe_toFinset] using hd)
 
 /-- HOL Conforming.hl :1880-2007 `nonconformin_fan_imp_exist_3point_in_face`
 

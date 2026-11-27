@@ -16,10 +16,13 @@ theorem wt1_arctan_gt_matanDDD_bound {s : ℝ} (hs : 0 < s) :
         x * (15 + 40 * x ^ 2 + 33 * x ^ 4) / (15 * (1 + x ^ 2) ^ 3)) (Set.Ici 0) := by
     refine Real.continuous_arctan.continuousOn.sub ?_
     refine ContinuousOn.div ?_ ?_ ?_
-    · fun_prop
-    · fun_prop
+    · have hnum : Continuous (fun x : ℝ => x * (15 + 40 * x ^ 2 + 33 * x ^ 4)) := by fun_prop
+      exact hnum.continuousOn
+    · have hden : Continuous (fun x : ℝ => 15 * (1 + x ^ 2) ^ 3) := by fun_prop
+      exact hden.continuousOn
     · intro x hx
-      positivity
+      have hpos : (0 : ℝ) < 15 * (1 + x ^ 2) ^ 3 := by positivity
+      exact ne_of_gt hpos
   have h := strictMonoOn_of_deriv_pos (D := Set.Ici (0 : ℝ))
     (f := fun x : ℝ => Real.arctan x -
       x * (15 + 40 * x ^ 2 + 33 * x ^ 4) / (15 * (1 + x ^ 2) ^ 3))
@@ -93,7 +96,9 @@ theorem matanDD_hasDerivAt_of_pos {t : ℝ} (ht : 0 < t) :
   have h1t : (1 : ℝ) + t ≠ 0 := by linarith
   have h3over : HasDerivAt (fun u : ℝ => 3 / (2 * u)) (-(3 / (2 * t ^ 2))) t := by
     have h := (hasDerivAt_const t (3 : ℝ)).div
-      ((hasDerivAt_id t).const_mul 2) (by positivity)
+      ((hasDerivAt_id t).const_mul 2) (by
+        have h2t : (0 : ℝ) < 2 * t := by linarith
+        exact ne_of_gt h2t)
     convert h using 1 <;> first | rfl |
       ((try simp only [id_eq]); (field_simp [ht0]; ring))
   have hcoef : HasDerivAt (fun u : ℝ => -(3 / (2 * u))) (3 / (2 * t ^ 2)) t := by

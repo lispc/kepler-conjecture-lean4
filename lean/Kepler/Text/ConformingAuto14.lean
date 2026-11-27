@@ -117,9 +117,8 @@ private theorem hypermapOfFan_faceMap_eq_f1Fan {x : V3} {V : Set V3}
     rwa [Set.pair_comm] at h
   have hface : (hypermapOfFan x V E hfan).faceMap d = fFanPair x V E d := by
     unfold hypermapOfFan extendPerm
-    simp only [Equiv.ofBijective_apply]
     unfold Kepler.Text.Fan.res
-    rw [if_pos (by simpa [(finite_dart1_fan hfan).coe_toFinset] using hd)]
+    exact if_pos (by simpa [(finite_dart1_fan hfan).coe_toFinset] using hd)
   have hpair : fFanPair x V E d = f1Fan x V E d := by
     simp only [fFanPair, f1Fan]
     rw [inverse_sigma_fan_eq_inverse1 hfan hba]

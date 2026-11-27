@@ -84,6 +84,7 @@ set_option maxHeartbeats 5000000
 namespace Kepler.Text
 
 open Kepler.Geom Set Classical MeasureTheory
+open scoped Pointwise
 
 /-! ## URRPHBZ2.hl: the eventually-radial kit -/
 
@@ -1907,7 +1908,7 @@ theorem nullset_rcone_eq (v w : V3) (h : ℝ) (hw : w ≠ v) :
 /-- The seven boundary surfaces of `ul`'s data (HOL `SLTSTLO2`'s
 `B1 .. B7`).  `Z` is their nested union, exactly as in the HOL
 `NEGLIGIBLE_UNION` chain. -/
-private def sltZ (V : Set V3) (ul : List V3) : Set V3 :=
+private noncomputable def sltZ (V : Set V3) (ul : List V3) : Set V3 :=
   ((((((frontier (rogers V ul)
         ∪ {w : V3 | ‖w - hdV ul‖ = Real.sqrt 2})
        ∪ rconeEq (hdV ul) (hdV (ul.tail))
