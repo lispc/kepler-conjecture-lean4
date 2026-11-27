@@ -143,6 +143,18 @@ Text.* 小计：779 模块 / 621,303 行；非 Text 依赖 89 模块 / 58,936 �
 | linter 递归 | `constructorNameAsVariable` 爆栈 | `set_option linter.constructorNameAsVariable false in` | LocalAuto38（2 处） |
 | `Whnf` 超时 | 大定理 / Real 结构展开 | 局部/文件级 `set_option maxHeartbeats 20000000` | LocalAuto11/21/38、LocalAuto23Vas |
 | `fun_prop`（Real 结构） | 在 `.div`/`.sub` 参数位失败 | 显式 `have hnum/hden/hp : Continuous/DifferentiableAt (fun u : ℝ => …)` | LocalAuto11/21/22、PackingAuto25 |
+| `interval_cases` 内部 generalize | 目标 ite 的 `Decidable` 实例含被泛化项时，4.36 在隐式透明下报 "result is not type correct" | `omega` 得余数析取式 → `rcases` → `simp only [h, h']` 代入（simp 处理实例）→ `simp [...]` | LocalAuto18/20/29/32/33、LocalConcl（约 180 块） |
+| J 表 ite 的 `split` | 4.36 `split` 不再拆 `{i%N,j%N} = {0,N-1}` 的 ite | `by_cases h : ({i % N, j % N} : Set ℕ) = {0, N-1} <;> simp [h]` | LocalAuto18/20/29/32/33、LocalConcl（约 60 处） |
+| ite 条件实例过期 | `rw`/`simp only` 的 lemma 用 `psort N`，目标实例仍是 `psort scsX.k` → motive 不 correct / pattern not found | `show` 重述目标（重新 elaborate、实例刷新）后再 `rw`；或 `simp only` | LocalAuto20/24/29/32/33 的 STAB/EQ/opp 类 |
+| `simp_all` 爆 heartbeat | 4.36 `simp_all` 对含大假设的 25 格枚举 5M heartbeats 超时 | 改 `simp only [...] <;> first \| rfl \| (exfalso; omega) \| norm_num` | LocalAuto24（2 处） |
+| `setSum` 被 whnf 折成 `Bool.rec` | `refine Continuous…` 前 `setSum` 已折成 `Bool.rec`，`setSum` 重写失配 | 先证 `hfun`（`unfold …; rw [setSum]; rw [dif_pos hfin]`）再 `rw [hfun]` | LocalAuto24 `w1continuous_dFun3` |
+| Mathlib 改名 | `Finset.filter_card_add_filter_neg_card_eq_card` 不存在 | `Finset.card_filter_add_card_filter_not` | LocalAuto18 |
+| `List.idxOf_cons` 条件 | 4.36 条件为 `(x == y) = true`（旧 `bif`），`cond_false` 失配 | `rw [List.idxOf_cons]` 后 `simp only [h, Bool.false_eq_true, ite_false]` | Reduction4、Reduction4Idx |
+| `List.getElem_zip` 的 index proof | 4.36 在隐式透明下要求 `i < (zip …).length`；`listPairs`/`map` 型 proof 不转换 | 引入 `hiZip/hjZip : i < (zip …).length`（default 透明下检查）再用；或改在 `getElem?` 层证 | MoreLemma2Island3/PartsFst、TameList7/10/16/19/37、TameCorrNode/Card、TameList11（`getElem_map`） |
+| 归纳子句名 | `Nat.strong_induction_on` case 名不是 `h` | `\| h N ih` → `\| ind N ih` | Reduction3Thm5C |
+| 深项递归深度 | 4.36 深 `linarith`/`rcases` 触 `maxRecDepth`；`constructorNameAsVariable` 爆栈 | `set_option maxRecDepth 65536 in` + `set_option linter.constructorNameAsVariable false in` | LocalAuto22Close（4 处） |
+| 非 computable / heartbeat | `def` 依赖 `hypermapOfFan`；`concaveOn_arcLen_x` 的 nlinarith 超 200k | `private noncomputable def`；`set_option maxHeartbeats 4000000 in` | TameLp |
+| 冗余 tactic | 4.36 `rw` 已闭合目标 / `rw` 重写两侧 → `No goals`、重复 `iterate_succ_apply'` 失配 | 删除死代码 | Reduction5Kbwpbhq |
 
 > 全部为 proof-body / local instance / `noncomputable` / option 标注；**没有改数学陈述**。
 > `PackingAuto23` 的 `p23_region_exists_c` 是 private theorem，`Set.ofPred` 是 4.36 类型适配（4.32 下同义）。
