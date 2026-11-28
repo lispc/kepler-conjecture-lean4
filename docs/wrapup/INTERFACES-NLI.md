@@ -12,7 +12,7 @@
 
 ## 1. NLI 在主定理里的位置
 
-`Assembly.TheNonlinearInequalities`（`lean/Kepler/Assembly.lean:332`）是六分量合取：
+`Assembly.TheNonlinearInequalities`（`lean/Kepler/TextCapstone.lean:938`）是六分量合取：
 
 ```lean
 def TheNonlinearInequalities : Prop :=
@@ -21,7 +21,9 @@ def TheNonlinearInequalities : Prop :=
 ```
 
 对应 HOL `mk_all_ineq.hl:92-94` 的六项合取。装配点
-`nonlinearInequalities : TheNonlinearInequalities`（`Assembly.lean:7178`）逐项给出：
+`nonlinearInequalities : TheNonlinearInequalities`（`Assembly.lean:259`）逐项给出
+（其 113 个 `nli*` 债声明在 `lean/Kepler/Nli/Assembly/Nli.lean`，P4 搬出；FQN 仍是
+`Kepler.Assembly.*`）：
 
 | 分量 | Lean 装配件 | 当前状态 |
 |---|---|---|
@@ -87,7 +89,7 @@ LpIneqs / Kcblrqc）；hLP 另计。条件 capstone 的公理面已验证：把�
 | `nliRestTEWNSCJ` | 单件 F1 | FARM | 等解冻①②；27.8 CPU·h 档 |
 | `nliRestRQWUDDU` | 单件 | FARM | 生成器根修 `537ed78d`；剩 1 件 spurious slice（真域外），债未闭 |
 
-`nliPackNonlinearRest`（`Assembly.lean:1857`）是 62 条显式合取装配（真推导）；
+`nliPackNonlinearRest`（`Nli/Assembly/Nli.lean:1587`）是 62 条显式合取装配（真推导）；
 上方 38 条的 `sorry` 是唯一债务来源。上方条目的 HOL 出处 = `ineq.hl` 各
 bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cases_narrow/`，
 不要用 `out/cases` 的 `hminus` 展开（§1.3）。
@@ -116,12 +118,12 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 
 ### 2.4 直挂 4 条
 
-| 债名 | Assembly | 状态 | 说明 |
+| 债名 | 位置（`Nli/Assembly/Nli.lean`） | 状态 | 说明 |
 |---|---|---|---|
-| `nliOx3q1h` | :1916 | **PAUSED（S2b）** | P0 已闭；S2a 代表仍 BLOCKED，chain_idx2/y4 外证未闭；S2b 量产方案暂不采用（pq 续1384）；完整签名 = 22 dihY / 44 (γ4,dih) / 71 (盒,对) / 125 全签名 / 144 (盒,全签名) |
-| `nliMainNonlinearTerminalV11` | :1938 | 3 MATH + 粘合可启动；85 支等农场 | 109 支普查（§1.9）；`get_main_nonlinear` 109 显式分支 ↔ 109 ids（编排者复核） |
-| `nliLpIneqs` | :1956 | **LP** | 127 条不等式库；与 `nliKcblrqcIneqDef` 同批等 LP 证书层 |
-| `nliKcblrqcIneqDef` | :2015 | **LP/解冻④** | 28 条（`tame_lemmas-compiled.hl:45-46`）；无 LP 合取项可先收 |
+| `nliOx3q1h` | :1646 | **PAUSED（S2b）** | P0 已闭；S2a 代表仍 BLOCKED，chain_idx2/y4 外证未闭；S2b 量产方案暂不采用（pq 续1384）；完整签名 = 22 dihY / 44 (γ4,dih) / 71 (盒,对) / 125 全签名 / 144 (盒,全签名） |
+| `nliMainNonlinearTerminalV11` | :1668 | 3 MATH + 粘合可启动；85 支等农场 | 109 支普查（§1.9）；`get_main_nonlinear` 109 显式分支 ↔ 109 ids（编排者复核） |
+| `nliLpIneqs` | :1686 | **LP** | 127 条不等式库；与 `nliKcblrqcIneqDef` 同批等 LP 证书层 |
+| `nliKcblrqcIneqDef` | :1745 | **LP/解冻④** | 28 条（`tame_lemmas-compiled.hl:45-46`）；无 LP 合取项可先收 |
 
 ---
 
@@ -158,12 +160,13 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 
 ## 5. 资产索引（可直接复用）
 
-> **位置口径（2026-11-28 NLI reorg P2）**：手写 NLI 源码已搬入 `lean/Kepler/Nli/`
-> （`Banks/{Rest,Tsk,Cell3,Ztg}` + `Kernels/{BoxTree,Tsk,Qitnpea,Ztg,Ox3q1h,Cell3}`）；
+> **位置口径（2026-11-28 NLI reorg P2+P4）**：手写 NLI 源码已搬入 `lean/Kepler/Nli/`
+> （`Banks/{Rest,Tsk,Cell3,Ztg}` + `Kernels/{BoxTree,Tsk,Qitnpea,Ztg,Ox3q1h,Cell3}` +
+> `Assembly/Nli.lean` = 原 `Assembly.lean:188–1842` 的 113 个 `nli*` 债声明，P4）；
 > 旧路径保留 2 行 shim（`import` 新模块），模块名变、namespace 不变 ⇒ 所有声明 FQN
 > 不变。未搬：`NliBanks21`（仍 `lean/Kepler/NliBanks21.lean`，P5-b）、
 > `Text.Gamma4SharpRoute`（永久留 Text）、51 个生成物。`Kepler.Final` 闭包
-> 9,198（主仓）/ 8,965（fresh checkout）。
+> 9,199（主仓）/ 8,966（fresh checkout）。
 
 | 资产 | 位置 | 用途/状态 |
 |---|---|---|

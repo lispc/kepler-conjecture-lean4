@@ -84,6 +84,7 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `nli-p4-assembly-w1`（NLI reorg P4） | **完成/落库 `502414b0`（2026-11-28；同一 `agent_ca44ed41`；tree `40654dd1` 与车道 index 全等）** | `Assembly.lean` 188–1842 行（**113 个 NLI 债声明**：97 `nli*` + 14 非 nli private + 2 LP 查询引理）原样搬入 `Kepler/Nli/Assembly/Nli.lean`（1,756 行）；Assembly **1,972→318 行**，namespace/FQN 不变。搬块 1,655 行逐字节一致（sha256 `8c8a9544…`），声明名集合 113/113；4.32 下 Nli 42.4 s / Assembly 6.1 s / Final 6.1 s 全 RC=0；根面 `#print axioms Kepler.the_kepler_conjecture_e2e` 589 行与 P4 前 **diff 空**（sha256 均 `b2b6ebff…`）；重编 `Final.olean` 与基线逐字节同；default 闭包 **885 不变**、Final **9,198→9,199（+1）**；`sorry_census` 改 Assembly 债区文件集，数字 48/496/53/48 不变 |
 | `nli-p2-move-w1`（NLI reorg P2+P3） | **完成/落库（2026-11-28；同一 `agent_23a511f9`；tree `7622889f` 与车道 index 全等）** | 58 个树内手写 NLI 模块 `git mv` → `Kepler/Nli/{Banks,Kernels}/`；8 个 legacy 真资产（10 源文件 → 7 目标）拉回；58 个旧路径 2 行 shim。内容零改动（58/58 + 8/8 blob 全等；Wt0 合并逐行 verbatim）；4.32 单文件编译 **155/155 RC=0**；7 条 `#print axioms` 全标准三；default 闭包 **885 不变**、Final **9,164→9,198（+34，零丢失）**；静态闸双 PASS。未搬 `NliBanks21`（P5-b）、`Gamma4SharpRoute`、51 生成物 |
 | `tsk-opt-m2b-w1`（SUBCELL） | **完成：C-FAIL（2026-11-27 用户选 C；同一 `agent_136ccdb4`；零 Lean）** | K=2/4/8 单轴 slab 子格；containment **6.8% / 91.0% / 99.7%** 叶不落在所属 slab ⇒ 中心归属不 sound；**sound 重放 K=8 = 44.4% < 50%** 触发判据；唯一 sound 的树节点盒 d=2 **61.3% / 24.72 h**、d=3 **86.0% / 25.85 h**，均 <95%；建议 **D（M1 P3 28.1 h）**，**待用户 §7.3 OVER-BAND 明批**；不写 Lean/不落库 |
 | `lean436-fixer-w1`（watcher） | **完成（2026-11-27；同一 `agent_dcedc2c8`；快照 251 文件 / SHA）** | **台账 27/27 LANDED、0 pending**；本轮修 **12 个 blocker**（`1af316e0` 4 + `c27de576` 2 + `5383762d` 3 + `aa154f55` CertP；另有此前 12 笔）。链条 `dc5410c5` → `9b973d29` → `50b37b04` → `78f87cda` → `27131f24`(SF-113) → `1af316e0` → `c27de576` → `aa154f55`(CertP) → `5383762d`。**W1DC 冒烟等 round 4**：闭包 **117 模块**（池 81 + 缺 35 + 目标），缺 **35 / 43,497 行**（PackingAuto18 10,899 / PackingAuto21 11,603 两个 GB 级；`W1DC-KIT-CLOSURE.tsv` 36 行）；**CQITNPEA = DEPTH-EXCEEDS**（1e6 失败、≥1.5e6 栈爆）留 acceptance 边界；`known_blocked` 29 条；本轮结束后未起 Lean，等 round 4 |
@@ -272,7 +273,13 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
-- **2026-11-28（NLI reorg P2+P3 `本笔`：58 树内模块 + 8 legacy 资产搬入 `Kepler/Nli/`）**：
+- **2026-11-28（NLI reorg P4 `502414b0`：Assembly NLI 债区出栈）**：
+  ① `Assembly.lean` 第 188–1842 行（**113 个声明** = 97 个 `nli*` 命名（4 个 private）+ 14 个非 nli private `w2*` helper + 2 个 LP 查询服务引理）原样搬入 `Kepler/Nli/Assembly/Nli.lean`（1,756 行）；Assembly **1,972 → 318 行**，只留声明头/import/open、7 个 Contravening 投影、6 个 `proj_nli_*` 投影和尾部 9 个装配定理。
+  ② **零改动证据**：搬块 1,655 行是新区块内唯一连续逐字节子串（sha256 `8c8a9544…`）；新 Assembly = 前缀 + 1 行 `import` + 后缀逐字节成立；声明名集合 113/113 相等、Assembly 保留恰好 22 个。
+  ③ **验证（4.32）**：Nli 42.4 s / Assembly 6.1 s / Final 6.1 s 全 RC=0、0 error；重编 `Final.olean` 与 `.lake-432` 基线逐字节相同；编排者亲跑 `#print axioms Kepler.the_kepler_conjecture_e2e`，候选与 P4 前基线均 **589 行**、sha256 均 `b2b6ebff…`、**diff 空**；`textCapstone` 4.32/4.36 均标准三；FQN 探针从新模块只 import 即可解析 `Kepler.Assembly.*`。
+  ④ **脚本**：`scripts/sorry_census.py` 的 Assembly 债区改为文件集 `("Kepler/Assembly.lean","Kepler/Nli/Assembly/Nli.lean")`，分桶名固定，输出仍 444+53+1；SORRIED=48 / cone-decl=496 / asm-decl=53 / asm∩map=48 不变。
+  ⑤ **口径**：default Text 闭包 **885 不变**；`Kepler.Final` **9,198 → 9,199（+1）**；`check_acceptance_targets.py` PASS、`sorry_census --check` PASS。新 Assembly 318 行（工单估 ~320）。`attribute [-instance] dartDecEq3` 两模块各保留一次，实测无重复报错。
+- **2026-11-28（NLI reorg P2+P3 `6377ee30`：58 树内模块 + 8 legacy 资产搬入 `Kepler/Nli/`）**：
   ① **搬移**：58 个树内手写 NLI 模块 `git mv` → `Kepler/Nli/Banks/{Rest,Tsk,Cell3,Ztg}/` + `Kepler/Nli/Kernels/{BoxTree,Tsk,Qitnpea,Ztg,Ox3q1h,Cell3}/`；旧路径留 58 个 2 行 shim（`import` 新模块）；namespace 不变 ⇒ 全部 FQN 不变。8 个 legacy 真资产（10 源文件 → 7 目标，`NliWt0Corner`+`NliWt0LogKit` 合并为 `Kernels/Cell3/Wt0.lean`，两 namespace 逐行 verbatim）拉回；legacy 源删除，不建 shim（迁出前全树零 importer）。
   ② **零改动证据**：58/58 + 8/8 blob SHA 全等；改动面 = 58 A + 58 M(shim) + 8 R100 + 1 R088 + 1 D，`docs/`、`Nli/Core/*`、生成物零改动；apply 后 `write-tree` 与车道 index tree `7622889f…` 全等。
   ③ **验证**：4.32 + `.lake-432` 复制池单文件编译 **155/155 RC=0 / errs=0**（32 min 墙钟）；7 条 `#print axioms` 全 = `[propext, Classical.choice, Quot.sound]`；default 闭包 **885 不变**、`Kepler.Final` **9,164→9,198（+34，零丢失）**；`check_acceptance_targets` PASS、`sorry_census --check` PASS（SORRIED=48 / cone-decl=496 / asm-decl=53）。

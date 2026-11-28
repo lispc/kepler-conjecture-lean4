@@ -106,7 +106,8 @@ REACH_ROOT=Kepler.Assembly.textCapstone \
 |---|---|
 | 新模块 | `lean/Kepler/TextCapstone.lean`（6,195 行，741 imports，namespace `Kepler.Assembly`） |
 | 搬迁 | 接口 defs + Text/tame helper 块 + `textCapstone`，从 `Assembly.lean` 逐字搬入（保留 `copied from Assembly.lean:a-b` 行号标记） |
-| Assembly | 7,409 → 1,972 行；顶部 `import Kepler.TextCapstone`；NLI/LP 骨架与全根保留 |
+| Assembly | 7,409 → 1,972 行（textcap-split）→ **318 行**（P4）；顶部 `import Kepler.TextCapstone` + `import Kepler.Nli.Assembly.Nli`；NLI/LP 骨架与全根保留（NLI 债区在 `Kepler/Nli/Assembly/Nli.lean`） |
+| P4（2026-11-28） | `Kepler/Nli/Assembly/Nli.lean` 1,756 行（113 个 NLI 债声明，原 `Assembly.lean:188–1842` 逐字节）；4.32 岛协议实测 Nli 42.4 s / 8.4 GB、Assembly 6.1 s、Final 6.1 s |
 | TameSpine | `TameList1` / `GoodGraph` 的 `import Kepler.Graphs` 换成 21 个核心 Graph import（import-only） |
 | 公理面 | `#print axioms Kepler.Assembly.textCapstone` = 标准三；`assembly` = **588**（585 native + 标准三，0 sorryAx）；根面 `the_kepler_conjecture_e2e` = **589**（585 + 标准三 + sorryAx） |
 | 编译 | `TextCapstone` 11.06 s / 6.38 GB；`Assembly` 36.20 s / 8.84 GB（4.32，岛协议） |

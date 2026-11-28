@@ -53,7 +53,7 @@ sed -n "/the_kepler_conjecture_e2e/,$ p" /tmp/axiom_audit.out
   = **585** 条 `*_native.native_decide.ax_1_1` + `propext` + `Classical.choice`
   + `Quot.sound` + `sorryAx`。
 - **零** 其它 `sorryAx` 以外的项目公理；`sorryAx` 的来源恰 **48** 条
-  （`Assembly` 47 `nli*` + 1 hLP；Text 0）。
+  （Assembly 债区 47 `nli*` + 1 hLP；Text 0）。
 - 585 的形状：580 `shard-range` + 5 `tri-single-seed`（`docs/trust-base.tsv`）。
 
 **注意**：`lean/scripts/AxiomAudit.lean` 的注释仍写「2026-11-23 口径 49 =
@@ -68,19 +68,38 @@ sed -n "/the_kepler_conjecture_e2e/,$ p" /tmp/axiom_audit.out
 **状态：PASS（2026-11-27）**。证据：`~/c17_backup/lane_snapshots/capstone-probe-w1/`
 （`DELIVERY.md`、`Probe.lean`、`evidence/assembly-build.log`、`evidence/probe.log`）。
 
-```bash
-# 1) 确保缺池已补（见 §3）；fresh Assembly（49.19 s / 9.50 GB / 12,766,368 B）
-cd lean
-lake env lean -M 24576 -o /tmp/capstone_probe/Kepler/Assembly.olean Kepler/Assembly.lean
+> **2026-11-28 P4 后**：`Assembly.lean` 只剩 318 行，其 NLI 债区（113 声明）在
+> `Kepler/Nli/Assembly/Nli.lean`。复现必须先编该模块再编 Assembly，两个 olean 都要装回；
+> 且这是 **4.32 legacy 面**（默认 4.36 Text 锥不含 Assembly），用 `.lake-432` + 4.32
+> 工具链，不要用默认 `lake env lean`。
 
-# 2) 装回 .lake（pitfall §7.1-19：LEAN_PATH 首个含 Kepler/ 的 entry 会独占解析）
+```bash
+# 1) 4.32 岛协议：先 Nli 债区，再 Assembly（lane 实测 42.4 s / 8.4 GB + 6.1 s）
+cd lean
+LEAN432=$HOME/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean
+export LEAN_PATH="$PWD/.lake-432/build/lib/lean:\
+$PWD/.lake-432/packages/batteries/.lake/build/lib/lean:\
+$PWD/.lake-432/packages/Qq/.lake/build/lib/lean:\
+$PWD/.lake-432/packages/aesop/.lake/build/lib/lean:\
+$PWD/.lake-432/packages/proofwidgets/.lake/build/lib/lean:\
+$PWD/.lake-432/packages/importGraph/.lake/build/lib/lean:\
+$PWD/.lake-432/packages/LeanSearchClient/.lake/build/lib/lean:\
+$PWD/.lake-432/packages/plausible/.lake/build/lib/lean:\
+$PWD/.lake-432/packages/mathlib/.lake/build/lib/lean:\
+$HOME/.elan/toolchains/leanprover--lean4---v4.32.2/lib/lean"
+mkdir -p /tmp/capstone_probe/Kepler/Nli/Assembly
+nice -n 19 "$LEAN432" -o /tmp/capstone_probe/Kepler/Nli/Assembly/Nli.olean Kepler/Nli/Assembly/Nli.lean
+nice -n 19 "$LEAN432" -o /tmp/capstone_probe/Kepler/Assembly.olean Kepler/Assembly.lean
+
+# 2) 装回 .lake-432（pitfall §7.1-19：LEAN_PATH 首个含 Kepler/ 的 entry 会独占解析）
 mkdir -p /tmp/capstone_probe/backup
 [ -f /tmp/capstone_probe/backup/Assembly.olean.orig ] || \
-  cp -p .lake/build/lib/lean/Kepler/Assembly.olean /tmp/capstone_probe/backup/Assembly.olean.orig
-cp /tmp/capstone_probe/Kepler/Assembly.olean .lake/build/lib/lean/Kepler/Assembly.olean
+  cp -p .lake-432/build/lib/lean/Kepler/Assembly.olean /tmp/capstone_probe/backup/Assembly.olean.orig
+cp /tmp/capstone_probe/Kepler/Assembly.olean .lake-432/build/lib/lean/Kepler/Assembly.olean
+cp /tmp/capstone_probe/Kepler/Nli/Assembly/Nli.olean .lake-432/build/lib/lean/Kepler/Nli/Assembly/Nli.olean
 
 # 3) Probe（文件内容见快照 Probe.lean）
-lake env lean -M 8192 -o /tmp/capstone_probe/Probe.olean /tmp/capstone_probe/Probe.lean
+nice -n 19 "$LEAN432" -o /tmp/capstone_probe/Probe.olean /tmp/capstone_probe/Probe.lean
 ```
 
 **期望**：
@@ -98,8 +117,9 @@ lake env lean -M 8192 -o /tmp/capstone_probe/Probe.olean /tmp/capstone_probe/Pro
 
 ## 2.1 Text-only 入口（`Kepler.TextCapstone`，2026-11-27 `9cd83ba4`）
 
-`Assembly.lean` 已把 Text 章搬到独立模块，自身 7,409→1,972 行并
-`import Kepler.TextCapstone`。窄入口 = `Kepler.TextCapstone` 模块 /
+`Assembly.lean` 已把 Text 章搬到独立模块，自身 7,409→1,972 行；P4 再把 NLI 债区
+（113 声明）搬到 `Kepler/Nli/Assembly/Nli.lean`，自身 **318 行**，并
+`import Kepler.TextCapstone` + `import Kepler.Nli.Assembly.Nli`。窄入口 = `Kepler.TextCapstone` 模块 /
 `Kepler.Assembly.textCapstone`（namespace 不变）。
 
 ```bash

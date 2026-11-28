@@ -256,7 +256,7 @@ W1–W5 可并行；主仓只有 W1 的新文件与 W5 的注释改动，逐笔�
 | **NLI 农场** | 27+ 农场，26 条 21,156 CPU·h，外推 ~25.6k | 用户批农场；池/并发/磁盘 | 无农场基本做不完 |
 | **636 信任类版** | 48 条 HOL/LP-witnessed 进基座 | 改 `AGENTS.md` §1 验收式；用户明批 | 无条件但显式信任类；不是零公理 |
 | **LP 部分关** | 减 sorry 恒为 0（`sorryAx` 全有全无） | — | 不建议 |
-| **Text-only 全量重编（备选收工）** | **已落库 `9cd83ba4`**：`Kepler.TextCapstone` 868→892→885 模块（2026-11-28 拆分 + NLI P1）/ 11.06 s / 6.38 GB；`Assembly` 7,409→1,972 行；`assembly` 588（0 sorryAx）、根面 589 不变 | — | 见 [`wrapup/TEXT-ONLY-BUDGET.md`](wrapup/TEXT-ONLY-BUDGET.md)；Pent 20.86 GB、PackingAuto21 16.3 GB 必须单槽 |
+| **Text-only 全量重编（备选收工）** | **已落库 `9cd83ba4`**：`Kepler.TextCapstone` 868→892→885 模块（2026-11-28 拆分 + NLI P1）/ 11.06 s / 6.38 GB；`Assembly` 7,409→1,972→318 行（P4 `502414b0`）；`assembly` 588（0 sorryAx）、根面 589 不变 | — | 见 [`wrapup/TEXT-ONLY-BUDGET.md`](wrapup/TEXT-ONLY-BUDGET.md)；Pent 20.86 GB、PackingAuto21 16.3 GB 必须单槽 |
 
 ---
 

@@ -13,10 +13,12 @@
 
 ## 0. 口径
 
-- **源码位置（2026-11-28 NLI reorg P2）**：手写 NLI 模块在 `lean/Kepler/Nli/`
-  （`Banks/{Rest,Tsk,Cell3,Ztg}` + `Kernels/{BoxTree,Tsk,Qitnpea,Ztg,Ox3q1h,Cell3}`）；
-  旧路径保留 2 行 shim，namespace 未变 ⇒ FQN 不变。本文与历史侦察里的旧路径
-  （`lean/Kepler/NliBanks*.lean` 等）一律按 shim 可解析；`NliBanks21` 仍留旧路径（P5-b）。
+- **源码位置（2026-11-28 NLI reorg P2/P4）**：手写 NLI 模块在 `lean/Kepler/Nli/`
+  （`Banks/{Rest,Tsk,Cell3,Ztg}` + `Kernels/{BoxTree,Tsk,Qitnpea,Ztg,Ox3q1h,Cell3}` +
+  `Assembly/Nli.lean`）；`Assembly/Nli.lean` = 原 `Assembly.lean:188–1842` 的
+  113 个 `nli*` 债声明（P4 原样搬出，FQN 仍 `Kepler.Assembly.*`）。旧路径保留 2 行
+  shim，namespace 未变 ⇒ FQN 不变。本文与历史侦察里的旧路径（`lean/Kepler/NliBanks*.lean`
+  等）一律按 shim 可解析；`NliBanks21` 仍留旧路径（P5-b）。
   迁移清单见 `lean/legacy/README.md` §已拉回 与 `docs/MIGRATION-436.md` §9。
 - `nli*` = `Assembly.lean` 里的非线性 inequality bank 债；每个是一条 6 维盒上的
   量化不等式（常带析取支），由 HOL `ineq.hl` / `PackingAuto*` 的 `bank_*` 陈述承载。
@@ -505,7 +507,7 @@
   19:22 获批发车，其余未发车。
 - **陈述勘误（派发前核对）**：`bank_QITNPEA1tmpl 1 2` 的主支分母为
   `1 + bankGenMid 1 + bankGenMid 2 = 2`，即 **γ4/2 > 0.0057**，不是调研报告误写的
-  γ4/3（`lean/Kepler/Text/PackingAuto21.lean:681-698`）。旧 +3.585e−2 余量暂停引用，
+  γ4/3（`lean/Kepler/Text/PackingAuto21/Part01.lean:577-598`，C1a 拆分后位置）。旧 +3.585e−2 余量暂停引用，
   探针必须从 Lean 陈述重算；不得靠错误分母选择“肥债”。
 - **析取组合的正确数学口径**：常数 `aᵢ≥0` 使 `Σaᵢfᵢ<0` 确实推出某支 `<0`，
   Hales 原文也明确建议；但常数权重可行性应对 `0 ∉ conv{f(y):y∈B}` 做 LP/对偶检验，
