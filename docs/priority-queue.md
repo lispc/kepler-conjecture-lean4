@@ -84,6 +84,7 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `nli-p6-textkernel-w1`（NLI reorg P6） | **完成/落库 `12196186`（2026-11-28；同一 `agent_92194d2a`；tree `e25454c1` 与车道 index 全等）** | 36 个只被 NLI 消费、不在 Text 锥的 Text 模块（**74,812 行** = 原 14 件 9,205 + 扩单 22 件 65,607）搬入 `Nli/Kernels/{Gamma4,Ztg,Ztg/Trio}` + `Nli/Banks/{Tsk,Cell3}`；77 条 import 切新路径（**54 文件** = 44 非 legacy + 10 legacy import-only）；7 件纯 R100、29 件仅自身 import 行变化，+77/−77 全为 import 行。52/52 编译 RC=0（3,129 s；CornersK 565.6 s / CornersP 542.2 s）；根面 **589 行 sha256 `b2b6ebff…` diff 空**；Text 锥 **885 与 Final 9,165 均不变**；census 七项 pin 全不变。验证池保留 221 W1DC 旧 olean（重编归 P5-b），clean 池只跑 FQN 负探针 |
 | `nli-p5-cleanup-w1`（NLI reorg P5） | **完成/落库 `20de99c2`（2026-11-28；同一 `agent_91396585`；tree `2b970d82` 与车道 index 全等）** | 146 条旧 import 切新路径（**78 文件** = 69 非 legacy + 9 legacy import-only）；**58 个 shim 全删**（136 文件 +146/−262，非 import 行改动 0）。4.32 下 69/69 模块 RC=0（1,508 s）+ Final RC=0；根面 `#print axioms` 589 行与 P5 前 sha256 均 `b2b6ebff…`、diff 空。default 闭包 **885 不变**、Final **9,199→9,165（−34）**；`sorry_census` 7 项 pin 全不变；全树旧路径文件 0、旧 import 0。`NliBanks21`/`gen_m9.py` 未动（P5-b） |
 | `nli-p4-assembly-w1`（NLI reorg P4） | **完成/落库 `502414b0`（2026-11-28；同一 `agent_ca44ed41`；tree `40654dd1` 与车道 index 全等）** | `Assembly.lean` 188–1842 行（**113 个 NLI 债声明**：97 `nli*` + 14 非 nli private + 2 LP 查询引理）原样搬入 `Kepler/Nli/Assembly/Nli.lean`（1,756 行）；Assembly **1,972→318 行**，namespace/FQN 不变。搬块 1,655 行逐字节一致（sha256 `8c8a9544…`），声明名集合 113/113；4.32 下 Nli 42.4 s / Assembly 6.1 s / Final 6.1 s 全 RC=0；根面 `#print axioms Kepler.the_kepler_conjecture_e2e` 589 行与 P4 前 **diff 空**（sha256 均 `b2b6ebff…`）；重编 `Final.olean` 与基线逐字节同；default 闭包 **885 不变**、Final **9,198→9,199（+1）**；`sorry_census` 改 Assembly 债区文件集，数字 48/496/53/48 不变 |
 | `nli-p2-move-w1`（NLI reorg P2+P3） | **完成/落库（2026-11-28；同一 `agent_23a511f9`；tree `7622889f` 与车道 index 全等）** | 58 个树内手写 NLI 模块 `git mv` → `Kepler/Nli/{Banks,Kernels}/`；8 个 legacy 真资产（10 源文件 → 7 目标）拉回；58 个旧路径 2 行 shim。内容零改动（58/58 + 8/8 blob 全等；Wt0 合并逐行 verbatim）；4.32 单文件编译 **155/155 RC=0**；7 条 `#print axioms` 全标准三；default 闭包 **885 不变**、Final **9,164→9,198（+34，零丢失）**；静态闸双 PASS。未搬 `NliBanks21`（P5-b）、`Gamma4SharpRoute`、51 生成物 |
@@ -274,6 +275,13 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-28（NLI reorg P6 `12196186`：36 个 NLI-only Text 模块搬入 NLI 树）**：
+  ① 36 件 / **74,812 行**（14 件 9,205 + 用户扩单 22 件 65,607）`git mv` 到 `Nli/Kernels/Gamma4`（14）、`Nli/Kernels/Ztg`（9）、`Nli/Kernels/Ztg/Trio`（7）、`Nli/Banks/Tsk/PackIneqBiefjhu`、`Nli/Banks/Cell3/W1DCAssemblyFinal`；namespace 不变 ⇒ FQN 全不变。
+  ② 77 条 import 切新路径（**54 文件** = 44 非 legacy（29 个搬移件仅改自身 import 行 + 15 个集外，含 `Assembly.lean`、`Nli/Assembly/Nli`）+ 10 个 legacy import-only）；7 件纯 R100，其余 R098/R099 仅 import 行；**+77/−77 全为 import 行**。
+  ③ **验证**：52/52 模块 4.32 编译 RC=0 / 0 error / 0 warning（3,129 s；CornersK 565.6 s / CornersP 542.2 s / Final 13.6 s，大件 RSS 19–20 GB 单进程串行、与 P5-b 错峰）；编排者亲跑根面 `#print axioms Kepler.the_kepler_conjecture_e2e` **589 行、sha256 `b2b6ebff…`、与 P6 前 diff 空**；旧 W1DC olean 链经重编 `NliBanks11` 仍可加载，clean 池负探针旧模块名 unknown。
+  ④ **闭包/闸**：36 件对 Text 锥闭合（锥内 0 件）⇒ default **885 不变**、Final **9,165 不变**；`check_acceptance_targets` PASS、`sorry_census --check` PASS（43,421 / 498 / 496 / 53 / 48 / 48 / 42,889 全不变）。
+  ⑤ **provenance**：`CornersK/P`（`probe/kp_gen.py`）、`CornersHM`（`probe/w1b_gen.py`）、`ZTGG4Corners`（`probe/g4_corner_gen.py`）等为外部/机器生成物，生成器不在仓内，重跑会写回旧 `Kepler/Text/` 路径；本笔纯搬移、内容零改动。
+  ⑥ 221 个 W1DC 的重生成/重编归并行车道 P5-b；本笔验证池保留旧 olean，未触发证书农场。
 - **2026-11-28（NLI reorg P5 `20de99c2`：删 58 shim、全树 import 切新路径）**：
   ① 146 条旧 import 切到 `Kepler/Nli/*`（**78 文件**：69 个非 legacy = 51 个 NLI 树内模块 + 18 个外部消费者（`Assembly.lean`、`NliBanks21`、9 个 `W1DCAssembly*`、2 个 `BoxTree*Rows`、ZTG/TaylorSecond kits），加 9 个 legacy 文件仅改 import 行）；**58 个旧路径 shim 全部删除**。
   ② **改动面**：136 文件 **+146/−262**，每一行改动都是 import 行；非 import 行 0 改动。

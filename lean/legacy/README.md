@@ -8,9 +8,10 @@
 > 下方 95 行映射表保留 B5 迁入当日快照；其中 #40/#41/#45/#46/#51/#52/#53/#70/#71/#72
 > 已迁出，**不要按原表复活**，以 §已拉回 为准。
 >
-> **2026-11-28 NLI reorg P5 更新**：9 个 legacy 文件的 **import 行**已切到
-> `Kepler/Nli/*` 新路径（删 shim 的连带；仅 import 行，正文零改动），以保持
-> 「`git mv` 复活」路径可解析。清单见 `docs/MIGRATION-436.md` §9 P5 行。
+> **2026-11-28 NLI reorg P5/P6 更新**：**18 个 legacy 文件**的 **import 行**已切到
+> `Kepler/Nli/*` 新路径（删 shim + P6 搬 36 件 Text 模块的连带；仅 import 行，正文
+> 零改动），以保持「`git mv` 复活」路径可解析。清单见 `docs/MIGRATION-436.md` §9
+> P5/P6 行。
 
 ## 规则
 
@@ -26,7 +27,7 @@
    模块名随之从 `legacy.Kepler.Text.BernsteinRoot1100` 恢复为
    `Kepler.Text.BernsteinRoot1100`，原有 `import` 语句即可解析，无需改文件内容。
 4. **批量复活要成组**：本目录模块之间的 `import` 仍写**原模块名**（内容零改动；
-   2026-11-28 P5 例外：指向已搬 NLI 模块的 9 个文件的 import 已切到 `Kepler/Nli/*`），
+   2026-11-28 P5/P6 例外：指向已搬 NLI 模块的 18 个文件的 import 已切到 `Kepler/Nli/*`），
    因此相互依赖的模块必须一起搬回；只搬一个会留下指向 `legacy` 兄弟的悬空 import。
 5. **生成物**：下表 provenance 给出原生成器。重跑生成器会在**原路径**重建同名模块
    （与 legacy 副本并存）；是否删除 legacy 副本由复活决定，本目录不做自动清理。

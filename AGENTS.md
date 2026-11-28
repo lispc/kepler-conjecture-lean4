@@ -29,7 +29,8 @@
 > `Assembly.lean` 的 113 个 NLI 债声明原样移入 `Kepler/Nli/Assembly/Nli.lean`
 > （Assembly 1,972→318 行，根面公理输出不变）；NLI P5 把全树 import 切到新路径并
 > **删除 58 个 shim**（`Kepler.Final` 闭包 9,199→9,165，根面公理输出仍逐字节不变）；
-> `#print axioms` 仍为标准三。
+> NLI P6 再把 36 个只被 NLI 消费的 Text 模块（74,812 行）搬入 `Kepler/Nli`
+> （Text 锥 885 与 Final 9,165 不变）；`#print axioms` 仍为标准三。
 
 - 当前根面 **589 = 585 native + 标准三 + `sorryAx`**。**585 是信任基座，不是债**
   （基线 T `52275a1c`，2026-11-09 定格：580 shard-range + 5 tri-single-seed，仅 2 种形状；

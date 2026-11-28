@@ -160,27 +160,28 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 
 ## 5. 资产索引（可直接复用）
 
-> **位置口径（2026-11-28 NLI reorg P2+P4+P5）**：手写 NLI 源码已搬入 `lean/Kepler/Nli/`
-> （`Banks/{Rest,Tsk,Cell3,Ztg}` + `Kernels/{BoxTree,Tsk,Qitnpea,Ztg,Ox3q1h,Cell3}` +
+> **位置口径（2026-11-28 NLI reorg P2+P4+P5+P6）**：手写 NLI 源码已搬入 `lean/Kepler/Nli/`
+> （`Banks/{Rest,Tsk,Cell3,Ztg}` + `Kernels/{BoxTree,Tsk,Qitnpea,Ztg,Ox3q1h,Cell3,Gamma4}` +
 > `Assembly/Nli.lean` = 原 `Assembly.lean:188–1842` 的 113 个 `nli*` 债声明，P4）；
 > **58 个旧路径 shim 已删除**（P5，全树 import 已切到新路径；旧路径不再解析，
-> 历史文档里的旧路径按 `Kepler/Nli/*` 新路径读），namespace 不变 ⇒ 所有声明 FQN
-> 不变。未搬：`NliBanks21`（仍 `lean/Kepler/NliBanks21.lean`，P5-b）、
-> `Text.Gamma4SharpRoute`（永久留 Text）、51 个生成物。`Kepler.Final` 闭包
-> **9,165**（主仓）/ 8,932（fresh checkout）。
+> 历史文档里的旧路径按 `Kepler/Nli/*` 新路径读）；**P6 再把 36 个只被 NLI 消费、
+> 不在 Text 锥的 Text 模块搬入** `Kernels/Gamma4|Ztg|Ztg/Trio` + `Banks/Tsk|Cell3`
+> （74,812 行；namespace 不变 ⇒ 所有声明 FQN 不变）。未搬：`NliBanks21`
+> （仍 `lean/Kepler/NliBanks21.lean`，P5-b）、`Text.Gamma4SharpRoute`（永久留 Text）、
+> 51 个生成物。`Kepler.Final` 闭包 **9,165**（主仓）/ 8,932（fresh checkout）。
 
 | 资产 | 位置 | 用途/状态 |
 |---|---|---|
 | `NliBanks1..27` | `lean/Kepler/Nli/Banks/{Rest,Cell3,Tsk}/`（`NliBanks21` 仍在 `lean/Kepler/NliBanks21.lean`） | 24 条已闭 rest + 6 条已闭 tsk 的证明主体；新波先复用 |
 | `NliBanksZTGIJCF4{Dih,G4Residual,Bounds}` | `lean/Kepler/Nli/Banks/Ztg/` | ZTGIJCF4 角点/二阶/界套件 |
-| `ZTGJoint0000*` | `lean/Kepler/Text/`（Bank/DihSecond/Concave/MainSecond/Continuous/CornersHM/FinalWIP/SignPilot） | γ4/dihY 联合对象；96 角 + L1 支撑已落库 |
+| `ZTGJoint0000*` | `lean/Kepler/Nli/Kernels/Ztg/`（Bank/Box/Concave/Continuous/Corners/CornersHM/CornersK/CornersP/MainSecond/Kit；P6 搬入）+ `lean/Kepler/Text/`（`DihSecond` 等未搬件） | γ4/dihY 联合对象；96 角 + L1 支撑已落库 |
 | `NliBanks9.boxInf_le_of_piecewise_concave` | `lean/Kepler/Nli/Banks/Rest/NliBanks9.lean:221` | 逐片凹性 → 盒下界归约骨架；`#print axioms` 标准三（:265） |
-| `Gamma4Concave` / `Gamma4DerivSecond` / `ZTGJoint0000DihSecond` | `lean/Kepler/Text/` | γ4 二阶导闭式已落库；缺的只是 11 片 `ConcaveOn` 收口（卡 ERRATA #1 已作废） |
+| `Gamma4Concave` / `Gamma4DerivSecond` / `ZTGJoint0000DihSecond` | `lean/Kepler/Nli/Kernels/Gamma4/Gamma4Concave.lean` / `lean/Kepler/Text/`（后两件未搬） | γ4 二阶导闭式已落库；缺的只是 11 片 `ConcaveOn` 收口（卡 ERRATA #1 已作废） |
 | `Ox3q1hS2aSupplyKit` / `Ox3q1hConcaveKit` / `Ox3q1hSliceRebate` | `lean/Kepler/Nli/Kernels/Ox3q1h/` | S2a/S2b 供给与凹性/切片工具 |
 | `NliWt0Corner` / `NliWt0LogKit` / `NliHminus` | `lean/Kepler/Nli/Kernels/Cell3/Wt0.lean`（两 namespace 合并）/ `lean/Kepler/Nli/Banks/Rest/NliHminus.lean` | wt0 角点/log 工具；`hminus` 窄盒 |
 | `QitnpeaTaylor6` / `QitnpeaKit6` | 快照 `qitnpea-hol2-lean-leaf-w1/` | 六变量 Taylor/Fin-6 jet/`mem_VBq6`/`pos_of_slack6`，30 条公理输出全标准三；**未入仓** |
 | `Wt0HOL2Kit`（439 行） | 快照 `wt0-hol2-cse-leaf-w1/` | 二阶复放 pp=3 与存档逐位一致；10 定理标准三；**未入仓** |
-| `PackingAuto25.lean:94` | `lean/Kepler/Text/` | `ox3q1hP25` = 230 条合取（DEF-FIX `b85eaade`） |
+| `PackingAuto25/Part01.lean` | `lean/Kepler/Text/PackingAuto25/` | `ox3q1hP25` = 230 条合取（DEF-FIX `b85eaade`；C1a 拆分后） |
 | HOL 侧 | `reference/flyspeck/text_formalization/nonlinear/` | `mk_all_ineq.hl:92-94`（六项）、`:157`（TerminalV11）、`:192`（pack）、`:214`（lp_ineqs）；`merge_ineq.hl:92`（ox3q1h=230）；`ineq.hl` 逐 bank；`ineqdata3q1h.hl` 46×5；`YSSKQOY.hl:31`（pack_ineq_def_a）；`tame_lemmas-compiled.hl:45-46`（kcblrqc） |
 
 ---

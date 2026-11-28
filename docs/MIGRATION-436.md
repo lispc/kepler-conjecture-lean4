@@ -289,6 +289,7 @@ $LEAN -M 8192 /tmp/textcap436.lean
 | P2+P3 | `6377ee30` | 58 个树内手写 NLI 模块 `git mv` → `Kepler/Nli/{Banks,Kernels}/`；8 个 legacy 真资产（10 源文件 → 7 目标）拉回；58 个旧路径 2 行 shim | 内容零改动（58/58 + 8/8 blob 全等；Wt0 合并逐行 verbatim）；155 次 4.32 编译 RC=0；7 条探针标准三 |
 | P4 | `502414b0` | `Assembly.lean` 第 188–1842 行（113 个 NLI 债声明）原样搬入 `Kepler/Nli/Assembly/Nli.lean`；`sorry_census.py` 的 Assembly 债区改文件集 | Assembly 1,972 → **318 行**；搬块 1,655 行逐字节一致、113/113 声明名集合相等；4.32 下 Nli/Assembly/Final 全 RC=0；根面 `#print axioms` 589 行与 P4 前 **diff 空** |
 | P5 | `20de99c2` | 全树 146 条 import 切到新路径（78 文件：69 非 legacy + 9 legacy import-only）；删除 58 个旧路径 shim；`NliBanks21` 原地保留（P5-b） | 136 文件 +146/−262，非 import 行改动 0；69/69 模块 4.32 编译 RC=0；根面 589 行与 P5 前 **diff 空**；`Kepler.Final` 闭包 9,199 → **9,165**（−34） |
+| P6 | `12196186` | 36 个只被 NLI 消费、不在 Text 锥的 Text 模块（74,812 行）`git mv` → `Nli/Kernels/{Gamma4,Ztg,Ztg/Trio}` + `Nli/Banks/{Tsk,Cell3}`；77 条 import 切新路径（54 文件 = 44 非 legacy + 10 legacy import-only） | 7 件纯 R100，29 件仅自身 import 行变化；+77/−77 全为 import 行；52/52 编译 RC=0；根面 589 行 **diff 空**；Text 锥 885、Final **9,165 不变** |
 
 结果口径（2026-11-28 实测）：
 
@@ -305,6 +306,11 @@ $LEAN -M 8192 /tmp/textcap436.lean
   legacy 文件的 import-only 改动）；全树无旧路径文件、无旧 import 残留；
   `Kepler.Final` 闭包 **9,199 → 9,165**（−34 = 锥内 shim 数），fresh checkout 8,932；
   `NliBanks21` 与 `gen_m9.py` 未动（P5-b）。
+- NLI P6：36 个只被 NLI 消费、不在 Text 锥的 Text 模块（74,812 行）搬入
+  `Nli/Kernels/{Gamma4,Ztg,Ztg/Trio}` + `Nli/Banks/{Tsk,Cell3}`；77 条 import
+  切新路径（54 文件 = 44 非 legacy + 10 legacy import-only）；
+  Text 锥 **885 与 Final 9,165 均不变**（36 件对 Text 锥是闭的）；根面输出不变。
+  `CornersK/P` 等大表为外部生成物（`probe/kp_gen.py` 等，不在仓），记 provenance。
 - `Kepler.TextCapstone` 重编 **7.0 s**；`#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`（无 `sorryAx`）。
 - 静态闸：`check_acceptance_targets.py` PASS（default closure 885、Final closure 9,165）；`sorry_census.py --check` PASS（SORRIED=48 / cone-decl=496 / asm-decl=53）。
 - 4.32 根面 589/48 不受影响：P4 与 P5 候选对各自基线的 `#print axioms Kepler.the_kepler_conjecture_e2e`
