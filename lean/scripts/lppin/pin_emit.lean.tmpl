@@ -1,0 +1,100 @@
+-- ============================================================================
+-- lp-id-binding DEF-FIX — 生成器发射模板（bound 支；lp-pin-1c-w1 实测版）
+-- 变量：HID = <graphId>（hypermap id，无下划线），TI = <DFS 终端序>,
+--       ID = "<HID>_t<TI:04d>"（= LPIds 里的字面量），MOD = 产物模块名消毒形
+-- ============================================================================
+
+-- ---------------------------------------------------------------------------
+-- 发件 1：骨架叶（174 个 LPLeaf*.lean，生成器整批重发）
+--   每片（250 条左右）两处改动：
+--   (a) import：加产物模块（传递吐出 LPSchema 的名字，叶文件零 schema import）
+--   (b) 每条叶目标  LpTerminalCertified "<ID>"  ->  LpTerminalCertifiedPinned "<ID>"
+--       已闭合的叶：单行  ⟨MOD.pin⟩
+--       未闭合的叶：保留 `by sorry`（债不动，只是目标形升级）
+-- ---------------------------------------------------------------------------
+--
+-- 旧（git e475ca69）：
+--   theorem lpT<ID> : LpTerminalCertified "<ID>" := by
+--     sorry
+--
+-- 新（pin 已到）：
+--   theorem lpT<ID> : LpTerminalCertifiedPinned "<ID>" :=
+--     ⟨Kepler.LP.<MOD>.pin⟩
+--
+-- 新（pin 未到，deferred-compute 债）：
+--   theorem lpT<ID> : LpTerminalCertifiedPinned "<ID>" := by
+--     sorry
+
+-- ---------------------------------------------------------------------------
+-- 发件 2：slice 装配（每片一个；冻结面零改动的关键）
+--   旧：theorem lpAll<Chunk> : AllLpTerminalCertified <ids> := by ...（250 个 exact 分发）
+--   新：同证明体，只改两处 ——
+--       (a) 定理名/类型升级为 pinned；
+--       (b) 末条单例 case 由 `· exact lpT<last>` 改为显式消费 id 等式。
+--   冻结桥放同一片末尾，LPAll 及其下游零改动。
+-- ---------------------------------------------------------------------------
+--
+--   /-- 本片量化装配（pinned 形）。 -/
+--   theorem lpAll<Chunk>Pinned : AllLpTerminalCertifiedPinned <ids> := by
+--     intro id hid
+--     simp only [<ids>, List.mem_cons] at hid
+--     rcases hid with rfl | hid
+--     · exact lpT<ID0>
+--     ...
+--     · rcases hid with rfl | hnil          -- 末条：pinned 形 id 进类型，须显式取等式
+--       · exact lpT<IDlast>
+--       · simp at hnil
+--
+--   /-- 冻结面转发（旧名旧型，消费方零改动）。 -/
+--   theorem lpAll<Chunk> : AllLpTerminalCertified <ids> :=
+--     AllLpTerminalCertifiedPinned.toCertified lpAll<Chunk>Pinned
+--
+-- 实测理由（lp-pin-1c-w1 ERRATA E1）：旧 `· exact lpT<last>` 能过，全靠
+-- `LpTerminalCertified _id` 的体不含 id（defeq 盲）；pinned 形下该 defeq 消失。
+
+-- ---------------------------------------------------------------------------
+-- 发件 3：产物模块（socert.py --col-major 第 6 件；每记录一个模块）
+--   既有 5 件（cs*/b*/lp/certY*/certD/certG/d）+ base_check/cols_check/
+--   dual_check/gamma_lt/bound/bound_lt 一字不动；新增一个 `def pin`。
+--   下面 9 行可直接拼在模块末尾（namespace 内，RHS 全限定防歧义）。
+-- ---------------------------------------------------------------------------
+--
+--   /-- 记录 `<ID>` 的 id 钉定 pin（socert 第 6 件；字段全为同模块既有定义）。 -/
+--   def pin : Kepler.Text.LP.LpTerminalPin "<ID>" where
+--     graphId := "<HID>"
+--     ti := <TI>
+--     idCanonical := by decide
+--     lp := Kepler.LP.<MOD>.lp
+--     d := Kepler.LP.<MOD>.d
+--     Y := Kepler.LP.<MOD>.certY
+--     D := Kepler.LP.<MOD>.certD
+--     G := Kepler.LP.<MOD>.certG
+--     check := Kepler.LP.<MOD>.dual_check
+--     bound := Kepler.LP.<MOD>.gamma_lt
+--
+-- 编译顺序（生成器须遵守）：Data.lean -> Assembly.lean（同目录，AUTO-GENERATED
+-- 原样，import 路径已经正确）-> 本 pin 追加 -> 叶片。pin 追加不重编前 5 件。
+
+-- ---------------------------------------------------------------------------
+-- 发件 4（可选，向后兼容单叶名）：保留冻结名
+--   theorem lpT<ID>Frozen : LpTerminalCertified "<ID>" :=
+--     Kepler.Text.LP.LpTerminalPin.toCertified Kepler.LP.<MOD>.pin
+--   注意：与叶主名不能同名（同名两型冲突）。本 pilot 采用"叶主名 = pinned"，
+--   冻结名只在片装配层出现（发件 2），因此无需此件。
+-- ---------------------------------------------------------------------------
+
+-- ---------------------------------------------------------------------------
+-- 发件 5（infeasible 支，189 条；本 pilot 只验形状）
+--   形状已在 `Kepler.Text.LP.LPSchemaFarkas`（LpTerminalInfeasiblePin =
+--   LpInfeasPin id LpInfeasCert LpInfeasCheck；LpInfeasCert = case + core）。
+--   生成器须为每条 T* 模块额外发 `case : LpTerminalCase` 全量字面量
+--   （parse_lpcert 解码；T* 模块目前只有 rows/rhs/mults，无 case）：
+--
+--   def infPin : Kepler.Text.LP.LpTerminalInfeasiblePin "<ID>" where
+--     graphId := "<HID>"
+--     ti := <TI>
+--     idCanonical := by decide
+--     cert := { case := <LpTerminalCase 全量字面量>
+--               core := Kepler.LP.T<MOD>.rowCore }
+--     hcheck := ⟨rfl, Kepler.LP.T<MOD>.row_check⟩
+-- ---------------------------------------------------------------------------
