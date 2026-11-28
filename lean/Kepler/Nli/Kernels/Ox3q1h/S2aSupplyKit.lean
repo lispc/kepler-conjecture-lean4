@@ -32,7 +32,7 @@ No numeric data beyond definition constants; no `sorry`/`axiom`/`native_decide`.
 -/
 import Mathlib
 import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hS2aBox5Y4
-import Kepler.Text.Gamma4Concave
+import Kepler.Nli.Kernels.Gamma4.Gamma4Concave
 
 open Set Filter Topology
 

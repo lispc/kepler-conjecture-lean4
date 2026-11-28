@@ -1,4 +1,4 @@
-import Kepler.Text.ZTGJoint0000MainSecond
+import Kepler.Nli.Kernels.Ztg.ZTGJoint0000MainSecond
 
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 100000

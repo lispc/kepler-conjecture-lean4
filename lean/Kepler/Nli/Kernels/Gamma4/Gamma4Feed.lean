@@ -7,7 +7,7 @@ The derivative positivity `∂gamma4fgcy/∂yᵢ > 0` (all six slots, margin 0.0
 is in `Gamma4VolY`; convexity of the box plus `monotoneOn_of_deriv_nonneg`
 gives the six coordinate monotonicities and the bank reduction.
 -/
-import Kepler.Text.Gamma4VolY
+import Kepler.Nli.Kernels.Gamma4.Gamma4VolY
 
 set_option maxHeartbeats 8000000
 

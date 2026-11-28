@@ -13,7 +13,7 @@ The concrete instances use the V1–V4 value chain (`π` 1e-20, `arccos(1/3)`
   `gamma4_at_sqrt8 : gamma4fgcy (√8) 2⁵ lmfun = 0`, this is the strong
   self-check (0 strictly inside the kit's interval).
 -/
-import Kepler.Text.Gamma4ValCorner
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValCorner
 
 set_option maxHeartbeats 8000000
 

@@ -1,5 +1,5 @@
-import Kepler.Text.ZTGJoint0000Continuous
-import Kepler.Text.ZTGJoint0000Bank
+import Kepler.Nli.Kernels.Ztg.ZTGJoint0000Continuous
+import Kepler.Nli.Kernels.Ztg.ZTGJoint0000Bank
 import Kepler.Text.Gamma4ConcaveBridge
 
 set_option maxHeartbeats 8000000

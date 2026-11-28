@@ -1,6 +1,6 @@
-import Kepler.Text.ZTGJoint0000CornersHM
-import Kepler.Text.ZTGJoint0000CornersK
-import Kepler.Text.ZTGJoint0000CornersP
+import Kepler.Nli.Kernels.Ztg.ZTGJoint0000CornersHM
+import Kepler.Nli.Kernels.Ztg.ZTGJoint0000CornersK
+import Kepler.Nli.Kernels.Ztg.ZTGJoint0000CornersP
 
 set_option maxHeartbeats 8000000
 

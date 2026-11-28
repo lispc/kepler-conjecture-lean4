@@ -18,7 +18,7 @@ Structure:
 
 No `sorry`/`axiom`/`native_decide`; every declaration is axiom-audited.
 -/
-import Kepler.Text.ZTGJoint0000Corners
+import Kepler.Nli.Kernels.Ztg.ZTGJoint0000Corners
 
 set_option maxHeartbeats 8000000
 

@@ -5,12 +5,12 @@ Machine-generated (`trio_gen_corners.py`); envelopes self-verified at three
 `hminus` samples; branch-1 and Taylor feasibility checked per bracket; every
 declaration axiom-audited; no `sorry`/`axiom`/`native_decide`.
 -/
-import Kepler.Text.ZTGTrioCornerTHMc
-import Kepler.Text.ZTGTrioCornerTHMb
-import Kepler.Text.ZTGTrioCornerTHMa
-import Kepler.Text.ZTGTrioCornerTR
-import Kepler.Text.Gamma4ValCornerKit
-import Kepler.Text.ZTGTrioSym
+import Kepler.Nli.Kernels.Ztg.Trio.ZTGTrioCornerTHMc
+import Kepler.Nli.Kernels.Ztg.Trio.ZTGTrioCornerTHMb
+import Kepler.Nli.Kernels.Ztg.Trio.ZTGTrioCornerTHMa
+import Kepler.Nli.Kernels.Ztg.Trio.ZTGTrioCornerTR
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValCornerKit
+import Kepler.Nli.Kernels.Ztg.Trio.ZTGTrioSym
 
 set_option maxHeartbeats 8000000
 

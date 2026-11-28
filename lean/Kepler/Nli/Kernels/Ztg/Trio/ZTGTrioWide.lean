@@ -19,9 +19,9 @@ Machine-generated (`trio_gen_wide.py`); envelopes self-verified at three
 `hminus` samples; every declaration axiom-audited; no `sorry`/`axiom`/
 `native_decide`.
 -/
-import Kepler.Text.ZTGJointKit
+import Kepler.Nli.Kernels.Ztg.ZTGJointKit
 import Kepler.Text.Gamma4Wide
-import Kepler.Text.ZTGJoint0000Corners
+import Kepler.Nli.Kernels.Ztg.ZTGJoint0000Corners
 
 set_option maxHeartbeats 8000000
 

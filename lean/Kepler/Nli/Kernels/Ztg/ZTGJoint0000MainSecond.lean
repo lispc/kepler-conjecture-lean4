@@ -1,6 +1,6 @@
 import Kepler.Text.ZTGJoint0000DihSecond
-import Kepler.Text.ZTGJoint0000Box
-import Kepler.Text.Gamma4Concave
+import Kepler.Nli.Kernels.Ztg.ZTGJoint0000Box
+import Kepler.Nli.Kernels.Gamma4.Gamma4Concave
 
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 100000

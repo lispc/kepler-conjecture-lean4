@@ -1,6 +1,6 @@
 import Kepler.Nli.Banks.Rest.FhbG3posCurve
-import Kepler.Text.Gamma4ValCornerKit
-import Kepler.Text.Gamma4WideKink
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValCornerKit
+import Kepler.Nli.Kernels.Gamma4.Gamma4WideKink
 
 set_option maxHeartbeats 8000000
 

@@ -19,7 +19,7 @@ explicit per-axis monotonicity hypotheses):
 No unproved stub and no extra assumption: every declaration is audited at
 the tail.
 -/
-import Kepler.Text.Gamma4ValCornerKit
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValCornerKit
 
 set_option maxHeartbeats 4000000
 

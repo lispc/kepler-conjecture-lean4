@@ -30,8 +30,8 @@ The `(2*hplus, 2⁵)` corner (rank 3) is already in tree as the W0 smoke
 
 No `sorry`/`axiom`/`native_decide`; every declaration is axiom-audited.
 -/
-import Kepler.Text.ZTGJointKit
-import Kepler.Text.Gamma4ValCorner0
+import Kepler.Nli.Kernels.Ztg.ZTGJointKit
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValCorner0
 
 set_option maxHeartbeats 8000000
 

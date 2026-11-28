@@ -1,7 +1,7 @@
 import Kepler.Nli.Banks.Rest.NliBanks12
 import Kepler.Interval.Trans
 import Kepler.Nli.Banks.Cell3.NliBanks18
-import Kepler.Text.Gamma4ValArctan
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValArctan
 
 set_option maxHeartbeats 8000000
 namespace Kepler.NliWt0Corner

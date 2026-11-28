@@ -67,8 +67,8 @@ Two smoke tests validate the consumer interfaces end to end:
 
 No `sorry`/`axiom`/`native_decide`; every declaration is axiom-audited.
 -/
-import Kepler.Text.ZTGDihKit
-import Kepler.Text.Gamma4ValCornerKit
+import Kepler.Nli.Kernels.Ztg.ZTGDihKit
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValCornerKit
 import Kepler.Nli.Banks.Rest.NliBanks9
 import Kepler.Nli.Banks.Ztg.NliBanksZTGIJCF4Route
 import Kepler.Nli.Banks.Ztg.NliBanksZTGIJCF4Bounds

@@ -6,7 +6,7 @@
   No axiom / sorry / native_decide; the only `decide`s are the certificate
   machinery's kernel replays inside `C1965189142aHull`.
 -/
-import Kepler.Text.PackingAuto22PackIneqBiefjhu
+import Kepler.Nli.Banks.Tsk.PackIneqBiefjhu
 import Kepler.Interval.Cases.C1965189142aHull
 
 namespace Kepler.Text

@@ -5,8 +5,8 @@ Machine-generated (`trio_gen_corners.py`); envelopes self-verified at three
 `hminus` samples; branch-1 and Taylor feasibility checked per bracket; every
 declaration axiom-audited; no `sorry`/`axiom`/`native_decide`.
 -/
-import Kepler.Text.ZTGTrioCornerF
-import Kepler.Text.ZTGTrioSym
+import Kepler.Nli.Kernels.Ztg.Trio.ZTGTrioCornerF
+import Kepler.Nli.Kernels.Ztg.Trio.ZTGTrioSym
 
 set_option maxHeartbeats 8000000
 

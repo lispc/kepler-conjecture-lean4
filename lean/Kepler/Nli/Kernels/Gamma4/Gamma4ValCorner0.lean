@@ -11,8 +11,8 @@ true value `-5.558935401…e-3`).  For `BIXPCGW9455898160`
 `[1.30846e-4, 1.31222e-4]` — 350× tighter than the `1.31e-4` the bank needs,
 which is exactly the WBL-2 gap this lane was opened to close.
 -/
-import Kepler.Text.Gamma4ValArctan2
-import Kepler.Text.Gamma4ValCornerKit
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValArctan2
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValCornerKit
 
 set_option maxHeartbeats 8000000
 

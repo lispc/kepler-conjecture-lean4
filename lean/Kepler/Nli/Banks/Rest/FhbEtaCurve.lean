@@ -44,7 +44,7 @@ box-containment / root-two-sided bounds.
 -/
 
 import Kepler.Text.PackingAuto21
-import Kepler.Text.Gamma4WideBanks
+import Kepler.Nli.Kernels.Gamma4.Gamma4WideBanks
 import Kepler.Nli.Banks.Rest.NliBanks17
 
 set_option maxHeartbeats 4000000

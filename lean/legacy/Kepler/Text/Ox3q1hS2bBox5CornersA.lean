@@ -18,7 +18,7 @@ float cross-check 1040/1040).  No sorry/axiom/native_decide;
 axiom audit at file end.
 -/
 import Kepler.Text.PackingAuto25
-import Kepler.Text.Gamma4ValCornerKit
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValCornerKit
 import Kepler.Interval.Trans
 
 namespace Kepler.Text

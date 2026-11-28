@@ -1,4 +1,4 @@
-import Kepler.Text.ZTGJointKit
+import Kepler.Nli.Kernels.Ztg.ZTGJointKit
 import Kepler.Text.Gamma4Wide
 
 set_option maxHeartbeats 8000000

@@ -3,8 +3,8 @@ Kepler.Text.Gamma4VolY — the `volY` y-partial lower bounds and the six
 `gamma4fgcy` y-partial positivity statements on the RIBCYXU box
 (lane `gamma4-w4`, W4-c).
 -/
-import Kepler.Text.Gamma4Mono
-import Kepler.Text.Gamma4Mono2
+import Kepler.Nli.Kernels.Gamma4.Gamma4Mono
+import Kepler.Nli.Kernels.Gamma4.Gamma4Mono2
 
 set_option maxHeartbeats 8000000
 

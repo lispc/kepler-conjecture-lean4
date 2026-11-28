@@ -19,7 +19,7 @@ ring-level `deltaX`/`deltaX4` invariances.
 
 No `sorry`/`axiom`/`native_decide`; every declaration is axiom-audited.
 -/
-import Kepler.Text.ZTGJointKit
+import Kepler.Nli.Kernels.Ztg.ZTGJointKit
 import Kepler.Text.PackingAuto25
 
 set_option maxHeartbeats 8000000

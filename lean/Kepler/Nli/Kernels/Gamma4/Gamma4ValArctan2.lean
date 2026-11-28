@@ -9,7 +9,7 @@ corner where the thinnest B2 banks sit:
 Same engine as `Gamma4ValArctan` (order-32 alternating Taylor, `1e-11` tail,
 8-decimal argument brackets, 10-decimal arctan brackets).
 -/
-import Kepler.Text.Gamma4ValArctan
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValArctan
 
 set_option maxHeartbeats 4000000
 

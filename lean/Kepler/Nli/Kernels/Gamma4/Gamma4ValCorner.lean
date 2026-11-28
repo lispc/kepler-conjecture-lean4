@@ -14,7 +14,7 @@ Two concrete instantiations at the B2 corner alphabet:
   `gamma4fgcy ∈ [-1.6e-7, 1.4e-7]`, and `gamma4_at_sqrt8` (Gamma4Sharp)
   places `0` strictly inside (strong self-check).
 -/
-import Kepler.Text.Gamma4ValArctan
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValArctan
 
 set_option maxHeartbeats 8000000
 

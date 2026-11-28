@@ -1,5 +1,5 @@
 import Kepler.Text.Wt1TowerDomain
-import Kepler.Text.Gamma4ValCornerKit
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValCornerKit
 
 set_option maxHeartbeats 4000000
 

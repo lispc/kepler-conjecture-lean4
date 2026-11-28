@@ -35,8 +35,8 @@ No `sorry`/`axiom`/`native_decide`; every declaration is axiom-audited at
 the tail.
 -/
 import Kepler.Nli.Banks.Rest.FhbEtaCurve
-import Kepler.Text.Gamma4ValCornerKit
-import Kepler.Text.Gamma4WideKink
+import Kepler.Nli.Kernels.Gamma4.Gamma4ValCornerKit
+import Kepler.Nli.Kernels.Gamma4.Gamma4WideKink
 
 set_option maxHeartbeats 4000000
 

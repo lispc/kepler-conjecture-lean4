@@ -3,7 +3,7 @@ Kepler.Text.ZTGG4SliceKit — gamma4-only slice-corners assembly for the
 four decoupled ZTGIJCF4 boxes.  The per-slice sign obligations remain explicit
 arguments of consumers; this file proves only the generic reduction.
 -/
-import Kepler.Text.ZTGJointKit
+import Kepler.Nli.Kernels.Ztg.ZTGJointKit
 
 set_option maxHeartbeats 8000000
 

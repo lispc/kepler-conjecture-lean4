@@ -23,7 +23,7 @@ import Kepler.Text.PackingAuto22
 import Kepler.Nli.Banks.Rest.PackIneqA  -- nliPackIneqDefA 接线（packIneqAWAZLDCD）
 import Kepler.Nli.Banks.Cell3.NliSqrt8  -- nliCell3QZECFICwt0sqrt8 真证（cell3-sqrt8-build-w1）
 import Kepler.Nli.Banks.Rest.NliQitnpea  -- nliRestQITNPEA4003532128a 纯代数真证（qitnpea-w1）
-import Kepler.Text.TaylorSecond.W1DCAssemblyFinal  -- nliCell3QZECFICwt1 真证（wt1 D1=221 DC 证书组装，2026-11-26）
+import Kepler.Nli.Banks.Cell3.W1DCAssemblyFinal  -- nliCell3QZECFICwt1 真证（wt1 D1=221 DC 证书组装，2026-11-26）
 import Kepler.Text.PackingAuto25
 import Kepler.Nli.Banks.Rest.NliBanks
 import Kepler.Nli.Banks.Rest.NliBanks2
@@ -32,7 +32,7 @@ import Kepler.Nli.Banks.Rest.NliBanks4
 import Kepler.Nli.Banks.Rest.NliBanks5
 import Kepler.Nli.Banks.Rest.NliBanks8
 import Kepler.Text.TameCorrMain
-import Kepler.Text.Gamma4Feed
+import Kepler.Nli.Kernels.Gamma4.Gamma4Feed
 import Kepler.Text.Hypermap
 import Kepler.Text.ContraFan
 import Kepler.Text.LocalAuto16

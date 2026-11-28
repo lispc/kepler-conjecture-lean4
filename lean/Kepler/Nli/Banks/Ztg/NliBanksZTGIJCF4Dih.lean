@@ -39,7 +39,7 @@ gamma4 >= G side still open).
 
 No `sorry`/`axiom`/`native_decide`; every declaration axiom-audited.
 -/
-import Kepler.Text.ZTGDihKit
+import Kepler.Nli.Kernels.Ztg.ZTGDihKit
 import Kepler.Nli.Banks.Rest.NliBanks5
 
 set_option maxHeartbeats 8000000

@@ -36,7 +36,7 @@ No new `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 -/
 import Kepler.Text.Gamma4Deriv8
 import Kepler.Text.Gamma4SharpRoute
-import Kepler.Text.Gamma4Mono0
+import Kepler.Nli.Kernels.Gamma4.Gamma4Mono0
 import Kepler.Nli.Banks.Rest.NliBanks17
 
 set_option maxHeartbeats 8000000

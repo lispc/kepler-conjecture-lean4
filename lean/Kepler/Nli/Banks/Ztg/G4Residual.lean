@@ -2,8 +2,8 @@
 Explicit-hstep residual consumers of the rational gamma4 corner tables.
 The slice signs are assumptions of these theorems, not asserted facts.
 -/
-import Kepler.Text.ZTGG4Corners
-import Kepler.Text.ZTGG4SliceKit
+import Kepler.Nli.Kernels.Ztg.ZTGG4Corners
+import Kepler.Nli.Kernels.Ztg.ZTGG4SliceKit
 import Kepler.Nli.Banks.Ztg.NliBanksZTGIJCF4Dih
 
 set_option maxHeartbeats 8000000

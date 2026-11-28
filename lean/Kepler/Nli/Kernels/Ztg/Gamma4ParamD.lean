@@ -16,7 +16,7 @@ and the exact corner values `D1 = 1/8`, `D2 = D3 = D5 = D6 = −1/8`,
 recommended Lipschitz route; the wide-box Lipschitz half is a GAP (see
 `DELIVERY.md`).
 -/
-import Kepler.Text.Gamma4Param
+import Kepler.Nli.Kernels.Gamma4.Gamma4Param
 
 set_option maxHeartbeats 8000000
 
