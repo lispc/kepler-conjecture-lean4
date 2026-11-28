@@ -182,6 +182,14 @@ error 形式。一个文件可以「error: 计数 0 + `#print axioms` 正常」�
 (b) `lean -o <path>` 的**文件名必须等于模块名**（大小写逐字符）；名字不匹配时
 RC=0 但产物不写。复验时先 `ls -l <olean>` 再谈通过。
 
+**PR-68 车道内用户批准可能不同步到编排者；untracked 文件也破坏 clean-tree 假设**
+（2026-11-28 `signcert-curv6-centered-w1` 实证）：子 agent 可在车道内直接收到用户
+批准（“Run the 51-box closure”），但该消息因 UI 问题未进入编排者会话；DELIVERY
+写“用户明批”时，编排者不能仅凭自身会话历史判假，应先向用户复核。另：收线时主仓
+有一个未跟踪的同内容 `Gamma4SignWindow.lean`；`git status --porcelain` 的 `??`
+行同样会破坏编排者的 clean-tree 假设，落库前必须清点（untracked ≠ tracked，
+但仍要处理，不能默认主仓干净）。
+
 ## B. 陈述与审计纪律
 
 **PR-7 grep 命中 ≠ 声明**：同名符号可能只在注释/排期注记里（2026-11-09 实测

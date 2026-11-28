@@ -2314,12 +2314,14 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
      并把 `g4cpS2_6_eval`、**`g4cpCurv6_eval` = `V2 − (2mm1/π)S2 + (8mm2/π)D2`**
      接成单条实值闭式。
    - **缺口 C 部分**：样本 `hcurv` 在 **`(2, 2.017578)`** 用 8 个重叠子盒 +
-     `SignCertIcc.glue` 真闭；全窗口 `(2, 2.4635)` **未闭**。`#eval` 实测
+     `SignCertIcc.glue` 真闭；全窗口 `(2, 2.4635)` 当时未闭。`#eval` 实测
      `0−curv6` 首盒随宽 **O(w)**（不是 O(w²)，`Σ|f'|≈90`），`w≤1/256` 才
      `lo>0` ⇒ 全窗口 **119 个无重叠 1/256 盒**，`#eval` 119/119 过、
      min lo=+0.1467；单盒内核 ≈11 s / 5.8 GB ⇒ 全窗口 ≈22 min 内核 / ≈480 行
-     （**超 450 行止损线，需用户明批**）。更省替代 = centered/mean form，
-     把 O(w) 压成 O(w²)，约 **11 盒 / 130 行 / 2 min**。
+     （**超 450 行止损线**）。更省替代 = centered/mean form，
+     把 O(w) 压成 O(w²)，当时估 **11 盒 / 130 行 / 2 min**。
+     **2026-11-28 更新：全窗口已由 `Gamma4SignWindow`（`f433312e`）用 51 个
+     自适应 dyadic 盒真闭；centered/TM 实测结构性不可用，见 item 11。**
    - **公理**：49 条恰标准三 + 2 个内核 `decide` `[propext, Quot.sound]`，
      **零 `sorryAx`**；无 importer ⇒ Text/Final 锥不变。
    - **ERRATA（推翻前车道判词）**：467 KB 域恒等式**不需要**
@@ -2332,8 +2334,20 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
      `error(lean.dependsOnNoncomputable):`（olean 静默不写）；`lean -o` 的文件名
      必须等于模块名，否则 RC=0 也不写产物。验收三件 = 宽 error 扫描 + olean 存在
      + `#print axioms`。
-   - **下一步工单**：`signcert-curv6-119-w1`（119 盒，≈22 min/≈480 行，超止损线
-     需明批）或 centered form（≈11 盒/130 行）。之后才是 5 维 `hcurv` 与 12 片批量。
+   - **下一步工单（已被 item 11 取代）**：`signcert-curv6-119-w1`（119 盒，≈22 min/≈480 行，
+     超止损线需明批）或 centered form（≈11 盒/130 行）。之后才是 5 维 `hcurv` 与 12 片批量。
+
+11. **V4 y6 全窗口 `hcurv` 落库 `f433312e`（2026-11-28 `signcert-curv6-centered-w1`）**：
+    `Gamma4SignWindow.lean`（430 行）证
+    `∀ t ∈ Ioo 2 2.4635, g4cpCurv6 (5/2)(9/4)(5/2)(11/4) 2 t (−50/13) ≤ 0`。**方法不是
+    centered**：TM 在 `w=1/256` 的 `err=15977.3`、loBound ≈ −1e5（`(A·u)²≈2.5e11`
+    与 ~9 个数量级相消，err 与盒宽解耦）；符号导数 344,189 节点、K≈1.6e3 ⇒
+    30–60 min/盒。实际证书 = **51 个自适应 dyadic 盒**（宽 15…40/4096，零重叠，
+    覆盖 `[2,631/256] ⊇ (2,2.4635)`），每盒 1 条内核 `decide` + 1 条
+    `SignCertIcc.glue`；最小余量 +0.000901（盒 3）。编排者独立复编 **RC=0 / 0 error /
+    644.94 s / 6.46 GB / olean 664,240 B**；6 条 `#print axioms` 全标准三，零 `sorryAx`。
+    **不闭任何债**；12 片 V4 批量与 5D 盒未动；SORRIED −0。ERRATA：车道内 51 盒
+    批准因 UI 未同步到编排者，用户 2026-11-28 已确认。
 
 **暂停时资产**：SAFE-CSE 复放器、首叶完整 JSON 与独立重验证、六维 Taylor/kit 标准三证明；
 emitter v2 工具链（`lean/scripts/qitnpeaemit/`）、QITNPEA 表通用 API 与两角点无条件界；
