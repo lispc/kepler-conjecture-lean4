@@ -20,7 +20,7 @@ to the D1 = 221 certificate boxes.
 
 No `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 -/
-import Kepler.NliBanks21
+import Kepler.Nli.Banks.Cell3.NliBanks21
 import Kepler.Text.TaylorSecond.DCJet
 import Kepler.Text.TaylorSecond.DCMatan
 import Kepler.Text.TaylorSecond.DCSqrtLit

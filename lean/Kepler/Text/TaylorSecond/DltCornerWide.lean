@@ -23,7 +23,7 @@ and its second factor is `≤ 16 - 2*(6.06 + 6.06) < 0` as soon as
 
 No `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 -/
-import Kepler.NliBanks21
+import Kepler.Nli.Banks.Cell3.NliBanks21
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 

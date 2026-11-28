@@ -26,7 +26,7 @@ import Kepler.Text.TaylorSecond.Taylor3
 import Kepler.Text.TaylorSecond.LeafKitPrec
 import Kepler.Text.TaylorSecond.LeafGenKit
 import Kepler.Text.TaylorSecond.Wt1C2
-import Kepler.NliBanks21
+import Kepler.Nli.Banks.Cell3.NliBanks21
 
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 200000

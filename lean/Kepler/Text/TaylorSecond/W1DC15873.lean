@@ -24,7 +24,7 @@ No `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 import Kepler.Text.TaylorSecond.DCJet
 import Kepler.Text.TaylorSecond.LeafKit
 import Kepler.Text.TaylorSecond.DCSqrtLit
-import Kepler.NliBanks21
+import Kepler.Nli.Banks.Cell3.NliBanks21
 
 set_option maxHeartbeats 32000000
 set_option maxRecDepth 2000000

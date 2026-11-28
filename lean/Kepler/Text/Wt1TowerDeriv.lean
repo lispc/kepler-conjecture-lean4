@@ -26,7 +26,7 @@ arguments; discharging these from the box bounds is certificate-layer work
 
 No `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 -/
-import Kepler.NliBanks21
+import Kepler.Nli.Banks.Cell3.NliBanks21
 import Kepler.Text.Wt1TowerKit
 
 set_option maxHeartbeats 8000000

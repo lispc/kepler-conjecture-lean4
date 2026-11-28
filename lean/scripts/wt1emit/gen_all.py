@@ -7,10 +7,11 @@ every emitted literal):
     gen_m9.py --id <stem> --out <tmp>/raw.lean
     mk_l1.py  <tmp>/raw.lean <tmp>/<stem>.lean
 
-`manifest.sha256` records the sha256 of the 221 files as landed (computed from
-the git blobs of commit 7855a963, not from this generator).  Every emitted
-file is compared against that record; a mismatch aborts instead of silently
-installing a drifted file.
+`manifest.sha256` records the sha256 of the 221 files as landed (originally the
+git blobs of commit 7855a963; re-pinned 2026-11-28 P5-b after the
+`Kepler.NliBanks21` -> `Kepler.Nli.Banks.Cell3.NliBanks21` import path change).
+Every emitted file is compared against that record; a mismatch aborts instead
+of silently installing a drifted file.
 
 Usage:
     python3 -I lean/scripts/wt1emit/gen_all.py                 # create/repair (idempotent)
@@ -18,6 +19,13 @@ Usage:
     python3 -I lean/scripts/wt1emit/gen_all.py --verify-manifest   # hash-only guard
     python3 -I lean/scripts/wt1emit/gen_all.py --only <stem> --out-dir /tmp/x
     python3 -I lean/scripts/wt1emit/gen_all.py --force         # rewrite even if up to date
+    python3 -I lean/scripts/wt1emit/gen_all.py --write-manifest    # re-pin manifest (see below)
+
+`--write-manifest` is an explicit, opt-in re-pin: it regenerates all 221 files
+into the official target directory, and only if every one succeeds and the
+count is exactly 221 does it rewrite `manifest.sha256` (same paths/order, new
+hashes) and print the number of changed lines.  It cannot be combined with
+`--check` or `--only` and is never on by default.
 
 Exit codes: 0 ok, 1 verification/drift failure, 2 usage error.
 """
@@ -186,6 +194,71 @@ def cmd_generate(ids, by_name, out_dir, only, check, force, quiet):
     return 1 if stats['mismatch'] else 0
 
 
+def cmd_write_manifest(ids, rows, out_dir, quiet):
+    """Regenerate all 221 files, then re-pin manifest.sha256 to their hashes.
+
+    Nothing is written to the manifest unless every emission succeeds and the
+    count matches the box list exactly.  Paths and line order are taken from
+    the existing manifest, so only the hash column can change.
+    """
+    if len(ids) != 221:
+        raise SystemExit('write-manifest: expected 221 box ids, got %d' % len(ids))
+    rel_by_stem = {}
+    for _digest, rel in rows:
+        base = os.path.basename(rel)
+        stem = base[:-len('.lean')] if base.endswith('.lean') else base
+        rel_by_stem[stem] = rel
+    missing = [s for s in ids if s not in rel_by_stem]
+    extra = [s for s in rel_by_stem if s not in set(ids)]
+    if missing or extra:
+        raise SystemExit('write-manifest: id set differs from manifest '
+                         '(missing=%d extra=%d); refusing to re-pin'
+                         % (len(missing), len(extra)))
+    os.makedirs(out_dir, exist_ok=True)
+    tmpdir = tempfile.mkdtemp(prefix='wt1emit-')
+    produced_hashes = {}
+    try:
+        for i, stem in enumerate(ids, 1):
+            produced = emit_one(stem, tmpdir)
+            got = sha256_file(produced)
+            target = _target(out_dir, stem)
+            tmp_target = target + '.wt1tmp'
+            with open(produced, 'rb') as src, open(tmp_target, 'wb') as dst:
+                dst.write(src.read())
+            os.replace(tmp_target, target)
+            produced_hashes[stem] = got
+            if not quiet:
+                print('wrote %s' % target)
+            if i % 25 == 0:
+                print('... %d/%d' % (i, len(ids)))
+    finally:
+        for name in os.listdir(tmpdir):
+            os.unlink(os.path.join(tmpdir, name))
+        os.rmdir(tmpdir)
+    if len(produced_hashes) != 221:
+        raise SystemExit('write-manifest: only %d/221 files emitted; manifest untouched'
+                         % len(produced_hashes))
+    lines = []
+    changed = 0
+    old_by_stem = {}
+    for digest, rel in rows:
+        base = os.path.basename(rel)
+        stem = base[:-len('.lean')] if base.endswith('.lean') else base
+        old_by_stem[stem] = digest
+    for digest, rel in rows:                     # preserve order + path column
+        base = os.path.basename(rel)
+        stem = base[:-len('.lean')] if base.endswith('.lean') else base
+        new = produced_hashes[stem]
+        if new != old_by_stem[stem]:
+            changed += 1
+        lines.append('%s  %s\n' % (new, rel))
+    with open(MANIFEST, 'w', encoding='utf-8') as fh:
+        fh.writelines(lines)
+    print('write-manifest: %d file(s) emitted, manifest re-pinned, changed lines=%d'
+          % (len(produced_hashes), changed))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--out-dir', default=DEFAULT_OUT,
@@ -199,13 +272,21 @@ def main(argv=None):
     ap.add_argument('--if-missing', action='store_true',
                     help='accepted for readability; the default already skips up-to-date files')
     ap.add_argument('--force', action='store_true', help='rewrite even when up to date')
+    ap.add_argument('--write-manifest', action='store_true',
+                    help='regenerate all 221 files, then re-pin manifest.sha256 '
+                         '(explicit; incompatible with --check/--only)')
     ap.add_argument('--quiet', action='store_true')
     args = ap.parse_args(argv)
 
+    if args.write_manifest and (args.check or args.only or args.verify_manifest):
+        ap.error('--write-manifest cannot be combined with '
+                 '--check/--only/--verify-manifest')
     rows, by_name = load_manifest()
     if args.verify_manifest:
         return cmd_verify(rows, args.out_dir)
     ids = box_ids()
+    if args.write_manifest:
+        return cmd_write_manifest(ids, rows, args.out_dir, args.quiet)
     missing = [s for s in ids if s not in by_name]
     extra = [s for s in by_name if s not in set(ids)]
     if missing or extra:

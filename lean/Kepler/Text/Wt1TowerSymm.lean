@@ -21,7 +21,7 @@ y5-concavity of `w1aF` plus this symmetry.
 
 No `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 -/
-import Kepler.NliBanks21
+import Kepler.Nli.Banks.Cell3.NliBanks21
 
 set_option maxHeartbeats 2000000
 

@@ -553,7 +553,7 @@ import Kepler.Text.TaylorSecond.DltCornerWide
 import Kepler.Text.TaylorSecond.DCMatanMono
 import Kepler.Text.TaylorSecond.MatanC1
 import Kepler.Text.TaylorSecond.W1aFJet
-import Kepler.NliBanks21
+import Kepler.Nli.Banks.Cell3.NliBanks21
 
 set_option maxHeartbeats 32000000
 set_option maxRecDepth 2000000

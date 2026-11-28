@@ -1,4 +1,4 @@
-import Kepler.NliBanks21
+import Kepler.Nli.Banks.Cell3.NliBanks21
 import Kepler.Text.Wt1TowerTower
 
 set_option maxHeartbeats 4000000
