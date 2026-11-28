@@ -84,6 +84,7 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `wt0-emitter-v2-w1`（wt0 单叶 emitter v2） | **在飞（2026-11-28；`agent_a97a6596`；≤1 Lean；已发消息）** | 用户明批选项 2：把 QITNPEA emitter v2 配方移植到 wt0 的 264 节点二阶叶（case 13067 / node id 8 / `LLLLLLLL`；盒、CSE、439 行 kit 逐字节不动）。**A0 零 Lean gate**：① compile9 错误普查（60 条 error 行 = 41 `dependsOnNoncomputable` + 3 `rfl` + 11 type mismatch + 4 unknown + 1 application；DELIVERY 的“15”= 3+11+1 非机械）② 52.8 MB / 7,724 lemma = 6.8 KB/lemma 膨胀归因 ③ 264 节点值是否 2^256 网格（`HOL2Jet` 无 `roundOut`，预期需 `roundQI`/`roundJet`）④ 10 节点小实验对比“精确字面量压缩”vs“网格化包装”，gate 每 lemma ≤1.5 KB、整叶投影 ≤8 MB 才进 A1。**A1**：最多一枚 264 节点叶、3 模块、v2 模板（`qB z` / `floor_div_eq_of` / `ceil_div_eq_of` / `hw3` 分支界 / `hslack`），单叶 PASS 标准三即成功；不做 sibling/nocse/glue/80 叶/bank/Assembly；D3 仍 >2× 则只快照不落库；SORRIED −0 |
 | `signcert-curv6-centered-w1`（V4 y6 centered hcurv） | **在飞（2026-11-28；`agent_d8c930b7`；≤1 Lean；已发消息）** | 用 centered/mean form（`f(t) ∈ f(c)+f'([a,b])(t−c)`）把 `0−curv6` 的 O(w) 压成 O(w²)，目标 ≈11 盒/≈130 行闭合样本 `∀ t∈Ioo 2 2.4635, g4cpCurv6 (5/2)(9/4)(5/2)(11/4) 2 t (−50/13) ≤ 0`；先精确 recon 定盒数，再 Lean（`SignCertIcc.of_center_deriv` 类引理 + `checkPosTMHull` + `glue`）；若 centered 需 >30 盒先停下报数；零新 axiom/sorry、陈述不改；验收三件（宽 error 扫描 + olean + axioms） |
 | `ztg-trio-signs-w2`（ZTG trio 符号 w2） | **在飞（2026-11-28；`agent_699b9eda`；≤1 Lean；已发消息）** | 按 w1 载体：`f''=√Δ·V`（V 无根式）⇒ 证“分量·√Δ”标量多项式，用 `checkPosTMHull`（无 sqrt/div、`TMParams.empty`）+ `SignCert.mono/glue`；先修 pilot 16 路 `inBox→boxMem` 簿记，再补 3 片，再铺 24 region×4 片≈96 证书；8/8 才实例化三条 `_of_signs` 并考虑 Assembly D3；否则 PARTIAL + 精确 residual；停损：簿记 3 轮、每片 2 轮 |
 | `ztg-bernstein-pre-w1`（ZTG Bernstein 预认证） | **完成：A/B UNRESOLVED（当前表示）、C GO（2026-11-28；`agent_38618eb5`；零 Lean；快照 68 项 SHA OK）** | **A 解耦-4 36 片 6-D `f''`**：数学真值 36/36 负（最坏 −0.2631），但 1 盒上界 +38.0…+170.7、32 盒 +8.4…+33.1、p=2.1–2.6 ⇒ k*=7.6–22.8、2.6e4…6.1e6 盒/片、合计 **≈1.8e3 CPU·h** ⇒ **当前表示 UNRESOLVED**。**B W3 7 片**：真值 −0.2561…−0.3909，32 盒 +19.7…+41.8、k*=11.4–14.5 ⇒ **≈2.7e2 CPU·h**，同 UNRESOLVED。**C 顶点 1-D GO**：dec4 **36/36 = 1,152/1,152 顶点**、W3 **5/7**（4 个 poly 角部分）。新资产：`A³f''=c₋₃+c₋₁W`（有理，对表 43/43 worst 1.05e−15）、Δ>0 全 43 盒闭合、独立复现 +41.94/+9.36。新负结果：非切片坐标单调性/凸性均假 ⇒ 顶点降维封死。坑：`L=−50/13`。**不发解耦-4/W3 当前表示 Lean 量产；非数学判否** |
@@ -289,6 +290,11 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-28（wt0 单叶 emitter v2 发车；用户明批选项 2）**：
+  ① **回执**：`wt0-emitter-v2-w1` = `agent_a97a6596`；≤1 Lean；主仓 tracked 只读；工作树 `/tmp/wt0-emitter-v2-w1`、快照 `~/c17_backup/lane_snapshots/wt0-emitter-v2-w1/`；无 timeout。
+  ② **目标**：把 QITNPEA emitter v2 配方移植到 wt0 的 264 节点二阶叶（case 13067 / node id 8 / `LLLLLLLL`；盒、CSE、439 行 kit 逐字节不动）。**不是** 80/79 量产、不接 Assembly、不减 SORRIED。
+  ③ **A0 gate（零 Lean）**：compile9 60 条 error 行分类（41 `dependsOnNoncomputable` + 3 `rfl` + 11 type mismatch + 4 unknown + 1 application；DELIVERY 的“15”= 3+11+1 非机械）；52.8 MB / 7,724 lemma = 6.8 KB/lemma 归因；264 节点值是否 2^256 网格；10 节点 `roundQI`/`roundJet` 小实验 vs 精确字面量压缩，gate 每 lemma ≤1.5 KB、整叶投影 ≤8 MB。不过就停并交 residual。
+  ④ **A1**：最多一枚 264 节点叶、3 模块；v2 模板 `qB z` + `floor_div_eq_of`/`ceil_div_eq_of` + `hw3` 分支界 + `hslack`；验收宽 error 扫描 + olean 文件名 + `#print axioms`（标准三、零 sorryAx）；PASS 只算 RECONSTRUCTED-LEAF 机制样例，D3 仍 OVER-BAND 时不落库。
 - **2026-11-28（SignCert 缺口 A/B 落库 `c308f097`；样本 hcurv 部分，1,404 行）**：
   ① `Gamma4SignAtomEval.lean` RC=0 / 0 error（宽 error 扫描）/ 101.1 s / 6.94 GB / olean 19.4 MB；49 条标准三 + 2 个内核 `decide` `[propext, Quot.sound]`，零 `sorryAx`；无 importer。
   ② **缺口 A**：`dih2y1..6_eval` 6/6；12 个 x 原子（`dihX1..6`、`dih2x1..6`）12/12；11 个叶子恒等式 11/11。**缺口 B**：`lm_eval` 六腿 + `dihY1_eval` + `g4cpD2_6_eval`（L=−50/13）+ `g4cpS2_6_eval` + 单条 `g4cpCurv6_eval`。

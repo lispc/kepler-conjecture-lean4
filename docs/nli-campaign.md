@@ -2162,7 +2162,8 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 
 ## 10. wt0 / QITNPEA HOL 复刻战役（2026-11-26—28；用户 2026-11-27 暂停，单叶门槛 28 日验证）
 
-> **当前总状态（2026-11-28 更新）**：wt0 仍暂停；QITNPEA 的 emitter v2 完成，
+> **当前总状态（2026-11-28 更新）**：wt0 仅放行 `wt0-emitter-v2-w1` 单叶车道
+>（用户明批选项 2；其余 wt0 任务暂停）；QITNPEA 的 emitter v2 完成，
 > SAFE-CSE 重建首叶**单叶重发 pass**（0 error、`#print axioms` 标准三），但只是
 > 1 个重建叶，case/bank/债均未闭合，也没有叶/case 的 Lean 资产进 Kepler 树
 > （工具件落 `lean/scripts/qitnpeaemit/`；表通用件 `CornerTable` 是独立侧支）。
@@ -2196,6 +2197,18 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    最好一轮仍有 15 个错误且公理含 sorryAx。D3 远超带宽，按 STRUCTURAL-STOP + OVER-BAND 收线。
 6. **必须保留的 ERRATA**：旧镜像 matan 端点括号形状与冻结 kit 不一致，部分旧 manifest
    数值对 kit 不可证；改成 kit-true 后余量仍正，但这只修复数值镜像，不等于任何 Lean 叶已证。
+
+7. **2026-11-28 单叶 emitter v2 重启（用户明批选项 2）**：车道 `wt0-emitter-v2-w1`
+   只做 case 13067 / node id 8 / `LLLLLLLL` 这一枚 264 节点二阶叶，把 QITNPEA emitter v2
+   的紧凑表示移植过来。**A0 零 Lean gate**：compile9 错误普查（60 条 error 行 =
+   41 `dependsOnNoncomputable` + 3 `rfl` + 11 type mismatch + 4 unknown + 1 application；
+   DELIVERY 的“15”= 3+11+1 非机械）、52.8 MB / 7,724 lemma 的 6.8 KB/lemma 归因、
+   264 节点值是否 2^256 网格（`HOL2Jet` 无 `roundOut`，预期需 `roundQI`/`roundJet`）、
+   10 节点小实验对比精确字面量压缩与网格化包装；gate = 每 lemma ≤1.5 KB ∧ 整叶投影
+   ≤8 MB，不过就停。**A1** 最多发 3 模块一枚叶，v2 模板 `qB z` +
+   `floor_div_eq_of`/`ceil_div_eq_of` + `hw3` 分支界 + `hslack`；单叶 PASS 标准三
+   只算 RECONSTRUCTED-LEAF 机制样例，不做 sibling/nocse/glue/80 叶/bank/Assembly；
+   D3 仍 >2× 时不落库。SORRIED −0。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。
@@ -2331,7 +2344,9 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 
 ### 10.4 暂停与重启门槛
 
-- **当前没有这两条任务的授权在飞车道，不启动新 agent，不自动 resume。**
+- **2026-11-28 用户明批 `wt0-emitter-v2-w1`（选项 2）：本轮唯一授权在飞车道 =
+  wt0 单叶 emitter v2（≤1 Lean，仅 case 13067/node id 8/`LLLLLLLL`）。QITNPEA 仍无
+  授权在飞车道；两条任务都不得自动 resume 或扩大量产。**
 - wt0 若重启：必须另立新卡，优先利用 439 行 kit 与 kit-true 数值，禁止续调一阶 dcT2
   或 52.8 MB 生成器；先给一个可审计的小表示单叶，不得直接量产 80 叶。
 - QITNPEA 若重启：先把 `hev`、`hw6`、`slack6` 分别做成最小独立探针，全部通过后才允许
