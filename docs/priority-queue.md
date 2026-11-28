@@ -278,6 +278,10 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-28（ZTG joint-6 prep + Corners 重发：199 代作废，176 正确，Corners 落库 `54c45b67`）**：
+  ① prep 的 16 行义务 = 5 已落 + 2 部分 + 9 缺；但 P2 审计 **ERRATA**：正确 12 位置枚举 = **440 原子 / 176 orbit**，已落 176 rep 每个 orbit 恰 1 个 rep ⇒ **无需替换任何 atom 模块**；199 代多出的 23 rep 是 S[10]/S[11] 错排列的虚 orbit（PREP 的「23 NEW」作废）。
+  ② P2：重发 `ZTGTrioCorners`（4,871 行 / 509 decl）RC=0 / 0 error，**509/509 公理标准三**，`check_cover_v2` **144/144**，36 角陈述 **36/36 逐字节不变**；旧 17 条 term 陈述在 3 个样本为假（旧 `linarith failed` 是正确行为）。落库 `54c45b67`；无消费者、cone-neutral、根面 589/48 不变。
+  ③ 剩余 trio 工作 = **C1** w=2 二阶闭式、**C2** 6 片 f''、**C3** 2 片 mono、**D1** trio bank、**D2** 两搬运、**D3** Assembly（6 项）；`ztg-joint6-trio-w2` 已就绪。
 - **2026-11-28（LP 索引盲谓词 DEF-FIX：用户批方向 A + 章程 + 1c pilot）**：
   ① `LpTerminalCertified (_id)` / `LpTerminalInfeasibleCertified (_id)` 的 id 盲缺口：一张证书可见证全部 43,078 条（42,889 bound + 189 infeasible）。章程 `docs/def-fix-charters/lp-id-binding/charter.md`；方向 A = 叶目标升级到 `LpTerminalCertifiedPinned` / `LpTerminalInfeasibleCertifiedPinned`，最终 `lpArchiveCertificates` / `lpArchiveCertificatesDebt` 陈述逐字节不变；`LPCert` 是 Assembly 零 import/零被 import 的旁挂层，根面 589/48 不变。
   ② `lp-pin-1c-w1`（Lean，≤1）：`PilotCM204880136538` 的 id `"204880136538_t0000"` 单叶 pin（`graphId`/`ti`/`idCanonical`/`lp`/`d`/`Y`/`D`/`G`/`check`/`bound`）+ `LpTerminalPin.toCertified` + 负向类型证据 + olean/墙钟/RSS + 生成器模板；不做批量、不改主仓。

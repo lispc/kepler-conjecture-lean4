@@ -1987,13 +1987,13 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 | `nliRestTEWNSCJ` | 等解冻①②（F1） | 9.4 | §1.3 |
 | `nliRestTXQTPVC` | 等解冻①②（F1） | 9.4 | §1.3 / §1.21 |
 | `nliRestZTGIJCF4_0_0_0_0` | **96 角 + L1 支撑件落库 `53c9a79a`；二阶符号双片 pilot 已收线 UNRESOLVED，4 条辅助落库 `4fad4b72`（pq 续1345）；七条全盒证书与 Assembly 未闭** | 9.3 | §5 / DEBTS 行 9 |
-| `nliRestZTGIJCF4_0_0_0_1` | 可启动（W1 trio 共享表，−3） | 9.3 | §5 / DEBTS 行 10 |
-| `nliRestZTGIJCF4_0_0_1_0` | 可启动（W1 trio 共享表，−3） | 9.3 | §5 / DEBTS 行 11 |
+| `nliRestZTGIJCF4_0_0_0_1` | 可启动；**Corners 已落 `54c45b67`**（176 rep 正确，199 代作废；509 decl、509/509 标准三、144/144 覆盖）；剩 C1/C2/C3 + D1/D2/D3；等 `ztg-joint6-trio-w2` | 9.3 | §5 / DEBTS 行 10 |
+| `nliRestZTGIJCF4_0_0_1_0` | 同上（trio 共享表；Corners `54c45b67`） | 9.3 | §5 / DEBTS 行 11 |
 | `nliRestZTGIJCF4_0_0_1_1` | hD 双证已闭；缺 hG=γ4≥0.065（角点表待批） | 9.1 | §1.10 / §5 |
 | `nliRestZTGIJCF4_0_1_0_0` | 可启动（W4，2.2 一刀全 mono-up，−6） | 9.3 | §5 / DEBTS 行 12 |
 | `nliRestZTGIJCF4_0_1_0_1` | 同族缺件（γ4 半边角点表，随 G4CORNER 摊销） | 9.1 | §1.10 / §5 |
 | `nliRestZTGIJCF4_0_1_1_0` | 同族缺件（γ4 半边角点表，随 G4CORNER 摊销） | 9.1 | §1.10 / §5 |
-| `nliRestZTGIJCF4_1_0_0_0` | 可启动（W1 trio 共享表，−3） | 9.3 | §5 / DEBTS 行 13 |
+| `nliRestZTGIJCF4_1_0_0_0` | 同上（基债；**Corners 已落 `54c45b67`**，B4/B5/B6 已覆盖；16 行义务中 B2/B3 经 P2 勘误实为已落；剩 C1/C2/C3 + D1/D2/D3） | 9.3 | §5 / DEBTS 行 13 |
 | `nliRestZTGIJCF4_1_0_0_1` | 可启动（W2，−4） | 9.3 | §5 / DEBTS 行 14 |
 | `nliRestZTGIJCF4_1_1_0_0` | hD 双证已闭；缺 hG=γ4≥0.05（角点表待批） | 9.1 | §1.10 / §5 |
 | `nliKcblrqcIneqDef` | 等解冻④（无 LP 合取项可先收） | 9.3 | §1.1 / §1.7 |
