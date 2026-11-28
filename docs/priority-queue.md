@@ -277,6 +277,14 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-28（QITNPEA V4 凹性件落库 `a74707fb` + 三探针 `qitnpea-hol2-probes-w1`）**：
+  ① V4：花名册 **11→12 片**（补 `y4 ∈ L2=[2,2hmin]`）；`Gamma4ConcavePieces.lean` 1,736 行（6 条二阶导闭式 + 6 条实值恒等式 + 6 条 `ConcaveOn` 归约 + 12 条片定理），4.32 单编 RC=0 / 0 error（38 s / 6.9 GB），抽检 4 条标准三；条件式（`hcurv`/`hcont`/`hΔ` 作假设），**不减债**；剩 `hcurv` 的 5 维可判定符号证书。
+  ② 三探针：kit RC=0、30 条标准三；`hev`/`hw6`/`slack6` 按现发射器全 FAIL、按最小修法各自 PASS；restart gate **BLOCKED as emitted**；emitter v2 五条规格（`round_out`、`qB z`、逐节点 `floor_eq_of`/`ceil_eq_of`、分支界 `hw6`、一元盒精确 `isqrt`）；`atn`/`inv` 仍 UNRESOLVED。
+  ③ 快照：`qitnpea-v4-concave-w1/`、`qitnpea-hol2-probes-w1/`；主仓只多 `Gamma4ConcavePieces.lean`，无 downstream ⇒ Text/Final 锥与根面不变。
+- **2026-11-28（NLI 重分诊 + 证书压缩侦察）**：
+  ① `nli-retriage-greenlist-w1`：48 债 = GREEN 11 / WAIT 34 / NO-GO 1 / BLOCKED 2；GREEN 前 3 = ZTG joint-6 trio（−3，0.85）、joint-6 W2+W4（−2，0.70）、ZTG 解耦-4（4 债，0.30）；8 条 ERRATA（Assembly 行号锚失效、§8 “11/13” 与花名册不符、`Kepler.Targets.Wt2A` 不存在、DEBTS ZTG 10 行过时等）。
+  ② `cert-compaction-scout-w1`：族 A `TskXLLIPLSAtan1*`（6,612 叶 / 615,415 行 / 1.63 GB olean）+ 族 B LP（349,380 行）；三档合计 **987,616 → 50,400 行、80.4 MB → 1.8 MB，仓面 2,681,089 → ≈1.744M（−35.0%）**；Tsk 族 83.3% 字节不可压，紧凑化对行数 −98%、字节 −16%、T1 olean 无效；3 个审批点 = 生成物 policy 扩面、`LpTerminalCertified` 索引盲谓词 DEF-FIX、olean 测量窗口；QITNPEA 表件 `checkRows_decide`/`cornerLB_two`/`rowComp_sound` **只在快照、不在主仓**。
+  ③ 快照：`nli-retriage-greenlist-w1/`、`cert-compaction-scout-w1/`。
 - **2026-11-28（R3 sym 切维探针 `nli-r3-emitter-probe-w1`：NO-GO + RECOST 下界 ERRATA）**：
   ① 零 Lean，主仓零改动；`bb_arb` 单进程、确定性、逐字节复跑。`--gsplit2`（straddle 感知切维）实测 IYOUOBF **−3.28%** / RIBCYXU **+0.24%**（200k 节点），预登记门槛 ≥20% 未达 ⇒ **NO-GO**；`--gsplit` 附带 RIBCYXU +9.12% 但两债反号，只留低优先候选。
   ② **归因推翻**：HOL 原版同为 widest-dim + midpoint（`informal_search.hl:28-49`、`:190-201`、`informal_taylor.hl:60-76`）；HOL 叶经济来自 `Cell_pass` 二阶 Taylor + `Result_mono` 塌缩，不是切维。

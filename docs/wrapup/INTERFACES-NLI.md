@@ -177,7 +177,8 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 | `NliBanksZTGIJCF4{Dih,G4Residual,Bounds}` | `lean/Kepler/Nli/Banks/Ztg/` | ZTGIJCF4 角点/二阶/界套件 |
 | `ZTGJoint0000*` | `lean/Kepler/Nli/Kernels/Ztg/`（Bank/Box/Concave/Continuous/Corners/CornersHM/CornersK/CornersP/MainSecond/Kit；P6 搬入）+ `lean/Kepler/Text/`（`DihSecond` 等未搬件） | γ4/dihY 联合对象；96 角 + L1 支撑已落库 |
 | `NliBanks9.boxInf_le_of_piecewise_concave` | `lean/Kepler/Nli/Banks/Rest/NliBanks9.lean:221` | 逐片凹性 → 盒下界归约骨架；`#print axioms` 标准三（:265） |
-| `Gamma4Concave` / `Gamma4DerivSecond` / `ZTGJoint0000DihSecond` | `lean/Kepler/Nli/Kernels/Gamma4/Gamma4Concave.lean` / `lean/Kepler/Text/`（后两件未搬） | γ4 二阶导闭式已落库；缺的只是 11 片 `ConcaveOn` 收口（卡 ERRATA #1 已作废） |
+| `Gamma4Concave` / `Gamma4DerivSecond` / `ZTGJoint0000DihSecond` | `lean/Kepler/Nli/Kernels/Gamma4/Gamma4Concave.lean` / `lean/Kepler/Text/`（后两件未搬） | γ4 二阶导闭式已落库；12 片 `ConcaveOn` 资产见下（卡 ERRATA #1 已作废） |
+| `Gamma4ConcavePieces`（V4） | `lean/Kepler/Nli/Kernels/Gamma4/Gamma4ConcavePieces.lean` | QITNPEA 12 片条件式 `ConcaveOn`（6 闭式 + 6 恒等式 + 6 归约 + 12 片定理；`a74707fb`）；剩 `hcurv` 符号证书 |
 | `Ox3q1hS2aSupplyKit` / `Ox3q1hConcaveKit` / `Ox3q1hSliceRebate` | `lean/Kepler/Nli/Kernels/Ox3q1h/` | S2a/S2b 供给与凹性/切片工具 |
 | `NliWt0Corner` / `NliWt0LogKit` / `NliHminus` | `lean/Kepler/Nli/Kernels/Cell3/Wt0.lean`（两 namespace 合并）/ `lean/Kepler/Nli/Banks/Rest/NliHminus.lean` | wt0 角点/log 工具；`hminus` 窄盒 |
 | `QitnpeaTaylor6` / `QitnpeaKit6` | 快照 `qitnpea-hol2-lean-leaf-w1/` | 六变量 Taylor/Fin-6 jet/`mem_VBq6`/`pos_of_slack6`，30 条公理输出全标准三；**未入仓** |

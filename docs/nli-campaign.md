@@ -997,6 +997,16 @@
      二阶导闭式**已落库**（`Gamma4Concave`/`ZTGJoint0000DihSecond`/`Gamma4DerivSecond`，
      卡 ERRATA #1 的「无资产」作废），缺 11 片 `ConcaveOn`。编排者复核：`Gamma4Val` 可 import
      （探针 V6 误判），三条括号无需假设。**第一波仍缺 V4 凹性片，不是样品绿即 −3。**
+     **2026-11-28 V4 凹性件落库 `a74707fb`（`qitnpea-v4-concave-w1`，PARTIAL）**：
+     花名册实为 **12 片**（原卡 11 片漏了 `y4 ∈ L2=[2,2hmin]`，即 `QITNPEA1_2_0` 的 y4 轴）；
+     新文件 `Gamma4ConcavePieces.lean`（1,736 行）含 6 条二阶导闭式 `g4cpCurv1..6`、
+     6 条实值恒等式 `g4cp_hasDerivAt2_y1..y6`、6 条 `ConcaveOn` 归约、12 条片定理
+     `g4cp_piece_*`；4.32 单编 RC=0 / 0 error（38 s，6.9 GB），抽检 4 条公理标准三；
+     条件式资产（`hcurv`/`hcont`/`hΔ` 作假设），**不减债**。剩余唯一数学缺口 =
+     `hcurv` 的 5 维可判定符号证书（`√Δ`/arctan 派生项；数值 max ∂²γ4 ∈ [−0.335,−0.132]，
+     余量 2.6–6.8×，但现有 `g4w_*` 包络 106×/500–5000× 太松）；`hcont`（kink 端点）
+     与 `hΔ`（`0<deltaY`）另列。F 车道查证 `checkRows_decide`/`cornerLB_two`/
+     `rowComp_sound` **只在快照、不在主仓**，QITNPEA 首波前必须先落这三件。
    - **wt0**：等价关系精确确认 **wt0 = `W1aFJet.w1F3O` − `fNeg2`**（`gamma3fXDivSqrtdelta 1 1 1`
      的 `1` 是 `m4/m5/m6`；`mk456` 把 1–3 槽钉成 `two6=2`，`nb18_indep`）。**T2/DC 发射形态
      409 叶**（8 HOL prep cell 细化；D1 = 0.79× PARITY）但 **D5 = 10.36–16.89× ⇒ OVER-BAND**
@@ -2119,6 +2129,25 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    hw6 的 max 情形和 slack6 数值等式；叶 olean 不存在，pass 含 sorryAx。
    显式 x-space f1 也没有接到仓库 prep/bank 定义，故 case/bank 覆盖均为 0。
    经 kit_compile1–96、leaf_compile1–10 后按结构性止损停止，不再做文本级续补。
+6. **三探针隔离（2026-11-28 `qitnpea-hol2-probes-w1`，零 patch）**：按 §10.4 门槛把
+   `hev`/`hw6`/`slack6` 做成最小探针。六维 kit 源逐字节复编 RC=0（`QitnpeaTaylor6`
+   12.73 s / 2.73 GB；`QitnpeaKit6` 10.04 s / 3.37 GB），30 条公理全标准三。三探针
+   **按现发射器全 FAIL，但按最小修法各自 PASS**：
+   - `hev`: 发射字面量 = 镜像未舍入基值，kit 值差 `lo +326/2^256`、`hi −338/2^256`
+     （更窄，不是 sound outer bound；首分歧 `j2 = hRat6 (57/10000)`）；`rfl` 在 2^256
+     尺度不可归约；修法 = 逐节点 `floor_eq_of`/`ceil_eq_of` + `norm_num`
+     （`ProbeHev` RC=0 3.60 s / 3.21 GB）。
+   - `hw6`: 文档“max 情形”不准；`w=max(c−lo,hi−c)` 六轴全 `norm_num` 可过（轴 0/2 是 tie）；
+     真正失败是 `linarith` 在 `h3:lo−c≤x−c` 上的 cast-atom 消去；修法 = 分支界 +
+     `neg_le_neg`/`sub_le_sub_right`（`ProbeHw6Fix` 6/6，2.20 s / 3.06 GB）。
+   - `slack6`: 同 `rfl` 不可归约；发射字面量 == emitter slack（0.0020295396809705967），
+     kit 语义 slack 差 **−2.703e-17**（仍正）；修法 = `qB z` 形状
+     （`ProbeSlack` 2.15 s / 3.13 GB）。
+   **判词：restart gate = BLOCKED as emitted**（重发同一首叶仍失败），但三个机制已隔离并
+   通过；emitter v2 规格 = `round_out` 覆盖 rat/coord/const/comp + `qB z` 字面量 + 逐节点
+   `floor_eq_of`/`ceil_eq_of` + 分支界 `hw6` + 一元盒精确 `isqrt`（float `sqrt_outer` 在
+   2^-256 加宽后不再 outer，sqrt 节点 #8 自触发 assert；`atn`/`inv` side condition
+   UNRESOLVED）。`heb` 是 `slack6`+`hev` 的严格超集，不单列。
 
 **暂停时资产**：SAFE-CSE 复放器、首叶完整 JSON 与独立重验证、六维 Taylor/kit 标准三证明。
 **暂停时边界**：Lean 单叶 0/1，case/bank 0；hev、hw6、slack6 与原 f1 桥未闭合。
