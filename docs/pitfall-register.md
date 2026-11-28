@@ -173,6 +173,15 @@ RC=1、不写 olean；但 Lean 的错误恢复**仍把该名声明进环境**，
 `Kepler.*` 的 import（PR-36/9 的担忧在本次 74×RC=0 下未出现，负探针仅
 `unknownIdentifier`）。
 
+**PR-67 `lean -o` 验收有两个静默失败面**（2026-11-28 `nli-signcert-gapA-w1` 实证，
+花了 9 次 100 s 重编）：
+(a) `grep -c "error:"` **漏** `error(lean.dependsOnNoncomputable):` 这类带括号的
+error 形式。一个文件可以「error: 计数 0 + `#print axioms` 正常」但 olean **静默不写**。
+验收必须用 `grep -cE 'error(\(|:)'`，并同时检查 **olean 文件存在**与
+`#print axioms`（三件缺一不可）。
+(b) `lean -o <path>` 的**文件名必须等于模块名**（大小写逐字符）；名字不匹配时
+RC=0 但产物不写。复验时先 `ls -l <olean>` 再谈通过。
+
 ## B. 陈述与审计纪律
 
 **PR-7 grep 命中 ≠ 声明**：同名符号可能只在注释/排期注记里（2026-11-09 实测

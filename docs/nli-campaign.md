@@ -1070,12 +1070,16 @@
      新文件 `Gamma4ConcavePieces.lean`（1,736 行）含 6 条二阶导闭式 `g4cpCurv1..6`、
      6 条实值恒等式 `g4cp_hasDerivAt2_y1..y6`、6 条 `ConcaveOn` 归约、12 条片定理
      `g4cp_piece_*`；4.32 单编 RC=0 / 0 error（38 s，6.9 GB），抽检 4 条公理标准三；
-     条件式资产（`hcurv`/`hcont`/`hΔ` 作假设），**不减债**。剩余唯一数学缺口 =
+     条件式资产（`hcurv`/`hcont`/`hΔ` 作假设），**不减债**。剩余数学缺口 =
      `hcurv` 的 5 维可判定符号证书（**ERRATA（SignCert smoke 实测）：`g4cpCurv6`
      求导后全代数、只需 `√Δ`，不含 arctan**；数值 max ∂²γ4 ∈ [−0.335,−0.132]，
-     余量 2.6–6.8×，但现有 `g4w_*` 包络 106×/500–5000× 太松）；`hcont`（kink 端点）
-     与 `hΔ`（`0<deltaY`）另列。F 车道查证 `checkRows_decide`/`cornerLB_two`/
-     `rowComp_sound` **只在快照、不在主仓**，QITNPEA 首波前必须先落这三件。
+     余量 2.6–6.8×，但现有 `g4w_*` 包络 106×/500–5000× 太松）。
+     **2026-11-28 进展 `c308f097`（§10.3 10）**：样本 `(5/2,9/4,5/2,11/4,2)`
+     的缺口 A（6 个 `dih2y*` + 12 x 原子 + 11 叶子）与缺口 B（`ℓmfun`/`g4cpD2_6`
+     + 单条 `g4cpCurv6_eval`）**已全闭**；只剩 1D 样本的 gap C（119 个 1/256 盒
+     或 centered form）与 5 维盒的推广。`hcont`（kink 端点）与 `hΔ`（`0<deltaY`）
+     另列。F 车道查证 `checkRows_decide`/`cornerLB_two`/`rowComp_sound`
+     **只在快照、不在主仓**，QITNPEA 首波前必须先落这三件。
      **2026-11-28 已落（`a159ee20`，§10.3 8）**：三件随 CornerTable 首实例入库。
      **2026-11-28 SignCert smoke 落库 `7f470376`（`nli-signcert-smoke-w1`，PARTIAL）**：
      `Kepler.Nli.Core.SignCert`（151 行）给出 `IntervalCert`/`SignCert` 最小接口
@@ -2286,9 +2290,41 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    - **下一步（未开工）**：① kit `atn` 加 `|t|>1` 分支；② emitter f2 叶 +
      参数化定理名；③ 若要“原 309 叶”权威数据，需重跑一次 instrumented HOL
      工具链（单 case 实测 386.6 s，需用户明批动工具链）。之后才谈 312/311 量产。
+10. **SignCert 缺口 A/B 落库 `c308f097`（2026-11-28 `nli-signcert-gapA-w1`）**：
+   单文件 `Gamma4SignAtomEval.lean`（1,404 行，RC=0 / 0 error / 101.1 s /
+    6.94 GB / olean 19.4 MB）：
+   - **缺口 A 全闭**：`dih2y1..6_eval` **6/6**；12 个 x 空间原子
+     （`dihX1..6_eval` → `g4dDihX1..6`、`dih2x1..6_eval` → `ztgDihX2_x1..6`）
+     **12/12**；11 个叶子恒等式（Δ/Δ4/Δ5/Δ6、g4dDX1..3、upsX、g4sP44、q1、
+     √(4x₁Δ)）**11/11**。
+   - **缺口 B 全闭**：`lm_eval` 六腿 + `dihY1_eval` + `g4cpD2_6_eval`（`L=−50/13`），
+     并把 `g4cpS2_6_eval`、**`g4cpCurv6_eval` = `V2 − (2mm1/π)S2 + (8mm2/π)D2`**
+     接成单条实值闭式。
+   - **缺口 C 部分**：样本 `hcurv` 在 **`(2, 2.017578)`** 用 8 个重叠子盒 +
+     `SignCertIcc.glue` 真闭；全窗口 `(2, 2.4635)` **未闭**。`#eval` 实测
+     `0−curv6` 首盒随宽 **O(w)**（不是 O(w²)，`Σ|f'|≈90`），`w≤1/256` 才
+     `lo>0` ⇒ 全窗口 **119 个无重叠 1/256 盒**，`#eval` 119/119 过、
+     min lo=+0.1467；单盒内核 ≈11 s / 5.8 GB ⇒ 全窗口 ≈22 min 内核 / ≈480 行
+     （**超 450 行止损线，需用户明批**）。更省替代 = centered/mean form，
+     把 O(w) 压成 O(w²)，约 **11 盒 / 130 行 / 2 min**。
+   - **公理**：49 条恰标准三 + 2 个内核 `decide` `[propext, Quot.sound]`，
+     **零 `sorryAx`**；无 importer ⇒ Text/Final 锥不变。
+   - **ERRATA（推翻前车道判词）**：467 KB 域恒等式**不需要**
+     `div_eq_div_iff` + 非零假设；真因是 (a) 影子 `C 4` 经 `Dyadic.toReal`
+     给 `(↑4:ℝ)` 而实数侧是 `OfNat 4`、`ring` 把 `√` 当不透明原子；
+     (b) `simp only [IExpr.evalReal,…]` 顺手展开 `deltaX/upsX` 使两侧正规形不同。
+     正解 = 全展开 + `push_cast` + `ring`（零非零假设）；组合型原子用
+     `generalize` 分层，12 条全展开会 108 s/13.7 GB，分层后整文件 8.25 s/6.31 GB。
+   - **验收雷区（已入 pitfall 登记 PR-67）**：`grep -c "error:"` 漏
+     `error(lean.dependsOnNoncomputable):`（olean 静默不写）；`lean -o` 的文件名
+     必须等于模块名，否则 RC=0 也不写产物。验收三件 = 宽 error 扫描 + olean 存在
+     + `#print axioms`。
+   - **下一步工单**：`signcert-curv6-119-w1`（119 盒，≈22 min/≈480 行，超止损线
+     需明批）或 centered form（≈11 盒/130 行）。之后才是 5 维 `hcurv` 与 12 片批量。
 
 **暂停时资产**：SAFE-CSE 复放器、首叶完整 JSON 与独立重验证、六维 Taylor/kit 标准三证明；
-emitter v2 工具链（`lean/scripts/qitnpeaemit/`）、QITNPEA 表通用 API 与两角点无条件界。
+emitter v2 工具链（`lean/scripts/qitnpeaemit/`）、QITNPEA 表通用 API 与两角点无条件界；
+V4 y6 的 A/B 原子闭式与样本 `hcurv` 部分证书（`Gamma4SignAtomEval`）。
 **暂停时边界**：Lean 单叶 0/1（2026-11-28 后：重建首叶 1/1 pass，仍非原认证成员），
 case/bank 0；原 f1 桥未闭。
 SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
