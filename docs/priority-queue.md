@@ -84,6 +84,7 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `nli-p5-cleanup-w1`（NLI reorg P5） | **完成/落库 `20de99c2`（2026-11-28；同一 `agent_91396585`；tree `2b970d82` 与车道 index 全等）** | 146 条旧 import 切新路径（**78 文件** = 69 非 legacy + 9 legacy import-only）；**58 个 shim 全删**（136 文件 +146/−262，非 import 行改动 0）。4.32 下 69/69 模块 RC=0（1,508 s）+ Final RC=0；根面 `#print axioms` 589 行与 P5 前 sha256 均 `b2b6ebff…`、diff 空。default 闭包 **885 不变**、Final **9,199→9,165（−34）**；`sorry_census` 7 项 pin 全不变；全树旧路径文件 0、旧 import 0。`NliBanks21`/`gen_m9.py` 未动（P5-b） |
 | `nli-p4-assembly-w1`（NLI reorg P4） | **完成/落库 `502414b0`（2026-11-28；同一 `agent_ca44ed41`；tree `40654dd1` 与车道 index 全等）** | `Assembly.lean` 188–1842 行（**113 个 NLI 债声明**：97 `nli*` + 14 非 nli private + 2 LP 查询引理）原样搬入 `Kepler/Nli/Assembly/Nli.lean`（1,756 行）；Assembly **1,972→318 行**，namespace/FQN 不变。搬块 1,655 行逐字节一致（sha256 `8c8a9544…`），声明名集合 113/113；4.32 下 Nli 42.4 s / Assembly 6.1 s / Final 6.1 s 全 RC=0；根面 `#print axioms Kepler.the_kepler_conjecture_e2e` 589 行与 P4 前 **diff 空**（sha256 均 `b2b6ebff…`）；重编 `Final.olean` 与基线逐字节同；default 闭包 **885 不变**、Final **9,198→9,199（+1）**；`sorry_census` 改 Assembly 债区文件集，数字 48/496/53/48 不变 |
 | `nli-p2-move-w1`（NLI reorg P2+P3） | **完成/落库（2026-11-28；同一 `agent_23a511f9`；tree `7622889f` 与车道 index 全等）** | 58 个树内手写 NLI 模块 `git mv` → `Kepler/Nli/{Banks,Kernels}/`；8 个 legacy 真资产（10 源文件 → 7 目标）拉回；58 个旧路径 2 行 shim。内容零改动（58/58 + 8/8 blob 全等；Wt0 合并逐行 verbatim）；4.32 单文件编译 **155/155 RC=0**；7 条 `#print axioms` 全标准三；default 闭包 **885 不变**、Final **9,164→9,198（+34，零丢失）**；静态闸双 PASS。未搬 `NliBanks21`（P5-b）、`Gamma4SharpRoute`、51 生成物 |
 | `tsk-opt-m2b-w1`（SUBCELL） | **完成：C-FAIL（2026-11-27 用户选 C；同一 `agent_136ccdb4`；零 Lean）** | K=2/4/8 单轴 slab 子格；containment **6.8% / 91.0% / 99.7%** 叶不落在所属 slab ⇒ 中心归属不 sound；**sound 重放 K=8 = 44.4% < 50%** 触发判据；唯一 sound 的树节点盒 d=2 **61.3% / 24.72 h**、d=3 **86.0% / 25.85 h**，均 <95%；建议 **D（M1 P3 28.1 h）**，**待用户 §7.3 OVER-BAND 明批**；不写 Lean/不落库 |
@@ -273,6 +274,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-28（NLI reorg P5 `20de99c2`：删 58 shim、全树 import 切新路径）**：
+  ① 146 条旧 import 切到 `Kepler/Nli/*`（**78 文件**：69 个非 legacy = 51 个 NLI 树内模块 + 18 个外部消费者（`Assembly.lean`、`NliBanks21`、9 个 `W1DCAssembly*`、2 个 `BoxTree*Rows`、ZTG/TaylorSecond kits），加 9 个 legacy 文件仅改 import 行）；**58 个旧路径 shim 全部删除**。
+  ② **改动面**：136 文件 **+146/−262**，每一行改动都是 import 行；非 import 行 0 改动。
+  ③ **验证（4.32）**：69/69 非 legacy 模块按 DAG 拓扑编译 RC=0 / errs=0（1,508 s；`NliSqrt8` 295 s、`ZTGIJCF4Dih` 175 s、`FhbG3posEndpoint` 269 s，与 P2 持平），`Final` RC=0；编排者亲跑 `#print axioms Kepler.the_kepler_conjecture_e2e`，P5 前后均 **589 行**、sha256 均 `b2b6ebff…`、**diff 空**；`textCapstone` 标准三；FQN 探针从新路径直连通过。
+  ④ **闭包/闸**：default Text **885 不变**；`Kepler.Final` **9,199 → 9,165（−34 = 锥内 shim 数）**，fresh checkout 8,932；`check_acceptance_targets` PASS、`sorry_census --check` PASS（43,421 / 498 / 496 / 53 / 48 / 48 / 42,889 全不变）。
+  ⑤ **残留断言**：58 个旧路径文件 0、旧模块名 import 0（含 legacy 与 gitignored 文件）；`NliBanks21` 原地保留与 `gen_m9.py` 未动（P5-b 未做）；Assembly import 未裁剪。
 - **2026-11-28（NLI reorg P4 `502414b0`：Assembly NLI 债区出栈）**：
   ① `Assembly.lean` 第 188–1842 行（**113 个声明** = 97 个 `nli*` 命名（4 个 private）+ 14 个非 nli private `w2*` helper + 2 个 LP 查询服务引理）原样搬入 `Kepler/Nli/Assembly/Nli.lean`（1,756 行）；Assembly **1,972 → 318 行**，只留声明头/import/open、7 个 Contravening 投影、6 个 `proj_nli_*` 投影和尾部 9 个装配定理。
   ② **零改动证据**：搬块 1,655 行是新区块内唯一连续逐字节子串（sha256 `8c8a9544…`）；新 Assembly = 前缀 + 1 行 `import` + 后缀逐字节成立；声明名集合 113/113 相等、Assembly 保留恰好 22 个。
