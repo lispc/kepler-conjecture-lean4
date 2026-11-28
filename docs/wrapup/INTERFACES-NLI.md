@@ -158,15 +158,22 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 
 ## 5. 资产索引（可直接复用）
 
+> **位置口径（2026-11-28 NLI reorg P2）**：手写 NLI 源码已搬入 `lean/Kepler/Nli/`
+> （`Banks/{Rest,Tsk,Cell3,Ztg}` + `Kernels/{BoxTree,Tsk,Qitnpea,Ztg,Ox3q1h,Cell3}`）；
+> 旧路径保留 2 行 shim（`import` 新模块），模块名变、namespace 不变 ⇒ 所有声明 FQN
+> 不变。未搬：`NliBanks21`（仍 `lean/Kepler/NliBanks21.lean`，P5-b）、
+> `Text.Gamma4SharpRoute`（永久留 Text）、51 个生成物。`Kepler.Final` 闭包
+> 9,198（主仓）/ 8,965（fresh checkout）。
+
 | 资产 | 位置 | 用途/状态 |
 |---|---|---|
-| `NliBanks1..27` | `lean/Kepler/NliBanks*.lean` | 24 条已闭 rest + 6 条已闭 tsk 的证明主体；新波先复用 |
-| `NliBanksZTGIJCF4{Dih,G4Residual,Bounds}` | `lean/Kepler/` | ZTGIJCF4 角点/二阶/界套件 |
+| `NliBanks1..27` | `lean/Kepler/Nli/Banks/{Rest,Cell3,Tsk}/`（`NliBanks21` 仍在 `lean/Kepler/NliBanks21.lean`） | 24 条已闭 rest + 6 条已闭 tsk 的证明主体；新波先复用 |
+| `NliBanksZTGIJCF4{Dih,G4Residual,Bounds}` | `lean/Kepler/Nli/Banks/Ztg/` | ZTGIJCF4 角点/二阶/界套件 |
 | `ZTGJoint0000*` | `lean/Kepler/Text/`（Bank/DihSecond/Concave/MainSecond/Continuous/CornersHM/FinalWIP/SignPilot） | γ4/dihY 联合对象；96 角 + L1 支撑已落库 |
-| `NliBanks9.boxInf_le_of_piecewise_concave` | `lean/Kepler/NliBanks9.lean:221` | 逐片凹性 → 盒下界归约骨架；`#print axioms` 标准三（:265） |
+| `NliBanks9.boxInf_le_of_piecewise_concave` | `lean/Kepler/Nli/Banks/Rest/NliBanks9.lean:221` | 逐片凹性 → 盒下界归约骨架；`#print axioms` 标准三（:265） |
 | `Gamma4Concave` / `Gamma4DerivSecond` / `ZTGJoint0000DihSecond` | `lean/Kepler/Text/` | γ4 二阶导闭式已落库；缺的只是 11 片 `ConcaveOn` 收口（卡 ERRATA #1 已作废） |
-| `Ox3q1hS2aSupplyKit` / `Ox3q1hConcaveKit` / `Ox3q1hSliceRebate` | `lean/Kepler/Text/` | S2a/S2b 供给与凹性/切片工具 |
-| `NliWt0Corner` / `NliWt0LogKit` / `NliHminus` | `lean/Kepler/` | wt0 角点/log 工具；`hminus` 窄盒 |
+| `Ox3q1hS2aSupplyKit` / `Ox3q1hConcaveKit` / `Ox3q1hSliceRebate` | `lean/Kepler/Nli/Kernels/Ox3q1h/` | S2a/S2b 供给与凹性/切片工具 |
+| `NliWt0Corner` / `NliWt0LogKit` / `NliHminus` | `lean/Kepler/Nli/Kernels/Cell3/Wt0.lean`（两 namespace 合并）/ `lean/Kepler/Nli/Banks/Rest/NliHminus.lean` | wt0 角点/log 工具；`hminus` 窄盒 |
 | `QitnpeaTaylor6` / `QitnpeaKit6` | 快照 `qitnpea-hol2-lean-leaf-w1/` | 六变量 Taylor/Fin-6 jet/`mem_VBq6`/`pos_of_slack6`，30 条公理输出全标准三；**未入仓** |
 | `Wt0HOL2Kit`（439 行） | 快照 `wt0-hol2-cse-leaf-w1/` | 二阶复放 pp=3 与存档逐位一致；10 定理标准三；**未入仓** |
 | `PackingAuto25.lean:94` | `lean/Kepler/Text/` | `ox3q1hP25` = 230 条合取（DEF-FIX `b85eaade`） |

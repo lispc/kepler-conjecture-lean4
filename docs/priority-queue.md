@@ -21,8 +21,9 @@
 > 模块；2026-11-28 结构重构前为 868，NLI P1 后 885）。本文件下述 589 / 48-sorry 指标是 **4.32 legacy artifact** 的口径
 > （`lean/.lake-432/` 保留 + git 历史），4.36 下 NLI/LP/Tsk/CertShards 不默认编译。
 > 迁移细节与构建账本见 [`MIGRATION-436.md`](MIGRATION-436.md)。
-> **2026-11-27 收线**：4.36 Text 锥 **892/892 oleans**（2026-11-28 结构重构后）；
-> `#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`。
+> **2026-11-27 收线**：4.36 Text 锥 **885/885 oleans**（NLI P1/P2 后；P2 的被搬模块
+> 不在 Text 锥，olean 集合无变化）；`#print axioms Kepler.Assembly.textCapstone`
+> = `[propext, Classical.choice, Quot.sound]`。
 
 **当前实测（2026-11-27 仪器重跑，基线 AR）：仓面 SORRIED 48（`4bcbd7ad`），根面 589 = 585 native + 标准三 + `sorryAx`。历史：基线 AQ @`e4c384e6`（2026-11-18）51；wt2A 49（`1ec06b28`）；wt1 48（`4bcbd7ad`）**：
 
@@ -83,6 +84,7 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `nli-p2-move-w1`（NLI reorg P2+P3） | **完成/落库（2026-11-28；同一 `agent_23a511f9`；tree `7622889f` 与车道 index 全等）** | 58 个树内手写 NLI 模块 `git mv` → `Kepler/Nli/{Banks,Kernels}/`；8 个 legacy 真资产（10 源文件 → 7 目标）拉回；58 个旧路径 2 行 shim。内容零改动（58/58 + 8/8 blob 全等；Wt0 合并逐行 verbatim）；4.32 单文件编译 **155/155 RC=0**；7 条 `#print axioms` 全标准三；default 闭包 **885 不变**、Final **9,164→9,198（+34，零丢失）**；静态闸双 PASS。未搬 `NliBanks21`（P5-b）、`Gamma4SharpRoute`、51 生成物 |
 | `tsk-opt-m2b-w1`（SUBCELL） | **完成：C-FAIL（2026-11-27 用户选 C；同一 `agent_136ccdb4`；零 Lean）** | K=2/4/8 单轴 slab 子格；containment **6.8% / 91.0% / 99.7%** 叶不落在所属 slab ⇒ 中心归属不 sound；**sound 重放 K=8 = 44.4% < 50%** 触发判据；唯一 sound 的树节点盒 d=2 **61.3% / 24.72 h**、d=3 **86.0% / 25.85 h**，均 <95%；建议 **D（M1 P3 28.1 h）**，**待用户 §7.3 OVER-BAND 明批**；不写 Lean/不落库 |
 | `lean436-fixer-w1`（watcher） | **完成（2026-11-27；同一 `agent_dcedc2c8`；快照 251 文件 / SHA）** | **台账 27/27 LANDED、0 pending**；本轮修 **12 个 blocker**（`1af316e0` 4 + `c27de576` 2 + `5383762d` 3 + `aa154f55` CertP；另有此前 12 笔）。链条 `dc5410c5` → `9b973d29` → `50b37b04` → `78f87cda` → `27131f24`(SF-113) → `1af316e0` → `c27de576` → `aa154f55`(CertP) → `5383762d`。**W1DC 冒烟等 round 4**：闭包 **117 模块**（池 81 + 缺 35 + 目标），缺 **35 / 43,497 行**（PackingAuto18 10,899 / PackingAuto21 11,603 两个 GB 级；`W1DC-KIT-CLOSURE.tsv` 36 行）；**CQITNPEA = DEPTH-EXCEEDS**（1e6 失败、≥1.5e6 栈爆）留 acceptance 边界；`known_blocked` 29 条；本轮结束后未起 Lean，等 round 4 |
 | `lean436-census-w1`（round 3） | **完成（2026-11-27；同一 `agent_3759e7dc`；1,006 目标）** | 6 件已落库修复 **6/6 RC=0** 复现；**OK 12 / BLOCKED 4 / DBB 986 / DEFERRED 4**；新 blocker：PackingAuto15(977)、ConformingAuto18(548)、MatanDMonoNegKit(234)、CQITNPEA…3817（门 Assembly/Final，maxRecDepth）；231 W1DC 仍全 DBB，但无 W1DC 专属失败点；**CertP 4.36 = 750.92 s / 26.28 GB，需 `-M 28672`（24,576 不足）** |
@@ -270,6 +272,11 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-28（NLI reorg P2+P3 `本笔`：58 树内模块 + 8 legacy 资产搬入 `Kepler/Nli/`）**：
+  ① **搬移**：58 个树内手写 NLI 模块 `git mv` → `Kepler/Nli/Banks/{Rest,Tsk,Cell3,Ztg}/` + `Kepler/Nli/Kernels/{BoxTree,Tsk,Qitnpea,Ztg,Ox3q1h,Cell3}/`；旧路径留 58 个 2 行 shim（`import` 新模块）；namespace 不变 ⇒ 全部 FQN 不变。8 个 legacy 真资产（10 源文件 → 7 目标，`NliWt0Corner`+`NliWt0LogKit` 合并为 `Kernels/Cell3/Wt0.lean`，两 namespace 逐行 verbatim）拉回；legacy 源删除，不建 shim（迁出前全树零 importer）。
+  ② **零改动证据**：58/58 + 8/8 blob SHA 全等；改动面 = 58 A + 58 M(shim) + 8 R100 + 1 R088 + 1 D，`docs/`、`Nli/Core/*`、生成物零改动；apply 后 `write-tree` 与车道 index tree `7622889f…` 全等。
+  ③ **验证**：4.32 + `.lake-432` 复制池单文件编译 **155/155 RC=0 / errs=0**（32 min 墙钟）；7 条 `#print axioms` 全 = `[propext, Classical.choice, Quot.sound]`；default 闭包 **885 不变**、`Kepler.Final` **9,164→9,198（+34，零丢失）**；`check_acceptance_targets` PASS、`sorry_census --check` PASS（SORRIED=48 / cone-decl=496 / asm-decl=53）。
+  ④ **未搬**：`NliBanks21`（227 扇入，P5-b）、`Text.Gamma4SharpRoute`（永久留 Text）、51 个生成物；被搬模块内部 import 仍走 shim（P5 再切）；`PackingAuto21/Part01` 的 91 个 `bank_*` 陈述未动。
 - **2026-11-28（NLI P1 `cd33c431`：Core 抽取 + 删 TextCapstone 死 import）**：
   ① `Kepler/Nli/Core/{Monotone,Sqrt2}.lean` 收编 A1–A5 五簇规范副本（保留原 FQN，`autoImplicit false`）；`NliBanks12/19/22`、`Text/Gamma4Deriv` 删本地副本改 import（+154/−61，证明体零改动）。
   ② `TextCapstone.lean:47/48` 两条零引用 import 删除；Text 锥 **892→885** 模块 / 678,581 行 / 885 oleans；Final 闭包 **9,164**。

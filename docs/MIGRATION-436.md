@@ -285,12 +285,18 @@ $LEAN -M 8192 /tmp/textcap436.lean
 | B3 | `d3c952df` | 16 组重复引理去重到 `Kepler.Text.ListKit` | 47 模块 +243/−510，净删 53 条声明；公开 API 仅删 `Reduction1.getElemBangH`（唯一消费者已改） |
 | C1a | `cbe8273d` | LocalAuto35 / PackingAuto25 / PackingAuto22 / PackingAuto24 / PackingAuto21 拆 16 个 part | 模块名与下游 import 不变；296 条 private 提升；声明多重集逐文件相等 |
 | C1b | `64634c92` | Hypermap / LocalConcl / TameLp 拆 7 个 part | 声明多重集 681 / 188 / 485 相等；14 条 private 提升 |
+| P1 | `cd33c431` | NLI `Core` 抽取（A1–A5）+ 删两条死 import | 8 个模块退出验收面；`Nli/Core/{Monotone,Sqrt2}` |
+| P2+P3 | 本笔 | 58 个树内手写 NLI 模块 `git mv` → `Kepler/Nli/{Banks,Kernels}/`；8 个 legacy 真资产（10 源文件 → 7 目标）拉回；58 个旧路径 2 行 shim | 内容零改动（58/58 + 8/8 blob 全等；Wt0 合并逐行 verbatim）；155 次 4.32 编译 RC=0；7 条探针标准三 |
 
 结果口径（2026-11-28 实测）：
 
 - Text 锥：**885 模块 / 678,581 行 / 885 oleans**（迁移日 868；A3/B3/C1 后 892，NLI P1 删除 8 个零引用/死 import 模块并新增 `Nli/Core.Monotone` 后 885）。
 - NLI P1（`cd33c431`）：`Kepler/Nli/Core/{Monotone,Sqrt2}` 抽取 A1–A5；删 `TextCapstone` 两条死 import；8 个模块退出验收面。
+- NLI P2+P3：58 个树内模块与 8 个 legacy 资产搬入 `Kepler/Nli/`，旧路径留 shim；
+  **默认 Text 锥不含任何被搬模块**（885 不变），`Kepler.Final` 闭包 9,164 → **9,198**（+34）；
+  4.36 olean 集合无变化（被搬模块只属 4.32 Assembly 侧）。4.32 下 155 次单文件编译
+  RC=0、7 条 `#print axioms` 标准三。
 - `Kepler.TextCapstone` 重编 **7.0 s**；`#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`（无 `sorryAx`）。
-- 静态闸：`check_acceptance_targets.py` PASS（default closure 885、Final closure 9,164）；`sorry_census.py --check` PASS（SORRIED=48 不变）。
+- 静态闸：`check_acceptance_targets.py` PASS（default closure 885、Final closure 9,198）；`sorry_census.py --check` PASS（SORRIED=48 不变）。
 - 4.32 根面 589/48 不受影响；NLI / Interval / LP 代码零语义改动。
-- 4.32 仪器基线（`docs/e2e-reachability-map.tsv` 的 K_REACH 315,346 等）未重跑；B3 净删 37 个声明，复跑时可能有小幅漂移。
+- 4.32 仪器基线（`docs/e2e-reachability-map.tsv` 的 K_REACH 315,346 等）未重跑；B3 净删 37 个声明、NLI P2 纯搬移，复跑时可能有小幅漂移。

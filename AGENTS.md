@@ -22,9 +22,10 @@
 > （`lean/.lake-432/` 保留 + git 历史）；NLI/LP/Tsk/CertShards 不再默认编译。
 > **Text 锥 885/885 oleans 已编过**；`#print axioms Kepler.Assembly.textCapstone`
 > = `[propext, Classical.choice, Quot.sound]`（无 `sorryAx`）。详见 `docs/MIGRATION-436.md`。
-> **2026-11-28 结构重构（A3/B3/B5/C1a/C1b，陈述与信任零变化）**：Text 锥 868→**892**（NLI P1 后 **885**）模块
+> **2026-11-28 结构重构（A3/B3/B5/C1a/C1b + NLI P1/P2，陈述与信任零变化）**：Text 锥 868→**892**（NLI P1 后 **885**）模块
 > （23 个 part + `Kepler.Text.ListKit`；95 个零引用死叶移入 `lean/legacy/`），净删 53 条重复
-> 声明；`#print axioms` 仍为标准三。
+> 声明；NLI P2 再把 58 个手写 NLI 模块 + 8 个 legacy 真资产移入 `Kepler/Nli/`
+> （旧路径 2 行 shim，namespace/FQN 不变；`NliBanks21` 暂留）；`#print axioms` 仍为标准三。
 
 - 当前根面 **589 = 585 native + 标准三 + `sorryAx`**。**585 是信任基座，不是债**
   （基线 T `52275a1c`，2026-11-09 定格：580 shard-range + 5 tri-single-seed，仅 2 种形状；
