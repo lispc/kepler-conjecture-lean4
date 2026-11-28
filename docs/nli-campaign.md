@@ -2150,6 +2150,12 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
   - **R5（新）wt0 ≈73×**：单叶 134.34 s vs HOL **整 cell** 147.508 s（80 pass/79 glue）
     ⇒ 每 pass 1.84 s，约 **73×**；整 cell [EST] 2.99 h；D3 11.4×。
     **旧“0.91× 同量级”是单叶 vs 整 cell 的错比，ERRATA**；bridge `fTop_eq` 1 error。
+    **成本解剖（`wt0-cost-recon-w1`，2026-11-29，零 Lean）**：134 s 里算术只占 0.001%；
+    成本 ≈ **1.14 M instr/源字节**，import 地板 **3.40–3.62 s 与叶内容无关** ⇒ 3 模块/叶
+    “清零也过不了 3.7 s”，2.2 s 低于单模块地板；per-literal `decide` on `Int` **NO-GO**
+    （36×/61×，D3 仍 3.7–5.2×），verified checker **仅“不落字面量、内核重算”形态 GO**。
+    **D3 ERRATA**：314,875 B 基值不可复核；若为整 cell 合计，同口径 ≈**909×**（仍 OVER-BAND，
+    判词不变）。ZTG `HullTreeC` 旧“135 ops/s”实为 **0.301 ops/s**（3.32 s/节点，450× 错）。
 - **kit 裁决**：**K1 引理族整合件条件 GO**——整合已落库资产（Gamma4Deriv1–8 /
   d2 对角闭式 + 凹桥 / FhbFloorMono / V5 角点链 / peel 模板），唯一新数学 =
   d2 混合偏导闭式族（~2–4 车道日含 pilot）；入口 = **FHBa H1 落地时顺手收口**
@@ -2247,6 +2253,12 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    OVER-BAND，已入 pq §8 ERRATA。** 六维桥 `wt0_13067_LLLLLLLL_pass` 仍 1 error
    （`fTop_eq`）；1/80 pass、0/79 glue；不闭债、不落库；下一步
    `wt0-bridge-w1` + 2 叶 sibling/glue pilot。
+   **成本解剖（2026-11-29，零 Lean，`wt0-cost-recon-w1`）**：成本 ≈ 1.14 M instr/源字节
+   （算术只占 0.001%），import 地板 3.40–3.62 s ⇒ 3 模块/叶“清零也过不了 3.7 s”；
+   路线 (a) per-literal `decide` **NO-GO**（D3 仍 3.7–5.2×），路线 (b) verified checker
+   **仅在“不落端点字面量、内核重算”形态 GO**；10 节点 gate 已转达 checker，实测
+   `decide` 在 `ℚ` 上 STUCK（`Rat.*` 是 `@[irreducible]`）⇒ 必须 Int/Nat 定点。
+   D3 的 314,875 B 基值不可复核，同口径可能 ≈909×（仍 OVER-BAND，判词不变）。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。
