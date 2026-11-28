@@ -888,6 +888,27 @@
   IA 上界 **+3.88**（k=2 +2.92、k=3 +2.46，~1/√k 收敛），`f'` 真 +0.018 而
   IA [−0.87,+0.76]（k=3 下界 −7.40）⇒ 误差比余量大 20–30×，需多项式分子 +
   多维 Bernstein/单调性证书（与 `ztg-joint6-sign-pilot-w1` 同构）。**不是数学判否**。
+- **2026-11-28 `ztg-trio-signs-w1`（PARTIAL：8 字段 0/8；结构定理 + pilot 已通；三债未闭）**：
+  快照 `~/c17_backup/lane_snapshots/ztg-trio-signs-w1/`；主仓零改动、无 patch。
+  - **结构定理（关键）**：`f'' = √Δ · V`，且 **V 不含根式**（`U ≡ 0`，124 点
+    采样/角点精确为 0；所有 106 个 sqrt 的 radicand 都是 `Δ` 或 `4y_i²Δ`）。
+    理由：每个分量的分母都是 `√Δ` 的奇次幂。⇒ `Δ>0` 时
+    **`f'' ≤ 0 ⟺ f''·√Δ ≤ 0`，后者是纯有理式**，sqrt 闸门整体消掉。
+  - **量化负结果**：整条 `f''` = 34,017 IExpr 节点 / 106 sqrt / 83 div；
+    一阶 TM 在 ks=1/2/3 每维细分全失败（`W(Δ)=372` vs `Δ(center)=300`、`Δ≥177`）；
+    即使单项 `volY2/2`（849 节点）在 256 盒时 err 仍是真实变化的 ~50×，
+    且 err 只线性随盒宽下降 ⇒ 整表达式 TM 需 ~10⁴ 盒。**不是数学判否**。
+  - **pilot（已内核验收）**：`(ztgVolY2_y6/2)·√Δ ≤ −1/5`（region 1）——
+    16 个 `checkPosTMHull ... := by decide` 全 PASS + IExpr 桥 + 代数收口；
+    RC=0 / 0 error / 30.8 s / 7.40 GB / olean 2.72 MB / 288 行；
+    `expr_eval`/`vol_scaled_of_poly` 标准三，`chk0..16` = `[propext, Quot.sound]`。
+    16 盒可证 v0=−0.2、81 盒 v0=−2（真 sup −3.32）。
+  - **剩余（机械）**：(a) pilot 的 16 路 `inBox → boxMem` `linarith` 簿记（4 轮未过，
+    已止损）；(b) 另 3 片模块（分母只有 `ups²`/`Δ·ups²`，闸门不咬）；
+    (c) 24 region × 4 片 ≈ **96 张证书**；(d) 仅 8/8 后才动 Assembly D3。
+  - **下一车道载体（建议）**：不要签整条表达式的 TM/区间，签
+    **“分量·√Δ 的标量多项式”**，用 `checkPosTMHull`（无 sqrt/div、
+    `TMParams.empty`）+ `SignCert.mono/glue` 组合。
 
 ## 6. hLP / LP（与 nli* 同账本，但独立）
 
@@ -2025,7 +2046,7 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 | `nliRestTEWNSCJ` | 等解冻①②（F1） | 9.4 | §1.3 |
 | `nliRestTXQTPVC` | 等解冻①②（F1） | 9.4 | §1.3 / §1.21 |
 | `nliRestZTGIJCF4_0_0_0_0` | **96 角 + L1 支撑件落库 `53c9a79a`；二阶符号双片 pilot 已收线 UNRESOLVED，4 条辅助落库 `4fad4b72`（pq 续1345）；七条全盒证书与 Assembly 未闭** | 9.3 | §5 / DEBTS 行 9 |
-| `nliRestZTGIJCF4_0_0_0_1` | **Corners `54c45b67` + C1/D1/D2 `fb114ed1`**（`ZTGTrioSecond`/`Bank`/`Concave`，48/48 标准三）；剩 C2/C3 八符号缺口（冻结 `ZtgTrioSigns`）→ 三条债级 `_of_signs` 已备；**债未闭** | 9.3 | §5 / DEBTS 行 10 |
+| `nliRestZTGIJCF4_0_0_0_1` | **Corners `54c45b67` + C1/D1/D2 `fb114ed1`**（`ZTGTrioSecond`/`Bank`/`Concave`，48/48 标准三）；剩 C2/C3 八符号（`ZtgTrioSigns` 0/8；`f''=√Δ·V` 结构已定位、pilot 通、剩 ~96 证书）→ 三条债级 `_of_signs` 已备；**债未闭** | 9.3 | §5 / DEBTS 行 10 |
 | `nliRestZTGIJCF4_0_0_1_0` | 同上（trio 共享表；Corners `54c45b67`，C1/D1/D2 `fb114ed1`；剩 8 符号） | 9.3 | §5 / DEBTS 行 11 |
 | `nliRestZTGIJCF4_0_0_1_1` | hD 双证已闭；缺 hG=γ4≥0.065（角点表待批） | 9.1 | §1.10 / §5 |
 | `nliRestZTGIJCF4_0_1_0_0` | 可启动（W4，2.2 一刀全 mono-up，−6） | 9.3 | §5 / DEBTS 行 12 |

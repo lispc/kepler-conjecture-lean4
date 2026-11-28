@@ -74,9 +74,9 @@ LpIneqs / Kcblrqc）；hLP 另计。条件 capstone 的公理面已验证：把�
 | `nliRestGLFVCVK4y4subcrit` | GLFVCVK4 F2b | FARM | 等解冻①② |
 | `nliRestGLFVCVK4y4supercrit` | GLFVCVK4 F2b | FARM | 等解冻①② |
 | `nliRestZTGIJCF4_0_0_0_0` | ZTGIJCF4 W1 | MATH-FARM | 96 角 + L1 支撑落库 `53c9a79a`；二阶符号双片 UNRESOLVED，4 辅助 `4fad4b72`；七条全盒证书未闭 |
-| `nliRestZTGIJCF4_0_0_0_1` | ZTGIJCF4 W1 trio | MATH | Corners `54c45b67` + C1/D1/D2 `fb114ed1`（`ZTGTrioSecond/Bank/Concave`，48/48 标准三）；剩 8 符号 `ZtgTrioSigns`，三条债级 `_of_signs` 已备；债未闭 |
-| `nliRestZTGIJCF4_0_0_1_0` | ZTGIJCF4 W1 trio | MATH | 同上（共享角点表；剩 8 符号） |
-| `nliRestZTGIJCF4_1_0_0_0` | ZTGIJCF4 W1 trio | MATH | 同上（基债；剩 8 符号，`_of_signs` 已备） |
+| `nliRestZTGIJCF4_0_0_0_1` | ZTGIJCF4 W1 trio | MATH | Corners `54c45b67` + C1/D1/D2 `fb114ed1`（48/48 标准三）；`ZtgTrioSigns` **0/8**；结构 `f''=√Δ·V`（V 无根式）已定位，pilot 16 盒内核 PASS；剩 16 路簿记 + 3 片 + ~96 证书；债未闭 |
+| `nliRestZTGIJCF4_0_0_1_0` | ZTGIJCF4 W1 trio | MATH | 同上（共享角点表；0/8，结构路线已定） |
+| `nliRestZTGIJCF4_1_0_0_0` | ZTGIJCF4 W1 trio | MATH | 同上（基债；0/8，结构路线已定） |
 | `nliRestZTGIJCF4_0_0_1_1` | ZTGIJCF4 G4CORNER | MATH | hD 双证已闭；缺 hG=γ4≥0.065 |
 | `nliRestZTGIJCF4_1_1_0_0` | ZTGIJCF4 G4CORNER | MATH | hD 双证已闭；缺 hG=γ4≥0.05 |
 | `nliRestZTGIJCF4_0_1_0_1` | ZTGIJCF4 G4CORNER | MATH | 缺 γ4 半边角点表（摊销） |
