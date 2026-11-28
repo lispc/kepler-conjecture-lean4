@@ -16,7 +16,8 @@
 2026-11-23 在 6b5aa7da 树上逐文件复现 practices per_file_metrics.tsv 全表一致，
 见 DELIVERY eng-acceptance-gate-w1）：
 - cone-decl  = Final import 锥内含 ≥1 个非 comment sorry token 的**声明**数（去重）。
-- cone-token = 锥内非 comment token 数（Text 444 + Assembly.lean 54 + Statement.lean 1）。
+- cone-token = 锥内非 comment token 数（Text 444 + Assembly 债区 54 + Statement.lean 1；
+  Assembly 债区 = Kepler/Assembly.lean + Kepler/Nli/Assembly/Nli.lean，P4 搬移后同口径）。
 - repo-token = 全仓非 comment token 数（practices 实测 43,422）。
 - LP-debt    = `lean/Kepler/Text/LP/` 目录内非 comment token 数（REPORT §2.2 实测
   42,889；该目录完全不在 Final import 锥内）。
@@ -84,7 +85,7 @@ EXEMPT_STALE_SORRIED: frozenset[str] = frozenset({
     "Kepler.Assembly.nliCell3QZECFICwt1",
 })
 # Assembly 静态债声明超出仪器名单的允许项：5 条 `*Ids` 清单侧同债形态
-# （`theorem nli*Ids : AllCertified *Ids := sorry`；Assembly.lean §2a 注释
+# （`theorem nli*Ids : AllCertified *Ids := sorry`；Assembly 债区 §2a 注释
 # “仍是同一债务的清单侧形态”）。仪器 SORRIED 不含它们（不计为独立 proof-term 债），
 # 但它们带静态 sorry token —— 钉死名单，防止借同形声明新增债。
 ASM_STATIC_EXTRA_ALLOW: frozenset[str] = frozenset({
@@ -94,6 +95,14 @@ ASM_STATIC_EXTRA_ALLOW: frozenset[str] = frozenset({
     "Kepler.Assembly.nliOx3q1hIds",
     "Kepler.Assembly.nliPackIneqDefAIds",
 })
+# Assembly 债区文件集（P4 nli-p4-assembly-w1，2026-11-28）：NLI 债区（第 188–1842 行，
+# 113 声明）从 Kepler/Assembly.lean 原样搬入 Kepler/Nli/Assembly/Nli.lean；FQN 与
+# token 不变（namespace Kepler.Assembly）。asm-decl / 对账 2 与 cone 分桶按本文件集
+# 统计，桶名固定沿用 "Kepler/Assembly.lean"，避免出现新的 Kepler/Nli 桶。
+ASM_FILES: tuple[str, ...] = (
+    "Kepler/Assembly.lean",
+    "Kepler/Nli/Assembly/Nli.lean",
+)
 
 
 def mask_spans(text: str, spans: list[tuple[int, int]]) -> str:
@@ -362,8 +371,11 @@ def main() -> int:
     cone_by_dir = Counter()
     for rel, _ln, _d, _c, _k in cone_noncomment:
         parts = rel.split("/")
-        cone_by_dir["/".join(parts[:2]) if rel.count("/") >= 2 else rel] += 1
-    asm_rows = [r for r in cone_rows if r[0] == "Kepler/Assembly.lean"]
+        if rel in ASM_FILES:
+            cone_by_dir["Kepler/Assembly.lean"] += 1
+        else:
+            cone_by_dir["/".join(parts[:2]) if rel.count("/") >= 2 else rel] += 1
+    asm_rows = [r for r in cone_rows if r[0] in ASM_FILES]
     asm_decl = len({r[2] for r in asm_rows if r[4] != "comment"})
     n_comment_repo = len(rows) - repo_token_nc
     n_comment_cone = len(cone_rows) - cone_token
@@ -386,7 +398,7 @@ def main() -> int:
     for k in sorted(cone_by_dir):
         print(f"    cone breakdown {k:<28} {cone_by_dir[k]}")
     print(f"cone-decl (cone 声明级, 非 comment, 去重) : {cone_decl}  "
-          f"(其中 Kepler/Assembly.lean: {asm_decl})")
+          f"(其中 Assembly 债区（Kepler/Assembly.lean + Kepler/Nli/Assembly/Nli.lean）: {asm_decl})")
     print(f"LP-debt ({LP_DIR_PREFIX})         : {lp_token}")
     kind_all = Counter(r[4] for r in rows)
     kind_cone = Counter(r[4] for r in cone_rows)
@@ -446,7 +458,8 @@ def main() -> int:
         asm_names = {r[2] for r in asm_rows if r[4] != "comment"}
         asm_extra = sorted(asm_names - set(map_names) - ASM_STATIC_EXTRA_ALLOW)
         if asm_extra:
-            fails.append(f"Kepler/Assembly.lean 出现名单外的静态 sorry 声明：{asm_extra}"
+            fails.append("Assembly 债区（Kepler/Assembly.lean + Kepler/Nli/Assembly/Nli.lean）"
+                         f"出现名单外的静态 sorry 声明：{asm_extra}"
                          "（新增声明级债；若确属清单侧同债形态，需有据修改 "
                          "ASM_STATIC_EXTRA_ALLOW 并入账）")
         asm_debt_now = len(set(map_names) & asm_names)
