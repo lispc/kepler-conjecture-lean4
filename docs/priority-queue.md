@@ -84,6 +84,8 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `wt0-cost-recon-w1`（wt0 成本解剖） | **在飞（2026-11-29；`agent_1034d17b`；零 Lean；已发消息）** | 零 Lean 拆 7,782 条字面量 lemma：按形状/字节/位长分类，给 17.3 ms/lemma 的成本代理；对比 per-literal `decide` on `Int`（目标 ≤0.475 ms/lemma 进 2×）与 verified checker（需 ≥1,430 ops/s 进 3.7 s；ZTG `HullTreeC` baseline 135 ops/s）；输出 `COST_MODEL.md`/`RECOMMENDATION.md` 与 `wt0-jet-checker-w1` 的 10 节点 gate。不改主仓、不跑 Lean |
+| `wt0-jet-checker-w1`（wt0 verified checker） | **在飞（2026-11-29；`agent_da36fed7`；≤1 Lean；已发消息）** | 为 264 节点单叶建 `JetCert` 数据 + `checkJet : JetCert → Bool` + `checkJet_sound`（一次证、标准三）；固定点 `Int`/dyadic，kernel 路径禁 `Rat`/`native_decide`；先 10 节点 gate：`decide` ≤0.1 s ⇒ GO，0.1–0.3 s ⇒ 仅 264 pilot，>0.3 s 停；目标单叶 ≤3.7 s（2×）/≤2.2 s（1.2×）、数据 ≤100 KB；不碰 80 叶/glue/bank/Assembly；SORRIED −0 |
 | `wt0-emitter-v2-w1`（wt0 单叶 emitter v2） | **完成：单叶 PASS（2026-11-28；`agent_a97a6596`；独立复编 PASS；未落库）** | 264 节点二阶叶 3 模块，独立复编 **134.34 s / 8.44 GB / 0 error**；`wt0_leaf_pass` 标准三、零 sorryAx；oleans 37,903,376 + 52,236,808 + 64,612,584 B。**D3 = 3.58 MB vs HOL 314,875 B = 11.4×；D5 = 单叶 134.34 s vs HOL 整 cell 147.508 s（80 pass/79 glue）⇒ 每 pass 1.84 s，约 73×（整 cell [EST] 2.99 h）——双 OVER-BAND；旧“0.91× 同量级”是单叶 vs 整 cell 的错比，已记 ERRATA**。六维桥 `wt0_13067_LLLLLLLL_pass` 仍 1 error（`fTop_eq`）；不闭债、SORRIED −0。下一步：`wt0-bridge-w1` + 2 叶 sibling/glue pilot；80 叶量产需 D3/D5 双明批或换表示 |
 | `signcert-curv6-centered-w1`（V4 y6 hcurv 全窗口） | **完成：全窗口闭（2026-11-28；`agent_d8c930b7`；资产落库 `f433312e`；用户明批 51 盒）** | centered/mean form **结构性不可用**：TM `w=1/256` 时 `err=15977.3`、loBound ≈ −1e5（`(A·u)²≈2.5e11` 与 ~9 个数量级相消）；符号导数 344,189 节点、K≈1.6e3 ⇒ 30–60 min/盒。**实际证书** = 51 个自适应 dyadic 盒（宽 15…40/4096，零重叠，覆盖 `[2,631/256] ⊇ (2,2.4635)`）+ `SignCertIcc.glue`；`curv6_nonpos_window` **430 行**；独立复编 **RC=0 / 0 error / 644.94 s / 6.46 GB / olean 664,240 B / 6 条标准三 / 零 sorryAx**。最小余量 +0.000901（盒 3）。**不闭任何债**、12 片 V4/5D 未动、SORRIED −0。ERRATA：车道内 51 盒批准因 UI 未同步到编排者，用户 2026-11-28 已确认；收线时主仓有一个未跟踪的同内容文件（apply 前已存在），内容与 patch 逐字节同 |
 | `ztg-trio-signs-w2`（ZTG trio 符号 w2） | **完成：PARTIAL（2026-11-28；`agent_699b9eda`；两文件落库 `0f325dd5`）** | 8 字段 **0/8 真证但 8/8 数学成立**（124 采样/region、mpmath 40 dps；`f''·√Δ` inf/sup ∈ [−6.48,−1.65]，`f'·√Δ` ∈ [+0.271,+5.35]，最紧余量 +0.2710）。**1 张全盒 vol 证书**：`ztgVolY2_y6_scaled_le` on `ztgBox 1 0 0 0`，512 叶/895 节点，8 条公理 6 标准三 + 2 `[propext, Quot.sound]`、零 sorryAx；独立复编 3,724 s / 8.17 GB / olean 9,105,128 B。**条件桥** `ZtgTrioScaledSigns`（8 条无根式 scaled）→ `ZtgTrioSigns` → 3 条债级 `_of_scaled`，6/6 标准三；3.63 s / 5.87 GB。**负结果**：96 张（24 region×4 片）路线被 32 个 region/分支中 24 个 ≥0（max +4.10）证伪；`vol` 与 `SD` 强负相关，合并分子 ≥1.6e5 单项式（SD 40,206 / DihY2 1,759 / vol 77）；`SD` 是硬墙。三债未闭、SORRIED −0、D3 未动 |
@@ -290,6 +292,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-29（wt0 成本对齐双发：`wt0-cost-recon-w1` + `wt0-jet-checker-w1`；用户明批「0 2 发」）**：
+  ① **回执**：`wt0-cost-recon-w1` = `agent_1034d17b`（零 Lean）；`wt0-jet-checker-w1` = `agent_da36fed7`（≤1 Lean）；两条已发消息，互不抢 Lean 槽。
+  ② **目标口径**：HOL 整 cell 147.508340 s（80 pass/79 glue）⇒ 每 pass 1.84385 s；单叶 ≤3.7 s = 2×、≤2.2 s = 1.2×。现状 134.34 s/叶 ⇒ 需 36×/60× 提速；7,782 lemma × 17.3 ms。
+  ③ **cost-recon**：零 Lean 分类 7,782 lemma（`floor/ceil_div_eq_of`、`norm_num`、unary box、`hVB/PB/sum/err/slack`）、位长分布、top-50、成本代理；对比 per-literal `decide` on `Int`（break-even ≤0.475 ms/lemma）与 verified checker（需 ≥1,430 ops/s；ZTG `HullTreeC` baseline 135 ops/s）；输出 `COST_MODEL.md`/`RECOMMENDATION.md` 与 checker 的 10 节点 gate。
+  ④ **jet-checker**：`JetCert` 数据 + `checkJet : JetCert → Bool` + `checkJet_sound`（一次证、标准三）；固定点 `Int`/dyadic，kernel 路径禁 `Rat`/`native_decide`；**10 节点 gate**：`decide` ≤0.1 s ⇒ GO，0.1–0.3 s ⇒ 仅 264 pilot，>0.3 s 停；目标单叶 ≤3.7 s、数据 ≤100 KB；不碰 80 叶/glue/bank/Assembly。
+  ⑤ **边界**：两条都不改主仓、不落库、不减债；`wt0_leaf_pass` 陈述不得改；SORRIED −0。D5 的正确口径仍是 ~73×（单叶 vs 整 cell 的 0.91× 已入 ERRATA）。
 - **2026-11-29（wt0 emitter v2 收线：单叶 PASS；D3/D5 双 OVER-BAND；D5 0.91× 口径 ERRATA）**：
   ① **单叶 PASS**：264 节点二阶叶 3 模块（P1/P2/P3），编排者独立复编 **RC=0 / 0 error / 134.34 s / 8.44 GB**；oleans 37,903,376 + 52,236,808 + 64,612,584 B；`wt0_leaf_pass` = 标准三、零 `sorryAx`（P3 尾 + 独立 Audit 双证据）；A0 grid gate 460 B/lemma、3.58 MB 投影（精确对照 54.55 MB / 7,010 B/lemma）。
   ② **D3 = 3,576,945 B vs HOL 314,875 B = 11.4× ⇒ OVER-BAND**（车道卡写 10.9×，口径略差）。
