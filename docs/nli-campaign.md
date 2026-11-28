@@ -909,6 +909,32 @@
   - **下一车道载体（建议）**：不要签整条表达式的 TM/区间，签
     **“分量·√Δ 的标量多项式”**，用 `checkPosTMHull`（无 sqrt/div、
     `TMParams.empty`）+ `SignCert.mono/glue` 组合。
+- **2026-11-28 `ztg-bernstein-pre-w1`（零 Lean；解耦-4/W3 精确有理 Bernstein 预认证）**：
+  快照 `~/c17_backup/lane_snapshots/ztg-bernstein-pre-w1/`；主仓零改动、零 Lean。
+  - **A：解耦-4 的 36 片 hstep 整盒（6-D）`f''≤0` = UNRESOLVED（当前表示 =
+    原子 Bernstein 包络 + 乘积网格）**。数学真值 36/36 严格负（最坏 −0.2631，
+    余量 0.263）；但 sound 上界 1 盒 +38.0…+170.7、32 盒 +8.4…+33.1，
+    实测收敛 p=2.1–2.6 ⇒ 需 k*=7.6–22.8/坐标 ⇒ 2.6e4…6.1e6 盒/片，
+    合计 ≈ **1.8×10³ CPU·h**（0.33 s/盒实测）。
+  - **B：W3 `0_0_0_0` 的 7 片整盒（6-D）= UNRESOLVED（同上）**。真值
+    −0.2561…−0.3909；1 盒 +100.0…+243.3、32 盒 +19.7…+41.8；k*=11.4–14.5
+    ⇒ 1.9e5…6.5e5 盒/片，合计 ≈ **2.7×10² CPU·h**。
+  - **C：每片「5 坐标取盒顶点 + t 走整片」的 1-D `f''≤0` = GO**：
+    dec4 **36/36 片 = 1,152/1,152 顶点全闭**（1,131 原子 + 21 清分母整多项式，
+    `deg N=411`/`deg D=405`，单片无二分）；W3 **5/7 片全闭**，s5/s6 的
+    4 个 poly 角部分完成（`out/w3_poly.json`）。
+  - **新代数资产**：`f'' = Σ A^e c_e`、`A³f'' = c₋₃+c₋₁W`（有理、无 atan/√；
+    `A=√W`）；与定义级 40 dps 二阶差商对表 43/43，worst rel **1.05e−15**；
+    Δ>0 在全部 43 盒由 729 系数包络闭合（Δ∈[123.85,618.84]）；独立复现先验
+    +44.9/+8.94 → **+41.94/+9.36**。
+  - **新负结果**：非切片坐标的单调性与凸性均实测为假（每片 2–4 个 `∂f''`
+    变号、对角二阶导变号）⇒ **顶点降维路封死**；6-D 包络宽度由 4 个
+    `1/(A³u_au_b)` 型实例项主导（交叉项丢失）。
+  - **坑**：kink 权重 `L=−50/13`（不是 −25/13）；`recon1.py` 的 `L·DihY2` 写法
+    错误且 W/P 表缺 slot 6，不可复用。
+  - **判词**：数学侧无精确反例（43/43 片真值严格负），A/B 的 UNRESOLVED 只限定
+    「原子包络 + 乘积网格」表示与所列成本；**不应据此发解耦-4/W3 的 Lean 量产车道**，
+    下一步需换表示（全分子 Bernstein/SOS 或新的分量分解）。
 
 ## 6. hLP / LP（与 nli* 同账本，但独立）
 
@@ -2048,13 +2074,13 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 | `nliRestZTGIJCF4_0_0_0_0` | **96 角 + L1 支撑件落库 `53c9a79a`；二阶符号双片 pilot 已收线 UNRESOLVED，4 条辅助落库 `4fad4b72`（pq 续1345）；七条全盒证书与 Assembly 未闭** | 9.3 | §5 / DEBTS 行 9 |
 | `nliRestZTGIJCF4_0_0_0_1` | **Corners `54c45b67` + C1/D1/D2 `fb114ed1`**（`ZTGTrioSecond`/`Bank`/`Concave`，48/48 标准三）；剩 C2/C3 八符号（`ZtgTrioSigns` 0/8；`f''=√Δ·V` 结构已定位、pilot 通、剩 ~96 证书）→ 三条债级 `_of_signs` 已备；**债未闭** | 9.3 | §5 / DEBTS 行 10 |
 | `nliRestZTGIJCF4_0_0_1_0` | 同上（trio 共享表；Corners `54c45b67`，C1/D1/D2 `fb114ed1`；剩 8 符号） | 9.3 | §5 / DEBTS 行 11 |
-| `nliRestZTGIJCF4_0_0_1_1` | hD 双证已闭；缺 hG=γ4≥0.065（角点表待批） | 9.1 | §1.10 / §5 |
+| `nliRestZTGIJCF4_0_0_1_1` | hD 双证已闭；缺 hG=γ4≥0.065（角点表待批）。**hstep 6-D `f''` 预认证 UNRESOLVED（原子 Bernstein + 乘积网格；≈1.8e3 CPU·h/36 片），顶点 1-D GO 36/36；非数学判否，勿发当前表示量产** | 9.1 | §1.10 / §5 |
 | `nliRestZTGIJCF4_0_1_0_0` | 可启动（W4，2.2 一刀全 mono-up，−6） | 9.3 | §5 / DEBTS 行 12 |
-| `nliRestZTGIJCF4_0_1_0_1` | 同族缺件（γ4 半边角点表，随 G4CORNER 摊销） | 9.1 | §1.10 / §5 |
-| `nliRestZTGIJCF4_0_1_1_0` | 同族缺件（γ4 半边角点表，随 G4CORNER 摊销） | 9.1 | §1.10 / §5 |
+| `nliRestZTGIJCF4_0_1_0_1` | 同族缺件（γ4 半边角点表，随 G4CORNER 摊销）；**hstep 6-D 预认证 UNRESOLVED，同 0_0_1_1** | 9.1 | §1.10 / §5 |
+| `nliRestZTGIJCF4_0_1_1_0` | 同族缺件（γ4 半边角点表，随 G4CORNER 摊销）；**hstep 6-D 预认证 UNRESOLVED，同 0_0_1_1** | 9.1 | §1.10 / §5 |
 | `nliRestZTGIJCF4_1_0_0_0` | **Corners `54c45b67` + C1/D1/D2 `fb114ed1`**（B4/B5/B6 已覆盖；16 行义务 B2/B3 已落；剩 8 符号缺口 → `nliRestZTGIJCF4_1_0_0_0_of_signs` 已备；**债未闭**） | 9.3 | §5 / DEBTS 行 13 |
 | `nliRestZTGIJCF4_1_0_0_1` | 可启动（W2，−4） | 9.3 | §5 / DEBTS 行 14 |
-| `nliRestZTGIJCF4_1_1_0_0` | hD 双证已闭；缺 hG=γ4≥0.05（角点表待批） | 9.1 | §1.10 / §5 |
+| `nliRestZTGIJCF4_1_1_0_0` | hD 双证已闭；缺 hG=γ4≥0.05（角点表待批）；**hstep 6-D 预认证 UNRESOLVED，同 0_0_1_1** | 9.1 | §1.10 / §5 |
 | `nliKcblrqcIneqDef` | 等解冻④（无 LP 合取项可先收） | 9.3 | §1.1 / §1.7 |
 | `nliLpIneqs` | 等解冻④⑤ | 9.3 | §6 |
 | `nliMainNonlinearTerminalV11` | 3 MATH + 补粘可启动；85 支等解冻①② | 9.2 / 9.4 | §1.9 / §1.24 |

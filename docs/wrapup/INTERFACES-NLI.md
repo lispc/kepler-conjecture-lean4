@@ -77,10 +77,10 @@ LpIneqs / Kcblrqc）；hLP 另计。条件 capstone 的公理面已验证：把�
 | `nliRestZTGIJCF4_0_0_0_1` | ZTGIJCF4 W1 trio | MATH | Corners `54c45b67` + C1/D1/D2 `fb114ed1`（48/48 标准三）；`ZtgTrioSigns` **0/8**；结构 `f''=√Δ·V`（V 无根式）已定位，pilot 16 盒内核 PASS；剩 16 路簿记 + 3 片 + ~96 证书；债未闭 |
 | `nliRestZTGIJCF4_0_0_1_0` | ZTGIJCF4 W1 trio | MATH | 同上（共享角点表；0/8，结构路线已定） |
 | `nliRestZTGIJCF4_1_0_0_0` | ZTGIJCF4 W1 trio | MATH | 同上（基债；0/8，结构路线已定） |
-| `nliRestZTGIJCF4_0_0_1_1` | ZTGIJCF4 G4CORNER | MATH | hD 双证已闭；缺 hG=γ4≥0.065 |
-| `nliRestZTGIJCF4_1_1_0_0` | ZTGIJCF4 G4CORNER | MATH | hD 双证已闭；缺 hG=γ4≥0.05 |
-| `nliRestZTGIJCF4_0_1_0_1` | ZTGIJCF4 G4CORNER | MATH | 缺 γ4 半边角点表（摊销） |
-| `nliRestZTGIJCF4_0_1_1_0` | ZTGIJCF4 G4CORNER | MATH | 缺 γ4 半边角点表（摊销） |
+| `nliRestZTGIJCF4_0_0_1_1` | ZTGIJCF4 G4CORNER | MATH | hD 双证已闭；缺 hG=γ4≥0.065；**hstep 6-D `f''` 当前 Bernstein 表示 UNRESOLVED（≈1.8e3 CPU·h/36 片），顶点 1-D GO 36/36；勿发当前表示量产** |
+| `nliRestZTGIJCF4_1_1_0_0` | ZTGIJCF4 G4CORNER | MATH | hD 双证已闭；缺 hG=γ4≥0.05；hstep 6-D 预认证同 0_0_1_1（UNRESOLVED，非数学判否） |
+| `nliRestZTGIJCF4_0_1_0_1` | ZTGIJCF4 G4CORNER | MATH | 缺 γ4 半边角点表（摊销）；hstep 6-D 预认证同 0_0_1_1（UNRESOLVED） |
+| `nliRestZTGIJCF4_0_1_1_0` | ZTGIJCF4 G4CORNER | MATH | 缺 γ4 半边角点表（摊销）；hstep 6-D 预认证同 0_0_1_1（UNRESOLVED） |
 | `nliRestZTGIJCF4_1_0_0_1` | ZTGIJCF4 W2 | MATH | 可启动（−4） |
 | `nliRestZTGIJCF4_0_1_0_0` | ZTGIJCF4 W4 | MATH | 可启动（2.2 一刀全 mono-up，−6） |
 | `nliRestIXPOTPA` | 单件 | MATH | **NUMERICAL_ONLY**：γ23-y2 角点归约有精确反例；完整外证 0%；旧 0.59 CPU·h 撤回 |
