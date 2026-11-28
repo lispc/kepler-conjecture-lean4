@@ -867,6 +867,27 @@
   Gate-0（1 天）过关 ⇒ `CertTM2.lean`(~2k 行)+`BBTree2` ⇒ 落地
   #147(47)→p1(81)→p2(60)。Kit A（dihY 半边）仍是便宜且可复用的件；
   若 CertTM2 成立，10 条 ZTGIJCF4 主支可直接引擎闭合（HOL 折算 ≈4–8 CPU·h）。
+- **2026-11-28 trio C1/D1/D2 落库 `fb114ed1`（`ztg-joint6-trio-w2`，PARTIAL）**：
+  三个新模块在 `lean/Kepler/Nli/Kernels/Ztg/Trio/`（namespace 仍 `Kepler.Text`，
+  3/3 RC=0 / 0 error / 0 warning，48/48 `#print axioms` 恰标准三）：
+  - `ZTGTrioSecond`（457 行，C1）：`w=2` 切片
+    `ztgDTrioFirst_yi = (g4dDVolY_i − g4dDVol4f_i L)/2 − b5·g4dDDihY_i`、
+    `ztgDTrioSecond_yi = (ztgVolY2_yi − ztgDVol4f2_i L)/2 − b5·ztgDihY2_yi`
+    （= 工单 `main''`）+ 6 `HasDerivAt` + 6 `HasDerivAt2` + 6 切片连续。
+    **省件**：`Gamma4ConcavePieces.g4cp_hasDerivAt2_y*` / `g4cp_upsX_sq_pos` 的
+    `2 ≤ yᵢ ≤ 2.8285` 括号已覆盖 `y3 ≤ √8`，不需要 trio-wide 重写（工单估 ~26 条）。
+  - `ZTGTrioBank`（347 行，D1+D2）：36 角 `ztgcTrio_c0..c35` 全接线，
+    `ztg_main_1000_pos_of_slice`（8 条 per-slice 假设）、`0010/0001` 两条置换转移、
+    `nliRestZTGIJCF4_1_0_0_0_of_slice`。
+  - `ZTGTrioConcave`（702 行）：把剩余缺口冻结为 8 字段 Prop `ZtgTrioSigns`
+    （6× `f''≤0` + 2× `f'≥0`），并给三条债级
+    `nliRestZTGIJCF4_{1_0_0_0,0_0_1_0,0_0_0_1}_of_signs`（全标准三）。
+  **三债未闭**（Assembly 仍含 `sorryAx`，与基线逐字同；D3 未动，删除面 0）。
+  C2/C3 实测余量：`f''` −0.1665/−0.1376、−0.1707/−0.1433、−0.1179/−0.1364；
+  mono `f'` +0.01797/+0.03047。**卡点（限定"精确闭式 + 朴素 IA"）**：整盒 `f''`
+  IA 上界 **+3.88**（k=2 +2.92、k=3 +2.46，~1/√k 收敛），`f'` 真 +0.018 而
+  IA [−0.87,+0.76]（k=3 下界 −7.40）⇒ 误差比余量大 20–30×，需多项式分子 +
+  多维 Bernstein/单调性证书（与 `ztg-joint6-sign-pilot-w1` 同构）。**不是数学判否**。
 
 ## 6. hLP / LP（与 nli* 同账本，但独立）
 
@@ -2004,13 +2025,13 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 | `nliRestTEWNSCJ` | 等解冻①②（F1） | 9.4 | §1.3 |
 | `nliRestTXQTPVC` | 等解冻①②（F1） | 9.4 | §1.3 / §1.21 |
 | `nliRestZTGIJCF4_0_0_0_0` | **96 角 + L1 支撑件落库 `53c9a79a`；二阶符号双片 pilot 已收线 UNRESOLVED，4 条辅助落库 `4fad4b72`（pq 续1345）；七条全盒证书与 Assembly 未闭** | 9.3 | §5 / DEBTS 行 9 |
-| `nliRestZTGIJCF4_0_0_0_1` | 可启动；**Corners 已落 `54c45b67`**（176 rep 正确，199 代作废；509 decl、509/509 标准三、144/144 覆盖）；剩 C1/C2/C3 + D1/D2/D3；等 `ztg-joint6-trio-w2` | 9.3 | §5 / DEBTS 行 10 |
-| `nliRestZTGIJCF4_0_0_1_0` | 同上（trio 共享表；Corners `54c45b67`） | 9.3 | §5 / DEBTS 行 11 |
+| `nliRestZTGIJCF4_0_0_0_1` | **Corners `54c45b67` + C1/D1/D2 `fb114ed1`**（`ZTGTrioSecond`/`Bank`/`Concave`，48/48 标准三）；剩 C2/C3 八符号缺口（冻结 `ZtgTrioSigns`）→ 三条债级 `_of_signs` 已备；**债未闭** | 9.3 | §5 / DEBTS 行 10 |
+| `nliRestZTGIJCF4_0_0_1_0` | 同上（trio 共享表；Corners `54c45b67`，C1/D1/D2 `fb114ed1`；剩 8 符号） | 9.3 | §5 / DEBTS 行 11 |
 | `nliRestZTGIJCF4_0_0_1_1` | hD 双证已闭；缺 hG=γ4≥0.065（角点表待批） | 9.1 | §1.10 / §5 |
 | `nliRestZTGIJCF4_0_1_0_0` | 可启动（W4，2.2 一刀全 mono-up，−6） | 9.3 | §5 / DEBTS 行 12 |
 | `nliRestZTGIJCF4_0_1_0_1` | 同族缺件（γ4 半边角点表，随 G4CORNER 摊销） | 9.1 | §1.10 / §5 |
 | `nliRestZTGIJCF4_0_1_1_0` | 同族缺件（γ4 半边角点表，随 G4CORNER 摊销） | 9.1 | §1.10 / §5 |
-| `nliRestZTGIJCF4_1_0_0_0` | 同上（基债；**Corners 已落 `54c45b67`**，B4/B5/B6 已覆盖；16 行义务中 B2/B3 经 P2 勘误实为已落；剩 C1/C2/C3 + D1/D2/D3） | 9.3 | §5 / DEBTS 行 13 |
+| `nliRestZTGIJCF4_1_0_0_0` | **Corners `54c45b67` + C1/D1/D2 `fb114ed1`**（B4/B5/B6 已覆盖；16 行义务 B2/B3 已落；剩 8 符号缺口 → `nliRestZTGIJCF4_1_0_0_0_of_signs` 已备；**债未闭**） | 9.3 | §5 / DEBTS 行 13 |
 | `nliRestZTGIJCF4_1_0_0_1` | 可启动（W2，−4） | 9.3 | §5 / DEBTS 行 14 |
 | `nliRestZTGIJCF4_1_1_0_0` | hD 双证已闭；缺 hG=γ4≥0.05（角点表待批） | 9.1 | §1.10 / §5 |
 | `nliKcblrqcIneqDef` | 等解冻④（无 LP 合取项可先收） | 9.3 | §1.1 / §1.7 |

@@ -74,9 +74,9 @@ LpIneqs / Kcblrqc）；hLP 另计。条件 capstone 的公理面已验证：把�
 | `nliRestGLFVCVK4y4subcrit` | GLFVCVK4 F2b | FARM | 等解冻①② |
 | `nliRestGLFVCVK4y4supercrit` | GLFVCVK4 F2b | FARM | 等解冻①② |
 | `nliRestZTGIJCF4_0_0_0_0` | ZTGIJCF4 W1 | MATH-FARM | 96 角 + L1 支撑落库 `53c9a79a`；二阶符号双片 UNRESOLVED，4 辅助 `4fad4b72`；七条全盒证书未闭 |
-| `nliRestZTGIJCF4_0_0_0_1` | ZTGIJCF4 W1 trio | MATH | 可启动（共享角点表，−3） |
-| `nliRestZTGIJCF4_0_0_1_0` | ZTGIJCF4 W1 trio | MATH | 可启动（共享角点表，−3） |
-| `nliRestZTGIJCF4_1_0_0_0` | ZTGIJCF4 W1 trio | MATH | 可启动（共享角点表，−3） |
+| `nliRestZTGIJCF4_0_0_0_1` | ZTGIJCF4 W1 trio | MATH | Corners `54c45b67` + C1/D1/D2 `fb114ed1`（`ZTGTrioSecond/Bank/Concave`，48/48 标准三）；剩 8 符号 `ZtgTrioSigns`，三条债级 `_of_signs` 已备；债未闭 |
+| `nliRestZTGIJCF4_0_0_1_0` | ZTGIJCF4 W1 trio | MATH | 同上（共享角点表；剩 8 符号） |
+| `nliRestZTGIJCF4_1_0_0_0` | ZTGIJCF4 W1 trio | MATH | 同上（基债；剩 8 符号，`_of_signs` 已备） |
 | `nliRestZTGIJCF4_0_0_1_1` | ZTGIJCF4 G4CORNER | MATH | hD 双证已闭；缺 hG=γ4≥0.065 |
 | `nliRestZTGIJCF4_1_1_0_0` | ZTGIJCF4 G4CORNER | MATH | hD 双证已闭；缺 hG=γ4≥0.05 |
 | `nliRestZTGIJCF4_0_1_0_1` | ZTGIJCF4 G4CORNER | MATH | 缺 γ4 半边角点表（摊销） |
@@ -177,6 +177,7 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 | `NliBanksZTGIJCF4{Dih,G4Residual,Bounds}` | `lean/Kepler/Nli/Banks/Ztg/` | ZTGIJCF4 角点/二阶/界套件 |
 | `ZTGJoint0000*` | `lean/Kepler/Nli/Kernels/Ztg/`（Bank/Box/Concave/Continuous/Corners/CornersHM/CornersK/CornersP/MainSecond/Kit；P6 搬入）+ `lean/Kepler/Text/`（`DihSecond` 等未搬件） | γ4/dihY 联合对象；96 角 + L1 支撑已落库 |
 | `ZTGTrioCorners`（trio 角层） | `lean/Kepler/Nli/Kernels/Ztg/Trio/ZTGTrioCorners.lean` | 36 角 + 144 项式 + 329 转移（509 decl；`54c45b67`）；176 rep 正确、199 代作废 |
+| `ZTGTrioSecond` / `ZTGTrioBank` / `ZTGTrioConcave`（trio 导数与装配） | `lean/Kepler/Nli/Kernels/Ztg/Trio/` | C1 `w=2` 一/二阶导 + 连续（457 行）；36 角条件式 bank + 置换转移（347 行）；`ZtgTrioSigns` 8 字段与三条债级 `_of_signs`（702 行）；48/48 标准三（`fb114ed1`）；8 符号未证 |
 | `NliBanks9.boxInf_le_of_piecewise_concave` | `lean/Kepler/Nli/Banks/Rest/NliBanks9.lean:221` | 逐片凹性 → 盒下界归约骨架；`#print axioms` 标准三（:265） |
 | `Gamma4Concave` / `Gamma4DerivSecond` / `ZTGJoint0000DihSecond` | `lean/Kepler/Nli/Kernels/Gamma4/Gamma4Concave.lean` / `lean/Kepler/Text/`（后两件未搬） | γ4 二阶导闭式已落库；12 片 `ConcaveOn` 资产见下（卡 ERRATA #1 已作废） |
 | `Gamma4ConcavePieces`（V4） | `lean/Kepler/Nli/Kernels/Gamma4/Gamma4ConcavePieces.lean` | QITNPEA 12 片条件式 `ConcaveOn`（6 闭式 + 6 恒等式 + 6 归约 + 12 片定理；`a74707fb`）；剩 `hcurv` 符号证书 |
@@ -217,6 +218,8 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 
 1. **ZTGIJCF4 W1 trio**（`0_0_0_1` / `0_0_1_0` / `1_0_0_0`）：共享角点表，
    预计一次 −3；资产最全（96 角 + L1 + `NliBanks9` 骨架 + γ4 二阶闭式）。
+   **2026-11-28 状态：Corners `54c45b67` + C1/D1/D2 `fb114ed1` 已落；
+   剩余 = `ZtgTrioSigns` 8 符号（C2/C3），证掉即三债闭合。**
 2. **ZTGIJCF4 W2/W4/G4CORNER**：`1_0_0_1`（−4）、`0_1_0_0`（−6）、
    `0_0_1_1` / `1_1_0_0` / `0_1_0_1` / `0_1_1_0`（角点表摊销）。
 3. **FHBVYXZa → v2a**：两车道可启动；先 FHBa 再 v2a。

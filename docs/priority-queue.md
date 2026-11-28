@@ -84,7 +84,7 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
-| `ztg-joint6-trio-w2`（ZTG joint-6 trio） | **在飞（2026-11-28；`agent_1c8df2b6`；≤1 Lean）** | C1 w=2 二阶闭式、C2 6 片 f''、C3 2 片 mono、D1 trio bank、D2 两搬运、D3 Assembly；目标 trio 三债 `0_0_0_1` / `0_0_1_0` / `1_0_0_0`；Corners 资产 `54c45b67`（509 decl / 509 标准三 / 144 覆盖）；陈述不改、零新增禁造边；C1 已闭、C2/C3 条件式；模块正迁入 `Nli/Kernels/Ztg/Trio/` |
+| `ztg-joint6-trio-w2`（ZTG joint-6 trio） | **完成：PARTIAL（2026-11-28；`agent_1c8df2b6`；资产落库 `fb114ed1`）** | 3 个新模块 `lean/Kepler/Nli/Kernels/Ztg/Trio/{ZTGTrioSecond,ZTGTrioBank,ZTGTrioConcave}.lean`（457/347/702 行），3/3 RC=0 / 0 error / 0 warning、**48/48 标准三**；C1 `w=2` 一/二阶导 + 连续已闭（复用 `g4cp` 括号，省 ~26 条 wide）；D1/D2 36 角接线 + `_of_slice` 条件桥；剩余 8 符号冻结为 `ZtgTrioSigns`，三条债级 `_of_signs` 已备（标准三）。**三债未闭、D3 未动、删除面 0**（Assembly 仍含 `sorryAx`）；C2/C3 实测余量 `f''` −0.118…−0.171 / mono +0.018、+0.030，朴素 IA 整盒上界 +3.88（k=3 +2.46）⇒ 需 Bernstein/单调性证书 |
 | `nli-p5b-banks21-w1`（NLI reorg P5-b） | **完成/落库 `73f4a70f`（2026-11-28；`agent_3c4905dd`；patch 相对 `ce251424`、apply 于 P6 `5786d772` 之上）** | `NliBanks21`（397 行，blob `4b4927bd…`）搬入 `Nli/Banks/Cell3/`（无 shim）；6 个 tracked consumer + 2 个 legacy 文件只改 import 行；`gen_m9.py:556` 改模板、`gen_all.py` 新增显式 `--write-manifest`、`manifest.sha256` 重钉 221 行（漂移仅 import 行：221/221 回退旧行 = 旧 manifest）。车道 254 模块重编 RC=0（7,005 s；221 W1DC = 6,792 s，峰值 8.99 GB）；合并池（P5-b 池 + P6 52 olean，52/52 源逐字节同）重编 `NliBanks11`/`NliBanks21` 后根面 **589 行 sha256 `b2b6ebff…` diff 空**；`.lake-432` 整池同步（305 文件 / 1.83 GB，9,487 olean）后亲跑仍同；Text 锥 885、Final 9,165、census 七项 pin 全不变；`make gen-wt1` 221 件 / `check-wt1` 0 bad |
 | `nli-p6-textkernel-w1`（NLI reorg P6） | **完成/落库 `12196186`（2026-11-28；同一 `agent_92194d2a`；tree `e25454c1` 与车道 index 全等）** | 36 个只被 NLI 消费、不在 Text 锥的 Text 模块（**74,812 行** = 原 14 件 9,205 + 扩单 22 件 65,607）搬入 `Nli/Kernels/{Gamma4,Ztg,Ztg/Trio}` + `Nli/Banks/{Tsk,Cell3}`；77 条 import 切新路径（**54 文件** = 44 非 legacy + 10 legacy import-only）；7 件纯 R100、29 件仅自身 import 行变化，+77/−77 全为 import 行。52/52 编译 RC=0（3,129 s；CornersK 565.6 s / CornersP 542.2 s）；根面 **589 行 sha256 `b2b6ebff…` diff 空**；Text 锥 **885 与 Final 9,165 均不变**；census 七项 pin 全不变。验证池保留 221 W1DC 旧 olean（重编归 P5-b），clean 池只跑 FQN 负探针 |
 | `nli-p5-cleanup-w1`（NLI reorg P5） | **完成/落库 `20de99c2`（2026-11-28；同一 `agent_91396585`；tree `2b970d82` 与车道 index 全等）** | 146 条旧 import 切新路径（**78 文件** = 69 非 legacy + 9 legacy import-only）；**58 个 shim 全删**（136 文件 +146/−262，非 import 行改动 0）。4.32 下 69/69 模块 RC=0（1,508 s）+ Final RC=0；根面 `#print axioms` 589 行与 P5 前 sha256 均 `b2b6ebff…`、diff 空。default 闭包 **885 不变**、Final **9,199→9,165（−34）**；`sorry_census` 7 项 pin 全不变；全树旧路径文件 0、旧 import 0。`NliBanks21`/`gen_m9.py` 未动（P5-b） |
@@ -283,6 +283,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-28（ZTG trio C1/D1/D2 落库 `fb114ed1`；C2/C3 冻结为 `ZtgTrioSigns`）**：
+  ① 三个新模块在 `lean/Kepler/Nli/Kernels/Ztg/Trio/`（namespace 仍 `Kepler.Text`）：`ZTGTrioSecond`（457 行，C1：`ztgDTrioFirst/Second_y1..y6` + 6 `HasDerivAt` + 6 `HasDerivAt2` + 6 连续；复用 `Gamma4ConcavePieces` 的 `2 ≤ yᵢ ≤ 2.8285` 括号，**省 ~26 条 wide 链**）、`ZTGTrioBank`（347 行，36 角 + 8 条 per-slice 假设 + `_of_slice`）、`ZTGTrioConcave`（702 行，`ZtgTrioSigns` 8 字段 + 三条债级 `_of_signs`）。
+  ② 编排者独立复编 3/3 RC=0 / 0 error / 0 warning；**48/48 `#print axioms` 恰标准三**；无 `sorry`/`axiom`/`native_decide`；无 importer ⇒ Text/Final 锥不变。
+  ③ **债未闭**：三条 Assembly 债仍 `[propext, sorryAx, Classical.choice, Quot.sound]`（与基线逐字同）；D3 未动、删除面 0。
+  ④ C2/C3 实测：`f''` max −0.1665/−0.1376/−0.1707/−0.1433/−0.1179/−0.1364；mono min +0.01797/+0.03047。**卡点（精确闭式 + 朴素 IA）**：整盒 `f''` IA 上界 +3.88（k=2 +2.92、k=3 +2.46），`f'` IA [−0.87,+0.76]（k=3 下界 −7.40）⇒ 误差比余量大 20–30×，需多项式分子 + 多维 Bernstein/单调性证书（与 `ztg-joint6-sign-pilot-w1` 同构）；**不是数学判否**。`Kepler.Nli.Core.SignCert` 可作封装层。
+  ⑤ 下一步（未授权不自动）：专用车道证 `ZtgTrioSigns` 8 字段 → 三条 `_of_signs` 即闭三债；D3 仍需 Assembly 三行 body 的真证。
 - **2026-11-28（SignCert 接口 + V4 y6 smoke 落库 `7f470376`；PARTIAL）**：
   ① `Kepler.Nli.Core.SignCert`（151 行）：`IntervalCert`（`lo'`/`hi'`/`mem`/`nonpos`）/`SignCert` 谓词 + `ofInterval`/`weaken`/`mono`/`const_nonpos`/`add`/`glue`（严格重叠 `b' < b`，无连续性假设）+ toy `-(t-3)^2`；4.32 1.87 s / 2.88 GB，4 条公理全标准三。
   ② `Gamma4SignSmoke`（306 行）：样本 `(5/2,9/4,5/2,11/4,2)`；`volY2_eval` = C.2 实值恒等式（IExpr 影子 ≡ `g4cpV2_6`）；`volY6_check` 内核 `decide` = `[propext, Quot.sound]`；`volY6_neg`/`volY6_signCert` = `g4cpV2_6 < 0` 在 `(2,2.4635)`；5.17 s / 6.03 GB，6 条标准三。编排者独立复编 2/2 RC=0 / 0 error，10 条探针公理与车道逐条同。
