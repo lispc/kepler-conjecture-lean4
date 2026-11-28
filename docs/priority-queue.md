@@ -202,6 +202,7 @@ D 的 `lp-packed-single-leaf-w2` 已于 2026-11-19 获批发车；E 已收线，
 | `ox3q1h` S2b 其余批（约 67 万行估计） | 未批；建议等 A–C 结果，不在本轮擅自量产 |
 | 农场解冻 5 项（nli 农场 / Rule P 规模化 / certtm 特性 / LP 证书层 / 磁盘算力） | 未批；全部保持 EST 与 hold |
 | certtm TM3 量产、Mono*、D 其它项、585 信任基座 | 保持 hold；零新增 axiom/sorry/native_decide |
+| **ZTG joint-6 D3 口径** | **用户 2026-11-28 裁决：机制层口径可接受**（机制 0.38× PARITY；物化层字面 5,573× 单列，不再阻断）；ZTG joint-6 GREEN 可发 Lean（等槽） |
 | **TskXLLIPLS Design P 一盒原型** | **完成：WALL-FAIL / CONDITIONAL（2026-11-27）**：`PointTM.lean` 558 行；其余硬指标全 PASS（标准三、RSS 6.194 GiB、K 150.6–301.8、34/34 lb>0、12/12 含 straddle 回落）；wall 8.61–8.82 s > 3.4 s，根因 Fixed-Grid 未实现（75.6 vs 31 µs/op，op 数 1.047×）；S1/S2 仍为 Prop 假设 |
 | **TskXLLIPLS M2b Fixed-Grid 一盒 v2** | **C-FAIL；用户 2026-11-27 明批「走 D」**。C：sound K=8 **44.4% < 50%**（containment 99.7% 跨 slab）；树盒 d=3 86.0% / 25.85 h。D = 现行 landed `checkPosTMHullP`，零新代码、无条件 589。**成本订正：28.1 h 是 checker-only 地板（15.3 s/叶）；整模块验收按 census 实测 29 s/叶 = 51.6 h 串行，2 车道 ≈25.8 h 墙钟**。FG 15.14 h 仍不可用（S2 核外 ⇒ 根面条件化） |
 | **CertShards 全量 4.36 重放（237–465 h）** | **全量 575 已批（2026-11-27「575 按你建议批」）**：先补 Pent/Quad 两模块 + `QuadR.K000` dyn 对照，再全量 575；pilot 已 GO（Hex 非 R 12.97× / HexR 12.96×；投影 19.1–23.3 h；axioms/陈述哈希/olean 三同）。2A 正在闭环；B（按族抽样 + 585 逐名审计）保留 fallback |
@@ -276,6 +277,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-28（R3 sym 切维探针 `nli-r3-emitter-probe-w1`：NO-GO + RECOST 下界 ERRATA）**：
+  ① 零 Lean，主仓零改动；`bb_arb` 单进程、确定性、逐字节复跑。`--gsplit2`（straddle 感知切维）实测 IYOUOBF **−3.28%** / RIBCYXU **+0.24%**（200k 节点），预登记门槛 ≥20% 未达 ⇒ **NO-GO**；`--gsplit` 附带 RIBCYXU +9.12% 但两债反号，只留低优先候选。
+  ② **归因推翻**：HOL 原版同为 widest-dim + midpoint（`informal_search.hl:28-49`、`:190-201`、`informal_taylor.hl:60-76`）；HOL 叶经济来自 `Cell_pass` 二阶 Taylor + `Result_mono` 塌缩，不是切维。
+  ③ **硬发现**：`bb_arb` 是 DFS 叶栈；两债在 400k 节点（200k 叶）仍未闭合，根的一个孩子整棵未展开 ⇒ 收敛叶数 >200k、结构上 ≥400k；F2b 1,116/1,033 h 是**下界**，真实 ≥2,132/≥2,010 h（≥187.5×/≥268.5×）。`RECOST.tsv` 的 `bb=TRUNC` **29/34 行**叶数/核时均为下界；`build_recost.py:12-13` 的 “unclosed <1% ⇒ tree complete” 对栈引擎无效。F2b 解冻前先用一条跑到 CLOSED 的代表债校准。
+  ④ **PARITY**：D1 >2,500×/>2,083×、D5 ≥187.5×/≥268.5× 均 OVER-BAND；整卡 OVER-BAND，设计无效（§7.3）。
+  ⑤ 6 条 ERRATA 已落 `docs/nli-campaign.md §9.4/§9.5/§9.6`；快照 `~/c17_backup/lane_snapshots/nli-r3-emitter-probe-w1/`（DELIVERY/PARITY_CARD/Evidence/data/logs）。
 - **2026-11-28（NLI reorg P5-b `73f4a70f`：`NliBanks21` 搬入 NLI 树 + 221 W1DC 生成物重钉）**：
   ① `Kepler/NliBanks21.lean`（397 行）`git mv` → `Nli/Banks/Cell3/NliBanks21.lean`，blob `4b4927bd…` 全等，旧路径不建 shim；6 个 tracked consumer（`TaylorSecond/{DltCornerWide,M8Kit,W1DC15873,W1aFJet}`、`Wt1TowerDeriv`、`Wt1TowerSymm`）+ 2 个 legacy（`Wt1Edges`、`TaylorSecond/W1DCTermPilot`）只改 import 行。
   ② **生成器/manifest**：`gen_m9.py:556` 模板 import 改新路径（`mk_l1.py`/`boxes221.json` 未动）；`gen_all.py` 新增显式 `--write-manifest`（默认仍 verify-only；与 `--check/--only/--verify-manifest` 互斥，实测 RC=2）；`manifest.sha256` 重钉 221 行、幂等（两次 0 改动）；**漂移仅 import 行**（221/221 换回旧行后 sha256 恰等于旧 manifest，bad=0）。

@@ -1841,15 +1841,24 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
   `b0-master-lean-w1` 搁置 ⇒ **当前按农场口径排**，包络证书将来真证才切换。
 - **判词指针**：§1.3 / §1.11 / §1.12 / DEBTS 行 33。
 
-**TSKAJXY sym 2 债（状态：等解冻 ①②，F2b 批）**
+**TSKAJXY sym 2 债（状态：等解冻 ①②，F2b 批；R3 切维候选 2026-11-28 NO-GO）**
 
 - `nliTskIYOUOBFsym`（`Assembly.lean:952`，ineq.hl:223）：盒
   `[2hplus,√8] × [2.001,2hminus] × [2,2hminus]⁴`，析取三排序支
   （`y2 < y3/y5/y6`）；宽盒 r≈0.46、无解析路线（DEBTS 行 39）；网格主支
-  +1.313e-4；1,116 CPU·h。
+  +1.313e-4。**成本口径**：1,116 CPU·h 是 pre-fix `var_lt` 数据；现行
+  （`sym-face-math-w1` 修后）1,065.4 h / 93.7×；**真实下界 ≥2,132 h / ≥187.5×**
+  （400k 节点仍未闭合，见 §9.6 ERRATA）。
 - `nliTskRIBCYXUsym`（`:969`，ineq.hl:183）：盒 `[2.001,2hminus] ×
-  [2,2hminus]⁵`，析取排序支（**口径差**：Assembly 注释记八支、DEBTS 行 40
-  记 7 支——发射时以 Lean 陈述为准）；网格主支 +8.234e-5；1,033 CPU·h。
+  [2,2hminus]⁵`，**析取 8 支**（case JSON + `Assembly/Nli.lean:706-712`；
+  DEBTS 行 40 的「7 支」作废，口径差关闭）；网格主支 +8.234e-5。
+  **成本口径**：1,033 CPU·h 是 pre-fix 数据；现行 975.0 h / 130.2×；
+  **真实下界 ≥2,010 h / ≥268.5×**。
+- **R3 切维候选判词（2026-11-28 `nli-r3-emitter-probe-w1`，零 Lean）**：
+  `--gsplit2`（straddle 感知切维）实测 ≤3.4% 且两债反号（IYOUOBF −3.28%、
+  RIBCYXU +0.24%），预登记门槛 ≥20% 未达 ⇒ **NO-GO**；HOL 原版同样是
+  widest-dim + midpoint（`informal_search.hl:28-49`、`informal_taylor.hl:60-76`），
+  差异在 `Cell_pass` 二阶 Taylor + `Result_mono` 叶塌缩，不在切维。
 - **共享**：19,614 运算的同模板 sym 发射器；**XLLIPLS 的 Rule P + 装配管线
   直接复用**（6,612 叶全量先例，`58ade83a`/`c940aae7`/`e4c384e6`）。
 - **判词指针**：§1.3 / §4（装配先例）/ DEBTS 行 39–40 / FARM_PLAN §3.1
@@ -1936,8 +1945,8 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 | `nliCell3QZECFICwt1` | **P1 代表盒外证闭环 + 最小 Lean pilot `3faf2e39`**；独立槽聚合全盒未闭。`cell3-wt1-joint-taylor-w1` 已验收 `UNRESOLVED_ORIGINAL_MAX_DEPTH`（pq 续1407）：首盒155节点完整联合对象、201记录/200 split、0严格负，第二实现196/196一致；后续`cell3-wt1-ddmatan-refine-w1`已验收首盒`EXTERNAL_CANDIDATE_READY`（pq续1410）：577叶全负且覆盖完整、第二实现577/577；仅Python外候选；后续matan''正支六定理已落库`884bd80d`（pq续1417）；真实叶仍LEAN_NOT_READY；通用二阶底座与wt1 C²桥已落库`13dee7c8`，SelectedLeafEvidence未构造；第二盒2192叶与E00/E01/E11外候选均已验收（pq续1420/1421），不预支减债 | 9.2 | §1.9 / §1.15 |
 | `nliCell3QZECFICwt2A` | **已闭合 `1ec06b28`（2026-11-20）**：六模块 `d733f61d` + 验收下沉 `Kepler.Targets.Wt2A`；小模块闭包 90、亲跑 `#print axioms` 恰标准三；根面复验未做；olean 恢复已停止并交接新负责人（pq 续1385） | 9.1 | §1.15 / §1.19 |
 | `nliTskIYOUOBFsharpv2` | **BLOCKED-forensics（2026-11-20）**：三重机器证据（kernel 判 8/12 叶假 / TWOP 永不终止 / ~27% 病态子域）；波侧 32 件已落库；翻案 = replica 暗区定界或新谓词（hunk+工具留档） | 9.1 | §1.2 / §1.6 |
-| `nliTskIYOUOBFsym` | 等解冻①②；**var_lt 数据债已修复**（sym-face-math-w1 11-20，4 case 逐字节重发对齐 bank，发射前置清除） | 9.4 | §1.3 |
-| `nliTskRIBCYXUsym` | 等解冻①②；**var_lt 数据债已修复**（同上） | 9.4 | §1.3 |
+| `nliTskIYOUOBFsym` | 等解冻①②；var_lt 已修复；**R3 切维候选 NO-GO（11-28）**：−3.28% 且反号，HOL 同切维规则；真实 ≥187.5×（≥2,132 h 下界）；仍 `sorry` | 9.4 | §1.3 / §9.6 |
+| `nliTskRIBCYXUsym` | 等解冻①②；var_lt 已修复；**R3 切维候选 NO-GO（11-28）**：+0.24%；析取 8 支；真实 ≥268.5×（≥2,010 h 下界）；仍 `sorry` | 9.4 | §1.3 / §9.6 |
 | `nliTskWKGUESBsym` | 数学归约 GO；var_lt 已修复；**P0 三探针判词（11-20）：旁路 NO-GO**（74 片 ≫30 + 叶率只降 1.25–1.4× ⇒ 总 1,680–1,920 CPU·h 更差 1.6–1.8×）——主路 F2b 1,045 CPU·h 维持，L0a 不批；普查勘正：HOL formal 256.8 h/234 叶 ⇒ 4.1× | 9.3 | §1.3 / §9.3 / §9.6 |
 | `nliRestBIXPCGW7274157868a` | 等解冻①②（F1） | 9.4 | §1.3 |
 | `nliRestBIXPCGW9455898160` | 等解冻①②（F2a） | 9.4 | §1.3 |
@@ -2004,12 +2013,14 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
   农场档（QITNPEA 群/BIXPCGW/FHBa farm 口径/sym 双债）由机制 **②a 叶数**
   （HOL 单调塌缩 + 导数剪枝；源码锚 informal_search.hl:266 / m_verifier.hl:798 /
   recurse.hl:189）解释；**单叶我们反快 HOL 13–15×**（Rule P 27–31 s vs 中位
-  404.6 s）；③ elaboration 税只对 LP 数据字面量（66 s/叶）与生成码体量成立。
+  404.6 s；R3 两债按各自 HOL 中位为 11.9× / 6.5×，见 11-28 ERRATA）；③ elaboration 税只对 LP 数据字面量（66 s/叶）与生成码体量成立。
 - **红旗（扣机制残差，全在 ②b 单叶证力）**：R1 RQWUDDU **~2,780×**（HOL 两顶层
   split、10,194 Taylor 终端叶 + 10,192 普通 glue、零 convex glue，945.4+479.2 s [exact]；
   旧「两终端叶」口径见 pq 续1341勘误）；R2 QITNPEA1 族 **248–1,271×**（HOL idv 模板债
-  ≤31 条 prep Time/≤4.5 h [exact]；终端数须逐案恢复，fat1 urban=2,948）；R3 IYOUOBF/RIBCYXU sym 98–137×（发射器无 straddle
-  感知切维——候选 = 纯发射器改动，可随 P0 批同测）；R4 mild = wt1 一阶 2,902 叶
+  ≤31 条 prep Time/≤4.5 h [exact]；终端数须逐案恢复，fat1 urban=2,948）；R3 IYOUOBF/RIBCYXU sym **≥187.5–268.5×**
+  （400k 节点下界；原 98–137× 为 pre-fix/200k 口径；**2026-11-28 实测否定切维候选**：
+  `--gsplit2` ≤3.4% 且反号；HOL 同为 widest-dim + midpoint，差异在 `Cell_pass` 二阶
+  Taylor + `Result_mono` 叶塌缩）；R4 mild = wt1 一阶 2,902 叶
   已被二阶塔 A′ 自愈（kit 数学第一次救场的已发生实例）。
 - **kit 裁决**：**K1 引理族整合件条件 GO**——整合已落库资产（Gamma4Deriv1–8 /
   d2 对角闭式 + 凹桥 / FhbFloorMono / V5 角点链 / peel 模板），唯一新数学 =
@@ -2034,8 +2045,18 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
   Isabelle 8 条 `by eval` 实测（只有 50,400 s 超时上限）、informal 枚举面逐类
   耗时；我们侧 F2 全系 TRUNC 下界 [EST]（F1 唯一校准点）、iyou-sharpv2 替代
   路线现值。
+- **2026-11-28 ERRATA（`nli-r3-emitter-probe-w1`，零 Lean）**：`bb_arb` 是
+  DFS 叶栈（`bb_arb.c:13`），`RECOST.tsv` 中 `bb=TRUNC` 的 **29/34 行**叶数/核时
+  都是**下界**（不是估计）；sym 两债在 400k 节点仍未闭合（根的一个孩子整棵未
+  展开）⇒ Rule P 下界从 2,149 h 升到 **≥4,142 h**（两债合计）。F2b 解冻前应先
+  用一条跑到 CLOSED 的代表债校准下界系数；`CENSUS.tsv` 的 1,116/1,033 h 两行
+  应标 `vintage=cases_narrow(pre-fix var_lt)`。另三项已并入 §9.4/§9.5 与上方
+  红旗行：R3 归因（HOL 同 widest-dim + midpoint）、RIBCYXU 析取 8 支、
+  单叶倍数按各自 HOL 中位为 11.9× / 6.5×。
 - **判词指针**：快照 `~/c17_backup/lane_snapshots/hol-cost-gap-census-w1/`
   （DELIVERY.md + CENSUS.tsv + 7 聚合脚本）；pq 续1331；strategy §12 ERRATA。
+  R3 探针快照 `~/c17_backup/lane_snapshots/nli-r3-emitter-probe-w1/`
+  （DELIVERY.md + PARITY_CARD.md + Evidence.md + data/ 与 logs/）。
 
 
 ---
