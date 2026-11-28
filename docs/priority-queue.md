@@ -84,6 +84,7 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `nli-numeric-landscape-w1`（可信数值证书调研） | **在飞（2026-11-29；`agent_9e72244e`；零 Lean；已发消息）** | 联网调研 Lean/Coq/Isabelle/HOL 在可信数值证书上的现状与做法：Lean `norm_num`/`decide`/`native_decide`/`Rat` extern/`Float`/`bv_decide`；CoqInterval/Flocq/`vm_compute`；Isabelle `Approximation`/`by eval`；HOL `formal_ineqs`；回答 HOL 147.5 s 整 cell vs 我们 134.34 s 单叶（~73×）是结构劣势还是信任/表示选择。在“不许 native_decide”口径下给 2–3 条路线（verified checker + `decide`/`Int` 定点、`norm_num` 合并、外部证书 + 小检查器），标预期倍数与可复用资产。输出 `LANDSCAPE.md`/`WHY-LEAN.md`/`RECOMMENDATION.md`/`SOURCES.md`；不改主仓、不跑 Lean |
 | `wt0-cost-recon-w1`（wt0 成本解剖） | **在飞（2026-11-29；`agent_1034d17b`；零 Lean；已发消息）** | 零 Lean 拆 7,782 条字面量 lemma：按形状/字节/位长分类，给 17.3 ms/lemma 的成本代理；对比 per-literal `decide` on `Int`（目标 ≤0.475 ms/lemma 进 2×）与 verified checker（需 ≥1,430 ops/s 进 3.7 s；ZTG `HullTreeC` baseline 135 ops/s）；输出 `COST_MODEL.md`/`RECOMMENDATION.md` 与 `wt0-jet-checker-w1` 的 10 节点 gate。不改主仓、不跑 Lean |
 | `wt0-jet-checker-w1`（wt0 verified checker） | **在飞（2026-11-29；`agent_da36fed7`；≤1 Lean；已发消息）** | 为 264 节点单叶建 `JetCert` 数据 + `checkJet : JetCert → Bool` + `checkJet_sound`（一次证、标准三）；固定点 `Int`/dyadic，kernel 路径禁 `Rat`/`native_decide`；先 10 节点 gate：`decide` ≤0.1 s ⇒ GO，0.1–0.3 s ⇒ 仅 264 pilot，>0.3 s 停；目标单叶 ≤3.7 s（2×）/≤2.2 s（1.2×）、数据 ≤100 KB；不碰 80 叶/glue/bank/Assembly；SORRIED −0 |
 | `wt0-emitter-v2-w1`（wt0 单叶 emitter v2） | **完成：单叶 PASS（2026-11-28；`agent_a97a6596`；独立复编 PASS；未落库）** | 264 节点二阶叶 3 模块，独立复编 **134.34 s / 8.44 GB / 0 error**；`wt0_leaf_pass` 标准三、零 sorryAx；oleans 37,903,376 + 52,236,808 + 64,612,584 B。**D3 = 3.58 MB vs HOL 314,875 B = 11.4×；D5 = 单叶 134.34 s vs HOL 整 cell 147.508 s（80 pass/79 glue）⇒ 每 pass 1.84 s，约 73×（整 cell [EST] 2.99 h）——双 OVER-BAND；旧“0.91× 同量级”是单叶 vs 整 cell 的错比，已记 ERRATA**。六维桥 `wt0_13067_LLLLLLLL_pass` 仍 1 error（`fTop_eq`）；不闭债、SORRIED −0。下一步：`wt0-bridge-w1` + 2 叶 sibling/glue pilot；80 叶量产需 D3/D5 双明批或换表示 |
@@ -292,6 +293,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-29（发 `nli-numeric-landscape-w1` 联网调研；用户问“Lean 在数值证书上是否退步、别人怎么做”）**：
+  ① **回执**：`nli-numeric-landscape-w1` = `agent_9e72244e`；零 Lean；已发消息。
+  ② **问题**：HOL 147.508340 s 是整 cell（80 pass/79 glue），我们 134.34 s 是单叶；同口径 ~73×。判断这是 Lean 的结构劣势，还是 LCF 不落 proof object / `native_decide` 信任 / `Rat` extern / `norm_num` 证明项 / kernel big-int 的取舍。
+  ③ **范围**：Lean `norm_num`/`decide`/`native_decide`/`ofReduceBool`/`Rat`/`Float`/`bv_decide`；CoqInterval/Flocq/`vm_compute`；Isabelle `Approximation`/`by eval`；HOL `formal_ineqs`；Flyspeck/Kepler NLI 迁移案例；Lean Zulip/Mathlib issues/arXiv/CPP/ITP。
+  ④ **产出**：`LANDSCAPE.md`/`WHY-LEAN.md`/`RECOMMENDATION.md`/`SOURCES.md`；在“不许 `native_decide`”口径下给 2–3 条路线与预期倍数；无网络则写 `NETWORK-BLOCKED`，只用本地 `reference/`。
+  ⑤ **边界**：不改主仓、不跑 Lean、不落库；不把“Lean 慢”直接判成不可用；所有比值写清单叶 vs 整 cell。
 - **2026-11-29（wt0 成本对齐双发：`wt0-cost-recon-w1` + `wt0-jet-checker-w1`；用户明批「0 2 发」）**：
   ① **回执**：`wt0-cost-recon-w1` = `agent_1034d17b`（零 Lean）；`wt0-jet-checker-w1` = `agent_da36fed7`（≤1 Lean）；两条已发消息，互不抢 Lean 槽。
   ② **目标口径**：HOL 整 cell 147.508340 s（80 pass/79 glue）⇒ 每 pass 1.84385 s；单叶 ≤3.7 s = 2×、≤2.2 s = 1.2×。现状 134.34 s/叶 ⇒ 需 36×/60× 提速；7,782 lemma × 17.3 ms。
