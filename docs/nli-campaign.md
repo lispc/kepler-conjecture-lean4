@@ -2209,6 +2209,36 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    `[propext]`；`cornerLB_two` / `rowComp_sound` 等标准三；新增
    `cornerLB_two_closed` 由落库 `Gamma4Val` 引理消去三条 bracket 假设，
    **无外部输入、标准三**。仍是两角点样本，不闭合 309 case / 13 条债。
+9. **309 叶数据侦察（2026-11-28 `qitnpea-leafdata-recon`，零 Lean，快照 21 MB/1,221 文件）**：
+   - **导出**：case 13031 的 309 叶 per-leaf 盒/路径在现有任何产物中 **0/309**；
+     唯一真实 per-leaf HOL 资产是同族 case 13037 的 **248 叶全导出**
+     （`fat1-terminal-export-w1/out/result_tree_2028.json`，495 节点，
+     `domain{lo,hi,y,w}` 精确 ifloat + `f/df/ddf/upper/lower`）。
+   - **重建**：SAFE-CSE 复放器确定性（两次全跑逐字节同）；全树重放 case 13031 =
+     **312 pass / 311 glue**（617 节点，38.8 s / 36 MB），叶盒两两不交且体积和
+     **精确等于根盒**；首叶与已验收 `first_pass_leaf.json` **19/19 全等**；
+     312 叶最小 schema `qitnpea-leaf-v1` 全部通过，emitter v2 原样接受干跑。
+   - **ERRATA（最重要）**：原 azure/HOL 运行的 informal `f/df` 通道被
+     `find_and_replace_all` 的 CSE 级联改指**污染**（此前 UNRESOLVED）。独立
+     80 位 Decimal 在 4 个真实导出叶裁定：真值 `f1=−0.080415628`、
+     `∂1f1=−1.634e−5`；原版导出 `f=−0.086072444`、`∂1f1=−2.0226e−2`
+     （f 偏 0.006–0.010、梯度偏 3 个数量级）；SAFE-CSE 复放与真值 1e−8 内一致。
+     旁证：13037 真实根盒重放 **495/495 路径的盒/glue 轴/split 点逐位相同**，
+     仅 17 个判定不同（原 pass / 正确求值 split），231/231 共同 pass 叶的
+     `f/df/upper` 不同；legacy-CSE 消融 199 glue / 0 pass（过度污染）。
+     ⇒ **原 309/308 是被污染搜索的叶数，不应再作为 Lean 目标或验收口径**；
+     sound 覆盖 = **312/311**（RECONSTRUCTIBLE）。
+   - **kit 可闭性风险**：冻结 kit 对 312 叶 **PASS 279 / NOTPASS 27 / atn |t|>1 ERROR 6**；
+     27 个 NOTPASS 分裂 1 次即 2/2 PASS，6 个 atn 叶分裂 2–4 层后仍 13 子叶卡住
+     ⇒ kit 可闭集 = **364 PASS + 13 blocked（377 叶）**。根因：kit `errq/2` 比
+     informal `error/2` 松 ~5.8e−3；`atn_box` 只覆盖 `|t|≤1`。13037 的 248 叶同样
+     214 PASS / 22 NOTPASS / 12 ERROR。
+   - **成本**：数据侧 8 case `[EST] <20 min`；Lean 侧 312 叶 × 444 s ≈ **38.5 h 串行 /
+     ~12.8 h@3 lanes**、源 ≈3.4 GB；相对 HOL `Time 1003 s` ≈ **138×**，属
+     STRUCTURAL-DIFF 量级 ⇒ 量产前必须单列 parity 卡并由用户明批。
+   - **下一步（未开工）**：① kit `atn` 加 `|t|>1` 分支；② emitter f2 叶 +
+     参数化定理名；③ 若要“原 309 叶”权威数据，需重跑一次 instrumented HOL
+     工具链（单 case 实测 386.6 s，需用户明批动工具链）。之后才谈 312/311 量产。
 
 **暂停时资产**：SAFE-CSE 复放器、首叶完整 JSON 与独立重验证、六维 Taylor/kit 标准三证明；
 emitter v2 工具链（`lean/scripts/qitnpeaemit/`）、QITNPEA 表通用 API 与两角点无条件界。
@@ -2223,8 +2253,11 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   或 52.8 MB 生成器；先给一个可审计的小表示单叶，不得直接量产 80 叶。
 - QITNPEA 若重启：先把 `hev`、`hw6`、`slack6` 分别做成最小独立探针，全部通过后才允许
   重发同一首叶；六维 kit 保持不动，原 f1 桥另列义务，不能用显式表达式 pass 冒充 bank 覆盖。
-  **2026-11-28 状态：三探针 + 同一重建首叶重发均已 PASS（§10.3 6–7），单叶门槛已满足；
-  但战役仍暂停——case/bank/原 f1 桥/309 叶数据都不在授权内，不因此自动 resume。**
+  **2026-11-28 状态：三探针 + 同一重建首叶重发均已 PASS（§10.3 6–7），单叶门槛已满足。
+  309 叶侦察（§10.3 9）进一步裁定：原 309/308 是被污染搜索的叶数，sound 覆盖 =
+  312/311（确定性可重建，数据侧 <20 min）；但 312 叶 Lean 侧 ≈38.5 h / 138× HOL，
+  且冻结 kit 只可闭 364/377（13 个 atn `|t|>1` 叶未闭）。⇒ 全 case 量产既受
+  parity 门（需用户明批）又受 kit `atn` 分支阻塞；战役仍暂停，不自动 resume。**
 - 两条恢复后都仍须遵守：陈述不改、零新增禁造边、原 pp/分裂/终止参数、三轮结构性止损、
   parity 超带宽只能由用户明批。
 
@@ -2241,3 +2274,4 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 | QITNPEA 三探针（hev/hw6/slack6） | `/Users/zhangzhuo/c17_backup/lane_snapshots/qitnpea-hol2-probes-w1/` |
 | QITNPEA emitter v2 与重建首叶重发 | `/Users/zhangzhuo/c17_backup/lane_snapshots/qitnpea-emitter-v2-w1/` |
 | QITNPEA 表通用 API + 首实例 | `/Users/zhangzhuo/c17_backup/lane_snapshots/nli-corner-table-w1/` |
+| QITNPEA 309 叶数据侦察（零 Lean） | `/Users/zhangzhuo/c17_backup/lane_snapshots/qitnpea-leafdata-recon/` |

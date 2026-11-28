@@ -50,7 +50,7 @@ LpIneqs / Kcblrqc）；hLP 另计。条件 capstone 的公理面已验证：把�
 
 | 债名 | 家族/卡位 | 路线 | 状态与资产/负结果（详见 campaign） |
 |---|---|---|---|
-| `nliRestQITNPEA1_1_2` | QITNPEA F2a | MATH-FARM | **暂停（2026-11-27）**：SAFE-CSE 首叶 + 六维 kit；**2026-11-28 emitter v2 已把同一重建首叶重发 pass**（416 节点 / 0 error / 标准三 / slack +2.03e-3；工具件 `lean/scripts/qitnpeaemit/`，`2cee63b7`），restart gate = PASSED for ONE leaf；仍非原 309 认证成员，case/bank 0，原 f1 桥未闭（§10.3 6–7） |
+| `nliRestQITNPEA1_1_2` | QITNPEA F2a | MATH-FARM | **暂停（2026-11-27）**：SAFE-CSE 首叶 + 六维 kit；**2026-11-28 emitter v2 已把同一重建首叶重发 pass**（416 节点 / 0 error / 标准三 / slack +2.03e-3；工具件 `2cee63b7`），restart gate = PASSED for ONE leaf。**309 叶侦察（2026-11-28）**：原 309/308 是 CSE 污染叶数，sound 覆盖 = **312/311**（确定性重建，数据侧 <20 min）；kit 可闭 364/377（13 个 atn `|t|>1` 叶未闭）；312 叶 Lean ≈38.5 h / 138× HOL，量产需 parity 卡 + 用户明批 |
 | `nliRestQITNPEA1_2_0` | QITNPEA F2a | FARM | 等解冻①②；§1.23 分母勘误 |
 | `nliRestQITNPEA1_1_0` | QITNPEA F2a | FARM | 等解冻①② |
 | `nliRestQITNPEA1_1_1` | QITNPEA F2a | FARM | 等解冻①② |
@@ -184,6 +184,7 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 | `CornerTable`（通用角点表） | `lean/Kepler/Nli/Core/CornerTable.lean` | `RowCert`/`checkRows`/`checkTable`/`cornerLB_two`（163 行，零 QITNPEA 依赖；`a159ee20`）；QITNPEA 首实例 `Nli/Kernels/Qitnpea/QitnpeaTable{,Core,Poly,Row}.lean`，`cornerLB_two_closed` 无外部输入、标准三；ox3q1h/ZTG 复用需自备行级引理 |
 | `SignCert`（符号/区间证书接口） | `lean/Kepler/Nli/Core/SignCert.lean` | `IntervalCert`/`SignCert` + `ofInterval`/`weaken`/`mono`/`add`/`glue`（151 行，标准三；`7f470376`）；`Gamma4SignSmoke` 提供 V4 y6 的 1D `√Δ` 腿样本（`volY6_check` = `[propext, Quot.sound]`，`volY6_signCert` 标准三）；全 `hcurv` 仍缺 C.2 原子 + 联合求值细分 |
 | `qitnpeaemit`（emitter v2） | `lean/scripts/qitnpeaemit/` | Python 工具件：`jet6_v2.py`（kit 语义镜像）+ `emit_leaf_v2.py`（qB 字面量 / floor-ceil / 分支 hw6 / 精确 isqrt）+ `soundness_check.py` + 三探针生成器 + 冻结 kit 副本；单叶重发逐字节复验（`2cee63b7`） |
+| `qitnpea-leaf-v1`（叶数据/replay） | `~/c17_backup/lane_snapshots/qitnpea-leafdata-recon/` | SAFE-CSE 全树 replay（13031 = 312 pass/311 glue，确定性、精确分割根盒）；最小 per-leaf schema + 312/312 校验 + emitter 干跑；真实 13037 248 叶导出转换；**309 是污染叶数（ERRATA）** |
 | `PilotPin`（LP 单叶 pin） | `lean/Kepler/LP/PilotCM204880136538/PilotPin.lean` | `LpTerminalPin "204880136538_t0000"` 样板 + `pilotPinned`/`pilotCertified`（标准三；`b28f85ac`）；模板 `lean/scripts/lppin/`；章程 `docs/def-fix-charters/lp-id-binding/` |
 | `Ox3q1hS2aSupplyKit` / `Ox3q1hConcaveKit` / `Ox3q1hSliceRebate` | `lean/Kepler/Nli/Kernels/Ox3q1h/` | S2a/S2b 供给与凹性/切片工具 |
 | `NliWt0Corner` / `NliWt0LogKit` / `NliHminus` | `lean/Kepler/Nli/Kernels/Cell3/Wt0.lean`（两 namespace 合并）/ `lean/Kepler/Nli/Banks/Rest/NliHminus.lean` | wt0 角点/log 工具；`hminus` 窄盒 |
@@ -239,8 +240,10 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
   kit-true 数值；**禁止**续调一阶 dcT2 / 52.8 MB 生成器；不得直接量产 80 叶。
 - **QITNPEA**：先把 `hev`、`hw6`、`slack6` 分别做成最小独立探针，全部通过后
   才允许重发同一首叶；六维 kit 不动；原 f1 桥另列义务。
-  **2026-11-28 状态：三探针与单叶重发均已 PASS（§10.3 6–7）；仍不自动 resume，
-  case/bank/309 叶数据不在授权内。**
+  **2026-11-28 状态：三探针与单叶重发均已 PASS（§10.3 6–7）；309 叶侦察裁定
+  sound 覆盖 = 312/311（原 309 为污染叶数），数据侧可重建；但 Lean 312 叶
+  ≈38.5 h / 138× HOL，且 kit 只可闭 364/377。仍不自动 resume；全 case 量产
+  需 kit atn 分支 + parity 卡 + 用户明批。**
 - 两条都遵守：陈述不改、零新增禁造边、原 pp/分裂/终止参数、三轮结构性止损、
   parity 超带宽只能用户明批（§7.3）。
 - **当前没有这两条的授权在飞车道；不自动 resume**（§10.4）。
