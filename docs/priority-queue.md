@@ -84,6 +84,8 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `ztg-bernstein-pre-w1`（ZTG Bernstein 预认证） | **在飞（2026-11-28；`agent_38618eb5`；零 Lean；已发消息）** | 精确有理 Bernstein 原子包络：A = 解耦-4 的 **36 片 hstep** `f''`（旧上界 +8.94 仍 >0；目标 ≤0 或当前表示不可达证据）；B = W3 `0_0_0_0` 的 **7 片 f''**（二阶 pilot 0/2）。输出每片 best bound/余量/子盒数/证书配方，GO 则给 Lean 车道精确输入，NO-GO 给精确反例；零 Lean、主仓只读 |
+| `qitnpea-leafdata-recon`（QITNPEA 309 叶数据） | **在飞（2026-11-28；`agent_beae62ee`；零 Lean；已发消息）** | 判定 309 个 per-leaf 盒/路径：现有产物能否导出；SAFE-CSE 复放器能否确定性重建全部 309 叶；给最小 per-leaf JSON schema + 首叶逐字段对账；算 309 叶 replay 成本 `[EST]`；不能则给缺失输入与最便宜补齐路径；零 Lean、主仓只读 |
 | `ztg-trio-signs-w1`（ZTG trio 8 符号） | **在飞（2026-11-28；`agent_e25df641`；≤1 Lean；已发消息）** | 证 `ZtgTrioSigns` 8 字段（6×`f''≤0` + 2×`f'≥0`，`ztgBox 1 0 0 0`）；朴素 IA 已证不够 ⇒ 多项式分子 + Bernstein/单调性/精确细分 + `SignCert.glue`；pilot 一个字段先定标，再 8/8；**仅 8/8 真证才实例化三条 `_of_signs` 并考虑 Assembly 证明体替换**；否则 PARTIAL + 精确 residual；零新 axiom/sorry、陈述不改 |
 | `nli-signcert-gapA-w1`（SignCert C.2 原子） | **在飞（2026-11-28；`agent_a1f03ac9`；≤1 Lean；已发消息）** | 缺口 A = 6 个 `ztgDihY2_y*`（及 `dihX6`/`dih2x6` 所需）C.2 恒等式：`div_eq_div_iff` + 显式非零假设（不用整条 `ring`）；再做缺口 B `ℓmfun` 常数腿；能到才做样本 `hcurv` 8–32 子盒（`SignCert.glue`）；零新 axiom/sorry、陈述不改 |
 | `ztg-joint6-trio-w2`（ZTG joint-6 trio） | **完成：PARTIAL（2026-11-28；`agent_1c8df2b6`；资产落库 `fb114ed1`）** | 3 个新模块 `lean/Kepler/Nli/Kernels/Ztg/Trio/{ZTGTrioSecond,ZTGTrioBank,ZTGTrioConcave}.lean`（457/347/702 行），3/3 RC=0 / 0 error / 0 warning、**48/48 标准三**；C1 `w=2` 一/二阶导 + 连续已闭（复用 `g4cp` 括号，省 ~26 条 wide）；D1/D2 36 角接线 + `_of_slice` 条件桥；剩余 8 符号冻结为 `ZtgTrioSigns`，三条债级 `_of_signs` 已备（标准三）。**三债未闭、D3 未动、删除面 0**（Assembly 仍含 `sorryAx`）；C2/C3 实测余量 `f''` −0.118…−0.171 / mono +0.018、+0.030，朴素 IA 整盒上界 +3.88（k=3 +2.46）⇒ 需 Bernstein/单调性证书 |
