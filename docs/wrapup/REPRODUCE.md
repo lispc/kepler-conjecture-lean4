@@ -68,16 +68,19 @@ sed -n "/the_kepler_conjecture_e2e/,$ p" /tmp/axiom_audit.out
 **状态：PASS（2026-11-27）**。证据：`~/c17_backup/lane_snapshots/capstone-probe-w1/`
 （`DELIVERY.md`、`Probe.lean`、`evidence/assembly-build.log`、`evidence/probe.log`）。
 
-> **2026-11-28 P4/P5 后**：`Assembly.lean` 只剩 318 行，其 NLI 债区（113 声明）在
+> **2026-11-28 P4/P5/P6/P5-b 后**：`Assembly.lean` 只剩 318 行，其 NLI 债区（113 声明）在
 > `Kepler/Nli/Assembly/Nli.lean`；P5 又删了 58 个旧路径 shim、把 146 条 import 切到
-> 新路径。因此这是 **4.32 legacy 面**（默认 4.36 Text 锥不含 Assembly），用 `.lake-432`
-> + 4.32 工具链，不要用默认 `lake env lean`。**当前 `.lake-432` 已同步为 P5 olean 集
-> （9,442 个，编排者 2026-11-28 安装），直接跑第 3 步 probe 即可。**
+> 新路径；P6 把 36 个 NLI-only Text 模块搬入 `Kepler/Nli/Kernels|Banks`；P5-b 把
+> `NliBanks21` 搬入 `Kepler/Nli/Banks/Cell3/` 并重钉 221 个 W1DC 生成物（`make gen-wt1`）。
+> 因此这是 **4.32 legacy 面**（默认 4.36 Text 锥不含 Assembly），用 `.lake-432`
+> + 4.32 工具链，不要用默认 `lake env lean`。**当前 `.lake-432` 已同步为 P6+P5-b olean 集
+> （9,487 个，编排者 2026-11-28 安装），直接跑第 3 步 probe 即可。**
 >
 > **若要从源重建**：只重编 `Nli/Assembly/Nli` + `Assembly` 两个模块**不再足够**——
 > `.lake-432` 里仍 import 旧路径的旧 `W1DCAssembly*` olean 会与新模块在环境里重复
-> （`environment already contains ...`）。要么整批重编 P5 受影响的 69 个模块 + Assembly
-> + Final（见 `~/c17_backup/lane_snapshots/nli-p5-cleanup-w1/`），要么把车道池整池
+> （`environment already contains ...`）。要么整批重编每个落库受影响的模块 + Assembly
+> + Final（见 `~/c17_backup/lane_snapshots/nli-p5-cleanup-w1/` 与
+> `~/c17_backup/lane_snapshots/nli-p5b-banks21-w1/`），要么把车道池整池
 > `rsync -a` 回 `.lake-432`。
 
 ```bash

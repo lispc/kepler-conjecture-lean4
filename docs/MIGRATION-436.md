@@ -276,7 +276,7 @@ $LEAN -M 8192 /tmp/textcap436.lean
 
 ## 9. 2026-11-28 结构重构（迁移后变更）
 
-迁移完成后按用户指示做代码整理（A3 / B5 / B3 / C1a / C1b + NLI P1–P5），均不改变任何陈述、定义或信任类别。
+迁移完成后按用户指示做代码整理（A3 / B5 / B3 / C1a / C1b + NLI P1–P6 + P5-b），均不改变任何陈述、定义或信任类别。
 
 | 项 | commit | 内容 | 结果 |
 |---|---|---|---|
@@ -290,6 +290,7 @@ $LEAN -M 8192 /tmp/textcap436.lean
 | P4 | `502414b0` | `Assembly.lean` 第 188–1842 行（113 个 NLI 债声明）原样搬入 `Kepler/Nli/Assembly/Nli.lean`；`sorry_census.py` 的 Assembly 债区改文件集 | Assembly 1,972 → **318 行**；搬块 1,655 行逐字节一致、113/113 声明名集合相等；4.32 下 Nli/Assembly/Final 全 RC=0；根面 `#print axioms` 589 行与 P4 前 **diff 空** |
 | P5 | `20de99c2` | 全树 146 条 import 切到新路径（78 文件：69 非 legacy + 9 legacy import-only）；删除 58 个旧路径 shim；`NliBanks21` 原地保留（P5-b） | 136 文件 +146/−262，非 import 行改动 0；69/69 模块 4.32 编译 RC=0；根面 589 行与 P5 前 **diff 空**；`Kepler.Final` 闭包 9,199 → **9,165**（−34） |
 | P6 | `12196186` | 36 个只被 NLI 消费、不在 Text 锥的 Text 模块（74,812 行）`git mv` → `Nli/Kernels/{Gamma4,Ztg,Ztg/Trio}` + `Nli/Banks/{Tsk,Cell3}`；77 条 import 切新路径（54 文件 = 44 非 legacy + 10 legacy import-only） | 7 件纯 R100，29 件仅自身 import 行变化；+77/−77 全为 import 行；52/52 编译 RC=0；根面 589 行 **diff 空**；Text 锥 885、Final **9,165 不变** |
+| P5-b | `73f4a70f` | `NliBanks21`（397 行）`git mv` → `Kepler/Nli/Banks/Cell3/NliBanks21.lean`（无 shim）；6 个 tracked consumer + 2 个 legacy import-only；`gen_m9.py` 模板切新路径、`gen_all.py` 新增显式 `--write-manifest`、`manifest.sha256` 重钉 221 行 | blob `4b4927bd…` 全等；254 模块重编 RC=0（7,005 s）；合并 P6 后根面 589 行 **diff 空**；Text 锥 885、Final **9,165 不变**；census 七项 pin 不变；`make gen-wt1` 221 件 / `check-wt1` 0 bad |
 
 结果口径（2026-11-28 实测）：
 
@@ -305,14 +306,20 @@ $LEAN -M 8192 /tmp/textcap436.lean
 - NLI P5：58 个 shim 删除、146 条 import 全部切到新路径（69 个非 legacy 模块 + 9 个
   legacy 文件的 import-only 改动）；全树无旧路径文件、无旧 import 残留；
   `Kepler.Final` 闭包 **9,199 → 9,165**（−34 = 锥内 shim 数），fresh checkout 8,932；
-  `NliBanks21` 与 `gen_m9.py` 未动（P5-b）。
+  `NliBanks21` 与 `gen_m9.py` 未动（后续 P5-b 处理）。
 - NLI P6：36 个只被 NLI 消费、不在 Text 锥的 Text 模块（74,812 行）搬入
   `Nli/Kernels/{Gamma4,Ztg,Ztg/Trio}` + `Nli/Banks/{Tsk,Cell3}`；77 条 import
   切新路径（54 文件 = 44 非 legacy + 10 legacy import-only）；
   Text 锥 **885 与 Final 9,165 均不变**（36 件对 Text 锥是闭的）；根面输出不变。
   `CornersK/P` 等大表为外部生成物（`probe/kp_gen.py` 等，不在仓），记 provenance。
+- NLI P5-b：`NliBanks21` 搬入 `Kepler/Nli/Banks/Cell3/NliBanks21.lean`（无 shim），
+  6 个 tracked consumer 与 2 个 legacy 文件只改 import 行；`gen_m9.py` 模板切新路径，
+  `gen_all.py` 新增显式 `--write-manifest`，`manifest.sha256` 重钉 221 行（漂移仅
+  import 行：221/221 回退旧行即旧 manifest）。254 模块 4.32 重编 RC=0（7,005 s；
+  221 W1DC = 6,792 s）；合并 P6 后重编 `NliBanks11`/`NliBanks21`，根面 589 行
+  sha256 `b2b6ebff…` diff 空；Text 锥 885、Final 9,165 不变，census 七项 pin 不变。
 - `Kepler.TextCapstone` 重编 **7.0 s**；`#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`（无 `sorryAx`）。
 - 静态闸：`check_acceptance_targets.py` PASS（default closure 885、Final closure 9,165）；`sorry_census.py --check` PASS（SORRIED=48 / cone-decl=496 / asm-decl=53）。
-- 4.32 根面 589/48 不受影响：P4 与 P5 候选对各自基线的 `#print axioms Kepler.the_kepler_conjecture_e2e`
+- 4.32 根面 589/48 不受影响：P4 / P5 / P6 / P5-b 候选对各自基线的 `#print axioms Kepler.the_kepler_conjecture_e2e`
   均 589 行、sha256 `b2b6ebff…`、diff 空；P4 重编 `Final.olean` 与基线逐字节相同。
-- 4.32 仪器基线（`docs/e2e-reachability-map.tsv` 的 K_REACH 315,346 等）未重跑；B3 净删 37 个声明、NLI P2/P4/P5 纯搬移，复跑时可能有小幅漂移。
+- 4.32 仪器基线（`docs/e2e-reachability-map.tsv` 的 K_REACH 315,346 等）未重跑；B3 净删 37 个声明、NLI P2/P4/P5/P5-b/P6 纯搬移与 import-only 改动，复跑时可能有小幅漂移。

@@ -160,19 +160,20 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 
 ## 5. 资产索引（可直接复用）
 
-> **位置口径（2026-11-28 NLI reorg P2+P4+P5+P6）**：手写 NLI 源码已搬入 `lean/Kepler/Nli/`
+> **位置口径（2026-11-28 NLI reorg P2+P4+P5+P6+P5-b）**：手写 NLI 源码已搬入 `lean/Kepler/Nli/`
 > （`Banks/{Rest,Tsk,Cell3,Ztg}` + `Kernels/{BoxTree,Tsk,Qitnpea,Ztg,Ox3q1h,Cell3,Gamma4}` +
 > `Assembly/Nli.lean` = 原 `Assembly.lean:188–1842` 的 113 个 `nli*` 债声明，P4）；
 > **58 个旧路径 shim 已删除**（P5，全树 import 已切到新路径；旧路径不再解析，
 > 历史文档里的旧路径按 `Kepler/Nli/*` 新路径读）；**P6 再把 36 个只被 NLI 消费、
 > 不在 Text 锥的 Text 模块搬入** `Kernels/Gamma4|Ztg|Ztg/Trio` + `Banks/Tsk|Cell3`
-> （74,812 行；namespace 不变 ⇒ 所有声明 FQN 不变）。未搬：`NliBanks21`
-> （仍 `lean/Kepler/NliBanks21.lean`，P5-b）、`Text.Gamma4SharpRoute`（永久留 Text）、
-> 51 个生成物。`Kepler.Final` 闭包 **9,165**（主仓）/ 8,932（fresh checkout）。
+> （74,812 行；namespace 不变 ⇒ 所有声明 FQN 不变）。**P5-b 再把 `NliBanks21`
+> 搬入 `Banks/Cell3/`**（无 shim；221 个 W1DC 生成物与新 manifest 一并重钉）。
+> 未搬：`Text.Gamma4SharpRoute`（永久留 Text）、51 个生成物。
+> `Kepler.Final` 闭包 **9,165**（主仓）/ 8,932（fresh checkout）。
 
 | 资产 | 位置 | 用途/状态 |
 |---|---|---|
-| `NliBanks1..27` | `lean/Kepler/Nli/Banks/{Rest,Cell3,Tsk}/`（`NliBanks21` 仍在 `lean/Kepler/NliBanks21.lean`） | 24 条已闭 rest + 6 条已闭 tsk 的证明主体；新波先复用 |
+| `NliBanks1..27` | `lean/Kepler/Nli/Banks/{Rest,Cell3,Tsk}/`（`NliBanks21` 在 `Banks/Cell3/NliBanks21.lean`，P5-b 搬入） | 24 条已闭 rest + 6 条已闭 tsk 的证明主体；新波先复用 |
 | `NliBanksZTGIJCF4{Dih,G4Residual,Bounds}` | `lean/Kepler/Nli/Banks/Ztg/` | ZTGIJCF4 角点/二阶/界套件 |
 | `ZTGJoint0000*` | `lean/Kepler/Nli/Kernels/Ztg/`（Bank/Box/Concave/Continuous/Corners/CornersHM/CornersK/CornersP/MainSecond/Kit；P6 搬入）+ `lean/Kepler/Text/`（`DihSecond` 等未搬件） | γ4/dihY 联合对象；96 角 + L1 支撑已落库 |
 | `NliBanks9.boxInf_le_of_piecewise_concave` | `lean/Kepler/Nli/Banks/Rest/NliBanks9.lean:221` | 逐片凹性 → 盒下界归约骨架；`#print axioms` 标准三（:265） |

@@ -13,14 +13,15 @@
 
 ## 0. 口径
 
-- **源码位置（2026-11-28 NLI reorg P2/P4/P5/P6）**：手写 NLI 模块在 `lean/Kepler/Nli/`
+- **源码位置（2026-11-28 NLI reorg P2/P4/P5/P6/P5-b）**：手写 NLI 模块在 `lean/Kepler/Nli/`
   （`Banks/{Rest,Tsk,Cell3,Ztg}` + `Kernels/{BoxTree,Tsk,Qitnpea,Ztg,Ox3q1h,Cell3,Gamma4}` +
   `Assembly/Nli.lean`）；`Assembly/Nli.lean` = 原 `Assembly.lean:188–1842` 的
   113 个 `nli*` 债声明（P4 原样搬出，FQN 仍 `Kepler.Assembly.*`）。**58 个旧路径
   shim 已删除**（P5，全树 import 已切新路径）：本文与历史侦察里的旧路径
   （`lean/Kepler/NliBanks*.lean` 等）不再解析，按同名模块的 `Kepler/Nli/*` 新路径读；
   **P6 再把 36 个只被 NLI 消费的 Text 模块搬入**（Gamma4/ZTGJoint/ZTGTrio 家族，
-  74,812 行）。namespace 未变 ⇒ FQN 不变。`NliBanks21` 仍留旧路径（P5-b）。
+  74,812 行）。namespace 未变 ⇒ FQN 不变。**P5-b 再把 `NliBanks21` 搬入
+  `Banks/Cell3/`**（无 shim；221 个 W1DC 生成物与新 manifest 一并重钉）。
   迁移清单见 `lean/legacy/README.md` §已拉回 与 `docs/MIGRATION-436.md` §9。
 - `nli*` = `Assembly.lean` 里的非线性 inequality bank 债；每个是一条 6 维盒上的
   量化不等式（常带析取支），由 HOL `ineq.hl` / `PackingAuto*` 的 `bank_*` 陈述承载。
