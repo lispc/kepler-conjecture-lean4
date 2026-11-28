@@ -181,6 +181,7 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 | `Gamma4Concave` / `Gamma4DerivSecond` / `ZTGJoint0000DihSecond` | `lean/Kepler/Nli/Kernels/Gamma4/Gamma4Concave.lean` / `lean/Kepler/Text/`（后两件未搬） | γ4 二阶导闭式已落库；12 片 `ConcaveOn` 资产见下（卡 ERRATA #1 已作废） |
 | `Gamma4ConcavePieces`（V4） | `lean/Kepler/Nli/Kernels/Gamma4/Gamma4ConcavePieces.lean` | QITNPEA 12 片条件式 `ConcaveOn`（6 闭式 + 6 恒等式 + 6 归约 + 12 片定理；`a74707fb`）；剩 `hcurv` 符号证书 |
 | `CornerTable`（通用角点表） | `lean/Kepler/Nli/Core/CornerTable.lean` | `RowCert`/`checkRows`/`checkTable`/`cornerLB_two`（163 行，零 QITNPEA 依赖；`a159ee20`）；QITNPEA 首实例 `Nli/Kernels/Qitnpea/QitnpeaTable{,Core,Poly,Row}.lean`，`cornerLB_two_closed` 无外部输入、标准三；ox3q1h/ZTG 复用需自备行级引理 |
+| `SignCert`（符号/区间证书接口） | `lean/Kepler/Nli/Core/SignCert.lean` | `IntervalCert`/`SignCert` + `ofInterval`/`weaken`/`mono`/`add`/`glue`（151 行，标准三；`7f470376`）；`Gamma4SignSmoke` 提供 V4 y6 的 1D `√Δ` 腿样本（`volY6_check` = `[propext, Quot.sound]`，`volY6_signCert` 标准三）；全 `hcurv` 仍缺 C.2 原子 + 联合求值细分 |
 | `qitnpeaemit`（emitter v2） | `lean/scripts/qitnpeaemit/` | Python 工具件：`jet6_v2.py`（kit 语义镜像）+ `emit_leaf_v2.py`（qB 字面量 / floor-ceil / 分支 hw6 / 精确 isqrt）+ `soundness_check.py` + 三探针生成器 + 冻结 kit 副本；单叶重发逐字节复验（`2cee63b7`） |
 | `PilotPin`（LP 单叶 pin） | `lean/Kepler/LP/PilotCM204880136538/PilotPin.lean` | `LpTerminalPin "204880136538_t0000"` 样板 + `pilotPinned`/`pilotCertified`（标准三；`b28f85ac`）；模板 `lean/scripts/lppin/`；章程 `docs/def-fix-charters/lp-id-binding/` |
 | `Ox3q1hS2aSupplyKit` / `Ox3q1hConcaveKit` / `Ox3q1hSliceRebate` | `lean/Kepler/Nli/Kernels/Ox3q1h/` | S2a/S2b 供给与凹性/切片工具 |

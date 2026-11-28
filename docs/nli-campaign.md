@@ -1003,10 +1003,27 @@
      6 条实值恒等式 `g4cp_hasDerivAt2_y1..y6`、6 条 `ConcaveOn` 归约、12 条片定理
      `g4cp_piece_*`；4.32 单编 RC=0 / 0 error（38 s，6.9 GB），抽检 4 条公理标准三；
      条件式资产（`hcurv`/`hcont`/`hΔ` 作假设），**不减债**。剩余唯一数学缺口 =
-     `hcurv` 的 5 维可判定符号证书（`√Δ`/arctan 派生项；数值 max ∂²γ4 ∈ [−0.335,−0.132]，
+     `hcurv` 的 5 维可判定符号证书（**ERRATA（SignCert smoke 实测）：`g4cpCurv6`
+     求导后全代数、只需 `√Δ`，不含 arctan**；数值 max ∂²γ4 ∈ [−0.335,−0.132]，
      余量 2.6–6.8×，但现有 `g4w_*` 包络 106×/500–5000× 太松）；`hcont`（kink 端点）
      与 `hΔ`（`0<deltaY`）另列。F 车道查证 `checkRows_decide`/`cornerLB_two`/
      `rowComp_sound` **只在快照、不在主仓**，QITNPEA 首波前必须先落这三件。
+     **2026-11-28 已落（`a159ee20`，§10.3 8）**：三件随 CornerTable 首实例入库。
+     **2026-11-28 SignCert smoke 落库 `7f470376`（`nli-signcert-smoke-w1`，PARTIAL）**：
+     `Kepler.Nli.Core.SignCert`（151 行）给出 `IntervalCert`/`SignCert` 最小接口
+     （`ofInterval`/`weaken`/`mono`/`add`/`glue`；`glue` 严格重叠、无连续性假设），
+     标准三。`Gamma4SignSmoke`（306 行）在样本 `(5/2,9/4,5/2,11/4,2)` 证：
+     C.2 实值恒等式 `volY2_eval`（IExpr 影子 ≡ `g4cpV2_6`，符号化）；
+     `volY6_check` 内核 `decide` = `[propext, Quot.sound]`；`g4cpV2_6 < 0` 在
+     整个 `(2,2.4635)` 窗口（`volY6_neg`/`volY6_signCert`）。
+     **负结果/缺口**：① 分腿组装已证死路（独立三腿只到 −0.22 vs 真值 −0.327，
+     `curv6_le_of_legs`），`hcurv` 必须联合求值；② 联合求值单盒 `Δ` 自然扩张
+     `[55.9,540.1]` vs 真值 `[236.2,332.7]`，按 O(w²) 估需 **8–32 子盒**，
+     `SignCert.glue` 已备好；③ 缺口 A = 6 个 `ztgDihY2_y*` 原子影子的 C.2
+     恒等式（`dihX6_eval` 残差 467 KB，需 `div_eq_div_iff` + 非零假设），
+     缺口 B = `g4cpD2_6` 的 `ℓmfun` 常数 + `L·g4dDDihY1`。
+     **ERRATA**：`IExpr.const` 只吃 `Dyadic`，`2.4635 = 4927/2000` 无 dyadic
+     表示 ⇒ V4 片表角点不能直接当 `const`（走 `qLo/qHi` 或角点作变量）。
    - **wt0**：等价关系精确确认 **wt0 = `W1aFJet.w1F3O` − `fNeg2`**（`gamma3fXDivSqrtdelta 1 1 1`
      的 `1` 是 `m4/m5/m6`；`mk456` 把 1–3 槽钉成 `two6=2`，`nb18_indep`）。**T2/DC 发射形态
      409 叶**（8 HOL prep cell 细化；D1 = 0.79× PARITY）但 **D5 = 10.36–16.89× ⇒ OVER-BAND**
