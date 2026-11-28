@@ -50,7 +50,7 @@ LpIneqs / Kcblrqc）；hLP 另计。条件 capstone 的公理面已验证：把�
 
 | 债名 | 家族/卡位 | 路线 | 状态与资产/负结果（详见 campaign） |
 |---|---|---|---|
-| `nliRestQITNPEA1_1_2` | QITNPEA F2a | MATH-FARM | **暂停（2026-11-27）**：SAFE-CSE 首叶 + 六维 kit；Lean 叶与原 f1 桥未闭，case/bank 0（§10.3） |
+| `nliRestQITNPEA1_1_2` | QITNPEA F2a | MATH-FARM | **暂停（2026-11-27）**：SAFE-CSE 首叶 + 六维 kit；**2026-11-28 emitter v2 已把同一重建首叶重发 pass**（416 节点 / 0 error / 标准三 / slack +2.03e-3；工具件 `lean/scripts/qitnpeaemit/`，`2cee63b7`），restart gate = PASSED for ONE leaf；仍非原 309 认证成员，case/bank 0，原 f1 桥未闭（§10.3 6–7） |
 | `nliRestQITNPEA1_2_0` | QITNPEA F2a | FARM | 等解冻①②；§1.23 分母勘误 |
 | `nliRestQITNPEA1_1_0` | QITNPEA F2a | FARM | 等解冻①② |
 | `nliRestQITNPEA1_1_1` | QITNPEA F2a | FARM | 等解冻①② |
@@ -180,6 +180,9 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 | `NliBanks9.boxInf_le_of_piecewise_concave` | `lean/Kepler/Nli/Banks/Rest/NliBanks9.lean:221` | 逐片凹性 → 盒下界归约骨架；`#print axioms` 标准三（:265） |
 | `Gamma4Concave` / `Gamma4DerivSecond` / `ZTGJoint0000DihSecond` | `lean/Kepler/Nli/Kernels/Gamma4/Gamma4Concave.lean` / `lean/Kepler/Text/`（后两件未搬） | γ4 二阶导闭式已落库；12 片 `ConcaveOn` 资产见下（卡 ERRATA #1 已作废） |
 | `Gamma4ConcavePieces`（V4） | `lean/Kepler/Nli/Kernels/Gamma4/Gamma4ConcavePieces.lean` | QITNPEA 12 片条件式 `ConcaveOn`（6 闭式 + 6 恒等式 + 6 归约 + 12 片定理；`a74707fb`）；剩 `hcurv` 符号证书 |
+| `CornerTable`（通用角点表） | `lean/Kepler/Nli/Core/CornerTable.lean` | `RowCert`/`checkRows`/`checkTable`/`cornerLB_two`（163 行，零 QITNPEA 依赖；`a159ee20`）；QITNPEA 首实例 `Nli/Kernels/Qitnpea/QitnpeaTable{,Core,Poly,Row}.lean`，`cornerLB_two_closed` 无外部输入、标准三；ox3q1h/ZTG 复用需自备行级引理 |
+| `qitnpeaemit`（emitter v2） | `lean/scripts/qitnpeaemit/` | Python 工具件：`jet6_v2.py`（kit 语义镜像）+ `emit_leaf_v2.py`（qB 字面量 / floor-ceil / 分支 hw6 / 精确 isqrt）+ `soundness_check.py` + 三探针生成器 + 冻结 kit 副本；单叶重发逐字节复验（`2cee63b7`） |
+| `PilotPin`（LP 单叶 pin） | `lean/Kepler/LP/PilotCM204880136538/PilotPin.lean` | `LpTerminalPin "204880136538_t0000"` 样板 + `pilotPinned`/`pilotCertified`（标准三；`b28f85ac`）；模板 `lean/scripts/lppin/`；章程 `docs/def-fix-charters/lp-id-binding/` |
 | `Ox3q1hS2aSupplyKit` / `Ox3q1hConcaveKit` / `Ox3q1hSliceRebate` | `lean/Kepler/Nli/Kernels/Ox3q1h/` | S2a/S2b 供给与凹性/切片工具 |
 | `NliWt0Corner` / `NliWt0LogKit` / `NliHminus` | `lean/Kepler/Nli/Kernels/Cell3/Wt0.lean`（两 namespace 合并）/ `lean/Kepler/Nli/Banks/Rest/NliHminus.lean` | wt0 角点/log 工具；`hminus` 窄盒 |
 | `QitnpeaTaylor6` / `QitnpeaKit6` | 快照 `qitnpea-hol2-lean-leaf-w1/` | 六变量 Taylor/Fin-6 jet/`mem_VBq6`/`pos_of_slack6`，30 条公理输出全标准三；**未入仓** |
@@ -232,6 +235,8 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
   kit-true 数值；**禁止**续调一阶 dcT2 / 52.8 MB 生成器；不得直接量产 80 叶。
 - **QITNPEA**：先把 `hev`、`hw6`、`slack6` 分别做成最小独立探针，全部通过后
   才允许重发同一首叶；六维 kit 不动；原 f1 桥另列义务。
+  **2026-11-28 状态：三探针与单叶重发均已 PASS（§10.3 6–7）；仍不自动 resume，
+  case/bank/309 叶数据不在授权内。**
 - 两条都遵守：陈述不改、零新增禁造边、原 pp/分裂/终止参数、三轮结构性止损、
   parity 超带宽只能用户明批（§7.3）。
 - **当前没有这两条的授权在飞车道；不自动 resume**（§10.4）。

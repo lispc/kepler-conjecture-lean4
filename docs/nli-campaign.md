@@ -2071,12 +2071,14 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 
 ---
 
-## 10. wt0 / QITNPEA HOL 复刻战役（2026-11-26—27；用户暂停）
+## 10. wt0 / QITNPEA HOL 复刻战役（2026-11-26—28；用户 2026-11-27 暂停，单叶门槛 28 日验证）
 
-> **当前总状态：两条均暂停，均没有 Lean 单叶 pass、没有候选 patch、没有 SORRIED 减债。**
-> 本节统一登记路线经过、有效资产与未闭合边界；实时数字不另立账本，详见
-> `priority-queue.md` §8 续1595、1597–1600、1602、1604–1605、1607–1608、1610–1611、
-> 1618–1619、1621、1625–1626、1634–1635。用户 2026-11-27 明批暂停，不自动 resume。
+> **当前总状态（2026-11-28 更新）**：wt0 仍暂停；QITNPEA 的 emitter v2 完成，
+> SAFE-CSE 重建首叶**单叶重发 pass**（0 error、`#print axioms` 标准三），但只是
+> 1 个重建叶，case/bank/债均未闭合，也没有叶/case 的 Lean 资产进 Kepler 树
+> （工具件落 `lean/scripts/qitnpeaemit/`；表通用件 `CornerTable` 是独立侧支）。
+> 用户 2026-11-27 的暂停裁决仍有效：不自动 resume、不启动量产；单叶重发只是
+> §10.4 重启门槛的验证。
 
 ### 10.1 共同口径
 
@@ -2148,9 +2150,32 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    `floor_eq_of`/`ceil_eq_of` + 分支界 `hw6` + 一元盒精确 `isqrt`（float `sqrt_outer` 在
    2^-256 加宽后不再 outer，sqrt 节点 #8 自触发 assert；`atn`/`inv` side condition
    UNRESOLVED）。`heb` 是 `slack6`+`hev` 的严格超集，不单列。
+7. **emitter v2 单叶重发（2026-11-28 `qitnpea-emitter-v2-w1`，工具件落库 `2cee63b7`）**：
+   按上一条规格实现 `jet6_v2.py` + `emit_leaf_v2.py`，把 case 13031 / N13 的同一
+   SAFE-CSE 重建首叶（416 节点）重发：
+   - 三探针正向 3/3 RC=0、负向 3/3 失败且错误数与 D 车道**逐项相同**（3/3/2）；
+   - 叶 4 模块串行 RC=0 / 0 error（444 s；峰值 9.55 GB；单文件 416 节点在 19.5 GB
+     时主动 kill，故分片 ≤ ~110 节点/模块）；
+   - `#print axioms case13031_n13_pass_v2` = `[propext, Classical.choice, Quot.sound]`；
+   - soundness 自检：11,648 通道字面量 + 44 unary + 2,905 VB/PB **0 mismatch**；
+     `v54` 与 D 的 `litKit` 逐位相同；slack **+2.03e-3**（比 v1 / D 参考低 2.28e-8）；
+   - **判词：restart gate PASSED for ONE leaf**。仍是重建叶（非原 309 认证成员），
+     case/bank/债 0 闭合；全 case 需 per-leaf box 导出或另立重建章程。
+   **新增负结果**：atn 平凡 sound 参数（`r2=0, R2=R=1`）使 slack 变 **−5.42e-3**；
+   `Fraction` 打印必须 `numerator/denominator` 成对；2^-256 尺度上 ℝ `norm_num`
+   不可靠（ℚ 可过、ℝ 变 `⊢ False`），一律 ℚ + `exact_mod_cast`。
+8. **CornerTable 通用件（2026-11-28 `nli-corner-table-w1`，落库 `a159ee20`）**：
+   把表探针的 T1–T4 折出通用 API `Kepler.Nli.CornerTable`（`RowCert` /
+   `checkRows` / `checkTable` / `cornerLB_two`），QITNPEA 表成为第一实例
+   （4 模块；8 条公开 statement 与快照逐字相同）。`checkRows_decide` =
+   `[propext]`；`cornerLB_two` / `rowComp_sound` 等标准三；新增
+   `cornerLB_two_closed` 由落库 `Gamma4Val` 引理消去三条 bracket 假设，
+   **无外部输入、标准三**。仍是两角点样本，不闭合 309 case / 13 条债。
 
-**暂停时资产**：SAFE-CSE 复放器、首叶完整 JSON 与独立重验证、六维 Taylor/kit 标准三证明。
-**暂停时边界**：Lean 单叶 0/1，case/bank 0；hev、hw6、slack6 与原 f1 桥未闭合。
+**暂停时资产**：SAFE-CSE 复放器、首叶完整 JSON 与独立重验证、六维 Taylor/kit 标准三证明；
+emitter v2 工具链（`lean/scripts/qitnpeaemit/`）、QITNPEA 表通用 API 与两角点无条件界。
+**暂停时边界**：Lean 单叶 0/1（2026-11-28 后：重建首叶 1/1 pass，仍非原认证成员），
+case/bank 0；原 f1 桥未闭。
 SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 
 ### 10.4 暂停与重启门槛
@@ -2160,6 +2185,8 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   或 52.8 MB 生成器；先给一个可审计的小表示单叶，不得直接量产 80 叶。
 - QITNPEA 若重启：先把 `hev`、`hw6`、`slack6` 分别做成最小独立探针，全部通过后才允许
   重发同一首叶；六维 kit 保持不动，原 f1 桥另列义务，不能用显式表达式 pass 冒充 bank 覆盖。
+  **2026-11-28 状态：三探针 + 同一重建首叶重发均已 PASS（§10.3 6–7），单叶门槛已满足；
+  但战役仍暂停——case/bank/原 f1 桥/309 叶数据都不在授权内，不因此自动 resume。**
 - 两条恢复后都仍须遵守：陈述不改、零新增禁造边、原 pp/分裂/终止参数、三轮结构性止损、
   parity 超带宽只能由用户明批。
 
@@ -2173,3 +2200,6 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 | QITNPEA 旧一阶外部树与 CSE 首次失败 | `/Users/zhangzhuo/c17_backup/lane_snapshots/qitnpea-hol-replay-w1/`、`/Users/zhangzhuo/c17_backup/lane_snapshots/qitnpea-hol2-cse-leaf-w1/` |
 | QITNPEA SAFE-CSE 首叶 | `/Users/zhangzhuo/c17_backup/lane_snapshots/qitnpea-safe-cse-leaf-w1/` |
 | QITNPEA 六维 kit 与未通过首叶 | `/Users/zhangzhuo/c17_backup/lane_snapshots/qitnpea-hol2-lean-leaf-w1/` |
+| QITNPEA 三探针（hev/hw6/slack6） | `/Users/zhangzhuo/c17_backup/lane_snapshots/qitnpea-hol2-probes-w1/` |
+| QITNPEA emitter v2 与重建首叶重发 | `/Users/zhangzhuo/c17_backup/lane_snapshots/qitnpea-emitter-v2-w1/` |
+| QITNPEA 表通用 API + 首实例 | `/Users/zhangzhuo/c17_backup/lane_snapshots/nli-corner-table-w1/` |

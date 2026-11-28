@@ -3,6 +3,9 @@
 > 状态：**用户 2026-11-28 明批方向 A（pin-target 升级；最终语句不变）**。
 > 本文件是章程/实施规格；代码按阶段落（章程 → 单叶 pilot → 189 infeasible
 > re-target → 42,889 bound generator）。
+> **阶段 2（单叶 pilot）2026-11-28 PASS**：`PilotPin.lean` 落库；RC=0 / 0 error /
+> 0 warning，`pilotPin`/`pilotPinned`/`pilotCertified` 全标准三；负向 N1–N5 与
+> ERRATA E1–E5 见 §8.1、§12。
 > 对象：`lean/Kepler/Text/LP/LPCert.lean:61` 的 `LpTerminalCertified`、
 > `:77` 的 `LpTerminalInfeasibleCertified`，以及 LP 骨架叶
 > **42,889 bound + 189 infeasible**（`LPIds.lean` 43,078 个 id）。
@@ -61,29 +64,46 @@ def LpTerminalCertifiedPinned (id : String) : Prop := Nonempty (LpTerminalPin id
 
 `LpTerminalPin.toCertified : LpTerminalPin id → LpTerminalCertified id` 已证。
 
-### 3.2 infeasible（本 DEF-FIX 新增，落 `LPSchema.lean`）
+### 3.2 infeasible（**已存在，直接采用**：`LPSchemaFarkas.lean:179`）
+
+> **ERRATA E2（2026-11-28 pilot 实测）**：本节原写的裸 `c : LpFarkasCore / check`
+> 版本不落地。仓内已有更强的记录级形状（abbrev 实例化同一泛型壳
+> `LpInfeasPin id LpInfeasCert LpInfeasCheck`，零第二套 id 机制）：
 
 ```lean
-structure LpTerminalInfeasiblePin (id : String) where
-  graphId : String
-  ti : Nat
-  idCanonical : id = lpRecordId graphId ti
-  c : LpFarkasCore
-  check : farkasCheck c = true
+structure LpInfeasCert where
+  case : LpTerminalCase          -- 记录原案（precision/infeasible 旗标/约束/目标/界）
+  core : LpFarkasCore            -- Farkas 内核核
 
-def LpTerminalInfeasibleCertifiedPinned (id : String) : Prop :=
+def LpInfeasCheck (c : LpInfeasCert) : Prop :=
+  c.case.infeasible = true ∧ farkasCheck c.core = true
+
+abbrev LpTerminalInfeasiblePin (id : String) :=
+  LpInfeasPin id LpInfeasCert LpInfeasCheck
+
+def LpTerminalInfeasiblePinned (id : String) : Prop :=
   Nonempty (LpTerminalInfeasiblePin id)
 ```
 
-`LpTerminalInfeasiblePin.toCertified` 与 `...Pinned.toCertified` 为单行转发；
-`AllLpTerminalInfeasibleCertifiedPinned.toCertified` 镜像 bound 侧。
+`toCertified` / `toInfeasExists` 已在该文件证毕；pin 的 `case` 字段是
+**记录原案**（比裸 Farkas core 强）。189 叶的缺口是 **`case : LpTerminalCase`
+的全量字面量**（现有 `T*` 模块只有 rows/rhs/mults），不是 pin 形状。
 
 ## 4. 叶契约与最终语句
 
 - 42,889 条 bound 骨架叶：声明目标从 `LpTerminalCertified "<id>"`
   改为 `LpTerminalCertifiedPinned "<id>"`；闭合 = 产物模块的
-  `def pin : LpTerminalPin "<id>"` + 单行 `LpTerminalPin.toCertified pin`。
-  数据未到的叶仍保留 `sorry`，只是目标改为 pinned 形。
+  `def pin : LpTerminalPin "<id>"` + 叶内 `⟨pin⟩`。数据未到的叶仍保留
+  `sorry`，只是目标改为 pinned 形。
+  **ERRATA E3**：单行 `LpTerminalPin.toCertified pin` 是**冻结目标**的桥，
+  不是 pinned 叶的闭合；`toCertified` 只出现在片装配层的冻结转发。
+- **ERRATA E1（pilot 实测，阶段 4 的硬前提）**：174 个骨架文件每个都自带
+  片装配 `lpAll<Chunk> : AllLpTerminalCertified <ids>`（真实 ~250 条 `exact`
+  分发，非 sorry）。旧装配末条 `· exact lpT<last>` 能过，**全靠旧谓词体不含
+  id 的 defeq**；pinned 叶下该 defeq 消失。生成器必须同时发 pinned 片装配
+  （`lpAll<Chunk>Pinned`，末条 `rcases hid with rfl | hnil`）与冻结桥
+  `theorem lpAll<Chunk> := AllLpTerminalCertifiedPinned.toCertified lpAll<Chunk>Pinned`，
+  否则 `LPAll` 全链断。模板见 `lean/scripts/lppin/pin_emit.lean.tmpl` 发件 2。
 - 189 条 infeasible 叶：目标从 `LpTerminalInfeasibleCertified` 改为
   `LpTerminalInfeasibleCertifiedPinned`；用已有 Farkas core 构造 pin，
   逐条重定向（机械改写 + 编译）。
@@ -100,6 +120,7 @@ def LpTerminalInfeasibleCertifiedPinned (id : String) : Prop :=
    `dual_check`/`gamma_lt` 之外，增发 `graphId`、`ti`、`idCanonical`（`decide`）
    与 `def pin : LpTerminalPin "<id>"`；叶文件只写 `LpTerminalPin.toCertified pin`。
 2. 174 个骨架文件由生成器整批重发（不是手改 42,889 次）；`LPIds.lean` 不变。
+   每个文件同时发 **pinned 叶 + pinned 片装配 + 冻结桥**（ERRATA E1）。
 3. `LPAll.lean`：注册表升级为 `AllLpTerminalCertifiedPinned`（bound）+
    `AllLpTerminalInfeasibleCertifiedPinned`（infeasible），再用两条
    `toCertified` 转发到冻结注册表。
@@ -138,26 +159,50 @@ def LpTerminalInfeasibleCertifiedPinned (id : String) : Prop :=
 - 全链：`lpArchiveCertificates`/`lpArchiveCertificatesDebt` 源字节不变；
   `check_acceptance_targets`/`sorry_census` 七项 pin 不变。
 
+### 8.1 阶段 2 实测（`lp-pin-1c-w1`，2026-11-28）
+
+- **pin 构造**：`lean/Kepler/LP/PilotCM204880136538/PilotPin.lean`（49 行）；
+  `idCanonical := by decide` 一次通过；`pilotPin` / `pilotPinned` /
+  `pilotCertified` 三条均 `[propext, Classical.choice, Quot.sound]`，0 error /
+  0 warning / 0 sorry。
+- **单价**：PilotPin 4.88 s / 5.64 GB / 19,720 B olean；从零全链（LPFarkas
+  2.60 + LPCert 13.15 + LPSchema 4.18 + Data 54.51 + Assembly 44.87 + PilotPin
+  4.88）124.19 s。`LPIds` 单件 118.15 s / 18.44 GB / 71.4 MB olean：阶段 4
+  开工前须单槽编一次。
+- **负向**：N1 错 id 直接使用 = 类型错误（`LpTerminalPin "<id0>"` vs expected
+  `"<id1>"`）；N2 错 `idCanonical` = `decide` 证伪；N3 另一 graphId 的 pin
+  不可互换；N4 反命题 `decide` 可证；N5 **诚实边界**：pin 只钉 id↔(graphId,ti)，
+  不钉 payload 归属——`LPCert` NEEDS ②（LP 数据语义）仍在本 DEF-FIX 之外
+  （**ERRATA E4**：阶段 4 验收不得据 pin 关闭 NEEDS ②）。
+- **infeasible 形状**：用真实 `Kepler.LP.T161847242261t0082` 的 `rowCore` /
+  `row_check` 灌 `LpTerminalInfeasiblePin`，RC=0 / 标准三（3.60 s）；缺
+  `case : LpTerminalCase` 全量字面量（见 §3.2 ERRATA E2）。
+- **环境**：主仓 `.lake-432/.../shadow/` 有 4 条指向 4.36 `.lake` 的符号链接，
+  copy 式开池会继承；开池后应删 `pool/shadow` 并核查 `find -type l` = 0
+  （**ERRATA E5**）。
+
 ## 9. 回滚
 
-单 commit 回滚：恢复 42,889 叶目标、189 叶目标、生成器与 `LPSchema.lean`
-的 infeasible pin；`LpTerminalCertified`/`LpTerminalInfeasibleCertified`
-旧定义与 `LPAll` 转发保持向后兼容（pin 层是加法）。
+单 commit 回滚：删除 `PilotPin.lean`（阶段 2）；阶段 3/4 再随生成器回滚。
+`LpTerminalCertified`/`LpTerminalInfeasibleCertified` 旧定义与 `LPAll` 转发
+保持向后兼容（pin 层是加法）。
 
 ## 10. 分阶段
 
 1. **章程**（本文件）——零 Lean。
-2. **`lp-pin-1c-w1`**：单叶 pin pilot + 单价/形状/负向证据（Lean，≤1）。
-3. **189 infeasible re-target**：pin + 重定向（Lean，机械）。
-4. **42,889 bound generator**：生成器 + 叶目标 + `LPAll` 转发（Lean/生成器；
-   LP 数据仍等重跑）。
+2. **`lp-pin-1c-w1`**：单叶 pin pilot + 单价/形状/负向证据（Lean，≤1）——
+   **完成 2026-11-28 PASS**（§8.1）。
+3. **189 infeasible re-target**：pin + 重定向（Lean，机械）；前置 = 逐记录
+   `case` 字面量。
+4. **42,889 bound generator**：生成器 + 叶目标 + pinned 片装配 + 冻结桥 +
+   `LPAll` 转发（Lean/生成器；LP 数据仍等重跑）。
 5. **LP 数据/覆盖桥**：deferred-compute，另案。
 
 ## 11. 开放项
 
-- `LpFarkasCore` 是否已有稳定字段形状（`farkasCheck` 的输入）；若无，pin 的
-  `c` 字段按现有 `∃ c, farkasCheck c = true` 原样。
+- 189 infeasible 的 `case : LpTerminalCase` 全量字面量不在 pin 形状内；需
+  生成器从 `parse_lpcert` 解码或另立数据导出。
 - 是否在 pin 上再加图/LP 数据的哈希字段（全数据绑定）——本 DEF-FIX 不做，
-  留作后续；当前 pin 只钉 id/graph/ti。
+  留作后续；当前 pin 只钉 id/graph/ti（N5 边界）。
 - 生成器物化 policy（42,889 叶是否继续 tracked）由编排者按 F 的 3 个审批点
   单独决定，不在本 DEF-FIX 内。
