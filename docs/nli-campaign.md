@@ -2132,14 +2132,24 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
   （HOL 单调塌缩 + 导数剪枝；源码锚 informal_search.hl:266 / m_verifier.hl:798 /
   recurse.hl:189）解释；**单叶我们反快 HOL 13–15×**（Rule P 27–31 s vs 中位
   404.6 s；R3 两债按各自 HOL 中位为 11.9× / 6.5×，见 11-28 ERRATA）；③ elaboration 税只对 LP 数据字面量（66 s/叶）与生成码体量成立。
-- **红旗（扣机制残差，全在 ②b 单叶证力）**：R1 RQWUDDU **~2,780×**（HOL 两顶层
-  split、10,194 Taylor 终端叶 + 10,192 普通 glue、零 convex glue，945.4+479.2 s [exact]；
-  旧「两终端叶」口径见 pq 续1341勘误）；R2 QITNPEA1 族 **248–1,271×**（HOL idv 模板债
-  ≤31 条 prep Time/≤4.5 h [exact]；终端数须逐案恢复，fat1 urban=2,948）；R3 IYOUOBF/RIBCYXU sym **≥187.5–268.5×**
-  （400k 节点下界；原 98–137× 为 pre-fix/200k 口径；**2026-11-28 实测否定切维候选**：
-  `--gsplit2` ≤3.4% 且反号；HOL 同为 widest-dim + midpoint，差异在 `Cell_pass` 二阶
-  Taylor + `Result_mono` 叶塌缩）；R4 mild = wt1 一阶 2,902 叶
-  已被二阶塔 A′ 自愈（kit 数学第一次救场的已发生实例）。
+- **红旗（扣机制残差，全在 ②b 单叶证力；2026-11-29 复核）**：
+  - **R1 RQWUDDU ~2,780×**（HOL 两顶层 split、10,194 Taylor 终端叶 + 10,192 普通
+    glue、零 convex glue，945.4+479.2 s [exact]；旧「两终端叶」口径见 pq 续1341勘误）。
+    **现状不变**：P0 三探针全 NO-GO，旁路关闭、R1 归档；真实 result_tree 未恢复。
+  - **R2 QITNPEA1 族 248–1,271× → 约 138×（mass [EST]）**：sound 覆盖修正为
+    **312/311**（原 309/308 是 CSE 污染叶数）；emitter v2 单叶 444 s / 9.55 GB PASS；
+    312 叶 ≈38.5 h 串行 / 12.8 h@3、3.4 GB ⇒ ≈138× HOL；kit atn 13 blocked、
+    f1 桥未闭、case/bank 0；**暂停**。fat1 8 条 prep Time ≠ 8 终端叶（urban 2,948 pass
+    + 2,940 glue），原内部 result_tree 不可恢复，UNRESOLVED。
+  - **R3 IYOUOBF/RIBCYXU sym ≥187.5–268.5×**（400k 节点下界；原 98–137× 为
+    pre-fix/200k 口径；2026-11-28 切维候选 NO-GO：`--gsplit2` ≤3.4% 且反号；
+    HOL 同为 widest-dim + midpoint，差异在 `Cell_pass` 二阶 Taylor + `Result_mono`
+    叶塌缩）；Rule P 下界两债合计 **≥4,142 h**；无闭包。
+  - **R4 wt1 = CLOSED**（2026-11-26 `4bcbd7ad`）：一阶 2,902 叶被二阶塔 A′ 自愈，
+    SORRIED 49→48；不再是红旗。
+  - **R5（新）wt0 ≈73×**：单叶 134.34 s vs HOL **整 cell** 147.508 s（80 pass/79 glue）
+    ⇒ 每 pass 1.84 s，约 **73×**；整 cell [EST] 2.99 h；D3 11.4×。
+    **旧“0.91× 同量级”是单叶 vs 整 cell 的错比，ERRATA**；bridge `fTop_eq` 1 error。
 - **kit 裁决**：**K1 引理族整合件条件 GO**——整合已落库资产（Gamma4Deriv1–8 /
   d2 对角闭式 + 凹桥 / FhbFloorMono / V5 角点链 / peel 模板），唯一新数学 =
   d2 混合偏导闭式族（~2–4 车道日含 pilot）；入口 = **FHBa H1 落地时顺手收口**
@@ -2228,6 +2238,15 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    `floor_div_eq_of`/`ceil_div_eq_of` + `hw3` 分支界 + `hslack`；单叶 PASS 标准三
    只算 RECONSTRUCTED-LEAF 机制样例，不做 sibling/nocse/glue/80 叶/bank/Assembly；
    D3 仍 >2× 时不落库。SORRIED −0。
+   **收线（2026-11-29）**：264 节点叶 3 模块 **PASS**（编排者独立复编 134.34 s /
+   8.44 GB / 0 error；`wt0_leaf_pass` 标准三、零 sorryAx；oleans 37,903,376 +
+   52,236,808 + 64,612,584 B）。**D3 = 11.4× HOL 314,875 B**；**D5 ≈73×**——
+   HOL `147.508340 s` 是**整 cell 80 pass/79 glue**（`urban stdout`：pass=80、
+   glue=79），我方 134.34 s 是**单叶**；同口径每 pass 1.84 s vs 134.34 s，
+   整 cell [EST] 2.99 h。**旧“0.91× 同量级”是单叶 vs 整 cell 的错比，D5 也
+   OVER-BAND，已入 pq §8 ERRATA。** 六维桥 `wt0_13067_LLLLLLLL_pass` 仍 1 error
+   （`fTop_eq`）；1/80 pass、0/79 glue；不闭债、不落库；下一步
+   `wt0-bridge-w1` + 2 叶 sibling/glue pilot。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。
