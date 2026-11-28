@@ -177,7 +177,7 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 | `NliBanksZTGIJCF4{Dih,G4Residual,Bounds}` | `lean/Kepler/Nli/Banks/Ztg/` | ZTGIJCF4 角点/二阶/界套件 |
 | `ZTGJoint0000*` | `lean/Kepler/Nli/Kernels/Ztg/`（Bank/Box/Concave/Continuous/Corners/CornersHM/CornersK/CornersP/MainSecond/Kit；P6 搬入）+ `lean/Kepler/Text/`（`DihSecond` 等未搬件） | γ4/dihY 联合对象；96 角 + L1 支撑已落库 |
 | `ZTGTrioCorners`（trio 角层） | `lean/Kepler/Nli/Kernels/Ztg/Trio/ZTGTrioCorners.lean` | 36 角 + 144 项式 + 329 转移（509 decl；`54c45b67`）；176 rep 正确、199 代作废 |
-| `ZTGTrioSecond` / `ZTGTrioBank` / `ZTGTrioConcave`（trio 导数与装配） | `lean/Kepler/Nli/Kernels/Ztg/Trio/` | C1 `w=2` 一/二阶导 + 连续（457 行）；36 角条件式 bank + 置换转移（347 行）；`ZtgTrioSigns` 8 字段与三条债级 `_of_signs`（702 行）；48/48 标准三（`fb114ed1`）；8 符号未证 |
+| `ZTGTrioSecond` / `ZTGTrioBank` / `ZTGTrioConcave`（trio 导数与装配） | `lean/Kepler/Nli/Kernels/Ztg/Trio/` | C1 `w=2` 一/二阶导 + 连续（457 行）；36 角条件式 bank + 置换转移（347 行）；`ZtgTrioSigns` 8 字段与三条债级 `_of_signs`（702 行）；48/48 标准三（`fb114ed1`）；8 符号未证；**`ZTGTrioSignsCert`（1,710 行/1.06 MB，512 叶 `HullTreeC`，`ztgVolY2_y6_scaled_le` 全盒，独立复编 3,724 s/8.17 GB/olean 9,105,128 B）与 `ZTGTrioSignsBridge`（139 行，`ZtgTrioScaledSigns`→`ZtgTrioSigns`→3 债，6/6 标准三）落库 `0f325dd5`；8/8 数学成立、0/8 真证；96 张路线被 24/32 负界证伪** |
 | `NliBanks9.boxInf_le_of_piecewise_concave` | `lean/Kepler/Nli/Banks/Rest/NliBanks9.lean:221` | 逐片凹性 → 盒下界归约骨架；`#print axioms` 标准三（:265） |
 | `Gamma4Concave` / `Gamma4DerivSecond` / `ZTGJoint0000DihSecond` | `lean/Kepler/Nli/Kernels/Gamma4/Gamma4Concave.lean` / `lean/Kepler/Text/`（后两件未搬） | γ4 二阶导闭式已落库；12 片 `ConcaveOn` 资产见下（卡 ERRATA #1 已作废） |
 | `Gamma4ConcavePieces`（V4） | `lean/Kepler/Nli/Kernels/Gamma4/Gamma4ConcavePieces.lean` | QITNPEA 12 片条件式 `ConcaveOn`（6 闭式 + 6 恒等式 + 6 归约 + 12 片定理；`a74707fb`）；剩 `hcurv` 符号证书 |

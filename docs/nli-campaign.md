@@ -909,6 +909,25 @@
   - **下一车道载体（建议）**：不要签整条表达式的 TM/区间，签
     **“分量·√Δ 的标量多项式”**，用 `checkPosTMHull`（无 sqrt/div、
     `TMParams.empty`）+ `SignCert.mono/glue` 组合。
+- **2026-11-28 `ztg-trio-signs-w2`（PARTIAL：8/8 数学成立、0/8 真证；1 张全盒 vol 证书 + 条件桥；96 张路线证伪；落库 `0f325dd5`）**：
+  快照 `~/c17_backup/lane_snapshots/ztg-trio-signs-w2/`；patch 只新增两个文件。
+  - **8 条符号义务全部为真**：124 采样/region、mpmath 40 dps；6 条 `f''·√Δ`
+    inf/sup ∈ [−6.48,−1.65]，2 条 `f'·√Δ` ∈ [+0.271,+5.35]，最紧余量 **+0.2710**
+    （y2mono lo/lo）。⇒ `ZtgTrioSigns` 成立，缺的是证书成本。
+  - **全盒 vol 证书**：`ztgVolY2_y6_scaled_le` 在 `ztgBox 1 0 0 0` 全盒上，
+    512 叶 / 895 节点 `HullTreeC`，RC=0 / 0 error，8 条公理 6 标准三 +
+    `volTree_6_covers`/`volTree_6_box` = `[propext, Quot.sound]`，零 `sorryAx`；
+    独立复编 3,724 s / 8.17 GB / olean 9,105,128 B（源码 1,710 行 / 1.06 MB）。
+  - **条件桥**：`ZtgTrioSignsBridge.lean`（139 行）把 `ZtgTrioScaledSigns`（8 条
+    无根式 scaled 义务）→ `ZtgTrioSigns` → 三条债级 `_of_scaled`；6/6 标准三，
+    3.63 s / 5.87 GB / olean 74,592 B。剩余数学内容 = 8 条 scaled 义务。
+  - **负结果（方法级）**：前车道“24 region × 4 片 ≈96 张”不可落地——各片独立
+    矩形上界在 32 个 region/分支里 **24 个 ≥0**（最大 +4.10），因 `vol` 与 `SD`
+    强负相关；合并 `vol+SD` 分子 ≥1.6e5 单项式（SD 40,206 / DihY2 1,759 / vol 77）
+    ⇒ 本机不可行。`SD` 是唯一硬墙；下一步 = AGENTS §8 考古 HOL/Isabelle 的
+    `dih_y`/`sol_y` 对称恒等式，把 12 个 `DihY2` 折叠成 2–3 个；`f'` 两条 mono
+    的 scaled 正规形未验证。
+  - **三债未闭**：Assembly 仍 `sorryAx`，与基线逐字同；D3 未动；SORRIED −0。
 - **2026-11-28 `ztg-bernstein-pre-w1`（零 Lean；解耦-4/W3 精确有理 Bernstein 预认证）**：
   快照 `~/c17_backup/lane_snapshots/ztg-bernstein-pre-w1/`；主仓零改动、零 Lean。
   - **A：解耦-4 的 36 片 hstep 整盒（6-D）`f''≤0` = UNRESOLVED（当前表示 =
