@@ -31,6 +31,7 @@ Contents
 No `axiom` / `sorry` / `admit` / `native_decide`; every declaration is audited
 at the tail (standard three only).
 -/
+import Kepler.Nli.Core.Monotone
 import Kepler.Text.IneqClosureDefs
 
 set_option maxHeartbeats 2000000
@@ -40,20 +41,10 @@ open Kepler.Text
 open Filter
 open scoped Topology
 
-/-! ## 0. Generic helper -/
+/-! ## 0. Generic helper
 
-/-- `f` with `f 0 = 0` and `f' ≥ 0` on `[0,∞)` is nonnegative there. -/
-theorem nb12_nonneg_of_deriv {f : ℝ → ℝ}
-    (hC : Continuous f) (hD : Differentiable ℝ f) (h0 : f 0 = 0)
-    (hd : ∀ x : ℝ, 0 ≤ x → 0 ≤ deriv f x) : ∀ s : ℝ, 0 ≤ s → 0 ≤ f s := by
-  have hmono : MonotoneOn f (Set.Ici 0) :=
-    monotoneOn_of_deriv_nonneg (convex_Ici (0 : ℝ)) hC.continuousOn hD.differentiableOn
-      (fun x hx => by
-        have hlt : 0 < x := by simpa [interior_Ici, Set.mem_Ioi] using hx
-        exact hd x hlt.le)
-  intro s hs
-  have h := hmono (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr hs) hs
-  rwa [h0] at h
+`nb12_nonneg_of_deriv` now lives in `Kepler.Nli.Core.Monotone` (same full name);
+this module imports it from there. -/
 
 /-! ## 1. Series brackets for `arctan` and `artanh` -/
 
@@ -69,29 +60,6 @@ theorem nb12_arctan_le_self {s : ℝ} (hs : 0 ≤ s) : Real.arctan s ≤ s := by
         (hasDerivAt_id x).sub (Real.hasDerivAt_arctan x)
       rw [hderiv.deriv]
       have : 1 - 1 / (1 + x ^ 2) = x ^ 2 / (1 + x ^ 2) := by
-        field_simp
-        ring
-      rw [this]
-      positivity) s hs
-  linarith
-
-/-- `s - s³/3 ≤ arctan s` for `s ≥ 0`. -/
-theorem nb12_arctan_ge_sub {s : ℝ} (hs : 0 ≤ s) :
-    s - s ^ 3 / 3 ≤ Real.arctan s := by
-  have h := nb12_nonneg_of_deriv (f := fun x : ℝ => Real.arctan x - x + x ^ 3 / 3)
-    (hC := Real.continuous_arctan.sub continuous_id |>.add (continuous_pow 3 |>.div_const 3))
-    (hD := Real.differentiable_arctan.sub differentiable_id |>.add (differentiable_pow 3 |>.div_const 3))
-    (h0 := by simp)
-    (hd := by
-      intro x _
-      have hderiv : HasDerivAt (fun y : ℝ => Real.arctan y - y + y ^ 3 / 3)
-          (1 / (1 + x ^ 2) - 1 + x ^ 2) x := by
-        have h3 : HasDerivAt (fun y : ℝ => y ^ 3 / 3) (x ^ 2) x := by
-          have := (hasDerivAt_pow 3 x).div_const 3
-          simpa [pow_succ] using this
-        exact ((Real.hasDerivAt_arctan x).sub (hasDerivAt_id x)).add h3
-      rw [hderiv.deriv]
-      have : 1 / (1 + x ^ 2) - 1 + x ^ 2 = x ^ 4 / (1 + x ^ 2) := by
         field_simp
         ring
       rw [this]

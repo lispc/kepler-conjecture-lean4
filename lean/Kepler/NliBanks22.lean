@@ -1,3 +1,4 @@
+import Kepler.Nli.Core.Sqrt2
 import Kepler.NliBanks20
 
 set_option maxHeartbeats 16000000
@@ -6,12 +7,6 @@ namespace Kepler.NliBanks22
 open Kepler.Text
 open Kepler.NliBanks19
 open Kepler.NliBanks20
-
-theorem wt2a_sqrt2 : (1.41421356 : ℝ) ≤ Real.sqrt 2 ∧ Real.sqrt 2 ≤ 1.4142136 := by
-  refine ⟨Real.le_sqrt_of_sq_le ?_, ?_⟩
-  · norm_num
-  · rw [Real.sqrt_le_left (by norm_num : (0:ℝ) ≤ 1.4142136)]
-    norm_num
 
 theorem wt2a_sqrt8 : (2.82842712 : ℝ) ≤ Real.sqrt 8 ∧ Real.sqrt 8 ≤ 2.82842713 := by
   refine ⟨Real.le_sqrt_of_sq_le ?_, ?_⟩

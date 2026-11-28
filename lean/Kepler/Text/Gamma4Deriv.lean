@@ -25,6 +25,7 @@ The reduction of `gamma4fgcy` monotonicity to these partials (the `volY`,
 `solY`, `dihY`, `lmfun` chain and its sign analysis) is NOT done here; see
 `DELIVERY.md` for the exact next-wave starting point.
 -/
+import Kepler.Nli.Core.Monotone
 import Kepler.Text.Gamma4SharpRoute
 set_option maxHeartbeats 4000000
 open Filter
@@ -100,16 +101,6 @@ theorem g4d_delta_ident_x6 (x1 x2 x3 x4 x5 x6 : ℝ) :
   ring
 
 /-! ## Elementary `HasDerivAt` atoms -/
-
-/-- Derivative of a quadratic, in the `a*(q*q) + (b*q+c)` normal form. -/
-private theorem hasDerivAt_quad (a b c x : ℝ) :
-    HasDerivAt (fun q : ℝ => a * (q * q) + (b * q + c)) (a * (x + x) + b) x := by
-  have h1 : HasDerivAt (fun q : ℝ => q * q) (x + x) x := by
-    exact HasDerivAt.congr_deriv
-      ((hasDerivAt_id x).mul (hasDerivAt_id x)) (by norm_num)
-  have h2 : HasDerivAt (fun q : ℝ => b * q + c) (b * 1 + 0) x :=
-    ((hasDerivAt_id x).const_mul b).add (hasDerivAt_const (x := x) (c := c))
-  exact HasDerivAt.congr_deriv ((h1.const_mul a).add h2) (by norm_num)
 
 /-- Derivative of an affine function. -/
 private theorem hasDerivAt_affine (a b x : ℝ) :

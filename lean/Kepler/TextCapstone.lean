@@ -44,8 +44,6 @@ import Kepler.Graphs.RelativeCompleteness
 import Kepler.Graphs.Rotation
 import Kepler.Graphs.RotationLemmas
 import Kepler.Graphs.Tame
-import Kepler.NliBanks11
-import Kepler.NliBanks5
 import Kepler.Statement
 import Kepler.Text.AffGtCut
 import Kepler.Text.AzimBridge

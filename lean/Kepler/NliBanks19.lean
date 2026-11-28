@@ -9,6 +9,7 @@ certificate is the y6/y5 walk + the 1D y4 bracket battery (see the lane
 route map).  No `axiom` / `sorry` / `admit` / `native_decide`; audited at
 the tail.
 -/
+import Kepler.Nli.Core.Sqrt2
 import Kepler.NliBanks11
 import Kepler.NliBanks13
 import Kepler.NliBanks17  -- hminus envelope
@@ -138,13 +139,6 @@ theorem nb19_h0cut_lfun_nonneg {y : ℝ} (h : 0 ≤ y) : 0 ≤ h0cut y * lfun (y
 theorem nb19_ups_eq (a b c : ℝ) :
     upsX (a * a) (b * b) (c * c) = 4 * (b * b) * (c * c) - (a * a - b * b - c * c) ^ 2 := by
   rw [upsX]
-  ring
-
-/-- The three-coordinate Delta of the wt2A family at three squares. -/
-theorem nb19_dlt_eq (a b c : ℝ) :
-    deltaX (a * a) 2 (b * b) 2 (c * c) 2
-      = 2 * upsX (a * a) (b * b) (c * c) - a * a * (b * b) * (c * c) := by
-  rw [deltaX, upsX]
   ring
 
 /-- `upsX > 0` on the wt2A Lean box `y4,y5 ∈ [2hminus, √8]`, `y6 ∈ [2, 2hminus]`. -/
