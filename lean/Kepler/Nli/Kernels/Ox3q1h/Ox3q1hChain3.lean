@@ -15,8 +15,8 @@ Chain (top to bottom):
      is the grid-refinement batch's obligation.
 -/
 import Mathlib
-import Kepler.Text.Ox3q1hConcaveKit
-import Kepler.Text.Ox3q1hSliceRebate
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hConcaveKit
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hSliceRebate
 
 open Set Filter Topology
 

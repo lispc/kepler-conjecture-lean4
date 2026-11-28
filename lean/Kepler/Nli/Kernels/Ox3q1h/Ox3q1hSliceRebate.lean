@@ -14,7 +14,7 @@ The numeric side (per-box, per-slot dyadic `K` envelopes on
 lane's obligation: this file contains no numeric data.
 -/
 import Mathlib
-import Kepler.Text.Ox3q1hRebate
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hRebate
 
 open Set
 

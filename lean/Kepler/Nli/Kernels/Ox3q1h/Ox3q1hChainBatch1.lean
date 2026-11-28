@@ -11,7 +11,7 @@ Structure (five-part, per landed Chain3 062c1799):
 All chains conclude `B_i - ∑ R_i ≤ f x` under hypotheses hsl/hK0/hcorner.
 -/
 import Mathlib
-import Kepler.Text.Ox3q1hChain3
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hChain3
 
 open Set Filter Topology
 

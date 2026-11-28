@@ -19,7 +19,7 @@ an m-split coordinate lies in the box.
 No numeric data; no `sorry`/`axiom`/`native_decide`.
 -/
 import Mathlib
-import Kepler.Text.Ox3q1hSliceRebate
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hSliceRebate
 
 open Set Filter Topology
 

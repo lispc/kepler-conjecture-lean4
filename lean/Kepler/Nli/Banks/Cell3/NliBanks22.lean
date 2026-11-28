@@ -1,5 +1,5 @@
 import Kepler.Nli.Core.Sqrt2
-import Kepler.NliBanks20
+import Kepler.Nli.Banks.Cell3.NliBanks20
 
 set_option maxHeartbeats 16000000
 

@@ -1,4 +1,4 @@
-import Kepler.NliBanks5
+import Kepler.Nli.Banks.Rest.NliBanks5
 
 /-!
 Kepler.NliBanks6 — W3 lane `nli-unknown-w3`, task 3 (GCKBQEA), part 1.

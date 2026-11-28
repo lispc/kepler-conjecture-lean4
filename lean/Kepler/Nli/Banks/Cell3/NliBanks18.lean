@@ -5,9 +5,9 @@ tags [Sharp; Eps 1.0e-8]) closed by hand math.
 
 No `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 -/
-import Kepler.NliBanks11
-import Kepler.NliBanks13
-import Kepler.NliBanks17  -- hminus envelope (math5-w4 sqrt8 groundwork)
+import Kepler.Nli.Banks.Cell3.NliBanks11
+import Kepler.Nli.Banks.Rest.NliBanks13
+import Kepler.Nli.Banks.Rest.NliBanks17  -- hminus envelope (math5-w4 sqrt8 groundwork)
 
 set_option maxHeartbeats 4000000
 

@@ -1,4 +1,4 @@
-import Kepler.NliBanks25
+import Kepler.Nli.Banks.Cell3.NliBanks25
 
 set_option maxHeartbeats 16000000
 

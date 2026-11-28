@@ -11,7 +11,7 @@ corner184/{KENV,CONJ_TABLE,BOXES_EXACT}.tsv by scripts/emit_chain.py;
 no value is hand-written. No new sorry/axiom/native_decide.
 -/
 import Mathlib
-import Kepler.Text.Ox3q1hChainBatch5
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hChainBatch5
 
 open Set Filter Topology
 

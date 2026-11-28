@@ -1,4 +1,4 @@
-import Kepler.NliBanks3
+import Kepler.Nli.Banks.Rest.NliBanks3
 
 /-!
 Kepler.NliBanks5 — W3 lane `nli-unknown-w3`, tasks 1–2.

@@ -60,7 +60,7 @@ transcendental minimisation kit that does not exist in the tree.
 No `sorry`/`axiom`/`native_decide`; every declaration is axiom-audited at the
 end of the file.
 -/
-import Kepler.NliBanks17
+import Kepler.Nli.Banks.Rest.NliBanks17
 
 set_option maxHeartbeats 1000000
 

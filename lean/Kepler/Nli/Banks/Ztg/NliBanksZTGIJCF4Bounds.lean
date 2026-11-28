@@ -11,7 +11,7 @@ verified).
 
 No `sorry`/`axiom`/`native_decide`; every declaration is axiom-audited.
 -/
-import Kepler.NliBanksZTGIJCF4Route
+import Kepler.Nli.Banks.Ztg.NliBanksZTGIJCF4Route
 
 set_option maxHeartbeats 1000000
 

@@ -25,7 +25,7 @@ the five-digit templates cannot resolve the new endpoints.  After substituting
 and `R` a cubic that is positive on `[0, T]` with margin `≈ 0.3`; the tiny
 margin lives **only** in the rational constant `c₀`.
 -/
-import Kepler.NliBanks17
+import Kepler.Nli.Banks.Rest.NliBanks17
 
 set_option maxHeartbeats 4000000
 

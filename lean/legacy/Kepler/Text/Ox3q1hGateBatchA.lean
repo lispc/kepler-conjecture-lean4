@@ -11,11 +11,11 @@ Data cross-check passed at emit time: premise endpoints vs BOXES_EXACT,
 1104/1104 exact-Fraction equalities (0 mismatch).
 Generator: scripts/emit_gate.py. No new sorry/axiom/native_decide.
 -/
-import Kepler.Text.Ox3q1hChainBatch6
-import Kepler.Text.Ox3q1hChainBatch1
-import Kepler.Text.Ox3q1hLin46
-import Kepler.Text.Ox3q1hChainSplit1
-import Kepler.Text.Ox3q1hChainSplitKit
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hChainBatch6
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hChainBatch1
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hLin46
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hChainSplit1
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hChainSplitKit
 
 open Set Filter Topology
 

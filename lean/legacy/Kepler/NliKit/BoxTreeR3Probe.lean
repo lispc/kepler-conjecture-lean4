@@ -26,8 +26,8 @@ G-3 stands: decide-ization of the full wt2A leaf predicate (hd fold +
 norm_num margin) is NOT attempted here; the decide layer is the closed ℤ
 data certificate.
 -/
-import Kepler.NliKit.BoxTree
-import Kepler.NliBanks20
+import Kepler.Nli.Kernels.BoxTree.BoxTree
+import Kepler.Nli.Banks.Cell3.NliBanks20
 
 set_option maxHeartbeats 1000000
 

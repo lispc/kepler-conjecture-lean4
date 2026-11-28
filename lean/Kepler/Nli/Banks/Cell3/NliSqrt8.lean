@@ -35,9 +35,9 @@ No new `axiom`/`sorry`/`native_decide`; consumed pieces all landed and
 axioms-clean (`NliBanks11`, `NliBanks17`, `NliBanks20`).
 -/
 import Kepler.Text.PackingAuto21
-import Kepler.NliBanks11
-import Kepler.NliBanks17
-import Kepler.NliBanks20
+import Kepler.Nli.Banks.Cell3.NliBanks11
+import Kepler.Nli.Banks.Rest.NliBanks17
+import Kepler.Nli.Banks.Cell3.NliBanks20
 
 set_option maxHeartbeats 8000000
 

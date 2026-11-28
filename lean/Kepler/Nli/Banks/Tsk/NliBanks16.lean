@@ -14,7 +14,7 @@ Assembly of the eight slot bounds proved in `Kepler.NliBanks15`:
 No `sorry`, no `axiom`, statement untouched (this proves the *first* disjunct on the whole
 box; the `deltaX < 0` branch is never used).
 -/
-import Kepler.NliBanks15
+import Kepler.Nli.Banks.Tsk.NliBanks15
 
 namespace Kepler.NliBanks16
 open Kepler.Text

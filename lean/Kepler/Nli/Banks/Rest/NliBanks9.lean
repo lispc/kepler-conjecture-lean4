@@ -1,4 +1,4 @@
-import Kepler.NliBanks3
+import Kepler.Nli.Banks.Rest.NliBanks3
 
 /-!
 Kepler.NliBanks9 — lane `nli-rest-b1`, reduction kit for the ZTGIJCF4 /

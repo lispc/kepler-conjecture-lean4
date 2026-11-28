@@ -69,9 +69,9 @@ No `sorry`/`axiom`/`native_decide`; every declaration is axiom-audited.
 -/
 import Kepler.Text.ZTGDihKit
 import Kepler.Text.Gamma4ValCornerKit
-import Kepler.NliBanks9
-import Kepler.NliBanksZTGIJCF4Route
-import Kepler.NliBanksZTGIJCF4Bounds
+import Kepler.Nli.Banks.Rest.NliBanks9
+import Kepler.Nli.Banks.Ztg.NliBanksZTGIJCF4Route
+import Kepler.Nli.Banks.Ztg.NliBanksZTGIJCF4Bounds
 
 set_option maxHeartbeats 8000000
 

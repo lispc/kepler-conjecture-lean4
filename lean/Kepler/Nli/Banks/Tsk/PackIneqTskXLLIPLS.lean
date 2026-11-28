@@ -26,7 +26,7 @@
   Mathlib / `TskXLLIPLSLemmas`).
 -/
 import Kepler.Text.PackingAuto21
-import Kepler.Text.TskXLLIPLSLemmas
+import Kepler.Nli.Kernels.Tsk.TskXLLIPLSLemmas
 import Kepler.Interval.Cases.TskXLLIPLSBase
 import Mathlib
 

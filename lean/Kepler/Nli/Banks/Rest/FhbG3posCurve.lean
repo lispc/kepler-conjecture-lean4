@@ -34,7 +34,7 @@ This file is the reusable algebraic core for that certificate:
 No `sorry`/`axiom`/`native_decide`; every declaration is axiom-audited at
 the tail.
 -/
-import Kepler.Text.FhbEtaCurve
+import Kepler.Nli.Banks.Rest.FhbEtaCurve
 import Kepler.Text.Gamma4ValCornerKit
 import Kepler.Text.Gamma4WideKink
 

@@ -9,7 +9,7 @@
   Everything else (`tsk_eval`, `tsk_mem`, the conditional closure) is in
   `Kepler.Text.PackIneqTskXLLIPLS` and already standard-three.
 -/
-import Kepler.Text.PackIneqTskXLLIPLS
+import Kepler.Nli.Banks.Tsk.PackIneqTskXLLIPLS
 import Kepler.Interval.Cases.TskXLLIPLS
 
 set_option maxHeartbeats 0

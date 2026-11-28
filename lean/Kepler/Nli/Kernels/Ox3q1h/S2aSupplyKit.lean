@@ -31,7 +31,7 @@ this file deliberately delivers only the shape-independent pieces.
 No numeric data beyond definition constants; no `sorry`/`axiom`/`native_decide`.
 -/
 import Mathlib
-import Kepler.Text.Ox3q1hS2aBox5Y4
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hS2aBox5Y4
 import Kepler.Text.Gamma4Concave
 
 open Set Filter Topology

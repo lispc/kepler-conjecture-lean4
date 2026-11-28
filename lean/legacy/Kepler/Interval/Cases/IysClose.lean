@@ -24,8 +24,8 @@ No new axiom / sorry / native_decide; audited at the tail.
 -/
 import Kepler.Interval.Cases.IysBase
 import Kepler.Text.Gamma4Deriv8
-import Kepler.Text.TskXLLIPLSLemmas
-import Kepler.Text.PackIneqTskXLLIPLS
+import Kepler.Nli.Kernels.Tsk.TskXLLIPLSLemmas
+import Kepler.Nli.Banks.Tsk.PackIneqTskXLLIPLS
 import Mathlib
 
 set_option maxHeartbeats 0

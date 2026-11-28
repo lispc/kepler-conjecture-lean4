@@ -40,7 +40,7 @@ and yields the exact `fhb_hba_of_floor3` hypothesis shapes. No `sorry` /
 `axiom` / `native_decide`; every declaration is axiom-audited below.
 -/
 import Kepler.Text.Gamma4WideBanks
-import Kepler.NliBanks17
+import Kepler.Nli.Banks.Rest.NliBanks17
 
 set_option maxHeartbeats 4000000
 

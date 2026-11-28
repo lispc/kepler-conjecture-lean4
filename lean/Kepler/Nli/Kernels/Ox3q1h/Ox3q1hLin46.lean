@@ -25,7 +25,7 @@ No `sorry`/`axiom`/`native_decide`; statements frozen verbatim.
 Axiom audit at file end.
 -/
 import Kepler.Text.PackingAuto25
-import Kepler.NliBanks17
+import Kepler.Nli.Banks.Rest.NliBanks17
 
 namespace Kepler.Text
 

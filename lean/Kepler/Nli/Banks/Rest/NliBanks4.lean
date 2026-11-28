@@ -1,4 +1,4 @@
-import Kepler.NliBanks3
+import Kepler.Nli.Banks.Rest.NliBanks3
 
 /-!
 Kepler.NliBanks4 — W2 lane `nli-unknown-w2`, task W2-1 (remaining `rad2` banks).

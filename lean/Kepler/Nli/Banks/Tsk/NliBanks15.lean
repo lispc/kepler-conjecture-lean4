@@ -24,7 +24,7 @@ the `xspace-deriv-kit` turned out to be unnecessary):
 (`Gamma4ValCornerKit`). No bank is weakened; the disjunction's second branch is
 never used.
 -/
-import Kepler.NliBanks10
+import Kepler.Nli.Banks.Cell3.NliBanks10
 
 namespace Kepler.NliBanks15
 open Kepler.Text

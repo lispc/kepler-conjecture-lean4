@@ -8,7 +8,7 @@
   `#print axioms Kepler.Assembly.nliCell3QZECFICwt2A` 在池恢复前先行验收。
   `Kepler.Assembly` 以 import 消费本模块，不重复声明；根面语义不变。
 -/
-import Kepler.NliBanks27
+import Kepler.Nli.Banks.Cell3.NliBanks27
 
 namespace Kepler.Assembly
 

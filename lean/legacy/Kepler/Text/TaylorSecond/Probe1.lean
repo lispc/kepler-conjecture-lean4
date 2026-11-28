@@ -1,6 +1,6 @@
 import Kepler.Text.TaylorSecond.LeafContract
 import Kepler.Text.Gamma4Val
-import Kepler.Text.NliQitnpea12ArctanSeries
+import Kepler.Nli.Kernels.Qitnpea.Qitnpea12ArctanSeries
 
 set_option maxHeartbeats 4000000
 

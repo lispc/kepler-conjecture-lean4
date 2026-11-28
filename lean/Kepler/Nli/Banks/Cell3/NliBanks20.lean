@@ -15,7 +15,7 @@ and completed `dlt_corner` (was an interrupted stub).
 
 No `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 -/
-import Kepler.NliBanks19
+import Kepler.Nli.Banks.Cell3.NliBanks19
 
 set_option maxHeartbeats 16000000
 

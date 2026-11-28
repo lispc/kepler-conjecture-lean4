@@ -26,7 +26,7 @@ and `16u − 4u² + 4tu − 2t²` is concave in `t` with vertex at `t = u`, so i
 `u = 0.97325936` (`> 0.14`). No certificates, no `sorry`/`axiom`/`native_decide`.
 -/
 import Kepler.Text.PackingAuto21
-import Kepler.NliBanks3
+import Kepler.Nli.Banks.Rest.NliBanks3
 
 set_option maxHeartbeats 4000000
 

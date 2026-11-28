@@ -18,7 +18,7 @@ Numeric `K` values (dyadic, outward) live in the data layer
 (`corner184/KENV.tsv`); no numerics here.
 -/
 import Mathlib
-import Kepler.Text.Ox3q1hSliceRebate
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hSliceRebate
 
 open Set Filter Topology
 

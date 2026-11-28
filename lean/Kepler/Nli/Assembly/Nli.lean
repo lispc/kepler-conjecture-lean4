@@ -10,27 +10,27 @@
 -/
 
 import Kepler.Statement
-import Kepler.NliBanks16
-import Kepler.NliBanks18  -- nliCell3QZECFICwt0corner 真证（math5-w4）
-import Kepler.NliBanks27  -- nliCell3QZECFICwt2A 62-cell 真证（cell3-wt2a-prod-w1）
-import Kepler.Targets.Wt2A  -- nliCell3QZECFICwt2A 验收下沉（90 件闭包，2026-11-20）
+import Kepler.Nli.Banks.Tsk.NliBanks16
+import Kepler.Nli.Banks.Cell3.NliBanks18  -- nliCell3QZECFICwt0corner 真证（math5-w4）
+import Kepler.Nli.Banks.Cell3.NliBanks27  -- nliCell3QZECFICwt2A 62-cell 真证（cell3-wt2a-prod-w1）
+import Kepler.Nli.Banks.Cell3.Wt2A  -- nliCell3QZECFICwt2A 验收下沉（90 件闭包，2026-11-20）
 import Kepler.Graphs
 import Kepler.Text.Fan
 import Kepler.Text.PackingAuto2
 import Kepler.Text.PackingAuto18
 import Kepler.Text.PackingAuto21
 import Kepler.Text.PackingAuto22
-import Kepler.Text.PackingAuto22PackIneqA  -- nliPackIneqDefA 接线（packIneqAWAZLDCD）
-import Kepler.Text.NliSqrt8  -- nliCell3QZECFICwt0sqrt8 真证（cell3-sqrt8-build-w1）
-import Kepler.Text.NliQitnpea  -- nliRestQITNPEA4003532128a 纯代数真证（qitnpea-w1）
+import Kepler.Nli.Banks.Rest.PackIneqA  -- nliPackIneqDefA 接线（packIneqAWAZLDCD）
+import Kepler.Nli.Banks.Cell3.NliSqrt8  -- nliCell3QZECFICwt0sqrt8 真证（cell3-sqrt8-build-w1）
+import Kepler.Nli.Banks.Rest.NliQitnpea  -- nliRestQITNPEA4003532128a 纯代数真证（qitnpea-w1）
 import Kepler.Text.TaylorSecond.W1DCAssemblyFinal  -- nliCell3QZECFICwt1 真证（wt1 D1=221 DC 证书组装，2026-11-26）
 import Kepler.Text.PackingAuto25
-import Kepler.NliBanks
-import Kepler.NliBanks2
-import Kepler.NliBanks3
-import Kepler.NliBanks4
-import Kepler.NliBanks5
-import Kepler.NliBanks8
+import Kepler.Nli.Banks.Rest.NliBanks
+import Kepler.Nli.Banks.Rest.NliBanks2
+import Kepler.Nli.Banks.Rest.NliBanks3
+import Kepler.Nli.Banks.Rest.NliBanks4
+import Kepler.Nli.Banks.Rest.NliBanks5
+import Kepler.Nli.Banks.Rest.NliBanks8
 import Kepler.Text.TameCorrMain
 import Kepler.Text.Gamma4Feed
 import Kepler.Text.Hypermap
@@ -48,10 +48,10 @@ import Kepler.Text.Reduction5J5JcajyduFinal
 -- 计算（la1reroute-w1 §1.2）。
 import Kepler.Text.LocalConcl
 import Kepler.Text.PackingConcl
-import Kepler.Text.PackIneqBiefjhuClose
+import Kepler.Nli.Banks.Tsk.PackIneqBiefjhuClose
 -- TSKAJXY-XLLIPLS 全盒装配落地（tskasm-land-w1，2026-11-18）：`packIneqTskXLLIPLS`
 --（6,612 叶证书树 + PosTree 覆盖树，全标准三）闭合下方 `nliTskXLLIPLS`。
-import Kepler.Text.PackIneqTskXLLIPLSClose
+import Kepler.Nli.Banks.Tsk.PackIneqTskXLLIPLSClose
 import Kepler.Text.TameLp
 import Kepler.Text.TameLpPerimeter
 import Kepler.Assembly.GoodListDefs
@@ -69,7 +69,7 @@ import Kepler.Interval.Cases.CFWGKMBZ
 -- nli A2-W2 车道（2026-10-30）：rest 9 `QITNPEA 3725403817` 的 G4 证书粘合
 --（964,984 叶 / 2,775 分片 + Base；`A2QITNPEAGlue`：ite 树 = atn2 逐臂桥 +
 -- `39/25 − dihY` 恒等式；导出 `nliRestQITNPEA3725403817_slot` 前提槽）。
-import Kepler.A2QITNPEAGlue
+import Kepler.Nli.Banks.Rest.A2QITNPEAGlue
 -- 证书顶模块（olean 回灌自 A2 车道克隆，源 md5 一致）；`_pos` 在下方代入点填充，
 -- 照 A1 `CFWGKMBZ` 先例直接 import 顶模块。
 import Kepler.Interval.Cases.CQITNPEAx3725403817

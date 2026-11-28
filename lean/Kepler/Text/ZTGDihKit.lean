@@ -24,7 +24,7 @@ corner reductions in `Kepler.NliBanksZTGIJCF4Dih` (part 2, WIP).
 No `sorry`/`axiom`/`native_decide`; every declaration axiom-audited.
 -/
 import Kepler.Text.Gamma4ValArctan
-import Kepler.NliBanks8
+import Kepler.Nli.Banks.Rest.NliBanks8
 
 set_option maxHeartbeats 40000000
 

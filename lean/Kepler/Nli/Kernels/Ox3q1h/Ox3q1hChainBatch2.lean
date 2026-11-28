@@ -11,7 +11,7 @@ the KENV R_i_exact values are the batch's data interface, with the
 per-row-type R-computation formulas supplied by the follow-up batches.
 -/
 import Mathlib
-import Kepler.Text.Ox3q1hChain3
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hChain3
 
 open Set Filter Topology
 

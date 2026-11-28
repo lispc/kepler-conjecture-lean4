@@ -4,7 +4,7 @@ The slice signs are assumptions of these theorems, not asserted facts.
 -/
 import Kepler.Text.ZTGG4Corners
 import Kepler.Text.ZTGG4SliceKit
-import Kepler.NliBanksZTGIJCF4Dih
+import Kepler.Nli.Banks.Ztg.NliBanksZTGIJCF4Dih
 
 set_option maxHeartbeats 8000000
 

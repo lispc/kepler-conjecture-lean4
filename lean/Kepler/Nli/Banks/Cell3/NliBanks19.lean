@@ -10,9 +10,9 @@ route map).  No `axiom` / `sorry` / `admit` / `native_decide`; audited at
 the tail.
 -/
 import Kepler.Nli.Core.Sqrt2
-import Kepler.NliBanks11
-import Kepler.NliBanks13
-import Kepler.NliBanks17  -- hminus envelope
+import Kepler.Nli.Banks.Cell3.NliBanks11
+import Kepler.Nli.Banks.Rest.NliBanks13
+import Kepler.Nli.Banks.Rest.NliBanks17  -- hminus envelope
 
 set_option maxHeartbeats 4000000
 

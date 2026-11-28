@@ -27,10 +27,10 @@ Structural facts proved here (wt1-specific):
 
 No `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 -/
-import Kepler.NliBanks11
-import Kepler.NliBanks13
-import Kepler.NliBanks17
-import Kepler.NliBanks20  -- K1/K2 constant brackets, matan Taylor kit
+import Kepler.Nli.Banks.Cell3.NliBanks11
+import Kepler.Nli.Banks.Rest.NliBanks13
+import Kepler.Nli.Banks.Rest.NliBanks17
+import Kepler.Nli.Banks.Cell3.NliBanks20  -- K1/K2 constant brackets, matan Taylor kit
 
 set_option maxHeartbeats 4000000
 

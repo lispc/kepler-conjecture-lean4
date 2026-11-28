@@ -4,8 +4,8 @@ Kepler.NliKit.BoxTreeS8Rows — shared data tables for the sqrt8 tree replay
 input sha256 1a782c0b41746f71da247b0dcd5b734d3297e2726ab9c47fb5c67de75f4a3850).  Endpoints on the 2^-40 dyadic grid; every
 fact below is decide/norm_num/rfl — zero new axioms.
 -/
-import Kepler.Text.NliSqrt8
-import Kepler.NliKit.BoxTree
+import Kepler.Nli.Banks.Cell3.NliSqrt8
+import Kepler.Nli.Kernels.BoxTree.BoxTree
 
 set_option maxHeartbeats 400000000
 

@@ -15,9 +15,9 @@ split feasibility pre-checked positive for every row (min 2.37e-4 @ 161).
 No new sorry/axiom/native_decide.
 -/
 import Mathlib
-import Kepler.Text.Ox3q1hChainSplitKit
-import Kepler.Text.Ox3q1hChainBatch6
-import Kepler.Text.Ox3q1hChainBatch1
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hChainSplitKit
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hChainBatch6
+import Kepler.Nli.Kernels.Ox3q1h.Ox3q1hChainBatch1
 
 open Set Filter Topology
 

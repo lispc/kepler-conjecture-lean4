@@ -43,7 +43,7 @@ No sorry/axiom/native_decide; every declaration axiom-audited below.
 import Mathlib
 import Kepler.Text.SphereKit
 import Kepler.Text.Gamma4Deriv
-import Kepler.Text.BernsteinLeaf0011
+import Kepler.Nli.Kernels.Ztg.BernsteinLeaf0011
 import Kepler.Text.ZTGDgrad0011
 
 set_option maxHeartbeats 4000000

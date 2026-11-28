@@ -30,7 +30,7 @@ forms (`matan t = arctan(√t)/√t` with `arctan s = π/2 - arctan(1/s)`).
 
 No `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 -/
-import Kepler.NliBanks13
+import Kepler.Nli.Banks.Rest.NliBanks13
 
 set_option maxHeartbeats 4000000
 

@@ -22,7 +22,7 @@ is **not** claimed here.  The `dih`/`ldih` twins (`dihXDivSqrtdeltaPosbranch`,
 
 No `axiom` / `sorry` / `admit` / `native_decide`; audit at the tail.
 -/
-import Kepler.NliBanks13
+import Kepler.Nli.Banks.Rest.NliBanks13
 
 set_option maxHeartbeats 2000000
 set_option linter.unusedVariables false

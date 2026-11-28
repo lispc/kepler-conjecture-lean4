@@ -4,8 +4,8 @@ Kepler.NliKit.BoxTreeWt2ARows — shared data tables for the wt2A tree replay
 input sha256 e64fd7844d03b448cc6b033a96dd471f66fff682685e7536b83bd076c8dbbef3).  Endpoints on the 2^-40 dyadic grid; every
 fact below is decide/norm_num/rfl — zero new axioms.
 -/
-import Kepler.NliBanks27
-import Kepler.NliKit.BoxTree
+import Kepler.Nli.Banks.Cell3.NliBanks27
+import Kepler.Nli.Kernels.BoxTree.BoxTree
 
 set_option maxHeartbeats 400000000
 

@@ -24,7 +24,7 @@ import Kepler.Text.Wt1MatanDDAnti
 import Kepler.Text.PackingAuto2
 import Kepler.Text.PackingAuto21
 import Kepler.Text.Gamma4Val
-import Kepler.NliBanks12
+import Kepler.Nli.Banks.Rest.NliBanks12
 
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 100000

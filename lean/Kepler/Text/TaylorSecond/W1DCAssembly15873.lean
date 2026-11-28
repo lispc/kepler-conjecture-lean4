@@ -12,7 +12,7 @@ No `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 -/
 import Kepler.Text.TaylorSecond.Wt1Glue
 import Kepler.Text.TaylorSecond.W1aFJet
-import Kepler.NliBanks19
+import Kepler.Nli.Banks.Cell3.NliBanks19
 
 import Kepler.Text.TaylorSecond.W1DC_15873_LRRL_one_0
 

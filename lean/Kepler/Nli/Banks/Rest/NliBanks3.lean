@@ -1,5 +1,5 @@
 import Kepler.Text.PackingAuto21
-import Kepler.NliHminus
+import Kepler.Nli.Banks.Rest.NliHminus
 
 /-!
 Kepler.NliBanks3 — W2 lane `nli-unknown-w2`, task W2-1.
