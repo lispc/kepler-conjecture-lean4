@@ -80,8 +80,8 @@
 
 - [`MIGRATION-436.md`](MIGRATION-436.md) — **Lean 4.36 迁移报告（2026-11-27）**：
   默认工具链 4.36.0 + Mathlib `fc4f59e`；默认 target 改为 Text-only
-  `KeplerText`（`Kepler.TextCapstone`，闭包 **892 模块 / 681,376 行**）；
-  **Text 锥 892/892 oleans 已编过**，`#print axioms Kepler.Assembly.textCapstone`
+  `KeplerText`（`Kepler.TextCapstone`，闭包 **885 模块 / 678,581 行**）；
+  **Text 锥 885/885 oleans 已编过**，`#print axioms Kepler.Assembly.textCapstone`
   = `[propext, Classical.choice, Quot.sound]`（无 `sorryAx`）；
   4.32 的 589/48-sorry 体系保留在 `lean/.lake-432/`（gitignored），不默认编译；
   含 4.36 proof-level 修法表（两批）与最终构建账本。
@@ -94,7 +94,7 @@
 - [`wrapup/REPRODUCE.md`](wrapup/REPRODUCE.md) — 复现指南（4.32 根面 589、
   条件 capstone 588、补池、585 复核；4.36 CQITNPEA/CertP 边界）。
 - [`wrapup/TEXT-ONLY-BUDGET.md`](wrapup/TEXT-ONLY-BUDGET.md) — **Text-only 入口/预算**
-  （**已落库 `9cd83ba4`**：`Kepler.TextCapstone` 892 模块 / 11.06 s / 6.38 GB（2026-11-27 拆分前实测）；
+  （**已落库 `9cd83ba4`**：`Kepler.TextCapstone` 885 模块 / 11.06 s / 6.38 GB（拆分前实测）；
   `textCapstone` 标准三、0 sorry；`Assembly` 7,409→1,972 行；Pent/PackingAuto21 单槽峰值）。
 - [`wrapup/TOP-KERNEL-106.tsv`](wrapup/TOP-KERNEL-106.tsv) — 106 个 `Top*Shard`
   逐件表（104 OK + 2 BUDGET_CAP；9 件抽样公理）。
@@ -118,7 +118,7 @@
 - [`e2e-tree-visualization.md`](e2e-tree-visualization.md) — 本地树页面数据口径与重建。
 - [`e2e-reachability-map.tsv`](e2e-reachability-map.tsv) — 生成物；
   **当前 = 基线 AR @工作树（2026-11-27：K_REACH 315,346 / SORRIED 48 /
-  AXIOM 585 / UNIVERSE 387,267；Text 0）**，与 `docs/priority-queue.md` 文件头同口径（**2026-11-28 结构重构后未重跑**：Text 锥 868→892、声明净 −37）；
+  AXIOM 585 / UNIVERSE 387,267；Text 0）**，与 `docs/priority-queue.md` 文件头同口径（**2026-11-28 结构重构后未重跑**：Text 锥 868→885、声明净 −37）；
   历史基线叙事看 md 的对应节。**跨基线不可比**：cases 压缩 + wt1 闭合使
   全口径树从 AQ 2,108,657 降到 315,346，债务轴看 SORRIED/AXIOM。
 

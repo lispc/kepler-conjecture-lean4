@@ -73,8 +73,8 @@ make reprove   # 从零重建 + 审计——Definition of Done
 ## 状态（2026-11-16）
 
 > **2026-11-27 工具链切换（用户裁决）**：默认 **Lean 4.36.0 + Mathlib `fc4f59e`**，
-> 默认构建 **Text-only**（`KeplerText`，root `Kepler.TextCapstone`，闭包 892 模块）。
-> **Text 锥已全量编过（892/892 oleans）**，`#print axioms Kepler.Assembly.textCapstone`
+> 默认构建 **Text-only**（`KeplerText`，root `Kepler.TextCapstone`，闭包 885 模块）。
+> **Text 锥已全量编过（885/885 oleans）**，`#print axioms Kepler.Assembly.textCapstone`
 > = `[propext, Classical.choice, Quot.sound]`（无 `sorryAx`、无 native）。下文 589 根面 /
 > 48-sorry 是 **4.32 legacy artifact** 口径（`lean/.lake-432/` 保留）；NLI/LP/Tsk/CertShards
 > 不再默认编译。详见 [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md)。

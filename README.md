@@ -85,8 +85,8 @@ in `PLAN.md` §5. Pure Lean compilation work runs on the baseline laptop.
 
 > **2026-11-27 toolchain switch (user ruling)**: the repo now defaults to
 > **Lean 4.36.0 + Mathlib `fc4f59e`**, with a **Text-only** default target
-> (`KeplerText`, root `Kepler.TextCapstone`, 892-module closure). The **Text cone
-> is fully compiled (892/892 oleans)** and
+> (`KeplerText`, root `Kepler.TextCapstone`, 885-module closure). The **Text cone
+> is fully compiled (885/885 oleans)** and
 > `#print axioms Kepler.Assembly.textCapstone` =
 > `[propext, Classical.choice, Quot.sound]` (no `sorryAx`, no native). The
 > 589-face / 48-sorry figures below are the **4.32 legacy artifact** (preserved in

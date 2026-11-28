@@ -80,7 +80,7 @@ REACH_ROOT=Kepler.Assembly.textCapstone \
 | 证明项 742 模块的 import 闭包（去掉 `Kepler.Assembly`） | **1,781** | 仍被 `Text.TameSpine.TameList1` / `GoodGraph` 的 `import Kepler.Graphs` 拖入 580 CertShards + 118 Top + 206 Archive + 25 Cases |
 | **收缩两个 umbrella import 后的实测闭包** | **868** | 两处 `import Kepler.Graphs` 已换成窄 import（`9cd83ba4`）；不含 Tsk/TaylorSecond/CertShards/Top/Archive shard |
 
-### 2.1 868 模块的族级构成（2026-11-27 实测源码；2026-11-28 拆分后闭包 892 模块 / 681,376 行，本节构成为旧口径）
+### 2.1 868 模块的族级构成（2026-11-27 实测源码；NLI P1 后闭包 885 模块 / 678,581 行，本节构成为旧口径）
 
 | 族 | 模块 | 行数 | 源码 | 备注 |
 |---|---:|---:|---:|---|
@@ -216,7 +216,7 @@ import Kepler.Graphs
 ## 7. 判词
 
 - **Text-only 已落库（`9cd83ba4`）**：`textCapstone` 是 743 模块、0 sorry、0 Kepler
-  公理的证明项；`Kepler.TextCapstone` 编译 **11.06 s / 6.38 GB**，闭包 **892 模块 / 681,376 行（2026-11-28 拆分后）**（原 868 模块 / 36 MB 为 2026-11-27 实测），2 车道 3–5 h。不需要 Tsk/W1DC/CertShards。
+  公理的证明项；`Kepler.TextCapstone` 编译 **11.06 s / 6.38 GB**，闭包 **885 模块 / 678,581 行（NLI P1 后）**（原 868 模块 / 36 MB 为 2026-11-27 实测），2 车道 3–5 h。不需要 Tsk/W1DC/CertShards。
 - **入口**：`Kepler.TextCapstone` 模块 / `Kepler.Assembly.textCapstone`（namespace
   不变）。`Assembly.lean` 7,409→1,972 行并 import 它；全根 589 不变。
 - **风险**：`ArchiveData.Pent` 20.86 GB 与 `PackingAuto21` 16.3 GB 必须单槽；

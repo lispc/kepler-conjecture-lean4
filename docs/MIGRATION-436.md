@@ -1,7 +1,7 @@
 # Lean 4.36 迁移报告（MIGRATION-436）
 
 > 状态：**切换完成（2026-11-27）；Text 锥 868/868 全部编译通过，`textCapstone` 验收 = 标准三；
-> 2026-11-28 结构重构后为 892/892，见 §9**
+> 2026-11-28 结构重构 + NLI P1 后为 885/885，见 §9**
 > （2026-11-27）。用户裁决：停掉 4.36 precompile / Tsk replay，直接升级 4.36；
 > 默认只编 Text；NLI/LP/Tsk/CertShards/tame-graph 视作 legacy。
 > 本文只记录迁移本身；实时账本仍是 `docs/priority-queue.md`。
@@ -12,7 +12,7 @@
 
 主仓从 **Lean 4.32.2 + Mathlib v4.32.2** 切到 **Lean 4.36.0 + Mathlib `fc4f59e`**
 （master-2026-11-14-46），默认构建目标改为 `KeplerText`（root = `Kepler.TextCapstone`，
-闭包 **868 模块 / 680,239 行**；2026-11-28 结构重构后 **892 模块 / 681,376 行**，见 §9）。**Text 锥 868/868 oleans 已齐**；
+闭包 **868 模块 / 680,239 行**；2026-11-28 结构重构 + NLI P1 后 **885 模块 / 678,581 行**，见 §9）。**Text 锥 868/868 oleans 已齐**；
 `#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`
 （无 `sorryAx` / native）。4.32 的 589 根面 / 48 sorry 体系完整保留在
 `lean/.lake-432/` 与 git 历史里，不默认编译。
@@ -288,8 +288,9 @@ $LEAN -M 8192 /tmp/textcap436.lean
 
 结果口径（2026-11-28 实测）：
 
-- Text 锥：**892 模块 / 681,376 行 / 892 oleans**（迁移日 868 / 680,239；差 = 23 个 part + `ListKit` 的头部/前导行，净删重复声明 53 条）。
+- Text 锥：**885 模块 / 678,581 行 / 885 oleans**（迁移日 868；A3/B3/C1 后 892，NLI P1 删除 8 个零引用/死 import 模块并新增 `Nli/Core.Monotone` 后 885）。
+- NLI P1（`cd33c431`）：`Kepler/Nli/Core/{Monotone,Sqrt2}` 抽取 A1–A5；删 `TextCapstone` 两条死 import；8 个模块退出验收面。
 - `Kepler.TextCapstone` 重编 **7.0 s**；`#print axioms Kepler.Assembly.textCapstone` = `[propext, Classical.choice, Quot.sound]`（无 `sorryAx`）。
-- 静态闸：`check_acceptance_targets.py` PASS（default closure 892、Final closure 9,162）；`sorry_census.py --check` PASS（SORRIED=48 不变）。
+- 静态闸：`check_acceptance_targets.py` PASS（default closure 885、Final closure 9,164）；`sorry_census.py --check` PASS（SORRIED=48 不变）。
 - 4.32 根面 589/48 不受影响；NLI / Interval / LP 代码零语义改动。
 - 4.32 仪器基线（`docs/e2e-reachability-map.tsv` 的 K_REACH 315,346 等）未重跑；B3 净删 37 个声明，复跑时可能有小幅漂移。

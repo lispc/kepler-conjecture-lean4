@@ -134,7 +134,7 @@ bash /tmp/land-batch-w1/orch_compile.sh \
 
 **验收 root = Kepler.Final**（P0-1，2026-11-23 用户明批）：lakefile 命名验收
 target `KeplerAcceptance`（`roots = ["Kepler.Final"]`）是根面验收声明的编译入口；
-默认 target 是 4.36 的 `defaultTargets = ["KeplerText"]`（闭包 892 模块），它不含
+默认 target 是 4.36 的 `defaultTargets = ["KeplerText"]`（闭包 885 模块），它不含
 根定理，全树构建（含 legacy lib `Kepler` 的 glob 全树）被
 AGENTS §4 禁止。静态自检（零编译）：`python3 scripts/check_acceptance_targets.py`
 或 `make acceptance-check`（含 P0-3 sorry census 对账）。根探针也已并入

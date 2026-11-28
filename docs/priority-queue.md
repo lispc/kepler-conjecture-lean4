@@ -17,8 +17,8 @@
 > 本文件只保留当前基线、真实在飞、可执行队列、待裁决和最近日志。
 
 > **2026-11-27 工具链迁移（用户裁决）**：默认已切 **Lean 4.36.0** + Mathlib
-> `fc4f59e`；默认构建 = Text-only `KeplerText`（`Kepler.TextCapstone`，闭包 892
-> 模块；2026-11-28 结构重构前为 868）。本文件下述 589 / 48-sorry 指标是 **4.32 legacy artifact** 的口径
+> `fc4f59e`；默认构建 = Text-only `KeplerText`（`Kepler.TextCapstone`，闭包 885
+> 模块；2026-11-28 结构重构前为 868，NLI P1 后 885）。本文件下述 589 / 48-sorry 指标是 **4.32 legacy artifact** 的口径
 > （`lean/.lake-432/` 保留 + git 历史），4.36 下 NLI/LP/Tsk/CertShards 不默认编译。
 > 迁移细节与构建账本见 [`MIGRATION-436.md`](MIGRATION-436.md)。
 > **2026-11-27 收线**：4.36 Text 锥 **892/892 oleans**（2026-11-28 结构重构后）；
@@ -270,6 +270,11 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-28（NLI P1 `cd33c431`：Core 抽取 + 删 TextCapstone 死 import）**：
+  ① `Kepler/Nli/Core/{Monotone,Sqrt2}.lean` 收编 A1–A5 五簇规范副本（保留原 FQN，`autoImplicit false`）；`NliBanks12/19/22`、`Text/Gamma4Deriv` 删本地副本改 import（+154/−61，证明体零改动）。
+  ② `TextCapstone.lean:47/48` 两条零引用 import 删除；Text 锥 **892→885** 模块 / 678,581 行 / 885 oleans；Final 闭包 **9,164**。
+  ③ 验证：legacy 模块走 4.32 + `.lake-432`，Text 锥走 4.36；5 条 `#print axioms` 全部标准三；`check_acceptance_targets` PASS；`sorry_census --check` PASS（SORRIED=48、cone-decl=496）。
+  ④ 10 份 private 副本保留（本模块证明体引用，P1 不改证明体）；P2–P4 未施工。
 - **2026-11-28（代码整理五连：A3 / B5 / B3 / C1a / C1b；用户指示「你自己安排 sub agents 做」）**：
   ① **A3 `42812b30`**：删 `reprove-legacy-unsafe`（唯一 `rm -rf .lake/build`，4.36 下会清空 868 个锥 olean）；`Kepler` lib 保留（单模块 target 提供者），lakefile 明写 DO NOT BUILD；`check_acceptance_targets.py` 守卫强化为 5 条断言（22 PASS）。
   ② **B5 `976ad111`**：95 个零引用死叶模块（111,483 行）`git mv` → `lean/legacy/`（全 R100）；13 个候选因被生成物/生成器/`auto_gate` 根引用而保留；悬空 import 0，闭包逐元素不变。
