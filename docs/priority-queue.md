@@ -203,6 +203,7 @@ D 的 `lp-packed-single-leaf-w2` 已于 2026-11-19 获批发车；E 已收线，
 | 农场解冻 5 项（nli 农场 / Rule P 规模化 / certtm 特性 / LP 证书层 / 磁盘算力） | 未批；全部保持 EST 与 hold |
 | certtm TM3 量产、Mono*、D 其它项、585 信任基座 | 保持 hold；零新增 axiom/sorry/native_decide |
 | **ZTG joint-6 D3 口径** | **用户 2026-11-28 裁决：机制层口径可接受**（机制 0.38× PARITY；物化层字面 5,573× 单列，不再阻断）；ZTG joint-6 GREEN 可发 Lean（等槽） |
+| **LP id-binding DEF-FIX** | **用户 2026-11-28 明批方向 A**（pin-target 升级；最终 `lpArchiveCertificates`/`lpArchiveCertificatesDebt` 陈述逐字节不变）；章程 `docs/def-fix-charters/lp-id-binding/charter.md`；`lp-pin-1c-w1` 单叶 pilot 在飞；189 infeasible + 42,889 bound 分批 |
 | **TskXLLIPLS Design P 一盒原型** | **完成：WALL-FAIL / CONDITIONAL（2026-11-27）**：`PointTM.lean` 558 行；其余硬指标全 PASS（标准三、RSS 6.194 GiB、K 150.6–301.8、34/34 lb>0、12/12 含 straddle 回落）；wall 8.61–8.82 s > 3.4 s，根因 Fixed-Grid 未实现（75.6 vs 31 µs/op，op 数 1.047×）；S1/S2 仍为 Prop 假设 |
 | **TskXLLIPLS M2b Fixed-Grid 一盒 v2** | **C-FAIL；用户 2026-11-27 明批「走 D」**。C：sound K=8 **44.4% < 50%**（containment 99.7% 跨 slab）；树盒 d=3 86.0% / 25.85 h。D = 现行 landed `checkPosTMHullP`，零新代码、无条件 589。**成本订正：28.1 h 是 checker-only 地板（15.3 s/叶）；整模块验收按 census 实测 29 s/叶 = 51.6 h 串行，2 车道 ≈25.8 h 墙钟**。FG 15.14 h 仍不可用（S2 核外 ⇒ 根面条件化） |
 | **CertShards 全量 4.36 重放（237–465 h）** | **全量 575 已批（2026-11-27「575 按你建议批」）**：先补 Pent/Quad 两模块 + `QuadR.K000` dyn 对照，再全量 575；pilot 已 GO（Hex 非 R 12.97× / HexR 12.96×；投影 19.1–23.3 h；axioms/陈述哈希/olean 三同）。2A 正在闭环；B（按族抽样 + 585 逐名审计）保留 fallback |
@@ -277,6 +278,10 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-28（LP 索引盲谓词 DEF-FIX：用户批方向 A + 章程 + 1c pilot）**：
+  ① `LpTerminalCertified (_id)` / `LpTerminalInfeasibleCertified (_id)` 的 id 盲缺口：一张证书可见证全部 43,078 条（42,889 bound + 189 infeasible）。章程 `docs/def-fix-charters/lp-id-binding/charter.md`；方向 A = 叶目标升级到 `LpTerminalCertifiedPinned` / `LpTerminalInfeasibleCertifiedPinned`，最终 `lpArchiveCertificates` / `lpArchiveCertificatesDebt` 陈述逐字节不变；`LPCert` 是 Assembly 零 import/零被 import 的旁挂层，根面 589/48 不变。
+  ② `lp-pin-1c-w1`（Lean，≤1）：`PilotCM204880136538` 的 id `"204880136538_t0000"` 单叶 pin（`graphId`/`ti`/`idCanonical`/`lp`/`d`/`Y`/`D`/`G`/`check`/`bound`）+ `LpTerminalPin.toCertified` + 负向类型证据 + olean/墙钟/RSS + 生成器模板；不做批量、不改主仓。
+  ③ 后续：189 infeasible re-target → 42,889 bound generator（LP 数据仍 deferred-compute）；F 的 LP 压缩卡 D1 以本 DEF-FIX 为前提。
 - **2026-11-28（QITNPEA V4 凹性件落库 `a74707fb` + 三探针 `qitnpea-hol2-probes-w1`）**：
   ① V4：花名册 **11→12 片**（补 `y4 ∈ L2=[2,2hmin]`）；`Gamma4ConcavePieces.lean` 1,736 行（6 条二阶导闭式 + 6 条实值恒等式 + 6 条 `ConcaveOn` 归约 + 12 条片定理），4.32 单编 RC=0 / 0 error（38 s / 6.9 GB），抽检 4 条标准三；条件式（`hcurv`/`hcont`/`hΔ` 作假设），**不减债**；剩 `hcurv` 的 5 维可判定符号证书。
   ② 三探针：kit RC=0、30 条标准三；`hev`/`hw6`/`slack6` 按现发射器全 FAIL、按最小修法各自 PASS；restart gate **BLOCKED as emitted**；emitter v2 五条规格（`round_out`、`qB z`、逐节点 `floor_eq_of`/`ceil_eq_of`、分支界 `hw6`、一元盒精确 `isqrt`）；`atn`/`inv` 仍 UNRESOLVED。
