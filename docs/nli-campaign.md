@@ -67,11 +67,12 @@
   ZTG joint-6 trio、ZTG 余债/解耦 4 与 fat1/ox3q1h 的既有排序不因本节改变；
   历史优先级依据见 §8 第 9 条（2026-11-26 两债侦察）。
 - **2026-11-29 更新（当前主线）**：主线转入 **generic checker + cell 化**。
-  wt0 checker 5.07× HOL 已由用户明批 **5×**；wt0 cell pilot **4.30×**（3/80
-  kernel-checked；对齐/函数/DAG 可共享，cQ/wQ/9 个 sqrt 端点 per-pass）。
-  wt1 cell checker 侦查 **GO pilot-gated**（D5 2.29×，1 箱 4.36 pilot 在飞）。
-  QITNPEA 记录并暂停；新 NLI 车道（当前仅 wt1/wt0）默认 **Lean 4.36**。
-  详见 §11。
+  wt0 checker oracle 形态 **5.07×**（5× 已批，但 6 matan 是假设，**不能关债**）；
+  `dMatan` 收线后无条件形态 **13.5× ⇒ OVER-BAND**（六节点 +13.3 s/叶，占净成本 ~50%）；
+  wt0 cell pilot **4.30×**（oracle 形态，3/80 kernel-checked；对齐/函数/DAG 可共享，
+  cQ/wQ/9 个 sqrt 端点 per-pass）。wt1 cell checker 侦查 **GO pilot-gated**
+  （D5 2.29×，1 箱 4.36 pilot 在飞）。QITNPEA 记录并暂停；新 NLI 车道（当前仅
+  wt1/wt0）默认 **Lean 4.36**。详见 §11。
 - **分档读法**：T1 近闭 1；T2 可走共享 kit 15；T3 农场 27 + T3-mixed 1 + T4 阻塞 2 + T5 LP 3（含 hLP）共 33 条，不纳入 1–2 周数学承诺。
 - **不用**：certtm/TM 宽盒量产（Gate-0 已 NO-GO；窄盒 Rule P 有 XLLIPLS 先例）；precompile 只加速 585 native shard 重建/复验，不作用于 NLI 的 kernel decide。
 - **合取债纪律**：ox3q1h / TerminalV11 / LpIneqs / Kcblrqc 只报已闭分量，不把部分分支写成 −1。
@@ -2603,9 +2604,12 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 - `NLI2.checkNLI2_sound`：425 行、标准三、零 `sorryAx`；wt0 实例 = **一个
   `decide +kernel` + 一次定理应用**，264 个 `JetEq` 链消失。这是本轮最重要的
   结构性结果：DTT 不需要逐字面量物化 proof term。
-- wt0 net **9.35 s/pass = 5.07× HOL**；literal-cert **NO-GO**（per-node 2.1× 回归，
+- wt0 oracle 形态 net **9.35 s/pass = 5.07× HOL**；literal-cert **NO-GO**（per-node 2.1× 回归，
   root literal 净中性）；fused single-read **NO-GO**（net-neutral；unsound ceiling
   8.50 s > 5.53 s）。**用户 2026-11-29 明批 wt0 5×**（仅 wt0，3× 带例外）。
+  **ERRATA（dMatan 收线后）**：5× 只覆盖 oracle 形态，而 oracle 形态不能关债；
+  `dMatan` 无条件形态 leaf **28.41 s / 320.4 G = 13.5×**（raw 15.4×；六节点
+  +13.3 s/叶 ≈2.2 s/node）⇒ **OVER-BAND**。lane 自报 11.7× 系 net 比率乘 raw 墙钟比。
 - `sRoot_f263` **PASS**：默认 `maxRecDepth=1000` 下证 `(sRoot …).f = f263`；
   `wt0_leaf_f263` 标准三；`Wt0AlignP` 57.3 s / 1.31 T / 8.51 GB。**ERRATA**：根因是
   `List.length`，不是 `Nat.sub`；`idxAt` 同时绕过 length/sub。
@@ -2614,8 +2618,9 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   共享边界：函数/DAG/对齐可共享；**9 个 sqrt 端点与 cQ/wQ 必须 per-pass**
   （pass-0 节点共享 79/80 失败；union-widen 61/80 失败）⇒ R1 卡“cell-shared”
   假设推翻。cell cert 源 603 KB、olean 38 MB（R1 卡目标的 10–542×）。
-- 残余：**3/80** kernel-checked（其余 77 exact replay）；6 matan 仍假设
-  （`dMatan` lane 在飞）；79 glue 未动；无 per-pass context 模板。
+  **注**：4.30× 同样是 oracle 形态；含 dMatan 的 80-pass cell 外推 **≈11.9×**。
+- 残余：**3/80** kernel-checked（其余 77 exact replay）；6 matan **已无条件**
+  （tag 8，`MatanOracle` 删除，标准三）；79 glue 未动；无 per-pass context 模板。
 
 ### 11.2 wt1 cell checker：GO，pilot-gated
 
@@ -2684,11 +2689,13 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 
 ### 11.8 下一步（按依赖排序）
 
-1. **wt0 `dMatan`**（在飞）→ 去掉 6 个 matan 假设；然后 **80-pass cell 全量**
-   （生成 77 个 cert + per-pass context，5× 已批，D3/D4 会超 R1 卡）。
+1. **wt0 `dMatan` 已收线**（tag 8，6 假设 → 0，标准三），代价 **13.5× ⇒ OVER-BAND**。
+   下一刀：`wt0-matan-cheap-w1`（降阶+余项 / endpoint-monotone hull；先零 Lean
+   slack 灵敏度）；**80-pass cell 全量在 matan 成本解决前不派**（4.30× 是 oracle 形态）。
 2. **wt1 1 箱 4.36 pilot**（在飞）→ 过 28.98 s 闸后，再谈 221 箱；
    4.36 迁移地图先行。
-3. **补 tag**：matan/atan（dMatan 先），再 ite/guard/log2（wt1/WKGUESB 前置）。
+3. **补 tag**：matan 已闭；再 ite/guard/log2（wt1/WKGUESB 前置）；**先做 47 债
+   tag/形态普查**（零 Lean）再定批量。
 4. **glue 机制**：wt0 79 glue 作为第一个样板；否则 cell 覆盖率卡在 80/159。
 5. **47 债分族**：优先 <20 CPU·h 短名单；QITNPEA 暂停、WKGUESB 先零 Lean 普查。
 6. **不重开**：literal-cert、fused、M1 shape-table、Taylor 3–6 阶、IXPOTPA 旧单调归约。

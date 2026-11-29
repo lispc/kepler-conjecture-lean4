@@ -78,7 +78,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 | 对象 | HOL 原值 | 我方实测/估计 | 结论 |
 |---|---|---|---|
-| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；generic checker **net 9.35 s = 5.07× HOL**（用户 2026-11-29 明批 5× 例外）；`sRoot_f263` PASS（57.3 s/1.31 T，cell-shared 待 pilot）；fused **NO-GO** | 叶数 1:1；5× 已批；cell pilot 在飞 |
+| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；generic checker oracle 形态 **net 9.35 s = 5.07×**（5× 已批，但**不能关债**）；**dMatan 无条件形态 net ≈24.8 s = 13.5×**（raw 28.41 s = 15.4×）⇒ **OVER-BAND**；`sRoot_f263` PASS（57.3 s/1.31 T）；fused **NO-GO**；cell pilot 4.30× 亦为 oracle 形态 | 叶数 1:1；5× 基数作废；matan 成本是 50% 净成本；80-cell 暂缓 |
 | **wt1**（已闭 `4bcbd7ad`） | 2,135.001 s（1,543.027 + 591.974） | 落库 L1 **13,445.6 s = 6.30×**；cell checker 侦查 **D5 2.29×（4,886 s）**、乐观 1.40×、保守 2.85× | 已闭；cell 化可进 3×，但需 **12–13 个新 tag** + 1 箱 pilot（pilot-gated） |
 | **QITNPEA**（case 13031） | 1,003.303690 s（309 pass/308 glue） | 312 叶 × 444.11 s = 38.5 h = **138× 墙 / 1,031× CPU**；order-2 SAFE-CSE 312/309 = **1.01× 叶数** | 叶数不是问题，per-leaf 是；centered 1 叶 **NO-GO**（root R3 仍 72.7，>预算 2,156×）；**73 叶候选，内容 0.877×**；card v2 D5 **33.5–121.2× HOL** ⇒ **OVER-BAND，已暂停** |
 | **WKGUESB** | 234 叶 = 256.8 CPU·h | ~100,000 叶 = **427×**；总 4.07×；单叶便宜 ~100–130× | 叶数是病；3–6 阶 **NO-GO**（k≈0.45，guard/divisor 几何） |
@@ -97,7 +97,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | 阶段 | 内容 | Gate | 状态（2026-11-29） |
 |---|---|---|---|
 | **P0** | wt0 单叶：strict HOL 二阶 + SAFE-CSE；QITNPEA centered 卡 + R3 探针；D5 cell 口径 | wt0 单叶 PASS 标准三；QITNPEA 1 叶是否可认证 | wt0 单叶 PASS；QITNPEA 1 叶 **NO-GO**（root R3 72.7），**73 叶 / 0.877×** 候选；D5 cell 待批 |
-| **P1** | 通用 `NLICert` + `checkNLI_sound`；wt0 实例；literal-cert + `f263` 对齐 | 通用 soundness ≤450 行/3 轮；实例 ≤3× HOL（2026-11-29 新带；wt0 5× 已明批） | `checkNLI2_sound` **闭合 425 行标准三**；实例 net 9.35 s = **5.07× HOL（5× 已批）**；literal/fused **NO-GO**；**`sRoot_f263` PASS**；**cell pilot PASS：4.30×（3/80 checked；对齐共享；cQ/wQ/sqrt per-pass）** |
+| **P1** | 通用 `NLICert` + `checkNLI_sound`；wt0 实例；literal-cert + `f263` 对齐 | 通用 soundness ≤450 行/3 轮；实例 ≤3× HOL（2026-11-29 新带；wt0 5× 已明批，**仅 oracle 形态**） | `checkNLI2_sound` **闭合 425 行标准三**；oracle 形态 net 9.35 s = **5.07×**（不能关债）；**dMatan 无条件形态 13.5×（OVER-BAND）**；literal/fused **NO-GO**；**`sRoot_f263` PASS**；**cell pilot 4.30×（oracle 形态，3/80）** |
 | **P2** | cell 级打包 + 证书生成：wt0 80-pass cell；QITNPEA 73 叶（30 需 affine）；cell D5 | cell D5 ≤2×；证书内容 ≤1.0× 基线 | 未开始；依赖 P1 与 D5 cell 批准 |
 | **P3** | 47 债分族，逐 cell 复用 checker；每 cell 一张 PARITY CARD | 每族先 1 cell pilot | 未开始；WKGUESB 最后（guard/divisor） |
 | **P4** | 逐条替换 `sorry`；bank/Assembly 接线 | SORRIED 48→0；根面仍 589；零新 native | 未开始 |
@@ -127,7 +127,8 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 6. **复用既有 kit**：`Wt0RoundKit`、`Wt0HOL2Kit`、`QitnpeaKit6`、`NLICert`。
 7. **命名 side facts**：wt0 sqrt 节点 15.3 G → 2.86 G（inline `(by decide)` 重复 5× 是根因）。
 8. **`decide +kernel` 而非 plain `decide`**：≥43 节点 plain `decide` 撞 elaborator 深度。
-9. **`dMatan`**：6 个 matan 节点目前是已验证字面量/假设；100–150 行机械件。
+9. **`dMatan`**：**已做**（tag 8，6 节点无条件，约 500 行）；代价 **2.2 s/node**
+   ⇒ 单叶 13.5×。剩余杠杆 = 降阶+余项 / endpoint-monotone hull（待探针）。
 10. **`f263` nf-alignment**：通用论证的是 `(sRoot …).f`，与 `f263` 同函数但非 `rfl`；
     2026-11-29 定位到 `idxGetG` 的 `prev.length - 1 - i`（`Nat.sub` 非尾，
     128 元累加器撞默认 `maxRecDepth`），修法 = `idxAt` + 字面位置 + fold invariant
@@ -152,17 +153,26 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | # | 风险 | 状态 |
 |---|---|---|
 | R1 | 通用 `checkNLI_sound` 是否可维护/扩展（目前 425 行，tags 0–6；atan/matan 未覆盖） | 已闭合 wt0 op 集；扩展是下一阶段 |
-| R2 | wt0 checker 5.07× HOL（5× 已批）；fused 净中性；cell pilot **D5 4.30×**（3/80 checked；cell marginal 7.10 s/pass + 一次对齐）；但 cQ/wQ/sqrt 端点 per-pass，cell D3/D4 超 R1 卡目标 10–542× | cell 80 全量 + glue 未做；5× 已批 |
+| R2 | wt0 checker oracle 形态 5.07×（5× 已批但**不能关债**）；**dMatan 无条件形态 13.5× net ⇒ OVER-BAND**（六节点 +13.3 s/叶）；fused 净中性；cell pilot **D5 4.30×** 亦为 oracle 形态，含 dMatan 外推 ≈11.9× | 80-cell 暂缓；待 cheap-matan 探针 |
 | R3 | `f263` 对齐 **PASS**（`sRoot_f263`/`wt0_leaf_f263` 标准三）；ERRATA：根因是 `List.length`，不是 `Nat.sub`；`idxAt` 修复 | 已闭；cell 级复用待 pilot |
 | R4 | QITNPEA 1 叶 NO-GO（root R3 72.7 = 预算 2,156×）；DELTA 轮把 106 叶/1.27× 修到 **73 叶/0.877×**；≤30 叶需 affine（3.6×），未测 | **用户 2026-11-29 裁决：记录并暂停**；card v2 零 Lean 仅记录，不投量产 |
 | R5 | D5 cell 级口径未获用户批准；80-pass 车道不能发 | 待决 |
 | R6 | R1 checker 不含 79 glue（wt0 cell 的另一半） | 未立卡 |
-| R7 | 6 个 matan 节点是假设/字面量；`dMatan` 未做 | 未做 |
+| R7 | 6 个 matan 节点**已全部无条件**（tag 8 `dMatan`，`MatanOracle` 删除；标准三）；代价 **+13.3 s/叶**（≈2.2 s/node）⇒ 13.5× OVER-BAND | 已闭；cheap-matan 探针待批 |
 | R8 | WKGUESB ≥4× 且非阶数可达；guard/divisor 几何是另一个研究题 | 暂停 |
 
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`wt0-dmatan-w1` 收线：**PASS（技术）/ OVER-BAND（代价）**。tag 8
+  `dMatan` 使 6 个 matan 节点全部无条件（`MatanOracle` 删除），`checkNLI2` 系 9 条
+  签名独立 diff 逐字节同，leaf 假设 6→0、结论逐字同；标准三、零 sorryAx。代价
+  leaf 12.33→**28.41 s / 320.4 G**（六节点 **+13.3 s ≈2.2 s/node**），root slack
+  6.304e−3→**4.703e−3**（74.6%）。按 5.07× 同一 net 口径 = **13.5×**（raw 15.4×）；
+  lane 自报 11.7× 系 net 比率乘 raw 墙钟比（**ERRATA**）。**5× 已批只覆盖 oracle
+  形态、不能关债**；80-pass cell 含 dMatan 外推 ≈11.9× ⇒ **#38 80-cell 暂缓**，
+  待 `wt0-matan-cheap-w1`（降阶+余项 / endpoint-monotone hull；零 Lean 灵敏度先做）。
 
 - **2026-11-29 用户裁决（NLI 工具链）**：新 NLI 车道（当前仅 **wt1 / wt0**）默认
   **Lean 4.36.0 + Mathlib `fc4f59e`**；缺的 4.36 olean/依赖就地补（单文件 island，
