@@ -2777,6 +2777,12 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   `c²=tan²(0.76)` 多项式栈 **900–1200 行**（2–3× 止损）+ 5 格 cover + ~3.8 万格；
   0.01 h 只是 schema 齐备后的引擎口径。已落半件 `etaY_sq_gt_two_of_cell`（标准三）；
   bank 真（minimax +1.965703e−3）、无需 SF。其余 cheapest-4 同理，须先 T1/T2/T5。
+  **T2 更新（2026-11-29 `nli-dih-t2-w1`）**：`dihP` 截 `Δ4` 后角盒 **1 cell/32 顶点**，
+  `rqwudduClosed : bank_RQWUDDU` 标准三、零 sorryAx；6d 的 `(2.725,2.726)` cover
+  缺口已补（角盒扩到 2.726，`EtaBranch` 零修改复用）。但 6 条 dih-only 里只有
+  **RQWUDDU** 能由裸 dih 支闭；PEMKWU/TEWNSCJ/v2400 需 gamma23/rad2X；TXQTPVC
+  下一（c>π/2 mirror ≈150 行）。patch `git apply --check` PASS 但**未落库**：
+  `Nli.lean` 4.36 Assembly 门未过（`Gamma4Feed` 等缺），主仓仍 `sorry`，SORRIED 48。
 - schema v0：wt0 264/264 + 端点 4/4；wt1 两箱 152/152 结构行；缺口 G1–G11
   见 `~/c17_backup/lane_snapshots/nli-checker-census-w1/SCHEMA_GAPS.md`。
 - **6D lift 预研（2026-11-29）**：A′ = generic `Jet(n)`（full `e : Fin n → Fin n → QI`，
