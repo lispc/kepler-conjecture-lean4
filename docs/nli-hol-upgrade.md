@@ -168,8 +168,9 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
 
 - **2026-11-29**：`wt0-matan-cheap-w1` 收线：Phase 0 GO（可宽 ≥27% 值尺度；slack 线性；
-  ideal floor 6.714e−3 ⇒ 2.2 s/node 不是精度买的）；Phase 1 P3（order-3/5 + 常数 box）
-  root slack **3.8158e−3（81.1%）**、`hcheck0=true`、标准三。成本 12.77→**9.53 s**
+  ideal floor 6.714e−3 ⇒ 2.2 s/node 不是精度买的）；Phase 1 **P3 hull（order-3/5）+
+  first/second 常数**，root slack **3.8158e−3（81.1%）**、`hcheck0=true`、标准三；
+  全常数 value 变体 **−1.559e−2 FAIL**（value 必须 P3 hull）。成本 12.77→**9.53 s**
   （2.13→**1.59 s/node**），`Wt0Check` 23.32→20.08 s。**闸 FAIL**；残余是 Hessian
   形状的实测下界（PBq 520-bit、10 roundQI/node）。**ERRATA**：8.96× 是 decide 模块
   口径；全叶投影 **≈11.8×**（旧 13.5×，−13%）。再降需 scalar-curvature 表示。
