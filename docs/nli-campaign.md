@@ -66,6 +66,12 @@
   旧角点电池与 route R 不再作为当前执行路线；后续重启必须另批，不得自动续派。
   ZTG joint-6 trio、ZTG 余债/解耦 4 与 fat1/ox3q1h 的既有排序不因本节改变；
   历史优先级依据见 §8 第 9 条（2026-11-26 两债侦察）。
+- **2026-11-29 更新（当前主线）**：主线转入 **generic checker + cell 化**。
+  wt0 checker 5.07× HOL 已由用户明批 **5×**；wt0 cell pilot **4.30×**（3/80
+  kernel-checked；对齐/函数/DAG 可共享，cQ/wQ/9 个 sqrt 端点 per-pass）。
+  wt1 cell checker 侦查 **GO pilot-gated**（D5 2.29×，1 箱 4.36 pilot 在飞）。
+  QITNPEA 记录并暂停；新 NLI 车道（当前仅 wt1/wt0）默认 **Lean 4.36**。
+  详见 §11。
 - **分档读法**：T1 近闭 1；T2 可走共享 kit 15；T3 农场 27 + T3-mixed 1 + T4 阻塞 2 + T5 LP 3（含 hLP）共 33 条，不纳入 1–2 周数学承诺。
 - **不用**：certtm/TM 宽盒量产（Gate-0 已 NO-GO；窄盒 Rule P 有 XLLIPLS 先例）；precompile 只加速 585 native shard 重建/复验，不作用于 NLI 的 kernel decide。
 - **合取债纪律**：ox3q1h / TerminalV11 / LpIneqs / Kcblrqc 只报已闭分量，不把部分分支写成 −1。
@@ -137,6 +143,10 @@
   完整签名 = **22 个 dihY 系数 / 44 个 (γ4,dih) 对 / 71 个 (盒,对) /
   125 个全签名 / 144 个 (盒,全签名)**。旧「19 签名 / 67 组合」只看了
   a/b/bump 的部分签名，**ERRATA**）。
+- **ERRATA（2026-11-29）**：上条 `nliRestIXPOTPA` 的 **0.59 CPU·h 是已撤回的
+  单调角点归约路线下的旧估算**，不能作为当前成本；现状态为 `NUMERICAL_ONLY`
+  （γ23-y2 单调归约有精确反例，原定理未反证；完整外证 0%/pending=1）。
+  详见 §11.5。
 
 ### 1.4 `nliOx3q1h` 可行性（`g4feas-w1`，2026-11-15）
 
@@ -2556,6 +2566,10 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   **2026-11-29 用户裁决：QITNPEA 记录并暂停**——DELTA 轮 73 叶/0.877×/root R3
   72.7083 入档；不投 Lean 量产；card v2（零 Lean）仅作记录。重启仍需新卡 +
   用户明批；1 叶仍死，≤30 需 affine。
+- **2026-11-29 用户裁决（当前）**：接受 wt0 **5× HOL**（3× 带例外）；
+  wt0 cell pilot **PASS 4.30×**（3/80 checked；对齐共享、cQ/wQ/sqrt per-pass）；
+  wt1 cell checker 侦查 **GO pilot-gated**（D5 2.29×，1 箱 4.36 pilot 在飞）；
+  QITNPEA 记录并暂停；新 NLI 车道（wt1/wt0）默认 **Lean 4.36**。详见 §11。
 - 两条恢复后都仍须遵守：陈述不改、零新增禁造边、原 pp/分裂/终止参数、三轮结构性止损、
   parity 超带宽只能由用户明批。
 
@@ -2573,3 +2587,112 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 | QITNPEA emitter v2 与重建首叶重发 | `/Users/zhangzhuo/c17_backup/lane_snapshots/qitnpea-emitter-v2-w1/` |
 | QITNPEA 表通用 API + 首实例 | `/Users/zhangzhuo/c17_backup/lane_snapshots/nli-corner-table-w1/` |
 | QITNPEA 309 叶数据侦察（零 Lean） | `/Users/zhangzhuo/c17_backup/lane_snapshots/qitnpea-leafdata-recon/` |
+| wt0 generic checker / literal / fused / align | `/Users/zhangzhuo/c17_backup/lane_snapshots/wt0-generic-sound-w1/`、`wt0-generic-literal-w1/`、`wt0-fused-checker-w1/`、`wt0-align-w1/` |
+| wt0 cell packaging pilot | `/Users/zhangzhuo/c17_backup/lane_snapshots/wt0-cell-pilot-w1/` |
+| wt1 cell checker recon | `/Users/zhangzhuo/c17_backup/lane_snapshots/wt1-cell-checker-recon-w1/` |
+| QITNPEA DELTA / card v2 | `/Users/zhangzhuo/c17_backup/lane_snapshots/qitnpea-delta-bernstein-w1/`、`qitnpea-centered-card-v2/` |
+
+---
+
+## 11. 2026-11-29 NLI checker 阶段：最新结论
+
+> 本节是当前汇总结论；实时数字仍以 pq §1/§8 为准，历史叙述保留在 §1–§10。
+
+### 11.1 通用 checker 已经成立，wt0 是第一个生产样板
+
+- `NLI2.checkNLI2_sound`：425 行、标准三、零 `sorryAx`；wt0 实例 = **一个
+  `decide +kernel` + 一次定理应用**，264 个 `JetEq` 链消失。这是本轮最重要的
+  结构性结果：DTT 不需要逐字面量物化 proof term。
+- wt0 net **9.35 s/pass = 5.07× HOL**；literal-cert **NO-GO**（per-node 2.1× 回归，
+  root literal 净中性）；fused single-read **NO-GO**（net-neutral；unsound ceiling
+  8.50 s > 5.53 s）。**用户 2026-11-29 明批 wt0 5×**（仅 wt0，3× 带例外）。
+- `sRoot_f263` **PASS**：默认 `maxRecDepth=1000` 下证 `(sRoot …).f = f263`；
+  `wt0_leaf_f263` 标准三；`Wt0AlignP` 57.3 s / 1.31 T / 8.51 GB。**ERRATA**：根因是
+  `List.length`，不是 `Nat.sub`；`idxAt` 同时绕过 length/sub。
+- wt0 cell pilot **PASS**：3 pass 共享 `sRoot_f263_share`，cell marginal
+  **7.10 s/pass**；cell D5 **4.30×**（`(80×7.10 + 58.35 + 4.60 + 3.38) / 147.508`）。
+  共享边界：函数/DAG/对齐可共享；**9 个 sqrt 端点与 cQ/wQ 必须 per-pass**
+  （pass-0 节点共享 79/80 失败；union-widen 61/80 失败）⇒ R1 卡“cell-shared”
+  假设推翻。cell cert 源 603 KB、olean 38 MB（R1 卡目标的 10–542×）。
+- 残余：**3/80** kernel-checked（其余 77 exact replay）；6 matan 仍假设
+  （`dMatan` lane 在飞）；79 glue 未动；无 per-pass context 模板。
+
+### 11.2 wt1 cell checker：GO，pilot-gated
+
+- 152 节点/箱 = 16 叶（3 coord + 4 constDC + 4 constI + 5 constQ）+ **87 mul /
+  21 add / 9 sub / 13 inv / 6 matan**；无 sqrt/atan/log2/ite 树节点。
+- 需 **12–13 个新 tag**（7 matan value + 5 matan partial + 1 Dlt corner），
+  全部落在已落库 `_mem` 引理上。
+- `checkCell := bs.all checkBox`，每箱一次小 `decide`（全体 221 箱单 `decide`
+  外推 ~1.5 TB RSS，禁止）；`Wt1Glue.cover_all_flat` 只加 `∀ b ∈ allCerts` 对齐。
+- D5 落库 60.84 s/箱；cell 中心 **22.11 s/箱 × 221 = 4,886 s = 2.29×**；
+  乐观 1.40×、保守 2.85×；M1 形态 3.38× **NO-GO**。
+- D3 43.5×→~2.9×（cover 3.01 MB = 62%，地板 1.82×）；D4 0.50×。
+- 1 箱 **4.36 pilot** 在飞：`W1DC_15869_LLLLLLL_zero_0`，闸 `t_box ≤28.98 s`
+  （+ 4.36 L1 同日比值若可行）；止损 450 行/3 轮；4.36 TaylorSecond oleans 现为 0，
+  lane 需先补依赖闭包。
+
+### 11.3 QITNPEA：记录并暂停
+
+- 73 叶 / 内容 0.877×（node-aware 0.480×）；root `R3_cert = 72.7083`，但仍是
+  5.60× 预算的 2,156× ⇒ 1 叶路线死；73/73 全闭、max depth 10、worst −1.5195e-3。
+- card v2：D5 **33.5×–121.2× HOL（point 66.3×）** ⇒ **OVER-BAND**；3× 带只允许
+  1.8–6.5 叶，73 叶超 11–40×；D4 627× 下界。**用户 2026-11-29 裁决记录并暂停**，
+  不投 Lean 量产。
+- ≤30 叶需 affine/centred 跨 summand（λ≤0.28，3.6× 收紧）；point-value floor 4 叶
+  但不可认证。重启需新卡 + 用户明批。
+
+### 11.4 WKGUESB：4.07×，方向是 checker 不是阶数
+
+- HOL 234 叶 / 256.8 CPU·h；我方 ~100,000 叶 / 1,045 CPU·h = **4.07×**；
+  3× 带下只差 **1.36×**。
+- Taylor 3–6 **NO-GO**：0× 叶数、per-leaf 3–33×；remainder 实测 **k≈0.45**
+  （guard/branch-point，不是 Taylor 幂）；74× 叶数余量属 guard/divisor 几何。
+- 短期最优方向 = **per-leaf verified checker**（1.64× kernel 加速即可进 3×），
+  不是提高阶数；中期 = divisor-validity / affine denominator；长期 = guard 几何。
+  零 Lean checker 可行性普查尚未发。
+
+### 11.5 `nliRestIXPOTPA`：NUMERICAL_ONLY，0.59 CPU·h 已作废
+
+- 旧 0.59 CPU·h 是“γ23 单调角点归约”下的估算；该归约已被精确反例否决
+  （A/B 在真盒与 F3∩F4，Fraction 证明 γ23 随 y2 严格下降；原定理未反证）。
+- `ixpotpa-poly-w1` **BLOCKED**：v1 普通区间证书收口不可达；完整外证
+  **0% / pending=1（全盒）**；未启动 Lean、无公理输出、SORRIED −0。
+- HOL 原版：`allow_derivatives` 单调维数塌缩 + 61 片自适应分割，**45.4 CPU·h**
+  （163,524 s）；我们的朴素 IA wrap ≈2340·w，会幻觉出 ~1e-6 宽细胞，3M+ 叶也不终止。
+- 下一步只能是**非单调值证书**或**新的可证细分归约**；任何重启先过“完整外证零
+  pending + 独立重放”闸。旧 SCOUT F7/F8/L-G1..G5 不得量产；不是 <20 CPU·h 候选，
+  除非数学路线先解决。
+
+### 11.6 当前 <20 CPU·h 候选（仅按 CPU，不含证明工程量）
+
+- **高置信**：`nliCell3QZECFICwt0`（checker cell 0.3–0.5 h + glue [EST]）。
+  `nliRestIXPOTPA` 的旧 0.6 h 锚已作废（NUMERICAL_ONLY），不作为当前候选。
+- **中高**：`nliRestPEMKWU` / `nliRestTEWNSCJ`（旧 27.77 h；checker 3× → ~9 h）；
+  `nliRestQITNPEAv24003532128`（33.82 h；3× → ~11 h）。
+- **边界**：`nliRestQITNPEA1_1_2`（case 13031；73 叶 point 18.5 h，range 9.3–33.8 h；
+  QITNPEA 暂停中）。
+- **CPU 便宜但总工期不便宜**：ZTG 11 条（编译可能 <20 h，但 4–7 车道日）。
+- 其余 Tsk/Ox3q1h/LP/Main/多数 QITNPEA/FHB/GLFVCVK4/BIXPCGW9 均 >20。
+
+### 11.7 工具链（2026-11-29 用户裁决）
+
+- 新 NLI 车道（**当前仅 wt1 / wt0**）默认 **Lean 4.36.0 + Mathlib `fc4f59e`**；
+  缺的 4.36 olean/依赖就地补（单文件 island，禁 `lake build`）。
+- 既有 NLI 代码不触碰可不动；需要时 **case-by-case migrate**，不要求全 NLI
+  一次性升级；迁移不得改陈述/定义（除 SF/DEF-FIX）。
+
+### 11.8 下一步（按依赖排序）
+
+1. **wt0 `dMatan`**（在飞）→ 去掉 6 个 matan 假设；然后 **80-pass cell 全量**
+   （生成 77 个 cert + per-pass context，5× 已批，D3/D4 会超 R1 卡）。
+2. **wt1 1 箱 4.36 pilot**（在飞）→ 过 28.98 s 闸后，再谈 221 箱；
+   4.36 迁移地图先行。
+3. **补 tag**：matan/atan（dMatan 先），再 ite/guard/log2（wt1/WKGUESB 前置）。
+4. **glue 机制**：wt0 79 glue 作为第一个样板；否则 cell 覆盖率卡在 80/159。
+5. **47 债分族**：优先 <20 CPU·h 短名单；QITNPEA 暂停、WKGUESB 先零 Lean 普查。
+6. **不重开**：literal-cert、fused、M1 shape-table、Taylor 3–6 阶、IXPOTPA 旧单调归约。
+
+---
+
+*本节数字出处：pq §8 2026-11-29 各条与对应快照；不在此重复维护。*
