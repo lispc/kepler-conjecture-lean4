@@ -78,7 +78,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 | 对象 | HOL 原值 | 我方实测/估计 | 结论 |
 |---|---|---|---|
-| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；oracle 形态 **net 9.35 s = 5.07×**（5× 已批，**不能关债**）；dMatan P9 **13.5×**；**cheap P3 全叶 ≈11.8×（用户 2026-11-29 明批接受）**；`sRoot_f263` PASS；fused **NO-GO**；cell pilot 4.30× 亦 oracle 形态 | 叶数 1:1；5× 基数作废；4.32 全叶在飞；80-cell 待批 |
+| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；oracle 形态 **net 9.35 s = 5.07×**（5× 已批，**不能关债**）；dMatan P9 **13.5×**；**cheap P3 全叶实测 10.74×（PASS；用户接受 11.8×，实测更优）**；`sRoot_f263` PASS；fused **NO-GO**；cell pilot 4.30× 亦 oracle 形态 | 单叶已闭；80-pass 生产线待批 |
 | **wt1**（已闭 `4bcbd7ad`） | 2,135.001 s（1,543.027 + 591.974） | 落库 L1 **13,445.6 s = 6.30×**；cell checker 侦查 D5 2.29×；**1 箱 4.36 pilot NO-GO：33.3 s vs 28.98 闸（比值 0.694 vs 0.476），且必需 `maxRecDepth 2e6`/`maxHeartbeats 32e6`** | 已闭；cell 形态在默认深度下不可收；4.36 迁移 46/46 GO |
 | **QITNPEA**（case 13031） | 1,003.303690 s（309 pass/308 glue） | 312 叶 × 444.11 s = 38.5 h = **138× 墙 / 1,031× CPU**；order-2 SAFE-CSE 312/309 = **1.01× 叶数** | 叶数不是问题，per-leaf 是；centered 1 叶 **NO-GO**（root R3 仍 72.7，>预算 2,156×）；**73 叶候选，内容 0.877×**；card v2 D5 **33.5–121.2× HOL** ⇒ **OVER-BAND，已暂停** |
 | **WKGUESB** | 234 叶 = 256.8 CPU·h | ~100,000 叶 = **427×**；总 4.07×；单叶便宜 ~100–130× | 叶数是病；3–6 阶 **NO-GO**（k≈0.45，guard/divisor 几何） |
@@ -166,6 +166,13 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`wt0-cheap-432-w1` 收线：**PASS**。4.32 无条件全叶
+  `wt0_leaf_e2e` 标准三、零 sorryAx；**D5 均值 10.74×**（10.10–11.57×；编排者独立
+  22.34 s → 10.17×），优于接受的 11.8×；instr 279.2 G（−12.9%）。`Wt0Instance`
+  853 行在 4.32 原样编译——**4.36 maxRecDepth 阻塞在 4.32 不存在**。slack
+  3.8158e−3 复现；`hcheck0` 通过。唯一 4.32 差异 = `dB1_le_hi` 用已落库
+  `nb11_arctan_le_self`（标准三）。未做 80 pass/glue/bank。
 
 - **2026-11-29**：`nli-6d-step0-w1` 收线：**A′ = GO**。P4 原失败是探针 RHS 算错
   （`roundQI` 存 `2*2^256`），修正后 full-matrix `e : Fin n → Fin n → QI` 在 n=6

@@ -2615,7 +2615,8 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   3.8158e−3（81.1%）、`hcheck0=true`、标准三；**全叶投影 ≈11.8×**（decide 模块
   口径 8.96×）——仍 OVER-BAND；残余是 Hessian 形状，再降需 scalar-curvature 表示。
   **2026-11-29 用户明批接受 ≈11.8×**（仅 wt0，3× 带不变）；`wt0-cheap-432-w1`
-  在飞：4.32 移植 P3、全叶无假设、对齐、标准三、实测 D5。80 pass + glue 另批。
+  收线 **PASS**：4.32 无条件全叶实测 **10.74×**（10.10–11.57×；instr −12.9%），
+  标准三、零 sorryAx，slack 3.8158e−3。80 pass + glue + bank 另批。
 - `sRoot_f263` **PASS**：默认 `maxRecDepth=1000` 下证 `(sRoot …).f = f263`；
   `wt0_leaf_f263` 标准三；`Wt0AlignP` 57.3 s / 1.31 T / 8.51 GB。**ERRATA**：根因是
   `List.length`，不是 `Nat.sub`；`idxAt` 同时绕过 length/sub。
@@ -2721,13 +2722,15 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
    tag 与实例。census 2026-11-29：零新 tag 可做的下一批 = 空（除 wt0）。
    **预研（同日晚）推荐 A′**：generic `Fin n` 写法、只在 `n=6` 实例化、3D 路径
    byte-identical；**1,150–1,300** 新写行 + 666 rename + 150 probe；41 条债
-   **440 h [EST]**（除 WKGUESB）；6D wt0-class 叶 ≈73 s [EST]。下一步 =
-   Step 0 `P1–P6` 六个小探针（229 行，未编），P4 失败则退 clone B。
+   **440 h [EST]**（除 WKGUESB）。**Step 0（同日晚）A′ GO**：n=6 full-matrix
+   默认限额闭合；`∑` on `QR` 不可陈述 ⇒ `List.finRange` fold；6D 数据节点
+   1.6/2.5 ms ⇒ **73 s/叶 [EST] NOT CONFIRMED**（叶级由 matan+terminal 主导，
+   Step 4 实测）。下一步 = Steps 1–3 主车道（待批）。
 2. **wt0 `dMatan` 已收线**（tag 8，6 假设 → 0，标准三），P9 代价 **13.5× ⇒ OVER-BAND**。
-   **cheap matan（P3）已收线**：1.59 s/node、全叶 **≈11.8×**（decide 模块 8.96×）、
-   slack 3.8158e−3；闸 FAIL，残余是 Hessian 形状。**bracket 路线到顶**；再降需
-   scalar-curvature 表示（10→5 通道，先零 Lean 斜率探针）。
-   **80-pass cell 全量在表示变更前不派**（4.30× 是 oracle 形态）。
+   **cheap matan（P3）已收线**：1.59 s/node；**4.32 无条件全叶 PASS，实测 10.74×**
+   （10.10–11.57×；instr −12.9%），优于接受的 11.8×；slack 3.8158e−3。
+   **bracket 路线到顶**；再降需 scalar-curvature 表示（10→5 通道）。
+   **80-pass 生产线（per-pass cQ/wQ + 9 sqrt + 79 glue + assembly）待批**。
 3. **wt1 1 箱 4.36 pilot**（在飞）→ 过 28.98 s 闸后，再谈 221 箱；
    4.36 迁移地图先行。**注意**：4.36 的最终定理应用可能撞 elaboration
    `maxRecDepth`（wt0 已踩，见 §11.1）；`simp`→`rw` 之间需 `dsimp only`，
