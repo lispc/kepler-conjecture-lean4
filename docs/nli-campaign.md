@@ -2282,11 +2282,12 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    D5 须按 **cell 级**（cell ≤295.0 s = 2× / ≤177.0 s = 1.2×，**待用户批准**），
    单叶模块口径算术不可行；且 **R1 只覆盖 pass，不含 79 glue**。264 节点车道在
    10 节点 gate 与口径批准两者到位前不发。
-   **checker 首轮（2026-11-29 `wt0-jet-checker-w1`）**：10 节点 gate **净 0.040 s /
-   1.91 G ⇒ 1.2× PASS**；但 264 节点 `s_264` 的 6 个 `matan` 节点 oracle 值与叶
-   `hv` 不匹配，根值 ≠ `j263.v.lo` ⇒ **0.37 s 只是吞吐，不是忠实 264 节点回放**；
-   真实墙是 `stepSqrt` 的 16 个 side-condition ≈19 G/节点，22 个 sqrt/inv 节点
-   ≈16–20 s > 3.7 s。先修 matan 字面量 + comp elaboration，再谈 264 节点 D5。
+   **checker 修复轮（2026-11-29 `wt0-jet-checker-w1`）**：10 节点 gate **净 0.04 s /
+   1.9 G ⇒ 1.2× PASS**；matan oracle 根因已修（旧 3/2 项 vs 叶 P9/PU9），6 个 matan
+   节点与叶 `hv` 全匹配，重生 `s_264` 证得 `(X263.v.lo).n = hv263`；通用 `NLICert`/
+   `checkNLI` 层落地，wt0 为首实例。**忠实 264 节点 net 0.39–0.58 s / 11–13 G**
+   （258/264 内核重算 + 6 matan `dLit`）。剩余墙是 22 个 sqrt/inv 的 `JetEq`
+   elaboration：sqrt 已 20.7→15.3 G，整叶仍 ~16 s > 3.7 s；待试按节点特化/只证消费通道。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。
