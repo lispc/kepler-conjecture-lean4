@@ -2614,6 +2614,8 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   **cheap matan（P3）**：六节点 12.77→**9.53 s**（2.13→**1.59 s/node**）、slack
   3.8158e−3（81.1%）、`hcheck0=true`、标准三；**全叶投影 ≈11.8×**（decide 模块
   口径 8.96×）——仍 OVER-BAND；残余是 Hessian 形状，再降需 scalar-curvature 表示。
+  **2026-11-29 用户明批接受 ≈11.8×**（仅 wt0，3× 带不变）；`wt0-cheap-432-w1`
+  在飞：4.32 移植 P3、全叶无假设、对齐、标准三、实测 D5。80 pass + glue 另批。
 - `sRoot_f263` **PASS**：默认 `maxRecDepth=1000` 下证 `(sRoot …).f = f263`；
   `wt0_leaf_f263` 标准三；`Wt0AlignP` 57.3 s / 1.31 T / 8.51 GB。**ERRATA**：根因是
   `List.length`，不是 `Nat.sub`；`idxAt` 同时绕过 length/sub。

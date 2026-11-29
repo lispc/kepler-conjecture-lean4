@@ -78,7 +78,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 | 对象 | HOL 原值 | 我方实测/估计 | 结论 |
 |---|---|---|---|
-| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；oracle 形态 **net 9.35 s = 5.07×**（5× 已批，**不能关债**）；dMatan P9 **13.5×**；**cheap matan P3 全叶投影 ≈11.8×**（decide 模块 8.96×；slack 3.816e−3；残余是 Hessian 形状 1.59 s/node）；`sRoot_f263` PASS；fused **NO-GO**；cell pilot 4.30× 亦 oracle 形态 | 叶数 1:1；5× 基数作废；再降需 scalar-curvature 表示（10→5 通道） |
+| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；oracle 形态 **net 9.35 s = 5.07×**（5× 已批，**不能关债**）；dMatan P9 **13.5×**；**cheap P3 全叶 ≈11.8×（用户 2026-11-29 明批接受）**；`sRoot_f263` PASS；fused **NO-GO**；cell pilot 4.30× 亦 oracle 形态 | 叶数 1:1；5× 基数作废；4.32 全叶在飞；80-cell 待批 |
 | **wt1**（已闭 `4bcbd7ad`） | 2,135.001 s（1,543.027 + 591.974） | 落库 L1 **13,445.6 s = 6.30×**；cell checker 侦查 D5 2.29×；**1 箱 4.36 pilot NO-GO：33.3 s vs 28.98 闸（比值 0.694 vs 0.476），且必需 `maxRecDepth 2e6`/`maxHeartbeats 32e6`** | 已闭；cell 形态在默认深度下不可收；4.36 迁移 46/46 GO |
 | **QITNPEA**（case 13031） | 1,003.303690 s（309 pass/308 glue） | 312 叶 × 444.11 s = 38.5 h = **138× 墙 / 1,031× CPU**；order-2 SAFE-CSE 312/309 = **1.01× 叶数** | 叶数不是问题，per-leaf 是；centered 1 叶 **NO-GO**（root R3 仍 72.7，>预算 2,156×）；**73 叶候选，内容 0.877×**；card v2 D5 **33.5–121.2× HOL** ⇒ **OVER-BAND，已暂停** |
 | **WKGUESB** | 234 叶 = 256.8 CPU·h | ~100,000 叶 = **427×**；总 4.07×；单叶便宜 ~100–130× | 叶数是病；3–6 阶 **NO-GO**（k≈0.45，guard/divisor 几何） |
@@ -166,6 +166,10 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29 用户裁决**：**接受 wt0 全叶 ≈11.8×**（cheap P3；OVER-BAND 例外，仅
+  wt0，3× 带不变）。发 `wt0-cheap-432-w1`（4.32 回退授权）：P3 移植、全叶无假设、
+  对齐、标准三、实测 D5；本轮只做单叶，80 pass + glue 另批。
 
 - **2026-11-29**：`wt0-matan-cheap-w1` 收线：Phase 0 GO（可宽 ≥27% 值尺度；slack 线性；
   ideal floor 6.714e−3 ⇒ 2.2 s/node 不是精度买的）；Phase 1 **P3 hull（order-3/5）+
