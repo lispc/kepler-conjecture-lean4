@@ -2158,6 +2158,8 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
     非 per-pass 数据）；per-pass 同口径 **UNRESOLVED**，“909×”是错误外推，11.4×
     本身也是实例 vs 机制的口径错配。**D5 仍 73×，不落库判词不变。**
     ZTG `HullTreeC` 旧“135 ops/s”实为 **0.301 ops/s**（3.32 s/节点，450× 错）。
+    **R1 预注册卡（2026-11-29）**：UNRESOLVED；D5 cell 级待批（≤295 s/177 s），
+    R1 无 glue 机制，264 节点车道在 gate + 口径批准前不发。
   - **跨 prover 数值证书格局（2026-11-29 `nli-numeric-landscape-w1`，零 Lean）**：
     “Lean 算术比 HOL 慢”不成立——**73×/137× 是逐字面量声明物化成本，算术只占 0.001%**。
     CoqInterval 用反射 + VM 在同题上比 HOL `verify_ineq` 快 8–74×、证明项仅 2 步；
@@ -2276,6 +2278,10 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    **跨 prover 调研（2026-11-29）结论**：R1（一叶一 verified checker、Int/2^256
    内核重算）= 首选，正是 checker 车道；R3（高阶 Taylor/仿射）只修叶数轴，
    wt0 叶数 1:1 不受益；R4 native 仅对照。详见 pq §8 2026-11-29 条。
+   **R1 预注册卡（2026-11-29 `wt0-checker-parity-card-w1`）**：判 **UNRESOLVED**；
+   D5 须按 **cell 级**（cell ≤295.0 s = 2× / ≤177.0 s = 1.2×，**待用户批准**），
+   单叶模块口径算术不可行；且 **R1 只覆盖 pass，不含 79 glue**。264 节点车道在
+   10 节点 gate 与口径批准两者到位前不发。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。
