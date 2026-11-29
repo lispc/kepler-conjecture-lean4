@@ -20,7 +20,7 @@
 | 4.36 census | **完成：OK 1,008 / REUSED 100 / BLOCKED 14 / BUDGET_CAP 3 / DEFERRED 1,011 / SAMPLED-OUT 7,001**（9,137 行；lean wall **12.73 h**）；**fixer 台账 27/27 LANDED**（含 CertP `aa154f55`；round-2/3 新增 9 件 `1af316e0`/`c27de576`/`5383762d`）。**round 3**（1,006 目标）：**OK 12 / 新 BLOCKED 4 / DBB 986 / DEFERRED 4**；3 件新 blocker 已落库 `5383762d`，剩 CQITNPEA = `DEPTH-EXCEEDS` 边界 | `lean436-census-w1/census.tsv` + `round3.tsv`（2026-11-27 完成） |
 | 最大单族成本 | **TskXLLIPLS 6,819 模块 × 29 s ≈ 55 CPU·h** | parity card / census 实测 |
 | 第二大族 | **W1DC 221 箱 L1 = 3.73 CPU·h**（55–67 s/箱） | `fe1ec17f` 实测 |
-| 固定 import 费 | **3.4 s CPU / 5.5 GB RSS**；9,858/11,241（87.7%）模块付此费 | §1 勘误 |
+| 固定 import 费 | **3.4 s CPU / 5.5 GB RSS**；9,858/11,241（87.7%）模块付此费。**2026-11-30 lite prelude 实测 1.70 s / 2.77 GB（−52%，未应用；§3.7）** | §1 勘误 |
 | 全闭包 import 地板 | 9,137 × 3.4 s ≈ **8.6 CPU·h** | 本页推算 |
 | 4.36 全量重放预算 | TskXLLIPLS 51.6 h + **CertShards 237–465 h** + **Top\*Shard ≈1–2 h** + W1DC 3.7 h + 其余重件 ~10 h ≈ **303–532 CPU·h 串行**（import 已含在每模块时间，不再另加） | 2026-11-27 实测外推（R 360 件 37–75 min；Top\* 106 件 census 全编：104 OK、S000 >60 min、S013 顶 24 GiB `-M` 上限） |
 | precompile 4.36 pilot | **GO：Hex 非 R 12.97× / HexR 12.96×**；bundle 1,041 模块 53.7 min / 19.40 GB；全量 575 投影 **19.1–23.3 h**（含一次性构建）；**全量 575 已批（2026-11-27），Phase 2A/2B 执行中** | `lean436-precompile-w1`（2026-11-27；oleans 与 census 池逐字节同） |
@@ -33,7 +33,7 @@
 
 | 指标 | 值 | 口径 |
 |---|---|---|
-| Mathlib import 固定费 | **3.4 s CPU / 5.5 GB RSS** | `import Mathlib` 与 `import Kepler.Interval.Basic` 探针；空文件 0.20 s / 0.39 GB |
+| Mathlib import 固定费 | **3.4 s CPU / 5.5 GB RSS**；**lite prelude 1.70 s / 2.77 GB（§3.7；未应用）** | `import Mathlib` 与 `import Kepler.Interval.Basic` 探针；空文件 0.20 s / 0.39 GB |
 | 付此费的 Kepler 模块 | **9,858 / 11,241（87.7%）** | 注释感知 import 图（含传递闭包）；`Interval` 7,788、`Text` 1,062、`LP` 961、`Geom`/NliBanks 胶水约 47；`Graphs` 951 **全部为 0** |
 | 最重单模块 | **503.5 s / 4,921 CPU-s / 21.25 GB** | `Text.ZTGJoint0000CornersP`；次重 `Text.PackingAuto21` 483.5 s / 16.33 GB；`NliBanksZTGIJCF4Dih` 185.1 s / 11.35 GB |
 
@@ -402,6 +402,21 @@ native-all 是 kill 上限，不是完整时间。
 **硬前置（未解决）**：① N=16 全族核内重检；② S1/S2 闭包（`FG.mem_recip` / `mem_sqrtC` /
 `ofInterval` 不存在，约 680–960 行 + S2 验收政策）。闭之前 `pt_pos` 是条件定理，不得当
 无条件叶定理。**不量产、不落库。**
+
+## 3.7 2026-11-30 最小 import 实验（`import-min-w1`）：3.5→1.7 s
+
+来源：`~/c17_backup/lane_snapshots/import-min-w1/`（348 文件，SHA 全验、0 symlink；
+`DELIVERY.md`/`GATE.md`/`CANDIDATES.md`/`logs/`）；4.36 岛；主仓只读。
+
+- **根因**：`Kepler/Interval/Basic.lean:81` 是 `import Mathlib`（umbrella，闭包 **8,712** 模块）。
+- **4 行 prelude**（`Mathlib.Analysis.SpecialFunctions.{Artanh, Complex.Arctan, Trigonometric.Series}` + `Mathlib.Analysis.Real.Pi.Bounds`）闭包 **2,586** 模块；与 25 行显式候选表闭包逐模块相同。
+- **实测**（empty body，interleaved A/B）：`import Mathlib` **3.50/3.51/3.56 s**、RSS **5.77 GB** → prelude **1.70/1.70/1.70 s**、RSS **2.77 GB**（−52%，−3.0 GB）；编排者独立复测 3.55/1.71 s。
+- **正确性**：Tsk 链 12/12（TskPrelude, Basic, Div, Ball, Sqrt, Trans, Expr, Cert, CertTM, Cases/Base, leaf410, PointTMFG）rc=0/0 error；非 Tsk 共享库 16/16；18/19 shared；leaf410 `check`=[propext]、`pos`=标准三；声明与公理输出与 base 变体逐字节同。
+- **叶级 A/B**：28.02/27.93 → **26.06/26.22 s**（−1.8 s）；RSS 10.34/10.36 → **7.35 GB**（编排者 26.73 s/7.36 GB）；`PointTMFG` 4.58/4.64 → 2.75/2.78 s（编排者 2.89）。
+- **投影**：6,612 叶 × ≈1.84 s ≈ **3.38 CPU·h**；Design P 14.57→**≈11.2 h（−23%）**；M1 P3 51.6→≈48.2 h。**7.35 GB/叶 ⇒ 3 slot（22.05 GB ≤24）** 可行（未实测）。
+- **blast radius**：`reach(Kepler.Interval.Basic)=7,990`（Tsk 6,816 + 非 Tsk 1,174）；Tsk-only import 改动**不可独立表达**（每叶经共享 `CertTM→…→Basic`）。非 Tsk 边界：**15 个 direct entry import** + 753 Cases via **21 个 `*.Base`**；worst-case umbrella fallback **≤46 文件**（<50 stop clause）。
+- **状态**：patch = `Basic.lean` 1 行（`import Mathlib`→`import Kepler.Interval.TskPrelude`）+ `TskPrelude.lean` 11 行；`git apply --check` PASS；**未应用**——build-surface 改动需用户明批。风险：`Basic` 是 7,990 模块共享依赖；应用后须重编/验证 15 direct + 21 Base + ≤46 fallback。
+- 附带发现：主 `.lake` 被 strip（外包 olean 缺失；需用 Mathlib nested package dirs 的 `LEAN_PATH`）；`Kepler/Interval/Tools/FillParams.lean:438` 在 4.36 上 `String.trim` 不存在（full Mathlib 与 lite 同败）⇒ 既有 4.36 迁移缺陷，与本改动无关。
 
 ## 4. 不要做
 
