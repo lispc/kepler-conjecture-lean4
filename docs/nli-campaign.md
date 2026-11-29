@@ -2655,9 +2655,10 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   terminal+桥 5.4 s、两条对齐 `rfl` 3.3 s；per-box 地板 29.89 s。
 - **可复用**：46/46 闭包模块 4.36 island 全 RC=0（≈700 s，最重 `NliBanks20`
   169.2 s）；1 处 proof-only 修 `DCMatan.lean:714-718`（`try push_cast; try ring`）。
-- 重启条件/顺序：Dlt 角数据化（150–250 kit 行，预计 18–22 s 且去提限）→
-  Pt value-only → 对齐 shape-level → 大整数字面量 `norm_num`。wt1 债已闭
-  （L1 6.30×），本条只影响 cell 成本，暂不续投。
+- **重启条件/顺序**：先解决真实数据 + DC 的深度/成本（真需求 5000/8000，
+  非 2e6；**不是 Dlt 驱动**）→ Pt value-only → 对齐 shape-level → 大整数字面量
+  `norm_num`。**ERRATA**：Dlt 角数据化（原“第一刀”）**不会去掉提限**，只可能省成本。
+  wt1 债已闭（L1 6.30×），本条只影响 cell 成本，暂不续投。
 
 ### 11.3 QITNPEA：记录并暂停
 

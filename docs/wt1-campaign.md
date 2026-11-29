@@ -108,6 +108,24 @@
 - **判词**：GO pilot-gated；**不是**已批施工。若 pilot NO-GO，转形态 B
   （共享参数化静态树，floor 17.7–18.8 s/箱 = 1.83–1.95×）。
 
+### 4.2 2026-11-29 1 箱 4.36 pilot：**NO-GO**
+
+`wt1-cell-pilot-436-w1`（快照 `~/c17_backup/lane_snapshots/wt1-cell-pilot-436-w1/`）：
+
+- **闸双 FAIL**：`t_box` **32.84 / 33.77 s**（阈值 28.982）；同日 4.36 L1 47.35 s
+  ⇒ 比值 **0.694 / 0.713**（阈值 0.476）。
+- **提限**：`maxRecDepth 2e6` + `maxHeartbeats 32e6` 是必需的——但
+  `nli-436-depth-fix-w1` 后续实测**真需求只有 5000（`chk`）/8000（全文件）**，
+  2e6 是 ~250× 余量；且**不是 Dlt 字面量驱动**（小合成 Dlt 仍 4000 挂）。
+  ⇒ **Dlt 角数据化不会去掉提限**（只可能省成本）。pilot 报告的“剩余杠杆 #1”
+  按此勘误。
+- 归因：fold DC 物化 ≈18 s、soundness+terminal+桥 5.4 s、两条对齐 `rfl` 3.3 s；
+  per-box 地板 29.89 s 仍超闸。手写 833 行 >450（止损超）。
+- **可复用**：46/46 闭包模块 4.36 island 全 RC=0（≈700 s）；1 处 proof-only 修
+  `DCMatan.lean:714-718`（`try push_cast; try ring`）。
+- **结论**：wt1 债已闭（L1 6.30×），cell 化只影响成本；**暂不续投**。若重启，
+  先解决真实数据 + DC 的深度/成本，再谈 Dlt 数据化（它不再是提限的解法）。
+
 ## 5. 得（可复用资产）
 
 - **kit（全部标准三）**：`DCKit`（`02b6412b`）、`DCMatan`（`f7a99211`）、`DCTaylor2`（`3cd3927e`）、

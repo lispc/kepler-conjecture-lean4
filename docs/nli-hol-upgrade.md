@@ -160,12 +160,21 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | R7 | 6 个 matan 节点**已全部无条件**（tag 8 `dMatan`，`MatanOracle` 删除；标准三）；P9 **2.13 s/node**，cheap P3 **1.59 s/node**（−25%）；残余是 `hComp matan` Hessian 形状（PBq 520-bit、10 roundQI/node）的实测下界 | 已闭；bracket 路线到顶，再降需换表示 |
 | R8 | WKGUESB ≥4× 且非阶数可达；guard/divisor 几何是另一个研究题 | 暂停 |
 | R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **Step 0 2026-11-29：A′ GO（默认限额；full-matrix `e` 闭合）**；6D 数据节点 1.6/2.5 ms；**73 s/叶 [EST] NOT CONFIRMED**；Steps 1–3 待批 |
-| R10 | **4.36 上 wt0 leaf wrapper UNRESOLVED**：`wt0_generic_pass := checkNLI2_sound …` 撞 elaboration `maxRecDepth`（`hcheck0`/`hstep0` 已绿）；禁 `set_option`。checker base + cell 层不受影响 | 消费方用拆分事实；待新绕法 |
-| R11 | **wt1 cell 1 箱 pilot NO-GO**：33.3 s vs 28.98（比值 0.694 vs 0.476），且**必需** `maxRecDepth 2e6`/`maxHeartbeats 32e6`；Dlt 角未数据化是最大项与提限来源 | 暂不续投；重启第一刀 = Dlt 角数据化（150–250 行） |
+| R10 | **4.36 上 wt0 leaf wrapper 已解决**：proof-only 4 hunks（`dsimp only [ctx0]` ×2 + `@checkNLI2_sound …`）；4.36 全文件 22.94 s / 274.3 G / 标准三。**消费方注意**：常量在默认深度下不可直接当项用，需 `@…` 重推或用 `hcheck0`/`hstep0` | 已闭；无需回退 4.32 |
+| R11 | **wt1 cell 1 箱 pilot NO-GO**：33.3 s vs 28.98（比值 0.694 vs 0.476）。**提限不是 Dlt 驱动**：真数据 `chk` 需 5000、全文件 8000；2e6 是 ~250× 余量；Dlt 数据化不会去掉提限（只可能省成本） | 暂不续投；重启需先解决真实数据+DC 的深度/成本 |
 
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`nli-436-depth-fix-w1` 收线：**4.36 maxRecDepth 已解决，无需回退**。
+  最小复现需要深度 1140–1145（默认 1000）；proof-only 4 hunks：`hstep0` 两处
+  `simp only [sStep0]` 后加 `dsimp only [ctx0]`，最终定理改
+  `@checkNLI2_sound pre0 wt0Cert ctx0 sStep0 hstep0 hcheck0`。4.36 全文件 22.94 s /
+  274.3 G / 标准三（编排者独立复编）。消费方：常量不可默认深度直接当项用，用
+  `@…` 重推或 `hcheck0`/`hstep0`。**wt1 pilot 提限不是 Dlt 驱动**：真数据 `chk`
+  需 5000、全文件 8000；2e6 是 ~250× 余量，Dlt 数据化不会去掉提限。
+  `DCMatan:714–718` 的 `try push_cast`/`try ring` 必要且充分，patch 可 apply。
 
 - **2026-11-29**：`wt0-cheap-432-w1` 收线：**PASS**。4.32 无条件全叶
   `wt0_leaf_e2e` 标准三、零 sorryAx；**D5 均值 10.74×**（10.10–11.57×；编排者独立
