@@ -2494,6 +2494,20 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
     **不闭任何债**；12 片 V4 批量与 5D 盒未动；SORRIED −0。ERRATA：车道内 51 盒
     批准因 UI 未同步到编排者，用户 2026-11-28 已确认。
 
+12. **DELTA/Bernstein 收窄（2026-11-29 `qitnpea-delta-bernstein-w1`，零 Lean，UNRESOLVED）**：
+    根盒死因不是 DELTA，而是 `sqrt`→`inv` 链的双重过估：`VB(sqrt(4x·DELTA))`
+    `[-112.3,298.0]` vs 真值 `[65.6,114.7]`。**natural operation ranges**（单调
+    sqrt/inv/atan、双线性 mul、和 add，与 Taylor 包络取交）单独给 21.7×（t=1/2），
+    106→85 叶；**exact poly nodes**（DELTA/delta4/4x·DELTA：二阶偏导多线性 ⇒ E 精确，
+    三阶为常数 ⇒ T 点区间）再给 1.04–1.41×，85→**73 叶**。根 `R3_cert` 有限
+    **72.7083**（仍是 5.60× 预算的 2,156×，1 叶仍死）；73/73 全闭，max depth 10，
+    最坏余量 −1.5195e-3；内容 **7,665 vs 8,736 = 0.877×**（node-aware 0.480×）。
+    `atan2` 改形 sound 但 1.01–1.34× 更差，否决。≤30 叶需 λ≤0.28（R3 均匀再压
+    3.6×）；point-value floor 4 叶 ⇒ 结构未封死，缺口是九项 cancellation，只有
+    affine/centred 表示能破。**ERRATA**：DELTA 真值上界 518.048343，不是 580.3。
+    **编排者独立复跑** `dfs_p.py`：145 cells / 73 leaves / 0 fails / 262.7 s，
+    worst −1.5195e-3 / worst path 与车道逐位同。未落库、SORRIED −0。
+
 **暂停时资产**：SAFE-CSE 复放器、首叶完整 JSON 与独立重验证、六维 Taylor/kit 标准三证明；
 emitter v2 工具链（`lean/scripts/qitnpeaemit/`）、QITNPEA 表通用 API 与两角点无条件界；
 V4 y6 的 A/B 原子闭式与样本 `hcurv` 部分证书（`Gamma4SignAtomEval`）。
