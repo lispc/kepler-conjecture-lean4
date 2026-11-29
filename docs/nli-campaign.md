@@ -2282,12 +2282,14 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    D5 须按 **cell 级**（cell ≤295.0 s = 2× / ≤177.0 s = 1.2×，**待用户批准**），
    单叶模块口径算术不可行；且 **R1 只覆盖 pass，不含 79 glue**。264 节点车道在
    10 节点 gate 与口径批准两者到位前不发。
-   **checker 修复轮（2026-11-29 `wt0-jet-checker-w1`）**：10 节点 gate **净 0.04 s /
-   1.9 G ⇒ 1.2× PASS**；matan oracle 根因已修（旧 3/2 项 vs 叶 P9/PU9），6 个 matan
+   **checker 修复轮（2026-11-29 `wt0-jet-checker-w1`）**：10 节点 gate **净 0.07 s /
+   2.0 G ⇒ 1.2× PASS**；matan oracle 根因已修（旧 3/2 项 vs 叶 P9/PU9），6 个 matan
    节点与叶 `hv` 全匹配，重生 `s_264` 证得 `(X263.v.lo).n = hv263`；通用 `NLICert`/
-   `checkNLI` 层落地，wt0 为首实例。**忠实 264 节点 net 0.39–0.58 s / 11–13 G**
-   （258/264 内核重算 + 6 matan `dLit`）。剩余墙是 22 个 sqrt/inv 的 `JetEq`
-   elaboration：sqrt 已 20.7→15.3 G，整叶仍 ~16 s > 3.7 s；待试按节点特化/只证消费通道。
+   `checkNLI` 层落地，wt0 为首实例。**忠实 264 节点 net 0.25–0.29 s / 9.8–11.1 G**
+   （258/264 内核重算 + 6 matan `dLit`）。**Round 2**：(c) 只证消费通道**零收益**
+   （父节点都消费十通道）；(b) `stepSqrtBox`/`stepInvBox` 草稿未落（二轮同一区域止损）；
+   sqrt 已 20.7→15.3 G，22 个 sqrt/inv 仍 ≈7–13 s。已转 `wt0-jet-box-w1` 做 box 参数化
+   step；完整 264 叶仍未装配。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。
