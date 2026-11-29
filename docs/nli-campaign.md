@@ -2158,6 +2158,15 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
     非 per-pass 数据）；per-pass 同口径 **UNRESOLVED**，“909×”是错误外推，11.4×
     本身也是实例 vs 机制的口径错配。**D5 仍 73×，不落库判词不变。**
     ZTG `HullTreeC` 旧“135 ops/s”实为 **0.301 ops/s**（3.32 s/节点，450× 错）。
+  - **跨 prover 数值证书格局（2026-11-29 `nli-numeric-landscape-w1`，零 Lean）**：
+    “Lean 算术比 HOL 慢”不成立——**73×/137× 是逐字面量声明物化成本，算术只占 0.001%**。
+    CoqInterval 用反射 + VM 在同题上比 HOL `verify_ineq` 快 8–74×、证明项仅 2 步；
+    Isabelle 走 codegen oracle（8 条 `by eval`）；HOL LCF 不落 proof object。
+    **两条轴**：wt0 叶数 1:1、单叶 73×；QITNPEA/WKGUESB 是叶数 62×/427×（WKGUESB
+    单叶反而便宜 ~100–130×，净 4.07×）。修法是 **R1 一叶一 verified checker
+    （Int/2^256 内核重算）**，即 `wt0-jet-checker-w1` 的形态；R2 合并字面量 ≤1.5×；
+    R3 高阶 Taylor/仿射只修叶数轴（对 wt0 不是杠杆）；R4 `native_decide` ~300× 仅对照。
+    数字与来源见 pq §8 2026-11-29 条与快照 `nli-numeric-landscape-w1/`。
 - **kit 裁决**：**K1 引理族整合件条件 GO**——整合已落库资产（Gamma4Deriv1–8 /
   d2 对角闭式 + 凹桥 / FhbFloorMono / V5 角点链 / peel 模板），唯一新数学 =
   d2 混合偏导闭式族（~2–4 车道日含 pilot）；入口 = **FHBa H1 落地时顺手收口**
@@ -2264,6 +2273,9 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    **D3 ERRATA**：314,875 B 是七个直接二阶/CSE 机制的合计（80 pass 共享算法，
    非 per-pass 数据）；per-pass 同口径 **UNRESOLVED**，“909×”是错误外推，11.4×
    也是实例 vs 机制的口径错配。**D5 仍 73×，不落库判词不变。**
+   **跨 prover 调研（2026-11-29）结论**：R1（一叶一 verified checker、Int/2^256
+   内核重算）= 首选，正是 checker 车道；R3（高阶 Taylor/仿射）只修叶数轴，
+   wt0 叶数 1:1 不受益；R4 native 仅对照。详见 pq §8 2026-11-29 条。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。
