@@ -168,6 +168,15 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
 
+- **2026-11-30**：`nli-cone-436-migrate-w1` 收线 **PARTIAL**——**声明级 GO，
+  文件级 NO-GO（scoped）**。`Kepler.Assembly.nliRestRQWUDDU` 在 4.36 打印
+  **标准三、0 sorryAx**（gate 3.72 s/5.85 GB；78 模块最小闭包 2,505 s 从源重建）；
+  真实 `Nli.lean` 只差 **4 个 direct imports**（Graphs 96 / TaylorSecond 233 /
+  TskXLLIPLS 5,934 / CQITNPEA 1）⇒ 6,265 模块 / 1.36M 行 / ≈55–60 CPU·h；
+  `MIGRATION_MAP.md` 9,163 行。**Gamma4VolY 4.36 proof-only 修**（6 处
+  `le_div_iff₀`，19 行；六条 `g4dDVolY*_ge` 标准三，编排者 probe 独立验证）。
+  4.32 根面 `nliRestRQWUDDU` 仍 `sorry`，SORRIED 48 不变。
+
 - **2026-11-29**：`wt0-cells7-r1-w1` 收线 **PARTIAL**。**R1 已闭**：
   `wt0_pc3_eq_f263` 全域 `y4,y5,y6>0` 标准三；7-cell `cover8`/`hrest_cells7`/
   `nliCell3QZECFICwt0_cells7` 标准三，bank 只余 **5 个 cell root**
