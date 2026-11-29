@@ -2609,8 +2609,11 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   root literal 净中性）；fused single-read **NO-GO**（net-neutral；unsound ceiling
   8.50 s > 5.53 s）。**用户 2026-11-29 明批 wt0 5×**（仅 wt0，3× 带例外）。
   **ERRATA（dMatan 收线后）**：5× 只覆盖 oracle 形态，而 oracle 形态不能关债；
-  `dMatan` 无条件形态 leaf **28.41 s / 320.4 G = 13.5×**（raw 15.4×；六节点
+  `dMatan` P9 无条件形态 leaf **28.41 s / 320.4 G = 13.5×**（raw 15.4×；六节点
   +13.3 s/叶 ≈2.2 s/node）⇒ **OVER-BAND**。lane 自报 11.7× 系 net 比率乘 raw 墙钟比。
+  **cheap matan（P3）**：六节点 12.77→**9.53 s**（2.13→**1.59 s/node**）、slack
+  3.8158e−3（81.1%）、`hcheck0=true`、标准三；**全叶投影 ≈11.8×**（decide 模块
+  口径 8.96×）——仍 OVER-BAND；残余是 Hessian 形状，再降需 scalar-curvature 表示。
 - `sRoot_f263` **PASS**：默认 `maxRecDepth=1000` 下证 `(sRoot …).f = f263`；
   `wt0_leaf_f263` 标准三；`Wt0AlignP` 57.3 s / 1.31 T / 8.51 GB。**ERRATA**：根因是
   `List.length`，不是 `Nat.sub`；`idxAt` 同时绕过 length/sub。
@@ -2718,12 +2721,11 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
    byte-identical；**1,150–1,300** 新写行 + 666 rename + 150 probe；41 条债
    **440 h [EST]**（除 WKGUESB）；6D wt0-class 叶 ≈73 s [EST]。下一步 =
    Step 0 `P1–P6` 六个小探针（229 行，未编），P4 失败则退 clone B。
-2. **wt0 `dMatan` 已收线**（tag 8，6 假设 → 0，标准三），代价 **13.5× ⇒ OVER-BAND**。
-   下一刀：`wt0-matan-cheap-w1`（在飞；Phase 0 **GO**：最小可宽 ≈27% 值尺度，
-   P3gmd `lk_matan_direct` order-3/5 + DD 常数 `[0,2/5]`，模拟器 slack 4.407e−3 =
-   基线 93.7%，预测 ≈0.25 s/node）。**闸（ERRATA）：六节点 ≤3 s ∧ 全叶 net ≤11 s
-   （≈6.0×；stretch ≤10.5 s）**；原 ≤7 s net 低于 non-matan 地板 9.35 s，作废。
-   **80-pass cell 全量在 matan 成本解决前不派**（4.30× 是 oracle 形态）。
+2. **wt0 `dMatan` 已收线**（tag 8，6 假设 → 0，标准三），P9 代价 **13.5× ⇒ OVER-BAND**。
+   **cheap matan（P3）已收线**：1.59 s/node、全叶 **≈11.8×**（decide 模块 8.96×）、
+   slack 3.8158e−3；闸 FAIL，残余是 Hessian 形状。**bracket 路线到顶**；再降需
+   scalar-curvature 表示（10→5 通道，先零 Lean 斜率探针）。
+   **80-pass cell 全量在表示变更前不派**（4.30× 是 oracle 形态）。
 3. **wt1 1 箱 4.36 pilot**（在飞）→ 过 28.98 s 闸后，再谈 221 箱；
    4.36 迁移地图先行。**注意**：4.36 的最终定理应用可能撞 elaboration
    `maxRecDepth`（wt0 已踩，见 §11.1）；`simp`→`rw` 之间需 `dsimp only`，

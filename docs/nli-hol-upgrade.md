@@ -78,7 +78,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 | 对象 | HOL 原值 | 我方实测/估计 | 结论 |
 |---|---|---|---|
-| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；generic checker oracle 形态 **net 9.35 s = 5.07×**（5× 已批，但**不能关债**）；**dMatan 无条件形态 net ≈24.8 s = 13.5×**（raw 28.41 s = 15.4×）⇒ **OVER-BAND**；`sRoot_f263` PASS（57.3 s/1.31 T）；fused **NO-GO**；cell pilot 4.30× 亦为 oracle 形态 | 叶数 1:1；5× 基数作废；matan 成本是 50% 净成本；80-cell 暂缓 |
+| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；oracle 形态 **net 9.35 s = 5.07×**（5× 已批，**不能关债**）；dMatan P9 **13.5×**；**cheap matan P3 全叶投影 ≈11.8×**（decide 模块 8.96×；slack 3.816e−3；残余是 Hessian 形状 1.59 s/node）；`sRoot_f263` PASS；fused **NO-GO**；cell pilot 4.30× 亦 oracle 形态 | 叶数 1:1；5× 基数作废；再降需 scalar-curvature 表示（10→5 通道） |
 | **wt1**（已闭 `4bcbd7ad`） | 2,135.001 s（1,543.027 + 591.974） | 落库 L1 **13,445.6 s = 6.30×**；cell checker 侦查 D5 2.29×；**1 箱 4.36 pilot NO-GO：33.3 s vs 28.98 闸（比值 0.694 vs 0.476），且必需 `maxRecDepth 2e6`/`maxHeartbeats 32e6`** | 已闭；cell 形态在默认深度下不可收；4.36 迁移 46/46 GO |
 | **QITNPEA**（case 13031） | 1,003.303690 s（309 pass/308 glue） | 312 叶 × 444.11 s = 38.5 h = **138× 墙 / 1,031× CPU**；order-2 SAFE-CSE 312/309 = **1.01× 叶数** | 叶数不是问题，per-leaf 是；centered 1 叶 **NO-GO**（root R3 仍 72.7，>预算 2,156×）；**73 叶候选，内容 0.877×**；card v2 D5 **33.5–121.2× HOL** ⇒ **OVER-BAND，已暂停** |
 | **WKGUESB** | 234 叶 = 256.8 CPU·h | ~100,000 叶 = **427×**；总 4.07×；单叶便宜 ~100–130× | 叶数是病；3–6 阶 **NO-GO**（k≈0.45，guard/divisor 几何） |
@@ -153,11 +153,11 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | # | 风险 | 状态 |
 |---|---|---|
 | R1 | 通用 `checkNLI_sound` 是否可维护/扩展（目前 425 行，tags 0–6；atan/matan 未覆盖） | 已闭合 wt0 op 集；扩展是下一阶段 |
-| R2 | wt0 checker oracle 形态 5.07×（5× 已批但**不能关债**）；**dMatan 无条件形态 13.5× net ⇒ OVER-BAND**（六节点 +13.3 s/叶）；fused 净中性；cell pilot **D5 4.30×** 亦为 oracle 形态，含 dMatan 外推 ≈11.9× | 80-cell 暂缓；待 cheap-matan 探针 || R3 | `f263` 对齐 **PASS**（`sRoot_f263`/`wt0_leaf_f263` 标准三）；ERRATA：根因是 `List.length`，不是 `Nat.sub`；`idxAt` 修复 | 已闭；cell 级复用待 pilot |
+| R2 | wt0 checker oracle 形态 5.07×（5× 已批但**不能关债**）；dMatan P9 **13.5×**；**cheap matan P3 全叶 ≈11.8×**（decide 模块 8.96×）⇒ OVER-BAND；残余 1.59 s/node 是 Hessian 形状，非精度 | 80-cell 暂缓；再降需 scalar-curvature 表示 || R3 | `f263` 对齐 **PASS**（`sRoot_f263`/`wt0_leaf_f263` 标准三）；ERRATA：根因是 `List.length`，不是 `Nat.sub`；`idxAt` 修复 | 已闭；cell 级复用待 pilot |
 | R4 | QITNPEA 1 叶 NO-GO（root R3 72.7 = 预算 2,156×）；DELTA 轮把 106 叶/1.27× 修到 **73 叶/0.877×**；≤30 叶需 affine（3.6×），未测 | **用户 2026-11-29 裁决：记录并暂停**；card v2 零 Lean 仅记录，不投量产 |
 | R5 | D5 cell 级口径未获用户批准；80-pass 车道不能发 | 待决 |
 | R6 | R1 checker 不含 79 glue（wt0 cell 的另一半） | 未立卡 |
-| R7 | 6 个 matan 节点**已全部无条件**（tag 8 `dMatan`，`MatanOracle` 删除；标准三）；代价 **+13.3 s/叶**（≈2.2 s/node）⇒ 13.5× OVER-BAND | 已闭；cheap-matan 探针待批 |
+| R7 | 6 个 matan 节点**已全部无条件**（tag 8 `dMatan`，`MatanOracle` 删除；标准三）；P9 **2.13 s/node**，cheap P3 **1.59 s/node**（−25%）；残余是 `hComp matan` Hessian 形状（PBq 520-bit、10 roundQI/node）的实测下界 | 已闭；bracket 路线到顶，再降需换表示 |
 | R8 | WKGUESB ≥4× 且非阶数可达；guard/divisor 几何是另一个研究题 | 暂停 |
 | R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **预研完成 2026-11-29：推荐 A′（generic `Fin n`，只实例化 n=6），1,150–1,300 行；Step 0 P1–P6 未编；41 条债 440 h [EST]** |
 | R10 | **4.36 上 wt0 leaf wrapper UNRESOLVED**：`wt0_generic_pass := checkNLI2_sound …` 撞 elaboration `maxRecDepth`（`hcheck0`/`hstep0` 已绿）；禁 `set_option`。checker base + cell 层不受影响 | 消费方用拆分事实；待新绕法 |
@@ -166,6 +166,13 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`wt0-matan-cheap-w1` 收线：Phase 0 GO（可宽 ≥27% 值尺度；slack 线性；
+  ideal floor 6.714e−3 ⇒ 2.2 s/node 不是精度买的）；Phase 1 P3（order-3/5 + 常数 box）
+  root slack **3.8158e−3（81.1%）**、`hcheck0=true`、标准三。成本 12.77→**9.53 s**
+  （2.13→**1.59 s/node**），`Wt0Check` 23.32→20.08 s。**闸 FAIL**；残余是 Hessian
+  形状的实测下界（PBq 520-bit、10 roundQI/node）。**ERRATA**：8.96× 是 decide 模块
+  口径；全叶投影 **≈11.8×**（旧 13.5×，−13%）。再降需 scalar-curvature 表示。
 
 - **2026-11-29**：`nli-6d-lift-recon-w1` 收线：推荐 **A′** —— generic `Jet (n)` 写法
   （`g : Fin n → QI`，full `e : Fin n → Fin n → QI`，`JetEq` 去掉 `h : j ≤ i`），
