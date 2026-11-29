@@ -160,13 +160,22 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | R6 | R1 checker 不含 79 glue（wt0 cell 的另一半） | 未立卡 |
 | R7 | 6 个 matan 节点**已全部无条件**（tag 8 `dMatan`，`MatanOracle` 删除；标准三）；P9 **2.13 s/node**，cheap P3 **1.59 s/node**（−25%）；残余是 `hComp matan` Hessian 形状（PBq 520-bit、10 roundQI/node）的实测下界 | 已闭；bracket 路线到顶，再降需换表示 |
 | R8 | WKGUESB ≥4× 且非阶数可达；guard/divisor 几何是另一个研究题 | 暂停 |
-| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **Steps 1–3 完成 2026-11-29：`NLI6.checkNLI6_sound` 标准三；small 6D decide 默认限额；3D olean byte-identical。Step 4（2026-11-29）PASS：`matanSJetN`/`checkCell6_sound` 标准三；6D 首叶 15.81 s/134 G；73 s [EST] 不成立（合成类）；264 一次性 decide 撞默认 `maxRecDepth` ⇒ Step 5 分段 fold + RQWUDDU** |
+| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **Steps 1–3 完成 2026-11-29：`NLI6.checkNLI6_sound` 标准三；small 6D decide 默认限额；3D olean byte-identical。Step 4（2026-11-29）PASS：`matanSJetN`/`checkCell6_sound` 标准三；6D 首叶 15.81 s/134 G；73 s [EST] 不成立（合成类）；264 一次性 decide 撞默认 `maxRecDepth` ⇒ Step 5 分段 fold。RQWUDDU（2026-11-29 `6d-rqwuddu-w1`）NO-GO：dih 半边 900–1200 行；eta 半件标准三；bank 真/无需 SF** |
 | R10 | **4.36 上 wt0 leaf wrapper 已解决**：proof-only 4 hunks（`dsimp only [ctx0]` ×2 + `@checkNLI2_sound …`）；4.36 全文件 22.94 s / 274.3 G / 标准三。**消费方注意**：常量在默认深度下不可直接当项用，需 `@…` 重推或用 `hcheck0`/`hstep0` | 已闭；无需回退 4.32 |
 | R11 | **wt1 cell 1 箱 pilot NO-GO**：33.3 s vs 28.98（比值 0.694 vs 0.476）。**提限不是 Dlt 驱动**：真数据 `chk` 需 5000、全文件 8000；2e6 是 ~250× 余量；Dlt 数据化不会去掉提限（只可能省成本） | 暂不续投；重启需先解决真实数据+DC 的深度/成本 |
 
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`6d-rqwuddu-w1` 收线 **NO-GO**（450 行止损内无法关债）。
+  Phase 0：`dihY` 只在终端 `> 0.76`；`dihYAt` value-only 可用，但 `deltaI` 在必需格
+  `[-1530.6, 3194.2]` 丢 Δ 符号（宽 0.05 起 guard=false，~3.8 万格）；两个 η 支纯有理，
+  已落 `etaY_sq_gt_two_of_cell`（标准三）；5 格 cover（3 格 A-box 有 2 顶点 A<0）；
+  **bank 真、无需 SF**（真域 `2·hminus=2.463508844`，minimax **+1.965703e−3** 与
+  campaign §9.4④ 逐位同）。卡点：dih 半边需 `c²=tan²(0.76)` 多项式栈 **900–1200 行**
+  （2–3× 止损）+ `Interval.Sqrt`/NliBanks6/8/Qitnpea 车道池重建；`nliRestRQWUDDU`
+  仍 `sorry`。建议 park 或专项 `rqwuddu-P-w1`；**不要**再派区间引擎车道。
 
 - **2026-11-29**：`nli-6d-step4-w1` 收线 **PASS**。`matanSJetN`/`checkCell6_sound`
   等全标准三、零 sorryAx；6D 首叶（229 节点/6 matan）**15.81 s / 134.0 G / 8.27 GB**

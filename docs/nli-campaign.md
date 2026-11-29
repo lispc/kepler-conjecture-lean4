@@ -2768,8 +2768,12 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   sqrt 2.86 G、inv 0.25 G、mul/add/sub 0.62 G；**matan 主导 41/42 条**。
 - 42 条算术债总 `[EST]` **≈2,084 h（3D）/≈5,210 h（6D）**；**WKGUESB 独占
   1,912 h** ⇒ 其余 41 条约 **172 h / ≈430 h**（与 HOL ~5,000 CPU·h 同量级）。
-- 6D 后 cheapest-5：`RQWUDDU` 0.01 h、`BIXPCGW7274157868a` 0.43、
+- **T1/T2/T5 后** cheapest-5：`RQWUDDU` 0.01 h、`BIXPCGW7274157868a` 0.43、
   `QITNPEA1_1_1` 0.44、`PEMKWU` 0.53、`ZTGIJCF4_0_0_1_1` 0.55。
+  **ERRATA（2026-11-29 `6d-rqwuddu-w1`）**：RQWUDDU 不是单债车道——dih 半边需
+  `c²=tan²(0.76)` 多项式栈 **900–1200 行**（2–3× 止损）+ 5 格 cover + ~3.8 万格；
+  0.01 h 只是 schema 齐备后的引擎口径。已落半件 `etaY_sq_gt_two_of_cell`（标准三）；
+  bank 真（minimax +1.965703e−3）、无需 SF。其余 cheapest-4 同理，须先 T1/T2/T5。
 - schema v0：wt0 264/264 + 端点 4/4；wt1 两箱 152/152 结构行；缺口 G1–G11
   见 `~/c17_backup/lane_snapshots/nli-checker-census-w1/SCHEMA_GAPS.md`。
 - **6D lift 预研（2026-11-29）**：A′ = generic `Jet(n)`（full `e : Fin n → Fin n → QI`，
