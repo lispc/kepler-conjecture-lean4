@@ -2705,7 +2705,10 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
    **42/47 债是 6 维盒**；lift 到 28 通道（6 coord + 6 grad + 21 Hessian）才谈
    tag 与实例。census 2026-11-29：零新 tag 可做的下一批 = 空（除 wt0）。
 2. **wt0 `dMatan` 已收线**（tag 8，6 假设 → 0，标准三），代价 **13.5× ⇒ OVER-BAND**。
-   下一刀：`wt0-matan-cheap-w1`（在飞；Phase 0 零 Lean slack 灵敏度 → 放行才写 Lean）；
+   下一刀：`wt0-matan-cheap-w1`（在飞；Phase 0 **GO**：最小可宽 ≈27% 值尺度，
+   P3gmd `lk_matan_direct` order-3/5 + DD 常数 `[0,2/5]`，模拟器 slack 4.407e−3 =
+   基线 93.7%，预测 ≈0.25 s/node）。**闸（ERRATA）：六节点 ≤3 s ∧ 全叶 net ≤11 s
+   （≈6.0×；stretch ≤10.5 s）**；原 ≤7 s net 低于 non-matan 地板 9.35 s，作废。
    **80-pass cell 全量在 matan 成本解决前不派**（4.30× 是 oracle 形态）。
 3. **wt1 1 箱 4.36 pilot**（在飞）→ 过 28.98 s 闸后，再谈 221 箱；
    4.36 迁移地图先行。**注意**：4.36 的最终定理应用可能撞 elaboration
