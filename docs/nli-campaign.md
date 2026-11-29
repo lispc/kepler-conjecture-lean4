@@ -2631,7 +2631,7 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   （`hcheck0`/`hstep0` 绿；禁 `set_option`）⇒ 消费方用 `Wt0Check.hcheck0` +
   `Wt0InstanceND.hstep0`。
 
-### 11.2 wt1 cell checker：GO，pilot-gated
+### 11.2 wt1 cell checker：侦查 GO，1 箱 pilot **NO-GO**
 
 - 152 节点/箱 = 16 叶（3 coord + 4 constDC + 4 constI + 5 constQ）+ **87 mul /
   21 add / 9 sub / 13 inv / 6 matan**；无 sqrt/atan/log2/ite 树节点。
@@ -2642,9 +2642,16 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 - D5 落库 60.84 s/箱；cell 中心 **22.11 s/箱 × 221 = 4,886 s = 2.29×**；
   乐观 1.40×、保守 2.85×；M1 形态 3.38× **NO-GO**。
 - D3 43.5×→~2.9×（cover 3.01 MB = 62%，地板 1.82×）；D4 0.50×。
-- 1 箱 **4.36 pilot** 在飞：`W1DC_15869_LLLLLLL_zero_0`，闸 `t_box ≤28.98 s`
-  （+ 4.36 L1 同日比值若可行）；止损 450 行/3 轮；4.36 TaylorSecond oleans 现为 0，
-  lane 需先补依赖闭包。
+- **1 箱 4.36 pilot 收线：NO-GO**。`t_box` **32.84 / 33.77 s**（闸 28.982）；
+  同日 4.36 L1 47.35 s ⇒ 比值 **0.694 / 0.713**（闸 0.476）；且
+  `maxRecDepth 2e6`/`maxHeartbeats 32e6` 是**必需**的（删后 `s_pos` 与 `chk`
+  decide 都失败）⇒ 默认深度下不可收。归因：fold DC 物化 ≈18 s、soundness+
+  terminal+桥 5.4 s、两条对齐 `rfl` 3.3 s；per-box 地板 29.89 s。
+- **可复用**：46/46 闭包模块 4.36 island 全 RC=0（≈700 s，最重 `NliBanks20`
+  169.2 s）；1 处 proof-only 修 `DCMatan.lean:714-718`（`try push_cast; try ring`）。
+- 重启条件/顺序：Dlt 角数据化（150–250 kit 行，预计 18–22 s 且去提限）→
+  Pt value-only → 对齐 shape-level → 大整数字面量 `norm_num`。wt1 债已闭
+  （L1 6.30×），本条只影响 cell 成本，暂不续投。
 
 ### 11.3 QITNPEA：记录并暂停
 

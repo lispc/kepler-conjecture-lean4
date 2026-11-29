@@ -79,7 +79,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | 对象 | HOL 原值 | 我方实测/估计 | 结论 |
 |---|---|---|---|
 | **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；generic checker oracle 形态 **net 9.35 s = 5.07×**（5× 已批，但**不能关债**）；**dMatan 无条件形态 net ≈24.8 s = 13.5×**（raw 28.41 s = 15.4×）⇒ **OVER-BAND**；`sRoot_f263` PASS（57.3 s/1.31 T）；fused **NO-GO**；cell pilot 4.30× 亦为 oracle 形态 | 叶数 1:1；5× 基数作废；matan 成本是 50% 净成本；80-cell 暂缓 |
-| **wt1**（已闭 `4bcbd7ad`） | 2,135.001 s（1,543.027 + 591.974） | 落库 L1 **13,445.6 s = 6.30×**；cell checker 侦查 **D5 2.29×（4,886 s）**、乐观 1.40×、保守 2.85× | 已闭；cell 化可进 3×，但需 **12–13 个新 tag** + 1 箱 pilot（pilot-gated） |
+| **wt1**（已闭 `4bcbd7ad`） | 2,135.001 s（1,543.027 + 591.974） | 落库 L1 **13,445.6 s = 6.30×**；cell checker 侦查 D5 2.29×；**1 箱 4.36 pilot NO-GO：33.3 s vs 28.98 闸（比值 0.694 vs 0.476），且必需 `maxRecDepth 2e6`/`maxHeartbeats 32e6`** | 已闭；cell 形态在默认深度下不可收；4.36 迁移 46/46 GO |
 | **QITNPEA**（case 13031） | 1,003.303690 s（309 pass/308 glue） | 312 叶 × 444.11 s = 38.5 h = **138× 墙 / 1,031× CPU**；order-2 SAFE-CSE 312/309 = **1.01× 叶数** | 叶数不是问题，per-leaf 是；centered 1 叶 **NO-GO**（root R3 仍 72.7，>预算 2,156×）；**73 叶候选，内容 0.877×**；card v2 D5 **33.5–121.2× HOL** ⇒ **OVER-BAND，已暂停** |
 | **WKGUESB** | 234 叶 = 256.8 CPU·h | ~100,000 叶 = **427×**；总 4.07×；单叶便宜 ~100–130× | 叶数是病；3–6 阶 **NO-GO**（k≈0.45，guard/divisor 几何） |
 | **跨 prover** | HOL NLI 自报 ~3,000× informal C++ | CoqInterval 比 HOL `verify_ineq` 快 **8–74×**，证明项 2 步 | 架构（反射 + VM）决定成本，不是 prover 家族 |
@@ -161,10 +161,21 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | R8 | WKGUESB ≥4× 且非阶数可达；guard/divisor 几何是另一个研究题 | 暂停 |
 | R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | 未做；census 2026-11-29 |
 | R10 | **4.36 上 wt0 leaf wrapper UNRESOLVED**：`wt0_generic_pass := checkNLI2_sound …` 撞 elaboration `maxRecDepth`（`hcheck0`/`hstep0` 已绿）；禁 `set_option`。checker base + cell 层不受影响 | 消费方用拆分事实；待新绕法 |
+| R11 | **wt1 cell 1 箱 pilot NO-GO**：33.3 s vs 28.98（比值 0.694 vs 0.476），且**必需** `maxRecDepth 2e6`/`maxHeartbeats 32e6`；Dlt 角未数据化是最大项与提限来源 | 暂不续投；重启第一刀 = Dlt 角数据化（150–250 行） |
 
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`wt1-cell-pilot-436-w1` 收线：**NO-GO**。`t_box` 32.84/33.77 s
+  （闸 28.982）、同日 L1 47.35 s ⇒ 比值 0.694/0.713（闸 0.476）；且 `maxRecDepth
+  2e6`/`maxHeartbeats 32e6` 是**必需**的（删后 `s_pos` 与 `chk` decide 都失败）⇒
+  本形态在默认深度下不可收。可复用资产：**46/46 闭包模块 4.36 island 全 RC=0**
+  （≈700 s，最重 `NliBanks20` 169.2 s），1 处 proof-only 修 `DCMatan.lean:714-718`
+  （`convert…; push_cast; ring` → `try push_cast; try ring`）；`Top_pos` 等标准三、
+  零 sorryAx。归因：fold DC 物化 ≈18 s、soundness+terminal+桥 5.4 s、对齐 3.3 s；
+  per-box 地板 29.89 s。若重启：Dlt 角数据化 → Pt value-only → 对齐 shape-level →
+  字面量 `norm_num`。wt1 债已闭（L1 6.30×），本条只影响 cell 成本，暂不续投。
 
 - **2026-11-29**：`nli-checkcell-generic-w1` 收线：**通用 cell 层落快照**。
   `CellSound.checkCell_sound` 对 `β/E` 全泛型、标准三；`NLI2.checkCellN_sound`
