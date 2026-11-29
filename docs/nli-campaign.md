@@ -2318,6 +2318,18 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    jet 字面量 + `evalStep2` 校验，cert 从 checker 产出，预计 **~3.0 s 进 2×**。
    `wt0_generic_pass` 是关于 `(sRoot …).f`，与 `f263` 同函数但非 `rfl`，需
    nf-alignment；不是 soundness 问题。
+   **literal-cert 轮（2026-11-29 `wt0-generic-literal-w1`）**：checker 自身 `dOp` 已能
+   产出 264 jets（node 263 `v.lo.n` 与 `s_264` `gate_eval` 逐位一致）。**per-node
+   字面量 + `evalStep2` 校验 = 27.46 s/344.4 G（2.1× 回归）**；root literal + 等式
+   校验 = 13.64 s（≈ baseline）。baseline 编排者独立复编 12.87 s/159.2 G/6.82 GB
+   ⇒ **net ≈9.35 s/119.2 G（2.6× over 3.7 s）**。根因：kernel 无 memoisation，
+   字面量只省 projection、不省求值；`decide (rootLit = root)` 与 computed-root
+   `dSlackOk` 同价 ≈5.1 s ⇒ **任何 sound root check 的地板已高于 3.7 s，2× 在本
+   one-decide 架构下不可达**（Gate 不可达，不是未达成；需用户裁决）。`f263` 对齐
+   **BLOCKED**：`AlignKit.lean` 248 行、标准三（`stdStep_f`/`fold_map_f`/`sRoot_f_eq`），
+   但 concrete fold 在 128 元累加器撞默认 `maxRecDepth`；编排者独立复现根因
+   `idxGetG` 的 `prev.length - 1 - i`（`Nat.sub` 非尾），最小修法 = `idxAt` +
+   每节点字面位置 + fold invariant（不改陈述/不提限）。6 matan 仍假设；未落库。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。
