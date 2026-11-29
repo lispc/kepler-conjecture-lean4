@@ -1,0 +1,191 @@
+# HOL NLI 整体复核与提升（活文档）
+
+> **状态**：活文档，2026-11-29 起。**用途**：把“HOL NLI 整体复核 + Lean 复刻/提升”的
+> 路线、判词、阶段与决策集中在一处。**实时数字仍以
+> [`priority-queue.md`](priority-queue.md) 为唯一出处**；本文件只引用、不另抄一份。
+> 与 `priority-queue.md` 冲突时，数字以 pq 为准；路线以本文件为准。
+>
+> **相关文件**：债表与分诊 [`nli-campaign.md`](nli-campaign.md)；六维带宽与卡片规则
+> [`hol-parity-gate.md`](hol-parity-gate.md)；信任基座 [`trust-base.md`](trust-base.md)；
+> 入口层 [`README.md`](README.md)。
+
+---
+
+## 0. 一句话结论
+
+**要在 Lean 里复刻 HOL NLI 的数学、算法和覆盖，但不要复刻 HOL 的证明物化方式。**
+
+- HOL `formal_ineqs` 是 LCF：区间算术在 OCaml 内核里算，定理是内存值，**不落 proof object**。
+- Lean 是 DTT：每条声明都要物化 proof term、被内核重放、写进 olean。
+- wt0 单叶 134.34 s vs HOL 1.84 s/pass = **72.9×**；QITNPEA 312 叶 × 444.11 s ≈ 38.5 h
+  vs HOL 1,003.3 s = **138×**（墙钟）。但算术只占 **0.001%**（22,152 次 big-int 乘
+  + 7,224 端点加 + 10,560 舍入 ≈ 0.44–1.77 ms）。慢的是 7,782 / 30,171 条逐字面量声明。
+- 正确目标：**一个 verified `NLICert` checker + 外部不可信搜索 + 每叶/每 cell 一次
+  `decide +kernel`**。这就是 CoqInterval / LeanCert / `bv_decide` 的“小 checker + 大证书”
+  架构，也是 LCF“内核计算”在 DTT 里的对应物。
+
+---
+
+## 1. LCF vs DTT：差在“证明是否物化”，不是“算术快慢”
+
+| | LCF（HOL Light） | DTT（Lean 4） |
+|---|---|---|
+| 定理是什么 | `thm` 抽象类型的**值** | `Prop` 的一个 **proof term** |
+| 谁能造 | 10 条原始推理规则 | kernel typecheck 通过的 term |
+| 证明脚本 | OCaml 程序，**不落盘** | 每个 `theorem` 是环境里的声明，olean 存 term |
+| 证明对象 | **0 B** | 有，可导出/重放 |
+| TCB | 10 规则 + 3 公理 + OCaml 运行时 | Lean kernel + 标准三 (+ native 公理) |
+| 计算发生在哪 | OCaml 里算，算完返回 `thm` | kernel reduction (`decide`) 或编译执行 (`native_decide`) |
+| 第三方检查 | 重跑 OCaml / 信任运行 | kernel 重放 proof term / `#print axioms` |
+| 成本瓶颈 | 计算本身 | **proof term 物化 + elaboration + kernel reduction** |
+
+**结论**：73×/137× 不是 DTT 的定律，是“每条算术一条定理”的写法带来的。CoqInterval 的
+反射证明项只有两步；`bv_decide` 是 verified LRAT + 一次 native 检查；我们的 checker 是
+`decide +kernel` on a Bool。三者都是“把计算留在内核、把证明项做小”。
+
+### 1.1 Lean 没有 Coq 的 kernel VM（issue #5806）
+
+- Coq 的 `vm_compute` 是 kernel 内的字节码 VM：把 term 编译成 bytecode 求值，证明项极小；
+  它不是形式化验证过的，但在 Coq 的 TCB 里。
+- Lean 只有 `Kernel.whnf`：纯函数式、结构化、按需展开；没有 VM。`native_decide` 编译成 C
+  跑，快 ~300×，但每条计算加一条公理；`bv_decide` 是 verified LRAT + native 检查（1 公理）。
+- issue #5806 的权衡：更快的 `Kernel.whnf` 可能只有 2–3×；certified compilation to a VM 是
+  “too large tasks to tackle right away”。这不是数学差距，是工程差距。
+- 对我们的直接后果：`Rat.add/mul/sub/inv` 是 `@[irreducible]` ⇒ ℚ 上 `decide` stuck；
+  `Nat.sqrt` 是 WF 递归 ⇒ 内核不展开；`decide`（elaborator）在 DAG 深度 ≳9 撞
+  `maxRecDepth`，`decide +kernel` 能过但大项 reduction 吃内存。
+
+---
+
+## 2. 目标架构（四层）
+
+1. **`NLICert` 证书语言**：box（6 个端点）+ 常量（`cQ`/`wQ`）+ DAG（`cst`/`coord`/`add`/
+   `sub`/`mul`/`inv`/`sqrt`/`atan`）+ 各通道区间/舍入 + slack。端点用 `Int`/2^256 定点，
+   禁 `Rat`/`Dyadic`/`IExpr`/`2^n`/gcd。
+2. **`checkNLI : NLICert → Bool` + `checkNLI_sound` 一次证**（标准三）：全计划的核心资产。
+   2026-11-29 的 `NLI2.checkNLI2_sound` 已首次闭合（425 行，tags 0–6，wt0 实例）。
+3. **外部不可信搜索**：移植 HOL `formal_ineqs`/`bb_arb` 的搜索与 Taylor 系数生成，只产出
+   证书；搜索本身不进 Lean。
+4. **每债/每 cell 一个证书 + 一次 `decide +kernel`**；cell 级打包（一个模块装 80 pass，
+   共享 import 地板）；语义桥复用既有 `Wt0HOL2Kit`/`QitnpeaKit6`/`Wt0RoundKit`。
+
+**LCF 对照**：HOL 的“内核里算” ↔ 我们的“`decide +kernel` 算 checker”；HOL 的“不落 proof
+object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译。
+
+---
+
+## 3. 实测基座（2026-11-29）
+
+| 对象 | HOL 原值 | 我方实测/估计 | 结论 |
+|---|---|---|---|
+| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；generic checker 实例 **net 8.9 s**（2.4× over 2×）；数据路径 0.4 s/264 节点 | 叶数 1:1；单叶贵；generic soundness 已闭合，literal-cert 在飞 |
+| **QITNPEA**（case 13031） | 1,003.303690 s（309 pass/308 glue） | 312 叶 × 444.11 s = 38.5 h = **138× 墙 / 1,031× CPU**；order-2 SAFE-CSE 312/309 = **1.01× 叶数** | 叶数不是问题，per-leaf 是；centered 1 叶 **NO-GO**（根盒 R3 +∞）；106 叶候选，内容 1.27× 回归 |
+| **WKGUESB** | 234 叶 = 256.8 CPU·h | ~100,000 叶 = **427×**；总 4.07×；单叶便宜 ~100–130× | 叶数是病；3–6 阶 **NO-GO**（k≈0.45，guard/divisor 几何） |
+| **跨 prover** | HOL NLI 自报 ~3,000× informal C++ | CoqInterval 比 HOL `verify_ineq` 快 **8–74×**，证明项 2 步 | 架构（反射 + VM）决定成本，不是 prover 家族 |
+| **成本模型** | — | **1.14 M instr/源字节 ±10%**；import 地板 **3.40–3.62 s/模块**；3 模块/叶“清零也过不了 3.7 s” | 逐字面量路线无救；cell 级 + checker 是唯一路 |
+
+> 数字出处：pq §8 2026-11-29 各条；快照 `wt0-emitter-v2-w1`、`wt0-cost-recon-w1`、
+> `nli-numeric-landscape-w1`、`wt0-jet-checker-w1`、`wt0-jet-box-w1`、
+> `wt0-generic-sound-w1`、`qitnpea-centered-card-w1`、`qitnpea-r3cert-probe`、
+> `nli-hotaylor-recon-w1`。
+
+---
+
+## 4. 阶段计划
+
+| 阶段 | 内容 | Gate | 状态（2026-11-29） |
+|---|---|---|---|
+| **P0** | wt0 单叶：strict HOL 二阶 + SAFE-CSE；QITNPEA centered 卡 + R3 探针；D5 cell 口径 | wt0 单叶 PASS 标准三；QITNPEA 1 叶是否可认证 | wt0 单叶 PASS；QITNPEA 1 叶 **NO-GO**，106 叶候选；D5 cell 待批 |
+| **P1** | 通用 `NLICert` + `checkNLI_sound`；wt0 实例；literal-cert + `f263` 对齐 | 通用 soundness ≤450 行/3 轮；实例 ≤3.7 s（2×） | `checkNLI2_sound` **闭合 425 行标准三**；实例 net 8.9 s；literal-cert 在飞 |
+| **P2** | cell 级打包 + 证书生成：wt0 80-pass cell；QITNPEA 30/106 叶；cell D5 | cell D5 ≤2×；证书内容 ≤1.0× 基线 | 未开始；依赖 P1 与 D5 cell 批准 |
+| **P3** | 47 债分族，逐 cell 复用 checker；每 cell 一张 PARITY CARD | 每族先 1 cell pilot | 未开始；WKGUESB 最后（guard/divisor） |
+| **P4** | 逐条替换 `sorry`；bank/Assembly 接线 | SORRIED 48→0；根面仍 589；零新 native | 未开始 |
+
+**P1 的两条 vertical slice**：
+- **wt0**：证明“一个归纳不变量替代 264 个 `JetEq`”能把单叶压进 2×；当前 8.9 s，修法预计 ~3.0 s。
+- **QITNPEA**：证明 centered 模型的**可认证** R3 是否守住 5.60× 预算；当前 1 叶死、106 叶候选。
+
+---
+
+## 5. Low-hanging improvements（按实测杠杆排序）
+
+1. **Centered order-2**（QITNPEA）：当前 bound 的 Hessian 通道比真 Hessian 宽 107–192×，
+   6,552/6,552 区间跨零；根盒 order 2 过，312→1（模型层）。但 DAG-certifiable R3 在根盒
+   **+∞**（`DELTA` 67% 相对宽），实测 106 叶；需 DELTA/Bernstein 收窄。
+2. **Int 定点 checker**：10 节点净 0.04–0.07 s；264 节点数据路径 0.4 s；把 `Rat`/`Dyadic`/
+   `IExpr` 全部踢出内核路径。
+3. **Cell 级打包**：import 地板 3.40–3.62 s/模块；3 模块/叶死了，cell 只付一次。
+4. **证书压缩**：5–10 KB/叶（264 节点），而不是 3.58 MB/叶。
+5. **一个 checker 覆盖所有债**：边际成本从“几千 CPU·h/债”变成“证书 + 一次 `decide`”。
+6. **复用既有 kit**：`Wt0RoundKit`、`Wt0HOL2Kit`、`QitnpeaKit6`、`NLICert`。
+7. **命名 side facts**：wt0 sqrt 节点 15.3 G → 2.86 G（inline `(by decide)` 重复 5× 是根因）。
+8. **`decide +kernel` 而非 plain `decide`**：≥43 节点 plain `decide` 撞 elaborator 深度。
+9. **`dMatan`**：6 个 matan 节点目前是已验证字面量/假设；100–150 行机械件。
+10. **`f263` nf-alignment**：通用论证的是 `(sRoot …).f`，与 `f263` 同函数但非 `rfl`；
+    终局陈述对齐前必须解决（不是 soundness 问题）。
+
+---
+
+## 6. 明确不做
+
+- 逐 pass 字面量证明（wt0/QITNPEA 已证明 73×/137×）；
+- Taylor 3–6 阶（两对象 0× 叶数、3–33× 成本）；
+- `native_decide`/新公理；
+- 用提高阶数追 WKGUESB 的 74×（那是 guard/divisor 几何）；
+- 没有通用 `checkNLI_sound` 就承诺 47 债全量；
+- 没有 D5 cell 口径批准就发 80-pass 量产地车道；
+- 把“1 张整盒证书”写成“1/309 = 309× 收益”（D1 单位不可比）。
+
+---
+
+## 7. 风险与未决
+
+| # | 风险 | 状态 |
+|---|---|---|
+| R1 | 通用 `checkNLI_sound` 是否可维护/扩展（目前 425 行，tags 0–6；atan/matan 未覆盖） | 已闭合 wt0 op 集；扩展是下一阶段 |
+| R2 | wt0 实例 8.9 s 仍 2.4× over；literal-cert 预计 3.0 s，未验证 | 在飞 |
+| R3 | `f263` 对齐未解决 | 在飞（nf-alignment） |
+| R4 | QITNPEA 1 叶 NO-GO；106 叶内容 1.27× 回归；DELTA/Bernstein 收窄未出 | 零 Lean 探针在飞 |
+| R5 | D5 cell 级口径未获用户批准；80-pass 车道不能发 | 待决 |
+| R6 | R1 checker 不含 79 glue（wt0 cell 的另一半） | 未立卡 |
+| R7 | 6 个 matan 节点是假设/字面量；`dMatan` 未做 | 未做 |
+| R8 | WKGUESB ≥4× 且非阶数可达；guard/divisor 几何是另一个研究题 | 暂停 |
+
+---
+
+## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`NLI2.checkNLI2_sound` 闭合（425 行，标准三）；wt0 实例 = 一个
+  `decide +kernel` + 一次应用，net 8.9 s（2.4× over 2×，0.76× 旧 JetEq 叶）；
+  `wt0-generic-literal-w1` 发车（cert 字面量 + `evalStep2` + `f263` 对齐）。
+- **2026-11-29**：QITNPEA `R3_cert` 探针：1 叶 **NO-GO**（根盒 `inv(sqrt(4 x_i DELTA))`
+  跨零，`R3_cert=+∞`）；106 叶 GO-CANDIDATE，内容 1.27× 回归；`qitnpea-delta-bernstein-w1`
+  发车。
+- **2026-11-29**：QITNPEA centered 卡判 `UNRESOLVED`（真 R3 3.76×；DAG-certifiable R3 未测；
+  D1 是 STRUCTURAL-DIFF；D5 墙钟 vs CPU 口径分叉）。
+- **2026-11-29**：wt0 完整 264 叶编译（258/264 + 6 matan 假设；15.30 s / 210 G；
+  3.1× over 2×）；sqrt 根因（inline `(by decide)` 5×）定位。
+- **2026-11-29**：高阶 Taylor 3–6 **NO-GO**（两对象 0× 叶数）；QITNPEA 的 62.2× 是
+  order-1 replay，order-2 SAFE-CSE 已 1.01×；真正的杠杆是 centered order-2。
+- **2026-11-29**：成本解剖：1.14 M instr/源字节；import 地板 3.40–3.62 s/模块；
+  per-literal `decide` NO-GO；checker 仅在“内核重算”形态 GO。
+- **2026-11-29**：数值证书 landscape：Lean 不是算术慢；CoqInterval 8–74×；无 Lean
+  Flyspeck NLI 移植；R1 checker 是首选。
+- **2026-11-28/29**：wt0 单叶 emitter v2 PASS（134.34 s，标准三，零 sorryAx）；
+  D3/D5 双 OVER-BAND（D5 ~73×）。
+- **2026-11-28**：SignCert 51 盒全窗口 hcurv 落库（`f433312e`）；ZTG trio w2 证书+桥落库
+  （`0f325dd5`）；8/8 数学成立、0/8 真证，SD 是硬墙。
+
+---
+
+## 9. 维护规则
+
+1. **本文件是“路线与阶段”的唯一出处；数字仍以 `priority-queue.md` 为准**。写数必须带
+   `(实测 <commit>，<日期>)` 或标 `[EST]`/`stale`；不把 pq 的表抄一遍。
+2. **每次阶段/Gate 变化**：更新 §4 状态、§7 风险、§8 加一条日期日志；不改写旧条目
+   （需要纠正就加 `ERRATA`）。
+3. **每次用户裁决**：在 §8 记“日期 + 裁决 + 影响”；涉及陈述/定义改动的，链到 SF/DEF-FIX。
+4. **每次新 PARITY CARD**：在 §3 或 §4 加链接；卡片本身的六维细节不进本文。
+5. **本文件不替代** `nli-campaign.md`（债表/分诊）、`hol-parity-gate.md`（带宽规则）、
+   `priority-queue.md`（实时账本）；三者冲突时按入口层的权威序处理。
+6. **入口层同步**：本文件新增/改名时，同步 `docs/README.md` 与 pq §5–7 的链接。

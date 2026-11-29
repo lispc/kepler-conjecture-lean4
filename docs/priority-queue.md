@@ -283,6 +283,8 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 
 ## 5–7. 文档、归档与维护规则
 
+- **HOL NLI 整体复核与提升（活文档）**：[`nli-hol-upgrade.md`](nli-hol-upgrade.md)
+  （2026-11-29 起；路线/阶段/风险/决策日志；数字仍以本文件为准）。
 - 现役数字只在本文件头维护；其它文档引用，不另抄一份。
 - 当前战略讨论稿：[`../strategy/nil-math-20261118-glm53.md`](../strategy/nil-math-20261118-glm53.md)。
   其中 Bernstein/LP 的强度判断按 §4 的澄清使用，不视为实测结论。

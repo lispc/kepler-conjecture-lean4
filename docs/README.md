@@ -36,6 +36,9 @@
   [`handoff-2026-11-14.md`](handoff-2026-11-14.md)（OCBICBY 移交）。
 - [`nli-campaign.md`](nli-campaign.md) — nli* 非线性债路线图/结论（分诊、已闭件、
   负结果、下一步；实时数字仍以 pq 为准）。
+- [`nli-hol-upgrade.md`](nli-hol-upgrade.md) — **HOL NLI 整体复核与提升（活文档，
+  2026-11-29 起）**：复刻数学/算法/覆盖、不复刻 LCF 证明物化；LCF vs DTT、R1 checker
+  架构、P0–P4 阶段、low-hanging improvements、风险与决策日志（数字仍以 pq 为准）。
 - [`wt1-campaign.md`](wt1-campaign.md) — **wt1 战役档案**（`nliCell3QZECFICwt1`
   已关闭：四层形态、R0–R12 历程、成本与 PARITY（原 18.28× → L1 实测 6.30×，
   用户明批 B）、11 条勘误、给未来战役的 10 条经验与复用清单；2026-11-26）。
