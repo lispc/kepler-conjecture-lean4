@@ -2339,6 +2339,11 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    `dSlackOk` +62.3 G、elaboration 2.7 s。**剩余唯一杠杆 = DAG 分段**：prefix 224
    nodes 21.6 G vs 264 85.2 G（last 40 nodes **63.6 G**）；需 generic root-`JetEq`
    提取 + 分段实例 **~250+ 行**，超 stop-loss，待批。
+   **对齐轮（2026-11-29 `wt0-align-w1`）**：默认 `maxRecDepth=1000` 下证
+   `sRoot_f263 : (sRoot …).f = f263`；`wt0_leaf_f263`/`wt0_leaf_f263'` 标准三，
+   `wt0_leaf_generic` byte-identical；`Wt0AlignP` **57.3 s / 1.31 T / 8.51 GB**
+   （proof 不含 `lo/hi/cq/wq` ⇒ 若 cell-shared 可一次复用）。**ERRATA**：根因是
+   `List.length`，不是 `Nat.sub`（字面量 sub 通过；`bigL.length=264` 失败）。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。
