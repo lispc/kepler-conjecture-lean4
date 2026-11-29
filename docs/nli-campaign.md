@@ -2296,6 +2296,13 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    （父节点都消费十通道）；(b) `stepSqrtBox`/`stepInvBox` 草稿未落（二轮同一区域止损）；
    sqrt 已 20.7→15.3 G，22 个 sqrt/inv 仍 ≈7–13 s。已转 `wt0-jet-box-w1` 做 box 参数化
    step；完整 264 叶仍未装配。
+   **box-step 轮（2026-11-29 `wt0-jet-box-w1`）**：`stepSqrtBox`/`stepInvBox` 落地；
+   sqrt 节点 **2.86 G**（原 15.3 G；根因是 inline `(by decide)` 重复 5×）；
+   **完整 264 叶编译**，258/264 `JetEq` 证明 + 6 个 matan 显式假设，`wt0_leaf_pass`
+   **标准三**，root = `hv263`；**15.30 s / 210 G / 7.40 GB**，net 11.6 s vs 3.7 s =
+   **3.1× over**。瓶颈转为 `JetEq` 链超线性（尾 64 节点 1.47 G/节点）；同 DAG 纯数据
+   仅 0.4 s ⇒ **通用 `checkNLI_sound` 是结构性解**，channel-level `JetEq` 是 est. 5–6 s
+   的中间步。完整叶是**条件定理**（6 matan 假设），`dMatan` 未做。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。
