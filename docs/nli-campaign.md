@@ -2141,6 +2141,12 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
     312 叶 ≈38.5 h 串行 / 12.8 h@3、3.4 GB ⇒ ≈138× HOL；kit atn 13 blocked、
     f1 桥未闭、case/bank 0；**暂停**。fat1 8 条 prep Time ≠ 8 终端叶（urban 2,948 pass
     + 2,940 glue），原内部 result_tree 不可恢复，UNRESOLVED。
+    **叶数勘正（2026-11-29 `nli-hotaylor-recon-w1`，零 Lean）**：62.2× 是
+    order-1 `bb_arb` replay；**order-2 SAFE-CSE 已是 312/309 = 1.01×**。3–6 阶
+    **NO-GO**（0× 叶数、per-leaf 3×–33×）；真正杠杆是 **order-2 centered**：
+    `ddf` 通道比真 Hessian 宽 107–192×、6,552/6,552 跨零，根盒 order 2 过
+    （−2.769e-2）⇒ **312→1 叶**（30× remainder 松则 8 叶），net 13–104×。
+    条件 GO，需严格 box-sup remainder；13 个 atn-blocked 叶是 range-reduction，正交。
   - **R3 IYOUOBF/RIBCYXU sym ≥187.5–268.5×**（400k 节点下界；原 98–137× 为
     pre-fix/200k 口径；2026-11-28 切维候选 NO-GO：`--gsplit2` ≤3.4% 且反号；
     HOL 同为 widest-dim + midpoint，差异在 `Cell_pass` 二阶 Taylor + `Result_mono`
@@ -2328,6 +2334,18 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    - `slack6`: 同 `rfl` 不可归约；发射字面量 == emitter slack（0.0020295396809705967），
      kit 语义 slack 差 **−2.703e-17**（仍正）；修法 = `qB z` 形状
      （`ProbeSlack` 2.15 s / 3.13 GB）。
+7. **2026-11-29 叶数/阶数勘正（`nli-hotaylor-recon-w1`，零 Lean）**：QITNPEA 的
+   **62.2× 是 order-1 `bb_arb` replay**（14,676–19,234 叶 vs HOL 309）；当前
+   **order-2 SAFE-CSE 已 312/309 = 1.01×**，叶数轴早已由表示闭合。3–6 阶
+   **NO-GO**（0× 叶数、per-leaf 3×–33×）。**真正杠杆 = order-2 centered**：
+   当前 bound 的 Hessian 通道 `C` 占 `B+C` 72%，但 `ddf` 比真 Hessian 宽
+   107–192×（6,552/6,552 区间跨零）；根盒 order 1 不过（+4.001e-3），
+   **order 2 过（−2.769e-2）⇒ 312→1 叶**（remainder 30× 松则 8 叶），
+   per-leaf 1.04–3× ⇒ net **13–104×**。条件 GO：需严格 box-sup 三阶 remainder
+   与 PARITY CARD；13 个 atn-blocked 叶是 `|t|>1` range-reduction，与本结论正交。
+   WKGUESB 同法 **NO-GO**：remainder 占 93.6%，但嵌套链指数渐近 **k≈0.45**
+   （guard/branch-point，不是 Taylor 幂）；74× 叶数余量属 divisor-validity
+   （47% 内部节点 `div越零`），非阶数可达。
    **判词：restart gate = BLOCKED as emitted**（重发同一首叶仍失败），但三个机制已隔离并
    通过；emitter v2 规格 = `round_out` 覆盖 rat/coord/const/comp + `qB z` 字面量 + 逐节点
    `floor_eq_of`/`ceil_eq_of` + 分支界 `hw6` + 一元盒精确 `isqrt`（float `sqrt_outer` 在
