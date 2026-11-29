@@ -2344,6 +2344,12 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    `wt0_leaf_generic` byte-identical；`Wt0AlignP` **57.3 s / 1.31 T / 8.51 GB**
    （proof 不含 `lo/hi/cq/wq` ⇒ 若 cell-shared 可一次复用）。**ERRATA**：根因是
    `List.length`，不是 `Nat.sub`（字面量 sub 通过；`bigL.length=264` 失败）。
+   **cell 轮（2026-11-29 `wt0-cell-pilot-w1`）**：3 pass（id 9/80/158）共享
+   `sRoot_f263_share`，无 per-pass `Wt0AlignP`；cell marginal **7.10 s/pass**，
+   cell D5 `(80×7.10+58.35+4.60+3.38)/147.508 = 4.30×`（5× 内）。但 **9 个 sqrt
+   端点与 cQ/wQ 不可共享**（pass-0 节点共享 79/80 失败、union-widen 61/80 失败）
+   ⇒ R1 卡“cell-shared”假设推翻；cell cert 源 603 KB、olean 38 MB（R1 目标的
+   10–542×）。仅 3/80 kernel-checked，77 靠 exact replay；6 matan、79 glue 未动。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。

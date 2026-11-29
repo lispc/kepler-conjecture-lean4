@@ -97,7 +97,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | 阶段 | 内容 | Gate | 状态（2026-11-29） |
 |---|---|---|---|
 | **P0** | wt0 单叶：strict HOL 二阶 + SAFE-CSE；QITNPEA centered 卡 + R3 探针；D5 cell 口径 | wt0 单叶 PASS 标准三；QITNPEA 1 叶是否可认证 | wt0 单叶 PASS；QITNPEA 1 叶 **NO-GO**（root R3 72.7），**73 叶 / 0.877×** 候选；D5 cell 待批 |
-| **P1** | 通用 `NLICert` + `checkNLI_sound`；wt0 实例；literal-cert + `f263` 对齐 | 通用 soundness ≤450 行/3 轮；实例 ≤3× HOL（2026-11-29 新带；wt0 5× 已明批） | `checkNLI2_sound` **闭合 425 行标准三**；实例 net 9.35 s = **5.07× HOL（用户 2026-11-29 明批 5× 例外）**；literal/fused **NO-GO**；**`sRoot_f263` PASS**（标准三；57.3 s/1.31 T，可能 cell-shared）；cell pilot 在飞 |
+| **P1** | 通用 `NLICert` + `checkNLI_sound`；wt0 实例；literal-cert + `f263` 对齐 | 通用 soundness ≤450 行/3 轮；实例 ≤3× HOL（2026-11-29 新带；wt0 5× 已明批） | `checkNLI2_sound` **闭合 425 行标准三**；实例 net 9.35 s = **5.07× HOL（5× 已批）**；literal/fused **NO-GO**；**`sRoot_f263` PASS**；**cell pilot PASS：4.30×（3/80 checked；对齐共享；cQ/wQ/sqrt per-pass）** |
 | **P2** | cell 级打包 + 证书生成：wt0 80-pass cell；QITNPEA 73 叶（30 需 affine）；cell D5 | cell D5 ≤2×；证书内容 ≤1.0× 基线 | 未开始；依赖 P1 与 D5 cell 批准 |
 | **P3** | 47 债分族，逐 cell 复用 checker；每 cell 一张 PARITY CARD | 每族先 1 cell pilot | 未开始；WKGUESB 最后（guard/divisor） |
 | **P4** | 逐条替换 `sorry`；bank/Assembly 接线 | SORRIED 48→0；根面仍 589；零新 native | 未开始 |
@@ -152,7 +152,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | # | 风险 | 状态 |
 |---|---|---|
 | R1 | 通用 `checkNLI_sound` 是否可维护/扩展（目前 425 行，tags 0–6；atan/matan 未覆盖） | 已闭合 wt0 op 集；扩展是下一阶段 |
-| R2 | wt0 checker 5.07× HOL；**用户 2026-11-29 明批 5× 例外**；fused 净中性；对齐 `Wt0AlignP` 57.3 s/1.31 T，若 cell-shared 则 80 pass ≈5.46× wall | 5× 已批；cell pilot 在飞（确认对齐 shareability） |
+| R2 | wt0 checker 5.07× HOL（5× 已批）；fused 净中性；cell pilot **D5 4.30×**（3/80 checked；cell marginal 7.10 s/pass + 一次对齐）；但 cQ/wQ/sqrt 端点 per-pass，cell D3/D4 超 R1 卡目标 10–542× | cell 80 全量 + glue 未做；5× 已批 |
 | R3 | `f263` 对齐 **PASS**（`sRoot_f263`/`wt0_leaf_f263` 标准三）；ERRATA：根因是 `List.length`，不是 `Nat.sub`；`idxAt` 修复 | 已闭；cell 级复用待 pilot |
 | R4 | QITNPEA 1 叶 NO-GO（root R3 72.7 = 预算 2,156×）；DELTA 轮把 106 叶/1.27× 修到 **73 叶/0.877×**；≤30 叶需 affine（3.6×），未测 | **用户 2026-11-29 裁决：记录并暂停**；card v2 零 Lean 仅记录，不投量产 |
 | R5 | D5 cell 级口径未获用户批准；80-pass 车道不能发 | 待决 |
@@ -164,6 +164,11 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
 
+- **2026-11-29**：`wt0-cell-pilot-w1` 收线：**PASS**。3 pass 共享 `sRoot_f263_share`，
+  cell marginal **7.10 s/pass**；cell D5 `(80×7.10+58.35+4.60+3.38)/147.508 = 4.30×`
+  （5× 内）。**共享边界**：函数/DAG/对齐可共享；9 个 sqrt 端点与 cQ/wQ 必须 per-pass
+  ⇒ R1 卡“cell-shared”假设推翻；cell cert 源 603 KB、olean 38 MB（R1 卡目标的
+  10–542×）。仅 3/80 checked；6 matan、79 glue 未动。
 - **2026-11-29**：`wt1-cell-checker-recon-w1` 收线：**GO pilot-gated**。152 节点/箱 =
   16 叶 + 87 mul/21 add/9 sub/13 inv/6 matan；需 12–13 个新 tag；cell D5 中心
   **2.29×（4,886 s）**、乐观 1.40×、保守 2.85×；D3 43.5×→~2.9×、D4 0.50×。
