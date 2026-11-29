@@ -78,7 +78,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 | 对象 | HOL 原值 | 我方实测/估计 | 结论 |
 |---|---|---|---|
-| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；oracle 形态 **5.07×**；dMatan P9 **13.5×**；**cheap P3 全叶 10.74×**；**cell0（79/80 pass + 79 glue）D5 9.62×**；`sRoot_f263` PASS；fused **NO-GO** | 单叶已闭；**cell0 1/8 盒**；pass 79 kernel 拒绝（证书极限）；bank 绑 R1/R2/R3；4.36 传输失败 |
+| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；oracle 形态 **5.07×**；dMatan P9 **13.5×**；**cheap P3 全叶 10.74×**；**cell0（79/80 pass + 79 glue）D5 9.62×**；`sRoot_f263` PASS；fused **NO-GO** | 单叶已闭；**cell0 1/8 盒**；pass 79 kernel 拒绝（证书极限），**细分已证 BLOCKED**（顶角 child 负值）⇒ 需负支 matan DEF-FIX；bank 绑 R1/R2/R3；4.36 传输失败 |
 | **wt1**（已闭 `4bcbd7ad`） | 2,135.001 s（1,543.027 + 591.974） | 落库 L1 **13,445.6 s = 6.30×**；cell checker 侦查 D5 2.29×；**1 箱 4.36 pilot NO-GO：33.3 s vs 28.98 闸（比值 0.694 vs 0.476），且必需 `maxRecDepth 2e6`/`maxHeartbeats 32e6`** | 已闭；cell 形态在默认深度下不可收；4.36 迁移 46/46 GO |
 | **QITNPEA**（case 13031） | 1,003.303690 s（309 pass/308 glue） | 312 叶 × 444.11 s = 38.5 h = **138× 墙 / 1,031× CPU**；order-2 SAFE-CSE 312/309 = **1.01× 叶数** | 叶数不是问题，per-leaf 是；centered 1 叶 **NO-GO**（root R3 仍 72.7，>预算 2,156×）；**73 叶候选，内容 0.877×**；card v2 D5 **33.5–121.2× HOL** ⇒ **OVER-BAND，已暂停** |
 | **WKGUESB** | 234 叶 = 256.8 CPU·h | ~100,000 叶 = **427×**；总 4.07×；单叶便宜 ~100–130× | 叶数是病；3–6 阶 **NO-GO**（k≈0.45，guard/divisor 几何） |
@@ -153,7 +153,8 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | # | 风险 | 状态 |
 |---|---|---|
 | R1 | 通用 `checkNLI_sound` 是否可维护/扩展（目前 425 行，tags 0–6；atan/matan 未覆盖） | 已闭合 wt0 op 集；扩展是下一阶段 |
-| R2 | wt0 oracle 5.07×（已批但**不能关债**）；dMatan P9 13.5×；cheap P3 全叶 **10.74×**；**cell0 9.62×（79/80 pass + 79 glue；1/8 盒）**；pass 79 kernel 拒绝（`dMatanOK` 加宽值盒负端点；模型 80/80 过） | cell0 未闭债；bank 绑 R1/R2/R3 || R3 | `f263` 对齐 **PASS**（`sRoot_f263`/`wt0_leaf_f263` 标准三）；ERRATA：根因是 `List.length`，不是 `Nat.sub`；`idxAt` 修复 | 已闭；cell 级复用待 pilot |
+| R2 | wt0 oracle 5.07×（已批但**不能关债**）；dMatan P9 13.5×；cheap P3 全叶 **10.74×**；**cell0 9.62×（79/80 pass + 79 glue；1/8 盒）**；pass 79 kernel 拒绝（`dMatanOK` 加宽值盒负端点；模型 80/80 过），**`wt0-pass79-fix-w1` 已证细分无解（顶角 child 负值）** | cell0 未闭债；bank 绑 R1/R2/R3；需负支 matan DEF-FIX |
+| R3 | `f263` 对齐 **PASS**（`sRoot_f263`/`wt0_leaf_f263` 标准三）；ERRATA：根因是 `List.length`，不是 `Nat.sub`；`idxAt` 修复 | 已闭；cell 级复用待 pilot |
 | R4 | QITNPEA 1 叶 NO-GO（root R3 72.7 = 预算 2,156×）；DELTA 轮把 106 叶/1.27× 修到 **73 叶/0.877×**；≤30 叶需 affine（3.6×），未测 | **用户 2026-11-29 裁决：记录并暂停**；card v2 零 Lean 仅记录，不投量产 |
 | R5 | D5 cell 级口径未获用户批准；80-pass 车道不能发 | 待决 |
 | R6 | R1 checker 不含 79 glue（wt0 cell 的另一半） | 未立卡 |
@@ -166,6 +167,16 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`wt0-pass79-fix-w1` 收线 **BLOCKED**——所要求的细分不存在。
+  顶角 `x=(hi,hi,hi)` 处 matan child 真值为负（node 67 `−8.191444713e−4`、
+  node 205 `−4.539610125e−2`，精确分数）；`dMatanOK` 要求 `0<A.v.lo` 且
+  `0<(dVB A).lo`，`dVB` 是子盒可靠包络 ⇒ 任何含角点的闭子盒必 `dVB.lo<0`，
+  与切分无关。k≤10 收缩六节点全拒、root slack 恒正；kernel 三探针
+  `C16check_false`/`L16check_true`/`P79orig_check_false` 均标准三；模型逐字
+  复现 pass-0 slack `3.815766639793401367e−3`。0 子盒、`h79` 全部保留、D5 增量 0。
+  **下一步**：负支 matan DEF-FIX（4.36 Text `W1DC_15867_LRRRR_zero_0.lean:29-43`
+  先例），待用户裁决；不得再发细分 P79 车道。
 
 - **2026-11-29**：`wt0-cell-80-w1` 收线：**79/80 pass + 79/79 glue**，cell0
   **D5 9.62×**（1,419.44 s / 147.508）；163 声明全标准三、零 sorryAx。

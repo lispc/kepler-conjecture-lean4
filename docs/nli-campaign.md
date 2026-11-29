@@ -2619,6 +2619,9 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   标准三、零 sorryAx，slack 3.8158e−3。**`wt0-cell-80-w1`（同日晚）**：
   **79/80 pass + 79/79 glue**，cell0 **D5 9.62×**；163 声明标准三；
   **pass 79（RRRR 深角盒）kernel 拒绝**（`dMatanOK` 负端点，模型 80/80 过）；
+  **`wt0-pass79-fix-w1`（2026-11-29）收线 BLOCKED：细分无解**——顶角 child 真值为负
+  （node 67 −8.19e−4、node 205 −4.54e−2），任何含角点的闭子盒 `dVB.lo<0`；
+  需**负支 matan DEF-FIX**（4.36 Text `W1DC_15867_LRRRR_zero_0.lean:29-43` 先例），待批；
   bank 绑 R1（`pc3=f263![y²]`）/R2（cell0 外 7/8 盒）/R3（`2hminus` 紧 1.1e−5）；
   4.36 的 `sRoot_f263` 传输 6 种形式全失败 ⇒ 生产回退 4.32。**债未闭**。
 - `sRoot_f263` **PASS**：默认 `maxRecDepth=1000` 下证 `(sRoot …).f = f263`；
@@ -2740,7 +2743,8 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
    **bracket 路线到顶**；再降需 scalar-curvature 表示（10→5 通道）。
    **80-pass 生产线已收线（同日晚）**：79/80 pass + 79/79 glue、cell0 D5 9.62×、
    163 声明标准三；**pass 79 kernel 拒绝**（证书极限，模型 80/80 过）；
-   bank 绑 R1/R2/R3；4.36 传输失败 ⇒ **债未闭，下一步先解 pass 79 与 7 个 sibling cells**。
+   bank 绑 R1/R2/R3；4.36 传输失败；**`wt0-pass79-fix-w1` 已证细分无解（BLOCKED，顶角 child 负值）**
+   ⇒ **债未闭，下一步是负支 matan DEF-FIX（待批），不是再切盒**；然后 7 个 sibling cells。
 3. **wt1 1 箱 4.36 pilot**（在飞）→ 过 28.98 s 闸后，再谈 221 箱；
    4.36 迁移地图先行。**注意**：4.36 的最终定理应用可能撞 elaboration
    `maxRecDepth`（wt0 已踩，见 §11.1）；`simp`→`rw` 之间需 `dsimp only`，
