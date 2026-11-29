@@ -96,7 +96,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | 阶段 | 内容 | Gate | 状态（2026-11-29） |
 |---|---|---|---|
 | **P0** | wt0 单叶：strict HOL 二阶 + SAFE-CSE；QITNPEA centered 卡 + R3 探针；D5 cell 口径 | wt0 单叶 PASS 标准三；QITNPEA 1 叶是否可认证 | wt0 单叶 PASS；QITNPEA 1 叶 **NO-GO**（root R3 72.7），**73 叶 / 0.877×** 候选；D5 cell 待批 |
-| **P1** | 通用 `NLICert` + `checkNLI_sound`；wt0 实例；literal-cert + `f263` 对齐 | 通用 soundness ≤450 行/3 轮；实例 ≤3× HOL（2026-11-29 新带） | `checkNLI2_sound` **闭合 425 行标准三**；实例 net 9.35 s = **5.07× HOL**（3× 带下仍 OVER-BAND）；literal-cert **NO-GO**（根求值地板 5.1 s）；`f263` 对齐 BLOCKED；**fused + align 在飞（2026-11-29）** |
+| **P1** | 通用 `NLICert` + `checkNLI_sound`；wt0 实例；literal-cert + `f263` 对齐 | 通用 soundness ≤450 行/3 轮；实例 ≤3× HOL（2026-11-29 新带） | `checkNLI2_sound` **闭合 425 行标准三**；实例 net 9.35 s = **5.07× HOL**（3× 带下仍 OVER-BAND）；literal-cert **NO-GO**；fused **NO-GO**（net-neutral；unsound ceiling 8.50 s > 5.53 s）；align 在飞 |
 | **P2** | cell 级打包 + 证书生成：wt0 80-pass cell；QITNPEA 73 叶（30 需 affine）；cell D5 | cell D5 ≤2×；证书内容 ≤1.0× 基线 | 未开始；依赖 P1 与 D5 cell 批准 |
 | **P3** | 47 债分族，逐 cell 复用 checker；每 cell 一张 PARITY CARD | 每族先 1 cell pilot | 未开始；WKGUESB 最后（guard/divisor） |
 | **P4** | 逐条替换 `sorry`；bank/Assembly 接线 | SORRIED 48→0；根面仍 589；零新 native | 未开始 |
@@ -151,7 +151,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | # | 风险 | 状态 |
 |---|---|---|
 | R1 | 通用 `checkNLI_sound` 是否可维护/扩展（目前 425 行，tags 0–6；atan/matan 未覆盖） | 已闭合 wt0 op 集；扩展是下一阶段 |
-| R2 | wt0 实例 net 9.35 s = 5.07× HOL；3× 新带（5.53 s）高于结构地板 5.1 s，但当前仍 1.69× over；fused 估计 ~7 s 不够 | fused pilot 在飞（2026-11-29） |
+| R2 | wt0 实例 net 9.35 s = 5.07× HOL；3× 新带（5.53 s）高于结构地板 5.1 s，但 fused 实测净中性、unsound ceiling 仍 8.50 s ⇒ **fused 不是路**；仅剩 DAG 分段（~250+ 行） | 待用户批（分段/接受例外/换表示） |
 | R3 | `f263` 对齐 BLOCKED：`idxGetG` 的 `Nat.sub` 深度（128 元累加器）；修法 = `idxAt` + 字面位置 + invariant | AlignKit lane 在飞（2026-11-29） |
 | R4 | QITNPEA 1 叶 NO-GO（root R3 72.7 = 预算 2,156×）；DELTA 轮把 106 叶/1.27× 修到 **73 叶/0.877×**；≤30 叶需 affine（3.6×），未测 | **用户 2026-11-29 裁决：记录并暂停**；card v2 零 Lean 仅记录，不投量产 |
 | R5 | D5 cell 级口径未获用户批准；80-pass 车道不能发 | 待决 |
@@ -163,6 +163,10 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
 
+- **2026-11-29**：`wt0-fused-checker-w1` 收线：fused single-read **NO-GO**——net 9.2–9.8 s
+  与 baseline 9.82–9.87 s 净中性；unsound ceiling（去掉全部 side-condition）仍
+  **8.50 s = 4.6× HOL**，高于 5.53 s 1.54× ⇒ 本架构无 fused 变体可进 3×。
+  仅剩 **DAG 分段**（last 40 nodes 63.6 G；~250+ 行，待批）。
 - **2026-11-29**：`qitnpea-centered-card-v2` 收线：73 叶/0.877× 的 D5 = **33.5×–121.2×
   HOL（point 66.3×；CPU 250×–905×）**；3× 带只允许 1.8–6.5 叶，73 叶超 11–40×。
   整卡 **OVER-BAND**，按用户裁决记录并暂停，不投 Lean。

@@ -2330,6 +2330,15 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    但 concrete fold 在 128 元累加器撞默认 `maxRecDepth`；编排者独立复现根因
    `idxGetG` 的 `prev.length - 1 - i`（`Nat.sub` 非尾），最小修法 = `idxAt` +
    每节点字面位置 + fold invariant（不改陈述/不提限）。6 matan 仍假设；未落库。
+   **fused 轮（2026-11-29 `wt0-fused-checker-w1`）**：`checkNLI3` fused single-read
+   已证 sound（`checkNLI3_imp_checkNLI2`，复用 `checkNLI2_sound`；标准三、零 sorryAx；
+   `checkNLI2`/`Wt0Instance` byte-identical），但全实例 **净中性**：fused net
+   **9.2–9.8 s** vs baseline 9.82–9.87 s（instr +0.4%）。**决定性上界**：去掉全部
+   inv/sqrt side-condition 的 unsound ceiling 仍 **8.50 s = 4.6× HOL**，比 5.53 s
+   高 1.54× ⇒ **本架构无 fused 变体可进 3×**。分解：Hessian 单通道 **56.9 G**、
+   `dSlackOk` +62.3 G、elaboration 2.7 s。**剩余唯一杠杆 = DAG 分段**：prefix 224
+   nodes 21.6 G vs 264 85.2 G（last 40 nodes **63.6 G**）；需 generic root-`JetEq`
+   提取 + 分段实例 **~250+ 行**，超 stop-loss，待批。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。
