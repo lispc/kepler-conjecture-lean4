@@ -2507,6 +2507,10 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
     affine/centred 表示能破。**ERRATA**：DELTA 真值上界 518.048343，不是 580.3。
     **编排者独立复跑** `dfs_p.py`：145 cells / 73 leaves / 0 fails / 262.7 s，
     worst −1.5195e-3 / worst path 与车道逐位同。未落库、SORRIED −0。
+    **card v2（2026-11-29 `qitnpea-centered-card-v2`）**：D5 墙钟
+    **33.5×–121.2× HOL**（point 66.3×；CPU 250×–905×）；3× 带只允许 1.8–6.5 叶，
+    73 叶超 11–40×；D4 66.6 GB [EST] vs literal 下界 106.2 MB = 627×；
+    整卡 **OVER-BAND**，按用户裁决记录并暂停，不投 Lean。
 
 **暂停时资产**：SAFE-CSE 复放器、首叶完整 JSON 与独立重验证、六维 Taylor/kit 标准三证明；
 emitter v2 工具链（`lean/scripts/qitnpeaemit/`）、QITNPEA 表通用 API 与两角点无条件界；

@@ -79,7 +79,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | 对象 | HOL 原值 | 我方实测/估计 | 结论 |
 |---|---|---|---|
 | **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；generic checker 实例 **net 9.35 s = 5.07× HOL**（3× 新带下仍 OVER-BAND；结构下界 2.77× 已进带）；字面量路线 **NO-GO**；`f263` 对齐 BLOCKED（修法已定） | 叶数 1:1；单叶贵；generic soundness 已闭合；进 3× 需 ≤5.53 s，待 fused/换表示 |
-| **QITNPEA**（case 13031） | 1,003.303690 s（309 pass/308 glue） | 312 叶 × 444.11 s = 38.5 h = **138× 墙 / 1,031× CPU**；order-2 SAFE-CSE 312/309 = **1.01× 叶数** | 叶数不是问题，per-leaf 是；centered 1 叶 **NO-GO**（root R3 仍 72.7，>预算 2,156×）；**73 叶候选，内容 0.877×**（106→73：natural ranges + exact poly） |
+| **QITNPEA**（case 13031） | 1,003.303690 s（309 pass/308 glue） | 312 叶 × 444.11 s = 38.5 h = **138× 墙 / 1,031× CPU**；order-2 SAFE-CSE 312/309 = **1.01× 叶数** | 叶数不是问题，per-leaf 是；centered 1 叶 **NO-GO**（root R3 仍 72.7，>预算 2,156×）；**73 叶候选，内容 0.877×**；card v2 D5 **33.5–121.2× HOL** ⇒ **OVER-BAND，已暂停** |
 | **WKGUESB** | 234 叶 = 256.8 CPU·h | ~100,000 叶 = **427×**；总 4.07×；单叶便宜 ~100–130× | 叶数是病；3–6 阶 **NO-GO**（k≈0.45，guard/divisor 几何） |
 | **跨 prover** | HOL NLI 自报 ~3,000× informal C++ | CoqInterval 比 HOL `verify_ineq` 快 **8–74×**，证明项 2 步 | 架构（反射 + VM）决定成本，不是 prover 家族 |
 | **成本模型** | — | **1.14 M instr/源字节 ±10%**；import 地板 **3.40–3.62 s/模块**；3 模块/叶“清零也过不了 3.7 s” | 逐字面量路线无救；cell 级 + checker 是唯一路 |
@@ -163,6 +163,9 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
 
+- **2026-11-29**：`qitnpea-centered-card-v2` 收线：73 叶/0.877× 的 D5 = **33.5×–121.2×
+  HOL（point 66.3×；CPU 250×–905×）**；3× 带只允许 1.8–6.5 叶，73 叶超 11–40×。
+  整卡 **OVER-BAND**，按用户裁决记录并暂停，不投 Lean。
 - **2026-11-29 用户裁决**：带宽 **2×→3×**（≤1.2× `PARITY`，1.2–3× `WITHIN-BAND`/
   「基本合格」，>3× `OVER-BAND` 仅用户明批）。对 wt0：5.07× HOL 仍 >3×，但结构地板
   2.77× 已进带；进带需 ≤5.53 s（差 1.69×）。对 QITNPEA：**记录并暂停**，不投 Lean
