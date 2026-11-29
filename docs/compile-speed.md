@@ -1,6 +1,6 @@
 # 编译速度（Compile Speed）— 现状、实测、优化与实验台账
 
-> 状态：**活文档**（最后更新 2026-11-27）。编译速度专题的**持续维护页**；
+> 状态：**活文档**（最后更新 2026-11-30）。编译速度专题的**持续维护页**；
 > 2026-11-21 的调研基线（§1–§7）保留原文，2026-11-26 起的普查/实验增量见
 > §1.1、§3.3、§8。pq 只记日期与结论并链接本页，不再另抄一套数字。
 > 规则：每个数字带**日期 + 来源**（commit 或快照路径）；实测与 `[EST]` 分开；
@@ -371,6 +371,38 @@ kernel 平价**（全族 52–55 h vs kernel 53.3 h）。
 选择，但默认不做。UNRESOLVED：W1DC 整箱未硬测（缺 52 个 4.36 olean）；Shard1/Hull
 native-all 是 kill 上限，不是完整时间。
 
+## 3.6 2026-11-30 TskXLLIPLS Design P 实叶 pilot（`tsk-opt-b-realize-w1`）
+
+来源：`~/c17_backup/lane_snapshots/tsk-opt-b-realize-w1/`（58 文件，SHA 全验、0 symlink；
+`DELIVERY.md` / `GATE.md` / `PARITY_CARD.md` / `logs/`）；Lean 4.36.0 + Mathlib `fc4f59e577fe`；
+主仓只读（HEAD `ed4e8fa2`）。判词 **GO-CONDITIONAL**；不量产、不落库。
+
+| 项 | 实测（4.36 岛） | 判定 |
+|---|---|---|
+| checker floor（L0 F16 S=64） | **2.39 s**（模块 5.90 − empty 3.51；复测 2.40；L410 2.50）；编排者独立复编 5.99 − 3.66 = **2.33 s** | **PASS ≤2.62** |
+| 真实 landed AST（N=128/2048） | floor **15.74 s** / 模块 **19.25 s**（F16/N=16 才回到 2.39） | **FAIL 2.62（6×）** |
+| 回落分支（L6385 根守卫 straddle） | landed `checkPosTMHullP` 4.36 real-N **30.20 s**（编排者 29.69 s；peak 10.57 GB），`check`=`[propext]`、`pos`=标准三 | 可用；straddle 率 **21.17 %（1,400/6,612）** |
+| K（sound 二阶区间 AD） | **274.4**（kBox0）/ **201.1**（kBox410）；52 叶 150.6–301.8 ≤550 | PASS；**B 的 K=40–70 是 ERRATA**（有限差分比，不是 sound 界；sound 表 lb 6.4–7.9e-3） |
+| 6,612 叶投影（N=16 + 21.17 % 回落 15.49 s） | **7.93 s/叶 = 14.57 CPU·h = 2.31× HOL**（direct-only 10.84 h = 1.72×；landed-N 39.61 h = 6.28×） | **WITHIN-BAND**；目标 1.84× 未达 |
+| 义务数 | 6,612 叶 + 199 曲率单元 = 6,811 vs HOL 7,763 | D1 **0.877× PARITY** |
+| 信任边界 | `checkPosPt_sound`/`FG.mem_*`/`pt_check`/`pt_pos` 标准三、0 sorryAx/native_decide/新 axiom；但 `pt_pos` 带 **hM/hDual/hHW/hLin** 四个 Prop | **conditional**（S1/S2 未闭） |
+
+**关键勘误/发现**：
+- **m2b 的 STOP 口径错位**：m2b 用 **模块 wall 6.30 s** 对 floor 带（3.4/5.0）；B 的记账是
+  `floor 2.62 + 0.31 + import 3.4 = 6.34 s`。本 lane 把两段分开实测：floor 2.39、固定费 3.51。
+  若验收口径是「模块 wall ≤3.4 s」，任何实现都不可能（import 一项 3.4）——**口径需要用户裁定**。
+- **m2b 的真 soundness 缺陷**：`.trans` 分支的 arctan/ln 导数用了 `ofDOne = 0`（镜像用真值
+  `1/(1+x²)`）⇒ 核内梯度/S1 错。本 lane 换成证书化网格倒数（**162 条 rc certs**，按 AST 序
+  消费），核内现在跑真梯度链。
+- **原语计数模型错但自洽**：FG **189,354 prims/叶**（B 模型 84,669）@ ≈12.6 µs/prim
+  （B 31 µs）⇒ 同 wall。
+- N=16 政策**不改陈述**（`f16_evalReal_eq` 由 `rfl` 证，编排者复编 3.75 s）；但全 6,612 叶
+  需重检（本 lane 仅 169 shard 抽样 + 2 叶 kernel）。
+
+**硬前置（未解决）**：① N=16 全族核内重检；② S1/S2 闭包（`FG.mem_recip` / `mem_sqrtC` /
+`ofInterval` 不存在，约 680–960 行 + S2 验收政策）。闭之前 `pt_pos` 是条件定理，不得当
+无条件叶定理。**不量产、不落库。**
+
 ## 4. 不要做
 
 - 把 6,612 个 TskXLLIPLS 叶当“冗余”随意合并/减少：叶数是 6 维 B&B 的输出，
@@ -384,7 +416,7 @@ native-all 是 kill 上限，不是完整时间。
 
 ## 5. 未闭合（UNRESOLVED）
 
-- **TskXLLIPLS 优化（2026-11-27 更新）**：Track A 已把 M1 的“只剩惰性”扩展成完整结论——
+- **TskXLLIPLS 优化（2026-11-27 更新；2026-11-30 实叶 pilot 见 §3.6）**：Track A 已把 M1 的“只剩惰性”扩展成完整结论——
   N/叶树/精度都动不了 15.0 s 地板，N 杠杆 4.41–4.46×，叶树 −11.8%，精度 0%；三杠杆叠加
   最好 3.89×。Track B 的 **Design P** [模型] 2.62 s/叶、D5 1.63–1.84×；**一盒原型已测
   （2026-11-27）**：wall **8.61–8.82 s（WALL-FAIL）**，根因 Fixed-Grid 未实现
