@@ -160,13 +160,21 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | R6 | R1 checker 不含 79 glue（wt0 cell 的另一半） | 未立卡 |
 | R7 | 6 个 matan 节点**已全部无条件**（tag 8 `dMatan`，`MatanOracle` 删除；标准三）；P9 **2.13 s/node**，cheap P3 **1.59 s/node**（−25%）；残余是 `hComp matan` Hessian 形状（PBq 520-bit、10 roundQI/node）的实测下界 | 已闭；bracket 路线到顶，再降需换表示 |
 | R8 | WKGUESB ≥4× 且非阶数可达；guard/divisor 几何是另一个研究题 | 暂停 |
-| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **Steps 1–3 完成 2026-11-29：`NLI6.checkNLI6_sound` 标准三；small 6D decide 默认限额；3D olean byte-identical**；Step 4（matanSJetN/emitter/首债）待批 |
+| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **Steps 1–3 完成 2026-11-29：`NLI6.checkNLI6_sound` 标准三；small 6D decide 默认限额；3D olean byte-identical。Step 4（2026-11-29）PASS：`matanSJetN`/`checkCell6_sound` 标准三；6D 首叶 15.81 s/134 G；73 s [EST] 不成立（合成类）；264 一次性 decide 撞默认 `maxRecDepth` ⇒ Step 5 分段 fold + RQWUDDU** |
 | R10 | **4.36 上 wt0 leaf wrapper 已解决**：proof-only 4 hunks（`dsimp only [ctx0]` ×2 + `@checkNLI2_sound …`）；4.36 全文件 22.94 s / 274.3 G / 标准三。**消费方注意**：常量在默认深度下不可直接当项用，需 `@…` 重推或用 `hcheck0`/`hstep0` | 已闭；无需回退 4.32 |
 | R11 | **wt1 cell 1 箱 pilot NO-GO**：33.3 s vs 28.98（比值 0.694 vs 0.476）。**提限不是 Dlt 驱动**：真数据 `chk` 需 5000、全文件 8000；2e6 是 ~250× 余量；Dlt 数据化不会去掉提限（只可能省成本） | 暂不续投；重启需先解决真实数据+DC 的深度/成本 |
 
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`nli-6d-step4-w1` 收线 **PASS**。`matanSJetN`/`checkCell6_sound`
+  等全标准三、零 sorryAx；6D 首叶（229 节点/6 matan）**15.81 s / 134.0 G / 8.27 GB**
+  （编排者复编 15.79 s / 133.6 G），decide 95.9 G / 12.6 s；matan 4.4–4.8 G、
+  terminal 0.08 G。**264 外推 141 G ≈19 s decide / ≈22 s wall**（lane 12.5/16 s、
+  0.11 s/mul 与日志不自洽，ERRATA）⇒ **73 s [EST] 不成立（合成类）**；
+  真实 wt0-class 叶仍 open。**264 一次性 decide 撞默认 `maxRecDepth`**（229 过、
+  249/264 挂，7–8 s abort）⇒ Step 5 = 分段 fold + 真实债 RQWUDDU（104/1）。
 
 - **2026-11-29**：`wt0-pass79-fix-w1` 收线 **BLOCKED**——所要求的细分不存在。
   顶角 `x=(hi,hi,hi)` 处 matan child 真值为负（node 67 `−8.191444713e−4`、
@@ -194,8 +202,10 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
   小型 6D decide 在默认限额下通过（正/负控），Δ 0.08–0.20 s / 1.14 G instr /
   +41 MB（≈0.19 G instr per 28-channel node）；Probe 3.85 s / 44.08 G / 5.93 GB。
   3D 路径不变：池 olean `GenericSound`/`Wt0InstanceND`/`Wt0Check` 逐字节同基线。
-  Step 4 剩余：`matanSJetN`、6D emitter、`checkCell6`、首个真实 6D 叶实测
-  （73 s/叶 [EST] 仍 open）。
+  **Step 4（2026-11-29）PASS**：`matanSJetN`/`checkCell6_sound` 标准三；6D 首叶
+  229 节点 **15.81 s / 134 G / 8.27 GB**；matan 4.4–4.8 G、terminal 0.08 G；
+  264 外推 **≈19 s decide / ≈22 s wall** ⇒ **73 s [EST] 不成立（合成类；真实债叶 open）**；
+  264 一次性 decide 撞默认 `maxRecDepth`（229 过）⇒ Step 5 = 分段 fold + RQWUDDU。
 
 - **2026-11-29**：`nli-436-depth-fix-w1` 收线：**4.36 maxRecDepth 已解决，无需回退**。
   最小复现需要深度 1140–1145（默认 1000）；proof-only 4 hunks：`hstep0` 两处
