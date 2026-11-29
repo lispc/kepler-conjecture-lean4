@@ -2620,9 +2620,12 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   **79/80 pass + 79/79 glue**，cell0 **D5 9.62×**；163 声明标准三；
   **pass 79（RRRR 深角盒）kernel 拒绝**（`dMatanOK` 负端点，模型 80/80 过）；
   **`wt0-pass79-fix-w1`（2026-11-29）收线 BLOCKED：细分无解**——顶角 child 真值为负
-  （node 67 −8.19e−4、node 205 −4.54e−2），任何含角点的闭子盒 `dVB.lo<0`；
-  需**负支 matan DEF-FIX**（4.36 Text `W1DC_15867_LRRRR_zero_0.lean:29-43` 先例），待批；
-  bank 绑 R1（`pc3=f263![y²]`）/R2（cell0 外 7/8 盒）/R3（`2hminus` 紧 1.1e−5）；
+  （node 67 −8.19e−4、node 205 −4.54e−2），任何含角点的闭子盒 `dVB.lo<0`。
+  **`wt0-matan-neg-w1`（同日晚）收线 DONE**：负支/跨零支 tag-8 DEF-FIX（order-9 artanh，
+  **无 sqrt、无新 tag**）；pass 79 **无条件**，cell0 **80/80**，`cell0_root`/`cell0_hcell0`
+  无 `h79`，bank 去 `h79`（R1 `pc3=f263![y²]` / R2 cell0 外 7/8 盒保留）；Audit80 163
+  声明标准三、0 sorryAx；D5 **9.60×**（pass 模块 +1.5%）。**剩余**：7 sibling cells
+  （440 pass + 433 glue）+ R1；R3 的 `2hminus` 界不在本定理签名（状态不变）。
   4.36 的 `sRoot_f263` 传输 6 种形式全失败 ⇒ 生产回退 4.32。**债未闭**。
 - `sRoot_f263` **PASS**：默认 `maxRecDepth=1000` 下证 `(sRoot …).f = f263`；
   `wt0_leaf_f263` 标准三；`Wt0AlignP` 57.3 s / 1.31 T / 8.51 GB。**ERRATA**：根因是

@@ -53,3 +53,19 @@
 
 Phase 0 精确模型/设计（零 Lean）→ Phase 1 负支括号 + ops → Phase 2 `C16check_true`
 → Phase 3 P79/cell0/bank。
+
+## 6. 实施记录（2026-11-29，`wt0-matan-neg-w1`，**DONE**）
+
+- **值通道**：实际用 **sqrt-free order-9 artanh**，不是 `lkB_matan_neg_pt`：
+  `dNegP t = [1+s/3+s²/5+s³/7+s⁴/9, …+s⁵/(1−s)]`，`s=-t`；无 sqrt 数据、
+  无新字段/tag 9。C16 宽 `9.9e−17`、P79 最坏 `1.5e−4`；与 sqrt 变体 root slack
+  对 7 位。
+- **一阶/二阶**：用 landed 定理 `lkB_matanD_strictMonoOn` /
+  `lkB_matanDD_antitoneOn`（不是未证单调性假设），取代 `MatanNegKit` §5 factor 路线。
+- **Gate**：无 `t.hi<1` 上界；两支在 `(-1,∞)` 上都 sound，匹配原版域。
+- **无重发射**：shipped `C16cert`/`P79cert` 文本在新 checker 下直接 true。
+- **结果**：`pass 79` 无条件；cell0 **80/80**；`cell0_root`/`cell0_hcell0` 无 `h79`；
+  bank 去 `h79`（R1/R2 保留）；`Audit80` **163 声明标准三、0 sorryAx**；
+  D5 **9.60×**（pass 模块 +1.5%）；`maxHeartbeats 4e6`（同 landed TaylorSecond）。
+- **明细**：`~/c17_backup/lane_snapshots/wt0-matan-neg-w1/CHARTER_NOTES.md`；
+  主仓零改动；wt0 债仍未闭（剩 7 sibling cells + R1）。
