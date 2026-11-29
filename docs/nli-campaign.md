@@ -2147,8 +2147,12 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
     `ddf` 通道比真 Hessian 宽 107–192×、6,552/6,552 跨零，根盒 order 2 过
     （−2.769e-2）⇒ **312→1 叶**（30× remainder 松则 8 叶），net 13–104×。
     **但 centered 卡判 UNRESOLVED（见 §10.3）**：真函数 box-sup R3 是 3.76×、
-    只剩 1.49× 余量；**DAG-certifiable R3 未测**，可能 3–28+ 叶。先做零 Lean
-    `R3_cert` 探针，再谈 Lean pilot；13 个 atn-blocked 叶是 range-reduction，正交。
+    只剩 1.49× 余量；**DAG-certifiable R3 未测**，可能 3–28+ 叶。零 Lean
+    `R3_cert` 探针已收线：**1 叶 NO-GO**（根盒 `inv(sqrt(4 x_i DELTA))` 跨零，
+    `R3_cert(root)=+∞`）；**106 叶 GO-CANDIDATE**（比 312 少 2.94×，但每叶
+    105 通道 ⇒ 证书内容 1.27× 回归）；96.6% 根 R3 来自 6 个 `DIH_i` atan 分支。
+    下一步 Bernstein-DELTA/`atan2` 零 Lean 改形，或 card v2；13 个 atn-blocked
+    叶是 range-reduction，正交。
   - **R3 IYOUOBF/RIBCYXU sym ≥187.5–268.5×**（400k 节点下界；原 98–137× 为
     pre-fix/200k 口径；2026-11-28 切维候选 NO-GO：`--gsplit2` ≤3.4% 且反号；
     HOL 同为 widest-dim + midpoint，差异在 `Cell_pass` 二阶 Taylor + `Result_mono`
@@ -2356,11 +2360,17 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    1 叶在采样下成立，但离 5.60× 预算只剩 1.49× 余量；**DAG-certifiable R3 从未测**
    （`ddf` 先例 17.2–24.7× 幅值 / 107–192× 区间），可能 3–28+ 叶。D1 是
    STRUCTURAL-DIFF（整盒 1 证书 vs 309 pass，不是 1:1；309 本身是污染叶数，正确
-   replay 312/311）；D5 口径分叉：1 叶墙钟 0.458–1.328×、CPU 3.42–9.92×。下一步 =
-   零 Lean `R3_cert` probe（order-3 interval jet，1–2 天），通过后再谈 Lean pilot。
-   WKGUESB 同法 **NO-GO**：remainder 占 93.6%，但嵌套链指数渐近 **k≈0.45**
-   （guard/branch-point，不是 Taylor 幂）；74× 叶数余量属 divisor-validity
-   （47% 内部节点 `div越零`），非阶数可达。
+   replay 312/311）；D5 口径分叉：1 叶墙钟 0.458–1.328×、CPU 3.42–9.92×。**零 Lean
+   `R3_cert` 探针（2026-11-29 `qitnpea-r3cert-probe`）**：1 叶路线 **NO-GO**——根盒
+   `inv(sqrt(4 x_i DELTA))` 的包络跨零（DELTA 区间 `[114.05,580.27]`，67% 宽），
+   `R3_cert(root)=+∞`；N13 叶盒 `R3_cert=5.8597e-3`（叶点值 106.1×，但只占根预算
+   0.1738）。同一 jet 用 `f(c)+q_max+R3_cert(B)` + 自适应二分 **106 叶闭全根盒**
+   （max depth 10，worst 4.68e-4），比 312 叶少 2.94×；但每叶 105 通道 ⇒ 证书内容
+   **11,130 vs 8,736 = 1.27× 回归**（WITHIN-BAND，须声明）。`q_max` 必需；96.6%
+   根 R3 来自 6 个 `DIH_i` atan 分支。下一步 = Bernstein-DELTA/`atan2` 零 Lean 改形
+   或 card v2（106 叶），**不派 Lean pilot**。WKGUESB 同法 **NO-GO**：remainder 占
+   93.6%，但嵌套链指数渐近 **k≈0.45**（guard/branch-point，不是 Taylor 幂）；
+   74× 叶数余量属 divisor-validity（47% 内部节点 `div越零`），非阶数可达。
    **判词：restart gate = BLOCKED as emitted**（重发同一首叶仍失败），但三个机制已隔离并
    通过；emitter v2 规格 = `round_out` 覆盖 rat/coord/const/comp + `qB z` 字面量 + 逐节点
    `floor_eq_of`/`ceil_eq_of` + 分支界 `hw6` + 一元盒精确 `isqrt`（float `sqrt_outer` 在
