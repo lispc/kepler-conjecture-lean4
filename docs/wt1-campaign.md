@@ -84,6 +84,30 @@
 > 内核只归约 `List`/`Option`/`match`，`Array.get` 不归约；唯一出路是按节点特化 = L1 本身。
 > **wt1 停在 B；L3 不再投。**
 
+### 4.1 2026-11-29 cell checker 侦查（零 Lean，**GO pilot-gated**）
+
+`wt1-cell-checker-recon-w1`（快照 `~/c17_backup/lane_snapshots/wt1-cell-checker-recon-w1/`）
+重新评估了 wt0 式 **cell 级 checker**（不是 L3/M1 的 shape-table 形态）：
+
+- **算子集**：152 节点/箱 = 16 叶（3 coord + 4 constDC + 4 constI + 5 constQ）
+  + 87 mul + 21 add + 9 sub + 13 inv + 6 matan；**无 sqrt/atan/log2/ite 树节点**。
+  需 **12–13 个新 tag**（7 matan value + 5 matan partial + 1 Dlt corner），
+  全部落在已落库 `_mem` 引理上。
+- **cell 形态**：`checkCell := bs.all checkBox`；每箱一次小 `decide`（全体 221 箱
+  单 `decide` 外推 ~1.5 TB RSS，禁止）；`Wt1Glue.cover_all_flat` 不需重做，
+  只加 `∀ b ∈ allCerts` 对齐；`checkCell_sound` = `List.all` + `fold_sound`
+  + per-tag `stdStep_sound` + `dcT2_pos` + cover。
+- **D5**：落库 60.84 s/箱 = 非根 36.91 + 根事实 13.3 + 终端 0.48 + import 2.45–3.66；
+  cell 去掉声明面/import，fold 只算一次。中心 **22.11 s/箱 × 221 = 4,886 s = 2.29×**；
+  乐观 1.40×、保守 2.85×；M1 形态 32.62 s/箱 = **3.38× NO-GO**。
+- **D3/D4**：D3 43.5×→~2.9×（cover 3,010,287 B = 62%，地板 1.82×）；
+  D4 3.63→~1.8 MB/box（0.50×）。对齐 `fEval = w1F3Z/O` 箱无关，2×57.3 s 一次。
+- **pilot**：1 箱 `W1DC_15869_LLLLLLL_zero_0`；闸 `t_box ≤28.98 s` 且
+  `t_box/t_L1_same_day ≤0.476`；2 个回归箱（one-mode + `dMatanDHullCross`）；
+  止损 450 行/3 轮；4.32.2 only（4.36 无 TaylorSecond olean，不得 `lake build`）。
+- **判词**：GO pilot-gated；**不是**已批施工。若 pilot NO-GO，转形态 B
+  （共享参数化静态树，floor 17.7–18.8 s/箱 = 1.83–1.95×）。
+
 ## 5. 得（可复用资产）
 
 - **kit（全部标准三）**：`DCKit`（`02b6412b`）、`DCMatan`（`f7a99211`）、`DCTaylor2`（`3cd3927e`）、

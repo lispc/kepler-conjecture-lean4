@@ -78,7 +78,8 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 | 对象 | HOL 原值 | 我方实测/估计 | 结论 |
 |---|---|---|---|
-| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；generic checker 实例 **net 9.35 s = 5.07× HOL**（3× 新带下仍 OVER-BAND；结构下界 2.77× 已进带）；字面量路线 **NO-GO**；`f263` 对齐 BLOCKED（修法已定） | 叶数 1:1；单叶贵；generic soundness 已闭合；进 3× 需 ≤5.53 s，待 fused/换表示 |
+| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；generic checker **net 9.35 s = 5.07× HOL**（用户 2026-11-29 明批 5× 例外）；`sRoot_f263` PASS（57.3 s/1.31 T，cell-shared 待 pilot）；fused **NO-GO** | 叶数 1:1；5× 已批；cell pilot 在飞 |
+| **wt1**（已闭 `4bcbd7ad`） | 2,135.001 s（1,543.027 + 591.974） | 落库 L1 **13,445.6 s = 6.30×**；cell checker 侦查 **D5 2.29×（4,886 s）**、乐观 1.40×、保守 2.85× | 已闭；cell 化可进 3×，但需 **12–13 个新 tag** + 1 箱 pilot（pilot-gated） |
 | **QITNPEA**（case 13031） | 1,003.303690 s（309 pass/308 glue） | 312 叶 × 444.11 s = 38.5 h = **138× 墙 / 1,031× CPU**；order-2 SAFE-CSE 312/309 = **1.01× 叶数** | 叶数不是问题，per-leaf 是；centered 1 叶 **NO-GO**（root R3 仍 72.7，>预算 2,156×）；**73 叶候选，内容 0.877×**；card v2 D5 **33.5–121.2× HOL** ⇒ **OVER-BAND，已暂停** |
 | **WKGUESB** | 234 叶 = 256.8 CPU·h | ~100,000 叶 = **427×**；总 4.07×；单叶便宜 ~100–130× | 叶数是病；3–6 阶 **NO-GO**（k≈0.45，guard/divisor 几何） |
 | **跨 prover** | HOL NLI 自报 ~3,000× informal C++ | CoqInterval 比 HOL `verify_ineq` 快 **8–74×**，证明项 2 步 | 架构（反射 + VM）决定成本，不是 prover 家族 |
@@ -163,6 +164,10 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
 
+- **2026-11-29**：`wt1-cell-checker-recon-w1` 收线：**GO pilot-gated**。152 节点/箱 =
+  16 叶 + 87 mul/21 add/9 sub/13 inv/6 matan；需 12–13 个新 tag；cell D5 中心
+  **2.29×（4,886 s）**、乐观 1.40×、保守 2.85×；D3 43.5×→~2.9×、D4 0.50×。
+  1 箱 pilot 闸 `t_box ≤28.98 s` 且 `≤0.476×` 同日 L1；未批施工。
 - **2026-11-29 用户裁决**：**接受 wt0 5× HOL**（3× 带例外），并启动 wt0 cell；
   同时要求 wt1 cell checker 侦查。`wt0-align-w1` 收线：`sRoot_f263` /
   `wt0_leaf_f263` 标准三；`Wt0AlignP` 57.3 s / 1.31 T / 8.51 GB（若 cell-shared
