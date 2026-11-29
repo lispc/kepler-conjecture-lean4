@@ -2705,6 +2705,9 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   缺的 4.36 olean/依赖就地补（单文件 island，禁 `lake build`）。
 - 既有 NLI 代码不触碰可不动；需要时 **case-by-case migrate**，不要求全 NLI
   一次性升级；迁移不得改陈述/定义（除 SF/DEF-FIX）。
+- **2026-11-29 追加（用户）**：4.36 的 `maxRecDepth` 阻塞**尽量解决**；实在解决不了，
+  **wt0 leaf wrapper 回退 4.32 也可以**。解决/回退由 `nli-436-depth-fix-w1` 定论，
+  回退面与消费规则以它的 `FALLBACK.md` 为准（4.36 仍覆盖 checker base/cell 层）。
 
 ### 11.8 下一步（按依赖排序）
 
