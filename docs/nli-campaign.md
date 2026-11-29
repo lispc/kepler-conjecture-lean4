@@ -2624,8 +2624,15 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   **`wt0-matan-neg-w1`（同日晚）收线 DONE**：负支/跨零支 tag-8 DEF-FIX（order-9 artanh，
   **无 sqrt、无新 tag**）；pass 79 **无条件**，cell0 **80/80**，`cell0_root`/`cell0_hcell0`
   无 `h79`，bank 去 `h79`（R1 `pc3=f263![y²]` / R2 cell0 外 7/8 盒保留）；Audit80 163
-  声明标准三、0 sorryAx；D5 **9.60×**（pass 模块 +1.5%）。**剩余**：7 sibling cells
-  （440 pass + 433 glue）+ R1；R3 的 `2hminus` 界不在本定理签名（状态不变）。
+  声明标准三、0 sorryAx；D5 **9.60×**（pass 模块 +1.5%）。
+  **`wt0-cells7-r1-w1`（同日晚）PARTIAL**：**R1 已闭**（`wt0_pc3_eq_f263` 全域
+  `y4,y5,y6>0`，比 `inCell0` 版更强）；7-cell `cover8`/`hrest_cells7`/
+  `nliCell3QZECFICwt0_cells7` 标准三，bank 只余 **5 个 cell root**（cell2/4/5/6/7），
+  `hrest`/`hbridge` 已消；**cell1（66/65）、cell3（59/58）kernel 真件**；
+  cell2/4/5/6/7 在 shipped tag-8 `dMatan` 下不可认证（DP matan 实参 2.0–2.7，
+  `dP3` 误差 0.1–1.5；细分无解）⇒ 需 **w-form t>1 DEF-FIX** + 有理 sqrt 数据；
+  模型 526/520 = **1.012×**（band 内）；待批。AuditCells7 **258/258 标准三、
+  0 sorryAx**。R3 的 `2hminus` 界不在本定理签名（状态不变）。
   4.36 的 `sRoot_f263` 传输 6 种形式全失败 ⇒ 生产回退 4.32。**债未闭**。
 - `sRoot_f263` **PASS**：默认 `maxRecDepth=1000` 下证 `(sRoot …).f = f263`；
   `wt0_leaf_f263` 标准三；`Wt0AlignP` 57.3 s / 1.31 T / 8.51 GB。**ERRATA**：根因是
