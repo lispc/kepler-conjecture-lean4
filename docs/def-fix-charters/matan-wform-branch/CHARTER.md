@@ -61,3 +61,24 @@ Phase 1 w-form 值支 + soundness → Phase 2 首个失败叶 kernel → Phase 3
   77→160；全 cover **526/520 = 1.012×**（3× band 内）。
 - wt0 债收口路径：cell0（已无条件）+ 7 cells（cell1/3 已 kernel 真件；2/4/5/6/7
   由本 DEF-FIX）+ R1/cover（已交付）⇒ bank `nliCell3QZECFICwt0` 无假设。
+
+## 7. 实施记录（2026-11-30，`wt0-wform-w1`，**DONE**）
+
+- **实现**：`dWp`/`dWOK`/`dVPt t ql qh`/`dMatan … ql qh`；sqrt 数据走 **tag-8
+  payload `p1=ql,p2=qh`**（2^−256 外舍入；`MatanTab`/`replaceMatan`；`pkey`/
+  `SqrtTab` 一字未动）。`ql=qh=dZero` 时与 DEF-FIX 前**逐位同数据** ⇒ cell0/1/3
+  证书源文本 byte-identical。一阶/二阶 `dB13`/`dB2` 未改（landed `matanD`/
+  `matanDD` 符号引理对 `t>0` 全域成立）。
+- **决定性**：cell2 pass0（shipped −1.360e−2）24.4 s、cell5 pass0 m3
+  （`t=2.540644856`，shipped −1.678e−2）16.1 s，新 `checkNLI2` 均 true。
+- **5 cell**：cell2/4/5/6/7 = **60/64/84/40/160 pass**（+59/63/83/39/159 glue），
+  5 roots 标准三；`nliCell3QZECFICwt0_uncond : bank_QZECFICwt0` 无假设、标准三；
+  AuditW **1,247 行/0 sorryAx**；cell0/1/3 全量重建（Audit80 162/162、
+  AuditCell13 380）。
+- **ERRATA（§6 的 526/1.012×）**：漏算修复叶——实际 cell2/4/5/6 各 +3/+2/+1/+1、
+  cell7 77→160 ⇒ **D1 = 613/520 = 1.179×（PARITY）**。若把 `0<t≤1` 也用 w-minus
+  可到 **523/520 = 1.006×**（本 DEF-FIX 未授权 `0<t≤1` 的 w-minus；后续另批）。
+- **D5**：**11,341 s vs 8-cell HOL 1,959.22 s = 5.79×**（OVER-BAND vs 3×，优于
+  wt0 已批 11.8×；17.5 s/pass vs cell0 16.4，+6.7%）；手写 DEF-FIX ~317 行。
+- **落库**：wt0 bank 资产级已闭；主仓 `nliCell3QZECFICwt0` 仍 sorry，SORRIED 48；
+  待 4.32 landing（wt0 资产 → `NliBanks18`/`Nli.lean`）或 4.36 迁移。

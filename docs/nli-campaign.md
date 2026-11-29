@@ -2631,9 +2631,19 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   `hrest`/`hbridge` 已消；**cell1（66/65）、cell3（59/58）kernel 真件**；
   cell2/4/5/6/7 在 shipped tag-8 `dMatan` 下不可认证（DP matan 实参 2.0–2.7，
   `dP3` 误差 0.1–1.5；细分无解）⇒ 需 **w-form t>1 DEF-FIX** + 有理 sqrt 数据；
-  模型 526/520 = **1.012×**（band 内）；待批。AuditCells7 **258/258 标准三、
-  0 sorryAx**。R3 的 `2hminus` 界不在本定理签名（状态不变）。
-  4.36 的 `sRoot_f263` 传输 6 种形式全失败 ⇒ 生产回退 4.32。**债未闭**。
+  模型 526/520 是**漏算修复叶的投影，作废**。AuditCells7 **258/258 标准三、
+  0 sorryAx**。
+  **`wt0-wform-w1`（2026-11-30）DONE**：w-form t>1 值支 + tag-8 payload
+  `p1=ql,p2=qh`；cell2/4/5/6/7 重发射 **60/64/84/40/160 pass**；5 roots 标准三；
+  **bank `nliCell3QZECFICwt0_uncond : bank_QZECFICwt0` 无假设、标准三**；
+  AuditW **1,247 行、0 sorryAx**；cell0/1/3 源 byte-identical 并全量重建
+  （Audit80 162/162、AuditCell13 380）。**D1 = 613/520 = 1.179× ⇒ PARITY**
+  （ERRATA：章程 526 漏算修复叶；若 0<t≤1 也用 w-minus 可到 523/520=1.006×，
+  后续 DEF-FIX）；**D5 = 11,341 s vs 8-cell HOL 1,959.22 s = 5.79×**
+  （OVER-BAND vs 3×，优于 wt0 已批 11.8×）。**wt0 bank 资产级已闭；主仓
+  `nliCell3QZECFICwt0` 仍 sorry，SORRIED 48（待 4.32 landing）**。
+  R3 的 `2hminus` 界不在本定理签名（状态不变）。
+  4.36 的 `sRoot_f263` 传输 6 种形式全失败 ⇒ 生产回退 4.32。**债未闭（待落库）**。
 - `sRoot_f263` **PASS**：默认 `maxRecDepth=1000` 下证 `(sRoot …).f = f263`；
   `wt0_leaf_f263` 标准三；`Wt0AlignP` 57.3 s / 1.31 T / 8.51 GB。**ERRATA**：根因是
   `List.length`，不是 `Nat.sub`；`idxAt` 同时绕过 length/sub。
