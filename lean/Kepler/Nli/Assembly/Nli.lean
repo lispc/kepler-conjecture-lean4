@@ -24,6 +24,10 @@ import Kepler.Nli.Banks.Rest.PackIneqA  -- nliPackIneqDefA 接线（packIneqAWAZ
 import Kepler.Nli.Banks.Cell3.NliSqrt8  -- nliCell3QZECFICwt0sqrt8 真证（cell3-sqrt8-build-w1）
 import Kepler.Nli.Banks.Rest.NliQitnpea  -- nliRestQITNPEA4003532128a 纯代数真证（qitnpea-w1）
 import Kepler.Nli.Banks.Cell3.W1DCAssemblyFinal  -- nliCell3QZECFICwt1 真证（wt1 D1=221 DC 证书组装，2026-11-26）
+-- wt0 银行落地（wt0-land-432-w1，2026-11-30）：8 cell 全量证书树（cell0 + 7 sib，
+-- w-form t>1 DEF-FIX 后 cell2/4/5/6/7 无假设）+ R1 公式桥 + 八盒覆盖，
+-- 无假设 `Wt0Sib7.nliCell3QZECFICwt0_uncond : bank_QZECFICwt0`（标准三、零 sorryAx）。
+import Kepler.Text.TaylorSecond.Wt0W.BankWt0W
 import Kepler.Text.PackingAuto25
 import Kepler.Nli.Banks.Rest.NliBanks
 import Kepler.Nli.Banks.Rest.NliBanks2
@@ -135,10 +139,13 @@ tsk_hyp = merge_ineq.hl:1370-1377 string 序）。本波真闭合 2/17
 `lmfun` 族，需逐条 G4 证书），维持 NEEDS 记账骨架。 -/
 
 /-- 1a 1/7：HOL ineq entry `QZECFIC wt0`（ineq.hl:1372；PA21
-`bank_QZECFICwt0`，盒 [1,1]³×[2.01,2hmin]×[2,2hmin]²）。资产状态：
-deferred-compute（`gamma3fXDivSqrtdelta` 实分析内容，证书不在库）。
--- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliCell3QZECFICwt0 : bank_QZECFICwt0 := sorry
+`bank_QZECFICwt0`，盒 [1,1]³×[2.01,2hmin]×[2,2hmin]²）。资产状态：**真证**
+（wt0-land-432-w1，2026-11-30）：8 cell 全量证书树（cell0 + 7 sib，w-form
+t>1 DEF-FIX 后 cell2/4/5/6/7 无假设）+ R1 公式桥 + 八盒覆盖 ⇒ 无假设
+`Kepler.Text.TaylorSecond.Wt0Sib7.nliCell3QZECFICwt0_uncond`
+（`Kepler.Text.TaylorSecond.Wt0W.BankWt0W`，标准三、零 sorryAx）。 -/
+theorem nliCell3QZECFICwt0 : bank_QZECFICwt0 :=
+  Kepler.Text.TaylorSecond.Wt0Sib7.nliCell3QZECFICwt0_uncond
 
 /-- 1a 2/7：HOL ineq entry `QZECFIC wt0 corner`（ineq.hl:1389；PA21
 `bank_QZECFICwt0corner`，盒 [1,1]³×[2,2.01]³）。资产状态：
