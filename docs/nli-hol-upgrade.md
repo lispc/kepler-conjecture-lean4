@@ -78,7 +78,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 | 对象 | HOL 原值 | 我方实测/估计 | 结论 |
 |---|---|---|---|
-| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；generic checker 实例 **net 9.35 s**（2.6× over 2×）；字面量路线 **NO-GO**（根求值地板 ≈5.1 s > 3.7 s）；`f263` 对齐 BLOCKED（修法已定） | 叶数 1:1；单叶贵；generic soundness 已闭合；2× 在本架构不可达，待裁决 |
+| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；generic checker 实例 **net 9.35 s = 5.07× HOL**（3× 新带下仍 OVER-BAND；结构下界 2.77× 已进带）；字面量路线 **NO-GO**；`f263` 对齐 BLOCKED（修法已定） | 叶数 1:1；单叶贵；generic soundness 已闭合；进 3× 需 ≤5.53 s，待 fused/换表示 |
 | **QITNPEA**（case 13031） | 1,003.303690 s（309 pass/308 glue） | 312 叶 × 444.11 s = 38.5 h = **138× 墙 / 1,031× CPU**；order-2 SAFE-CSE 312/309 = **1.01× 叶数** | 叶数不是问题，per-leaf 是；centered 1 叶 **NO-GO**（root R3 仍 72.7，>预算 2,156×）；**73 叶候选，内容 0.877×**（106→73：natural ranges + exact poly） |
 | **WKGUESB** | 234 叶 = 256.8 CPU·h | ~100,000 叶 = **427×**；总 4.07×；单叶便宜 ~100–130× | 叶数是病；3–6 阶 **NO-GO**（k≈0.45，guard/divisor 几何） |
 | **跨 prover** | HOL NLI 自报 ~3,000× informal C++ | CoqInterval 比 HOL `verify_ineq` 快 **8–74×**，证明项 2 步 | 架构（反射 + VM）决定成本，不是 prover 家族 |
@@ -96,14 +96,15 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | 阶段 | 内容 | Gate | 状态（2026-11-29） |
 |---|---|---|---|
 | **P0** | wt0 单叶：strict HOL 二阶 + SAFE-CSE；QITNPEA centered 卡 + R3 探针；D5 cell 口径 | wt0 单叶 PASS 标准三；QITNPEA 1 叶是否可认证 | wt0 单叶 PASS；QITNPEA 1 叶 **NO-GO**（root R3 72.7），**73 叶 / 0.877×** 候选；D5 cell 待批 |
-| **P1** | 通用 `NLICert` + `checkNLI_sound`；wt0 实例；literal-cert + `f263` 对齐 | 通用 soundness ≤450 行/3 轮；实例 ≤3.7 s（2×） | `checkNLI2_sound` **闭合 425 行标准三**；实例 net 9.35 s；literal-cert **NO-GO**（根求值地板 >3.7 s）；`f263` 对齐 BLOCKED（修法已定） |
+| **P1** | 通用 `NLICert` + `checkNLI_sound`；wt0 实例；literal-cert + `f263` 对齐 | 通用 soundness ≤450 行/3 轮；实例 ≤3× HOL（2026-11-29 新带） | `checkNLI2_sound` **闭合 425 行标准三**；实例 net 9.35 s = **5.07× HOL**（3× 带下仍 OVER-BAND）；literal-cert **NO-GO**（根求值地板 5.1 s）；`f263` 对齐 BLOCKED（修法已定） |
 | **P2** | cell 级打包 + 证书生成：wt0 80-pass cell；QITNPEA 73 叶（30 需 affine）；cell D5 | cell D5 ≤2×；证书内容 ≤1.0× 基线 | 未开始；依赖 P1 与 D5 cell 批准 |
 | **P3** | 47 债分族，逐 cell 复用 checker；每 cell 一张 PARITY CARD | 每族先 1 cell pilot | 未开始；WKGUESB 最后（guard/divisor） |
 | **P4** | 逐条替换 `sorry`；bank/Assembly 接线 | SORRIED 48→0；根面仍 589；零新 native | 未开始 |
 
 **P1 的两条 vertical slice**：
-- **wt0**：归纳不变量替代 264 个 `JetEq` 已做到（net 9.35 s），但**字面量修法实测 NO-GO**：
-  根求值地板 ≈5.1 s > 3.7 s，2× 在本 one-decide 架构下不可达；待用户裁决。
+- **wt0**：归纳不变量替代 264 个 `JetEq` 已做到（net 9.35 s = 5.07× HOL）。**3× 新带
+  （5.53 s）首次高于结构地板 5.1 s**，但当前仍 1.69× over；fused 估计 ~7 s 不够，
+  需更强单读或换表示；待用户批。
 - **QITNPEA**：证明 centered 模型的**可认证** R3 是否守住 5.60× 预算；当前 1 叶死
   （root R3 72.7 = 预算 2,156×），**73 叶 / 0.877×** 候选；≤30 叶需 affine/centred
   跨 summand 表示（通道需再紧 3.6×）。
@@ -150,9 +151,9 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | # | 风险 | 状态 |
 |---|---|---|
 | R1 | 通用 `checkNLI_sound` 是否可维护/扩展（目前 425 行，tags 0–6；atan/matan 未覆盖） | 已闭合 wt0 op 集；扩展是下一阶段 |
-| R2 | wt0 实例 net 9.35 s（2.6× over）；字面量修法实测 NO-GO，根求值地板 ≈5.1 s > 3.7 s ⇒ **2× 在本架构不可达** | 待用户裁决（重定带宽/换表示/特批） |
+| R2 | wt0 实例 net 9.35 s = 5.07× HOL；3× 新带（5.53 s）高于结构地板 5.1 s，但当前仍 1.69× over；fused 估计 ~7 s 不够 | 待用户批（fused/换表示） |
 | R3 | `f263` 对齐 BLOCKED：`idxGetG` 的 `Nat.sub` 深度（128 元累加器）；修法 = `idxAt` + 字面位置 + invariant | 修法已定，待批 lane |
-| R4 | QITNPEA 1 叶 NO-GO（root R3 72.7 = 预算 2,156×）；DELTA 轮把 106 叶/1.27× 修到 **73 叶/0.877×**；≤30 叶需 affine（3.6×），未测 | UNRESOLVED；card v2 待批 |
+| R4 | QITNPEA 1 叶 NO-GO（root R3 72.7 = 预算 2,156×）；DELTA 轮把 106 叶/1.27× 修到 **73 叶/0.877×**；≤30 叶需 affine（3.6×），未测 | **用户 2026-11-29 裁决：记录并暂停**；card v2 零 Lean 仅记录，不投量产 |
 | R5 | D5 cell 级口径未获用户批准；80-pass 车道不能发 | 待决 |
 | R6 | R1 checker 不含 79 glue（wt0 cell 的另一半） | 未立卡 |
 | R7 | 6 个 matan 节点是假设/字面量；`dMatan` 未做 | 未做 |
@@ -162,6 +163,10 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
 
+- **2026-11-29 用户裁决**：带宽 **2×→3×**（≤1.2× `PARITY`，1.2–3× `WITHIN-BAND`/
+  「基本合格」，>3× `OVER-BAND` 仅用户明批）。对 wt0：5.07× HOL 仍 >3×，但结构地板
+  2.77× 已进带；进带需 ≤5.53 s（差 1.69×）。对 QITNPEA：**记录并暂停**，不投 Lean
+  量产，card v2（零 Lean）仅作记录。
 - **2026-11-29**：`qitnpea-delta-bernstein-w1` 收线：根 `R3_cert` 从 +∞ 修到 **72.7083**
   （natural operation ranges + exact poly nodes；节点 415→227），**73 叶 / 内容 0.877×**
   （106→73）；1 叶仍死（2,156× 预算），≤30 叶需 affine（λ≤0.28；point-value floor 4 叶）。
