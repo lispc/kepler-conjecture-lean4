@@ -31,6 +31,7 @@ import Kepler.Nli.Banks.Rest.NliBanks3
 import Kepler.Nli.Banks.Rest.NliBanks4
 import Kepler.Nli.Banks.Rest.NliBanks5
 import Kepler.Nli.Banks.Rest.NliBanks8
+import Kepler.Nli.Rqwuddu.Close  -- nliRestRQWUDDU 真证（4.32 port：T2 dih kit + 5-cell cover，标准三）
 import Kepler.Text.TameCorrMain
 import Kepler.Nli.Kernels.Gamma4.Gamma4Feed
 import Kepler.Text.Hypermap
@@ -1578,7 +1579,8 @@ theorem nliRestGCKBQEA : bank_GCKBQEA :=
 PA21 `bank_RQWUDDU` / `proj_bank_RQWUDDU`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestRQWUDDU : bank_RQWUDDU := sorry
+theorem nliRestRQWUDDU : bank_RQWUDDU :=
+  Kepler.Nli.Rqwuddu.rqwudduClosed
 
 /-- 中层骨架 1d 本体：62 条 rest 叶的显式合取装配（照 PA21
 `pack_nonlinear_rest` 逐位对齐，位次 = IdLists 注册序；每枚组件 =
