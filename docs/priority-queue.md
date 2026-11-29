@@ -18,14 +18,14 @@
 
 > **2026-11-27 工具链迁移（用户裁决）**：默认已切 **Lean 4.36.0** + Mathlib
 > `fc4f59e`；默认构建 = Text-only `KeplerText`（`Kepler.TextCapstone`，闭包 885
-> 模块；2026-11-28 结构重构前为 868，NLI P1 后 885）。本文件下述 589 / 47-sorry 指标是 **4.32 legacy artifact** 的口径
+> 模块；2026-11-28 结构重构前为 868，NLI P1 后 885）。本文件下述 589 / 46-sorry 指标是 **4.32 legacy artifact** 的口径
 > （`lean/.lake-432/` 保留 + git 历史），4.36 下 NLI/LP/Tsk/CertShards 不默认编译。
 > 迁移细节与构建账本见 [`MIGRATION-436.md`](MIGRATION-436.md)。
 > **2026-11-27 收线**：4.36 Text 锥 **885/885 oleans**（NLI P1/P2 后；P2 的被搬模块
 > 不在 Text 锥，olean 集合无变化）；`#print axioms Kepler.Assembly.textCapstone`
 > = `[propext, Classical.choice, Quot.sound]`。
 
-**当前实测（2026-11-27 仪器重跑，基线 AR）：仓面 SORRIED 48（`4bcbd7ad`），根面 589 = 585 native + 标准三 + `sorryAx`。历史：基线 AQ @`e4c384e6`（2026-11-18）51；wt2A 49（`1ec06b28`）；wt1 48（`4bcbd7ad`）。2026-11-30 声明级：`nliRestRQWUDDU` 真证落库（`d579b5ea`）⇒ SORRIED 48→47；`K_REACH/MODULES` 仍是基线 AR，仪器复跑待下一轮**：
+**当前实测（2026-11-27 仪器重跑，基线 AR）：仓面 SORRIED 48（`4bcbd7ad`），根面 589 = 585 native + 标准三 + `sorryAx`。历史：基线 AQ @`e4c384e6`（2026-11-18）51；wt2A 49（`1ec06b28`）；wt1 48（`4bcbd7ad`）。2026-11-30 声明级：`nliRestRQWUDDU` 真证落库（`d579b5ea`）⇒ 48→47；`nliCell3QZECFICwt0` 真证落库（`dfa7d044`）⇒ **47→46**；`K_REACH/MODULES` 仍是基线 AR，仪器复跑待下一轮**：
 
 - cone **`K_REACH 315,346` / `SORRIED 48` / `K_AXIOM 585` / MODULES 9,034 / UNIVERSE 387,267 / COVERAGE 81.4286%**；
   口径 II **290,368 / 48 / 585 / 335,356**（2026-11-27 重跑；TSV 9,686 行）。
@@ -33,10 +33,12 @@
   （`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；
   口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
   入锥。债务轴看 SORRIED/AXIOM，不看树大小。
-- **SORRIED 47（2026-11-30 声明级，`d579b5ea`：`nliRestRQWUDDU` 真证落库）
-  = Assembly 47（46 `nli*` + 1 hLP）+ Text 0**；历史 48（2026-11-26 wt1 真证；2026-11-27 仪器确认）。
-  46 `nli*` = 37 `nliRest*` + 4 `nliTsk*` + **1 `nliCell3*`**（sqrt8 / wt2A / **wt1** 已闭）+ 4 直挂
-  （`nliKcblrqcIneqDef` / `nliLpIneqs` / `nliMainNonlinearTerminalV11` / `nliOx3q1h`）。
+- **SORRIED 46（2026-11-30 声明级，`dfa7d044`：`nliCell3QZECFICwt0` 真证落库）
+  = Assembly 46（45 `nli*` + 1 hLP）+ Text 0**；历史：47（`d579b5ea`/RQWUDDU）、
+  48（2026-11-26 wt1 真证；2026-11-27 仪器确认）。
+  45 `nli*` = 37 `nliRest*` + 4 `nliTsk*` + 4 直挂
+  （`nliKcblrqcIneqDef` / `nliLpIneqs` / `nliMainNonlinearTerminalV11` / `nliOx3q1h`）；
+  `nliCell3*` 已全闭（sqrt8 / wt2A / wt1 / **wt0**）。
 - 根面 **589 = 585 native + 标准三 + `sorryAx`**；基座 585 未动。wt2A 已闭只减 sorry 源（50→49）。**2026-11-23 池归零后编排者亲跑复现 589 同集（585/585 在册、UNEXPECTED 仅 `sorryAx`；续1425）。**
 - **运行态事故（2026-11-19，`lp-packed-single-leaf-w2`）**：主仓
   `lean/.lake/build/lib/lean/Kepler/LP/` 有 **969 个自指符号链接**（193 `.olean`、194 `.ilean`、
@@ -61,9 +63,9 @@
 |---|---|---|
 | M0 / 根面与可达图 | **wt2A 后仓面 SORRIED 49 / AXIOM 585**（`1ec06b28`，2026-11-20；根面 589 HEAD 精确态复现于 `84c3b4b4` 后，§8 续1425/1428） | 所有落库后重跑仪器；数字只在本文件头和地图维护 |
 | M1a / Text 清债 | **完成：Text 0** | 不重开旧 Text 战役；历史矩阵见 §2.1d |
-| M1b / 接口 | hTC 0；**hNL 46 + hLP 1**（SORRIED 47 @`d579b5ea`） | 主攻 nli 数学压缩；LP 独立处理 |
+| M1b / 接口 | hTC 0；**hNL 45 + hLP 1**（SORRIED 46 @`dfa7d044`） | 主攻 nli 数学压缩；LP 独立处理 |
 | M2 / 信任基座 | 585 定格；manifest 数据源/生成器钉定已完成 | 抽样 replay、Docker 一键复现与最终公理断言，重算窗口另批 |
-| M3 / 北极限 | **47 = 46 `nli*` + 1 hLP**（sqrt8、wt2A、wt1、RQWUDDU 已闭；@`d579b5ea`） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
+| M3 / 北极限 | **46 = 45 `nli*` + 1 hLP**（sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭；@`dfa7d044`） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
 
 ### 0.1 剩余债务边界
 
@@ -101,7 +103,7 @@
 | `tsk-opt-b-realize-w1`（Tsk Design P 实叶 pilot） | **完成：GO-CONDITIONAL（2026-11-30；≤1 Lean；4.36；快照 58 文件 + SHA256SUMS，0 symlink；主仓零改动 @`ed4e8fa2`）** | **floor 2.39 s ≤2.62 PASS**（L0 F16 S=64；编排者独立复编 5.99−3.66=2.33；模块 5.90）；**真实 landed AST（N=128/2048）floor 15.74 s FAIL** ⇒ N=16 政策必须，且全 6,612 叶须重检；K 274.4/201.1 ≤550（**B 的 K=40–70 ERRATA**）；straddle **21.17 %**（非 15 %），回落 landed 30.20 s（编排者 29.69 s）；投影 **14.57 CPU·h = 2.31× HOL（WITHIN-BAND，1.84× 未达）**，direct-only 1.72×、landed-N 6.28×；D1 0.877× PARITY。**修 m2b 真 soundness 缺陷**（`.trans` arctan 导数 `ofDOne=0` → 162 条证书化网格倒数）；**m2b 的 STOP 口径错位**（模块 wall vs floor；需用户裁定）。硬前置：N=16 全族重检 + S1/S2 闭包（~680–960 行 + S2 政策）；`pt_pos` 是**条件定理**（hM/hDual/hHW/hLin）。不量产/不落库。数字见 `docs/compile-speed.md` §3.6 |
 | `txqtpvc-6d-w1`（TXQTPVC 6D） | **完成：BLOCKED（债务未闭；mirror kit GO 2026-11-30；≤1 Lean；4.36；快照 34 文件 + SHA256SUMS，0 symlink；主仓零改动 @`727eb9e7`）** | **statement 真**（20k random + 65,536 grid + 64 corners，0 全六假），但 workorder 路线被证伪：存在 **pocket**（y1∈[2.477,2.544]、y4∈[2.80,2.828]、y2..y6∈[2,≈2.33]），disjuncts 2–6 全假、**只有 γ23>0.0171 真**（γ23≈0.059，margin +0.042）⇒ 任何证明必须证 γ23 下界 = **T5/G1-G2 级 solid-angle terminal**（不存在，估 800–1200 行）；dih 失败区是弯曲 5-D 带，非 y4 slab（vertex-only cover 103 leaves/46 unresolved）。**交付**：`Mirror` 331 + `Eta134` 198 + `Demo` 52 + `Gate` 57 = 638 行；独立复编 4/4 rc=0、0 error、0 sorryAx、标准三；`txqtpvcPocket` 作为显式 Prop 留下。修首版 gt 证书形状（`T0²Δ4²−4x1Δ` 过强 9× → `T0²·4x1Δ−Δ4²<0`）。不落库；`nliRestTXQTPVC` 仍 sorry，SORRIED 47 不变 |
 | `rqwuddu-432-port-w1`（RQWUDDU 4.32 port） | **完成：GO / 已落库 `d579b5ea`（2026-11-30；≤1 Lean；4.32.2；快照 33 文件 + SHA256SUMS，0 symlink）** | 4 模块 1,519 行 port；**port delta = 1 行 import**（`PackingAuto21.Part01`→4.32 monolith，同 `bank_RQWUDDU`/`eta_y`；其余三模块 byte-identical）；`Nli.lean` +import、`nliRestRQWUDDU := Kepler.Nli.Rqwuddu.rqwudduClosed`（陈述不变），`:= sorry` **54→53**。编排者独立落库闸（4.32.2 islands，`lean -o` 回灌 `.lake-432`）：kit/verts/eta/close/nli rc=0、0 error、0 sorryAx；`#print axioms` 两条均 **`[propext, Classical.choice, Quot.sound]`**；`Assembly`/`Final` rc=0；**根面 589 = 585 native + 标准三 + sorryAx（形状不变）**。**SORRIED 48→47（46 nli* + hLP）**。缺陷记录：闸脚本未 `mkdir -p $POOL/Kepler/Nli/{DihT2,Rqwuddu}`，首跑 Kit 编译成功后写 olean 失败（rc=1，非证明问题）；补建目录后 APPLY=0 重跑 **LAND_GATE=PASS**。未 push |
-| `wt0-land-432-w1`（wt0 4.32 landing） | **在飞（2026-11-30；≤1 Lean；4.32；已发消息；用户明批“4.32 landing lane：发”）** | 把 wt0 全资产（checker/w-form/cell0+7 cells/R1/cover/`BankWt0W`）落进主仓 4.32 NLI 树；替换 `Nli.lean:140` 的 `nliCell3QZECFICwt0 := sorry`（陈述不变）→ 目标标准三、**SORRIED 47→46**（RQWUDDU 已于 `d579b5ea` 落库）；Phase 0 `LANDING_MAP.md`（目标路径/import 重写/`.lake-432` 依赖策略，55 GB 只读、复制式 merged pool、0 symlink）；Phase 1 gate `nliCell3QZECFICwt0` 标准三；Phase 2 `patch.diff` + 编排者落地 gate（Assembly/Final 岛 + 根面）；止损 450 手写行/阶段；主仓与 `.lake-432` 零写 |
+| `wt0-land-432-w1`（wt0 4.32 landing） | **完成：GO / 已落库 `dfa7d044`（2026-11-30；4.32.2；快照 236 文件 + SHA256SUMS，0 symlink；主仓零改动）** | 57 新模块（`Kepler/Text/TaylorSecond/Wt0W/`，除 import 行外逐字节等于源；namespace/FQN 不变）+ `Nli.lean:140` `nliCell3QZECFICwt0 := Wt0Sib7.nliCell3QZECFICwt0_uncond`（**陈述逐字不变**）。编排者 gate：olecan 复用（57 个 lane-built olean）+ 独立重编 `BankWt0W`/`Nli`/`Assembly`/`Final`；`nliCell3QZECFICwt0` 与 `nliRestRQWUDDU` 均标准三；`Wt0LandAudit` **36/36 标准三、0 sorryAx**；根面与基线 **sha256 逐字节相同**（589 = 585 native + 标准三 + sorryAx）。`:= sorry` 53→52（`theorem` 51→50）。**SORRIED 47→46（45 nli* + hLP）**。olean 回灌 `.lake-432`（57+3、0 symlink），该池根面同 sha256 |
 | `wt0-wform-w1`（w-form `t>1` 值支） | **完成：DONE（2026-11-30；≤1 Lean；4.32；快照 SHA 309/309；编排者独立重建 4 个 Audit）** | tag-8 值通道 w-form 落成：`dWp`/`dWOK`/`dVPt t ql qh`/`dMatan … ql qh`；sqrt 数据走 **tag-8 payload `p1=ql,p2=qh`**（`MatanTab`/`replaceMatan`；`pkey`/`SqrtTab` 未动，cell0/1/3 证书源文本 byte-identical）。**决定性**：cell2 pass0（shipped −1.360e−2）24.4 s、cell5 pass0 m3（t=2.540644856，shipped −1.678e−2）16.1 s，新 `checkNLI2` 均 true。**5 cell**（2/4/5/6/7）重发射 60/64/84/40/160 pass + 59/63/83/39/159 glue，5 roots 标准三；**`nliCell3QZECFICwt0_uncond : bank_QZECFICwt0` 无假设、标准三**。AuditW **1,247 行**（408 hcheck=`[propext,Quot.sound]` + 839 标准三）、0 sorryAx；cell0/1/3 源逐字节零改动并全量重建（Audit80 162/162、AuditCell13 380）。**D1 = 613/520 = 1.179×（PARITY；lane 误标 WITHIN-BAND，ERRATA）**；D5 **11,341 s** vs 8-cell HOL 1,959.22 s = **5.79×**（OVER-BAND vs 3×，优于 wt0 已批 11.8×）。手写 DEF-FIX ~317 行。**未落库**：主仓 `nliCell3QZECFICwt0` 仍 sorry（SORRIED **47** @`d579b5ea`；wt0 仍是其中一条） |
 | `nli-cone-436-migrate-w1`（NLI cone 4.36） | **完成：PARTIAL（2026-11-30；≤1 Lean；4.36；快照 SHA 296/296；编排者独立重建 gate + gamma probe）** | **声明级 GO**：`Kepler.Assembly.nliRestRQWUDDU` = 标准三、无 sorryAx（gate 3.72 s/5.85 GB；78 模块最小闭包 2,505 s 从源重建，无 Kepler fallback）；`rqwudduClosed` 也标准三。**文件级 NO-GO（scoped）**：真实 `Nli.lean` 只差 **4 个 direct imports**（Graphs 96 / TaylorSecond 233 / TskXLLIPLS 5,934 / CQITNPEA 1）⇒ 6,265 模块 / 1.36M 行 / ≈55–60 CPU·h；`MIGRATION_MAP.md` 9,163 行（L0–L7、W1–W4、resume recipe）。**Gamma4VolY 4.36 proof-only 修**（6 处 `le_div_iff₀`，19 行，`git apply --check` PASS；六条 `g4dDVolY*_ge` 标准三，编排者 probe 3.62 s 独立验证）。主仓零改动 |
 | `nli-dih-t2-w1`（通用 T2 dih） | **完成：GO（2026-11-29；≤1 Lean；4.36；快照 SHA 32/32；编排者独立重建 4/4）** | **RQWUDDU proof 已闭**：`rqwudduClosed : bank_RQWUDDU` 标准三、零 sorryAx（`Kit` 536 + `RqwudduVerts` 508 + `Close` 296 + `EtaBranch` 179 ≈1,519 行）；`patch.diff` `git apply --check` PASS（4 新模块 + `Nli.lean` import/sorry 替换）。**未落库**：`Nli.lean` 的 Assembly 级 4.36 编译未做（`Gamma4Feed` 等不在 pool；4.32 legacy 不认 4.36 模块）⇒ SORRIED 仍 48；落地需 4.32 port 或 NLI cone 4.36 migrate。**Kit 范围**：6 条 dih-only 债里只有 RQWUDDU 的 binding obstruction 是裸 `dih > c`；PEMKWU/TEWNSCJ/v2400 需 gamma23/rad2X；TXQTPVC 下一（c>π/2 mirror ~150 行）。**ERRATA**：6d scout 的 5-cell cover 漏了 (2.725,2.726) 带；本 lane 角盒扩到 2.726（复用 `EtaBranch` 零修改），`Δ4` 截 0 使角盒降为 **1 cell/32 顶点**（原 6-cell 估计作废）。成本 34 s / ≤6.4 GB |
@@ -331,6 +333,10 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（`wt0-land-432-w1` 收线 GO 并落库 `dfa7d044`：wt0 bank 4.32 关债，SORRIED 47→46）**：
+  ① **回执/复核**：4.32.2；快照 `~/c17_backup/lane_snapshots/wt0-land-432-w1/`（236 文件 + `SHA256SUMS`，SHA 全验、0 symlink）；patch 58 文件 +123,762/−4，`git apply --check` PASS at `101c46ca`；57 源文件与快照逐字节同；禁造边扫描仅注释。**基线漂移 ERRATA**：车道任务书为 48→47，运行期 `d579b5ea` 已落 RQWUDDU；patch rebase 到 `101c46ca`，按当前债基 **47→46**。
+  ② **编排者 gate（olecan 复用路径）**：57 个 lane-built olean（57/57 RC=0、36 审计）留在 `/tmp/wt0-land-432-w1/pool`；编排者独立重编 `BankWt0W` → `nliCell3QZECFICwt0_uncond` 标准三；重编真实 `Nli`（rc=0/0 error/0 sorryAx）→ `nliCell3QZECFICwt0` 与 `nliRestRQWUDDU` 均标准三；重编 `Assembly`/`Final`（rc=0）；`Wt0LandAudit` 36/36 标准三、0 sorryAx；根面 `sha256 b2b6ebff…` 与落地前基线**逐字节相同**（589 = 585 + 标准三 + sorryAx）。
+  ③ **状态**：`:= sorry` 53→52（`theorem … := sorry` 51→50）；**SORRIED 46 = 45 nli* + hLP**；`nliCell3*` 全闭。57+3 olean 回灌 `.lake-432`（0 symlink），该池根面同 sha256。未 push。
 - **2026-11-30（`txqtpvc-6d-w1` 收线：BLOCKED——bank 真但 pocket 只余 γ23 支，需 T5/G1-G2 solid-angle 下界；mirror kit 标准三）**：
   ① **回执/复核**：≤1 Lean；4.36.0；快照 `~/c17_backup/lane_snapshots/txqtpvc-6d-w1/`（34 文件 + `SHA256SUMS`，SHA 全验、0 symlink；主仓 `git status` 空 @`727eb9e7`）。编排者独立复编：`Mirror` 5.10 s / `Eta134` 6.68 / `Demo` 3.53 / `Gate` 3.51，全 rc=0、0 error、0 sorryAx；24 条声明标准三。模型侧复核 pocket 点：disj1 **+0.059956**（阈值 0.0171），disj2–6 全负（−0.0645/−0.0785/−0.0645/−0.0645/−0.0691）；300 随机点 **0 全六假**。
   ② **结论**：pocket `y1∈[2.477,2.544]`、`y4∈[2.80,2.828]`、`y2..y6∈[2,≈2.33]` 上 disjuncts 2–6 全假、仅 `gamma23Full8X (h0cut y1) > 0.0171` 真 ⇒ workorder 的「mirror + 2-cell + Or cover」不够；γ23 分解为两个 solid-angle defect（≈0.03 each），闭包需 T5/G1-G2 类下界（估 800–1200 行）。dih 失败区是弯曲 5-D 带（vertex-only 103 leaves/46 unresolved），非 y4 slab。`lt` 支 vertex-certifiable；`gt` 支 `ψ=(−Δ4)/√(4x1Δ)` 六变量严格单调 ⇒ 每 cell 一角点。

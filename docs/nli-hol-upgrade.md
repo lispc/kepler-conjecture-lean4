@@ -78,7 +78,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 | 对象 | HOL 原值 | 我方实测/估计 | 结论 |
 |---|---|---|---|
-| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；oracle 形态 **5.07×**；dMatan P9 **13.5×**；**cheap P3 全叶 10.74×**；**cell0（80/80 pass + 79 glue）D5 9.60×**；`sRoot_f263` PASS；fused **NO-GO** | 单叶已闭；**cell0 1/8 盒**；**pass 79 已无条件**（负支 DEF-FIX）；**R1 已闭**（`wt0_pc3_eq_f263` 全域）；7-cell cover + **w-form t>1** 后 **bank `nliCell3QZECFICwt0_uncond` 无假设、标准三**；**D1 613/520=1.179× PARITY**；**D5 11,341 s vs HOL 1,959.22 s = 5.79×**；主仓仍 sorry（SORRIED 47 @`d579b5ea`，待 4.32 landing）；4.36 传输失败 |
+| **wt0**（case 13067） | 147.508340 s 整 cell（80 pass/79 glue）⇒ 1.84385 s/pass | 单叶 134.34 s = **72.9×**；oracle 形态 **5.07×**；dMatan P9 **13.5×**；**cheap P3 全叶 10.74×**；**cell0（80/80 pass + 79 glue）D5 9.60×**；`sRoot_f263` PASS；fused **NO-GO** | 单叶已闭；**cell0 1/8 盒**；**pass 79 已无条件**（负支 DEF-FIX）；**R1 已闭**（`wt0_pc3_eq_f263` 全域）；7-cell cover + **w-form t>1** 后 **bank `nliCell3QZECFICwt0_uncond` 无假设、标准三**；**D1 613/520=1.179× PARITY**；**D5 11,341 s vs HOL 1,959.22 s = 5.79×**；主仓 **已落库 `dfa7d044`**（`nliCell3QZECFICwt0` 真证；SORRIED **46**）；4.36 传输失败 |
 | **wt1**（已闭 `4bcbd7ad`） | 2,135.001 s（1,543.027 + 591.974） | 落库 L1 **13,445.6 s = 6.30×**；cell checker 侦查 D5 2.29×；**1 箱 4.36 pilot NO-GO：33.3 s vs 28.98 闸（比值 0.694 vs 0.476），且必需 `maxRecDepth 2e6`/`maxHeartbeats 32e6`** | 已闭；cell 形态在默认深度下不可收；4.36 迁移 46/46 GO |
 | **QITNPEA**（case 13031） | 1,003.303690 s（309 pass/308 glue） | 312 叶 × 444.11 s = 38.5 h = **138× 墙 / 1,031× CPU**；order-2 SAFE-CSE 312/309 = **1.01× 叶数** | 叶数不是问题，per-leaf 是；centered 1 叶 **NO-GO**（root R3 仍 72.7，>预算 2,156×）；**73 叶候选，内容 0.877×**；card v2 D5 **33.5–121.2× HOL** ⇒ **OVER-BAND，已暂停** |
 | **WKGUESB** | 234 叶 = 256.8 CPU·h | ~100,000 叶 = **427×**；总 4.07×；单叶便宜 ~100–130× | 叶数是病；3–6 阶 **NO-GO**（k≈0.45，guard/divisor 几何） |
@@ -153,7 +153,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | # | 风险 | 状态 |
 |---|---|---|
 | R1 | 通用 `checkNLI_sound` 是否可维护/扩展（目前 425 行，tags 0–6；atan/matan 未覆盖） | 已闭合 wt0 op 集；扩展是下一阶段 |
-| R2 | wt0 oracle 5.07×（已批但**不能关债**）；dMatan P9 13.5×；cheap P3 全叶 **10.74×**；cell0 9.60×（80/80）；pass 79 无条件；R1 全域标准三；7-cell cover + w-form t>1 ⇒ **bank 无假设、标准三**；AuditW **1,247 行、0 sorryAx**；**D1 613/520=1.179× PARITY**；**D5 5.79×**（优于已批 11.8×） | wt0 bank 资产级已闭；主仓仍 sorry（SORRIED 47 @`d579b5ea`），待 4.32 landing；w-minus 0<t≤1 可到 523/520（后续） |
+| R2 | wt0 oracle 5.07×（已批但**不能关债**）；dMatan P9 13.5×；cheap P3 全叶 **10.74×**；cell0 9.60×（80/80）；pass 79 无条件；R1 全域标准三；7-cell cover + w-form t>1 ⇒ **bank 无假设、标准三**；AuditW **1,247 行、0 sorryAx**；**D1 613/520=1.179× PARITY**；**D5 5.79×**（优于已批 11.8×） | **已落库 `dfa7d044`**（`nliCell3QZECFICwt0` 真证；SORRIED 46）；w-minus 0<t≤1 可到 523/520（后续） |
 | R3 | `f263` 对齐 **PASS**（`sRoot_f263`/`wt0_leaf_f263` 标准三）；ERRATA：根因是 `List.length`，不是 `Nat.sub`；`idxAt` 修复 | 已闭；cell 级复用待 pilot |
 | R4 | QITNPEA 1 叶 NO-GO（root R3 72.7 = 预算 2,156×）；DELTA 轮把 106 叶/1.27× 修到 **73 叶/0.877×**；≤30 叶需 affine（3.6×），未测 | **用户 2026-11-29 裁决：记录并暂停**；card v2 零 Lean 仅记录，不投量产 |
 | R5 | D5 cell 级口径未获用户批准；80-pass 车道不能发 | 待决 |
@@ -167,6 +167,16 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-30**：`wt0-land-432-w1` 收线 **GO 并落库 `dfa7d044`**——wt0 bank
+  4.32 关债。57 模块 → `Kepler/Text/TaylorSecond/Wt0W/`（除 import 外逐字节
+  等于源；namespace/FQN 不变）；`Nli.lean:140` `nliCell3QZECFICwt0 :=
+  Wt0Sib7.nliCell3QZECFICwt0_uncond`（陈述逐字不变）。编排者 gate（olecan
+  复用 + 独立重编 `BankWt0W`/`Nli`/`Assembly`/`Final`）：落地声明与
+  `nliRestRQWUDDU` 均标准三；36/36 audit 标准三、0 sorryAx；根面与基线
+  **sha256 逐字节相同**（589 = 585 + 标准三 + sorryAx）；`:= sorry` 53→52
+  （`theorem` 51→50）。**SORRIED 47→46（45 nli* + hLP）**；`nliCell3*` 全闭。
+  olean 回灌 `.lake-432`（0 symlink）。未 push。
 
 - **2026-11-30**：`txqtpvc-6d-w1` 收线 **BLOCKED**（债务未闭；Phase-1 mirror kit
   GO）。bank 数值真（20k random + 65,536 grid + 64 corners，0 全六假），但存在

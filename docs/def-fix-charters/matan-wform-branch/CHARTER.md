@@ -80,5 +80,6 @@ Phase 1 w-form 值支 + soundness → Phase 2 首个失败叶 kernel → Phase 3
   可到 **523/520 = 1.006×**（本 DEF-FIX 未授权 `0<t≤1` 的 w-minus；后续另批）。
 - **D5**：**11,341 s vs 8-cell HOL 1,959.22 s = 5.79×**（OVER-BAND vs 3×，优于
   wt0 已批 11.8×；17.5 s/pass vs cell0 16.4，+6.7%）；手写 DEF-FIX ~317 行。
-- **落库**：wt0 bank 资产级已闭；主仓 `nliCell3QZECFICwt0` 仍 sorry，SORRIED 48；
-  待 4.32 landing（wt0 资产 → `NliBanks18`/`Nli.lean`）或 4.36 迁移。
+- **落库**：wt0 bank 资产级已闭；**2026-11-30 已落库 `dfa7d044`**（57 模块 →
+  `Kepler/Text/TaylorSecond/Wt0W/`；`Nli.lean:140` 真证；编排者 gate 标准三；
+  根面 589 不变；SORRIED 47→46）。

@@ -87,7 +87,7 @@
   - `nliPackIneqDefA`（WIRE，`a09ad494`）：UKBRPFE/WAZLDCD/BIEFJHU 三组件全在库，
     Assembly 1 import + 1 body；
   - `nliRestQITNPEA4003532128a`（MATH，`06285994`）：纯代数，见 §2。
-- **基线 AQ** 剩余 = 50 条 `nli*` + hLP（`e4c384e6`）；**现役（2026-11-30 `d579b5ea`）= 46 条 `nli*` + hLP**（RQWUDDU 已落库；见 pq 文件头；SORRIED 构成以 pq 为准；本节其余「50 条」均为 AQ 历史口径）。
+- **基线 AQ** 剩余 = 50 条 `nli*` + hLP（`e4c384e6`）；**现役（2026-11-30 `dfa7d044`）= 45 条 `nli*` + hLP**（RQWUDDU/wt0 已落库；见 pq 文件头；SORRIED 构成以 pq 为准；本节其余「50 条」均为 AQ 历史口径）。
 
 ### 1.1 审计结论（重要）
 
@@ -2640,10 +2640,11 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   （Audit80 162/162、AuditCell13 380）。**D1 = 613/520 = 1.179× ⇒ PARITY**
   （ERRATA：章程 526 漏算修复叶；若 0<t≤1 也用 w-minus 可到 523/520=1.006×，
   后续 DEF-FIX）；**D5 = 11,341 s vs 8-cell HOL 1,959.22 s = 5.79×**
-  （OVER-BAND vs 3×，优于 wt0 已批 11.8×）。**wt0 bank 资产级已闭；主仓
-  `nliCell3QZECFICwt0` 仍 sorry，SORRIED 47（2026-11-30 RQWUDDU 落库后；wt0 待 4.32 landing）**。
+  （OVER-BAND vs 3×，优于 wt0 已批 11.8×）。**wt0 bank 已落库 `dfa7d044`
+  （2026-11-30；57 模块 → `Kepler/Text/TaylorSecond/Wt0W/`；`Nli.lean:140` 真证；
+  标准三、零 sorryAx；SORRIED 47→46，`nliCell3*` 全闭）**。
   R3 的 `2hminus` 界不在本定理签名（状态不变）。
-  4.36 的 `sRoot_f263` 传输 6 种形式全失败 ⇒ 生产回退 4.32。**债未闭（待落库）**。
+  4.36 的 `sRoot_f263` 传输 6 种形式全失败 ⇒ 生产回退 4.32。**债已闭。**
 - `sRoot_f263` **PASS**：默认 `maxRecDepth=1000` 下证 `(sRoot …).f = f263`；
   `wt0_leaf_f263` 标准三；`Wt0AlignP` 57.3 s / 1.31 T / 8.51 GB。**ERRATA**：根因是
   `List.length`，不是 `Nat.sub`；`idxAt` 同时绕过 length/sub。
