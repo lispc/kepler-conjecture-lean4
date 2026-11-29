@@ -159,13 +159,23 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | R6 | R1 checker 不含 79 glue（wt0 cell 的另一半） | 未立卡 |
 | R7 | 6 个 matan 节点**已全部无条件**（tag 8 `dMatan`，`MatanOracle` 删除；标准三）；P9 **2.13 s/node**，cheap P3 **1.59 s/node**（−25%）；残余是 `hComp matan` Hessian 形状（PBq 520-bit、10 roundQI/node）的实测下界 | 已闭；bracket 路线到顶，再降需换表示 |
 | R8 | WKGUESB ≥4× 且非阶数可达；guard/divisor 几何是另一个研究题 | 暂停 |
-| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **Step 0 2026-11-29：A′ GO（默认限额；full-matrix `e` 闭合）**；6D 数据节点 1.6/2.5 ms；**73 s/叶 [EST] NOT CONFIRMED**；Steps 1–3 待批 |
+| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **Steps 1–3 完成 2026-11-29：`NLI6.checkNLI6_sound` 标准三；small 6D decide 默认限额；3D olean byte-identical**；Step 4（matanSJetN/emitter/首债）待批 |
 | R10 | **4.36 上 wt0 leaf wrapper 已解决**：proof-only 4 hunks（`dsimp only [ctx0]` ×2 + `@checkNLI2_sound …`）；4.36 全文件 22.94 s / 274.3 G / 标准三。**消费方注意**：常量在默认深度下不可直接当项用，需 `@…` 重推或用 `hcheck0`/`hstep0` | 已闭；无需回退 4.32 |
 | R11 | **wt1 cell 1 箱 pilot NO-GO**：33.3 s vs 28.98（比值 0.694 vs 0.476）。**提限不是 Dlt 驱动**：真数据 `chk` 需 5000、全文件 8000；2e6 是 ~250× 余量；Dlt 数据化不会去掉提限（只可能省成本） | 暂不续投；重启需先解决真实数据+DC 的深度/成本 |
 
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`nli-6d-lift-w1` 收线：**Steps 1–3 PASS**。
+  `Kepler.Text.TaylorSecond.NLI6.checkNLI6_sound` = 标准三、零 sorryAx；A′ 的
+  full-matrix `e`/`eL`/`List.finRange` fold 只在 n=6 实例化；`Steps` 448 行、
+  **零 `fin_cases`**（3D 27 处）；`TaylorN` 用默认 heartbeats（3D 的 4e6 不需要）。
+  小型 6D decide 在默认限额下通过（正/负控），Δ 0.08–0.20 s / 1.14 G instr /
+  +41 MB（≈0.19 G instr per 28-channel node）；Probe 3.85 s / 44.08 G / 5.93 GB。
+  3D 路径不变：池 olean `GenericSound`/`Wt0InstanceND`/`Wt0Check` 逐字节同基线。
+  Step 4 剩余：`matanSJetN`、6D emitter、`checkCell6`、首个真实 6D 叶实测
+  （73 s/叶 [EST] 仍 open）。
 
 - **2026-11-29**：`nli-436-depth-fix-w1` 收线：**4.36 maxRecDepth 已解决，无需回退**。
   最小复现需要深度 1140–1145（默认 1000）；proof-only 4 hunks：`hstep0` 两处

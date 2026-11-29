@@ -2726,7 +2726,10 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
    **440 h [EST]**（除 WKGUESB）。**Step 0（同日晚）A′ GO**：n=6 full-matrix
    默认限额闭合；`∑` on `QR` 不可陈述 ⇒ `List.finRange` fold；6D 数据节点
    1.6/2.5 ms ⇒ **73 s/叶 [EST] NOT CONFIRMED**（叶级由 matan+terminal 主导，
-   Step 4 实测）。下一步 = Steps 1–3 主车道（待批）。
+   Step 4 实测）。**Steps 1–3（同日晚）PASS**：`NLI6.checkNLI6_sound` 标准三、
+   零 sorryAx；`Steps` 零 `fin_cases`；small 6D decide 默认限额通过（正/负控），
+   ≈0.19 G instr/28-通道节点；3D olean byte-identical。**Step 4 待批**：
+   `matanSJetN` + 6D emitter + `checkCell6` + 首债实测。
 2. **wt0 `dMatan` 已收线**（tag 8，6 假设 → 0，标准三），P9 代价 **13.5× ⇒ OVER-BAND**。
    **cheap matan（P3）已收线**：1.59 s/node；**4.32 无条件全叶 PASS，实测 10.74×**
    （10.10–11.57×；instr −12.9%），优于接受的 11.8×；slack 3.8158e−3。
@@ -2761,10 +2764,15 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   （n=6 full-matrix 4 例默认限额闭合，3.24 s/38.1 G）；`∑` on `QR` 不可陈述 ⇒
   `List.finRange` fold；**6D 数据节点 1.6/2.5 ms，3D/6D 不可分** ⇒ 预研的
   **73 s/叶 [EST] NOT CONFIRMED**（算术项高估 70–115×，叶级由 matan+terminal 主导）。
-  41 条债 **440 h [EST]** 因此偏保守，Step 4 实测后再排产。风险：`Fin n`/`Finset`
-  归约（已过）、4.36 **maxRecDepth 墙**（28 通道更重，PAUSE 不提限）、oleans 50–80 GB、
-  per-box RSS 8–12 GB（≤2 并发）。**ERRATA**：checker 资产只在快照/pool，
-  主仓 git 无 `Wt0JetKit.lean`/`GenericSound.lean`，6D lane 必须从快照 source 建。
+  41 条债 **440 h [EST]** 因此偏保守，Step 4 实测后再排产。**Steps 1–3（同日晚）
+  PASS**：`NLI6.checkNLI6_sound` 标准三、零 sorryAx；`Steps` 448 行**零 `fin_cases`**；
+  small 6D decide 默认限额通过（正/负控），≈**0.19 G instr/28-通道节点**；
+  Probe 3.85 s / 44.08 G / 5.93 GB；3D olean byte-identical。Step 4 剩余：
+  `matanSJetN`（~70 行）、6D emitter、`checkCell6`（~60 行）、首债真实叶实测。
+  风险：`Fin n`/`Finset` 归约（已过）、4.36 **maxRecDepth 墙**（本项目已修复 wrapper，
+  28 通道尚未撞）、oleans 50–80 GB、per-box RSS 8–12 GB（≤2 并发）。**ERRATA**：
+  checker 资产只在快照/pool，主仓 git 无 `Wt0JetKit.lean`/`GenericSound.lean`，
+  6D lane 必须从快照 source 建。
 
 ---
 
