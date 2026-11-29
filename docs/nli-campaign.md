@@ -2711,6 +2711,10 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 1. **6D jet lift（结构性先决）**：`checkNLI2` 目前是 `Fin 3 → ℝ`/10 通道，而
    **42/47 债是 6 维盒**；lift 到 28 通道（6 coord + 6 grad + 21 Hessian）才谈
    tag 与实例。census 2026-11-29：零新 tag 可做的下一批 = 空（除 wt0）。
+   **预研（同日晚）推荐 A′**：generic `Fin n` 写法、只在 `n=6` 实例化、3D 路径
+   byte-identical；**1,150–1,300** 新写行 + 666 rename + 150 probe；41 条债
+   **440 h [EST]**（除 WKGUESB）；6D wt0-class 叶 ≈73 s [EST]。下一步 =
+   Step 0 `P1–P6` 六个小探针（229 行，未编），P4 失败则退 clone B。
 2. **wt0 `dMatan` 已收线**（tag 8，6 假设 → 0，标准三），代价 **13.5× ⇒ OVER-BAND**。
    下一刀：`wt0-matan-cheap-w1`（在飞；Phase 0 **GO**：最小可宽 ≈27% 值尺度，
    P3gmd `lk_matan_direct` order-3/5 + DD 常数 `[0,2/5]`，模拟器 slack 4.407e−3 =
@@ -2740,6 +2744,13 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   `QITNPEA1_1_1` 0.44、`PEMKWU` 0.53、`ZTGIJCF4_0_0_1_1` 0.55。
 - schema v0：wt0 264/264 + 端点 4/4；wt1 两箱 152/152 结构行；缺口 G1–G11
   见 `~/c17_backup/lane_snapshots/nli-checker-census-w1/SCHEMA_GAPS.md`。
+- **6D lift 预研（2026-11-29）**：A′ = generic `Jet(n)`（full `e : Fin n → Fin n → QI`，
+  `JetEq` 去 `h`），只实例化 `n=6`；**1,150–1,300** 新写行 + 666 rename + 150 probe；
+  `f_arith=3.05`、`f_matan=1.94`、聚合 2.55；6D wt0-class 叶 **≈73 s [EST]**、
+  bank 中位 181 s；**41 条债 440 h [EST]**。风险：`Fin n`/`Finset` 归约、
+  4.36 **maxRecDepth 墙**（28 通道更重，PAUSE 不提限）、oleans 50–80 GB、
+  per-box RSS 8–12 GB（≤2 并发）。**ERRATA**：checker 资产只在快照/pool，
+  主仓 git 无 `Wt0JetKit.lean`/`GenericSound.lean`，6D lane 必须从快照 source 建。
 
 ---
 

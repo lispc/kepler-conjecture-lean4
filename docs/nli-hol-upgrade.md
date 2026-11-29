@@ -159,13 +159,24 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | R6 | R1 checker 不含 79 glue（wt0 cell 的另一半） | 未立卡 |
 | R7 | 6 个 matan 节点**已全部无条件**（tag 8 `dMatan`，`MatanOracle` 删除；标准三）；代价 **+13.3 s/叶**（≈2.2 s/node）⇒ 13.5× OVER-BAND | 已闭；cheap-matan 探针待批 |
 | R8 | WKGUESB ≥4× 且非阶数可达；guard/divisor 几何是另一个研究题 | 暂停 |
-| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | 未做；census 2026-11-29 |
+| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **预研完成 2026-11-29：推荐 A′（generic `Fin n`，只实例化 n=6），1,150–1,300 行；Step 0 P1–P6 未编；41 条债 440 h [EST]** |
 | R10 | **4.36 上 wt0 leaf wrapper UNRESOLVED**：`wt0_generic_pass := checkNLI2_sound …` 撞 elaboration `maxRecDepth`（`hcheck0`/`hstep0` 已绿）；禁 `set_option`。checker base + cell 层不受影响 | 消费方用拆分事实；待新绕法 |
 | R11 | **wt1 cell 1 箱 pilot NO-GO**：33.3 s vs 28.98（比值 0.694 vs 0.476），且**必需** `maxRecDepth 2e6`/`maxHeartbeats 32e6`；Dlt 角未数据化是最大项与提限来源 | 暂不续投；重启第一刀 = Dlt 角数据化（150–250 行） |
 
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`nli-6d-lift-recon-w1` 收线：推荐 **A′** —— generic `Jet (n)` 写法
+  （`g : Fin n → QI`，full `e : Fin n → Fin n → QI`，`JetEq` 去掉 `h : j ≤ i`），
+  只在 `n=6` 实例化，3D `JetD`/wt0 路径 byte-identical。**1,150–1,300** 新写行 +
+  666 rename + 150 probe（clone 1,912–2,200）；审计 325 decls/4,256 L（FREE 235、
+  BINDER 21、INDEX 60、STRUCT 9）。成本：`f_arith=3.05`、`f_matan=1.94`、聚合 2.55
+  ⇒ census ×2.5 数值对、理由错；6D wt0-class 叶 **≈73 s [EST]**；42 债 5,338 h，
+  WKGUESB 4,898 h ⇒ **其余 41 条 440 h**。Step 0 `P1–P6` 已写未编（229 行），
+  P4 失败则退 clone B。风险：`Fin n`/`Finset` 归约、4.36 maxRecDepth 墙（更重，
+  PAUSE 不提限）、oleans 50–80 GB、RSS 8–12 GB ⇒ ≤2 并发。**ERRATA**：checker
+  资产只在快照/pool，主仓 git 无 `Wt0JetKit.lean`/`GenericSound.lean`。
 
 - **2026-11-29**：`wt1-cell-pilot-436-w1` 收线：**NO-GO**。`t_box` 32.84/33.77 s
   （闸 28.982）、同日 L1 47.35 s ⇒ 比值 0.694/0.713（闸 0.476）；且 `maxRecDepth
