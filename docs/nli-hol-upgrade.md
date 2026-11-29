@@ -159,13 +159,21 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | R6 | R1 checker 不含 79 glue（wt0 cell 的另一半） | 未立卡 |
 | R7 | 6 个 matan 节点**已全部无条件**（tag 8 `dMatan`，`MatanOracle` 删除；标准三）；P9 **2.13 s/node**，cheap P3 **1.59 s/node**（−25%）；残余是 `hComp matan` Hessian 形状（PBq 520-bit、10 roundQI/node）的实测下界 | 已闭；bracket 路线到顶，再降需换表示 |
 | R8 | WKGUESB ≥4× 且非阶数可达；guard/divisor 几何是另一个研究题 | 暂停 |
-| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **预研完成 2026-11-29：推荐 A′（generic `Fin n`，只实例化 n=6），1,150–1,300 行；Step 0 P1–P6 未编；41 条债 440 h [EST]** |
+| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **Step 0 2026-11-29：A′ GO（默认限额；full-matrix `e` 闭合）**；6D 数据节点 1.6/2.5 ms；**73 s/叶 [EST] NOT CONFIRMED**；Steps 1–3 待批 |
 | R10 | **4.36 上 wt0 leaf wrapper UNRESOLVED**：`wt0_generic_pass := checkNLI2_sound …` 撞 elaboration `maxRecDepth`（`hcheck0`/`hstep0` 已绿）；禁 `set_option`。checker base + cell 层不受影响 | 消费方用拆分事实；待新绕法 |
 | R11 | **wt1 cell 1 箱 pilot NO-GO**：33.3 s vs 28.98（比值 0.694 vs 0.476），且**必需** `maxRecDepth 2e6`/`maxHeartbeats 32e6`；Dlt 角未数据化是最大项与提限来源 | 暂不续投；重启第一刀 = Dlt 角数据化（150–250 行） |
 
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`nli-6d-step0-w1` 收线：**A′ = GO**。P4 原失败是探针 RHS 算错
+  （`roundQI` 存 `2*2^256`），修正后 full-matrix `e : Fin n → Fin n → QI` 在 n=6
+  下 4 例默认限额闭合（3.24 s / 38.1 G）；P1/P2/P3/P5 PASS；`∑` on `QR` 不可陈述
+  （缺 `AddCommMonoid`）⇒ 用 `List.finRange` fold。**6D 数据节点 1.6/2.5 ms**
+  （3D 对照 1.2/3.7，测量精度内不可分）⇒ 预研的 **73 s/叶 [EST] NOT CONFIRMED**
+  （算术项高估 70–115×）；叶级成本由 matan+terminal 主导，Step 4 必须实测。
+  Clone B 也过但不必退。下一步 Steps 1–3 待批。
 
 - **2026-11-29 用户裁决**：**接受 wt0 全叶 ≈11.8×**（cheap P3；OVER-BAND 例外，仅
   wt0，3× 带不变）。发 `wt0-cheap-432-w1`（4.32 回退授权）：P3 移植、全叶无假设、

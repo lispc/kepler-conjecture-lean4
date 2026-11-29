@@ -2753,9 +2753,12 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   见 `~/c17_backup/lane_snapshots/nli-checker-census-w1/SCHEMA_GAPS.md`。
 - **6D lift 预研（2026-11-29）**：A′ = generic `Jet(n)`（full `e : Fin n → Fin n → QI`，
   `JetEq` 去 `h`），只实例化 `n=6`；**1,150–1,300** 新写行 + 666 rename + 150 probe；
-  `f_arith=3.05`、`f_matan=1.94`、聚合 2.55；6D wt0-class 叶 **≈73 s [EST]**、
-  bank 中位 181 s；**41 条债 440 h [EST]**。风险：`Fin n`/`Finset` 归约、
-  4.36 **maxRecDepth 墙**（28 通道更重，PAUSE 不提限）、oleans 50–80 GB、
+  `f_arith=3.05`、`f_matan=1.94`、聚合 2.55。**Step 0 实测（同日晚）**：A′ **GO**
+  （n=6 full-matrix 4 例默认限额闭合，3.24 s/38.1 G）；`∑` on `QR` 不可陈述 ⇒
+  `List.finRange` fold；**6D 数据节点 1.6/2.5 ms，3D/6D 不可分** ⇒ 预研的
+  **73 s/叶 [EST] NOT CONFIRMED**（算术项高估 70–115×，叶级由 matan+terminal 主导）。
+  41 条债 **440 h [EST]** 因此偏保守，Step 4 实测后再排产。风险：`Fin n`/`Finset`
+  归约（已过）、4.36 **maxRecDepth 墙**（28 通道更重，PAUSE 不提限）、oleans 50–80 GB、
   per-box RSS 8–12 GB（≤2 并发）。**ERRATA**：checker 资产只在快照/pool，
   主仓 git 无 `Wt0JetKit.lean`/`GenericSound.lean`，6D lane 必须从快照 source 建。
 
