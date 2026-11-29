@@ -99,7 +99,7 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | **P0** | wt0 单叶：strict HOL 二阶 + SAFE-CSE；QITNPEA centered 卡 + R3 探针；D5 cell 口径 | wt0 单叶 PASS 标准三；QITNPEA 1 叶是否可认证 | wt0 单叶 PASS；QITNPEA 1 叶 **NO-GO**（root R3 72.7），**73 叶 / 0.877×** 候选；D5 cell 待批 |
 | **P1** | 通用 `NLICert` + `checkNLI_sound`；wt0 实例；literal-cert + `f263` 对齐 | 通用 soundness ≤450 行/3 轮；实例 ≤3× HOL（2026-11-29 新带；wt0 5× 已明批，**仅 oracle 形态**） | `checkNLI2_sound` **闭合 425 行标准三**；oracle 形态 net 9.35 s = **5.07×**（不能关债）；**dMatan 无条件形态 13.5×（OVER-BAND）**；literal/fused **NO-GO**；**`sRoot_f263` PASS**；**cell pilot 4.30×（oracle 形态，3/80）** |
 | **P2** | cell 级打包 + 证书生成：wt0 80-pass cell；QITNPEA 73 叶（30 需 affine）；cell D5 | cell D5 ≤2×；证书内容 ≤1.0× 基线 | 未开始；依赖 P1 与 D5 cell 批准 |
-| **P3** | 47 债分族，逐 cell 复用 checker；每 cell 一张 PARITY CARD | 每族先 1 cell pilot | 未开始；WKGUESB 最后（guard/divisor） |
+| **P3** | 47 债分族，逐 cell 复用 checker；每 cell 一张 PARITY CARD | 每族先 1 cell pilot | 未开始；**census 2026-11-29：42/47 是 6D ⇒ 6D jet lift 是结构性先决**；WKGUESB 最后（guard/divisor） |
 | **P4** | 逐条替换 `sorry`；bank/Assembly 接线 | SORRIED 48→0；根面仍 589；零新 native | 未开始 |
 
 **P1 的两条 vertical slice**：
@@ -160,10 +160,19 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | R6 | R1 checker 不含 79 glue（wt0 cell 的另一半） | 未立卡 |
 | R7 | 6 个 matan 节点**已全部无条件**（tag 8 `dMatan`，`MatanOracle` 删除；标准三）；代价 **+13.3 s/叶**（≈2.2 s/node）⇒ 13.5× OVER-BAND | 已闭；cheap-matan 探针待批 |
 | R8 | WKGUESB ≥4× 且非阶数可达；guard/divisor 几何是另一个研究题 | 暂停 |
+| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | 未做；census 2026-11-29 |
 
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-29**：`nli-checker-census-w1` 收线：47 债 **42 条是 6D**，而 `checkNLI2` 是
+  `Fin 3 → ℝ`（10 通道）⇒ **零新 tag 可做的下一批 = 空（除 wt0）**；先决条件是
+  **6D jet lift（28 通道）**。tag 并集只有 0–8 + 1 个 `matan_arm` 字段（12 ids）+
+  `dih`（或 wt1 变换）+ 1 `ite`。`matan` **2.22 s/26.8 G 每节点 [实测]**，主导 41/42 条；
+  42 条总 `[EST]` 2,084 h（3D）/5,210 h（6D），**WKGUESB 独占 1,912 h** ⇒ 其余 41 条
+  ≈172/430 h。Cheapest-5 在 6D lift 后 0.01–0.55 h。Schema v0 round-trip wt0 264/264、
+  wt1 152/152；缺口 G1–G11。
 
 - **2026-11-29**：`wt0-dmatan-w1` 收线：**PASS（技术）/ OVER-BAND（代价）**。tag 8
   `dMatan` 使 6 个 matan 节点全部无条件（`MatanOracle` 删除），`checkNLI2` 系 9 条

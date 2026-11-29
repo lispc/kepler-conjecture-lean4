@@ -2603,7 +2603,8 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 
 - `NLI2.checkNLI2_sound`：425 行、标准三、零 `sorryAx`；wt0 实例 = **一个
   `decide +kernel` + 一次定理应用**，264 个 `JetEq` 链消失。这是本轮最重要的
-  结构性结果：DTT 不需要逐字面量物化 proof term。
+  结构性结果：DTT 不需要逐字面量物化 proof term。**覆盖边界（census 2026-11-29）**：
+  当前只覆盖 **1/47** 债（wt0）；42/47 是 6D，需先做 6D jet lift，见 §11.9。
 - wt0 oracle 形态 net **9.35 s/pass = 5.07× HOL**；literal-cert **NO-GO**（per-node 2.1× 回归，
   root literal 净中性）；fused single-read **NO-GO**（net-neutral；unsound ceiling
   8.50 s > 5.53 s）。**用户 2026-11-29 明批 wt0 5×**（仅 wt0，3× 带例外）。
@@ -2671,6 +2672,9 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 
 ### 11.6 当前 <20 CPU·h 候选（仅按 CPU，不含证明工程量）
 
+> **ERRATA（census 2026-11-29）**：以下旧清单按 3D 单价估；实测 **42/47 债是 6D**，
+> 需先做 **6D jet lift（28 通道）**。6D lift 后的 cheapest-5 见 §11.9。
+
 - **高置信**：`nliCell3QZECFICwt0`（checker cell 0.3–0.5 h + glue [EST]）。
   `nliRestIXPOTPA` 的旧 0.6 h 锚已作废（NUMERICAL_ONLY），不作为当前候选。
 - **中高**：`nliRestPEMKWU` / `nliRestTEWNSCJ`（旧 27.77 h；checker 3× → ~9 h）；
@@ -2689,16 +2693,33 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 
 ### 11.8 下一步（按依赖排序）
 
-1. **wt0 `dMatan` 已收线**（tag 8，6 假设 → 0，标准三），代价 **13.5× ⇒ OVER-BAND**。
-   下一刀：`wt0-matan-cheap-w1`（降阶+余项 / endpoint-monotone hull；先零 Lean
-   slack 灵敏度）；**80-pass cell 全量在 matan 成本解决前不派**（4.30× 是 oracle 形态）。
-2. **wt1 1 箱 4.36 pilot**（在飞）→ 过 28.98 s 闸后，再谈 221 箱；
+1. **6D jet lift（结构性先决）**：`checkNLI2` 目前是 `Fin 3 → ℝ`/10 通道，而
+   **42/47 债是 6 维盒**；lift 到 28 通道（6 coord + 6 grad + 21 Hessian）才谈
+   tag 与实例。census 2026-11-29：零新 tag 可做的下一批 = 空（除 wt0）。
+2. **wt0 `dMatan` 已收线**（tag 8，6 假设 → 0，标准三），代价 **13.5× ⇒ OVER-BAND**。
+   下一刀：`wt0-matan-cheap-w1`（在飞；Phase 0 零 Lean slack 灵敏度 → 放行才写 Lean）；
+   **80-pass cell 全量在 matan 成本解决前不派**（4.30× 是 oracle 形态）。
+3. **wt1 1 箱 4.36 pilot**（在飞）→ 过 28.98 s 闸后，再谈 221 箱；
    4.36 迁移地图先行。
-3. **补 tag**：matan 已闭；再 ite/guard/log2（wt1/WKGUESB 前置）；**先做 47 债
-   tag/形态普查**（零 Lean）再定批量。
-4. **glue 机制**：wt0 79 glue 作为第一个样板；否则 cell 覆盖率卡在 80/159。
-5. **47 债分族**：优先 <20 CPU·h 短名单；QITNPEA 暂停、WKGUESB 先零 Lean 普查。
-6. **不重开**：literal-cert、fused、M1 shape-table、Taylor 3–6 阶、IXPOTPA 旧单调归约。
+4. **补 tag（按 census 的依赖序）**：`matan_arm` 字段（12 ids）→ `dih`/`u·matan(u²)`
+   变换 → `sqrt` `Nat` 见证 → `ite/bump` → 析取/坐标比较终端 → registry 终端。
+5. **glue 机制**：wt0 79 glue 作为第一个样板；否则 cell 覆盖率卡在 80/159。
+6. **47 债分族**：6D lift 后先 cheapest-5（§11.9）；QITNPEA 暂停、WKGUESB 最后
+   （独占 1,912 h `[EST]`）。
+7. **不重开**：literal-cert、fused、M1 shape-table、Taylor 3–6 阶、IXPOTPA 旧单调归约。
+
+### 11.9 census 2026-11-29：47 债分类与成本
+
+- ① tags 0–8 覆盖 **1**（wt0）；② 差新 tag **42**；③ 形态不匹配 **4**；
+  ④ **0**。**42/47 是 6D**，wt0 是唯一 3D。
+- `matan` **2.22 s / 26.8 G 每节点 [实测]**（wt0 六节点 +13.3 s/+161 G）；
+  sqrt 2.86 G、inv 0.25 G、mul/add/sub 0.62 G；**matan 主导 41/42 条**。
+- 42 条算术债总 `[EST]` **≈2,084 h（3D）/≈5,210 h（6D）**；**WKGUESB 独占
+  1,912 h** ⇒ 其余 41 条约 **172 h / ≈430 h**（与 HOL ~5,000 CPU·h 同量级）。
+- 6D 后 cheapest-5：`RQWUDDU` 0.01 h、`BIXPCGW7274157868a` 0.43、
+  `QITNPEA1_1_1` 0.44、`PEMKWU` 0.53、`ZTGIJCF4_0_0_1_1` 0.55。
+- schema v0：wt0 264/264 + 端点 4/4；wt1 两箱 152/152 结构行；缺口 G1–G11
+  见 `~/c17_backup/lane_snapshots/nli-checker-census-w1/SCHEMA_GAPS.md`。
 
 ---
 
