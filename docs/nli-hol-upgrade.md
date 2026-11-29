@@ -164,6 +164,10 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
 
+- **2026-11-29 用户裁决（NLI 工具链）**：新 NLI 车道（当前仅 **wt1 / wt0**）默认
+  **Lean 4.36.0 + Mathlib `fc4f59e`**；缺的 4.36 olean/依赖就地补（单文件 island，
+  禁 `lake build`）。既有 NLI 代码不触碰可不动，需要时 case-by-case migrate。
+  已发 `wt1-cell-pilot-436-w1`（1 箱，闸 28.98 s，标准三）。
 - **2026-11-29**：`wt0-cell-pilot-w1` 收线：**PASS**。3 pass 共享 `sRoot_f263_share`，
   cell marginal **7.10 s/pass**；cell D5 `(80×7.10+58.35+4.60+3.38)/147.508 = 4.30×`
   （5× 内）。**共享边界**：函数/DAG/对齐可共享；9 个 sqrt 端点与 cQ/wQ 必须 per-pass
