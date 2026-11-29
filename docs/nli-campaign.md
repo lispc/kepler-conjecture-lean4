@@ -2309,6 +2309,15 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    **3.1× over**。瓶颈转为 `JetEq` 链超线性（尾 64 节点 1.47 G/节点）；同 DAG 纯数据
    仅 0.4 s ⇒ **通用 `checkNLI_sound` 是结构性解**，channel-level `JetEq` 是 est. 5–6 s
    的中间步。完整叶是**条件定理**（6 matan 假设），`dMatan` 未做。
+   **通用 soundness（2026-11-29 `wt0-generic-sound-w1`）**：`NLI2.checkNLI2_sound`
+   **闭合，425 行，标准三**；wt0 实例 = **一个 `decide +kernel` + 一次应用**，
+   264 个 `JetEq` 链消失。独立复编：shell 3.19 s/38.15 G、leaf 3.17 s/38.5 G、
+   `Wt0Instance` 12.12 s/155.9 G ⇒ **net 8.9 s/117.8 G，2.4× over 3.7 s**，
+   但已是 JetEq 叶 net 11.2 s 的 **0.76×**。剩余成本在 fold root 的 `dSlackOk`
+   （8.1 s/85 G，kernel 每次投影重新 force fold）；修法 = cert 携带 per-node
+   jet 字面量 + `evalStep2` 校验，cert 从 checker 产出，预计 **~3.0 s 进 2×**。
+   `wt0_generic_pass` 是关于 `(sRoot …).f`，与 `f263` 同函数但非 `rfl`，需
+   nf-alignment；不是 soundness 问题。
 
 **暂停时资产**：原版 80/79 Python 候选树、复放器、439 行标准三二阶 kit、算术小探针。
 **暂停时边界**：Lean 0/80 pass、0/79 glue；原六维桥、叶 olean 和 case 级公理均不存在。
