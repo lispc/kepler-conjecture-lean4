@@ -2146,7 +2146,9 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
     **NO-GO**（0× 叶数、per-leaf 3×–33×）；真正杠杆是 **order-2 centered**：
     `ddf` 通道比真 Hessian 宽 107–192×、6,552/6,552 跨零，根盒 order 2 过
     （−2.769e-2）⇒ **312→1 叶**（30× remainder 松则 8 叶），net 13–104×。
-    条件 GO，需严格 box-sup remainder；13 个 atn-blocked 叶是 range-reduction，正交。
+    **但 centered 卡判 UNRESOLVED（见 §10.3）**：真函数 box-sup R3 是 3.76×、
+    只剩 1.49× 余量；**DAG-certifiable R3 未测**，可能 3–28+ 叶。先做零 Lean
+    `R3_cert` 探针，再谈 Lean pilot；13 个 atn-blocked 叶是 range-reduction，正交。
   - **R3 IYOUOBF/RIBCYXU sym ≥187.5–268.5×**（400k 节点下界；原 98–137× 为
     pre-fix/200k 口径；2026-11-28 切维候选 NO-GO：`--gsplit2` ≤3.4% 且反号；
     HOL 同为 widest-dim + midpoint，差异在 `Cell_pass` 二阶 Taylor + `Result_mono`
@@ -2348,8 +2350,14 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
    当前 bound 的 Hessian 通道 `C` 占 `B+C` 72%，但 `ddf` 比真 Hessian 宽
    107–192×（6,552/6,552 区间跨零）；根盒 order 1 不过（+4.001e-3），
    **order 2 过（−2.769e-2）⇒ 312→1 叶**（remainder 30× 松则 8 叶），
-   per-leaf 1.04–3× ⇒ net **13–104×**。条件 GO：需严格 box-sup 三阶 remainder
-   与 PARITY CARD；13 个 atn-blocked 叶是 `|t|>1` range-reduction，与本结论正交。
+   per-leaf 1.04–3× ⇒ net **13–104×**。**centered 卡（2026-11-29
+   `qitnpea-centered-card-w1`）判 UNRESOLVED，不是 Lean pilot 的 Go**：真函数
+   box-sup R3 在根盒 = 3.76× 点值（2.2659e-2 vs 6.0235e-3）⇒ 根 bound −1.106e-2 < 0，
+   1 叶在采样下成立，但离 5.60× 预算只剩 1.49× 余量；**DAG-certifiable R3 从未测**
+   （`ddf` 先例 17.2–24.7× 幅值 / 107–192× 区间），可能 3–28+ 叶。D1 是
+   STRUCTURAL-DIFF（整盒 1 证书 vs 309 pass，不是 1:1；309 本身是污染叶数，正确
+   replay 312/311）；D5 口径分叉：1 叶墙钟 0.458–1.328×、CPU 3.42–9.92×。下一步 =
+   零 Lean `R3_cert` probe（order-3 interval jet，1–2 天），通过后再谈 Lean pilot。
    WKGUESB 同法 **NO-GO**：remainder 占 93.6%，但嵌套链指数渐近 **k≈0.45**
    （guard/branch-point，不是 Taylor 幂）；74× 叶数余量属 divisor-validity
    （47% 内部节点 `div越零`），非阶数可达。
