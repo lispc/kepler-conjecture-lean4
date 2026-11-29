@@ -2622,6 +2622,14 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   **注**：4.30× 同样是 oracle 形态；含 dMatan 的 80-pass cell 外推 **≈11.9×**。
 - 残余：**3/80** kernel-checked（其余 77 exact replay）；6 matan **已无条件**
   （tag 8，`MatanOracle` 删除，标准三）；79 glue 未动；无 per-pass context 模板。
+- **通用 cell 层（2026-11-29，4.36 快照）**：`CellSound.checkCell_sound` 对 `β/E`
+  全泛型（标准三）+ `NLI2.checkCellN_sound`（复用未改陈述的 `checkNLI2_sound`）；
+  每箱一次 `decide +kernel`，cell 用 `simp`+`rfl` 线性组装。实测：真实 wt0 264 节点
+  **24.03 s / 251 G / 7.0 GB** per decide；3 箱同 cert 23.84 s（term sharing）；
+  fold-only 11.5 s、终端 `dSlackOk` +13 s；80 箱 ≈32 min 串行 / 16 min 双车道。
+  **4.36 blocker**：`wt0_generic_pass` 最终应用撞 elaboration `maxRecDepth`
+  （`hcheck0`/`hstep0` 绿；禁 `set_option`）⇒ 消费方用 `Wt0Check.hcheck0` +
+  `Wt0InstanceND.hstep0`。
 
 ### 11.2 wt1 cell checker：GO，pilot-gated
 
@@ -2700,7 +2708,9 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
    下一刀：`wt0-matan-cheap-w1`（在飞；Phase 0 零 Lean slack 灵敏度 → 放行才写 Lean）；
    **80-pass cell 全量在 matan 成本解决前不派**（4.30× 是 oracle 形态）。
 3. **wt1 1 箱 4.36 pilot**（在飞）→ 过 28.98 s 闸后，再谈 221 箱；
-   4.36 迁移地图先行。
+   4.36 迁移地图先行。**注意**：4.36 的最终定理应用可能撞 elaboration
+   `maxRecDepth`（wt0 已踩，见 §11.1）；`simp`→`rw` 之间需 `dsimp only`，
+   `Set` 是 structure。
 4. **补 tag（按 census 的依赖序）**：`matan_arm` 字段（12 ids）→ `dih`/`u·matan(u²)`
    变换 → `sqrt` `Nat` 见证 → `ite/bump` → 析取/坐标比较终端 → registry 终端。
 5. **glue 机制**：wt0 79 glue 作为第一个样板；否则 cell 覆盖率卡在 80/159。
