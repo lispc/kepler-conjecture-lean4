@@ -353,6 +353,11 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（LP 尺寸资产重钉 + 42-6D 口径澄清 + 三车道发车）**：
+  ① **LP 未应用资产（防再错）**：`lp-packed-single-leaf-w2`（2026-11-19）b2 单叶 **395,784 B vs A0 19,404,032 B = 2.04% / 49.0×**（两轮独立验收 bounded GO、字段/公理逐字节同、0 新公理、wall 1.055–1.213×；**不车队化**）⇒ 42,889 bound 叶磁盘 ≈**17 GB**（非 987 GB / 1.2 TB）。**仍未应用**：b2 车队化/量产化（2–4 周）+ 覆盖桥 2,500–5,000 行 + 193 模块池恢复（重编 4–6 h）+ 真实门槛 **750–1,250 CPU·h / 2 车道 16–26 天**。资产快照 `lp-packed-single-leaf-w2`（`gen_arm2.py`、`b2/`）。**纪律：此后任何 LP 排产引用磁盘必须写 ≈17 GB 口径**；campaign §1.7 hLP 附注 / §1.29 及本文件两处旧文已同批勘误。
+  ② **42-6D 口径澄清**：「42/47 是 6D」= **2026-11-29 `nli-checker-census-w1` 的 top-level 债务表普查**（47 = 46 `nli*` + 1 hLP）。今天 491 = **46 top-level + 445 具名子债**——拆分不改底层 ineq 对象的维度，故 42 个 top-level 6D 家族仍成立；但**叶级载荷远大于 42**：Tsk 一族即 6,612 叶、Ox 一家 184 γ4、T11 一族 104 条。445 子债构成：**318 条在 6D 家族内**（184 Ox γ4 + 104 T11 + 30 Kc）+ **127 条走 LP 管线**。P3 的「42 族逐族 1-cell pilot」是**族级指南针**，不是 42 个 1-cell 即完工。
+  ③ **三车道发车（用户批「发」）**：`kc-geom-bridge-map-w1`（零 Lean：四 HOL 引理 ↔ Text 语义级映射，判 Kc 是接线还是多车道形式化）；`wt0w-f263-fix-w1`（Lean：613 f263 leaf 深度墙的生成器侧整文件重生成，双工具链闸，触碰已落 wt0 源——最高谨慎）；`nli-debt-atlas-w1`（零 Lean：`scripts/nli_debt_atlas.py` + `docs/nli-debt-atlas.tsv`，491 自检刹车）。已发消息。
+  ④ 在飞：7 车道概念（kc-map / wt0w / atlas + unitprice / S1 / shard-precompile / mv2-pilot），lean 槽 3 路排队。
 - **2026-11-30（`nli-436-nontsk-migrate-w1` 收线 PARTIAL + CQITNPEA 端口落库 `2627fd51` + 258 olean 回灌）**：
   ① **复核与回灌（编排者亲验）**：快照 627 文件 SHA 626/626、0 symlink；`olean_manifest.tsv` 3,169 行（258 NEW + 2,911 REUSED + 0 UPDATED）→ **主 4.36 池按 manifest 补齐全部缺失项**（Banks 35 个 olean 就位，含车道早期阶段 REUSED 件）。**亲验 Nli.lean @4.36 阻塞面 = 仅剩 `BankWt0W`**（Tsk Close 出范围），与车道报告一致。
   ② **banks 14/14 重编 olean 与原池逐字节相同（UPDATED=0）**——4.36 源级干净、零 proof 改动；第 15 件 `PackIneqTskXLLIPLSClose` import Tsk 族（用户排除范围）scoped UNRESOLVED。NonTskGate 三探针全标准三。
