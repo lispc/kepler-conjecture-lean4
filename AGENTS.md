@@ -41,6 +41,12 @@
 > **Lean 4.36.0 + Mathlib `fc4f59e577fe`**；缺的 4.36 olean/依赖就地补（单文件
 > island，禁 `lake build`）。既有 NLI 代码不触碰可不动，需要时 **case-by-case
 > migrate**，不要求全 NLI 一次性升级；任何 NLI 4.36 迁移不得改陈述/定义（除 SF/DEF-FIX）。
+>
+> **2026-11-30 用户裁决（NLI 工具链改回 4.32，覆盖上一条）**：**NLI 车道（含全部
+> 新车道）默认 Lean 4.32.2**（`.lake-432` 池）；4.36 NLI 升级未来再做。已落库的
+> 4.36 NLI 资产（NLI6/Cover6/桥等双工具链件）保留不删；在飞 4.36 车道照常收线，
+> 交付若需入 4.32 验收锥由编排者做 trivial port。4.32 pool 的既有 shadow/ symlink
+> （4 条，pre-existing）不动。
 
 - 当前根面 **589 = 585 native + 标准三 + `sorryAx`**。**585 是信任基座，不是债**
   （基线 T `52275a1c`，2026-11-09 定格：580 shard-range + 5 tri-single-seed，仅 2 种形状；
