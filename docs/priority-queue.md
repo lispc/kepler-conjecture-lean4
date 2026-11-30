@@ -389,6 +389,13 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
   ① **精确重测（编排者脚本，comment-aware，含 Mathlib 包路径）**：`Kepler.Nli.Assembly.Nli` 全闭包 8,380 模块；当前主 4.36 池（3,308 olean）缺 **5,979** = Tsk PLeaf 5,736 + Tsk T-shard 196 + Tsk root 1 + TaylorSecond Wt0W 44（`wt0w-f263-fix-w1` 正在生成的同一批）+ `Nli.lean` 1 + `PackIneqTskXLLIPLSClose` 1。**Graphs 96 与 CQITNPEA 1 现已不缺**（旧 migrate 报告的 4 direct imports 只剩 Tsk + Wt0W + glue）。Tsk 现有 676/6,412 PLeaf + 3/199 T-shard。
   ② **4.36 旧树 replay 成本**：5,736 缺叶 × 37–38.8 s ≈ 59–62 CPU·h（import-min 后 7.35 GB/叶 ⇒ 3 slot 22.05 GB ≤24）；+196 T-shard ~1.5–6 CPU·h ⇒ **~60–67 CPU·h / wall 20–26 h**；从现有 676 叶续跑，不重编已建件（除非 import 指纹不一致，需先做 3 叶 A/B）。`precompileModules` 对该族无收益（kernel `decide`，非 native_decide）。Design P/FG 不是 drop-in（条件于 `CurvTab.Valid`、模块图不同、需重写 Close）。
   ③ **发车（与 SendMessage 同批）**：`c549-nli6-432-port-probe-w1`（只读；4.32 按依赖序编 NLI6 闭包，找首个真实 API 失败；若全绿再编一张 C549 叶并亲探；≤12 次编译，首个真实失败即停）。目的：若 4.32 port GO，C549 可直接进 4.32 验收根，省掉 60 CPU·h 的 4.36 Tsk replay。
+- **2026-11-30（`c549-nli6-432-port-probe-w1` 收线：4.32 port NO-GO as-is，只差 `AtanN` 3 个 proof-body 点位；port-fix 发车）**：
+  ① **复核（编排者亲验）**：快照 35 文件（SHA 34/34 OK）、0 symlink；主仓零改动（HEAD `a802a480`）；7/12 编译用尽即停。
+  ② **静态闭包**：从 `AccKit` 起 18 模块 = 1 MISSING-SRC + 10 NEED-COMPILE + 7 EXTERNAL-OK；`.lake-432` NLI6 目录 **0 olean**（复核 R7 判断）。
+  ③ **已编 6 绿**（Wt0JetKit 垫片、Wt0MatanData、CellSound、Jet6、TaylorN、Sem，~31 s / 5.9 GB）；首个真实失败 `AtanN`：`:446` `exact sq_nonneg t`（`↑(0:ℚ)` 与 `(0:ℝ)` 在 4.32 非 defeq）、`:689/:691` `ring_nf made no progress`。**不是缺 lemma/Mathlib API**（`sq_nonneg`/`ring_nf` 两版都在；同源 4.36 rc=0、四定理标准三）。
+  ④ **修复量**：1 文件 3 点位，全 proof-body，零陈述/定义/信任类别改动，≤15 行（保守 50）；Step/Sound/SegKit/AccKit/叶未编 = UNRESOLVED（按协议停在首个真实失败）。
+  ⑤ **floating-olean（PR-69 家族）**：`NLI6/Jet6.lean:24` 引 `Kepler.Text.TaylorSecond.Wt0JetKit`，源码只在 `Wt0W/Wt0JetKit.lean`；主 4.36 池有一枚无源顶层 olean（11:03 手造），4.32 池两者皆无。port-fix 一并修（import 直引 Wt0W 路径 + 清顶层 olean）。
+  ⑥ **发车（与 SendMessage 同批）**：`c549-nli6-432-port-fix-w1`（AtanN 3 点 + Jet6 import + 4.32 全闭包 + 4.36 回归 + C549 叶 4.32 亲探；≤50 行；出现第 2 个需改源模块或 4.36 新 error/公理面变化即停）。
 - **2026-11-30（`text-noncone-stub-cleanup-w2` 收线+落库 `4cbd06fd`：删 256 条非锥死 stub；双工具链闸全绿）**：
   ① **复核（编排者亲验）**：快照 244 文件 SHA256SUMS 244/244 OK、0 symlink；patch `git apply --check` 于 HEAD `18b3d58e` PASS；21 文件 **−2704/+0**，256 声明（全部 theorem）+ 3 个被删空 `/-!` 区段标题。清单 = TRIAGE `NOT-ACTIONED` DELETE 301 − 45 条 SF 点名；全仓 comment-aware 零 `lean/` 代码引用、簇闭包为空。45 条中 2 条仅子串命中（`WKEIDFT_EQU`/`HDPLYGY_CASE_3`），按派单从严保留。
   ② **4.36 闸（编排者亲跑）**：21 模块 + `TextCapstone` 全部 rc=0/0 error（LocalAuto11 311 s，其余 ≤95 s）；capstone 面 = 标准三、sha `b27852cb…` 逐字节同；21 olean 已回灌主 4.36 池（`TextCapstone.olean` 现 `9601a580…`）。

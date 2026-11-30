@@ -3082,6 +3082,11 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   80–200），拆 `sRoot.f = F549cert` + `F549cert = F549`。R3 `atn2` 恒等与 A1 `rfl` GO；
   `lpIneqLookup` 用 `rfl` 可归约（`simp only` 不行）；4.32 路线断在 NLI6 olean 闭包
   （非 API）。A4-align + G3 cover checker 已发车。
+- **4.32 NLI6 port 探针（`c549-nli6-432-port-probe-w1`，2026-11-30）**：18 模块闭包，
+  6 绿；首个真实失败仅 `AtanN` 3 个 proof-body 点位（`sq_nonneg` 的 ℚ/ℝ defeq、
+  两处 `ring_nf` 空转），≤15 行、零陈述改动；不是缺 Mathlib API。另有 floating-olean
+  （Jet6 引顶层 `Wt0JetKit`，源码只在 Wt0W/）。port-fix 车道在飞；若 GO，C549 走
+  4.32 验收根，省掉 60 CPU·h 的 4.36 Tsk replay。
 - **Tsk S2 单价（`s2-unitprice-probe-w1`，2026-11-30）**：R2 的**一次性递归 λ-jet
   核内 decide** 在 113.17 s / 17.2 GiB 撞 `-M 16384` 内存阈值（`lean::memory_exception`，
   非 depth/heartbeats）⇒ cell 层 ≥30.91 h = ≥4.90× HOL；**2.23–2.76× central 对该形态
