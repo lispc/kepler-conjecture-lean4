@@ -2922,6 +2922,45 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   15 探针；批3 41 文件全量重编 + **Acc 全定理审计 51 条零 sorryAx**；
   4.36 根面 `textCapstone` 标准三不变（纯新增不进 Text 锥）。**41 条 6D 债的
   量产路由 = `checkNLI6Acc`/`checkNLI6AccRoot` + `acc6.py` 按 cert 参数化发射。**
+- **E1 重发射（同日 `d9db52d0`）**：nli6d-repr 收线审计纠偏——`Cert6Defs` **并非零
+  tag-7**（位置参数构造子；`ctrlCert` 6 + `termCert` 1 + `fctrl229` 6），8 个 jet
+  字面量在树内为错值（termCert 根 + ChainData264 h2/h8–h13）；无定理为假（inv 由
+  dInv 自算，错值仅被 termCheck 宽裕终端容忍）。修正模拟器重发射 8 行就地替换，
+  编排者全量重闸（41 文件 rc=0、53 探针 0 error/0 sorryAx、`textCapstone` 不变）。
+  附带：Step-5 链路线死路（`link264_1` 内核判 false）⇒ 保留、被 Acc 路线重覆盖；
+  `cert6.py` nth_tail 越界语义不忠实 UNRESOLVED；`chain6.py/seg6.py` 不在树内
+  UNRESOLVED。
+
+## 1.29 搜索侧考古与四族卡片（`hol-search-recon-w1`，2026-11-30，方向 1）
+
+- **三层复合机制**（MECHANISM_TABLE.tsv 22 条全带 file:line）：① 陈述层除维
+  （Xconvert 164 条 / Branching 43 / Split@2h0 25 / 手工对称 wlog，全在
+  `text_formalization/nonlinear/optimize.hl`）；② 域层自适应（最宽维二分
+  `recurse.cc:539-553` + 断点对位非中心切，实测 r=0.5 38,768 次 / 非中心 ~4,700 次；
+  setRad2/Δ126/Δ135 生产 0 使用）；③ 叶层极便宜（**一阶均值形式 + 精确二阶误差项**，
+  `informal_taylor.hl:118-155`——C549 `dihatn_x−1.893` 整域 [2,2.52]⁶ **一箱闭合、
+  0 次二分**）。
+- **否定性事实**：生产搜索器 `try_mono = failwith "not implemented"`
+  （`informal_search.hl:129-130`）——mono/convex/glue 只有验证器侧支持，
+  **final 生产证书无 mono 步**；dispatch 的 `CARTOM` 全 reference 零命中
+  （UNRESOLVED，需外部版本对照）；AFP 侧纯组合枚举、零区间机制。
+- **四族判定**：C549 **OVER-BAND**（HOL **1 cell**/1,726 s——ERRATA：pq 旧口径
+  「4 cells」系 `FormalVerifier.tex:412` 精度参数列 pp=4 误读，「mono/convex
+  per-cell 递归」之说不成立）；WKGUESB 叶轴 OVER-BAND 427×、D5 4.07× 近带
+  （**ERRATA**：「256.8 CPU·h」与两轮实测 194.30/383.32 h 不吻合，出处 UNRESOLVED，
+  实测 `data/wkguesb_urban_times.txt`）；LP 结构性不可比（HOL 15 h/404 MB vs
+  794.8 CPU·h + ≥1.2 TB，D5 ~53×）；Tsk 时间轴 WITHIN-BAND（2.31×→1.37–1.66× [EST]，
+  6.313 h 出处钉死）。
+- **可行性**：研究级闸条件性达标，试点族 = C549——保真移植均值形式投影 1–10³ 叶
+  [EST]，前提 = order-2 centered 在 dih 家族一箱闭合**未测**（风险：matan 括线退化
+  w1aF 先例 + Hessian 通道 107–192× 松）；WKGUESB 当前 >3×（单叶余项 30× 松 +
+  divisor 地板 1,253 叶 [sampled]，最好已知 5.4×，≤3× 需 702 叶）。
+- **复用与缺口**：已实现 = bb_arb.c 宽维 B&B + var_lt、emit_lean.py BBTreeD/DECIDE_TAC
+  + `--mono` W6 原型；**缺 3 件：均值形式精确二阶误差项（三面墙共同主因）/
+  内核侧 mono-corner 引理 / quad 族三件（只影响 KCBLRQC quad 4 条）**。
+- **车道建议（待用户裁）**：下一工单 = order-2 centered 均值形式一箱试点
+  （C549 全域 + WKGUESB 最宽叶），卡上消除列即验收点；通过则 C549 按 ≤3× 立项、
+  WKGUESB 重测叶数地板；LP 维持 F4 挂起、Tsk 维持 S2/C2 既有计划。
 
 ---
 
