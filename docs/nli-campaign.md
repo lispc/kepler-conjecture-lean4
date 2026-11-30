@@ -2903,6 +2903,14 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   `Ox3q1hLin46.lean`（ox3q1h-nogate-w1 落库）证明配方内联（`nb17_hminus_bounds` +
   π d20 紧夹逼 + linarith；22/7 粗界会吃掉余量必须紧界），零新数学；SORRIED 542→496，
   §1.7 endgame 分支点名的「46 线性立即 linarith」至此兑现。
+- **`terminalv11-close-w1` 已收线+落库（同日 `c25ef645`）**：5/5 CLOSED——2 GLUE
+  （在库证书 + legacy `T11Glue`/`T11Proofs` 内联）+ 2 MATH 新证（`4828966562`
+  e-线性四分支精确有理分离；`6459846571` 恒等式 `deltaY = x₄·P − 4(x₂−x₃)²`，
+  P ≤ −3/100）+ 1 MATH legacy 真证内联；+2 import / +3 maxHeartbeats 披露偏离；
+  SORRIED 496→491。§1.9 census 路由的 3 MATH + 2 粘合全部兑现。
+  **过程雷区（登记册候选）**：车道首版 stale-base patch 会静默回退 `6ed400a5`
+  的 46 条真证而 `apply --check` 照样 PASS——「闸 PASS ≠ 无回归」，同文件
+  stale-base 必须内容级重拼复核。
 
 ---
 
