@@ -208,6 +208,23 @@ RC=0 但产物不写。复验时先 `ls -l <olean>` 再谈通过。
   深度墙的修法家族 = ①绕开 elaborator（`decide +kernel`）②绕开贵常量（H1 就地重推）。
   遇 4.36「常量绿、应用爆」先跑 delta trace 找真正被展开的符号，再从矩阵挑修法；
   生成文件走生成器侧整文件重发（§7.1-17），不做增量正则。
+- **2026-11-30 `c549-leaf-assembly-w1` 精化（PR-70b）**：墙的机制可进一步钉死——不是
+  「把常量当项」本身，而是应用 `checkNLI6_sound` 时**结论里的结构投影**
+  `SJet.f (sRoot … sStepC)` 被 elaborator `whnf`：`SJet.f` 强制展开 `sRoot` ⇒
+  `match Fold sStepC cert.nodes []` ⇒ 具体 step 把 93 节点 DAG 整折
+  （`diagnostics` 实测 `Fold ↦ 83`、`sStepC ↦ 83`）。H1 原字面式（直接项 /
+  `have` 全标注 / lambda / wrapper / `let`）实测全 rc=1。有效新式 **H2**（零 attribute、
+  零 option）：
+  ```lean
+  generalize h : sStepC = s
+  have hh : ∀ x ∈ D, 0 < (sRoot cert ctx s).f x :=
+    checkNLI6_sound pre cert ctx s (h ▸ hstepC) check
+  exact hh
+  ```
+  变量 step 的 `Fold` 只展 1 步即 stuck；`#print` 存证证明值仍是 `sStepC` 的具体实例。
+  备用：`attribute [local irreducible] sRoot` / `sStepC` 亦 rc=0（跨文件非 local 属性被拒）。
+  选择顺序：H2（局部、可移植）> local irreducible（依赖文件布局）> H1（仅当结论无
+  `SJet.f (sRoot …)` 投影时）。
 
 **PR-68 车道内用户批准可能不同步到编排者；untracked 文件也破坏 clean-tree 假设**
 （2026-11-28 `signcert-curv6-centered-w1` 实证）：子 agent 可在车道内直接收到用户

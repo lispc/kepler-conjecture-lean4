@@ -3066,6 +3066,22 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   剩余杠杆 = SAFE-CSE（~40% 乘）/ 切片 / 2^-128（SF）。**caveat**：最终叶装配撞
   Step-4 maxRecDepth 墙（PR-70 家族，未抬 option；三件独立成立）。C549 仍 OVER-BAND。
 
+- **生产闸 G0/G1（2026-11-30，用户批「接受 OVER-BAND、只做 `nliLp_5490182221`」）**：
+  **G0 = GO**——叶 1125/0/1747 在默认 `maxRecDepth` 下装配闭合、标准三；墙机制精化
+  （PR-70b）= `SJet.f (sRoot …)` 结构投影 whnf 强制 93 节点 DAG 折进 elaborator；
+  修法 H2 = `generalize h : sStepC = s` + 对变量 step 应用 + `exact hh`，零
+  attribute/option。**G1 = 可建**——legacy C549 家族四项全无、不可复用；桥 A1/A2
+  现成、A3 新建 120–200 行、**A4 = `sRoot.f`/`fn91` ↔ `dihatn_x` 6D 对齐为新主缺口**
+  （2D 模板可移植，300–400 手写 + 1,500–2,500 生成，先做 `rfl` 探针）；cover 新建
+  QR 版 `PosTree6`/`Cover6` 120–180 行；1,753 叶 partition 三检已过、重切后 ≥1,756
+  重生成。**工具链分叉待裁**：NLI6 olean 只在 4.36 池、`Nli.lean` olean 只在 4.32 池。
+  在飞：G2 inv 守卫重切（`c549-invguard-resplit-w1`）+ A4 探针（`c549-a4-align-probe-w1`）。
+- **Tsk S2 单价（`s2-unitprice-probe-w1`，2026-11-30）**：R2 的**一次性递归 λ-jet
+  核内 decide** 在 113.17 s / 17.2 GiB 撞 `-M 16384` 内存阈值（`lean::memory_exception`，
+  非 depth/heartbeats）⇒ cell 层 ≥30.91 h = ≥4.90× HOL；**2.23–2.76× central 对该形态
+  判死**（不判数学；tiny 3 节点对照 PASS）。DESIGN 的 AccKit 分段 fold 变体 UNRESOLVED。
+  R2 现形态已出局，Tsk 政策剩 S2 tier-ii 或 fold 变体，等用户裁决。
+
 ---
 
-*本节数字出处：pq §8 2026-11-29 各条与对应快照；不在此重复维护。*
+*本节数字出处：pq §8 2026-11-29/30 各条与对应快照；不在此重复维护。*
