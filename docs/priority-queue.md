@@ -383,6 +383,10 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（Tsk 路线 F 发车：`tsk-s2-fold-probe-w1` 1-cell fold 探针；用户明批「F 的 1-cell 探针：发」）**：
+  ① **目的**：R2 一次性递归 λ-jet 已在 113.17 s / **17.2 GiB** 内存中止；本探针只测 AccKit 分段 fold（list-fold + prepend 累加器 + `Nat.sub` 寻址）能否在同一 cell（`TskXLLIPLST98` d3 / x-key `48401282327,-34`）以 **≤16 GiB** 完成内核 `decide`。
+  ② **闸**：fold 语义与 one-shot 逐位同；`-M 16384` 同口径；默认 `maxRecDepth`；禁 option/axiom/sorry/native_decide；rc=0 且 ≤180 s 才算 GO；>16 GiB 或 >180 s 即 NO-GO（不抬 `-M`、不换 cell）。若 GO，按 950 tree-cell 外推全族 2.23–2.76× 是否仍成立，并给带区间估计。
+  ③ 已发消息（与 SendMessage 同批）；零落库、≤1 Lean、450 行/3 轮止损。
 - **2026-11-30（`t11-engine-leaf-w1` 收线+落库 `786332a9`：19 条 T11 ENGINE-LEAF 真证；SORRIED 491→472）**：
   ① **复核（编排者亲验）**：快照 78 文件（SHA 77/77 OK）、0 symlink；patch 4 文件（`Nli.lean` +693/−19、atlas 脚本 +76、atlas TSV 903 行、pq 头 +28）apply PASS；主仓 tracked 仅本 patch 的 4 文件。
   ② **判词**：19/19 `nliT11_*` 的 `sorry` 替换为 legacy `T11Glue` 粘合，陈述逐字节未改（19/19 静态对账；中途“4559601669 陈述写宽”误判已撤回）；`Nli.lean` 直挂 461→442（+KcSplit 30 = 472）。
