@@ -2847,6 +2847,24 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   预算内）；更细分段无解，下一杠杆是**表示层**（tag-7 literal hand-off、无除法一元数据、
   balanced terminal——改变对象，需 DEF-FIX 级决定）。依赖未落库的 Step-4 `Nli6d/*` 集，
   现状不可落库。
+  **ERRATA（2026-11-30 `nli6d-repr-w1` GATE PASS，本段两处修正 + 岔路闭合）**：
+  ① **E1 模拟器缺陷（决定性，本车道发现）**：Step-4/5 发射器 `gen/cert6.py` 的
+  `invFirst/invSecond` 实现 = `−I²`/`2I³`，Lean 落库语义 = `−(I⁻¹)²`/`2(I⁻¹)³`
+  ⇒ 所有含 inv 的发射字面量（含本段 `h2`/`h13` 根与 95-mul 链数据）为**错值**
+  （内核交叉核查证伪；模拟器已修 + 重发射）。
+  ② **「逐 op 墙」再修正**：`dInv`/`dSqrt`/`dMatan`/`dSub`/sum-`dAdd` 单 op 在证书
+  实际量级下**全部单独 decide**（探针 D6–D10 全 `[propext]`）——Step-5 记录的
+  per-op 失败实为 E1 错值 + **E2 压缩链形状错**（`idxGetG` 截断 `Nat.sub`，
+  累加器 `h::base` 读 cell ≥131 全截断到 head）。**真墙 = 累加器表示 O(k²)**
+  （每段重比全部 cells，边界 ≈60–89 cells/decide）；修复 = 全字面量累加器 +
+  只比新顶部 cells（`foldTopIsB`，信任类与 `checkNLI6Seg` 相同、零让步）。
+  **章程三杠杆（tag-7 literal hand-off / 无除法一元数据 / balanced terminal）
+  全部不需要**；**big264Cert 已在默认限额下全 decide**（`check264Acc` 一发
+  43.7 s/13.5 GB，`AccCheck264.lean` 19 定理全 `[propext]`，Step-4 起 blocked 的
+  264 对象关闭）。落库前置：Step-4 16 件 + Step-5 九件 + repr 7 件三批链 +
+  `cert6.py` ERRATA 随批带入；路径迁 `Kepler/Text/TaylorSecond/NLI6/`。
+  交付快照 `nli6d-repr-w1/`（167 文件 SHA 全验、0 symlink；patch 纯新增 7 文件，
+  fresh apply clean）。
   风险：`Fin n`/`Finset` 归约（已过）、4.36 **maxRecDepth 墙**（本项目已修复 wrapper，
   28 通道尚未撞）、oleans 50–80 GB、per-box RSS 8–12 GB（≤2 并发）。**ERRATA**：
   checker 资产只在快照/pool，主仓 git 无 `Wt0JetKit.lean`/`GenericSound.lean`，
