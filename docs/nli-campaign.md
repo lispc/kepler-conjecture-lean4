@@ -2832,6 +2832,19 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   matan 4.4–4.8 G、terminal 0.08 G；264 外推 **≈19 s decide/~22 s wall** ⇒
   **73 s [EST] 不成立（合成类；真实债叶仍 open）**；264 一次性 decide 撞默认
   maxRecDepth（229 过）⇒ Step 5 = 分段 fold + 真实债 RQWUDDU（104/1）。
+  **Step 5（2026-11-30 `6d-segmented-fold-w1`，PARTIAL + 表征修正）**：**Step 4 的
+  墙被错误归因——fold 本身在默认限额下全 decide**（`p7_fold_take`：take 200/220/229/240
+  全 true，编排者复测 13.35 s）；真正的墙是 **jet 数据 force**（`dVB`/`dPB`/`dErr` 沿
+  数据链嵌套重算；预算 ≈60 个乘法链积、≈11 个求和加法）。交付 `Nli6d/SegKit` 277 +
+  `SegChain` 263（文件在 `lean/Nli6d/`、声明在 `Kepler.Text.TaylorSecond.NLI6`）：
+  `checkNLI6Seg_sound`/`checkNLI6Chain_sound` 标准三；big264Cert 默认限额下
+  **95-mul 乘积链全过**（`preCheck264_1` 77 节点 / `preCheck264_2` 53 节点）+
+  `firstLink264`（B+5 matan）+ 三条 10-node sub link，`ChainCheck264` 40.07 s/9.41 GB
+  （编排者复测），六链定理 `[propext]`。**open**：`dSqrt`/`dInv`/线性求和 `dAdd` link
+  即使 10-node head link 也挂——**逐 op 而非分段**（`qi_inv` 除法与 `dVB` force 本身在
+  预算内）；更细分段无解，下一杠杆是**表示层**（tag-7 literal hand-off、无除法一元数据、
+  balanced terminal——改变对象，需 DEF-FIX 级决定）。依赖未落库的 Step-4 `Nli6d/*` 集，
+  现状不可落库。
   风险：`Fin n`/`Finset` 归约（已过）、4.36 **maxRecDepth 墙**（本项目已修复 wrapper，
   28 通道尚未撞）、oleans 50–80 GB、per-box RSS 8–12 GB（≤2 并发）。**ERRATA**：
   checker 资产只在快照/pool，主仓 git 无 `Wt0JetKit.lean`/`GenericSound.lean`，
