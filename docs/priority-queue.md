@@ -409,6 +409,8 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 
 ## 8. 变更日志（新 → 旧）
 
+- **2026-12-01（`c549-fleet-1983-w1` 收线 GO + 落库 `226f65f0`：C549 G4 全军 1,983/1,983；编排者亲探六叶含三片历史敏感叶）**：全量逐叶 census——`c549Check=[propext]` 1,983/1,983、`hstepC`/`c549LeafAux`/`leaf_pos` 标准三 1,983/1,983；盒 vs v2 精确一致 0 差异、slack 全正；禁词 0；成本叶 wall 6.196 h / CPU 5.964 h / median 10.47 s / 峰值 RSS 6.787 GB；车道 9h19m（含外部槽位等待与串行仲裁）。外部事件 5 起（1 SIGTERM + 4 harness SIGKILL）全按恢复事件续跑、零叶缺陷。快照 SHA 6,054/6,054、0 symlink、oleans.tar.gz 2,004 件。编排者闸：apply PASS + 亲探六叶（首/中/末 + **80/506/1677 三片 inv 跨零敏感叶**）`leaf_pos` 全标准三。**G5 万事俱备**：bridge（`755c61d7`）+ cover 树（`d149eaab`）+ A4-align（待落）+ G4 叶（`226f65f0`）→ `nliLp_5490182221` 接线（472→471）。wt0w 已按协调唤醒续编 4.32（14/44→44）。
+
 - **2026-12-01（`rcyd-close-w1` 收线：PAUSE_COST；face 证书链落库 `a258a6da`）**：route C 三槽归约严格化失败——压平面轮 3–4 变号实测（−0.167..−0.098），侦察 sketch 不可照写；诚实闭账成本 = V6 全盒值证书 ~19k 叶 ≈ 127 CPU·h（带内但超车道规模）。批文内 2D face 证书链（186 叶 + Tree + hface）全部 kernel 真证并落库（编排者亲探标准三）；V6 战役 checkpoint 可续。**教训入册候选**：侦察的采样 min（n=300+64 角）对「压平面活性」这类逐层变号结构不充分——侦察工单对多轮单调压类路线应要求逐轮探针而非仅全盒采样。续作 A–D 四选项待用户裁；ROI 排序 = T11 快赢片 ≫ route C 续作。快照 `~/c17_backup/lane_snapshots/rcyd-close-w1/`。
 
 - **2026-12-01（`rcyd-close-w1` 发车；用户明批「RIBCYXUsym：发」）**：Tsk route C 收线——三槽归约（方向和槽 Lean 真证 / 压平面 monotoneOn 链 / 2D face γ4 值证书 certtm 发射）+ explicit-premise 路线定理 + 接线。certtm 有界解冻仅限 face 证书发射（收线回 hold）；branch-1 纯全程避开 arctanK 墙；4.32；手写预算 430–670 行。目标 SORRIED 472→471。派单记录与发车同批（本条）。
