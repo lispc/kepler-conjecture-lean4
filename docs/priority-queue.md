@@ -383,6 +383,10 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（C549 G5 前置双车道发车：cover 树 1,983 + 陈述桥 A1/A2/A3；与 G4 并行）**：
+  ① **`c549-cover-tree-1983-w1`**：v2 叶表 → 16 shard `PosTree6` 子树 + 顶层 16 叶树（叶证明抽象假设，不依赖 G4、不碰 `sRoot`）；`coversB`/`covers_point` 全证；主闸 4.32；逐 shard 成本表（>60 s/>4 GB 再分）。
+  ② **`c549-stmt-bridge-w1`**：A3 `deltaX ≥ 128 > 0` 于 `[4,3969/625]^6`（HOL `Inequalities.hl:157` 移植，120–300 行）+ 桥 `dihAtn (y²) = dihY y` 与 `c549_bank_bridge`（叶定理 → `lpIneqStatement_089` 方向）；双工具链闸；标准三。
+  ③ 已发消息（与 SendMessage 同批）；零落库；单件 ≤450 行/3 轮止损。
 - **2026-11-30（Tsk 路线 F 发车：`tsk-s2-fold-probe-w1` 1-cell fold 探针；用户明批「F 的 1-cell 探针：发」）**：
   ① **目的**：R2 一次性递归 λ-jet 已在 113.17 s / **17.2 GiB** 内存中止；本探针只测 AccKit 分段 fold（list-fold + prepend 累加器 + `Nat.sub` 寻址）能否在同一 cell（`TskXLLIPLST98` d3 / x-key `48401282327,-34`）以 **≤16 GiB** 完成内核 `decide`。
   ② **闸**：fold 语义与 one-shot 逐位同；`-M 16384` 同口径；默认 `maxRecDepth`；禁 option/axiom/sorry/native_decide；rc=0 且 ≤180 s 才算 GO；>16 GiB 或 >180 s 即 NO-GO（不抬 `-M`、不换 cell）。若 GO，按 950 tree-cell 外推全族 2.23–2.76× 是否仍成立，并给带区间估计。
