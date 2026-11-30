@@ -226,6 +226,19 @@ RC=0 但产物不写。复验时先 `ls -l <olean>` 再谈通过。
   选择顺序：H2（局部、可移植）> local irreducible（依赖文件布局）> H1（仅当结论无
   `SJet.f (sRoot …)` 投影时）。
 
+**PR-71 new-file patch 缺 `@@` hunk 头 ⇒ `git apply` 空洞成功、落盘 0 字节；apply rc=0 ≠ 内容落盘**（2026-11-30 `c549-stmt-bridge-w1` 实证）：
+
+- **现象**：lane 交付 patch.diff 有 `diff --git`/`new file mode`/`index`/`+++` 头与
+  448 行 `+` 正文，但**无任何 `@@` hunk 头**（`rg -c '^@@'` = 0）。`git apply --check`
+  PASS、`git apply` rc=0、`git status` 显示新文件存在——文件却是 **0 字节**。
+- **拦截点**：编排者闸首跑 0.04 s 退出「声明全查无」，不是闸逻辑错而是输入空；
+  `apply --check` PASS + apply rc=0 双绿**都不是**内容落盘的证据。
+- **对策**：落库前固定三查：① `rg -c '^@@' patch` ≥1；② apply 后 `wc -l`/`shasum`
+  与交付 src 逐字比对（本例 `git hash-object src` = patch index 行 `11415ff5…`
+  吻合后按 src 恢复，修正版 patch 从落库 commit 重生成入快照 + PATCH_DEFECT.md）；
+  ③ 落库 commit message 记 patch 缺陷出处。（PR-15 姊妹条：那条管 a/b 前缀与
+  rename 误判，这条管 hunk 头缺失与静默空文件。）
+
 **PR-68 车道内用户批准可能不同步到编排者；untracked 文件也破坏 clean-tree 假设**
 （2026-11-28 `signcert-curv6-centered-w1` 实证）：子 agent 可在车道内直接收到用户
 批准（“Run the 51-box closure”），但该消息因 UI 问题未进入编排者会话；DELIVERY
