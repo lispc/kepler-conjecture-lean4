@@ -3076,6 +3076,12 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   QR 版 `PosTree6`/`Cover6` 120–180 行；1,753 叶 partition 三检已过、重切后 ≥1,756
   重生成。**工具链分叉待裁**：NLI6 olean 只在 4.36 池、`Nli.lean` olean 只在 4.32 池。
   在飞：G2 inv 守卫重切（`c549-invguard-resplit-w1`）+ A4 探针（`c549-a4-align-probe-w1`）。
+- **A4 对齐探针（`c549-a4-align-probe-w1`，2026-11-30）**：`rfl`/`simp` 两轮 NO-GO
+  （`SJet.f (sRoot …)` whnf 把 93 节点 Fold 折到 83 层撞默认深度）；A4-align 量级
+  实测映射 **1,600–2,350 行**（手写 330–450 + 生成 1,300–1,700 + 新发现代数桥
+  80–200），拆 `sRoot.f = F549cert` + `F549cert = F549`。R3 `atn2` 恒等与 A1 `rfl` GO；
+  `lpIneqLookup` 用 `rfl` 可归约（`simp only` 不行）；4.32 路线断在 NLI6 olean 闭包
+  （非 API）。A4-align + G3 cover checker 已发车。
 - **Tsk S2 单价（`s2-unitprice-probe-w1`，2026-11-30）**：R2 的**一次性递归 λ-jet
   核内 decide** 在 113.17 s / 17.2 GiB 撞 `-M 16384` 内存阈值（`lean::memory_exception`，
   非 depth/heartbeats）⇒ cell 层 ≥30.91 h = ≥4.90× HOL；**2.23–2.76× central 对该形态
