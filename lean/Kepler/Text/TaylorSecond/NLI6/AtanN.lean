@@ -443,7 +443,7 @@ theorem atanSqMin_le_sq {V : QI} {t : ℝ} (ht : V.toQI.mem t) :
   unfold atanSqMin
   by_cases hst : (V.lo.le dZero && QR.le dZero V.hi) = true
   · rw [if_pos hst, toQ_dZero]
-    exact sq_nonneg t
+    simpa only [Rat.cast_zero] using sq_nonneg t
   · rw [if_neg hst]
     rw [toQ_min, toQ_mul, toQ_mul, Rat.cast_min]
     push_cast
@@ -686,9 +686,12 @@ theorem atanSecond_mem {V : QI} (hR : (atanR V).toQ ≤ 1) {t : ℝ}
   rw [toQI_atanSecondRaw]
   simp only [QInterval.mem]
   constructor
-  · convert (abs_le.mp hmain).1 using 2 <;> push_cast <;> ring
-  · convert le_trans (le_abs_self (-2 * t / (1 + t ^ 2) ^ 2 : ℝ)) hmain using 2 <;>
-      push_cast <;> ring
+  · have h := (abs_le.mp hmain).1
+    push_cast at h ⊢
+    exact h
+  · have h := le_trans (le_abs_self (-2 * t / (1 + t ^ 2) ^ 2 : ℝ)) hmain
+    push_cast at h ⊢
+    exact h
 
 
 /-! ## Accessor unfoldings (same shape as `Steps.lean`) -/

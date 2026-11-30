@@ -21,7 +21,7 @@ Only reused dimension-free pieces come from the 3D kit (`QR`, `QI`,
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; no `set_option`.
 -/
-import Kepler.Text.TaylorSecond.Wt0JetKit
+import Kepler.Text.TaylorSecond.Wt0W.Wt0JetKit
 import Wt0MatanData
 
 namespace Kepler.Text.TaylorSecond

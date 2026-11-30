@@ -197,8 +197,8 @@ theorem foldSegsB_sound {n : Nat} (step : List (Jet n) → NNode n → Option (J
   | [_], _ :: _, _, _, _, h => by simp [foldSegsB] at h
   | _ :: _ :: _, [], _, _, _, h => by simp [foldSegsB] at h
   | seg :: seg₂ :: segs, out :: outs, acc, root, hlen, h => by
-    have h' : foldIsB step seg acc out
-        && foldSegsB step (seg₂ :: segs) outs out root = true := h
+    have h' : (foldIsB step seg acc out
+        && foldSegsB step (seg₂ :: segs) outs out root) = true := h
     have h1 : Fold step seg acc = some out :=
       foldIsB_sound step (Bool.and_eq_true_iff.mp h' |>.1)
     have hlen' : (seg₂ :: segs).length = outs.length + 1 := by
