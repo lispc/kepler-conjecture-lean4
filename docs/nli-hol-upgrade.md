@@ -160,13 +160,25 @@ object” ↔ 我们的“每 cell 一个小 proof term”。不是逐行翻译�
 | R6 | R1 checker 不含 79 glue（wt0 cell 的另一半） | 未立卡 |
 | R7 | 6 个 matan 节点**已全部无条件**（tag 8 `dMatan`，`MatanOracle` 删除；标准三）；P9 **2.13 s/node**，cheap P3 **1.59 s/node**（−25%）；残余是 `hComp matan` Hessian 形状（PBq 520-bit、10 roundQI/node）的实测下界 | 已闭；bracket 路线到顶，再降需换表示 |
 | R8 | WKGUESB ≥4× 且非阶数可达；guard/divisor 几何是另一个研究题 | 暂停 |
-| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**（RQWUDDU 落库后 46 债 / 41 条 6D）；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **Steps 1–3 完成 2026-11-29：`NLI6.checkNLI6_sound` 标准三；small 6D decide 默认限额；3D olean byte-identical。Step 4（2026-11-29）PASS：`matanSJetN`/`checkCell6_sound` 标准三；6D 首叶 15.81 s/134 G；73 s [EST] 不成立（合成类）；264 一次性 decide 撞默认 `maxRecDepth` ⇒ Step 5 分段 fold。RQWUDDU（2026-11-29 `6d-rqwuddu-w1`）NO-GO：dih 半边 900–1200 行；eta 半件标准三；bank 真/无需 SF。**T2 `nli-dih-t2-w1`（2026-11-29）：`rqwudduClosed : bank_RQWUDDU` 标准三、零 sorryAx；kit ≈1,519 行。4.32 port 落库 2026-11-30 `d579b5ea`：delta 1 import；`nliRestRQWUDDU`/`rqwudduClosed` 标准三；根面 589；SORRIED 48→47**；TXQTPVC（2026-11-30 `txqtpvc-6d-w1`）**BLOCKED**：mirror kit 4 模块 638 行标准三；pocket 仅 γ23 支可闭，需 T5/G1-G2 solid-angle 下界（800–1200 行） |
+| R9 | **checker 只有 3D**（`Fin 3`，10 通道），而 47 债里 **42 条是 6D**（RQWUDDU 落库后 46 债 / 41 条 6D）；零新 tag 可做的下一批 = 空（除 wt0）。6D jet lift（28 通道）是结构性先决；tag 并集仅 0–8 + `matan_arm` 字段 + `dih`/变换 + 1 `ite` | **Steps 1–3 完成 2026-11-29：`NLI6.checkNLI6_sound` 标准三；small 6D decide 默认限额；3D olean byte-identical。Step 4（2026-11-29）PASS：`matanSJetN`/`checkCell6_sound` 标准三；6D 首叶 15.81 s/134 G；73 s [EST] 不成立（合成类）；264 一次性 decide 撞默认 `maxRecDepth` ⇒ Step 5 分段 fold。RQWUDDU（2026-11-29 `6d-rqwuddu-w1`）NO-GO：dih 半边 900–1200 行；eta 半件标准三；bank 真/无需 SF。**T2 `nli-dih-t2-w1`（2026-11-29）：`rqwudduClosed : bank_RQWUDDU` 标准三、零 sorryAx；kit ≈1,519 行。4.32 port 落库 2026-11-30 `d579b5ea`：delta 1 import；`nliRestRQWUDDU`/`rqwudduClosed` 标准三；根面 589；SORRIED 48→47**；TXQTPVC：`txqtpvc-6d-w1` mirror kit 638 行 + `gamma23-solidangle-w1` kit 816 行均标准三；**ERRATA** `txqtpvcPocket` 无条件 Prop 为假（修正叶带 `1.946≤dih≤2.089`）；HOL 无 T5/G1-G2 terminal，独立逐 dih 包络 NO-GO，剩余路线 = 一元四次极值 |
 | R10 | **4.36 上 wt0 leaf wrapper 已解决**：proof-only 4 hunks（`dsimp only [ctx0]` ×2 + `@checkNLI2_sound …`）；4.36 全文件 22.94 s / 274.3 G / 标准三。**消费方注意**：常量在默认深度下不可直接当项用，需 `@…` 重推或用 `hcheck0`/`hstep0` | 已闭；无需回退 4.32 |
 | R11 | **wt1 cell 1 箱 pilot NO-GO**：33.3 s vs 28.98（比值 0.694 vs 0.476）。**提限不是 Dlt 驱动**：真数据 `chk` 需 5000、全文件 8000；2e6 是 ~250× 余量；Dlt 数据化不会去掉提限（只可能省成本） | 暂不续投；重启需先解决真实数据+DC 的深度/成本 |
 
 ---
 
 ## 8. 决策与状态日志（新 → 旧；只追加，不改写）
+
+- **2026-11-30**：`gamma23-solidangle-w1` 收线 **kit GO + ERRATA + 方法级
+  NO-GO**。交付 816 行/34 声明（`Atn2Kit` 315 / `Cell3` 283 / `Pocket` 218），
+  标准三、零 sorryAx；编排者独立复编 3/3。**ERRATA**：`txqtpvc-6d-w1` 的
+  `txqtpvcPocket`（无条件 γ23>0.0171）**为假**——有理反例
+  `y=(2.60,2.40,2.38,2.79,2.40,2.39)` 给 γ23=0.012284 <0.0171（dih 出窗；
+  bank 由 disj4/5/6 成立）；修正叶 `pocketG23` 带 `1.946≤dih≤2.089`（真但薄，
+  min 0.0306、margin 0.0135，采样未证）。HOL 考古：`reference/flyspeck/` 无
+  T5/G1-G2 solid-angle terminal，TXQTPVC 是 Merge_ineq bank 条目；独立逐 dih
+  包络 NO-GO（整盒 −4.18 vs +0.0171；512 cell −0.895）；剩余路线 = 每槽
+  `R=−Δ4/√(4x1D6)` 的 2/3 变量单调性 ⇒ 一元四次极值。`nliRestTXQTPVC`
+  仍 sorry，SORRIED 46。
 
 - **2026-11-30**：`wt0-land-432-w1` 收线 **GO 并落库 `dfa7d044`**——wt0 bank
   4.32 关债。57 模块 → `Kepler/Text/TaylorSecond/Wt0W/`（除 import 外逐字节

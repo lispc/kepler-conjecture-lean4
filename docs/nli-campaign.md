@@ -2799,11 +2799,18 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   `rqwudduClosed : bank_RQWUDDU` 标准三、零 sorryAx；6d 的 `(2.725,2.726)` cover
   缺口已补（角盒扩到 2.726，`EtaBranch` 零修改复用）。但 6 条 dih-only 里只有
   **RQWUDDU** 能由裸 dih 支闭；PEMKWU/TEWNSCJ/v2400 需 gamma23/rad2X；TXQTPVC
-  （2026-11-30 `txqtpvc-6d-w1`）**BLOCKED**：bank 真（20k random + 65,536 grid + 64
-  corners 0 全六假），但 pocket（y1∈[2.477,2.544]、y4∈[2.80,2.828]、y2..y6∈[2,≈2.33]）
-  上 disjuncts 2–6 全假、仅 γ23>0.0171 真 ⇒ 需 T5/G1-G2 级 solid-angle 下界
-  （估 800–1200 行）；mirror kit 4 模块 638 行标准三、零 sorryAx，`txqtpvcPocket`
-  显式 Prop 留下。**4.32 port 已落库（2026-11-30 `d579b5ea`）**：
+  （2026-11-30 `txqtpvc-6d-w1` + `gamma23-solidangle-w1`）：bank 真，但
+  `txqtpvcPocket` **无条件 Prop 为假**——反例 `y=(2.60,2.40,2.38,2.79,2.40,2.39)`
+  给 γ23=0.012284 <0.0171（dih 出窗；bank 由 disj4/5/6 成立）⇒ **ERRATA**；
+  修正叶须带 `1.946≤dih≤2.089`（真但薄，16.6k in-window 样本 min 0.0306、
+  margin 0.0135，采样未证）。`reference/flyspeck/` **无** T5/G1-G2 solid-angle
+  terminal；TXQTPVC 是 Merge_ineq bank 条目（`ineq.hl:1241`），唯一 γ3f 下界
+  由 7 个 bank 供给 ⇒「800–1200 行 terminal」前提证伪。独立逐 dih 包络
+  **NO-GO**（整盒 −4.18 vs +0.0171；512 cell −0.895，≈310× 损失）；剩余路线
+  = 每槽 `R=−Δ4/√(4x1D6)` 的 2/3 变量单调性 ⇒ **一元四次极值**。kit **816 行/
+  34 声明**标准三（`Atn2Kit`/`Cell3`/`Pocket`）；`nliRestTXQTPVC` 仍 sorry，
+  SORRIED 46。（`Pocket.lean` docstring 的 −2.08/50×/0.04 滞后，以 DELIVERY
+  −4.18/310×/0.0135 为准。）**4.32 port 已落库（2026-11-30 `d579b5ea`）**：
   port delta = **1 行 import**（`PackingAuto21.Part01`→4.32 monolith）；
   编排者独立落库闸 4 模块 + `Nli.lean` 全 rc=0/0 error/0 sorryAx，
   `nliRestRQWUDDU`/`rqwudduClosed` 标准三，根面 589 不变；`:= sorry` 54→53
