@@ -86,6 +86,25 @@ import Kepler.Interval.Cases.CQITNPEAx3725403817
 import Kepler.Interval.Cases.C6096597438b
 import Kepler.Interval.Cases.C4717061266  -- T11 GLUE 证书顶模块（terminalv11-close-w1，2026-11-30 补粘）
 import Kepler.Interval.Cases.C8405387449  -- T11 GLUE 证书顶模块（terminalv11-close-w1，2026-11-30 补粘）
+import Kepler.Interval.Cases.C1117202051  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C1348932091delta  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C2073661826  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C2125338128M  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C2171548893  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C2485876245a  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C2485876245b  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C3078028960  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C4559601669  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C4559601669b  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C4680581274deltacayleytr0  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C4680581274deltatopissue  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C5550839403delta  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C5557288534delta  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C6184614449  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C8346775862  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C8495326405  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C8631418063  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+import Kepler.Interval.Cases.C9368433105  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
 import Kepler.TextCapstone
 
 open Classical Metric Set
@@ -3115,7 +3134,33 @@ else-True 回落（Ids 侧骨架 VACUOUS，campaign §1.1）——本车道不�
 枚举即完整证明）= 本块见 MATH 注记的 3 条；**补粘** = 见 GLUE 注记的 2 条
 （4717061266 / 8405387449）。 -/
 /-- mainEstimate 支 1/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_2125338128 : mainEstimate_2125338128 := sorry
+theorem nliT11_2125338128 : mainEstimate_2125338128 := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C2125338128MExpr).evalReal ρ
+        = Kepler.Text.deltaX (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C2125338128MExpr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C2125338128MBox ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨2432052075, -28⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C2125338128M_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  exact hpos
 
 /-- mainEstimate 支 2/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_2445657182 : mainEstimate_2445657182 := sorry
@@ -3124,7 +3169,38 @@ theorem nliT11_2445657182 : mainEstimate_2445657182 := sorry
 theorem nliT11_9096461391 : mainEstimate_9096461391 := sorry
 
 /-- mainEstimate 支 4/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_8495326405 : mainEstimate_8495326405 := sorry
+theorem nliT11_8495326405 : mainEstimate_8495326405 := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C8495326405Expr).evalReal ρ
+        = -(Kepler.Text.deltaX (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5)) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C8495326405Expr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have h0v : (2 : ℝ) * Kepler.Text.h0 = (2.52 : ℝ) := by norm_num [Kepler.Text.h0]
+  have h0w : (4 : ℝ) * Kepler.Text.h0 = (5.04 : ℝ) := by norm_num [Kepler.Text.h0]
+  simp only [h0v] at h5l h5h
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C8495326405Box ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨9728208299, -30⟩, ⟨36, 0⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨6818690079, -30⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨9728208299, -30⟩, ⟨36, 0⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C8495326405_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  have hc : (0 : ℝ) < -Kepler.Text.deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := hpos
+  show Kepler.Text.deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < (0 : ℝ)
+  linarith
 
 /-- mainEstimate 支 5/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_OMKYNLT_3336871894 : mainEstimate_OMKYNLT_3336871894 := sorry
@@ -3154,10 +3230,66 @@ theorem nliT11_3603097872 : mainEstimate_3603097872 := sorry
 theorem nliT11_2468307358 : mainEstimate_2468307358 := sorry
 
 /-- mainEstimate 支 14/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_2171548893 : mainEstimate_2171548893 := sorry
+theorem nliT11_2171548893 : mainEstimate_2171548893 := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C2171548893Expr).evalReal ρ
+        = -(Kepler.Text.deltaX (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5)) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C2171548893Expr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C2171548893Box ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨9728208299, -30⟩, ⟨2432052075, -28⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨7035371179, -29⟩, ⟨36, 0⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨9728208299, -30⟩, ⟨2432052075, -28⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨7035371179, -29⟩, ⟨36, 0⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C2171548893_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  have hc : (0 : ℝ) < -Kepler.Text.deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := hpos
+  show Kepler.Text.deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < (0 : ℝ)
+  linarith
 
 /-- mainEstimate 支 15/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_4680581274_delta_top_issue : mainEstimate_4680581274_delta_top_issue := sorry
+theorem nliT11_4680581274_delta_top_issue : mainEstimate_4680581274_delta_top_issue := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C4680581274deltatopissueExpr).evalReal ρ
+        = -(Kepler.Text.deltaX (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5)) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C4680581274deltatopissueExpr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C4680581274deltatopissueBox ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨5381355651, -29⟩, ⟨16, 0⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨9728208299, -30⟩, ⟨2432052075, -28⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨5381355651, -29⟩, ⟨16, 0⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C4680581274deltatopissue_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  have hc : (0 : ℝ) < -Kepler.Text.deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := hpos
+  show Kepler.Text.deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < (0 : ℝ)
+  linarith
 
 /-- mainEstimate 支 16/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_4680581274_delta_issue_cayleyR : mainEstimate_4680581274_delta_issue_cayleyR := sorry
@@ -3165,8 +3297,89 @@ theorem nliT11_4680581274_delta_issue_cayleyR : mainEstimate_4680581274_delta_is
 /-- mainEstimate 支 17/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_4680581274_delta_issue_cayleytr : mainEstimate_4680581274_delta_issue_cayleytr := sorry
 
+/-- Verbatim copy of goal 1 of `Kepler.Interval.Cases.C4680581274deltacayleytr0Goals`. -/
+private def nliT11_glue_g_cay0_1 : Kepler.Interval.IExpr 6 := (.sub (.const ⟨0, 0⟩) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (.mul (.mul (.const ⟨2, 0⟩) (.var 3)) (.const ⟨4, 0⟩)) (.const ⟨4, 0⟩)) (.mul (.mul (.mul (.mul (.const ⟨2, 0⟩) (.var 3)) (.var 4)) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64))) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64)))) (.mul (.mul (.neg (.const ⟨1, 0⟩)) (.mul (.mul (.const ⟨1, 0⟩) (.var 3)) (.var 3))) (.const ⟨0, 0⟩))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 5)) (.var 3)) (.const ⟨4, 0⟩))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 5)) (.var 3)) (.var 4))) (.mul (.mul (.const ⟨2, 0⟩) (.var 5)) (.mul (.mul (.const ⟨1, 0⟩) (.var 3)) (.var 3)))) (.mul (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 0)) (.var 3)) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64))) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64)))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 0)) (.var 3)) (.const ⟨4, 0⟩))) (.mul (.mul (.const ⟨2, 0⟩) (.var 0)) (.mul (.mul (.const ⟨1, 0⟩) (.var 3)) (.var 3)))) (.mul (.mul (.mul (.const ⟨4, 0⟩) (.var 0)) (.var 5)) (.var 3))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 1)) (.const ⟨4, 0⟩)) (.const ⟨4, 0⟩))) (.mul (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 1)) (.var 4)) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64))) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64)))) (.mul (.mul (.mul (.const ⟨4, 0⟩) (.var 1)) (.var 4)) (.const ⟨4, 0⟩))) (.mul (.mul (.mul (.const ⟨2, 0⟩) (.var 1)) (.var 3)) (.const ⟨0, 0⟩))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 1)) (.var 3)) (.const ⟨4, 0⟩))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 1)) (.var 3)) (.var 4))) (.mul (.mul (.mul (.const ⟨2, 0⟩) (.var 1)) (.var 5)) (.const ⟨4, 0⟩))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 1)) (.var 5)) (.var 4))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 1)) (.var 5)) (.var 3))) (.mul (.mul (.mul (.mul (.const ⟨2, 0⟩) (.var 1)) (.var 0)) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64))) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64)))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 1)) (.var 0)) (.const ⟨4, 0⟩))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 1)) (.var 0)) (.var 3))) (.mul (.mul (.neg (.const ⟨1, 0⟩)) (.mul (.mul (.const ⟨1, 0⟩) (.var 1)) (.var 1))) (.const ⟨0, 0⟩))) (.mul (.mul (.const ⟨2, 0⟩) (.mul (.mul (.const ⟨1, 0⟩) (.var 1)) (.var 1))) (.const ⟨4, 0⟩))) (.mul (.mul (.const ⟨2, 0⟩) (.mul (.mul (.const ⟨1, 0⟩) (.var 1)) (.var 1))) (.var 4))) (.mul (.mul (.mul (.mul (.const ⟨4, 0⟩) (.var 2)) (.const ⟨4, 0⟩)) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64))) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64)))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 2)) (.const ⟨4, 0⟩)) (.const ⟨4, 0⟩))) (.mul (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 2)) (.var 4)) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64))) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64)))) (.mul (.mul (.mul (.const ⟨2, 0⟩) (.var 2)) (.var 3)) (.const ⟨0, 0⟩))) (.mul (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 2)) (.var 3)) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64))) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64)))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 2)) (.var 3)) (.const ⟨4, 0⟩))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 2)) (.var 5)) (.const ⟨4, 0⟩))) (.mul (.mul (.mul (.const ⟨2, 0⟩) (.var 2)) (.var 5)) (.var 4))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 2)) (.var 5)) (.var 3))) (.mul (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 2)) (.var 0)) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64))) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64)))) (.mul (.mul (.mul (.const ⟨2, 0⟩) (.var 2)) (.var 0)) (.const ⟨4, 0⟩))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 2)) (.var 0)) (.var 3))) (.mul (.mul (.mul (.const ⟨2, 0⟩) (.var 2)) (.var 1)) (.const ⟨0, 0⟩))) (.mul (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 2)) (.var 1)) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64))) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64)))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 2)) (.var 1)) (.const ⟨4, 0⟩))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 2)) (.var 1)) (.const ⟨4, 0⟩))) (.mul (.mul (.mul (.neg (.const ⟨2, 0⟩)) (.var 2)) (.var 1)) (.var 4))) (.mul (.mul (.mul (.const ⟨4, 0⟩) (.var 2)) (.var 1)) (.var 3))) (.mul (.mul (.neg (.const ⟨1, 0⟩)) (.mul (.mul (.const ⟨1, 0⟩) (.var 2)) (.var 2))) (.const ⟨0, 0⟩))) (.mul (.mul (.mul (.const ⟨2, 0⟩) (.mul (.mul (.const ⟨1, 0⟩) (.var 2)) (.var 2))) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64))) (.div (.const ⟨301, 0⟩) (.const ⟨100, 0⟩) (-64)))) (.mul (.mul (.const ⟨2, 0⟩) (.mul (.mul (.const ⟨1, 0⟩) (.var 2)) (.var 2))) (.const ⟨4, 0⟩))))
+
+/-- Verbatim copy of goal 2 of `Kepler.Interval.Cases.C4680581274deltacayleytr0Goals`. -/
+private def nliT11_glue_g_cay0_2 : Kepler.Interval.IExpr 6 := (.sub (.const ⟨0, 0⟩) (.add (.mul (.const ⟨1, 0⟩) (.const ⟨10, 0⟩)) (.mul (.sub (.sub (.sub (.sub (.add (.add (.mul (.mul (.var 0) (.var 3)) (.add (.add (.sub (.add (.add (.neg (.var 0)) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.const ⟨4, 0⟩))) (.mul (.mul (.var 1) (.var 4)) (.add (.sub (.add (.add (.sub (.var 0) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.const ⟨4, 0⟩)))) (.mul (.mul (.var 2) (.const ⟨4, 0⟩)) (.sub (.add (.add (.sub (.add (.var 0) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.const ⟨4, 0⟩)))) (.mul (.mul (.var 1) (.var 2)) (.var 3))) (.mul (.mul (.var 0) (.var 2)) (.var 4))) (.mul (.mul (.var 0) (.var 1)) (.const ⟨4, 0⟩))) (.mul (.mul (.var 3) (.var 4)) (.const ⟨4, 0⟩))) (.neg (.const ⟨1, 0⟩)))))
+
+/-- Verbatim copy of goal 3 of `Kepler.Interval.Cases.C4680581274deltacayleytr0Goals`. -/
+private def nliT11_glue_g_cay0_3 : Kepler.Interval.IExpr 6 := (.sub (.const ⟨0, 0⟩) (.mul (.add (.sub (.add (.add (.sub (.mul (.neg (.var 1)) (.var 2)) (.mul (.var 0) (.var 3))) (.mul (.var 1) (.var 4))) (.mul (.var 2) (.const ⟨4, 0⟩))) (.mul (.var 4) (.const ⟨4, 0⟩))) (.mul (.var 0) (.add (.add (.sub (.add (.add (.neg (.var 0)) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.const ⟨4, 0⟩)))) (.neg (.const ⟨1, 0⟩))))
+
+private theorem nliT11_glue_goals_cay0 : Kepler.Interval.Cases.C4680581274deltacayleytr0Goals = [Kepler.Interval.DisjGoal.pos nliT11_glue_g_cay0_1, Kepler.Interval.DisjGoal.pos nliT11_glue_g_cay0_2, Kepler.Interval.DisjGoal.pos nliT11_glue_g_cay0_3] := rfl
+
+private theorem nliT11_glue_eval_g_cay0_1v (x1 x2 x3 x4 x5 x7 : ℝ) :
+    (nliT11_glue_g_cay0_1).evalReal ![x1, x2, x3, x4, x5, x7]
+      = -Kepler.Text.cayleytr_t11 x3 x2 x1 x7 x4 x5 (4 : ℝ) (4 : ℝ) (9.0601 : ℝ) (0 : ℝ) := by
+  dsimp only [nliT11_glue_g_cay0_1, Kepler.Interval.IExpr.evalReal, Kepler.Text.cayleytr_t11]
+  simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.cons_val_fin_one, Matrix.empty_val']
+  all_goals ring
+
+private theorem nliT11_glue_eval_g_cay0_2v (x1 x2 x3 x4 x5 x7 : ℝ) :
+    (nliT11_glue_g_cay0_2).evalReal ![x1, x2, x3, x4, x5, x7]
+      = Kepler.Text.deltaX x1 x2 x3 x4 x5 (4 : ℝ) - (10 : ℝ) := by
+  dsimp only [nliT11_glue_g_cay0_2, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX]
+  simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.cons_val_fin_one, Matrix.empty_val']
+  all_goals ring
+
+private theorem nliT11_glue_eval_g_cay0_3v (x1 x2 x3 x4 x5 x7 : ℝ) :
+    (nliT11_glue_g_cay0_3).evalReal ![x1, x2, x3, x4, x5, x7]
+      = Kepler.Text.deltaX4 x1 x2 x3 x4 x5 (4 : ℝ) := by
+  dsimp only [nliT11_glue_g_cay0_3, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX4]
+  simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.cons_val_fin_one, Matrix.empty_val']
+  all_goals ring
+
 /-- mainEstimate 支 18/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_4680581274_delta_issue_cayleytr0 : mainEstimate_4680581274_delta_issue_cayleytr0 := sorry
+theorem nliT11_4680581274_delta_issue_cayleytr0 : mainEstimate_4680581274_delta_issue_cayleytr0 := by
+  intro x1 x2 x3 x4 x5 x6 x7 x8 x9 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h h7l h7h h8l h8h h9l h9h
+  have hv635 : (2.0 : ℝ) * (1.26 : ℝ) * (2.0 : ℝ) * (1.26 : ℝ) = (6.3504 : ℝ) := by norm_num
+  have hv906 : (3.01 : ℝ) * (3.01 : ℝ) = (9.0601 : ℝ) := by norm_num
+  have hv316 : (3.166 : ℝ) * (3.166 : ℝ) = (10.023556 : ℝ) := by norm_num
+  simp only [hv635] at h1h h2h h3h h7h
+  simp only [hv906] at h4l h9l h9h
+  simp only [hv316] at h4h
+  have hx5 : x5 = (4 : ℝ) := by linarith
+  have hx6 : x6 = (4 : ℝ) := by linarith
+  have hx8 : x8 = (4 : ℝ) := by linarith
+  have hx9 : x9 = (3.01 : ℝ) * (3.01 : ℝ) := by linarith
+  rw [hv906] at hx9
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C4680581274deltacayleytr0Box ![x1, x2, x3, x4, x5, x7] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem x1
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> linarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem x2
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> linarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem x3
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> linarith [h3l, h3h]
+    · show (⟨⟨9728208299, -30⟩, ⟨10762711303, -30⟩⟩ : Kepler.Interval.DInterval).mem x4
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> linarith [h4l, h4h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem x5
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> linarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem x7
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> linarith [h7l, h7h]
+  obtain ⟨g, hg, hge⟩ := Kepler.Interval.Cases.C4680581274deltacayleytr0_pos ![x1, x2, x3, x4, x5, x7] hmem
+  rw [nliT11_glue_goals_cay0] at hg
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+  rcases hg with rfl | rfl | rfl
+  · simp only [Kepler.Interval.DisjGoal.eval] at hge
+    rw [nliT11_glue_eval_g_cay0_1v] at hge
+    refine Or.inl ?_
+    show Kepler.Text.cayleytr_t11 x3 x2 x1 x7 x4 x5 x8 x6 x9 (0 : ℝ) < (0 : ℝ)
+    rw [hx8, hx6, hx9]
+    linarith
+  · simp only [Kepler.Interval.DisjGoal.eval] at hge
+    rw [nliT11_glue_eval_g_cay0_2v] at hge
+    refine Or.inr (Or.inl ?_)
+    show (10 : ℝ) + Kepler.Text.deltaX x1 x2 x3 x4 x5 x6 * (-1 : ℝ) < (0 : ℝ)
+    rw [hx6]
+    linarith
+  · simp only [Kepler.Interval.DisjGoal.eval] at hge
+    rw [nliT11_glue_eval_g_cay0_3v] at hge
+    refine Or.inr (Or.inr ?_)
+    show Kepler.Text.deltaX4 x1 x2 x3 x4 x5 x6 * (-1 : ℝ) < (0 : ℝ)
+    rw [hx6]
+    linarith
 
 /-- mainEstimate 支 19/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_4680581274_2x : mainEstimate_4680581274_2x := sorry
@@ -3175,7 +3388,36 @@ theorem nliT11_4680581274_2x : mainEstimate_4680581274_2x := sorry
 theorem nliT11_4680581274_1x : mainEstimate_4680581274_1x := sorry
 
 /-- mainEstimate 支 21/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_5550839403_delta : mainEstimate_5550839403_delta := sorry
+theorem nliT11_5550839403_delta : mainEstimate_5550839403_delta := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C5550839403deltaExpr).evalReal ρ
+        = Kepler.Text.deltaX (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C5550839403deltaExpr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have h0v : (2 : ℝ) * Kepler.Text.h0 = (2.52 : ℝ) := by norm_num [Kepler.Text.h0]
+  have h0w : (4 : ℝ) * Kepler.Text.h0 = (5.04 : ℝ) := by norm_num [Kepler.Text.h0]
+  simp only [h0v] at h6l h6h
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C5550839403deltaBox ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨9728208299, -30⟩, ⟨2432052075, -28⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨9728208299, -30⟩, ⟨13531831337, -30⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C5550839403delta_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  exact hpos
 
 /-- mainEstimate 支 22/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_5550839403 : mainEstimate_5550839403 := sorry
@@ -3247,25 +3489,169 @@ theorem nliT11_8405387449 : mainEstimate_8405387449 := by
     linarith
 
 /-- mainEstimate 支 24/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_9368433105 : mainEstimate_9368433105 := sorry
+theorem nliT11_9368433105 : mainEstimate_9368433105 := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C9368433105Expr).evalReal ρ
+        = Kepler.Text.deltaX4 (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C9368433105Expr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX4]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have h0v : (2 : ℝ) * Kepler.Text.h0 = (2.52 : ℝ) := by norm_num [Kepler.Text.h0]
+  have h0w : (4 : ℝ) * Kepler.Text.h0 = (5.04 : ℝ) := by norm_num [Kepler.Text.h0]
+  simp only [h0v] at h6l h6h
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C9368433105Box ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨9728208299, -30⟩, ⟨13531831337, -30⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨6818690079, -30⟩, ⟨2432052075, -28⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C9368433105_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  exact hpos
 
 /-- mainEstimate 支 25/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_5557288534_delta : mainEstimate_5557288534_delta := sorry
+theorem nliT11_5557288534_delta : mainEstimate_5557288534_delta := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C5557288534deltaExpr).evalReal ρ
+        = Kepler.Text.deltaX (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C5557288534deltaExpr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C5557288534deltaBox ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨9728208299, -30⟩, ⟨2432052075, -28⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨9728208299, -30⟩, ⟨730815529, -26⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C5557288534delta_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  exact hpos
 
 /-- mainEstimate 支 26/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_5557288534 : mainEstimate_5557288534 := sorry
 
 /-- mainEstimate 支 27/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_1348932091_delta : mainEstimate_1348932091_delta := sorry
+theorem nliT11_1348932091_delta : mainEstimate_1348932091_delta := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C1348932091deltaExpr).evalReal ρ
+        = Kepler.Text.deltaX (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C1348932091deltaExpr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C1348932091deltaBox ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨6818690079, -30⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨9728208299, -30⟩, ⟨730815529, -26⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C1348932091delta_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  exact hpos
 
 /-- mainEstimate 支 28/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_1348932091 : mainEstimate_1348932091 := sorry
 
 /-- mainEstimate 支 29/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_2073661826 : mainEstimate_2073661826 := sorry
+theorem nliT11_2073661826 : mainEstimate_2073661826 := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C2073661826Expr).evalReal ρ
+        = -(Kepler.Text.deltaX4 (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5)) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C2073661826Expr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX4]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have h0v : (2 : ℝ) * Kepler.Text.h0 = (2.52 : ℝ) := by norm_num [Kepler.Text.h0]
+  have h0w : (4 : ℝ) * Kepler.Text.h0 = (5.04 : ℝ) := by norm_num [Kepler.Text.h0]
+  simp only [h0w] at h4l h4h
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C2073661826Box ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨1691478917, -27⟩, ⟨27274760317, -30⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨6818690079, -30⟩, ⟨2432052075, -28⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C2073661826_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  have hc : (0 : ℝ) < -Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := hpos
+  show Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < (0 : ℝ)
+  linarith
 
 /-- mainEstimate 支 30/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
-theorem nliT11_6184614449 : mainEstimate_6184614449 := sorry
+theorem nliT11_6184614449 : mainEstimate_6184614449 := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C6184614449Expr).evalReal ρ
+        = -(Kepler.Text.deltaX4 (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5)) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C6184614449Expr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX4]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have h0v : (2 : ℝ) * Kepler.Text.h0 = (2.52 : ℝ) := by norm_num [Kepler.Text.h0]
+  have h0w : (4 : ℝ) * Kepler.Text.h0 = (5.04 : ℝ) := by norm_num [Kepler.Text.h0]
+  simp only [h0v] at h1l h1h h2l h2h h3l h3h h5l h5h h6l h6h
+  simp only [h0w] at h4l h4h
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C6184614449Box ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨11693048463, -30⟩, ⟨27274760317, -30⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C6184614449_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  have hc : (0 : ℝ) < -Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := hpos
+  show Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < (0 : ℝ)
+  linarith
 
 /-- mainEstimate 支 31/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_5202826650_a : mainEstimate_5202826650_a := sorry
@@ -3274,10 +3660,91 @@ theorem nliT11_5202826650_a : mainEstimate_5202826650_a := sorry
 theorem nliT11_4821120729 : mainEstimate_4821120729 := sorry
 
 /-- mainEstimate 支 33/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
-theorem nliT11_8631418063 : mainEstimate_8631418063 := sorry
+theorem nliT11_8631418063 : mainEstimate_8631418063 := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C8631418063Expr).evalReal ρ
+        = Kepler.Text.deltaX4 (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C8631418063Expr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX4]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have h0v : (2 : ℝ) * Kepler.Text.h0 = (2.52 : ℝ) := by norm_num [Kepler.Text.h0]
+  have h0w : (4 : ℝ) * Kepler.Text.h0 = (5.04 : ℝ) := by norm_num [Kepler.Text.h0]
+  simp only [h0v] at h1l h1h h2l h2h h3l h3h
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C8631418063Box ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨9728208299, -30⟩, ⟨16457482529, -30⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C8631418063_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  exact hpos
+
+/-- Verbatim copy of goal 1 of `Kepler.Interval.Cases.C8346775862Goals`. -/
+private def nliT11_glue_g_C8346775862_1 : Kepler.Interval.IExpr 6 := (.sub (.const ⟨0, 0⟩) (.add (.mul (.const ⟨1, 0⟩) (.const ⟨200, 0⟩)) (.mul (.sub (.sub (.sub (.sub (.add (.add (.mul (.mul (.var 0) (.var 3)) (.add (.add (.sub (.add (.add (.neg (.var 0)) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5))) (.mul (.mul (.var 1) (.var 4)) (.add (.sub (.add (.add (.sub (.var 0) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5)))) (.mul (.mul (.var 2) (.var 5)) (.sub (.add (.add (.sub (.add (.var 0) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5)))) (.mul (.mul (.var 1) (.var 2)) (.var 3))) (.mul (.mul (.var 0) (.var 2)) (.var 4))) (.mul (.mul (.var 0) (.var 1)) (.var 5))) (.mul (.mul (.var 3) (.var 4)) (.var 5))) (.neg (.const ⟨1, 0⟩)))))
+
+private def nliT11_glue_g_C8346775862_2 : Kepler.Interval.IExpr 6 := (.sub (.const ⟨0, 0⟩) (.add (.sub (.add (.add (.sub (.mul (.neg (.var 1)) (.var 2)) (.mul (.var 0) (.var 3))) (.mul (.var 1) (.var 4))) (.mul (.var 2) (.var 5))) (.mul (.var 4) (.var 5))) (.mul (.var 0) (.add (.add (.sub (.add (.add (.neg (.var 0)) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5)))))
+
+private theorem nliT11_glue_goals_C8346775862 : Kepler.Interval.Cases.C8346775862Goals = [Kepler.Interval.DisjGoal.pos nliT11_glue_g_C8346775862_1, Kepler.Interval.DisjGoal.pos nliT11_glue_g_C8346775862_2] := rfl
+
+private theorem nliT11_glue_eval_g_C8346775862_1v (y1 y2 y3 y4 y5 y6 : ℝ) :
+    (nliT11_glue_g_C8346775862_1).evalReal ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] = Kepler.Text.deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) - (200 : ℝ) := by
+  dsimp only [nliT11_glue_g_C8346775862_1, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX, Kepler.Text.deltaX4]
+  simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.cons_val_fin_one, Matrix.empty_val']
+  all_goals ring
+
+private theorem nliT11_glue_eval_g_C8346775862_2v (y1 y2 y3 y4 y5 y6 : ℝ) :
+    (nliT11_glue_g_C8346775862_2).evalReal ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] = -Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := by
+  dsimp only [nliT11_glue_g_C8346775862_2, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX, Kepler.Text.deltaX4]
+  simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.cons_val_fin_one, Matrix.empty_val']
+  all_goals ring
 
 /-- mainEstimate 支 34/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
-theorem nliT11_8346775862 : mainEstimate_8346775862 := sorry
+theorem nliT11_8346775862 : mainEstimate_8346775862 := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have h0v : (2 : ℝ) * Kepler.Text.h0 = (2.52 : ℝ) := by norm_num [Kepler.Text.h0]
+  have h0w : (4 : ℝ) * Kepler.Text.h0 = (5.04 : ℝ) := by norm_num [Kepler.Text.h0]
+  simp only [h0v] at h1l h1h h2l h2h h3l h3h
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C8346775862Box ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨9728208299, -30⟩, ⟨16457482529, -30⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  obtain ⟨g, hg, hge⟩ := Kepler.Interval.Cases.C8346775862_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [nliT11_glue_goals_C8346775862] at hg
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+  rcases hg with rfl | rfl
+  · simp only [Kepler.Interval.DisjGoal.eval] at hge
+    rw [nliT11_glue_eval_g_C8346775862_1v] at hge
+    refine Or.inl ?_
+    show (200 : ℝ) < Kepler.Text.deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
+    linarith
+  · simp only [Kepler.Interval.DisjGoal.eval] at hge
+    rw [nliT11_glue_eval_g_C8346775862_2v] at hge
+    refine Or.inr ?_
+    show Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < (0 : ℝ)
+    linarith
 
 /-- mainEstimate 支 35/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
 theorem nliT11_6762190381 : mainEstimate_6762190381 := sorry
@@ -3503,8 +3970,57 @@ theorem nliT11_3665919985 : mainEstimate_3665919985 := sorry
 /-- mainEstimate 支 89/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_6601228004 : mainEstimate_6601228004 := sorry
 
+/-- Verbatim copy of goal 1 of `Kepler.Interval.Cases.C3078028960Goals`. -/
+private def nliT11_glue_g_C3078028960_1 : Kepler.Interval.IExpr 6 := (.sub (.const ⟨0, 0⟩) (.add (.add (.sub (.sub (.add (.mul (.neg (.var 0)) (.var 3)) (.mul (.var 1) (.var 4))) (.mul (.var 2) (.var 4))) (.mul (.var 1) (.var 5))) (.mul (.var 2) (.var 5))) (.mul (.var 3) (.add (.add (.sub (.add (.add (.neg (.var 0)) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5)))))
+
+private def nliT11_glue_g_C3078028960_2 : Kepler.Interval.IExpr 6 := (.sub (.const ⟨0, 0⟩) (.add (.mul (.const ⟨1, 0⟩) (.const ⟨20, 0⟩)) (.mul (.sub (.sub (.sub (.sub (.add (.add (.mul (.mul (.var 0) (.var 3)) (.add (.add (.sub (.add (.add (.neg (.var 0)) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5))) (.mul (.mul (.var 1) (.var 4)) (.add (.sub (.add (.add (.sub (.var 0) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5)))) (.mul (.mul (.var 2) (.var 5)) (.sub (.add (.add (.sub (.add (.var 0) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5)))) (.mul (.mul (.var 1) (.var 2)) (.var 3))) (.mul (.mul (.var 0) (.var 2)) (.var 4))) (.mul (.mul (.var 0) (.var 1)) (.var 5))) (.mul (.mul (.var 3) (.var 4)) (.var 5))) (.neg (.const ⟨1, 0⟩)))))
+
+private theorem nliT11_glue_goals_C3078028960 : Kepler.Interval.Cases.C3078028960Goals = [Kepler.Interval.DisjGoal.pos nliT11_glue_g_C3078028960_1, Kepler.Interval.DisjGoal.pos nliT11_glue_g_C3078028960_2] := rfl
+
+private theorem nliT11_glue_eval_g_C3078028960_1v (y1 y2 y3 y4 y5 y6 : ℝ) :
+    (nliT11_glue_g_C3078028960_1).evalReal ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] = -Kepler.Text.deltaX1_t11 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := by
+  dsimp only [nliT11_glue_g_C3078028960_1, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX1_t11, Kepler.Text.deltaX]
+  simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.cons_val_fin_one, Matrix.empty_val']
+  all_goals ring
+
+private theorem nliT11_glue_eval_g_C3078028960_2v (y1 y2 y3 y4 y5 y6 : ℝ) :
+    (nliT11_glue_g_C3078028960_2).evalReal ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] = Kepler.Text.deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) - (20 : ℝ) := by
+  dsimp only [nliT11_glue_g_C3078028960_2, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX1_t11, Kepler.Text.deltaX]
+  simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.cons_val_fin_one, Matrix.empty_val']
+  all_goals ring
+
 /-- mainEstimate 支 90/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_3078028960 : mainEstimate_3078028960 := sorry
+theorem nliT11_3078028960 : mainEstimate_3078028960 := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C3078028960Box ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨9728208299, -30⟩, ⟨16457482529, -30⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  obtain ⟨g, hg, hge⟩ := Kepler.Interval.Cases.C3078028960_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [nliT11_glue_goals_C3078028960] at hg
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+  rcases hg with rfl | rfl
+  · simp only [Kepler.Interval.DisjGoal.eval] at hge
+    rw [nliT11_glue_eval_g_C3078028960_1v] at hge
+    refine Or.inl ?_
+    show Kepler.Text.deltaX1_t11 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < (0 : ℝ)
+    linarith
+  · simp only [Kepler.Interval.DisjGoal.eval] at hge
+    rw [nliT11_glue_eval_g_C3078028960_2v] at hge
+    refine Or.inr ?_
+    show (20 : ℝ) < Kepler.Text.deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
+    linarith
 
 /-- mainEstimate 支 91/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_1347067436 : mainEstimate_1347067436 := sorry
@@ -3524,20 +4040,178 @@ theorem nliT11_4887115291 : mainEstimate_4887115291 := sorry
 /-- mainEstimate 支 96/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7175074394 : mainEstimate_7175074394 := sorry
 
+/-- Verbatim copy of goal 1 of `Kepler.Interval.Cases.C2485876245bGoals`. -/
+private def nliT11_glue_g_C2485876245b_1 : Kepler.Interval.IExpr 6 := (.sub (.const ⟨0, 0⟩) (.mul (.add (.sub (.add (.add (.sub (.mul (.neg (.var 1)) (.var 2)) (.mul (.var 0) (.var 3))) (.mul (.var 1) (.var 4))) (.mul (.var 2) (.var 5))) (.mul (.var 4) (.var 5))) (.mul (.var 0) (.add (.add (.sub (.add (.add (.neg (.var 0)) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5)))) (.neg (.const ⟨1, 0⟩))))
+
+private def nliT11_glue_g_C2485876245b_2 : Kepler.Interval.IExpr 6 := (.sub (.const ⟨0, 0⟩) (.sub (.sub (.sub (.sub (.add (.add (.mul (.mul (.var 0) (.var 3)) (.add (.add (.sub (.add (.add (.neg (.var 0)) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5))) (.mul (.mul (.var 1) (.var 4)) (.add (.sub (.add (.add (.sub (.var 0) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5)))) (.mul (.mul (.var 2) (.var 5)) (.sub (.add (.add (.sub (.add (.var 0) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5)))) (.mul (.mul (.var 1) (.var 2)) (.var 3))) (.mul (.mul (.var 0) (.var 2)) (.var 4))) (.mul (.mul (.var 0) (.var 1)) (.var 5))) (.mul (.mul (.var 3) (.var 4)) (.var 5))))
+
+private theorem nliT11_glue_goals_C2485876245b : Kepler.Interval.Cases.C2485876245bGoals = [Kepler.Interval.DisjGoal.pos nliT11_glue_g_C2485876245b_1, Kepler.Interval.DisjGoal.pos nliT11_glue_g_C2485876245b_2] := rfl
+
+private theorem nliT11_glue_eval_g_C2485876245b_1v (y1 y2 y3 y4 y5 y6 : ℝ) :
+    (nliT11_glue_g_C2485876245b_1).evalReal ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] = Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := by
+  dsimp only [nliT11_glue_g_C2485876245b_1, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX4, Kepler.Text.deltaX]
+  simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.cons_val_fin_one, Matrix.empty_val']
+  all_goals ring
+
+private theorem nliT11_glue_eval_g_C2485876245b_2v (y1 y2 y3 y4 y5 y6 : ℝ) :
+    (nliT11_glue_g_C2485876245b_2).evalReal ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] = -Kepler.Text.deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := by
+  dsimp only [nliT11_glue_g_C2485876245b_2, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX4, Kepler.Text.deltaX]
+  simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.cons_val_fin_one, Matrix.empty_val']
+  all_goals ring
+
 /-- mainEstimate 支 97/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_2485876245b : mainEstimate_2485876245b := sorry
+theorem nliT11_2485876245b : mainEstimate_2485876245b := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C2485876245bBox ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨9728208299, -30⟩, ⟨27274760317, -30⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨2432052075, -28⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  obtain ⟨g, hg, hge⟩ := Kepler.Interval.Cases.C2485876245b_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [nliT11_glue_goals_C2485876245b] at hg
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+  rcases hg with rfl | rfl
+  · simp only [Kepler.Interval.DisjGoal.eval] at hge
+    rw [nliT11_glue_eval_g_C2485876245b_1v] at hge
+    refine Or.inl ?_
+    exact hge
+  · simp only [Kepler.Interval.DisjGoal.eval] at hge
+    rw [nliT11_glue_eval_g_C2485876245b_2v] at hge
+    refine Or.inr ?_
+    show Kepler.Text.deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < (0 : ℝ)
+    linarith
 
 /-- mainEstimate 支 98/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_2485876245a : mainEstimate_2485876245a := sorry
+theorem nliT11_2485876245a : mainEstimate_2485876245a := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C2485876245aExpr).evalReal ρ
+        = Kepler.Text.deltaX4 (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C2485876245aExpr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX4]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C2485876245aBox ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨9, 0⟩, ⟨27274760317, -30⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C2485876245a_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  exact hpos
 
 /-- mainEstimate 支 99/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_4559601669b : mainEstimate_4559601669b := sorry
+theorem nliT11_4559601669b : mainEstimate_4559601669b := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C4559601669bExpr).evalReal ρ
+        = -(Kepler.Text.deltaX4 (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5)) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C4559601669bExpr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX4]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C4559601669bBox ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨9728208299, -30⟩, ⟨2432052075, -28⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C4559601669b_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  have hc : (0 : ℝ) < -Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := hpos
+  show Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < (0 : ℝ)
+  linarith
 
 /-- mainEstimate 支 100/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_4559601669 : mainEstimate_4559601669 := sorry
+theorem nliT11_4559601669 : mainEstimate_4559601669 := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C4559601669Expr).evalReal ρ
+        = -(Kepler.Text.deltaX4 (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5)) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C4559601669Expr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX4]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C4559601669Box ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨9728208299, -30⟩, ⟨16457482529, -30⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C4559601669_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  have hc : (0 : ℝ) < -Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := hpos
+  show Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < (0 : ℝ)
+  linarith
 
 /-- mainEstimate 支 101/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_1117202051 : mainEstimate_1117202051 := sorry
+theorem nliT11_1117202051 : mainEstimate_1117202051 := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C1117202051Expr).evalReal ρ
+        = -(Kepler.Text.deltaX4 (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5)) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C1117202051Expr, Kepler.Interval.IExpr.evalReal, Kepler.Text.deltaX4]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C1117202051Box ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
+    · show (⟨⟨9728208299, -30⟩, ⟨2432052075, -28⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C1117202051_pos ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
+  rw [heval] at hpos
+  have hc : (0 : ℝ) < -Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := hpos
+  show Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < (0 : ℝ)
+  linarith
 
 set_option maxHeartbeats 1000000 in
 /-- mainEstimate 支 102/109（terminal.hl 清单序）；接口预留 MATH-REDUCE：num1 顶点极小 +52.512319（campaign §1.9 MATH-REDUCE）. -/
