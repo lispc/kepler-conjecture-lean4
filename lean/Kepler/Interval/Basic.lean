@@ -78,7 +78,7 @@
 
   Downstream wiring: `Kepler.lean` (import), `docs/module-map.md`.
 -/
-import Mathlib
+import Kepler.Interval.TskPrelude
 
 namespace Kepler.Interval
 
