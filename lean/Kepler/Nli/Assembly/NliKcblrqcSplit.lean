@@ -31,7 +31,13 @@ ineq，RECON §1.1 ①a/①b：5735387903=lo / 5490182221=hi；①c 非三角=25
 合取原子=30 ≠ 28，且 24 条 id 的行级映射未盘点，RECON §8）；3 条 azim id
 与原子精确对位见下注记。前台证明 = 30 原子纯组合（位置分派，零新数学）。
 接口预留（收尾车道，本车道不证明）：**切片① 2570626711 半边** =
-`nliKcblrqcAzimNontri`（证书幸存 legacy 位 C2570626711p200，接线+粘合）。 -/
+`nliKcblrqcAzimNontri`。勘误（2026-11-30，`kcblrqc-slice1-w1`）：原注记「证书
+幸存 legacy 位 C2570626711p200，接线+粘合」**不成立**——幸存的 p200 是 279 叶
+角子盒小样（y1-3∈[2.455,2.52]、y4 钉死、y5-6∈[2.39,2.52]），非全案盒
+[2,2.52]³×{2.52}×[2,2.52]² 覆盖；且前台体是几何层陈述，HOL 桥四件
+（CONTRAVENING_AZIM_DART_EQ_DIH_Y 等）Lean 树全零命中。闭合需全量重发
+（农场级 [EST]）或区域结构化新数学 + 几何桥，详见
+`~/c17_backup/lane_snapshots/kcblrqc-slice1-w1/DELIVERY.md` §3。 -/
 /-- 切片①a：三角面 azim 下界 ↔ 机器 ineq `5735387903`（ineq.hl:2710-2717）。 -/
 theorem nliKcblrqcAzimTriLo :
   ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)) (y : V3 × V3), Contravening V →

@@ -2872,6 +2872,15 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   `ox3q1h-linarith-w1`（§1.7 endgame 分支点名的 46 线性 linarith）/ `terminalv11-close-w1`
   （§1.9 census 路由的 3 MATH-REDUCE + 2 GLUE）/ `kcblrqc-slice1-w1`（切片①
   `nliKcblrqcAzimNontri` ↔ `2570626711`，legacy 证书 `C2570626711p200.lean` 接线）。
+- **勘误（同日 `kcblrqc-slice1-w1` 收线）**：切片①判 **UNRESOLVED 停手**（零改动）——
+  「接线」路线不成立：`C2570626711p200` 是 **279 叶角子盒小样**（`0588df21f`
+  「全量 1,880,802 叶——只做小样」；y1-3∈[2.455,2.52]、y4 钉死、y5-6∈[2.39,2.52]），
+  非全案盒 [2,2.52]³×{2.52}×[2,2.52]² 覆盖；且前台体是几何层陈述，HOL 桥四件
+  （`CONTRAVENING_AZIM_DART_EQ_DIH_Y` 等）Lean 树全零命中。闭合两条现实路径
+  （全量重发 ≈10,800 CPU·h 级 [EST] / 区域结构化 + 几何桥新数学）见快照
+  `kcblrqc-slice1-w1/DELIVERY.md` §3；`NliKcblrqcSplit.lean` 接口注记已 comment-only
+  勘误（编排者链复编 rc=0、根面 `b2b6ebff…` 不变）。三件可闭项实为两件
+  （ox3q1h 46 + terminalv11 5 仍在飞）。
 
 ---
 
