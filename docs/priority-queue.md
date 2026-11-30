@@ -33,13 +33,13 @@
   （`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；
   口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
   入锥。债务轴看 SORRIED/AXIOM，不看树大小。
-- **SORRIED 472（2026-11-30 声明级，`t11-engine-leaf-w1`：19 条 T11 ENGINE-LEAF 真证落库 `786332a9`；前值 `c25ef645` 491）
-  = Assembly 472 + Text 0**；文件直挂口径同为 472（`Nli.lean` 442 + `NliKcblrqcSplit.lean` 30，
+- **SORRIED 471（2026-12-01 声明级，`c549-g5-assembly-w1`：`nliLp_5490182221` 真证落库 `7a948d74`；前值 `786332a9` 472）
+  = Assembly 471 + Text 0**；文件直挂口径同为 471（`Nli.lean` 441 + `NliKcblrqcSplit.lean` 30，
   `declaration uses sorry` 警告精确吻合）。
   构成：37 `nliRest*` + 4 `nliTsk*` + 4 直挂（`nliKcblrqcIneqDef` / `nliLpIneqs` /
-  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **426 未闭子债**
-  （184 Ox γ4 + 127 LP + 85 T11 + 30 Kc）+ 1 hLP；已真证子债 70 条
-  （46 Ox 线性 + 24 T11）。
+  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **425 未闭子债**
+  （184 Ox γ4 + 126 LP + 85 T11 + 30 Kc）+ 1 hLP；已真证子债 71 条
+  （46 Ox 线性 + 24 T11 + 1 LP）。
   **桩口径注（`nli-debt-atlas-w1`，2026-11-30）**：机读台账 472 = 37 rest + 4 Tsk +
   **5 `*Ids` 桩** + 426 子债；与本节「4 直挂 + 1 hLP」总额同、成员不同（4 直挂由
   `*Ids`/子债装配、hLP 为 `:= by sorry`，均非 `:= sorry` 桩）——**两种分解不可互换**。
@@ -408,6 +408,10 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+
+- **2026-12-01（`c549-g5-assembly-w1` 收线落库 `7a948d74`：`nliLp_5490182221` 真证；SORRIED 472→471；编排者亲跑 `#print axioms` 标准三）**：22 文件 +41,528/−1（A4-align 三件适配 G4 舰队 QR 编码 + `AlignGen` 一次证成 node-82 参数化 fold + 16 Shard 装配 1,983 叶 + `Close.hleaf549` + `Nli.lean:4980` 接线，陈述行逐字冻结）。`Nli.lean` 4.32 岛编译 rc=0（253 s / 11.07 GB），`declaration uses sorry` 警告 **442→441**；编排者亲跑 `#print axioms Kepler.Assembly.nliLp_5490182221` 与 `Close.hleaf549` 均返回 `[propext, Classical.choice, Quot.sound]`、零 `sorryAx`、零 `native_decide`。快照 `~/c17_backup/lane_snapshots/c549-g5-assembly-w1/`（SHA 29/29 OK、0 symlink）。**里程碑**：6D NLI6 完整全链（G0→G4 1,983 叶→Cover 树→StmtBridge→G5 接线）首次端到端闭合主仓 `Nli.lean` 债务（472→471）。
+
+- **2026-12-01（`ox-g4-recon-w1` 收线：Ox γ4 184 条机制全 GO 但族级叶舰队 NO-GO；角点表 P0→S5 保持 rank 1，新武器转攻 `chain_idx2` blocker）**：零 Lean、主仓 tracked 零改动；快照 `~/c17_backup/lane_snapshots/ox-g4-recon-w1/`（15 文件、0 symlink）。① **族结构**：184 条 = 138 plain + 46 half/bump，48 盒形、6 自由维，每条均有 4 个全宽维 `[2, 2·hminus]`；**顺带钉死** azure `dihatn_x` ≡ Lean `dihY`（2000/2000 点 0 差），解除 WKGUESB 发射面遗留风险。② **叶舰队标定**：机制全 GO（零新 checker 节点，407 节点 DAG），但忠实 `jet6_v2` 搜索 idx 2 触 3k 帽（75% 闭率，估 4–6k 叶）、idx 1 触 1.5k 帽（28% 闭率）⇒ 无便宜子集，族级投影 **≥100 万叶 / 13k–90k CPU·h（60–420 墙日）** ⇒ **族级排产 NO-GO（基线口径）**；混合路线压平面轮 4 单轴 3/3 变号（复现 route C 翻车）⇒ PAUSE。③ **排名与首发工单**：**角点表 P0→S5 保持 rank 1**，但 critical path = S2a `chain_idx2` 符号证书；建议 **`ox-chainidx2-fleet-w1`** 用 NLI6 舰队直解 `chain_idx2` blocker（单盒 2k–6k 叶 ≈ 25–75 CPU·h ≈ 1–2 墙日，先 500 叶探针定带）。待用户裁决。
 
 - **2026-12-01（`lp-r1-recipe-recon-w1` 收线：R1 零新 checker 数学——`LPFarkas.lean` 已在库已真证；G5 缺不等式引理 = 0；split 9/10 型全量闭合）**：零 Lean、主仓 tracked 零改动；快照 `~/c17_backup/lane_snapshots/lp-r1-recipe-recon-w1/`（RECON.md + Evidence.md + logs/ + samples/ + scripts/ + SHA256SUMS，43/43 OK、0 symlink）。① **核心突破（R1 规格）**：可行支证书语义 = Farkas 形（main 行是 contravening 条件件，乘子全量实测全非负 ≤48 bit），内核 checker 已在库已真证（`LPFarkas.lean:301-484` `farkasCheckCol` + soundness + `decimal_scale_le_iff`），189 条 infeasible 支是同构先例 ⇒ **R1 零新 checker 数学，新增工作全在数据与桥层**。② **G5 逐族盘点（182 族）**：A 已在库直连 37 族（55.13%）、B 缺陈述桥 142 族（43.24%，`LpIneqProps.lean:134-189` 127 条已是 y-空间数值线性形，无近似计算，难度下调）、B* 3 族（1.63% 对账 UNRESOLVED）、**C 缺不等式引理 = 0**；G5 估 5,600–10,000 行 [EST]；全量扫出 216 族 / 31,986,091 实例行（742.5 行/终端，未解析 = 0）。③ **Split 全量闭合**：24,656 split 节点，**9/10 型在用（hex = 0）**，478 多终端图，最大图 9,080 终端、树深 32。④ **`10^p` 扫描**：乘子 max 48 bit，精度 p3=48.8%/p4=35.4%/p5=13.9%/p6=1.9%/p7=0.08%；操作数界 own-p ≤144 bit；最小可行 p = 证书自带 p。⑤ **建议首发 Lean pilot**：`lp-recipe-pilot-w1`（相 A 纯算术 `decide` 定标 ≤60 s + 标准三；相 B 该终端族集 G5 spike 回填行数表；工单与 6 维 PARITY CARD 要点见 RECON §4.4）。待用户裁决。
 
