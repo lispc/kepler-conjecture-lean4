@@ -383,6 +383,10 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（Tsk 路线 A 发车：`tsk-iyouobf-sharp-recon-w1` 侦查；用户明批「Tsk A recon：发」）**：
+  ① **对象**：`nliTskIYOUOBFsharpv2`（四条 open Tsk 最便宜）；route 定理 `bank_TSKAJXYIYOUOBFsharpv2_of_reduce` 已在库（`Gamma4SharpRoute.lean:76`），只剩 `hmono`（y2/y3/y5/y6 单调，min ∂=0.1314）与 `h2d`（二维非负，min=0 恰在已证锚 `gamma4_at_sqrt8`）两槽。
+  ② **任务**：`Gamma4Feed` 8 模块复用地图（file:line）、hmono/h2d 逐槽证明路径与行数 [EST]、工具链/落点、close 车道拆分建议；GO 判据 = 两槽合计 ≤1,200 行且复用 ≥50%；零落库、≤6 次编译探针、主仓零改动。
+  ③ 已发消息（与 SendMessage 同批）。
 - **2026-11-30（C549 G5 前置双车道发车：cover 树 1,983 + 陈述桥 A1/A2/A3；与 G4 并行）**：
   ① **`c549-cover-tree-1983-w1`**：v2 叶表 → 16 shard `PosTree6` 子树 + 顶层 16 叶树（叶证明抽象假设，不依赖 G4、不碰 `sRoot`）；`coversB`/`covers_point` 全证；主闸 4.32；逐 shard 成本表（>60 s/>4 GB 再分）。
   ② **`c549-stmt-bridge-w1`**：A3 `deltaX ≥ 128 > 0` 于 `[4,3969/625]^6`（HOL `Inequalities.hl:157` 移植，120–300 行）+ 桥 `dihAtn (y²) = dihY y` 与 `c549_bank_bridge`（叶定理 → `lpIneqStatement_089` 方向）；双工具链闸；标准三。
