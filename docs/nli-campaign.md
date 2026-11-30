@@ -2939,14 +2939,17 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   `recurse.cc:539-553` + 断点对位非中心切，实测 r=0.5 38,768 次 / 非中心 ~4,700 次；
   setRad2/Δ126/Δ135 生产 0 使用）；③ 叶层极便宜（**一阶均值形式 + 精确二阶误差项**，
   `informal_taylor.hl:118-155`——C549 `dihatn_x−1.893` 整域 [2,2.52]⁶ **一箱闭合、
-  0 次二分**）。
+  0 次二分**；**ERRATA 2（2026-11-30 `mv2-onebox-pilot-w1`）：该「一箱」= `azure/ineqs.txt`
+  prep 注册表行数误读（prep 层无二分 ≠ 证书一箱）；HOL 验证时重跑搜索，真实叶数
+  UNRESOLVED；本通道族一箱为数学不可能，见 §1.32**）。
 - **否定性事实**：生产搜索器 `try_mono = failwith "not implemented"`
   （`informal_search.hl:129-130`）——mono/convex/glue 只有验证器侧支持，
   **final 生产证书无 mono 步**；dispatch 的 `CARTOM` 全 reference 零命中
   （UNRESOLVED，需外部版本对照）；AFP 侧纯组合枚举、零区间机制。
-- **四族判定**：C549 **OVER-BAND**（HOL **1 cell**/1,726 s——ERRATA：pq 旧口径
+- **四族判定**：C549 **OVER-BAND 待重判**（HOL **1 cell**/1,726 s——ERRATA：pq 旧口径
   「4 cells」系 `FormalVerifier.tex:412` 精度参数列 pp=4 误读，「mono/convex
-  per-cell 递归」之说不成立）；WKGUESB 叶轴 OVER-BAND 427×、D5 4.07× 近带
+  per-cell 递归」之说不成立；**ERRATA 2（`mv2-onebox-pilot-w1`）：「1 cell」
+  亦作废，HOL 真实叶数 UNRESOLVED，见 §1.32**）；WKGUESB 叶轴 OVER-BAND 427×、D5 4.07× 近带
   （**ERRATA**：「256.8 CPU·h」与两轮实测 194.30/383.32 h 不吻合，出处 UNRESOLVED，
   实测 `data/wkguesb_urban_times.txt`）；LP 结构性不可比（HOL 15 h/404 MB vs
   794.8 CPU·h；磁盘 b2 口径 ≈17 GB 非 ≥1.2 TB，D5 ~53×）；Tsk 时间轴 WITHIN-BAND（2.31×→1.37–1.66× [EST]，
@@ -3001,6 +3004,35 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   不等式证书全 `:= sorry`（`2570626711` 仍只 p200 279/1,880,802 叶）；
   几何桥与 p200 覆盖缺口互相独立，不可互当借口。
 - **同源边界**：`nliLp_2570626711` 只到件 IV 假设层；件 I/II/III 与它无关。
+
+## 1.32 order-2 均值形式一箱试点与 C549 卡勘误（`mv2-onebox-pilot-w1`，2026-11-30）
+
+- **C549 一箱 NO-GO（钉 `m_taylor` entrywise-abs 通道族）**：
+  `eval_m_taylor_error` 对 `ddf` 取 `iabs_interval`（`informal_taylor.hl:126-147`）⇒
+  `U ≥ f(c)+Σw|∂f(c)|+½Σww|f_ij| = −0.662+0.428+0.909 = +0.675 > 0`
+  （真 sup 仅 −4.83e−4 @ 角 (6.3504,4,4,6.3504,4,4)；数值判定：点值精确、
+  Hessian 采样 46,656 网格+150k；翻转需 err 降 ~74%，非内核证书）。**不外推**到
+  sign-aware/高阶/单调性等其它 sound 表示（未测）。
+- **卡 ERRATA 2**：`azure/ineqs.txt`（23,237 行）是 **prep 子例注册表**
+  （C549 恰 1 行全盒无二分），不是证书；`verify_ineq0`
+  （`m_verifier_main.hl:524-596`）验证时**重跑** `construct_certificate`
+  （max_depth=200、max_width=1e-10）+ `m_verify_list`；
+  `FormalVerifier.tex:412` 列 = id/precision/total/formal（C549 pp=4、
+  1726 s total、1533 s formal；小 case 0.05–0.9 s ⇒ 大树）。
+  「1 cell」判读作废；HOL 真实叶数 UNRESOLVED；1,726 s 本身仍正确。
+- **我方忠实搜索**（M10 判叶 + M19 最宽维二分，kit 语义，2^-256 精确有理）：
+  全盒 **1,753 叶**（深 34，叶上界 [−0.689,−9.90e−5]），旧 G3 管线
+  212,798 叶的 **121.4×** 改善；卡投影 1–10³ 实测 1,753。
+- **角叶内核证书 PASS**：36,893 行/92 节点，`#print axioms` = 标准三
+  （编排者亲跑），零 sorry/native_decide/新 axiom；成本 75.88 s /
+  485.75 CPU·s / 7.42 GB（单叶 vs HOL 整 case，STRUCTURAL-DIFF）；
+  kit SHA `aed63e5f…` ≡ 落库冻结件。
+- **WKGUESB case-140 = PAUSE_COST**：根盒 4 条 sqrt 析取上界全正；
+  f_gamma 败于 kit `atnUnaryBox` |arg|≤1（膨胀 [−3.543,4.071] vs 真值
+  |·|≤0.88）+ x2≈x3 对角 sqrt 差通道；帽 64/~20 min 有 3,125 盒未闭。
+  消除三件 = atn |t|>1 变体 / 对角紧化 / 更深预算。不判数学；仍 OVER-BAND。
+- **卡状态**：C549 带宽判词需按新轴重判（HOL 叶数 UNRESOLVED）；
+  新卡前不得引用 OVER-BAND 或 WITHIN-BAND 任何一侧。
 
 ---
 
