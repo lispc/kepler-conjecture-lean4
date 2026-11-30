@@ -1756,8 +1756,9 @@ theorem nliKcblrqcIneqDef : KcblrqcIneqDef := sorry
 /-- 中层骨架 6'：kcblrqc_ineq_def 注册表侧（tame_lemmas-compiled.hl:34-46，
 Flypaper ∩ {KCBLRQC} ∪ extra_ids、剔除 deprecated_quads，28 条，
 IdLists.lean:630-658）。
-资产状态：混合——`3253650737` / `5490182221` / `2570626711` 三条证书在库，
-其余 deferred-compute/残余清单。
+资产状态（2026-11-30 勘误，`c549-kcblrqc-recon-w1`）：仅 `2570626711` 证书在库
+（legacy）；`5490182221`（C549 族）与 `3253650737` 已随 2026-11-20 `47f67379`
+锥外库存清理删除（git 可恢复）；`5735387903` 全历史零证书；其余 deferred-compute。
 -- NEEDS: 28 条逐条接线 + 证书；KCBLRQC 消费链（`mqmsmab` 填实）所需最小
 闭合集待定级。 -/
 theorem nliKcblrqcIneqDefIds : AllCertified kcblrqcIneqDefIds := sorry

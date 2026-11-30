@@ -315,7 +315,9 @@
   等效 safety 落我们 s=3–10 区间；C1 的 Lean 侧资产 90% 已在树内量产
   （`derivIExprM`/`DerivSafeOnM`/`checkPosFaceLo_sound` 在 `C549Mono.lean:52/87/438`、
   `evalTMHullD2` 在 `CertTM.lean:3814`），**新数学仅 2 件**（`taylor2_faceLo`、
-  `concFace`）。Jet3 三阶 flat 槽（`Fin n → Fin n → Fin n → DInterval`，非嵌套）
+  `concFace`）。**ERRATA（2026-11-30 `c549-kcblrqc-recon-w1`）**：`C549Mono.lean`
+  已随 2026-11-20 `47f67379` 锥外库存清理删除（git 可恢复）；本条引用的三处
+  资产需从历史恢复或重新证明后才可用。Jet3 三阶 flat 槽（`Fin n → Fin n → Fin n → DInterval`，非嵌套）
   降级为"C1 太肥时的升级件"。
 - **体量**：C1-最短 GO 路径 ~19 引理/**1,900–2,600 行**；Jet3 全量条件追加
   +21 引理/+2,600–3,800 行；发射器 400–600 行 Python。
