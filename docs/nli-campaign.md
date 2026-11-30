@@ -2911,6 +2911,17 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   **过程雷区（登记册候选）**：车道首版 stale-base patch 会静默回退 `6ed400a5`
   的 46 条真证而 `apply --check` 照样 PASS——「闸 PASS ≠ 无回归」，同文件
   stale-base 必须内容级重拼复核。
+- **6D 三批落地波（用户批「批」2026-11-30；批1 `ed756f2c` / 批2 `852f204d` / 批3 `e1dc1891`）**：
+  Steps 1–5 + repr 全数在库，树迁 `lean/Kepler/Text/TaylorSecond/NLI6/`（41 文件）；
+  `pipeline/nli6d/{cert6,acc6,budget6}.py` 带 E1 ERRATA 落库。**E1 影响面取证
+  （编排者亲读 Sound.lean）**：`checkNLI` 每节点 jet 由 `evalStep` 从子节点重算、
+  tag 5（inv）不读不比节点字面量、`Cert6Defs` 零 tag-7 literal 节点 ⇒ 模拟器错值
+  **从未进入 Lean 数据**，Step-4/5 全部 `[propext]`/标准三定理原样有效；
+  ERRATA 的作用 = 以后发射不再误判预算。`Measure264Blocked.lean` 不落（设计内
+  负证据）。编排者亲验闸：批1 27 文件 + 11 soundness 标准三；批2 9 文件 +
+  15 探针；批3 41 文件全量重编 + **Acc 全定理审计 51 条零 sorryAx**；
+  4.36 根面 `textCapstone` 标准三不变（纯新增不进 Text 锥）。**41 条 6D 债的
+  量产路由 = `checkNLI6Acc`/`checkNLI6AccRoot` + `acc6.py` 按 cert 参数化发射。**
 
 ---
 
