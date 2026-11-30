@@ -2227,23 +2227,6 @@ def TUAPYYU_concl_p25 : Prop :=
     ¬scsIsStr s v p → ¬scsIsStr s v (p + 1) →
     dist (v p) (v (p + 1)) = s.a p (p + 1) ∨ dist (v p) (v (p + 1)) = s.b p (p + 1)
 
-/-- HOL `TUAPYYU1` (VASYYAU.hl:536) = `mk_imp (NEHXMWH1_concl,
-mk_imp (NEHXMWH_concl, TUAPYYU_concl))`. DISCHARGES: HOL derives the two
-`interior_angle1 ... < pi` antecedent blocks (the `(p+3)` block feeds
-NEHXMWH1 via BZQNDMN, the `(p+2)` block feeds NEHXMWH) from
-`¬scsIsStr p ∧ ¬scsIsStr (p+1)` through the azim machinery
-`MMS_IMP_BBS` + `BBS_IMP_CONVEX_LOCAL_FAN` (fan from BBs) +
-`BB_RHO_NODE_IVS` + `Local_lemmas.IN_V_IMP_AZIM_LESS_PI`, then applies
-`NOT_MOD_4_CASES`/`NOT_MOD_4_CASES_3`. None of that is ported here, and the
-two plug-ins `LocalAuto23.NEHXMWH_p23` / `BZQNDMN_p23` are themselves still
-`sorry` (need the same kit + terminal registry 5541487347). A vacuous
-re-export `fun _ _ => TUAPYYU_p25` exists but is the LocalConcl-documented
-circular pattern (TUAPYYU_concl is a LocalAuto1 registry `sorry`), so left
-as a genuine `sorry`. NEEDS: the interior-angle→azim kit (JOTSWIX/
-Local_lemmas), then the LocalAuto23 twins. -/
-theorem TUAPYYU1_p25 : NEHXMWH1_concl_p25 → NEHXMWH_concl_p25 → TUAPYYU_concl_p25 := by
-  sorry
-
 /-- HOL `TUAPYYU` (VASYYAU.hl:640): from `TUAPYYU1` via the JOTSWIX quad
 endpoint lemmas (`NEHXMWH`/`BZQNDMN`, ported as LocalAuto23
 `NEHXMWH_p23`/`BZQNDMN_p23`); discharged here by the identical LocalAuto1

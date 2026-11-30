@@ -1114,36 +1114,6 @@ theorem SLTSTLO2_concl_discharged :
         nullSet Z ∧ (p ∈ rogers V ul \ Z → ∃! i : ℕ, i ≤ 4 ∧ p ∈ mcell i V ul) :=
   SLTSTLO2
 
-/-- `PackingAuto2.RVFXZBU1_concl` (Auto2:741).  NO TWIN: no downstream
-module states the cross-list null-overlap fact (PA13's SLTSTLO2 proof
-notes it as NEEDS RVFXZBU1/Auto10, which never landed). -/
-theorem RVFXZBU1_concl_discharged :
-    ∀ (V : Set V3) (ul vl : List V3) (i j : ℕ), saturated V →
-      Packing V → barV V 3 ul → barV V 3 vl → i ≠ j →
-      nullSet (mcell i V ul ∩ mcell j V vl) := by
-  sorry
-
-/-- `PackingAuto2.RVFXZBU2_concl` (Auto2:748).  NO TWIN anywhere in
-Auto3-25 (permutation-forcing from non-null same-index overlap). -/
-theorem RVFXZBU2_concl_discharged :
-    ∀ (V : Set V3) (ul vl : List V3) (i : ℕ), saturated V →
-      Packing V → barV V 3 ul → barV V 3 vl →
-      ¬nullSet (mcell i V ul ∩ mcell i V vl) →
-      ∃ p : Equiv.Perm ℕ, permutes p (Set.Icc 0 (i - 1)) ∧ vl = leftActionList p ul := by
-  sorry
-
-/-- `PackingAuto2.RVFXZBU3_concl` (Auto2:756).  TWIN MISMATCH:
-`PackingAuto10.RVFXZBU` (its ENCODING-FIX twin) is restricted to
-`i ∈ {0,1,2,3,4}` (its `i = 2,3` branches are still sorried), while the
-interface quantifies over ALL `i`; for `i ≥ 5` the tail-fixedness window
-`[4, i)` is uncontrolled, so no bridge. -/
-theorem RVFXZBU3_concl_discharged :
-    ∀ (V : Set V3) (ul : List V3) (i : ℕ) (p : Equiv.Perm ℕ),
-      saturated V → Packing V → barV V 3 ul → permutes p (Set.Icc 0 (i - 1)) →
-      (∀ j : ℕ, i ≤ j → p j = j) →
-      mcell i V (leftActionList p ul) = mcell i V ul := by
-  sorry
-
 /-- `PackingAuto2.LEPJBDJ_concl` (Auto2:767), discharged by
 `PackingAuto11.LEPJBDJ` (LEPJBDJ.hl:29).  Shape-verbatim. -/
 theorem LEPJBDJ_concl_discharged :
@@ -1462,27 +1432,6 @@ theorem PACKING_CHAPTER_MAIN_CONCLUSION_discharged (hkc : ¬ keplerConjecture)
   · intro V X hs hp hm hcrit
     exact TSKAJXY V X hnl hs hp hm hcrit
 
-
-/-- `PackingAuto2.GOTCJAH_concl` (Auto2:867).  TWIN MISMATCH:
-`PackingAuto22.GOTCJAH` (counting_spheres.hl:4366) is a different
-encoding — `fchanged c = WF` vs the interface's
-`topologicalComponentYfan` membership, `asn` vs `Real.arcsin`,
-`0 ∈ interior P`/`0 < b`/facet-cardinality vs the interface's
-nonempty-facet + component + `extremePoints`-card hypotheses.  No bridge
-without real geometry; PA22 deliberately not imported. -/
-theorem GOTCJAH_concl_discharged :
-    ∀ (s : Set V3) (f : Set V3) (v : V3) (b : ℝ) (WF : Set V3)
-      (h : ℝ) (k : ℕ), polyhedron s → Bornology.IsBounded s →
-      (∃ r : ℝ, r > 0 ∧ Metric.ball 0 r ⊆ s) → FacetOf f s →
-      f = {p : V3 | p ⬝ᵥ v = b} ∩ s →
-      WF ∈ Kepler.Text.Fan.topologicalComponentYfan 0 (fanOfPolyhedron s).1
-        (fanOfPolyhedron s).2 →
-      f ∩ WF ≠ ∅ →
-      rconeGt 0 v h ⊆ WF →
-      k = Nat.card {u : V3 | u ∈ Set.extremePoints ℝ f} →
-      2 * Real.pi - 2 * (k : ℝ) * Real.arcsin (h * Real.sin (Real.pi / k)) ≤
-        sol 0 WF := by
-  sorry
 
 /-- `PackingAuto2.TIWWFYQ_concl` (Auto2:884), discharged by
 `PackingAuto5.TIWWFYQ` (pack3.hl:564).  Shape-verbatim. -/

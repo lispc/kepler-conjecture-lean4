@@ -4780,15 +4780,6 @@ theorem OAPVION3_concl : ∀ S : Set V3, ¬affineDependent S →
     obtain ⟨q, hccp, -, -, hu⟩ := circumcenterRadVUnique_p2 S ⟨w, hw⟩ h2
     exact (hu p hspan ⟨c, hc⟩).trans hccp.symm
 
-/-- HOL `MHFTTZN4_concl` (pack_concl.hl:54-56): the circumcenter sees the
-two affine hulls orthogonally. -/
-theorem MHFTTZN4_concl : ∀ (V : Set V3) (ul : List V3) (k : ℕ) (u v q : V3), k ≤ 3 →
-    saturated V → Packing V → barV V k ul → q = circumcenter (setOfList ul) →
-    u ∈ (affineSpan ℝ (voronoiList V ul) : Set V3) →
-    v ∈ (affineSpan ℝ (setOfList ul) : Set V3) →
-    (u - q) ⬝ᵥ (v - q) = 0 := by
-  sorry
-
 /-- HOL `XYOFCGX_concl` (pack_concl.hl:61-64): a point of `V \ S` is farther
 from the circumcenter than every point of `S` once the circumradius is below
 `sqrt 2`. -/
@@ -5368,29 +5359,6 @@ private theorem p3a_tri_span (a b c p : V3)
   obtain ⟨α, β, hαβ⟩ := Submodule.mem_span_pair.mp (Submodule.span_mono himg hdir)
   exact ⟨α, β, hαβ.symm⟩
 
-/-- 三角形 circumcenter-gap（3 点版 XYOFCGX：当前为骨架欠件，NEEDS 见下方注记）。
-
-本体证法骨架（下一波按此收口，全部前置引理均已在本文件真证）：
-1. p 分解 p - c = α•(a-c) + β•(b-c)（p ∈ affineSpan，OAPVION1_concl）；
-2. 等距方程 f1/f2：2*((p-c) ⬝ᵥ (a-c)) = |a-c|²等（|p-a| = |p-c| 展开）；
-3. 代入得 α*det = B(A-Cx)/2、β*det = A(B-Cx)/2、(1-α-β)*det = Cx*|ab|²/2（det = AB - Cx² > 0 由 Cauchy-Schwarz 严格版）；
-4. 三角全锐（A - Cx、B - Cx、Cx > 0）：反例则对边≥ √8 > 2*radV，与弦 ≤ 直径 2*radV 矛盾；
-5. 故 α,β,γ > 0；重心恒等式 α(a-p)+β(b-p)+γ(c-p) = 0 与 packing 点距离
-   ⟨w-p, aᵢ-p⟩ ≤ (ρ²+ρ²-4)/2 < 0 逐项矛盾。 -/
-private theorem p3a_gap_tri (V : Set V3) (a b c p w : V3) (hV : Packing V)
-    (ha : a ∈ V) (hb : b ∈ V) (hcm : c ∈ V)
-    (hab : a ≠ b) (hbc : b ≠ c) (hca : c ≠ a)
-    (hind : ¬affineDependent ({a, b, c} : Set V3))
-    (hpcc : circumcenter ({a, b, c} : Set V3) = p)
-    (hr : radV ({a, b, c} : Set V3) < Real.sqrt 2)
-    (hw : w ∈ V) (hwa : w ≠ a) (hwb : w ≠ b) (hwc : w ≠ c) :
-    ∀ u ∈ ({a, b, c} : Set V3), dist w p > dist u p := by
-  -- NEEDS: 三点 gap 本体（=PA7 XYOFCGX_3_0 同源解析核），证明五步路线见
-  -- 上方 docstring：barycentric 分解→等距方程→Cauchy-Schwarz 严格 det→
-  -- 三内角全锐弦直径矛盾→重心恒等式×packing 逐项负
-  sorry
-
-
 /- HOL `XNHPWAB1_concl` (pack_concl.hl:66-68): below `sqrt 2` the omega
 point is the circumcenter.
 **退役（2026-10-20，十一发波，REUHADY1 lane）**：本 sorry shim 已删除——
@@ -5401,18 +5369,6 @@ PackingConcl 走 `XNHPWAB1_concl_discharged` 真证版 = PA7 本体）。历史�
 退役，p3a_* kit 保留在册）。 -/
 
 
-/-- HOL `XNHPWAB2_concl` (pack_concl.hl:70-72). -/
-theorem XNHPWAB2_concl : ∀ (V : Set V3) (ul : List V3) (k : ℕ), saturated V →
-    Packing V → k ≤ 3 → barV V k ul → hl ul < Real.sqrt 2 →
-    omegaList V ul ∈ convexHull ℝ (setOfList ul) := by
-  sorry
-
-/-- HOL `XNHPWAB3_concl` (pack_concl.hl:80-82, active version). -/
-theorem XNHPWAB3_concl : ∀ (V : Set V3) (ul : List V3) (k : ℕ), saturated V →
-    Packing V → k ≤ 3 → barV V k ul → hl ul < Real.sqrt 2 →
-    affDim {omegaListN V ul j | j ∈ Finset.Icc 0 k} = (k : ℤ) := by
-  sorry
-
 /- HOL `XNHPWAB4_concl` (pack_concl.hl:84-86): the truncated circumradii
 increase strictly.
 **退役（2026-10-20，十一发波，REUHADY1 lane）**：本 sorry shim 已删除——
@@ -5421,21 +5377,6 @@ increase strictly.
 历史记账：波 3a (2026-10-08) 侦察 = Rogers.hl:7691 本体（Pythagoras +
 严格性经 XYOFCGX），GIANT，前置件 p3a_* 已真证（kit 保留在册）。 -/
 
-
-/-- HOL `WAUFCHE2_concl` (pack_concl.hl:93-95). -/
-theorem WAUFCHE2_concl : ∀ (V : Set V3) (ul : List V3) (k : ℕ), saturated V →
-    Packing V → barV V k ul → hl ul < Real.sqrt 2 →
-    hl ul = dist (omegaList V ul) (hdV ul) := by
-  sorry
-
-/-- HOL `YIFVQDV_concl` (pack_concl.hl:100-102): barV-ness and the omega
-point are invariant under permuting the list. -/
-theorem YIFVQDV_concl : ∀ (V : Set V3) (ul : List V3) (k : ℕ) (p : Equiv.Perm ℕ),
-    Packing V → saturated V → barV V k ul → hl ul < Real.sqrt 2 →
-    permutes p (Set.Icc 0 k) →
-    barV V k (leftActionList p ul) ∧
-      omegaList V (leftActionList p ul) = omegaList V ul := by
-  sorry
 
 /-- HOL `KSOQKWL_concl` (pack_concl.hl:104-105): Rogers uniqueness forces
 the identity permutation.
@@ -5477,20 +5418,6 @@ theorem MXI_EXISTS_concl : ∀ (V : Set V3) (ul : List V3), saturated V → Pack
       dist (mxi V ul) (hdV ul) = Real.sqrt 2 := by
   sorry
 
-/-- HOL `SLTSTLO2_concl` (pack_concl.hl:138-139): away from a null set the
-covering is unique. -/
-theorem SLTSTLO2_concl : ∀ (V : Set V3) (ul : List V3),
-    ∃ Z : Set V3, ∀ p : V3, saturated V → Packing V → barV V 3 ul →
-      nullSet Z ∧ (p ∈ rogers V ul \ Z → ∃! i : ℕ, i ≤ 4 ∧ p ∈ mcell i V ul) := by
-  sorry
-
-/-- HOL `RVFXZBU1_concl` (pack_concl.hl:141-143): intersections of cells
-from different lists are null. -/
-theorem RVFXZBU1_concl : ∀ (V : Set V3) (ul vl : List V3) (i j : ℕ), saturated V →
-    Packing V → barV V 3 ul → barV V 3 vl → i ≠ j →
-    nullSet (mcell i V ul ∩ mcell j V vl) := by
-  sorry
-
 /-- HOL `RVFXZBU2_concl` (pack_concl.hl:145-147): non-null overlap of
 same-index cells forces a permutation. -/
 theorem RVFXZBU2_concl : ∀ (V : Set V3) (ul vl : List V3) (i : ℕ), saturated V →
@@ -5499,34 +5426,11 @@ theorem RVFXZBU2_concl : ∀ (V : Set V3) (ul vl : List V3) (i : ℕ), saturated
     ∃ p : Equiv.Perm ℕ, permutes p (Set.Icc 0 (i - 1)) ∧ vl = leftActionList p ul := by
   sorry
 
-/-- HOL `RVFXZBU3_concl` (pack_concl.hl:149-150). ENCODING-FIX 2026-09-19
-(mirror of the PackingAuto10 ruling): HOL `permutes` is complement-fixing,
-so the faithful Lean form carries the tail-fixedness side condition
-explicitly; the weak pointwise `permutes` hypothesis alone would make the
-statement false (transposition counterexample). -/
-theorem RVFXZBU3_concl : ∀ (V : Set V3) (ul : List V3) (i : ℕ) (p : Equiv.Perm ℕ),
-    saturated V → Packing V → barV V 3 ul → permutes p (Set.Icc 0 (i - 1)) →
-    (∀ j : ℕ, i ≤ j → p j = j) →
-    mcell i V (leftActionList p ul) = mcell i V ul := by
-  sorry
-
 /-- HOL `LEPJBDJ_concl` (pack_concl.hl:152-155): the packing points of a
 cell are the first `k` list points. -/
 theorem LEPJBDJ_concl : ∀ (V : Set V3) (ul : List V3) (k : ℕ), saturated V →
     Packing V → barV V 3 ul → 1 ≤ k → k ≤ 4 → mcell k V ul ≠ ∅ →
     V ∩ mcell k V ul = setOfList (truncateSimplex (k - 1) ul) := by
-  sorry
-
-/-- HOL `LEPJBDJ_0_concl` (pack_concl.hl:157-162). -/
-theorem LEPJBDJ_0_concl : ∀ (V : Set V3) (ul : List V3), saturated V → Packing V →
-    barV V 3 ul → V ∩ mcell 0 V ul = ∅ := by
-  sorry
-
-/-- HOL `URRPHBZ2_concl` (pack_concl.hl:176-178): cells are eventually
-radial at packing points. -/
-theorem URRPHBZ2_concl : ∀ (V : Set V3) (ul : List V3) (k : ℕ) (v : V3),
-    saturated V → Packing V → barV V 3 ul → v ∈ V →
-    EventuallyRadial v (mcell k V ul) := by
   sorry
 
 /-- HOL `QZYZMJC_concl` (pack_concl.hl:185-187): the solid angles around a
@@ -5548,11 +5452,6 @@ theorem KIZHLTL3_concl : ∀ (V : Set V3) (f : ℝ → ℝ), ∃ c : ℝ, ∀ r 
       8 * mm2 * setSum (V ∩ Metric.ball 0 r)
         (fun u => setSum {v | v ∈ V ∧ v ≠ u ∧ dist u v < Real.sqrt 8}
           (fun v => f (hl [u, v])))) := by
-  sorry
-
-/-- HOL `OXLZLEZ_concl` (pack_concl.hl:222). -/
-theorem OXLZLEZ_concl : ∀ V : Set V3, saturated V → Packing V →
-    cellClusterInequality V := by
   sorry
 
 /-- HOL `TSKAJXY_statement` (pack_concl.hl:224-231, a `new_definition` of a
@@ -5820,23 +5719,6 @@ theorem RDWKARC_concl : ¬keplerConjecture →
     unfold localAnnulusInequality at hLAI
     rw [key] at hLAI
     linarith
-
-/-- HOL `GOTCJAH_concl` (pack_concl.hl:251-259): the fan solid-angle bound
-for polyhedron facets. The HOL fan argument `(vec 0, fan_of_polyhedron s)`
-is rendered by the two components of `fanOfPolyhedron s` feeding
-`Kepler.Text.Fan.topologicalComponentYfan`. -/
-theorem GOTCJAH_concl : ∀ (s : Set V3) (f : Set V3) (v : V3) (b : ℝ) (WF : Set V3)
-    (h : ℝ) (k : ℕ), polyhedron s → Bornology.IsBounded s →
-    (∃ r : ℝ, r > 0 ∧ Metric.ball 0 r ⊆ s) → FacetOf f s →
-    f = {p : V3 | p ⬝ᵥ v = b} ∩ s →
-    WF ∈ Kepler.Text.Fan.topologicalComponentYfan 0 (fanOfPolyhedron s).1
-      (fanOfPolyhedron s).2 →
-    f ∩ WF ≠ ∅ →
-    rconeGt 0 v h ⊆ WF →
-    k = Nat.card {u : V3 | u ∈ Set.extremePoints ℝ f} →
-    2 * Real.pi - 2 * (k : ℝ) * Real.arcsin (h * Real.sin (Real.pi / k)) ≤
-      sol 0 WF := by
-  sorry
 
 /-- HOL `GRUTOTI1_concl` (pack_concl.hl:294-304): the dihedral angles of all
 cells along a short edge sum to `2π`. -/

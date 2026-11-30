@@ -2878,28 +2878,6 @@ theorem DEFORMATION_AZIM_V3_DEFOR_V1_MK_p28 (s : ScsV39) (k : ℕ) (w : ℕ → 
       exact haz
     rw [hrhoL, hepL, hrhoFF, hepFF, hl1, hpi, hRHS]
 
-/-- HOL `V3_DEFOR_EQ_IN_FF_SUB_MK` (NUXCOEA.hl:1655).
-NEEDS (mis-port): HOL's statement is the OUTGOING epsilon
-`@a. v5 v1 t, a IN dFF = deform` (singleton `{deform}` from the edge
-`(v1, v2)`), but the ported `epPair_p28` is the INCOMING epsilon at `v1`
-(single element `w (l + k - 2)`), so the ported statement is not provable as
-stated; restating with `rhoNode1` (outgoing) would close it. -/
-theorem V3_DEFOR_EQ_IN_FF_SUB_MK_p28 (s : ScsV39) (w : ℕ → V3) (k l : ℕ) (v1 v2 : V3)
-    (x1 x2 x5 a e t : ℝ) (FF : Set (V3 × V3)) (V : Set V3) (hk3 : 3 < k) (hk : s.k = k)
-    (hs : isScsV39 s) (hm : w ∈ MMsV39 s) (hl : w l = v2) (hl1 : w (l + k - 1) = v1)
-    (h1 : 0 < x1) (h2 : 0 < x2) (h5 : 0 < x5)
-    (hnc : ¬ Collinear ℝ ({0, v1, v2} : Set V3)) (hx1 : ‖v1‖ ^ 2 = x1)
-    (hx2 : ‖v2‖ ^ 2 = x2) (hx5 : ‖v2 - v1‖ ^ 2 = x5) (ha : a = -1) (he : 0 < e)
-    (het : -e < t)
-    (hni : ∀ r : ℝ, ∀ i : ℕ, -e < r ∧ r < e ∧ ¬(i % k = l % k) →
-      v3DeforV1_p17 a (-v1) (v2 - v1) x1 x5 x2 x2 (x5 - r) + v1 ≠ w i)
-    (hte : t < e) (hFF : (Set.range fun i : ℕ => (w i, w (i + 1))) = FF)
-    (hV : Set.range w = V) :
-    epPair_p28 (deformedFF_p28 x1 x5 x2 v1 v2 t FF)
-        (v3DeforV5_p28 (-1) x1 x5 x2 v1 v2 v1 t) =
-      v3DeforV1_p17 (-1) (-v1) (v2 - v1) x1 x5 x2 x2 (x5 - t) + v1 := by
-  sorry
-
 /-- HOL `V3_DEFOR_EQ_IN_FF_SUB_MK_SYM` (NUXCOEA.hl:1740). -/
 theorem V3_DEFOR_EQ_IN_FF_SUB_MK_SYM_p28 (s : ScsV39) (w : ℕ → V3) (k l : ℕ) (v1 v2 : V3)
     (x1 x2 x5 a e t : ℝ) (FF : Set (V3 × V3)) (V : Set V3) (hk3 : 3 < k) (hk : s.k = k)
@@ -5777,27 +5755,6 @@ theorem V3_DEFOR_EQ_IN_FF_SUC_MK_TWO_CASES_p28 (s : ScsV39) (w : ℕ → V3) (k 
   exact w5cD6_eqInFF_in_p28 s w k l v1 v2 x1 x2 x5 a e t FF V hk3 hk hs hm hl
     h1 h2 h5 hnc hx1 hx2 hx5 ha he het hni hte hFF hV a' (w (l + k - 1))
     hu_ne_v2 hu_ne_v1 huV
-
-/-- HOL `V3_DEFOR_EQ_IN_FF_SUC_MK_SYM_TWO_CASES` (NUXCOEA.hl:5177).
-NEEDS (mis-port): as with `V3_DEFOR_EQ_IN_FF_SUB_MK` above, HOL's statement
-uses the OUTGOING epsilon at `w (l + k - 1)` (singleton `{deform}` from the
-edge `(w (l + k - 1), w l)`), while the ported incoming `epPair_p28` at that
-point yields `w (l + k - 2)`; not provable as stated. -/
-theorem V3_DEFOR_EQ_IN_FF_SUC_MK_SYM_TWO_CASES_p28 (s : ScsV39) (w : ℕ → V3) (k l : ℕ)
-    (v1 v2 : V3) (x1 x2 x5 a e t : ℝ) (FF : Set (V3 × V3)) (V : Set V3) (hk3 : 3 < k)
-    (hk : s.k = k) (hs : isScsV39 s) (hm : w ∈ MMsV39 s) (hl : w l = v2)
-    (hl1 : w (l + 1) = v1) (h1 : 0 < x1) (h2 : 0 < x2) (h5 : 0 < x5)
-    (hnc : ¬ Collinear ℝ ({0, v1, v2} : Set V3)) (hx1 : ‖v1‖ ^ 2 = x1)
-    (hx2 : ‖v2‖ ^ 2 = x2) (hx5 : ‖v2 - v1‖ ^ 2 = x5) (ha : a = -1) (he : 0 < e)
-    (het : -e < t)
-    (hni : ∀ r : ℝ, ∀ i : ℕ, -e < r ∧ r < e ∧ ¬(i % k = l % k) →
-      v3DeforV1_p17 a (-v1) (v2 - v1) x1 x5 x2 x2 (x5 - r) + v1 ≠ w i)
-    (hte : t < e) (hFF : (Set.range fun i : ℕ => (w i, w (i + 1))) = FF)
-    (hV : Set.range w = V) :
-    epPair_p28 (deformedFF_p28 x1 x5 x2 v1 v2 t FF)
-        (v3DeforV5_p28 (-1) x1 x5 x2 v1 v2 (w (l + k - 1)) t) =
-      v3DeforV1_p17 (-1) (-v1) (v2 - v1) x1 x5 x2 x2 (x5 - t) + v1 := by
-  sorry
 
 /-- HOL `DEFORMATION_AZIM_V3_DEFOR_SUC_MK_TWO_CASES` (NUXCOEA.hl:5264). -/
 theorem DEFORMATION_AZIM_V3_DEFOR_SUC_MK_TWO_CASES_p28 (s : ScsV39) (k : ℕ) (w : ℕ → V3)

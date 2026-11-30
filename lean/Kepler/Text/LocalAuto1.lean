@@ -656,12 +656,6 @@ def JEJTVGB_concl : Prop :=
 JEJTVGB conjunction. -/
 def JEJTVGB_assume_v39 : Prop := JEJTVGB_concl
 
-/-- HOL `ZITHLQN_concl` (appendix.hl:652). Proof pending (later wave). -/
-theorem ZITHLQN_concl :
-    (∀ s ∈ sInitListV39, ∀ vv : ℕ → V3, BBsV39 s vv → 0 ≤ taustarV39 s vv) →
-    JEJTVGB_assume_v39 := by
-  sorry
-
 /-- HOL `min_num`: the least element of a set of naturals (`LEAST`; junk on
 `∅`, rendered via choice). -/
 noncomputable def minNum (S : Set ℕ) : ℕ :=
@@ -746,26 +740,6 @@ theorem unadorned_MMs_concl :
       exact ham ▸ (hBB.2.2.1 i j).1
     · intro i j
       exact hbm ▸ (hBB.2.2.1 i j).2
-
-/-- HOL `XWITCCN_concl` (appendix.hl:679). Proof pending. -/
-theorem XWITCCN_concl : ∀ (s : ScsV39) (vv : ℕ → V3), s ∈ sInitListV39 →
-    BBsV39 s vv → taustarV39 s vv < 0 → BBprimeV39 s ≠ ∅ := by
-  sorry
-
-/-- HOL `XWITCCN2_concl` (appendix.hl:682). Proof pending. -/
-theorem XWITCCN2_concl : ∀ (s : ScsV39) (vv : ℕ → V3), s ∈ sInitListV39 →
-    BBsV39 s vv → taustarV39 s vv < 0 → BBprime2V39 s ≠ ∅ := by
-  sorry
-
-/-- HOL `AYQJTMD_concl` (appendix.hl:685). Proof pending. -/
-theorem AYQJTMD_concl : ∀ (s : ScsV39) (vv : ℕ → V3), s ∈ sInitListV39 →
-    BBsV39 s vv → taustarV39 s vv < 0 → MMsV39 s ≠ ∅ := by
-  sorry
-
-/-- HOL `EAPGLE_concl` (appendix.hl:688). Proof pending. -/
-theorem EAPGLE_concl :
-    (∀ s ∈ sInitListV39, MMsV39 s = ∅) → JEJTVGB_assume_v39 := by
-  sorry
 
 /-- HOL `scs_M` (appendix.hl:875). -/
 def scsM (s : ScsV39) : Set ℕ :=
@@ -2563,26 +2537,6 @@ theorem JKQEWGV1_concl : ∀ (s : ScsV39) (vv : ℕ → V3), isScsV39 s → BBsV
   exact lt_trans (jkqw1_solLocal_lt hs ⟨hann, hper, hdist, Or.inr hclf⟩ hk hta' hfinFF)
     jkqw1_nine_add_4sol0_lt_pi
 
-/-- HOL `JKQEWGV2_concl` (appendix.hl:695). Proof pending. -/
-theorem JKQEWGV2_concl : ∀ (s : ScsV39) (vv : ℕ → V3), isScsV39 s → BBsV39 s vv →
-    taustarV39 s vv < 0 → 3 < s.k →
-    ¬Circular (Set.range vv) (Set.range fun i => {vv i, vv (i + 1)}) := by
-  sorry
-
-/-- HOL `JKQEWGV3_concl` (appendix.hl:702). Proof pending. -/
-theorem JKQEWGV3_concl : ∀ (s : ScsV39) (vv : ℕ → V3) (v w : V3),
-    isScsV39 s → BBsV39 s vv → taustarV39 s vv < 0 → Lunar v w (Set.range vv)
-      (Set.range fun i => {vv i, vv (i + 1)}) → 3 < s.k →
-    interiorAngle1 0 (Set.range fun i => (vv i, vv (i + 1))) v < Real.pi / 2 := by
-  sorry
-
-/-- HOL `HFNXPZA_concl` (appendix.hl:710). Proof pending. -/
-theorem HFNXPZA_concl : ∀ (s : ScsV39) (vv : ℕ → V3), isScsV39 s → BBsV39 s vv →
-    taustarV39 s vv < 0 → s.k = 3 →
-    dihV 0 (vv 0) (vv 1) (vv 2) + dihV 0 (vv 1) (vv 2) (vv 3) +
-      dihV 0 (vv 2) (vv 3) (vv 1) < 2 * Real.pi := by
-  sorry
-
 /-! ## Conclusions, part 2 (appendix.hl:25-59, 1110-1207) -/
 
 /-- HOL `derived_form t f f' x s` (Calc_derivative kit): the side-condition
@@ -2591,42 +2545,6 @@ number; cf. `derivedFormP22`, PackingAuto22:137, for the function-valued
 rendering). -/
 def derivedForm (T : Prop) (f : ℝ → ℝ) (f' x : ℝ) (s : Set ℝ) : Prop :=
   T → HasDerivWithinAt f f' s x
-
-/-- HOL `MHAEYJN_concl` (appendix.hl:25). Proof pending (Lunar_deform lane). -/
-theorem MHAEYJN_concl :
-    ∀ (a b : ℝ) (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3))
-      (f : V3 → ℝ → V3) (v w u : V3),
-      ConvexLocalFan V E FF →
-      Lunar v w V E →
-      Deformation f V a b →
-      interiorAngle1 0 FF v < Real.pi →
-      u ∈ V → u ≠ v → u ≠ w →
-      (∀ u' ∈ V, u ≠ u' → ∀ t ∈ Icc a b, f u' t = u') →
-      (∀ t ∈ Icc a b, f u t ∈ affineSpan ℝ ({0, v, w, u} : Set V3)) →
-      ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, -ε < t ∧ t < ε →
-        ConvexLocalFan ((fun v => f v t) '' V)
-          ((fun e => (fun v => f v t) '' e) '' E)
-          ((fun d => (f d.1 t, f d.2 t)) '' FF) ∧
-        Lunar v w ((fun v => f v t) '' V)
-          ((fun e => (fun v => f v t) '' e) '' E) := by
-  sorry
-
-/-- HOL `ZLZTHIC_concl` (appendix.hl:45). Proof pending. -/
-theorem ZLZTHIC_concl :
-    ∀ (a b : ℝ) (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3))
-      (f : V3 → ℝ → V3),
-      ConvexLocalFan V E FF →
-      Generic V E →
-      Deformation f V a b →
-      (∀ v ∈ V, ∀ t ∈ Icc a b, interiorAngle1 0 FF v = Real.pi →
-        interiorAngle1 0 ((fun d => (f d.1 t, f d.2 t)) '' FF) (f v t) ≤ Real.pi) →
-      ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, -ε < t ∧ t < ε →
-        ConvexLocalFan ((fun v => f v t) '' V)
-          ((fun e => (fun v => f v t) '' e) '' E)
-          ((fun d => (f d.1 t, f d.2 t)) '' FF) ∧
-        Generic ((fun v => f v t) '' V)
-          ((fun e => (fun v => f v t) '' e) '' E) := by
-  sorry
 
 /-- HOL `VPWSHTO_concl` (SF-63 真化：appendix.hl:62 摘要结论形在 corpus
 无原证；改采 corpus 正本 VPWSHTO.hl:2867 `VPWSHTO_PRIME` 形，与 LA15
@@ -2920,21 +2838,6 @@ theorem EQTTNZI2_concl : ∀ (s t : ScsV39), isScsV39 s → s.am = s.bm →
             exact hbmc i j⟩
       exact Or.inr ⟨restrictionTyp2V39 s, Set.mem_singleton _,
         Set.nonempty_iff_ne_empty.mp ⟨v, hvT⟩⟩
-
-/-- HOL `UAGHHBM_concl` (appendix.hl:1122). Proof pending. -/
-theorem UAGHHBM_concl : ∀ (s : ScsV39) (i j : ℕ) (c : ℝ),
-    isScsV39 s → s.a i j ≤ c → c ≤ s.b i j → 3 < s.k →
-    ¬(i % s.k = j % s.k) → ¬s.J i j →
-    (j % s.k = (i + 1) % s.k ∨ (j + 1) % s.k = i % s.k → ¬(c = s.am i j)) →
-    (j % s.k = (i + 1) % s.k ∨ (j + 1) % s.k = i % s.k →
-      2 < s.a i j ∨ 2 * h0 < s.b i j) →
-    scsArrowV39 {s} (setOfList (subdivV39 s i j c)) := by
-  sorry
-
-/-- HOL `YXIONXL1_concl` (appendix.hl:1134). Proof pending. -/
-theorem YXIONXL1_concl : ∀ s t : ScsV39, isScsV39 s → transferV39 s t →
-    scsArrowV39 {s} {t} := by
-  sorry
 
 /-- HOL `YXIONXL2_concl` (SF-67 真化：补 corpus 正本 YXIONXL2.hl:3501-3502
 的 `¬(k≤3)` 前提，与 LA33 孪生 `YXIONXL2_p33` 同形；appendix.hl:1138
@@ -3278,51 +3181,6 @@ theorem HXHYTIJ_concl : ∀ (s : ScsV39) (vv ww : ℕ → V3), isScsV39 s →
     rw [hidxv]
     exact hspec.2 _ himg
 
-/-- HOL `ODXLSTCv2_concl` (appendix.hl:1154). Proof pending. -/
-theorem ODXLSTCv2_concl : ∀ (s : ScsV39) (k : ℕ) (w : ℕ → V3) (l : ℕ),
-    isScsV39 s → w ∈ MMsV39 s → k = s.k → 3 < k →
-    (∀ i, scsDiag k l i → 4 * h0 < s.b l i) → norm (w l) ≠ 2 →
-    (∀ i, ¬(i % k = l % k) → s.a l i < dist (w l) (w i)) →
-    (∀ i, ¬s.J l i) →
-    (∀ (V : Set V3) (E : Set (Set V3)) (v : V3), V = Set.range w →
-      E = Set.range (fun i => {w i, w (i + 1)}) → ¬Lunar v (w l) V E) →
-    False := by
-  sorry
-
-/-- HOL `IMJXPHRv2_concl` (appendix.hl:1168). Proof pending. -/
-theorem IMJXPHRv2_concl : ∀ (s : ScsV39) (k : ℕ) (w : ℕ → V3) (l : ℕ),
-    isScsV39 s → w ∈ MMsV39 s →
-    azim 0 (w l) (w (l + 1)) (w (l + (s.k - 1))) = Real.pi →
-    k = s.k → 3 < k →
-    ¬Collinear ℝ ({0, w (l + 1), w (l + (s.k - 1))} : Set V3) →
-    w l ∈ affGt {0} ({w (l + 1), w (l + (s.k - 1))} : Set V3) →
-    (∀ i, scsDiag k l i → 4 * h0 < s.b l i) → norm (w l) ≠ 2 →
-    (∀ i, scsDiag k l i → s.a l i < dist (w l) (w i)) →
-    (∀ i, ¬s.J l i) →
-    (∀ (V : Set V3) (E : Set (Set V3)) (v : V3), V = Set.range w →
-      E = Set.range (fun i => {w i, w (i + 1)}) → ¬Lunar v (w l) V E) →
-    s.a l (l + 1) = dist (w l) (w (l + 1)) ∧
-      s.a l (l + (k - 1)) = dist (w l) (w (l + (k - 1))) := by
-  sorry
-
-/-- HOL `NUXCOEAv2_concl` (appendix.hl:1188). Proof pending. -/
-theorem NUXCOEAv2_concl : ∀ (s : ScsV39) (k : ℕ) (w : ℕ → V3) (l j : ℕ),
-    isScsV39 s → w ∈ MMsV39 s →
-    azim 0 (w l) (w (l + 1)) (w (l + (s.k - 1))) = Real.pi →
-    ¬Collinear ℝ ({0, w (l + 1), w (l + (s.k - 1))} : Set V3) →
-    w l ∈ affGt {0} ({w (l + 1), w (l + (s.k - 1))} : Set V3) →
-    k = s.k → 3 < k →
-    (j % k = (l + 1) % k ∨ (j + 1) % k = l % k) →
-    s.a j l = dist (w j) (w l) → s.a j l < s.b j l →
-    (∀ i, scsDiag k l i → 4 * h0 < s.b l i) →
-    (∀ i, scsDiag k l i → s.a l i < dist (w l) (w i)) →
-    (∀ i, ¬s.J l i) →
-    (∀ (V : Set V3) (E : Set (Set V3)) (v : V3), V = Set.range w →
-      E = Set.range (fun i => {w i, w (i + 1)}) → ¬Lunar v (w l) V E) →
-    s.a l (l + 1) = dist (w l) (w (l + 1)) ∧
-      s.a l (l + (k - 1)) = dist (w l) (w (l + (k - 1))) := by
-  sorry
-
 /-! ## Conclusions, part 3 (appendix.hl:1212-1319) -/
 
 /-- HOL `DRNDRDV_concl` (appendix.hl:1212); header note updated: `f'` is the
@@ -3371,73 +3229,6 @@ theorem TBRMXRZ1_concl : ∀ (f g : ℝ → ℝ) (f' g' h' x y : ℝ),
     derivedForm True g g' y (Set.univ : Set ℝ) →
     derivedForm True (g ∘ f) h' x (Set.univ : Set ℝ) →
     0 < f' → f x = y → reEqvl h' g' := by
-  sorry
-
-/-- HOL `PQCSXWG1_concl` (appendix.hl:1221). Proof pending. -/
-theorem PQCSXWG1_concl : ∀ (v0 v1 v2 v3 : V3) (x1 x2 x3 x4 x5 x6 : ℝ),
-    0 < x1 → 0 < x2 → 0 < x3 → 0 < x4 → 0 < x5 → 0 < x6 →
-    ¬Collinear ℝ ({v0, v1, v2} : Set V3) →
-    x1 = dist v1 v0 ^ 2 → x2 = dist v2 v0 ^ 2 → x6 = dist v1 v2 ^ 2 →
-    0 < deltaX x1 x2 x3 x4 x5 x6 →
-    v3 = mkSimplex1 v0 v1 v2 x1 x2 x3 x4 x5 x6 →
-    x3 = dist v3 v0 ^ 2 ∧ x5 = dist v3 v1 ^ 2 ∧ x4 = dist v3 v2 ^ 2 ∧
-      0 < ((v1 - v0 : V3) : Fin 3 → ℝ) ⬝ᵥ
-        (crossProduct ((v2 - v0 : V3) : Fin 3 → ℝ) ((v3 - v0 : V3) : Fin 3 → ℝ)) := by
-  sorry
-
-/-- HOL `PQCSXWG2_concl` (appendix.hl:1234). Proof pending. -/
-theorem PQCSXWG2_concl : ∀ (v0 v1 v2 v3 : V3) (x1 x2 x3 x4 x5 x6 : ℝ),
-    0 < x1 → 0 < x2 → 0 < x3 → 0 < x4 → 0 < x5 → 0 < x6 →
-    ¬Collinear ℝ ({v0, v1, v2} : Set V3) →
-    x1 = dist v1 v0 ^ 2 → x2 = dist v2 v0 ^ 2 → x6 = dist v1 v2 ^ 2 →
-    0 < deltaX x1 x2 x3 x4 x5 x6 →
-    v3 = mkSimplex1 v0 v1 v2 x1 x2 x3 x4 x5 x6 →
-    ContinuousAt (fun q => mkSimplex1 v0 v1 v2 x1 x2 x3 x4 q x6) x5 := by
-  sorry
-
-/-- HOL `EYYPQDW_concl` (appendix.hl:1244). Proof pending. -/
-theorem EYYPQDW_concl : ∀ (v0 v1 v2 v3 : V3) (x1 x2 x3 x5 x6 s : ℝ),
-    0 < x1 → 0 < x2 → 0 < x3 → 0 < x5 → 0 < x6 →
-    ¬Collinear ℝ ({v0, v1, v2} : Set V3) →
-    x1 = dist v1 v0 ^ 2 → x2 = dist v2 v0 ^ 2 → x6 = dist v1 v2 ^ 2 →
-    0 < upsX x1 x3 x5 → s = 1 ∨ s = -1 →
-    v3 = mkPlanar2 v0 v1 v2 x1 x2 x3 x5 x6 s →
-    Coplanar ({v0, v1, v2, v3} : Set V3) ∧
-    x3 = dist v3 v0 ^ 2 ∧ x5 = dist v3 v1 ^ 2 ∧
-    ∃ t : ℝ, 0 < t ∧ t • cross3 (v3 - v0) (v1 - v0) = s • cross3 (v1 - v0) (v2 - v0) := by
-  sorry
-
-/-- HOL `EYYPQDW2_concl` (appendix.hl:1259; `mk_planar` <-> `mkPlanar2`).
-Proof pending. -/
-theorem EYYPQDW2_concl : ∀ (v0 v1 v2 : V3) (x1 x2 x3 x5 x6 s : ℝ),
-    0 < x1 → 0 < x2 → 0 < x3 → 0 < x5 → 0 < x6 →
-    ¬Collinear ℝ ({v0, v1, v2} : Set V3) →
-    x1 = dist v1 v0 ^ 2 → x2 = dist v2 v0 ^ 2 → x6 = dist v1 v2 ^ 2 →
-    0 < upsX x1 x3 x5 →
-    ContinuousAt (fun q => mkPlanar2 v0 v1 v2 x1 x2 q x5 x6 s) x3 := by
-  sorry
-
-/-- HOL `EYYPQDW3_concl` (appendix.hl:1268; `mk_planar` <-> `mkPlanar2`).
-Proof pending. -/
-theorem EYYPQDW3_concl : ∀ (v0 v1 v2 : V3) (x1 x2 x3 x5 x6 s : ℝ),
-    0 < x1 → 0 < x2 → 0 < x3 → 0 < x5 → 0 < x6 →
-    ¬Collinear ℝ ({v0, v1, v2} : Set V3) →
-    x1 = dist v1 v0 ^ 2 → x2 = dist v2 v0 ^ 2 → x6 = dist v1 v2 ^ 2 →
-    0 < upsX x1 x3 x5 →
-    ContinuousAt (fun q => mkPlanar2 v0 v1 q x1 x2 x3 x5 x6 s) v2 := by
-  sorry
-
-/-- HOL `FEKTYIY_concl` (appendix.hl:1277). Proof pending. -/
-theorem FEKTYIY_concl : ∀ (s : ScsV39) (v : ℕ → V3), isScsV39 s →
-    v ∈ MMsV39 s → 3 < s.k →
-    ¬Coplanar (({0} ∪ Set.range v : Set V3)) := by
-  sorry
-
-/-- HOL `AURSIPD_concl` (appendix.hl:1281; the free `vv` of the source is
-bound as `v`). Proof pending. -/
-theorem AURSIPD_concl : ∀ (s : ScsV39) (v : ℕ → V3), 3 < s.k → isScsV39 s →
-    scsGeneric v → v ∈ MMsV39 s →
-    3 + {i | i < s.k ∧ scsIsStr s v i}.ncard ≤ s.k := by
   sorry
 
 /-! ## W5c-F1 helper kit: analytic `arcV` / `atn2` / `arcLength` lemmas
@@ -3805,13 +3596,6 @@ theorem OIQKKEP_concl : ∀ (u v : V3) (c : ℝ), u ∈ ballAnnulus → v ∈ ba
     _ ≤ Real.arccos ((8 - c * c) / 8) := Real.arccos_le_arccos hq2
     _ = arcLength 2 2 c := e2.symm
 
-/-- HOL `AXJRPNC_concl` (appendix.hl:1313). Proof pending. -/
-theorem AXJRPNC_concl : ∀ (s : ScsV39) (v : ℕ → V3) (i j : ℕ), isScsV39 s →
-    scsBasicV39 s → v ∈ MMsV39 s → (∀ i, s.b i (i + 1) ≤ cstab) →
-    Lunar (v i) (v j) (Set.range v) (Set.range fun i => {v i, v (i + 1)}) →
-    s.k = 6 ∧ v j = v (i + 3) := by
-  sorry
-
 /-! ## Concrete systems: I / T rows (appendix.hl:878-938) -/
 
 /-- HOL `scs_6I1` (appendix.hl:878). -/
@@ -4034,34 +3818,6 @@ theorem pos_imp_scs_arrow_empty_p22 (s : ScsV39)
 
 /-! ## Conclusions, part 4 (appendix.hl:1321-1408) -/
 
-/-- HOL `RRCWNSJ_concl` (appendix.hl:1321). Proof pending. -/
-theorem RRCWNSJ_concl : ∀ (s : ScsV39) (v : ℕ → V3), isScsV39 s → scsBasicV39 s →
-    3 < s.k → v ∈ MMsV39 s →
-    (∀ i j, scsDiag s.k i j → 4 * h0 < s.b i j) →
-    (∀ i j, scsDiag s.k i j → s.a i j ≤ cstab ∧ cstab < dist (v i) (v j)) →
-    (∀ i, s.b i (i + 1) ≤ cstab) → scsGeneric v := by
-  sorry
-
-/-- HOL `JCYFMRP_concl` (appendix.hl:1329). Proof pending. -/
-theorem JCYFMRP_concl : ∀ (s : ScsV39) (v : ℕ → V3), isScsV39 s → v ∈ MMsV39 s →
-    scsGeneric v → scsBasicV39 s →
-    (∀ i j, scsDiag s.k i j → 4 * h0 < s.b i j) → (scsM s).ncard ≤ 1 → 3 < s.k →
-    (∀ i, s.a i (i + 1) = 2) →
-    (∀ i j, scsDiag s.k i j → s.a i j ≤ cstab ∧ cstab < dist (v i) (v j)) →
-    ∃ i, dist (v i) (v (i + 1)) = 2 := by
-  sorry
-
-/-- HOL `TFITSKC_concl` (appendix.hl:1337). Proof pending. -/
-theorem TFITSKC_concl : ∀ (s : ScsV39) (v : ℕ → V3) (i : ℕ), isScsV39 s →
-    3 < s.k → v ∈ MMsV39 s → scsGeneric v → scsBasicV39 s →
-    s.a (i + 1) (i + 2) = 2 → s.b (i + 1) (i + 2) = 2 * h0 →
-    dist (v i) (v (i + 1)) = 2 →
-    (∀ i j, scsDiag s.k i j → (s.a i j ≤ cstab ∧ cstab < dist (v i) (v j)) ∧
-      4 * h0 < s.b i j) →
-    2 < s.b i (i + 1) → s.a (i + 2) (i + 3) < s.b (i + 2) (i + 3) →
-    dist (v (i + 1)) (v (i + 2)) = 2 := by
-  sorry
-
 /-- HOL `CQAOQLR_concl` (SF-72 真化：改采 corpus 文件级注册表
 CQAOQLR.hl:233-243 形——mnt11 前提 + `3 < s.k` + diag 组 `4*h0 < b`
 合取 + 两条 `2 < b` 与两条 `a < b` 严格边前提，`b ≤ 2*h0` 上界形。与
@@ -4079,16 +3835,6 @@ theorem CQAOQLR_concl : main_nonlinear_terminal_v11 →
     s.a i (i + 1) = 2 → s.b i (i + 1) ≤ 2 * h0 →
     s.a (i + 1) (i + 2) = 2 → s.b (i + 1) (i + 2) ≤ 2 * h0 →
     (dist (v i) (v (i + 1)) = 2 ↔ dist (v (i + 1)) (v (i + 2)) = 2) := by
-  sorry
-
-/-- HOL `JLXFDMJ_concl` (appendix.hl:1357). Proof pending. -/
-theorem JLXFDMJ_concl : ∀ (s : ScsV39) (v : ℕ → V3) (i : ℕ), isScsV39 s →
-    v ∈ MMsV39 s → scsGeneric v → scsBasicV39 s → dist (v i) (v (i + 1)) = 2 →
-    (∀ i j, scsDiag s.k i j → 4 * h0 < s.b i j) → (scsM s).ncard ≤ 1 →
-    (∀ i j, scsDiag s.k i j → s.a i j ≤ cstab ∧ cstab < dist (v i) (v j)) →
-    (∀ i, s.a i (i + 1) < s.b i (i + 1)) →
-    s.a i (i + 1) = 2 → s.b i (i + 1) ≤ 2 * h0 →
-    ∀ j, j ∉ scsM s → dist (v j) (v (j + 1)) = 2 := by
   sorry
 
 /-! ### `WKEIDFT_concl` discharge kit (lanes `wkeidft2-w3`/`wkeidft3-w3`; private `_p1` names)
@@ -5120,16 +4866,6 @@ theorem PEDSLGV2_concl : ∀ v : ℕ → V3, v ∈ MMsV39 scs6I1 →
   rw [unadorned_MMs_concl scs6M1 hunadM]
   exact ⟨hvBM, hidxT⟩
 
-/-- HOL `AQICLXA_concl` (appendix.hl:1390). Proof pending. -/
-theorem AQICLXA_concl :
-    scsArrowV39 {scsStabDiagV39 scs6I1 0 2} {scs5M1, scs3M1} := by
-  sorry
-
-/-- HOL `FUNOUYH_concl` (appendix.hl:1392). Proof pending. -/
-theorem FUNOUYH_concl :
-    scsArrowV39 {scsStabDiagV39 scs6I1 0 3} {scs4M2} := by
-  sorry
-
 /-- HOL `OEHDBEN_concl` (SF-73 真化：改采 corpus 正本 hexagons.hl:2135-2136
 形——mnt11 前提 + 尾槽 `scs3M1`（d = 0.103）。appendix.hl:1394 摘要形
 尾槽 3T1（d = 0.11）异系且 corpus 无原证；{6I1}→{…3T1} 如需须经
@@ -5207,11 +4943,6 @@ theorem AUEAHEH_concl :
     scsArrowV39 {scsStabDiagV39 scs4I1 0 2} {scs3M1} := by
   sorry
 
-/-- HOL `ZNLLLDL_concl` (appendix.hl:1431). Proof pending. -/
-theorem ZNLLLDL_concl :
-    scsArrowV39 {scsStabDiagV39 scs4I3 0 2} {scs4T4} := by
-  sorry
-
 /-- HOL `VQFYMZY_concl` (appendix.hl:1433). Proof pending. -/
 theorem VQFYMZY_concl : scsArrowV39 {scs4I3} {scs4T4, scs4M6'} := by
   sorry
@@ -5235,21 +4966,9 @@ theorem MFKLVDK_concl :
 theorem RYPDIXT_concl : scsArrowV39 {scs4M5'} {scs3T4, scs4M8} := by
   sorry
 
-/-- HOL `GSXRFWM_concl` (appendix.hl:1445). Proof pending. -/
-theorem GSXRFWM_concl : ∀ (s : ScsV39) (v : ℕ → V3), isScsV39 s → s.k = 4 →
-    v ∈ MMsV39 s → scsGeneric v := by
-  sorry
-
 /-- HOL `WGDHPPI_concl` (appendix.hl:1448). Proof pending. -/
 theorem WGDHPPI_concl : ∀ (s : ScsV39) (v : ℕ → V3), isScsV39 s → s.k = 4 →
     v ∈ MMsV39 s → {i | i < s.k ∧ scsIsStr s v i}.ncard ≤ 1 := by
-  sorry
-
-/-- HOL `ASSWPOW_concl` (appendix.hl:1452). Proof pending. -/
-theorem ASSWPOW_concl : ∀ (s : ScsV39) (v : ℕ → V3) (i : ℕ), isScsV39 s →
-    v ∈ MMsV39 s → s.k = 4 → scsBasicV39 s →
-    s.b i (i + 1) ≤ 2 * h0 → s.b (i + 1) (i + 2) ≤ 2 * h0 →
-    xrr (norm (v i)) (norm (v (i + 2))) (dist (v i) (v (i + 2))) ≤ 15.53 := by
   sorry
 
 /-- HOL `YEBWJNG_concl` (appendix.hl:1457). Proof pending. HOL form is
@@ -5322,21 +5041,9 @@ theorem VASYYAU_concl (h : main_nonlinear_terminal_v11) :
 theorem NWDGKXH_concl : scsArrowV39 {scs4M6'} {scs4T3, scs4T5} := by
   sorry
 
-/-- HOL `EFLYGAU_concl` (appendix.hl:1500). Proof pending. -/
-theorem EFLYGAU_concl :
-    (∃ v : ℕ → V3, v ∈ MMsV39 scs4M7 ∧ cstab < dist (v 0) (v 2) ∧
-      cstab < dist (v 1) (v 3)) → scsArrowV39 {scs4M7} {scs4M6'} := by
-  sorry
-
 /-- HOL `YOBIMPP_concl` (appendix.hl:1504). Proof pending. -/
 theorem YOBIMPP_concl :
     scsArrowV39 {scs4M7} {scs3M1, scs3T3, scs3T4, scs4M6'} := by
-  sorry
-
-/-- HOL `BJTDWPS_concl` (appendix.hl:1506). Proof pending. -/
-theorem BJTDWPS_concl :
-    (∃ v : ℕ → V3, v ∈ MMsV39 scs4M8 ∧ cstab < dist (v 0) (v 2) ∧
-      cstab < dist (v 1) (v 3)) → scsArrowV39 {scs4M8} {scs4M6', scs3T7} := by
   sorry
 
 /-- HOL `MIQMCSN_concl` (appendix.hl:1510). Proof pending. -/
@@ -5368,24 +5075,6 @@ theorem CUXVZOZ_concl : main_nonlinear_terminal_v11 →
       2 ≤ dist (v (p1 + k - 1)) (v p1) →
       dist (v (p1 + k - 1)) (v p1) ≤ cstab →
       dist (v p1) (v (p1 + 1)) = 2 := by
-  sorry
-
-/-- HOL `CJBDXXN_concl` (appendix.hl:1534). Proof pending. -/
-theorem CJBDXXN_concl : main_nonlinear_terminal_v11 →
-    ∀ (s : ScsV39) (FF : Set (V3 × V3)) (k p1 : ℕ) (v : ℕ → V3),
-      FF = Set.range (fun i => (v i, v (i + 1))) →
-      isScsV39 s → k = s.k → 3 < k → v ∈ MMsV39 s → scsBasicV39 s → scsGeneric v →
-      3 ≤ dist (v (p1 + 1)) (v (p1 + k - 1)) →
-      (∀ i j, scsDiag k i j ∧ psort k (i, j) ≠ psort k (p1 + 1, p1 + k - 1) →
-        s.a i j < dist (v i) (v j)) →
-      (∀ i j, scsDiag k i j → 4 * h0 < s.b i j) →
-      interiorAngle1 0 FF (v p1) < Real.pi →
-      (Real.pi / 2 < interiorAngle1 0 FF (v p1) ∨
-        interiorAngle1 0 FF (v (p1 + k - 1)) < Real.pi) →
-      s.a p1 (p1 + k - 1) = 2 → s.b p1 (p1 + k - 1) ≤ 2 * h0 →
-      2 ≤ dist (v (p1 + 1)) (v p1) →
-      dist (v (p1 + 1)) (v p1) ≤ cstab →
-      dist (v p1) (v (p1 + k - 1)) = 2 := by
   sorry
 
 /-- HOL `YRTAFYH_concl` (appendix.hl:1554). Discharged 2026-09-30 (LocalAuto1

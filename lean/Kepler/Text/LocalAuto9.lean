@@ -554,17 +554,6 @@ noncomputable def cross3_p9 (u w : V3) : V3 :=
 noncomputable def dot3_p9 (u w : V3) : ℝ :=
   ((u : V3) : Fin 3 → ℝ) ⬝ᵥ ((w : V3) : Fin 3 → ℝ)
 
-/-- HOL `JBDNJJB3` (Hdplygy.hl:437): the sine-of-azimuth / cross-dot
-identity. Giant — blocked on the `e1_fan`/`e2_fan`/`e3_fan` orthonormal
-frame kit (Trigonometry) not yet ported. -/
-theorem JBDNJJB3_p9 (u v w : V3)
-    (_h1 : ¬ Collinear ℝ ({0, u, v} : Set V3))
-    (_h2 : ¬ Collinear ℝ ({0, u, w} : Set V3)) :
-    Real.sin (azim 0 u v w) =
-      dot3_p9 (cross3_p9 u v) w /
-        (Real.sqrt (‖w‖ ^ 2 - (‖u‖⁻¹ * dot3_p9 u w) ^ 2) * ‖cross3_p9 u v‖) := by
-  sorry
-
 /-! ### `SEQUENTIALLY_DIVH` 填体服务件（`fw5` 前缀；Hdplygy.hl:594–1439 的
 Mathlib 压缩载体）
 
@@ -2770,22 +2759,6 @@ theorem inter_aff_ge_3_1_is_aff_ge_2_2_p9 (x v u w : V3)
         abel
       exact hv2
 
-/-- HOL `aff_ge_3_1_rep_cross_dot` (Nkezbfc.hl:656). -/
-theorem aff_ge_3_1_rep_cross_dot_p9 (x v u w : V3)
-    (h : ¬ Coplanar ℝ ({x, v, u, w} : Set V3))
-    (hd : 0 < dot3_p9 (cross3_p9 (v - x) (u - x)) (w - x)) :
-    affGe {x, v, u} {w} = {y : V3 | 0 ≤ dot3_p9 (cross3_p9 (v - x) (u - x)) (y - x)} := by
-  sorry
-
-/-- HOL `PROPERTIES_AFF_GT_SUBSET_WEDGE` (Nkezbfc.hl:836). -/
-theorem PROPERTIES_AFF_GT_SUBSET_WEDGE_p9 {V : Set V3} {E : Set (Set V3)}
-    {FF : Set (V3 × V3)} (h : convexLocalFan_p2 V E FF) (v w : V3) (hv : v ∈ V)
-    (hw : w ∈ V) (hvw : v ≠ w) (hg : generic_p2 V E)
-    (ha : azimInFan_p2 (v, rhoNode1_p2 FF v) E < Real.pi)
-    (hsub : affGt {0} {v, w} ⊆ wedgeInFanGt_p2 (v, rhoNode1_p2 FF v) E) :
-    ∀ x ∈ FF, affGt {0} {v, w} ⊆ wedgeInFanGt_p2 x E := by
-  sorry
-
 /-- HOL `lemma` (Nkezbfc.hl:842). -/
 theorem nkezLemma_p9 (A : Prop) : A ∨ ¬A := Classical.em A
 
@@ -3189,14 +3162,6 @@ theorem p9_main_induction (h : EJRCFJD_concl_p9)
             V E FF hlf hg hN v w hv hw hchord
         · exact stepB V E FF hlf hg hex
 
-/-- HOL `NKEZBFC_PREP` (Nkezbfc.hl:1718): `EJRCFJD_concl` implies the
-non-negativity of `sol_local` for generic convex local fans. Giant
-(900-line well-founded induction on `CARD V - 3`). -/
-theorem NKEZBFC_PREP_p9 (h : EJRCFJD_concl_p9) :
-    ∀ (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)),
-      convexLocalFan_p2 V E FF → generic_p2 V E → 0 ≤ solLocal_p9 E FF := by
-  sorry
-
 /-- HOL `COMPATIBLE_BW_TWO_LEMMAS` (Nkezbfc.hl:1413). -/
 theorem COMPATIBLE_BW_TWO_LEMMAS_p9 {V : Set V3} {E : Set (Set V3)}
     {FF : Set (V3 × V3)} (h : convexLocalFan_p2 V E FF) (v w : V3) (hv : v ∈ V)
@@ -3422,35 +3387,6 @@ theorem COMPACT_TRI_STABLE_p9 {k : ℕ} {d : ℝ} {s : Finset ℕ} {a b : ℕ �
     IsCompact (BSY1body_p9 k a b) :=
   Metric.isCompact_of_isClosed_isBounded (CLOSED_TRI_SY_p9 h)
     (BOUNDED_TRI_SY_p9 h)
-
-/-- HOL `PCRTTID` (Pcrttid.hl:347): the tri-system body is compact; the
-`stable_system` half (adding `CONDITION2_SY`, HOL's `WJSCPRO`) is a
-giant. DISCHARGES: second conjunct from `WJSCPRO`. -/
-theorem PCRTTID_p9 :
-    (∀ (d : ℝ) (J : Finset (Finset ℕ)) (k : ℕ) (a b : ℕ → ℕ → ℝ),
-        triStable_p9 k d (Finset.Icc 0 (k - 1)) a b J (fun i => (1 + i) % k) →
-          IsCompact (BSY1body_p9 k a b)) ∧
-      (∀ (d : ℝ) (J : Finset (Finset ℕ)) (k : ℕ) (a b : ℕ → ℕ → ℝ),
-        stableSystem_p9 k d (Finset.Icc 0 (k - 1)) a b J (fun i => (1 + i) % k) →
-          IsCompact {l : FinVec k 3 | l ∈ BSY1body_p9 k a b ∧
-            CONDITION2_SY_p9 k l}) := by
-  refine ⟨fun _ _ k a b h => COMPACT_TRI_STABLE_p9 h, ?_⟩
-  sorry
-
-/-- HOL `COMPATIBLE_BW_TWO_LEMMAS2` (Nkezbfc.hl:1651). -/
-theorem COMPATIBLE_BW_TWO_LEMMAS2_p9 {V : Set V3} {E : Set (Set V3)}
-    {FF : Set (V3 × V3)} (h : convexLocalFan_p2 V E FF) (v w : V3) (hv : v ∈ V)
-    (hw : w ∈ V) (hvw : v ≠ w)
-    (hsub : ∀ x ∈ FF, affGt {0} {v, w} ⊆ wedgeInFanGt_p2 x E)
-    (HS : Hypermap (V3 × V3)) (hHS : IsHyp_p2 0 V (E ∪ {{v, w}}) HS)
-    (hfv : HS.face (v, rhoNode1_p2 FF v) = fv) (hfw : HS.face (w, rhoNode1_p2 FF w) = fw) :
-    ((vPrime_p2 V fv = slicev_p9 E FF v w) ∧
-      (ePrime_p2 (E ∪ {{v, w}}) fv = slicee_p9 E FF v w) ∧
-      (fv = slicef_p9 E FF v w)) ∧
-      ((vPrime_p2 V fw = slicev_p9 E FF w v) ∧
-        (ePrime_p2 (E ∪ {{w, v}}) fw = slicee_p9 E FF w v) ∧
-        (fw = slicef_p9 E FF w v)) := by
-  sorry
 
 #print axioms p9_collinear3_translate
 #print axioms p9_azim_translate

@@ -1596,43 +1596,6 @@ theorem yssk_reduction
   rw [e1, e2, e3, e4] at hstep
   linarith
 
-/-- HOL `arc_derivative` (YSSKQOY.hl:365-398); the `Arc_properties`
-derivative theory is out of scope here. -/
-theorem arc_derivative (a b : ℝ) (h : 2 ≤ a ∧ a ≤ 2.52 ∧ 2 ≤ b ∧ b ≤ 2.52) :
-    HasDerivWithinAt (fun x => arcLength x b 2)
-      (-(4 + a ^ 2 - b ^ 2) / (a * Real.sqrt (upsX (a ^ 2) (b ^ 2) 4)))
-      (Icc 2 2.52) a := by
-  sorry
-
-/-- HOL `arc_derivative2` (YSSKQOY.hl:400-443); requires the automated
-`Calc_derivative` machinery (out of scope here). -/
-theorem arc_derivative2 (a b : ℝ) (h : 2 ≤ a ∧ a ≤ 2.52 ∧ 2 ≤ b ∧ b ≤ 2.52) :
-    HasDerivWithinAt
-      (fun x => -(4 + a ^ 2 - x ^ 2) / (a * Real.sqrt (upsX (a ^ 2) (x ^ 2) 4)))
-      (32 * a * b / (Real.sqrt (upsX (a ^ 2) (b ^ 2) 4)) ^ 3) (Icc 2 2.52) b := by
-  sorry
-
-/-- HOL `arc_length2_increasing` (YSSKQOY.hl:447-489). -/
-theorem arc_length2_increasing (a b1 b2 : ℝ)
-    (h : 2 ≤ a ∧ a ≤ 2.52 ∧ 2 ≤ b1 ∧ b1 ≤ 2.52 ∧ 2 ≤ b2 ∧ b2 ≤ 2.52 ∧ b1 ≤ b2) :
-    (fun x => -(4 + a ^ 2 - x ^ 2) / (a * Real.sqrt (upsX (a ^ 2) (x ^ 2) 4))) b1 ≤
-      (fun x => -(4 + a ^ 2 - x ^ 2) / (a * Real.sqrt (upsX (a ^ 2) (x ^ 2) 4))) b2 := by
-  sorry
-
-/-- HOL `arc_length1_increasing` (YSSKQOY.hl:491-529). -/
-theorem arc_length1_increasing (a1 a2 b1 b2 : ℝ)
-    (h : 2 ≤ a1 ∧ a1 ≤ a2 ∧ a2 ≤ 2.52 ∧ 2 ≤ b1 ∧ b1 ≤ b2 ∧ b2 ≤ 2.52) :
-    arcLength a1 b2 2 - arcLength a1 b1 2 ≤ arcLength a2 b2 2 - arcLength a2 b1 2 := by
-  sorry
-
-/-- HOL `YSSKQOY` (YSSKQOY.hl:531-549): the counting-spheres arclength
-inequality. -/
-theorem YSSKQOY {h h' : ℝ} (hh1 : 1 ≤ h) (hh2 : h ≤ h0) (hh1' : 1 ≤ h')
-    (hh2' : h' ≤ h0) :
-    Real.arccos (h / 2) + Real.arccos (h' / 2) - Real.pi / 3 ≤
-      arcLength (2 * h) (2 * h') 2 := by
-  sorry
-
 /-! ## leaf_cell.hl: generic lemmas -/
 
 /-- HOL `plane` (collect_geom.hl:217-218). -/
@@ -2103,13 +2066,6 @@ theorem WEDGE_WEDGE_GE (u0 u1 v1 v2 : V3) (h1 : ¬Collinear3 u0 u1 v1)
           rw [affGe, Set.mem_setOf_eq, Affsign]
           exact ⟨f, hf, hvec, fun w2 hw2 => le_of_lt (hpos w2 hw2), hone⟩)
 
-/-- HOL `WEDGE_GE_ALMOST_DISJOINT` (leaf_cell.hl:154-208). -/
-theorem WEDGE_GE_ALMOST_DISJOINT (u0 u1 v1 v2 : V3) (h1 : ¬Collinear3 u0 u1 v1)
-    (h2 : ¬Collinear3 u0 u1 v2) :
-    wedgeGe u0 u1 v1 v2 ∩ wedgeGe u0 u1 v2 v1 ⊆
-      affGe {u0, u1} {v1} ∪ affGe {u0, u1} {v2} := by
-  sorry
-
 /-- HOL `GBEWYFX` (leaf_cell.hl:328-341), via `MHFTTZN1` (affine dimension of
 a `barV` list) and Mathlib's `collinear_iff_finrank_le_one`. -/
 theorem GBEWYFX {V : Set V3} {ul : List V3} (hp : Packing V) (hs : saturated V)
@@ -2260,13 +2216,6 @@ theorem PERMUTES_a_PERMUTES_b {p : ℕ → ℕ} {a b : ℕ} (hab : a ≤ b)
       rw [Finset.mem_coe, Finset.mem_range] at hmem
       omega)
     omega
-
-/-- HOL `PERMUTE_BARV3` (leaf_cell.hl:463-529). -/
-theorem PERMUTE_BARV3 {V : Set V3} {ul : List V3} (hp : Packing V)
-    (hs : saturated V) (hb : barV V 3 ul) (hhl : hl (truncateSimplex 2 ul) < Real.sqrt 2)
-    {p : Equiv.Perm ℕ} (hp' : permutes p (Finset.range 2)) :
-    barV V 3 (leftActionList p ul) := by
-  sorry
 
 private theorem pa18_initSublist_three {a b c : V3} {zl : List V3}
     (hini : initialSublist zl [a, b, c]) (hz : 0 < zl.length) :
@@ -3191,15 +3140,6 @@ theorem U2_IN_AFF_GT {V : Set V3} {ul : List V3} (hp : Packing V)
       exact absurd (hfin.mem_toFinset.2 (Set.mem_union_right _ (Set.mem_singleton c))) hcon
 
 
-/-- HOL `MCELL_EDGE_FIRST` (leaf_cell.hl:3338-3374). -/
-theorem MCELL_EDGE_FIRST {V : Set V3} {ul : List V3} {k : ℕ} {u v : V3}
-    (hs : saturated V) (hp : Packing V) (hb : barV V 3 ul)
-    (he : {u, v} ∈ edgeX V (mcell k V ul)) :
-    ∃ vl, barV V 3 vl ∧ mcell k V vl = mcell k V ul ∧ u = vl.getD 0 0 ∧
-      v = vl.getD 1 0 := by
--- NEEDS: leaf_cell.hl:3338-3374 family (see MCELL2/3/4_EDGE_FIRST).
-  sorry
-
 private theorem list4_eq (ul : List V3) (h : ul.length = 4) :
     ul = [ul.getD 0 0, ul.getD 1 0, ul.getD 2 0, ul.getD 3 0] := by
   cases ul with
@@ -4039,15 +3979,6 @@ theorem CONDS_IN_CONV2_pa18 {v w : V3} {t2 t3 : ℝ} (h2 : 0 ≤ t2) (h3 : 0 ≤
   simp only [segment, Set.mem_setOf_eq]
   exact ⟨t2 / (t2 + t3), t3 / (t2 + t3), div_nonneg h2 hpos.le, div_nonneg h3 hpos.le,
     hsum1, rfl⟩
-
-/-- HOL `AFFINE_DEPENDENT_EXPLICIT_4` (leaf_cell.hl:1870-?). -/
-theorem AFFINE_DEPENDENT_EXPLICIT_4 (a b c d : V3) (ta tb tc td : ℝ)
-    (hind : AffineIndependent ℝ (fun x : ({a, b, c, d} : Set V3) => (x : V3)))
-    (hcard : Nat.card ({a, b, c, d} : Set V3) = 4)
-    (hsum : ta + tb + tc + td = 0)
-    (hlin : ta • a + tb • b + tc • c + td • d = 0) :
-    ta = 0 ∧ tb = 0 ∧ tc = 0 ∧ td = 0 := by
-  sorry
 
 private theorem pa18_mem_convexHull_triple {a b c p : V3} :
     c ∈ convexHull ℝ ({a, b, p} : Set V3) ↔
@@ -7844,45 +7775,6 @@ theorem MIDPOINT_IN_CONV0 (p q : V3) :
       · norm_num
     · rw [h1f, Finset.sum_insert (by simp [hpq]), Finset.sum_singleton]
       norm_num
-/-- HOL `IN_CONV0_IMP_AZIM_PI_ALT` (leaf_cell.hl:3612-?).  NEEDS: x ∈ conv0 {a,b}
-puts x strictly between a and b (x = t2•a + t3•b, t2,t3 > 0, t2+t3 = 1), so
-b - x = -(t2/t3) • (a - x); read the azimuth frame via `azim_frame_spec`
-(Geom/AzimLemmas) for the pair (a, b), compare the opposite projections
-(zOf f1 f2 (b - x) = -(t2/t3) • zOf f1 f2 (a - x), norms give r2 = (t2/t3)*r1),
-then `angle_eq_of_exp_eq` yields azim x e a b = π.  (A full frame proof was
-drafted here but not finished this wave.) -/
-theorem IN_CONV0_IMP_AZIM_PI_ALT (x e a b : V3) (h : ¬Collinear3 x e a)
-    (hx : x ∈ conv0 {a, b}) : azim x e a b = Real.pi := by
-  sorry
-
-/-- HOL `AZIM_SPLIT_POINT` (leaf_cell.hl:3612-?).  NEEDS: take w := 2•u0 - u2
-(the reflection of u2 through u0); then u0 ∈ conv0 {u2, w} (midpoint), so
-IN_CONV0_IMP_AZIM_PI_ALT gives azim u0 u1 u2 w = π; wedge membership is
-hw-free; and sum4_azim_fan + azim_lt_two_pi give azim u0 u1 w u3 < π.
-(Blocks on IN_CONV0_IMP_AZIM_PI_ALT above.) -/
-theorem AZIM_SPLIT_POINT (u0 u1 u2 u3 : V3)
-    (h2 : ¬Collinear3 u0 u1 u2) (h3 : ¬Collinear3 u0 u1 u3)
-    (hpi : Real.pi < azim u0 u1 u2 u3) :
-    ∃ w, w ∈ wedge u0 u1 u2 u3 ∧ azim u0 u1 u2 w = Real.pi ∧
-      azim u0 u1 w u3 < Real.pi := by
-  sorry
-
-/-- HOL `CLOSED_WEDGE_LT_PI` (leaf_cell.hl:3659-?). -/
-theorem CLOSED_WEDGE_LT_PI (u0 u1 u2 u3 : V3) (h2 : ¬Collinear3 u0 u1 u2)
-    (h3 : ¬Collinear3 u0 u1 u3) (hpi : azim u0 u1 u2 u3 < Real.pi) :
-    IsClosed (wedgeGe u0 u1 u2 u3) := by
-  sorry
-
-/-- HOL `CLOSED_WEDGE_EQ_PI` (leaf_cell.hl:3659-?). -/
-theorem CLOSED_WEDGE_EQ_PI (u0 u1 u2 u3 : V3) (h2 : ¬Collinear3 u0 u1 u2)
-    (h3 : ¬Collinear3 u0 u1 u3) (hpi : azim u0 u1 u2 u3 = Real.pi) :
-    IsClosed (wedgeGe u0 u1 u2 u3) := by
-  sorry
-
-/-- HOL `CLOSED_WEDGE` (leaf_cell.hl:3659-?). -/
-theorem CLOSED_WEDGE (u0 u1 u2 u3 : V3) (h2 : ¬Collinear3 u0 u1 u2)
-    (h3 : ¬Collinear3 u0 u1 u3) : IsClosed (wedgeGe u0 u1 u2 u3) := by
-  sorry
 
 /-- HOL `WEDGE_INTER_AFF_GE` (leaf_cell.hl:3710-3743): the open wedge is
 disjoint from both bounding half-planes of the axis. -/

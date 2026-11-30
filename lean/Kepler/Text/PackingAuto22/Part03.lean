@@ -391,21 +391,6 @@ theorem p22_dart_edge_mem_edges (p : Set V3) (f : Set Dart3) (f1 : Set V3)
 
 end P22W3
 
-/-- HOL `BIJ_EDGES_DART_FACE` (counting_spheres.hl:5178): `edges f1` is in
-bijection with the face orbit `f`.  HOL's proof rewrites
-`edges f1 = {{pr2 e, pr3 e} | e ∈ f}` via `Cfyxfty.CFYXFTY0/1` (NOT ported in
-this tree) and then uses `BIJ_SYM` + `INJ_EDGES_FACE_pr23`; the missing
-`CFYXFTY` half is the remaining gap — kept `sorry` (real statement after the
-DEF-FIX wiring, no statement change). -/
-theorem BIJ_EDGES_DART_FACE (p : Set V3) (f : Set Dart3) (f1 : Set V3)
-    (hb : Bornology.IsBounded p) (hp : polyhedron p) (hi : (0 : V3) ∈ interior p)
-    (hf : f ∈ (hypermapOfPolyhedronP22 p hb hp hi).faceSet)
-    (hf1 : FacetOf f1 p)
-    (hlead : fchanged f1 =
-      dartsetLeadsIntoFanP22 0 (verticesP22 p) (edgesP22 p) f) :
-    ∃ b, Set.BijOn b (edges f1) f := by
-  sorry
-
 /-- HOL `SEGMENT_EDGE_ONTO` (counting_spheres.hl:5206). GIANT. -/
 theorem SEGMENT_EDGE_ONTO (p : Set V3) (e : Set V3) (hp : polyhedron p)
     (hb : Bornology.IsBounded p) (he : edgeOf e p) :

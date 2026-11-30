@@ -2500,18 +2500,6 @@ theorem ITER_vv_rho_node1 (vv : ℕ → V3) (k j : ℕ) (hper : Periodic vv k)
     rw [Function.iterate_succ_apply', ih, vv_rho_node1 vv k hper hk hinj (i + j)]
     congr 1
 
-/-- HOL `PRIOR_TO_LESS_THAN_PI_LEMMA_ALT` (terminal.hl:1440). -/
-theorem PRIOR_TO_LESS_THAN_PI_LEMMA_ALT (V : Set V3) (E : Set (Set V3))
-    (FF : Set (V3 × V3)) (v : V3) (hcf : ConvexLocalFan V E FF) (hv : v ∈ V)
-    (w : V3) (hw : w ∈ V) :
-    azim 0 v (rhoNode1 FF v) w ≤
-      azim 0 v (rhoNode1 FF v)
-        (azimCycle_p18 (ee v E) 0 v (rhoNode1 FF v)) := by
-  sorry -- DISCHARGES: prior-to-less-than-pi fan lemma
-  -- BLOCKED: needs LOCAL_FAN_RHO_NODE_PROS2 ((v, rhoNode1 FF v) in FF;
-    -- hypermap-orbit content, unported).
-    -- LocalFan; hypermap-orbit content, unported)
-
 /-- HOL `vv_azim_le` (terminal.hl:1452). DISCHARGED 2026-09-28: the convex
 local fan wedge condition at the dart `(vv i, vv (i + 1))` (whose edge set
 has two elements, so `wedge_in_fan_ge` is the `wedgeGe` sector) reads off as
@@ -2630,32 +2618,6 @@ theorem vv_split_azim (vv : ℕ → V3) (k i j : ℕ)
     (w2 := vv (i + k - 1)) hne0 (hcoll i (i + 1) hge1 hd1) (hcoll i j hgej hd3)
     (hcoll i (i + k - 1) hgeik hd2k)
     (vv_azim_le vv k i j hper hk hsub hd1 hd2 hd3 hmod hsep hcf hinj)
-
-/-- HOL `EGHNAVX1_ALT` (terminal.hl:1536). -/
-theorem EGHNAVX1_ALT (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3))
-    (bta : ℕ → ℝ) (v0 : V3) (ww : ℕ → V3) (k : ℕ)
-    (hcf : ConvexLocalFan V E FF) (hv0 : v0 ∈ V) (hcard : Nat.card V = k)
-    (hnc : ∀ v, v ∈ V ∧ v ≠ v0 → ¬ Collinear ℝ ({0, v0, v} : Set V3))
-    (hiter : ∀ i : ℕ, (rhoNode1 FF)^[i] v0 = ww i)
-    (hbta : ∀ i : ℕ, azim 0 v0 (ww 1) (ww i) = bta i)
-    (i j : ℕ) (hij : i < j ∧ j < k) :
-    bta i ≤ bta j := by
-  sorry -- DISCHARGES: monotone azim sequence around a fan vertex
-  -- BLOCKED: needs Local_lemmas.EGHNAVX (deep monotonicity, unported).
-
-/-- HOL `vv_split_azim_generic` (terminal.hl:1552). -/
-theorem vv_split_azim_generic (vv : ℕ → V3) (k i j j' : ℕ)
-    (hper : Periodic vv k) (hk : 3 ≤ k) (hj : 0 < j) (hjj : j < j') (hj'k : j' < k)
-    (hgen : Generic (Set.range vv) (Set.range fun i => {vv i, vv (i + 1)}))
-    (hcf : ConvexLocalFan (Set.range vv)
-      (Set.range fun i => {vv i, vv (i + 1)}) (Set.range fun i => (vv i, vv (i + 1))))
-    (hinj : ∀ a b : ℕ, a < k ∧ b < k ∧ vv a = vv b → a = b) :
-    azim 0 (vv i) (vv (i + 1)) (vv (i + j')) =
-      azim 0 (vv i) (vv (i + 1)) (vv (i + j)) +
-        azim 0 (vv i) (vv (i + j)) (vv (i + j')) := by
-  sorry -- DISCHARGES: generic azim splitting
-  -- BLOCKED: needs EGHNAVX1_ALT + sum4_azim_fan (TopologyFan lane).
-    -- sum4_azim_fan (TopologyFan lane)
 
 /-! ### The 5-point Cayley–Menger identity (HOL `CAYLEYR_5POINTS`,
 collect_geom2.hl:210-265, the Nov 14 2014 redo) and the `enclosed` quadratic
@@ -3837,63 +3799,6 @@ theorem INSERT_SUBSET {α : Type*} (a : α) (A S : Set α) :
     insert a A ⊆ S ↔ a ∈ S ∧ A ⊆ S :=
   insert_subset_iff
 
-/-- HOL `OWZLKVY0` (terminal.hl:2239). -/
-theorem OWZLKVY0 (h : main_nonlinear_terminal_v11) :
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ,
-      2 ≤ y1 ∧ y1 ≤ 2 * h0 ∧ 2 ≤ y1 ∧ y2 ≤ 2 * h0 ∧ 2 ≤ y2 ∧ y2 ≤ 2 * h0 ∧
-      2 ≤ y3 ∧ y3 ≤ 2 * h0 ∧ cstab ≤ y4 ∧ y4 ≤ 3.915 ∧ y5 = 2 ∧ y6 = 2 ∧
-      200 ≤ deltaY y1 y2 y3 y4 y5 y6 →
-      0 ≤ taum y1 y2 y3 y4 y5 y6 := by
-  sorry -- DISCHARGES: main_nonlinear_terminal_v11 (external anchor) + LP
-
-/-- HOL `EAR_DELTA_X4` (terminal.hl:2264). -/
-theorem EAR_DELTA_X4 (h : main_nonlinear_terminal_v11) :
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ,
-      2 ≤ y1 ∧ y1 ≤ 2 * h0 ∧ 2 ≤ y2 ∧ y2 ≤ 2 * h0 ∧ 2 ≤ y3 ∧ y3 ≤ 2 * h0 ∧
-      cstab ≤ y4 ∧ y4 ≤ 3.915 ∧ y5 = 2 ∧ y6 = 2 ∧
-      deltaY y1 y2 y3 y4 y5 y6 ≤ 200 →
-      deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < 0 ∧
-      0 < deltaX4 (y2 * y2) (y3 * y3) (y1 * y1) (y5 * y5) (y6 * y6) (y4 * y4) ∧
-      0 < deltaX4 (y3 * y3) (y1 * y1) (y2 * y2) (y6 * y6) (y4 * y4) (y5 * y5) := by
-  sorry -- DISCHARGES: main_nonlinear_terminal_v11 + LP
-
-/-- HOL `EAR_DIH1_DELTA_0` (terminal.hl:2306). -/
-theorem EAR_DIH1_DELTA_0 (h : main_nonlinear_terminal_v11) :
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ,
-      2 ≤ y1 ∧ y1 ≤ 2 * h0 ∧ 2 ≤ y2 ∧ y2 ≤ 2 * h0 ∧ 2 ≤ y3 ∧ y3 ≤ 2 * h0 ∧
-      cstab ≤ y4 ∧ y4 ≤ 3.915 ∧ y5 = 2 ∧ y6 = 2 ∧
-      deltaY y1 y2 y3 y4 y5 y6 = 0 →
-      dihY y1 y2 y3 y4 y5 y6 = Real.pi := by
-  sorry -- DISCHARGES: main_nonlinear_terminal_v11 + LP
-
-/-- HOL `OWZLKVY3` (terminal.hl:2333). -/
-theorem OWZLKVY3 (h : main_nonlinear_terminal_v11) :
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ,
-      2 ≤ y1 ∧ y1 ≤ 2 * h0 ∧ 2 ≤ y2 ∧ y2 ≤ 2 * h0 ∧ 2 ≤ y3 ∧ y3 ≤ 2 * h0 ∧
-      cstab ≤ y4 ∧ y4 ≤ 3.915 ∧ y5 = 2 ∧ y6 = 2 ∧
-      0 ≤ deltaY y1 y2 y3 y4 y5 y6 ∧
-      dihY y1 y2 y3 y4 y5 y6 = Real.pi →
-      sol0 * (y1 - 2 * h0) / (2 * h0 - 2) ≤ taum y1 y2 y3 y4 y5 y6 := by
-  sorry -- DISCHARGES: main_nonlinear_terminal_v11 + LP
-
-/-- HOL `OWZLKVY1` (terminal.hl:2420). -/
-theorem OWZLKVY1 (h : main_nonlinear_terminal_v11) :
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ,
-      2 ≤ y1 ∧ y1 ≤ 2 * h0 ∧ 2 ≤ y2 ∧ y2 ≤ 2 * h0 ∧ 2 ≤ y3 ∧ y3 ≤ 2 * h0 ∧
-      cstab ≤ y4 ∧ y4 ≤ 3.915 ∧ y5 = 2 ∧ y6 = 2 ∧
-      0 ≤ deltaY y1 y2 y3 y4 y5 y6 →
-      -sol0 ≤ taum y1 y2 y3 y4 y5 y6 := by
-  sorry -- DISCHARGES: main_nonlinear_terminal_v11 + LP
-
-/-- HOL `OWZLKVY2` (terminal.hl:2496). -/
-theorem OWZLKVY2 (h : main_nonlinear_terminal_v11) :
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ,
-      y1 = 2 * h0 ∧ 2 ≤ y2 ∧ y2 ≤ 2 * h0 ∧ 2 ≤ y3 ∧ y3 ≤ 2 * h0 ∧
-      cstab ≤ y4 ∧ y4 ≤ 3.915 ∧ y5 = 2 ∧ y6 = 2 ∧
-      0 ≤ deltaY y1 y2 y3 y4 y5 y6 →
-      0 ≤ taum y1 y2 y3 y4 y5 y6 := by
-  sorry -- DISCHARGES: main_nonlinear_terminal_v11 + LP
-
 /-- HOL `sqrt8_bounds` (terminal.hl:2549). -/
 theorem sqrt8_bounds :
     Real.sqrt 8 ≤ 3.01 ∧ 2 ≤ Real.sqrt 8 ∧ Real.sqrt 8 ≤ 3.62 := by
@@ -4432,15 +4337,6 @@ theorem tau_x_tau_residual_x_general (x1 x2 x3 x4 x5 x6 : ℝ)
   rw [ht, hend]
 
 
-/-- HOL `OWZLKVY4` (terminal.hl:3149). -/
-theorem OWZLKVY4 (h : main_nonlinear_terminal_v11) :
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ,
-      2 ≤ y1 ∧ y1 ≤ 2 * h0 ∧ 2 ≤ y2 ∧ y2 ≤ 2 * h0 ∧ 2 ≤ y3 ∧ y3 ≤ 2 * h0 ∧
-      cstab ≤ y4 ∧ y4 ≤ 3.915 ∧ y5 = 2 ∧ y6 = 2 ∧
-      0 ≤ deltaY y1 y2 y3 y4 y5 y6 →
-      taudP38 y1 y2 y3 y4 y5 y6 ≤ taum y1 y2 y3 y4 y5 y6 := by
-  sorry -- DISCHARGES: main_nonlinear_terminal_v11 + LP
-
 /-- HOL `muR_alt` (terminal.hl:3436): `rfl` by the `muRP38` definition. -/
 theorem muR_alt (y1 y2 y3 y4 y5 y6 y7 y8 y9 : ℝ) :
     muRP38 y1 y2 y3 y4 y5 y6 y7 y8 y9 =
@@ -4503,14 +4399,6 @@ theorem quadratic_square_root_upper_bound (a b c e : ℝ) (ha : 0 < a)
     have h3 : -b + Real.sqrt (b ^ 2 - 4 * a * c) < e * (2 * a) := by linarith
     exact (div_lt_iff₀ h2a).mpr h3
   exact Real.sqrt_lt_sqrt hqrp hlt2
-
-/-- HOL `cayleyR_disc` (terminal.hl:3535). -/
-theorem cayleyR_disc (x12 x13 x14 x15 x23 x24 x25 x34 x35 : ℝ) :
-    (abcOfQuadraticP38 (cayleyRP38 x12 x13 x14 x15 x23 x24 x25 x34 x35)).2.1 ^ 2 -
-      4 * (abcOfQuadraticP38 (cayleyRP38 x12 x13 x14 x15 x23 x24 x25 x34 x35)).1 *
-        (abcOfQuadraticP38 (cayleyRP38 x12 x13 x14 x15 x23 x24 x25 x34 x35)).2.2 =
-      16 * deltaP x12 x13 x14 x23 x24 x34 * deltaP x12 x13 x15 x23 x25 x35 := by
-  sorry -- DISCHARGES: the cayleyR discriminant identity
 
 /-- HOL `sq_imp_nn` (terminal.hl:3592). -/
 theorem sq_imp_nn (c x : ℝ) (h : c ^ 2 ≤ x) : 0 ≤ x :=
@@ -4605,15 +4493,6 @@ theorem taum_x_sym (x1 x2 x3 x4 x5 x6 : ℝ) :
       (Real.sqrt x5) (Real.sqrt x6) (Real.sqrt x4)).symm
   rw [hs1, hs2, hs3]
   ring
-
-/-- HOL `taud_x_taum_x` (terminal.hl:3764). -/
-theorem taud_x_taum_x (h : main_nonlinear_terminal_v11) :
-    ∀ x1 x2 x3 x4 x5 x6 : ℝ,
-      4 ≤ x1 → x1 ≤ (2 * h0) ^ 2 → 4 ≤ x2 → x2 ≤ (2 * h0) ^ 2 →
-      4 ≤ x3 → x3 ≤ (2 * h0) ^ 2 → cstab ^ 2 ≤ x4 → x4 ≤ 3.915 ^ 2 →
-      x5 = 4 → x6 = 4 → 0 ≤ deltaX x1 x2 x3 x4 x5 x6 →
-      taudXP38 x1 x2 x3 x4 x5 x6 ≤ taumXP38 x1 x2 x3 x4 x5 x6 := by
-  sorry -- DISCHARGES: main_nonlinear_terminal_v11 + LP
 
 /-! ## Section D cont.: the remaining funlist / periodicity kit
 (terminal.hl:868-1000) -/

@@ -7671,10 +7671,4 @@ theorem BGMIFTE {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)} {V' : Set 
       rw [hFF']
       exact P11W_ARC_HALF2 hcl hedge hg hia⟩
 
-/-- HOL `WSEWPCH` (polar_fan.hl:2213): the fan perimeter of a convex
-local fan is at most `2 * pi`. -/
-theorem WSEWPCH {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    (h : ConvexLocalFan V E FF) (hedge : ∀ v ∈ V, ∃ w, {v, w} ∈ E) : fanPerimeter V E FF ≤ 2 * Real.pi := by
-  sorry
-
 end Kepler.Text

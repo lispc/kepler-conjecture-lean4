@@ -265,29 +265,6 @@ theorem range_periodic_image_p23 {α : Type u} (vv : ℕ → α) (k : ℕ) (hk0 
 
 /-! ## Section A: JOTSWIX.hl -/
 
-/-- HOL `taum_attains_inf` (JOTSWIX.hl:9): `taum` attains its minimum in
-the `y4` slot over the box. NEEDS: `real_continuous_taum_p23` plus the
-delta_y / ups_x positivity facts from the terminal registry entry
-`4717061266` (opaque in scripts/local); compactness skeleton is
-Mathlib `IsCompact.exists_isMinOn`. -/
-theorem taum_attains_inf_p23 (h : main_nonlinear_terminal_v11)
-    (y1 y2 y3 y5 y6 : ℝ) :
-    ∃ y4' : ℝ, 2 ≤ y4' ∧ y4' ≤ 2 * h0 ∧ ∀ y4 : ℝ, 2 ≤ y4 → y4 ≤ 2 * h0 →
-      taum y1 y2 y3 y4' y5 y6 ≤ taum y1 y2 y3 y4 y5 y6 := by
-  sorry
-
-/-- HOL `TAUM_EXTREMAL` (JOTSWIX.hl:48): the attained minimiser is at an
-endpoint. NEEDS: `taum_attains_inf_p23` plus `LEMMA_1834976363` /
-`xrr_simple_*` bounds (Ocbicby). -/
-theorem TAUM_EXTREMAL_p23 (h : main_nonlinear_terminal_v11)
-    (y1 y2 y3 y4 y5 y6 : ℝ) (hy1 : 2 ≤ y1) (hy1' : y1 ≤ 2 * h0)
-    (hy2 : 2 ≤ y2) (hy2' : y2 ≤ 2 * h0) (hy3 : 2 ≤ y3) (hy3' : y3 ≤ 2 * h0)
-    (hy4 : 2 ≤ y4) (hy4' : y4 ≤ 2 * h0) (hy5 : 2 ≤ y5) (hy5' : y5 ≤ 2 * h0)
-    (hy6 : 2 ≤ y6) (hy6' : y6 ≤ 2 * h0) :
-    ∃ y4' : ℝ, (y4' = 2 * h0 ∨ y4' = 2) ∧
-      taum y1 y2 y3 y4' y5 y6 ≤ taum y1 y2 y3 y4 y5 y6 := by
-  sorry
-
 /-- HOL `TAUM_STD_POS` (JOTSWIX.hl:108): `taum ≥ 0` on the box. NEEDS:
 `TAUM_EXTREMAL_p23`, the terminal registry entries `5541487347` /
 `OMKYNLT 3336871894` and `taum_sym2`. -/
@@ -387,44 +364,6 @@ theorem s_init_list_alt_p23 :
     scs4I3]
   rw [key5 (2 * h0) 2 (2 * h0), key5 (Real.sqrt 8) (2 * h0) 6,
     key4 (2 * h0) 2 (Real.sqrt 8), key4 (Real.sqrt 8) (2 * h0) 6]
-
-/-- HOL `JEJTVGB_case_breakdown` (JOTSWIX.hl:260): the arrow-registry
-conjunction ending in `JEJTVGB_assume_v39`. Twin of LocalAuto16's
-`JEJTVGB_case_breakdown_p16` (the OEHDBEN arrow's tail is `scs3T1` in
-JOTSWIX per hexagons.hl vs `scs3M1` in the appendix registry — see the
-`_p16` NEEDS note). NEEDS: the mechanical assembly from the `*_concl`
-registry arrows (LocalAuto1:1416-1541). -/
-theorem JEJTVGB_case_breakdown_p23 (h : main_nonlinear_terminal_v11)
-    (a01 : scsArrowV39 {scs6I1} {scs6T1, scs5M1, scs4M2, scs3T1})               -- OEHDBEN
-    (a02 : scsArrowV39 {scs5I1} {scsStabDiagV39 scs5I1 0 2, scs5M2})            -- OTMTOTJ1
-    (a03 : scsArrowV39 {scs5I2} {scsStabDiagV39 scs5I2 0 2, scs5M2})            -- OTMTOTJ2
-    (a04 : scsArrowV39 {scs5I3} {scsStabDiagV39 scs5M1 0 2,
-      scsStabDiagV39 scs5M1 0 3, scsStabDiagV39 scs5M1 2 4, scs5M2})            -- OTMTOTJ3
-    (a05 : scsArrowV39 {scs5M1} {scsStabDiagV39 scs5M1 0 2,
-      scsStabDiagV39 scs5M1 0 3, scsStabDiagV39 scs5M1 2 4, scs5M2})            -- OTMTOTJ4
-    (a06 : scsArrowV39 {scs5M2} {scs3T1, scs3T4, scs4M6', scs4M7, scs4M8,
-      scs5T1, scsStabDiagV39 scs5I2 0 2, scsStabDiagV39 scs5M1 0 2,
-      scsStabDiagV39 scs5M1 0 3, scsStabDiagV39 scs5M1 2 4})                    -- HIJQAHA
-    (a07 : scsArrowV39 {scsStabDiagV39 scs5I1 0 2} {scs4M2, scs3M1})            -- CNICGSF1
-    (a08 : scsArrowV39 {scsStabDiagV39 scs5I2 0 2} {scs4M3', scs3T1})           -- CNICGSF2
-    (a09 : scsArrowV39 {scsStabDiagV39 scs5M1 0 2} {scs4M2, scs3T4})            -- CNICGSF3
-    (a10 : scsArrowV39 {scsStabDiagV39 scs5M1 0 3} {scs4M4', scs3M1})           -- CNICGSF4
-    (a11 : scsArrowV39 {scsStabDiagV39 scs5M1 2 4} {scs4M5', scs3M1})           -- CNICGSF5
-    (a12 : scsArrowV39 {scs4I1} {scs4I2, scsStabDiagV39 scs4I1 0 2})            -- FYSSVEV
-    (a13 : scsArrowV39 {scs4I2} {scs4T1, scs4T2})                               -- ARDBZYE
-    (a14 : scsArrowV39 {scsStabDiagV39 scs4I1 0 2} {scs3M1})                    -- AUEAHEH
-    (a15 : scsArrowV39 {scs4I3} {scs4T4, scs4M6'})                              -- VQFYMZY
-    (a16 : scsArrowV39 {scs4M2} {scs3M1, scs3T4, scs4M6'})                      -- BNAWVNH
-    (a17 : scsArrowV39 {scs4M3'} {scs3T1, scs3T6', scs4M6'})                    -- RAWZDIB
-    (a18 : scsArrowV39 {scs4M4'} {scs3M1, scs3T4, scs3T3, scs4M7})              -- MFKLVDK
-    (a19 : scsArrowV39 {scs4M5'} {scs3T4, scs4M8})                              -- RYPDIXT
-    (a20 : scsArrowV39 {scs4M6'} {scs4T3, scs4T5})                              -- NWDGKXH
-    (a21 : scsArrowV39 {scs4M7} {scs3M1, scs3T3, scs3T4})                       -- YOBIMPP
-    (a22 : scsArrowV39 {scs4M8} {scs4M6', scs3T7, scs3T4})                      -- MIQMCSN
-    (a23 : scsArrowV39 {scs3M1} {scs3T1, scs3T5}) :                             -- BKOSSGE
-    JEJTVGB_assume_v39 := by
-  sorry
-
 
 /-! ## Section B: JKQEWGV.hl -/
 
@@ -1940,19 +1879,6 @@ theorem V_E_FF_IS_SCS_CASES_4_p23 (s : ScsV39) (vv : ℕ → V3)
   exact ⟨vSy_eq_range_p23 (by omega) hper, eSy_eq_image_p23 (by omega) hper,
     fSy_eq_image_p23 (by omega) hper⟩
 
-/-- HOL `IN_IS_SCS_CASE_4` (JKQEWGV.hl:851): the k=4 flattening lies in
-the `B_SY1` body. NEEDS: the `BBsV39` conjunct walk. -/
-theorem IN_IS_SCS_CASE_4_p23 (s : ScsV39) (vv : ℕ → V3)
-    (hs : isScsV39 s) (hk : s.k = 4) (hBB : BBsV39 s vv) :
-    flattenRow_p23 vv 4 ∈
-      {l : FinVec 4 3 | (∀ i : Fin 4, cycRow_p23 vv 4 i ∈ ballAnnulus) ∧
-        CONDITION1_SY_p4
-          (fun i j => s.a (((i : ℕ) + 1) % 4) (((j : ℕ) + 1) % 4))
-          (fun i j => s.b (((i : ℕ) + 1) % 4) (((j : ℕ) + 1) % 4))
-          (cycRow_p23 vv 4) ∧
-        CONDITION2_SY_p4 (cycRow_p23 vv 4)} := by
-  sorry
-
 /-- HOL `TAUSTAR_EQ_TAU_STAR_IS_SCS_CASE_4` (JKQEWGV.hl:1018): the
 scs-taustar of a BBs realisation is the `tau_star` of the stable-system
 record at the flattening. NEEDS: `V_E_FF_IS_SCS_CASES_4_p23` +
@@ -2190,23 +2116,6 @@ private theorem w2sg_finrank_span_pair {a b : V3} (hab : ¬ Collinear3 0 a b) :
   simp
 
 
-
-/-- HOL `IS_EAR_V25_EQ_EAR_SY` (JKQEWGV.hl:935). NEEDS:
-`stable_sy_explicit` + `is_ear_v39`/`ear_sy` unfolding. -/
-theorem IS_EAR_V25_EQ_EAR_SY_p23 (s : ScsV39) (hs : isScsV39 s) (hk : 3 < s.k)
-    (s1 : StableSyP23) (hs1 : scsToStableSy_p23 s hs hk = s1) :
-    isEarV39 s ↔ earSy_p23 s1 := by
-  sorry
-
-/-- HOL `JKQEWGV1_CASE_4` (JKQEWGV.hl:1128): negative taustar forces the
-local solid angle under pi. NEEDS: the stable-system / `MS_GAGE` kit on
-top of `IS_SCS_STABLE_SYSTEM_p23`. -/
-theorem JKQEWGV1_CASE_4_p23 (s : ScsV39) (vv : ℕ → V3)
-    (hs : isScsV39 s) (hk : s.k = 4) (hBB : BBsV39 s vv)
-    (hta : taustarV39 s vv < 0) :
-    solLocal ((fun i : ℕ => {vv i, vv (i + 1)}) '' Set.univ)
-        ((fun i : ℕ => (vv i, vv (i + 1))) '' Set.univ) < Real.pi := by
-  sorry
 
 /-! ### W2 车道私件（scsgeneric-w2b, 2026-10-28）：CASE_4 主装配的
  Witness→平面化→逐 dart π 消歧套件 + 法向泛函件（目标 JKQEWGV2_CASE_4_p23 保持
@@ -3875,19 +3784,6 @@ theorem V_E_FF_IS_SCS_CASES_5_p23 (s : ScsV39) (vv : ℕ → V3)
   exact ⟨vSy_eq_range_p23 (by omega) hper, eSy_eq_image_p23 (by omega) hper,
     fSy_eq_image_p23 (by omega) hper⟩
 
-/-- HOL `IN_IS_SCS_CASE_5` (JKQEWGV.hl:1345). NEEDS: the `BBsV39`
-conjunct walk (twin of `IN_IS_SCS_CASE_4_p23`). -/
-theorem IN_IS_SCS_CASE_5_p23 (s : ScsV39) (vv : ℕ → V3)
-    (hs : isScsV39 s) (hk : s.k = 5) (hBB : BBsV39 s vv) :
-    flattenRow_p23 vv 5 ∈
-      {l : FinVec 5 3 | (∀ i : Fin 5, cycRow_p23 vv 5 i ∈ ballAnnulus) ∧
-        CONDITION1_SY_p4
-          (fun i j => s.a (((i : ℕ) + 1) % 5) (((j : ℕ) + 1) % 5))
-          (fun i j => s.b (((i : ℕ) + 1) % 5) (((j : ℕ) + 1) % 5))
-          (cycRow_p23 vv 5) ∧
-        CONDITION2_SY_p4 (cycRow_p23 vv 5)} := by
-  sorry
-
 /-- HOL `TAUSTAR_EQ_TAU_STAR_IS_SCS_CASE_5` (JKQEWGV.hl:1498). NEEDS:
 the tau_fun/d_fun identity on rows (twin of the k=4 bridge). -/
 theorem TAUSTAR_EQ_TAU_STAR_IS_SCS_CASE_5_p23 (s : ScsV39) (vv : ℕ → V3)
@@ -3896,15 +3792,6 @@ theorem TAUSTAR_EQ_TAU_STAR_IS_SCS_CASE_5_p23 (s : ScsV39) (vv : ℕ → V3)
     taustarV39 s vv = tauStar_p23 s1 (flattenRow_p23 vv 5) := by
   subst hs1
   exact taustar_eq_tauStar_scs_core_p23 (by omega) s hs hk vv hBB
-
-/-- HOL `JKQEWGV1_CASE_5` (JKQEWGV.hl:1610). NEEDS: the case-5
-stable-system kit. -/
-theorem JKQEWGV1_CASE_5_p23 (s : ScsV39) (vv : ℕ → V3)
-    (hs : isScsV39 s) (hk : s.k = 5) (hBB : BBsV39 s vv)
-    (hta : taustarV39 s vv < 0) :
-    solLocal ((fun i : ℕ => {vv i, vv (i + 1)}) '' Set.univ)
-        ((fun i : ℕ => (vv i, vv (i + 1))) '' Set.univ) < Real.pi := by
-  sorry
 
 /-- HOL `JKQEWGV2_CASE_5` (JKQEWGV.hl:3027): discharged by the CircularSolKit
   engine (`circularAzimInFanPi_cs`, per-dart `azimInFan = π`) + the `w3sg_*` k=5
@@ -3966,19 +3853,6 @@ theorem V_E_FF_IS_SCS_CASES_6_p23 (s : ScsV39) (vv : ℕ → V3)
   exact ⟨vSy_eq_range_p23 (by omega) hper, eSy_eq_image_p23 (by omega) hper,
     fSy_eq_image_p23 (by omega) hper⟩
 
-/-- HOL `IN_IS_SCS_CASE_6` (JKQEWGV.hl:1840). NEEDS: the `BBsV39`
-conjunct walk (twin of `IN_IS_SCS_CASE_4_p23`). -/
-theorem IN_IS_SCS_CASE_6_p23 (s : ScsV39) (vv : ℕ → V3)
-    (hs : isScsV39 s) (hk : s.k = 6) (hBB : BBsV39 s vv) :
-    flattenRow_p23 vv 6 ∈
-      {l : FinVec 6 3 | (∀ i : Fin 6, cycRow_p23 vv 6 i ∈ ballAnnulus) ∧
-        CONDITION1_SY_p4
-          (fun i j => s.a (((i : ℕ) + 1) % 6) (((j : ℕ) + 1) % 6))
-          (fun i j => s.b (((i : ℕ) + 1) % 6) (((j : ℕ) + 1) % 6))
-          (cycRow_p23 vv 6) ∧
-        CONDITION2_SY_p4 (cycRow_p23 vv 6)} := by
-  sorry
-
 /-- HOL `TAUSTAR_EQ_TAU_STAR_IS_SCS_CASE_6` (JKQEWGV.hl:2016). NEEDS:
 the tau_fun/d_fun identity on rows (twin of the k=4 bridge). -/
 theorem TAUSTAR_EQ_TAU_STAR_IS_SCS_CASE_6_p23 (s : ScsV39) (vv : ℕ → V3)
@@ -3987,15 +3861,6 @@ theorem TAUSTAR_EQ_TAU_STAR_IS_SCS_CASE_6_p23 (s : ScsV39) (vv : ℕ → V3)
     taustarV39 s vv = tauStar_p23 s1 (flattenRow_p23 vv 6) := by
   subst hs1
   exact taustar_eq_tauStar_scs_core_p23 (by omega) s hs hk vv hBB
-
-/-- HOL `JKQEWGV1_CASE_6` (JKQEWGV.hl:2132). NEEDS: the case-6
-stable-system kit. -/
-theorem JKQEWGV1_CASE_6_p23 (s : ScsV39) (vv : ℕ → V3)
-    (hs : isScsV39 s) (hk : s.k = 6) (hBB : BBsV39 s vv)
-    (hta : taustarV39 s vv < 0) :
-    solLocal ((fun i : ℕ => {vv i, vv (i + 1)}) '' Set.univ)
-        ((fun i : ℕ => (vv i, vv (i + 1))) '' Set.univ) < Real.pi := by
-  sorry
 
 /-- HOL `JKQEWGV2_CASE_6` (JKQEWGV.hl:3082): discharged by the CircularSolKit
   engine (`circularAzimInFanPi_cs`, per-dart `azimInFan = π`) + the `w3sg_*` k=6

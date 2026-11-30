@@ -336,14 +336,6 @@ continuity conjunct follows from `HasDerivAt`). -/
 def DerivedForm_p11 (f : ℝ → ℝ) (f' : ℝ → ℝ) (x : ℝ) : Prop :=
   HasDerivAt f (f' x) x
 
-/-- lp_details.hl:265 `derived_form_edge2_flatD_x1` (giant: needs the
-explicit derivative formula of `edge2_flatD_x1`; DISCHARGES). -/
-theorem derived_form_edge2_flatD_x1_p11 {x2 x3 x4 x5 x6 : ℝ}
-    (h1 : 0 < upsX x2 x3 x4) (h2 : 0 < upsX x4 x5 x6) (hx4 : 0 < x4) :
-    ∃ f' : ℝ → ℝ,
-      DerivedForm_p11 (fun q => edge2FlatD_x1f_p11 0 q x3 x4 x5 x6) f' x2 := by
-  sorry
-
 /-- lp_details.hl:288 `edge2_flatD_x1_continuous`. -/
 theorem edge2_flatD_x1_continuous_p11 {x2 x3 x4 x5 x6 : ℝ}
     (_h1 : 0 < upsX x2 x3 x4) (_h2 : 0 < upsX x4 x5 x6) (hx4 : 0 < x4) :
@@ -368,19 +360,6 @@ theorem edge2_flatD_x1_continuous_p11 {x2 x3 x4 x5 x6 : ℝ}
       Real.sqrt (upsX q x3 x4 * upsX x4 x5 x6)) x2 :=
     hpoly.add hprod.sqrt
   exact hsum.div continuousAt_const (mul_ne_zero two_ne_zero (ne_of_gt hx4))
-
-/-- lp_details.hl:301 `IVT_edge2_flatD_x1`; NEEDS the Pent_hex
-`edge2_flatD_x1_delta_lemma2` (not in this corpus; DISCHARGES). -/
-theorem IVT_edge2_flatD_x1_p11 {x1m x1M x2m x2M x3 x4 x5 x6 : ℝ}
-    (hups1 : ∀ x2 : ℝ, x2m ≤ x2 ∧ x2 ≤ x2M → 0 < upsX x2 x3 x4)
-    (hups2 : 0 < upsX x4 x5 x6) (hx4 : 0 < x4) (h1mM : x1m ≤ x1M)
-    (h2mM : x2m ≤ x2M) (hroot : deltaX x1M x2M x3 x4 x5 x6 = 0)
-    (hdec : ∀ x1 x2 : ℝ, x1m ≤ x1 ∧ x1 ≤ x1M ∧ x2m ≤ x2 ∧ x2 ≤ x2M →
-      deltaX1f_p11 x1 x2 x3 x4 x5 x6 < 0) :
-    (∃ x2, x2m ≤ x2 ∧ x2 ≤ x2M ∧
-        edge2FlatD_x1f_p11 0 x2 x3 x4 x5 x6 = x1m) ∨
-      (x1m < edge2FlatD_x1f_p11 0 x2m x3 x4 x5 x6) := by
-  sorry
 
 /-- lp_details.hl:354 `edge2_flatD_x1_works`. -/
 theorem edge2_flatD_x1_works_p11 {x2 x3 x4 x5 x6 : ℝ}
@@ -420,70 +399,6 @@ theorem delta_x1_sym_p11 (x1 x2 x3 x4 x5 x6 : ℝ) :
   constructor <;> simp only [deltaX1f_p11] <;> ring
 
 /-! ### The IVT family and the square bijection -/
-
-/-- lp_details.hl:403 `IVT_delta_x` (giant through
-`IVT_edge2_flatD_x1`; DISCHARGES). -/
-theorem IVT_delta_x_p11 {x1m x1M x2m x2M x3 x4 x5 x6 : ℝ}
-    (hups1 : ∀ x2 : ℝ, x2m ≤ x2 ∧ x2 ≤ x2M → 0 < upsX x2 x3 x4)
-    (hups2 : 0 < upsX x4 x5 x6) (hx4 : 0 < x4) (h1mM : x1m ≤ x1M)
-    (h2mM : x2m ≤ x2M) (hroot : deltaX x1M x2M x3 x4 x5 x6 = 0)
-    (hdec : ∀ x2 : ℝ, x2m ≤ x2 ∧ x2 ≤ x2M →
-      deltaX1f_p11 x1m x2 x3 x4 x5 x6 < 0) :
-    (∃ x2, x2m ≤ x2 ∧ x2 ≤ x2M ∧ deltaX x1m x2 x3 x4 x5 x6 = 0) ∨
-    (∃ x1, x1m < x1 ∧ deltaX x1 x2m x3 x4 x5 x6 = 0) := by
-  sorry
-
-/-- lp_details.hl:458 `IVT_delta_x_3` (giant; DISCHARGES). -/
-theorem IVT_delta_x_3_p11 {x1m x1M x2 x3m x3M x4 x5 x6 : ℝ}
-    (hups1 : ∀ x3 : ℝ, x3m ≤ x3 ∧ x3 ≤ x3M → 0 < upsX x2 x3 x4)
-    (hups2 : 0 < upsX x4 x5 x6) (hx4 : 0 < x4) (h1mM : x1m ≤ x1M)
-    (h3mM : x3m ≤ x3M) (hroot : deltaX x1M x2 x3M x4 x5 x6 = 0)
-    (hdec : ∀ x3 : ℝ, x3m ≤ x3 ∧ x3 ≤ x3M →
-      deltaX1f_p11 x1m x2 x3 x4 x5 x6 < 0) :
-    (∃ x3, x3m ≤ x3 ∧ x3 ≤ x3M ∧ deltaX x1m x2 x3 x4 x5 x6 = 0) ∨
-    (∃ x1, x1m < x1 ∧ deltaX x1 x2 x3m x4 x5 x6 = 0) := by
-  sorry
-
-/-- lp_details.hl:492 `IVT_delta_x_5` (giant; DISCHARGES). -/
-theorem IVT_delta_x_5_p11 {x1m x1M x2 x3 x4 x5m x5M x6 : ℝ}
-    (hups1 : ∀ x5 : ℝ, x5m ≤ x5 ∧ x5 ≤ x5M → 0 < upsX x4 x5 x6)
-    (hups2 : 0 < upsX x2 x3 x4) (hx4 : 0 < x4) (h1mM : x1m ≤ x1M)
-    (h5mM : x5m ≤ x5M) (hroot : deltaX x1M x2 x3 x4 x5M x6 = 0)
-    (hdec : ∀ x5 : ℝ, x5m ≤ x5 ∧ x5 ≤ x5M →
-      deltaX1f_p11 x1m x2 x3 x4 x5 x6 < 0) :
-    (∃ x5, x5m ≤ x5 ∧ x5 ≤ x5M ∧ deltaX x1m x2 x3 x4 x5 x6 = 0) ∨
-    (∃ x1, x1m < x1 ∧ deltaX x1 x2 x3 x4 x5m x6 = 0) := by
-  sorry
-
-/-- lp_details.hl:523 `IVT_delta_x_6` (giant; DISCHARGES). -/
-theorem IVT_delta_x_6_p11 {x1m x1M x2 x3 x4 x5 x6m x6M : ℝ}
-    (hups1 : ∀ x6 : ℝ, x6m ≤ x6 ∧ x6 ≤ x6M → 0 < upsX x4 x5 x6)
-    (hups2 : 0 < upsX x2 x3 x4) (hx4 : 0 < x4) (h1mM : x1m ≤ x1M)
-    (h6mM : x6m ≤ x6M) (hroot : deltaX x1M x2 x3 x4 x5 x6M = 0)
-    (hdec : ∀ x6 : ℝ, x6m ≤ x6 ∧ x6 ≤ x6M →
-      deltaX1f_p11 x1m x2 x3 x4 x5 x6 < 0) :
-    (∃ x6, x6m ≤ x6 ∧ x6 ≤ x6M ∧ deltaX x1m x2 x3 x4 x5 x6 = 0) ∨
-    (∃ x1, x1m < x1 ∧ deltaX x1 x2 x3 x4 x5 x6m = 0) := by
-  sorry
-
-/-- lp_details.hl:554 `IVT_delta_x_full` (giant; DISCHARGES). -/
-theorem IVT_delta_x_full_p11 {x1m x1M x2m x2M x3m x3M x4 x5m x5M x6m x6M : ℝ}
-    (hx4 : 0 < x4)
-    (hups1 : ∀ x2 x3 : ℝ, x2m ≤ x2 ∧ x2 ≤ x2M ∧ x3m ≤ x3 ∧ x3 ≤ x3M →
-      0 < upsX x2 x3 x4)
-    (hups2 : ∀ x5 x6 : ℝ, x5m ≤ x5 ∧ x5 ≤ x5M ∧ x6m ≤ x6 ∧ x6 ≤ x6M →
-      0 < upsX x4 x5 x6)
-    (h1 : x1m ≤ x1M) (h2 : x2m ≤ x2M) (h3 : x3m ≤ x3M) (h5 : x5m ≤ x5M)
-    (h6 : x6m ≤ x6M)
-    (hroot : deltaX x1M x2M x3M x4 x5M x6M = 0)
-    (hdec : ∀ x2 x3 x5 x6 : ℝ, x2m ≤ x2 ∧ x2 ≤ x2M ∧ x3m ≤ x3 ∧ x3 ≤ x3M ∧
-      x5m ≤ x5 ∧ x5 ≤ x5M ∧ x6m ≤ x6 ∧ x6 ≤ x6M →
-      deltaX1f_p11 x1m x2 x3 x4 x5 x6 < 0) :
-    (∃ x2 x3 x5 x6, x2m ≤ x2 ∧ x2 ≤ x2M ∧ x3m ≤ x3 ∧ x3 ≤ x3M ∧
-        x5m ≤ x5 ∧ x5 ≤ x5M ∧ x6m ≤ x6 ∧ x6 ≤ x6M ∧
-        deltaX x1m x2 x3 x4 x5 x6 = 0) ∨
-    (∃ x1, x1m < x1 ∧ deltaX x1 x2m x3m x4 x5m x6m = 0) := by
-  sorry
 
 /-- lp_details.hl:662 `FORALL_BIJ_SQUARE`. -/
 theorem FORALL_BIJ_SQUARE_p11 {P : ℝ → Prop} {ym yM : ℝ} (h1 : 0 ≤ ym)
@@ -527,28 +442,6 @@ theorem EXISTS_BIJ_SQUARE_p11 {P : ℝ → Prop} {ym yM : ℝ} (h1 : 0 ≤ ym)
       exact hxP
   · rintro ⟨y, hy1, hy2, hyP⟩
     exact ⟨y * y, by nlinarith, by nlinarith, hyP⟩
-
-/-- lp_details.hl:713 `IVT_delta_y_full` (giant through
-`IVT_delta_x_full`; DISCHARGES). -/
-theorem IVT_delta_y_full_p11 {y1m y1M y2m y2M y3m y3M y4 y5m y5M y6m y6M : ℝ}
-    (hy4 : 0 < y4) (hy1m : 0 ≤ y1m) (hy2m : 0 ≤ y2m) (hy3m : 0 ≤ y3m)
-    (hy5m : 0 ≤ y5m) (hy6m : 0 ≤ y6m)
-    (hups1 : ∀ y2 y3 : ℝ, y2m ≤ y2 ∧ y2 ≤ y2M ∧ y3m ≤ y3 ∧ y3 ≤ y3M →
-      0 < upsX (y2 * y2) (y3 * y3) (y4 * y4))
-    (hups2 : ∀ y5 y6 : ℝ, y5m ≤ y5 ∧ y5 ≤ y5M ∧ y6m ≤ y6 ∧ y6 ≤ y6M →
-      0 < upsX (y4 * y4) (y5 * y5) (y6 * y6))
-    (h1 : y1m ≤ y1M) (h2 : y2m ≤ y2M) (h3 : y3m ≤ y3M) (h5 : y5m ≤ y5M)
-    (h6 : y6m ≤ y6M)
-    (hroot : deltaY y1M y2M y3M y4 y5M y6M = 0)
-    (hdec : ∀ y2 y3 y5 y6 : ℝ, y2m ≤ y2 ∧ y2 ≤ y2M ∧ y3m ≤ y3 ∧ y3 ≤ y3M ∧
-      y5m ≤ y5 ∧ y5 ≤ y5M ∧ y6m ≤ y6 ∧ y6 ≤ y6M →
-      yOfX (fun x1 x2 x3 x4 x5 x6 => deltaX1f_p11 x1 x2 x3 x4 x5 x6)
-        y1m y2 y3 y4 y5 y6 < 0) :
-    (∃ y2 y3 y5 y6, y2m ≤ y2 ∧ y2 ≤ y2M ∧ y3m ≤ y3 ∧ y3 ≤ y3M ∧
-        y5m ≤ y5 ∧ y5 ≤ y5M ∧ y6m ≤ y6 ∧ y6 ≤ y6M ∧
-        deltaY y1m y2 y3 y4 y5 y6 = 0) ∨
-    (∃ y1, y1m < y1 ∧ deltaY y1 y2m y3m y4 y5m y6m = 0) := by
-  sorry
 
 /-! ### The WLOG lemmas and the two LP lemmas -/
 
@@ -604,77 +497,6 @@ theorem WLOG_8673686234_p11 :
          (Real.sqrt 8, y4, 4 * h0), (2, y5, 2 * h0), (2, y6, 2 * h0)]
         (y2 + y3 + y5 + y6 - 7.99 > 2.75 * (y1 - Real.sqrt 8) ∨
           deltaY y1 y2 y3 y4 y5 y6 < 0 ∨ y4 < y1) := fun h => h
-
-/-- lp_details.hl:864 `LEMMA_8673686234` (giant; uses "6170936724",
-"8673686234 a/b/c" through the WLOG + IVT kit; DISCHARGES). -/
-theorem LEMMA_8673686234_p11 :
-    (∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(3, y1, 3), (2, y2, 2.52), (2, y3, 2.52), (Real.sqrt 8, y4, 4 * h0),
-         (2, y5, 2.52), (2, y6, 2.52)]
-        (yOfX (fun x1 x2 x3 x4 x5 x6 => deltaX1f_p11 x1 x2 x3 x4 x5 x6)
-          y1 y2 y3 y4 y5 y6 < 0)) ∧
-    (∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(Real.sqrt 8, y1, 3.0), (2, y2, 2.07), (2, y3, 2.07),
-         (Real.sqrt 8, y4, 4 * h0), (2, y5, 2.07), (2, y6, 2.07)]
-        (y2 + y3 + y5 + y6 - 7.99 - 0.00385 * deltaY y1 y2 y3 y4 y5 y6 >
-          2.75 * ((y1 + y4) / 2 - Real.sqrt 8))) ∧
-    (∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(Real.sqrt 8, y1, 3.0), (2.07, y2, 2 * h0), (2, y3, 2 * h0),
-         (3.0, y4, 3.0), (2, y5, 2 * h0), (2, y6, 2 * h0)]
-        (y2 + y3 + y5 + y6 - 7.99 > 2.75 * (y1 - Real.sqrt 8) ∨
-          deltaY y1 y2 y3 y4 y5 y6 < 0)) ∧
-    (∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(Real.sqrt 8, y1, 3.0), (2.07, y2, 2 * h0), (2, y3, 2 * h0),
-         (Real.sqrt 8, y4, 3.0), (2, y5, 2 * h0), (2, y6, 2 * h0)]
-        (y2 + y3 + y5 + y6 - 7.99 > 2.75 * ((y1 + y4) / 2 - Real.sqrt 8) ∨
-          y2 + y3 + y5 + y6 - 7.99 - 0.00385 * deltaY y1 y2 y3 y4 y5 y6 >
-            2.75 * ((y1 + y4) / 2 - Real.sqrt 8) ∨
-          deltaY y1 y2 y3 y4 y5 y6 < 0)) →
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(Real.sqrt 8, y1, 3.0), (2, y2, 2 * h0), (2, y3, 2 * h0),
-         (Real.sqrt 8, y4, 4 * h0), (2, y5, 2 * h0), (2, y6, 2 * h0)]
-        (y2 + y3 + y5 + y6 - 7.99 > 2.75 * (y1 - Real.sqrt 8) ∨
-          deltaY y1 y2 y3 y4 y5 y6 < 0 ∨ y4 < y1) := by
-  sorry
-
-/-- lp_details.hl:1052 `WLOG_5691615370` (giant: needs Terminal's
-`REAL_WLOG_SQUARE2_LEMMA`, not in this corpus; DISCHARGES). -/
-theorem WLOG_5691615370_p11 :
-    (∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(3.0, y1, 3.0), (2, y2, 2.52), (2, y3, 2.52), (3.0, y4, 3.0),
-         (2, y5, 2.52), (2, y6, 2.52)]
-        (deltaY y1 y2 y3 y4 y5 y6 < 0 ∨
-          y2 + y3 + y5 + y6 > 8.472 ∨ y2 < y3 ∨ y2 < y5 ∨ y2 < y6 ∨
-            y3 < y6)) →
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(3.0, y1, 3.0), (2, y2, 2.52), (2, y3, 2.52), (3.0, y4, 3.0),
-         (2, y5, 2.52), (2, y6, 2.52)]
-        (deltaY y1 y2 y3 y4 y5 y6 < 0 ∨ y2 + y3 + y5 + y6 > 8.472) := by
-  sorry
-
-/-- lp_details.hl:1096 `LEMMA_5691615370` (giant; uses "5584033259",
-"6170936724", "5691615370"; DISCHARGES). -/
-theorem LEMMA_5691615370_p11 :
-    (∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(3, y1, 4 * h0), (2, y2, 2.472), (2, y3, 2.472), (3, y4, 4 * h0),
-         (2, y5, 2.472), (2, y6, 2.472)]
-        (y1 < 4 ∨ deltaY y1 y2 y3 y4 y5 y6 < 0)) ∧
-    (∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(3, y1, 3), (2, y2, 2.52), (2, y3, 2.52), (Real.sqrt 8, y4, 4 * h0),
-         (2, y5, 2.52), (2, y6, 2.52)]
-        (yOfX (fun x1 x2 x3 x4 x5 x6 => deltaX1f_p11 x1 x2 x3 x4 x5 x6)
-          y1 y2 y3 y4 y5 y6 < 0)) ∧
-    (∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(3.0, y1, 3.0), (2, y2, 2.52), (2, y3, 2.52), (3.0, y4, 3.0),
-         (2, y5, 2.52), (2, y6, 2.52)]
-        (deltaY y1 y2 y3 y4 y5 y6 < 0 ∨
-          y2 + y3 + y5 + y6 > 8.472 ∨ y2 < y3 ∨ y2 < y5 ∨ y2 < y6 ∨
-            y3 < y6)) →
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(3.0, y1, 4 * h0), (2, y2, 2.52), (2, y3, 2.52), (3.0, y4, 4 * h0),
-         (2, y5, 2.52), (2, y6, 2.52)]
-        (deltaY y1 y2 y3 y4 y5 y6 < 0 ∨ y2 + y3 + y5 + y6 > 8.472) := by
-  sorry
 
 /-! ### The `lindihpi` line and the numeric `atn (sqrt _)` bounds -/
 
@@ -1198,43 +1020,6 @@ theorem atn_sqrt_833_p11 : Real.arctan (Real.sqrt 0.833) < (0.74:ℝ) := by
     linarith [hmono, hlow, hV]
   rw [la11_arctan_eq_pi4_add ht]
   linarith [hneg, Real.pi_lt_d6]
-
-/-! ### The quad registry statements -/
-
-/-- lp_details.hl:1548 `quad_3862621143_revised_wlog` (registry giant;
-DISCHARGES). -/
-theorem quad_3862621143_revised_wlog_p11
-    {Q : Fin 17 → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop} (hQ : quadNonlinearV10 Q) :
-    ∀ y0 y1 y2 y3 y5 y6 y7 y8 y9 : ℝ,
-      ineq_p11
-        [(3.01, y0, 4 * h0), (2.0, y1, 2 * h0), (2.0, y2, 2 * h0),
-         (2.0, y3, 2 * h0), (2.0, y5, 2 * h0), (2.0, y6, 2 * h0),
-         (2.0, y7, 2 * h0), (2.0, y8, 2 * h0), (2.0, y9, 2 * h0)]
-        (taum y1 y2 y7 y9 y0 y6 + taum y1 y3 y7 y8 y0 y5 < 0.206 ∨
-          taum y1 y2 y7 y9 y0 y6 + taum y1 y3 y7 y8 y0 y5
-              - 0.453 * (dihY y1 y2 y7 y9 y0 y6 +
-                dihY y1 y3 y7 y8 y0 y5) + 0.777 > 0.0 ∨
-          deltaY y1 y2 y7 y9 y0 y6 < 0 ∨
-          deltaY y1 y3 y7 y8 y0 y5 < 0 ∨
-          dihY y1 y3 y7 y8 y0 y5 < dihY y1 y2 y7 y9 y0 y6) := by
-  sorry
-
-/-- lp_details.hl:1732 `quad_3862621143_revised` (registry giant through
-the wlog + `taum_sym2`/`dih_y_sym`; DISCHARGES). -/
-theorem quad_3862621143_revised_p11
-    {Q : Fin 17 → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop} (hQ : quadNonlinearV10 Q) :
-    ∀ y0 y1 y2 y3 y5 y6 y7 y8 y9 : ℝ,
-      ineq_p11
-        [(3.01, y0, 4 * h0), (2.0, y1, 2 * h0), (2.0, y2, 2 * h0),
-         (2.0, y3, 2 * h0), (2.0, y5, 2 * h0), (2.0, y6, 2 * h0),
-         (2.0, y7, 2 * h0), (2.0, y8, 2 * h0), (2.0, y9, 2 * h0)]
-        (taum y1 y2 y7 y9 y0 y6 + taum y1 y3 y7 y8 y0 y5 < 0.206 ∨
-          taum y1 y2 y7 y9 y0 y6 + taum y1 y3 y7 y8 y0 y5
-              - 0.453 * (dihY y1 y2 y7 y9 y0 y6 +
-                dihY y1 y3 y7 y8 y0 y5) + 0.777 > 0.0 ∨
-          deltaY y1 y2 y7 y9 y0 y6 < 0 ∨
-          deltaY y1 y3 y7 y8 y0 y5 < 0) := by
-  sorry
 
 /-! ## Section B: PQCSXWG.hl — sqrt continuity and `mk_simplex1` -/
 
@@ -1869,35 +1654,6 @@ noncomputable def wedgeInFanGt_p11 (e : V3 × V3) (E : Set (Set V3)) : Set V3 :=
 def liftAB_p11 {k : ℕ} (a : Fin k → Fin k → ℝ) : ℕ → ℕ → ℝ :=
   fun i j => if h : i < k ∧ j < k then a ⟨i, h.1⟩ ⟨j, h.2⟩ else 0
 
-/-- TECOXBM.hl:39 `CROSS_DOT_POS_SY` (giant through the Local_lemmas
-`DETERMINE_WEDGE_IN_FAN`/`PGSQVBL`/`AZIM_PI_WEDGE_GE_CROSS_DOT` chain;
-DISCHARGES).  `y`/`z` are rows `i`/`finNext i` of `vecmats l`; the HOL
-`(y cross z) dot u` renders via the `Fin 3 → ℝ` crossProduct. -/
-theorem CROSS_DOT_POS_SY_p11 {k : ℕ} {a b : Fin k → Fin k → ℝ}
-    {J : Finset (Finset ℕ)} {d : ℕ} (hk : 2 < k) (l : FinVec k 3) (u : V3)
-    (i : Fin k)
-    (hss : stableSystem_p4 k d (Finset.Ico 0 k) (liftAB_p11 a) (liftAB_p11 b) J
-      (fun n => (n + 1) % k))
-    (hu : u ∈ V_SY_p4 (vecmatsV3_p4 l)) (hl : l ∈ B_SY1_p4 a b) :
-    0 ≤ (WithLp.toLp 2
-        (crossProduct (WithLp.ofLp (vecmatsV3_p4 l i))
-          (WithLp.ofLp (vecmatsV3_p4 l (finNext i)))) : V3) ⬝ᵥ u := by
-  sorry
-
-/-- TECOXBM.hl:183 `IVS_RHO_NODE_IN_EDGE` (giant through Local_lemmas
-`IVS_RHO_IDD`/`LOFA_IMP_EE_TWO_ELMS`; DISCHARGES). -/
-theorem IVS_RHO_NODE_IN_EDGE_p11 {V : Set V3} {E : Set (Set V3)}
-    {FF : Set (V3 × V3)} (v : V3) (hf : localFan_p4 V E FF) (hv : v ∈ V) :
-    {v, ivsRhoNode1_p2 FF v} ∈ E := by
-  sorry
-
-/-- TECOXBM.hl:197 `RHO_IVS_IDD` (giant through Local_lemmas
-`IVS_RHO_IDD`; DISCHARGES). -/
-theorem RHO_IVS_IDD_p11 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    (v : V3) (hf : localFan_p4 V E FF) (hv : v ∈ V) :
-    rhoNode1_p2 FF (ivsRhoNode1_p2 FF v) = v := by
-  sorry
-
 /-- Service lemma (fw1): rows of the re-flattened vector read back as the
 original vectors — the `VECMATS_MATVEC_ID` bridge (LA4:176, dih2k.hl:187)
 at the `WithLp.ofLp` rendering used by `B_SY1_p4`'s flattening map. -/
@@ -1942,21 +1698,6 @@ theorem PROPERTIES_OF_FAN_IN_B_SY_p11 {k : ℕ} {a b : Fin k → Fin k → ℝ}
     rw [dif_pos ⟨i.isLt, j.isLt⟩]
   rw [hab] at hge
   exact hge.trans (hcond i j).1
-
-/-- TECOXBM.hl:311 `AFF_GT_INTER_AFF_SY` (giant; DISCHARGES).  HOL
-`aff {vec 0, y, z}` renders as `affineSpan ℝ {0, y, z}`. -/
-theorem AFF_GT_INTER_AFF_SY_p11 {k : ℕ} {a b : Fin k → Fin k → ℝ}
-    {J : Finset (Finset ℕ)} {d : ℕ} (hk : 2 < k) (l : FinVec k 3) (u w : V3)
-    (i : Fin k)
-    (hss : stableSystem_p4 k d (Finset.Ico 0 k) (liftAB_p11 a) (liftAB_p11 b) J
-      (fun n => (n + 1) % k))
-    (hsub : {u, w} ⊆ V_SY_p4 (vecmatsV3_p4 l)) (hn1 : ‖u - w‖ ≤ cstab_p4)
-    (hn2 : (2:ℝ) ≤ ‖u - w‖)
-    (hE : {u, w} ∉ E_SY_p4 (vecmatsV3_p4 l)) (hl : l ∈ B_SY1_p4 a b) :
-    affGt {0} {u, w} ∩
-        (affineSpan ℝ
-          ({0, vecmatsV3_p4 l i, vecmatsV3_p4 l (finNext i)} : Set V3)) = ∅ := by
-  sorry
 
 /-- TECOXBM.hl:1456 `TECOXBM1` (giant through `convex_local_fan` +
 `DETERMINE_WEDGE_IN_FAN`; DISCHARGES). -/

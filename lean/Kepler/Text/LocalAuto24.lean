@@ -188,32 +188,6 @@ theorem WKEIDFT_A (s s' : ScsV39) (a b a' b' : ℝ) (p q p' q' : ℕ) (i : ℕ)
     (hpq : (i + p) % s.k = p' % s.k) :
     (fun j j' => s'.a (i + j) (i + j')) = s.a := by
   sorry
-  -- DISCHARGES: PROPERTY_OF_K_SCS, DIAG_PSORT, TRANS_DIAG,
-  -- A_EQ_PSORT, CHANGE_A_SCS_MOD, YRTAFYH.A (K_%k arithmetic).
-
-/-- HOL `WKEIDFT_B` (WKEIDFT.hl:469): the `b`-entry twin of `WKEIDFT_A`. -/
-theorem WKEIDFT_B (s s' : ScsV39) (a b a' b' : ℝ) (p q p' q' : ℕ) (a1 : ℝ)
-    (i : ℕ)
-    (hs : isScsV39 s) (hs' : isScsV39 s') (hbs : scsBasicV39 s)
-    (hbs' : scsBasicV39 s')
-    (hbsa1 : ∀ i : ℕ, s.b i i = a1) (hbsa1' : ∀ i : ℕ, s'.b i i = a1)
-    (has : ∀ i : ℕ, s.a i (i + 1) = a) (hbs1 : ∀ i : ℕ, s.b i (i + 1) = b)
-    (has' : ∀ i : ℕ, s'.a i (i + 1) = a) (hbs1' : ∀ i : ℕ, s'.b i (i + 1) = b)
-    (hk : s'.k = s.k) (hsum : p' + q = p + q') (hd : s.d = s'.d)
-    (ha1 : ∀ i j : ℕ, scsDiag s.k i j → ¬ psort s.k (i, j) = psort s.k (p, q) →
-      s.a i j = a')
-    (hb1 : ∀ i j : ℕ, scsDiag s.k i j → ¬ psort s.k (i, j) = psort s.k (p, q) →
-      s.b i j = b')
-    (ha2 : ∀ i j : ℕ, scsDiag s.k i j → ¬ psort s.k (i, j) = psort s.k (p', q') →
-      s'.a i j = a')
-    (hb2 : ∀ i j : ℕ, scsDiag s.k i j → ¬ psort s.k (i, j) = psort s.k (p', q') →
-      s'.b i j = b')
-    (ha0 : s.a p q = s'.a p' q') (hb0 : s.b p q = s'.b p' q')
-    (hpq : (i + p) % s.k = p' % s.k) :
-    (fun j j' => s'.b (i + j) (i + j')) = s.b := by
-  sorry
-  -- DISCHARGES: PROPERTY_OF_K_SCS, DIAG_PSORT, TRANS_DIAG,
-  -- B_EQ_PSORT, CHANGE_B_SCS_MOD, YRTAFYH.B.
 
 /-- HOL `WKEIDFT_EQU` (WKEIDFT.hl:554): equal diagonal data give `s'` as a
 `scs_prop_equ_v39` shift of `s`. -/
@@ -235,42 +209,6 @@ theorem WKEIDFT_EQU (s s' : ScsV39) (a b a' b' : ℝ) (p q p' q' : ℕ) (a1 : �
     (ha0 : s.a p q = s'.a p' q') (hb0 : s.b p q = s'.b p' q') :
     ∃ i : ℕ, s' = scsPropEquV39 s i := by
   sorry
-  -- DISCHARGES: WKEIDFT_A, WKEIDFT_B, YRTAFYH.EQU (scs_inj on the shifted
-  -- entries).
-
-/-- HOL `WKEIDFT_A_V2` (WKEIDFT.hl:701): the stabilised `a`-shift. -/
-theorem WKEIDFT_A_V2 (s : ScsV39) (a b a' b' : ℝ) (p q p' q' : ℕ) (b1 : ℝ)
-    (i : ℕ)
-    (hs : isScsV39 s) (hbs : scsBasicV39 s)
-    (has : ∀ i : ℕ, s.a i (i + 1) = a) (hbs1 : ∀ i : ℕ, s.b i (i + 1) = b)
-    (hsum : p' + q = p + q') (hpq : scsDiag s.k p q) (hpq' : scsDiag s.k p' q')
-    (hac : ∀ i j : ℕ, scsDiag s.k i j → s.a i j ≤ cstab)
-    (ha1 : ∀ i j : ℕ, scsDiag s.k i j → s.a i j = a')
-    (hb1 : ∀ i j : ℕ, scsDiag s.k i j → s.b i j = b')
-    (hb1' : ∀ i : ℕ, s.b i i = b1)
-    (hpqs : (i + p) % s.k = p' % s.k) :
-    (fun j j' => (scsStabDiagV39 s p' q').a (i + j) (i + j')) =
-      (scsStabDiagV39 s p q).a := by
-  sorry
-  -- DISCHARGES: DIAG_PSORT, TRANS_DIAG, A_EQ_PSORT, CHANGE_A_SCS_MOD,
-  -- YRTAFYH on the stabilised diagonal (`a <= cstab` admits it).
-
-/-- HOL `WKEIDFT_B_V2` (WKEIDFT.hl:620): the stabilised `b`-shift. -/
-theorem WKEIDFT_B_V2 (s : ScsV39) (a b a' b' : ℝ) (p q p' q' : ℕ) (b1 : ℝ)
-    (i : ℕ)
-    (hs : isScsV39 s) (hbs : scsBasicV39 s)
-    (has : ∀ i : ℕ, s.a i (i + 1) = a) (hbs1 : ∀ i : ℕ, s.b i (i + 1) = b)
-    (hsum : p' + q = p + q') (hpq : scsDiag s.k p q) (hpq' : scsDiag s.k p' q')
-    (hac : ∀ i j : ℕ, scsDiag s.k i j → s.a i j ≤ cstab)
-    (ha1 : ∀ i j : ℕ, scsDiag s.k i j → s.a i j = a')
-    (hb1 : ∀ i j : ℕ, scsDiag s.k i j → s.b i j = b')
-    (hb1' : ∀ i : ℕ, s.b i i = b1)
-    (hpqs : (i + p) % s.k = p' % s.k) :
-    (fun j j' => (scsStabDiagV39 s p' q').b (i + j) (i + j')) =
-      (scsStabDiagV39 s p q).b := by
-  sorry
-  -- DISCHARGES: DIAG_PSORT, TRANS_DIAG, B_EQ_PSORT, CHANGE_B_SCS_MOD,
-  -- YRTAFYH on the stabilised diagonal.
 
 /-- HOL `WKEIDFT_EQU_V2` (WKEIDFT.hl:769): the stabilised `scs_prop_equ_v39`
 witness. -/
@@ -344,28 +282,6 @@ theorem BB_5I1_IS_BB_5M2 (v : ℕ → V3) (h : BBsV39 scs5I1 v)
     (hc : ∀ i j : ℕ, scsDiag 5 i j → cstab ≤ dist (v i) (v j)) :
     BBsV39 scs5M2 v := by
   sorry
-  -- DISCHARGES: pentagons.hl `SCS_TAC` case work on `scs_5I1`/`scs_5M2`.
-
-/-- HOL `BB_5I2_IS_BB_5M2` (OTMTOTJ.hl:239). -/
-theorem BB_5I2_IS_BB_5M2 (v : ℕ → V3) (h : BBsV39 scs5I2 v)
-    (hc : ∀ i j : ℕ, scsDiag 5 i j → cstab ≤ dist (v i) (v j)) :
-    BBsV39 scs5M2 v := by
-  sorry
-  -- DISCHARGES: pentagons.hl `SCS_TAC` case work on `scs_5I2`/`scs_5M2`.
-
-/-- HOL `BB_5I3_IS_BB_5M2` (OTMTOTJ.hl:354). -/
-theorem BB_5I3_IS_BB_5M2 (v : ℕ → V3) (h : BBsV39 scs5I3 v)
-    (hc : ∀ i j : ℕ, scsDiag 5 i j → cstab ≤ dist (v i) (v j)) :
-    BBsV39 scs5M2 v := by
-  sorry
-  -- DISCHARGES: pentagons.hl `SCS_TAC` case work on `scs_5I3`/`scs_5M2`.
-
-/-- HOL `BB_5M1_IS_BB_5M2` (OTMTOTJ.hl:478). -/
-theorem BB_5M1_IS_BB_5M2 (v : ℕ → V3) (h : BBsV39 scs5M1 v)
-    (hc : ∀ i j : ℕ, scsDiag 5 i j → cstab ≤ dist (v i) (v j)) :
-    BBsV39 scs5M2 v := by
-  sorry
-  -- DISCHARGES: pentagons.hl `SCS_TAC` case work on `scs_5M1`/`scs_5M2`.
 
 /-! ### B2. Diag-stabilisation of the pentagons keeps `MMs` (OTMTOTJ.hl:553-696) -/
 
@@ -813,34 +729,6 @@ theorem EXPAND_STAB_DIAG_5M1 :
       x = scsStabDiagV39 scs5M1 (i % 5) (j % 5)} =
     {x | ∃ i, i < 5 ∧ x = scsStabDiagV39 scs5M1 (i + 2) i} :=
   EXPAND_STAB_DIAG_5 scs5M1 SCS_5M1_IS_SCS rfl
-
-/-- HOL `EQ_DIAG_STAB_5I1_02` (OTMTOTJ.hl:1034). -/
-theorem EQ_DIAG_STAB_5I1_02 (i : ℕ) :
-    scsArrowV39 {scsStabDiagV39 scs5I1 (i + 2) i} {scsStabDiagV39 scs5I1 0 2} := by
-  sorry
-  -- DISCHARGES: STAB_SYM + WKEIDFT + h0_LT_B_SCS_5I1 + h0_EQ_B_SCS_5I1 +
-  -- SCS_5I1_IS_SCS + SCS_5I1_BASIC + Qknvmlb.SUC_MOD_NOT_EQ +
-  -- Ocbicby.MOD_EQ_MOD_SHIFT.
-
-/-- HOL `EQ_DIAG_STAB_5I2_02` (OTMTOTJ.hl:1060). -/
-theorem EQ_DIAG_STAB_5I2_02 (i : ℕ) :
-    scsArrowV39 {scsStabDiagV39 scs5I2 (i + 2) i} {scsStabDiagV39 scs5I2 0 2} := by
-  sorry
-  -- DISCHARGES: as `EQ_DIAG_STAB_5I1_02` on `scs_5I2`.
-
-/-- HOL `SET_EQ_DIAG_STAB_5I1_02` (OTMTOTJ.hl:1085). -/
-theorem SET_EQ_DIAG_STAB_5I1_02 :
-    scsArrowV39 {x | ∃ i, i < 5 ∧ x = scsStabDiagV39 scs5I1 (i + 2) i}
-      {scsStabDiagV39 scs5I1 0 2} := by
-  sorry
-  -- DISCHARGES: FZIOTEF_UNION + EQ_DIAG_STAB_5I1_02.
-
-/-- HOL `SET_EQ_DIAG_STAB_5I2_02` (OTMTOTJ.hl:1102). -/
-theorem SET_EQ_DIAG_STAB_5I2_02 :
-    scsArrowV39 {x | ∃ i, i < 5 ∧ x = scsStabDiagV39 scs5I2 (i + 2) i}
-      {scsStabDiagV39 scs5I2 0 2} := by
-  sorry
-  -- DISCHARGES: FZIOTEF_UNION + EQ_DIAG_STAB_5I2_02.
 
 /-- HOL `SET_STAB_5I1` (OTMTOTJ.hl:1121). -/
 theorem SET_STAB_5I1 :
@@ -1625,15 +1513,6 @@ theorem SET_EQ_DIAG_STAB_5I2 :
 FILE MAP: the master arrows `OTMTOTJ3` (:1500) and `OTMTOTJ4` (:1520) are
 restated verbatim in Section B6 below (skeleton restatements, 2026-09-21). -/
 
-/-- HOL `BB_5I3_IS_BB_5M1` (OTMTOTJ.hl:1184). -/
-theorem BB_5I3_IS_BB_5M1 : ∀ v : ℕ → V3,
-    BBsV39 (scsStabDiagV39 scs5I3 2 4) v → BBsV39 (scsStabDiagV39 scs5M1 2 4) v := by
-  sorry
-  -- DISCHARGES: pentagons.hl `SCS_TAC` case work on the stabilised rows.
-  -- HOL: `!v. v IN BBs_v39 (scs_stab_diag_v39 scs_5I3 2 4) ==>
-  --   v IN BBs_v39 (scs_stab_diag_v39 scs_5M1 2 4)` (statement fixed at
-  -- the `(2,4)` diag, per the SCS_TAC expansion in the source).
-
 /-- HOL `STAB_5I3_SCS` (OTMTOTJ.hl:1199). Discharged: `la24isScs_stab` on the
 proved `SCS_5I3_IS_SCS` (the stabilised class is a diagonal class, `a`-value
 `2*h0 ≤ cstab` by the 25-cell sweep) + `scsBasicV39` of the mk-form stab. -/
@@ -1706,20 +1585,6 @@ theorem STAB_5M1_SCS (i j : ℕ) (hd : scsDiag (scs5M1.k) i j) :
     exact key (i % 5) (j % 5)
   · rw [huv, ← e2, ← e1]
     exact key (j % 5) (i % 5)
-
-/-- HOL `PROP_OPP_DIAG_5M1_03` (OTMTOTJ.hl:1285). -/
-theorem PROP_OPP_DIAG_5M1_03 :
-    scsStabDiagV39 scs5M1 0 3 = scsPropEquV39 (scsOppV39 (scsStabDiagV39 scs5M1 1 3)) 3 := by
-  sorry
-  -- DISCHARGES: scs_inj + scs_v39_explicit + STAB_5M1_SCS + PSORT_MOD +
-  -- MOD_ADD_MOD + PSORT_5_EXPLICIT (peropp/peropp2 flip).
-
-/-- HOL `PROP_OPP_DIAG_5M1_02` (OTMTOTJ.hl:1323). -/
-theorem PROP_OPP_DIAG_5M1_02 :
-    scsStabDiagV39 scs5M1 0 2 = scsPropEquV39 (scsOppV39 (scsStabDiagV39 scs5M1 1 4)) 3 := by
-  sorry
-  -- DISCHARGES: scs_inj + scs_v39_explicit + STAB_5M1_SCS + PSORT_MOD +
-  -- MOD_ADD_MOD + PSORT_5_EXPLICIT (peropp/peropp2 flip).
 
 /-- HOL `SET_EQ_DIAG_STAB_5M1` (OTMTOTJ.hl:1395). -/
 theorem SET_EQ_DIAG_STAB_5M1 :

@@ -4468,47 +4468,6 @@ already-in-place PROVED `LocalAuto22.derived_form_xrr_p22`.) -/
 the 2026-09-21 III wave moved ASSWPOW/DRNDRDV out via LA25.ASSWPOW_p25 and
 the proved LA22.derived_form_xrr_p22) -/
 
-/-- HOLD (a) `HFNXPZA_concl`: no twin in any lane.  HOL audit 2026-09-21 II:
-the corpus carries this only as the appendix.hl:710 registry let; no proved
-lemma under this name exists anywhere in `lean/scripts/local/` (corpus-wide
-grep).  Ruling 2026-09-21 IV: the let is a proposition-valued statement
-binding (k = 3 dihedral sum < 2*pi -- theorem-shaped), NOT a
-`new_definition` and NOT a `prove`; no `HFNXPZA.hl` proof file exists and
-no k = 3 lane (JKQEWGV/UXCKFPE/XWITCCN) even mentions `dihV`.  Verdict:
-upstream proof absent (class iii); the registry entry is a faithful
-transcription of a real unproved book conclusion -- HOLD stands. -/
-theorem HFNXPZA_discharged : ∀ (s : ScsV39) (vv : ℕ → V3), isScsV39 s →
-    BBsV39 s vv → taustarV39 s vv < 0 → s.k = 3 →
-    dihV 0 (vv 0) (vv 1) (vv 2) + dihV 0 (vv 1) (vv 2) (vv 3) +
-      dihV 0 (vv 2) (vv 3) (vv 1) < 2 * Real.pi := by
-  sorry
-
-/-- HOLD (a) `EQTTNZI1_concl`: no twin in any lane.  HOL audit 2026-09-21 II:
-appendix.hl:1110 registry let only; no proved lemma in the corpus
-(restriction_typ1_v39 is defined appendix.hl:715).  Ruling 2026-09-21 IV:
-the let is a proposition-valued statement binding, NOT a definition; its
-`restriction_typ1_v39` is a `new_definition` (appendix.hl:716) whose ZERO
-corpus consumers outside appendix.hl make the whole restriction toolkit a
-dead end -- no `EQTTNZI.hl` proof file exists.  Verdict: class (iii)
-upstream proof absent; HOLD stands. -/
-theorem EQTTNZI1_discharged : ∀ s : ScsV39, isScsV39 s →
-    (∀ i j, s.J i j → s.b i j = s.bm i j) →
-    (s.J = fun _ _ => False ∨ 3 < s.k) →
-    scsArrowV39 {s} {restrictionTyp1V39 s} := by
-  sorry
-
-/-- HOLD (a) `EQTTNZI2_concl`: no twin in any lane.  HOL audit 2026-09-21 II:
-appendix.hl:1115 registry let only; no proved lemma in the corpus
-(restriction_typ2_v39 is defined appendix.hl:719).  Ruling 2026-09-21 IV:
-same shape as EQTTNZI1 -- proposition-valued statement let, no `prove`
-upstream, `restriction_typ2_v39` a dead-end `new_definition` (appendix.hl:
-719).  Verdict: class (iii); HOLD stands. -/
-theorem EQTTNZI2_discharged : ∀ (s t : ScsV39), isScsV39 s → s.am = s.bm →
-    t = restrictionTyp2V39 s → (∀ i j, ¬s.J i j) → (∀ i, s.am i i = 0) →
-    {i | i < t.k ∧ (2 * h0 < t.b i (i + 1) ∨ 2 < t.a i (i + 1))}.ncard + t.k ≤ 6 →
-    scsArrowV39 {s} {t} := by
-  sorry
-
 /-- WIRE `LocalAuto1.DRNDRDV_concl` <- PROVED `LocalAuto22.derived_form_xrr_p22`
 (LA22:260).  The faithful twin was ALREADY in place: it is the verbatim Lean
 rendering of the HOL original `derived_form_xrr` (OCBICBY.hl:766; aliased
@@ -4534,30 +4493,6 @@ theorem ASSWPOW_discharged : ∀ (s : ScsV39) (v : ℕ → V3) (i : ℕ), isScsV
     s.b i (i + 1) ≤ 2 * h0 → s.b (i + 1) (i + 2) ≤ 2 * h0 →
     xrr (norm (v i)) (norm (v (i + 2))) (dist (v i) (v (i + 2))) ≤ 15.53 :=
   ASSWPOW_p25
-
-/-- HOLD (a) `EFLYGAU_concl`: no twin in any lane.  HOL audit 2026-09-21 II:
-appendix.hl:1500 registry let only; no proved lemma in the corpus.  Ruling
-2026-09-21 IV: proposition-valued statement let (NOT a definition); no
-`scs_arrow_v39 {scs_4M7} {scs_4M6'}` is proved anywhere -- the nearest
-scs_4M7 activity, `MM_4M7_IMP_STAB_4M7` (MIQMCSN.hl:1101), proves
-stab-diag nonemptiness, a different statement.  Verdict: class (iii);
-HOLD stands. -/
-theorem EFLYGAU_discharged :
-    (∃ v : ℕ → V3, v ∈ MMsV39 scs4M7 ∧ cstab < dist (v 0) (v 2) ∧
-      cstab < dist (v 1) (v 3)) → scsArrowV39 {scs4M7} {scs4M6'} := by
-  sorry
-
-/-- HOLD (a) `BJTDWPS_concl`: no twin in any lane.  HOL audit 2026-09-21 II:
-appendix.hl:1506 registry let only; no proved lemma in the corpus.  Ruling
-2026-09-21 IV: proposition-valued statement let (NOT a definition); no
-`scs_arrow_v39 {scs_4M8} {scs_4M6', scs_3T7}` is proved anywhere -- the
-nearest scs_4M8 activity, `MM_4M8_IMP_STAB_4M8` (MIQMCSN.hl:1521), proves
-stab-diag nonemptiness, a different statement.  Verdict: class (iii);
-HOLD stands. -/
-theorem BJTDWPS_discharged :
-    (∃ v : ℕ → V3, v ∈ MMsV39 scs4M8 ∧ cstab < dist (v 0) (v 2) ∧
-      cstab < dist (v 1) (v 3)) → scsArrowV39 {scs4M8} {scs4M6', scs3T7} := by
-  sorry
 
 /-- WIRE `LocalAuto1.OTMTOTJ1_concl` <- `LocalAuto24.OTMTOTJ1` (verbatim
 twin; faithful restatement of the PROVED HOL master OTMTOTJ.hl:1156, added
@@ -4590,15 +4525,6 @@ theorem OTMTOTJ4_discharged :
   OTMTOTJ4
 
 /-! ### (b) Twin is a circular re-export of the registry sorry itself (11) -/
-
-/-- HOLD (b) `ZITHLQN_concl`: cycle path
-`ZITHLQN_concl -> LA25.ZITHLQN_p25 (LA25:1002, proof = `ZITHLQN_concl h`);
-the PROVED `ZITHLQN_CASE_3/4/5/6_p25` are only BBs-realisation components,
-not the implication. -/
-theorem ZITHLQN_discharged :
-    (∀ s ∈ sInitListV39, ∀ vv : ℕ → V3, BBsV39 s vv → 0 ≤ taustarV39 s vv) →
-    JEJTVGB_assume_v39 := by
-  sorry
 
 /-- DISCHARGED 2026-11-13 (lane vasw0-w1, VASYYAU Wave 0): the in-place paste
 of the kit proof into `LocalAuto25.WGDHPPI_p25` is DAG-blocked (LA25 cannot
@@ -4687,41 +4613,6 @@ theorem VASYYAU_discharged (h : main_nonlinear_terminal_v11) :
       dist (v p) (v (p + 3)) = s.a p (p + 3)) :=
   VASYYAU_kit h
 
-/-- HOLD (b) `WKEIDFT_concl`: cycle path
-`WKEIDFT_concl -> LA24.WKEIDFT_concl_p24 (LA24:144, verbatim restatement
-proved by `WKEIDFT_concl`); the v2 `WKEIDFT`/`WKEIDFT_EQU` twins remain
-sorried. -/
-theorem WKEIDFT_discharged : ∀ (s : ScsV39) (a b a' b' : ℝ) (p q p' q' : ℕ),
-    isScsV39 s → scsBasicV39 s →
-    (∀ i, s.a i (i + 1) = a) → (∀ i, s.b i (i + 1) = b) → p' + q = p + q' →
-    (∀ i j, scsDiag s.k i j → s.a i j ≤ cstab) →
-    (∀ i j, scsDiag s.k i j → s.a i j = a') →
-    (∀ i j, scsDiag s.k i j → s.b i j = b') →
-    scsArrowV39 {scsStabDiagV39 s p q} {scsStabDiagV39 s p' q'} := by
-  sorry
-
-/-- HOLD (b) `PEDSLGV1_concl`: cycle path
-`PEDSLGV1_concl -> LA20.PEDSLGV1 (LA20:739, proof = `PEDSLGV1_concl ...`). -/
-theorem PEDSLGV1_discharged : ∀ (v : ℕ → V3) (i j : ℕ), v ∈ MMsV39 scs6I1 →
-    scsDiag 6 i j → dist (v i) (v j) ≤ cstab →
-    v ∈ MMsV39 (scsStabDiagV39 scs6I1 i j) := by
-  sorry
-
-/-- HOLD (b) `PEDSLGV2_concl`: cycle path
-`PEDSLGV2_concl -> LA20.PEDSLGV2 (LA20:819, proof = `PEDSLGV2_concl ...`). -/
-theorem PEDSLGV2_discharged : ∀ v : ℕ → V3, v ∈ MMsV39 scs6I1 →
-    (∀ i j, scsDiag 6 i j → cstab ≤ dist (v i) (v j)) →
-    v ∈ MMsV39 scs6M1 := by
-  sorry
-
-/-- HOLD (b) `OIQKKEP_concl`: cycle path
-`OIQKKEP_concl -> LA26.OIQKKEP_p26 (LA26:768, proof = `exact OIQKKEP_concl
-...`). -/
-theorem OIQKKEP_discharged : ∀ (u v : V3) (c : ℝ), u ∈ ballAnnulus →
-    v ∈ ballAnnulus → c < 4 → 2 ≤ dist u v → dist u v ≤ c →
-    arcV 0 u v ≤ arcLength 2 2 c := by
-  sorry
-
 /-! ### (c) Twin exists but demands content the registry does not carry (7) -/
 
 /-- HOLD (c) `YXIONXL2_concl`: twin `YXIONXL2_p33` carries an extra
@@ -4792,19 +4683,6 @@ theorem CQAOQLR_discharged : main_nonlinear_terminal_v11 →
     s.a i (i + 1) = 2 → s.b i (i + 1) ≤ 2 * h0 →
     s.a (i + 1) (i + 2) = 2 → s.b (i + 1) (i + 2) ≤ 2 * h0 →
     (dist (v i) (v (i + 1)) = 2 ↔ dist (v (i + 1)) (v (i + 2)) = 2) := by
-  sorry
-
-/-- HOLD (c) `JLXFDMJ_concl`: the LA27 twin `JLXFDMJ_p27` consumes
-`j % s.k ∉ scsM s` while the registry carries `j ∉ scsM s`; the mod-transfer
-across the `scsM` boundary (its `i+1` index is unreduced at `i = k-1`) is
-real work, not a term-level shim. -/
-theorem JLXFDMJ_discharged : ∀ (s : ScsV39) (v : ℕ → V3) (i : ℕ), isScsV39 s →
-    v ∈ MMsV39 s → scsGeneric v → scsBasicV39 s → dist (v i) (v (i + 1)) = 2 →
-    (∀ i j, scsDiag s.k i j → 4 * h0 < s.b i j) → (scsM s).ncard ≤ 1 →
-    (∀ i j, scsDiag s.k i j → s.a i j ≤ cstab ∧ cstab < dist (v i) (v j)) →
-    (∀ i, s.a i (i + 1) < s.b i (i + 1)) →
-    s.a i (i + 1) = 2 → s.b i (i + 1) ≤ 2 * h0 →
-    ∀ j, j ∉ scsM s → dist (v j) (v (j + 1)) = 2 := by
   sorry
 
 /-- HOLD (c) `LFLACKU_concl`: the ledger's LA23 twin is a DIFFERENT

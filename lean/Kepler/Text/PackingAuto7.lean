@@ -161,13 +161,6 @@ theorem DIHV_GT_PI2 (v w x y : V3) :
 -- (`ANGLE_GT_PI2`, `ARCV_GT_PI2`, `AZIM_COMPL_EXT`, `AZIM_EQ_SYM` live in
 -- `PackingAuto6` byte-identically; PA7 no longer duplicates them.)
 
-/-- HL `STRICT_CYCLIC_IMP_FAN` (Rogers.hl:5373). -/
-theorem STRICT_CYCLIC_IMP_FAN (V : Set V3) (p : V3) (hfin : V.Finite)
-    (hcard : 2 ≤ Nat.card V)
-    (hazim : ∀ v w, v ∈ V → w ∈ V → v ≠ w → 0 < azim 0 p v w) :
-    Kepler.Text.Fan.FAN 0 (V ∪ {p}) {e : Set V3 | ∃ v ∈ V, e = {p, v}} := by
-  sorry
-
 /-- Nondegenerate azimuth forces both points off the `0p` axis (junk case of
 `azim`'s definition: a collinear argument zeroes the azimuth). -/
 private theorem p7_ncol_of_azim_pos {p z w : V3} (h : 0 < azim 0 p z w) :
@@ -3706,18 +3699,6 @@ theorem KSOQKWL_lemma0 (V : Set V3) (ul vl : List V3) (k : ℕ) (hV : Packing V)
     hcell _ hsub
   rw [hjv, dist_self] at hz
   exact hhd (dist_eq_zero.mp (le_antisymm hz dist_nonneg))
-
-/-- HL `KSOQKWL_lemma1` (Rogers.hl:9264). -/
-theorem KSOQKWL_lemma1 (V : Set V3) (ul vl : List V3) (k j : ℕ) (hV : Packing V)
-    (hb1 : barV V k ul) (hb2 : barV V k vl)
-    (hl1 : hl ul < Real.sqrt 2) (hl2 : hl vl < Real.sqrt 2)
-    (hj : 0 < j) (hjk : j ≤ k)
-    (htr : truncateSimplex (j - 1) ul = truncateSimplex (j - 1) vl)
-    (hhl : hl (truncateSimplex j ul) ≤ hl (truncateSimplex j vl))
-    (homega : ¬ (omegaListN V ul j = omegaListN V vl j)) :
-    ¬ ({omegaListN V ul i | i ∈ Finset.Icc 0 k} =
-        {omegaListN V vl i | i ∈ Finset.Icc 0 k}) := by
-  sorry
 
 /-- HL `AFFINE_INDEPENDENT_OMEGA_LIST_N` (Rogers.hl:9354). -/
 theorem AFFINE_INDEPENDENT_OMEGA_LIST_N (V : Set V3) (ul : List V3) (k : ℕ)

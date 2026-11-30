@@ -216,17 +216,6 @@ theorem euler_p_eulerA_x_p22 (v0 v1 v2 v3 : V3) :
         (dist v2 v3 ^ 2) (dist v1 v3 ^ 2) (dist v1 v2 ^ 2) :=
   ea4_euler_p_eulerAX v0 v1 v2 v3
 
-/-- HOL `COPLANAR_IMP_DIH_PI` (was `DELTA_IMP_DIH_PI`): coplanar + negative
-`delta4_y` forces the straight dihedral angle. -/
-theorem COPLANAR_IMP_DIH_PI_p22 (v0 v1 v2 v3 : V3)
-    (hc12 : ¬ Collinear ℝ ({v0, v1, v2} : Set V3))
-    (hc13 : ¬ Collinear ℝ ({v0, v1, v3} : Set V3))
-    (hcp : Coplanar ℝ ({v0, v1, v2, v3} : Set V3))
-    (hd : yOfX (deltaX4) (dist v0 v1) (dist v0 v2) (dist v0 v3)
-      (dist v2 v3) (dist v1 v3) (dist v1 v2) < 0) :
-    dihV v0 v1 v2 v3 = Real.pi := by
-  sorry
-
 /-- Helper: the (1 2 3)(4 5 6) vertex-cycle of `delta_y` — a
 Cayley–Menger `ring` identity (`emptykit_delta_swap12/swap23` family).
 Transports the permuted-tetrahedron `delta_y` values back to the main one
@@ -501,12 +490,6 @@ theorem derived_form_xrr_p22 (y1 y2 y6 : ℝ) :
   rw [e]
   exact HasDerivWithinAt.congr_deriv (hasDerivWithinAt_quad_p22 _ _ _ y6 Set.univ) (by ring)
 
-/-- HOL `derived_form_xrr_wrt_y1`. -/
-theorem derived_form_xrr_wrt_y1_p22 (y1 y2 y6 : ℝ) (hy1 : y1 ≠ 0) (hy2 : y2 ≠ 0) :
-    derivedForm (0 < y1 ∧ 0 < y2) (fun q => xrr q y2 y6)
-      (-(4 * ((y1 * y1 + y6 * y6 - y2 * y2) / (y1 ^ 2 * y2)))) y1 Set.univ := by
-  sorry
-
 /-- HOL `derived_form_xrr_D2`. -/
 theorem derived_form_xrr_D2_p22 (y1 y2 y6 : ℝ) :
     derivedForm (0 < y1 ∧ 0 < y2) (fun q => 8 * q / (y1 * y2)) (8 / (y1 * y2)) y6
@@ -596,32 +579,6 @@ theorem REAL_OPEN_REAL_INTERVAL_p22 (a b : ℝ) : IsOpen (Set.Ioo a b) :=
 
 /-! ## Section E: derived forms for dih_x, num1, and the chain kit -/
 
-/-- HOL `derived_form_dih_x_wrt_x4` (NEEDS the `atn2` derivative kit). -/
-theorem derived_form_dih_x_wrt_x4_p22 (x1 x2 x3 x4 x5 x6 : ℝ)
-    (h1 : 0 < x1) (h2 : 0 < deltaX x1 x2 x3 x4 x5 x6)
-    (h3 : 0 < upsX x1 x2 x6) (h4 : 0 < upsX x1 x3 x5) :
-    derivedForm True (fun q => dihXf x1 x2 x3 q x5 x6)
-      (Real.sqrt x1 / Real.sqrt (deltaX x1 x2 x3 x4 x5 x6)) x4 Set.univ := by
-  sorry
-
-/-- HOL `derived_form_dih_x_wrt_x5`. -/
-theorem derived_form_dih_x_wrt_x5_p22 (x1 x2 x3 x4 x5 x6 : ℝ)
-    (h1 : 0 < x1) (h2 : 0 < deltaX x1 x2 x3 x4 x5 x6)
-    (h3 : 0 < upsX x1 x2 x6) (h4 : 0 < upsX x1 x3 x5) :
-    derivedForm True (fun q => dihXf x1 x2 x3 x4 q x6)
-      (-(Real.sqrt x1 * deltaX6_p22 x1 x2 x3 x4 x5 x6
-        / (upsX x1 x3 x5 * Real.sqrt (deltaX x1 x2 x3 x4 x5 x6)))) x5 Set.univ := by
-  sorry
-
-/-- HOL `derived_form_dih_x_wrt_x6`. -/
-theorem derived_form_dih_x_wrt_x6_p22 (x1 x2 x3 x4 x5 x6 : ℝ)
-    (h1 : 0 < x1) (h2 : 0 < deltaX x1 x2 x3 x4 x5 x6)
-    (h3 : 0 < upsX x1 x2 x6) (h4 : 0 < upsX x1 x3 x5) :
-    derivedForm True (fun q => dihXf x1 x2 x3 x4 x5 q)
-      (-(Real.sqrt x1 * deltaX5 x1 x2 x3 x4 x5 x6
-        / (upsX x1 x2 x6 * Real.sqrt (deltaX x1 x2 x3 x4 x5 x6)))) x6 Set.univ := by
-  sorry
-
 /-- HOL `derived_form_num1`. -/
 theorem derived_form_num1_p22 (x4 x5 x6 e1 e2 e3 : ℝ) :
     derivedForm True (fun q => num1 e1 e2 e3 q x5 x6)
@@ -653,21 +610,6 @@ theorem derived_form_dnum1_p22 (x4 x5 x6 e1 e2 e3 : ℝ) :
   unfold dnum1
   ring
 
-/-- HOL `derived_form_sum_dih` (NEEDS the dih_x derivative kit). -/
-theorem derived_form_sum_dih_p22 (x1 x2 x3 x4 x5 x6 e1 e2 e3 : ℝ)
-    (h1 : 0 < x1) (h2 : 0 < x2) (h3 : 0 < x3)
-    (h4 : 0 < deltaX x1 x2 x3 x4 x5 x6)
-    (h5 : 0 < upsX x1 x2 x6) (h6 : 0 < upsX x1 x3 x5) (h7 : 0 < upsX x2 x3 x4) :
-    derivedForm True
-      (fun q => e1 * dihXf x1 x2 x3 q x5 x6
-        + e2 * dihXf x2 x3 x1 x5 x6 q
-        + e3 * dihXf x3 x1 x2 x6 q x5)
-      ((e1 * Real.sqrt x1 * upsX x2 x3 x4
-        - e2 * Real.sqrt x2 * deltaX6_p22 x1 x2 x3 x4 x5 x6
-        - e3 * Real.sqrt x3 * deltaX5 x1 x2 x3 x4 x5 x6)
-        / (upsX x2 x3 x4 * Real.sqrt (deltaX x1 x2 x3 x4 x5 x6))) x4 Set.univ := by
-  sorry
-
 /-- HOL `derived_form_sum_dih444`. -/
 theorem derived_form_sum_dih444_p22 (x4 x5 x6 e1 e2 e3 : ℝ)
     (h4 : 0 < x4 ∧ x4 < 16) (h5 : 0 < x5 ∧ x5 < 16) (h6 : 0 < x6 ∧ x6 < 16)
@@ -678,52 +620,6 @@ theorem derived_form_sum_dih444_p22 (x4 x5 x6 e1 e2 e3 : ℝ)
         + e3 * dihXf 4 4 4 x6 q x5)
       (num1 e1 e2 e3 x4 x5 x6
         / (2 * x4 * (16 - x4) * Real.sqrt (deltaX 4 4 4 x4 x5 x6))) x4 Set.univ := by
-  sorry
-
-/-- HOL `derived_form_sum_dih444sub`. -/
-theorem derived_form_sum_dih444sub_p22 (x4 x5 x6 e1 e2 e3 : ℝ)
-    (h4 : 0 < x4 ∧ x4 < 16) (h5 : 0 < x5 ∧ x5 < 16) (h6 : 0 < x6 ∧ x6 < 16)
-    (hd : 0 < deltaX 4 4 4 x4 x5 x6) :
-    derivedForm True
-      (fun q => e1 * dihXf 4 4 4 q x5 x6
-        + e2 * dihXf 4 4 4 x5 x6 q
-        + e3 * dihXf 4 4 4 x6 q x5 - (1 + const1_p22) * Real.pi)
-      (num1 e1 e2 e3 x4 x5 x6
-        / (2 * x4 * (16 - x4) * Real.sqrt (deltaX 4 4 4 x4 x5 x6))) x4 Set.univ := by
-  sorry
-
-/-- HOL `derived_form_tau2D`. -/
-theorem derived_form_tau2D_p22 (x4 x5 x6 e1 e2 e3 : ℝ)
-    (h4 : 0 < x4 ∧ x4 < 16) (h5 : 0 < x5 ∧ x5 < 16) (h6 : 0 < x6 ∧ x6 < 16)
-    (hd : 0 < deltaX 4 4 4 x4 x5 x6) (hnum : num1 e1 e2 e3 x4 x5 x6 = 0) :
-    derivedForm True
-      (fun q => num1 e1 e2 e3 q x5 x6
-        / (2 * q * (16 - q) * Real.sqrt (deltaX 4 4 4 q x5 x6)))
-      (4 * dnum1 e1 e2 e3 x4 x5 x6
-        / (2 * x4 * (16 - x4) * Real.sqrt (deltaX 4 4 4 x4 x5 x6))) x4 Set.univ := by
-  sorry
-
-/-- HOL `derived_form_taum_d3_exists`. -/
-theorem derived_form_taum_d3_exists_p22 (x4 x5 x6 e1 e2 e3 : ℝ) :
-    ∃ f'' : ℝ → ℝ, ∃ f''' : ℝ,
-      (0 < x4 ∧ x4 < 16 ∧ 0 < x5 ∧ x5 < 16 ∧ 0 < x6 ∧ x6 < 16 ∧
-        0 < deltaX 4 4 4 x4 x5 x6) →
-      (∀ x4', 0 < x4' → x4' < 16 → 0 < deltaX 4 4 4 x4' x5 x6 →
-        derivedForm True
-          (fun q => num1 e1 e2 e3 q x5 x6
-            / (2 * q * (16 - q) * Real.sqrt (deltaX 4 4 4 q x5 x6)))
-          (f'' x4') x4' Set.univ) ∧
-      derivedForm True f'' f''' x4 Set.univ := by
-  sorry
-
-/-- HOL `dih_x_dim_reduction` (NEEDS the atn2 positive-scaling lemma). -/
-theorem dih_x_dim_reduction_p22 (y1 y2 y3 y4 y5 y6 : ℝ)
-    (hy1 : 0 < y1) (hy2 : 0 < y2) (hy3 : 0 < y3)
-    (hd : 0 < deltaY y1 y2 y3 y4 y5 y6) :
-    dihXf 4 4 4 (8 * (1 - (y2 * y2 + y3 * y3 - y4 * y4) / (2 * y2 * y3)))
-        (8 * (1 - (y1 * y1 + y3 * y3 - y5 * y5) / (2 * y1 * y3)))
-        (8 * (1 - (y1 * y1 + y2 * y2 - y6 * y6) / (2 * y1 * y2))) =
-      dihY y1 y2 y3 y4 y5 y6 := by
   sorry
 
 /-- HOL `derived_form_unique`. -/
@@ -1041,76 +937,6 @@ theorem TBRMXRZ1_p22 (f g : ℝ → ℝ) (f' g' h' x y : ℝ)
   have key := derived_form_chain_old_p22 f g f' g' h' x y hxy hf hg hh
   exact ⟨f', hpos, by rw [key]; ring⟩
 
-/-- HOL `TBRMXRZ2` (NEEDS the eventual-eq version of the uniqueness kit). -/
-theorem TBRMXRZ2_p22 (P Q : ℝ → Prop) (f f' f'' g g' g'' h' h'' : ℝ → ℝ) (x y : ℝ)
-    (hx : P x) (hQ : Q (f x)) (hxy : y = f x) (hfp : 0 < f' x) (hhz : h' x = 0)
-    (hopen : IsOpen {z | P z ∧ Q (f z)})
-    (hf : ∀ z, derivedForm (P z) f (f' z) z Set.univ)
-    (hg : ∀ z, derivedForm (Q z) g (g' z) z Set.univ)
-    (hh : ∀ z, derivedForm (P z ∧ Q (f z)) (g ∘ f) (h' z) z Set.univ)
-    (hf2 : derivedForm True f' (f'' x) x Set.univ)
-    (hg2 : derivedForm True g' (g'' y) y Set.univ)
-    (hh2 : derivedForm True h' (h'' x) x Set.univ) :
-    reEqvl (h'' x) (g'' y) := by
-  sorry
-
-/-- HOL `SECOND_CHAIN_GENERAL`. -/
-theorem SECOND_CHAIN_GENERAL_p22 (P Q : ℝ → Prop) (f f' g g' : ℝ → ℝ) (f'' g'' x y : ℝ)
-    (hx : P x) (hQ : Q (f x)) (hxy : f x = y)
-    (hopen : IsOpen {z | P z ∧ Q (f z)})
-    (hf : ∀ z, derivedForm (P z) f (f' z) z Set.univ)
-    (hg : ∀ z, derivedForm (Q z) g (g' z) z Set.univ)
-    (hf2 : derivedForm True f' f'' x Set.univ)
-    (hg2 : derivedForm True g' g'' y Set.univ) :
-    derivedForm True (fun q => g' (f q) * f' q)
-      (g' y * f'' + g'' * f' x ^ 2) x Set.univ := by
-  sorry
-
-/-- HOL `THIRD_CHAIN_GENERAL`. -/
-theorem THIRD_CHAIN_GENERAL_p22 (P Q : ℝ → Prop) (f f' f'' f''' g g' g'' g''' : ℝ → ℝ)
-    (x y : ℝ)
-    (hx : P x) (hQ : Q (f x)) (hxy : f x = y)
-    (hopen : IsOpen {z | P z ∧ Q (f z)})
-    (hf : ∀ z, derivedForm (P z) f (f' z) z Set.univ)
-    (hg : ∀ z, derivedForm (Q z) g (g' z) z Set.univ)
-    (hf2 : ∀ z, derivedForm (P z) f' (f'' z) z Set.univ)
-    (hg2 : ∀ z, derivedForm (Q z) g' (g'' z) z Set.univ)
-    (hf3 : derivedForm (P x) f'' (f''' x) x Set.univ)
-    (hg3 : derivedForm (Q y) g'' (g''' y) y Set.univ) :
-    ∃ h''' : ℝ, derivedForm True
-      (fun q => g' (f q) * f'' q + g'' (f q) * f' q ^ 2) h''' x Set.univ := by
-  sorry
-
-/-- HOL `SECOND_CHAIN_CONTINUOUS`. -/
-theorem SECOND_CHAIN_CONTINUOUS_p22 (P Q : ℝ → Prop)
-    (f f' f'' f''' g g' g'' g''' : ℝ → ℝ) (x y : ℝ)
-    (hx : P x) (hQ : Q (f x)) (hxy : f x = y)
-    (hopen : IsOpen {z | P z ∧ Q (f z)})
-    (hf : ∀ z, derivedForm (P z) f (f' z) z Set.univ)
-    (hg : ∀ z, derivedForm (Q z) g (g' z) z Set.univ)
-    (hf2 : ∀ z, derivedForm (P z) f' (f'' z) z Set.univ)
-    (hg2 : ∀ z, derivedForm (Q z) g' (g'' z) z Set.univ)
-    (hf3 : derivedForm (P x) f'' (f''' x) x Set.univ)
-    (hg3 : derivedForm (Q y) g'' (g''' y) y Set.univ) :
-    ContinuousAt (fun q => g' (f q) * f'' q + g'' (f q) * f' q ^ 2) x := by
-  sorry
-
-/-- HOL `SECOND_DERIVATIVE_TEST_COMPOSE`. -/
-theorem SECOND_DERIVATIVE_TEST_COMPOSE_p22 (P Q : ℝ → Prop) (x y : ℝ) (s : Set ℝ)
-    (f f' f'' f''' g g' g'' g''' : ℝ → ℝ)
-    (hx : P x) (hQ : Q (f x)) (hxy : f x = y) (hfp : 0 < f' x)
-    (hs : s ⊆ {z | P z ∧ Q (f z)})
-    (hopen : IsOpen {z | P z ∧ Q (f z)}) (hopens : IsOpen s) (hxin : x ∈ s)
-    (hmin : ∀ z ∈ s, g (f x) ≤ g (f z))
-    (hf : ∀ z, derivedForm (P z) f (f' z) z Set.univ)
-    (hf2 : ∀ z, derivedForm (P z) f' (f'' z) z Set.univ)
-    (hf3 : derivedForm (P x) f'' (f''' x) x Set.univ)
-    (hg : ∀ z, derivedForm (Q z) g (g' z) z Set.univ)
-    (hg2 : ∀ z, derivedForm (Q z) g' (g'' z) z Set.univ)
-    (hg3 : derivedForm (Q y) g'' (g''' y) y Set.univ) :
-    g' y = 0 ∧ 0 ≤ g'' y := by
-  sorry
-
 /-- HOL `delta_y_pos_xrr`. -/
 theorem delta_y_pos_xrr_p22 (y1 y2 y3 y4 y5 y6 : ℝ) (hy1 : 0 < y1) (hy2 : 0 < y2)
     (hy3 : 0 < y3) :
@@ -1131,18 +957,6 @@ theorem delta_y_pos_xrr_p22 (y1 y2 y3 y4 y5 y6 : ℝ) (hy1 : 0 < y1) (hy2 : 0 < 
     have hp := (div_pos_iff_of_pos_right hden).mp hd
     exact (mul_pos_iff_of_pos_left h64).mp hp
 
-/-- HOL `xrr_convert` (set equality of the y4-domains; NEEDS the bounds /
-delta-y bridge). -/
-theorem xrr_convert_p22 (y1 y2 y3 y5 y6 : ℝ) (hy1 : 0 < y1) (hy2 : 0 < y2)
-    (hy3 : 0 < y3) (hy5 : 0 < y5) (hy6 : 0 < y6)
-    (hu5 : 0 < upsX (y1 * y1) (y3 * y3) (y5 * y5))
-    (hu6 : 0 < upsX (y1 * y1) (y2 * y2) (y6 * y6)) :
-    {y | 0 < y ∧ 0 < xrr y2 y3 y ∧ xrr y2 y3 y < 16 ∧
-      0 < deltaX 4 4 4 (xrr y2 y3 y) (xrr y1 y3 y5) (xrr y1 y2 y6)} =
-    {y | 0 < y ∧ 0 < upsX (y2 * y2) (y3 * y3) (y * y) ∧
-      0 < deltaY y1 y2 y3 y y5 y6} := by
-  sorry
-
 /-- HOL `real_open_contains_real_interval`. -/
 theorem real_open_contains_real_interval_p22 (x : ℝ) (s : Set ℝ) (hx : x ∈ s)
     (hopen : IsOpen s) :
@@ -1155,47 +969,6 @@ theorem real_open_contains_real_interval_p22 (x : ℝ) (s : Set ℝ) (hx : x ∈
     rw [Real.dist_eq, abs_lt]
     exact ⟨by linarith, by linarith⟩
   exact hsub ((Metric.mem_ball).mpr hz')
-
-/-- HOL `SECOND_DERIVATIVE_TEST_TAUM` (NEEDS the taum/num1/chain kit). -/
-theorem SECOND_DERIVATIVE_TEST_TAUM_p22 (a b y1 y2 y3 y4 y5 y6 : ℝ)
-    (hy4 : y4 ∈ Set.Ioo a b)
-    (hsub : Set.Ioo a b ⊆ {y | 0 < deltaY y1 y2 y3 y y5 y6 ∧ 0 < y ∧
-      0 < upsX (y2 * y2) (y3 * y3) (y * y)})
-    (hy1 : 0 < y1) (hy2 : 0 < y2) (hy3 : 0 < y3) (hy5 : 0 < y5) (hy6 : 0 < y6)
-    (hu6 : 0 < upsX (y1 * y1) (y2 * y2) (y6 * y6))
-    (hu5 : 0 < upsX (y1 * y1) (y3 * y3) (y5 * y5))
-    (hcrit : num1 (rho y1) (rho y2) (rho y3) (xrr y2 y3 y4) (xrr y1 y3 y5)
-        (xrr y1 y2 y6) = 0 →
-      dnum1 (rho y1) (rho y2) (rho y3) (xrr y2 y3 y4) (xrr y1 y3 y5)
-        (xrr y1 y2 y6) < 0) :
-    ∃ y4', y4' ∈ Set.Ioo a b ∧ taum y1 y2 y3 y4' y5 y6 < taum y1 y2 y3 y4 y5 y6 := by
-  sorry
-
-/-- HOL `FIRST_DERIV_POS_OPEN_COMPOSE`. -/
-theorem FIRST_DERIV_POS_OPEN_COMPOSE_p22 (P Q : ℝ → Prop) (x y : ℝ)
-    (f f' f'' g g' g'' : ℝ → ℝ)
-    (hx : P x) (hQ : Q (f x)) (hxy : f x = y)
-    (hopen : IsOpen {z | P z ∧ Q (f z)})
-    (hf : ∀ z, derivedForm (P z) f (f' z) z Set.univ)
-    (hf2 : ∀ z, derivedForm (P z) f' (f'' z) z Set.univ)
-    (hg : ∀ z, derivedForm (Q z) g (g' z) z Set.univ)
-    (hg2 : ∀ z, derivedForm (Q z) g' (g'' z) z Set.univ) :
-    IsOpen {z | (P z ∧ Q (f z)) ∧ 0 < g' (f z) * f' z} := by
-  sorry
-
-/-- HOL `FIRST_DERIVATIVE_TEST_TAUM`. -/
-theorem FIRST_DERIVATIVE_TEST_TAUM_p22 (y1 y2 y3 y4 y5 y6 : ℝ)
-    (hd : 0 < deltaY y1 y2 y3 y4 y5 y6)
-    (hy1 : 0 < y1) (hy2 : 0 < y2) (hy3 : 0 < y3) (hy5 : 0 < y5) (hy6 : 0 < y6)
-    (hy4 : 0 < y4)
-    (hu6 : 0 < upsX (y1 * y1) (y2 * y2) (y6 * y6))
-    (hu5 : 0 < upsX (y1 * y1) (y3 * y3) (y5 * y5))
-    (hu4 : 0 < upsX (y2 * y2) (y3 * y3) (y4 * y4))
-    (hn : 0 < num1 (rho y1) (rho y2) (rho y3) (xrr y2 y3 y4) (xrr y1 y3 y5)
-      (xrr y1 y2 y6)) :
-    ∃ a b, y4 ∈ Set.Ioo a b ∧ ∀ y4' y4'', y4' ∈ Set.Ioo a b → y4'' ∈ Set.Ioo a b →
-      y4' < y4'' → taum y1 y2 y3 y4' y5 y6 < taum y1 y2 y3 y4'' y5 y6 := by
-  sorry
 
 /-! ## Section H: the cs_adj machine and `is_scs_adj` (OCBICBY.hl 2101-2213) -/
 
@@ -1737,27 +1510,6 @@ theorem xrr_simple_upper_bound_p22 (y1 y2 y6 y6sup : ℝ) (hy1 : 2 ≤ y1) (hy1'
     xrr y1 y2 y6 ≤ y6sup ^ 2 := by
   exact la22aux_xrr_simple_upper y1 y2 y6 y6sup hy1 hy1' hy2 hy2' hy6 hy6' hy6sup
 
-/-- HOL `taum_compose_xrr` (NEEDS the real `taum` body). -/
-theorem taum_compose_xrr_p22 (y1 y2 y3 y4 y5 y6 : ℝ)
-    (hy1 : 0 < y1) (hy2 : 0 < y2) (hy3 : 0 < y3)
-    (hd : 0 < deltaY y1 y2 y3 y4 y5 y6) :
-    (fun q => taum y1 y2 y3 q y5 y6) y4 =
-      (fun q => rho y1 * dihXf 4 4 4 q (xrr y1 y3 y5) (xrr y1 y2 y6)
-        + rho y2 * dihXf 4 4 4 (xrr y1 y3 y5) (xrr y1 y2 y6) q
-        + rho y3 * dihXf 4 4 4 (xrr y1 y2 y6) q (xrr y1 y3 y5)
-        - (1 + const1_p22) * Real.pi) ((fun q => xrr y2 y3 q) y4) := by
-  sorry
-
-/-- HOL `real_open_delta_y` (NEEDS `dih`/`delta` continuity). -/
-theorem real_open_delta_y_p22 (y1 y2 y3 y5 y6 : ℝ) :
-    IsOpen {y4 | 0 < y4 ∧ 0 < deltaY y1 y2 y3 y4 y5 y6} := by
-  sorry
-
-/-- HOL `real_open_ups_y` (NEEDS `ups_x` continuity). -/
-theorem real_open_ups_y_p22 (y1 y2 : ℝ) :
-    IsOpen {y6 | 0 < upsX (y1 * y1) (y2 * y2) (y6 * y6)} := by
-  sorry
-
 /-! ## Section L: remaining machinery and the funlist case bank -/
 
 /-- HOL `scs_vv_MOD`. -/
@@ -1779,11 +1531,6 @@ theorem scs_vv_MOD_p22 (s : ScsV39) (vv : ℕ → V3) (i : ℕ)
   conv_rhs => rw [e]
   rw [Nat.mul_comm]
   exact (key (i / s.k) (i % s.k)).symm
-
-/-- HOL `stab_diag_basic`. -/
-theorem stab_diag_basic_p22 (s : ScsV39) (i j : ℕ)
-    (h : scsBasicV39 s) (hne : ¬ (i = j)) : scsBasicV39 (scsStabDiagV39 s i j) := by
-  sorry
 
 /-- `psort` reads unordered residue pairs: `psort k (j, i) = psort k (i, j)`
 (hexagons.hl `PSORT` symmetry; port of LocalAuto20's `periodic2_funlist_p20`
@@ -2020,18 +1767,6 @@ theorem azim_in_fan_azim_p22 (vv : ℕ → V3) (E : Set (Set V3)) (k i : ℕ)
     · exact h
   rw [hsig]
 
-/-- HOL `sol_local_azim`. -/
-theorem sol_local_azim_p22 (vv : ℕ → V3) (k : ℕ)
-    (hper : Periodic vv k) (hk : 3 ≤ k)
-    (hinj : ∀ i j, i < k ∧ j < k ∧ vv i = vv j → i = j)
-    (E : Set (Set V3)) (f : Set (V3 × V3))
-    (hE : E = Set.range fun i => {vv i, vv (i + 1)})
-    (hf : f = Set.range fun i => (vv i, vv (i + 1))) :
-    solLocal E f =
-      (Finset.sum (Finset.range k) fun i =>
-          azim 0 (vv i) (vv (i + 1)) (vv (i + (k - 1)))) - Real.pi * (k - 2) := by
-  sorry
-
 /-- HOL `vv_inj_lemma`. -/
 -- PROVED 2026-11-12 (lane `la22emptykit-w1`): `isScsV39` diagonal slot + `BBsV39`.
 theorem vv_inj_lemma_p22 (s : ScsV39) (v : ℕ → V3) (k : ℕ)
@@ -2131,20 +1866,6 @@ theorem INTERIOR_ANGLE1_AZIM_p22 (s : ScsV39) (vv : ℕ → V3) (i : ℕ)
       PRE_IVS_RHO_NODE1_DETE hlf2 hmem
     simpa only [ivsRhoNode1, ivsRhoNode1_p2] using hip
   simp only [hf, interiorAngle1, hrn, hivs]
-
-/-- HOL `delta_x4_imp_obtuse` (NEEDS the atn2 sign kit). -/
-theorem delta_x4_imp_obtuse_p22 (x1 x2 x3 x4 x5 x6 : ℝ)
-    (h1 : 0 < x1) (h2 : 0 ≤ deltaX x1 x2 x3 x4 x5 x6)
-    (h3 : deltaX4 x1 x2 x3 x4 x5 x6 < 0) :
-    Real.pi / 2 < dihXf x1 x2 x3 x4 x5 x6 := by
-  sorry
-
-/-- HOL `delta4_y_imp_obtuse`. -/
-theorem delta4_y_imp_obtuse_p22 (y1 y2 y3 y4 y5 y6 : ℝ)
-    (h1 : 0 < y1) (h2 : 0 ≤ deltaY y1 y2 y3 y4 y5 y6)
-    (h3 : delta4Y y1 y2 y3 y4 y5 y6 < 0) :
-    Real.pi / 2 < dihY y1 y2 y3 y4 y5 y6 := by
-  sorry
 
 /-- `Periodic` backward: the value at an index agrees with the value at its
 residue (iterate `Periodic` along the quotient). -/
@@ -6104,27 +5825,6 @@ theorem LEMMA_1834976363_p22 (h : main_nonlinear_terminal_v11)
         · exact this
         · simpa only [e1] using hnumc
       exact ⟨q, ⟨hqa, by linarith [hy4.2]⟩, la22_mvt_lt (F := fun q => taum y1 y2 y3 q y5 y6) hq4 hcont hdiff hderivpos⟩
-
-/-- HOL `NUM1_GENERIC`. -/
-theorem NUM1_GENERIC_p22 (x4inf x4sup x5inf x5sup x6inf x6sup y1 y2 y3 y4 y5 y6 : ℝ)
-    (hbox : ineqP22 [(1, rho y1, 1 + sol0 / Real.pi), (1, rho y2, 1 + sol0 / Real.pi),
-      (1, rho y3, 1 + sol0 / Real.pi), (x4inf, xrr y2 y3 y4, x4sup),
-      (x5inf, xrr y1 y3 y5, x5sup), (x6inf, xrr y1 y2 y6, x6sup)] True)
-    (hnz : 0 < num1 (rho y1) (rho y2) (rho y3) (xrr y2 y3 y4) (xrr y1 y3 y5)
-      (xrr y1 y2 y6))
-    (hy1 : 2 ≤ y1 ∧ y1 ≤ 2 * h0) (hy2 : 2 ≤ y2 ∧ y2 ≤ 2 * h0)
-    (hy3 : 2 ≤ y3 ∧ y3 ≤ 2 * h0)
-    (hx4 : x4inf ≤ xrr y2 y3 y4 ∧ xrr y2 y3 y4 ≤ x4sup)
-    (hx5 : x5inf ≤ xrr y1 y3 y5 ∧ xrr y1 y3 y5 ≤ x5sup)
-    (hx6 : x6inf ≤ xrr y1 y2 y6 ∧ xrr y1 y2 y6 ≤ x6sup)
-    (hy4 : 0 < y4) (hy5 : 0 < y5) (hy6 : 0 < y6)
-    (hd : 0 < deltaY y1 y2 y3 y4 y5 y6)
-    (hu4 : 0 < upsX (y2 * y2) (y3 * y3) (y4 * y4))
-    (hu6 : 0 < upsX (y1 * y1) (y2 * y2) (y6 * y6))
-    (hu5 : 0 < upsX (y1 * y1) (y3 * y3) (y5 * y5)) :
-    ∃ a b, y4 ∈ Set.Ioo a b ∧ ∀ y4' y4'', y4' ∈ Set.Ioo a b → y4'' ∈ Set.Ioo a b →
-      y4' < y4'' → taum y1 y2 y3 y4' y5 y6 < taum y1 y2 y3 y4'' y5 y6 := by
-  sorry
 
 /-- HOL `LEMMA_4828966562`. -/
 -- PROVED 2026-11-12 (lane `la22mono-w1`): from the `La22TaumMonoKit` block

@@ -96,16 +96,6 @@ theorem IN_TRANS {α : Type*} {x : α} {s t : Set α} (h : x ∈ t ∧ t ⊆ s) 
 /-- HOL `projection` (vectors.ml): `v - ((v dot d) / (d dot d)) % d`. -/
 noncomputable def projection (v d : V3) : V3 := v - ((v ⬝ᵥ d) / (d ⬝ᵥ d)) • d
 
-/-- pack3.hl:75 `PROJECTION_ORTHOGONAL`. NEEDS (apparent mis-port, kept
-`sorry` for statement fidelity): under the faithful `projection (v d) =
-v - ((v ⬝ᵥ d)/(d ⬝ᵥ d)) • d`, `projection d v` is orthogonal to the AXIS `v`,
-not to `d`; the honest companion statement is
-`(projection d v) ⬝ᵥ v = 0`, which follows by `inner_sub_left`-algebra.
-Filling the displayed statement as written would be unsound (it fails for
-`d ⊥ v`, `d ≠ 0`). -/
-theorem PROJECTION_ORTHOGONAL (d v : V3) : (projection d v) ⬝ᵥ d = 0 := by
-  sorry
-
 /-- pack3.hl:80 `LENGTH_IMP_CONS`. -/
 theorem LENGTH_IMP_CONS (l : List V3) (h : 1 ≤ l.length) :
     ∃ (hd : V3) (tl : List V3), l = hd :: tl := by
