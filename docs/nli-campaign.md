@@ -2983,6 +2983,25 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   （警告 461、根面 `b2b6ebff…` 不变）。**4.36 NLI 缺口重定界 = 15 个
   `Nli.Banks.*`（10,380 行）**，与 shard 重放彻底解耦。
 
+## 1.31 Kc 几何桥语义映射（`kc-geom-bridge-map-w1`，2026-11-30）
+
+- **判词**：「按名字零命中 ≠ 语义缺失」。`kcblrqc-slice1-w1` 判死切片①的
+  「补桥 = sigma_fan/Cayley–Menger 多车道形式化」**对四件本身不成立（ERRATA）**：
+  I/III/IV 是 ≤3 步已证引理组合；II 仅剩 `2h0 ≤ y4` 需移植 2 个小引理
+  （`fully_surrounded_diag_not_in_dart` + `sigma_fan_not_fixed`，≈50–120 行）。
+- **映射**：件 I `CONTRAVENING_AZIM_DART_EQ_DIH_Y` → `wk_azimDart_eq_dihV`
+  （`TameLp/Part01:1829`）+ `DIHV_EQ_DIH_Y_4PT_B`（`LocalAuto38Bridge:604`）；
+  件 III `fully_surrounded_delta_pos` → `properties_fully_surrounded`
+  （`Planarity:2437`）+ `coplanar_delta_y_zero_p18`（`LocalAuto21:235`）+
+  `DELTA_Y_POS_4POINTS`（`LocalAuto38:1390`）；件 IV `DIH_Y_INEQ` →
+  `lpIneqStatement_123` + `dih_y_mono_p22`（`LocalAuto22:5415`）+ 缺
+  `delta_x_pos`（≈60–100 行）；件 II 五条边界全有、缺 `y4` 下界一条。
+- **重估**：几何桥 160–345 行 [EST]；非几何 27 条 700–1,150 行 [EST]；
+  Kc 30 合计 ≈1,000–1,550 行 [EST]。**主阻塞转为证书层**：9–11 条机器
+  不等式证书全 `:= sorry`（`2570626711` 仍只 p200 279/1,880,802 叶）；
+  几何桥与 p200 覆盖缺口互相独立，不可互当借口。
+- **同源边界**：`nliLp_2570626711` 只到件 IV 假设层；件 I/II/III 与它无关。
+
 ---
 
 *本节数字出处：pq §8 2026-11-29 各条与对应快照；不在此重复维护。*
