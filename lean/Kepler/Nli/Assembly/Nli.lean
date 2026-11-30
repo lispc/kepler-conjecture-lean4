@@ -105,6 +105,10 @@ import Kepler.Interval.Cases.C8346775862  -- T11 ENGINE-LEAF 证书顶模块（t
 import Kepler.Interval.Cases.C8495326405  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
 import Kepler.Interval.Cases.C8631418063  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
 import Kepler.Interval.Cases.C9368433105  -- T11 ENGINE-LEAF 证书顶模块（t11-engine-leaf-w1，2026-11-30 接线）
+-- C549 G5 装配（c549-g5-assembly-w1，2026-12-01）：C549 四件套（cover 树
+-- 16 shard × G4 舰队 1,983 叶 + A4-align 泛型 `AlignGen`）装配接线；
+-- `Close.hleaf549` 全盒叶正性（标准三）闭合下方 `nliLp_5490182221`。
+import Kepler.Text.TaylorSecond.NLI6.C549G5.Close
 import Kepler.TextCapstone
 
 open Classical Metric Set
@@ -4977,7 +4981,11 @@ theorem nliLp_8519146937 : CertifiedIneqHolds "8519146937" := sorry
 theorem nliLp_3296257235 : CertifiedIneqHolds "3296257235" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[89]）。 -/
-theorem nliLp_5490182221 : CertifiedIneqHolds "5490182221" := sorry
+theorem nliLp_5490182221 : CertifiedIneqHolds "5490182221" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "5490182221" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.C549StmtBridge.c549_bank_bridge_089
+    Kepler.Text.TaylorSecond.NLI6.C549G5.Close.hleaf549
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[90]）。 -/
 theorem nliLp_5735387903 : CertifiedIneqHolds "5735387903" := sorry
