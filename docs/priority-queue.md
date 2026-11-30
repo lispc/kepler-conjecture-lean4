@@ -44,6 +44,13 @@
   **5 `*Ids` 桩** + 445 子债；与本节「4 直挂 + 1 hLP」总额同、成员不同（4 直挂由
   `*Ids`/子债装配、hLP 为 `:= by sorry`，均非 `:= sorry` 桩）——**两种分解不可互换**。
   `python3 scripts/nli_debt_atlas.py --check` 即该校验（含 pq 491 正则对账刹车）。
+  **口径注（2026-11-30 编排者核对）**：本节 491 是**验收锥**（根面/`textCapstone`
+  证明项）口径。全树源码 stub ≈**19.9k** = **19,314** LP 叶骨架
+  （`Kepler/Text/LP/LPLeafRoot*`，deferred-compute、未建 olean、不在 Text capstone
+  闭包）+ **79** Text deferred stubs（`LocalAuto2` 31 / `LocalAuto8` 13 /
+  `PackingAuto4` 9 / `LocalAuto38` 7 / `PackingConcl` 5 等，已建模块内、capstone
+  证明项不消费）+ 495 NLI。「Text 0」指 capstone 证明项零 sorry（`#print axioms`
+  标准三），**不是源码 token 数**；79 条 deferred stubs 不在验收锥内，闭合不改根面。
   记账链：46（`dfa7d044` wt0 真证）→ 542（`088cc10c` 四直挂拆 496 具名子债，粒度细化
   零新增）→ 496（`6ed400a5` Ox 46 线性）→ **491**（本件）。
   历史：47（`d579b5ea`/RQWUDDU）、48（2026-11-26 wt1 真证；2026-11-27 仪器确认）；
