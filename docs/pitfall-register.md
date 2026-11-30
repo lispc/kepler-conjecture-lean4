@@ -190,6 +190,17 @@ RC=0 但产物不写。复验时先 `ls -l <olean>` 再谈通过。
 行同样会破坏编排者的 clean-tree 假设，落库前必须清点（untracked ≠ tracked，
 但仍要处理，不能默认主仓干净）。
 
+**PR-69 车道 `artifacts/oleans` 是扁平命名；回灌主池必须显式映射树路径**（2026-11-30
+编排者实证）：`shard-precompile-436-w2` 的 `artifacts/oleans/` 文件名为
+`QuadR_K068.olean` / `PentR3_K004.olean`（非树形）；编排者按「相对路径直接 cp」
+把 88 个 olean 落到主池根（`.lake/build/lib/lean/QuadR_K068.olean`），池内
+`CertShards` 计数不动且产生 88 个错位文件。签名：`find <池> -maxdepth 1 -name
+'*_K*.olean'` 非空 + `Kepler/Graphs/CertShards` 计数不变。处理：确认全为新建
+常规文件（非 symlink）后删除，改用显式映射
+`QuadR_K*.olean → Kepler/Graphs/CertShards/QuadR/K*.olean`、
+`PentR3_K*.olean → Kepler/Graphs/CertShards/PentR3/K*.olean` 重灌；重灌后
+`find <池>/Kepler/Graphs/CertShards -name '*.olean' | wc -l` 应 = 580。
+
 ## B. 陈述与审计纪律
 
 **PR-7 grep 命中 ≠ 声明**：同名符号可能只在注释/排期注记里（2026-11-09 实测
