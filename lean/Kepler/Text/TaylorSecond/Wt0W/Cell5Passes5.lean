@@ -173,9 +173,12 @@ theorem P80sRoot_f263 :
 
 /-- The pass as a theorem about the emitter's `f263`. -/
 theorem P80leaf : ∀ x ∈ P80Box, 0 < f263 x := by
-  intro x hx
-  rw [← P80sRoot_f263]
-  exact P80pass x hx
+  have h : ∀ x ∈ P80Box,
+      0 < (sRoot P80cert P80ctx (sStepG P80cert P80ctx)).f x :=
+    @checkNLI2_sound pre0 P80cert P80ctx (sStepG P80cert P80ctx)
+      (sStepG_sound P80cert P80ctx) P80hcheck
+  rw [P80sRoot_f263] at h
+  exact h
 
 
 /-! ## pass 81 (`163`, path ``, slack 6.825248e-03) -/
@@ -329,9 +332,12 @@ theorem P81sRoot_f263 :
 
 /-- The pass as a theorem about the emitter's `f263`. -/
 theorem P81leaf : ∀ x ∈ P81Box, 0 < f263 x := by
-  intro x hx
-  rw [← P81sRoot_f263]
-  exact P81pass x hx
+  have h : ∀ x ∈ P81Box,
+      0 < (sRoot P81cert P81ctx (sStepG P81cert P81ctx)).f x :=
+    @checkNLI2_sound pre0 P81cert P81ctx (sStepG P81cert P81ctx)
+      (sStepG_sound P81cert P81ctx) P81hcheck
+  rw [P81sRoot_f263] at h
+  exact h
 
 
 /-! ## pass 82 (`165`, path ``, slack 6.959076e-03) -/
@@ -485,9 +491,12 @@ theorem P82sRoot_f263 :
 
 /-- The pass as a theorem about the emitter's `f263`. -/
 theorem P82leaf : ∀ x ∈ P82Box, 0 < f263 x := by
-  intro x hx
-  rw [← P82sRoot_f263]
-  exact P82pass x hx
+  have h : ∀ x ∈ P82Box,
+      0 < (sRoot P82cert P82ctx (sStepG P82cert P82ctx)).f x :=
+    @checkNLI2_sound pre0 P82cert P82ctx (sStepG P82cert P82ctx)
+      (sStepG_sound P82cert P82ctx) P82hcheck
+  rw [P82sRoot_f263] at h
+  exact h
 
 
 /-! ## pass 83 (`166`, path ``, slack 8.312515e-03) -/
@@ -641,9 +650,12 @@ theorem P83sRoot_f263 :
 
 /-- The pass as a theorem about the emitter's `f263`. -/
 theorem P83leaf : ∀ x ∈ P83Box, 0 < f263 x := by
-  intro x hx
-  rw [← P83sRoot_f263]
-  exact P83pass x hx
+  have h : ∀ x ∈ P83Box,
+      0 < (sRoot P83cert P83ctx (sStepG P83cert P83ctx)).f x :=
+    @checkNLI2_sound pre0 P83cert P83ctx (sStepG P83cert P83ctx)
+      (sStepG_sound P83cert P83ctx) P83hcheck
+  rw [P83sRoot_f263] at h
+  exact h
 
 
 end Wt0Sib.C5
