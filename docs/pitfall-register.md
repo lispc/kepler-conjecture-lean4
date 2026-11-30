@@ -182,6 +182,33 @@ error 形式。一个文件可以「error: 计数 0 + `#print axioms` 正常」�
 (b) `lean -o <path>` 的**文件名必须等于模块名**（大小写逐字符）；名字不匹配时
 RC=0 但产物不写。复验时先 `ls -l <olean>` 再谈通过。
 
+**PR-70 4.36 elaborator 会 δ-展开「当作项使用的常量」的证书体；`@[irreducible]` 救不了；修法 = 绕开常量就地重推 + rw 局部假设**（2026-11-30 `wt0w-f263-fix-w1` 实证，=`nli-436-depth-fix-w1` 回归的通用修法）：
+
+- **现象**：`theorem P<k>pass` 陈述本身绿（`#check P0pass` OK），但把它**当项应用**
+  （`exact P0pass x hx`、甚至 `#check (P0pass : <类型>)`）在 4.36 默认 `maxRecDepth`
+  下爆 `maximum recursion depth`。`trace.Meta.isDefEq.delta` 显示：统一 `sStep` 实参时
+  elaborator 把 `sStepG ↦45、stdStep ↦45、Fold ↦45、NNode2.op ↦137…` 整条证书体
+  δ-展开。4.32 同文件全绿 ⇒ 不是数学问题，是 elaborator 行为差异。
+- **失效修法矩阵（V0–V9 + P1，全实测 rc=1）**：所有把常量当项的写法全灭
+  （`rw ←`/`apply`/`simpa`/`congrArg`/`have`+传输）；**`@[irreducible] def P<k>pass`
+  也不行**——delta trace 显示展开的是 `sStepG` 不是 wrapper 本身，irreducible 没碰到痛点；
+  4.36 还拒绝在 theorem 上设 reducibility 属性 ⇒ proof-only 改写全部死路。
+- **有效修法（H1，wt0w-f263-fix-w1 选定）**：leaf 不再引用贵常量，就地用**底层原件**
+  重推 `sRoot` 形命题（该路径 elaboration 便宜，对照 H5 实测绿），再 `rw` 打在
+  **局部小假设**上收口：
+  ```lean
+  have h : ∀ x ∈ Box, 0 < (sRoot cert ctx (sStepG cert ctx)).f x :=
+    @checkNLI2_sound pre0 cert ctx (sStepG cert ctx) (sStepG_sound cert ctx) hcheck
+  rw [P0sRoot_f263] at h   -- rw 局部 h，不打在巨常量上
+  exact h
+  ```
+  常量原样保留（陈述/数据/信任零变化）；无属性、无 depth 选项 ⇒ 文本工具链中性，
+  4.32 同文字直接复编。
+- **同类先例**：CQITNPEA 的 `by decide +kernel`（`2627fd51`）同族——4.36 elaboration
+  深度墙的修法家族 = ①绕开 elaborator（`decide +kernel`）②绕开贵常量（H1 就地重推）。
+  遇 4.36「常量绿、应用爆」先跑 delta trace 找真正被展开的符号，再从矩阵挑修法；
+  生成文件走生成器侧整文件重发（§7.1-17），不做增量正则。
+
 **PR-68 车道内用户批准可能不同步到编排者；untracked 文件也破坏 clean-tree 假设**
 （2026-11-28 `signcert-curv6-centered-w1` 实证）：子 agent 可在车道内直接收到用户
 批准（“Run the 51-box closure”），但该消息因 UI 问题未进入编排者会话；DELIVERY

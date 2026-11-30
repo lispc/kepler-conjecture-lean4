@@ -366,6 +366,7 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（用户令「这个技巧记录一下」→ 登记册 PR-70）**：4.36 elaborator δ-展开「当作项使用的常量」证书体（`P<k>pass` 陈述绿、应用爆默认深度；`@[irreducible]` 无效，展开的是 `sStepG` 非 wrapper）；有效修法 = 绕开贵常量、用底层原件就地重推 `sRoot` 形 + `rw` 局部假设收口（wt0w-f263-fix-w1 H1，全候选矩阵 V0–V9+P1 实测后选定）；与 CQITNPEA `by decide +kernel`（`2627fd51`）同族。入 `docs/pitfall-register.md` PR-70。
 - **2026-11-30（用户批：T11 ENGINE-LEAF 发 + Text 非锥 stub 侦查清理发）**：
   ① **`t11-engine-leaf-w1` 发车**（更正：ENGINE-LEAF 剩余 **19 条**，非 18——`8405387449` 已由 `terminalv11-close-w1` 闭合于 Nli.lean:3184、atlas 已不在 open）：legacy `T11Glue`/`T11Proofs` 内联 + 在树 `Cases.*`，陈述冻结、零新禁词；闸 = 4.32 Nli.lean rc=0、警告 **491→472**、19 条标准三、根面 589 `b2b6ebff…` 不变、回灌 Nli→Assembly→Final、atlas 重生成 + `--check` 472；4.36 记 N/A（f263/Tsk 在飞）。已发消息。
   ② **`text-noncone-stub-cleanup-w1` 发车**：侦查 `Kepler/Text` 非 LP 的真实 deferred stubs（预计 ~60–70 条声明；79 为含注释的行命中数），逐条引用对表，`DELETE`/`DELETE-CLUSTER`/`KEEP`/`WIRE-TRIVIAL` 分类；可删者出 patch，双工具链闸（4.36 `textCapstone` 标准三不变 + 4.32 根面 589 不变）；**LP 骨架 19,314 明令不删**（LP 车队资产）。已发消息。
