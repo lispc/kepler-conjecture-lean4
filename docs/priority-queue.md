@@ -358,6 +358,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（用户批「P0/P1 都做」：C549 成本三车道发车；Tsk 裁决推迟）**：
+  ① **`c549-leafcost-dist-w1`（P0）发车**：分层抽样 ≥24 叶（含角叶对照 + ≥5 浅叶）测 4.36 岛编译 wall/CPU/RSS，给分布与全案外推（替代「角叶×1,753=236 CPU·h」最坏外推）；至少 3 叶 `#print axioms` 标准三。已发消息。
+  ② **`c549-accchain-batch-w1`（P1 批处理）发车**：复用已落库 NLI6 Acc（`foldTopIsB`/`checkNLI6AccRoot`）为 QInterval/HOL2Jet6 叶设计链式证书，8–16 叶 pilot vs standalone 实测比；结构不匹配则 ≤3 轮/≤450 行止损并钉死不匹配 + 替代方案。已发消息。
+  ③ **`c549-precision-rightsize-w1`（P1 精度右尺）发车**：`roundB=2^256` → 2^-64/2^-96/2^-128 参数化（冻结 kit 只读、新变体新文件名），每档重跑 M10+M19 搜索 + 角叶/中位叶发射实测，给精度×叶数×成本 Pareto 与推荐；soundness 不许放松。已发消息。
+  ④ **Tsk 量产裁决（N=16 重检 / tier-ii vs R2 时序）按用户令推迟**：等 `s2-unitprice-probe-w1` + `tsk-s1-close-w1` 收工后再议；期间不动作。
+  ⑤ 在飞 7 车道（unitprice / S1 / shard-precompile / wt0w + 本批 3），Lean 3 槽排队；本批零落库预期。
 - **2026-11-30（`mv2-onebox-pilot-w1` 收线：C549 一箱 NO-GO 钉死 `m_taylor` 通道 + 忠实搜索 1,753 叶 + 角叶内核 PASS + 卡 ERRATA 2；WKGUESB PAUSE_COST）**：
   ① **复核（编排者亲验）**：快照 SHA 24/25（唯一 FAIL = SHA256SUMS 自引用自哈希，其余全 OK）、0 symlink；无 patch、零 Lean 落库、主仓 tracked 零改动。**亲跑** `#print axioms Kepler.Text.TaylorSecond.C549N1.c549_corner_leaf_pass` = `[propext, Classical.choice, Quot.sound]`（probe `/tmp/orch_mv2_verify/`；LEAN_PATH = lane island + 4.36 base 池）；cert 36,893 行/92 节点，零 `sorry`/`native_decide`/`axiom`/`admit`；kit SHA `aed63e5f…` 与 `lean/scripts/qitnpeaemit/kit/QitnpeaKit6.lean` 逐字节同；`logs/c549_leaves.json` 复核 1,753 行。
   ② **C549 一箱 NO-GO（§7.2 钉对象）**：钉死 **HOL `m_taylor` 形（entrywise-abs 二阶误差项）通道族**——`eval_m_taylor_error` 对 `ddf` 取 `iabs_interval`（`informal_taylor.hl:126-147`），故 `U ≥ f(c)+Σw|∂f(c)|+½Σww|f_ij| = −0.662+0.428+0.909 = +0.675 > 0`，margin（真 sup −4.83e−4 @ 角）不可挽回 ⇒ 该通道族一箱不闭成立（数值判定：点值精确、Hessian 范围为 46,656 网格+150k 采样；翻转需 err 降 ~74%，非采样误差可及；非内核证书）。**不覆盖** sign-aware 二次型包络/高阶/单调性等其它 sound 表示（未测，不得外推）。我方 kit 一箱另因 sqrt 跨负 + atn |arg|≤1 断言在构建期失败。
