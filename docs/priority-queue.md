@@ -25,7 +25,7 @@
 > 不在 Text 锥，olean 集合无变化）；`#print axioms Kepler.Assembly.textCapstone`
 > = `[propext, Classical.choice, Quot.sound]`。
 
-**当前实测（2026-11-27 仪器重跑，基线 AR）：仓面 SORRIED 48（`4bcbd7ad`），根面 589 = 585 native + 标准三 + `sorryAx`。历史：基线 AQ @`e4c384e6`（2026-11-18）51；wt2A 49（`1ec06b28`）；wt1 48（`4bcbd7ad`）。2026-11-30 声明级：`nliRestRQWUDDU` 真证落库（`d579b5ea`）⇒ 48→47；`nliCell3QZECFICwt0` 真证落库（`dfa7d044`）⇒ **47→46**；同日 `direct-split-w1` 落库（`088cc10c`）四直挂拆 **496 条具名子债** ⇒ 记账粒度细化、锥传导口径 **46→542**（债务实体零新增）；再同日 `ox3q1h-linarith-w1` 46 条 Ox 线性真证落库（`6ed400a5`）⇒ **542→496**、`terminalv11-close-w1` 5 条 T11 真证落库（`c25ef645`）⇒ **496→491**；`K_REACH/MODULES` 仍是基线 AR，仪器复跑待下一轮**：
+**当前实测（2026-11-27 仪器重跑，基线 AR）：仓面 SORRIED 48（`4bcbd7ad`），根面 589 = 585 native + 标准三 + `sorryAx`。历史：基线 AQ @`e4c384e6`（2026-11-18）51；wt2A 49（`1ec06b28`）；wt1 48（`4bcbd7ad`）。2026-11-30 声明级：`nliRestRQWUDDU` 真证落库（`d579b5ea`）⇒ 48→47；`nliCell3QZECFICwt0` 真证落库（`dfa7d044`）⇒ **47→46**；同日 `direct-split-w1` 落库（`088cc10c`）四直挂拆 **496 条具名子债** ⇒ 记账粒度细化、锥传导口径 **46→542**（债务实体零新增）；再同日 `ox3q1h-linarith-w1` 46 条 Ox 线性真证落库（`6ed400a5`）⇒ **542→496**、`terminalv11-close-w1` 5 条 T11 真证落库（`c25ef645`）⇒ **496→491**、`t11-engine-leaf-w1` 19 条 T11 ENGINE-LEAF 真证落库（legacy T11Glue 粘合）⇒ **491→472**；`K_REACH/MODULES` 仍是基线 AR，仪器复跑待下一轮**：
 
 - cone **`K_REACH 315,346` / `SORRIED 48` / `K_AXIOM 585` / MODULES 9,034 / UNIVERSE 387,267 / COVERAGE 81.4286%**；
   口径 II **290,368 / 48 / 585 / 335,356**（2026-11-27 重跑；TSV 9,686 行）。
@@ -33,28 +33,28 @@
   （`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；
   口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
   入锥。债务轴看 SORRIED/AXIOM，不看树大小。
-- **SORRIED 491（2026-11-30 声明级，`c25ef645`：terminalv11-close-w1 5 条 T11 真证落库）
-  = Assembly 491 + Text 0**；文件直挂口径同为 491（`Nli.lean` 461 + `NliKcblrqcSplit.lean` 30，
+- **SORRIED 472（2026-11-30 声明级，`t11-engine-leaf-w1`：19 条 T11 ENGINE-LEAF 真证落库 `786332a9`；前值 `c25ef645` 491）
+  = Assembly 472 + Text 0**；文件直挂口径同为 472（`Nli.lean` 442 + `NliKcblrqcSplit.lean` 30，
   `declaration uses sorry` 警告精确吻合）。
   构成：37 `nliRest*` + 4 `nliTsk*` + 4 直挂（`nliKcblrqcIneqDef` / `nliLpIneqs` /
-  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **445 未闭子债**
-  （184 Ox γ4 + 127 LP + 104 T11 + 30 Kc）+ 1 hLP；已真证子债 51 条
-  （46 Ox 线性 + 5 T11）。
-  **桩口径注（`nli-debt-atlas-w1`，2026-11-30）**：机读台账 491 = 37 rest + 4 Tsk +
-  **5 `*Ids` 桩** + 445 子债；与本节「4 直挂 + 1 hLP」总额同、成员不同（4 直挂由
+  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **426 未闭子债**
+  （184 Ox γ4 + 127 LP + 85 T11 + 30 Kc）+ 1 hLP；已真证子债 70 条
+  （46 Ox 线性 + 24 T11）。
+  **桩口径注（`nli-debt-atlas-w1`，2026-11-30）**：机读台账 472 = 37 rest + 4 Tsk +
+  **5 `*Ids` 桩** + 426 子债；与本节「4 直挂 + 1 hLP」总额同、成员不同（4 直挂由
   `*Ids`/子债装配、hLP 为 `:= by sorry`，均非 `:= sorry` 桩）——**两种分解不可互换**。
-  `python3 scripts/nli_debt_atlas.py --check` 即该校验（含 pq 491 正则对账刹车）。
-  **口径注（2026-11-30 编排者核对；同日 ERRATA 修正）**：本节 491 是**验收锥**
+  `python3 scripts/nli_debt_atlas.py --check` 即该校验（含 pq 472 正则对账刹车）。
+  **口径注（2026-11-30 编排者核对；同日 ERRATA 修正）**：本节 472 是**验收锥**
   （根面/`textCapstone` 证明项）口径。全树源码 stub ≈**20.25k** = **19,314** LP 叶骨架
   （`Kepler/Text/LP/LPLeafRoot*`，deferred-compute、未建 olean、不在 Text capstone
   闭包）+ **444** Text 锥声明（官方 `scripts/sorry_census.py` 口径；**此前本注写的
   「79」是窄 grep 行命中、漏 85%，已 ERRATA**；`text-noncone-stub-cleanup-w1`
   `bf4bdb7f` 删 73 条后 ≈**371**；`text-noncone-stub-cleanup-w2` `4cbd06fd` 删
-  256 条后 ≈**115**）+ 495 NLI。「Text 0」指 capstone 证明项零 sorry
+  256 条后 ≈**115**）+ 476 NLI。「Text 0」指 capstone 证明项零 sorry
   （`#print axioms` 标准三），**不是源码 token 数**；Text 444/371/115 均不在验收锥内，
   闭合/删除不改根面。
   记账链：46（`dfa7d044` wt0 真证）→ 542（`088cc10c` 四直挂拆 496 具名子债，粒度细化
-  零新增）→ 496（`6ed400a5` Ox 46 线性）→ **491**（本件）。
+  零新增）→ 496（`6ed400a5` Ox 46 线性）→ 491（`c25ef645` T11 5）→ **472**（本件：`t11-engine-leaf-w1` T11 ENGINE-LEAF 19）。
   历史：47（`d579b5ea`/RQWUDDU）、48（2026-11-26 wt1 真证；2026-11-27 仪器确认）；
   `nliCell3*` 已全闭（sqrt8 / wt2A / wt1 / **wt0**）。
 - 根面 **589 = 585 native + 标准三 + `sorryAx`**；基座 585 未动。wt2A 已闭只减 sorry 源（50→49）。**2026-11-23 池归零后编排者亲跑复现 589 同集（585/585 在册、UNEXPECTED 仅 `sorryAx`；续1425）。**
@@ -81,9 +81,9 @@
 |---|---|---|
 | M0 / 根面与可达图 | **wt2A 后仓面 SORRIED 49 / AXIOM 585**（`1ec06b28`，2026-11-20；根面 589 HEAD 精确态复现于 `84c3b4b4` 后，§8 续1425/1428） | 所有落库后重跑仪器；数字只在本文件头和地图维护 |
 | M1a / Text 清债 | **完成：Text 0** | 不重开旧 Text 战役；历史矩阵见 §2.1d |
-| M1b / 接口 | hTC 0；**hNL 490（37 rest + 4 tsk + 4 直挂 + 445 未闭子债）+ hLP 1**（SORRIED 491 @`c25ef645`；已真证子债 51 = Ox 46 线性 + T11 5，直挂整件仍传导 sorry） | 主攻 nli 数学压缩；LP 独立处理 |
+| M1b / 接口 | hTC 0；**hNL 471（37 rest + 4 tsk + 4 直挂 + 426 未闭子债）+ hLP 1**（SORRIED 472 @`t11-engine-leaf-w1`；已真证子债 70 = Ox 46 线性 + T11 24，直挂整件仍传导 sorry） | 主攻 nli 数学压缩；LP 独立处理 |
 | M2 / 信任基座 | 585 定格；manifest 数据源/生成器钉定已完成 | 抽样 replay、Docker 一键复现与最终公理断言，重算窗口另批 |
-| M3 / 北极限 | **491 = 490 `nli*` + 1 hLP**（拆债 542 → Ox 46 → T11 5，@`c25ef645`；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
+| M3 / 北极限 | **472 = 471 `nli*` + 1 hLP**（拆债 542 → Ox 46 → T11 5 → T11 ENGINE-LEAF 19，@`t11-engine-leaf-w1`；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
 
 ### 0.1 剩余债务边界
 
@@ -161,7 +161,9 @@
 | `c549-cover6-checker-w1`（C549 G3：QR cover checker） | **完成+落库 `5645e775`（2026-11-30；快照 36 文件（SHA 35/35 OK）、0 symlink；编排者亲编亲探）** | 264 行纯新增 `Cover6.lean`：`Box6`（6 QR 端点对，`mem` 精确）、`splitOKB`/`splitOKB_sound`（父盒=左右精确切分）、`PosTree6`/`coversB`/`covers_point`（结构归纳直接返回叶证明，不做 1,756 项 `List.all`、不碰 `sRoot`）；16 叶 pilot 根 `[2,2.52]^6`、深度 4、切点 `113/50`。**编排者亲验**：4.36 主池编 rc=0/0 error（5.18 s/5.9 GB）；`covers_point`/`pilot_root`/`pilot_coversB` = 标准三，`splitOKB_sound` = `[propext, Quot.sound]`。坏切分负探针 PASS；16 叶 decide 成本 +0.14 s/+0.28 GB。落库前仅去掉文件末尾多余空行（whitespace-only） |
 | `c549-invguard-resplit-w1`（C549 G2：inv 守卫重切） | **完成：1,983 叶全发射（2026-11-30；快照 42 文件（SHA 41/41 OK）、0 symlink；零 Lean、主仓零改动）** | 复现 v1 逐字节同（1,753 盒/upper 0 差）；镜像只加 `inv_box` 跨零守卫 `0<I.lo ∨ I.hi<0`；v1 审计恰 3 坏叶（80/506/1677，均为 `VBq` 通道）；按 M19 重切为 **67/74/92 叶（+233）⇒ 1,983 叶**（<2,000 帽），深 34、0 未闭；体积比 1.0、0 内部重叠、1,983/1,983 中点树可达；**1,983/1,983 emit_ok**（inv/sqrt/atn 域违规 0），upper ∈ [−0.6891765, −9.897e−5]。16 个 depth-4 shard 新计数（0000 147 / 0100 168 / 1110 92 + 13 个不变），最大 shard ≤186。**caveat**：镜像 `sqrt_box` 严格正性未查（本轮 0 触发，记 UNRESOLVED 潜在项） |
 | `c549-a4-align-w1`（C549 G5 前置：A4 对齐构造） | **完成：GO（2026-11-30；快照 37 文件（SHA 36/36 OK）、0 symlink；patch 纯新增 3 文件 1,398 行，`git apply --check` PASS；零落库）** | 三定理全标准三、默认 `maxRecDepth`、零 option/attribute：`F549cert_eq_F549`（代数桥 195 行，第 1 轮）、`sRoot_f_eq_F549cert`（FoldP 链，手写 464 + 生成 739，第 3 轮）、`sRoot_f_eq_F549`（合成）。8 次单文件 4.36 编译 ≤6.56 s/6.07 GB；叶 `C549NLI1125` sha 与 G0 岛逐字节同。**落库依赖 G4 叶模块**（`AlignKit6` import `...NLI6.C549.C549NLI1125`，主仓尚无），且待工具链判决；作为 G5 资产保留快照 |
+| `c549-nli6-432-port-fix-w1`（C549 4.32 port fix + 双工具链闸） | **完成+落库 `c463a780`（2026-11-30；快照 194 文件（SHA 193/193 OK）、0 symlink；编排者双闸亲跑）** | patch 4 文件 +13/−7：Jet6 canonical import + 2 行 `Wt0JetKit` shim（修 floating-olean，PR-69）、AtanN 3 proof-body（`Rat.cast_zero`/`push_cast at h`）、SegKit 1 对括号（4.32 不认 `decide (b=true) ≡ b` 的 defeq）；零陈述/定义改动。**编排者双闸**：4.36 19/19 模块 + 叶/assembly rc=0/0 error，AtanN 4 定理标准三；4.32 fresh pool 21/21 模块 + 叶/assembly rc=0，`c549_leaf_1125` 标准三。**C549 后续 G4/G5 走 4.32 验收根**；4.36 完整 NLI 恢复的 5,979 缺口不受影响。止损偏差（SegKit 第 2 个改源模块）按 1 对括号 proof-only 接受 |
 | `s2-unitprice-probe-w1`（S2 单价 1-cell 探针） | **完成：R2 一次性形态 NO-GO（2026-11-30；快照 54 文件（SHA 53/53 OK）、0 symlink；主仓零改动）** | 发射件 `decide +kernel` 在 **113.17 s / 17.2 GiB** 被 `-M 16384` 内存阈值中止（`lean::memory_exception`，非 depth/heartbeats）⇒ 无 axioms；3 节点 tiny 对照 PASS（`[propext, Quot.sound]`）⇒ kit 语义正确、失败在规模/表示（递归 λ-jet 无值共享）。重投影 cell 层 **≥30.91 h = ≥4.90× HOL**（全族 S0 7.20×）；**2.23–2.76× central 对该形态判死，tier-ii→R2 不得按此形态排产**。通用 Taylor 件 `Taylor2.lean` 5 定理全标准三（`taylor2_1d` 精确 1/2 Lagrange 余项、`curv_combo`、`hbound_valid_shape`/`hbound_valid_of_bridges`）。**未测**：AccKit 分段 fold 变体（UNRESOLVED）。判死对象仅「R2 一次性递归 λ-jet 核内 decide 形态」，不判数学 |
+| `t11-engine-leaf-w1`（T11 ENGINE-LEAF 19 条 glue） | **完成+落库 `786332a9`（2026-11-30；快照 78 文件（SHA 77/77 OK）、0 symlink；编排者亲跑 4.32 闸）** | 19 条 `nliT11_*` 的 `sorry` → legacy `T11Glue` 粘合，陈述逐字节未改（19/19 静态对账）；`Nli.lean` +693/−19。**编排者亲验**：4.32 `Nli.lean` rc=0/0 error（237 s/9.6 GB，warnings 497；Assembly/Final rc=0）；根面 **589 行 sha `b2b6ebff…` 逐字节不变**；抽样 3 条 T11 标准三；atlas `--check` PASS（472 = 442+30、426 open + 70 closed）。**605 olean 回灌** `.lake-432`（602 cert 模块重编 176 min）；4.36 侧 602 模块未编（deferred）。**SORRIED 491→472** |
 | `nli-checker-census-w1`（47 债 tag/形态/成本普查 + schema v0） | **完成（2026-11-29；零 Lean；快照 SHA 16/16；编排者复算 class 1/42/4、round-trip 264/264 + 152/152）** | **关键发现：42/47 是 6 维盒，`checkNLI2` 是 `Fin 3 → ℝ`（10 通道）⇒「零新 tag 可直接做的下一批」= 空（除 wt0）**；先决条件是 **6D jet lift（28 通道，结构性，非 tag）**。分类：① tags 0–8 覆盖 **1**（wt0）；② 差新 tag **42**（`dih`/`atan2` arm 家族 = 1 个 `matan_arm` 字段 12 ids，非 12 个 tag；1 条另需 `ite/bump`）；③ 形态不匹配 **4**（Ox3q1h 230 / TerminalV11 109 / LpIneqs 127 / Kcblrqc 28 registry）；④ **0**。算子成本：`matan` **2.22 s / 26.8 G 每节点 [实测]**、sqrt 2.86 G、inv 0.25 G、mul/add/sub 0.62 G；**matan 主导 41/42 条**（wt0 46%）。42 条算术债总 `[EST]` ≈2,084 h（3D 单价）/≈5,210 h（6D），**其中 WKGUESB 独占 1,912 h** ⇒ 其余 41 条约 **172 h（3D）/≈430 h（6D）**。Cheapest-5（6D lift 后）：RQWUDDU 0.01 h / BIXPCGW7… 0.43 / QITNPEA1_1_1 0.44 / PEMKWU 0.53 / ZTGIJCF4 0.55。Schema v0 round-trip：wt0 264/264 + 端点 4/4；wt1 两箱 152/152 结构行；缺口 G1–G11（6D 28 通道、arm 字段、sqrt Nat 见证、dih、ite、析取终端、坐标比较、cell/cover、registry、DCJet 系数）。主仓零改动 |
 | `nli-6d-lift-recon-w1`（6D jet lift 预研） | **完成（2026-11-29；零 Lean；快照 SHA 23/23；编排者复核文件/§8 ERRATA）** | **推荐 A′：generic `Fin n` 写法、只在 `n=6` 实例化、3D `JetD`/wt0 路径 byte-identical**。`Jet(n)` = v + `g : Fin n → QI` + **full** `e : Fin n → Fin n → QI`（数据字段无 dependent proof；`JetEq` 去掉 `h : j ≤ i`）。审计 17 文件/1,254 声明/8,684 行：core+tag8 = 325 decls/4,256 L（FREE 235/2,175、BINDER 21/666、INDEX 60/1,318、STRUCT 9/97，逐条 `AUDIT.tsv`）。行数：A′ **1,150–1,300** 新写 + 666 rename + 150 probe；clone B 1,912–2,200。成本：`f_arith=3.05`（2.80–3.33）、`f_matan=1.94`（1.86–2.04）、聚合 **2.55**（census ×2.5 数值对、理由错）；6D wt0-class 叶 **≈73 s [EST]**、bank 中位 181 s；42 债 **5,338 h [EST]**，WKGUESB 4,898 h ⇒ **其余 41 条 440 h**。Step 0 探针 P1–P6 已写未编（229 行；P4 fail ⇒ A′ 死、退 B）。风险：`Fin n`/`Finset` 归约、4.36 **maxRecDepth 墙**（28 通道更重，PAUSE 不提限）、oleans 50–80 GB、per-box RSS 8–12 GB（≤2 并发）。**ERRATA**：checker 资产只在快照/pool，主仓 git 无 `Wt0JetKit.lean`/`GenericSound.lean`（`git log --all` 空）；`branch_pos` 不需要 checker 终端（= `dSlackOk` on `add(cst c, expr)`）。主仓零改动 |
 | `nli-checkcell-generic-w1`（通用 `checkCell_sound`） | **完成（2026-11-29；≤1 Lean；快照 SHA 184/184；编排者复核公理/陈述/池 138/138）** | Step 0：13 模块 4.36 闭包，7 缺失全 RC=0/0 sorryAx；共享池 `/tmp/nli436-base/pool` 138 oleans + `READY` + manifest 全验；`MIGRATION_MAP.md`。**4.36 blocker（UNRESOLVED）**：`Wt0Instance` 最终应用 `wt0_generic_pass := checkNLI2_sound …` 撞 elaboration `maxRecDepth`（`hcheck0`/`hstep0` 已绿、标准三；禁 `set_option`）；绕法未找到，消费方用 `Wt0Check.hcheck0` + `Wt0InstanceND.hstep0`。Step 1：`CellSound.checkCell_sound`（β/E 全泛型，标准三）+ `checkCell_sound_exists`（`[propext, Quot.sound]`）+ `checkCell_sound_glue` + `NLI2.checkBoxN_sound`/`checkCellN_sound`/`…_exists` 全标准三；`checkNLI2`/`checkNLI2_sound`/`sRoot`/`NLICert2`/`NNode2` 源码与 dMatan 快照 `cmp` **IDENTICAL**。2–3 箱探针：每箱一次 `decide +kernel`，cell 用 `simp`+`rfl` 组装。实测：真实 wt0 264 节点 **24.03 s / 251 G / 7.0 GB** per decide；3 箱同 cert 23.84 s（term sharing）；fold-only 11.5 s、终端 `dSlackOk` +13 s；合成 cert 1,200 节点/6 matan 6.64 s 无节点上限。`CellPacking.md`：一箱一次 decide，wt0 80 箱 ≈32 min 串行 / 16 min 双车道；221 箱 50–82 min；2 并发内存安全，221 一 decide 仍禁。主仓零改动 |
@@ -381,6 +383,18 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（`t11-engine-leaf-w1` 收线+落库 `786332a9`：19 条 T11 ENGINE-LEAF 真证；SORRIED 491→472）**：
+  ① **复核（编排者亲验）**：快照 78 文件（SHA 77/77 OK）、0 symlink；patch 4 文件（`Nli.lean` +693/−19、atlas 脚本 +76、atlas TSV 903 行、pq 头 +28）apply PASS；主仓 tracked 仅本 patch 的 4 文件。
+  ② **判词**：19/19 `nliT11_*` 的 `sorry` 替换为 legacy `T11Glue` 粘合，陈述逐字节未改（19/19 静态对账；中途“4559601669 陈述写宽”误判已撤回）；`Nli.lean` 直挂 461→442（+KcSplit 30 = 472）。
+  ③ **编排者 4.32 闸**：`Nli.lean` rc=0/0 error（237 s / 9.6 GB / warnings 497）、`Assembly`/`Final` rc=0/0 error；根面 **589 行 sha `b2b6ebff…` 逐字节不变**（单独 root-only 探针复现）；抽样 `nliT11_2125338128`/`4559601669`/`1117202051` = 标准三；`atlas --check` PASS（472 = 442+30、426 open + 70 closed）。**605 olean 已回灌** `.lake-432`（602 cert 模块重编 176 min，0 失败）。
+  ④ **记账**：SORRIED **491→472**（471 `nli*` + 1 hLP）；子债 445→426（T11 104→85，已证 51→70）；atlas TSV 重生成。4.36 侧 602 个 kernel-decide 模块未编（deferred；precompile 不适用）。
+  ⑤ **入口层同步**：AGENTS §1 链、`nli-campaign` §1.9 已刷到 472；README 无 491 引用，无需改。
+- **2026-11-30（`c549-nli6-432-port-fix-w1` 收线+落库 `c463a780`：4.32 port = GO；C549 走 4.32 验收根）**：
+  ① **复核（编排者亲验）**：快照 194 文件（SHA 193/193 OK）、0 symlink；patch 4 文件 +13/−7 `git apply --check` PASS；落库前主仓零改动。
+  ② **4.32 fresh pool 21/21 rc=0/0 error**（ChainCheck264 44.7 s/9.41 GB）；三叶 + 两 assembly rc=0，`c549_leaf_1125` 标准三；**4.36 19/19 重编 rc=0**，AtanN 四定理标准三逐字同 prior。两池叶 probe 均标准三（编排者独立复闸）。
+  ③ **修法**：Jet6 → `Wt0W.Wt0JetKit` canonical + 2 行 top-level shim（`Wt0MatanData` 仍消费顶层名；清 floating-olean，PR-69）；AtanN 3 proof-body（`:446` cast 归一、`:689/:691` `push_cast at h`）；SegKit 1 对括号（4.32 不认 4.36 的 `decide (b = true) ≡ b` defeq）。零陈述/定义/信任改动。
+  ④ **止损偏差**：SegKit 是第 2 个需改源模块（工单原写“出现第 2 个即停”）；修法仅 1 对括号、proof-only、4.36 rc=0 无回归 ⇒ 编排者接受并落库。
+  ⑤ **影响**：C549 G4/G5 走 4.32 验收根；4.36 完整 NLI 的 5,979 缺口（Tsk 5,933 + Wt0W 44 + glue 2）不因此改变。
 - **2026-11-30（`c549-a4-align-w1` 收线：A4-align = GO；三定理标准三、1,398 行；待 G4 叶模块落库）**：
   ① **复核（编排者亲验）**：快照 37 文件（SHA 36/36 OK）、0 symlink；patch 纯新增 3 文件 1,398 行，`git apply --check` 于 HEAD `6440f533` PASS；主仓 tracked 零改动。
   ② **三定理**：`F549cert_eq_F549`（代数桥 195 行，第 1 轮；生成期符号验证 `node31 = deltaX4`、`node80 = deltaX`）；`sRoot_f_eq_F549cert`（`AlignKit2` 的 `Fin 6` 移植，手写 464 + 生成 739，第 3 轮；tag 10 atan/tag 7 pi；`generalize` 避开 G0 同款 `SJet.f (sRoot …)` 墙）；`sRoot_f_eq_F549`（合成）。全部 `#print axioms` = `[propext, Classical.choice, Quot.sound]`、默认深度、零 option/attribute/sorry/axiom/native_decide。

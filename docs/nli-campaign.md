@@ -2908,6 +2908,8 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   e-线性四分支精确有理分离；`6459846571` 恒等式 `deltaY = x₄·P − 4(x₂−x₃)²`，
   P ≤ −3/100）+ 1 MATH legacy 真证内联；+2 import / +3 maxHeartbeats 披露偏离；
   SORRIED 496→491。§1.9 census 路由的 3 MATH + 2 粘合全部兑现。
+  **2026-11-30 `786332a9`**：T11 ENGINE-LEAF 19 条真证后 **491→472**
+  （开 426 + 已证 70；T11 子债 104→85，已证 5→24）；4.32 根面 589/`b2b6ebff` 不变。
   **过程雷区（登记册候选）**：车道首版 stale-base patch 会静默回退 `6ed400a5`
   的 46 条真证而 `apply --check` 照样 PASS——「闸 PASS ≠ 无回归」，同文件
   stale-base 必须内容级重拼复核。
@@ -3085,7 +3087,8 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
 - **4.32 NLI6 port 探针（`c549-nli6-432-port-probe-w1`，2026-11-30）**：18 模块闭包，
   6 绿；首个真实失败仅 `AtanN` 3 个 proof-body 点位（`sq_nonneg` 的 ℚ/ℝ defeq、
   两处 `ring_nf` 空转），≤15 行、零陈述改动；不是缺 Mathlib API。另有 floating-olean
-  （Jet6 引顶层 `Wt0JetKit`，源码只在 Wt0W/）。port-fix 车道在飞；若 GO，C549 走
+  （Jet6 引顶层 `Wt0JetKit`，源码只在 Wt0W/）。**port-fix 已 GO 并落库 `c463a780`**：
+  4.32 fresh pool 21/21 + 三叶/assembly 标准三，4.36 19/19 无回归；C549 走
   4.32 验收根，省掉 60 CPU·h 的 4.36 Tsk replay。
 - **G2 重切 + G3 cover checker（2026-11-30）**：inv 守卫后忠实叶数 **1,983**
   （1,750 保留 + 233 新增；3 坏叶 80/506/1677 各 67/74/92 叶），全 1,983 叶
