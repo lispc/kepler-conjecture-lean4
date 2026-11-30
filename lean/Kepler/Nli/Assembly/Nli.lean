@@ -24,6 +24,7 @@ import Kepler.Nli.Banks.Rest.PackIneqA  -- nliPackIneqDefA 接线（packIneqAWAZ
 import Kepler.Nli.Banks.Cell3.NliSqrt8  -- nliCell3QZECFICwt0sqrt8 真证（cell3-sqrt8-build-w1）
 import Kepler.Nli.Banks.Rest.NliQitnpea  -- nliRestQITNPEA4003532128a 纯代数真证（qitnpea-w1）
 import Kepler.Nli.Banks.Cell3.W1DCAssemblyFinal  -- nliCell3QZECFICwt1 真证（wt1 D1=221 DC 证书组装，2026-11-26）
+import Kepler.Nli.Assembly.NliKcblrqcSplit
 -- wt0 银行落地（wt0-land-432-w1，2026-11-30）：8 cell 全量证书树（cell0 + 7 sib，
 -- w-form t>1 DEF-FIX 后 cell2/4/5/6/7 无假设）+ R1 公式桥 + 八盒覆盖，
 -- 无假设 `Wt0Sib7.nliCell3QZECFICwt0_uncond : bank_QZECFICwt0`（标准三、零 sorryAx）。
@@ -1644,6 +1645,704 @@ theorem nliPackNonlinearNonOx3q1h : pack_nonlinear_non_ox3q1h :=
 
 /-! #### 分量 2/6 `ox3q1hP25`（230 条 = ineqdata3q1h.hl 46 record × 5 支） -/
 
+/-! **直挂债拆条（direct-split-w1，2026-11-30）——分量 2/6 `nliOx3q1h` 的
+230 条 per-id 子债。每条陈述 = `ox3q1hP25`（PA25/Part01.lean:38，DEF-FIX
+`b85eaade`）合取支逐字节转录，顺序 = 合取序 = `ox3q1hIds`（IdLists.lean:131-361，
+merge_ineq.hl:78-92 record n 主 i 次；`sig` 周期-5 形状校验过）。第 k 支（0 起）
+↔ 清单第 k 键 `OXLZLEZ 6346351218 <i=k%5> <n=k//5>`（SPLIT_MAP.tsv 全表）。
+接口预留（收尾车道，本车道不证明）：**46 条线性合取**（i=0 支，campaign §1.4
+判 `linarith` 零风险、最小余量 1.416e-7）= 本块 `nliOx3q1h_n<k>_i0`（k=0..45）。
+证否红线：本块子债 `:= sorry`，禁经任何回落/占位闭合。 -/
+/-- ox3q1hP25 合取支 1/230 ↔ `ox3q1hIds[0]` = "OXLZLEZ 6346351218 0 0". -/
+theorem nliOx3q1h_n0_i0 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.129913 + ((-0.060416) + 0.01764 + 0.045166 + 0.021777) * y1 + 2 * (0.002372 + (-0.002372)) * y12 + 2 * ((-0.002372) + 0.002372) * y23 + 2 * (0.002372 + (-0.002372)) * y34 + 2 * ((-0.002372) + 0.002372) * y41 + ((-0.113134) + (-0.198777) + (-0.306092) + (-0.259166)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 2/230 ↔ `ox3q1hIds[1]` = "OXLZLEZ 6346351218 1 0". -/
+theorem nliOx3q1h_n1_i0 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + (-0.060416) * y1 + 0.002372 * (y2 + y3 + y5 + y6) + (-0.113134) > 0) := sorry
+
+/-- ox3q1hP25 合取支 3/230 ↔ `ox3q1hIds[2]` = "OXLZLEZ 6346351218 2 0". -/
+theorem nliOx3q1h_n2_i0 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + 0.01764 * y1 + (-0.002372) * (y2 + y3 + y5 + y6) + (-0.198777) > 0) := sorry
+
+/-- ox3q1hP25 合取支 4/230 ↔ `ox3q1hIds[3]` = "OXLZLEZ 6346351218 3 0". -/
+theorem nliOx3q1h_n3_i0 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + 0.045166 * y1 + 0.002372 * (y2 + y3 + y5 + y6) + (-0.306092) > 0) := sorry
+
+/-- ox3q1hP25 合取支 5/230 ↔ `ox3q1hIds[4]` = "OXLZLEZ 6346351218 4 0". -/
+theorem nliOx3q1h_n4_i0 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (hminus + 1) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + 0.021777 * y1 + (-0.002372) * (y2 + y3 + y5 + y6) + (-0.259166) > 0) := sorry
+
+/-- ox3q1hP25 合取支 6/230 ↔ `ox3q1hIds[5]` = "OXLZLEZ 6346351218 0 1". -/
+theorem nliOx3q1h_n0_i1 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.129699 + ((-0.060316) + 0.019214 + 0.021887 + 0.019214) * y1 + 2 * (0.002264 + (-0.002264)) * y12 + 2 * ((-0.002264) + 0.002264) * y23 + 2 * (0.002264 + (-0.002264)) * y34 + 2 * ((-0.002264) + 0.002264) * y41 + ((-0.112116) + (-0.203309) + (-0.29619) + (-0.203309)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 7/230 ↔ `ox3q1hIds[6]` = "OXLZLEZ 6346351218 1 1". -/
+theorem nliOx3q1h_n1_i1 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.129699 * dihY y1 y2 y3 y4 y5 y6 + (-0.060316) * y1 + 0.002264 * (y2 + y3 + y5 + y6) + (-0.112116) > 0) := sorry
+
+/-- ox3q1hP25 合取支 8/230 ↔ `ox3q1hIds[7]` = "OXLZLEZ 6346351218 2 1". -/
+theorem nliOx3q1h_n2_i1 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129699 * dihY y1 y2 y3 y4 y5 y6 + 0.019214 * y1 + (-0.002264) * (y2 + y3 + y5 + y6) + (-0.203309) > 0) := sorry
+
+/-- ox3q1hP25 合取支 9/230 ↔ `ox3q1hIds[8]` = "OXLZLEZ 6346351218 3 1". -/
+theorem nliOx3q1h_n3_i1 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (hminus + 1) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129699 * dihY y1 y2 y3 y4 y5 y6 + 0.021887 * y1 + 0.002264 * (y2 + y3 + y5 + y6) + (-0.29619) > 0) := sorry
+
+/-- ox3q1hP25 合取支 10/230 ↔ `ox3q1hIds[9]` = "OXLZLEZ 6346351218 4 1". -/
+theorem nliOx3q1h_n4_i1 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129699 * dihY y1 y2 y3 y4 y5 y6 + 0.019214 * y1 + (-0.002264) * (y2 + y3 + y5 + y6) + (-0.203309) > 0) := sorry
+
+/-- ox3q1hP25 合取支 11/230 ↔ `ox3q1hIds[10]` = "OXLZLEZ 6346351218 0 2". -/
+theorem nliOx3q1h_n0_i2 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.129913 + ((-0.060416) + 0.021777 + 0.045166 + 0.01764) * y1 + 2 * (0.002372 + (-0.002372)) * y12 + 2 * ((-0.002372) + 0.002372) * y23 + 2 * (0.002372 + (-0.002372)) * y34 + 2 * ((-0.002372) + 0.002372) * y41 + ((-0.113134) + (-0.259166) + (-0.306092) + (-0.198777)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 12/230 ↔ `ox3q1hIds[11]` = "OXLZLEZ 6346351218 1 2". -/
+theorem nliOx3q1h_n1_i2 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + (-0.060416) * y1 + 0.002372 * (y2 + y3 + y5 + y6) + (-0.113134) > 0) := sorry
+
+/-- ox3q1hP25 合取支 13/230 ↔ `ox3q1hIds[12]` = "OXLZLEZ 6346351218 2 2". -/
+theorem nliOx3q1h_n2_i2 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (hminus + 1) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + 0.021777 * y1 + (-0.002372) * (y2 + y3 + y5 + y6) + (-0.259166) > 0) := sorry
+
+/-- ox3q1hP25 合取支 14/230 ↔ `ox3q1hIds[13]` = "OXLZLEZ 6346351218 3 2". -/
+theorem nliOx3q1h_n3_i2 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + 0.045166 * y1 + 0.002372 * (y2 + y3 + y5 + y6) + (-0.306092) > 0) := sorry
+
+/-- ox3q1hP25 合取支 15/230 ↔ `ox3q1hIds[14]` = "OXLZLEZ 6346351218 4 2". -/
+theorem nliOx3q1h_n4_i2 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + 0.01764 * y1 + (-0.002372) * (y2 + y3 + y5 + y6) + (-0.198777) > 0) := sorry
+
+/-- ox3q1hP25 合取支 16/230 ↔ `ox3q1hIds[15]` = "OXLZLEZ 6346351218 0 3". -/
+theorem nliOx3q1h_n0_i3 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.114872) + (0.133539 + 0.148605 + 0.08743 + 0.148605) * y1 + 2 * ((-0.080919) + 0.080919) * y12 + 2 * (0.080919 + (-0.080919)) * y23 + 2 * ((-0.080919) + 0.080919) * y34 + 2 * (0.080919 + (-0.080919)) * y41 + (0.532524 + (-0.855148) + 0.593722 + (-0.855148)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 17/230 ↔ `ox3q1hIds[16]` = "OXLZLEZ 6346351218 1 3". -/
+theorem nliOx3q1h_n1_i3 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.114872) * dihY y1 y2 y3 y4 y5 y6 + 0.133539 * y1 + (-0.080919) * (y2 + y3 + y5 + y6) + 0.532524 > 0) := sorry
+
+/-- ox3q1hP25 合取支 18/230 ↔ `ox3q1hIds[17]` = "OXLZLEZ 6346351218 2 3". -/
+theorem nliOx3q1h_n2_i3 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.114872) * dihY y1 y2 y3 y4 y5 y6 + 0.148605 * y1 + 0.080919 * (y2 + y3 + y5 + y6) + (-0.855148) > 0) := sorry
+
+/-- ox3q1hP25 合取支 19/230 ↔ `ox3q1hIds[18]` = "OXLZLEZ 6346351218 3 3". -/
+theorem nliOx3q1h_n3_i3 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.114872) * dihY y1 y2 y3 y4 y5 y6 + 0.08743 * y1 + (-0.080919) * (y2 + y3 + y5 + y6) + 0.593722 > 0) := sorry
+
+/-- ox3q1hP25 合取支 20/230 ↔ `ox3q1hIds[19]` = "OXLZLEZ 6346351218 4 3". -/
+theorem nliOx3q1h_n4_i3 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.114872) * dihY y1 y2 y3 y4 y5 y6 + 0.148605 * y1 + 0.080919 * (y2 + y3 + y5 + y6) + (-0.855148) > 0) := sorry
+
+/-- ox3q1hP25 合取支 21/230 ↔ `ox3q1hIds[20]` = "OXLZLEZ 6346351218 0 4". -/
+theorem nliOx3q1h_n0_i4 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.065103 + ((-0.008732) + 0.072591 + 0.042651 + 0.055356) * y1 + 2 * ((-0.024884) + 0.024884) * y12 + 2 * (0.024884 + (-0.024884)) * y23 + 2 * ((-0.024884) + 0.024884) * y34 + 2 * (0.024884 + (-0.024884)) * y41 + (0.097156 + (-0.464803) + 0.008797 + (-0.458108)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 22/230 ↔ `ox3q1hIds[21]` = "OXLZLEZ 6346351218 1 4". -/
+theorem nliOx3q1h_n1_i4 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + (-0.008732) * y1 + (-0.024884) * (y2 + y3 + y5 + y6) + 0.097156 > 0) := sorry
+
+/-- ox3q1hP25 合取支 23/230 ↔ `ox3q1hIds[22]` = "OXLZLEZ 6346351218 2 4". -/
+theorem nliOx3q1h_n2_i4 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + 0.072591 * y1 + 0.024884 * (y2 + y3 + y5 + y6) + (-0.464803) > 0) := sorry
+
+/-- ox3q1hP25 合取支 24/230 ↔ `ox3q1hIds[23]` = "OXLZLEZ 6346351218 3 4". -/
+theorem nliOx3q1h_n3_i4 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + 0.042651 * y1 + (-0.024884) * (y2 + y3 + y5 + y6) + 0.008797 > 0) := sorry
+
+/-- ox3q1hP25 合取支 25/230 ↔ `ox3q1hIds[24]` = "OXLZLEZ 6346351218 4 4". -/
+theorem nliOx3q1h_n4_i4 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (hminus + 1) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + 0.055356 * y1 + 0.024884 * (y2 + y3 + y5 + y6) + (-0.458108) > 0) := sorry
+
+/-- ox3q1hP25 合取支 26/230 ↔ `ox3q1hIds[25]` = "OXLZLEZ 6346351218 0 5". -/
+theorem nliOx3q1h_n0_i5 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.065103 + ((-0.029778) + 0.072591 + 0.055356 + 0.072591) * y1 + 2 * ((-0.027449) + 0.027449) * y12 + 2 * (0.027449 + (-0.027449)) * y23 + 2 * ((-0.027449) + 0.027449) * y34 + 2 * (0.027449 + (-0.027449)) * y41 + (0.170713 + (-0.485323) + (-0.039438) + (-0.485323)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 27/230 ↔ `ox3q1hIds[26]` = "OXLZLEZ 6346351218 1 5". -/
+theorem nliOx3q1h_n1_i5 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + (-0.029778) * y1 + (-0.027449) * (y2 + y3 + y5 + y6) + 0.170713 > 0) := sorry
+
+/-- ox3q1hP25 合取支 28/230 ↔ `ox3q1hIds[27]` = "OXLZLEZ 6346351218 2 5". -/
+theorem nliOx3q1h_n2_i5 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + 0.072591 * y1 + 0.027449 * (y2 + y3 + y5 + y6) + (-0.485323) > 0) := sorry
+
+/-- ox3q1hP25 合取支 29/230 ↔ `ox3q1hIds[28]` = "OXLZLEZ 6346351218 3 5". -/
+theorem nliOx3q1h_n3_i5 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (hminus + 1) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + 0.055356 * y1 + (-0.027449) * (y2 + y3 + y5 + y6) + (-0.039438) > 0) := sorry
+
+/-- ox3q1hP25 合取支 30/230 ↔ `ox3q1hIds[29]` = "OXLZLEZ 6346351218 4 5". -/
+theorem nliOx3q1h_n4_i5 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + 0.072591 * y1 + 0.027449 * (y2 + y3 + y5 + y6) + (-0.485323) > 0) := sorry
+
+/-- ox3q1hP25 合取支 31/230 ↔ `ox3q1hIds[30]` = "OXLZLEZ 6346351218 0 6". -/
+theorem nliOx3q1h_n0_i6 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.065103 + ((-0.008732) + 0.055356 + 0.072591 + 0.037947) * y1 + 2 * (0.025458 + (-0.025458)) * y12 + 2 * ((-0.025458) + 0.025458) * y23 + 2 * (0.025458 + (-0.025458)) * y34 + 2 * ((-0.025458) + 0.025458) * y41 + ((-0.30558) + (-0.055371) + (-0.469389) + 0.025236) < 0) := sorry
+
+/-- ox3q1hP25 合取支 32/230 ↔ `ox3q1hIds[31]` = "OXLZLEZ 6346351218 1 6". -/
+theorem nliOx3q1h_n1_i6 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + (-0.008732) * y1 + 0.025458 * (y2 + y3 + y5 + y6) + (-0.30558) > 0) := sorry
+
+/-- ox3q1hP25 合取支 33/230 ↔ `ox3q1hIds[32]` = "OXLZLEZ 6346351218 2 6". -/
+theorem nliOx3q1h_n2_i6 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (hminus + 1) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + 0.055356 * y1 + (-0.025458) * (y2 + y3 + y5 + y6) + (-0.055371) > 0) := sorry
+
+/-- ox3q1hP25 合取支 34/230 ↔ `ox3q1hIds[33]` = "OXLZLEZ 6346351218 3 6". -/
+theorem nliOx3q1h_n3_i6 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + 0.072591 * y1 + 0.025458 * (y2 + y3 + y5 + y6) + (-0.469389) > 0) := sorry
+
+/-- ox3q1hP25 合取支 35/230 ↔ `ox3q1hIds[34]` = "OXLZLEZ 6346351218 4 6". -/
+theorem nliOx3q1h_n4_i6 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + 0.037947 * y1 + (-0.025458) * (y2 + y3 + y5 + y6) + 0.025236 > 0) := sorry
+
+/-- ox3q1hP25 合取支 36/230 ↔ `ox3q1hIds[35]` = "OXLZLEZ 6346351218 0 7". -/
+theorem nliOx3q1h_n0_i7 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.114872) + (0.116669 + 0.08743 + 0.148605 + 0.08743) * y1 + 2 * (0.080919 + (-0.080919)) * y12 + 2 * ((-0.080919) + 0.080919) * y23 + 2 * (0.080919 + (-0.080919)) * y34 + 2 * ((-0.080919) + 0.080919) * y41 + ((-0.7251449999999999) + 0.595546 + (-0.853324) + 0.595546) < 0) := sorry
+
+/-- ox3q1hP25 合取支 37/230 ↔ `ox3q1hIds[36]` = "OXLZLEZ 6346351218 1 7". -/
+theorem nliOx3q1h_n1_i7 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.114872) * dihY y1 y2 y3 y4 y5 y6 + 0.116669 * y1 + 0.080919 * (y2 + y3 + y5 + y6) + (-0.7251449999999999) > 0) := sorry
+
+/-- ox3q1hP25 合取支 38/230 ↔ `ox3q1hIds[37]` = "OXLZLEZ 6346351218 2 7". -/
+theorem nliOx3q1h_n2_i7 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.114872) * dihY y1 y2 y3 y4 y5 y6 + 0.08743 * y1 + (-0.080919) * (y2 + y3 + y5 + y6) + 0.595546 > 0) := sorry
+
+/-- ox3q1hP25 合取支 39/230 ↔ `ox3q1hIds[38]` = "OXLZLEZ 6346351218 3 7". -/
+theorem nliOx3q1h_n3_i7 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.114872) * dihY y1 y2 y3 y4 y5 y6 + 0.148605 * y1 + 0.080919 * (y2 + y3 + y5 + y6) + (-0.853324) > 0) := sorry
+
+/-- ox3q1hP25 合取支 40/230 ↔ `ox3q1hIds[39]` = "OXLZLEZ 6346351218 4 7". -/
+theorem nliOx3q1h_n4_i7 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.114872) * dihY y1 y2 y3 y4 y5 y6 + 0.08743 * y1 + (-0.080919) * (y2 + y3 + y5 + y6) + 0.595546 > 0) := sorry
+
+/-- ox3q1hP25 合取支 41/230 ↔ `ox3q1hIds[40]` = "OXLZLEZ 6346351218 0 8". -/
+theorem nliOx3q1h_n0_i8 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.129913 + ((-0.09152) + 0.347659 + (-0.105208) + (-0.150931)) * y1 + 2 * (0.002372 + (-0.002372)) * y12 + 2 * ((-0.002372) + 0.002372) * y23 + 2 * (0.002372 + (-0.002372)) * y34 + 2 * ((-0.002372) + 0.002372) * y41 + ((-0.034749) + (-1.030425) + 0.072849 + 0.176057) < 0) := sorry
+
+/-- ox3q1hP25 合取支 42/230 ↔ `ox3q1hIds[41]` = "OXLZLEZ 6346351218 1 8". -/
+theorem nliOx3q1h_n1_i8 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + (-0.09152) * y1 + 0.002372 * (y2 + y3 + y5 + y6) + (-0.034749) > 0) := sorry
+
+/-- ox3q1hP25 合取支 43/230 ↔ `ox3q1hIds[42]` = "OXLZLEZ 6346351218 2 8". -/
+theorem nliOx3q1h_n2_i8 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + 0.347659 * y1 + (-0.002372) * (y2 + y3 + y5 + y6) + (-1.030425) > 0) := sorry
+
+/-- ox3q1hP25 合取支 44/230 ↔ `ox3q1hIds[43]` = "OXLZLEZ 6346351218 3 8". -/
+theorem nliOx3q1h_n3_i8 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + (-0.105208) * y1 + 0.002372 * (y2 + y3 + y5 + y6) + 0.072849 > 0) := sorry
+
+/-- ox3q1hP25 合取支 45/230 ↔ `ox3q1hIds[44]` = "OXLZLEZ 6346351218 4 8". -/
+theorem nliOx3q1h_n4_i8 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (hminus + 1) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + (-0.150931) * y1 + (-0.002372) * (y2 + y3 + y5 + y6) + 0.176057 > 0) := sorry
+
+/-- ox3q1hP25 合取支 46/230 ↔ `ox3q1hIds[45]` = "OXLZLEZ 6346351218 0 9". -/
+theorem nliOx3q1h_n0_i9 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.129913 + (0.340765 + (-0.094917) + (-0.150931) + (-0.094917)) * y1 + 2 * (0.002372 + (-0.002372)) * y12 + 2 * ((-0.002372) + 0.002372) * y23 + 2 * (0.002372 + (-0.002372)) * y34 + 2 * ((-0.002372) + 0.002372) * y41 + ((-1.124108) + 0.084866 + 0.138108 + 0.084866) < 0) := sorry
+
+/-- ox3q1hP25 合取支 47/230 ↔ `ox3q1hIds[46]` = "OXLZLEZ 6346351218 1 9". -/
+theorem nliOx3q1h_n1_i9 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + 0.340765 * y1 + 0.002372 * (y2 + y3 + y5 + y6) + (-1.124108) > 0) := sorry
+
+/-- ox3q1hP25 合取支 48/230 ↔ `ox3q1hIds[47]` = "OXLZLEZ 6346351218 2 9". -/
+theorem nliOx3q1h_n2_i9 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + (-0.094917) * y1 + (-0.002372) * (y2 + y3 + y5 + y6) + 0.084866 > 0) := sorry
+
+/-- ox3q1hP25 合取支 49/230 ↔ `ox3q1hIds[48]` = "OXLZLEZ 6346351218 3 9". -/
+theorem nliOx3q1h_n3_i9 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (hminus + 1) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + (-0.150931) * y1 + 0.002372 * (y2 + y3 + y5 + y6) + 0.138108 > 0) := sorry
+
+/-- ox3q1hP25 合取支 50/230 ↔ `ox3q1hIds[49]` = "OXLZLEZ 6346351218 4 9". -/
+theorem nliOx3q1h_n4_i9 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + (-0.094917) * y1 + (-0.002372) * (y2 + y3 + y5 + y6) + 0.084866 > 0) := sorry
+
+/-- ox3q1hP25 合取支 51/230 ↔ `ox3q1hIds[50]` = "OXLZLEZ 6346351218 0 10". -/
+theorem nliOx3q1h_n0_i10 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.129913 + ((-0.09152) + 0.291645 + (-0.105208) + (-0.094917)) * y1 + 2 * (0.002372 + (-0.002372)) * y12 + 2 * ((-0.002372) + 0.002372) * y23 + 2 * (0.002372 + (-0.002372)) * y34 + 2 * ((-0.002372) + 0.002372) * y41 + ((-0.034749) + (-0.939234) + 0.072849 + 0.084866) < 0) := sorry
+
+/-- ox3q1hP25 合取支 52/230 ↔ `ox3q1hIds[51]` = "OXLZLEZ 6346351218 1 10". -/
+theorem nliOx3q1h_n1_i10 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + (-0.09152) * y1 + 0.002372 * (y2 + y3 + y5 + y6) + (-0.034749) > 0) := sorry
+
+/-- ox3q1hP25 合取支 53/230 ↔ `ox3q1hIds[52]` = "OXLZLEZ 6346351218 2 10". -/
+theorem nliOx3q1h_n2_i10 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (hminus + 1) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + 0.291645 * y1 + (-0.002372) * (y2 + y3 + y5 + y6) + (-0.939234) > 0) := sorry
+
+/-- ox3q1hP25 合取支 54/230 ↔ `ox3q1hIds[53]` = "OXLZLEZ 6346351218 3 10". -/
+theorem nliOx3q1h_n3_i10 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + (-0.105208) * y1 + 0.002372 * (y2 + y3 + y5 + y6) + 0.072849 > 0) := sorry
+
+/-- ox3q1hP25 合取支 55/230 ↔ `ox3q1hIds[54]` = "OXLZLEZ 6346351218 4 10". -/
+theorem nliOx3q1h_n4_i10 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.129913 * dihY y1 y2 y3 y4 y5 y6 + (-0.094917) * y1 + (-0.002372) * (y2 + y3 + y5 + y6) + 0.084866 > 0) := sorry
+
+/-- ox3q1hP25 合取支 56/230 ↔ `ox3q1hIds[55]` = "OXLZLEZ 6346351218 0 11". -/
+theorem nliOx3q1h_n0_i11 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.128506 + (0.290371 + (-0.070878) + (-0.097658) + (-0.121835)) * y1 + 2 * (0.003287 + (-0.003287)) * y12 + 2 * ((-0.003287) + 0.003287) * y23 + 2 * (0.003287 + (-0.003287)) * y34 + 2 * ((-0.003287) + 0.003287) * y41 + ((-1.026581) + 0.033394 + 0.050047 + 0.13571) < 0) := sorry
+
+/-- ox3q1hP25 合取支 57/230 ↔ `ox3q1hIds[56]` = "OXLZLEZ 6346351218 1 11". -/
+theorem nliOx3q1h_n1_i11 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.128506 * dihY y1 y2 y3 y4 y5 y6 + 0.290371 * y1 + 0.003287 * (y2 + y3 + y5 + y6) + (-1.026581) > 0) := sorry
+
+/-- ox3q1hP25 合取支 58/230 ↔ `ox3q1hIds[57]` = "OXLZLEZ 6346351218 2 11". -/
+theorem nliOx3q1h_n2_i11 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.128506 * dihY y1 y2 y3 y4 y5 y6 + (-0.070878) * y1 + (-0.003287) * (y2 + y3 + y5 + y6) + 0.033394 > 0) := sorry
+
+/-- ox3q1hP25 合取支 59/230 ↔ `ox3q1hIds[58]` = "OXLZLEZ 6346351218 3 11". -/
+theorem nliOx3q1h_n3_i11 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.128506 * dihY y1 y2 y3 y4 y5 y6 + (-0.097658) * y1 + 0.003287 * (y2 + y3 + y5 + y6) + 0.050047 > 0) := sorry
+
+/-- ox3q1hP25 合取支 60/230 ↔ `ox3q1hIds[59]` = "OXLZLEZ 6346351218 4 11". -/
+theorem nliOx3q1h_n4_i11 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 2 + 3 / 2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.128506 * dihY y1 y2 y3 y4 y5 y6 + (-0.121835) * y1 + (-0.003287) * (y2 + y3 + y5 + y6) + 0.13571 > 0) := sorry
+
+/-- ox3q1hP25 合取支 61/230 ↔ `ox3q1hIds[60]` = "OXLZLEZ 6346351218 0 12". -/
+theorem nliOx3q1h_n0_i12 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.128506 + (0.263591 + (-0.070878) + (-0.121835) + (-0.070878)) * y1 + 2 * (0.003287 + (-0.003287)) * y12 + 2 * ((-0.003287) + 0.003287) * y23 + 2 * (0.003287 + (-0.003287)) * y34 + 2 * ((-0.003287) + 0.003287) * y41 + ((-0.957343) + 0.033394 + 0.083125 + 0.033394) < 0) := sorry
+
+/-- ox3q1hP25 合取支 62/230 ↔ `ox3q1hIds[61]` = "OXLZLEZ 6346351218 1 12". -/
+theorem nliOx3q1h_n1_i12 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.128506 * dihY y1 y2 y3 y4 y5 y6 + 0.263591 * y1 + 0.003287 * (y2 + y3 + y5 + y6) + (-0.957343) > 0) := sorry
+
+/-- ox3q1hP25 合取支 63/230 ↔ `ox3q1hIds[62]` = "OXLZLEZ 6346351218 2 12". -/
+theorem nliOx3q1h_n2_i12 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.128506 * dihY y1 y2 y3 y4 y5 y6 + (-0.070878) * y1 + (-0.003287) * (y2 + y3 + y5 + y6) + 0.033394 > 0) := sorry
+
+/-- ox3q1hP25 合取支 64/230 ↔ `ox3q1hIds[63]` = "OXLZLEZ 6346351218 3 12". -/
+theorem nliOx3q1h_n3_i12 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 2 + 3 / 2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.128506 * dihY y1 y2 y3 y4 y5 y6 + (-0.121835) * y1 + 0.003287 * (y2 + y3 + y5 + y6) + 0.083125 > 0) := sorry
+
+/-- ox3q1hP25 合取支 65/230 ↔ `ox3q1hIds[64]` = "OXLZLEZ 6346351218 4 12". -/
+theorem nliOx3q1h_n4_i12 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.128506 * dihY y1 y2 y3 y4 y5 y6 + (-0.070878) * y1 + (-0.003287) * (y2 + y3 + y5 + y6) + 0.033394 > 0) := sorry
+
+/-- ox3q1hP25 合取支 66/230 ↔ `ox3q1hIds[65]` = "OXLZLEZ 6346351218 0 13". -/
+theorem nliOx3q1h_n0_i13 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.128506 + ((-0.066254) + 0.234791 + (-0.097658) + (-0.070878)) * y1 + 2 * (0.003287 + (-0.003287)) * y12 + 2 * ((-0.003287) + 0.003287) * y23 + 2 * (0.003287 + (-0.003287)) * y34 + 2 * ((-0.003287) + 0.003287) * y41 + ((-0.104563) + (-0.786309) + 0.050047 + 0.033394) < 0) := sorry
+
+/-- ox3q1hP25 合取支 67/230 ↔ `ox3q1hIds[66]` = "OXLZLEZ 6346351218 1 13". -/
+theorem nliOx3q1h_n1_i13 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.128506 * dihY y1 y2 y3 y4 y5 y6 + (-0.066254) * y1 + 0.003287 * (y2 + y3 + y5 + y6) + (-0.104563) > 0) := sorry
+
+/-- ox3q1hP25 合取支 68/230 ↔ `ox3q1hIds[67]` = "OXLZLEZ 6346351218 2 13". -/
+theorem nliOx3q1h_n2_i13 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 2 + 3 / 2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.128506 * dihY y1 y2 y3 y4 y5 y6 + 0.234791 * y1 + (-0.003287) * (y2 + y3 + y5 + y6) + (-0.786309) > 0) := sorry
+
+/-- ox3q1hP25 合取支 69/230 ↔ `ox3q1hIds[68]` = "OXLZLEZ 6346351218 3 13". -/
+theorem nliOx3q1h_n3_i13 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.128506 * dihY y1 y2 y3 y4 y5 y6 + (-0.097658) * y1 + 0.003287 * (y2 + y3 + y5 + y6) + 0.050047 > 0) := sorry
+
+/-- ox3q1hP25 合取支 70/230 ↔ `ox3q1hIds[69]` = "OXLZLEZ 6346351218 4 13". -/
+theorem nliOx3q1h_n4_i13 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.128506 * dihY y1 y2 y3 y4 y5 y6 + (-0.070878) * y1 + (-0.003287) * (y2 + y3 + y5 + y6) + 0.033394 > 0) := sorry
+
+/-- ox3q1hP25 合取支 71/230 ↔ `ox3q1hIds[70]` = "OXLZLEZ 6346351218 0 14". -/
+theorem nliOx3q1h_n0_i14 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.127166 + ((-0.07331) + 0.23984 + (-0.096981) + (-0.069548)) * y1 + 2 * (0.003788 + (-0.003788)) * y12 + 2 * ((-0.003788) + 0.003788) * y23 + 2 * (0.003788 + (-0.003788)) * y34 + 2 * ((-0.003788) + 0.003788) * y41 + ((-0.105909) + (-0.767737) + 0.04248 + 0.032155) < 0) := sorry
+
+/-- ox3q1hP25 合取支 72/230 ↔ `ox3q1hIds[71]` = "OXLZLEZ 6346351218 1 14". -/
+theorem nliOx3q1h_n1_i14 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (h0 + hplus) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.127166 * dihY y1 y2 y3 y4 y5 y6 + (-0.07331) * y1 + 0.003788 * (y2 + y3 + y5 + y6) + (-0.105909) > 0) := sorry
+
+/-- ox3q1hP25 合取支 73/230 ↔ `ox3q1hIds[72]` = "OXLZLEZ 6346351218 2 14". -/
+theorem nliOx3q1h_n2_i14 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.127166 * dihY y1 y2 y3 y4 y5 y6 + 0.23984 * y1 + (-0.003788) * (y2 + y3 + y5 + y6) + (-0.767737) > 0) := sorry
+
+/-- ox3q1hP25 合取支 74/230 ↔ `ox3q1hIds[73]` = "OXLZLEZ 6346351218 3 14". -/
+theorem nliOx3q1h_n3_i14 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.127166 * dihY y1 y2 y3 y4 y5 y6 + (-0.096981) * y1 + 0.003788 * (y2 + y3 + y5 + y6) + 0.04248 > 0) := sorry
+
+/-- ox3q1hP25 合取支 75/230 ↔ `ox3q1hIds[74]` = "OXLZLEZ 6346351218 4 14". -/
+theorem nliOx3q1h_n4_i14 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.127166 * dihY y1 y2 y3 y4 y5 y6 + (-0.069548) * y1 + (-0.003788) * (y2 + y3 + y5 + y6) + 0.032155 > 0) := sorry
+
+/-- ox3q1hP25 合取支 76/230 ↔ `ox3q1hIds[75]` = "OXLZLEZ 6346351218 0 15". -/
+theorem nliOx3q1h_n0_i15 : (∀ y1 y12 y23 y34 y41 : ℝ, (1 * h0 / 2 + 3 * hplus / 2) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.126777 + ((-0.053069) + 0.196466 + (-0.093532) + (-0.049865)) * y1 + 2 * (0.003525 + (-0.003525)) * y12 + 2 * ((-0.003525) + 0.003525) * y23 + 2 * (0.003525 + (-0.003525)) * y34 + 2 * ((-0.003525) + 0.003525) * y41 + ((-0.142652) + (-0.667227) + 0.035622 + (-0.022307)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 77/230 ↔ `ox3q1hIds[76]` = "OXLZLEZ 6346351218 1 15". -/
+theorem nliOx3q1h_n1_i15 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (1 * h0 / 2 + 3 * hplus / 2) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (h0 + hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.126777 * dihY y1 y2 y3 y4 y5 y6 + (-0.053069) * y1 + 0.003525 * (y2 + y3 + y5 + y6) + (-0.142652) > 0) := sorry
+
+/-- ox3q1hP25 合取支 78/230 ↔ `ox3q1hIds[77]` = "OXLZLEZ 6346351218 2 15". -/
+theorem nliOx3q1h_n2_i15 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (1 * h0 / 2 + 3 * hplus / 2) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.126777 * dihY y1 y2 y3 y4 y5 y6 + 0.196466 * y1 + (-0.003525) * (y2 + y3 + y5 + y6) + (-0.667227) > 0) := sorry
+
+/-- ox3q1hP25 合取支 79/230 ↔ `ox3q1hIds[78]` = "OXLZLEZ 6346351218 3 15". -/
+theorem nliOx3q1h_n3_i15 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (1 * h0 / 2 + 3 * hplus / 2) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.126777 * dihY y1 y2 y3 y4 y5 y6 + (-0.093532) * y1 + 0.003525 * (y2 + y3 + y5 + y6) + 0.035622 > 0) := sorry
+
+/-- ox3q1hP25 合取支 80/230 ↔ `ox3q1hIds[79]` = "OXLZLEZ 6346351218 4 15". -/
+theorem nliOx3q1h_n4_i15 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (1 * h0 / 2 + 3 * hplus / 2) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.126777 * dihY y1 y2 y3 y4 y5 y6 + (-0.049865) * y1 + (-0.003525) * (y2 + y3 + y5 + y6) + (-0.022307) > 0) := sorry
+
+/-- ox3q1hP25 合取支 81/230 ↔ `ox3q1hIds[80]` = "OXLZLEZ 6346351218 0 16". -/
+theorem nliOx3q1h_n0_i16 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.0469) + (0.051237 + (-0.014413) + (-0.014413) + (-0.02241)) * y1 + 2 * (0.060747 + (-0.060747)) * y12 + 2 * ((-0.060747) + 0.060747) * y23 + 2 * (0.060747 + (-0.060747)) * y34 + 2 * ((-0.060747) + 0.060747) * y41 + ((-0.530637) + 0.594377 + (-0.377571) + 0.608509) < 0) := sorry
+
+/-- ox3q1hP25 合取支 82/230 ↔ `ox3q1hIds[81]` = "OXLZLEZ 6346351218 1 16". -/
+theorem nliOx3q1h_n1_i16 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (h0 + hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + 0.051237 * y1 + 0.060747 * (y2 + y3 + y5 + y6) + (-0.530637) > 0) := sorry
+
+/-- ox3q1hP25 合取支 83/230 ↔ `ox3q1hIds[82]` = "OXLZLEZ 6346351218 2 16". -/
+theorem nliOx3q1h_n2_i16 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.014413) * y1 + (-0.060747) * (y2 + y3 + y5 + y6) + 0.594377 > 0) := sorry
+
+/-- ox3q1hP25 合取支 84/230 ↔ `ox3q1hIds[83]` = "OXLZLEZ 6346351218 3 16". -/
+theorem nliOx3q1h_n3_i16 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.014413) * y1 + 0.060747 * (y2 + y3 + y5 + y6) + (-0.377571) > 0) := sorry
+
+/-- ox3q1hP25 合取支 85/230 ↔ `ox3q1hIds[84]` = "OXLZLEZ 6346351218 4 16". -/
+theorem nliOx3q1h_n4_i16 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 4 + 7 / 4) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.02241) * y1 + (-0.060747) * (y2 + y3 + y5 + y6) + 0.608509 > 0) := sorry
+
+/-- ox3q1hP25 合取支 86/230 ↔ `ox3q1hIds[85]` = "OXLZLEZ 6346351218 0 17". -/
+theorem nliOx3q1h_n0_i17 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.0469) + (0.051237 + (-0.014413) + (-0.02241) + (-0.014413)) * y1 + 2 * (0.060747 + (-0.060747)) * y12 + 2 * ((-0.060747) + 0.060747) * y23 + 2 * (0.060747 + (-0.060747)) * y34 + 2 * ((-0.060747) + 0.060747) * y41 + ((-0.530636) + 0.594377 + (-0.36344) + 0.594377) < 0) := sorry
+
+/-- ox3q1hP25 合取支 87/230 ↔ `ox3q1hIds[86]` = "OXLZLEZ 6346351218 1 17". -/
+theorem nliOx3q1h_n1_i17 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (h0 + hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + 0.051237 * y1 + 0.060747 * (y2 + y3 + y5 + y6) + (-0.530636) > 0) := sorry
+
+/-- ox3q1hP25 合取支 88/230 ↔ `ox3q1hIds[87]` = "OXLZLEZ 6346351218 2 17". -/
+theorem nliOx3q1h_n2_i17 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.014413) * y1 + (-0.060747) * (y2 + y3 + y5 + y6) + 0.594377 > 0) := sorry
+
+/-- ox3q1hP25 合取支 89/230 ↔ `ox3q1hIds[88]` = "OXLZLEZ 6346351218 3 17". -/
+theorem nliOx3q1h_n3_i17 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 4 + 7 / 4) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.02241) * y1 + 0.060747 * (y2 + y3 + y5 + y6) + (-0.36344) > 0) := sorry
+
+/-- ox3q1hP25 合取支 90/230 ↔ `ox3q1hIds[89]` = "OXLZLEZ 6346351218 4 17". -/
+theorem nliOx3q1h_n4_i17 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.014413) * y1 + (-0.060747) * (y2 + y3 + y5 + y6) + 0.594377 > 0) := sorry
+
+/-- ox3q1hP25 合取支 91/230 ↔ `ox3q1hIds[90]` = "OXLZLEZ 6346351218 0 18". -/
+theorem nliOx3q1h_n0_i18 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.0469) + (0.051237 + (-0.02241) + (-0.014413) + (-0.014413)) * y1 + 2 * (0.060747 + (-0.060747)) * y12 + 2 * ((-0.060747) + 0.060747) * y23 + 2 * (0.060747 + (-0.060747)) * y34 + 2 * ((-0.060747) + 0.060747) * y41 + ((-0.530637) + 0.608509 + (-0.377571) + 0.594377) < 0) := sorry
+
+/-- ox3q1hP25 合取支 92/230 ↔ `ox3q1hIds[91]` = "OXLZLEZ 6346351218 1 18". -/
+theorem nliOx3q1h_n1_i18 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (h0 + hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + 0.051237 * y1 + 0.060747 * (y2 + y3 + y5 + y6) + (-0.530637) > 0) := sorry
+
+/-- ox3q1hP25 合取支 93/230 ↔ `ox3q1hIds[92]` = "OXLZLEZ 6346351218 2 18". -/
+theorem nliOx3q1h_n2_i18 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 4 + 7 / 4) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.02241) * y1 + (-0.060747) * (y2 + y3 + y5 + y6) + 0.608509 > 0) := sorry
+
+/-- ox3q1hP25 合取支 94/230 ↔ `ox3q1hIds[93]` = "OXLZLEZ 6346351218 3 18". -/
+theorem nliOx3q1h_n3_i18 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.014413) * y1 + 0.060747 * (y2 + y3 + y5 + y6) + (-0.377571) > 0) := sorry
+
+/-- ox3q1hP25 合取支 95/230 ↔ `ox3q1hIds[94]` = "OXLZLEZ 6346351218 4 18". -/
+theorem nliOx3q1h_n4_i18 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.014413) * y1 + (-0.060747) * (y2 + y3 + y5 + y6) + 0.594377 > 0) := sorry
+
+/-- ox3q1hP25 合取支 96/230 ↔ `ox3q1hIds[95]` = "OXLZLEZ 6346351218 0 19". -/
+theorem nliOx3q1h_n0_i19 : (∀ y1 y12 y23 y34 y41 : ℝ, (3 * h0 / 4 + 5 * hplus / 4) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.036939) + (0.050064 + (-0.016688) + (-0.016688) + (-0.016688)) * y1 + 2 * ((-0.057593) + 0.057593) * y12 + 2 * (0.057593 + (-0.057593)) * y23 + 2 * ((-0.057593) + (-0.057593)) * y34 + 2 * ((-0.057593) + (-0.057593)) * y41 + (0.397884 + (-0.362427) + 0.559062 + 0.559062) < 0) := sorry
+
+/-- ox3q1hP25 合取支 97/230 ↔ `ox3q1hIds[96]` = "OXLZLEZ 6346351218 1 19". -/
+theorem nliOx3q1h_n1_i19 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (3 * h0 / 4 + 5 * hplus / 4) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (h0 + hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.036939) * dihY y1 y2 y3 y4 y5 y6 + 0.050064 * y1 + (-0.057593) * (y2 + y3 + y5 + y6) + 0.397884 > 0) := sorry
+
+/-- ox3q1hP25 合取支 98/230 ↔ `ox3q1hIds[97]` = "OXLZLEZ 6346351218 2 19". -/
+theorem nliOx3q1h_n2_i19 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (3 * h0 / 4 + 5 * hplus / 4) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.036939) * dihY y1 y2 y3 y4 y5 y6 + (-0.016688) * y1 + 0.057593 * (y2 + y3 + y5 + y6) + (-0.362427) > 0) := sorry
+
+/-- ox3q1hP25 合取支 99/230 ↔ `ox3q1hIds[98]` = "OXLZLEZ 6346351218 3 19". -/
+theorem nliOx3q1h_n3_i19 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (3 * h0 / 4 + 5 * hplus / 4) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.036939) * dihY y1 y2 y3 y4 y5 y6 + (-0.016688) * y1 + (-0.057593) * (y2 + y3 + y5 + y6) + 0.559062 > 0) := sorry
+
+/-- ox3q1hP25 合取支 100/230 ↔ `ox3q1hIds[99]` = "OXLZLEZ 6346351218 4 19". -/
+theorem nliOx3q1h_n4_i19 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (3 * h0 / 4 + 5 * hplus / 4) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.036939) * dihY y1 y2 y3 y4 y5 y6 + (-0.016688) * y1 + (-0.057593) * (y2 + y3 + y5 + y6) + 0.559062 > 0) := sorry
+
+/-- ox3q1hP25 合取支 101/230 ↔ `ox3q1hIds[100]` = "OXLZLEZ 6346351218 0 20". -/
+theorem nliOx3q1h_n0_i20 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.049823) + (0.047052 + (-0.015684) + (-0.015684) + (-0.015684)) * y1 + 2 * ((-0.061687) + 0.061687) * y12 + 2 * (0.061687 + (-0.061687)) * y23 + 2 * ((-0.061687) + 0.061687) * y34 + 2 * (0.061687 + (-0.061687)) * y41 + (0.463622 + (-0.379191) + 0.607807 + (-0.379191)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 102/230 ↔ `ox3q1hIds[101]` = "OXLZLEZ 6346351218 1 20". -/
+theorem nliOx3q1h_n1_i20 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (3 * h0 / 2 + 1 * hplus / 2) ≤ y4 → y4 ≤ (h0 + hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.049823) * dihY y1 y2 y3 y4 y5 y6 + 0.047052 * y1 + (-0.061687) * (y2 + y3 + y5 + y6) + 0.463622 > 0) := sorry
+
+/-- ox3q1hP25 合取支 103/230 ↔ `ox3q1hIds[102]` = "OXLZLEZ 6346351218 2 20". -/
+theorem nliOx3q1h_n2_i20 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.049823) * dihY y1 y2 y3 y4 y5 y6 + (-0.015684) * y1 + 0.061687 * (y2 + y3 + y5 + y6) + (-0.379191) > 0) := sorry
+
+/-- ox3q1hP25 合取支 104/230 ↔ `ox3q1hIds[103]` = "OXLZLEZ 6346351218 3 20". -/
+theorem nliOx3q1h_n3_i20 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.049823) * dihY y1 y2 y3 y4 y5 y6 + (-0.015684) * y1 + (-0.061687) * (y2 + y3 + y5 + y6) + 0.607807 > 0) := sorry
+
+/-- ox3q1hP25 合取支 105/230 ↔ `ox3q1hIds[104]` = "OXLZLEZ 6346351218 4 20". -/
+theorem nliOx3q1h_n4_i20 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.049823) * dihY y1 y2 y3 y4 y5 y6 + (-0.015684) * y1 + 0.061687 * (y2 + y3 + y5 + y6) + (-0.379191) > 0) := sorry
+
+/-- ox3q1hP25 合取支 106/230 ↔ `ox3q1hIds[105]` = "OXLZLEZ 6346351218 0 21". -/
+theorem nliOx3q1h_n0_i21 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.053582) + (0.049452 + (-0.013853) + (-0.020791) + (-0.013853)) * y1 + 2 * ((-0.06302) + 0.06302) * y12 + 2 * (0.06302 + (-0.06302)) * y23 + 2 * ((-0.06302) + (-0.062897)) * y34 + 2 * ((-0.062897) + (-0.06302)) * y41 + (0.475514 + (-0.389234) + 0.637132 + 0.618101) < 0) := sorry
+
+/-- ox3q1hP25 合取支 107/230 ↔ `ox3q1hIds[106]` = "OXLZLEZ 6346351218 1 21". -/
+theorem nliOx3q1h_n1_i21 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.053582) * dihY y1 y2 y3 y4 y5 y6 + 0.049452 * y1 + (-0.06302) * (y2 + y3 + y5 + y6) + 0.475514 > 0) := sorry
+
+/-- ox3q1hP25 合取支 108/230 ↔ `ox3q1hIds[107]` = "OXLZLEZ 6346351218 2 21". -/
+theorem nliOx3q1h_n2_i21 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.053582) * dihY y1 y2 y3 y4 y5 y6 + (-0.013853) * y1 + 0.06302 * (y2 + y3 + y5 + y6) + (-0.389234) > 0) := sorry
+
+/-- ox3q1hP25 合取支 109/230 ↔ `ox3q1hIds[108]` = "OXLZLEZ 6346351218 3 21". -/
+theorem nliOx3q1h_n3_i21 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.053582) * dihY y1 y2 y3 y4 y5 y6 + (-0.020791) * y1 + (-0.06302) * (y2 + y3 + y5 + y6) + 0.637132 > 0) := sorry
+
+/-- ox3q1hP25 合取支 110/230 ↔ `ox3q1hIds[109]` = "OXLZLEZ 6346351218 4 21". -/
+theorem nliOx3q1h_n4_i21 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.053582) * dihY y1 y2 y3 y4 y5 y6 + (-0.013853) * y1 + (-0.062897) * (y2 + y3 + y5 + y6) + 0.618101 > 0) := sorry
+
+/-- ox3q1hP25 合取支 111/230 ↔ `ox3q1hIds[110]` = "OXLZLEZ 6346351218 0 22". -/
+theorem nliOx3q1h_n0_i22 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.066935) + (0.079693 + (-0.021495) + (-0.021495) + (-0.036704)) * y1 + 2 * (0.066241 + (-0.066241)) * y12 + 2 * ((-0.066241) + 0.066241) * y23 + 2 * (0.066241 + (-0.066241)) * y34 + 2 * ((-0.066241) + 0.066241) * y41 + ((-0.605497) + 0.685308 + (-0.374549) + 0.715304) < 0) := sorry
+
+/-- ox3q1hP25 合取支 112/230 ↔ `ox3q1hIds[111]` = "OXLZLEZ 6346351218 1 22". -/
+theorem nliOx3q1h_n1_i22 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.066935) * dihY y1 y2 y3 y4 y5 y6 + 0.079693 * y1 + 0.066241 * (y2 + y3 + y5 + y6) + (-0.605497) > 0) := sorry
+
+/-- ox3q1hP25 合取支 113/230 ↔ `ox3q1hIds[112]` = "OXLZLEZ 6346351218 2 22". -/
+theorem nliOx3q1h_n2_i22 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.066935) * dihY y1 y2 y3 y4 y5 y6 + (-0.021495) * y1 + (-0.066241) * (y2 + y3 + y5 + y6) + 0.685308 > 0) := sorry
+
+/-- ox3q1hP25 合取支 114/230 ↔ `ox3q1hIds[113]` = "OXLZLEZ 6346351218 3 22". -/
+theorem nliOx3q1h_n3_i22 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.066935) * dihY y1 y2 y3 y4 y5 y6 + (-0.021495) * y1 + 0.066241 * (y2 + y3 + y5 + y6) + (-0.374549) > 0) := sorry
+
+/-- ox3q1hP25 合取支 115/230 ↔ `ox3q1hIds[114]` = "OXLZLEZ 6346351218 4 22". -/
+theorem nliOx3q1h_n4_i22 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 2 + 3 / 2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.066935) * dihY y1 y2 y3 y4 y5 y6 + (-0.036704) * y1 + (-0.066241) * (y2 + y3 + y5 + y6) + 0.715304 > 0) := sorry
+
+/-- ox3q1hP25 合取支 116/230 ↔ `ox3q1hIds[115]` = "OXLZLEZ 6346351218 0 23". -/
+theorem nliOx3q1h_n0_i23 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.066935) + (0.028887 + (-0.021495) + 0.014102 + (-0.021495)) * y1 + 2 * (0.066241 + (-0.066241)) * y12 + 2 * ((-0.066241) + 0.066241) * y23 + 2 * (0.066241 + (-0.066241)) * y34 + 2 * ((-0.066241) + 0.066241) * y41 + ((-0.477466) + 0.685308 + (-0.472584) + 0.685308) < 0) := sorry
+
+/-- ox3q1hP25 合取支 117/230 ↔ `ox3q1hIds[116]` = "OXLZLEZ 6346351218 1 23". -/
+theorem nliOx3q1h_n1_i23 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.066935) * dihY y1 y2 y3 y4 y5 y6 + 0.028887 * y1 + 0.066241 * (y2 + y3 + y5 + y6) + (-0.477466) > 0) := sorry
+
+/-- ox3q1hP25 合取支 118/230 ↔ `ox3q1hIds[117]` = "OXLZLEZ 6346351218 2 23". -/
+theorem nliOx3q1h_n2_i23 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.066935) * dihY y1 y2 y3 y4 y5 y6 + (-0.021495) * y1 + (-0.066241) * (y2 + y3 + y5 + y6) + 0.685308 > 0) := sorry
+
+/-- ox3q1hP25 合取支 119/230 ↔ `ox3q1hIds[118]` = "OXLZLEZ 6346351218 3 23". -/
+theorem nliOx3q1h_n3_i23 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 2 + 3 / 2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.066935) * dihY y1 y2 y3 y4 y5 y6 + 0.014102 * y1 + 0.066241 * (y2 + y3 + y5 + y6) + (-0.472584) > 0) := sorry
+
+/-- ox3q1hP25 合取支 120/230 ↔ `ox3q1hIds[119]` = "OXLZLEZ 6346351218 4 23". -/
+theorem nliOx3q1h_n4_i23 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.066935) * dihY y1 y2 y3 y4 y5 y6 + (-0.021495) * y1 + (-0.066241) * (y2 + y3 + y5 + y6) + 0.685308 > 0) := sorry
+
+/-- ox3q1hP25 合取支 121/230 ↔ `ox3q1hIds[120]` = "OXLZLEZ 6346351218 0 24". -/
+theorem nliOx3q1h_n0_i24 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.066935) + (0.028887 + 0.014102 + (-0.021495) + (-0.021495)) * y1 + 2 * ((-0.066241) + 0.066241) * y12 + 2 * (0.066241 + (-0.066241)) * y23 + 2 * ((-0.066241) + 0.066241) * y34 + 2 * (0.066241 + (-0.066241)) * y41 + (0.582391 + (-0.472584) + 0.685308 + (-0.374549)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 122/230 ↔ `ox3q1hIds[121]` = "OXLZLEZ 6346351218 1 24". -/
+theorem nliOx3q1h_n1_i24 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.066935) * dihY y1 y2 y3 y4 y5 y6 + 0.028887 * y1 + (-0.066241) * (y2 + y3 + y5 + y6) + 0.582391 > 0) := sorry
+
+/-- ox3q1hP25 合取支 123/230 ↔ `ox3q1hIds[122]` = "OXLZLEZ 6346351218 2 24". -/
+theorem nliOx3q1h_n2_i24 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 2 + 3 / 2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.066935) * dihY y1 y2 y3 y4 y5 y6 + 0.014102 * y1 + 0.066241 * (y2 + y3 + y5 + y6) + (-0.472584) > 0) := sorry
+
+/-- ox3q1hP25 合取支 124/230 ↔ `ox3q1hIds[123]` = "OXLZLEZ 6346351218 3 24". -/
+theorem nliOx3q1h_n3_i24 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.066935) * dihY y1 y2 y3 y4 y5 y6 + (-0.021495) * y1 + (-0.066241) * (y2 + y3 + y5 + y6) + 0.685308 > 0) := sorry
+
+/-- ox3q1hP25 合取支 125/230 ↔ `ox3q1hIds[124]` = "OXLZLEZ 6346351218 4 24". -/
+theorem nliOx3q1h_n4_i24 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.066935) * dihY y1 y2 y3 y4 y5 y6 + (-0.021495) * y1 + 0.066241 * (y2 + y3 + y5 + y6) + (-0.374549) > 0) := sorry
+
+/-- ox3q1hP25 合取支 126/230 ↔ `ox3q1hIds[125]` = "OXLZLEZ 6346351218 0 25". -/
+theorem nliOx3q1h_n0_i25 : (∀ y1 y12 y23 y34 y41 : ℝ, (3 * h0 / 2 + 1 * hplus / 2) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.070081) + (0.043025 + (-0.014342) + (-0.014342) + (-0.014342)) * y1 + 2 * (0.06775 + (-0.06775)) * y12 + 2 * ((-0.06775) + 0.06775) * y23 + 2 * (0.06775 + (-0.06775)) * y34 + 2 * ((-0.06775) + 0.06775) * y41 + ((-0.520998) + 0.681778 + (-0.402228) + 0.681778) < 0) := sorry
+
+/-- ox3q1hP25 合取支 127/230 ↔ `ox3q1hIds[126]` = "OXLZLEZ 6346351218 1 25". -/
+theorem nliOx3q1h_n1_i25 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (3 * h0 / 2 + 1 * hplus / 2) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (h0 + hplus) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.070081) * dihY y1 y2 y3 y4 y5 y6 + 0.043025 * y1 + 0.06775 * (y2 + y3 + y5 + y6) + (-0.520998) > 0) := sorry
+
+/-- ox3q1hP25 合取支 128/230 ↔ `ox3q1hIds[127]` = "OXLZLEZ 6346351218 2 25". -/
+theorem nliOx3q1h_n2_i25 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (3 * h0 / 2 + 1 * hplus / 2) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.070081) * dihY y1 y2 y3 y4 y5 y6 + (-0.014342) * y1 + (-0.06775) * (y2 + y3 + y5 + y6) + 0.681778 > 0) := sorry
+
+/-- ox3q1hP25 合取支 129/230 ↔ `ox3q1hIds[128]` = "OXLZLEZ 6346351218 3 25". -/
+theorem nliOx3q1h_n3_i25 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (3 * h0 / 2 + 1 * hplus / 2) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.070081) * dihY y1 y2 y3 y4 y5 y6 + (-0.014342) * y1 + 0.06775 * (y2 + y3 + y5 + y6) + (-0.402228) > 0) := sorry
+
+/-- ox3q1hP25 合取支 130/230 ↔ `ox3q1hIds[129]` = "OXLZLEZ 6346351218 4 25". -/
+theorem nliOx3q1h_n4_i25 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (3 * h0 / 2 + 1 * hplus / 2) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.070081) * dihY y1 y2 y3 y4 y5 y6 + (-0.014342) * y1 + (-0.06775) * (y2 + y3 + y5 + y6) + 0.681778 > 0) := sorry
+
+/-- ox3q1hP25 合取支 131/230 ↔ `ox3q1hIds[130]` = "OXLZLEZ 6346351218 0 26". -/
+theorem nliOx3q1h_n0_i26 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.074623) + (0.079355 + (-0.023711) + (-0.023711) + (-0.031932)) * y1 + 2 * (0.068595 + (-0.068595)) * y12 + 2 * ((-0.068595) + 0.068595) * y23 + 2 * (0.068595 + (-0.068595)) * y34 + 2 * ((-0.068595) + 0.068595) * y41 + ((-0.608613) + 0.719631 + (-0.37789) + 0.735738) < 0) := sorry
+
+/-- ox3q1hP25 合取支 132/230 ↔ `ox3q1hIds[131]` = "OXLZLEZ 6346351218 1 26". -/
+theorem nliOx3q1h_n1_i26 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (h0 + hplus) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.074623) * dihY y1 y2 y3 y4 y5 y6 + 0.079355 * y1 + 0.068595 * (y2 + y3 + y5 + y6) + (-0.608613) > 0) := sorry
+
+/-- ox3q1hP25 合取支 133/230 ↔ `ox3q1hIds[132]` = "OXLZLEZ 6346351218 2 26". -/
+theorem nliOx3q1h_n2_i26 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.074623) * dihY y1 y2 y3 y4 y5 y6 + (-0.023711) * y1 + (-0.068595) * (y2 + y3 + y5 + y6) + 0.719631 > 0) := sorry
+
+/-- ox3q1hP25 合取支 134/230 ↔ `ox3q1hIds[133]` = "OXLZLEZ 6346351218 3 26". -/
+theorem nliOx3q1h_n3_i26 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.074623) * dihY y1 y2 y3 y4 y5 y6 + (-0.023711) * y1 + 0.068595 * (y2 + y3 + y5 + y6) + (-0.37789) > 0) := sorry
+
+/-- ox3q1hP25 合取支 135/230 ↔ `ox3q1hIds[134]` = "OXLZLEZ 6346351218 4 26". -/
+theorem nliOx3q1h_n4_i26 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 4 + 7 / 4) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.074623) * dihY y1 y2 y3 y4 y5 y6 + (-0.031932) * y1 + (-0.068595) * (y2 + y3 + y5 + y6) + 0.735738 > 0) := sorry
+
+/-- ox3q1hP25 合取支 136/230 ↔ `ox3q1hIds[135]` = "OXLZLEZ 6346351218 0 27". -/
+theorem nliOx3q1h_n0_i27 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.074623) + (0.019702 + (-0.023711) + (-0.031932) + 0.035942) * y1 + 2 * ((-0.081204) + 0.081204) * y12 + 2 * (0.081204 + (-0.081204)) * y23 + 2 * ((-0.081204) + 0.081204) * y34 + 2 * (0.081204 + (-0.081204)) * y41 + (0.740105 + (-0.47876) + 0.836608 + (-0.629086)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 137/230 ↔ `ox3q1hIds[136]` = "OXLZLEZ 6346351218 1 27". -/
+theorem nliOx3q1h_n1_i27 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (h0 + hplus) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.074623) * dihY y1 y2 y3 y4 y5 y6 + 0.019702 * y1 + (-0.081204) * (y2 + y3 + y5 + y6) + 0.740105 > 0) := sorry
+
+/-- ox3q1hP25 合取支 138/230 ↔ `ox3q1hIds[137]` = "OXLZLEZ 6346351218 2 27". -/
+theorem nliOx3q1h_n2_i27 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.074623) * dihY y1 y2 y3 y4 y5 y6 + (-0.023711) * y1 + 0.081204 * (y2 + y3 + y5 + y6) + (-0.47876) > 0) := sorry
+
+/-- ox3q1hP25 合取支 139/230 ↔ `ox3q1hIds[138]` = "OXLZLEZ 6346351218 3 27". -/
+theorem nliOx3q1h_n3_i27 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 4 + 7 / 4) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.074623) * dihY y1 y2 y3 y4 y5 y6 + (-0.031932) * y1 + (-0.081204) * (y2 + y3 + y5 + y6) + 0.836608 > 0) := sorry
+
+/-- ox3q1hP25 合取支 140/230 ↔ `ox3q1hIds[139]` = "OXLZLEZ 6346351218 4 27". -/
+theorem nliOx3q1h_n4_i27 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.074623) * dihY y1 y2 y3 y4 y5 y6 + 0.035942 * y1 + 0.081204 * (y2 + y3 + y5 + y6) + (-0.629086) > 0) := sorry
+
+/-- ox3q1hP25 合取支 141/230 ↔ `ox3q1hIds[140]` = "OXLZLEZ 6346351218 0 28". -/
+theorem nliOx3q1h_n0_i28 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.074623) + (0.019702 + (-0.031932) + (-0.023711) + 0.035942) * y1 + 2 * ((-0.068595) + 0.068595) * y12 + 2 * (0.068595 + (-0.068595)) * y23 + 2 * ((-0.068595) + 0.068595) * y34 + 2 * (0.068595 + (-0.068595)) * y41 + (0.639237 + (-0.361784) + 0.719631 + (-0.528217)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 142/230 ↔ `ox3q1hIds[141]` = "OXLZLEZ 6346351218 1 28". -/
+theorem nliOx3q1h_n1_i28 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (h0 + hplus) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.074623) * dihY y1 y2 y3 y4 y5 y6 + 0.019702 * y1 + (-0.068595) * (y2 + y3 + y5 + y6) + 0.639237 > 0) := sorry
+
+/-- ox3q1hP25 合取支 143/230 ↔ `ox3q1hIds[142]` = "OXLZLEZ 6346351218 2 28". -/
+theorem nliOx3q1h_n2_i28 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 4 + 7 / 4) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.074623) * dihY y1 y2 y3 y4 y5 y6 + (-0.031932) * y1 + 0.068595 * (y2 + y3 + y5 + y6) + (-0.361784) > 0) := sorry
+
+/-- ox3q1hP25 合取支 144/230 ↔ `ox3q1hIds[143]` = "OXLZLEZ 6346351218 3 28". -/
+theorem nliOx3q1h_n3_i28 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.074623) * dihY y1 y2 y3 y4 y5 y6 + (-0.023711) * y1 + (-0.068595) * (y2 + y3 + y5 + y6) + 0.719631 > 0) := sorry
+
+/-- ox3q1hP25 合取支 145/230 ↔ `ox3q1hIds[144]` = "OXLZLEZ 6346351218 4 28". -/
+theorem nliOx3q1h_n4_i28 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.074623) * dihY y1 y2 y3 y4 y5 y6 + 0.035942 * y1 + 0.068595 * (y2 + y3 + y5 + y6) + (-0.528217) > 0) := sorry
+
+/-- ox3q1hP25 合取支 146/230 ↔ `ox3q1hIds[145]` = "OXLZLEZ 6346351218 0 29". -/
+theorem nliOx3q1h_n0_i29 : (∀ y1 y12 y23 y34 y41 : ℝ, (7 * h0 / 4 + 1 * hplus / 4) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.090009) + (0.04151 + (-0.013837) + (-0.013837) + (-0.013837)) * y1 + 2 * (0.073665 + (-0.073665)) * y12 + 2 * ((-0.073665) + 0.073665) * y23 + 2 * (0.073665 + (-0.073665)) * y34 + 2 * ((-0.073665) + 0.073665) * y41 + ((-0.523458) + 0.755879 + (-0.422755) + 0.755879) < 0) := sorry
+
+/-- ox3q1hP25 合取支 147/230 ↔ `ox3q1hIds[146]` = "OXLZLEZ 6346351218 1 29". -/
+theorem nliOx3q1h_n1_i29 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (7 * h0 / 4 + 1 * hplus / 4) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * h0 / 2 + 3 * hplus / 2) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.090009) * dihY y1 y2 y3 y4 y5 y6 + 0.04151 * y1 + 0.073665 * (y2 + y3 + y5 + y6) + (-0.523458) > 0) := sorry
+
+/-- ox3q1hP25 合取支 148/230 ↔ `ox3q1hIds[147]` = "OXLZLEZ 6346351218 2 29". -/
+theorem nliOx3q1h_n2_i29 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (7 * h0 / 4 + 1 * hplus / 4) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.090009) * dihY y1 y2 y3 y4 y5 y6 + (-0.013837) * y1 + (-0.073665) * (y2 + y3 + y5 + y6) + 0.755879 > 0) := sorry
+
+/-- ox3q1hP25 合取支 149/230 ↔ `ox3q1hIds[148]` = "OXLZLEZ 6346351218 3 29". -/
+theorem nliOx3q1h_n3_i29 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (7 * h0 / 4 + 1 * hplus / 4) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.090009) * dihY y1 y2 y3 y4 y5 y6 + (-0.013837) * y1 + 0.073665 * (y2 + y3 + y5 + y6) + (-0.422755) > 0) := sorry
+
+/-- ox3q1hP25 合取支 150/230 ↔ `ox3q1hIds[149]` = "OXLZLEZ 6346351218 4 29". -/
+theorem nliOx3q1h_n4_i29 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (7 * h0 / 4 + 1 * hplus / 4) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.090009) * dihY y1 y2 y3 y4 y5 y6 + (-0.013837) * y1 + (-0.073665) * (y2 + y3 + y5 + y6) + 0.755879 > 0) := sorry
+
+/-- ox3q1hP25 合取支 151/230 ↔ `ox3q1hIds[150]` = "OXLZLEZ 6346351218 0 30". -/
+theorem nliOx3q1h_n0_i30 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (7 * h0 / 4 + 1 * hplus / 4) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.17025) + (0.094709 + (-0.021455) + 0.009749 + (-0.021455)) * y1 + 2 * (0.098535 + (-0.098535)) * y12 + 2 * ((-0.098535) + 0.098535) * y23 + 2 * (0.098535 + (-0.098535)) * y34 + 2 * ((-0.098535) + 0.098535) * y41 + ((-0.692034) + 1.087114 + (-0.568591) + 1.087114) < 0) := sorry
+
+/-- ox3q1hP25 合取支 152/230 ↔ `ox3q1hIds[151]` = "OXLZLEZ 6346351218 1 30". -/
+theorem nliOx3q1h_n1_i30 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (7 * h0 / 4 + 1 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * h0 / 2 + 3 * hplus / 2) ≤ y4 → y4 ≤ (2 * hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.17025) * dihY y1 y2 y3 y4 y5 y6 + 0.094709 * y1 + 0.098535 * (y2 + y3 + y5 + y6) + (-0.692034) > 0) := sorry
+
+/-- ox3q1hP25 合取支 153/230 ↔ `ox3q1hIds[152]` = "OXLZLEZ 6346351218 2 30". -/
+theorem nliOx3q1h_n2_i30 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (7 * h0 / 4 + 1 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.17025) * dihY y1 y2 y3 y4 y5 y6 + (-0.021455) * y1 + (-0.098535) * (y2 + y3 + y5 + y6) + 1.087114 > 0) := sorry
+
+/-- ox3q1hP25 合取支 154/230 ↔ `ox3q1hIds[153]` = "OXLZLEZ 6346351218 3 30". -/
+theorem nliOx3q1h_n3_i30 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (7 * h0 / 4 + 1 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.17025) * dihY y1 y2 y3 y4 y5 y6 + 0.009749 * y1 + 0.098535 * (y2 + y3 + y5 + y6) + (-0.568591) > 0) := sorry
+
+/-- ox3q1hP25 合取支 155/230 ↔ `ox3q1hIds[154]` = "OXLZLEZ 6346351218 4 30". -/
+theorem nliOx3q1h_n4_i30 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (7 * h0 / 4 + 1 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.17025) * dihY y1 y2 y3 y4 y5 y6 + (-0.021455) * y1 + (-0.098535) * (y2 + y3 + y5 + y6) + 1.087114 > 0) := sorry
+
+/-- ox3q1hP25 合取支 156/230 ↔ `ox3q1hIds[155]` = "OXLZLEZ 6346351218 0 31". -/
+theorem nliOx3q1h_n0_i31 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.172166) + (0.09973 + 0.014169 + (-0.017353) + 0.014169) * y1 + 2 * ((-0.099785) + 0.099785) * y12 + 2 * (0.099785 + (-0.099785)) * y23 + 2 * ((-0.099785) + 0.099785) * y34 + 2 * (0.099785 + (-0.099785)) * y41 + (0.882284 + (-0.586728) + 1.0903 + (-0.586728)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 157/230 ↔ `ox3q1hIds[156]` = "OXLZLEZ 6346351218 1 31". -/
+theorem nliOx3q1h_n1_i31 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (h0 + hplus) ≤ y4 → y4 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.172166) * dihY y1 y2 y3 y4 y5 y6 + 0.09973 * y1 + (-0.099785) * (y2 + y3 + y5 + y6) + 0.882284 > 0) := sorry
+
+/-- ox3q1hP25 合取支 158/230 ↔ `ox3q1hIds[157]` = "OXLZLEZ 6346351218 2 31". -/
+theorem nliOx3q1h_n2_i31 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.172166) * dihY y1 y2 y3 y4 y5 y6 + 0.014169 * y1 + 0.099785 * (y2 + y3 + y5 + y6) + (-0.586728) > 0) := sorry
+
+/-- ox3q1hP25 合取支 159/230 ↔ `ox3q1hIds[158]` = "OXLZLEZ 6346351218 3 31". -/
+theorem nliOx3q1h_n3_i31 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.172166) * dihY y1 y2 y3 y4 y5 y6 + (-0.017353) * y1 + (-0.099785) * (y2 + y3 + y5 + y6) + 1.0903 > 0) := sorry
+
+/-- ox3q1hP25 合取支 160/230 ↔ `ox3q1hIds[159]` = "OXLZLEZ 6346351218 4 31". -/
+theorem nliOx3q1h_n4_i31 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (3 * h0 / 2 + 1 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.172166) * dihY y1 y2 y3 y4 y5 y6 + 0.014169 * y1 + 0.099785 * (y2 + y3 + y5 + y6) + (-0.586728) > 0) := sorry
+
+/-- ox3q1hP25 合取支 161/230 ↔ `ox3q1hIds[160]` = "OXLZLEZ 6346351218 0 32". -/
+theorem nliOx3q1h_n0_i32 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.084789) + (0.039845 + (-0.013282) + (-0.013282) + (-0.013282)) * y1 + 2 * ((-0.071708) + (-0.071708)) * y12 + 2 * ((-0.071708) + (-0.071708)) * y23 + 2 * ((-0.071708) + 0.071708) * y34 + 2 * (0.071708 + (-0.071708)) * y41 + (0.632521 + 0.731624 + 0.731624 + (-0.415701)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 162/230 ↔ `ox3q1hIds[161]` = "OXLZLEZ 6346351218 1 32". -/
+theorem nliOx3q1h_n1_i32 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * h0) ≤ y4 → y4 ≤ (h0 + hplus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.084789) * dihY y1 y2 y3 y4 y5 y6 + 0.039845 * y1 + (-0.071708) * (y2 + y3 + y5 + y6) + 0.632521 > 0) := sorry
+
+/-- ox3q1hP25 合取支 163/230 ↔ `ox3q1hIds[162]` = "OXLZLEZ 6346351218 2 32". -/
+theorem nliOx3q1h_n2_i32 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.084789) * dihY y1 y2 y3 y4 y5 y6 + (-0.013282) * y1 + (-0.071708) * (y2 + y3 + y5 + y6) + 0.731624 > 0) := sorry
+
+/-- ox3q1hP25 合取支 164/230 ↔ `ox3q1hIds[163]` = "OXLZLEZ 6346351218 3 32". -/
+theorem nliOx3q1h_n3_i32 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.084789) * dihY y1 y2 y3 y4 y5 y6 + (-0.013282) * y1 + (-0.071708) * (y2 + y3 + y5 + y6) + 0.731624 > 0) := sorry
+
+/-- ox3q1hP25 合取支 165/230 ↔ `ox3q1hIds[164]` = "OXLZLEZ 6346351218 4 32". -/
+theorem nliOx3q1h_n4_i32 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.084789) * dihY y1 y2 y3 y4 y5 y6 + (-0.013282) * y1 + 0.071708 * (y2 + y3 + y5 + y6) + (-0.415701) > 0) := sorry
+
+/-- ox3q1hP25 合取支 166/230 ↔ `ox3q1hIds[165]` = "OXLZLEZ 6346351218 0 33". -/
+theorem nliOx3q1h_n0_i33 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.065103 + ((-0.052337) + 0.23854 + (-0.073933) + (-0.11227)) * y1 + 2 * ((-0.02292) + 0.02292) * y12 + 2 * (0.02292 + (-0.02292)) * y23 + 2 * ((-0.02292) + 0.02292) * y34 + 2 * (0.02292 + (-0.02292)) * y41 + (0.191326 + (-0.867278) + 0.286871 + (-0.019974)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 167/230 ↔ `ox3q1hIds[166]` = "OXLZLEZ 6346351218 1 33". -/
+theorem nliOx3q1h_n1_i33 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + (-0.052337) * y1 + (-0.02292) * (y2 + y3 + y5 + y6) + 0.191326 > 0) := sorry
+
+/-- ox3q1hP25 合取支 168/230 ↔ `ox3q1hIds[167]` = "OXLZLEZ 6346351218 2 33". -/
+theorem nliOx3q1h_n2_i33 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + 0.23854 * y1 + 0.02292 * (y2 + y3 + y5 + y6) + (-0.867278) > 0) := sorry
+
+/-- ox3q1hP25 合取支 169/230 ↔ `ox3q1hIds[168]` = "OXLZLEZ 6346351218 3 33". -/
+theorem nliOx3q1h_n3_i33 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + (-0.073933) * y1 + (-0.02292) * (y2 + y3 + y5 + y6) + 0.286871 > 0) := sorry
+
+/-- ox3q1hP25 合取支 170/230 ↔ `ox3q1hIds[169]` = "OXLZLEZ 6346351218 4 33". -/
+theorem nliOx3q1h_n4_i33 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (hminus + 1) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + (-0.11227) * y1 + 0.02292 * (y2 + y3 + y5 + y6) + (-0.019974) > 0) := sorry
+
+/-- ox3q1hP25 合取支 171/230 ↔ `ox3q1hIds[170]` = "OXLZLEZ 6346351218 0 34". -/
+theorem nliOx3q1h_n0_i34 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.065103 + ((-0.052337) + 0.23854 + (-0.11227) + (-0.073933)) * y1 + 2 * (0.02292 + (-0.02292)) * y12 + 2 * ((-0.02292) + 0.02292) * y23 + 2 * (0.02292 + (-0.02292)) * y34 + 2 * ((-0.02292) + 0.02292) * y41 + ((-0.17539) + (-0.500562) + (-0.019974) + 0.286871) < 0) := sorry
+
+/-- ox3q1hP25 合取支 172/230 ↔ `ox3q1hIds[171]` = "OXLZLEZ 6346351218 1 34". -/
+theorem nliOx3q1h_n1_i34 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + (-0.052337) * y1 + 0.02292 * (y2 + y3 + y5 + y6) + (-0.17539) > 0) := sorry
+
+/-- ox3q1hP25 合取支 173/230 ↔ `ox3q1hIds[172]` = "OXLZLEZ 6346351218 2 34". -/
+theorem nliOx3q1h_n2_i34 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + 0.23854 * y1 + (-0.02292) * (y2 + y3 + y5 + y6) + (-0.500562) > 0) := sorry
+
+/-- ox3q1hP25 合取支 174/230 ↔ `ox3q1hIds[173]` = "OXLZLEZ 6346351218 3 34". -/
+theorem nliOx3q1h_n3_i34 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (hminus + 1) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + (-0.11227) * y1 + 0.02292 * (y2 + y3 + y5 + y6) + (-0.019974) > 0) := sorry
+
+/-- ox3q1hP25 合取支 175/230 ↔ `ox3q1hIds[174]` = "OXLZLEZ 6346351218 4 34". -/
+theorem nliOx3q1h_n4_i34 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + (-0.073933) * y1 + (-0.02292) * (y2 + y3 + y5 + y6) + 0.286871 > 0) := sorry
+
+/-- ox3q1hP25 合取支 176/230 ↔ `ox3q1hIds[175]` = "OXLZLEZ 6346351218 0 35". -/
+theorem nliOx3q1h_n0_i35 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.065103 + ((-0.052337) + (-0.11227) + 0.23854 + (-0.073933)) * y1 + 2 * (0.02292 + (-0.02292)) * y12 + 2 * ((-0.02292) + 0.02292) * y23 + 2 * (0.02292 + (-0.02292)) * y34 + 2 * ((-0.02292) + 0.02292) * y41 + ((-0.175391) + 0.346743 + (-0.867278) + 0.286871) < 0) := sorry
+
+/-- ox3q1hP25 合取支 177/230 ↔ `ox3q1hIds[176]` = "OXLZLEZ 6346351218 1 35". -/
+theorem nliOx3q1h_n1_i35 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + (-0.052337) * y1 + 0.02292 * (y2 + y3 + y5 + y6) + (-0.175391) > 0) := sorry
+
+/-- ox3q1hP25 合取支 178/230 ↔ `ox3q1hIds[177]` = "OXLZLEZ 6346351218 2 35". -/
+theorem nliOx3q1h_n2_i35 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (hminus + 1) ≤ y4 → y4 ≤ (2 * hminus) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + (-0.11227) * y1 + (-0.02292) * (y2 + y3 + y5 + y6) + 0.346743 > 0) := sorry
+
+/-- ox3q1hP25 合取支 179/230 ↔ `ox3q1hIds[178]` = "OXLZLEZ 6346351218 3 35". -/
+theorem nliOx3q1h_n3_i35 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + 0.23854 * y1 + 0.02292 * (y2 + y3 + y5 + y6) + (-0.867278) > 0) := sorry
+
+/-- ox3q1hP25 合取支 180/230 ↔ `ox3q1hIds[179]` = "OXLZLEZ 6346351218 4 35". -/
+theorem nliOx3q1h_n4_i35 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.065103 * dihY y1 y2 y3 y4 y5 y6 + (-0.073933) * y1 + (-0.02292) * (y2 + y3 + y5 + y6) + 0.286871 > 0) := sorry
+
+/-- ox3q1hP25 合取支 181/230 ↔ `ox3q1hIds[180]` = "OXLZLEZ 6346351218 0 36". -/
+theorem nliOx3q1h_n0_i36 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.062681 + ((-0.026929) + (-0.06441) + 0.176245 + (-0.084906)) * y1 + 2 * (0.023742 + (-0.023742)) * y12 + 2 * ((-0.023742) + 0.023742) * y23 + 2 * (0.023742 + (-0.023742)) * y34 + 2 * ((-0.023742) + 0.023742) * y41 + ((-0.242815) + 0.273568 + (-0.72849) + 0.3039) < 0) := sorry
+
+/-- ox3q1hP25 合取支 182/230 ↔ `ox3q1hIds[181]` = "OXLZLEZ 6346351218 1 36". -/
+theorem nliOx3q1h_n1_i36 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.062681 * dihY y1 y2 y3 y4 y5 y6 + (-0.026929) * y1 + 0.023742 * (y2 + y3 + y5 + y6) + (-0.242815) > 0) := sorry
+
+/-- ox3q1hP25 合取支 183/230 ↔ `ox3q1hIds[182]` = "OXLZLEZ 6346351218 2 36". -/
+theorem nliOx3q1h_n2_i36 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.062681 * dihY y1 y2 y3 y4 y5 y6 + (-0.06441) * y1 + (-0.023742) * (y2 + y3 + y5 + y6) + 0.273568 > 0) := sorry
+
+/-- ox3q1hP25 合取支 184/230 ↔ `ox3q1hIds[183]` = "OXLZLEZ 6346351218 3 36". -/
+theorem nliOx3q1h_n3_i36 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.062681 * dihY y1 y2 y3 y4 y5 y6 + 0.176245 * y1 + 0.023742 * (y2 + y3 + y5 + y6) + (-0.72849) > 0) := sorry
+
+/-- ox3q1hP25 合取支 185/230 ↔ `ox3q1hIds[184]` = "OXLZLEZ 6346351218 4 36". -/
+theorem nliOx3q1h_n4_i36 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 2 + 3 / 2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.062681 * dihY y1 y2 y3 y4 y5 y6 + (-0.084906) * y1 + (-0.023742) * (y2 + y3 + y5 + y6) + 0.3039 > 0) := sorry
+
+/-- ox3q1hP25 合取支 186/230 ↔ `ox3q1hIds[185]` = "OXLZLEZ 6346351218 0 37". -/
+theorem nliOx3q1h_n0_i37 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.062681 + ((-0.026929) + 0.176245 + (-0.084906) + (-0.06441)) * y1 + 2 * (0.023742 + (-0.023742)) * y12 + 2 * ((-0.023742) + 0.023742) * y23 + 2 * (0.023742 + (-0.023742)) * y34 + 2 * ((-0.023742) + 0.023742) * y41 + ((-0.242815) + (-0.348621) + (-0.075969) + 0.273568) < 0) := sorry
+
+/-- ox3q1hP25 合取支 187/230 ↔ `ox3q1hIds[186]` = "OXLZLEZ 6346351218 1 37". -/
+theorem nliOx3q1h_n1_i37 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.062681 * dihY y1 y2 y3 y4 y5 y6 + (-0.026929) * y1 + 0.023742 * (y2 + y3 + y5 + y6) + (-0.242815) > 0) := sorry
+
+/-- ox3q1hP25 合取支 188/230 ↔ `ox3q1hIds[187]` = "OXLZLEZ 6346351218 2 37". -/
+theorem nliOx3q1h_n2_i37 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.062681 * dihY y1 y2 y3 y4 y5 y6 + 0.176245 * y1 + (-0.023742) * (y2 + y3 + y5 + y6) + (-0.348621) > 0) := sorry
+
+/-- ox3q1hP25 合取支 189/230 ↔ `ox3q1hIds[188]` = "OXLZLEZ 6346351218 3 37". -/
+theorem nliOx3q1h_n3_i37 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 2 + 3 / 2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.062681 * dihY y1 y2 y3 y4 y5 y6 + (-0.084906) * y1 + 0.023742 * (y2 + y3 + y5 + y6) + (-0.075969) > 0) := sorry
+
+/-- ox3q1hP25 合取支 190/230 ↔ `ox3q1hIds[189]` = "OXLZLEZ 6346351218 4 37". -/
+theorem nliOx3q1h_n4_i37 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.062681 * dihY y1 y2 y3 y4 y5 y6 + (-0.06441) * y1 + (-0.023742) * (y2 + y3 + y5 + y6) + 0.273568 > 0) := sorry
+
+/-- ox3q1hP25 合取支 191/230 ↔ `ox3q1hIds[190]` = "OXLZLEZ 6346351218 0 38". -/
+theorem nliOx3q1h_n0_i38 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.062681 + ((-0.026929) + (-0.084906) + 0.176245 + (-0.06441)) * y1 + 2 * (0.023742 + (-0.023742)) * y12 + 2 * ((-0.023742) + 0.023742) * y23 + 2 * (0.023742 + (-0.023742)) * y34 + 2 * ((-0.023742) + 0.023742) * y41 + ((-0.242815) + 0.3039 + (-0.72849) + 0.273568) < 0) := sorry
+
+/-- ox3q1hP25 合取支 192/230 ↔ `ox3q1hIds[191]` = "OXLZLEZ 6346351218 1 38". -/
+theorem nliOx3q1h_n1_i38 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.062681 * dihY y1 y2 y3 y4 y5 y6 + (-0.026929) * y1 + 0.023742 * (y2 + y3 + y5 + y6) + (-0.242815) > 0) := sorry
+
+/-- ox3q1hP25 合取支 193/230 ↔ `ox3q1hIds[192]` = "OXLZLEZ 6346351218 2 38". -/
+theorem nliOx3q1h_n2_i38 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 2 + 3 / 2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.062681 * dihY y1 y2 y3 y4 y5 y6 + (-0.084906) * y1 + (-0.023742) * (y2 + y3 + y5 + y6) + 0.3039 > 0) := sorry
+
+/-- ox3q1hP25 合取支 194/230 ↔ `ox3q1hIds[193]` = "OXLZLEZ 6346351218 3 38". -/
+theorem nliOx3q1h_n3_i38 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.062681 * dihY y1 y2 y3 y4 y5 y6 + 0.176245 * y1 + 0.023742 * (y2 + y3 + y5 + y6) + (-0.72849) > 0) := sorry
+
+/-- ox3q1hP25 合取支 195/230 ↔ `ox3q1hIds[194]` = "OXLZLEZ 6346351218 4 38". -/
+theorem nliOx3q1h_n4_i38 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.062681 * dihY y1 y2 y3 y4 y5 y6 + (-0.06441) * y1 + (-0.023742) * (y2 + y3 + y5 + y6) + 0.273568 > 0) := sorry
+
+/-- ox3q1hP25 合取支 196/230 ↔ `ox3q1hIds[195]` = "OXLZLEZ 6346351218 0 39". -/
+theorem nliOx3q1h_n0_i39 : (∀ y1 y12 y23 y34 y41 : ℝ, (1 * h0 / 2 + 3 * hplus / 2) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * 0.061714 + ((-0.014502) + 0.134266 + (-0.059882) + (-0.059882)) * y1 + 2 * ((-0.02407) + 0.02407) * y12 + 2 * (0.02407 + (-0.02407)) * y23 + 2 * ((-0.02407) + (-0.02407)) * y34 + 2 * ((-0.02407) + (-0.02407)) * y41 + (0.104941 + (-0.631477) + 0.261947 + 0.261947) < 0) := sorry
+
+/-- ox3q1hP25 合取支 197/230 ↔ `ox3q1hIds[196]` = "OXLZLEZ 6346351218 1 39". -/
+theorem nliOx3q1h_n1_i39 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (1 * h0 / 2 + 3 * hplus / 2) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + 0.061714 * dihY y1 y2 y3 y4 y5 y6 + (-0.014502) * y1 + (-0.02407) * (y2 + y3 + y5 + y6) + 0.104941 > 0) := sorry
+
+/-- ox3q1hP25 合取支 198/230 ↔ `ox3q1hIds[197]` = "OXLZLEZ 6346351218 2 39". -/
+theorem nliOx3q1h_n2_i39 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (1 * h0 / 2 + 3 * hplus / 2) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.061714 * dihY y1 y2 y3 y4 y5 y6 + 0.134266 * y1 + 0.02407 * (y2 + y3 + y5 + y6) + (-0.631477) > 0) := sorry
+
+/-- ox3q1hP25 合取支 199/230 ↔ `ox3q1hIds[198]` = "OXLZLEZ 6346351218 3 39". -/
+theorem nliOx3q1h_n3_i39 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (1 * h0 / 2 + 3 * hplus / 2) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.061714 * dihY y1 y2 y3 y4 y5 y6 + (-0.059882) * y1 + (-0.02407) * (y2 + y3 + y5 + y6) + 0.261947 > 0) := sorry
+
+/-- ox3q1hP25 合取支 200/230 ↔ `ox3q1hIds[199]` = "OXLZLEZ 6346351218 4 39". -/
+theorem nliOx3q1h_n4_i39 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (1 * h0 / 2 + 3 * hplus / 2) ≤ y1 → y1 ≤ (2 * hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.061714 * dihY y1 y2 y3 y4 y5 y6 + (-0.059882) * y1 + (-0.02407) * (y2 + y3 + y5 + y6) + 0.261947 > 0) := sorry
+
+/-- ox3q1hP25 合取支 201/230 ↔ `ox3q1hIds[200]` = "OXLZLEZ 6346351218 0 40". -/
+theorem nliOx3q1h_n0_i40 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.0469) + (0.051237 + (-0.014413) + (-0.014413) + (-0.02241)) * y1 + 2 * (0.060747 + (-0.060747)) * y12 + 2 * ((-0.060747) + 0.060747) * y23 + 2 * (0.060747 + (-0.060747)) * y34 + 2 * ((-0.060747) + 0.060747) * y41 + ((-0.530637) + 0.594377 + (-0.377571) + 0.608509) < 0) := sorry
+
+/-- ox3q1hP25 合取支 202/230 ↔ `ox3q1hIds[201]` = "OXLZLEZ 6346351218 1 40". -/
+theorem nliOx3q1h_n1_i40 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + 0.051237 * y1 + 0.060747 * (y2 + y3 + y5 + y6) + (-0.530637) > 0) := sorry
+
+/-- ox3q1hP25 合取支 203/230 ↔ `ox3q1hIds[202]` = "OXLZLEZ 6346351218 2 40". -/
+theorem nliOx3q1h_n2_i40 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.014413) * y1 + (-0.060747) * (y2 + y3 + y5 + y6) + 0.594377 > 0) := sorry
+
+/-- ox3q1hP25 合取支 204/230 ↔ `ox3q1hIds[203]` = "OXLZLEZ 6346351218 3 40". -/
+theorem nliOx3q1h_n3_i40 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.014413) * y1 + 0.060747 * (y2 + y3 + y5 + y6) + (-0.377571) > 0) := sorry
+
+/-- ox3q1hP25 合取支 205/230 ↔ `ox3q1hIds[204]` = "OXLZLEZ 6346351218 4 40". -/
+theorem nliOx3q1h_n4_i40 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 4 + 7 / 4) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.02241) * y1 + (-0.060747) * (y2 + y3 + y5 + y6) + 0.608509 > 0) := sorry
+
+/-- ox3q1hP25 合取支 206/230 ↔ `ox3q1hIds[205]` = "OXLZLEZ 6346351218 0 41". -/
+theorem nliOx3q1h_n0_i41 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.0469) + (0.051237 + (-0.014413) + (-0.02241) + (-0.014413)) * y1 + 2 * ((-0.073427) + 0.073427) * y12 + 2 * (0.073427 + (-0.073427)) * y23 + 2 * ((-0.073427) + 0.073427) * y34 + 2 * (0.073427 + (-0.073427)) * y41 + (0.542756 + (-0.479016) + 0.709954 + (-0.479016)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 207/230 ↔ `ox3q1hIds[206]` = "OXLZLEZ 6346351218 1 41". -/
+theorem nliOx3q1h_n1_i41 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + 0.051237 * y1 + (-0.073427) * (y2 + y3 + y5 + y6) + 0.542756 > 0) := sorry
+
+/-- ox3q1hP25 合取支 208/230 ↔ `ox3q1hIds[207]` = "OXLZLEZ 6346351218 2 41". -/
+theorem nliOx3q1h_n2_i41 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.014413) * y1 + 0.073427 * (y2 + y3 + y5 + y6) + (-0.479016) > 0) := sorry
+
+/-- ox3q1hP25 合取支 209/230 ↔ `ox3q1hIds[208]` = "OXLZLEZ 6346351218 3 41". -/
+theorem nliOx3q1h_n3_i41 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 4 + 7 / 4) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.02241) * y1 + (-0.073427) * (y2 + y3 + y5 + y6) + 0.709954 > 0) := sorry
+
+/-- ox3q1hP25 合取支 210/230 ↔ `ox3q1hIds[209]` = "OXLZLEZ 6346351218 4 41". -/
+theorem nliOx3q1h_n4_i41 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.014413) * y1 + 0.073427 * (y2 + y3 + y5 + y6) + (-0.479016) > 0) := sorry
+
+/-- ox3q1hP25 合取支 211/230 ↔ `ox3q1hIds[210]` = "OXLZLEZ 6346351218 0 42". -/
+theorem nliOx3q1h_n0_i42 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.0469) + (0.051237 + (-0.02241) + (-0.014413) + (-0.014413)) * y1 + 2 * ((-0.060747) + 0.060747) * y12 + 2 * (0.060747 + (-0.060747)) * y23 + 2 * ((-0.060747) + 0.060747) * y34 + 2 * (0.060747 + (-0.060747)) * y41 + (0.44131200000000004 + (-0.36344) + 0.594377 + (-0.377571)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 212/230 ↔ `ox3q1hIds[211]` = "OXLZLEZ 6346351218 1 42". -/
+theorem nliOx3q1h_n1_i42 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + 0.051237 * y1 + (-0.060747) * (y2 + y3 + y5 + y6) + 0.44131200000000004 > 0) := sorry
+
+/-- ox3q1hP25 合取支 213/230 ↔ `ox3q1hIds[212]` = "OXLZLEZ 6346351218 2 42". -/
+theorem nliOx3q1h_n2_i42 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (1 * hminus / 4 + 7 / 4) ≤ y4 → y4 ≤ (1 * hminus / 2 + 3 / 2) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.02241) * y1 + 0.060747 * (y2 + y3 + y5 + y6) + (-0.36344) > 0) := sorry
+
+/-- ox3q1hP25 合取支 214/230 ↔ `ox3q1hIds[213]` = "OXLZLEZ 6346351218 3 42". -/
+theorem nliOx3q1h_n3_i42 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.014413) * y1 + (-0.060747) * (y2 + y3 + y5 + y6) + 0.594377 > 0) := sorry
+
+/-- ox3q1hP25 合取支 215/230 ↔ `ox3q1hIds[214]` = "OXLZLEZ 6346351218 4 42". -/
+theorem nliOx3q1h_n4_i42 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.0469) * dihY y1 y2 y3 y4 y5 y6 + (-0.014413) * y1 + 0.060747 * (y2 + y3 + y5 + y6) + (-0.377571) > 0) := sorry
+
+/-- ox3q1hP25 合取支 216/230 ↔ `ox3q1hIds[215]` = "OXLZLEZ 6346351218 0 43". -/
+theorem nliOx3q1h_n0_i43 : (∀ y1 y12 y23 y34 y41 : ℝ, (3 * h0 / 4 + 5 * hplus / 4) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.036939) + (0.050064 + (-0.016688) + (-0.016688) + (-0.016688)) * y1 + 2 * (0.057593 + (-0.057593)) * y12 + 2 * ((-0.057593) + 0.057593) * y23 + 2 * (0.057593 + (-0.057593)) * y34 + 2 * ((-0.057593) + 0.057593) * y41 + ((-0.523604) + 0.559062 + (-0.362427) + 0.559062) < 0) := sorry
+
+/-- ox3q1hP25 合取支 217/230 ↔ `ox3q1hIds[216]` = "OXLZLEZ 6346351218 1 43". -/
+theorem nliOx3q1h_n1_i43 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (3 * h0 / 4 + 5 * hplus / 4) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.036939) * dihY y1 y2 y3 y4 y5 y6 + 0.050064 * y1 + 0.057593 * (y2 + y3 + y5 + y6) + (-0.523604) > 0) := sorry
+
+/-- ox3q1hP25 合取支 218/230 ↔ `ox3q1hIds[217]` = "OXLZLEZ 6346351218 2 43". -/
+theorem nliOx3q1h_n2_i43 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (3 * h0 / 4 + 5 * hplus / 4) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.036939) * dihY y1 y2 y3 y4 y5 y6 + (-0.016688) * y1 + (-0.057593) * (y2 + y3 + y5 + y6) + 0.559062 > 0) := sorry
+
+/-- ox3q1hP25 合取支 219/230 ↔ `ox3q1hIds[218]` = "OXLZLEZ 6346351218 3 43". -/
+theorem nliOx3q1h_n3_i43 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (3 * h0 / 4 + 5 * hplus / 4) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.036939) * dihY y1 y2 y3 y4 y5 y6 + (-0.016688) * y1 + 0.057593 * (y2 + y3 + y5 + y6) + (-0.362427) > 0) := sorry
+
+/-- ox3q1hP25 合取支 220/230 ↔ `ox3q1hIds[219]` = "OXLZLEZ 6346351218 4 43". -/
+theorem nliOx3q1h_n4_i43 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (3 * h0 / 4 + 5 * hplus / 4) ≤ y1 → y1 ≤ (1 * h0 / 2 + 3 * hplus / 2) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.036939) * dihY y1 y2 y3 y4 y5 y6 + (-0.016688) * y1 + (-0.057593) * (y2 + y3 + y5 + y6) + 0.559062 > 0) := sorry
+
+/-- ox3q1hP25 合取支 221/230 ↔ `ox3q1hIds[220]` = "OXLZLEZ 6346351218 0 44". -/
+theorem nliOx3q1h_n0_i44 : (∀ y1 y12 y23 y34 y41 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.177145) + (0.151334 + 0.041584 + 0.00995 + 0.041584) * y1 + 2 * ((-0.103308) + 0.103308) * y12 + 2 * (0.103308 + (-0.103308)) * y23 + 2 * ((-0.103308) + 0.103308) * y34 + 2 * (0.103308 + (-0.103308)) * y41 + (0.774954 + (-0.677721) + 1.057518 + (-0.677721)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 222/230 ↔ `ox3q1hIds[221]` = "OXLZLEZ 6346351218 1 44". -/
+theorem nliOx3q1h_n1_i44 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.177145) * dihY y1 y2 y3 y4 y5 y6 + 0.151334 * y1 + (-0.103308) * (y2 + y3 + y5 + y6) + 0.774954 > 0) := sorry
+
+/-- ox3q1hP25 合取支 223/230 ↔ `ox3q1hIds[222]` = "OXLZLEZ 6346351218 2 44". -/
+theorem nliOx3q1h_n2_i44 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.177145) * dihY y1 y2 y3 y4 y5 y6 + 0.041584 * y1 + 0.103308 * (y2 + y3 + y5 + y6) + (-0.677721) > 0) := sorry
+
+/-- ox3q1hP25 合取支 224/230 ↔ `ox3q1hIds[223]` = "OXLZLEZ 6346351218 3 44". -/
+theorem nliOx3q1h_n3_i44 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.177145) * dihY y1 y2 y3 y4 y5 y6 + 0.00995 * y1 + (-0.103308) * (y2 + y3 + y5 + y6) + 1.057518 > 0) := sorry
+
+/-- ox3q1hP25 合取支 225/230 ↔ `ox3q1hIds[224]` = "OXLZLEZ 6346351218 4 44". -/
+theorem nliOx3q1h_n4_i44 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (h0 + hplus) ≤ y1 → y1 ≤ (3 * h0 / 4 + 5 * hplus / 4) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (1 * hminus / 4 + 7 / 4) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.177145) * dihY y1 y2 y3 y4 y5 y6 + 0.041584 * y1 + 0.103308 * (y2 + y3 + y5 + y6) + (-0.677721) > 0) := sorry
+
+/-- ox3q1hP25 合取支 226/230 ↔ `ox3q1hIds[225]` = "OXLZLEZ 6346351218 0 45". -/
+theorem nliOx3q1h_n0_i45 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y12 → y12 ≤ (2 * hminus) → (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus) → 2 * Real.pi * (-0.121189) + (0.06473 + (-0.016252) + (-0.022099) + (-0.016252)) * y1 + 2 * ((-0.084657) + 0.084657) * y12 + 2 * (0.084657 + (-0.084657)) * y23 + 2 * ((-0.084657) + 0.084657) * y34 + 2 * (0.084657 + (-0.084657)) * y41 + (0.741383 + (-0.45858) + 0.911046 + (-0.45858)) < 0) := sorry
+
+/-- ox3q1hP25 合取支 227/230 ↔ `ox3q1hIds[226]` = "OXLZLEZ 6346351218 1 45". -/
+theorem nliOx3q1h_n1_i45 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.121189) * dihY y1 y2 y3 y4 y5 y6 + 0.06473 * y1 + (-0.084657) * (y2 + y3 + y5 + y6) + 0.741383 > 0) := sorry
+
+/-- ox3q1hP25 合取支 228/230 ↔ `ox3q1hIds[227]` = "OXLZLEZ 6346351218 2 45". -/
+theorem nliOx3q1h_n2_i45 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.121189) * dihY y1 y2 y3 y4 y5 y6 + (-0.016252) * y1 + 0.084657 * (y2 + y3 + y5 + y6) + (-0.45858) > 0) := sorry
+
+/-- ox3q1hP25 合取支 229/230 ↔ `ox3q1hIds[228]` = "OXLZLEZ 6346351218 3 45". -/
+theorem nliOx3q1h_n3_i45 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.121189) * dihY y1 y2 y3 y4 y5 y6 + (-0.022099) * y1 + (-0.084657) * (y2 + y3 + y5 + y6) + 0.911046 > 0) := sorry
+
+/-- ox3q1hP25 合取支 230/230 ↔ `ox3q1hIds[229]` = "OXLZLEZ 6346351218 4 45". -/
+theorem nliOx3q1h_n4_i45 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 ≤ (h0 + hplus) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.121189) * dihY y1 y2 y3 y4 y5 y6 + (-0.016252) * y1 + 0.084657 * (y2 + y3 + y5 + y6) + (-0.45858) > 0) := sorry
+
 /-- 中层骨架 2：HOL `ox3q1h`（Oxl_def.hl；cc_v11 模型 4-基数 quarter case 的
 证书不等式库）接口分量本体。
 资产状态：陈述层已定形——`ox3q1hP25`（PackingAuto25.lean:94）已于 DEF-FIX
@@ -1652,7 +2351,467 @@ theorem nliPackNonlinearNonOx3q1h : pack_nonlinear_non_ox3q1h :=
 本骨架 `nliOx3q1h` 的占位主体是**纯证书债**（230 条逐条，无语句级缺口）。
 -- NEEDS: ①230 条逐条证书接线；②与注册表侧骨架
 `nliOx3q1hIds` 的定义级桥（清单常量代入 + 查表语义，量产接线波）。 -/
-theorem nliOx3q1h : ox3q1hP25 := sorry
+theorem nliOx3q1h : ox3q1hP25 := by
+  unfold ox3q1hP25
+  constructor
+  · exact nliOx3q1h_n0_i0
+  constructor
+  · exact nliOx3q1h_n1_i0
+  constructor
+  · exact nliOx3q1h_n2_i0
+  constructor
+  · exact nliOx3q1h_n3_i0
+  constructor
+  · exact nliOx3q1h_n4_i0
+  constructor
+  · exact nliOx3q1h_n0_i1
+  constructor
+  · exact nliOx3q1h_n1_i1
+  constructor
+  · exact nliOx3q1h_n2_i1
+  constructor
+  · exact nliOx3q1h_n3_i1
+  constructor
+  · exact nliOx3q1h_n4_i1
+  constructor
+  · exact nliOx3q1h_n0_i2
+  constructor
+  · exact nliOx3q1h_n1_i2
+  constructor
+  · exact nliOx3q1h_n2_i2
+  constructor
+  · exact nliOx3q1h_n3_i2
+  constructor
+  · exact nliOx3q1h_n4_i2
+  constructor
+  · exact nliOx3q1h_n0_i3
+  constructor
+  · exact nliOx3q1h_n1_i3
+  constructor
+  · exact nliOx3q1h_n2_i3
+  constructor
+  · exact nliOx3q1h_n3_i3
+  constructor
+  · exact nliOx3q1h_n4_i3
+  constructor
+  · exact nliOx3q1h_n0_i4
+  constructor
+  · exact nliOx3q1h_n1_i4
+  constructor
+  · exact nliOx3q1h_n2_i4
+  constructor
+  · exact nliOx3q1h_n3_i4
+  constructor
+  · exact nliOx3q1h_n4_i4
+  constructor
+  · exact nliOx3q1h_n0_i5
+  constructor
+  · exact nliOx3q1h_n1_i5
+  constructor
+  · exact nliOx3q1h_n2_i5
+  constructor
+  · exact nliOx3q1h_n3_i5
+  constructor
+  · exact nliOx3q1h_n4_i5
+  constructor
+  · exact nliOx3q1h_n0_i6
+  constructor
+  · exact nliOx3q1h_n1_i6
+  constructor
+  · exact nliOx3q1h_n2_i6
+  constructor
+  · exact nliOx3q1h_n3_i6
+  constructor
+  · exact nliOx3q1h_n4_i6
+  constructor
+  · exact nliOx3q1h_n0_i7
+  constructor
+  · exact nliOx3q1h_n1_i7
+  constructor
+  · exact nliOx3q1h_n2_i7
+  constructor
+  · exact nliOx3q1h_n3_i7
+  constructor
+  · exact nliOx3q1h_n4_i7
+  constructor
+  · exact nliOx3q1h_n0_i8
+  constructor
+  · exact nliOx3q1h_n1_i8
+  constructor
+  · exact nliOx3q1h_n2_i8
+  constructor
+  · exact nliOx3q1h_n3_i8
+  constructor
+  · exact nliOx3q1h_n4_i8
+  constructor
+  · exact nliOx3q1h_n0_i9
+  constructor
+  · exact nliOx3q1h_n1_i9
+  constructor
+  · exact nliOx3q1h_n2_i9
+  constructor
+  · exact nliOx3q1h_n3_i9
+  constructor
+  · exact nliOx3q1h_n4_i9
+  constructor
+  · exact nliOx3q1h_n0_i10
+  constructor
+  · exact nliOx3q1h_n1_i10
+  constructor
+  · exact nliOx3q1h_n2_i10
+  constructor
+  · exact nliOx3q1h_n3_i10
+  constructor
+  · exact nliOx3q1h_n4_i10
+  constructor
+  · exact nliOx3q1h_n0_i11
+  constructor
+  · exact nliOx3q1h_n1_i11
+  constructor
+  · exact nliOx3q1h_n2_i11
+  constructor
+  · exact nliOx3q1h_n3_i11
+  constructor
+  · exact nliOx3q1h_n4_i11
+  constructor
+  · exact nliOx3q1h_n0_i12
+  constructor
+  · exact nliOx3q1h_n1_i12
+  constructor
+  · exact nliOx3q1h_n2_i12
+  constructor
+  · exact nliOx3q1h_n3_i12
+  constructor
+  · exact nliOx3q1h_n4_i12
+  constructor
+  · exact nliOx3q1h_n0_i13
+  constructor
+  · exact nliOx3q1h_n1_i13
+  constructor
+  · exact nliOx3q1h_n2_i13
+  constructor
+  · exact nliOx3q1h_n3_i13
+  constructor
+  · exact nliOx3q1h_n4_i13
+  constructor
+  · exact nliOx3q1h_n0_i14
+  constructor
+  · exact nliOx3q1h_n1_i14
+  constructor
+  · exact nliOx3q1h_n2_i14
+  constructor
+  · exact nliOx3q1h_n3_i14
+  constructor
+  · exact nliOx3q1h_n4_i14
+  constructor
+  · exact nliOx3q1h_n0_i15
+  constructor
+  · exact nliOx3q1h_n1_i15
+  constructor
+  · exact nliOx3q1h_n2_i15
+  constructor
+  · exact nliOx3q1h_n3_i15
+  constructor
+  · exact nliOx3q1h_n4_i15
+  constructor
+  · exact nliOx3q1h_n0_i16
+  constructor
+  · exact nliOx3q1h_n1_i16
+  constructor
+  · exact nliOx3q1h_n2_i16
+  constructor
+  · exact nliOx3q1h_n3_i16
+  constructor
+  · exact nliOx3q1h_n4_i16
+  constructor
+  · exact nliOx3q1h_n0_i17
+  constructor
+  · exact nliOx3q1h_n1_i17
+  constructor
+  · exact nliOx3q1h_n2_i17
+  constructor
+  · exact nliOx3q1h_n3_i17
+  constructor
+  · exact nliOx3q1h_n4_i17
+  constructor
+  · exact nliOx3q1h_n0_i18
+  constructor
+  · exact nliOx3q1h_n1_i18
+  constructor
+  · exact nliOx3q1h_n2_i18
+  constructor
+  · exact nliOx3q1h_n3_i18
+  constructor
+  · exact nliOx3q1h_n4_i18
+  constructor
+  · exact nliOx3q1h_n0_i19
+  constructor
+  · exact nliOx3q1h_n1_i19
+  constructor
+  · exact nliOx3q1h_n2_i19
+  constructor
+  · exact nliOx3q1h_n3_i19
+  constructor
+  · exact nliOx3q1h_n4_i19
+  constructor
+  · exact nliOx3q1h_n0_i20
+  constructor
+  · exact nliOx3q1h_n1_i20
+  constructor
+  · exact nliOx3q1h_n2_i20
+  constructor
+  · exact nliOx3q1h_n3_i20
+  constructor
+  · exact nliOx3q1h_n4_i20
+  constructor
+  · exact nliOx3q1h_n0_i21
+  constructor
+  · exact nliOx3q1h_n1_i21
+  constructor
+  · exact nliOx3q1h_n2_i21
+  constructor
+  · exact nliOx3q1h_n3_i21
+  constructor
+  · exact nliOx3q1h_n4_i21
+  constructor
+  · exact nliOx3q1h_n0_i22
+  constructor
+  · exact nliOx3q1h_n1_i22
+  constructor
+  · exact nliOx3q1h_n2_i22
+  constructor
+  · exact nliOx3q1h_n3_i22
+  constructor
+  · exact nliOx3q1h_n4_i22
+  constructor
+  · exact nliOx3q1h_n0_i23
+  constructor
+  · exact nliOx3q1h_n1_i23
+  constructor
+  · exact nliOx3q1h_n2_i23
+  constructor
+  · exact nliOx3q1h_n3_i23
+  constructor
+  · exact nliOx3q1h_n4_i23
+  constructor
+  · exact nliOx3q1h_n0_i24
+  constructor
+  · exact nliOx3q1h_n1_i24
+  constructor
+  · exact nliOx3q1h_n2_i24
+  constructor
+  · exact nliOx3q1h_n3_i24
+  constructor
+  · exact nliOx3q1h_n4_i24
+  constructor
+  · exact nliOx3q1h_n0_i25
+  constructor
+  · exact nliOx3q1h_n1_i25
+  constructor
+  · exact nliOx3q1h_n2_i25
+  constructor
+  · exact nliOx3q1h_n3_i25
+  constructor
+  · exact nliOx3q1h_n4_i25
+  constructor
+  · exact nliOx3q1h_n0_i26
+  constructor
+  · exact nliOx3q1h_n1_i26
+  constructor
+  · exact nliOx3q1h_n2_i26
+  constructor
+  · exact nliOx3q1h_n3_i26
+  constructor
+  · exact nliOx3q1h_n4_i26
+  constructor
+  · exact nliOx3q1h_n0_i27
+  constructor
+  · exact nliOx3q1h_n1_i27
+  constructor
+  · exact nliOx3q1h_n2_i27
+  constructor
+  · exact nliOx3q1h_n3_i27
+  constructor
+  · exact nliOx3q1h_n4_i27
+  constructor
+  · exact nliOx3q1h_n0_i28
+  constructor
+  · exact nliOx3q1h_n1_i28
+  constructor
+  · exact nliOx3q1h_n2_i28
+  constructor
+  · exact nliOx3q1h_n3_i28
+  constructor
+  · exact nliOx3q1h_n4_i28
+  constructor
+  · exact nliOx3q1h_n0_i29
+  constructor
+  · exact nliOx3q1h_n1_i29
+  constructor
+  · exact nliOx3q1h_n2_i29
+  constructor
+  · exact nliOx3q1h_n3_i29
+  constructor
+  · exact nliOx3q1h_n4_i29
+  constructor
+  · exact nliOx3q1h_n0_i30
+  constructor
+  · exact nliOx3q1h_n1_i30
+  constructor
+  · exact nliOx3q1h_n2_i30
+  constructor
+  · exact nliOx3q1h_n3_i30
+  constructor
+  · exact nliOx3q1h_n4_i30
+  constructor
+  · exact nliOx3q1h_n0_i31
+  constructor
+  · exact nliOx3q1h_n1_i31
+  constructor
+  · exact nliOx3q1h_n2_i31
+  constructor
+  · exact nliOx3q1h_n3_i31
+  constructor
+  · exact nliOx3q1h_n4_i31
+  constructor
+  · exact nliOx3q1h_n0_i32
+  constructor
+  · exact nliOx3q1h_n1_i32
+  constructor
+  · exact nliOx3q1h_n2_i32
+  constructor
+  · exact nliOx3q1h_n3_i32
+  constructor
+  · exact nliOx3q1h_n4_i32
+  constructor
+  · exact nliOx3q1h_n0_i33
+  constructor
+  · exact nliOx3q1h_n1_i33
+  constructor
+  · exact nliOx3q1h_n2_i33
+  constructor
+  · exact nliOx3q1h_n3_i33
+  constructor
+  · exact nliOx3q1h_n4_i33
+  constructor
+  · exact nliOx3q1h_n0_i34
+  constructor
+  · exact nliOx3q1h_n1_i34
+  constructor
+  · exact nliOx3q1h_n2_i34
+  constructor
+  · exact nliOx3q1h_n3_i34
+  constructor
+  · exact nliOx3q1h_n4_i34
+  constructor
+  · exact nliOx3q1h_n0_i35
+  constructor
+  · exact nliOx3q1h_n1_i35
+  constructor
+  · exact nliOx3q1h_n2_i35
+  constructor
+  · exact nliOx3q1h_n3_i35
+  constructor
+  · exact nliOx3q1h_n4_i35
+  constructor
+  · exact nliOx3q1h_n0_i36
+  constructor
+  · exact nliOx3q1h_n1_i36
+  constructor
+  · exact nliOx3q1h_n2_i36
+  constructor
+  · exact nliOx3q1h_n3_i36
+  constructor
+  · exact nliOx3q1h_n4_i36
+  constructor
+  · exact nliOx3q1h_n0_i37
+  constructor
+  · exact nliOx3q1h_n1_i37
+  constructor
+  · exact nliOx3q1h_n2_i37
+  constructor
+  · exact nliOx3q1h_n3_i37
+  constructor
+  · exact nliOx3q1h_n4_i37
+  constructor
+  · exact nliOx3q1h_n0_i38
+  constructor
+  · exact nliOx3q1h_n1_i38
+  constructor
+  · exact nliOx3q1h_n2_i38
+  constructor
+  · exact nliOx3q1h_n3_i38
+  constructor
+  · exact nliOx3q1h_n4_i38
+  constructor
+  · exact nliOx3q1h_n0_i39
+  constructor
+  · exact nliOx3q1h_n1_i39
+  constructor
+  · exact nliOx3q1h_n2_i39
+  constructor
+  · exact nliOx3q1h_n3_i39
+  constructor
+  · exact nliOx3q1h_n4_i39
+  constructor
+  · exact nliOx3q1h_n0_i40
+  constructor
+  · exact nliOx3q1h_n1_i40
+  constructor
+  · exact nliOx3q1h_n2_i40
+  constructor
+  · exact nliOx3q1h_n3_i40
+  constructor
+  · exact nliOx3q1h_n4_i40
+  constructor
+  · exact nliOx3q1h_n0_i41
+  constructor
+  · exact nliOx3q1h_n1_i41
+  constructor
+  · exact nliOx3q1h_n2_i41
+  constructor
+  · exact nliOx3q1h_n3_i41
+  constructor
+  · exact nliOx3q1h_n4_i41
+  constructor
+  · exact nliOx3q1h_n0_i42
+  constructor
+  · exact nliOx3q1h_n1_i42
+  constructor
+  · exact nliOx3q1h_n2_i42
+  constructor
+  · exact nliOx3q1h_n3_i42
+  constructor
+  · exact nliOx3q1h_n4_i42
+  constructor
+  · exact nliOx3q1h_n0_i43
+  constructor
+  · exact nliOx3q1h_n1_i43
+  constructor
+  · exact nliOx3q1h_n2_i43
+  constructor
+  · exact nliOx3q1h_n3_i43
+  constructor
+  · exact nliOx3q1h_n4_i43
+  constructor
+  · exact nliOx3q1h_n0_i44
+  constructor
+  · exact nliOx3q1h_n1_i44
+  constructor
+  · exact nliOx3q1h_n2_i44
+  constructor
+  · exact nliOx3q1h_n3_i44
+  constructor
+  · exact nliOx3q1h_n4_i44
+  constructor
+  · exact nliOx3q1h_n0_i45
+  constructor
+  · exact nliOx3q1h_n1_i45
+  constructor
+  · exact nliOx3q1h_n2_i45
+  constructor
+  · exact nliOx3q1h_n3_i45
+  · exact nliOx3q1h_n4_i45
 
 /-- 中层骨架 2'：ox3q1h 注册表侧（merge_ineq.hl:78-92 清单，n 主 i 次序
 230 条，IdLists.lean:131-361）。
@@ -1665,6 +2824,346 @@ theorem nliOx3q1hIds : AllCertified ox3q1hIds := sorry
 /-! #### 分量 3/6 `main_nonlinear_terminal_v11`（109 条 Main_estimate 标签；
 993 条主体） -/
 
+/-! **直挂债拆条（direct-split-w1，2026-11-30）——分量 3/6
+`nliMainNonlinearTerminalV11` 的 109 条 per-id 子债。陈述 = `mainEstimate_*`
+（LA1:1356-1902 具名语句债，`get_main_nonlinear` 109 显式分支 ↔
+`mainNonlinearTerminalV11Ids_t11` ↔ `IdLists.mainNonlinearTerminalV11Ids` 三方
+109↔109↔109 精确双射（本车道实测复算；campaign §1.3 编排者复核同判）。
+注意：任务书口径「registry 100/109」实为 Ids 侧查表覆盖——109 条 id 中仅
+9 条在 `lpIneqTable`（LP 共享），其余 100 条 `CertifiedIneqHolds` 走
+else-True 回落（Ids 侧骨架 VACUOUS，campaign §1.1）——本车道不动 Ids 侧
+（仍 sorry）。LP-shared 逐键见 SPLIT_MAP.tsv 注 LP-shared（各自在 LP 块有
+对应 `nliLp_*` 子债）。
+接口预留（收尾车道，本车道不证明）：**3 MATH**（campaign §1.9 余量已测、64 顶点
+枚举即完整证明）= 本块见 MATH 注记的 3 条；**补粘** = 见 GLUE 注记的 2 条
+（4717061266 / 8405387449）。 -/
+/-- mainEstimate 支 1/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_2125338128 : mainEstimate_2125338128 := sorry
+
+/-- mainEstimate 支 2/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_2445657182 : mainEstimate_2445657182 := sorry
+
+/-- mainEstimate 支 3/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_9096461391 : mainEstimate_9096461391 := sorry
+
+/-- mainEstimate 支 4/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_8495326405 : mainEstimate_8495326405 := sorry
+
+/-- mainEstimate 支 5/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_OMKYNLT_3336871894 : mainEstimate_OMKYNLT_3336871894 := sorry
+
+/-- mainEstimate 支 6/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_5541487347 : mainEstimate_5541487347 := sorry
+
+/-- mainEstimate 支 7/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_6833979866 : mainEstimate_6833979866 := sorry
+
+/-- mainEstimate 支 8/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_4010906068 : mainEstimate_4010906068 := sorry
+
+/-- mainEstimate 支 9/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7881254908 : mainEstimate_7881254908 := sorry
+
+/-- mainEstimate 支 10/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_5026777310a : mainEstimate_5026777310a := sorry
+
+/-- mainEstimate 支 11/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_5405130650 : mainEstimate_5405130650 := sorry
+
+/-- mainEstimate 支 12/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_3603097872 : mainEstimate_3603097872 := sorry
+
+/-- mainEstimate 支 13/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_2468307358 : mainEstimate_2468307358 := sorry
+
+/-- mainEstimate 支 14/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_2171548893 : mainEstimate_2171548893 := sorry
+
+/-- mainEstimate 支 15/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_4680581274_delta_top_issue : mainEstimate_4680581274_delta_top_issue := sorry
+
+/-- mainEstimate 支 16/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_4680581274_delta_issue_cayleyR : mainEstimate_4680581274_delta_issue_cayleyR := sorry
+
+/-- mainEstimate 支 17/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_4680581274_delta_issue_cayleytr : mainEstimate_4680581274_delta_issue_cayleytr := sorry
+
+/-- mainEstimate 支 18/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_4680581274_delta_issue_cayleytr0 : mainEstimate_4680581274_delta_issue_cayleytr0 := sorry
+
+/-- mainEstimate 支 19/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_4680581274_2x : mainEstimate_4680581274_2x := sorry
+
+/-- mainEstimate 支 20/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_4680581274_1x : mainEstimate_4680581274_1x := sorry
+
+/-- mainEstimate 支 21/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_5550839403_delta : mainEstimate_5550839403_delta := sorry
+
+/-- mainEstimate 支 22/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_5550839403 : mainEstimate_5550839403 := sorry
+
+/-- mainEstimate 支 23/109（terminal.hl 清单序）；接口预留 补粘：证书在库 40,785 叶/498 分片（未粘，接线即用）. -/
+theorem nliT11_8405387449 : mainEstimate_8405387449 := sorry
+
+/-- mainEstimate 支 24/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_9368433105 : mainEstimate_9368433105 := sorry
+
+/-- mainEstimate 支 25/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_5557288534_delta : mainEstimate_5557288534_delta := sorry
+
+/-- mainEstimate 支 26/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_5557288534 : mainEstimate_5557288534 := sorry
+
+/-- mainEstimate 支 27/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_1348932091_delta : mainEstimate_1348932091_delta := sorry
+
+/-- mainEstimate 支 28/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_1348932091 : mainEstimate_1348932091 := sorry
+
+/-- mainEstimate 支 29/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_2073661826 : mainEstimate_2073661826 := sorry
+
+/-- mainEstimate 支 30/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
+theorem nliT11_6184614449 : mainEstimate_6184614449 := sorry
+
+/-- mainEstimate 支 31/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_5202826650_a : mainEstimate_5202826650_a := sorry
+
+/-- mainEstimate 支 32/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
+theorem nliT11_4821120729 : mainEstimate_4821120729 := sorry
+
+/-- mainEstimate 支 33/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
+theorem nliT11_8631418063 : mainEstimate_8631418063 := sorry
+
+/-- mainEstimate 支 34/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
+theorem nliT11_8346775862 : mainEstimate_8346775862 := sorry
+
+/-- mainEstimate 支 35/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
+theorem nliT11_6762190381 : mainEstimate_6762190381 := sorry
+
+/-- mainEstimate 支 36/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_4_4_4 : mainEstimate_7550003505_4_4_4 := sorry
+
+/-- mainEstimate 支 37/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_3_4_4 : mainEstimate_7550003505_3_4_4 := sorry
+
+/-- mainEstimate 支 38/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_3_3_4 : mainEstimate_7550003505_3_3_4 := sorry
+
+/-- mainEstimate 支 39/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_3_3_3 : mainEstimate_7550003505_3_3_3 := sorry
+
+/-- mainEstimate 支 40/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_2_4_4 : mainEstimate_7550003505_2_4_4 := sorry
+
+/-- mainEstimate 支 41/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_2_3_4 : mainEstimate_7550003505_2_3_4 := sorry
+
+/-- mainEstimate 支 42/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_2_3_3 : mainEstimate_7550003505_2_3_3 := sorry
+
+/-- mainEstimate 支 43/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_2_2_4 : mainEstimate_7550003505_2_2_4 := sorry
+
+/-- mainEstimate 支 44/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_2_2_3 : mainEstimate_7550003505_2_2_3 := sorry
+
+/-- mainEstimate 支 45/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_2_2_2 : mainEstimate_7550003505_2_2_2 := sorry
+
+/-- mainEstimate 支 46/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_1_4_4 : mainEstimate_7550003505_1_4_4 := sorry
+
+/-- mainEstimate 支 47/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_1_3_4 : mainEstimate_7550003505_1_3_4 := sorry
+
+/-- mainEstimate 支 48/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_1_3_3 : mainEstimate_7550003505_1_3_3 := sorry
+
+/-- mainEstimate 支 49/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_1_2_4 : mainEstimate_7550003505_1_2_4 := sorry
+
+/-- mainEstimate 支 50/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_1_2_3 : mainEstimate_7550003505_1_2_3 := sorry
+
+/-- mainEstimate 支 51/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_1_2_2 : mainEstimate_7550003505_1_2_2 := sorry
+
+/-- mainEstimate 支 52/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_1_1_4 : mainEstimate_7550003505_1_1_4 := sorry
+
+/-- mainEstimate 支 53/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_1_1_3 : mainEstimate_7550003505_1_1_3 := sorry
+
+/-- mainEstimate 支 54/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_1_1_2 : mainEstimate_7550003505_1_1_2 := sorry
+
+/-- mainEstimate 支 55/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_1_1_1 : mainEstimate_7550003505_1_1_1 := sorry
+
+/-- mainEstimate 支 56/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_4_4 : mainEstimate_7550003505_0_4_4 := sorry
+
+/-- mainEstimate 支 57/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_3_4 : mainEstimate_7550003505_0_3_4 := sorry
+
+/-- mainEstimate 支 58/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_3_3 : mainEstimate_7550003505_0_3_3 := sorry
+
+/-- mainEstimate 支 59/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_2_4 : mainEstimate_7550003505_0_2_4 := sorry
+
+/-- mainEstimate 支 60/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_2_3 : mainEstimate_7550003505_0_2_3 := sorry
+
+/-- mainEstimate 支 61/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_2_2 : mainEstimate_7550003505_0_2_2 := sorry
+
+/-- mainEstimate 支 62/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_1_4 : mainEstimate_7550003505_0_1_4 := sorry
+
+/-- mainEstimate 支 63/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_1_3 : mainEstimate_7550003505_0_1_3 := sorry
+
+/-- mainEstimate 支 64/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_1_2 : mainEstimate_7550003505_0_1_2 := sorry
+
+/-- mainEstimate 支 65/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_1_1 : mainEstimate_7550003505_0_1_1 := sorry
+
+/-- mainEstimate 支 66/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_0_4 : mainEstimate_7550003505_0_0_4 := sorry
+
+/-- mainEstimate 支 67/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_0_3 : mainEstimate_7550003505_0_0_3 := sorry
+
+/-- mainEstimate 支 68/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_0_2 : mainEstimate_7550003505_0_0_2 := sorry
+
+/-- mainEstimate 支 69/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_0_1 : mainEstimate_7550003505_0_0_1 := sorry
+
+/-- mainEstimate 支 70/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7550003505_0_0_0 : mainEstimate_7550003505_0_0_0 := sorry
+
+/-- mainEstimate 支 71/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_5744538693 : mainEstimate_5744538693 := sorry
+
+/-- mainEstimate 支 72/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7823243247 : mainEstimate_7823243247 := sorry
+
+/-- mainEstimate 支 73/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_9692636487 : mainEstimate_9692636487 := sorry
+
+/-- mainEstimate 支 74/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_6877738680 : mainEstimate_6877738680 := sorry
+
+/-- mainEstimate 支 75/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7439076204 : mainEstimate_7439076204 := sorry
+
+/-- mainEstimate 支 76/109（terminal.hl 清单序）；接口预留 MATH-REDUCE：645 slab deltaY（64 顶点枚举，campaign §1.9 MATH-REDUCE）. -/
+theorem nliT11_6459846571 : mainEstimate_6459846571 := sorry
+
+/-- mainEstimate 支 77/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_1008824382 : mainEstimate_1008824382 := sorry
+
+/-- mainEstimate 支 78/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_8875146520 : mainEstimate_8875146520 := sorry
+
+/-- mainEstimate 支 79/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_1586903463 : mainEstimate_1586903463 := sorry
+
+/-- mainEstimate 支 80/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_1948775510 : mainEstimate_1948775510 := sorry
+
+/-- mainEstimate 支 81/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_5708641738 : mainEstimate_5708641738 := sorry
+
+/-- mainEstimate 支 82/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_2565248885 : mainEstimate_2565248885 := sorry
+
+/-- mainEstimate 支 83/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_5429238960 : mainEstimate_5429238960 := sorry
+
+/-- mainEstimate 支 84/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_2320951108 : mainEstimate_2320951108 := sorry
+
+/-- mainEstimate 支 85/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7997589055 : mainEstimate_7997589055 := sorry
+
+/-- mainEstimate 支 86/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_5546286427 : mainEstimate_5546286427 := sorry
+
+/-- mainEstimate 支 87/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7903347843 : mainEstimate_7903347843 := sorry
+
+/-- mainEstimate 支 88/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_3665919985 : mainEstimate_3665919985 := sorry
+
+/-- mainEstimate 支 89/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_6601228004 : mainEstimate_6601228004 := sorry
+
+/-- mainEstimate 支 90/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_3078028960 : mainEstimate_3078028960 := sorry
+
+/-- mainEstimate 支 91/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_1347067436 : mainEstimate_1347067436 := sorry
+
+/-- mainEstimate 支 92/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_2314572187 : mainEstimate_2314572187 := sorry
+
+/-- mainEstimate 支 93/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7796879304 : mainEstimate_7796879304 := sorry
+
+/-- mainEstimate 支 94/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_6789182745 : mainEstimate_6789182745 := sorry
+
+/-- mainEstimate 支 95/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_4887115291 : mainEstimate_4887115291 := sorry
+
+/-- mainEstimate 支 96/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_7175074394 : mainEstimate_7175074394 := sorry
+
+/-- mainEstimate 支 97/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_2485876245b : mainEstimate_2485876245b := sorry
+
+/-- mainEstimate 支 98/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_2485876245a : mainEstimate_2485876245a := sorry
+
+/-- mainEstimate 支 99/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_4559601669b : mainEstimate_4559601669b := sorry
+
+/-- mainEstimate 支 100/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_4559601669 : mainEstimate_4559601669 := sorry
+
+/-- mainEstimate 支 101/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_1117202051 : mainEstimate_1117202051 := sorry
+
+/-- mainEstimate 支 102/109（terminal.hl 清单序）；接口预留 MATH-REDUCE：num1 顶点极小 +52.512319（campaign §1.9 MATH-REDUCE）. -/
+theorem nliT11_6843920790 : mainEstimate_6843920790 := sorry
+
+/-- mainEstimate 支 103/109（terminal.hl 清单序）；接口预留 MATH-REDUCE：num1 顶点极小 +11.734635（campaign §1.9 MATH-REDUCE）. -/
+theorem nliT11_4828966562 : mainEstimate_4828966562 := sorry
+
+/-- mainEstimate 支 104/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
+theorem nliT11_1834976363 : mainEstimate_1834976363 := sorry
+
+/-- mainEstimate 支 105/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
+theorem nliT11_9563139965_f : mainEstimate_9563139965_f := sorry
+
+/-- mainEstimate 支 106/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
+theorem nliT11_9563139965_e : mainEstimate_9563139965_e := sorry
+
+/-- mainEstimate 支 107/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
+theorem nliT11_9563139965_d : mainEstimate_9563139965_d := sorry
+
+/-- mainEstimate 支 108/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
+theorem nliT11_5691615370 : mainEstimate_5691615370 := sorry
+
+/-- mainEstimate 支 109/109（terminal.hl 清单序）；接口预留 补粘：证书在库 Cases.C4717061266（补粘合引理）. -/
+theorem nliT11_4717061266 : mainEstimate_4717061266 := sorry
+
 /-- 中层骨架 3：HOL `main_nonlinear_terminal_v11`（terminal.hl:24-44；
 LocalAuto1.lean:975 `sorry` 型 opaque def）接口分量本体。
 可见盒形锚 = `LocalAnchors.MainNonlinearTerminalV11`（`2 ≤ y1..y3 ≤ 2*h0 ∧
@@ -1674,7 +3173,229 @@ cstab ≤ y4 ≤ 3.915 ∧ y5 = y6 = 2`）；消费链 `JEJTVGB_p16_discharged`�
 闭包 B=112/124 为展开式资产。
 -- NEEDS: ①terminal.hl 本体按 109 条清单展开（取代 LA1 opaque def）；
 ②109 条逐条证书（`4717061266` 在库 Cases.C4717061266，补粘合）。 -/
-theorem nliMainNonlinearTerminalV11 : main_nonlinear_terminal_v11 := sorry
+theorem nliMainNonlinearTerminalV11 : main_nonlinear_terminal_v11 := by
+  intro id hid
+  unfold mainNonlinearTerminalV11Ids_t11 at hid
+  simp only [List.mem_cons] at hid
+  rcases hid with rfl | hid
+  · exact nliT11_2125338128
+  rcases hid with rfl | hid
+  · exact nliT11_2445657182
+  rcases hid with rfl | hid
+  · exact nliT11_9096461391
+  rcases hid with rfl | hid
+  · exact nliT11_8495326405
+  rcases hid with rfl | hid
+  · exact nliT11_OMKYNLT_3336871894
+  rcases hid with rfl | hid
+  · exact nliT11_5541487347
+  rcases hid with rfl | hid
+  · exact nliT11_6833979866
+  rcases hid with rfl | hid
+  · exact nliT11_4010906068
+  rcases hid with rfl | hid
+  · exact nliT11_7881254908
+  rcases hid with rfl | hid
+  · exact nliT11_5026777310a
+  rcases hid with rfl | hid
+  · exact nliT11_5405130650
+  rcases hid with rfl | hid
+  · exact nliT11_3603097872
+  rcases hid with rfl | hid
+  · exact nliT11_2468307358
+  rcases hid with rfl | hid
+  · exact nliT11_2171548893
+  rcases hid with rfl | hid
+  · exact nliT11_4680581274_delta_top_issue
+  rcases hid with rfl | hid
+  · exact nliT11_4680581274_delta_issue_cayleyR
+  rcases hid with rfl | hid
+  · exact nliT11_4680581274_delta_issue_cayleytr
+  rcases hid with rfl | hid
+  · exact nliT11_4680581274_delta_issue_cayleytr0
+  rcases hid with rfl | hid
+  · exact nliT11_4680581274_2x
+  rcases hid with rfl | hid
+  · exact nliT11_4680581274_1x
+  rcases hid with rfl | hid
+  · exact nliT11_5550839403_delta
+  rcases hid with rfl | hid
+  · exact nliT11_5550839403
+  rcases hid with rfl | hid
+  · exact nliT11_8405387449
+  rcases hid with rfl | hid
+  · exact nliT11_9368433105
+  rcases hid with rfl | hid
+  · exact nliT11_5557288534_delta
+  rcases hid with rfl | hid
+  · exact nliT11_5557288534
+  rcases hid with rfl | hid
+  · exact nliT11_1348932091_delta
+  rcases hid with rfl | hid
+  · exact nliT11_1348932091
+  rcases hid with rfl | hid
+  · exact nliT11_2073661826
+  rcases hid with rfl | hid
+  · exact nliT11_6184614449
+  rcases hid with rfl | hid
+  · exact nliT11_5202826650_a
+  rcases hid with rfl | hid
+  · exact nliT11_4821120729
+  rcases hid with rfl | hid
+  · exact nliT11_8631418063
+  rcases hid with rfl | hid
+  · exact nliT11_8346775862
+  rcases hid with rfl | hid
+  · exact nliT11_6762190381
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_4_4_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_3_4_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_3_3_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_3_3_3
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_2_4_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_2_3_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_2_3_3
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_2_2_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_2_2_3
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_2_2_2
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_1_4_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_1_3_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_1_3_3
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_1_2_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_1_2_3
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_1_2_2
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_1_1_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_1_1_3
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_1_1_2
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_1_1_1
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_4_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_3_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_3_3
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_2_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_2_3
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_2_2
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_1_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_1_3
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_1_2
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_1_1
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_0_4
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_0_3
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_0_2
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_0_1
+  rcases hid with rfl | hid
+  · exact nliT11_7550003505_0_0_0
+  rcases hid with rfl | hid
+  · exact nliT11_5744538693
+  rcases hid with rfl | hid
+  · exact nliT11_7823243247
+  rcases hid with rfl | hid
+  · exact nliT11_9692636487
+  rcases hid with rfl | hid
+  · exact nliT11_6877738680
+  rcases hid with rfl | hid
+  · exact nliT11_7439076204
+  rcases hid with rfl | hid
+  · exact nliT11_6459846571
+  rcases hid with rfl | hid
+  · exact nliT11_1008824382
+  rcases hid with rfl | hid
+  · exact nliT11_8875146520
+  rcases hid with rfl | hid
+  · exact nliT11_1586903463
+  rcases hid with rfl | hid
+  · exact nliT11_1948775510
+  rcases hid with rfl | hid
+  · exact nliT11_5708641738
+  rcases hid with rfl | hid
+  · exact nliT11_2565248885
+  rcases hid with rfl | hid
+  · exact nliT11_5429238960
+  rcases hid with rfl | hid
+  · exact nliT11_2320951108
+  rcases hid with rfl | hid
+  · exact nliT11_7997589055
+  rcases hid with rfl | hid
+  · exact nliT11_5546286427
+  rcases hid with rfl | hid
+  · exact nliT11_7903347843
+  rcases hid with rfl | hid
+  · exact nliT11_3665919985
+  rcases hid with rfl | hid
+  · exact nliT11_6601228004
+  rcases hid with rfl | hid
+  · exact nliT11_3078028960
+  rcases hid with rfl | hid
+  · exact nliT11_1347067436
+  rcases hid with rfl | hid
+  · exact nliT11_2314572187
+  rcases hid with rfl | hid
+  · exact nliT11_7796879304
+  rcases hid with rfl | hid
+  · exact nliT11_6789182745
+  rcases hid with rfl | hid
+  · exact nliT11_4887115291
+  rcases hid with rfl | hid
+  · exact nliT11_7175074394
+  rcases hid with rfl | hid
+  · exact nliT11_2485876245b
+  rcases hid with rfl | hid
+  · exact nliT11_2485876245a
+  rcases hid with rfl | hid
+  · exact nliT11_4559601669b
+  rcases hid with rfl | hid
+  · exact nliT11_4559601669
+  rcases hid with rfl | hid
+  · exact nliT11_1117202051
+  rcases hid with rfl | hid
+  · exact nliT11_6843920790
+  rcases hid with rfl | hid
+  · exact nliT11_4828966562
+  rcases hid with rfl | hid
+  · exact nliT11_1834976363
+  rcases hid with rfl | hid
+  · exact nliT11_9563139965_f
+  rcases hid with rfl | hid
+  · exact nliT11_9563139965_e
+  rcases hid with rfl | hid
+  · exact nliT11_9563139965_d
+  rcases hid with rfl | hid
+  · exact nliT11_5691615370
+  rcases hid with rfl | hid
+  · exact nliT11_4717061266
+  cases hid
 
 /-- 中层骨架 3'：Main_estimate 注册表侧（terminal.hl:24-44 清单，109 条，
 IdLists.lean:368-477；含 4680581274 delta 族、7550003505 全 5³ 族、
@@ -1685,6 +3406,393 @@ theorem nliMainNonlinearTerminalV11Ids : AllCertified mainNonlinearTerminalV11Id
 
 /-! #### 分量 4/6 `LpIneqs`（127 条；the_main_statement.hl:29-45） -/
 
+/-! **直挂债拆条（direct-split-w1，2026-11-30）——分量 4/6 `nliLpIneqs` 的
+127 条 per-id 子债。陈述 = `CertifiedIneqHolds "<id>"`（= `lpIneqProp`，查表
+`lpIneqTable`（LpIneqProps.lean:1471，127 键 rfl 钉死）命中键；
+`lpIneqs_domain_covered` 真证 `False` 回落对 LP 域不可达——每条都是注册表真实
+语句，禁 True 占位）。id 顺序 = `lpIneqsIds`（IdLists.lean:484-611）。28 条
+kcblrqc 共享 id（IdLists.lean:680-684）亦在本块内逐键具名。 -/
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[0]）。 -/
+theorem nliLp_6184614449 : CertifiedIneqHolds "6184614449" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[1]）。 -/
+theorem nliLp_4821120729 : CertifiedIneqHolds "4821120729" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[2]）。 -/
+theorem nliLp_8631418063 : CertifiedIneqHolds "8631418063" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[3]）。 -/
+theorem nliLp_8346775862 : CertifiedIneqHolds "8346775862" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[4]）。 -/
+theorem nliLp_6762190381 : CertifiedIneqHolds "6762190381" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[5]）。 -/
+theorem nliLp_3137600529 : CertifiedIneqHolds "3137600529" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[6]）。 -/
+theorem nliLp_6284721194 : CertifiedIneqHolds "6284721194" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[7]）。 -/
+theorem nliLp_9185711902 : CertifiedIneqHolds "9185711902" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[8]）。 -/
+theorem nliLp_6725783616 : CertifiedIneqHolds "6725783616" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[9]）。 -/
+theorem nliLp_1248932983 : CertifiedIneqHolds "1248932983" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[10]）。 -/
+theorem nliLp_1836408787 : CertifiedIneqHolds "1836408787" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[11]）。 -/
+theorem nliLp_5943578801 : CertifiedIneqHolds "5943578801" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[12]）。 -/
+theorem nliLp_2763799127 : CertifiedIneqHolds "2763799127" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[13]）。 -/
+theorem nliLp_4306175952 : CertifiedIneqHolds "4306175952" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[14]）。 -/
+theorem nliLp_2923748598 : CertifiedIneqHolds "2923748598" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[15]）。 -/
+theorem nliLp_6410081357 : CertifiedIneqHolds "6410081357" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[16]）。 -/
+theorem nliLp_7316455966 : CertifiedIneqHolds "7316455966" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[17]）。 -/
+theorem nliLp_3425739813 : CertifiedIneqHolds "3425739813" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[18]）。 -/
+theorem nliLp_5756588587 : CertifiedIneqHolds "5756588587" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[19]）。 -/
+theorem nliLp_4222324842 : CertifiedIneqHolds "4222324842" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[20]）。 -/
+theorem nliLp_9641946727 : CertifiedIneqHolds "9641946727" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[21]）。 -/
+theorem nliLp_2390583444 : CertifiedIneqHolds "2390583444" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[22]）。 -/
+theorem nliLp_7291663656 : CertifiedIneqHolds "7291663656" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[23]）。 -/
+theorem nliLp_6987934000 : CertifiedIneqHolds "6987934000" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[24]）。 -/
+theorem nliLp_7819193535 : CertifiedIneqHolds "7819193535" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[25]）。 -/
+theorem nliLp_8384511215 : CertifiedIneqHolds "8384511215" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[26]）。 -/
+theorem nliLp_4750199435 : CertifiedIneqHolds "4750199435" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[27]）。 -/
+theorem nliLp_1894886027 : CertifiedIneqHolds "1894886027" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[28]）。 -/
+theorem nliLp_5835568093 : CertifiedIneqHolds "5835568093" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[29]）。 -/
+theorem nliLp_4002562507 : CertifiedIneqHolds "4002562507" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[30]）。 -/
+theorem nliLp_7409690040 : CertifiedIneqHolds "7409690040" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[31]）。 -/
+theorem nliLp_9925287433 : CertifiedIneqHolds "9925287433" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[32]）。 -/
+theorem nliLp_4841020453 : CertifiedIneqHolds "4841020453" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[33]）。 -/
+theorem nliLp_3139693500 : CertifiedIneqHolds "3139693500" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[34]）。 -/
+theorem nliLp_3872614111 : CertifiedIneqHolds "3872614111" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[35]）。 -/
+theorem nliLp_4041673283 : CertifiedIneqHolds "4041673283" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[36]）。 -/
+theorem nliLp_1284543870 : CertifiedIneqHolds "1284543870" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[37]）。 -/
+theorem nliLp_6619134733 : CertifiedIneqHolds "6619134733" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[38]）。 -/
+theorem nliLp_8657368829 : CertifiedIneqHolds "8657368829" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[39]）。 -/
+theorem nliLp_7743522046 : CertifiedIneqHolds "7743522046" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[40]）。 -/
+theorem nliLp_5298513205 : CertifiedIneqHolds "5298513205" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[41]）。 -/
+theorem nliLp_3636849632 : CertifiedIneqHolds "3636849632" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[42]）。 -/
+theorem nliLp_6836427086 : CertifiedIneqHolds "6836427086" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[43]）。 -/
+theorem nliLp_2151506422 : CertifiedIneqHolds "2151506422" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[44]）。 -/
+theorem nliLp_181212899_5 : CertifiedIneqHolds "181212899 5" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[45]）。 -/
+theorem nliLp_181212899_4 : CertifiedIneqHolds "181212899 4" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[46]）。 -/
+theorem nliLp_181212899_3 : CertifiedIneqHolds "181212899 3" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[47]）。 -/
+theorem nliLp_181212899_2 : CertifiedIneqHolds "181212899 2" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[48]）。 -/
+theorem nliLp_181212899_1 : CertifiedIneqHolds "181212899 1" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[49]）。 -/
+theorem nliLp_181212899_0 : CertifiedIneqHolds "181212899 0" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[50]）。 -/
+theorem nliLp_8611785756 : CertifiedIneqHolds "8611785756" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[51]）。 -/
+theorem nliLp_8282573160 : CertifiedIneqHolds "8282573160" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[52]）。 -/
+theorem nliLp_4491491732 : CertifiedIneqHolds "4491491732" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[53]）。 -/
+theorem nliLp_1550635295 : CertifiedIneqHolds "1550635295" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[54]）。 -/
+theorem nliLp_9229542852 : CertifiedIneqHolds "9229542852" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[55]）。 -/
+theorem nliLp_1085358243 : CertifiedIneqHolds "1085358243" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[56]）。 -/
+theorem nliLp_3566713650 : CertifiedIneqHolds "3566713650" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[57]）。 -/
+theorem nliLp_7718591733 : CertifiedIneqHolds "7718591733" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[58]）。 -/
+theorem nliLp_7863247282 : CertifiedIneqHolds "7863247282" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[59]）。 -/
+theorem nliLp_1642527039 : CertifiedIneqHolds "1642527039" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[60]）。 -/
+theorem nliLp_4840774900 : CertifiedIneqHolds "4840774900" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[61]）。 -/
+theorem nliLp_5451229371 : CertifiedIneqHolds "5451229371" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[62]）。 -/
+theorem nliLp_6224332984 : CertifiedIneqHolds "6224332984" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[63]）。 -/
+theorem nliLp_7761782916 : CertifiedIneqHolds "7761782916" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[64]）。 -/
+theorem nliLp_9291937879 : CertifiedIneqHolds "9291937879" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[65]）。 -/
+theorem nliLp_9225295803 : CertifiedIneqHolds "9225295803" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[66]）。 -/
+theorem nliLp_7931207804 : CertifiedIneqHolds "7931207804" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[67]）。 -/
+theorem nliLp_2563100177 : CertifiedIneqHolds "2563100177" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[68]）。 -/
+theorem nliLp_5760733457 : CertifiedIneqHolds "5760733457" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[69]）。 -/
+theorem nliLp_8082208587 : CertifiedIneqHolds "8082208587" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[70]）。 -/
+theorem nliLp_9756015945 : CertifiedIneqHolds "9756015945" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[71]）。 -/
+theorem nliLp_9251360200 : CertifiedIneqHolds "9251360200" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[72]）。 -/
+theorem nliLp_5000076558 : CertifiedIneqHolds "5000076558" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[73]）。 -/
+theorem nliLp_9922699028 : CertifiedIneqHolds "9922699028" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[74]）。 -/
+theorem nliLp_3318775219 : CertifiedIneqHolds "3318775219" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[75]）。 -/
+theorem nliLp_8248508703 : CertifiedIneqHolds "8248508703" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[76]）。 -/
+theorem nliLp_6988401556 : CertifiedIneqHolds "6988401556" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[77]）。 -/
+theorem nliLp_9995621667 : CertifiedIneqHolds "9995621667" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[78]）。 -/
+theorem nliLp_9414951439 : CertifiedIneqHolds "9414951439" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[79]）。 -/
+theorem nliLp_3020140039 : CertifiedIneqHolds "3020140039" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[80]）。 -/
+theorem nliLp_5957966880 : CertifiedIneqHolds "5957966880" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[81]）。 -/
+theorem nliLp_3526497018 : CertifiedIneqHolds "3526497018" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[82]）。 -/
+theorem nliLp_4047599236 : CertifiedIneqHolds "4047599236" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[83]）。 -/
+theorem nliLp_7726998381 : CertifiedIneqHolds "7726998381" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[84]）。 -/
+theorem nliLp_7394240696 : CertifiedIneqHolds "7394240696" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[85]）。 -/
+theorem nliLp_1395142356 : CertifiedIneqHolds "1395142356" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[86]）。 -/
+theorem nliLp_4667071578 : CertifiedIneqHolds "4667071578" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[87]）。 -/
+theorem nliLp_8519146937 : CertifiedIneqHolds "8519146937" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[88]）。 -/
+theorem nliLp_3296257235 : CertifiedIneqHolds "3296257235" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[89]）。 -/
+theorem nliLp_5490182221 : CertifiedIneqHolds "5490182221" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[90]）。 -/
+theorem nliLp_5735387903 : CertifiedIneqHolds "5735387903" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[91]）。 -/
+theorem nliLp_9563139965_f : CertifiedIneqHolds "9563139965 f" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[92]）。 -/
+theorem nliLp_9563139965_e : CertifiedIneqHolds "9563139965 e" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[93]）。 -/
+theorem nliLp_9563139965_d : CertifiedIneqHolds "9563139965 d" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[94]）。 -/
+theorem nliLp_5584033259 : CertifiedIneqHolds "5584033259" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[95]）。 -/
+theorem nliLp_5691615370 : CertifiedIneqHolds "5691615370" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[96]）。 -/
+theorem nliLp_3862621143_back : CertifiedIneqHolds "3862621143 back" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[97]）。 -/
+theorem nliLp_3862621143_front : CertifiedIneqHolds "3862621143 front" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[98]）。 -/
+theorem nliLp_3862621143_side : CertifiedIneqHolds "3862621143 side" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[99]）。 -/
+theorem nliLp_8293089898 : CertifiedIneqHolds "8293089898" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[100]）。 -/
+theorem nliLp_2513405547 : CertifiedIneqHolds "2513405547" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[101]）。 -/
+theorem nliLp_6404645741 : CertifiedIneqHolds "6404645741" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[102]）。 -/
+theorem nliLp_1968758929 : CertifiedIneqHolds "1968758929" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[103]）。 -/
+theorem nliLp_6723997360 : CertifiedIneqHolds "6723997360" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[104]）。 -/
+theorem nliLp_3253650737 : CertifiedIneqHolds "3253650737" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[105]）。 -/
+theorem nliLp_8425800388 : CertifiedIneqHolds "8425800388" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[106]）。 -/
+theorem nliLp_4092227918 : CertifiedIneqHolds "4092227918" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[107]）。 -/
+theorem nliLp_4240815464_a_reduced : CertifiedIneqHolds "4240815464 a reduced" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[108]）。 -/
+theorem nliLp_2608321088x : CertifiedIneqHolds "2608321088x" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[109]）。 -/
+theorem nliLp_1611600345x : CertifiedIneqHolds "1611600345x" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[110]）。 -/
+theorem nliLp_2327525027 : CertifiedIneqHolds "2327525027" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[111]）。 -/
+theorem nliLp_3508342905 : CertifiedIneqHolds "3508342905" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[112]）。 -/
+theorem nliLp_5429228381 : CertifiedIneqHolds "5429228381" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[113]）。 -/
+theorem nliLp_9893763499 : CertifiedIneqHolds "9893763499" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[114]）。 -/
+theorem nliLp_8384429938 : CertifiedIneqHolds "8384429938" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[115]）。 -/
+theorem nliLp_6078657299 : CertifiedIneqHolds "6078657299" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[116]）。 -/
+theorem nliLp_6944699408_a_reduced : CertifiedIneqHolds "6944699408 a reduced" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[117]）。 -/
+theorem nliLp_7043724150_a_reduced_v2 : CertifiedIneqHolds "7043724150 a reduced v2" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[118]）。 -/
+theorem nliLp_6170936724 : CertifiedIneqHolds "6170936724" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[119]）。 -/
+theorem nliLp_8673686234_c : CertifiedIneqHolds "8673686234 c" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[120]）。 -/
+theorem nliLp_8673686234_b : CertifiedIneqHolds "8673686234 b" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[121]）。 -/
+theorem nliLp_8673686234_a : CertifiedIneqHolds "8673686234 a" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[122]）。 -/
+theorem nliLp_3287695934 : CertifiedIneqHolds "3287695934" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[123]）。 -/
+theorem nliLp_2570626711 : CertifiedIneqHolds "2570626711" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[124]）。 -/
+theorem nliLp_4652969746_2 : CertifiedIneqHolds "4652969746 2" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[125]）。 -/
+theorem nliLp_4652969746_1 : CertifiedIneqHolds "4652969746 1" := sorry
+
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[126]）。 -/
+theorem nliLp_JNTEFVP_1 : CertifiedIneqHolds "JNTEFVP 1" := sorry
+
 /-- 中层骨架 4：HOL `lp_ineqs` 接口分量的注册表形态 `AllCertified idsLpIneqs`
 （`idsLpIneqs = lpIneqsIds`，127 条；`LpIneqProps.lpIneqTable` 把每条 id
 展开为 ineq.hl 字面命题）。资产状态：**真实但未证**——127 条全部是 G4
@@ -1692,7 +3800,265 @@ theorem nliMainNonlinearTerminalV11Ids : AllCertified mainNonlinearTerminalV11Id
 退化防线：**不得**经任何回落分支平凡闭合；本占位只能由 127 条逐条证书
 消解。`False` 回落对 LP 域不可达由 `lpIneqs_domain_covered` 真证钉死。
 -- NEEDS: 127 条逐条 G4 证书（`nliLpIneqsIds` 仍是同一债务的清单侧形态）。 -/
-theorem nliLpIneqs : LpIneqs := sorry
+theorem nliLpIneqs : LpIneqs := by
+  intro id hid
+  unfold idsLpIneqs lpIneqsIds at hid
+  simp only [List.mem_cons] at hid
+  rcases hid with rfl | hid
+  · exact nliLp_6184614449
+  rcases hid with rfl | hid
+  · exact nliLp_4821120729
+  rcases hid with rfl | hid
+  · exact nliLp_8631418063
+  rcases hid with rfl | hid
+  · exact nliLp_8346775862
+  rcases hid with rfl | hid
+  · exact nliLp_6762190381
+  rcases hid with rfl | hid
+  · exact nliLp_3137600529
+  rcases hid with rfl | hid
+  · exact nliLp_6284721194
+  rcases hid with rfl | hid
+  · exact nliLp_9185711902
+  rcases hid with rfl | hid
+  · exact nliLp_6725783616
+  rcases hid with rfl | hid
+  · exact nliLp_1248932983
+  rcases hid with rfl | hid
+  · exact nliLp_1836408787
+  rcases hid with rfl | hid
+  · exact nliLp_5943578801
+  rcases hid with rfl | hid
+  · exact nliLp_2763799127
+  rcases hid with rfl | hid
+  · exact nliLp_4306175952
+  rcases hid with rfl | hid
+  · exact nliLp_2923748598
+  rcases hid with rfl | hid
+  · exact nliLp_6410081357
+  rcases hid with rfl | hid
+  · exact nliLp_7316455966
+  rcases hid with rfl | hid
+  · exact nliLp_3425739813
+  rcases hid with rfl | hid
+  · exact nliLp_5756588587
+  rcases hid with rfl | hid
+  · exact nliLp_4222324842
+  rcases hid with rfl | hid
+  · exact nliLp_9641946727
+  rcases hid with rfl | hid
+  · exact nliLp_2390583444
+  rcases hid with rfl | hid
+  · exact nliLp_7291663656
+  rcases hid with rfl | hid
+  · exact nliLp_6987934000
+  rcases hid with rfl | hid
+  · exact nliLp_7819193535
+  rcases hid with rfl | hid
+  · exact nliLp_8384511215
+  rcases hid with rfl | hid
+  · exact nliLp_4750199435
+  rcases hid with rfl | hid
+  · exact nliLp_1894886027
+  rcases hid with rfl | hid
+  · exact nliLp_5835568093
+  rcases hid with rfl | hid
+  · exact nliLp_4002562507
+  rcases hid with rfl | hid
+  · exact nliLp_7409690040
+  rcases hid with rfl | hid
+  · exact nliLp_9925287433
+  rcases hid with rfl | hid
+  · exact nliLp_4841020453
+  rcases hid with rfl | hid
+  · exact nliLp_3139693500
+  rcases hid with rfl | hid
+  · exact nliLp_3872614111
+  rcases hid with rfl | hid
+  · exact nliLp_4041673283
+  rcases hid with rfl | hid
+  · exact nliLp_1284543870
+  rcases hid with rfl | hid
+  · exact nliLp_6619134733
+  rcases hid with rfl | hid
+  · exact nliLp_8657368829
+  rcases hid with rfl | hid
+  · exact nliLp_7743522046
+  rcases hid with rfl | hid
+  · exact nliLp_5298513205
+  rcases hid with rfl | hid
+  · exact nliLp_3636849632
+  rcases hid with rfl | hid
+  · exact nliLp_6836427086
+  rcases hid with rfl | hid
+  · exact nliLp_2151506422
+  rcases hid with rfl | hid
+  · exact nliLp_181212899_5
+  rcases hid with rfl | hid
+  · exact nliLp_181212899_4
+  rcases hid with rfl | hid
+  · exact nliLp_181212899_3
+  rcases hid with rfl | hid
+  · exact nliLp_181212899_2
+  rcases hid with rfl | hid
+  · exact nliLp_181212899_1
+  rcases hid with rfl | hid
+  · exact nliLp_181212899_0
+  rcases hid with rfl | hid
+  · exact nliLp_8611785756
+  rcases hid with rfl | hid
+  · exact nliLp_8282573160
+  rcases hid with rfl | hid
+  · exact nliLp_4491491732
+  rcases hid with rfl | hid
+  · exact nliLp_1550635295
+  rcases hid with rfl | hid
+  · exact nliLp_9229542852
+  rcases hid with rfl | hid
+  · exact nliLp_1085358243
+  rcases hid with rfl | hid
+  · exact nliLp_3566713650
+  rcases hid with rfl | hid
+  · exact nliLp_7718591733
+  rcases hid with rfl | hid
+  · exact nliLp_7863247282
+  rcases hid with rfl | hid
+  · exact nliLp_1642527039
+  rcases hid with rfl | hid
+  · exact nliLp_4840774900
+  rcases hid with rfl | hid
+  · exact nliLp_5451229371
+  rcases hid with rfl | hid
+  · exact nliLp_6224332984
+  rcases hid with rfl | hid
+  · exact nliLp_7761782916
+  rcases hid with rfl | hid
+  · exact nliLp_9291937879
+  rcases hid with rfl | hid
+  · exact nliLp_9225295803
+  rcases hid with rfl | hid
+  · exact nliLp_7931207804
+  rcases hid with rfl | hid
+  · exact nliLp_2563100177
+  rcases hid with rfl | hid
+  · exact nliLp_5760733457
+  rcases hid with rfl | hid
+  · exact nliLp_8082208587
+  rcases hid with rfl | hid
+  · exact nliLp_9756015945
+  rcases hid with rfl | hid
+  · exact nliLp_9251360200
+  rcases hid with rfl | hid
+  · exact nliLp_5000076558
+  rcases hid with rfl | hid
+  · exact nliLp_9922699028
+  rcases hid with rfl | hid
+  · exact nliLp_3318775219
+  rcases hid with rfl | hid
+  · exact nliLp_8248508703
+  rcases hid with rfl | hid
+  · exact nliLp_6988401556
+  rcases hid with rfl | hid
+  · exact nliLp_9995621667
+  rcases hid with rfl | hid
+  · exact nliLp_9414951439
+  rcases hid with rfl | hid
+  · exact nliLp_3020140039
+  rcases hid with rfl | hid
+  · exact nliLp_5957966880
+  rcases hid with rfl | hid
+  · exact nliLp_3526497018
+  rcases hid with rfl | hid
+  · exact nliLp_4047599236
+  rcases hid with rfl | hid
+  · exact nliLp_7726998381
+  rcases hid with rfl | hid
+  · exact nliLp_7394240696
+  rcases hid with rfl | hid
+  · exact nliLp_1395142356
+  rcases hid with rfl | hid
+  · exact nliLp_4667071578
+  rcases hid with rfl | hid
+  · exact nliLp_8519146937
+  rcases hid with rfl | hid
+  · exact nliLp_3296257235
+  rcases hid with rfl | hid
+  · exact nliLp_5490182221
+  rcases hid with rfl | hid
+  · exact nliLp_5735387903
+  rcases hid with rfl | hid
+  · exact nliLp_9563139965_f
+  rcases hid with rfl | hid
+  · exact nliLp_9563139965_e
+  rcases hid with rfl | hid
+  · exact nliLp_9563139965_d
+  rcases hid with rfl | hid
+  · exact nliLp_5584033259
+  rcases hid with rfl | hid
+  · exact nliLp_5691615370
+  rcases hid with rfl | hid
+  · exact nliLp_3862621143_back
+  rcases hid with rfl | hid
+  · exact nliLp_3862621143_front
+  rcases hid with rfl | hid
+  · exact nliLp_3862621143_side
+  rcases hid with rfl | hid
+  · exact nliLp_8293089898
+  rcases hid with rfl | hid
+  · exact nliLp_2513405547
+  rcases hid with rfl | hid
+  · exact nliLp_6404645741
+  rcases hid with rfl | hid
+  · exact nliLp_1968758929
+  rcases hid with rfl | hid
+  · exact nliLp_6723997360
+  rcases hid with rfl | hid
+  · exact nliLp_3253650737
+  rcases hid with rfl | hid
+  · exact nliLp_8425800388
+  rcases hid with rfl | hid
+  · exact nliLp_4092227918
+  rcases hid with rfl | hid
+  · exact nliLp_4240815464_a_reduced
+  rcases hid with rfl | hid
+  · exact nliLp_2608321088x
+  rcases hid with rfl | hid
+  · exact nliLp_1611600345x
+  rcases hid with rfl | hid
+  · exact nliLp_2327525027
+  rcases hid with rfl | hid
+  · exact nliLp_3508342905
+  rcases hid with rfl | hid
+  · exact nliLp_5429228381
+  rcases hid with rfl | hid
+  · exact nliLp_9893763499
+  rcases hid with rfl | hid
+  · exact nliLp_8384429938
+  rcases hid with rfl | hid
+  · exact nliLp_6078657299
+  rcases hid with rfl | hid
+  · exact nliLp_6944699408_a_reduced
+  rcases hid with rfl | hid
+  · exact nliLp_7043724150_a_reduced_v2
+  rcases hid with rfl | hid
+  · exact nliLp_6170936724
+  rcases hid with rfl | hid
+  · exact nliLp_8673686234_c
+  rcases hid with rfl | hid
+  · exact nliLp_8673686234_b
+  rcases hid with rfl | hid
+  · exact nliLp_8673686234_a
+  rcases hid with rfl | hid
+  · exact nliLp_3287695934
+  rcases hid with rfl | hid
+  · exact nliLp_2570626711
+  rcases hid with rfl | hid
+  · exact nliLp_4652969746_2
+  rcases hid with rfl | hid
+  · exact nliLp_4652969746_1
+  rcases hid with rfl | hid
+  · exact nliLp_JNTEFVP_1
+  cases hid
 
 /-- **LP 定义域覆盖（`certLookupDomain` 的 LP 片段）**：`idsLpIneqs` 的每个 id
 都命中查表 ⇒ `CertifiedIneqHolds` 的 `False` 回落对本分量不可达。
@@ -1751,7 +4117,113 @@ theorem nliPackIneqDefAIds : AllCertified packIneqDefAIds := sorry
 占位；`mqmsmab`/`textCapstone` 的前提件）。真化同分量 5。
 退化防线：**不得**经占位 `True` 平凡闭合。
 -- NEEDS: 语义真化（无既有 Lean 对应物，新造注册表折算）。 -/
-theorem nliKcblrqcIneqDef : KcblrqcIneqDef := sorry
+theorem nliKcblrqcIneqDef : KcblrqcIneqDef :=
+  ⟨fun V hfan y hc hd =>
+    ⟨fun h3 => ⟨nliKcblrqcAzimTriLo V hfan y hc hd h3,
+        nliKcblrqcAzimTriHi V hfan y hc hd h3⟩,
+      fun h3 => nliKcblrqcAzimNontri V hfan y hc hd h3⟩,
+  (by
+    intro hmain V hfan hc d hd p q hpq hton
+    unfold Kepler.Text.TameLp.cdTetatPairs at hpq
+    simp only [List.mem_cons] at hpq
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_0_3 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_0_4 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_0_5 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_1_2 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_1_3 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_1_4 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_2_1 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_2_2 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_2_3 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_3_1 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_3_2 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_3_3 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_4_0 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_4_1 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_4_2 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_5_0 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_5_1 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_6_0 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_6_1 hmain V hfan hc d hd hton
+    rcases hpq with hpq' | hpq
+    · rw [Prod.mk.injEq] at hpq'
+      rcases hpq' with ⟨rfl, rfl⟩
+      exact nliKcblrqcR0_7_0 hmain V hfan hc d hd hton
+    cases hpq),
+  (by
+    intro hmain V hfan hc d hd hlist
+    simp only [List.mem_cons] at hlist
+    rcases hlist with heq | hlist
+    · exact nliKcblrqcFalse_6_0_1 hmain V hfan hc d hd heq
+    rcases hlist with heq | hlist
+    · exact nliKcblrqcFalse_3_0_3 hmain V hfan hc d hd heq
+    rcases hlist with heq | hlist
+    · exact nliKcblrqcFalse_3_1_2 hmain V hfan hc d hd heq
+    rcases hlist with heq | hlist
+    · exact nliKcblrqcFalse_3_2_1 hmain V hfan hc d hd heq
+    rcases hlist with heq | hlist
+    · exact nliKcblrqcFalse_4_0_2 hmain V hfan hc d hd heq
+    rcases hlist with heq | hlist
+    · exact nliKcblrqcFalse_4_1_1 hmain V hfan hc d hd heq
+    cases hlist),
+  nliKcblrqcTausum501⟩
 
 /-- 中层骨架 6'：kcblrqc_ineq_def 注册表侧（tame_lemmas-compiled.hl:34-46，
 Flypaper ∩ {KCBLRQC} ∪ extra_ids、剔除 deprecated_quads，28 条，
