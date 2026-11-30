@@ -3057,6 +3057,15 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   证实 **3/1,753 不可发射（80/506/1677，inv 零跨）**⇒ 忠实叶数 ≥1,756、
   这 3 叶 search 判定 UNRESOLVED；建议 search 叶测试加 unary-box 前置条件。
 
+- **NLI-cert tag 10 atan（`c549-nlicert-emit-w1`，同日，落库 `5786e0bb`）**：
+  机制 GO——tag 10 不新增构造子，`AtanN.lean`（888 行）+ `Sound`/`Steps` 共 +58 行，
+  NLI6 全闭包 16/16 rc=0、12/12 探针干净（11 标准三 + `c549Check` `[propext]`），
+  5/5 叶标准三。成本 **NO-GO（当前表示/checker）**：整叶 11.7–18.1 CPU·s/叶
+  ⇒ 全案 5.7–7.6 CPU·h = **11.9–15.8× HOL**；decide 本体 5.5 ⇒ 2.68 CPU·h = 5.6×；
+  GO 线 ≤1.44 未达（差 1.9×）。对 compact 8.9–11.8×、老形 31–48×。
+  剩余杠杆 = SAFE-CSE（~40% 乘）/ 切片 / 2^-128（SF）。**caveat**：最终叶装配撞
+  Step-4 maxRecDepth 墙（PR-70 家族，未抬 option；三件独立成立）。C549 仍 OVER-BAND。
+
 ---
 
 *本节数字出处：pq §8 2026-11-29 各条与对应快照；不在此重复维护。*
