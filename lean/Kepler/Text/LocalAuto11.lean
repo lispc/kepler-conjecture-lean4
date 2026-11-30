@@ -185,17 +185,6 @@ def ineq_p11 : List (ℝ × ℝ × ℝ) → Prop → Prop
   | [], u => u
   | (p, x, q) :: t, u => x < p ∨ q < x ∨ ineq_p11 t u
 
-/-- NEEDS: HOL `dart_std4` (Ineq.hl, not in the corpus): the standard
-9-slot dart bounds list `(lo,x,hi)` consumed by `quad_4240815464_a`;
-only the signature is needed for the registry statement, so the value
-is carried opaquely until the Ineq wave lands. -/
-noncomputable def dartStd4_p11 (y1 y2 y3 y4 y5 y6 y7 y8 y9 : ℝ) :
-    List (ℝ × ℝ × ℝ) := sorry
-
-/-- NEEDS: HOL `tauq` (sphere.hl): the tau functional of a quad
-(9 y-slots); opaque registry signature. -/
-noncomputable def tauq_p11 (y1 y2 y3 y4 y5 y6 y7 y8 y9 : ℝ) : ℝ := sorry
-
 /- DEDUP (atn2-merge wave 3): the opaque `sorry` stub `taum_p11` is
 deleted; the canonical `Kepler.Text.taum` (SphereKit) now carries the
 real body (taumP19 rendering).  This file's registry statements consume
@@ -1211,19 +1200,6 @@ theorem atn_sqrt_833_p11 : Real.arctan (Real.sqrt 0.833) < (0.74:ℝ) := by
   linarith [hneg, Real.pi_lt_d6]
 
 /-! ### The quad registry statements -/
-
-/-- lp_details.hl:1431 `quad_4240815464_a` (registry giant through
-`quad_nonlinear_v10` conjuncts "6184614449".."2608321088x"; DISCHARGES). -/
-theorem quad_4240815464_a_p11 {Q : Fin 17 → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop}
-    (hQ : quadNonlinearV10 Q) :
-    ∀ y1 y2 y3 y4 y5 y6 y7 y8 y9 : ℝ,
-      ineq_p11 (dartStd4_p11 y1 y2 y3 y4 y5 y6 y7 y8 y9)
-        (tauq_p11 y1 y2 y3 y4 y5 y6 y7 y8 y9 < 0.206 ∨
-          y2 + y3 < y4 ∨
-          tauq_p11 y1 y2 y3 y4 y5 y6 y7 y8 y9
-              + 0.7573 * dihY y1 y2 y3 y4 y5 y6 - 1.433 > 0.0 ∨
-          deltaY y1 y2 y3 y4 y5 y6 < 0) := by
-  sorry
 
 /-- lp_details.hl:1548 `quad_3862621143_revised_wlog` (registry giant;
 DISCHARGES). -/

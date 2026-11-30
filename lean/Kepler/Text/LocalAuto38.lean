@@ -160,17 +160,6 @@ noncomputable def azimCycle_p18 (W : Set V3) (v w p : V3) : V3 :=
 
 /-! ## Section 0: `_p38` external-anchor kit -/
 
-/-- NEEDS: sphere.hl `sol_x` (solid angle on squared lengths; body lives in
-the unported sphere-kit lane). -/
-noncomputable def solXP38 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ := sorry
-
-/-- NEEDS: sphere.hl `rhazim` (`rho_fun`-weighted azimutal mean; body lives
-in the unported rhazim lane). -/
-noncomputable def rhazimP38 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ := sorry
-
-/-- NEEDS: vol_defs lane `unit6` (6-arg unit-volume functional). -/
-noncomputable def unit6P38 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ := sorry
-
 /-- HOL `taud` (nonlin_def.hl:406; the `_p19` twin `taudP19` is built at
 LocalAuto19:122): **alias of `LocalAuto1.taud_t11`** (verbatim body), per
 DEF-FIX charter `docs/def-fix-charters/tauxkit-realify/`. -/
@@ -196,9 +185,6 @@ noncomputable def tauResidualXP38 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ := tauResidual
 `docs/def-fix-charters/tauxkit-realify/`. -/
 noncomputable def flatTermXP38 (x : ℝ) : ℝ := flatTermX_t11 x
 
-/-- NEEDS: sphere.hl `eulerA_x` (the `_p19` twin is not built here). -/
-noncomputable def eulerAXP38 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ := sorry
-
 /-- HOL `cayleyR` (sphere.hl / leg/cayleyR_def.hl:32): **alias of
 `IneqClosureDefs.cayleyR` curried in the 10th Cayley parameter** (verbatim
 body, already in-tree), per DEF-FIX charter
@@ -206,18 +192,10 @@ body, already in-tree), per DEF-FIX charter
 noncomputable def cayleyRP38 (x12 x13 x14 x15 x23 x24 x25 x34 x35 : ℝ) :
     ℝ → ℝ := fun x45 => cayleyR x12 x13 x14 x15 x23 x24 x25 x34 x35 x45
 
-/-- NEEDS: sphere.hl `cayleytr` (Cayley trace functional). -/
-noncomputable def cayleytrP38 (x12 x13 x14 x15 x23 x24 x25 x34 x35 x : ℝ) :
-    ℝ := sorry
-
 /- DEDUP (2026-09-19, atn2 merge plan §5.30): the `dih_x` stub `dihXP38`
 is deleted; its use site uses SphereKit's real-body `dihXf` instead (the
 only statement consumer, `DIH_X_NN`, is `sorry`, so nothing exploited the
 stub's opacity). -/
-
-/-- NEEDS: sphere.hl `tauq` (9-arg tau of a quad; the `_p11` twin is not
-importable here). -/
-noncomputable def tauqP38 (y1 y2 y3 y4 y5 y6 y7 y8 y9 : ℝ) : ℝ := sorry
 
 /- DEDUP (2026-09-19, atn2 merge plan §5.30): the stub `delta4YP38` and
 the verbatim-formula defs `yOfXP38`/`quadraticRootPlusP38` are deleted;
@@ -262,10 +240,6 @@ noncomputable def quadCrossDiag2XP38 (x1 x2 x3 x4 x5 x6 x7 x8 x9 : ℝ) : ℝ :=
   let b := (abcOfQuadraticP38 (cayleyRP38 x3 x2 x1 x7 x4 x5 x8 x6 x9)).2.1
   let c := (abcOfQuadraticP38 (cayleyRP38 x3 x2 x1 x7 x4 x5 x8 x6 x9)).2.2
   Real.sqrt (quadraticRootPlus a b c)
-
-/-- HOL `scs_terminal_v116` (local-fan chapter lane): the terminal SCS case
-list consumed by `BBs_terminal`. -/
-noncomputable def scsTerminalV116_p38 : List ScsV39 := sorry
 
 /-! ## Section A: numerics and x-space basics (terminal.hl:51-183) -/
 
@@ -330,18 +304,6 @@ theorem sqrt8_flyspeck :
   · exact (Real.lt_sqrt (by norm_num : (0 : ℝ) ≤ 2.828427)).mpr hprem
   · exact (Real.sqrt_lt' (by norm_num : (0 : ℝ) < 2.828428)).mpr hfin
 
-/-- HOL `sol_x_nn` (terminal.hl:60). -/
-theorem sol_x_nn :
-    ∀ x1 x2 x3 x4 x5 x6 : ℝ,
-      0 < x1 → 0 < x2 → 0 < x3 →
-      0 < upsX x1 x2 x6 → 0 < upsX x2 x3 x4 → 0 < upsX x1 x3 x5 →
-      0 < eulerAXP38 x1 x2 x3 x4 x5 x6 →
-      0 < deltaX x1 x2 x3 x4 x5 x6 →
-      0 < solXP38 x1 x2 x3 x4 x5 x6 := by
-  intro x1 x2 x3 x4 x5 x6 _ _ _ _ _ _ _ _
-  sorry -- DISCHARGES: sphere.hl sol_x positivity chain (deep analysis)
-  -- BLOCKED: solXP38 stub (sphere.hl body unported; external anchor).
-
 /-- HOL `DIH_X_NN` (terminal.hl:85). -/
 theorem DIH_X_NN :
     ∀ x1 x2 x3 x4 x5 x6 : ℝ,
@@ -387,15 +349,6 @@ theorem RHO_LB (y : ℝ) (hy : (2 : ℝ) ≤ y) : 1 ≤ rho y := by
   rw [rho]
   linarith
 
-/-- HOL `DIH_Y_LT_RHAZIM` (terminal.hl:149). -/
-theorem DIH_Y_LT_RHAZIM :
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ,
-      2 ≤ y1 → 0 ≤ deltaY y1 y2 y3 y4 y5 y6 →
-      dihY y1 y2 y3 y4 y5 y6 ≤ rhazimP38 y1 y2 y3 y4 y5 y6 := by
-  intro y1 y2 y3 y4 y5 y6 _ _
-  sorry -- DISCHARGES: rhazimP38 body (external anchor)
-  -- BLOCKED: rhazimP38 stub (sphere.hl rhazim body unported).
-
 /-- HOL `taum_taum_x` (terminal.hl:169): `taum` is `y_of_x taum_x`
 (`taum_123` 形 + `sqrtxx`; the DEF-FIX alias `taumXP38` unfolds to the
 `_t11` kit, LocalAuto38:184). -/
@@ -416,13 +369,6 @@ theorem taum_taum_x :
   ring
 
 /-! ## Section B: the scs record kit (terminal.hl:184-309) -/
-
-/-- HOL `BBs_terminal` (terminal.hl:184): the terminal SCS case bank. -/
-theorem BBs_terminal :
-    ∀ s ∈ scsTerminalV116_p38, ∀ vv : ℕ → V3, BBsV39 s vv → 0 ≤ taustarV39 s vv := by
-  intro s _ _
-  sorry -- DISCHARGES: the scs_terminal_v116 case list (local-fan lane anchor)
-  -- BLOCKED: scsTerminalV116_p38 stub (the 116-case list, unported).
 
 /-- HOL `scs_unadorned_explicit` (terminal.hl:186). -/
 theorem scs_unadorned_explicit :
@@ -4558,14 +4504,6 @@ theorem quadratic_square_root_upper_bound (a b c e : ℝ) (ha : 0 < a)
     exact (div_lt_iff₀ h2a).mpr h3
   exact Real.sqrt_lt_sqrt hqrp hlt2
 
-/-- HOL `abc_of_quadratic_cayleyR` (terminal.hl:3518). -/
-theorem abc_of_quadratic_cayleyR (x12 x13 x14 x15 x23 x24 x25 x34 x35 : ℝ) :
-    abcOfQuadraticP38 (cayleyRP38 x12 x13 x14 x15 x23 x24 x25 x34 x35) =
-      (upsX x12 x13 x23,
-        cayleytrP38 x12 x13 x14 x15 x23 x24 x25 x34 x35 0,
-        cayleyRP38 x12 x13 x14 x15 x23 x24 x25 x34 x35 0) := by
-  sorry -- DISCHARGES: cayleyR coefficients (the a-conic = ups_x identity)
-
 /-- HOL `cayleyR_disc` (terminal.hl:3535). -/
 theorem cayleyR_disc (x12 x13 x14 x15 x23 x24 x25 x34 x35 : ℝ) :
     (abcOfQuadraticP38 (cayleyRP38 x12 x13 x14 x15 x23 x24 x25 x34 x35)).2.1 ^ 2 -
@@ -4573,21 +4511,6 @@ theorem cayleyR_disc (x12 x13 x14 x15 x23 x24 x25 x34 x35 : ℝ) :
         (abcOfQuadraticP38 (cayleyRP38 x12 x13 x14 x15 x23 x24 x25 x34 x35)).2.2 =
       16 * deltaP x12 x13 x14 x23 x24 x34 * deltaP x12 x13 x15 x23 x25 x35 := by
   sorry -- DISCHARGES: the cayleyR discriminant identity
-
-set_option linter.constructorNameAsVariable false in
-/-- HOL `quad_cross_diag2_x_bound` (terminal.hl:3551). -/
-theorem quad_cross_diag2_x_bound (x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 : ℝ)
-    (_ : 0 ≤ x1) (_ : 0 ≤ x2) (_ : 0 ≤ x3) (_ : 0 ≤ x4) (_ : 0 ≤ x5) (_ : 0 ≤ x6)
-    (_ : 0 ≤ x7) (_ : 0 ≤ x8) (_ : 0 ≤ x9) (_ : 0 ≤ x10)
-    (hups : 0 < upsX x2 x3 x4)
-    (hd1 : 0 ≤ deltaX x1 x2 x3 x4 x5 x6)
-    (hd2 : 0 ≤ deltaX x7 x2 x3 x4 x8 x9)
-    (hlin : 0 < 2 * upsX x2 x3 x4 * x10 +
-      cayleytrP38 x3 x2 x1 x7 x4 x5 x8 x6 x9 0)
-    (hcay : 0 < cayleyRP38 x3 x2 x1 x7 x4 x5 x8 x6 x9 x10)
-    (htr : cayleytrP38 x3 x2 x1 x7 x4 x5 x8 x6 x9 0 ≤ 0) :
-    quadCrossDiag2XP38 x1 x2 x3 x4 x5 x6 x7 x8 x9 < Real.sqrt x10 := by
-  sorry -- DISCHARGES: quadratic_root_upper_bound over the cross Cayley
 
 /-- HOL `sq_imp_nn` (terminal.hl:3592). -/
 theorem sq_imp_nn (c x : ℝ) (h : c ^ 2 ≤ x) : 0 ≤ x :=
@@ -4656,54 +4579,6 @@ theorem LEMMA_4680581274_delta_issue_ups (x1 x2 x3 x4 x5 x6 : ℝ) :
   exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
     (Or.inr (Or.inr (Or.inr (Or.inl hups))))))))))))
 
-/-- HOL `quad_4680581274_delta_issue` (terminal.hl:3639; the leading
-`// quad_nonlinear_v4 /` source-comment artifact is dropped, anchor kept). -/
-theorem quad_4680581274_delta_issue (h : main_nonlinear_terminal_v11) :
-    ∀ x1 x2 x3 x4 x5 x6 x7 x8 x9 : ℝ,
-      0 ≤ deltaX x1 x2 x3 x4 x5 x6 →
-      0 ≤ deltaX x7 x2 x3 x4 x8 x9 →
-      ineqP38 [(4.0, x1, 2.0 * 1.26 * 2.0 * 1.26),
-        (4.0, x2, 2.0 * 1.26 * 2.0 * 1.26), (4.0, x3, 2.0 * 1.26 * 2.0 * 1.26),
-        (3.01 * 3.01, x4, 3.166 * 3.166), (4.0, x5, 4.0), (4.0, x6, 4.0),
-        (4.0, x7, 2.0 * 1.26 * 2.0 * 1.26), (4.0, x8, 4.0),
-        (3.01 * 3.01, x9, 3.01 * 3.01)]
-        (unit6P38 x1 x2 x3 x4 x5 x6 * 10 + deltaX x1 x2 x3 x4 x5 x6 * -1 < 0 ∨
-          deltaX4 x1 x2 x3 x4 x5 x6 * -1 < 0 ∨
-          quadCrossDiag2XP38 x1 x2 x3 x4 x5 x6 x7 x8 x9 +
-            unit6P38 x1 x2 x3 x4 x5 x6 * -3.01 < 0) := by
-  sorry -- DISCHARGES: main_nonlinear_terminal_v11 + LP
-
-/-- HOL `quad_4680581274_a` (terminal.hl:3791; leading `//` artifact
-dropped as above). -/
-theorem quad_4680581274_a (h : main_nonlinear_terminal_v11) :
-    ∀ x1 x2 x3 x4 x5 x6 x7 x8 x9 : ℝ,
-      ineqP38 [(4.0, x1, 2.0 * 1.26 * 2.0 * 1.26),
-        (4.0, x2, 2.0 * 1.26 * 2.0 * 1.26), (4.0, x3, 2.0 * 1.26 * 2.0 * 1.26),
-        (3.01 * 3.01, x4, 3.166 * 3.166), (4.0, x5, 4.0), (4.0, x6, 4.0),
-        (4.0, x7, 2.0 * 1.26 * 2.0 * 1.26), (4.0, x8, 4.0),
-        (3.01 * 3.01, x9, 3.01 * 3.01)]
-        (unit6P38 x1 x2 x3 x4 x5 x6 * 0.513 +
-            taumXP38 x1 x2 x3 x4 x5 x6 * -1 +
-            taumXP38 x7 x2 x3 x4 x8 x9 * -1 < 0 ∨
-          deltaX x1 x2 x3 x4 x5 x6 + unit6P38 x1 x2 x3 x4 x5 x6 * -10 < 0 ∨
-          deltaX4 x1 x2 x3 x4 x5 x6 * -1 < 0 ∨
-          quadCrossDiag2XP38 x1 x2 x3 x4 x5 x6 x7 x8 x9 +
-            unit6P38 x1 x2 x3 x4 x5 x6 * -3.01 < 0) := by
-  sorry -- DISCHARGES: main_nonlinear_terminal_v11 + LP
-
-/-- HOL `quad_4680581274_y` (terminal.hl:3854; leading `//` artifact
-dropped as above). -/
-theorem quad_4680581274_y (h : main_nonlinear_terminal_v11) :
-    ∀ y1 y2 y3 y4 y5 y6 y7 y8 y9 : ℝ,
-      ineqP38 [(2.0, y1, 2 * h0), (2.0, y2, 2 * h0), (2.0, y3, 2 * h0),
-        (3.01, y4, 3.166), (2.0, y5, 2), (2.0, y6, 2), (2.0, y7, 2 * h0),
-        (2.0, y8, 2), (3.01, y9, 3.01)]
-        (tauqP38 y1 y2 y3 y4 y5 y6 y7 y8 y9 > 0.513 ∨
-          deltaY y1 y2 y3 y4 y5 y6 < 10 ∨
-          delta4Y y1 y2 y3 y4 y5 y6 > 0 ∨
-          enclosedP38 y1 y5 y6 y4 y2 y3 y7 y8 y9 < 3.01) := by
-  sorry -- DISCHARGES: main_nonlinear_terminal_v11 + LP
-
 /-- HOL `taum_x_sym` (terminal.hl:3752): the x1/x2/x3-slot symmetry of
 `taum_x` (route = `dih_y_sym`, via the in-file helper `dihY_swap23_p38`;
 the DEF-FIX alias `taumXP38` unfolds to the `_t11` kit). -/
@@ -4738,21 +4613,6 @@ theorem taud_x_taum_x (h : main_nonlinear_terminal_v11) :
       4 ≤ x3 → x3 ≤ (2 * h0) ^ 2 → cstab ^ 2 ≤ x4 → x4 ≤ 3.915 ^ 2 →
       x5 = 4 → x6 = 4 → 0 ≤ deltaX x1 x2 x3 x4 x5 x6 →
       taudXP38 x1 x2 x3 x4 x5 x6 ≤ taumXP38 x1 x2 x3 x4 x5 x6 := by
-  sorry -- DISCHARGES: main_nonlinear_terminal_v11 + LP
-
-/-- HOL `quad_4680581274_derived` (terminal.hl:3886): conclusion after the
-inline `// added Jun 28, 2014` / `// #0.616 - #0.11` source comments. -/
-theorem quad_4680581274_derived (h : main_nonlinear_terminal_v11) :
-    ∀ y0 y1 y2 y3 y4 y5 y6 y7 y8 y9 : ℝ,
-      ineqP38 [(3.01, y0, 4), (2.0, y1, 2 * h0), (2.0, y2, 2 * h0),
-        (2.0, y3, 2 * h0), (3.01, y4, 4), (2.0, y5, 2), (2.0, y6, 2),
-        (2.0, y7, 2 * h0), (2.0, y8, 2), (3.01, y9, 3.01)]
-        (enclosedP38 y1 y5 y6 y4 y2 y3 y7 y8 y9 = y0 ∧
-          y4 ≤ y0 ∧
-          0 ≤ deltaY y0 y9 y8 y4 y5 y6 ∧
-          0 ≤ deltaY y1 y2 y3 y4 y5 y6 ∧
-          0 ≤ deltaY y7 y2 y3 y4 y8 y9 →
-          0.513 < tauqP38 y1 y2 y3 y4 y5 y6 y7 y8 y9) := by
   sorry -- DISCHARGES: main_nonlinear_terminal_v11 + LP
 
 /-! ## Section D cont.: the remaining funlist / periodicity kit

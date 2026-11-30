@@ -168,23 +168,6 @@ theorem STRICT_CYCLIC_IMP_FAN (V : Set V3) (p : V3) (hfin : V.Finite)
     Kepler.Text.Fan.FAN 0 (V ∪ {p}) {e : Set V3 | ∃ v ∈ V, e = {p, v}} := by
   sorry
 
-/-- HL `hypermap_of_fan (V,E)` (fan_defs.hl): deferred in
-Kepler/Text/Fan.lean; private placeholder for
-`STRICT_CYCLIC_FAN_PROPERTIES`. NEEDS: PackingAuto6 / fan lane to replace
-the placeholder by the real `hypermapOfFan`. -/
-private noncomputable def hypermapOfFan_p7 (W : Set V3) (E : Set (Set V3)) :
-    Hypermap (V3 × V3) := by sorry
-
-/-- HL `STRICT_CYCLIC_FAN_PROPERTIES` (Rogers.hl:5832). -/
-theorem STRICT_CYCLIC_FAN_PROPERTIES (V : Set V3) (p : V3)
-    (hf : Kepler.Text.Fan.FAN 0 (V ∪ {p}) {e : Set V3 | ∃ v ∈ V, e = {p, v}}) :
-    (∀ v, v ∈ V → (p, v) ∈ Kepler.Text.Fan.dart1OfFan (V ∪ {p})
-      {e : Set V3 | ∃ v ∈ V, e = {p, v}}) ∧
-    Kepler.Text.Fan.setOfEdge p (V ∪ {p}) {e : Set V3 | ∃ v ∈ V, e = {p, v}} = V ∧
-    (∀ v, v ∈ V → Hypermap.node (hypermapOfFan_p7 (V ∪ {p})
-      {e : Set V3 | ∃ v ∈ V, e = {p, v}}) (p, v) = {(p, w) | w ∈ V}) := by
-  sorry
-
 /-- Nondegenerate azimuth forces both points off the `0p` axis (junk case of
 `azim`'s definition: a collinear argument zeroes the azimuth). -/
 private theorem p7_ncol_of_azim_pos {p z w : V3} (h : 0 < azim 0 p z w) :

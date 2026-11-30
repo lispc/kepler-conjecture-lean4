@@ -1678,110 +1678,6 @@ theorem MCELL1 (V : Set V3) (ul : List V3) : mcell1 V ul = mcell 1 V ul := by
 theorem MCELL0 (V : Set V3) (ul : List V3) : mcell0 V ul = mcell 0 V ul := by
   simp [mcell]
 
-  -- NEEDS (AJRIPQN-port): 唯一缺口 = Ajripqn.AJRIPQN 的「i = j」半支
-  -- (cellParams 唯一性)。HOL 原文 Ajripqn.hl:89-1048，消费点 bump.hl:488。
-  -- 缺件：SLTSTLO2(PA13:428 GIANT)/DDZUPHJ(PA13:457)/QZKSYKG1-2(PA14 GIANT) 仍未证；
-  -- GLTVHUM_concl(PA2:3458)/DUUNHOR_concl(PA2:3500)/SLTSTLO1(PA13) 均已证
-  -- （2026-10-08 收割波核实）；TIWWFYQ(PA5)/RVFXZBU(PA10) 已证。
-  -- PA17:310 已备忠实陈述+全套已证辅助 kit。
-
-/-- bump.hl:488. -/
-theorem MCELL_CELL_PARAMETERS_EXIST (V : Set V3) (ul : List V3) (k : ℕ) (X : Set V3)
-    (_hk : k ≤ 4) (_hp : Packing V) (_hs : saturated V) (_hX : X = mcell k V ul)
-    (_hb : barV V 3 ul) (_hn : ¬nullSet X) :
-    (cellParams V X).1 = k := by sorry
-
-  -- NEEDS (AJRIPQN-port): 唯一缺口 = Ajripqn.AJRIPQN 的「i = j」半支
-  -- (cellParams 唯一性)。HOL 原文 Ajripqn.hl:89-1048，消费点 bump.hl:488。
-  -- 缺件：SLTSTLO2(PA13:428 GIANT)/DDZUPHJ(PA13:457)/QZKSYKG1-2(PA14 GIANT) 仍未证；
-  -- GLTVHUM_concl(PA2:3458)/DUUNHOR_concl(PA2:3500)/SLTSTLO1(PA13) 均已证
-  -- （2026-10-08 收割波核实）；TIWWFYQ(PA5)/RVFXZBU(PA10) 已证。
-  -- PA17:310 已备忠实陈述+全套已证辅助 kit。
-
-/-- bump.hl:513. -/
-theorem MCELL4_CELL_PARAMETERS_EXIST (V : Set V3) (ul : List V3) (X : Set V3)
-    (_hp : Packing V) (_hs : saturated V) (_hX : X = mcell4 V ul)
-    (_hb : barV V 3 ul) (_hn : ¬nullSet X) :
-    (cellParams V X).1 = 4 := by sorry
-
-  -- NEEDS (AJRIPQN-port): 唯一缺口 = Ajripqn.AJRIPQN 的「i = j」半支
-  -- (cellParams 唯一性)。HOL 原文 Ajripqn.hl:89-1048，消费点 bump.hl:488。
-  -- 缺件：SLTSTLO2(PA13:428 GIANT)/DDZUPHJ(PA13:457)/QZKSYKG1-2(PA14 GIANT) 仍未证；
-  -- GLTVHUM_concl(PA2:3458)/DUUNHOR_concl(PA2:3500)/SLTSTLO1(PA13) 均已证
-  -- （2026-10-08 收割波核实）；TIWWFYQ(PA5)/RVFXZBU(PA10) 已证。
-  -- PA17:310 已备忠实陈述+全套已证辅助 kit。
-
-/-- bump.hl:523. -/
-theorem MCELL3_CELL_PARAMETERS_EXIST (V : Set V3) (ul : List V3) (X : Set V3)
-    (_hp : Packing V) (_hs : saturated V) (_hX : X = mcell3 V ul)
-    (_hb : barV V 3 ul) (_hn : ¬nullSet X) :
-    (cellParams V X).1 = 3 := by sorry
-
-  -- NEEDS (AJRIPQN-port): 唯一缺口 = Ajripqn.AJRIPQN 的「i = j」半支
-  -- (cellParams 唯一性)。HOL 原文 Ajripqn.hl:89-1048，消费点 bump.hl:488。
-  -- 缺件：SLTSTLO2(PA13:428 GIANT)/DDZUPHJ(PA13:457)/QZKSYKG1-2(PA14 GIANT) 仍未证；
-  -- GLTVHUM_concl(PA2:3458)/DUUNHOR_concl(PA2:3500)/SLTSTLO1(PA13) 均已证
-  -- （2026-10-08 收割波核实）；TIWWFYQ(PA5)/RVFXZBU(PA10) 已证。
-  -- PA17:310 已备忠实陈述+全套已证辅助 kit。
-
-/-- bump.hl:533. -/
-theorem MCELL2_CELL_PARAMETERS_EXIST (V : Set V3) (ul : List V3) (X : Set V3)
-    (_hp : Packing V) (_hs : saturated V) (_hX : X = mcell2 V ul)
-    (_hb : barV V 3 ul) (_hn : ¬nullSet X) :
-    (cellParams V X).1 = 2 := by sorry
-
-  -- NEEDS (AJRIPQN-port): 唯一缺口 = Ajripqn.AJRIPQN 的「i = j」半支
-  -- (cellParams 唯一性)。HOL 原文 Ajripqn.hl:89-1048，消费点 bump.hl:488。
-  -- 缺件：SLTSTLO2(PA13:428 GIANT)/DDZUPHJ(PA13:457)/QZKSYKG1-2(PA14 GIANT) 仍未证；
-  -- GLTVHUM_concl(PA2:3458)/DUUNHOR_concl(PA2:3500)/SLTSTLO1(PA13) 均已证
-  -- （2026-10-08 收割波核实）；TIWWFYQ(PA5)/RVFXZBU(PA10) 已证。
-  -- PA17:310 已备忠实陈述+全套已证辅助 kit。
-
-/-- bump.hl:543. -/
-theorem MCELL_PARAM_UL (V : Set V3) (ul vl : List V3) (X : Set V3) (k : ℕ)
-    (_hk : k ≤ 4) (_hp : Packing V) (_hs : saturated V) (_hX : X = mcell k V ul)
-    (_hb : barV V 3 ul) (_hn : ¬nullSet X) (_hvl : vl = (cellParams V X).2) :
-    X = mcell k V vl ∧ barV V 3 vl := by sorry
-
-  -- NEEDS (AJRIPQN-port): 唯一缺口 = Ajripqn.AJRIPQN 的「i = j」半支
-  -- (cellParams 唯一性)。HOL 原文 Ajripqn.hl:89-1048，消费点 bump.hl:488。
-  -- 缺件：SLTSTLO2(PA13:428 GIANT)/DDZUPHJ(PA13:457)/QZKSYKG1-2(PA14 GIANT) 仍未证；
-  -- GLTVHUM_concl(PA2:3458)/DUUNHOR_concl(PA2:3500)/SLTSTLO1(PA13) 均已证
-  -- （2026-10-08 收割波核实）；TIWWFYQ(PA5)/RVFXZBU(PA10) 已证。
-  -- PA17:310 已备忠实陈述+全套已证辅助 kit。
-
-/-- bump.hl:568. -/
-theorem MCELL4_PARAM_UL (V : Set V3) (ul vl : List V3) (X : Set V3)
-    (_hp : Packing V) (_hs : saturated V) (_hX : X = mcell4 V ul)
-    (_hb : barV V 3 ul) (_hn : ¬nullSet X) (_hvl : vl = (cellParams V X).2) :
-    X = mcell4 V vl ∧ barV V 3 vl := by sorry
-
-  -- NEEDS (AJRIPQN-port): 唯一缺口 = Ajripqn.AJRIPQN 的「i = j」半支
-  -- (cellParams 唯一性)。HOL 原文 Ajripqn.hl:89-1048，消费点 bump.hl:488。
-  -- 缺件：SLTSTLO2(PA13:428 GIANT)/DDZUPHJ(PA13:457)/QZKSYKG1-2(PA14 GIANT) 仍未证；
-  -- GLTVHUM_concl(PA2:3458)/DUUNHOR_concl(PA2:3500)/SLTSTLO1(PA13) 均已证
-  -- （2026-10-08 收割波核实）；TIWWFYQ(PA5)/RVFXZBU(PA10) 已证。
-  -- PA17:310 已备忠实陈述+全套已证辅助 kit。
-
-/-- bump.hl:580. -/
-theorem MCELL3_PARAM_UL (V : Set V3) (ul vl : List V3) (X : Set V3)
-    (_hp : Packing V) (_hs : saturated V) (_hX : X = mcell3 V ul)
-    (_hb : barV V 3 ul) (_hn : ¬nullSet X) (_hvl : vl = (cellParams V X).2) :
-    X = mcell3 V vl ∧ barV V 3 vl := by sorry
-
-  -- NEEDS (AJRIPQN-port): 唯一缺口 = Ajripqn.AJRIPQN 的「i = j」半支
-  -- (cellParams 唯一性)。HOL 原文 Ajripqn.hl:89-1048，消费点 bump.hl:488。
-  -- 缺件：SLTSTLO2(PA13:428 GIANT)/DDZUPHJ(PA13:457)/QZKSYKG1-2(PA14 GIANT) 仍未证；
-  -- GLTVHUM_concl(PA2:3458)/DUUNHOR_concl(PA2:3500)/SLTSTLO1(PA13) 均已证
-  -- （2026-10-08 收割波核实）；TIWWFYQ(PA5)/RVFXZBU(PA10) 已证。
-  -- PA17:310 已备忠实陈述+全套已证辅助 kit。
-
-/-- bump.hl:592. -/
-theorem MCELL2_PARAM_UL (V : Set V3) (ul vl : List V3) (X : Set V3)
-    (_hp : Packing V) (_hs : saturated V) (_hX : X = mcell2 V ul)
-    (_hb : barV V 3 ul) (_hn : ¬nullSet X) (_hvl : vl = (cellParams V X).2) :
-    X = mcell2 V vl ∧ barV V 3 vl := by sorry
-
 /-- bump.hl:604. -/
 theorem MCELL4_VX (V : Set V3) (ul : List V3) (X : Set V3) (_hp : Packing V)
     (_hs : saturated V) (_hX : X = mcell4 V ul) (_hb : barV V 3 ul) :
@@ -1801,18 +1697,6 @@ theorem MCELL4_VX (V : Set V3) (ul : List V3) (X : Set V3) (_hp : Packing V)
       exact setOfList_initialSublist_p4
         (truncateSimplex_spec_p4 (ul := (cellParams V X).2)
           (j := (cellParams V X).1 - 1) (by have := hbar'.1; have := h4; omega)).2 hx
-
-/-- bump.hl:629. -/
-  -- NEEDS (AJRIPQN-port): 唯一缺口 = Ajripqn.AJRIPQN 的「i = j」半支
-  -- (cellParams 唯一性)。HOL 原文 Ajripqn.hl:89-1048，消费点 bump.hl:488。
-  -- 缺件：SLTSTLO2(PA13:428 GIANT)/DDZUPHJ(PA13:457)/QZKSYKG1-2(PA14 GIANT) 仍未证；
-  -- GLTVHUM_concl(PA2:3458)/DUUNHOR_concl(PA2:3500)/SLTSTLO1(PA13) 均已证
-  -- （2026-10-08 收割波核实）；TIWWFYQ(PA5)/RVFXZBU(PA10) 已证。
-  -- PA17:310 已备忠实陈述+全套已证辅助 kit。
-
-theorem MCELL3_VX (V : Set V3) (ul : List V3) (X : Set V3) (_hp : Packing V)
-    (_hs : saturated V) (_hX : X = mcell3 V ul) (_hb : barV V 3 ul) :
-    VX V X ⊆ setOfList (truncateSimplex 2 (cellParams V X).2) := by sorry
 
 /-- bump.hl:648. -/
 theorem MCELL4_SET_OF_LIST_VX (V : Set V3) (ul : List V3) (X : Set V3)
