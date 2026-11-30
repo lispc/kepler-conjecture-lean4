@@ -70,6 +70,7 @@
   [`trust-base.md`](trust-base.md)（信任基座依据与逐类对照）+
   [`e2e-reachability-map.md`](e2e-reachability-map.md)（逐基线 SORRIED/AXIOM 清单，
   tsv 为仪器原样输出）。
+- [`nli-debt-atlas.tsv`](nli-debt-atlas.tsv) — **NLI `:= sorry` 桩机读台账**（491 open 行，列 = declaration/family/subdebt_seq/registry_id/status/file_line/engine_tag；由 `python3 scripts/nli_debt_atlas.py` 生成，`--check` 自检 open 数 = 两源文件内 `:= sorry` 数 = pq 文件头 491，不一致拒写；`--include-closed` 出 496 具名件全表 491+51。勿手改。）
 - [`archive/scouts/axiom-ledger-2026-10-28.md`](archive/scouts/axiom-ledger-2026-10-28.md) —
   逐声明 axiom 台账（**点时快照 2026-10-28**，151-SORRIED/624-axiom 时代；已归档）。
 - [`archive/scouts/main-theorem-trust-audit-2026-10-22.md`](archive/scouts/main-theorem-trust-audit-2026-10-22.md) —

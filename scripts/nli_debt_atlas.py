@@ -1,0 +1,825 @@
+#!/usr/bin/env python3
+"""nli_debt_atlas.py — NLI `:= sorry` 桩的机读台账生成器（零 Lean、纯标准库）。
+
+来源（按工单 nli-debt-atlas-w1，用户 2026-11-30 批「发」）：
+1. `lean/Kepler/Nli/Assembly/Nli.lean` 的 `:= sorry` 普查（声明名 / 行号 /
+   所在 `/-! #### 分量 N/6` 块注释标注）；
+2. `lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean` 的 30 条 Kc 原子；
+3. `~/c17_backup/lane_snapshots/direct-split-w1/gen/out/split_map.tsv`
+   （496 行：front / subdebt / registry_id / note；**只读引用，不复制进库**；
+   路径可用 `--split-map` 覆盖）；
+4. 已闭清单：46 条 Ox 线性（`nliOx3q1h_n0_i*`，`6ed400a5`）+
+   5 条 T11（`c25ef645`）——按 SPLIT_MAP.md §1–§4 的族分类归族；
+5. 闭合路线标签：SPLIT_MAP 注记列 + campaign 路由表（`docs/nli-campaign.md`
+   §1.9 TerminalV11 census 的 ENGINE-LEAF/FARM-EMIT/MATH-REDUCE 分布、
+   §1.1 的 `*Ids` 影子 VACUOUS 判定、§9.5 逐债卡位、`NLI52_MAP.tsv` 的
+   rest/tsk route_tag）。无法继承的一律显式写 `UNKNOWN`，不猜。
+
+产物 `docs/nli-debt-atlas.tsv`（默认只写 open 行 = 491 条当前 `:= sorry`）：
+    declaration  family  subdebt_seq  registry_id  status  file_line  engine_tag
+
+口径注意（与 pq 构成逐字不同、总额相同）：
+- 本台账 491 = 37 `nliRest*` + 4 `nliTsk*` + 5 `*Ids` 桩 + 445 未闭子债；
+- pq 文件头 491 = 37 rest + 4 tsk + **4 直挂** + 445 未闭子债 + **1 hLP**。
+  4 直挂（`nliOx3q1h`/`nliLpIneqs`/`nliMainNonlinearTerminalV11`/
+  `nliKcblrqcIneqDef`）与 hLP 的证明体不是 `:= sorry`（直挂由 `*Ids`/子债
+  装配；hLP 是 `:= by sorry`），不在文件直挂桩普查内；5 条 `*Ids` 是桩。
+  两边恰好都是 5 条，总额 491 对得上，成员集合不同（DELIVERY §2.1 有明细）。
+
+自检刹车（任一失败：打印差值、**不写文件**、退出码 1）：
+- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 491 = Nli.lean 461 +
+  KcSplit 30）；
+- open 行数 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 491；
+  正则取 `SORRIED <n>（...声明级`，不硬编码）；
+- split_map 行数 == 496，且 496 = 445 open 子债 + 51 closed 子债；
+- 51 closed 必须精确等于「46 Ox 线性前缀 + 5 T11 具名」且这些声明在源文件里
+  已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件都会触发刹车；
+- 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
+
+用法：
+    python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
+    python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
+    python3 scripts/nli_debt_atlas.py --include-closed   # 496 具名件全表（491 open + 51 closed）
+    python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
+
+本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
+不编译、不调用 lake、不联网。
+"""
+from __future__ import annotations
+
+import argparse
+import bisect
+import os
+import re
+import sys
+import tempfile
+from collections import Counter, OrderedDict
+from dataclasses import dataclass
+from pathlib import Path
+
+# ---------------------------------------------------------------- constants
+
+NLI_REL = "lean/Kepler/Nli/Assembly/Nli.lean"
+KC_SPLIT_REL = "lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean"
+PQ_REL = "docs/priority-queue.md"
+OUT_REL = "docs/nli-debt-atlas.tsv"
+
+DEFAULT_SPLIT_MAP = (
+    Path.home()
+    / "c17_backup/lane_snapshots/direct-split-w1/gen/out/split_map.tsv"
+)
+
+# SPLIT_MAP.md §1–§4：front -> 族（也是本脚本的族分类正本）。
+FRONT_FAMILY = OrderedDict(
+    [
+        ("nliOx3q1h", "Ox"),
+        ("nliLpIneqs", "LP"),
+        ("nliMainNonlinearTerminalV11", "T11"),
+        ("nliKcblrqcIneqDef", "Kc"),
+    ]
+)
+# 496 行的四族行数（direct-split-w1 gen/out/split_map.tsv，2026-11-30）。
+EXPECTED_FRONT_COUNTS = {
+    "nliOx3q1h": 230,
+    "nliLpIneqs": 127,
+    "nliMainNonlinearTerminalV11": 109,
+    "nliKcblrqcIneqDef": 30,
+}
+
+# 已闭 51 件（SPLIT_MAP.md §1/§3；commit 见 docs/priority-queue.md 文件头）：
+# - 46 Ox 线性：`ox3q1h-linarith-w1`（2026-11-30 `6ed400a5`），SPLIT_MAP 注记
+#   `linear-linarith`，名字前缀 `nliOx3q1h_n0_i`；
+# - 5 T11：`terminalv11-close-w1`（2026-11-30 `c25ef645`），2 GLUE + 3 MATH。
+CLOSED_OX_LINEAR_NOTE = "linear-linarith"
+CLOSED_OX_LINEAR_PREFIX = "nliOx3q1h_n0_i"
+CLOSED_T11 = (
+    "nliT11_4717061266",  # GLUE：在库证书 C4717061266 + legacy T11Glue 内联
+    "nliT11_8405387449",  # GLUE：在库证书 C8405387449（40,785 叶 / 498 分片）
+    "nliT11_4828966562",  # MATH：e-线性四分支精确有理分离
+    "nliT11_6459846571",  # MATH：deltaY = x4·P − 4(x2−x3)²，P ≤ −3/100
+    "nliT11_6843920790",  # MATH：legacy 真证内联
+)
+CLOSED_T11_GLUE = {CLOSED_T11[0], CLOSED_T11[1]}
+
+# TerminalV11 census（`terminal11-census-w1/TERMINAL11_CENSUS.tsv`，109 行；
+# campaign §1.9 route_tag = ENGINE-LEAF 21 / FARM-EMIT 85 / MATH-REDUCE 3）。
+# 名字 = `nliT11_` + branch_id，空格/连字符 -> 下划线（与 SPLIT_MAP §3 一致）。
+T11_ENGINE_LEAF = frozenset(
+    "nliT11_" + s
+    for s in (
+        "2125338128",
+        "8495326405",
+        "2171548893",
+        "4680581274_delta_top_issue",
+        "4680581274_delta_issue_cayleytr0",
+        "5550839403_delta",
+        "8405387449",
+        "9368433105",
+        "5557288534_delta",
+        "1348932091_delta",
+        "2073661826",
+        "6184614449",
+        "8631418063",
+        "8346775862",
+        "3078028960",
+        "2485876245b",
+        "2485876245a",
+        "4559601669b",
+        "4559601669",
+        "1117202051",
+        "4717061266",
+    )
+)
+T11_MATH_REDUCE = frozenset(
+    "nliT11_" + s for s in ("6459846571", "6843920790", "4828966562")
+)
+
+# SPLIT_MAP 注记 -> campaign ENGINE 标签。注记本身是 direct-split-w1 的路由
+# 标签；这里按 campaign 统一词表归并。`farm/engine` 由上面的 T11 census 逐名
+# 细分（默认 FARM-EMIT），不在此表。
+NOTE_TO_ENGINE = {
+    "linear-linarith": "MATH-REDUCE",
+    "gamma4-corner": "CORNER-TABLE",
+    "lp-table": "LP-GATED",
+    "LP-shared": "LP-GATED",
+    "row-LP-pool-shared": "LP-GATED",
+    "false-row-LP-pool-shared": "LP-GATED",
+    "tausum-row-LP-pool-shared": "LP-GATED",
+    "GLUE": "GLUE",
+    "MATH-REDUCE": "MATH-REDUCE",
+    "azim-tri-lo": "KC-GEOM-BRIDGE",
+    "azim-tri-hi": "KC-GEOM-BRIDGE",
+    "azim-nontri-GLUE-CANDIDATE": "GLUE-CANDIDATE",
+}
+
+# 5 条 `*Ids` 桩：campaign §1.1 判 3 条 VACUOUS（certLookupDomain -> True
+# 回落），2 条是真债（LP 127/127、Kc 28/28）。它们不在 split_map 的 496 具名件
+# 里，但属于 491 个 `:= sorry` 声明（见 DELIVERY 的口径说明）。
+IDS_ENGINE = {
+    "nliOx3q1hIds": "VACUOUS-IDS",
+    "nliLpIneqsIds": "LP-GATED",
+    "nliMainNonlinearTerminalV11Ids": "VACUOUS-IDS",
+    "nliKcblrqcIneqDefIds": "LP-GATED",
+    "nliPackIneqDefAIds": "VACUOUS-IDS",
+}
+
+# NLI52_MAP.tsv（nli-map52-w1，2026-11-16）的 route_tag：
+# - rest 默认 CERTTM2-ENGINE；`nliRestZTGIJCF4_*` = ZTGIJCF4-KIT；
+# - tsk 默认 CERTTM2-ENGINE；`nliTskIYOUOBFsharpv2` = MATH-REDUCE（§1.6）。
+REST_TSK_DEFAULT_ENGINE = "CERTTM2-ENGINE"
+REST_ZTG_PREFIX = "nliRestZTGIJCF4_"
+REST_ZTG_ENGINE = "ZTGIJCF4-KIT"
+TSK_EXCEPTIONS = {"nliTskIYOUOBFsharpv2": "MATH-REDUCE"}
+
+FAMILY_ORDER = ["Ox", "LP", "T11", "Kc", "rest", "Tsk", "Pack"]
+
+# ---------------------------------------------------------------- lexing
+
+DECL_RE = re.compile(
+    r"^(?P<indent>[ \t]*)"
+    r"(?P<attrs>@\[[^\n]*\][ \t]*)?"
+    r"(?P<mods>(?:private|protected|noncomputable|partial|unsafe|scoped|local|rec)[ \t]+)*"
+    r"(?P<kind>theorem|lemma|def|abbrev|instance|example|axiom|opaque|class|structure|inductive)"
+    r"(?:[ \t]+(?P<name>[A-Za-z_][A-Za-z0-9_'!]*))?",
+    re.M,
+)
+STUB_RE = re.compile(r":=[ \t]*sorry[ \t]*$", re.M)
+COMPONENT_RE = re.compile(r"^分量\s*(\d+)/6")
+BLOCK_START_RE = re.compile(r"/-!")
+
+
+def strip_comments(text: str) -> str:
+    """移除 Lean 块注释（可嵌套）与行注释，保持字符偏移/行号不变。
+
+    双引号字符串按原样复制，避免把字符串里的 `--` / `/-` 误当注释。
+    `-/` 只出现在注释里；未闭合块注释按到文件尾处理。
+    """
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    depth = 0
+    in_string = False
+    while i < n:
+        ch = text[i]
+        if depth == 0 and in_string:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(text[i + 1])
+                i += 2
+                continue
+            if ch == '"':
+                in_string = False
+            i += 1
+            continue
+        if depth == 0 and text.startswith("/-", i):
+            depth = 1
+            out.append(" ")
+            out.append(" ")
+            i += 2
+            continue
+        if depth > 0:
+            if text.startswith("/-", i):
+                depth += 1
+                out.append(" ")
+                out.append(" ")
+                i += 2
+                continue
+            if text.startswith("-/", i):
+                depth -= 1
+                out.append(" ")
+                out.append(" ")
+                i += 2
+                continue
+            out.append("\n" if ch == "\n" else " ")
+            i += 1
+            continue
+        if text.startswith("--", i):
+            j = text.find("\n", i)
+            if j == -1:
+                out.append(" " * (n - i))
+                i = n
+            else:
+                out.append(" " * (j - i))
+                i = j
+            continue
+        if ch == '"':
+            in_string = True
+            out.append(ch)
+            i += 1
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def line_starts(text: str) -> list[int]:
+    starts = [0]
+    for m in re.finditer("\n", text):
+        starts.append(m.end())
+    return starts
+
+
+def pos_to_line(starts: list[int], pos: int) -> int:
+    return bisect.bisect_right(starts, pos)
+
+
+@dataclass
+class Decl:
+    name: str
+    kind: str
+    line: int          # 声明头（theorem/lemma/...）所在行，1-based
+    stub: bool         # 证明体恰为 `:= sorry`（允许其前换行）
+    stub_line: int     # `:= sorry` 所在行（非 stub 为 0）
+    block: str         # 最近的前置 `/-!` 注释块标注（首行摘要）
+
+
+def block_annotations(text: str) -> list[tuple[int, str]]:
+    """返回 (line, first-line-summary) 的前置 `/-! ###` 标题块列表。
+
+    只收标题块（`/-!` 后紧跟 `#` 的块）；`/-! **...` 这类过程注记由外层
+    标题块统辖，不单独作为「所在块」标注。
+    """
+    starts = line_starts(text)
+    blocks: list[tuple[int, str]] = []
+    for m in BLOCK_START_RE.finditer(text):
+        end = text.find("-/", m.end())
+        body = text[m.end(): end if end != -1 else len(text)]
+        head = body.lstrip()
+        if not head.startswith("#"):
+            continue
+        first = ""
+        for raw in head.splitlines():
+            s = raw.strip().lstrip("#").strip()
+            if s:
+                first = s
+                break
+        blocks.append((pos_to_line(starts, m.start()), first[:120]))
+    return blocks
+
+
+def scan_lean(path: Path, default_block: str = "") -> list[Decl]:
+    text = path.read_text(encoding="utf-8")
+    clean = strip_comments(text)
+    starts = line_starts(clean)
+    blocks = block_annotations(text)
+    block_lines = [b[0] for b in blocks]
+
+    matches = list(DECL_RE.finditer(clean))
+    decls: list[Decl] = []
+    for idx, m in enumerate(matches):
+        name = m.group("name")
+        if not name:
+            continue
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(clean)
+        chunk = clean[m.start():end]
+        stub_m = STUB_RE.search(chunk)
+        line = pos_to_line(starts, m.start())
+        stub_line = pos_to_line(starts, m.start() + stub_m.start()) if stub_m else 0
+        bpos = bisect.bisect_right(block_lines, line) - 1
+        block = blocks[bpos][1] if bpos >= 0 else default_block
+        decls.append(
+            Decl(
+                name=name,
+                kind=m.group("kind"),
+                line=line,
+                stub=stub_m is not None,
+                stub_line=stub_line,
+                block=block,
+            )
+        )
+    return decls
+
+
+# ---------------------------------------------------------------- sources
+
+
+@dataclass(frozen=True)
+class SplitRow:
+    front: str
+    subdebt: str
+    registry_id: str
+    note: str
+    seq: int  # split_map 数据行 1-based 全序（1..496）
+
+
+def parse_split_map(path: Path) -> list[SplitRow]:
+    rows: list[SplitRow] = []
+    with path.open(encoding="utf-8") as f:
+        header = f.readline().rstrip("\n").split("\t")
+        if header != ["front", "subdebt", "registry_id", "note"]:
+            raise SystemExit(
+                f"ERROR: split_map 表头不符：{header}（期望 front/subdebt/registry_id/note）"
+            )
+        for line in f:
+            line = line.rstrip("\n")
+            if not line:
+                continue
+            parts = line.split("\t")
+            if len(parts) != 4:
+                raise SystemExit(
+                    f"ERROR: split_map 第 {len(rows) + 2} 行列数 {len(parts)} != 4：{line!r}"
+                )
+            front, subdebt, registry_id, note = parts
+            rows.append(SplitRow(front, subdebt, registry_id, note, len(rows) + 1))
+    return rows
+
+
+PQ_RE = re.compile(r"SORRIED\s+(\d+)\s*（[^）]*声明级")
+
+
+def parse_pq_sorried(path: Path) -> int:
+    text = path.read_text(encoding="utf-8")
+    # 只在文件头（`## 0. 当前里程碑` 之前）取数，避免匹配 §8 历史日志里的旧数字。
+    head = text.split("\n## 0.", 1)[0]
+    m = PQ_RE.search(head)
+    if not m:
+        raise SystemExit(
+            "ERROR: 无法从 pq 文件头解析声明级 SORRIED 数"
+            "（期望形如 `SORRIED 491（2026-11-30 声明级，...`）"
+        )
+    return int(m.group(1))
+
+
+# ---------------------------------------------------------------- classify
+
+
+def family_of(name: str) -> str:
+    if name.startswith("nliOx3q1h"):
+        return "Ox"
+    if name.startswith("nliLp") or name.startswith("lpIneqs_") or name.startswith(
+        "certifiedIneqHolds"
+    ):
+        return "LP"
+    if name.startswith("nliT11_") or name.startswith("nliMainNonlinearTerminalV11"):
+        return "T11"
+    if name.startswith("nliKcblrqc"):
+        return "Kc"
+    if name.startswith("nliRest"):
+        return "rest"
+    if name.startswith("nliTsk"):
+        return "Tsk"
+    if name.startswith("nliPack"):
+        return "Pack"
+    return "UNKNOWN"
+
+
+def engine_tag(name: str, row: SplitRow | None, status: str) -> str:
+    fam = family_of(name)
+    if row is not None:
+        note = row.note
+        if fam == "T11":
+            # T11 的闭合路线以 campaign §1.9 census 的逐 branch route_tag 为准
+            # （ENGINE-LEAF 21 / FARM-EMIT 85 / MATH-REDUCE 3）；split_map 的
+            # `LP-shared` 注记是 registry 共享维度的第二条信息，不覆盖路线。
+            if status == "closed":
+                if name in CLOSED_T11_GLUE:
+                    return "GLUE"
+                return "MATH-REDUCE"
+            if name in T11_ENGINE_LEAF:
+                return "ENGINE-LEAF"
+            if name in T11_MATH_REDUCE:
+                return "MATH-REDUCE"
+            return "FARM-EMIT"
+        if fam == "Ox":
+            if status == "closed":
+                return "MATH-REDUCE"
+            if note == "gamma4-corner":
+                return "CORNER-TABLE"
+            return NOTE_TO_ENGINE.get(note, "UNKNOWN")
+        return NOTE_TO_ENGINE.get(note, "UNKNOWN")
+    if name in IDS_ENGINE:
+        return IDS_ENGINE[name]
+    if fam == "rest":
+        if name.startswith(REST_ZTG_PREFIX):
+            return REST_ZTG_ENGINE
+        return REST_TSK_DEFAULT_ENGINE
+    if fam == "Tsk":
+        return TSK_EXCEPTIONS.get(name, REST_TSK_DEFAULT_ENGINE)
+    return "UNKNOWN"
+
+
+# ---------------------------------------------------------------- build
+
+
+@dataclass
+class AtlasRow:
+    name: str
+    family: str
+    subdebt_seq: str
+    registry_id: str
+    status: str
+    file_line: str
+    engine_tag: str
+
+
+def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path):
+    nli_decls = scan_lean(repo / NLI_REL)
+    kc_decls = scan_lean(
+        repo / KC_SPLIT_REL,
+        default_block="NliKcblrqcSplit 模块头（direct-split-w1，30 条 Kc 原子）",
+    )
+    all_decls: list[tuple[str, Decl]] = [(NLI_REL, d) for d in nli_decls] + [
+        (KC_SPLIT_REL, d) for d in kc_decls
+    ]
+
+    by_name: dict[str, Decl] = {}
+    rel_by_name: dict[str, str] = {}
+    dupes = []
+    for rel, d in all_decls:
+        if d.name in by_name:
+            dupes.append(d.name)
+        by_name[d.name] = d
+        rel_by_name[d.name] = rel
+    if dupes:
+        raise SystemExit(f"ERROR: 源文件内声明重名：{sorted(set(dupes))}")
+
+    # 块注释族标注交叉核对（Nli.lean 的六个 `/-! #### 分量 N/6` 块）：
+    # 2=Ox / 3=T11 / 4=LP / 5=Pack / 6=Kc；1=混合装配块按名字前缀归族。
+    block_expect = {2: "Ox", 3: "T11", 4: "LP", 5: "Pack", 6: "Kc"}
+    bad_blocks: list[str] = []
+    for d in nli_decls:
+        m = COMPONENT_RE.match(d.block)
+        if not m:
+            continue
+        expect = block_expect.get(int(m.group(1)))
+        if expect is not None and family_of(d.name) != expect:
+            bad_blocks.append(
+                f"{NLI_REL}:{d.line} {d.name} 在分量 {m.group(1)}/6"
+                f"（期望 {expect}）但名前缀归为 {family_of(d.name)}"
+            )
+    if bad_blocks:
+        raise SystemExit(
+            "ERROR: 声明名与所在 `分量 N/6` 块注释族标注不一致"
+            f"（{len(bad_blocks)} 条）：\n  " + "\n  ".join(bad_blocks[:10])
+        )
+    kc_bad = [d.name for d in kc_decls if family_of(d.name) != "Kc"]
+    if kc_bad:
+        raise SystemExit(
+            f"ERROR: NliKcblrqcSplit 出现非 Kc 声明（{len(kc_bad)}）：{kc_bad[:10]}"
+        )
+
+    stubs = [d for _, d in all_decls if d.stub]
+    stub_names = {d.name for d in stubs}
+
+    split_rows = parse_split_map(split_map_path)
+    if len(split_rows) != 496:
+        raise SystemExit(
+            f"ERROR: split_map 行数 {len(split_rows)} != 496（direct-split-w1 冻结口径）"
+        )
+    front_counts = Counter(r.front for r in split_rows)
+    if dict(front_counts) != EXPECTED_FRONT_COUNTS:
+        raise SystemExit(
+            "ERROR: split_map 族行数漂移："
+            f"{dict(front_counts)} != {EXPECTED_FRONT_COUNTS}"
+        )
+    # SPLIT_MAP.md §1–§4 的 front -> 族分类必须与子债名前缀一致。
+    bad_front = [
+        f"{r.subdebt}（front {r.front}）"
+        for r in split_rows
+        if family_of(r.subdebt) != FRONT_FAMILY[r.front]
+    ]
+    if bad_front:
+        raise SystemExit(
+            f"ERROR: {len(bad_front)} 个 split_map 子债名前缀与 SPLIT_MAP 族分类不符："
+            f"{bad_front[:10]}"
+        )
+    split_names = [r.subdebt for r in split_rows]
+    if len(set(split_names)) != len(split_names):
+        bad = [n for n, c in Counter(split_names).items() if c > 1]
+        raise SystemExit(f"ERROR: split_map 子债名重复：{bad}")
+
+    # ---- 已闭件：46 Ox 线性（注记+前缀双条件）+ 5 T11 具名 ----
+    ox_linear = [
+        r
+        for r in split_rows
+        if r.note == CLOSED_OX_LINEAR_NOTE
+        and r.subdebt.startswith(CLOSED_OX_LINEAR_PREFIX)
+    ]
+    if len(ox_linear) != 46:
+        raise SystemExit(
+            f"ERROR: Ox 线性已闭件 {len(ox_linear)} != 46"
+            "（split_map 注记 linear-linarith 与 n0_i 前缀对不上）"
+        )
+    t11_closed = [r for r in split_rows if r.subdebt in CLOSED_T11]
+    if {r.subdebt for r in t11_closed} != set(CLOSED_T11):
+        missing = set(CLOSED_T11) - {r.subdebt for r in t11_closed}
+        raise SystemExit(f"ERROR: split_map 缺已闭 T11 件：{sorted(missing)}")
+    closed_expected = {r.subdebt for r in ox_linear} | set(CLOSED_T11)
+    if len(closed_expected) != 51:
+        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 51")
+
+    missing_decls = [r.subdebt for r in split_rows if r.subdebt not in by_name]
+    if missing_decls:
+        raise SystemExit(
+            f"ERROR: {len(missing_decls)} 个 split_map 子债在源文件中无同名声明"
+            f"（改名/搬移漂移？）：{missing_decls[:10]}"
+        )
+
+    closed_observed = {
+        r.subdebt for r in split_rows if not by_name[r.subdebt].stub
+    }
+    if closed_observed != closed_expected:
+        extra = sorted(closed_observed - closed_expected)
+        back = sorted(closed_expected - closed_observed)
+        raise SystemExit(
+            "ERROR: 已闭集合漂移——"
+            f"源文件内有 {len(closed_observed)} 个非 sorry 子债，登记清单 {len(closed_expected)}；"
+            f"未登记已闭={extra[:10]}，登记了但仍 sorry/缺失={back[:10]}"
+        )
+    open_sub = {
+        r.subdebt for r in split_rows if by_name[r.subdebt].stub
+    }
+    if len(open_sub) != 445:
+        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 445")
+
+    not_scanned = open_sub - stub_names
+    if not_scanned:
+        raise SystemExit(f"ERROR: open 子债未出现在 := sorry 普查：{sorted(not_scanned)[:10]}")
+
+    top_stubs = stub_names - {r.subdebt for r in split_rows}
+    top_fam = Counter(family_of(n) for n in top_stubs)
+    # 非子债桩 = 37 rest + 4 Tsk + 5 `*Ids`（family 分别 Ox/LP/T11/Kc/Pack）。
+    expect_top = Counter(
+        {"rest": 37, "Tsk": 4, "Ox": 1, "LP": 1, "T11": 1, "Kc": 1, "Pack": 1}
+    )
+    if len(top_stubs) != 46 or top_fam != expect_top:
+        raise SystemExit(
+            f"ERROR: 非子债桩 {len(top_stubs)} / 族分布 {dict(top_fam)} 漂移"
+            f"（期望 46 / {dict(expect_top)}；Ids 说明见脚本头）"
+        )
+    # 五族各 1 条顶桩必须恰是 5 个 `*Ids` 影子（防止同名族顶债漂移顶替）。
+    for fam in ("Ox", "LP", "T11", "Kc", "Pack"):
+        names = sorted(n for n in top_stubs if family_of(n) == fam)
+        if len(names) != 1 or names[0] not in IDS_ENGINE:
+            raise SystemExit(
+                f"ERROR: {fam} 族顶桩 {names} 不是已登记的 `*Ids` 影子"
+                f"（期望 {[n for n in IDS_ENGINE if family_of(n) == fam]}）"
+            )
+
+    if len(stub_names) != len(stubs):
+        raise SystemExit("ERROR: stub 名字去重后数量不符")
+    # 491 口径 = Nli.lean + KcSplit 两个文件的 := sorry 总数（不硬编码 461/30，
+    # 只打印分解；总额与 pq 对账）。
+    nli_stubs = sum(1 for d in nli_decls if d.stub)
+    kc_stubs = sum(1 for d in kc_decls if d.stub)
+    total_stubs = len(stubs)
+    pq_count = parse_pq_sorried(pq_path)
+    if total_stubs != pq_count:
+        raise SystemExit(
+            f"ERROR: 文件内 := sorry 总数 {total_stubs} != pq 文件头 SORRIED {pq_count}"
+            f"（差值 {total_stubs - pq_count:+d}）——不写文件"
+        )
+
+    # ---- 组行 ----
+    rows: list[AtlasRow] = []
+    split_by_name = {r.subdebt: r for r in split_rows}
+    for _, d in all_decls:
+        if d.stub:
+            status = "open"
+        elif d.name in closed_expected:
+            status = "closed"
+            if not include_closed:
+                continue
+        else:
+            # 已证但不在 496 具名件的顶债（Rqwuddu/wt0/...）不属于本台账。
+            continue
+        r = split_by_name.get(d.name)
+        rows.append(
+            AtlasRow(
+                name=d.name,
+                family=family_of(d.name),
+                subdebt_seq=str(r.seq) if r else "-",
+                registry_id=r.registry_id if r else "-",
+                status=status,
+                file_line=f"{rel_by_name[d.name]}:{d.line}",
+                engine_tag=engine_tag(d.name, r, status),
+            )
+        )
+
+    fam_rank = {f: i for i, f in enumerate(FAMILY_ORDER)}
+    rows.sort(
+        key=lambda x: (
+            fam_rank.get(x.family, 99),
+            10**9 if x.subdebt_seq == "-" else int(x.subdebt_seq),
+            x.file_line,
+            x.name,
+        )
+    )
+
+    open_rows = [r for r in rows if r.status == "open"]
+    if len(open_rows) != total_stubs:
+        raise SystemExit(
+            f"ERROR: atlas open 行 {len(open_rows)} != 文件内 := sorry {total_stubs}"
+        )
+    if include_closed and len(rows) != total_stubs + 51:
+        raise SystemExit(
+            f"ERROR: --include-closed 行数 {len(rows)} != {total_stubs} + 51"
+        )
+
+    stats = {
+        "nli_decls": len(nli_decls),
+        "kc_decls": len(kc_decls),
+        "nli_stubs": nli_stubs,
+        "kc_stubs": kc_stubs,
+        "total_stubs": total_stubs,
+        "pq_count": pq_count,
+        "split_total": len(split_rows),
+        "open_sub": len(open_sub),
+        "closed": len(closed_observed),
+        "top_stubs": len(top_stubs),
+        "top_fam": dict(sorted(top_fam.items())),
+        "rows": len(rows),
+        "open_rows": len(open_rows),
+        "closed_rows": len(rows) - len(open_rows),
+    }
+    return rows, stats
+
+
+# ---------------------------------------------------------------- output
+
+
+def render_tsv(rows: list[AtlasRow]) -> str:
+    header = [
+        "declaration",
+        "family",
+        "subdebt_seq",
+        "registry_id",
+        "status",
+        "file_line",
+        "engine_tag",
+    ]
+    lines = ["\t".join(header)]
+    for r in rows:
+        fields = [
+            r.name,
+            r.family,
+            r.subdebt_seq,
+            r.registry_id,
+            r.status,
+            r.file_line,
+            r.engine_tag,
+        ]
+        for f in fields:
+            if "\t" in f or "\n" in f:
+                raise SystemExit(f"ERROR: TSV 字段含制表符/换行：{f!r}")
+        lines.append("\t".join(fields))
+    return "\n".join(lines) + "\n"
+
+
+def write_atomic(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=path.name + ".", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def print_summary(rows: list[AtlasRow], stats: dict) -> None:
+    print("-- 族 × 状态 --")
+    fam_counts = Counter((r.family, r.status) for r in rows)
+    for fam in FAMILY_ORDER:
+        o = fam_counts.get((fam, "open"), 0)
+        c = fam_counts.get((fam, "closed"), 0)
+        if o or c:
+            print(f"  {fam:5s} open={o:3d} closed={c:3d}")
+    print("-- engine_tag --")
+    for tag, n in sorted(Counter(r.engine_tag for r in rows).items()):
+        print(f"  {tag:20s} {n:3d}")
+    print("-- 关键对账 --")
+    print(
+        f"  stubs: Nli.lean {stats['nli_stubs']} + KcSplit {stats['kc_stubs']}"
+        f" = {stats['total_stubs']}; pq={stats['pq_count']}"
+    )
+    print(
+        f"  split_map: {stats['split_total']} = {stats['open_sub']} open"
+        f" + {stats['closed']} closed; top-level stubs={stats['top_stubs']}"
+        f" {stats['top_fam']}"
+    )
+    print(
+        f"  rows: {stats['rows']} (open {stats['open_rows']},"
+        f" closed {stats['closed_rows']})"
+    )
+    print(
+        "  note: pq 491 构成含 4 直挂 + 1 hLP（非 `:= sorry`）；"
+        "本台账按桩普查以 5 条 `*Ids` 对账，总额相同、成员不同。"
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(
+        description="生成/校验 NLI `:= sorry` 机读台账（默认写 docs/nli-debt-atlas.tsv）"
+    )
+    here = Path(__file__).resolve()
+    default_repo = here.parent.parent if here.parent.name == "scripts" else Path.cwd()
+    ap.add_argument("--repo", type=Path, default=default_repo, help="仓库根（默认脚本上级）")
+    ap.add_argument(
+        "--split-map",
+        type=Path,
+        default=DEFAULT_SPLIT_MAP,
+        help="direct-split-w1 split_map.tsv（只读；默认 ~/c17_backup/...）",
+    )
+    ap.add_argument("--pq", type=Path, default=None, help="pq 文件（默认 <repo>/docs/priority-queue.md）")
+    ap.add_argument("--out", type=Path, default=None, help="输出 TSV（默认 <repo>/docs/nli-debt-atlas.tsv）")
+    ap.add_argument("--check", action="store_true", help="只校验，不写文件")
+    ap.add_argument("--include-closed", action="store_true", help="包含 51 条已闭子债（542 行）")
+    ap.add_argument("--summary", action="store_true", help="打印族/标签/对账摘要")
+    args = ap.parse_args(argv)
+
+    repo = args.repo.resolve()
+    pq = args.pq or (repo / PQ_REL)
+    out = args.out or (repo / OUT_REL)
+    split_map = args.split_map.expanduser().resolve()
+
+    if not split_map.is_file():
+        raise SystemExit(f"ERROR: split_map 不存在：{split_map}（用 --split-map 指定）")
+    if not (repo / NLI_REL).is_file() or not (repo / KC_SPLIT_REL).is_file():
+        raise SystemExit(f"ERROR: 源文件缺失（--repo {repo}）")
+    if not pq.is_file():
+        raise SystemExit(f"ERROR: pq 不存在：{pq}")
+
+    try:
+        rows, stats = build(repo, split_map, args.include_closed, pq)
+    except SystemExit as e:
+        print(str(e), file=sys.stderr)
+        print("FAIL: atlas 未写入（防漂移刹车）", file=sys.stderr)
+        return 1
+
+    print("== nli_debt_atlas self-check ==")
+    print(
+        f"stubs: Nli.lean {stats['nli_stubs']} + KcSplit {stats['kc_stubs']}"
+        f" = {stats['total_stubs']} == pq {stats['pq_count']}  OK"
+    )
+    print(
+        f"split_map: {stats['split_total']} = {stats['open_sub']} open +"
+        f" {stats['closed']} closed  OK"
+    )
+    print(
+        f"top-level stubs: {stats['top_stubs']} {stats['top_fam']}"
+        "  (37 rest + 4 Tsk + 5 *Ids)"
+    )
+    print(
+        f"atlas rows: {stats['rows']} (open {stats['open_rows']},"
+        f" closed {stats['closed_rows']})"
+    )
+    if args.summary:
+        print_summary(rows, stats)
+
+    if args.check:
+        print("PASS (--check: 不写文件)")
+        return 0
+
+    text = render_tsv(rows)
+    write_atomic(out, text)
+    print(f"WROTE {out} ({stats['rows']} 行 + 表头)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
