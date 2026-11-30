@@ -2881,6 +2881,10 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   `kcblrqc-slice1-w1/DELIVERY.md` §3；`NliKcblrqcSplit.lean` 接口注记已 comment-only
   勘误（编排者链复编 rc=0、根面 `b2b6ebff…` 不变）。三件可闭项实为两件
   （ox3q1h 46 + terminalv11 5 仍在飞）。
+- **`ox3q1h-linarith-w1` 已收线+落库（同日 `6ed400a5`）**：46/46 CLOSED——树内真资产
+  `Ox3q1hLin46.lean`（ox3q1h-nogate-w1 落库）证明配方内联（`nb17_hminus_bounds` +
+  π d20 紧夹逼 + linarith；22/7 粗界会吃掉余量必须紧界），零新数学；SORRIED 542→496，
+  §1.7 endgame 分支点名的「46 线性立即 linarith」至此兑现。
 
 ---
 

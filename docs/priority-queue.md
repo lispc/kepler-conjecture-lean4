@@ -25,7 +25,7 @@
 > 不在 Text 锥，olean 集合无变化）；`#print axioms Kepler.Assembly.textCapstone`
 > = `[propext, Classical.choice, Quot.sound]`。
 
-**当前实测（2026-11-27 仪器重跑，基线 AR）：仓面 SORRIED 48（`4bcbd7ad`），根面 589 = 585 native + 标准三 + `sorryAx`。历史：基线 AQ @`e4c384e6`（2026-11-18）51；wt2A 49（`1ec06b28`）；wt1 48（`4bcbd7ad`）。2026-11-30 声明级：`nliRestRQWUDDU` 真证落库（`d579b5ea`）⇒ 48→47；`nliCell3QZECFICwt0` 真证落库（`dfa7d044`）⇒ **47→46**；同日 `direct-split-w1` 落库（`088cc10c`）四直挂拆 **496 条具名子债** ⇒ 记账粒度细化、锥传导口径 **46→542**（债务实体零新增）；`K_REACH/MODULES` 仍是基线 AR，仪器复跑待下一轮**：
+**当前实测（2026-11-27 仪器重跑，基线 AR）：仓面 SORRIED 48（`4bcbd7ad`），根面 589 = 585 native + 标准三 + `sorryAx`。历史：基线 AQ @`e4c384e6`（2026-11-18）51；wt2A 49（`1ec06b28`）；wt1 48（`4bcbd7ad`）。2026-11-30 声明级：`nliRestRQWUDDU` 真证落库（`d579b5ea`）⇒ 48→47；`nliCell3QZECFICwt0` 真证落库（`dfa7d044`）⇒ **47→46**；同日 `direct-split-w1` 落库（`088cc10c`）四直挂拆 **496 条具名子债** ⇒ 记账粒度细化、锥传导口径 **46→542**（债务实体零新增）；再同日 `ox3q1h-linarith-w1` 46 条 Ox 线性真证落库（`6ed400a5`）⇒ **542→496**；`K_REACH/MODULES` 仍是基线 AR，仪器复跑待下一轮**：
 
 - cone **`K_REACH 315,346` / `SORRIED 48` / `K_AXIOM 585` / MODULES 9,034 / UNIVERSE 387,267 / COVERAGE 81.4286%**；
   口径 II **290,368 / 48 / 585 / 335,356**（2026-11-27 重跑；TSV 9,686 行）。
@@ -33,15 +33,16 @@
   （`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；
   口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
   入锥。债务轴看 SORRIED/AXIOM，不看树大小。
-- **SORRIED 542（2026-11-30 声明级，`088cc10c`：direct-split-w1 四直挂拆 496 具名子债落库）
-  = Assembly 542 + Text 0**；文件直挂口径同为 542（`Nli.lean` 512 + `NliKcblrqcSplit.lean` 30，
-  `declaration uses sorry` 警告精确吻合；`direct-split-w1/SORRIED_ACCOUNTING.md`）。
+- **SORRIED 496（2026-11-30 声明级，`6ed400a5`：ox3q1h-linarith-w1 46 条 Ox 线性真证落库）
+  = Assembly 496 + Text 0**；文件直挂口径同为 496（`Nli.lean` 466 + `NliKcblrqcSplit.lean` 30，
+  `declaration uses sorry` 警告精确吻合）。
   构成：37 `nliRest*` + 4 `nliTsk*` + 4 直挂（`nliKcblrqcIneqDef` / `nliLpIneqs` /
-  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **496 子债**
-  （230 Ox + 127 LP + 109 T11 + 30 Kc）+ 1 hLP。
-  **拆债 ≠ 恶化**：记账从「4 枚黑箱」细化为「496 枚具名可闭件」，债务实体零新增；
-  拆后逐件闭合才逐件减数（Ox 46 线性件已在飞收尾）。
-  历史：46（`dfa7d044` wt0 真证）、47（`d579b5ea`/RQWUDDU）、48（2026-11-26 wt1 真证；2026-11-27 仪器确认）；
+  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **450 未闭子债**
+  （184 Ox γ4 + 127 LP + 109 T11 + 30 Kc）+ 1 hLP；Ox 线性 46 条已真证
+  （`nliOx3q1h_n0_i0..i45` 全标准三，树内 `Ox3q1hLin46` 配方内联、零新数学）。
+  记账链：46（`dfa7d044` wt0 真证）→ 542（`088cc10c` 四直挂拆 496 具名子债，粒度细化
+  零新增，`direct-split-w1/SORRIED_ACCOUNTING.md`）→ **496**（本件）。
+  历史：47（`d579b5ea`/RQWUDDU）、48（2026-11-26 wt1 真证；2026-11-27 仪器确认）；
   `nliCell3*` 已全闭（sqrt8 / wt2A / wt1 / **wt0**）。
 - 根面 **589 = 585 native + 标准三 + `sorryAx`**；基座 585 未动。wt2A 已闭只减 sorry 源（50→49）。**2026-11-23 池归零后编排者亲跑复现 589 同集（585/585 在册、UNEXPECTED 仅 `sorryAx`；续1425）。**
 - **运行态事故（2026-11-19，`lp-packed-single-leaf-w2`）**：主仓
@@ -67,9 +68,9 @@
 |---|---|---|
 | M0 / 根面与可达图 | **wt2A 后仓面 SORRIED 49 / AXIOM 585**（`1ec06b28`，2026-11-20；根面 589 HEAD 精确态复现于 `84c3b4b4` 后，§8 续1425/1428） | 所有落库后重跑仪器；数字只在本文件头和地图维护 |
 | M1a / Text 清债 | **完成：Text 0** | 不重开旧 Text 战役；历史矩阵见 §2.1d |
-| M1b / 接口 | hTC 0；**hNL 541（37 rest + 4 tsk + 4 直挂 + 496 子债）+ hLP 1**（SORRIED 542 @`088cc10c`；直挂整件仍传导 sorry，逐件闭合中） | 主攻 nli 数学压缩；LP 独立处理 |
+| M1b / 接口 | hTC 0；**hNL 495（37 rest + 4 tsk + 4 直挂 + 450 未闭子债）+ hLP 1**（SORRIED 496 @`6ed400a5`；Ox 线性 46 已真证，直挂整件仍传导 sorry） | 主攻 nli 数学压缩；LP 独立处理 |
 | M2 / 信任基座 | 585 定格；manifest 数据源/生成器钉定已完成 | 抽样 replay、Docker 一键复现与最终公理断言，重算窗口另批 |
-| M3 / 北极限 | **542 = 541 `nli*` + 1 hLP**（拆债记账粒度细化 @`088cc10c`；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
+| M3 / 北极限 | **496 = 495 `nli*` + 1 hLP**（拆债 542 @`088cc10c` 后 Ox 46 线性真证 @`6ed400a5`；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
 
 ### 0.1 剩余债务边界
 
@@ -112,7 +113,7 @@
 | `nli-436-nontsk-migrate-w1`（NLI 4.36 非 Tsk） | **在飞（2026-11-30；≤1 Lean；4.36；已发消息；用户明批“先启动非 tsk 的部分”）** | `Nli.lean` 4 direct imports 中只做 Graphs 96 + TaylorSecond 233 + CQITNPEA 1（+闭包）；TskXLLIPLS 5,934 排除；构建/对账/剩余 blocker；声明级 gate 不做 stub；450 行/3 轮；不落库。**进度**：batch A（232 TaylorSecond + W1DCAssemblyFinal）**27/233 rc=0、0 error、~47 s/module**；`FillParams` 不在 NLI 锥（9,163 map / 330 目标 **0 命中**），`String.trim` 缺陷不阻塞 |
 | `gamma23-quartic-w1`（γ23 一元四次） | **在飞（2026-11-30；≤1 Lean；4.36；已发消息；用户明批“发”）** | 用 `gamma23-solidangle-w1` 的 `pocketG23`/12-dih 正规形，走每槽 `R=−Δ4/√(4x1D6)` 的 2/3 变量单调性 ⇒ 一元四次极值；Phase 0 数值预算表 → 四次单调引理 + 有理数据 → `pocket_g23_of_data` 实例化（决定性）→ `txqtpvcClosed` 组合接口；450 行/3 轮；不落库 |
 | `direct-split-w1`（四直挂拆债） | **完成+落库（2026-11-30 `088cc10c`；编排者全闸亲验：快照 SHA 43/43 / 0 symlink、apply --check PASS、岛 rc=0 ×2（KcSplit 5.95GB/~4s、Nli 10.39GB/~33s）、前台四债 `#print axioms` 拆前主池/拆后 lane 池逐字节相同、回灌主池 KcSplit→Nli→Assembly→Final 全 rc=0、根面 589 sha `b2b6ebff…` 同哈希）** | 496 具名子债落库：Ox 230（`nliOx3q1h_nX_iY` 镜像 `OXLZLEZ 6346351218 X Y`）+ LP 127（`nliLp_<id>` 真键）+ T11 109（`nliT11_<id>`，三方注册表 109↔109↔109 双射；**109 非 100**——「100/109」系 Ids 侧查表口径，语句侧无缺）+ Kc 30（语义原子，**非 28 per-id**——前台原子=30、25 条 id 行级映射未盘点，AzimTri 按 Lo/Hi 两证书件拆 = recon 541 差 1 来源）；前台陈述单行逐字冻结（patch −4 行恰为四条 `:= sorry`）；Kc 原子落**无盾独立模块** `NliKcblrqcSplit.lean`（`dartDecEq2 [local instance 0]` 盾下合取原子与冻结体非 defeq，53 条实测）；SORRIED 文件直挂 50→542（512+30 警告精确吻合）/ 锥传导 46→542；Ids 侧骨架零改动；UNRESOLVED 移交：Kc 27 条行级原子 ↔ 25 条 registry id 对位（RECON §8，不阻塞按 id 查表接线）、地图仪器复跑待编排者 |
-| `ox3q1h-linarith-w1`（Ox 46 线性收尾） | **在飞（2026-11-30；≤1 Lean；4.32.2；已发消息；用户已批「拆完立即解封三件可闭项」）** | 闭 46 条 `nliOx3q1h_n0_i0..i45`（split_map.tsv linear-linarith 列）；linarith/norm_num 等 kernel 标准策略；陈述冻结、闭不动留 sorry 报 UNRESOLVED；闸 = Nli.lean 岛 rc=0 + 警告 466 + 46 条标准三（无 sorryAx）+ 前台 Ox 仍传导；预期 SORRIED 542→496 |
+| `ox3q1h-linarith-w1`（Ox 46 线性收尾） | **完成+落库（2026-11-30 `6ed400a5`；编排者亲验：SHA 15/15、0 symlink、apply PASS、岛 rc=0/0 error/警告 466、46 条 `#print axioms` 全标准三、前台 Ox 仍传导、回灌主池 Nli→Assembly→Final rc=0、根面 `b2b6ebff…` 不变）** | 46/46 CLOSED、UNRESOLVED 空。方法 = 树内真资产复用：`lean/Kepler/Nli/Kernels/Ox3q1h/Ox3q1hLin46.lean`（ox3q1h-nogate-w1 落库、不在闭包内不能引用名）证明配方原样内联——`nb17_hminus_bounds`（hminus∈[1.23175,1.23176]）+ π d20 夹逼（22/7 粗界实测会吃掉余量，必须紧界）+ `h0=1.26`/`hplus=1.3254` rfl + linarith；零新数学。工单括注勘误：警告 466 = Nli.lean 单文件 512−46（工单误写「542−46」的两文件总账口径，给定值 466 本身正确）；SORRIED 542→496 |
 | `terminalv11-close-w1`（T11 五件收尾） | **在飞（2026-11-30；≤1 Lean；4.32.2；已发消息；同上已批）** | 3 MATH-REDUCE（`nliT11_6459846571` / `6843920790` / `4828966562`）+ 2 GLUE（`4717061266` 证书在库 `Cases.C4717061266`、`8405387449` 在库粘合零新数学）；路由依据 campaign §1.9 + recon 快照；闸同型；预期 SORRIED −5 |
 | `kcblrqc-slice1-w1`（Kc 切片①） | **完成：UNRESOLVED 停手（2026-11-30；零改动、无 patch；快照 SHA 17/17、0 symlink；主仓 tracked 零改动）** | id/不等式对得上（同 id、同 `dih_y−23/20>0`、同 atn2 三支 ite 树），但两处独立硬差异判死「接线+粘合」：**差异 1（证书侧）** 幸存 `C2570626711p200` 是 279 叶角子盒小样（`0588df21f` 原文「全量 1,880,802 叶——只做小样」；y1-3∈[2.455,2.52]、y4 钉死 ≈{2.52}、y5-6∈[2.39,2.52] ≠ 全案盒 [2,2.52]³×{2.52}×[2,2.52]²），全量 bb_arb rc=0 在档但叶数据从未发射入库；**差异 2（陈述侧）** 冻结前台体是几何层陈述，HOL 闭合链四件（`CONTRAVENING_AZIM_DART_EQ_DIH_Y` / `contravening_non_triangular_face_dist` / `fully_surrounded_delta_pos` / `DIH_Y_INEQ` 包装）Lean 树全零命中，补桥 = sigma_fan/Cayley-Menger 级几何形式化。两条现实闭合路径（全量重发 ≈10,800 CPU·h 级 [EST] / 区域结构化新数学）均需先补几何桥，见快照 DELIVERY §3 供排产；连带 bank 级 `nliLp_2570626711`（`lpIneqStatement_123`）同卡；SORRIED 542 不变；`NliKcblrqcSplit.lean` 接口注记已勘误（comment-only，编排者链复编 rc=0、根面 `b2b6ebff…` 不变） |
 | `tsk-s2-study-w1`（Tsk S2 研究 + straddle） | **在飞（2026-11-30；零 Lean；已发消息；用户明批「T0：发」）** | S2 三档定量对比（逐叶核内 / per-shard 包络 / 全局统一界；K 分布、straddle 增量、核内检查成本、总 CPU·h 投影）；straddle 1,400 叶拆解（root-guard 成因分类、直算可行数、残余回落）；S2 证书形式推荐 + 验收政策草案 + Design P 量产 GO/NO-GO 前提清单；`STUDY.md`；[exact]/[sampled]/[EST] 纪律 |
@@ -350,6 +351,10 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（`ox3q1h-linarith-w1` 收线+落库 `6ed400a5`：46/46 CLOSED，SORRIED 542→496）**：
+  ① **复核与闸（编排者亲验）**：快照 SHA 15/15、0 symlink；patch −46 行全为 `sorry` 尾、+322 行零 `sorry|axiom|native_decide|admit`；岛编译 rc=0/0 error/**警告 466**（编排者复编同值）；编排者亲跑 47 行探针：46 条全 `[propext, Classical.choice, Quot.sound]`，唯一 sorryAx 行 = 前台 `nliOx3q1h`（184 γ4 未闭传导）；回灌主池 Nli→Assembly→Final 全 rc=0；根面 589 sha `b2b6ebff…` 不变。
+  ② **方法（资产复用零新数学）**：树内已有真资产 `Ox3q1hLin46.lean`（ox3q1h-nogate-w1 落库，tracked；只被 `lean/legacy/` 引用、不在闭包内 ⇒ 不能引名也不许加 import）46 条陈述与目标逐字同一（仅外层括号差，46/46 程序化核验）；配方内联（`nb17_hminus_bounds` + π d20 紧夹逼 + `h0`/`hplus` rfl + linarith）。
+  ③ **工单括注勘误**：警告 466 = Nli.lean 单文件 512−46；工单误写「542−46」（两文件总账口径），给定值本身正确。SORRIED 记账链 46→542→**496**（37 rest + 4 tsk + 4 直挂 + 450 未闭子债 + 1 hLP；文件口径 466+30）。
 - **2026-11-30（`kcblrqc-slice1-w1` 收线：UNRESOLVED 停手 + 接口注记勘误）**：
   ① **复核**：快照 SHA 17/17、0 symlink；主仓 tracked 零改动（无 patch，不存在假关闭）；岛基线编译 rc=0 / 0 error / 30 条 sorry 警告；冻结与红线自查 PASS（池复制式排除 shadow 外指 symlink、无 `lake build`、无 `exec`）。
   ② **判词**：`nliKcblrqcAzimNontri`（`2570626711`）不能由幸存 legacy 证书闭合——差异 1 = `C2570626711p200` 是 **279 叶角子盒小样**（`0588df21f`「全量 1,880,802 叶——只做小样」）非全案盒覆盖；差异 2 = 前台体几何层陈述、HOL 桥四件全零命中。**切片①从「可闭项」除名**；SORRIED 542 不变；连带 `nliLp_2570626711` 同卡。

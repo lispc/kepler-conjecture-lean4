@@ -164,9 +164,10 @@ python3 scripts/trust_manifest.py --check   # 只校验（CI 用）
 
 - **锥内 49 条 `sorry`**（2026-11-20 `1ec06b28` 后；AQ 基线 `e4c384e6` 的仪器段仍为 51：
   Assembly 51 [50 `nli*` + 1 hLP] + Text 0；wt2A 小模块验收后为 Assembly 49 [48 `nli*` + 1 hLP] + Text 0，根面复跑后更新 tsv）。
-  **勘误（2026-11-30，`088cc10c`）**：锥口径现为 **542**（Assembly 542 [541 `nli*` + 1 hLP]
-  + Text 0；RQWUDDU `d579b5ea` / wt0 `dfa7d044` 真证后 46，direct-split 四直挂拆 496 条
-  具名子债 ⇒ 记账粒度细化、债务实体零新增；逐件闭合中。最新以 `docs/priority-queue.md`
+  **勘误（2026-11-30，`088cc10c` 后 `6ed400a5`）**：锥口径现为 **496**（Assembly 496
+  [495 `nli*` + 1 hLP] + Text 0；RQWUDDU `d579b5ea` / wt0 `dfa7d044` 真证后 46，
+  direct-split 四直挂拆 496 条具名子债 ⇒ 记账粒度细化至 542、ox3q1h-linarith 46 条
+  线性真证 ⇒ 496；债务实体零新增，逐件闭合中。最新以 `docs/priority-queue.md`
   文件头为准）。
 - **三类**自造缺陷：`else True` 回落 / 索引盲谓词 / 空量化注册表
   （`Prop := sorry` 那类已于 `b85eaade` 清零）。
