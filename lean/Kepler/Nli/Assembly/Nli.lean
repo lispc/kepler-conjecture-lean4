@@ -85,6 +85,8 @@ import Kepler.Interval.Cases.CQITNPEAx3725403817
 -- `sin t = ite (t<3/4) (sin t) (cos |π/2−t|)` 编码，绕开 Trans.lean
 -- `sinGen` 在 (1,2.25) 的覆盖空洞）；closed atan(1) 走 `atan1K` pi4D。
 import Kepler.Interval.Cases.C6096597438b
+import Kepler.Interval.Cases.C4717061266  -- T11 GLUE 证书顶模块（terminalv11-close-w1，2026-11-30 补粘）
+import Kepler.Interval.Cases.C8405387449  -- T11 GLUE 证书顶模块（terminalv11-close-w1，2026-11-30 补粘）
 import Kepler.TextCapstone
 
 open Classical Metric Set
@@ -3180,7 +3182,70 @@ theorem nliT11_5550839403_delta : mainEstimate_5550839403_delta := sorry
 theorem nliT11_5550839403 : mainEstimate_5550839403 := sorry
 
 /-- mainEstimate 支 23/109（terminal.hl 清单序）；接口预留 补粘：证书在库 40,785 叶/498 分片（未粘，接线即用）. -/
-theorem nliT11_8405387449 : mainEstimate_8405387449 := sorry
+theorem nliT11_8405387449 : mainEstimate_8405387449 := by
+  intro y1 y2 y3 y4 y5 y6 h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C8405387449Expr).evalReal ρ
+        = -(4 * (ρ 0 * deltaX (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5))
+            + (-193 / 50 : ℝ) * (deltaX4 (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5)) ^ 2) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C8405387449Expr, Kepler.Interval.IExpr.evalReal,
+      deltaX, deltaX4]
+    simp only [Kepler.Interval.Dyadic.toReal_def]
+    norm_num
+    ring
+  let ρ : Fin 6 → ℝ := ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6]
+  have hv0 : ρ 0 = y1 * y1 := rfl
+  have hv1 : ρ 1 = y2 * y2 := rfl
+  have hv2 : ρ 2 = y3 * y3 := rfl
+  have hv3 : ρ 3 = y4 * y4 := rfl
+  have hv4 : ρ 4 = y5 * y5 := rfl
+  have hv5 : ρ 5 = y6 * y6 := rfl
+  have h6l : (2.52 : ℝ) ≤ y6 := by
+    have h : (2 : ℝ) * Kepler.Text.h0 = 2.52 := by norm_num [Kepler.Text.h0]
+    linarith
+  have hρ0 : Kepler.Interval.boxMem Kepler.Interval.Cases.C8405387449Box
+      ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;>
+        nlinarith [h1, h1']
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;>
+        nlinarith [h2, h2']
+    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;>
+        nlinarith [h3, h3']
+    · show (⟨⟨4, 0⟩, ⟨4, 0⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;>
+        nlinarith [h4, h4']
+    · show (⟨⟨9728208299, -30⟩, ⟨13531831337, -30⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;>
+        nlinarith [h5, h5']
+    · show (⟨⟨6818690079, -30⟩, ⟨2432052075, -28⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;>
+        nlinarith [h6l, h6']
+  have hρ : Kepler.Interval.boxMem Kepler.Interval.Cases.C8405387449Box ρ := hρ0
+  obtain ⟨g, hg, hge⟩ := Kepler.Interval.Cases.C8405387449_pos ρ hρ
+  simp only [Kepler.Interval.Cases.C8405387449Goals, List.mem_cons,
+    List.not_mem_nil, or_false] at hg
+  rcases hg with rfl | rfl
+  · simp only [Kepler.Interval.DisjGoal.eval] at hge
+    change 0 < (Kepler.Interval.Cases.C8405387449Expr).evalReal ρ at hge
+    rw [heval] at hge
+    rw [hv0, hv1, hv2, hv3, hv4, hv5] at hge
+    left
+    unfold x1DeltaY_t11 delta4SquaredY_t11
+    nlinarith
+  · simp only [Kepler.Interval.DisjGoal.eval, Kepler.Interval.IExpr.evalReal,
+      Kepler.Interval.Dyadic.toReal_def] at hge
+    norm_num at hge
+    right
+    rw [hv0, hv1, hv2, hv3, hv4, hv5] at hge
+    unfold deltaY deltaX
+    ring_nf at hge ⊢
+    linarith
 
 /-- mainEstimate 支 24/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_9368433105 : mainEstimate_9368433105 := sorry
@@ -3338,8 +3403,67 @@ theorem nliT11_6877738680 : mainEstimate_6877738680 := sorry
 /-- mainEstimate 支 75/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7439076204 : mainEstimate_7439076204 := sorry
 
+set_option maxHeartbeats 1000000 in
 /-- mainEstimate 支 76/109（terminal.hl 清单序）；接口预留 MATH-REDUCE：645 slab deltaY（64 顶点枚举，campaign §1.9 MATH-REDUCE）. -/
-theorem nliT11_6459846571 : mainEstimate_6459846571 := sorry
+theorem nliT11_6459846571 : mainEstimate_6459846571 := by
+  intro y1 y2 y3 y4 y5 y6 h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
+  by_cases h4lt : y4 < (3.915 : ℝ)
+  · exact Or.inl h4lt
+  · push_neg at h4lt
+    right
+    have hy5 : y5 = 2 := le_antisymm h5' h5
+    have hy6 : y6 = 2 := le_antisymm h6' h6
+    have hx1lo : (4 : ℝ) ≤ y1 * y1 := by nlinarith
+    have hx2hi : y2 * y2 ≤ 6.3504 := by
+      have hp1 : (0 : ℝ) ≤ 2.52 - y2 := by linarith
+      have hp2 : (0 : ℝ) ≤ 2.52 + y2 := by linarith
+      have hprod := mul_nonneg hp1 hp2
+      have hexp : (2.52 - y2) * (2.52 + y2) = 6.3504 - y2 * y2 := by ring
+      rw [hexp] at hprod; linarith
+    have hx3hi : y3 * y3 ≤ 6.3504 := by
+      have hp1 : (0 : ℝ) ≤ 2.52 - y3 := by linarith
+      have hp2 : (0 : ℝ) ≤ 2.52 + y3 := by linarith
+      have hprod := mul_nonneg hp1 hp2
+      have hexp : (2.52 - y3) * (2.52 + y3) = 6.3504 - y3 * y3 := by ring
+      rw [hexp] at hprod; linarith
+    have hx4ge : (3.915 : ℝ) * 3.915 ≤ y4 * y4 := by nlinarith [h4lt]
+    have hid : deltaY y1 y2 y3 y4 y5 y6
+        = (y4 * y4) * (-(y1 * y1) * (y1 * y1) + (y1 * y1) * (y2 * y2)
+            + (y1 * y1) * (y3 * y3) + 8 * (y1 * y1) + 4 * (y2 * y2) + 4 * (y3 * y3)
+            + (-(y2 * y2) * (y3 * y3) + (-16 : ℝ)) + (-(y1 * y1) * (y4 * y4)))
+          + (-(4 : ℝ)) * (y2 * y2 - y3 * y3) ^ 2 := by
+      rw [hy5, hy6]
+      unfold deltaY deltaX
+      ring
+    have hx2sum : y2 * y2 + y3 * y3 ≤ 12.7008 := by linarith
+    have hPlin : y2 * y2 + y3 * y3 - y1 * y1 - y4 * y4 + 4 ≤ (-(13 / 5) : ℝ) := by
+      have hx4ge' : (15.3272 : ℝ) ≤ y4 * y4 := by linarith
+      linarith
+    have hP1 : (y1 * y1 - 4) * (y2 * y2 + y3 * y3 - y1 * y1 - y4 * y4 + 4) ≤ 0 := by
+      nlinarith [hx1lo, hPlin]
+    have hxx : (y2 * y2) * (y3 * y3)
+        ≥ (6.3504 : ℝ) * (y2 * y2) + 6.3504 * (y3 * y3) - 40.32758016 := by
+      nlinarith [hx2hi, hx3hi]
+    have hP2 : (8 : ℝ) * (y2 * y2) + 8 * (y3 * y3) - (y2 * y2) * (y3 * y3)
+        - 4 * (y4 * y4) ≤ (-(3 / 100) : ℝ) := by
+      have hx4ge' : (15.327225 : ℝ) ≤ y4 * y4 := by linarith
+      linarith
+    have hP : (-(y1 * y1) * (y1 * y1) + (y1 * y1) * (y2 * y2)
+        + (y1 * y1) * (y3 * y3) + 8 * (y1 * y1) + 4 * (y2 * y2) + 4 * (y3 * y3)
+        + (-(y2 * y2) * (y3 * y3) + (-16 : ℝ)) + (-(y1 * y1) * (y4 * y4)))
+        ≤ (-(3 / 100) : ℝ) := by
+      have hsplit : (-(y1 * y1) * (y1 * y1) + (y1 * y1) * (y2 * y2)
+          + (y1 * y1) * (y3 * y3) + 8 * (y1 * y1) + 4 * (y2 * y2) + 4 * (y3 * y3)
+          + (-(y2 * y2) * (y3 * y3) + (-16 : ℝ)) + (-(y1 * y1) * (y4 * y4)))
+          = ((8 : ℝ) * (y2 * y2) + 8 * (y3 * y3) - (y2 * y2) * (y3 * y3) - 4 * (y4 * y4))
+            + ((y1 * y1 - 4) * (y2 * y2 + y3 * y3 - y1 * y1 - y4 * y4 + 4)) := by ring
+      rw [hsplit]; linarith
+    rw [hid]
+    have hQ : (0 : ℝ) ≤ (4 : ℝ) * (y2 * y2 - y3 * y3) ^ 2 := by positivity
+    have hx4pos : (0 : ℝ) < y4 * y4 := by nlinarith [h4]
+    have hpneg := mul_pos hx4pos (show (0 : ℝ) < (3 / 100 : ℝ) by norm_num)
+    have hpbound := mul_le_mul_of_nonneg_right hP hx4pos.le
+    linarith
 
 /-- mainEstimate 支 77/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_1008824382 : mainEstimate_1008824382 := sorry
@@ -3416,11 +3540,199 @@ theorem nliT11_4559601669 : mainEstimate_4559601669 := sorry
 /-- mainEstimate 支 101/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_1117202051 : mainEstimate_1117202051 := sorry
 
+set_option maxHeartbeats 1000000 in
 /-- mainEstimate 支 102/109（terminal.hl 清单序）；接口预留 MATH-REDUCE：num1 顶点极小 +52.512319（campaign §1.9 MATH-REDUCE）. -/
-theorem nliT11_6843920790 : mainEstimate_6843920790 := sorry
+theorem nliT11_6843920790 : mainEstimate_6843920790 := by
+  intro e1 e2 e3 a2 b2 c2 h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
+  have hpi0 : (0 : ℝ) < Real.pi := Real.pi_pos
+  have harc : Real.arccos (1 / 3 : ℝ) < Real.pi / 2 - 0.32 := by
+    have ht : Real.cos (Real.pi / 2 - 0.32) = Real.sin 0.32 := by
+      rw [Real.cos_pi_div_two_sub]
+    have hsin : Real.sin 0.32 < (1 / 3 : ℝ) := by
+      have h1s : Real.sin 0.32 < 0.32 := Real.sin_lt (by norm_num)
+      linarith
+    have harg : Real.cos (Real.pi / 2 - 0.32) < (1 / 3 : ℝ) := by rw [ht]; exact hsin
+    have hlt : Real.arccos (1 / 3 : ℝ) < Real.arccos (Real.cos (Real.pi / 2 - 0.32)) :=
+      Real.arccos_lt_arccos (Real.neg_one_le_cos _) harg (by norm_num)
+    rwa [Real.arccos_cos (by linarith [Real.pi_gt_d2]) (by linarith [Real.pi_pos])] at hlt
+  have hsol : sol0 / Real.pi < 1 / 5 := by
+    have h1 : sol0 < 0.615 := by
+      have h2 : Real.arccos (1 / 3 : ℝ) < Real.pi / 2 - 0.32 := harc
+      unfold sol0
+      linarith [Real.pi_lt_d2]
+    have h3 : (0.615 : ℝ) / Real.pi < 1 / 5 := by
+      rw [div_lt_iff₀ hpi0]
+      nlinarith [Real.pi_gt_d2]
+    exact lt_trans (div_lt_div_of_pos_right h1 hpi0) h3
+  have h1u : e1 ≤ 1.2 := by linarith
+  have h2u : e2 ≤ 1.2 := by linarith
+  have h3u : e3 ≤ 1.2 := by linarith
+  have h4lo : (2.5 : ℝ) ≤ a2 := by
+    have hh : (2.5 : ℝ) ≤ ((2 : ℝ) / h0) ^ 2 := by norm_num [h0]
+    linarith
+  have h4hi : a2 ≤ 9.0601 := by
+    have hh : (((3.01 : ℝ) ^ 2) : ℝ) = 9.0601 := by norm_num
+    linarith
+  have h5lo : (5.66 : ℝ) ≤ b2 := by
+    have hh : (((2.38 : ℝ) ^ 2) : ℝ) = 5.6644 := by norm_num
+    linarith
+  have h6lo : (5.66 : ℝ) ≤ c2 := by
+    have hh : (((2.38 : ℝ) ^ 2) : ℝ) = 5.6644 := by norm_num
+    linarith
+  set A : ℝ := a2 * (16 - a2) with hAdef
+  set C : ℝ := a2 * (b2 + c2 - 16) with hCdef
+  set D : ℝ := a2 * (b2 - 8) - 8 * (b2 - c2) with hDdef
+  have hdecomp : num1 e1 e2 e3 a2 b2 c2
+      = 4 * (A * e1 + C * e3 + D * (e2 - e3)) := by
+    rw [hAdef, hCdef, hDdef]; unfold num1; ring
+  have hA : 0 < A := by rw [hAdef]; nlinarith
+  have hdlo : (-1 / 5 : ℝ) ≤ e2 - e3 := by linarith
+  have hdhi : e2 - e3 ≤ 1 / 5 := by linarith
+  have hq1 : 0 ≤ C → 0 < A + C - (1 / 5) * D := by
+    intro hC
+    rw [hCdef, hDdef] at *
+    nlinarith [h4lo, h4hi, h5lo, h5', h6lo, h6']
+  have hq2 : 0 ≤ C → D < 0 → 0 < A + C + (1 / 5) * D := by
+    intro hC hD
+    rw [hCdef, hDdef] at *
+    nlinarith [h4lo, h4hi, h5lo, h5', h6lo, h6']
+  have hq3 : C < 0 → 0 ≤ D → 0 < A + (6 / 5) * C - (1 / 5) * D := by
+    intro hC hD
+    rw [hCdef, hDdef] at *
+    nlinarith [h4lo, h4hi, h5lo, h5', h6lo, h6']
+  have hq4 : C < 0 → D < 0 → 0 < A + (6 / 5) * C + (1 / 5) * D := by
+    intro hC hD
+    rw [hCdef, hDdef] at *
+    nlinarith [h4lo, h4hi, h5lo, h5', h6lo, h6']
+  rw [hdecomp]
+  by_cases hC : 0 ≤ C
+  · by_cases hD : 0 ≤ D
+    · have := hq1 hC; nlinarith [h1, h1u, h2, h2u, h3, h3u, hdlo, hdhi, hD]
+    · push_neg at hD
+      have := hq2 hC hD; nlinarith [h1, h1u, h2, h2u, h3, h3u, hdlo, hdhi, hD.le]
+  · push_neg at hC
+    by_cases hD : 0 ≤ D
+    · have := hq3 hC hD; nlinarith [h1, h1u, h2, h2u, h3, h3u, hdlo, hdhi, hD]
+    · push_neg at hD
+      have := hq4 hC hD; nlinarith [h1, h1u, h2, h2u, h3, h3u, hdlo, hdhi, hD.le]
 
+set_option maxHeartbeats 1000000 in
 /-- mainEstimate 支 103/109（terminal.hl 清单序）；接口预留 MATH-REDUCE：num1 顶点极小 +11.734635（campaign §1.9 MATH-REDUCE）. -/
-theorem nliT11_4828966562 : mainEstimate_4828966562 := sorry
+theorem nliT11_4828966562 : mainEstimate_4828966562 := by
+  intro e1 e2 e3 a2 b2 c2 h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
+  have hpi0 : (0 : ℝ) < Real.pi := Real.pi_pos
+  have harc : Real.arccos (1 / 3 : ℝ) < Real.pi / 2 - 0.32 := by
+    have ht : Real.cos (Real.pi / 2 - 0.32) = Real.sin 0.32 := by
+      rw [Real.cos_pi_div_two_sub]
+    have hsin : Real.sin 0.32 < (1 / 3 : ℝ) := by
+      have h1s : Real.sin 0.32 < 0.32 := Real.sin_lt (by norm_num)
+      linarith
+    have harg : Real.cos (Real.pi / 2 - 0.32) < (1 / 3 : ℝ) := by rw [ht]; exact hsin
+    have hlt : Real.arccos (1 / 3 : ℝ) < Real.arccos (Real.cos (Real.pi / 2 - 0.32)) :=
+      Real.arccos_lt_arccos (Real.neg_one_le_cos _) harg (by norm_num)
+    rwa [Real.arccos_cos (by linarith [Real.pi_gt_d2]) (by linarith [Real.pi_pos])] at hlt
+  have hsol : sol0 / Real.pi < 1 / 5 := by
+    have h1 : sol0 < 0.615 := by
+      have h2 : Real.arccos (1 / 3 : ℝ) < Real.pi / 2 - 0.32 := harc
+      unfold sol0
+      linarith [Real.pi_lt_d2]
+    have h3 : (0.615 : ℝ) / Real.pi < 1 / 5 := by
+      rw [div_lt_iff₀ hpi0]
+      nlinarith [Real.pi_gt_d2]
+    exact lt_trans (div_lt_div_of_pos_right h1 hpi0) h3
+  have h1u : e1 ≤ 1.2 := by linarith
+  have h2u : e2 ≤ 1.2 := by linarith
+  have h3u : e3 ≤ 1.2 := by linarith
+  have h4lo : (2.5 : ℝ) ≤ a2 := by
+    have hh : (2.5 : ℝ) ≤ ((2 : ℝ) / h0) ^ 2 := by norm_num [h0]
+    linarith
+  have h4hi : a2 ≤ 6.3504 := by
+    have hh : (((2 : ℝ) * h0) ^ 2 : ℝ) = 6.3504 := by norm_num [h0]
+    rw [hh] at h4'; exact h4'
+  have h5lo : (2.5 : ℝ) ≤ b2 := by
+    have hh : (2.5 : ℝ) ≤ ((2 : ℝ) / h0) ^ 2 := by norm_num [h0]
+    linarith
+  have h5hi : b2 ≤ 9.0601 := by
+    have hh : (((3.01 : ℝ) ^ 2) : ℝ) = 9.0601 := by norm_num
+    rw [hh] at h5'; exact h5'
+  have h6lo : (5.6644 : ℝ) ≤ c2 := by
+    have hh : (((2.38 : ℝ) ^ 2) : ℝ) = 5.6644 := by norm_num
+    rw [hh] at h6; exact h6
+  have h6hi : c2 ≤ (16.0 : ℝ) := h6'
+  have hdecomp : num1 e1 e2 e3 a2 b2 c2
+      = 4 * (a2 * (16 - a2) * e1
+             + (a2 * (b2 - 8) - 8 * (b2 - c2)) * e2
+             + (a2 * (b2 + c2 - 16) - (a2 * (b2 - 8) - 8 * (b2 - c2))) * e3) := by
+    unfold num1; ring
+  have hA : 0 < a2 * (16 - a2) := by nlinarith
+  -- G4 : A + (6/5)·C > 0 on the whole box (pure linear separation).
+  have hG4 : (0 : ℝ) < a2 * (16 - a2) + (6 / 5) * (a2 * (b2 + c2 - 16)) := by
+    have hinner : (0 : ℝ) < 6 * b2 + 6 * c2 - 5 * a2 - 16 := by linarith
+    have hprod := mul_pos (show (0 : ℝ) < a2 by linarith) hinner
+    have hconv : (5 : ℝ) * (a2 * (16 - a2) + (6 / 5) * (a2 * (b2 + c2 - 16)))
+        = a2 * (6 * b2 + 6 * c2 - 5 * a2 - 16) := by ring
+    linarith
+  -- G2 : A + (6/5)·C − (1/5)·D > 0 on the whole box.
+  have hG2 : (0 : ℝ) < a2 * (16 - a2) + (6 / 5) * (a2 * (b2 + c2 - 16))
+      - (1 / 5) * (a2 * (b2 - 8) - 8 * (b2 - c2)) := by
+    nlinarith [h4lo, h4hi, h5lo, h5hi, h6lo, h6hi]
+  -- G3 : A + C + (1/5)·D > 0 on the whole box.
+  have hG3 : (0 : ℝ) < a2 * (16 - a2) + (a2 * (b2 + c2 - 16))
+      + (1 / 5) * (a2 * (b2 - 8) - 8 * (b2 - c2)) := by
+    nlinarith [h4lo, h4hi, h5lo, h5hi, h6lo, h6hi]
+  -- case split on sign of D, then on sign of (C − D); num1 is affine in the
+  -- e's, so the e-box minimum sits at the case-appropriate vertex
+  by_cases hD : (0 : ℝ) ≤ a2 * (b2 - 8) - 8 * (b2 - c2)
+  · by_cases hDC : (a2 * (b2 - 8) - 8 * (b2 - c2)) ≤ (a2 * (b2 + c2 - 16))
+    · -- D ≥ 0, C ≥ D: A·e1 ≥ A, D·e2 ≥ 0, (C−D)·e3 ≥ 0; sum ≥ A > 0
+      have hp0 : a2 * (16 - a2) * e1 ≥ a2 * (16 - a2) := by nlinarith [hA.le, h1]
+      have hp1 : (a2 * (b2 - 8) - 8 * (b2 - c2)) * e2 ≥ 0 := by nlinarith [hD, h2]
+      have hp2 : (a2 * (b2 + c2 - 16) - (a2 * (b2 - 8) - 8 * (b2 - c2))) * e3 ≥ 0 := by
+        nlinarith [hDC, h3]
+      have hkey : 0 < a2 * (16 - a2) * e1
+          + (a2 * (b2 - 8) - 8 * (b2 - c2)) * e2
+          + (a2 * (b2 + c2 - 16) - (a2 * (b2 - 8) - 8 * (b2 - c2))) * e3 := by
+        linarith
+      rw [hdecomp]; linarith
+    · -- D ≥ 0, C < D: A·e1 ≥ A, D·e2 ≥ D, (C−D)·e3 ≥ (6/5)(C−D); sum ≥ G2
+      push_neg at hDC
+      have hp0 : a2 * (16 - a2) * e1 ≥ a2 * (16 - a2) := by nlinarith [hA.le, h1]
+      have hp1 : (a2 * (b2 - 8) - 8 * (b2 - c2)) * e2
+          ≥ a2 * (b2 - 8) - 8 * (b2 - c2) := by nlinarith [hD, h2]
+      have hp2 : (a2 * (b2 + c2 - 16) - (a2 * (b2 - 8) - 8 * (b2 - c2))) * e3
+          ≥ (6 / 5) * (a2 * (b2 + c2 - 16) - (a2 * (b2 - 8) - 8 * (b2 - c2))) := by
+        nlinarith [hDC, h3u]
+      have hkey : 0 < a2 * (16 - a2) * e1
+          + (a2 * (b2 - 8) - 8 * (b2 - c2)) * e2
+          + (a2 * (b2 + c2 - 16) - (a2 * (b2 - 8) - 8 * (b2 - c2))) * e3 := by
+        linarith
+      rw [hdecomp]; linarith
+  · push_neg at hD
+    by_cases hDC : (a2 * (b2 - 8) - 8 * (b2 - c2)) ≤ (a2 * (b2 + c2 - 16))
+    · -- D < 0, C ≥ D: A·e1 ≥ A, D·e2 ≥ (6/5)D, (C−D)·e3 ≥ C−D; sum ≥ G3
+      have hp0 : a2 * (16 - a2) * e1 ≥ a2 * (16 - a2) := by nlinarith [hA.le, h1]
+      have hp1 : (a2 * (b2 - 8) - 8 * (b2 - c2)) * e2
+          ≥ (6 / 5) * (a2 * (b2 - 8) - 8 * (b2 - c2)) := by nlinarith [hD, h2u]
+      have hp2 : (a2 * (b2 + c2 - 16) - (a2 * (b2 - 8) - 8 * (b2 - c2))) * e3
+          ≥ a2 * (b2 + c2 - 16) - (a2 * (b2 - 8) - 8 * (b2 - c2)) := by nlinarith [hDC, h3]
+      have hkey : 0 < a2 * (16 - a2) * e1
+          + (a2 * (b2 - 8) - 8 * (b2 - c2)) * e2
+          + (a2 * (b2 + c2 - 16) - (a2 * (b2 - 8) - 8 * (b2 - c2))) * e3 := by
+        linarith
+      rw [hdecomp]; linarith
+    · -- D < 0, C < D: A·e1 ≥ A, D·e2 ≥ (6/5)D, (C−D)·e3 ≥ (6/5)(C−D); sum ≥ G4
+      push_neg at hDC
+      have hp0 : a2 * (16 - a2) * e1 ≥ a2 * (16 - a2) := by nlinarith [hA.le, h1]
+      have hp1 : (a2 * (b2 - 8) - 8 * (b2 - c2)) * e2
+          ≥ (6 / 5) * (a2 * (b2 - 8) - 8 * (b2 - c2)) := by nlinarith [hD, h2u]
+      have hp2 : (a2 * (b2 + c2 - 16) - (a2 * (b2 - 8) - 8 * (b2 - c2))) * e3
+          ≥ (6 / 5) * (a2 * (b2 + c2 - 16) - (a2 * (b2 - 8) - 8 * (b2 - c2))) := by
+        nlinarith [hDC, h3u]
+      have hkey : 0 < a2 * (16 - a2) * e1
+          + (a2 * (b2 - 8) - 8 * (b2 - c2)) * e2
+          + (a2 * (b2 + c2 - 16) - (a2 * (b2 - 8) - 8 * (b2 - c2))) * e3 := by
+        linarith
+      rw [hdecomp]; linarith
 
 /-- mainEstimate 支 104/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_1834976363 : mainEstimate_1834976363 := sorry
@@ -3438,7 +3750,43 @@ theorem nliT11_9563139965_d : mainEstimate_9563139965_d := sorry
 theorem nliT11_5691615370 : mainEstimate_5691615370 := sorry
 
 /-- mainEstimate 支 109/109（terminal.hl 清单序）；接口预留 补粘：证书在库 Cases.C4717061266（补粘合引理）. -/
-theorem nliT11_4717061266 : mainEstimate_4717061266 := sorry
+theorem nliT11_4717061266 : mainEstimate_4717061266 := by
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have h0v : (2 : ℝ) * h0 = (2.52 : ℝ) := by norm_num [h0]
+  simp only [h0v] at h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have heval : ∀ ρ : Fin 6 → ℝ,
+      (Kepler.Interval.Cases.C4717061266Expr).evalReal ρ
+        = deltaY (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
+    intro ρ
+    dsimp only [Kepler.Interval.Cases.C4717061266Expr, Kepler.Interval.IExpr.evalReal,
+      deltaY, deltaX]
+    simp only [Kepler.Interval.Dyadic.toReal_int]
+    ring
+  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C4717061266Box
+      ![y1, y2, y3, y4, y5, y6] := by
+    intro i
+    fin_cases i
+    · show (⟨⟨2, 0⟩, ⟨2705829397, -30⟩⟩ : Kepler.Interval.DInterval).mem y1
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;>
+        linarith [h1l, h1h]
+    · show (⟨⟨2, 0⟩, ⟨2705829397, -30⟩⟩ : Kepler.Interval.DInterval).mem y2
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;>
+        linarith [h2l, h2h]
+    · show (⟨⟨2, 0⟩, ⟨2705829397, -30⟩⟩ : Kepler.Interval.DInterval).mem y3
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;>
+        linarith [h3l, h3h]
+    · show (⟨⟨2, 0⟩, ⟨2705829397, -30⟩⟩ : Kepler.Interval.DInterval).mem y4
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;>
+        linarith [h4l, h4h]
+    · show (⟨⟨2, 0⟩, ⟨2705829397, -30⟩⟩ : Kepler.Interval.DInterval).mem y5
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;>
+        linarith [h5l, h5h]
+    · show (⟨⟨2, 0⟩, ⟨2705829397, -30⟩⟩ : Kepler.Interval.DInterval).mem y6
+      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;>
+        linarith [h6l, h6h]
+  have hpos := Kepler.Interval.Cases.C4717061266_pos ![y1, y2, y3, y4, y5, y6] hmem
+  rw [heval] at hpos
+  exact hpos
 
 /-- 中层骨架 3：HOL `main_nonlinear_terminal_v11`（terminal.hl:24-44；
 LocalAuto1.lean:975 `sorry` 型 opaque def）接口分量本体。
