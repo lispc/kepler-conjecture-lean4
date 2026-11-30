@@ -353,6 +353,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（`nli-436-nontsk-migrate-w1` 收线 PARTIAL + CQITNPEA 端口落库 `2627fd51` + 258 olean 回灌）**：
+  ① **复核与回灌（编排者亲验）**：快照 627 文件 SHA 626/626、0 symlink；`olean_manifest.tsv` 3,169 行（258 NEW + 2,911 REUSED + 0 UPDATED）→ **主 4.36 池按 manifest 补齐全部缺失项**（Banks 35 个 olean 就位，含车道早期阶段 REUSED 件）。**亲验 Nli.lean @4.36 阻塞面 = 仅剩 `BankWt0W`**（Tsk Close 出范围），与车道报告一致。
+  ② **banks 14/14 重编 olean 与原池逐字节相同（UPDATED=0）**——4.36 源级干净、零 proof 改动；第 15 件 `PackIneqTskXLLIPLSClose` import Tsk 族（用户排除范围）scoped UNRESOLVED。NonTskGate 三探针全标准三。
+  ③ **CQITNPEA 端口落库 `2627fd51`**：2 处 `by decide` → `decide +kernel`（4.36 elaboration 深度；陈述/数据零改动）。**双工具链闸（编排者亲验）**：4.32 rc=0/0 error、`_pos` 标准三、**根面 589 `b2b6ebff…` 逐字节不变**；4.36 rc=0/0 error、同定理标准三（olean 已回灌）。`decide +kernel` 语法在 4.32 编译模块有先例（TopReplayHexShardS030 等）。
+  ④ **最后一个非 Tsk blocker = Wt0W f263 深度墙（UNRESOLVED 待批）**：33 个生成 `*Passes*.lean` 的 613 个 `P<k>leaf`（f263 形）默认深度全挂，同文件 `P<k>pass`（`@checkNLI2_sound`）与 `decide +kernel` 全过；5 种 proof-only 写法全败（4.36 拒绝 theorem 设 reducibility）。**修法在生成器**（`@[irreducible] def` 或取消 f263 形 leaf）——但会触碰已落库 wt0 模块（双工具链共享源、4.32 验收链上游），**待用户批**；`maxRecDepth` 未动。
+  ⑤ **会计口径更新**：「≈100 h 非 Tsk 墙」撤回（precompile 13.889× ⇒ shard ≈4–8 h + `f1702294` 后 Graphs 出 NEED 集）；396 非 Tsk = 302 已建 + 93 Graphs（辅助、不再阻塞）+ 1 Tsk Close。
 - **2026-11-30（用户三裁决：单价探针发 + S1 发 + gamma23 Phase 1 落库）**：
   ① **`s2-unitprice-probe-w1` 发车**（前置第 8 条：1 个中位 tree-cell 的 R2 核内 decide 实测，钉 ±2×；不可行形态如实收线也是决定性信息）。已发消息。
   ② **`tsk-s1-close-w1` 发车**（S1 点对偶 soundness 闭包，680–960 行，m2b WORKORDER T0/T1a/T1b；陈述冻结、新增引理入 DELIVERY 表；§8 HOL 对照）。已发消息。
