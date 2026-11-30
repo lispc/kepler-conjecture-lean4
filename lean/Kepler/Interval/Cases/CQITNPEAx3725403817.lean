@@ -126,13 +126,13 @@ private theorem evalReal_eq_dihY (ρ : Fin 7 → ℝ) :
 `arctanPoint ⟨115, -13⟩ 24 ⟨-40⟩` (24-term Taylor, granularity 2^-40). -/
 private theorem arctanT1Box :
     Kepler.Interval.arctanPoint ⟨115, -13⟩ 24 (-40 : ℤ) =
-      some ⟨⟨15434024910, -40⟩, ⟨15434024936, -40⟩⟩ := by decide
+      some ⟨⟨15434024910, -40⟩, ⟨15434024936, -40⟩⟩ := by decide +kernel
 
 /-- Certified enclosure of `Real.pi / 2`:
 `halfPiI 1024 ⟨-40⟩` (1024-term `arctan 1` point box, doubled). -/
 private theorem halfPiBox :
     Kepler.Interval.halfPiI 1024 (-40 : ℤ) =
-      some ⟨⟨1725498736572, -40⟩, ⟨1727645174204, -40⟩⟩ := by decide
+      some ⟨⟨1725498736572, -40⟩, ⟨1727645174204, -40⟩⟩ := by decide +kernel
 
 private theorem dyadic_toReal_pos (m : ℤ) (e : ℤ) (hm : (0:ℤ) < m) :
     (0:ℝ) < Dyadic.toReal ⟨m, e⟩ := by
