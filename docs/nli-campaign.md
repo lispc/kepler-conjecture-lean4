@@ -303,7 +303,7 @@
   ④ `Assembly.lean:1897` 注释「ox3q1hP25 本体即 sorry 型 opaque def」过时
   （本体 2026-11-06 DEF-FIX 已显式化 PA25:94，nliOx3q1h 是纯证书债）——
   过时注释清理第 4 条候选。
-- hLP 附注：LP-GATED（42,889 bound 叶 + 磁盘 ≥1.2 TB 硬墙，等用户算力裁决）。
+- hLP 附注：LP-GATED（42,889 bound 叶；**磁盘 ERRATA：b2 packed 单叶 395,784 B vs A0 19,404,032 B = 49×** ⇒ 全量 ≈**17 GB** 非 1.2 TB——未应用资产与完整口径见 pq §1「LP 是否带入收工」行与 §1.30；真实门槛 = 750–1,250 CPU·h + 覆盖桥 2,500–5,000 行 + b2 车队化 2–4 周，等用户算力裁决）。
 
 ### 1.8 Gate-0 预研（`jet3-pre-w1`，2026-11-16）——Gate 定义修正 + 施工图
 
@@ -2949,7 +2949,7 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   per-cell 递归」之说不成立）；WKGUESB 叶轴 OVER-BAND 427×、D5 4.07× 近带
   （**ERRATA**：「256.8 CPU·h」与两轮实测 194.30/383.32 h 不吻合，出处 UNRESOLVED，
   实测 `data/wkguesb_urban_times.txt`）；LP 结构性不可比（HOL 15 h/404 MB vs
-  794.8 CPU·h + ≥1.2 TB，D5 ~53×）；Tsk 时间轴 WITHIN-BAND（2.31×→1.37–1.66× [EST]，
+  794.8 CPU·h；磁盘 b2 口径 ≈17 GB 非 ≥1.2 TB，D5 ~53×）；Tsk 时间轴 WITHIN-BAND（2.31×→1.37–1.66× [EST]，
   6.313 h 出处钉死）。
 - **可行性**：研究级闸条件性达标，试点族 = C549——保真移植均值形式投影 1–10³ 叶
   [EST]，前提 = order-2 centered 在 dih 家族一箱闭合**未测**（风险：matan 括线退化
