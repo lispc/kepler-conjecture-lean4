@@ -405,6 +405,8 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 
 ## 8. 变更日志（新 → 旧）
 
+- **2026-11-30（槽位协调：wt0w 让位 G4 关键路径；wt0w 中场战报 = 4.36 面 44/44 全绿）**：G4 叶舰队（SORRIED 关键路径）被后发车道抢槽致吞吐坍缩（~3 叶/10 min）——编排者协调：**wt0w 主动 checkpoint 暂停全部 lean 编译**（非终止，G4 收线后编排者通知恢复），G4 self-guard 不变。**wt0w 中场战报**：4.36 GATE **44/44 rc=0**（f263 深度墙 H1 内联形态 `@checkNLI2_sound + rw at h` 4.36 实测有效——PR-70 的修复形态在真实叶面验证；LeafAudit436 17 对标准三；NliCell3Gate436 标准三；Nli.lean 4.36 仅缺 Tsk XLLIPLSClose olean，出范围）；4.32 面 checkpoint 在 14/44；patch.diff 33 文件（+3678/−1839，apply-check PASS，旧生成器复现 33/33 逐字节，613 hunks 仅叶证明行）待收线后编排者落库闸。**含义：4.36 NLI 恢复的 Wt0W 44 模块缺口已在 4.36 面闭合**（按 NLI=4.32 裁决此为未来升级储备）。G4 现 1,160/1,983（58%），零叶缺陷，剩 823 叶 ≈2.4 CPU·h。
+
 - **2026-11-30（`recon-rcyd-iyou-sym-w1` 收线：route C/D 双双 GO；零 Lean）**：route C（RIBCYXUsym）= 方向和槽（+0.1794）+ 2D face γ4 值证书（+8.2338e-5，与 campaign 网格逐位吻合）+ 对角压平面，整盒 branch-1 纯（9⁶ 普查 0 偏）**避开 arctanK 墙**，430–670 行 + [EST] 60–490 CPU·h = 农场的 4–30×；route D（IYOUOBFsym）= 方向和槽（+0.2447）+ 3D slab 证书（+1.3125e-4），唯一前置 rung-2048 **用户已批**（与 sharpv2 L23 同批文）。**否证**：sym 非 8 槽孪生（单轴偏导变号实锤），有效孪生 = 方向和+压平面+低维证书架构；旧行数口径作废。两件闭合 ⇒ 472→470（连 route A/C549 合计 470）。**下一批待批**：route C 收线车道（certtm 有界批）先行、route D 随后（共用批文）。快照 `~/c17_backup/lane_snapshots/recon-rcyd-iyou-sym-w1/`。
 
 - **2026-11-30（`atann-wide-w1` 发车；用户明批「AtanN |t|>1 倒数分支：发」）**：Lean 侧 checker `AtanN` 纯新增 wide 节点（倒数分支 + 有理 π/2 包络 + `atnWideB` 界），镜像 `jet6_v2.py` 已有（B4），本件补 Lean 检查面 + 发射器通道 + 逐位 parity；E2E 闸 = T11 `taum+mud/flat` 真实条目单 cell（max_arg 1.009）kernel 标准三。解锁 T11 28/33 直发 + 35/35 模板条目。4.32；certtm hold；去重后（`998df1ec`）NLI6 链下游 olean 按依赖序重编。派单记录与发车同批（本条）。
