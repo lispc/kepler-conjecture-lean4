@@ -3040,6 +3040,23 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   upper 用了无效 inv 盒，「1,753 叶」= 镜像计数下界、忠实叶数 ≥1,753 未测；
   教训 = 镜像与 kit 的域守卫须逐算子对表。
 
+- **批处理判死 + compact 新口径（`c549-accchain-batch-w1`，同日）**：
+  Acc 链 A 结构 NO-GO（NLI6 `NNode`/`Jet` vs 依赖三角 `HOL2Jet6`；`evalStep`
+  无 `Real.arctan`——C549 DAG 有 1 atan/1 sqrt/2 inv；语义 `roundOut` vs
+  精确+grid；终端 `sRoot` vs `pos_of_slack6`）；B 方法 NO-GO（chain2
+  **299.64 CPU·s** vs 2×compact 290.96 = 1.030×，kernel 可加；RSS
+  +4.56 GB/叶线性 ⇒ k=8/16 超 24 GB 护栏）。**compact 单叶 = GO**：删
+  2,116 条 per-channel 引理 → 3.3–4.3× CPU（129.6–145.5 CPU·s/叶），
+  multi8 138.1/叶、8.78 GB；**wall 中性**。全案 compact 63–71 CPU·h
+  vs 老形 237–271；对 HOL 0.48 仍 131–148× ⇒ OVER-BAND 维持。
+  剩余未测 = NLI `NLICert` 重发射（tag 10 atan + 60–100 行 kit + 300–500 行发射器）。
+- **叶成本分布（`c549-leafcost-dist-w1`，同日）**：30 叶 CV **3.68% 非重尾**
+  （mean 558.37 / median 556.06 CPU·s；深度/位置散布 ≤1.9%）；normalized 全案
+  **239.04 CPU·h [236.07,242.27]**（236 是中心非最坏），保守上界 267.39；
+  3 槽 wall 19.9–34.0 h。**角叶=最坏假设撤销**。全量 emittability 普查独立
+  证实 **3/1,753 不可发射（80/506/1677，inv 零跨）**⇒ 忠实叶数 ≥1,756、
+  这 3 叶 search 判定 UNRESOLVED；建议 search 叶测试加 unary-box 前置条件。
+
 ---
 
 *本节数字出处：pq §8 2026-11-29 各条与对应快照；不在此重复维护。*
