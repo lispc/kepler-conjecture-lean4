@@ -8,9 +8,11 @@
 - 终局（**用户 2026-11-06 裁决**）：**不比 Flyspeck/Isabelle 更差**，不是完美标准三。
   验收式：`#print axioms Kepler.the_kepler_conjecture_e2e`（`lean/Kepler/Final.lean:22`）
   = `[propext, Classical.choice, Quot.sound]` ∪ **恰好 585 条地面 `native_decide` 公理**，且
-  1. **零 `sorryAx`**（锥内 48 条 sorry 是唯一还算"债"的东西：47 `nli*` + 1 hLP；**Text 0**；
+  1. **零 `sorryAx`**（锥内 sorry 是唯一还算"债"的东西；**Text 0**；
      wt1 全量证书闭合后 2026-11-26 `4bcbd7ad`；此前 wt2A `1ec06b28` 时为 49；AQ 基线
-     `e4c384e6` 时为 51）；
+     `e4c384e6` 时为 51；2026-11-30 `dfa7d044` 真证后 46，同日 `088cc10c` 拆债记账细化后
+     锥口径 **542**（541 `nli*` + 1 hLP，496 条具名子债逐件闭合中，债务实体零新增）——
+     最新口径以 `docs/priority-queue.md` 文件头为准）；
   2. 每条公理的陈述是**封闭可判定的地面事实**（无自由变量、无对无限类型的量词），
      进 manifest、可 replay、注明数据源与生成器版本；
   3. 与原文形式化的 `same*`/`pre_iso_test*` **同数据、同信任类别**（见

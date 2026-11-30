@@ -25,7 +25,7 @@
 > 不在 Text 锥，olean 集合无变化）；`#print axioms Kepler.Assembly.textCapstone`
 > = `[propext, Classical.choice, Quot.sound]`。
 
-**当前实测（2026-11-27 仪器重跑，基线 AR）：仓面 SORRIED 48（`4bcbd7ad`），根面 589 = 585 native + 标准三 + `sorryAx`。历史：基线 AQ @`e4c384e6`（2026-11-18）51；wt2A 49（`1ec06b28`）；wt1 48（`4bcbd7ad`）。2026-11-30 声明级：`nliRestRQWUDDU` 真证落库（`d579b5ea`）⇒ 48→47；`nliCell3QZECFICwt0` 真证落库（`dfa7d044`）⇒ **47→46**；`K_REACH/MODULES` 仍是基线 AR，仪器复跑待下一轮**：
+**当前实测（2026-11-27 仪器重跑，基线 AR）：仓面 SORRIED 48（`4bcbd7ad`），根面 589 = 585 native + 标准三 + `sorryAx`。历史：基线 AQ @`e4c384e6`（2026-11-18）51；wt2A 49（`1ec06b28`）；wt1 48（`4bcbd7ad`）。2026-11-30 声明级：`nliRestRQWUDDU` 真证落库（`d579b5ea`）⇒ 48→47；`nliCell3QZECFICwt0` 真证落库（`dfa7d044`）⇒ **47→46**；同日 `direct-split-w1` 落库（`088cc10c`）四直挂拆 **496 条具名子债** ⇒ 记账粒度细化、锥传导口径 **46→542**（债务实体零新增）；`K_REACH/MODULES` 仍是基线 AR，仪器复跑待下一轮**：
 
 - cone **`K_REACH 315,346` / `SORRIED 48` / `K_AXIOM 585` / MODULES 9,034 / UNIVERSE 387,267 / COVERAGE 81.4286%**；
   口径 II **290,368 / 48 / 585 / 335,356**（2026-11-27 重跑；TSV 9,686 行）。
@@ -33,11 +33,15 @@
   （`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；
   口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
   入锥。债务轴看 SORRIED/AXIOM，不看树大小。
-- **SORRIED 46（2026-11-30 声明级，`dfa7d044`：`nliCell3QZECFICwt0` 真证落库）
-  = Assembly 46（45 `nli*` + 1 hLP）+ Text 0**；历史：47（`d579b5ea`/RQWUDDU）、
-  48（2026-11-26 wt1 真证；2026-11-27 仪器确认）。
-  45 `nli*` = 37 `nliRest*` + 4 `nliTsk*` + 4 直挂
-  （`nliKcblrqcIneqDef` / `nliLpIneqs` / `nliMainNonlinearTerminalV11` / `nliOx3q1h`）；
+- **SORRIED 542（2026-11-30 声明级，`088cc10c`：direct-split-w1 四直挂拆 496 具名子债落库）
+  = Assembly 542 + Text 0**；文件直挂口径同为 542（`Nli.lean` 512 + `NliKcblrqcSplit.lean` 30，
+  `declaration uses sorry` 警告精确吻合；`direct-split-w1/SORRIED_ACCOUNTING.md`）。
+  构成：37 `nliRest*` + 4 `nliTsk*` + 4 直挂（`nliKcblrqcIneqDef` / `nliLpIneqs` /
+  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **496 子债**
+  （230 Ox + 127 LP + 109 T11 + 30 Kc）+ 1 hLP。
+  **拆债 ≠ 恶化**：记账从「4 枚黑箱」细化为「496 枚具名可闭件」，债务实体零新增；
+  拆后逐件闭合才逐件减数（Ox 46 线性件已在飞收尾）。
+  历史：46（`dfa7d044` wt0 真证）、47（`d579b5ea`/RQWUDDU）、48（2026-11-26 wt1 真证；2026-11-27 仪器确认）；
   `nliCell3*` 已全闭（sqrt8 / wt2A / wt1 / **wt0**）。
 - 根面 **589 = 585 native + 标准三 + `sorryAx`**；基座 585 未动。wt2A 已闭只减 sorry 源（50→49）。**2026-11-23 池归零后编排者亲跑复现 589 同集（585/585 在册、UNEXPECTED 仅 `sorryAx`；续1425）。**
 - **运行态事故（2026-11-19，`lp-packed-single-leaf-w2`）**：主仓
@@ -63,9 +67,9 @@
 |---|---|---|
 | M0 / 根面与可达图 | **wt2A 后仓面 SORRIED 49 / AXIOM 585**（`1ec06b28`，2026-11-20；根面 589 HEAD 精确态复现于 `84c3b4b4` 后，§8 续1425/1428） | 所有落库后重跑仪器；数字只在本文件头和地图维护 |
 | M1a / Text 清债 | **完成：Text 0** | 不重开旧 Text 战役；历史矩阵见 §2.1d |
-| M1b / 接口 | hTC 0；**hNL 45 + hLP 1**（SORRIED 46 @`dfa7d044`） | 主攻 nli 数学压缩；LP 独立处理 |
+| M1b / 接口 | hTC 0；**hNL 541（37 rest + 4 tsk + 4 直挂 + 496 子债）+ hLP 1**（SORRIED 542 @`088cc10c`；直挂整件仍传导 sorry，逐件闭合中） | 主攻 nli 数学压缩；LP 独立处理 |
 | M2 / 信任基座 | 585 定格；manifest 数据源/生成器钉定已完成 | 抽样 replay、Docker 一键复现与最终公理断言，重算窗口另批 |
-| M3 / 北极限 | **46 = 45 `nli*` + 1 hLP**（sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭；@`dfa7d044`） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
+| M3 / 北极限 | **542 = 541 `nli*` + 1 hLP**（拆债记账粒度细化 @`088cc10c`；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
 
 ### 0.1 剩余债务边界
 
@@ -107,7 +111,10 @@
 | `gamma23-solidangle-w1`（γ23 solid-angle kit） | **完成：GO kit + ERRATA + 方法级 NO-GO（2026-11-30；≤1 Lean；4.36；快照 33 文件 + SHA256SUMS，0 symlink；主仓零改动 @`94a12416`）** | 交付 **816 行/34 声明**（`Atn2Kit` 315 + `Cell3` 283 + `Pocket` 218）；独立复编 3/3 rc=0/0 error/0 sorryAx、标准三。**ERRATA**：`txqtpvc-6d-w1` 的 `txqtpvcPocket` 为**假**——有理反例 `y=(2.60,2.40,2.38,2.79,2.40,2.39)` 给 γ23=0.012284 <0.0171（dih 出窗；bank 由 disj4/5/6 成立）；修正叶 `pocketG23` 带 `1.946≤dih≤2.089`，真但薄（16.6k in-window 样本 min γ23=0.0306，margin 0.0135，采样未证）。**HOL 考古**：`reference/flyspeck/` 无 T5/G1-G2 solid-angle terminal；TXQTPVC 是 Merge_ineq bank 条目，唯一 γ3f 下界 `cell3_from_ineq` 由 7 个 bank 供给 ⇒「800–1200 行 terminal」前提证伪。**NO-GO 钉死方法**：独立逐 dih 有理包络不可行（整盒下界 −4.18 vs +0.0171；512 cell 仍 −0.895，≈310× 损失）；剩余路线 = 每槽 `R=−Δ4/√(4x1D6)` 在 3 变量中 2 个单调 ⇒ **一元四次极值**。`pocketG23` 仍条件（12 dih 包络 + `hL`）；`nliRestTXQTPVC` 仍 sorry，SORRIED 46 不变。**源码 docstring 数字与 DELIVERY 不一致**（−2.08/50×/0.04 vs −4.18/310×/0.0135），以 DELIVERY 为准；Lean 陈述不受影响 |
 | `nli-436-nontsk-migrate-w1`（NLI 4.36 非 Tsk） | **在飞（2026-11-30；≤1 Lean；4.36；已发消息；用户明批“先启动非 tsk 的部分”）** | `Nli.lean` 4 direct imports 中只做 Graphs 96 + TaylorSecond 233 + CQITNPEA 1（+闭包）；TskXLLIPLS 5,934 排除；构建/对账/剩余 blocker；声明级 gate 不做 stub；450 行/3 轮；不落库。**进度**：batch A（232 TaylorSecond + W1DCAssemblyFinal）**27/233 rc=0、0 error、~47 s/module**；`FillParams` 不在 NLI 锥（9,163 map / 330 目标 **0 命中**），`String.trim` 缺陷不阻塞 |
 | `gamma23-quartic-w1`（γ23 一元四次） | **在飞（2026-11-30；≤1 Lean；4.36；已发消息；用户明批“发”）** | 用 `gamma23-solidangle-w1` 的 `pocketG23`/12-dih 正规形，走每槽 `R=−Δ4/√(4x1D6)` 的 2/3 变量单调性 ⇒ 一元四次极值；Phase 0 数值预算表 → 四次单调引理 + 有理数据 → `pocket_g23_of_data` 实例化（决定性）→ `txqtpvcClosed` 组合接口；450 行/3 轮；不落库 |
-| `direct-split-w1`（四直挂拆债） | **在飞（2026-11-30；≤1 Lean；4.32.2；已发消息；用户明批「四条直挂全拆，拆完立即解封三件可闭项：好」）** | 四条直挂债拆 per-id/per-fact 显式子债（Kcblrqc 28 / Ox3q1h 230 / TerminalV11 100+9 处理 / LpIneqs 127）；前台陈述冻结、证明改子债组合、`#print axioms` 逐字节不变；子债禁 `True` 占位；SORRIED 记账显式（recon 估 46→541）；生成器量产先例；闸 = Nli.lean 4.32 岛 rc=0 + 根面 589 形状不变；交付 `SPLIT_MAP.md` + `SORRIED_ACCOUNTING.md`；三件可闭项（Ox3q1h 46 linarith / TerminalV11 3 MATH + 2 粘合 / Kcblrqc 切片①）标注子债名留收尾车道；落库后发收尾 |
+| `direct-split-w1`（四直挂拆债） | **完成+落库（2026-11-30 `088cc10c`；编排者全闸亲验：快照 SHA 43/43 / 0 symlink、apply --check PASS、岛 rc=0 ×2（KcSplit 5.95GB/~4s、Nli 10.39GB/~33s）、前台四债 `#print axioms` 拆前主池/拆后 lane 池逐字节相同、回灌主池 KcSplit→Nli→Assembly→Final 全 rc=0、根面 589 sha `b2b6ebff…` 同哈希）** | 496 具名子债落库：Ox 230（`nliOx3q1h_nX_iY` 镜像 `OXLZLEZ 6346351218 X Y`）+ LP 127（`nliLp_<id>` 真键）+ T11 109（`nliT11_<id>`，三方注册表 109↔109↔109 双射；**109 非 100**——「100/109」系 Ids 侧查表口径，语句侧无缺）+ Kc 30（语义原子，**非 28 per-id**——前台原子=30、25 条 id 行级映射未盘点，AzimTri 按 Lo/Hi 两证书件拆 = recon 541 差 1 来源）；前台陈述单行逐字冻结（patch −4 行恰为四条 `:= sorry`）；Kc 原子落**无盾独立模块** `NliKcblrqcSplit.lean`（`dartDecEq2 [local instance 0]` 盾下合取原子与冻结体非 defeq，53 条实测）；SORRIED 文件直挂 50→542（512+30 警告精确吻合）/ 锥传导 46→542；Ids 侧骨架零改动；UNRESOLVED 移交：Kc 27 条行级原子 ↔ 25 条 registry id 对位（RECON §8，不阻塞按 id 查表接线）、地图仪器复跑待编排者 |
+| `ox3q1h-linarith-w1`（Ox 46 线性收尾） | **在飞（2026-11-30；≤1 Lean；4.32.2；已发消息；用户已批「拆完立即解封三件可闭项」）** | 闭 46 条 `nliOx3q1h_n0_i0..i45`（split_map.tsv linear-linarith 列）；linarith/norm_num 等 kernel 标准策略；陈述冻结、闭不动留 sorry 报 UNRESOLVED；闸 = Nli.lean 岛 rc=0 + 警告 466 + 46 条标准三（无 sorryAx）+ 前台 Ox 仍传导；预期 SORRIED 542→496 |
+| `terminalv11-close-w1`（T11 五件收尾） | **在飞（2026-11-30；≤1 Lean；4.32.2；已发消息；同上已批）** | 3 MATH-REDUCE（`nliT11_6459846571` / `6843920790` / `4828966562`）+ 2 GLUE（`4717061266` 证书在库 `Cases.C4717061266`、`8405387449` 在库粘合零新数学）；路由依据 campaign §1.9 + recon 快照；闸同型；预期 SORRIED −5 |
+| `kcblrqc-slice1-w1`（Kc 切片①） | **在飞（2026-11-30；≤1 Lean；4.32.2；已发消息；同上已批）** | 闭 `nliKcblrqcAzimNontri`（↔`2570626711`）用幸存 legacy 证书 `lean/legacy/Kepler/Interval/Cases/C2570626711p200.lean`；先侦察证书陈述与原子冻结陈述对表，对不上 STOP；硬约束 = 原子留无盾 `NliKcblrqcSplit.lean`（实例盾非 defeq 实测）；闸 = 该原子标准三 + 警告 29 + 前台 Kc axioms 行逐字不变；预期 SORRIED −1 |
 | `tsk-s2-study-w1`（Tsk S2 研究 + straddle） | **在飞（2026-11-30；零 Lean；已发消息；用户明批「T0：发」）** | S2 三档定量对比（逐叶核内 / per-shard 包络 / 全局统一界；K 分布、straddle 增量、核内检查成本、总 CPU·h 投影）；straddle 1,400 叶拆解（root-guard 成因分类、直算可行数、残余回落）；S2 证书形式推荐 + 验收政策草案 + Design P 量产 GO/NO-GO 前提清单；`STUDY.md`；[exact]/[sampled]/[EST] 纪律 |
 | `c549-kcblrqc-recon-w1`（C549/Kcblrqc recon） | **完成（2026-11-30；零 Lean；快照 3 文件 + SHA256SUMS，0 symlink；主仓零改动）** | **① C549 是什么**：机器 ineq `5490182221`（`dih_y<1.893`）证书族，`KcblrqcIneqDef` 28 条中的 **1 条**（主定理六分量接口分量 6/6，`TextCapstone.lean:940-943`）；整体证明最终需要，但当前 TextCapstone **不需要**（`mqmsmab` 显式前提 `:1414`；sorry 只在 `Nli.lean:1754` 接口）。② **资产真相（ERRATA，已入账）**：`5735387903` **全历史零证书**；C549（200 文件/261,106 行）与三棵 XL 树已于 **2026-11-20 `47f67379` 删除**（用户批「把握大的话删了吧」，git 可恢复）；仅 `2570626711` 幸存（legacy）；其余 ~23 id 从未有证书 ⇒ `Nli.lean:1759`「三条证书在库」、campaign §1.8、trust-base 均已勘误（comment-only 修正 4.32 岛复编 rc=0）。③ **成本**：HOL **0.48 CPU·h**（4 cells，mono/convex per-cell 递归）；我方最优管线 212,798 叶 = **529 CPU·h kernel / 109 native**（口径为组合外推非全量实测；native 违现行 §2 需重批）；旧裸区间 10,800；主缺口 = 降维深度（77.6% 单层 vs per-cell 递归）+ 证书叶层 35.3% 损失 + face/convex 节点从未落库。④ **拆债值得且非 SF**（T1 展开波先例；陈述冻结、`#print axioms` 逐字节不变）：Kcblrqc 46→**75**；四直挂全拆（细粒度）46→**541**；拆后立即解封 Ox3q1h 46 线性 linarith、TerminalV11 3 MATH + 2 在库粘合、Kcblrqc 切片① 257 半边。⑤ **排序建议**：拆债（1–2 车道日）→ 三件立即可闭 → ox3q1h 联合角点表 P0→S5（184 γ4，1.5–3 周墙钟 0 农场）→ **C549 不建议原样恢复**（529 CPU·h 是 fallback；两条 azim ineq 挂 Route B dih 族第一批，cover 规模需 pilot，TXQTPVC 同形 NO-GO 前科）→ LP 127+切片②③④ 等 F4 资源裁决（794.8 CPU·h + 0.83 TB 磁盘）。口径不确定项见 `RECON.md` §8 |
 | `nli6d-repr-w1`（NLI6 表示层 DEF-FIX） | **在飞（2026-11-30；≤1 Lean；4.36；已发消息；用户明批“批”，章程 `docs/def-fix-charters/nli6d-repr/CHARTER.md`）** | 三杠杆：① tag-7 literal hand-off（一元输出带字面量 jet）；② 无除法一元数据（inv 带倒数 jet，核内乘法校验）；③ balanced terminal（仅当 1/2 不够）。闸门：soundness 标准三 → **big264Cert 默认限额全 decide**（决定性）→ 229 首叶 `checkCell6` + 成本 → Audit；NLI6 未落库无 byte-compat；450 行/3 轮；不落库 |
@@ -343,6 +350,11 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（`direct-split-w1` 落库 `088cc10c` + 三件可闭项解封发车）**：
+  ① **复核与闸（编排者亲验）**：快照 SHA 43/43、0 symlink；patch −4 行恰为四前台 `:= sorry`、前台陈述单行逐字冻结、+498 `:= sorry`（496 子债 + 2 处与警告口径对账见 SORRIED_ACCOUNTING）；编排者亲跑前台四债 `#print axioms`：主池（拆前）/ lane 池（拆后）逐字节相同；回灌主池 KcSplit→Nli→Assembly→Final 全 rc=0（首跑 nli rc=1 系编排者脚本顺序错——先编后拷，非代码问题）；根面探针 589 行 sha `b2b6ebff…` 与基线/wt0/import-min 一致。
+  ② **记账**：锥传导 46→**542**、文件直挂 50→**542**（512+30 编译器警告精确吻合）；Kc 拆 30 非 28（AzimTri Lo/Hi 两证书件、5735387903 与 5490182221 各一），= recon 估 541 差 1 的来源；文件/锥两口径数值巧合相等但构成不同（文件含 5 条锥外 Ids 骨架、锥含 hLP）。
+  ③ **解封发车（用户已批「拆完立即解封三件可闭项：好」）**：`ox3q1h-linarith-w1`（46 条 n0 列）/ `terminalv11-close-w1`（3 MATH-REDUCE + 2 GLUE）/ `kcblrqc-slice1-w1`（2570626711 legacy 证书接线，原子留无盾模块硬约束），全 4.32.2 ≤1 Lean、已发消息。UNRESOLVED 移交：Kc 27 条行级原子 ↔ 25 条 registry id 对位（RECON §8）。
+  ④ **在飞 7 车道**（nli6d-repr / gamma23-quartic / nli-436-nontsk-migrate / tsk-s2-study 零 Lean + 3 新收尾），Lean 并发 ≤3 走护栏信号量。
 - **2026-11-30（用户批：四直挂全拆 + 三件可闭项解封 + T0 Tsk S2 研究；两车道发车）**：
   ① **`direct-split-w1`**（≤1 Lean；4.32.2；`/tmp`；快照）：四直挂债拆 per-id/per-fact（Kcblrqc 28 / Ox3q1h 230 / TerminalV11 100+9 / LpIneqs 127）；前台陈述冻结、子债禁 `True` 占位；闸 = Nli.lean 4.32 岛 + 根面 589 形状不变；SORRIED 记账显式。**落库后**编排者发三件可闭项收尾车道（Ox3q1h 46 linarith / TerminalV11 3 MATH + 2 粘合 / Kcblrqc 切片①）。
   ② **`tsk-s2-study-w1`**（零 Lean；快照）：S2 三档定量对比（逐叶 / per-shard 包络 / 全局界；K/straddle/CPU·h）+ straddle 1,400 叶拆解 + S2 证书形式推荐 + Design P 量产 GO/NO-GO 前提。**这是 Tsk 岔路（Design P 量产 vs M1 P3 维持）的决策门**；T1（S1 闭包）未批，等 T0 结果。

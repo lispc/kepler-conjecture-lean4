@@ -2852,6 +2852,27 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   checker 资产只在快照/pool，主仓 git 无 `Wt0JetKit.lean`/`GenericSound.lean`，
   6D lane 必须从快照 source 建。
 
+## 1.28 四直挂拆债落库与三件收尾解封（`direct-split-w1`，2026-11-30）
+
+- **落库 `088cc10c`（编排者全闸亲验）**：四直挂债拆 **496 条具名子债**（Ox 230 / LP 127 /
+  T11 109 / Kc 30）；前台四债陈述单行逐字冻结（patch −4 行恰为四条 `:= sorry`），
+  `#print axioms` 拆前主池 / 拆后 lane 池逐字节相同；回灌主池
+  KcSplit→Nli→Assembly→Final 全 rc=0；根面 589 sha `b2b6ebff…` 同哈希。
+  SORRIED 锥传导 46→**542**（文件直挂 50→542，512+30 编译器警告精确吻合）。
+- **§1.7 修正两处**（rest/tsk/cell3/直挂 的族粒度对账仍有效，细化见 `SPLIT_MAP.md`）：
+  T11 实拆 **109 非 100**（语句侧三方注册表 109↔109↔109 精确双射，「100/109」系
+  Ids 侧查表口径）；Kc 实拆 **30 非 28 per-id**（前台语义原子 = 30；25 条非 azim id
+  行级映射未盘点，与 §1.7 空白点③同类，移交 UNRESOLVED 不阻塞按 id 接线）。
+- **施工发现（影响后续 Kcblrqc 接线）**：Assembly 脊柱 `dartDecEq2 [local instance 0]`
+  实例盾使逐字转录的 Kcblrqc 合取原子与冻结前台体**非 defeq**（53 条
+  instance-mismatch 实测）⇒ 30 条原子落**无盾独立模块**
+  `Kepler/Nli/Assembly/NliKcblrqcSplit.lean`（import 面 = TameLp 同源）；
+  后续按 id 接线必须沿用此布局。
+- **三件收尾已解封发车（用户批「拆完立即解封三件可闭项：好」）**：
+  `ox3q1h-linarith-w1`（§1.7 endgame 分支点名的 46 线性 linarith）/ `terminalv11-close-w1`
+  （§1.9 census 路由的 3 MATH-REDUCE + 2 GLUE）/ `kcblrqc-slice1-w1`（切片①
+  `nliKcblrqcAzimNontri` ↔ `2570626711`，legacy 证书 `C2570626711p200.lean` 接线）。
+
 ---
 
 *本节数字出处：pq §8 2026-11-29 各条与对应快照；不在此重复维护。*
