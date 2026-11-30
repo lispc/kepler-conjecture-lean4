@@ -3087,6 +3087,11 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   两处 `ring_nf` 空转），≤15 行、零陈述改动；不是缺 Mathlib API。另有 floating-olean
   （Jet6 引顶层 `Wt0JetKit`，源码只在 Wt0W/）。port-fix 车道在飞；若 GO，C549 走
   4.32 验收根，省掉 60 CPU·h 的 4.36 Tsk replay。
+- **G2 重切 + G3 cover checker（2026-11-30）**：inv 守卫后忠实叶数 **1,983**
+  （1,750 保留 + 233 新增；3 坏叶 80/506/1677 各 67/74/92 叶），全 1,983 叶
+  `emit_ok`、深 34、体积 1.0/0 重叠/中点树全可达；NLI-cert 全案 ≈8.5 CPU·h [EST]。
+  G3 `Cover6.lean`（264 行，QR Box6/PosTree6/covers_point + 16 叶 pilot）已落库
+  `5645e775`，标准三。cover 树按 v2 表重生成；下一步 G4，工具链等 4.32 port-fix。
 - **Tsk S2 单价（`s2-unitprice-probe-w1`，2026-11-30）**：R2 的**一次性递归 λ-jet
   核内 decide** 在 113.17 s / 17.2 GiB 撞 `-M 16384` 内存阈值（`lean::memory_exception`，
   非 depth/heartbeats）⇒ cell 层 ≥30.91 h = ≥4.90× HOL；**2.23–2.76× central 对该形态
