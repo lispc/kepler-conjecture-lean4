@@ -330,11 +330,62 @@ def j_inv(ctx, A):
     return j_comp(ctx, A, inv_box(Ic), inv_box(Ib), 'inv')
 
 
+HALF_PI_LO = PI_V.lo / 2
+HALF_PI_HI = PI_V.hi / 2
+
+
+def atn_pt_lo(q):
+    """kit atnPtLo: range-reduced pointwise lower arctan enclosure (all of Q)."""
+    q = Q(q)
+    if q >= 1:
+        return HALF_PI_LO - atan_hi(1 / q)
+    if q >= 0:
+        return atan_lo(q)
+    if q >= -1:
+        return atan_hi(q)
+    return atan_lo(-1 / q) - HALF_PI_HI
+
+
+def atn_pt_hi(q):
+    """kit atnPtHi: range-reduced pointwise upper arctan enclosure (all of Q)."""
+    q = Q(q)
+    if q >= 1:
+        return HALF_PI_HI - atan_lo(1 / q)
+    if q >= 0:
+        return atan_hi(q)
+    if q >= -1:
+        return atan_lo(q)
+    return atan_hi(-1 / q) - HALF_PI_LO
+
+
+def atn_wide_b(r2, R):
+    """kit atnWideB: wide second-channel bound."""
+    if R <= 1:
+        return min(2 * R / ((1 + R * R) * (1 + r2)), Fraction(13, 20))
+    return min(Z + 1 / (1 + r2), Fraction(13, 20))
+
+
+def atn_box_wide(I):
+    """kit atnUnaryBoxWide: no |t| <= 1 restriction (range-reduced value)."""
+    a, b = I.lo, I.hi
+    value = round_out(IV(atn_pt_lo(a), atn_pt_hi(b)))
+    inner2 = Z if (a <= 0 and 0 <= b) else min(a * a, b * b)
+    R2 = max(a * a, b * b)
+    first = round_out(IV(Z + 1 / (1 + R2), Z + 1 / (1 + inner2)))
+    R = max(abs(a), abs(b))
+    bnd = atn_wide_b(inner2, R)
+    second = round_out(IV(-bnd, bnd))
+    return {'value': value, 'first': first, 'second': second,
+            'r2': inner2, 'R2': R2, 'R': R, 'wide': True}
+
+
 def j_atn(ctx, A):
     ctx.stats['atn'] += 1
     Ic = A.v
     Ib = round_out(ctx.VB(A))
-    return j_comp(ctx, A, atn_box(Ic), atn_box(Ib), 'atn')
+    uc = atn_box(Ic) if max(abs(Ic.lo), abs(Ic.hi)) <= 1 else atn_box_wide(Ic)
+    ub = atn_box(Ib) if max(abs(Ib.lo), abs(Ib.hi)) <= 1 else atn_box_wide(Ib)
+    return j_comp(ctx, A, uc, ub, 'atn')
 
 
 # ---------------------------------------------------------------- const folding

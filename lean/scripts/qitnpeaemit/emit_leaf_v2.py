@@ -309,6 +309,69 @@ def atn_sides(Ic):
           f'        exact le_trans h1 h2)')
     return sqlo, sqhi, r2, R2, R, hR
 
+def atn_sides_wide(Ic):
+    """Wide-variant side conditions (atnUnaryBoxWide): identical parameter
+    derivation as atn_sides, no `R <= 1` assertion."""
+    a, b = Ic.lo, Ic.hi
+    za, zb = zB(a), zB(b)
+    r2 = J.Z if (a <= 0 and 0 <= b) else min(a * a, b * b)
+    R2 = max(a * a, b * b)
+    R = max(abs(a), abs(b))
+    r2q, R2q, Rq = qlit(r2), qlit(R2), qlit(R)
+    r2r, R2r, Rr = rc(r2), rc(R2), rc(R)
+    QA, QB = f'({qBlit(a)})', f'({qBlit(b)})'
+    QB_A, QB_B = qBlit(a), qBlit(b)
+    if a <= 0 and 0 <= b:
+        lo_if = 'if_pos'
+        lo_tail = ['          norm_num']
+    else:
+        lo_if = 'if_neg'
+        if a * a <= b * b:
+            minrw = (f'rw [min_eq_left (by exact_mod_cast (show ({QA}) ^ 2 ≤ ({QB}) ^ 2 from by norm_num [qB, roundB]))]',
+                      f'exact_mod_cast (show ({QA}) ^ 2 = ({r2q}) from by norm_num [qB, roundB])')
+        else:
+            minrw = (f'rw [min_eq_right (by exact_mod_cast (show ({QB}) ^ 2 ≤ ({QA}) ^ 2 from by norm_num [qB, roundB]))]',
+                      f'exact_mod_cast (show ({QB}) ^ 2 = ({r2q}) from by norm_num [qB, roundB])')
+        lo_tail = [f'          {minrw[0]}', f'          {minrw[1]}']
+    sqlo_lines = [
+        '(by',
+        '        intro s hs',
+        '        have h := (sq_mem_Icc hs.1 hs.2).1',
+        f'        change (sqLo ({QB_A} : ℝ) ({QB_B} : ℝ)) ≤ s ^ 2 at h',
+        f'        rw [show sqLo ({QB_A} : ℝ) ({QB_B} : ℝ) = {r2r} by',
+        '          unfold sqLo',
+        f'          rw [{lo_if} (by norm_num [qB, roundB])]',
+    ] + lo_tail + [
+        '          ] at h',
+        '        exact h)',
+    ]
+    sqlo = '\n'.join(sqlo_lines)
+    if R2 == b * b:
+        maxrw = (f'rw [max_eq_right (by exact_mod_cast (show ({QA}) ^ 2 ≤ ({QB}) ^ 2 from by norm_num [qB, roundB]))]',
+                  f'exact_mod_cast (show ({QB}) ^ 2 = ({R2q}) from by norm_num [qB, roundB])')
+    else:
+        maxrw = (f'rw [max_eq_left (by exact_mod_cast (show ({QB}) ^ 2 ≤ ({QA}) ^ 2 from by norm_num [qB, roundB]))]',
+                  f'exact_mod_cast (show ({QA}) ^ 2 = ({R2q}) from by norm_num [qB, roundB])')
+    sqhi_lines = [
+        '(by',
+        '        intro s hs',
+        '        have h := (sq_mem_Icc hs.1 hs.2).2',
+        f'        change s ^ 2 ≤ (sqHi ({QB_A} : ℝ) ({QB_B} : ℝ)) at h',
+        f'        rw [show sqHi ({QB_A} : ℝ) ({QB_B} : ℝ) = {R2r} by',
+        '          unfold sqHi',
+        f'          {maxrw[0]}',
+        f'          {maxrw[1]}] at h',
+        '        exact h)',
+    ]
+    sqhi = '\n'.join(sqhi_lines)
+    hR = (f'(by\n        intro s hs\n'
+          f'        have h1 := abs_le_max_abs_abs\' hs.1 hs.2\n'
+          f'        have h2 : max |({QB_A} : ℝ)| |({QB_B} : ℝ)| ≤ {Rr} := by\n'
+          f'          exact_mod_cast (show max (abs ({QA})) (abs ({QB})) ≤ ({Rq}) from by norm_num [qB, roundB])\n'
+          f'        exact le_trans h1 h2)')
+    return sqlo, sqhi, r2, R2, R, hR
+
+
 # ------------------------------------------------------------------- emitter
 class Emitter:
     def __init__(self, ctx, order):
@@ -628,14 +691,23 @@ class Emitter:
                 L.append(f'noncomputable def u{n}{tag} : UnaryBox (fun t : ℝ => t⁻¹) ({iv}) :=')
                 L.append(f'  invUnaryBox ({iv}) ({sign})')
             else:
-                hr2, hR2, r2, R2, R, hR = atn_sides(I)
-                L.append(f'noncomputable def u{n}{tag} : UnaryBox Real.arctan ({iv}) :=')
-                L.append(f'  atnUnaryBox ({iv}) {qlit(r2)} {qlit(R2)} {qlit(R)}')
-                L.append(f'    {hr2}')
-                L.append(f'    {hR2}')
-                L.append(f'    (by norm_num)')
-                L.append(f'    {hR}')
-                L.append(f'    (by norm_num)')
+                if max(abs(I.lo), abs(I.hi)) > 1:
+                    hr2, hR2, r2, R2, R, hR = atn_sides_wide(I)
+                    L.append(f'noncomputable def u{n}{tag} : UnaryBox Real.arctan ({iv}) :=')
+                    L.append(f'  atnUnaryBoxWide ({iv}) {qlit(r2)} {qlit(R2)} {qlit(R)}')
+                    L.append(f'    {hr2}')
+                    L.append(f'    {hR2}')
+                    L.append(f'    (by norm_num)')
+                    L.append(f'    {hR}')
+                else:
+                    hr2, hR2, r2, R2, R, hR = atn_sides(I)
+                    L.append(f'noncomputable def u{n}{tag} : UnaryBox Real.arctan ({iv}) :=')
+                    L.append(f'  atnUnaryBox ({iv}) {qlit(r2)} {qlit(R2)} {qlit(R)}')
+                    L.append(f'    {hr2}')
+                    L.append(f'    {hR2}')
+                    L.append(f'    (by norm_num)')
+                    L.append(f'    {hR}')
+                    L.append(f'    (by norm_num)')
         self.emit_box_lits(jet)
         u = 'Real.sqrt' if jet.kind == 'sqrt' else ('Real.arctan' if jet.kind == 'atn' else '(fun t => t⁻¹)')
         L.append(f'noncomputable def j{n} : HOL2Jet6 D c wQ fn{n} :=')
@@ -705,25 +777,64 @@ class Emitter:
                     L.append('')
             else:  # atn
                 ILq, IHb = qBlit(I.lo), qBlit(I.hi)
-                lo_eq = ('atanHiQ' if I.lo <= 0 else 'atanLoQ', 'pos' if I.lo <= 0 else 'neg')
-                hi_eq = ('atanLoQ' if I.hi <= 0 else 'atanHiQ', 'pos' if I.hi <= 0 else 'neg')
-                L.append(f'lemma u{n}{tag}_vlit : roundOut u{n}{tag}.value = {ivqB(J.round_out(box["value"]))} := by')
-                L.append(f'  show roundOut (roundOut ⟨atnValueLo ⟨{ILq}, {IHb}⟩, atnValueHi ⟨{ILq}, {IHb}⟩⟩) = {ivqB(J.round_out(box["value"]))}')
-                L.append('  simp only [roundOut_idem]')
-                loIf = 'if_pos' if lo_eq[1] == 'pos' else 'if_neg'
-                hiIf = 'if_pos' if hi_eq[1] == 'pos' else 'if_neg'
-                L.append(f'  rw [show atnValueLo ⟨{ILq}, {IHb}⟩ = {lo_eq[0]} ({ILq}) from by')
-                L.append(f'        simp only [atnValueLo]; rw [{loIf} (by norm_num [qB, roundB])],')
-                L.append(f'      show atnValueHi ⟨{ILq}, {IHb}⟩ = {hi_eq[0]} ({IHb}) from by')
-                L.append(f'        simp only [atnValueHi]; rw [{hiIf} (by norm_num [qB, roundB])]]')
-                L.append('  simp only [roundOut]')
-                L.append('  apply QI_eq_of')
-                L.append('  · apply floor_div_eq_of <;> norm_num [roundB, qB, atanHiQ, atanLoQ]')
-                L.append('  · apply ceil_div_eq_of <;> norm_num [roundB, qB, atanHiQ, atanLoQ]')
-                L.append('')
+                is_wide = max(abs(I.lo), abs(I.hi)) > 1
                 r2q = qlit(box['r2'])
                 R2q = qlit(box['R2'])
                 Rq = qlit(box['R'])
+                if is_wide:
+                    vlo, vhi = J.atn_pt_lo(I.lo), J.atn_pt_hi(I.hi)
+                    NRMARG = 'roundB, qB, atanHiQ, atanLoQ, qHalfPiLo, qHalfPiHi'
+
+                    def pt_rw(q):
+                        out = []
+                        if q >= 1:
+                            out.append('if_pos (by norm_num [qB, roundB])')
+                        else:
+                            out.append('if_neg (by norm_num [qB, roundB])')
+                            if q >= 0:
+                                out.append('if_pos (by norm_num [qB, roundB])')
+                            else:
+                                out.append('if_neg (by norm_num [qB, roundB])')
+                                if q >= -1:
+                                    out.append('if_pos (by norm_num [qB, roundB])')
+                                else:
+                                    out.append('if_neg (by norm_num [qB, roundB])')
+                        return ', '.join(out)
+
+                    vlo_s, vhi_s = frac(vlo), frac(vhi)
+                    L.append(f'lemma u{n}{tag}_vlit : roundOut u{n}{tag}.value = {ivqB(J.round_out(box["value"]))} := by')
+                    L.append(f'  show roundOut (roundOut ⟨atnValueLoWide ⟨{ILq}, {IHb}⟩, atnValueHiWide ⟨{ILq}, {IHb}⟩⟩) = {ivqB(J.round_out(box["value"]))}')
+                    L.append('  simp only [roundOut_idem]')
+                    L.append(f'  rw [show atnValueLoWide ⟨{ILq}, {IHb}⟩ = ({vlo_s} : ℚ) from by')
+                    L.append('        simp only [atnValueLoWide, atnPtLo]')
+                    L.append(f'        rw [{pt_rw(I.lo)}]')
+                    L.append(f'        norm_num [qB, {NRMARG}],')
+                    L.append(f'      show atnValueHiWide ⟨{ILq}, {IHb}⟩ = ({vhi_s} : ℚ) from by')
+                    L.append('        simp only [atnValueHiWide, atnPtHi]')
+                    L.append(f'        rw [{pt_rw(I.hi)}]')
+                    L.append(f'        norm_num [qB, {NRMARG}]]')
+                    L.append('  simp only [roundOut]')
+                    L.append('  apply QI_eq_of')
+                    L.append(f'  · apply floor_div_eq_of <;> norm_num [{NRMARG}]')
+                    L.append(f'  · apply ceil_div_eq_of <;> norm_num [{NRMARG}]')
+                    L.append('')
+                else:
+                    lo_eq = ('atanHiQ' if I.lo <= 0 else 'atanLoQ', 'pos' if I.lo <= 0 else 'neg')
+                    hi_eq = ('atanLoQ' if I.hi <= 0 else 'atanHiQ', 'pos' if I.hi <= 0 else 'neg')
+                    L.append(f'lemma u{n}{tag}_vlit : roundOut u{n}{tag}.value = {ivqB(J.round_out(box["value"]))} := by')
+                    L.append(f'  show roundOut (roundOut ⟨atnValueLo ⟨{ILq}, {IHb}⟩, atnValueHi ⟨{ILq}, {IHb}⟩⟩) = {ivqB(J.round_out(box["value"]))}')
+                    L.append('  simp only [roundOut_idem]')
+                    loIf = 'if_pos' if lo_eq[1] == 'pos' else 'if_neg'
+                    hiIf = 'if_pos' if hi_eq[1] == 'pos' else 'if_neg'
+                    L.append(f'  rw [show atnValueLo ⟨{ILq}, {IHb}⟩ = {lo_eq[0]} ({ILq}) from by')
+                    L.append(f'        simp only [atnValueLo]; rw [{loIf} (by norm_num [qB, roundB])],')
+                    L.append(f'      show atnValueHi ⟨{ILq}, {IHb}⟩ = {hi_eq[0]} ({IHb}) from by')
+                    L.append(f'        simp only [atnValueHi]; rw [{hiIf} (by norm_num [qB, roundB])]]')
+                    L.append('  simp only [roundOut]')
+                    L.append('  apply QI_eq_of')
+                    L.append('  · apply floor_div_eq_of <;> norm_num [roundB, qB, atanHiQ, atanLoQ]')
+                    L.append('  · apply ceil_div_eq_of <;> norm_num [roundB, qB, atanHiQ, atanLoQ]')
+                    L.append('')
                 cond = 'if_pos' if (I.lo <= 0 and 0 <= I.hi) else 'if_neg'
                 L.append(f'lemma u{n}{tag}_flit : u{n}{tag}.first = {ivqB(box["first"])} := by')
                 L.append(f'  show roundOut ⟨(1 + max (({ILq}) ^ 2) (({IHb}) ^ 2))⁻¹, '
@@ -734,12 +845,32 @@ class Emitter:
                 L += FLOOR
                 L.append('')
                 if tag == 'b':
-                    L.append(f'lemma u{n}{tag}_slit : u{n}{tag}.second = {ivqB(box["second"])} := by')
-                    L.append(f'  show roundOut ⟨-(2 * ({Rq}) / ((1 + ({Rq}) ^ 2) * (1 + ({r2q})))), '
-                             f'2 * ({Rq}) / ((1 + ({Rq}) ^ 2) * (1 + ({r2q})))⟩ = {ivqB(box["second"])}')
-                    L.append('  simp only [roundOut]')
-                    L += FLOOR
-                    L.append('')
+                    if is_wide:
+                        A = J.atn_wide_b(box['r2'], box['R'])
+                        Bq = frac(A)
+                        condB = 'if_pos' if box['R'] <= 1 else 'if_neg'
+                        if box['R'] <= 1:
+                            lside = J.Q(2 * box['R'] / ((1 + box['R'] * box['R']) * (1 + box['r2'])))
+                        else:
+                            lside = J.Z + 1 / (1 + box['r2'])
+                        rside = J.Fraction(13, 20)
+                        mineq = 'min_eq_left' if lside <= rside else 'min_eq_right'
+                        L.append(f'lemma u{n}{tag}_slit : u{n}{tag}.second = {ivqB(box["second"])} := by')
+                        L.append(f'  show roundOut ⟨-atnWideB ({r2q}) ({Rq}), atnWideB ({r2q}) ({Rq})⟩ = {ivqB(box["second"])}')
+                        L.append(f'  rw [show atnWideB ({r2q}) ({Rq}) = ({Bq} : ℚ) from by')
+                        L.append(f'        unfold atnWideB; rw [{condB} (by norm_num [qB, roundB])]')
+                        L.append(f'        rw [{mineq} (by norm_num [qB, roundB])]')
+                        L.append('        norm_num [qB, roundB]]')
+                        L.append('  simp only [roundOut]')
+                        L += FLOOR
+                        L.append('')
+                    else:
+                        L.append(f'lemma u{n}{tag}_slit : u{n}{tag}.second = {ivqB(box["second"])} := by')
+                        L.append(f'  show roundOut ⟨-(2 * ({Rq}) / ((1 + ({Rq}) ^ 2) * (1 + ({r2q})))), '
+                                 f'2 * ({Rq}) / ((1 + ({Rq}) ^ 2) * (1 + ({r2q})))⟩ = {ivqB(box["second"])}')
+                        L.append('  simp only [roundOut]')
+                        L += FLOOR
+                        L.append('')
 
     def emit_channels(self, jet):
         L = self.lines

@@ -1307,5 +1307,387 @@ theorem pos_of_slack6 (J : HOL2Jet6 D c wQ f)
 #print axioms q6Box_seg
 #print axioms pos_of_slack6
 
+/-! ## Wide arctan unary box (range reduction; lane `atn-box-wide-w1` 2026-11-30)
+
+`atnUnaryBox` above needs `R ≤ 1` (its Taylor value endpoints and the
+monotonicity branch of the second bound both live on `|t| ≤ 1`).  The wide
+variant below lifts that restriction:
+
+  * value channel — exact range reduction `arctan t = π/2 − arctan(t⁻¹)`
+    (Mathlib `Real.arctan_inv_of_pos`) at interval endpoints with `|q| > 1`;
+    the endpoints stay on the Taylor channels for `|q| ≤ 1`, so on any
+    interval contained in `[−1, 1]` the wide value coincides with the narrow
+    one;
+  * first channel — unchanged (the `1/(1+u)` monotonicity envelope is
+    interval-universal);
+  * second channel — `atnWideB`: on `R ≤ 1` the tight
+    `2R/((1+R²)(1+r2))` capped by the universal `13/20`; on `R > 1` the two
+    universally sound bounds `1/(1+r2)` (factor `2|t|/(1+t²) ≤ 1`) and
+    `13/20` (true supremum `3√3/8 ≈ 0.6495` at `|t| = 1/√3`, squared form
+    `4u/(1+u)^4 ≤ 27/64`).
+
+Pure addition: no existing declaration is touched.
+-/
+
+/-- Rational half-π lower endpoint (`π/2 ≥ (314159265358979323846/10^20)/2`,
+from `pi_mem`). -/
+def qHalfPiLo : ℚ := (314159265358979323846 : ℚ) / (2 * 10 ^ 20)
+
+/-- Rational half-π upper endpoint (`π/2 ≤ (314159265358979323847/10^20)/2`,
+from `pi_mem`). -/
+def qHalfPiHi : ℚ := (314159265358979323847 : ℚ) / (2 * 10 ^ 20)
+
+theorem half_pi_mem : QInterval.mem ⟨qHalfPiLo, qHalfPiHi⟩ (Real.pi / 2) := by
+  have hpi := pi_mem
+  simp only [QInterval.mem] at hpi
+  have c1 : ((qHalfPiLo : ℚ) : ℝ) * 2
+      = (((314159265358979323846 : ℚ) / 10 ^ 20 : ℚ) : ℝ) := by
+    unfold qHalfPiLo
+    push_cast
+    ring
+  have c2 : ((qHalfPiHi : ℚ) : ℝ) * 2
+      = (((314159265358979323847 : ℚ) / 10 ^ 20 : ℚ) : ℝ) := by
+    unfold qHalfPiHi
+    push_cast
+    ring
+  have pmul : (2:ℝ) * (Real.pi / 2) = Real.pi := by ring
+  constructor
+  · show ((qHalfPiLo : ℚ) : ℝ) ≤ Real.pi / 2
+    have k := mul_le_mul_of_nonneg_left hpi.1 (by norm_num : (0:ℝ) ≤ 2)
+    linarith
+  · show Real.pi / 2 ≤ ((qHalfPiHi : ℚ) : ℝ)
+    have k := mul_le_mul_of_nonneg_left hpi.2 (by norm_num : (0:ℝ) ≤ 2)
+    linarith
+
+theorem rat_cast_inv_real (q : ℚ) : ((1 / q : ℚ) : ℝ) = (q : ℝ)⁻¹ := by
+  rw [one_div, Rat.cast_inv]
+
+theorem rat_cast_neg_inv_real (q : ℚ) : ((-1 / q : ℚ) : ℝ) = (-(q : ℝ))⁻¹ := by
+  rw [neg_div, one_div, Rat.cast_neg, Rat.cast_inv, inv_neg]
+
+/-- Pointwise range-reduced lower arctan enclosure (tight on all of ℚ). -/
+def atnPtLo (q : ℚ) : ℚ :=
+  if 1 ≤ q then qHalfPiLo - atanHiQ (1 / q)
+  else if 0 ≤ q then atanLoQ q
+  else if -1 ≤ q then atanHiQ q
+  else atanLoQ (-1 / q) - qHalfPiHi
+
+/-- Pointwise range-reduced upper arctan enclosure (tight on all of ℚ). -/
+def atnPtHi (q : ℚ) : ℚ :=
+  if 1 ≤ q then qHalfPiHi - atanLoQ (1 / q)
+  else if 0 ≤ q then atanHiQ q
+  else if -1 ≤ q then atanLoQ q
+  else atanHiQ (-1 / q) - qHalfPiLo
+
+theorem atnPtLo_ge1 {q : ℚ} (hq : (1:ℚ) ≤ q) :
+    ((qHalfPiLo - atanHiQ (1 / q) : ℚ) : ℝ) ≤ Real.arctan (q : ℝ) := by
+  have hqpos : (0:ℝ) < (q : ℝ) := by
+    have k := Rat.cast_lt (K := ℝ) |>.mpr (lt_of_lt_of_le (by norm_num : (0:ℚ) < 1) hq)
+    push_cast at k
+    exact k
+  have hred : Real.arctan ((q : ℝ)⁻¹) = Real.pi / 2 - Real.arctan (q : ℝ) :=
+    Real.arctan_inv_of_pos hqpos
+  have hpi := half_pi_mem
+  simp only [QInterval.mem] at hpi
+  have hb : Real.arctan ((1 / q : ℚ) : ℝ) ≤ ((atanHiQ (1 / q) : ℚ) : ℝ) := by
+    have h1 : Real.arctan ((1 / q : ℚ) : ℝ) ≤ atanHi ((1 / q : ℚ) : ℝ) :=
+      arctan_le_atanHi_of_le (by positivity) le_rfl
+    rw [← atanHiQ_cast] at h1
+    exact h1
+  calc ((qHalfPiLo - atanHiQ (1 / q) : ℚ) : ℝ)
+      = ((qHalfPiLo : ℚ) : ℝ) - ((atanHiQ (1 / q) : ℚ) : ℝ) := by push_cast; ring
+    _ ≤ Real.pi / 2 - Real.arctan ((1 / q : ℚ) : ℝ) := by linarith
+    _ = Real.pi / 2 - Real.arctan ((q : ℝ)⁻¹) := by rw [rat_cast_inv_real]
+    _ = Real.arctan (q : ℝ) := by linarith
+
+theorem atnPtLo_lt_neg1 {q : ℚ} (hq : q < -(1:ℚ)) :
+    ((atanLoQ (-1 / q) - qHalfPiHi : ℚ) : ℝ) ≤ Real.arctan (q : ℝ) := by
+  have hqneg : (q : ℝ) < 0 := by
+    have k := Rat.cast_lt (K := ℝ) |>.mpr hq
+    push_cast at k
+    linarith
+  have hsneg : (0:ℝ) < (-(q : ℝ)) := by linarith
+  have hred : Real.arctan ((-(q : ℝ))⁻¹) = Real.pi / 2 - Real.arctan (-(q : ℝ)) :=
+    Real.arctan_inv_of_pos hsneg
+  have hneg : Real.arctan (q : ℝ) = -Real.arctan (-(q : ℝ)) := by
+    rw [Real.arctan_neg, neg_neg]
+  have hpi := half_pi_mem
+  simp only [QInterval.mem] at hpi
+  have hnn : (0:ℝ) ≤ ((-1 / q : ℚ) : ℝ) := by
+    rw [rat_cast_neg_inv_real]
+    exact inv_nonneg.mpr (neg_nonneg.mpr (le_of_lt hqneg))
+  have hlo : ((atanLoQ (-1 / q) : ℚ) : ℝ) ≤ Real.arctan ((-1 / q : ℚ) : ℝ) := by
+    have h1 : atanLo ((-1 / q : ℚ) : ℝ) ≤ Real.arctan ((-1 / q : ℚ) : ℝ) :=
+      atanLo_le_arctan_of_nonneg hnn
+    rwa [← atanLoQ_cast] at h1
+  rw [hneg]
+  have hl := hlo
+  rw [rat_cast_neg_inv_real] at hl
+  calc ((atanLoQ (-1 / q) - qHalfPiHi : ℚ) : ℝ)
+      = ((atanLoQ (-1 / q) : ℚ) : ℝ) - ((qHalfPiHi : ℚ) : ℝ) := by push_cast; ring
+    _ ≤ -Real.arctan (-(q : ℝ)) := by linarith
+
+theorem atnPtHi_ge1 {q : ℚ} (hq : (1:ℚ) ≤ q) :
+    Real.arctan (q : ℝ) ≤ ((qHalfPiHi - atanLoQ (1 / q) : ℚ) : ℝ) := by
+  have hqpos : (0:ℝ) < (q : ℝ) := by
+    have k := Rat.cast_lt (K := ℝ) |>.mpr (lt_of_lt_of_le (by norm_num : (0:ℚ) < 1) hq)
+    push_cast at k
+    exact k
+  have hred : Real.arctan ((q : ℝ)⁻¹) = Real.pi / 2 - Real.arctan (q : ℝ) :=
+    Real.arctan_inv_of_pos hqpos
+  have hpi := half_pi_mem
+  simp only [QInterval.mem] at hpi
+  have hlo : ((atanLoQ (1 / q) : ℚ) : ℝ) ≤ Real.arctan ((1 / q : ℚ) : ℝ) := by
+    have h1 : atanLo ((1 / q : ℚ) : ℝ) ≤ Real.arctan ((1 / q : ℚ) : ℝ) :=
+      atanLo_le_arctan_of_nonneg (by positivity)
+    rwa [← atanLoQ_cast] at h1
+  have hred2 : Real.arctan (q : ℝ) = Real.pi / 2 - Real.arctan ((q : ℝ)⁻¹) := by
+    linarith
+  rw [hred2]
+  have hl := hlo
+  rw [rat_cast_inv_real] at hl
+  calc Real.pi / 2 - Real.arctan ((q : ℝ)⁻¹)
+      ≤ ((qHalfPiHi : ℚ) : ℝ) - ((atanLoQ (1 / q) : ℚ) : ℝ) := by linarith
+    _ = ((qHalfPiHi - atanLoQ (1 / q) : ℚ) : ℝ) := by push_cast; ring
+
+theorem atnPtHi_lt_neg1 {q : ℚ} (hq : q < -(1:ℚ)) :
+    Real.arctan (q : ℝ) ≤ ((atanHiQ (-1 / q) - qHalfPiLo : ℚ) : ℝ) := by
+  have hqneg : (q : ℝ) < 0 := by
+    have k := Rat.cast_lt (K := ℝ) |>.mpr hq
+    push_cast at k
+    linarith
+  have hsneg : (0:ℝ) < (-(q : ℝ)) := by linarith
+  have hred : Real.arctan ((-(q : ℝ))⁻¹) = Real.pi / 2 - Real.arctan (-(q : ℝ)) :=
+    Real.arctan_inv_of_pos hsneg
+  have hneg : Real.arctan (q : ℝ) = -Real.arctan (-(q : ℝ)) := by
+    rw [Real.arctan_neg, neg_neg]
+  have hpi := half_pi_mem
+  simp only [QInterval.mem] at hpi
+  have hnnq : (0:ℝ) ≤ ((-1 / q : ℚ) : ℝ) := by
+    rw [rat_cast_neg_inv_real]
+    exact inv_nonneg.mpr (neg_nonneg.mpr (le_of_lt hqneg))
+  have hhi : Real.arctan ((-1 / q : ℚ) : ℝ) ≤ ((atanHiQ (-1 / q) : ℚ) : ℝ) := by
+    have h1 : Real.arctan ((-1 / q : ℚ) : ℝ) ≤ atanHi ((-1 / q : ℚ) : ℝ) :=
+      arctan_le_atanHi_of_le hnnq le_rfl
+    rw [← atanHiQ_cast] at h1
+    exact h1
+  rw [hneg]
+  have hh := hhi
+  rw [rat_cast_neg_inv_real] at hh
+  calc -Real.arctan (-(q : ℝ))
+      = Real.arctan ((-(q : ℝ))⁻¹) - Real.pi / 2 := by linarith
+    _ ≤ ((atanHiQ (-1 / q) : ℚ) : ℝ) - ((qHalfPiLo : ℚ) : ℝ) := by linarith
+    _ = ((atanHiQ (-1 / q) - qHalfPiLo : ℚ) : ℝ) := by push_cast; ring
+
+theorem atnPtLo_le_arctan (q : ℚ) : ((atnPtLo q : ℚ) : ℝ) ≤ Real.arctan (q : ℝ) := by
+  simp only [atnPtLo]
+  split_ifs with h1 h2 h3
+  · exact atnPtLo_ge1 h1
+  · rw [atanLoQ_cast]
+    exact atanLo_le_arctan_of_nonneg (Rat.cast_nonneg.mpr h2)
+  · rw [atanHiQ_cast]
+    exact atanHi_le_arctan_nonpos (le_refl _) (Rat.cast_nonpos.mpr (le_of_not_ge h2))
+  · exact atnPtLo_lt_neg1 (not_le.mp h3)
+
+theorem arctan_le_atnPtHi (q : ℚ) : Real.arctan (q : ℝ) ≤ ((atnPtHi q : ℚ) : ℝ) := by
+  simp only [atnPtHi]
+  split_ifs with h1 h2 h3
+  · exact atnPtHi_ge1 h1
+  · rw [atanHiQ_cast]
+    exact arctan_le_atanHi_of_le (Rat.cast_nonneg.mpr h2) (le_refl _)
+  · rw [atanLoQ_cast]
+    exact arctan_le_atanLo_of_nonpos (Rat.cast_nonpos.mpr (le_of_not_ge h2))
+  · exact atnPtHi_lt_neg1 (not_le.mp h3)
+
+/-- Lower endpoint of the range-reduced arctan value enclosure over `I`. -/
+def atnValueLoWide (I : QInterval) : ℚ := atnPtLo I.lo
+
+/-- Upper endpoint of the range-reduced arctan value enclosure over `I`. -/
+def atnValueHiWide (I : QInterval) : ℚ := atnPtHi I.hi
+
+/-- Universal second-derivative bound `1/(1+r2)`: the factor
+`2|t|/(1+t²) ≤ 1` needs no `|t| ≤ 1` restriction. -/
+theorem atn_second_abs_le_inv {t : ℝ} {r2 : ℝ} (hr2 : r2 ≤ t ^ 2) (hr20 : 0 ≤ r2) :
+    |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)| ≤ 1 / (1 + r2) := by
+  have hpos1 : (0:ℝ) < 1 + t ^ 2 := by nlinarith [sq_nonneg t]
+  have hposr : (0:ℝ) < 1 + r2 := by nlinarith
+  have hsplit : |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)|
+      = (2 * |t| / (1 + t ^ 2)) * (1 / (1 + t ^ 2)) := by
+    rw [abs_div, abs_mul, abs_neg, abs_of_nonneg (show (0:ℝ) ≤ 2 by norm_num),
+      abs_of_nonneg (pow_nonneg hpos1.le 2)]
+    have hne1 : (1:ℝ) + t ^ 2 ≠ 0 := by positivity
+    field_simp
+  have hf1 : (2 * |t| / (1 + t ^ 2 : ℝ)) ≤ 1 := by
+    rw [div_le_iff₀ hpos1, ← sq_abs t]
+    nlinarith [sq_nonneg (|t| - 1)]
+  have hf2 : (1:ℝ) / (1 + t ^ 2) ≤ 1 / (1 + r2) := by
+    rw [one_div, one_div]
+    exact inv_anti₀ hposr (add_le_add (le_refl 1) hr2)
+  calc |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)|
+      = (2 * |t| / (1 + t ^ 2)) * (1 / (1 + t ^ 2)) := hsplit
+    _ ≤ (1:ℝ) * (1 / (1 + t ^ 2)) := mul_le_mul_of_nonneg_right hf1 (by positivity)
+    _ ≤ (1:ℝ) * (1 / (1 + r2)) := mul_le_mul_of_nonneg_left hf2 (by norm_num)
+    _ = 1 / (1 + r2) := by ring
+
+/-- Pointwise square cap: `s₂(t)² ≤ 27/64` for every `t` — in `u = t² ≥ 0` it
+reads `256u ≤ 27(1+u)^4`, i.e. `(3u−1)²(3u²+14u+27) ≥ 0`. -/
+theorem atn_second_sq_le (t : ℝ) :
+    (-2 * t / (1 + t ^ 2) ^ 2 : ℝ) ^ 2 ≤ (27 / 64 : ℝ) := by
+  have hpos1 : (0:ℝ) < 1 + t ^ 2 := by nlinarith [sq_nonneg t]
+  have key : (0:ℝ) ≤ 27 * (1 + t ^ 2) ^ 4 - 256 * t ^ 2 := by
+    have e : 27 * (1 + t ^ 2) ^ 4 - 256 * t ^ 2
+        = (3 * t ^ 2 - 1) ^ 2 * (3 * t ^ 4 + 14 * t ^ 2 + 27) := by ring
+    rw [e]
+    exact mul_nonneg (sq_nonneg _) (by positivity)
+  have h4 := pow_pos hpos1 4
+  have hx : (-2 * t / (1 + t ^ 2) ^ 2 : ℝ) ^ 2 = 4 * t ^ 2 / (1 + t ^ 2) ^ 4 := by
+    field_simp
+    ring
+  rw [hx]
+  exact (div_le_iff₀ h4).mpr (by linarith)
+
+/-- Universal cap `|s₂ t| ≤ 13/20` (true supremum `3√3/8 ≈ 0.6495`). -/
+theorem atn_second_abs_le_rat (t : ℝ) :
+    |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)| ≤ (13 / 20 : ℝ) :=
+  abs_le.mpr (abs_le_of_sq_le_sq'
+    (le_trans (atn_second_sq_le t) (by norm_num : (27 / 64 : ℝ) ≤ (13 / 20 : ℝ) ^ 2))
+    (by norm_num))
+
+/-- The second-channel bound of the wide box: on `R ≤ 1` the tight
+`2R/((1+R²)(1+r2))` capped by the universal `13/20`; on `R > 1` the two
+universally sound bounds `1/(1+r2)` and `13/20`. -/
+def atnWideB (r2 R : ℚ) : ℚ :=
+  if R ≤ 1 then min (2 * R / ((1 + R ^ 2) * (1 + r2))) (13 / 20)
+  else min (1 / (1 + r2)) (13 / 20)
+
+/-- The arctan C² certificate on a rational interval `I` **without** the
+`|t| ≤ 1` restriction (lane `atn-box-wide-w1`).  Parameter roles as in
+`atnUnaryBox` (`hR1` dropped): value channel range-reduced and tight on any
+interval, first channel unchanged, second channel `atnWideB r2 R`. -/
+noncomputable def atnUnaryBoxWide (I : QInterval) (r2 R2 R : ℚ)
+    (hr2 : ∀ s : ℝ, s ∈ Set.Icc ((I.lo:ℝ)) ((I.hi:ℝ)) → (r2:ℝ) ≤ s ^ 2)
+    (hR2 : ∀ s : ℝ, s ∈ Set.Icc ((I.lo:ℝ)) ((I.hi:ℝ)) → s ^ 2 ≤ (R2:ℝ))
+    (hr20 : (0:ℚ) ≤ r2)
+    (hR : ∀ s : ℝ, s ∈ Set.Icc ((I.lo:ℝ)) ((I.hi:ℝ)) → |s| ≤ (R:ℝ)) :
+    UnaryBox Real.arctan I where
+  firstFun := fun t => 1 / (1 + t ^ 2)
+  secondFun := fun t => -2 * t / (1 + t ^ 2) ^ 2
+  value := roundOut ⟨atnValueLoWide I, atnValueHiWide I⟩
+  first := roundOut ⟨(1 + max (I.lo ^ 2) (I.hi ^ 2))⁻¹,
+                     (1 + (if I.lo ≤ 0 ∧ 0 ≤ I.hi then (0:ℚ) else min (I.lo ^ 2) (I.hi ^ 2)))⁻¹⟩
+  second := roundOut ⟨-atnWideB r2 R, atnWideB r2 R⟩
+  smooth := fun t _ => Real.contDiff_arctan.contDiffAt
+  first_eq := fun t _ => by
+    simpa [one_div] using (Real.hasDerivAt_arctan t).deriv
+  second_eq := fun t _ => by
+    have e1 : deriv Real.arctan =ᶠ[𝓝 t] (fun s : ℝ => 1 / (1 + s ^ 2)) := by
+      filter_upwards with s
+      exact congrFun Real.deriv_arctan s
+    rw [e1.deriv_eq]
+    have e2 : (fun s : ℝ => 1 / (1 + s ^ 2)) = fun s : ℝ => (1 + s ^ 2)⁻¹ :=
+      funext fun s => one_div (1 + s ^ 2)
+    rw [e2]
+    have h1 : HasDerivAt (fun s : ℝ => 1 + s ^ 2) (0 + 2 * t) t := by
+      have h2 : HasDerivAt (fun s : ℝ => s ^ 2) (2 * t) t := by
+        have h3 := hasDerivAt_pow 2 t
+        rwa [show (2:ℕ) * t ^ (2 - 1) = 2 * t by norm_num] at h3
+      exact ((hasDerivAt_const t (1:ℝ)).add h2)
+    have h := h1.inv (by positivity : (1:ℝ) + t ^ 2 ≠ 0)
+    have h0 : HasDerivAt (fun s : ℝ => (1 + s ^ 2)⁻¹) (-(0 + 2 * t) / (1 + t ^ 2) ^ 2) t := by
+      have efg : (fun s : ℝ => (1 + s ^ 2)⁻¹) = fun s : ℝ => ((fun s : ℝ => 1 + s ^ 2) s)⁻¹ := rfl
+      rw [← efg]
+      exact h
+    rw [h0.deriv]
+    ring
+  value_mem := by
+    intro t ht
+    apply mem_roundOut
+    simp only [atnValueLoWide, atnValueHiWide, QInterval.mem]
+    constructor
+    · exact le_trans (atnPtLo_le_arctan I.lo) (Real.arctan_mono ht.1)
+    · exact le_trans (Real.arctan_mono ht.2) (arctan_le_atnPtHi I.hi)
+  first_mem := by
+    intro t ht
+    apply mem_roundOut
+    have hsq : t ^ 2 ∈ Set.Icc (sqLo ((I.lo:ℝ)) ((I.hi:ℝ))) (sqHi ((I.lo:ℝ)) ((I.hi:ℝ))) :=
+      sq_mem_Icc ht.1 ht.2
+    have hsqL : (sqLo ((I.lo:ℝ)) ((I.hi:ℝ)))
+        = (↑(if I.lo ≤ 0 ∧ 0 ≤ I.hi then (0:ℚ) else min (I.lo ^ 2) (I.hi ^ 2))) := by
+      unfold sqLo
+      by_cases h : (I.lo:ℝ) ≤ 0 ∧ 0 ≤ (I.hi:ℝ)
+      · rw [if_pos h]
+        have h' : I.lo ≤ 0 ∧ 0 ≤ I.hi :=
+          ⟨Rat.cast_nonpos.mp h.1, Rat.cast_nonneg.mp h.2⟩
+        simp only [if_pos h', Rat.cast_zero]
+      · rw [if_neg h]
+        have h' : ¬(I.lo ≤ 0 ∧ 0 ≤ I.hi) :=
+          fun hh => h ⟨Rat.cast_nonpos.mpr hh.1, Rat.cast_nonneg.mpr hh.2⟩
+        simp only [if_neg h']
+        push_cast
+        try rfl
+    simp only [QInterval.mem]
+    constructor
+    · push_cast
+      rw [one_div]
+      have hle : (1:ℝ) + t ^ 2 ≤ 1 + max (((I.lo:ℝ)) ^ 2) (((I.hi:ℝ)) ^ 2) :=
+        add_le_add (le_refl 1) hsq.2
+      exact inv_anti₀ (by nlinarith [sq_nonneg t] : (0:ℝ) < 1 + t ^ 2) hle
+    · push_cast
+      rw [one_div]
+      have hm_le : (1:ℝ)
+          + (↑(if I.lo ≤ 0 ∧ 0 ≤ I.hi then (0:ℚ) else min (I.lo ^ 2) (I.hi ^ 2)))
+          ≤ 1 + t ^ 2 := by
+        rw [← hsqL]
+        exact add_le_add (le_refl 1) hsq.1
+      have hpos2 : (0:ℝ)
+          < 1 + (↑(if I.lo ≤ 0 ∧ 0 ≤ I.hi then (0:ℚ) else min (I.lo ^ 2) (I.hi ^ 2))) := by
+        rw [← hsqL]
+        have hsp : (0:ℝ) ≤ sqLo ((I.lo:ℝ)) ((I.hi:ℝ)) := sqLo_nonneg
+        nlinarith
+      exact inv_anti₀ hpos2 hm_le
+
+  second_mem := by
+    intro t ht
+    apply mem_roundOut
+    simp only [QInterval.mem]
+    push_cast
+    have hc13 : ((13 / 20 : ℚ) : ℝ) = (13 / 20 : ℝ) := by norm_num
+    have hb2 : |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)| ≤ ((13 / 20 : ℚ) : ℝ) := by
+      rw [hc13]
+      exact atn_second_abs_le_rat t
+    by_cases hR1 : (R:ℚ) ≤ 1
+    · have eB : ((atnWideB r2 R : ℚ) : ℝ)
+          = min ((2 * R / ((1 + R ^ 2) * (1 + r2)) : ℚ) : ℝ) (((13 / 20 : ℚ) : ℝ)) := by
+        unfold atnWideB
+        rw [if_pos hR1]
+        exact Rat.cast_min _ _
+      have hR1r : (R:ℝ) ≤ (1:ℝ) := by
+        have k := Rat.cast_le (K := ℝ) |>.mpr hR1
+        rwa [Rat.cast_one] at k
+      have hb1 : |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)|
+          ≤ ((2 * R / ((1 + R ^ 2) * (1 + r2)) : ℚ) : ℝ) := by
+        push_cast
+        exact atn_second_bound (Set.mem_Icc.mpr ⟨ht.1, ht.2⟩) hr2 hR2
+          (Rat.cast_nonneg.mpr hr20) hR hR1r
+      rw [eB]
+      exact abs_le.mp (le_min hb1 hb2)
+    · have eB : ((atnWideB r2 R : ℚ) : ℝ)
+          = min ((1 / (1 + r2) : ℚ) : ℝ) (((13 / 20 : ℚ) : ℝ)) := by
+        unfold atnWideB
+        rw [if_neg hR1]
+        exact Rat.cast_min _ _
+      have hb1 : |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)| ≤ ((1 / (1 + r2) : ℚ) : ℝ) := by
+        push_cast
+        exact atn_second_abs_le_inv (hr2 t ht) (Rat.cast_nonneg.mpr hr20)
+      rw [eB]
+      exact abs_le.mp (le_min hb1 hb2)
+
+#print axioms half_pi_mem
+#print axioms atnPtLo_le_arctan
+#print axioms arctan_le_atnPtHi
+#print axioms atn_second_abs_le_inv
+#print axioms atn_second_abs_le_rat
+#print axioms atnUnaryBoxWide
+
 end HOL26
 end Kepler.Text.TaylorSecond
