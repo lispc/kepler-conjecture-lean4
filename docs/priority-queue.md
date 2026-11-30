@@ -366,6 +366,10 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（用户批：T11 ENGINE-LEAF 发 + Text 非锥 stub 侦查清理发）**：
+  ① **`t11-engine-leaf-w1` 发车**（更正：ENGINE-LEAF 剩余 **19 条**，非 18——`8405387449` 已由 `terminalv11-close-w1` 闭合于 Nli.lean:3184、atlas 已不在 open）：legacy `T11Glue`/`T11Proofs` 内联 + 在树 `Cases.*`，陈述冻结、零新禁词；闸 = 4.32 Nli.lean rc=0、警告 **491→472**、19 条标准三、根面 589 `b2b6ebff…` 不变、回灌 Nli→Assembly→Final、atlas 重生成 + `--check` 472；4.36 记 N/A（f263/Tsk 在飞）。已发消息。
+  ② **`text-noncone-stub-cleanup-w1` 发车**：侦查 `Kepler/Text` 非 LP 的真实 deferred stubs（预计 ~60–70 条声明；79 为含注释的行命中数），逐条引用对表，`DELETE`/`DELETE-CLUSTER`/`KEEP`/`WIRE-TRIVIAL` 分类；可删者出 patch，双工具链闸（4.36 `textCapstone` 标准三不变 + 4.32 根面 589 不变）；**LP 骨架 19,314 明令不删**（LP 车队资产）。已发消息。
+  ③ 在飞 8 车道（unitprice / S1 / wt0w / C549 成本三条 + 本批两条），Lean 3 槽排队。
 - **2026-11-30（`shard-precompile-436-w2` 收线：三闸全 PASS + 主池 580/580 回灌完成）**：
   ① **复核（编排者亲验）**：快照 633 文件 SHA 全 OK、0 symlink、126 MB；主仓 tracked 零改动（lane 期间 HEAD 由编排者推进，车道零写入）。主池回灌：`artifacts/oleans` 88 件显式映射到 `Kepler/Graphs/CertShards/{QuadR,PentR3}/`，87 件新建 + K000 同字节（0 diff），`CertShards` 493→**580/580**、0 symlink。
   ② **闸**：87/87 rc=0/0 error；每件独立探针公理 = 标准三 + 自身 nativeDecide（恰 4 条），公理陈述 sha vs `docs/trust-base.tsv` **88/88 MATCH**；本人主池探针 `quadr_shard_540` / `pentr3_shard_4` 复现「恰 4 公理」。
