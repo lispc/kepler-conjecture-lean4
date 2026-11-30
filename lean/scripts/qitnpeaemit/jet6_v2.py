@@ -282,6 +282,30 @@ def sqrt_box(I):
     return {'value': V, 'first': first, 'second': second}
 
 
+class SqrtCrossZero(AssertionError):
+    """Guard: a sqrt unary-box input interval is not strictly positive.
+
+    Raised by `j_sqrt` when the value-channel lower end `Ic.lo` or the
+    grid-rounded inflated-box lower end `Ib.lo` is <= 0 (or too close to 0
+    for the 2^-256 value grid to give a positive outer box).  The kit
+    `sqrtUnaryBox` requires `0 < I.lo` on both channels, and no sound C2
+    box of sqrt exists over a zero-crossing interval (the first channel
+    1/(2*sqrt(t)) is unbounded at 0), so the only sound caller action is
+    to subdivide the cell until the guard discharges.  Subclasses
+    AssertionError so existing harnesses keep treating it as an ordinary
+    build failure.
+    """
+
+
+class InvCrossZero(AssertionError):
+    """Guard: an inv unary-box input interval crosses 0.
+
+    The kit `invUnaryBox` requires `0 < I.lo or I.hi < 0`; the plain
+    rational `IV.inv` would otherwise silently produce a sign-swapped,
+    unsound interval (and raise ZeroDivisionError on an exact 0 endpoint).
+    """
+
+
 def atn_box(I):
     """kit atnUnaryBox: branch logic of atnValueLo/atnValueHi + roundOut."""
     a, b = I.lo, I.hi
@@ -320,6 +344,10 @@ def j_sqrt(ctx, A):
     ctx.stats['sqrt'] += 1
     Ic = A.v
     Ib = round_out(ctx.VB(A))
+    if Ic.lo * DEC2 < 1:
+        raise SqrtCrossZero(f'sqrt value channel not strictly positive: Ic={Ic} Ib={Ib}')
+    if Ib.lo * DEC2 < 1:
+        raise SqrtCrossZero(f'sqrt VB channel not strictly positive: Ic={Ic} Ib={Ib}')
     return j_comp(ctx, A, sqrt_box(Ic), sqrt_box(Ib), 'sqrt')
 
 
@@ -327,6 +355,10 @@ def j_inv(ctx, A):
     ctx.stats['inv'] += 1
     Ic = A.v
     Ib = round_out(ctx.VB(A))
+    if not (Ic.lo > 0 or Ic.hi < 0):
+        raise InvCrossZero(f'inv value channel crosses 0: Ic={Ic} Ib={Ib}')
+    if not (Ib.lo > 0 or Ib.hi < 0):
+        raise InvCrossZero(f'inv VB channel crosses 0: Ic={Ic} Ib={Ib}')
     return j_comp(ctx, A, inv_box(Ic), inv_box(Ib), 'inv')
 
 
