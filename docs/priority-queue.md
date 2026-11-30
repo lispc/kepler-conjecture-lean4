@@ -353,6 +353,11 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（用户三裁决：单价探针发 + S1 发 + gamma23 Phase 1 落库）**：
+  ① **`s2-unitprice-probe-w1` 发车**（前置第 8 条：1 个中位 tree-cell 的 R2 核内 decide 实测，钉 ±2×；不可行形态如实收线也是决定性信息）。已发消息。
+  ② **`tsk-s1-close-w1` 发车**（S1 点对偶 soundness 闭包，680–960 行，m2b WORKORDER T0/T1a/T1b；陈述冻结、新增引理入 DELIVERY 表；§8 HOL 对照）。已发消息。
+  ③ **gamma23 Phase 1 + 前置落库 `cba1c50d`**（用户批「落」；五模块依赖前车道未落的 Atn2Kit/Cell3/Pocket，一并落共 8 文件）。闸：8 文件依赖序 4.36 岛 rc=0/0 error/0 sorry 警告；**编排者亲跑 60 定理 + textCapstone 探针：0 error/0 sorryAx、全标准三**；textCapstone 不变；零 maxopt。叶子 L1/L2 仍待裁（本批不含叶子闭包；编排者意见 = L2）。
+  ④ 在飞 lean 车道 6（banks / precompile-shard / mv2-pilot / unitprice / S1 / gamma23 已收），3 槽排队。
 - **2026-11-30（`gamma23-quartic-w1` 收线：逐槽路线 NO-GO（方法钉死）+ Phase 1 资产 + ERRATA×4；叶子 L1/L2 与落库待用户裁）**：
   ① **复核**：快照 SHA 79/79、0 symlink；patch（含前车道 3 前置）与 patch-own（5 模块）对当前 HEAD apply 均 PASS、纯新增；20 条审计声明全标准三（车道模块级审计，编排者亲跑在落库闸补）。
   ② **NO-GO 钉死方法**：独立逐槽包络装配（含一元四次极值）在不细分前提下于 Gate 盒窗口不可行（m=1 ≤−0.48 / m=0 ≤−1.78 vs 需 >+0.0094）；损失源 = 槽相关性被装配丢弃（a1/a3 可行 sup 2.19–2.92 vs 极小点 π/2，占 85%）。工单前提经精确有理 Bernstein 证书反而加强（12 槽全单调）。sub=8 仍 −1.30，更细未测。
