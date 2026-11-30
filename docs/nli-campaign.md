@@ -475,7 +475,7 @@
 - **求值器定量勘误**：车道闭式端口在同点分别给 −0.07182445、−0.05463538、−0.04736590，
   与自适应微分同号但不等值；因此不能宣称“闭式/FD/mpmath 三法定量互证”。当前只采
   自适应微分 + FD 的符号结论，车道关于分量抵消量的定量叙述不据此升级为证据。
-- **已真证的只是归约**：166 行 `FhbFloorMono.lean` 给出三条
+- **已真证的只是归约**：166 行 `FhbFloorMono.lean`（**ERRATA 2026-11-30 `rest37-asset-sweep-w1`：现居 `lean/legacy/`（B5 零 importer 移入），消费前 git mv 复活；同类：legacy ZTG 三件**）给出三条
   `fhb_m{i}_of_concaveOn_and_endpoint`：槽纤维在 `[2,2hminus]` 上凹，且地板值不超过
   顶端值，即推出原 m3/m4/m5。编排者独立编译 RC=0（3.74 s / 5.58 GB），五公理面标准三；
   岛协议将三归约直接喂入真实 `FhbEtaCurve.fhb_hba_of_floor3`，RC=0（3.21 s）且标准三。
@@ -2104,7 +2104,7 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 | `nliRestQITNPEA6206775865` | 等解冻①②（F2a） | 9.4 | §1.3 |
 | `nliRestQITNPEA9939613598` | 等解冻①②（F2a） | 9.4 | §1.3 |
 | `nliRestQITNPEAv24003532128` | 等解冻①②（F1） | 9.4 | §1.3 |
-| `nliRestRQWUDDU` | **生成器根修 `537ed78d`（2026-11-20）**：hminus choice box clamp 到 [1.23175,1.23176]；48 案 9→1 FATAL + 1 DEAD + 46 UNRESOLVED；剩余 1 件 RQWUDDU 是 [2.4635,2.4635088) spurious slice（真域外），不是真反例；清零需更紧形式 hminus 界或 case-box 排除引理；HOL result_tree 兼容探针仍未做；债未闭 | 9.4 | §1.2 / §1.6 / §9.4 |
+| `nliRestRQWUDDU` | **生成器根修 `537ed78d`（2026-11-20）**：hminus choice box clamp 到 [1.23175,1.23176]；48 案 9→1 FATAL + 1 DEAD + 46 UNRESOLVED；剩余 1 件 RQWUDDU 是 [2.4635,2.4635088) spurious slice（真域外），不是真反例；清零需更紧形式 hminus 界或 case-box 排除引理；HOL result_tree 兼容探针仍未做；~~债未闭~~ **ERRATA（2026-11-30 `rest37-asset-sweep-w1`）：已闭**——`rqwudduClosed` 落库 `Rqwuddu/Close.lean:256`、`Nli.lean` 消费（`d579b5ea`）；本行 STALE | 9.4 | §1.2 / §1.6 / §9.4 |
 | `nliRestTEWNSCJ` | 等解冻①②（F1） | 9.4 | §1.3 |
 | `nliRestTXQTPVC` | 等解冻①②（F1） | 9.4 | §1.3 / §1.21 |
 | `nliRestZTGIJCF4_0_0_0_0` | **96 角 + L1 支撑件落库 `53c9a79a`；二阶符号双片 pilot 已收线 UNRESOLVED，4 条辅助落库 `4fad4b72`（pq 续1345）；七条全盒证书与 Assembly 未闭** | 9.3 | §5 / DEBTS 行 9 |
