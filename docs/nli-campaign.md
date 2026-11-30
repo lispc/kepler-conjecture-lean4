@@ -3092,6 +3092,10 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   `emit_ok`、深 34、体积 1.0/0 重叠/中点树全可达；NLI-cert 全案 ≈8.5 CPU·h [EST]。
   G3 `Cover6.lean`（264 行，QR Box6/PosTree6/covers_point + 16 叶 pilot）已落库
   `5645e775`，标准三。cover 树按 v2 表重生成；下一步 G4，工具链等 4.32 port-fix。
+- **A4-align（`c549-a4-align-w1`，2026-11-30）**：GO——三定理标准三
+  （`F549cert_eq_F549` 代数桥 195 行 / `sRoot_f_eq_F549cert` FoldP 链 464+739 /
+  合成），1,398 行、8 次编译 ≤6.56 s；落库依赖 G4 叶模块（`C549NLI1125`），
+  待 G4 + 工具链判决后与 cover 树一并进树。
 - **Tsk S2 单价（`s2-unitprice-probe-w1`，2026-11-30）**：R2 的**一次性递归 λ-jet
   核内 decide** 在 113.17 s / 17.2 GiB 撞 `-M 16384` 内存阈值（`lean::memory_exception`，
   非 depth/heartbeats）⇒ cell 层 ≥30.91 h = ≥4.90× HOL；**2.23–2.76× central 对该形态
