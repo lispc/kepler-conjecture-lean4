@@ -174,6 +174,10 @@ noncomputable def evalStep {n : Nat} (cert : NLICert n) (prev : List (Jet n))
              (if hOK : dMatanOK cert.wq A = true then some (dMatan cert.wq A) else none)
            else none
          | none => none
+  | 10 => match idxGetG prev nd.a with
+          | some A =>
+            if hOK : dAtanOK cert.wq A = true then some (dAtan cert.wq A) else none
+          | none => none
   | _ => none
 
 /-- The semantic mirror of `evalStep` for the computable tags `0`–`6`
@@ -242,6 +246,18 @@ noncomputable def stdStep {n : Nat} (cert : NLICert n) (ctx : NLCtx cert)
                  rfl rfl rfl rfl⟩
            else none
          | none => none
+  | 10 => match idxGetG prev nd.a with
+          | some A =>
+            if hOK : dAtanOK cert.wq A.X = true
+            then
+              some ⟨fun x => Real.arctan (A.f x),
+                gridJetN (hCompN Real.arctan A.J (atanBoxOfC A.ok (dAtanOK_v hOK))
+                  (atanBoxOfB (V := dVB cert.wq A.X) (VBq_eqN A.ok ctx.hW) (dAtanOK_f hOK))
+                  ctx.hconv ctx.hw),
+                dAtan cert.wq A.X,
+                stepAtanN A.ok ctx.hW ctx.hconv ctx.hw hOK⟩
+            else none
+          | none => none
   | _ => none
 
 /-! ## The generic fold and its soundness -/
@@ -440,6 +456,47 @@ theorem stdStep_sound {n : Nat} (cert : NLICert n) (ctx : NLCtx cert) :
   | _, ⟨k + 7, a, b, p0, p1, p2, p3, n0, n1, lit⟩, X, _, hop, h => by
     have hk : k + 7 ≤ 6 := hop
     exact absurd hk (by omega)
+
+/-- `stdStep` mirrors `evalStep` on the computable tags `0`–`6` **and** tag
+`10` (`atan`), the disjunctive form of `stdStep_sound` used by certificates that
+carry `atan` nodes. -/
+theorem stdStep_sound_atan {n : Nat} (cert : NLICert n) (ctx : NLCtx cert) :
+    ∀ (prev : List (SJet ctx.D ctx.c ctx.wQ)) (nd : NNode n) (X : Jet n),
+      nodeOK nd = true → (nd.op ≤ 6 ∨ nd.op = 10) →
+      evalStep cert (prev.map (·.X)) nd = some X →
+      ∃ S, stdStep cert ctx prev nd = some S ∧ S.X = X
+  | prev, nd, X, hok, hop, h => by
+    by_cases h10 : nd.op = 10
+    · cases nd with
+      | mk op a b p0 p1 p2 p3 n0 n1 lit =>
+        simp only at h10
+        subst h10
+        have hA' := idxGetG_map (fun S : SJet ctx.D ctx.c ctx.wQ => S.X) prev a
+        cases hA : idxGetG prev a with
+        | none =>
+          have hA'' : idxGetG (prev.map (fun S => S.X)) a = none := by rw [hA', hA]; rfl
+          simp only [evalStep, hA''] at h
+          exact absurd h (by simp)
+        | some A =>
+          have hA'' : idxGetG (prev.map (fun S => S.X)) a = some A.X := by rw [hA', hA]; rfl
+          by_cases hOK : dAtanOK cert.wq A.X = true
+          · simp only [evalStep, hA'', dif_pos hOK, Option.some.injEq] at h
+            have hstd : stdStep cert ctx prev ⟨10, a, b, p0, p1, p2, p3, n0, n1, lit⟩
+                = some ⟨fun x => Real.arctan (A.f x),
+                    gridJetN (hCompN Real.arctan A.J (atanBoxOfC A.ok (dAtanOK_v hOK))
+                      (atanBoxOfB (V := dVB cert.wq A.X) (VBq_eqN A.ok ctx.hW) (dAtanOK_f hOK))
+                      ctx.hconv ctx.hw),
+                    dAtan cert.wq A.X,
+                    stepAtanN A.ok ctx.hW ctx.hconv ctx.hw hOK⟩ := by
+              simp only [stdStep, hA, dif_pos hOK]
+            exact ⟨_, hstd, h⟩
+          · simp only [evalStep, hA'', dif_neg hOK] at h
+            exact absurd h (by simp)
+    · have hop6 : nd.op ≤ 6 := by
+        rcases hop with h6 | h10'
+        · exact h6
+        · exact absurd h10' h10
+      exact stdStep_sound cert ctx prev nd X hok hop6 h
 
 /-! ## Public names at the frozen dimension -/
 

@@ -19,6 +19,7 @@ data↔semantic agreement with the four endpoint brackets as explicit equalities
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; no `set_option`.
 -/
 import Kepler.Text.TaylorSecond.NLI6.Sem
+import Kepler.Text.TaylorSecond.NLI6.AtanN
 
 namespace Kepler.Text.TaylorSecond
 namespace NLI6
