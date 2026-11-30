@@ -120,6 +120,17 @@
   12 路扇出（2026-11-13 实测 pressure 4）；必须直编
   `lake env lean -o .lake/build/lib/lean/<Mod>.olean <Src>.lean`（严格 1 进程，
   岛协议同款），逐个串行。
+  ②c **shard（CertShards 580 ≡ QuadR.K000–K079 等 R 族）重建/迁移必须走
+  precompile 口径（2026-11-30 用户令入档；此前多次搞错）**：
+  `precompileModules` + `--load-dynlib` 实测 **13.889×**（三族 580/580、
+  7.184 h；`Hex.K008` 606.00→46.74 s、`HexR.K001` 2,216.29→170.97 s；
+  4.36 pilot `lean436-precompile-w1` 12.97× 判 GO）。机理 = 摊销每进程
+  原生编译；裸岛 `lean -o` **不含**此收益。**禁止在没有 precompile 口径时把
+  shard 重建估成 100 h 级**（87 R shard：裸岛 ≈54–109 h，precompile ≈4–8 h）；
+  「按指令画像外推」已被实测否证一次（2026-11-30 ERRATA 入 pq §8）。
+  2026-11-27 曾裁停 4.36 precompile（`MIGRATION-436.md:5`），2026-11-30
+  用户批复活。例外：`TopReplayPentShardS013` 单模块 25.77 GB > 24 GB 护栏，
+  须单独窗口决策。
   ③ **orphan 保险**：编排 build 脚本必须内嵌 PPID 自检（`[ $PPID = 1 ] → 自杀`），
   2026-11-13 实测应用退出后 detached build 变 orphan **整夜继续烧**直至机器崩溃。
 - 用户保留项：certtm 的 TM3 / Mono* hold；D 证书层解冻 hold。不要单方面动。

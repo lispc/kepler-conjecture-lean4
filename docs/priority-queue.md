@@ -353,6 +353,13 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-11-30（用户四裁决落执行）**：
+  ① **AGENTS §4 新增 ②c**（用户令「precompileModules 事情记录到 AGENTS.md，搞错很多次了」）：shard 重建/迁移必须走 precompile 口径（13.889× 实测、580/580 7.184 h、4.36 pilot 12.97× GO；裸岛无此收益；禁无口径估 100 h 级；`TopReplayPentShardS013` 25.77 GB 例外须单独窗口）。
+  ② **4.36 非 Tsk 继续（实建 15 banks）**：mandate 已发 `nli-436-nontsk-migrate-w1`（含剥离事实 `f1702294` + 15 模块清单 10,380 行 + 「≈100 h 墙」表述 ERRATA，防重做搞错）。已发消息。
+  ③ **shard precompile 路复活**：`shard-precompile-436-w2` 发车（87 R shard、复用 `lean436-precompile-w1` harness、禁碰 `TopReplayPentShardS013`）。已发消息。
+  ④ **hol-search 一箱试点**：`mv2-onebox-pilot-w1` 发车（C549 整域一箱 + WKGUESB 最宽叶；卡即验收点；缺口件 = 均值形式精确二阶误差项）。已发消息。
+  ⑤ **Tsk 终决待用户批编排者意见**（S1 发 + 单价探针先发、量产按档 ii 先行不等 R2、R2 升级看探针结果）——未派发。
+  ⑥ 在飞 lean 车道 4（banks / precompile-shard / mv2-pilot / gamma23），3 槽信号量排队。
 - **2026-11-30（用户问「precompile 对 Graphs 特别有用」+「NLI 锥暂剥 Graphs」：ERRATA + 剥离落库 `f1702294` + 4.36 缺口重定界）**：
   ① **precompile ERRATA（纠编排者上轮口头错答）**：`QuadR.K000–K079` **就是** CertShards 那 580 olean 本身（同一批）。仓库实测记录：`precompileModules`+`--load-dynlib` 在这些 shard 上 **13.889×**（三族 **580/580、7.184 h**，2026-11-22/23 Phase D PASS；`Hex.K008` 606.00→**46.74 s** 12.97×、`HexR.K001` 2,216.29→**170.97 s** 12.96×；4.36 pilot `lean436-precompile-w1` 同 12.97× 判 GO）。**是 2026-11-27 用户裁决「停掉 4.36 precompile / Tsk replay，直接升级 4.36」（`MIGRATION-436.md:5`）搁置的**，故当前 4.36 池未接入、车道量到的是裸岛成本。**⇒ 平台决定口径修正：87 R shard 的 4.36 重建 ≈4–8 h（precompile 路），不是 ≈54–109 h（裸岛）；`TopReplayPentShardS013` 25.77 GB 窗口问题仍在。** 编排者上轮「precompile 救不了（指令画像 1.7e10 instr/s）」的推断忽略 per-process 原生编译摊销——实测 13× 即该摊销量，勘误入档。
   ② **NLI 锥剥离落库 `f1702294`**（用户指令「就像 Text 剥离 NLI」）：取证 shard 唯一消费者 = `CertHex/CertQuad/CertPent` → `TameClassification` → 仅被 `Kepler/Graphs.lean` 聚合 import；Nli.lean 对 `Kepler.Graphs.*` 限定引用 = **0**（几何名全在 Text），`GoodListDefs` 只 import 具体子模块 ⇒ 聚合 import 为悬挂边，删除。闸：4.32 岛 rc=0/0 error/警告 461 不变、回灌 Nli→Assembly→Final rc=0、T11 五件标准三、根面 589 `b2b6ebff…` 逐字节不变。
