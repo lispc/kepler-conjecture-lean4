@@ -887,5 +887,658 @@ theorem stepAtanN {n : Nat} {D : Set (Fin n → ℝ)} {c : Fin n → ℝ} {wQ : 
 #print axioms atanSecond_mem
 #print axioms stepAtanN
 
+
+/-! ## Wide arctan nodes (range reduction; lane `atann-wide-w1` 2026-11-30)
+
+The narrow nodes above need `|t| ≤ 1`: the Taylor value windows are alternating
+bounds only on `[0, 1]`, and the tight second-derivative bound
+`2u/(1+u^2) ≤ 2R/(1+R^2)` holds only there.  The wide nodes below lift the
+restriction with the exact identity `arctan t = pi / 2 − arctan(t⁻¹)` for
+`0 < t` (`Real.arctan_inv_of_pos`) and its odd extension for `t < 0`:
+
+  * value channel — the 4-branch pointwise envelope `atanPtLoQR` / `atanPtHiQR`
+    (mirror of the frozen kit's `atnPtLo` / `atnPtHi`): branches 2 and 3 stay
+    on the Taylor windows for `|q| ≤ 1`, branches 1 and 4 reduce `|q| > 1` to
+    `|1/q| < 1`; the rational half-pi endpoints `qHalfPiLoR` / `qHalfPiHiR`
+    (20 digits, from `Real.pi_gt_d20` / `Real.pi_lt_d20`) are the kit's
+    `qHalfPiLo` / `qHalfPiHi`, whose `half_pi_mem` is re-proved here so this
+    library module keeps no dependency on `scripts/`;
+  * first channel — unchanged (`atanFirst` is interval-universal);
+  * second channel — `atanWideBQR` (mirror of the kit's `atnWideB`): on
+    `R ≤ 1` the tight `2R/((1+R^2)(1+r2))` capped by the universal `13/20`;
+    on `R > 1` the two universally sound bounds `1/(1+r2)` (factor
+    `2|t|/(1+t^2) ≤ 1`) and `13/20` (true supremum `3√3/8 ≈ 0.6495`, square
+    cap `4u/(1+u)^4 ≤ 27/64`).
+
+Both wide brackets are sound on EVERY interval, so the wide checker node is
+unconditional: `Sound.evalStep` tag `11` computes `dAtanWide` with no side
+condition (the narrow tag `10` and its `dAtanOK` gate are untouched).
+
+Trust: no `axiom` / `sorry` / `admit` / `native_decide`; no `set_option`.
+Pure addition: no existing declaration is touched.
+-/
+
+/-! ### Rational half-pi and cap constants -/
+
+/-- The universal second-derivative cap `13/20` as a `QR`. -/
+def dCap : QR := ⟨13, 19⟩
+
+theorem toQ_dCap : dCap.toQ = 13 / 20 := by norm_num [dCap, QR.toQ]
+
+/-- Rational half-pi lower endpoint (`π/2 ≥ (314159265358979323846/10^20)/2`). -/
+def qHalfPiLoR : QR := ⟨314159265358979323846, 2 * 10 ^ 20 - 1⟩
+
+/-- Rational half-pi upper endpoint (`π/2 ≤ (314159265358979323847/10^20)/2`). -/
+def qHalfPiHiR : QR := ⟨314159265358979323847, 2 * 10 ^ 20 - 1⟩
+
+theorem toQ_qHalfPiLoR :
+    qHalfPiLoR.toQ = (314159265358979323846 : ℚ) / (2 * 10 ^ 20) := by
+  norm_num [qHalfPiLoR, QR.toQ]
+
+theorem toQ_qHalfPiHiR :
+    qHalfPiHiR.toQ = (314159265358979323847 : ℚ) / (2 * 10 ^ 20) := by
+  norm_num [qHalfPiHiR, QR.toQ]
+
+/-- The kit's `half_pi_mem`, re-proved locally from `Real.pi_gt_d20` and
+`Real.pi_lt_d20`. -/
+theorem halfPi_memR :
+    ((qHalfPiLoR.toQ : ℚ) : ℝ) ≤ Real.pi / 2 ∧ Real.pi / 2 ≤ ((qHalfPiHiR.toQ : ℚ) : ℝ) := by
+  have hpi1 : ((314159265358979323846 : ℚ) / (10 : ℚ) ^ 20 : ℝ) ≤ Real.pi := by
+    have h := Real.pi_gt_d20
+    norm_num at h ⊢
+    exact le_of_lt h
+  have hpi2 : Real.pi ≤ ((314159265358979323847 : ℚ) / (10 : ℚ) ^ 20 : ℝ) := by
+    have h := Real.pi_lt_d20
+    norm_num at h ⊢
+    exact le_of_lt h
+  have hpi3 : (0 : ℝ) ≤ Real.pi := le_of_lt Real.pi_pos
+  constructor
+  · have hc : ((qHalfPiLoR.toQ : ℚ) : ℝ)
+        = ((314159265358979323846 : ℚ) / (10 : ℚ) ^ 20 : ℝ) / 2 := by
+      rw [toQ_qHalfPiLoR]
+      push_cast
+      ring
+    rw [hc]
+    linarith
+  · have hc : ((qHalfPiHiR.toQ : ℚ) : ℝ)
+        = ((314159265358979323847 : ℚ) / (10 : ℚ) ^ 20 : ℝ) / 2 := by
+      rw [toQ_qHalfPiHiR]
+      push_cast
+      ring
+    rw [hc]
+    linarith
+
+/-! ### Odd extension and negative-half windows -/
+
+/-- `atanNLo` is odd. -/
+theorem atanNLo_neg (s : ℝ) : atanNLo (-s) = -atanNLo s := by
+  unfold atanNLo
+  push_cast
+  ring
+
+/-- `atanNHi` is odd. -/
+theorem atanNHi_neg (s : ℝ) : atanNHi (-s) = -atanNHi s := by
+  unfold atanNHi
+  push_cast
+  ring
+
+/-- Odd-extension form of the order-17 upper window on the negative half. -/
+theorem atanNHi_le_arctan_of_nonpos {s : ℝ} (hs : s ≤ 0) : atanNHi s ≤ Real.arctan s := by
+  have hle : (0:ℝ) ≤ -s := by linarith
+  have h := arctan_le_atanNHi_of_nonneg hle
+  rw [atanNHi_neg, Real.arctan_neg] at h
+  linarith
+
+/-- Odd-extension form of the order-19 lower window on the negative half. -/
+theorem arctan_le_atanNLo_of_nonpos {s : ℝ} (hs : s ≤ 0) : Real.arctan s ≤ atanNLo s := by
+  have hle : (0:ℝ) ≤ -s := by linarith
+  have h := atanNLo_le_arctan_of_nonneg hle
+  rw [atanNLo_neg, Real.arctan_neg] at h
+  linarith
+
+/-! ### Cast helpers and the strict `QR.le` failure direction -/
+
+/-- `QR.le` failure means strict inequality at the rational values. -/
+theorem toQ_le_false {a b : QR} (h : a.le b = false) : b.toQ < a.toQ := by
+  have h' : ¬ (a.le b = true) := by simp [h]
+  have hc : ¬ (a.toQ ≤ b.toQ) := fun hd => h' ((toQ_le a b).mpr hd)
+  linarith
+
+theorem cast_atanNHiQR (r : QR) :
+    ((atanNHiQR r).toQ : ℝ) = atanNHi ((r.toQ : ℚ) : ℝ) := by
+  rw [toQ_atanNHiQR, atanNHiQ'_cast]
+
+theorem cast_atanNLoQR (r : QR) :
+    ((atanNLoQR r).toQ : ℝ) = atanNLo ((r.toQ : ℚ) : ℝ) := by
+  rw [toQ_atanNLoQR, atanNLoQ'_cast]
+
+theorem cast_invQR (r : QR) :
+    ((QR.inv r).toQ : ℝ) = ((r.toQ : ℚ) : ℝ)⁻¹ := by
+  rw [toQ_inv, Rat.cast_inv]
+
+theorem cast_negQR (r : QR) :
+    ((QR.neg r).toQ : ℝ) = -((r.toQ : ℚ) : ℝ) := by
+  rw [toQ_neg]
+  push_cast
+  rfl
+
+theorem cast_subQR (a b : QR) :
+    ((QR.sub a b).toQ : ℝ) = ((a.toQ : ℚ) : ℝ) - ((b.toQ : ℚ) : ℝ) := by
+  rw [toQ_sub]
+  push_cast
+  rfl
+
+/-! ### The 4-branch pointwise envelopes -/
+
+/-- Pointwise range-reduced lower `arctan` enclosure in exact `QR` arithmetic
+(mirror of the kit's `atnPtLo`). -/
+def atanPtLoQR (q : QR) : QR :=
+  if dOne.le q = true then QR.sub qHalfPiLoR (atanNHiQR (QR.inv q))
+  else if dZero.le q = true then atanNLoQR q
+  else if (QR.neg dOne).le q = true then atanNHiQR q
+  else QR.sub (atanNLoQR (QR.inv (QR.neg q))) qHalfPiHiR
+
+/-- Pointwise range-reduced upper `arctan` enclosure in exact `QR` arithmetic
+(mirror of the kit's `atnPtHi`). -/
+def atanPtHiQR (q : QR) : QR :=
+  if dOne.le q = true then QR.sub qHalfPiHiR (atanNLoQR (QR.inv q))
+  else if dZero.le q = true then atanNHiQR q
+  else if (QR.neg dOne).le q = true then atanNLoQR q
+  else QR.sub (atanNHiQR (QR.inv (QR.neg q))) qHalfPiLoR
+
+/-- Soundness of the pointwise lower envelope (all of the rational line). -/
+theorem atanPtLoQR_le_arctan (q : QR) :
+    ((atanPtLoQR q).toQ : ℝ) ≤ Real.arctan ((q.toQ : ℚ) : ℝ) := by
+  by_cases h1 : dOne.le q = true
+  · -- branch 1: `1 ≤ q`, half-pi reduction at the reciprocal point
+    have hq1 : (1 : ℚ) ≤ q.toQ := by
+      have hk := (toQ_le dOne q).mp h1
+      rwa [toQ_dOne] at hk
+    have hq1r : (1:ℝ) ≤ ((q.toQ : ℚ) : ℝ) := by exact_mod_cast hq1
+    have hpos : (0:ℝ) < ((q.toQ : ℚ) : ℝ) := lt_of_lt_of_le zero_lt_one hq1r
+    have hred : Real.arctan (((q.toQ : ℚ) : ℝ)⁻¹)
+        = Real.pi / 2 - Real.arctan ((q.toQ : ℚ) : ℝ) := Real.arctan_inv_of_pos hpos
+    have hwin : Real.arctan (((q.toQ : ℚ) : ℝ)⁻¹)
+        ≤ ((atanNHiQR (QR.inv q)).toQ : ℝ) := by
+      rw [cast_atanNHiQR, cast_invQR]
+      exact arctan_le_atanNHi_of_nonneg (inv_nonneg.mpr (le_of_lt hpos))
+    obtain ⟨hpiL, hpiR⟩ := halfPi_memR
+    simp only [atanPtLoQR, if_pos h1, cast_subQR]
+    calc ((qHalfPiLoR.toQ : ℝ)) - ((atanNHiQR (QR.inv q)).toQ : ℝ)
+        ≤ Real.pi / 2 - Real.arctan (((q.toQ : ℚ) : ℝ)⁻¹) := by linarith
+      _ = Real.arctan ((q.toQ : ℚ) : ℝ) := by rw [hred]; ring
+  · by_cases h2 : dZero.le q = true
+    · -- branch 2: `0 ≤ q < 1`, order-19 lower window
+      have hq0 : (0:ℚ) ≤ q.toQ := by
+        have hk := (toQ_le dZero q).mp h2
+        rwa [toQ_dZero] at hk
+      have hq0r : (0:ℝ) ≤ ((q.toQ : ℚ) : ℝ) := by exact_mod_cast hq0
+      simp only [atanPtLoQR, if_neg h1, if_pos h2, cast_atanNLoQR]
+      exact atanNLo_le_arctan_of_nonneg hq0r
+    · by_cases h3 : (QR.neg dOne).le q = true
+      · -- branch 3: `−1 ≤ q < 0`, odd-extended order-17 upper window
+        have h2f : dZero.le q = false := by simpa using h2
+        have hqneg : q.toQ < 0 := by
+          have hk := toQ_le_false h2f
+          rwa [toQ_dZero] at hk
+        have hqnegr : ((q.toQ : ℚ) : ℝ) ≤ 0 := by exact_mod_cast (le_of_lt hqneg)
+        simp only [atanPtLoQR, if_neg h1, if_neg h2, if_pos h3, cast_atanNHiQR]
+        exact atanNHi_le_arctan_of_nonpos hqnegr
+      · -- branch 4: `q < −1`, order-19 lower window at `−1/q` shifted by half-pi
+        have h2f : dZero.le q = false := by simpa using h2
+        have hqneg : q.toQ < 0 := by
+          have hk := toQ_le_false h2f
+          rwa [toQ_dZero] at hk
+        have h3f : (QR.neg dOne).le q = false := by simpa using h3
+        have hqm1 : q.toQ < -1 := by
+          have hk := toQ_le_false h3f
+          rwa [toQ_neg, toQ_dOne] at hk
+        have hqm1r : ((q.toQ : ℚ) : ℝ) < -1 := by exact_mod_cast hqm1
+        have hsneg : (0:ℝ) < -((q.toQ : ℚ) : ℝ) := by linarith
+        have hwpos : (0:ℝ) ≤ (-((q.toQ : ℚ) : ℝ))⁻¹ := inv_nonneg.mpr (le_of_lt hsneg)
+        have hwin : atanNLo ((-((q.toQ : ℚ) : ℝ))⁻¹)
+            ≤ Real.arctan ((-((q.toQ : ℚ) : ℝ))⁻¹) := atanNLo_le_arctan hwpos
+        have hred : Real.arctan ((-((q.toQ : ℚ) : ℝ))⁻¹)
+            = Real.pi / 2 - Real.arctan (-((q.toQ : ℚ) : ℝ)) := Real.arctan_inv_of_pos hsneg
+        have hnegarc : Real.arctan ((q.toQ : ℚ) : ℝ)
+            = -Real.arctan (-((q.toQ : ℚ) : ℝ)) := by rw [Real.arctan_neg, neg_neg]
+        obtain ⟨hpiL, hpiR⟩ := halfPi_memR
+        have hcast : ((atanNLoQR (QR.inv (QR.neg q))).toQ : ℝ)
+            = atanNLo ((-((q.toQ : ℚ) : ℝ))⁻¹) := by
+          rw [cast_atanNLoQR, cast_invQR, cast_negQR]
+        simp only [atanPtLoQR, if_neg h1, if_neg h2, if_neg h3, cast_subQR]
+        rw [hcast]
+        calc atanNLo ((-((q.toQ : ℚ) : ℝ))⁻¹) - ((qHalfPiHiR.toQ : ℝ))
+            ≤ Real.arctan ((-((q.toQ : ℚ) : ℝ))⁻¹) - Real.pi / 2 := by linarith
+          _ = Real.arctan ((q.toQ : ℚ) : ℝ) := by rw [hred, hnegarc]; ring
+
+/-- Soundness of the pointwise upper envelope (all of the rational line). -/
+theorem arctan_le_atanPtHiQR (q : QR) :
+    Real.arctan ((q.toQ : ℚ) : ℝ) ≤ ((atanPtHiQR q).toQ : ℝ) := by
+  by_cases h1 : dOne.le q = true
+  · -- branch 1: `1 ≤ q`, half-pi reduction at the reciprocal point
+    have hq1 : (1 : ℚ) ≤ q.toQ := by
+      have hk := (toQ_le dOne q).mp h1
+      rwa [toQ_dOne] at hk
+    have hq1r : (1:ℝ) ≤ ((q.toQ : ℚ) : ℝ) := by exact_mod_cast hq1
+    have hpos : (0:ℝ) < ((q.toQ : ℚ) : ℝ) := lt_of_lt_of_le zero_lt_one hq1r
+    have hred : Real.arctan (((q.toQ : ℚ) : ℝ)⁻¹)
+        = Real.pi / 2 - Real.arctan ((q.toQ : ℚ) : ℝ) := Real.arctan_inv_of_pos hpos
+    have hwin : atanNLo (((q.toQ : ℚ) : ℝ)⁻¹)
+        ≤ Real.arctan (((q.toQ : ℚ) : ℝ)⁻¹) :=
+      atanNLo_le_arctan_of_nonneg (inv_nonneg.mpr (le_of_lt hpos))
+    obtain ⟨hpiL, hpiR⟩ := halfPi_memR
+    have hcast : ((atanNLoQR (QR.inv q)).toQ : ℝ)
+        = atanNLo (((q.toQ : ℚ) : ℝ)⁻¹) := by
+      rw [cast_atanNLoQR, cast_invQR]
+    have hred2 : Real.arctan ((q.toQ : ℚ) : ℝ)
+        = Real.pi / 2 - Real.arctan (((q.toQ : ℚ) : ℝ)⁻¹) := by rw [hred]; ring
+    simp only [atanPtHiQR, if_pos h1, cast_subQR]
+    calc Real.arctan ((q.toQ : ℚ) : ℝ)
+        = Real.pi / 2 - Real.arctan (((q.toQ : ℚ) : ℝ)⁻¹) := hred2
+      _ ≤ ((qHalfPiHiR.toQ : ℝ)) - atanNLo (((q.toQ : ℚ) : ℝ)⁻¹) := by linarith
+      _ = ((qHalfPiHiR.toQ : ℝ)) - ((atanNLoQR (QR.inv q)).toQ : ℝ) := by
+        rw [hcast.symm]
+  · by_cases h2 : dZero.le q = true
+    · -- branch 2: `0 ≤ q < 1`, order-17 upper window
+      have hq0 : (0:ℚ) ≤ q.toQ := by
+        have hk := (toQ_le dZero q).mp h2
+        rwa [toQ_dZero] at hk
+      have hq0r : (0:ℝ) ≤ ((q.toQ : ℚ) : ℝ) := by exact_mod_cast hq0
+      simp only [atanPtHiQR, if_neg h1, if_pos h2, cast_atanNHiQR]
+      exact arctan_le_atanNHi_of_nonneg hq0r
+    · by_cases h3 : (QR.neg dOne).le q = true
+      · -- branch 3: `−1 ≤ q < 0`, odd-extended order-19 lower window
+        have h2f : dZero.le q = false := by simpa using h2
+        have hqneg : q.toQ < 0 := by
+          have hk := toQ_le_false h2f
+          rwa [toQ_dZero] at hk
+        have hqnegr : ((q.toQ : ℚ) : ℝ) ≤ 0 := by exact_mod_cast (le_of_lt hqneg)
+        simp only [atanPtHiQR, if_neg h1, if_neg h2, if_pos h3, cast_atanNLoQR]
+        exact arctan_le_atanNLo_of_nonpos hqnegr
+      · -- branch 4: `q < −1`, order-17 upper window at `−1/q` shifted by half-pi
+        have h2f : dZero.le q = false := by simpa using h2
+        have hqneg : q.toQ < 0 := by
+          have hk := toQ_le_false h2f
+          rwa [toQ_dZero] at hk
+        have h3f : (QR.neg dOne).le q = false := by simpa using h3
+        have hqm1 : q.toQ < -1 := by
+          have hk := toQ_le_false h3f
+          rwa [toQ_neg, toQ_dOne] at hk
+        have hqm1r : ((q.toQ : ℚ) : ℝ) < -1 := by exact_mod_cast hqm1
+        have hsneg : (0:ℝ) < -((q.toQ : ℚ) : ℝ) := by linarith
+        have hwpos : (0:ℝ) ≤ (-((q.toQ : ℚ) : ℝ))⁻¹ := inv_nonneg.mpr (le_of_lt hsneg)
+        have hwin : Real.arctan ((-((q.toQ : ℚ) : ℝ))⁻¹)
+            ≤ atanNHi ((-((q.toQ : ℚ) : ℝ))⁻¹) := arctan_le_atanNHi_of_nonneg hwpos
+        have hred : Real.arctan ((-((q.toQ : ℚ) : ℝ))⁻¹)
+            = Real.pi / 2 - Real.arctan (-((q.toQ : ℚ) : ℝ)) := Real.arctan_inv_of_pos hsneg
+        have hnegarc : Real.arctan ((q.toQ : ℚ) : ℝ)
+            = -Real.arctan (-((q.toQ : ℚ) : ℝ)) := by rw [Real.arctan_neg, neg_neg]
+        obtain ⟨hpiL, hpiR⟩ := halfPi_memR
+        have hcast : ((atanNHiQR (QR.inv (QR.neg q))).toQ : ℝ)
+            = atanNHi ((-((q.toQ : ℚ) : ℝ))⁻¹) := by
+          rw [cast_atanNHiQR, cast_invQR, cast_negQR]
+        simp only [atanPtHiQR, if_neg h1, if_neg h2, if_neg h3, cast_subQR]
+        rw [hcast]
+        calc Real.arctan ((q.toQ : ℚ) : ℝ)
+            = -Real.arctan (-((q.toQ : ℚ) : ℝ)) := hnegarc
+          _ = Real.arctan ((-((q.toQ : ℚ) : ℝ))⁻¹) - Real.pi / 2 := by rw [hred]; ring
+          _ ≤ atanNHi ((-((q.toQ : ℚ) : ℝ))⁻¹) - ((qHalfPiLoR.toQ : ℝ)) := by linarith
+
+/-! ### The wide value bracket -/
+
+/-- The wide `arctan` value bracket on `[I.lo, I.hi]` (pointwise envelopes at
+the endpoints; sound on every interval, tight in the exact-rational sense). -/
+def atanValueWide (I : QI) : QI := ⟨atanPtLoQR I.lo, atanPtHiQR I.hi⟩
+
+/-- `atanValueWide` is a valid `arctan` enclosure on every interval (no sign
+and no `|t| ≤ 1` restriction; monotonicity of `Real.arctan` does the rest). -/
+theorem atanValueWide_mem {I : QI} {t : ℝ} (ht : I.toQI.mem t) :
+    (atanValueWide I).toQI.mem (Real.arctan t) := by
+  simp only [QInterval.mem, QI.toQI, atanValueWide] at ht ⊢
+  constructor
+  · calc ((atanPtLoQR I.lo).toQ : ℝ) ≤ Real.arctan ((I.lo.toQ : ℚ) : ℝ) :=
+      atanPtLoQR_le_arctan I.lo
+    _ ≤ Real.arctan t := Real.arctan_mono ht.1
+  · calc Real.arctan t ≤ Real.arctan ((I.hi.toQ : ℚ) : ℝ) := Real.arctan_mono ht.2
+    _ ≤ ((atanPtHiQR I.hi).toQ : ℝ) := arctan_le_atanPtHiQR I.hi
+
+/-! ### The wide second channel -/
+
+/-- Pointwise square cap `s₂(t)² ≤ 27/64` (in `u = t²` it reads
+`256u ≤ 27(1+u)^4`, i.e. `(3u−1)²(3u²+14u+27) ≥ 0`). -/
+theorem atan_second_sq_le20 (t : ℝ) :
+    (-2 * t / (1 + t ^ 2) ^ 2 : ℝ) ^ 2 ≤ (27 / 64 : ℝ) := by
+  have hpos1 : (0:ℝ) < 1 + t ^ 2 := by nlinarith [sq_nonneg t]
+  have key : (0:ℝ) ≤ 27 * (1 + t ^ 2) ^ 4 - 256 * t ^ 2 := by
+    have e : 27 * (1 + t ^ 2) ^ 4 - 256 * t ^ 2
+        = (3 * t ^ 2 - 1) ^ 2 * (3 * t ^ 4 + 14 * t ^ 2 + 27) := by ring
+    rw [e]
+    exact mul_nonneg (sq_nonneg _) (by positivity)
+  have h4 := pow_pos hpos1 4
+  have hx : (-2 * t / (1 + t ^ 2) ^ 2 : ℝ) ^ 2 = 4 * t ^ 2 / (1 + t ^ 2) ^ 4 := by
+    field_simp
+    ring
+  rw [hx]
+  exact (div_le_iff₀ h4).mpr (by linarith)
+
+/-- Universal cap `|s₂ t| ≤ 13/20` (true supremum `3√3/8 ≈ 0.6495`). -/
+theorem atan_second_abs_le_rat20 (t : ℝ) :
+    |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)| ≤ (13 / 20 : ℝ) :=
+  abs_le.mpr (abs_le_of_sq_le_sq'
+    (le_trans (atan_second_sq_le20 t) (by norm_num : (27 / 64 : ℝ) ≤ (13 / 20 : ℝ) ^ 2))
+    (by norm_num))
+
+/-- Universal bound `|s₂ t| ≤ 1/(1+r2)` when `r2 ≤ t²` (the factor
+`2|t|/(1+t²) ≤ 1` needs no `|t| ≤ 1` restriction). -/
+theorem atan_second_abs_le_inv20 {t r2 : ℝ} (hr2 : r2 ≤ t ^ 2) (hr20 : 0 ≤ r2) :
+    |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)| ≤ 1 / (1 + r2) := by
+  have hpos1 : (0:ℝ) < 1 + t ^ 2 := by nlinarith [sq_nonneg t]
+  have hposr : (0:ℝ) < 1 + r2 := by nlinarith
+  have hsplit : |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)|
+      = (2 * |t| / (1 + t ^ 2)) * (1 / (1 + t ^ 2)) := by
+    rw [abs_div, abs_mul, abs_neg, abs_of_nonneg (show (0:ℝ) ≤ 2 by norm_num),
+      abs_of_nonneg (pow_nonneg hpos1.le 2)]
+    have hne1 : (1:ℝ) + t ^ 2 ≠ 0 := by positivity
+    field_simp
+  have hf1 : (2 * |t| / (1 + t ^ 2 : ℝ)) ≤ 1 := by
+    rw [div_le_iff₀ hpos1, ← sq_abs t]
+    nlinarith [sq_nonneg (|t| - 1)]
+  have hf2 : (1:ℝ) / (1 + t ^ 2) ≤ 1 / (1 + r2) := by
+    rw [one_div, one_div]
+    exact inv_anti₀ hposr (add_le_add (le_refl 1) hr2)
+  calc |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)|
+      = (2 * |t| / (1 + t ^ 2)) * (1 / (1 + t ^ 2)) := hsplit
+    _ ≤ (1:ℝ) * (1 / (1 + t ^ 2)) := mul_le_mul_of_nonneg_right hf1 (by positivity)
+    _ ≤ (1:ℝ) * (1 / (1 + r2)) := mul_le_mul_of_nonneg_left hf2 (by norm_num)
+    _ = 1 / (1 + r2) := by ring
+
+/-- Tight second-derivative bound on an `R ≤ 1` interval (the core of
+`atanSecond_mem`, extracted so the wide node can reuse it verbatim). -/
+theorem atan_second_abs_le_tight {V : QI} {t : ℝ} (hR1 : (atanR V).toQ ≤ 1)
+    (ht : V.toQI.mem t) :
+    |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)|
+      ≤ 2 * (atanR V).toQ
+        / ((1 + (atanR V).toQ * (atanR V).toQ) * (1 + (atanSqMin V).toQ)) := by
+  have habsR := abs_le_atanR (V := V) ht
+  have hmax := sq_le_atanSqMax (V := V) ht
+  rw [toQ_atanSqMax] at hmax
+  push_cast at hmax
+  have hmin := atanSqMin_le_sq (V := V) ht
+  have hR0 : (0:ℝ) ≤ (atanR V).toQ := le_trans (abs_nonneg t) habsR
+  have hR1r : ((atanR V).toQ : ℝ) ≤ 1 := by exact_mod_cast hR1
+  have hkey : 2 * |t| / (1 + t ^ 2) ≤ 2 * (atanR V).toQ / (1 + (atanR V).toQ ^ 2) := by
+    have hp1 : (0:ℝ) < 1 + t ^ 2 := by positivity
+    have hp2 : (0:ℝ) < 1 + (atanR V).toQ ^ 2 := by positivity
+    rw [div_le_div_iff₀ hp1 hp2, ← sq_abs t]
+    have halg : 2 * (atanR V).toQ * (1 + |t| ^ 2) - 2 * |t| * (1 + (atanR V).toQ ^ 2)
+        = 2 * ((atanR V).toQ - |t|) * (1 - |t| * (atanR V).toQ) := by ring
+    have hprod : (0:ℝ) ≤ ((atanR V).toQ - |t|) * (1 - |t| * (atanR V).toQ) := by
+      have hmul : |t| * (atanR V).toQ ≤ 1 := by nlinarith [abs_nonneg t, hR0]
+      exact mul_nonneg (by linarith) (by linarith)
+    nlinarith [halg, hprod]
+  have hsm0 : (0:ℝ) ≤ ((atanSqMin V).toQ : ℝ) := by
+    unfold atanSqMin
+    by_cases hst : (V.lo.le dZero && QR.le dZero V.hi) = true
+    · rw [if_pos hst, toQ_dZero]
+      norm_num
+    · rw [if_neg hst, toQ_min, toQ_mul, toQ_mul, Rat.cast_min]
+      push_cast
+      exact le_min (mul_self_nonneg _) (mul_self_nonneg _)
+  have hmin0 : (0 : ℝ) < 1 + ((atanSqMin V).toQ : ℝ) := by linarith
+  have h2t : 1 / (1 + t ^ 2) ≤ 1 / (1 + ((atanSqMin V).toQ : ℝ)) :=
+    one_div_le_one_div_of_le hmin0 (by linarith)
+  have hfac : |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)|
+      = (2 * |t| / (1 + t ^ 2)) * (1 / (1 + t ^ 2)) := by
+    rw [abs_div, abs_mul, abs_neg, abs_of_nonneg (show (0:ℝ) ≤ 2 by norm_num),
+      abs_of_nonneg (pow_nonneg (by positivity : (0:ℝ) ≤ 1 + t ^ 2) 2)]
+    have hne1 : (1:ℝ) + t ^ 2 ≠ 0 := by positivity
+    field_simp
+    try ring
+  calc |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)|
+      = (2 * |t| / (1 + t ^ 2)) * (1 / (1 + t ^ 2)) := hfac
+    _ ≤ (2 * (atanR V).toQ / (1 + (atanR V).toQ ^ 2))
+          * (1 / (1 + ((atanSqMin V).toQ : ℝ))) :=
+        mul_le_mul hkey h2t (by positivity) (by positivity)
+    _ = 2 * (atanR V).toQ
+          / ((1 + (atanR V).toQ * (atanR V).toQ)
+            * (1 + ((atanSqMin V).toQ : ℝ))) := by
+        rw [div_mul_div_comm, mul_one]
+        congr 1
+        ring
+
+/-- The wide second-channel bound (mirror of the kit's `atnWideB`): on
+`R ≤ 1` the tight `2R/((1+R²)(1+r2))` capped by `13/20`; on `R > 1` the
+universal `min (1/(1+r2)) (13/20)`.  Here `R = atanR V` and
+`r2 = atanSqMin V` are computed from the interval itself. -/
+def atanWideBQR (V : QI) : QR :=
+  if (atanR V).le dOne = true
+  then QR.min (QR.mul (QR.mul dTwo (atanR V))
+      (QR.inv (QR.mul (QR.add dOne (QR.mul (atanR V) (atanR V)))
+        (QR.add dOne (atanSqMin V))))) dCap
+  else QR.min (QR.inv (QR.add dOne (atanSqMin V))) dCap
+
+theorem toQ_atanWideBQR_of_le {V : QI} (hR1 : (atanR V).le dOne = true) :
+    (atanWideBQR V).toQ
+      = min (2 * (atanR V).toQ
+            / ((1 + (atanR V).toQ * (atanR V).toQ) * (1 + (atanSqMin V).toQ)))
+            (13 / 20) := by
+  simp only [atanWideBQR, if_pos hR1, toQ_min, toQ_mul, toQ_mul, toQ_inv, toQ_add, toQ_mul,
+    toQ_dTwo, toQ_dOne, toQ_atanSqMin, toQ_dCap]
+  ring
+
+theorem toQ_atanWideBQR_of_gt {V : QI} (hR1 : (atanR V).le dOne = false) :
+    (atanWideBQR V).toQ = min ((1 + (atanSqMin V).toQ)⁻¹) (13 / 20) := by
+  have hc : ¬ ((atanR V).le dOne = true) := by
+    rw [hR1]
+    decide
+  unfold atanWideBQR
+  rw [if_neg hc, toQ_min, toQ_inv, toQ_add, toQ_dOne, toQ_atanSqMin, toQ_dCap]
+
+/-- The unrounded wide second-derivative bracket. -/
+def atanSecondWideRaw (V : QI) : QI := ⟨QR.neg (atanWideBQR V), atanWideBQR V⟩
+
+/-- The rounded wide second-derivative bracket. -/
+def atanSecondWide (V : QI) : QI := roundQI (atanSecondWideRaw V)
+
+theorem toQI_atanSecondWideRaw (V : QI) :
+    (atanSecondWideRaw V).toQI
+      = ⟨-((atanWideBQR V).toQ : ℚ), (atanWideBQR V).toQ⟩ := by
+  simp only [atanSecondWideRaw, QI.toQI, toQ_neg]
+
+/-- The wide second bracket is a valid `s₂ = −2t/(1+t²)²` enclosure on every
+interval (no `|t| ≤ 1` restriction). -/
+theorem atanSecondWide_mem {V : QI} {t : ℝ} (ht : V.toQI.mem t) :
+    (atanSecondWide V).toQI.mem (-2 * t / (1 + t ^ 2) ^ 2) := by
+  rw [atanSecondWide, toQI_roundQI]
+  refine QInterval.mem_of_outer (outer_roundOutK _) ?_
+  rw [toQI_atanSecondWideRaw]
+  simp only [QInterval.mem]
+  have hb2 := atan_second_abs_le_rat20 t
+  by_cases hR1 : (atanR V).le dOne = true
+  · have hR1q : (atanR V).toQ ≤ 1 := by
+      have hk := (toQ_le _ _).mp hR1
+      rwa [toQ_dOne] at hk
+    have hb1 := atan_second_abs_le_tight hR1q ht
+    have habs : |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)| ≤ (((atanWideBQR V).toQ : ℚ) : ℝ) := by
+      rw [toQ_atanWideBQR_of_le hR1]
+      push_cast
+      exact le_min hb1 hb2
+    rw [abs_le] at habs
+    push_cast
+    exact habs
+  · have hR1f : (atanR V).le dOne = false := by simpa using hR1
+    have hr2 := atanSqMin_le_sq (V := V) ht
+    have hr20 : (0:ℝ) ≤ ((atanSqMin V).toQ : ℝ) := by
+      unfold atanSqMin
+      by_cases hst : (V.lo.le dZero && QR.le dZero V.hi) = true
+      · rw [if_pos hst, toQ_dZero]
+        norm_num
+      · rw [if_neg hst, toQ_min, toQ_mul, toQ_mul, Rat.cast_min]
+        push_cast
+        exact le_min (mul_self_nonneg _) (mul_self_nonneg _)
+    have hb1 := atan_second_abs_le_inv20 hr2 hr20
+    have hb1' : |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)| ≤ (1 + ((atanSqMin V).toQ : ℝ))⁻¹ := by
+      rw [one_div] at hb1
+      exact hb1
+    have habs : |(-2 * t / (1 + t ^ 2) ^ 2 : ℝ)| ≤ (((atanWideBQR V).toQ : ℚ) : ℝ) := by
+      rw [toQ_atanWideBQR_of_gt hR1f]
+      push_cast
+      exact le_min hb1' hb2
+    rw [abs_le] at habs
+    push_cast
+    exact habs
+
+/-! ### The wide unary boxes and the tag-11 node -/
+
+/-- `uC` wide: the value-side box on the child's value interval — the wide
+counterpart of `atanBoxOfC` with NO side condition (range-reduced value
+bracket, interval-universal first and second brackets). -/
+noncomputable def atanBoxWideOfC {n : Nat} {D : Set (Fin n → ℝ)} {c : Fin n → ℝ}
+    {wQ : Fin n → ℚ} {f : (Fin n → ℝ) → ℝ} {J : HOL2JetN D c wQ f} {X : Jet n}
+    (h : JetEqN J X) : UnaryBox Real.arctan J.v where
+  firstFun := fun t => (1 + t ^ 2)⁻¹
+  secondFun := fun t => -2 * t / (1 + t ^ 2) ^ 2
+  value := (atanValueWide X.v).toQI
+  first := (atanFirst X.v).toQI
+  second := (atanSecondWide X.v).toQI
+  smooth := fun _ _ => Real.contDiff_arctan.contDiffAt
+  first_eq := fun t _ => by
+    simpa [one_div] using (Real.hasDerivAt_arctan t).deriv
+  second_eq := fun t _ => by
+    have e1 : deriv Real.arctan =ᶠ[𝓝 t] (fun s : ℝ => 1 / (1 + s ^ 2)) := by
+      filter_upwards with s
+      exact congrFun Real.deriv_arctan s
+    rw [e1.deriv_eq]
+    have e2 : (fun s : ℝ => 1 / (1 + s ^ 2)) = fun s : ℝ => (1 + s ^ 2)⁻¹ :=
+      funext fun s => one_div (1 + s ^ 2)
+    rw [e2]
+    have h1 : HasDerivAt (fun s : ℝ => 1 + s ^ 2) (0 + 2 * t) t := by
+      have h2 : HasDerivAt (fun s : ℝ => s ^ 2) (2 * t) t := by
+        have h3 := hasDerivAt_pow 2 t
+        rwa [show (2:ℕ) * t ^ (2 - 1) = 2 * t by norm_num] at h3
+      exact ((hasDerivAt_const t (1:ℝ)).add h2)
+    have h := h1.inv (by positivity : (1:ℝ) + t ^ 2 ≠ 0)
+    have h0 : HasDerivAt (fun s : ℝ => (1 + s ^ 2)⁻¹) (-(0 + 2 * t) / (1 + t ^ 2) ^ 2) t := by
+      have efg : (fun s : ℝ => (1 + s ^ 2)⁻¹) = fun s : ℝ => ((fun s : ℝ => 1 + s ^ 2) s)⁻¹ := rfl
+      rw [← efg]
+      exact h
+    rw [h0.deriv]
+    ring
+  value_mem := fun t ht => by
+    rw [h.v] at ht
+    exact atanValueWide_mem ht
+  first_mem := fun t ht => by
+    rw [h.v] at ht
+    exact atanFirst_mem ht
+  second_mem := fun t ht => by
+    rw [h.v] at ht
+    exact atanSecondWide_mem ht
+
+/-- `uB` wide: the inflation-side box on the child's inflation interval `V` —
+the wide counterpart of `atanBoxOfB` with NO side condition (the `value`
+field is unused by `hCompN`). -/
+noncomputable def atanBoxWideOfB {n : Nat} {D : Set (Fin n → ℝ)} {c : Fin n → ℝ}
+    {wQ : Fin n → ℚ} {f : (Fin n → ℝ) → ℝ} {J : HOL2JetN D c wQ f}
+    {V : QI} (hV : VBqN J = V.toQI) :
+    UnaryBox Real.arctan (VBqN J) where
+  firstFun := fun t => (1 + t ^ 2)⁻¹
+  secondFun := fun t => -2 * t / (1 + t ^ 2) ^ 2
+  value := piWide.toQI
+  first := (atanFirst V).toQI
+  second := (atanSecondWide V).toQI
+  smooth := fun _ _ => Real.contDiff_arctan.contDiffAt
+  first_eq := fun t _ => by
+    simpa [one_div] using (Real.hasDerivAt_arctan t).deriv
+  second_eq := fun t _ => by
+    have e1 : deriv Real.arctan =ᶠ[𝓝 t] (fun s : ℝ => 1 / (1 + s ^ 2)) := by
+      filter_upwards with s
+      exact congrFun Real.deriv_arctan s
+    rw [e1.deriv_eq]
+    have e2 : (fun s : ℝ => 1 / (1 + s ^ 2)) = fun s : ℝ => (1 + s ^ 2)⁻¹ :=
+      funext fun s => one_div (1 + s ^ 2)
+    rw [e2]
+    have h1 : HasDerivAt (fun s : ℝ => 1 + s ^ 2) (0 + 2 * t) t := by
+      have h2 : HasDerivAt (fun s : ℝ => s ^ 2) (2 * t) t := by
+        have h3 := hasDerivAt_pow 2 t
+        rwa [show (2:ℕ) * t ^ (2 - 1) = 2 * t by norm_num] at h3
+      exact ((hasDerivAt_const t (1:ℝ)).add h2)
+    have h := h1.inv (by positivity : (1:ℝ) + t ^ 2 ≠ 0)
+    have h0 : HasDerivAt (fun s : ℝ => (1 + s ^ 2)⁻¹) (-(0 + 2 * t) / (1 + t ^ 2) ^ 2) t := by
+      have efg : (fun s : ℝ => (1 + s ^ 2)⁻¹) = fun s : ℝ => ((fun s : ℝ => 1 + s ^ 2) s)⁻¹ := rfl
+      rw [← efg]
+      exact h
+    rw [h0.deriv]
+    ring
+  value_mem := fun t _ => arctan_mem_piWide t
+  first_mem := fun t ht => by
+    rw [hV] at ht
+    exact atanFirst_mem ht
+  second_mem := fun t ht => by
+    rw [hV] at ht
+    exact atanSecondWide_mem ht
+
+/-- The wide `atan` data step (tag `11`): value from `atanValueWide`, first
+channel unchanged, second channel from `atanSecondWide` — all side-condition
+free, so unlike `dAtanOK` there is no `dAtanWideOK` gate. -/
+def dAtanWide {n : Nat} (w : Fin n → QR) (A : Jet n) : Jet n :=
+  let PA : Fin n → QI := fun i => dPB w A i
+  let V2 := dVB w A
+  let UF := atanFirst V2
+  let US := atanSecondWide V2
+  { v := roundQI (atanValueWide A.v)
+    g := fun i => roundQI ((atanFirst A.v).mul (A.g i))
+    e := fun i j => roundQI (((US.mul (PA j)).mul (PA i)).add (UF.mul (A.e i j))) }
+
+/-- **`stepAtanNWide`**: `dAtanWide` is the grid value of the composed
+`hCompN Real.arctan` through the wide boxes (the tag-11 counterpart of
+`stepAtanN`; no side condition). -/
+theorem stepAtanNWide {n : Nat} {D : Set (Fin n → ℝ)} {c : Fin n → ℝ} {wQ : Fin n → ℚ}
+    {fa : (Fin n → ℝ) → ℝ} {Ja : HOL2JetN D c wQ fa} {Xa : Jet n} (ha : JetEqN Ja Xa)
+    {w : Fin n → QR} (hW : ∀ i, (w i).toQ = wQ i)
+    (hconv : ∀ x ∈ D, ∀ t ∈ Set.Icc (0 : ℝ) 1, (fun i => c i + t * (x i - c i)) ∈ D)
+    (hw : ∀ x ∈ D, ∀ i, |x i - c i| ≤ (wQ i : ℝ)) :
+    JetEqN (gridJetN (hCompN Real.arctan Ja (atanBoxWideOfC ha)
+        (atanBoxWideOfB (V := dVB w Xa) (VBq_eqN ha hW)) hconv hw))
+      (dAtanWide w Xa) where
+  v := by
+    show roundOutK ((atanValueWide Xa.v).toQI) = (roundQI (atanValueWide Xa.v)).toQI
+    rw [toQI_roundQI]
+  g := fun i => by
+    show roundOutK (((atanFirst Xa.v).toQI).mul (Ja.g i))
+      = (roundQI ((atanFirst Xa.v).mul (Xa.g i))).toQI
+    rw [toQI_roundQI, toQI_mul, ← ha.g i]
+  e := fun i j => by
+    have key : ∀ (p q : Fin n) (hpq : q ≤ p),
+        (gridJetN (hCompN Real.arctan Ja (atanBoxWideOfC ha)
+          (atanBoxWideOfB (V := dVB w Xa) (VBq_eqN ha hW)) hconv hw)).e p q hpq
+          = ((dAtanWide w Xa).e p q).toQI := by
+      intro p q hpq
+      have hae : Ja.e p q hpq = (Xa.e p q).toQI := by
+        rw [← eLN_at_of_le hpq, ← Jet.eL_at_of_le hpq]; exact ha.e p q
+      show roundOutK (QInterval.add
+          (QInterval.mul (QInterval.mul ((atanSecondWide (dVB w Xa)).toQI) (PBqN Ja q))
+            (PBqN Ja p))
+          (QInterval.mul ((atanFirst (dVB w Xa)).toQI) (Ja.e p q hpq)))
+        = (roundQI (QI.add
+            (QI.mul (QI.mul (atanSecondWide (dVB w Xa)) (dPB w Xa q)) (dPB w Xa p))
+            (QI.mul (atanFirst (dVB w Xa)) (Xa.e p q)))).toQI
+      simp only [toQI_roundQI, toQI_add, toQI_mul,
+        PBq_eqN ha hW q, PBq_eqN ha hW p, hae]
+    by_cases h : j ≤ i
+    · rw [eLN_at_of_le h, Jet.eL_at_of_le h]
+      exact key i j h
+    · rw [eLN_at_of_not_le h, Jet.eL_at_of_not_le h]
+      exact key j i (le_of_lt (lt_of_not_ge h))
+
+#print axioms halfPi_memR
+#print axioms atanPtLoQR_le_arctan
+#print axioms arctan_le_atanPtHiQR
+#print axioms atanValueWide_mem
+#print axioms atan_second_abs_le_rat20
+#print axioms atan_second_abs_le_inv20
+#print axioms atanSecondWide_mem
+#print axioms stepAtanNWide
+
 end NLI6
 end Kepler.Text.TaylorSecond

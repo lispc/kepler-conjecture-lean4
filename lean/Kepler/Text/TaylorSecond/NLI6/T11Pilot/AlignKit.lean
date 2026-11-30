@@ -109,6 +109,9 @@ noncomputable def fStepS (prev : List ((Fin 6 → ℝ) → ℝ)) (s : Shape6) :
   | 10 => match idxGetG prev s.a with
           | some A => some (fun x => Real.arctan (A x))
           | none => none
+  | 11 => match idxGetG prev s.a with
+          | some A => some (fun x => Real.arctan (A x))
+          | none => none
   | _ => none
 
 /-- Positional function mirror of `sStepOf`. -/
@@ -138,6 +141,9 @@ noncomputable def fStepPS (prev : List ((Fin 6 → ℝ) → ℝ)) (ps : PShape6)
   | 10 => match idxAt prev ps.pa with
           | some A => some (fun x => Real.arctan (A x))
           | none => none
+  | 11 => match idxAt prev ps.pa with
+          | some A => some (fun x => Real.arctan (A x))
+          | none => none
   | _ => none
 
 theorem fStepPS_eq_fStepS (prevF : List ((Fin 6 → ℝ) → ℝ)) (ps : PShape6)
@@ -147,7 +153,7 @@ theorem fStepPS_eq_fStepS (prevF : List ((Fin 6 → ℝ) → ℝ)) (ps : PShape6
   obtain ⟨⟨op, a, b, p0⟩, pa, pb⟩ := ps
   have hpa' : pa = prevF.length - 1 - a := hpa
   have hpb' : pb = prevF.length - 1 - b := hpb
-  rcases op with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | op
+  rcases op with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | op
   · rfl
   · rfl
   · simp only [fStepPS, fStepS, idxAt, idxGetG, hpa', hpb']
@@ -158,6 +164,7 @@ theorem fStepPS_eq_fStepS (prevF : List ((Fin 6 → ℝ) → ℝ)) (ps : PShape6
   · rfl
   · rfl
   · rfl
+  · simp only [fStepPS, fStepS, idxAt, idxGetG, hpa']
   · simp only [fStepPS, fStepS, idxAt, idxGetG, hpa']
   · rfl
 
@@ -310,8 +317,21 @@ theorem sStepOf_f (cert : NLICert 6) (ctx : NLCtx cert) :
       · simp only [sStepOf, stdStep, show (10 : Nat) ≠ 7 by omega, if_false, hA] at h
         rw [dif_neg hOK] at h
         exact absurd h (by simp)
-  | _, _, ⟨k + 11, a, b, p0, p1, p2, p3, n0, n1, lit⟩, _, S, h => by
-    simp only [sStepOf, stdStep, show (k + 11 : Nat) ≠ 7 by omega, if_false] at h
+  | prev, prevF, ⟨11, a, b, p0, p1, p2, p3, n0, n1, lit⟩, hprev, S, h => by
+    subst hprev
+    have hA' := idxGetG_map (fun S : SJet ctx.D ctx.c ctx.wQ => S.f) prev a
+    cases hA : idxGetG prev a with
+    | none =>
+      simp only [sStepOf, stdStep, show (11 : Nat) ≠ 7 by omega, if_false, hA] at h
+      exact absurd h (by simp)
+    | some A =>
+      have hA'' : idxGetG (prev.map (fun S => S.f)) a = some A.f := by rw [hA', hA]; rfl
+      simp only [sStepOf, stdStep, show (11 : Nat) ≠ 7 by omega, if_false, hA] at h
+      cases h
+      refine ⟨_, ?_, rfl⟩
+      simp only [fStepS, nodeShape, hA'']
+  | _, _, ⟨k + 12, a, b, p0, p1, p2, p3, n0, n1, lit⟩, _, S, h => by
+    simp only [sStepOf, stdStep, show (k + 12 : Nat) ≠ 7 by omega, if_false] at h
     exact absurd h (by simp)
 
 /-! ## 3. Shape-generic fold and root alignment -/
