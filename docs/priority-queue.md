@@ -409,6 +409,8 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 
 ## 8. 变更日志（新 → 旧）
 
+- **2026-12-01（三侦察同批发车；用户明批「1 2 发」+ LP 53×「也调研下」）**：①`ox-g4-recon-w1`：Ox γ4 184 条新鲜侦察——族结构重 derivation + **「γ4 能否不走角点表、改叶舰队逐条打」**核心问题（对照今天的 tag-11/wide/fleet 武器）+ 中位条目 Python 可行性标定 + 三路线排名（角点表/舰队/混合）；②`kc-cert-pricing-recon-w1`：Kc 30 条证书层定价——9–11 条全 sorry 机器证书逐条盘点 + 最小一条标定 + 总量模型（学 T11 标定法）；③`lp-band-recon-w1`：LP 53× OVER-BAND 机制与优化侦察——794.8 口径钉死（是否 like-for-like，口径错则 ERRATA）、HOL 15 h 机制考古（file:line）、主导项分解 + 可复算下界、优化五路提案（泛型 Farkas checker 数据化 / 算术表示 A&B / precompile 13.9× 口径 / decide 批结构 / 其他）。三条全零 Lean 为主、certtm hold。派单记录与发车同批（本条）。
+
 - **2026-12-01（`t11-fastwin-fleet-w1` 发车；用户明批「发」）**：T11 快赢片 28 条直发 fleet——逐条全链（发射 → 4.32 叶 kernel 验证 → 装配 → 接线），模板 = `0ecb941e` 的 7881254908 七模块形；AtanN 双节点（tag-10/11）已就位；先 triage 发射器支持面（mud/flat 需 AST 扩展或置换已支持条目并报告）；**接线时序钉死**：全部编译装配验证后才动 `Nli.lean`，以届时 HEAD 为基（G5 先行接线 `nliLp_5490182221`，不并行改）。目标 SORRIED 472→444。3 槽占用 = G5 + wt0w + 本线，满负荷；长战役按 ≤45 min 切片 + resume 自护。派单记录与发车同批（本条）。
 
 - **2026-12-01（`c549-g5-assembly-w1` 发车（编排者按既定管线直派）；A4-align 未落库原因入账）**：G4 收线后编排者试编 A4-align（`c549-a4-align-w1/patch.diff`）于舰队池——`C549AlignP.lean:636 hsrc` 的 `rfl` 失败：`c549Cert` 来自 G0 时代叶，QR 编码与 G4 舰队再生版不同（`⟨n,d⟩=n/(d+1)` 偏移分母坑，atann parity 同款）⇒ **A4-align 撤下不落库**（不带已知失败证明落库），patch 留快照交 G5 车道适配。G5 装配车道任务：①A4 对舰队编码适配（陈述零改动；fallback = 叶形直桥绕 AlignKit6 链，StmtBridge DELIVERY §5 预案）；②全链装配（cover 树 `root_covers_full` × 1,983 `leaf_pos` × A4 → 全盒 hleaf → `c549_bank_bridge` → 089 形）；③接线 `nliLp_5490182221`（陈述冻结）⇒ **472→471**；④Nli.lean 岛协议 + 回归三件。**已落库零件**：G4（`226f65f0`）/ cover（`d149eaab`）/ bridge（`755c61d7`）/ dedup（`998df1ec`）/ wt0w 修复（`a6ea6efb`）。派单记录与发车同批（本条）。
