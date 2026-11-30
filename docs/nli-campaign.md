@@ -2962,6 +2962,27 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   （C549 全域 + WKGUESB 最宽叶），卡上消除列即验收点；通过则 C549 按 ≤3× 立项、
   WKGUESB 重测叶数地板；LP 维持 F4 挂起、Tsk 维持 S2/C2 既有计划。
 
+## 1.30 S2 自适应 cell 方案与平台剥离（`s2-valid-design-w1` + 用户指令，2026-11-30）
+
+- **S2 design 判词**：HOL 的二阶表是**组合式核内定理生成**（`m_taylor_interval`
+  沿 AST 合成、每 cell 核内现算，`m_verifier.hl:1495-1510`）⇒ HOL 6.313 h 基线
+  本身含核内 d2，**S2 核外义务是我方唯一弱于 HOL 的环节**。三探针定界：
+  逐叶核内硬下界 = Hessian 传播 86.0% 不可压缩（R1 NO-GO）；均匀划分太松
+  （33.7% flip + K 31/147 超 550）；**自适应细分 950 tree-cell + 230 叶盒 cell
+  100% 核内覆盖、全族 2.23–2.76× [EST]（WITHIN-BAND，GO-CONDITIONAL）**。
+  S1 闭包 GO（正交）；Design P 维持 GO-CONDITIONAL（7 前置 + 第 8 条 = 1-cell
+  单价探针）；量产先档 ii、R2 作后置升级（`pt_pos` 签名零改动）。
+  ERRATA：「无全核内闭合形态」限定在根盒/逐叶两粒度，自适应 tree-node cell 为
+  未覆盖第三形态。
+- **平台事实更正（precompile）**：`QuadR.K000–K079` ≡ CertShards 580 olean；
+  `precompileModules`+`--load-dynlib` 实测 **13.889×**（580/580、7.184 h；
+  `Hex.K008` 606→46.74 s；4.36 pilot 12.97× GO），2026-11-27 用户裁决搁置。
+  ⇒ 87 R shard 的 4.36 重建 ≈**4–8 h**（precompile 路）而非裸岛 ≈54–109 h。
+- **NLI 锥剥离 `f1702294`**（用户指令）：shard 唯一入口 = `Kepler/Graphs.lean`
+  聚合 → Nli.lean 的悬挂 `import Kepler.Graphs`（限定引用 0）已删；4.32 闸全绿
+  （警告 461、根面 `b2b6ebff…` 不变）。**4.36 NLI 缺口重定界 = 15 个
+  `Nli.Banks.*`（10,380 行）**，与 shard 重放彻底解耦。
+
 ---
 
 *本节数字出处：pq §8 2026-11-29 各条与对应快照；不在此重复维护。*
