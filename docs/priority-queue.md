@@ -252,6 +252,8 @@
 | `sqrt-crosszero-w1`（WKGUESB blocker：sqrt 跨负通道） | **在飞（2026-11-30 发车；用户明批「发」；≤1 Lean；**4.32**；certtm hold；快照 `~/c17_backup/lane_snapshots/sqrt-crosszero-w1/`）** | B4 判定的最后前置：case-140 的 3 个最深对角 cell 构建败于 `sqrt_box` isqrt 断言（实参区间跨零）。路线候选：(a) 守卫+细分（实参切 `[ε,·]`，一阶界 1/(2√ε)）；(b) 对角 sqrt 差有理化换形；(c) 三支证书（`Wt0MatanNegSound` 先例）。数学约束先立后动：sqrt 在 0 导数无界 ⇒ 触零区间无有限 C² 包络；最深处 ε 不可有理可达则换形是唯一活路（如实报）。**E2E GO 闸 = f_gamma 全 cell 构建通过 + 帽 64 根盒 0 未闭**（对照 B4 基线 288 叶/154 s）。纯新增形态（B4 同款）；必须改既有定义 ⇒ 停下呈 DEF-FIX |
 | `sqrt-crosszero-w1`（WKGUESB blocker：sqrt 跨负通道） | **完成：E2E GO——落库 `860e488e`（2026-11-30 收线；编排者亲复跑 E2E：**290 叶/深 17/未闭 0/156 s** 与 lane 一致；快照 SHA 53/53、0 symlink；patch 3 hunks apply PASS；Lean kit 零改动 rc=0 + 10 条声明标准三；certtm hold）** | **修复 = 工单方案 (a) 守卫+分裂，纯镜像**：`jet6_v2.py` +32/−0（`SqrtCrossZero`/`InvCrossZero` 守卫 + j_sqrt/j_inv 四通道；叶规则 = 任一析取构建失败 ⇒ 强制分裂）。**诊断（含 B4 勘误 ×2）**：真失败 cell = **2 个**（root + 1 个 depth-1；B4 的「3 个最深对角」系 instr 脚本把 root 双计）；跨零纯系 mul 子节点通道 slop（VB [−546,10586] vs 真值 5020 严格正；DELTA 认证盒 [38.81,504.77] 严格正）⇒ 分裂 2 层即 discharge；B4「需 sqrt 域推理/换形」猜测证否——**kit 不可能加宽变体修复**（`hComp6` 强制 `Ib ⊇ VBq6`，跨零 VB 下 sqrt UnaryBox 原理上不存在）。**姊妹雷实锤**：pre-guard 镜像 `IV.inv` 在 `inv(sqrt(4·x1·DELTA))` 处**静默构建符号翻转垃圾区间**（全树 27 处）——已封堵；B4 口径审计 = **0/288 叶消费过跨零通道** ⇒ B4 判定全部 sound。parity 0 mismatch；QITNPEA 13/13 逐位一致（复现须取 git `48bb13b5^` 的 jet6_v2——B4 快照已被宽版覆盖）。**mv2 缺口 2 结案；WKGUESB route B 前置全清**，下一件 = 全 case 族 scoping/证书族发射（待批） |
 | `wkguesb-scope-pilot-w1`（WKGUESB route B：scoping + 单 case pilot） | **在飞（2026-11-30 发车；用户明批「发」；≤1 Lean；**4.32**；certtm hold；快照 `~/c17_backup/lane_snapshots/wkguesb-scope-pilot-w1/`）** | Phase 0 scoping：前台陈述→bank→case 族全景（对照原版 234 split 子案）+ **route theorem 缺口清单**（route B 尚无归约定理，对照 `Gamma4SharpRoute:76` 形态）。Phase 1 pilot = case-140 全链（搜索记录 `wkguesb_guard_leaves.json` → `emit_leaf_v2` 发射 → 4.32 逐叶 kernel 标准三 → case 装配定理）+ 单价标定。Phase 2 全族排产表（叶数/CPU·h/3 槽墙钟）+ fleet 工单草案；投影 >5 万叶则 PAUSE_COST 给缩小方案。本车道**不接线** Nli.lean（接线留 fleet 后收尾批）。镜像必须用 git HEAD 版 `jet6_v2.py`（含跨零守卫） |
+| `recon-rcyd-iyou-sym-w1`（Tsk route C + D 双侦察） | **在飞（2026-11-30 发车；用户明批「都发」；零 Lean（≤2 探针/对象）；快照 `~/c17_backup/lane_snapshots/recon-rcyd-iyou-sym-w1/`）** | 对象 1 = `nliTskRIBCYXUsym`（route C，原版 7.49 CPU·h/96 子案，8 析取，从未侦察）；对象 2 = `nliTskIYOUOBFsym`（route D，原版 11.37 CPU·h/80 子案，与 sharpv2 同族——重点判定是否换盒孪生、8 槽复用面、L23 同族缺口）。产出 = 各自陈述→bank 全链图 + 资产复用地图（file:line）+ route theorem 缺口 + 逐槽 GO/NO-GO + 闭合车道拆解。方法对齐 route A recon（当时发现半场在库） |
+| `rest37-asset-sweep-w1`（rest 族 37 条资产扫荡） | **在飞（2026-11-30 发车；用户明批「都发」；零 Lean（≤5 探针）；快照 `~/c17_backup/lane_snapshots/rest37-asset-sweep-w1/`）** | `nliRest*` 37 条逐条四层对表（陈述/证书 `Interval+Cases+legacy`/消费 `LocalAuto+IdLists`/历史条件资产如 TXQTPVC L1/L2 叶、quartic Phase 1 五模块）⇒ 成本分级表（A-粘合级/B-发射级/C-新数学级/D-BLOCKED）+ **免费/便宜件 TOP 清单**（本车道最高价值产物）+ ERRATA 清单 + 派单排序建议。防 T11 A-glue 式「免费资产没人认领」重演 |
 
 ---
 
@@ -399,6 +401,8 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+
+- **2026-11-30（`recon-rcyd-iyou-sym-w1` + `rest37-asset-sweep-w1` 同批发车；用户明批「都发」）**：两条零 Lean 侦察车道（不占编译槽，与 5 条在飞纯并行）——①route C（RIBCYXUsym）+ route D（IYOUOBFsym）双侦察：资产复用地图 + route theorem 缺口 + 闭合拆解；②rest 族 37 条资产扫荡：四层对表 → 成本分级 + 免费/便宜件 TOP 清单 + ERRATA。目的 = 把 Tsk 4 条与 rest 37 条的成本地图补全，排产无盲区。派单记录与发车同批（本条）。
 
 - **2026-11-30（`wkguesb-scope-pilot-w1` 发车；用户明批「发」）**：WKGUESB route B 排产前置件——Phase 0 scoping（case 族全景 + route theorem 缺口，对照原版 234 子案）、Phase 1 case-140 全链 pilot（290 叶发射 → 4.32 kernel 验证 → case 装配 + 单价标定）、Phase 2 全族排产表 + fleet 工单草案。不接线 Nli.lean；certtm hold；4.32。派单记录与发车同批（本条）。
 
