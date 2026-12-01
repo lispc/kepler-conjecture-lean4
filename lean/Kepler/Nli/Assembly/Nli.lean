@@ -114,6 +114,7 @@ import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT4821120729  -- T11 fast-win flee
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT5557288534  -- T11 fast-win fleet
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT4887115291  -- T11 fast-win fleet（wide tag-11）
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT1348932091  -- T11 fast-win fleet
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT6789182745  -- T11 fast-win fleet（slice B，t11-fastwin-sliceB-w1，2026-12-01）
 import Kepler.TextCapstone
 
 open Classical Metric Set
@@ -4045,7 +4046,8 @@ theorem nliT11_2314572187 : mainEstimate_2314572187 := sorry
 theorem nliT11_7796879304 : mainEstimate_7796879304 := sorry
 
 /-- mainEstimate 支 94/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_6789182745 : mainEstimate_6789182745 := sorry
+theorem nliT11_6789182745 : mainEstimate_6789182745 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT6789182745.mainEstimate_6789182745_proved
 
 /-- mainEstimate 支 95/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_4887115291 : mainEstimate_4887115291 :=
