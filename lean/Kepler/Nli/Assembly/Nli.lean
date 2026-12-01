@@ -3875,8 +3875,60 @@ theorem nliT11_7550003505_0_0_1 : mainEstimate_7550003505_0_0_1 := sorry
 /-- mainEstimate 支 70/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7550003505_0_0_0 : mainEstimate_7550003505_0_0_0 := sorry
 
-/-- mainEstimate 支 71/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_5744538693 : mainEstimate_5744538693 := sorry
+set_option maxHeartbeats 1000000 in
+/-- mainEstimate 支 71/109（terminal.hl 清单序）；纯代数真证（lane
+`t11-poly-math2-w1`，2026-12-01）：Gram 恒等式
+`4·x1·deltaX + deltaX4² = upsX(x1,x2,x6)·upsX(x1,x3,x5)` + `upsX ≥ 48`
+角点证书 ⇒ `deltaX4 = 0` 支取 `deltaX > 0`，否则 `deltaX4² > 0`. -/
+theorem nliT11_5744538693 : mainEstimate_5744538693 := by
+  intro x1 x2 x3 x4 x5 x6 h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
+  have hups : ∀ a b c : ℝ, 4 ≤ a → a ≤ 8 → 4 ≤ b → b ≤ 7 → 4 ≤ c → c ≤ 7 →
+      (48 : ℝ) ≤ upsX a b c := by
+    intro a b c ha ha' hb hb' hc hc'
+    have hcert : upsX a b c - 48
+        = (a - 4) * (2 * b + 2 * c - a - 4) + 5 * (b - 4) + (b - 4) * (7 - b)
+          + 5 * (c - 4) + (c - 4) * (7 - c) + 2 * (b - 4) * (c - 4) := by
+      unfold upsX; ring
+    have l1 : (0 : ℝ) ≤ a - 4 := by linarith
+    have l2 : (0 : ℝ) ≤ 2 * b + 2 * c - a - 4 := by linarith
+    have l3 : (0 : ℝ) ≤ b - 4 := by linarith
+    have l4 : (0 : ℝ) ≤ 7 - b := by linarith
+    have l5 : (0 : ℝ) ≤ c - 4 := by linarith
+    have l6 : (0 : ℝ) ≤ 7 - c := by linarith
+    have t1 : (0 : ℝ) ≤ (a - 4) * (2 * b + 2 * c - a - 4) := mul_nonneg l1 l2
+    have t2 : (0 : ℝ) ≤ (b - 4) * (7 - b) := mul_nonneg l3 l4
+    have t3 : (0 : ℝ) ≤ (c - 4) * (7 - c) := mul_nonneg l5 l6
+    have t4 : (0 : ℝ) ≤ (b - 4) * (c - 4) := mul_nonneg l3 l5
+    linarith
+  by_cases hD4 : deltaX4 x1 x2 x3 x4 x5 x6 = 0
+  · -- deltaX4 = 0：Gram 恒等式 ⇒ 4·x1·deltaX = upsX·upsX ≥ 48² > 0 ⇒ deltaX > 0
+    refine Or.inr ?_
+    have hgram : 4 * x1 * deltaX x1 x2 x3 x4 x5 x6
+        + deltaX4 x1 x2 x3 x4 x5 x6 ^ 2
+        = upsX x1 x2 x6 * upsX x1 x3 x5 := by
+      unfold deltaX deltaX4 upsX; ring
+    have hz2 : deltaX4 x1 x2 x3 x4 x5 x6 ^ 2 = 0 := by rw [hD4]; norm_num
+    rw [hz2, add_zero] at hgram
+    have hu1 := hups x1 x2 x6 h1 h1' h2 h2' h6 h6'
+    have hu2 := hups x1 x3 x5 h1 h1' h3 h3' h5 h5'
+    have hprod : (0 : ℝ) < upsX x1 x2 x6 * upsX x1 x3 x5 :=
+      mul_pos (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 48) hu1)
+        (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 48) hu2)
+    have hkey : (0 : ℝ) < 4 * x1 * deltaX x1 x2 x3 x4 x5 x6 := by
+      rw [hgram]; exact hprod
+    rcases lt_trichotomy (deltaX x1 x2 x3 x4 x5 x6) 0 with hd | hd0 | hd
+    · exfalso
+      have hle : (4 : ℝ) * x1 * deltaX x1 x2 x3 x4 x5 x6 ≤ 0 := by
+        nlinarith [hd, h1]
+      linarith
+    · exfalso
+      rw [hd0, mul_zero] at hkey
+      linarith
+    · exact hd
+  · -- deltaX4 ≠ 0 ⇒ 0 < deltaX4² = delta4SquaredX
+    refine Or.inl ?_
+    unfold delta4SquaredX_t11
+    exact sq_pos_of_ne_zero hD4
 
 /-- mainEstimate 支 72/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7823243247 : mainEstimate_7823243247 := sorry
@@ -4430,8 +4482,120 @@ theorem nliT11_4828966562 : mainEstimate_4828966562 := by
         linarith
       rw [hdecomp]; linarith
 
-/-- mainEstimate 支 104/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_1834976363 : mainEstimate_1834976363 := sorry
+set_option maxHeartbeats 1000000 in
+/-- mainEstimate 支 104/109（terminal.hl 清单序）；纯代数真证（lane
+`t11-poly-math2-w1`，2026-12-01）：`lt_trichotomy` 消去 `num1 = 0`——恒等式
+`(x4 − a_lo)·dnum1 = (num1(x4) − num1(a_lo))/4 − e1·(x4 − a_lo)²` 配
+`num1(a_lo) > 0`（`num1(a_lo)` 对 `x5,x6` 单调下降 + e-顶点界 5.508，
+保守 `e ≤ 1.2`）⇒ `dnum1 < 0`. -/
+theorem nliT11_1834976363 : mainEstimate_1834976363 := by
+  intro x1 x2 x3 x4 x5 x6 h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
+  rcases lt_trichotomy (num1 x1 x2 x3 x4 x5 x6) 0 with hn | hz | hp
+  · exact Or.inr (Or.inl hn)
+  · right; right
+    set A : ℝ := ((2 : ℝ) / h0) ^ 2 with hAdef
+    -- sol0 / π < 1/5（同文件 nliT11_6843920790 已证模板，逐字复用）
+    have hpi0 : (0 : ℝ) < Real.pi := Real.pi_pos
+    have harc : Real.arccos (1 / 3 : ℝ) < Real.pi / 2 - 0.32 := by
+      have ht : Real.cos (Real.pi / 2 - 0.32) = Real.sin 0.32 := by
+        rw [Real.cos_pi_div_two_sub]
+      have hsin : Real.sin 0.32 < (1 / 3 : ℝ) := by
+        have h1s : Real.sin 0.32 < 0.32 := Real.sin_lt (by norm_num)
+        linarith
+      have harg : Real.cos (Real.pi / 2 - 0.32) < (1 / 3 : ℝ) := by rw [ht]; exact hsin
+      have hlt : Real.arccos (1 / 3 : ℝ) < Real.arccos (Real.cos (Real.pi / 2 - 0.32)) :=
+        Real.arccos_lt_arccos (Real.neg_one_le_cos _) harg (by norm_num)
+      rwa [Real.arccos_cos (by linarith [Real.pi_gt_d2]) (by linarith [Real.pi_pos])] at hlt
+    have hsol : sol0 / Real.pi < 1 / 5 := by
+      have h1 : sol0 < 0.615 := by
+        have h2 : Real.arccos (1 / 3 : ℝ) < Real.pi / 2 - 0.32 := harc
+        unfold sol0
+        linarith [Real.pi_lt_d2]
+      have h3 : (0.615 : ℝ) / Real.pi < 1 / 5 := by
+        rw [div_lt_iff₀ hpi0]
+        nlinarith [Real.pi_gt_d2]
+      exact lt_trans (div_lt_div_of_pos_right h1 hpi0) h3
+    have h1u : x1 ≤ 1.2 := by linarith
+    have h2u : x2 ≤ 1.2 := by linarith
+    have h3u : x3 ≤ 1.2 := by linarith
+    -- (i) num1 在 a_lo 处恒正：对 (x5,x6) 偏差单调下降 + e-顶点负常数
+    have hApos : (0 : ℝ) < num1 x1 x2 x3 A x5 x6 := by
+      have hdec : num1 x1 x2 x3 A x5 x6
+          = -4 * (x1 * (A * A - 16 * A)
+            + x2 * (x5 * (8 - A) - 8 * x6 + 8 * A)
+            + x3 * (-8 * x5 + (8 - A) * x6 + 8 * A)) := by
+        unfold num1; ring
+      have hmono : x1 * (A * A - 16 * A)
+            + x2 * (x5 * (8 - A) - 8 * x6 + 8 * A)
+            + x3 * (-8 * x5 + (8 - A) * x6 + 8 * A)
+          = x1 * (A * A - 16 * A) + A * (8 - A) * (x2 + x3)
+            + (x5 - A) * (x2 * (8 - A) - 8 * x3)
+            + (x6 - A) * ((8 - A) * x3 - 8 * x2) := by
+        ring
+      have hA8nn : (0 : ℝ) ≤ 8 - A := by rw [hAdef]; norm_num [h0]
+      have hA16p : (0 : ℝ) < 16 * A - A * A := by rw [hAdef]; norm_num [h0]
+      have hA8p : (0 : ℝ) < A * (8 - A) := by rw [hAdef]; norm_num [h0]
+      have habr : (8 - A) * 1.2 - 8 < 0 := by rw [hAdef]; norm_num [h0]
+      have hfin : A * A - 16 * A + A * (8 - A) * 2.4 < 0 := by
+        rw [hAdef]; norm_num [h0]
+      have hb5 : x2 * (8 - A) - 8 * x3 ≤ 0 := by
+        have m2 : x2 * (8 - A) ≤ 1.2 * (8 - A) :=
+          mul_le_mul_of_nonneg_right h2u hA8nn
+        linarith
+      have hb6 : (8 - A) * x3 - 8 * x2 ≤ 0 := by
+        have m3 : (8 - A) * x3 ≤ (8 - A) * 1.2 :=
+          mul_le_mul_of_nonneg_left h3u hA8nn
+        linarith
+      have hp5 : (x5 - A) * (x2 * (8 - A) - 8 * x3) ≤ 0 := by
+        have n5 : (0 : ℝ) ≤ x5 - A := sub_nonneg.mpr h5
+        have n6 : (0 : ℝ) ≤ -(x2 * (8 - A) - 8 * x3) := by linarith [hb5]
+        have hmul := mul_nonneg n5 n6
+        nlinarith [hmul]
+      have hp6 : (x6 - A) * ((8 - A) * x3 - 8 * x2) ≤ 0 := by
+        have n5 : (0 : ℝ) ≤ x6 - A := sub_nonneg.mpr h6
+        have n6 : (0 : ℝ) ≤ -((8 - A) * x3 - 8 * x2) := by linarith [hb6]
+        have hmul := mul_nonneg n5 n6
+        nlinarith [hmul]
+      have p1 : x1 * (A * A - 16 * A) ≤ A * A - 16 * A := by
+        have hp0 : (0 : ℝ) ≤ (x1 - 1) * (16 * A - A * A) :=
+          mul_nonneg (sub_nonneg.mpr h1) (le_of_lt hA16p)
+        linarith [hp0]
+      have h23 : x2 + x3 ≤ 2.4 := by linarith
+      have p2 : A * (8 - A) * (x2 + x3) ≤ A * (8 - A) * 2.4 :=
+        mul_le_mul_of_nonneg_left h23 (le_of_lt hA8p)
+      have hneg : x1 * (A * A - 16 * A)
+          + x2 * (x5 * (8 - A) - 8 * x6 + 8 * A)
+          + x3 * (-8 * x5 + (8 - A) * x6 + 8 * A) < 0 := by
+        rw [hmono]
+        linarith [p1, p2, hp5, hp6, hfin]
+      rw [hdec]
+      linarith
+    -- (ii) 恒等式 + num1(a_lo) > 0 ⇒ num1 = 0 时 dnum1 < 0
+    have hid : (x4 - A) * dnum1 x1 x2 x3 x4 x5 x6
+        = (num1 x1 x2 x3 x4 x5 x6 - num1 x1 x2 x3 A x5 x6) / 4
+          - x1 * (x4 - A) ^ 2 := by
+      unfold num1 dnum1; ring
+    rw [hz] at hid
+    have hU : (0 : ℝ) ≤ x1 * (x4 - A) ^ 2 := by
+      have h1p : (0 : ℝ) ≤ x1 := by linarith
+      exact mul_nonneg h1p (sq_nonneg (x4 - A))
+    have hprod : (x4 - A) * dnum1 x1 x2 x3 x4 x5 x6 < 0 := by
+      linarith [hid, hApos, hU]
+    have hxgt : (0 : ℝ) < x4 - A := by
+      rcases lt_trichotomy (x4 - A) 0 with hc | hc0 | hc
+      · exact absurd hc (by linarith)
+      · exact absurd hc0 (by intro he; rw [he] at hprod; linarith)
+      · exact hc
+    rcases lt_trichotomy (dnum1 x1 x2 x3 x4 x5 x6) 0 with hd1 | hd0 | hd2
+    · exact hd1
+    · exfalso
+      rw [hd0, mul_zero] at hprod
+      linarith
+    · exfalso
+      have hpnn : (0 : ℝ) ≤ (x4 - A) * dnum1 x1 x2 x3 x4 x5 x6 :=
+        mul_nonneg (le_of_lt hxgt) (le_of_lt hd2)
+      linarith
+  · exact Or.inl hp
 
 /-- mainEstimate 支 105/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
 theorem nliT11_9563139965_f : mainEstimate_9563139965_f := sorry
