@@ -2662,8 +2662,8 @@ theorem nliOx3q1h_n4_i45 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * h0) ≤ y1 → y1 
 `b85eaade`（2026-11-06）显式化为 230 条非线性不等式合取（`ineqdata3q1h.hl`
 46 record × 5 支，构造序 = `merge_ineq.hl:78-92` record-major/case-minor）；
 本骨架 `nliOx3q1h` 的占位主体是**纯证书债**（230 条逐条，无语句级缺口）。
--- NEEDS: ①230 条逐条证书接线；②与注册表侧骨架
-`nliOx3q1hIds` 的定义级桥（清单常量代入 + 查表语义，量产接线波）。 -/
+-- NEEDS: 230 条逐条证书接线。注册表影子接口已随 non-LP `True` 回落
+DEF-FIX 退役；本定理直接展开 `ox3q1hP25`，不经过注册表。 -/
 theorem nliOx3q1h : ox3q1hP25 := by
   unfold ox3q1hP25
   constructor
@@ -3125,14 +3125,6 @@ theorem nliOx3q1h : ox3q1hP25 := by
   constructor
   · exact nliOx3q1h_n3_i45
   · exact nliOx3q1h_n4_i45
-
-/-- 中层骨架 2'：ox3q1h 注册表侧（merge_ineq.hl:78-92 清单，n 主 i 次序
-230 条，IdLists.lean:131-361）。
-资产状态：deferred-compute（230 条逐条证书）+ **退化防线**——§2a 查表
-表外回落 `True`，本骨架**不得**经回落分支平凡闭合（IdLists.lean:699
-else-True 静默退化警告），须逐条接线后闭合。
--- NEEDS: 230 条逐条 ineq.hl 字面展开 + G4 证书 + 查表扩表。 -/
-theorem nliOx3q1hIds : AllCertified ox3q1hIds := sorry
 
 /-! #### 分量 3/6 `main_nonlinear_terminal_v11`（109 条 Main_estimate 标签；
 993 条主体） -/
@@ -4881,13 +4873,6 @@ theorem nliMainNonlinearTerminalV11 : main_nonlinear_terminal_v11 := by
   · exact nliT11_4717061266
   cases hid
 
-/-- 中层骨架 3'：Main_estimate 注册表侧（terminal.hl:24-44 清单，109 条，
-IdLists.lean:368-477；含 4680581274 delta 族、7550003505 全 5³ 族、
-9563139965 d/e/f）。
-资产状态：deferred-compute + 退化防线（同 2'：不得经回落分支平凡闭合）。
--- NEEDS: 109 条逐条接线 + 证书；在库 `4717061266` 优先粘合。 -/
-theorem nliMainNonlinearTerminalV11Ids : AllCertified mainNonlinearTerminalV11Ids := sorry
-
 /-! #### 分量 4/6 `LpIneqs`（127 条；the_main_statement.hl:29-45） -/
 
 /-! **直挂债拆条（direct-split-w1，2026-11-30）——分量 4/6 `nliLpIneqs` 的
@@ -5603,13 +5588,6 @@ theorem nliPackIneqDefA : PackIneqDefA :=
   ⟨⟨nliRest6096597438b, nliRest6096597438a⟩,
     Kepler.Text.packIneqAWAZLDCD,
     ⟨nliRest1965189142a, nliRest1965189142x34⟩⟩
-
-/-- 中层骨架 5'：pack_ineq_def_a 注册表侧（YSSKQOY.hl:24-28，Flypaper ∩
-{UKBRPFE,WAZLDCD,BIEFJHU} ≠ ∅，5 条，IdLists.lean:618-623）。
-资产状态：混合——`1965189142 34` 证书在库（Cases.C1965189142x34），其余
-deferred-compute。
--- NEEDS: 5 条逐条接线 + 证书；C1965189142x34 补粘合引理。 -/
-theorem nliPackIneqDefAIds : AllCertified packIneqDefAIds := sorry
 
 /-! #### 分量 6/6 `KcblrqcIneqDef`（28 条；tame_lemmas-compiled.hl:34-46） -/
 

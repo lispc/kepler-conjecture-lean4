@@ -21,14 +21,16 @@
   - `lpIneqProp`：LP 清单内 → 查表所得的字面命题；LP 清单外的历史试点键
     `"3397113841"`（HOL 里是 `skip` 记录，不在 lp_ineqs）→ 已证的
     `ineqProp_3397113841`（保留既有会师点定理 `certifiedIneqHoldsPilotCase`）；
-    其余六分量定义域 `certLookupDomain` 内 → 旧占位 `True`（五个兄弟分量的
-    既有债务，本轮不动）；域外 → `False`；
+    其余 id（包括 `certLookupDomain` 内的非 LP 键）→ `False`。
+    非 LP 注册表影子 `*Ids` 已于 2026-12-01 随 DEF-FIX 退役，本谓词不再为
+    任何表外 id 提供 `True` 占位；
   - `CertifiedIneqHolds := lpIneqProp`（Assembly.lean）；
   - `lpIneqLookup_isSome_of_mem_lpIneqsIds`：LP 清单内每个 id 都命中查表
     ⇒ `False` 回落分支对 LP 域不可达（真证，标准三公理）。
 
   注意：127 条命题本身是本轮**未证债务**（`nliLpIneqs` 仍是 sorry）；
-  本文件只把它们从"空量化恒真"换成"真实但未证"。
+  本文件只把它们从"空量化恒真"换成"真实但未证"。2026-12-01 的
+  non-LP fallback DEF-FIX 为手工修订；再生成时必须重放同一修订。
 -/
 import Kepler.Text.IneqClosureDefs
 import Kepler.Text.SphereKit
@@ -1625,14 +1627,11 @@ def lpIneqLookup (id : String) : Option Prop := lpIneqLookupAux lpIneqTable id
 - LP 清单外的历史试点键 `"3397113841"` → 已证的 `ineqProp_3397113841`
   （它不在 HOL `lp_ineqs`——`ineq.hl` 里是 `skip` 记录——故不属于 127 条；
   保留它只为让既有会师点定理 `certifiedIneqHoldsPilotCase` 继续成立）；
-- 其余 `certLookupDomain`（六清单并集）内的 id → 旧占位 `True`
-  （五个兄弟分量的既有债务，本轮不动：改成 `False` 会把它们的
-  `nli*Ids : AllCertified …` 从真空真变成假命题，见 DELIVERY.md）；
-- 域外 → `False`。 -/
+- 其余 id → `False`。非 LP 的 `AllCertified` 影子接口已退役，根定理不再经过
+  任何表外 `True` 占位。 -/
 def lpIneqProp (id : String) : Prop :=
   if id ∈ lpIneqIds then (lpIneqLookup id).getD False
   else if id = "3397113841" then ineqProp_3397113841
-  else if id ∈ certLookupDomain then True
   else False
 
 /-- **定义域覆盖（LP 片段）**：`lpIneqsIds` 中每个 id 都命中注册表。

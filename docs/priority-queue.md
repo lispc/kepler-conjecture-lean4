@@ -34,18 +34,19 @@
   口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
   入锥。债务轴看 SORRIED/AXIOM，不看树大小。
 - **SORRIED 457（2026-12-01 声明级，`t11-poly-math2-w1`：`nliT11_5744538693`（Gram 恒等式 + `upsX≥48` 角点证书）与 `nliT11_1834976363`（trichotomy + 单调性分解）真证落库 `686e353b`；前值 `f14347b5` 459）
-  = Assembly 457 + Text 0**；文件直挂口径同为 457（`Nli.lean` 430 + `NliKcblrqcSplit.lean` 27）。
+  = Assembly 457 + Text 0**；文件直挂口径 **454**（`Nli.lean` 427 + `NliKcblrqcSplit.lean` 27）。
   构成：37 `nliRest*` + 4 `nliTsk*` + 4 直挂（`nliKcblrqcIneqDef` / `nliLpIneqs` /
   `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **411 未闭子债**
   （184 Ox γ4 + 123 LP + 77 T11 + 27 Kc）+ 1 hLP；已真证子债 85 条
   （46 Ox 线性 + 32 T11 + 4 LP + 3 Kc）。
-  **桩口径注（`nli-debt-atlas-w1`，2026-11-30；2026-12-01 随 466 重钉）**：机读台账
-  466 = 37 rest + 4 Tsk + **5 `*Ids` 桩** + 420 子债；与本节「4 直挂 + 1 hLP」总额同、
-  成员不同（4 直挂由 `*Ids`/子债装配、hLP 为 `:= by sorry`，均非 `:= sorry` 桩）——
-  **两种分解不可互换**。
+  **桩口径注（2026-12-01 non-LP fallback DEF-FIX 后）**：机读台账 **454** =
+  37 rest + 4 Tsk + **2 条真实 `*Ids` 桩** + 411 子债；三条 VACUOUS 影子
+  （Ox/Main/Pack）已退役。与本节「4 直挂 + 1 hLP」的关系为
+  **文件桩数 454 + 3 = 验收锥 457**——4 直挂与 hLP 非 `:= sorry` 桩，
+  两条真实 `*Ids` 仍在文件桩内，**两种分解不可互换**。
   `python3 scripts/nli_debt_atlas.py --check` 即该校验（含 pq SORRIED 正则对账刹车）。
-  **口径注（2026-11-30 编排者核对；同日 ERRATA 修正）**：本节 SORRIED（写注时 472，
-  现行 466）是**验收锥**
+  **口径注（2026-11-30 编排者核对；同日 ERRATA 修正）**：本节 SORRIED（写注时 472；
+  现行值以本文件头最新条目为准）是**验收锥**
   （根面/`textCapstone` 证明项）口径。全树源码 stub ≈**20.25k** = **19,314** LP 叶骨架
   （`Kepler/Text/LP/LPLeafRoot*`，deferred-compute、未建 olean、不在 Text capstone
   闭包）+ **444** Text 锥声明（官方 `scripts/sorry_census.py` 口径；**此前本注写的
@@ -83,9 +84,9 @@
 |---|---|---|
 | M0 / 根面与可达图 | **wt2A 后仓面 SORRIED 49 / AXIOM 585**（`1ec06b28`，2026-11-20；根面 589 HEAD 精确态复现于 `84c3b4b4` 后，§8 续1425/1428） | 所有落库后重跑仪器；数字只在本文件头和地图维护 |
 | M1a / Text 清债 | **完成：Text 0** | 不重开旧 Text 战役；历史矩阵见 §2.1d |
-| M1b / 接口 | hTC 0；**hNL 465（37 rest + 4 tsk + 4 直挂 + 420 未闭子债）+ hLP 1**（SORRIED 466 @`t11-fastwin-fleet-w1` 切片 A `9d9fc63a`；已真证子债 76 = Ox 46 线性 + T11 29 + LP 1，直挂整件仍传导 sorry；记账链 472→471→466 见文件头） | 主攻 nli 数学压缩；LP 独立处理 |
+| M1b / 接口 | hTC 0；**hNL 456（37 rest + 4 tsk + 4 直挂 + 411 未闭子债）+ hLP 1**（SORRIED 457 @`t11-poly-math2-w1` `686e353b`；已真证子债 85 = Ox 46 线性 + T11 32 + LP 4 + Kc 3，直挂整件仍传导 sorry；记账链见文件头） | 主攻 nli 数学压缩；LP 独立处理 |
 | M2 / 信任基座 | 585 定格；manifest 数据源/生成器钉定已完成 | 抽样 replay、Docker 一键复现与最终公理断言，重算窗口另批 |
-| M3 / 北极限 | **466 = 465 `nli*` + 1 hLP**（拆债 542 → Ox 46 → T11 5 → T11 ENGINE-LEAF 19 → G5 LP 1 → T11 切片 A 5，@`t11-fastwin-fleet-w1` `9d9fc63a`；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
+| M3 / 北极限 | **457 = 456 `nli*` + 1 hLP**（拆债 542 → Ox 46 → T11 32 → LP 4 → Kc 3；最新真证 `t11-poly-math2-w1` `686e353b`；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
 
 ### 0.1 剩余债务边界
 
@@ -414,6 +415,8 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+
+- **2026-12-01（non-LP fallback DEF-FIX + 义务归约/复用图落地；SORRIED 457 不变、根面逐字节不变）**：① **复用图**：新增 `scripts/nli_obligation_graph.py`，生成 `docs/nli-obligation-{nodes,edges}.tsv`——459 节点（454 open + 5 closed proof）/ 12 边：3 条 `existing_proof_candidate`（`nliT11_4821120729`/`8631418063`/`8346775862` → 对应 open LP）、5 条同 registry 共证候选、3 条 LP→Kc 几何桥复用、1 条 FHB `v2a ⇒ a` 显式蕴含候选；`--check` PASS。② **`else True` 清理**：`lpIneqProp` 删除 `certLookupDomain → True` 分支，非 LP id 统一 `False`；退役三条锥外 VACUOUS 影子 `nliOx3q1hIds`/`nliMainNonlinearTerminalV11Ids`/`nliPackIneqDefAIds`（无消费者、不在 Final 锥），真实 `nliLpIneqsIds`/`nliKcblrqcIneqDefIds` 保留；章程 `docs/def-fix-charters/certified-ineq-nonlp/README.md`。③ **台账口径**：文件直挂桩 454（`Nli.lean` 427 + KcSplit 27），`454 + 3 = 验收锥 457`；`nli_debt_atlas.py --check` 与 `--include-closed --check` 均 PASS；`sorry_census.py` 的 `ASM_STATIC_EXTRA_ALLOW` 同步只剩 2 条真实 `*Ids`（其全量 pin 漂移为既有问题，未硬凑）。④ **岛式验收（4.32.2，复制池，不动主池）**：`LpIneqProps` rc=0（7.73 s/5.82 GB）+ 非 LP 负探针 rc=0；`Nli.lean` rc=0（276.18 s/11.83 GB，427 条既有 sorry 警告、0 error）；`Final.lean` rc=0；候选根面与主池基线 589 行逐字节 IDENTICAL，sha256 `b2b6ebffac397e9a5bd02b839f678c4df86da9f991e1d41dc461910d45178069`；两个真实 `*Ids` 探针仍带 `sorryAx`（预期），三条退役接口负探针均 `unknownIdentifier`。未 commit。
 
 - **2026-12-01（`ox-segchain-w1` 收线：AccKit 分段累加链 3.1×（967→274–345 s/叶）但落 >200 s 档 ⇒ `PAUSE_COST`；模拟器逐字面核验 0 失配；全量 ≈709 CPU·h 需用户明批）**：4.32.2；主仓 tracked 零改动、patch 只交付未 apply（12 文件 8.64 MB 纯新增：生成器 + `NLI6/OxSeg/` 11 模块；`git apply --check` 编排者亲验 PASS）；快照 `~/c17_backup/lane_snapshots/ox-segchain-w1/`（SHA 49/49 OK、0 symlink）。① **实测**：k=88/m=8 分段（8 链 + `checkNLI6AccRoot` 装配）单叶 **274–345 s wall / 262–339 CPU-s / 8.8–9.6 GiB**，两片 fleet 形全叶 rc=0（含最紧叶 lb=+4.9621e-07，`leaf_pos` 标准三；链接/装配 `[propext]`）；m=4/k=175 对照 528 s 更差，m=8 近优（per-decide 超线性 q≈0.65–0.70）。② **信任增量/ERRATA**：前车道 `ox-chainidx2-fleet-w1` 的 `jet6_v2` 模拟器从未被字面核验；查出 `j_inv` 的 UB 通道用了 rounded `VB`、而 Lean `dInv` 用未 rounded `dVB` 的真偏差（只影响 3 个 inv 节点 Hessian 通道），修正后发射的 outs 经内核 `jetListEqB` 逐 cell 43 通道比对 **>2,000 cell 0 失配**（m=8/m=4/KProbe 全 decide PASS）。③ **闸门**：GO ≤60 s 未达（差 4–5×）、60–200 s 未达、**>200 s ⇒ `PAUSE_COST`（限当前 kit 表示，非数学 NO-GO）**；全量 8,608 叶 ≈**708–740 CPU·h ≈9.8–10.3 3-slot 墙日**（未分段 2,312 CPU·h/32.1 天），为工单 150 CPU·h 闸的 4.6× ⇒ **预算需用户明批**；`run_fleet.sh`（≤45 min 分片 + heartbeat 幂等）已备、卷余 143 GiB 可容纳 ≈18.5 GB 源。④ **两个下一步**：(a) 若批预算，全量发射前应先用修正后模拟器重扫 8,608 叶表（纯 Python 分钟级；现叶表出自修正前模拟器，各叶共享同一 700 节点 DAG 结构）；(b) 压 0.31–0.47 s/cell 的 β 墙需表示层 DEF-FIX（≈90–130 节点子证书 + 字面 join 两级 checker，对标 C549 93-node 10.5 s 锚，理论 50–80 s/叶档），需新章程、非现有车道可动。⑤ 纪律：车道自报 15:18–15:24 两队列并发 ~6 min 双 lean（全局 ≤3 未破、车道 ≤1 违规，已纠正）；`/tmp/ox-chainidx2-fleet-w1` 被外部清理，输入切快照无损失。SORRIED 457 / AXIOM 585 不变。
 

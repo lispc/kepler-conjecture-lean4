@@ -883,22 +883,22 @@ HOL `the_nonlinear_inequalities`（the_main_statement.hl:55-59）是六件**生�
 
 已批准折算（docs/phase6-spine.md §3 决策点）：每分量 = ID 清单（数据）+ 量化命题；
 折算合理性须登记 `docs/statement-fidelity.md`（P6-B）。
-**占位差距（2026-11-06 lp-registry 车道更新）**：LP 分量已真化——
+**占位差距（2026-12-01 non-LP fallback DEF-FIX 更新）**：LP 分量已真化——
 `idsLpIneqs = IdLists.lpIneqsIds`（127 条，rfl 钉子 `lpIneqsIds_length`），
 `CertifiedIneqHolds = lpIneqProp`（`LpIneqProps.lean` 的 127 条字面命题
-注册表）。其余五个分量的 ID 清单/语义仍是既有占位债务：
-`certLookupDomain` 内非 LP 键回落 `True`（本轮不动，见
-`lp-registry` DELIVERY 的健全性说明）。仓库中无现成注册表形态
-（`get_main_nonlinear` 仅见于 HOL 脚本与 LocalAuto16/19 的 NEEDS 注释），故按批准新造。 -/
+注册表）。非 LP 键（包括 `certLookupDomain` 内其余分量）统一为 `False`；
+三条 VACUOUS 注册表影子 `*Ids` 已退役，根定理只经过各分量的真实语句。
+仓库中无现成注册表形态（`get_main_nonlinear` 仅见于 HOL 脚本与
+LocalAuto16/19 的 NEEDS 注释），故按批准新造。 -/
 
-/-- 单条证书不等式成立的语义（2026-11-06 lp-registry 车道接线）。
+/-- 单条证书不等式成立的语义（2026-12-01 non-LP fallback DEF-FIX 更新）。
 
 **LP 分量已真化**：`lpIneqProp`（`Kepler.Assembly.LpIneqProps`，**生成件**）
 把 HOL `lp_ineqs` 的 127 条字面不等式（`!y1..y6. box ==> ineq` 形）按 id
 注册为 Lean 命题：LP 清单内 id 查表命中即得该命题（真实但未证 = 127 条债务）；
 LP 清单外的历史试点键 `"3397113841"`（HOL 里是 `skip` 记录，不在 lp_ineqs）
-仍映射到已证的 `ineqProp_3397113841`；六分量定义域 `certLookupDomain` 内其余
-id 仍为既有占位 `True`（五个兄弟分量的债务，本轮不动）；域外为 `False`。
+仍映射到已证的 `ineqProp_3397113841`；其余 id（包括 `certLookupDomain` 内
+非 LP 键）均为 `False`，不再存在表外 `True` 占位。
 
 **健全性顺序**（先填表、再让清单 = 定义域）：127 条真命题先入表，
 `idsLpIneqs` 才等于定义域；「清单内 id 必命中查表」由

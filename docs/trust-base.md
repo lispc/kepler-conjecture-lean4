@@ -42,7 +42,7 @@
 | `good_list` 归档校验 | **零公理真证**：`tame/good_list_archive.hl` 的 `all_conv_univ (eval_good_list0 …)`（`eval_good_list0` 见 `formal_lp/hypermap/computations/list_hypermap_computations.hl:449-468`） | `pre_iso_test3..6`，`by eval` | **0 条公理**（23 条已全部改为 kernel `decide`/符号链，三波 `5ed1bb16`/`f686ca1a`/`2ef062e8`） | **已追平 HOL**（比 Isabelle 的 `by eval` 更强） |
 | tame 枚举 | **明写跳过**（`tame/tame_concl.hl:26`：`(* WTEMDTA_concl skipped … *)`） | `same3..6`，`by eval`（`Computation/ArchComp.thy`，35 行 8 条；session `(slow very_slow)`、`timeout = 50400`） | 585 条 `native_decide`（**580 shard-range + 5 tri-single-seed，仅 2 种形状**；基线 T `52275a1c` 定格） | **对等**（**同一份数据**，2026-11-09 三路对账全 SAME 见 §4-2；我们分片更细，但分解经机器验证无损，见 §3） |
 | `Prop := sorry` 型定义 | 无 | 无 | **0 条**（`ox3q1hP25` 已由 `b85eaade` DEF-FIX 换成显式 230 条合取，闸 PASS） | **已修** |
-| `else True` 回落 / 索引盲谓词 | 无 | 无 | **空量化注册表已修**：`idsLpIneqs := lpIneqsIds`（127 条真债，`60d0f544` DEF-FIX，闸等价验收）；剩余：`CertifiedIneqHolds` 五兄弟 `True` 回落分量、`LpTerminalCertified(_id)` 索引盲谓词 | **我们更差 → 必须修**（packineqa-w1 等在飞） |
+| `else True` 回落 / 索引盲谓词 | 无 | 无 | **空量化注册表已修**：`idsLpIneqs := lpIneqsIds`（127 条真债，`60d0f544` DEF-FIX，闸等价验收）；**非 LP `True` 回落已修**（2026-12-01 DEF-FIX：三条 VACUOUS 影子 `*Ids` 退役，表外 id 统一 `False`）；剩余：`LpTerminalCertified(_id)` 索引盲谓词 | LP pin 方向 A 已批，量产迁移待完成 |
 
 `by eval` 是 Isabelle 的 code generator 求值 ⇒ **它才是 `native_decide` 的对应物**。
 所以「624 变标准三」是**比原版更高的要求**，不是补原版做过的事。
@@ -164,13 +164,13 @@ python3 scripts/trust_manifest.py --check   # 只校验（CI 用）
 
 - **锥内 49 条 `sorry`**（2026-11-20 `1ec06b28` 后；AQ 基线 `e4c384e6` 的仪器段仍为 51：
   Assembly 51 [50 `nli*` + 1 hLP] + Text 0；wt2A 小模块验收后为 Assembly 49 [48 `nli*` + 1 hLP] + Text 0，根面复跑后更新 tsv）。
-  **勘误（2026-11-30，`088cc10c` → `6ed400a5` → `c25ef645`）**：锥口径现为 **491**（Assembly 491
-  [490 `nli*` + 1 hLP] + Text 0；RQWUDDU `d579b5ea` / wt0 `dfa7d044` 真证后 46，
-  direct-split 四直挂拆 496 条具名子债 ⇒ 记账粒度细化至 542、ox3q1h-linarith 46 条
-  线性真证 ⇒ 496、terminalv11 5 条真证 ⇒ 491；债务实体零新增，逐件闭合中。最新以
+  **勘误（2026-12-01）**：锥口径现为 **457**（Assembly 457 [456 `nli*` + 1 hLP] +
+  Text 0；文件直挂桩 454，三条 VACUOUS `*Ids` 已退役；最新构成与记账链以
   `docs/priority-queue.md` 文件头为准）。
-- **三类**自造缺陷：`else True` 回落 / 索引盲谓词 / 空量化注册表
-  （`Prop := sorry` 那类已于 `b85eaade` 清零）。
+- **自造缺陷现状**：空量化注册表已于 `60d0f544` 真化；非 LP `else True` 回落已于
+  2026-12-01 DEF-FIX 移除（三条 VACUOUS 影子 `*Ids` 退役）；`Prop := sorry` 那类
+  已于 `b85eaade` 清零。剩余必须完成项 = LP 终端谓词的索引绑定量产迁移
+  （方向 A 已批，见 `docs/def-fix-charters/lp-id-binding/charter.md`）。
 
 ---
 

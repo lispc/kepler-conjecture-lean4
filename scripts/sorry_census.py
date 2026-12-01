@@ -84,16 +84,14 @@ EXEMPT_STALE_SORRIED: frozenset[str] = frozenset({
     "Kepler.Assembly.nliCell3QZECFICwt0sqrt8",
     "Kepler.Assembly.nliCell3QZECFICwt1",
 })
-# Assembly 静态债声明超出仪器名单的允许项：5 条 `*Ids` 清单侧同债形态
-# （`theorem nli*Ids : AllCertified *Ids := sorry`；Assembly 债区 §2a 注释
-# “仍是同一债务的清单侧形态”）。仪器 SORRIED 不含它们（不计为独立 proof-term 债），
-# 但它们带静态 sorry token —— 钉死名单，防止借同形声明新增债。
+# Assembly 静态债声明超出仪器名单的允许项：2 条真实 `*Ids` 清单侧同债形态
+# （`theorem nli*Ids : AllCertified *Ids := sorry`）。仪器 SORRIED 不含它们
+# （不计为独立 proof-term 债），但它们带静态 sorry token —— 钉死名单，防止
+# 借同形声明新增债。2026-12-01 non-LP fallback DEF-FIX 已退役另外 3 条
+# VACUOUS 影子（Ox/Main/Pack），不得恢复。
 ASM_STATIC_EXTRA_ALLOW: frozenset[str] = frozenset({
     "Kepler.Assembly.nliKcblrqcIneqDefIds",
     "Kepler.Assembly.nliLpIneqsIds",
-    "Kepler.Assembly.nliMainNonlinearTerminalV11Ids",
-    "Kepler.Assembly.nliOx3q1hIds",
-    "Kepler.Assembly.nliPackIneqDefAIds",
 })
 # Assembly 债区文件集（P4 nli-p4-assembly-w1，2026-11-28）：NLI 债区（第 188–1842 行，
 # 113 声明）从 Kepler/Assembly.lean 原样搬入 Kepler/Nli/Assembly/Nli.lean；FQN 与

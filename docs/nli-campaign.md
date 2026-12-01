@@ -90,19 +90,19 @@
 - **基线 AQ** 剩余 = 50 条 `nli*` + hLP（`e4c384e6`）；**现役（2026-11-30 `dfa7d044`）= 45 条 `nli*` + hLP**（RQWUDDU/wt0 已落库；见 pq 文件头；SORRIED 构成以 pq 为准；本节其余「50 条」均为 AQ 历史口径）。
   **ERRATA（2026-12-01，`repo-hygiene-exec-w1`）**：上行「45 条 `nli*`」是 `dfa7d044`
   时点快照——其后 `088cc10c` 拆债改记账粒度（四直挂拆 496 具名子债）、Ox/T11/LP 已
-  真证 76 件，直挂计数已不可比。2026-12-01 起现役口径见 pq 文件头 466 段
-  （37 rest + 4 Tsk + 4 直挂 + 420 未闭子债 + 1 hLP；桩口径另计 5 `*Ids`，
-  **两种分解不可互换**）；排产勿用本行 45 条。
+  真证 85 件，直挂计数已不可比。2026-12-01 起现役口径见 pq 文件头 457 段
+  （37 rest + 4 Tsk + 4 直挂 + 411 未闭子债 + 1 hLP；文件桩口径 454 =
+  37 rest + 4 Tsk + 2 条真实 `*Ids` + 411 子债，**两种分解不可互换**）；
+  排产勿用本行 45 条。
 
 ### 1.1 审计结论（重要）
 
 - **0 条假陈述 / 0 条空盒**（锥内代表盒逐槽核 + 54 条析取支逐条核）。
   没有 `ht4nn` 式陷阱。
-- **3 条锥外影子 `*Ids` 是 VACUOUS**（`certLookupDomain → True` 支）：
-  `nliOx3q1hIds` 230/230、`nliPackIneqDefAIds` 5/5、
-  `nliMainNonlinearTerminalV11Ids` 100/109。
-  **必须从“nli 接线主波”工单剔除**，否则会假绿。
-- `nliLpIneqsIds`（127/127）与 `nliKcblrqcIneqDefIds`（28/28）是**真债**，别一起除名。
+- **3 条锥外影子 `*Ids` 曾是 VACUOUS**（`certLookupDomain → True` 支）：
+  Ox/Main/Pack 三条已于 2026-12-01 non-LP fallback DEF-FIX 退役；非 LP id
+  统一为 `False`，不得再从影子接口假绿。
+- `nliLpIneqsIds`（127/127）与 `nliKcblrqcIneqDefIds`（28/28）是**真债**，保留。
 - `get_main_nonlinear` 有 `| _ => True` 回落（109 清单 vs 108 显式分支），
   需一次对表（`nli-triage` PICK-3）。
 - `ZTGIJCF4` 模板的 m 槽乘子 `betaBumpLb = −0.005` 比 HOL 后续版本严格强 0.005；
@@ -303,8 +303,8 @@
   无逐条余量 ⇒ **下一个审计车道候选**；
   ② cell3 wt0/wt1/wt2A 主盒单调性未测量（audit 只测 corner/sqrt8 子盒；当前按
   FARM-BLOCKED 记）；
-  ③ **锥外 5 条 `*Ids` sorry**（Assembly:1905/1926/1961/1988/2005）不在任何债单
-  （§1.1 有记；锥扩展则 SORRIED +5，3 VACUOUS + 2 真债清单侧）；
+  ③ **锥外 `*Ids` 影子**：原 5 条中 3 条 VACUOUS（Ox/Main/Pack）已于
+  2026-12-01 DEF-FIX 退役；剩 2 条真债清单侧（LP/Kc）不在任何债单；
   ④ `Assembly.lean:1897` 注释「ox3q1hP25 本体即 sorry 型 opaque def」过时
   （本体 2026-11-06 DEF-FIX 已显式化 PA25:94，nliOx3q1h 是纯证书债）——
   过时注释清理第 4 条候选。
@@ -2065,8 +2065,8 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 - **这是什么**：`Assembly.lean:1926`；陈述 `main_nonlinear_terminal_v11`
   （HOL `terminal.hl:24-44`），109 条 Main_estimate 支的**合取**。语句级
   展开已落库（LA1:1900–2158，T0）——剩的是证明与接线，不是语句缺口。
-  锥外孪生 `nliMainNonlinearTerminalV11Ids` 是 **VACUOUS**（§1.1，
-  100/109 查表命中 `True` 回落），已从接线主波剔除，**不是真债**。
+  锥外孪生注册表影子曾是 **VACUOUS**（100/109 查表命中 `True` 回落），
+  已于 2026-12-01 DEF-FIX 退役，**不是真债、不得恢复**。
 - **闭合算术**（§1.9 census，109 支全判零 UNRESOLVED）：21 支在库（20 支
   T11Glue 已粘 + `8405387449` 在库 40,785 叶/498 分片**未粘**，只差接线）+
   **3 支纯数学**（9.2 卡：64 顶点枚举即完整证明，1 天级）+ **85 支农场**

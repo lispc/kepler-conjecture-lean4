@@ -18,32 +18,32 @@
    §1.1 的 `*Ids` 影子 VACUOUS 判定、§9.5 逐债卡位、`NLI52_MAP.tsv` 的
    rest/tsk route_tag）。无法继承的一律显式写 `UNKNOWN`，不猜。
 
-产物 `docs/nli-debt-atlas.tsv`（默认只写 open 行 = 466 条当前 `:= sorry`）：
+产物 `docs/nli-debt-atlas.tsv`（默认只写 open 行 = 当前 `:= sorry`）：
     declaration  family  subdebt_seq  registry_id  status  file_line  engine_tag
 
-口径注意（与 pq 构成逐字不同、总额相同）：
-- 本台账 457 = 37 `nliRest*` + 4 `nliTsk*` + 5 `*Ids` 桩 + 411 未闭子债；
-- pq 文件头 457 = 37 rest + 4 tsk + **4 直挂** + 411 未闭子债 + **1 hLP**。
-  4 直挂（`nliOx3q1h`/`nliLpIneqs`/`nliMainNonlinearTerminalV11`/
-  `nliKcblrqcIneqDef`）与 hLP 的证明体不是 `:= sorry`（直挂由 `*Ids`/子债
-  装配；hLP 是 `:= by sorry`），不在文件直挂桩普查内；5 条 `*Ids` 是桩。
-  两边恰好都是 5 条，总额 466 对得上，成员集合不同（DELIVERY §2.1 有明细）。
+口径注意（2026-12-01 non-LP fallback DEF-FIX 后，文件桩数比验收锥少 3）：
+- 本台账 = 37 `nliRest*` + 4 `nliTsk*` + 2 条真实 `*Ids` 桩 + 411 未闭子债
+  = **454**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；
+- pq 文件头 **457** = 37 rest + 4 tsk + **4 直挂** + 411 未闭子债 + **1 hLP**。
+  4 直挂与 hLP 的证明体不是 `:= sorry`（直挂由子债装配；hLP 是 `:= by sorry`），
+  不在文件直挂桩普查内；两条真实 `*Ids`（LP/Kc）是桩。
+  因此 `文件桩数 + 3 = pq SORRIED`，成员集合不同、总额也不应再强行相等。
 
 自检刹车（任一失败：打印差值、**不写文件**、退出码 1）：
-- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 466 = Nli.lean 436 +
-  KcSplit 30）；
-- open 行数 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 466；
+- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 454 = Nli.lean 427 +
+  KcSplit 27）；
+- open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 457；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
 - split_map 行数 == 496，且 496 = 411 open 子债 + 85 closed 子债；
-- 85 closed 必须精确等于「46 Ox 线性前缀 + 29 T11 具名（5 GLUE/MATH +
-  19 ENGINE-LEAF + 5 切片 A fleet）+ 1 LP（G5 hleaf549）」且这些声明在源文件里
-  已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件都会触发刹车；
+- 85 closed 必须精确等于「46 Ox 线性 + 32 T11 具名 + 4 LP + 3 Kc」且这些声明
+  在源文件里已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件
+  都会触发刹车；
 - 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
 
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 496 具名件全表（457 open + 85 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（454 open + 85 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -67,6 +67,9 @@ NLI_REL = "lean/Kepler/Nli/Assembly/Nli.lean"
 KC_SPLIT_REL = "lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean"
 PQ_REL = "docs/priority-queue.md"
 OUT_REL = "docs/nli-debt-atlas.tsv"
+# 验收锥比文件桩多出的非 `:= sorry` 项：4 个直挂父债 + 1 条 hLP，减去
+# 仍在文件中的 2 条真实 *Ids 影子。
+CONE_ONLY_COUNT = 3
 
 DEFAULT_SPLIT_MAP = (
     Path.home()
@@ -219,15 +222,11 @@ NOTE_TO_ENGINE = {
     "azim-nontri-GLUE-CANDIDATE": "GLUE-CANDIDATE",
 }
 
-# 5 条 `*Ids` 桩：campaign §1.1 判 3 条 VACUOUS（certLookupDomain -> True
-# 回落），2 条是真债（LP 127/127、Kc 28/28）。它们不在 split_map 的 496 具名件
-# 里，但属于 466 个 `:= sorry` 声明（见 DELIVERY 的口径说明）。
+# 2 条真实 `*Ids` 桩（LP 127/127、Kc 28/28）。三条 VACUOUS 影子
+# （Ox/Main/Pack）已随 2026-12-01 non-LP fallback DEF-FIX 退役；不得恢复。
 IDS_ENGINE = {
-    "nliOx3q1hIds": "VACUOUS-IDS",
     "nliLpIneqsIds": "LP-GATED",
-    "nliMainNonlinearTerminalV11Ids": "VACUOUS-IDS",
     "nliKcblrqcIneqDefIds": "LP-GATED",
-    "nliPackIneqDefAIds": "VACUOUS-IDS",
 }
 
 # NLI52_MAP.tsv（nli-map52-w1，2026-11-16）的 route_tag：
@@ -442,7 +441,7 @@ def parse_pq_sorried(path: Path) -> int:
     if not m:
         raise SystemExit(
             "ERROR: 无法从 pq 文件头解析声明级 SORRIED 数"
-            "（期望形如 `SORRIED 466（2026-12-01 声明级，...`）"
+            "（期望形如 `SORRIED 457（2026-12-01 声明级，...`）"
         )
     return int(m.group(1))
 
@@ -662,17 +661,15 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
 
     top_stubs = stub_names - {r.subdebt for r in split_rows}
     top_fam = Counter(family_of(n) for n in top_stubs)
-    # 非子债桩 = 37 rest + 4 Tsk + 5 `*Ids`（family 分别 Ox/LP/T11/Kc/Pack）。
-    expect_top = Counter(
-        {"rest": 37, "Tsk": 4, "Ox": 1, "LP": 1, "T11": 1, "Kc": 1, "Pack": 1}
-    )
-    if len(top_stubs) != 46 or top_fam != expect_top:
+    # 非子债桩 = 37 rest + 4 Tsk + 2 条真实 `*Ids`（LP/Kc）。
+    expect_top = Counter({"rest": 37, "Tsk": 4, "LP": 1, "Kc": 1})
+    if len(top_stubs) != 43 or top_fam != expect_top:
         raise SystemExit(
             f"ERROR: 非子债桩 {len(top_stubs)} / 族分布 {dict(top_fam)} 漂移"
-            f"（期望 46 / {dict(expect_top)}；Ids 说明见脚本头）"
+            f"（期望 43 / {dict(expect_top)}；Ids 说明见脚本头）"
         )
-    # 五族各 1 条顶桩必须恰是 5 个 `*Ids` 影子（防止同名族顶债漂移顶替）。
-    for fam in ("Ox", "LP", "T11", "Kc", "Pack"):
+    # 两条顶桩必须恰是真实 `*Ids`（防止同名族顶债漂移顶替）。
+    for fam in ("LP", "Kc"):
         names = sorted(n for n in top_stubs if family_of(n) == fam)
         if len(names) != 1 or names[0] not in IDS_ENGINE:
             raise SystemExit(
@@ -682,16 +679,16 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
 
     if len(stub_names) != len(stubs):
         raise SystemExit("ERROR: stub 名字去重后数量不符")
-    # 466 口径 = Nli.lean + KcSplit 两个文件的 := sorry 总数（不硬编码 436/30，
-    # 只打印分解；总额与 pq 对账）。
+    # 文件桩口径 = Nli.lean + KcSplit 两个文件的 := sorry 总数；验收锥另含
+    # 4 个直挂父债与 1 条 hLP，但不再含已退役的三条 VACUOUS *Ids。
     nli_stubs = sum(1 for d in nli_decls if d.stub)
     kc_stubs = sum(1 for d in kc_decls if d.stub)
     total_stubs = len(stubs)
     pq_count = parse_pq_sorried(pq_path)
-    if total_stubs != pq_count:
+    if total_stubs + CONE_ONLY_COUNT != pq_count:
         raise SystemExit(
-            f"ERROR: 文件内 := sorry 总数 {total_stubs} != pq 文件头 SORRIED {pq_count}"
-            f"（差值 {total_stubs - pq_count:+d}）——不写文件"
+            f"ERROR: 文件内 := sorry 总数 {total_stubs} + 锥内非桩 {CONE_ONLY_COUNT}"
+            f" != pq 文件头 SORRIED {pq_count}——不写文件"
         )
 
     # ---- 组行 ----
@@ -746,6 +743,7 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         "nli_stubs": nli_stubs,
         "kc_stubs": kc_stubs,
         "total_stubs": total_stubs,
+        "cone_only_count": CONE_ONLY_COUNT,
         "pq_count": pq_count,
         "split_total": len(split_rows),
         "open_sub": len(open_sub),
@@ -819,7 +817,8 @@ def print_summary(rows: list[AtlasRow], stats: dict) -> None:
     print("-- 关键对账 --")
     print(
         f"  stubs: Nli.lean {stats['nli_stubs']} + KcSplit {stats['kc_stubs']}"
-        f" = {stats['total_stubs']}; pq={stats['pq_count']}"
+        f" = {stats['total_stubs']}; + cone-only {stats['cone_only_count']}"
+        f" = pq {stats['pq_count']}"
     )
     print(
         f"  split_map: {stats['split_total']} = {stats['open_sub']} open"
@@ -831,8 +830,8 @@ def print_summary(rows: list[AtlasRow], stats: dict) -> None:
         f" closed {stats['closed_rows']})"
     )
     print(
-        "  note: pq 466 构成含 4 直挂 + 1 hLP（非 `:= sorry`）；"
-        "本台账按桩普查以 5 条 `*Ids` 对账，总额相同、成员不同。"
+        "  note: pq 构成含 4 直挂 + 1 hLP（非 `:= sorry`）；本台账按桩普查，"
+        "并保留 2 条真实 `*Ids`，故文件桩数 + 3 = pq SORRIED。"
     )
 
 
@@ -852,7 +851,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pq", type=Path, default=None, help="pq 文件（默认 <repo>/docs/priority-queue.md）")
     ap.add_argument("--out", type=Path, default=None, help="输出 TSV（默认 <repo>/docs/nli-debt-atlas.tsv）")
     ap.add_argument("--check", action="store_true", help="只校验，不写文件")
-    ap.add_argument("--include-closed", action="store_true", help="包含 70 条已闭子债（542 行）")
+    ap.add_argument("--include-closed", action="store_true", help="包含 85 条已闭子债")
     ap.add_argument("--summary", action="store_true", help="打印族/标签/对账摘要")
     args = ap.parse_args(argv)
 
@@ -878,7 +877,8 @@ def main(argv: list[str] | None = None) -> int:
     print("== nli_debt_atlas self-check ==")
     print(
         f"stubs: Nli.lean {stats['nli_stubs']} + KcSplit {stats['kc_stubs']}"
-        f" = {stats['total_stubs']} == pq {stats['pq_count']}  OK"
+        f" = {stats['total_stubs']}; + cone-only {stats['cone_only_count']}"
+        f" == pq {stats['pq_count']}  OK"
     )
     print(
         f"split_map: {stats['split_total']} = {stats['open_sub']} open +"
@@ -886,7 +886,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(
         f"top-level stubs: {stats['top_stubs']} {stats['top_fam']}"
-        "  (37 rest + 4 Tsk + 5 *Ids)"
+        "  (37 rest + 4 Tsk + 2 real *Ids)"
     )
     print(
         f"atlas rows: {stats['rows']} (open {stats['open_rows']},"

@@ -135,10 +135,10 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
   `QITNPEA3725403817`、`FWGKMBZ`、`BIXPCGWb`、`MKFKQWU` 等）。
 - 6 条 tsk、4 条 cell3（见 §2.2/§2.3）。
 - `GRKIBMP A V2` / `B V2` 两半已 PA21 手证闭合（`nliGrkBank` 一行装配）。
-- **三条锥外影子 `*Ids` 是 VACUOUS**：`nliOx3q1hIds` 230/230、
-  `nliPackIneqDefAIds` 5/5、`nliMainNonlinearTerminalV11Ids` 100/109
-  （`certLookupDomain → True` 支）；**不要**把这三条接进主波，否则假绿。
-  `nliLpIneqsIds`（127/127）与 `nliKcblrqcIneqDefIds`（28/28）是真债。
+- **三条锥外影子 `*Ids` 曾是 VACUOUS**（Ox/Main/Pack，`certLookupDomain → True`
+  支）：已于 2026-12-01 non-LP fallback DEF-FIX 退役，非 LP id 统一为 `False`；
+  不得恢复或接进主波。`nliLpIneqsIds`（127/127）与
+  `nliKcblrqcIneqDefIds`（28/28）是真债。
 
 ---
 
