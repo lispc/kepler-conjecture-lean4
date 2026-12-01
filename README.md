@@ -95,10 +95,11 @@ in `PLAN.md` §5. Pure Lean compilation work runs on the baseline laptop.
 >
 > **2026-12-01 update**: the live NLI debt ledger is kept in exactly one place —
 > the file head of [`docs/priority-queue.md`](docs/priority-queue.md) — currently
-> **SORRIED 457** declaration-level (Assembly 457 + Text 0; fifteen named debts
-> proved on 12-01; chain 472→471→466→465→462→459→457). The same day's non-LP
-> `True`-fallback DEF-FIX retired three out-of-cone VACUOUS shadow interfaces;
-> the file-stub ledger is 454 (454 + 3 = acceptance cone 457). The
+> **SORRIED 456** declaration-level (Assembly 456 + Text 0; sixteen named debts
+> proved on 12-01; chain 472→471→466→465→462→459→457→456). The same day's non-LP
+> `True`-fallback DEF-FIX retired three out-of-cone VACUOUS shadow interfaces,
+> and the FHB sym23 split derived `nliRestFHBVYXZa` from `nliRestFHBVYXZv2a`;
+> the file-stub ledger is 453 (453 + 3 = acceptance cone 456). The
 > **48-sorry / 47-`nli*` figures below are the 2026-11-26/27 snapshot** — read
 > them as historical, not current.
 
@@ -122,9 +123,9 @@ Phase-level status (qualitative — **live numbers live in one place only**):
 | 1 | Theorem statement | ✅ statement fixed |
 | 2 | Tame plane graph enumeration | ✅ 19,715 graphs + completeness proved; 585 shard axioms = declared trust base (data three-way reconciled SAME with the original) |
 | 3 | Linear programming | ✅ 43,078 terminal LP certificates checked; LP checkers kernel-proved; fill debt = `lpArchiveCertificatesDebt` (in cone) |
-| 4 | Nonlinear inequalities | 🟡 **47 `nli*` cone sorries (the main front; 2026-12-01: sub-debt bookkeeping, live SORRIED 457 = 411 open named sub-debts + direct-hangers + hLP — see pq file head)**: wt1 full-box DC certificate **closed** (`nliCell3QZECFICwt1`, 2026-11-26; 221 boxes + 10 assembly modules, all standard-three); TSKAJXY full-box assembly **landed** (6,612 leaves + 202 assembly modules; `nliTskXLLIPLS` proved standard-three, SORRIED 52→51), math5 five-debt lane (item 1 corner closed, item 2 suspended), CertTM2 engine route closed by measured Gate-0 NO-GO; sqrt/atan-tier heavy farm replay deferred (the original used a farm too) |
+| 4 | Nonlinear inequalities | 🟡 **47 `nli*` cone sorries (the main front; 2026-12-01: sub-debt bookkeeping, live SORRIED 456 = 411 open named sub-debts + direct-hangers + hLP — see pq file head)**: wt1 full-box DC certificate **closed** (`nliCell3QZECFICwt1`, 2026-11-26; 221 boxes + 10 assembly modules, all standard-three); TSKAJXY full-box assembly **landed** (6,612 leaves + 202 assembly modules; `nliTskXLLIPLS` proved standard-three, SORRIED 52→51), math5 five-debt lane (item 1 corner closed, item 2 suspended), CertTM2 engine route closed by measured Gate-0 NO-GO; sqrt/atan-tier heavy farm replay deferred (the original used a farm too) |
 | 5 | Text proof porting | ✅ **zero cone sorries in Text** (baseline AQ, 2026-11-18); 5 out-of-cone file-level sorries (TameLp 1 + LA23 4) kept honestly, not deleted |
-| 6 | Integration & delivery | 🟡 e2e stands, assembly chain proved; root face 589; SORRIED 48 = 47 `nli*` + 1 hLP (all Assembly; wt1 full-box DC certificate closed 2026-11-26; **2026-12-01: live figure is SORRIED 457, see pq file head**); trust-base manifest `--check` green |
+| 6 | Integration & delivery | 🟡 e2e stands, assembly chain proved; root face 589; SORRIED 48 = 47 `nli*` + 1 hLP (all Assembly; wt1 full-box DC certificate closed 2026-11-26; **2026-12-01: live figure is SORRIED 456, see pq file head**); trust-base manifest `--check` green |
 
 **Where to read the numbers.** There is exactly one live ledger:
 [`docs/priority-queue.md`](docs/priority-queue.md) — in-flight lanes, queue,

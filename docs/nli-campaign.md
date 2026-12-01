@@ -1298,7 +1298,13 @@
 
 ### 9.2 可启动但依赖未齐 / 等前置
 
-**FHBa（`nliRestFHBVYXZa`）—— η 曲线 + 地板凹性 + g3pos（状态：可启动，两车道；两处都成才 −1）**
+**FHBa（`nliRestFHBVYXZa`）—— 已闭（2026-12-01 `52002892`，派生真证；原「η 曲线 + 地板凹性 + g3pos」两车道不再需要）**
+
+> **状态更新（2026-12-01 `fhb-sym-split-w1`）**：`FhbHybridBridge.lean` 证明
+> `fhb_a_of_v2a : bank_FHBVYXZv2a → bank_FHBVYXZa`（sym23 不变性 + `0.0057 > 0`），
+> `nliRestFHBVYXZa` 已由 rest 23 派生真证落库，不再是独立债叶；本节的凹性/端点
+> 两条路线**不再需要**（rest 23 `nliRestFHBVYXZv2a` 仍开，见 `fhb-hybrid-pilot-w1`）。
+> 附带 `B_eta` 精确切口 `y_cut=17/8` 的纯代数闭合与 sym26 减半接口。
 
 - **这是什么**：`Assembly.lean:1569`；HOL `ineq.hl:914`（「FHBVYXZ a」），
   盒宽 0.46–0.83。陈述 = 「γ4 主支为正 ∨ η 守卫」，η 守卫是 `eta_y` 平方
@@ -3129,6 +3135,17 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   0 失配。压 β 墙（0.31–0.47 s/cell）需表示层 DEF-FIX（≈90–130 节点子证书 + 字面 join
   两级 checker，对标 C549 93-node 10.5 s 锚，理论 50–80 s/叶档）。详见 pq §8 2026-12-01 条
   与快照 `~/c17_backup/lane_snapshots/ox-segchain-w1/`。
+- **FHB rest 22 派生真证（`fhb-sym-split-w1`，2026-12-01，落库 `52002892`）**：
+  `FhbHybridBridge.lean`（471 行，16 定理全标准三）证 `gamma4fgcy`/`yOfX rad2X`
+  的 sym23/sym26 不变性（复用 PA25 Part03 公开件）+ `fhb_a_of_v2a :
+  bank_FHBVYXZv2a → bank_FHBVYXZa`（v2a 第三支在 sym23 点逐字给出 a 的 eta 槽，
+  `0.0057 > 0` 收口）；`nliRestFHBVYXZa` 改为 `fhb_a_of_v2a nliRestFHBVYXZv2a`，
+  陈述冻结、`sorryAx` 仅经上游 v2a 传导 ⇒ **SORRIED 457→456**。附带 `B_eta`
+  精确切口 `y_cut=17/8` 上 `eta_y^2 < 1.34^2` 整块纯代数闭合（零叶）、sym26 减半、
+  `B_seam_tiny`/`S_y2`/`S_y4` 接口 Prop（hybrid-pilot 输入）。编排者亲闸：主池
+  `LpIneqProps`/桥/`Nli`/`Assembly`/`Final` 重建全 rc=0（`Nli` 426 sorry 警告），
+  根面 589 行 sha256 `b2b6ebffac…` 不变；atlas `453+3=456`、obligation graph
+  459 节点/12 边 `--check` PASS（v2a→a 边转 `dependent_proof_landed`）。
 
 ---
 

@@ -65,8 +65,8 @@ LpIneqs / Kcblrqc）；hLP 另计。条件 capstone 的公理面已验证：把�
 | `nliRestQITNPEAv24003532128` | QITNPEA F1 | FARM | 等解冻①②；33.8 CPU·h 档 |
 | `nliRestBIXPCGW7274157868a` | BIXPCGW F1 | FARM | 等解冻①② |
 | `nliRestBIXPCGW9455898160` | BIXPCGW F2a | FARM | 等解冻①②；共享下界可覆盖但余量薄 |
-| `nliRestFHBVYXZa` | FHB 双车道 | MATH | **可启动**（§1.11–1.14）；凹性+端点归约 |
-| `nliRestFHBVYXZv2a` | FHB 等前置 | MATH | 等 FHBa |
+| `nliRestFHBVYXZa` | FHB 双车道 | MATH | **已闭（2026-12-01 `52002892`，派生真证）**：经 sym23 归约 `fhb_a_of_v2a : bank_FHBVYXZv2a → bank_FHBVYXZa` 由 `nliRestFHBVYXZv2a` 推导；凹性+端点路线不再需要 |
+| `nliRestFHBVYXZv2a` | FHB 等前置 | MATH | 等 FHBa（现为 rest 22 的上游；`fhb-hybrid-pilot-w1` 在飞） |
 | `nliRestFHBVYXZb` | FHB F2b | FARM | 等解冻①② |
 | `nliRestGLFVCVK4` | GLFVCVK4 F2b | FARM | 等解冻①②；γ4/dihY 套件 |
 | `nliRestGLFVCVK4a8328676778` | GLFVCVK4 F2b | FARM | 等解冻①② |

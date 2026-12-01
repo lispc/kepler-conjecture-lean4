@@ -43,6 +43,10 @@
 - `python3 scripts/nli_debt_atlas.py --check` PASS（454 + 3 = 457）；
 - `python3 scripts/nli_obligation_graph.py --check` PASS。
 
+> **后续注（2026-12-01 同日 `52002892`）**：`fhb-sym-split-w1` 关闭 rest 22
+> `nliRestFHBVYXZa` 后，文件桩口径为 **453 + 3 = 456**；本章程验收命令的当前
+> 数字以 `docs/priority-queue.md` 文件头为准。
+
 ## 4. 明确不做
 
 - 不把三条影子声明改成 `False` 后保留为 sorry（会制造假命题）；
