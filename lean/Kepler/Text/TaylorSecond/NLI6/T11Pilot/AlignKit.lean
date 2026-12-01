@@ -2,6 +2,8 @@
 Kepler.Text.TaylorSecond.NLI6.T11Pilot.AlignKit — lane `t11-bfarm-pilot-w1` (2026-11-30).
 
 Shape-generic positional function-level fold kit for 6D NLI6 `taum` certificates.
+(fleet extension `t11-fastwin-fleet-w1` 2026-12-01: tag-7 `a = 2` now denotes the
+`sol0` constant; existing `a ∈ {0,1}` behavior byte-identical.)
 Derived from `c549-a4-align-w1/src/AlignKit6.lean`, generalized so a single
 positional fold over `Shape6 := (op, a, b, p0_if_rat)` serves ALL leaves of an
 inequality simultaneously: leaves only differ in their box (`lo`/`hi`/`cq`/`wq`)
@@ -105,7 +107,8 @@ noncomputable def fStepS (prev : List ((Fin 6 → ℝ) → ℝ)) (s : Shape6) :
   | 6 => match idxGetG prev s.a with
          | some A => some (fun x => Real.sqrt (A x))
          | none => none
-  | 7 => if s.a = 0 then some (fun _ => Real.pi) else some (fun _ => const1)
+  | 7 => if s.a = 0 then some (fun _ => Real.pi)
+         else if s.a = 2 then some (fun _ => sol0) else some (fun _ => const1)
   | 10 => match idxGetG prev s.a with
           | some A => some (fun x => Real.arctan (A x))
           | none => none
@@ -137,7 +140,8 @@ noncomputable def fStepPS (prev : List ((Fin 6 → ℝ) → ℝ)) (ps : PShape6)
   | 6 => match idxAt prev ps.pa with
          | some A => some (fun x => Real.sqrt (A x))
          | none => none
-  | 7 => if ps.src.a = 0 then some (fun _ => Real.pi) else some (fun _ => const1)
+  | 7 => if ps.src.a = 0 then some (fun _ => Real.pi)
+         else if ps.src.a = 2 then some (fun _ => sol0) else some (fun _ => const1)
   | 10 => match idxAt prev ps.pa with
           | some A => some (fun x => Real.arctan (A x))
           | none => none
@@ -289,11 +293,17 @@ theorem sStepOf_f (cert : NLICert 6) (ctx : NLCtx cert) :
       refine ⟨_, ?_, rfl⟩
       simp only [fStepS, nodeShape, if_pos ha0]
       rfl
-    · simp only [sStepOf, if_true, if_neg ha0] at h
-      cases h
-      refine ⟨_, ?_, rfl⟩
-      simp only [fStepS, nodeShape, if_neg ha0]
-      rfl
+    · by_cases ha2 : a = 2
+      · simp only [sStepOf, if_true, if_neg ha0, if_pos ha2] at h
+        cases h
+        refine ⟨_, ?_, rfl⟩
+        simp only [fStepS, nodeShape, if_neg ha0, if_pos ha2]
+        rfl
+      · simp only [sStepOf, if_true, if_neg ha0, if_neg ha2] at h
+        cases h
+        refine ⟨_, ?_, rfl⟩
+        simp only [fStepS, nodeShape, if_neg ha0, if_neg ha2]
+        rfl
   | _, _, ⟨8, a, b, p0, p1, p2, p3, n0, n1, lit⟩, _, S, h => by
     simp only [sStepOf, stdStep, show (8 : Nat) ≠ 7 by omega, if_false] at h
     exact absurd h (by simp)

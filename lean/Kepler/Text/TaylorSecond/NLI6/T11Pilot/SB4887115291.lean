@@ -1,0 +1,276 @@
+/-
+Kepler.Text.TaylorSecond.NLI6.T11Pilot.SB4887115291 — lane `t11-fastwin-fleet-w1` (2026-12-01).
+
+Statement bridge for T11 B-farm `4887115291`: root box, corner descent (33 ≤ deltaX), `dihAtn1 = dihY` at sqrt-args, per-disjunct `disj_ok_*`, `bankP`, `bank_bridge`.
+Trust: no `axiom` / `sorry` / `admit` / `native_decide`; no `set_option` beyond `autoImplicit false`.
+-/
+
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.F4887115291
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.Common
+import Kepler.Text.TaylorSecond.NLI6.Cover6
+import Kepler.Text.LocalAuto22
+import Kepler.Text.Gamma4Val
+
+namespace Kepler.Text.TaylorSecond
+namespace NLI6
+namespace T11Pilot
+namespace SB4887115291
+
+open Kepler.Text
+open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
+
+set_option autoImplicit false
+
+/-- The x-space root box for `4887115291`. -/
+def rootBox : Box6 where
+  lo := ![⟨(4 : Int), 0⟩, ⟨(4 : Int), 0⟩, ⟨(4 : Int), 0⟩, ⟨(90601 : Int), 9999⟩, ⟨(4 : Int), 0⟩, ⟨(4 : Int), 0⟩]
+  hi := ![⟨(3969 : Int), 624⟩, ⟨(3969 : Int), 624⟩, ⟨(3969 : Int), 624⟩, ⟨(90601 : Int), 9999⟩, ⟨(4 : Int), 0⟩, ⟨(4 : Int), 0⟩]
+
+/-- All coordinates of the root box are nonnegative. -/
+theorem rootBox_pos {x : Fin 6 → ℝ} (hx : rootBox.mem x) :
+    ∀ i : Fin 6, 0 < x i := by
+  intro i
+  fin_cases i
+  · have hb := hx ⟨0, by decide⟩
+    norm_num [rootBox, QR.toQ] at hb ⊢
+    linarith
+  · have hb := hx ⟨1, by decide⟩
+    norm_num [rootBox, QR.toQ] at hb ⊢
+    linarith
+  · have hb := hx ⟨2, by decide⟩
+    norm_num [rootBox, QR.toQ] at hb ⊢
+    linarith
+  · have hb := hx ⟨3, by decide⟩
+    norm_num [rootBox, QR.toQ] at hb ⊢
+    linarith
+  · have hb := hx ⟨4, by decide⟩
+    norm_num [rootBox, QR.toQ] at hb ⊢
+    linarith
+  · have hb := hx ⟨5, by decide⟩
+    norm_num [rootBox, QR.toQ] at hb ⊢
+    linarith
+
+/-- Concave-quadratic one-dimensional descent for `deltaX` (pilot `StmtBridge` template, generalized). -/
+private theorem quadMin2 {a b c x x0 x1 : ℝ} (ha : a < 0) (h0 : x0 ≤ x) (h1 : x ≤ x1) :
+    a * x0 * x0 + b * x0 + c ≤ a * x * x + b * x + c ∨
+    a * x1 * x1 + b * x1 + c ≤ a * x * x + b * x + c := by
+  by_cases h : 0 ≤ a * (x0 + x1) + b
+  · left
+    have hfac : (a * x * x + b * x + c) - (a * x0 * x0 + b * x0 + c) =
+        (x - x0) * (a * (x + x0) + b) := by ring
+    have h2 : 0 ≤ a * (x + x0) + b := by nlinarith
+    nlinarith [mul_nonneg (sub_nonneg.mpr h0) h2]
+  · right
+    have hfac : (a * x * x + b * x + c) - (a * x1 * x1 + b * x1 + c) =
+        (x1 - x) * (-(a * (x + x1) + b)) := by ring
+    have h2 : 0 ≤ -(a * (x + x1) + b) := by nlinarith
+    nlinarith [mul_nonneg (sub_nonneg.mpr h1) h2]
+
+private theorem slot0 (x1 x2 x3 x4 x5 x6 : ℝ)
+    (hpos : 0 < x4) (h0 : (4 : ℝ) ≤ x1) (h1 : x1 ≤ ((3969 : ℝ) / 625)) :
+    deltaX (4 : ℝ) x2 x3 x4 x5 x6 ≤ deltaX x1 x2 x3 x4 x5 x6 ∨
+    deltaX ((3969 : ℝ) / 625) x2 x3 x4 x5 x6 ≤ deltaX x1 x2 x3 x4 x5 x6 := by
+  have heq : ∀ t : ℝ, deltaX t x2 x3 x4 x5 x6 =
+      (-(1 : ℝ) * x4) * t * t + ((1 : ℝ) * x2 * x4 + (1 : ℝ) * x3 * x4 - (1 : ℝ) * x4 * x4 + (1 : ℝ) * x4 * x5 + (1 : ℝ) * x4 * x6 + (1 : ℝ) * x2 * x5 + (1 : ℝ) * x3 * x6 - (1 : ℝ) * x3 * x5 - (1 : ℝ) * x2 * x6) * t + (-(1 : ℝ) * x2 * x2 * x5 + (1 : ℝ) * x2 * x3 * x5 + (1 : ℝ) * x2 * x4 * x5 - (1 : ℝ) * x2 * x5 * x5 + (1 : ℝ) * x2 * x5 * x6 + (1 : ℝ) * x2 * x3 * x6 - (1 : ℝ) * x3 * x3 * x6 + (1 : ℝ) * x3 * x4 * x6 + (1 : ℝ) * x3 * x5 * x6 - (1 : ℝ) * x3 * x6 * x6 - (1 : ℝ) * x2 * x3 * x4 - (1 : ℝ) * x4 * x5 * x6) := by
+    intro t; unfold deltaX; ring
+  rw [heq (4 : ℝ), heq ((3969 : ℝ) / 625), heq x1]
+  exact quadMin2 (by linarith) h0 h1
+
+private theorem slot1 (x1 x2 x3 x4 x5 x6 : ℝ)
+    (hpos : 0 < x5) (h0 : (4 : ℝ) ≤ x2) (h1 : x2 ≤ ((3969 : ℝ) / 625)) :
+    deltaX x1 (4 : ℝ) x3 x4 x5 x6 ≤ deltaX x1 x2 x3 x4 x5 x6 ∨
+    deltaX x1 ((3969 : ℝ) / 625) x3 x4 x5 x6 ≤ deltaX x1 x2 x3 x4 x5 x6 := by
+  have heq : ∀ t : ℝ, deltaX x1 t x3 x4 x5 x6 =
+      (-(1 : ℝ) * x5) * t * t + ((1 : ℝ) * x1 * x4 + (1 : ℝ) * x1 * x5 + (1 : ℝ) * x3 * x5 + (1 : ℝ) * x4 * x5 - (1 : ℝ) * x5 * x5 + (1 : ℝ) * x5 * x6 + (1 : ℝ) * x3 * x6 - (1 : ℝ) * x3 * x4 - (1 : ℝ) * x1 * x6) * t + (-(1 : ℝ) * x1 * x1 * x4 + (1 : ℝ) * x1 * x3 * x4 - (1 : ℝ) * x1 * x4 * x4 + (1 : ℝ) * x1 * x4 * x5 + (1 : ℝ) * x1 * x4 * x6 + (1 : ℝ) * x1 * x3 * x6 - (1 : ℝ) * x3 * x3 * x6 + (1 : ℝ) * x3 * x4 * x6 + (1 : ℝ) * x3 * x5 * x6 - (1 : ℝ) * x3 * x6 * x6 - (1 : ℝ) * x1 * x3 * x5 - (1 : ℝ) * x4 * x5 * x6) := by
+    intro t; unfold deltaX; ring
+  rw [heq (4 : ℝ), heq ((3969 : ℝ) / 625), heq x2]
+  exact quadMin2 (by linarith) h0 h1
+
+private theorem slot2 (x1 x2 x3 x4 x5 x6 : ℝ)
+    (hpos : 0 < x6) (h0 : (4 : ℝ) ≤ x3) (h1 : x3 ≤ ((3969 : ℝ) / 625)) :
+    deltaX x1 x2 (4 : ℝ) x4 x5 x6 ≤ deltaX x1 x2 x3 x4 x5 x6 ∨
+    deltaX x1 x2 ((3969 : ℝ) / 625) x4 x5 x6 ≤ deltaX x1 x2 x3 x4 x5 x6 := by
+  have heq : ∀ t : ℝ, deltaX x1 x2 t x4 x5 x6 =
+      (-(1 : ℝ) * x6) * t * t + ((1 : ℝ) * x1 * x4 + (1 : ℝ) * x2 * x5 + (1 : ℝ) * x1 * x6 + (1 : ℝ) * x2 * x6 + (1 : ℝ) * x4 * x6 + (1 : ℝ) * x5 * x6 - (1 : ℝ) * x6 * x6 - (1 : ℝ) * x2 * x4 - (1 : ℝ) * x1 * x5) * t + (-(1 : ℝ) * x1 * x1 * x4 + (1 : ℝ) * x1 * x2 * x4 - (1 : ℝ) * x1 * x4 * x4 + (1 : ℝ) * x1 * x4 * x5 + (1 : ℝ) * x1 * x4 * x6 + (1 : ℝ) * x1 * x2 * x5 - (1 : ℝ) * x2 * x2 * x5 + (1 : ℝ) * x2 * x4 * x5 - (1 : ℝ) * x2 * x5 * x5 + (1 : ℝ) * x2 * x5 * x6 - (1 : ℝ) * x1 * x2 * x6 - (1 : ℝ) * x4 * x5 * x6) := by
+    intro t; unfold deltaX; ring
+  rw [heq (4 : ℝ), heq ((3969 : ℝ) / 625), heq x3]
+  exact quadMin2 (by linarith) h0 h1
+
+private theorem corner0 : ((33 : ℝ)) ≤ deltaX (4 : ℝ) (4 : ℝ) (4 : ℝ) ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) := by
+  unfold deltaX; norm_num
+private theorem corner1 : ((33 : ℝ)) ≤ deltaX (4 : ℝ) (4 : ℝ) ((3969 : ℝ) / 625) ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) := by
+  unfold deltaX; norm_num
+private theorem corner2 : ((33 : ℝ)) ≤ deltaX (4 : ℝ) ((3969 : ℝ) / 625) (4 : ℝ) ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) := by
+  unfold deltaX; norm_num
+private theorem corner3 : ((33 : ℝ)) ≤ deltaX (4 : ℝ) ((3969 : ℝ) / 625) ((3969 : ℝ) / 625) ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) := by
+  unfold deltaX; norm_num
+private theorem corner4 : ((33 : ℝ)) ≤ deltaX ((3969 : ℝ) / 625) (4 : ℝ) (4 : ℝ) ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) := by
+  unfold deltaX; norm_num
+private theorem corner5 : ((33 : ℝ)) ≤ deltaX ((3969 : ℝ) / 625) (4 : ℝ) ((3969 : ℝ) / 625) ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) := by
+  unfold deltaX; norm_num
+private theorem corner6 : ((33 : ℝ)) ≤ deltaX ((3969 : ℝ) / 625) ((3969 : ℝ) / 625) (4 : ℝ) ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) := by
+  unfold deltaX; norm_num
+private theorem corner7 : ((33 : ℝ)) ≤ deltaX ((3969 : ℝ) / 625) ((3969 : ℝ) / 625) ((3969 : ℝ) / 625) ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) := by
+  unfold deltaX; norm_num
+
+theorem deltaX_ge_33_4887115291 {x1 x2 x3 x4 x5 x6 : ℝ}
+    (h0l : (4 : ℝ) ≤ x1) (h0h : x1 ≤ ((3969 : ℝ) / 625)) (h1l : (4 : ℝ) ≤ x2) (h1h : x2 ≤ ((3969 : ℝ) / 625)) (h2l : (4 : ℝ) ≤ x3) (h2h : x3 ≤ ((3969 : ℝ) / 625)) (h3e : ((90601 : ℝ) / 10000) = x4) (h4e : (4 : ℝ) = x5) (h5e : (4 : ℝ) = x6) :
+    ((33 : ℝ)) ≤ deltaX x1 x2 x3 x4 x5 x6 := by
+  subst h3e
+  subst h4e
+  subst h5e
+  rcases slot0 x1 x2 x3 ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) (by norm_num) h0l h0h with hd0 | hd0
+  · refine le_trans ?_ hd0
+    rcases slot1 (4 : ℝ) x2 x3 ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) (by norm_num) h1l h1h with hd1 | hd1
+    · refine le_trans ?_ hd1
+      rcases slot2 (4 : ℝ) (4 : ℝ) x3 ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) (by norm_num) h2l h2h with hd2 | hd2
+      · refine le_trans ?_ hd2
+        exact corner0
+      · refine le_trans ?_ hd2
+        exact corner1
+    · refine le_trans ?_ hd1
+      rcases slot2 (4 : ℝ) ((3969 : ℝ) / 625) x3 ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) (by norm_num) h2l h2h with hd2 | hd2
+      · refine le_trans ?_ hd2
+        exact corner2
+      · refine le_trans ?_ hd2
+        exact corner3
+  · refine le_trans ?_ hd0
+    rcases slot1 ((3969 : ℝ) / 625) x2 x3 ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) (by norm_num) h1l h1h with hd1 | hd1
+    · refine le_trans ?_ hd1
+      rcases slot2 ((3969 : ℝ) / 625) (4 : ℝ) x3 ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) (by norm_num) h2l h2h with hd2 | hd2
+      · refine le_trans ?_ hd2
+        exact corner4
+      · refine le_trans ?_ hd2
+        exact corner5
+    · refine le_trans ?_ hd1
+      rcases slot2 ((3969 : ℝ) / 625) ((3969 : ℝ) / 625) x3 ((90601 : ℝ) / 10000) (4 : ℝ) (4 : ℝ) (by norm_num) h2l h2h with hd2 | hd2
+      · refine le_trans ?_ hd2
+        exact corner6
+      · refine le_trans ?_ hd2
+        exact corner7
+
+/-- `dihAtn1 x = dihY (sqrt x ...)` (pilot hd1 at x directly). -/
+theorem dihAtn1_eq_dihY_sqrt {x : Fin 6 → ℝ}
+    (hp : ∀ i : Fin 6, 0 < x i)
+    (hd : (0 : ℝ) < deltaX (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)) :
+    F4887115291.dihAtn1 x = dihY (Real.sqrt (x 0)) (Real.sqrt (x 1)) (Real.sqrt (x 2)) (Real.sqrt (x 3)) (Real.sqrt (x 4)) (Real.sqrt (x 5)) := by
+  have hsq : ∀ i : Fin 6, Real.sqrt (x i) * Real.sqrt (x i) = x i :=
+    fun i => Real.mul_self_sqrt (le_of_lt (hp i))
+  have hp1 : (0 : ℝ) < Real.sqrt (4 * x 0 * deltaX (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)) := Real.sqrt_pos.mpr (mul_pos (by have hx0 := hp 0; linarith [hx0] : (0 : ℝ) < 4 * x 0) hd)
+  unfold F4887115291.dihAtn1 dihY dihXf
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, hsq]
+  rw [atn2_eq_arctan hp1]
+
+/-- Disjunct 0 bridge: `targetFun0 x > 0` implies disjunct 0. -/
+def d0 : (Fin 6 → ℝ) → Prop := fun x => dihY (Real.sqrt (x 0)) (Real.sqrt (x 1)) (Real.sqrt (x 2)) (Real.sqrt (x 3)) (Real.sqrt (x 4)) (Real.sqrt (x 5)) > (1.75 : ℝ)
+theorem disj_ok_0 {x : Fin 6 → ℝ} (hx : rootBox.mem x)
+    (hpos : 0 < F4887115291.targetFun0 x) : d0 x := by
+  have hp := rootBox_pos hx
+  have hsq : ∀ i : Fin 6, Real.sqrt (x i) * Real.sqrt (x i) = x i :=
+    fun i => Real.mul_self_sqrt (le_of_lt (hp i))
+  have hbl0 : (4 : ℝ) ≤ x 0 := by
+    have hb := hx ⟨0, by decide⟩
+    norm_num [rootBox, QR.toQ] at hb
+    exact hb.1
+  have hbh0 : x 0 ≤ ((3969 : ℝ) / 625) := by
+    have hb := hx ⟨0, by decide⟩
+    norm_num [rootBox, QR.toQ] at hb
+    exact hb.2
+  have hbl1 : (4 : ℝ) ≤ x 1 := by
+    have hb := hx ⟨1, by decide⟩
+    norm_num [rootBox, QR.toQ] at hb
+    exact hb.1
+  have hbh1 : x 1 ≤ ((3969 : ℝ) / 625) := by
+    have hb := hx ⟨1, by decide⟩
+    norm_num [rootBox, QR.toQ] at hb
+    exact hb.2
+  have hbl2 : (4 : ℝ) ≤ x 2 := by
+    have hb := hx ⟨2, by decide⟩
+    norm_num [rootBox, QR.toQ] at hb
+    exact hb.1
+  have hbh2 : x 2 ≤ ((3969 : ℝ) / 625) := by
+    have hb := hx ⟨2, by decide⟩
+    norm_num [rootBox, QR.toQ] at hb
+    exact hb.2
+  have hdk : ((33 : ℝ)) ≤ deltaX (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) := deltaX_ge_33_4887115291 hbl0 hbh0 hbl1 hbh1 hbl2 hbh2 (by have hb := hx ⟨3, by decide⟩; norm_num [rootBox, QR.toQ] at hb; exact le_antisymm hb.1 hb.2 : ((90601 : ℝ) / 10000) = x 3) (by have hb := hx ⟨4, by decide⟩; norm_num [rootBox, QR.toQ] at hb; exact le_antisymm hb.1 hb.2 : (4 : ℝ) = x 4) (by have hb := hx ⟨5, by decide⟩; norm_num [rootBox, QR.toQ] at hb; exact le_antisymm hb.1 hb.2 : (4 : ℝ) = x 5)
+  have hdp : (0 : ℝ) < deltaX (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) := by linarith
+  have hridh := dihAtn1_eq_dihY_sqrt hp hdp
+  unfold F4887115291.targetFun0 at hpos
+  rw [hridh] at hpos
+  unfold d0
+  linarith
+
+/-- The bank statement in x-space (bank ops at sqrt-x args). -/
+def bankP : (Fin 6 → ℝ) → Prop := fun x => d0 x
+
+theorem memVec {y1 y2 y3 y4 y5 y6 : ℝ} (h1l : (2 : ℝ) ≤ y1) (h1h : y1 ≤ ((63 : ℝ) / 25)) (h2l : (2 : ℝ) ≤ y2) (h2h : y2 ≤ ((63 : ℝ) / 25)) (h3l : (2 : ℝ) ≤ y3) (h3h : y3 ≤ ((63 : ℝ) / 25)) (h4l : ((301 : ℝ) / 100) ≤ y4) (h4h : y4 ≤ ((301 : ℝ) / 100)) (h5l : (2 : ℝ) ≤ y5) (h5h : y5 ≤ (2 : ℝ)) (h6l : (2 : ℝ) ≤ y6) (h6h : y6 ≤ (2 : ℝ)) :
+    rootBox.mem ![ y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6 ] := by
+  intro i
+  fin_cases i
+  · simp only [rootBox, QR.toQ]
+    have hlo : (4 : ℝ) ≤ y1 * y1 := by
+      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ y1 - (2 : ℝ)) (by linarith : (0 : ℝ) ≤ y1 + (2 : ℝ))]
+    have hhi : y1 * y1 ≤ ((3969 : ℝ) / 625) := by
+      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ ((63 : ℝ) / 25) - y1) (by linarith : (0 : ℝ) ≤ ((63 : ℝ) / 25) + y1)]
+    norm_num
+    exact ⟨hlo, hhi⟩
+  · simp only [rootBox, QR.toQ]
+    have hlo : (4 : ℝ) ≤ y2 * y2 := by
+      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ y2 - (2 : ℝ)) (by linarith : (0 : ℝ) ≤ y2 + (2 : ℝ))]
+    have hhi : y2 * y2 ≤ ((3969 : ℝ) / 625) := by
+      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ ((63 : ℝ) / 25) - y2) (by linarith : (0 : ℝ) ≤ ((63 : ℝ) / 25) + y2)]
+    norm_num
+    exact ⟨hlo, hhi⟩
+  · simp only [rootBox, QR.toQ]
+    have hlo : (4 : ℝ) ≤ y3 * y3 := by
+      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ y3 - (2 : ℝ)) (by linarith : (0 : ℝ) ≤ y3 + (2 : ℝ))]
+    have hhi : y3 * y3 ≤ ((3969 : ℝ) / 625) := by
+      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ ((63 : ℝ) / 25) - y3) (by linarith : (0 : ℝ) ≤ ((63 : ℝ) / 25) + y3)]
+    norm_num
+    exact ⟨hlo, hhi⟩
+  · have hyv : y4 = ((301 : ℝ) / 100) := le_antisymm h4h h4l
+    simp only [rootBox, QR.toQ]
+    rw [hyv]
+    norm_num
+  · have hyv : y5 = (2 : ℝ) := le_antisymm h5h h5l
+    simp only [rootBox, QR.toQ]
+    rw [hyv]
+    norm_num
+  · have hyv : y6 = (2 : ℝ) := le_antisymm h6h h6l
+    simp only [rootBox, QR.toQ]
+    rw [hyv]
+    norm_num
+
+/-- End-to-end bank bridge for T11 `4887115291`. -/
+theorem bank_bridge_4887115291
+    (hcover : ∀ x : Fin 6 → ℝ, rootBox.mem x → bankP x) :
+    mainEstimate_4887115291 := by
+  unfold mainEstimate_4887115291
+  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have hh0 : (2 : ℝ) * h0 = 63 / 25 := by norm_num [h0]
+  have hs1 : Real.sqrt (y1 * y1) = y1 := Real.sqrt_mul_self (by linarith)
+  have hs2 : Real.sqrt (y2 * y2) = y2 := Real.sqrt_mul_self (by linarith)
+  have hs3 : Real.sqrt (y3 * y3) = y3 := Real.sqrt_mul_self (by linarith)
+  have hyv4 : y4 = ((301 : ℝ) / 100) := by linarith
+  have hs4 : Real.sqrt (y4 * y4) = y4 := by
+    rw [hyv4]; norm_num
+  have hyv5 : y5 = (2 : ℝ) := by linarith
+  have hs5 : Real.sqrt (y5 * y5) = y5 := by
+    rw [hyv5]; norm_num
+  have hyv6 : y6 = (2 : ℝ) := by linarith
+  have hs6 : Real.sqrt (y6 * y6) = y6 := by
+    rw [hyv6]; norm_num
+  have hc0 : (1.75 : ℝ) = ((7 : ℝ) / 4) := by norm_num
+  rcases hcover ![ y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6 ] (memVec (by linarith [h1l] : (2 : ℝ) ≤ y1) (by linarith [h1h] : y1 ≤ ((63 : ℝ) / 25)) (by linarith [h2l] : (2 : ℝ) ≤ y2) (by linarith [h2h] : y2 ≤ ((63 : ℝ) / 25)) (by linarith [h3l] : (2 : ℝ) ≤ y3) (by linarith [h3h] : y3 ≤ ((63 : ℝ) / 25)) (by linarith [h4l] : ((301 : ℝ) / 100) ≤ y4) (by linarith [h4h] : y4 ≤ ((301 : ℝ) / 100)) (by linarith [h5l] : (2 : ℝ) ≤ y5) (by linarith [h5h] : y5 ≤ (2 : ℝ)) (by linarith [h6l] : (2 : ℝ) ≤ y6) (by linarith [h6h] : y6 ≤ (2 : ℝ))) with h0
+  · unfold bankP at h0
+    unfold d0 at h0
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, hs1, hs2, hs3, hs4, hs5, hs6] at h0
+    first | exact h0 | rw [hc0] at h0 ⊢ <;> exact h0
+
+
+#print axioms bank_bridge_4887115291
+
+end SB4887115291
+end T11Pilot
+end NLI6
+end Kepler.Text.TaylorSecond

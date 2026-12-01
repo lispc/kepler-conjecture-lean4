@@ -4,7 +4,11 @@ Kepler.Text.TaylorSecond.NLI6.T11Pilot.Common — lane `t11-bfarm-pilot-w1` (202
 Shared infrastructure for T11 B-farm `taum` NLI6 certificates (pilot case 7881254908):
 * Exact rational brackets `piV` (for `Real.pi`) and `const1V` (for `Kepler.Text.const1`)
   and their kernel-checked membership proofs `piMem` and `const1Mem`;
-* Tag-7 dual-constant precondition `preC` (`nd.a = 0` for `piLit`, `nd.a = 1` for `const1Lit`);
+* Tag-7 triple-constant precondition `preC` (`nd.a = 0` for `piLit`, `nd.a = 1` for
+  `const1Lit`, `nd.a = 2` for `sol0Lit`) and the tag-11 wide-`atan` branch (lane
+  `t11-fastwin-fleet-w1`, 2026-12-01; extensions are additive: the pilot
+  `7881254908` certificate family has no tag-11 / `a = 2` nodes, so its kernel
+  replay path is unchanged);
 * Generic leaf context builder `mkCtx`, semantic step `sStepOf`, agreement theorem `hstepOf`,
   and concrete leaf positivity wrapper `leaf_pos_of` (using the `generalize` transport so the
   elaborator never unfolds the 186-node `Fold`).
@@ -12,6 +16,7 @@ Shared infrastructure for T11 B-farm `taum` NLI6 certificates (pilot case 788125
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; no `set_option` beyond `autoImplicit false`.
 -/
 import Kepler.Text.TaylorSecond.NLI6.AccKit
+import Kepler.Text.Gamma4Val
 import Kepler.Text.SphereKit
 
 namespace Kepler.Text.TaylorSecond
@@ -58,6 +63,27 @@ def const1V : QI :=
   ⟨⟨(175479 : Int), 999999⟩, ⟨(175481 : Int), 999999⟩⟩
 
 def const1Lit : Jet 6 := dCst const1V
+
+/-- The `sol0` literal bracket, reusing `Gamma4Val.g4v_sol0_bounds`
+(`sol0 = 3 * Real.arccos (1 / 3) - Real.pi`). -/
+def sol0V : QI :=
+  ⟨⟨(551285596 : Int), 999999999⟩, ⟨(551285600 : Int), 999999999⟩⟩
+
+def sol0Lit : Jet 6 := dCst sol0V
+
+theorem sol0Mem : sol0V.toQI.mem sol0 := by
+  obtain ⟨h1, h2⟩ := g4v_sol0_bounds
+  have heq1 : (0.551285596 : ℝ) = (((551285596 : ℚ) / 1000000000 : ℚ) : ℝ) := by norm_num
+  have heq2 : (0.551285600 : ℝ) = (((551285600 : ℚ) / 1000000000 : ℚ) : ℝ) := by norm_num
+  constructor
+  · show ((sol0V.lo.toQ : ℚ) : ℝ) ≤ sol0
+    rw [show sol0V.lo.toQ = (551285596 : ℚ) / 1000000000 from by norm_num [sol0V, QR.toQ]]
+    rw [← heq1]
+    exact h1
+  · show sol0 ≤ ((sol0V.hi.toQ : ℚ) : ℝ)
+    rw [show sol0V.hi.toQ = (551285600 : ℚ) / 1000000000 from by norm_num [sol0V, QR.toQ]]
+    rw [← heq2]
+    exact h2
 
 theorem piMem : piV.toQI.mem Real.pi := by
   have h1 : (((314159265358979323846 : ℚ) / (10 : ℚ) ^ 20 : ℚ) : ℝ) ≤ Real.pi := by
@@ -171,14 +197,16 @@ theorem const1Mem : const1V.toQI.mem const1 := by
 
 /-! ## 3. Shared NLI6 precondition, semantic context builder, and leaf pass -/
 
-/-- Dual-constant precondition: tags `0`–`6`, tag `10` (`atan`), and tag `7` for
-`piLit` (`a = 0`) or `const1Lit` (`a = 1`). -/
+/-- Triple-constant precondition: tags `0`–`6`, tag `10` (narrow `atan`), tag `11`
+(wide `atan`), and tag `7` for `piLit` (`a = 0`), `const1Lit` (`a = 1`) or
+`sol0Lit` (`a = 2`). -/
 def preC (nd : NNode 6) : Bool :=
   nodeOK nd &&
-    (decide (nd.op ≤ 6) || decide (nd.op = 10) ||
+    (decide (nd.op ≤ 6) || decide (nd.op = 10) || decide (nd.op = 11) ||
       (decide (nd.op = 7) &&
         ((decide (nd.a = 0) && jetEqB nd.lit piLit) ||
-         (decide (nd.a = 1) && jetEqB nd.lit const1Lit))))
+         (decide (nd.a = 1) && jetEqB nd.lit const1Lit) ||
+         (decide (nd.a = 2) && jetEqB nd.lit sol0Lit))))
 
 /-- Standard box set for an `NLICert6`. -/
 def certBox (cert : NLICert6) : Set (Fin 6 → ℝ) :=
@@ -235,13 +263,20 @@ noncomputable def const1SJet {cert : NLICert6} (ctx : NLCtx cert) :
     gridJetN (hCstN const1 const1V.toQI const1Mem ctx.D ctx.c ctx.wQ ctx.hc),
     const1Lit, stepCstN const1 const1V const1Mem ctx.hc⟩
 
-/-- Semantic step handling tags `0`–`6`, tag `10` (`atan`), and dual tag-`7` constants
-(`a = 0` → `Real.pi`, `a = 1` → `const1`). -/
+noncomputable def sol0SJet {cert : NLICert6} (ctx : NLCtx cert) :
+    SJet ctx.D ctx.c ctx.wQ :=
+  ⟨fun _ => sol0,
+    gridJetN (hCstN sol0 sol0V.toQI sol0Mem ctx.D ctx.c ctx.wQ ctx.hc),
+    sol0Lit, stepCstN sol0 sol0V sol0Mem ctx.hc⟩
+
+/-- Semantic step handling tags `0`–`6`, tags `10`/`11` (`atan`, narrow/wide), and the
+triple tag-`7` constants (`a = 0` → `Real.pi`, `a = 1` → `const1`, `a = 2` → `sol0`). -/
 noncomputable def sStepOf {cert : NLICert6} (ctx : NLCtx cert)
     (prev : List (SJet ctx.D ctx.c ctx.wQ)) (nd : NNode 6) :
     Option (SJet ctx.D ctx.c ctx.wQ) :=
   if nd.op = 7 then
-    if nd.a = 0 then some (piSJet ctx) else some (const1SJet ctx)
+    if nd.a = 0 then some (piSJet ctx)
+    else if nd.a = 2 then some (sol0SJet ctx) else some (const1SJet ctx)
   else stdStep cert ctx prev nd
 
 theorem hstepOf {cert : NLICert6} (ctx : NLCtx cert) :
@@ -252,35 +287,48 @@ theorem hstepOf {cert : NLICert6} (ctx : NLCtx cert) :
   obtain ⟨hok, hop⟩ := Bool.and_eq_true_iff.mp hpre
   by_cases h7 : nd.op = 7
   · have h7branch : ((decide (nd.a = 0) && jetEqB nd.lit piLit) ||
-        (decide (nd.a = 1) && jetEqB nd.lit const1Lit)) = true := by
+        (decide (nd.a = 1) && jetEqB nd.lit const1Lit) ||
+        (decide (nd.a = 2) && jetEqB nd.lit sol0Lit)) = true := by
       rcases Bool.or_eq_true_iff.mp hop with h6ab | h7c
-      · rcases Bool.or_eq_true_iff.mp h6ab with h6 | h10
-        · have h6' : nd.op ≤ 6 := of_decide_eq_true h6; omega
-        · have h10' : nd.op = 10 := of_decide_eq_true h10; omega
+      · rcases Bool.or_eq_true_iff.mp h6ab with h610 | h11
+        · rcases Bool.or_eq_true_iff.mp h610 with h6 | h10
+          · have h6' : nd.op ≤ 6 := of_decide_eq_true h6; omega
+          · have h10' : nd.op = 10 := of_decide_eq_true h10; omega
+        · have h11' : nd.op = 11 := of_decide_eq_true h11; omega
       · exact (Bool.and_eq_true_iff.mp h7c).2
     have hX : X = nd.lit := by
       simp only [evalStep, h7, Option.some.injEq] at h
       exact h.symm
-    rcases Bool.or_eq_true_iff.mp h7branch with ha0 | ha1
-    · obtain ⟨h0d, hlit⟩ := Bool.and_eq_true_iff.mp ha0
-      have ha0' : nd.a = 0 := of_decide_eq_true h0d
-      refine ⟨piSJet ctx, by simp only [sStepOf, if_pos h7, if_pos ha0'], ?_⟩
-      rw [hX, jetEqB_eq hlit]; rfl
-    · obtain ⟨h1d, hlit⟩ := Bool.and_eq_true_iff.mp ha1
-      have ha1' : nd.a = 1 := of_decide_eq_true h1d
+    rcases Bool.or_eq_true_iff.mp h7branch with ha01 | ha2
+    · rcases Bool.or_eq_true_iff.mp ha01 with ha0 | ha1
+      · obtain ⟨h0d, hlit⟩ := Bool.and_eq_true_iff.mp ha0
+        have ha0' : nd.a = 0 := of_decide_eq_true h0d
+        refine ⟨piSJet ctx, by simp only [sStepOf, if_pos h7, if_pos ha0'], ?_⟩
+        rw [hX, jetEqB_eq hlit]; rfl
+      · obtain ⟨h1d, hlit⟩ := Bool.and_eq_true_iff.mp ha1
+        have ha1' : nd.a = 1 := of_decide_eq_true h1d
+        have hne0 : nd.a ≠ 0 := by omega
+        have hne2 : ¬(nd.a = 2) := by omega
+        refine ⟨const1SJet ctx,
+          by simp only [sStepOf, if_pos h7, if_neg hne0, if_neg hne2], ?_⟩
+        rw [hX, jetEqB_eq hlit]; rfl
+    · obtain ⟨h2d, hlit⟩ := Bool.and_eq_true_iff.mp ha2
+      have ha2' : nd.a = 2 := of_decide_eq_true h2d
       have hne0 : nd.a ≠ 0 := by omega
-      refine ⟨const1SJet ctx, by simp only [sStepOf, if_pos h7, if_neg hne0], ?_⟩
+      refine ⟨sol0SJet ctx, by simp only [sStepOf, if_pos h7, if_neg hne0, if_pos ha2'], ?_⟩
       rw [hX, jetEqB_eq hlit]; rfl
   · have hs : sStepOf ctx prev nd = stdStep cert ctx prev nd := by
       simp only [sStepOf, if_neg h7]
-    have hop' : nd.op ≤ 6 ∨ nd.op = 10 := by
+    have hop' : nd.op ≤ 6 ∨ nd.op = 10 ∨ nd.op = 11 := by
       rcases Bool.or_eq_true_iff.mp hop with h6ab | h7c
-      · rcases Bool.or_eq_true_iff.mp h6ab with h6 | h10
-        · exact Or.inl (of_decide_eq_true h6)
-        · exact Or.inr (of_decide_eq_true h10)
+      · rcases Bool.or_eq_true_iff.mp h6ab with h610 | h11
+        · rcases Bool.or_eq_true_iff.mp h610 with h6 | h10
+          · exact Or.inl (of_decide_eq_true h6)
+          · exact Or.inr (Or.inl (of_decide_eq_true h10))
+        · exact Or.inr (Or.inr (of_decide_eq_true h11))
       · have h7' : nd.op = 7 := of_decide_eq_true (Bool.and_eq_true_iff.mp h7c).1
         exact absurd h7' h7
-    obtain ⟨S, hS, hSX⟩ := stdStep_sound_atan cert ctx prev nd X hok hop' h
+    obtain ⟨S, hS, hSX⟩ := stdStep_sound_atanW cert ctx prev nd X hok hop' h
     exact ⟨S, by rw [hs]; exact hS, hSX⟩
 
 /-- Concrete leaf positivity wrapper: `generalize` keeps `Fold` stuck during
@@ -293,6 +341,7 @@ theorem leaf_pos_of (cert : NLICert6) (ctx : NLCtx cert)
 
 #print axioms piMem
 #print axioms const1Mem
+#print axioms sol0Mem
 #print axioms hstepOf
 #print axioms leaf_pos_of
 
