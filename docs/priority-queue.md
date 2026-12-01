@@ -33,16 +33,16 @@
   （`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；
   口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
   入锥。债务轴看 SORRIED/AXIOM，不看树大小。
-- **SORRIED 453（2026-12-01 声明级，`lp-t11-shared`：`nliLp_4821120729`/`8631418063`/`8346775862` 三条 LP 债由 T11 同 id 已闭定理共享证明（桥形同 `nliLp_6184614449`，各 6 行）；前值 456（`52002892` fhb-sym-split））
-  = Assembly 453 + Text 0**；文件直挂口径 **450**（`Nli.lean` 423 + `NliKcblrqcSplit.lean` 27）。
+- **SORRIED 445（2026-12-01 声明级，`nli-reductions`：3 条 LP `181212899` 反演对 + 5 条 Ox n=3 严格包含派生，共 8 条声明由上游开放件派生真证（`sorryAx` 经上游传导）；前值 453（`lp-t11-shared`））
+  = Assembly 445 + Text 0**；文件直挂口径 **442**（`Nli.lean` 415 + `NliKcblrqcSplit.lean` 27）。
   构成：36 `nliRest*` + 4 `nliTsk*` + 4 直挂（`nliKcblrqcIneqDef` / `nliLpIneqs` /
-  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **408 未闭子债**
-  （184 Ox γ4 + 120 LP + 77 T11 + 27 Kc）+ 1 hLP；已真证子债 88 条
-  （46 Ox 线性 + 32 T11 + 7 LP + 3 Kc）。
-  **桩口径注（2026-12-01 non-LP fallback DEF-FIX + fhb-sym-split + 3 LP 共享桥后）**：机读台账 **450** =
-  36 rest + 4 Tsk + **2 条真实 `*Ids` 桩** + 408 子债；三条 VACUOUS 影子
+  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **400 未闭子债**
+  （179 Ox γ4 + 117 LP + 77 T11 + 27 Kc）+ 1 hLP；已真证子债 96 条
+  （46 Ox 线性 + 5 Ox 包含派生 + 32 T11 + 10 LP + 3 Kc）。
+  **桩口径注（2026-12-01 DEF-FIX + fhb-sym-split + LP 共享桥 + 8 派生后）**：机读台账 **442** =
+  36 rest + 4 Tsk + **2 条真实 `*Ids` 桩** + 400 子债；三条 VACUOUS 影子
   （Ox/Main/Pack）已退役。与本节「4 直挂 + 1 hLP」的关系为
-  **文件桩数 450 + 3 = 验收锥 453**——4 直挂与 hLP 非 `:= sorry` 桩，
+  **文件桩数 442 + 3 = 验收锥 445**——4 直挂与 hLP 非 `:= sorry` 桩，
   两条真实 `*Ids` 仍在文件桩内，**两种分解不可互换**。
   `python3 scripts/nli_debt_atlas.py --check` 即该校验（含 pq SORRIED 正则对账刹车）。
   **口径注（2026-11-30 编排者核对；同日 ERRATA 修正）**：本节 SORRIED（写注时 472；
@@ -84,9 +84,9 @@
 |---|---|---|
 | M0 / 根面与可达图 | **wt2A 后仓面 SORRIED 49 / AXIOM 585**（`1ec06b28`，2026-11-20；根面 589 HEAD 精确态复现于 `84c3b4b4` 后，§8 续1425/1428） | 所有落库后重跑仪器；数字只在本文件头和地图维护 |
 | M1a / Text 清债 | **完成：Text 0** | 不重开旧 Text 战役；历史矩阵见 §2.1d |
-| M1b / 接口 | hTC 0；**hNL 452（36 rest + 4 tsk + 4 直挂 + 408 未闭子债）+ hLP 1**（SORRIED 453 @`lp-t11-shared`；已真证子债 88 = Ox 46 线性 + T11 32 + LP 7 + Kc 3，直挂整件仍传导 sorry；记账链见文件头） | 主攻 nli 数学压缩；LP 独立处理 |
+| M1b / 接口 | hTC 0；**hNL 444（36 rest + 4 tsk + 4 直挂 + 400 未闭子债）+ hLP 1**（SORRIED 445 @`nli-reductions`；已真证子债 96 = Ox 46 线性 + 5 包含派生 + T11 32 + LP 10 + Kc 3，直挂整件仍传导 sorry；记账链见文件头） | 主攻 nli 数学压缩；LP 独立处理 |
 | M2 / 信任基座 | 585 定格；manifest 数据源/生成器钉定已完成 | 抽样 replay、Docker 一键复现与最终公理断言，重算窗口另批 |
-| M3 / 北极限 | **453 = 452 `nli*` + 1 hLP**（拆债 542 → Ox 46 → T11 32 → LP 7 → Kc 3；最新真证 `lp-t11-shared` 3 条 LP 共享桥；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
+| M3 / 北极限 | **445 = 444 `nli*` + 1 hLP**（拆债 542 → Ox 46 → T11 32 → LP 10 → Kc 3（+8 派生闭）；最新真证 `nli-reductions` 8 条派生桥；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
 
 ### 0.1 剩余债务边界
 
@@ -415,6 +415,8 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+
+- **2026-12-01（`nli-reductions` 收线落库 `4e2837be2`：8 条派生真证（3 LP 反演对 + 5 Ox 严格包含）；SORRIED 453→445；根面 589 / sha256 `b2b6ebff` 不变）**：① **来源**：`3e7023b92` 义务对称轮 2——`181212899` 三对 HIGH 反演对称（`ineq.hl:3275-3339` `dart_template_reverse`，swap `y2/y3`、`y5/y6`）与 Ox n=3 六对 strict subsumption（同 body、同坐标序、small ⊆ large）。② **LP 派生**：`nliLp_181212899_{0,2,4}` 由 `{1,3,5}` 在反演点实例化、`simpa [Kepler.Text.dihY_sym23P25]` 回写（盒同构逐字核过）；③ **Ox 派生**：`nliOx3q1h_n3_{i18,i38,i13,i10,i2}` 由 `{i16,i36,i11,i8,i0}` 经盒包含实例化（每对仅 y4 上界差，`linarith [h4h, mi_hminus_prop.1]` 收口；i18 另有 i40 覆盖未用）。④ **编排者亲闸**：改前两条代表桥探针 RC=0；主池 `Nli` 重建 rc=0 **250.26 s/11.83 GB，415 条 sorry 警告**（423−8）、0 error；`Assembly`/`Final` rc=0；落库后 8 条 `#print axioms` 全 = 标准三 + `sorryAx`（仅经上游开放件）；根面 **589 行 = 585 native + 标准三 + sorryAx，sha256 `b2b6ebffac…` 不变**。⑤ **台账**：atlas `442 + 3 = 445`、split_map `496 = 400 open + 96 closed`（96 = 46 Ox 线性 + 5 Ox 包含派生 + 32 T11 + 10 LP + 3 Kc）；义务图 445 节点/9 边；`--check` 全 PASS。⑥ **诚实口径**：这 8 条是**派生闭账**（证明体依赖上游未闭件，`sorryAx` 传导），不是 8 张独立证书；实际数学工作量压缩为 6 张 Ox large 证书 + 3 张 LP odd 证书（对称/包含对不再双发）。未闭子债 400。AXIOM 585 不变。
 
 - **2026-12-01（`lp-t11-shared` 收线落库 `2b3e462a`：3 条 LP 债由 T11 同 id 已闭定理共享证明；SORRIED 456→453；根面 589 / sha256 `b2b6ebff` 不变）**：① **来源**：`6c524aa7` 义务图 `existing_proof_candidate` 边（3 条：`nliT11_4821120729`/`8631418063`/`8346775862` → 同 id open LP）经查为**真免费件**——`lpIneqStatement_00{1,2,3}` 与 `mainEstimate_<id>` 的盒/结论逐字相同（`4821120729` 的 `eulerAX` vs `eulerAX_t11` 体同，defeq），且已有在树先例 `nliLp_6184614449`（同款支-形桥）。② **改法**：3 条 `:= sorry` 原地替换为 6–7 行桥（`unfold CertifiedIneqHolds lpIneqProp` → `rw [if_pos (by decide : "<id>" ∈ lpIneqIds)]` → intro → `exact nliT11_<id> … h1.1 h1.2 …`）；陈述零改动。③ **编排者亲闸**：改前探针三桥全标准三；主池 `Nli` 重建 rc=0 **249.54 s/10.59 GB，423 条 sorry 警告**（426−3）、0 error；`Assembly`/`Final` rc=0；落库后三条 `#print axioms` = **标准三**（0 `sorryAx`）；根面 **589 行 = 585 native + 标准三 + sorryAx，sha256 `b2b6ebffac…` 不变**。④ **台账**：atlas `450 + 3 = 453`（`450 = Nli 423 + KcSplit 27`；split_map `496 = 408 open + 88 closed`；`expect_top` 不变 42；`CLOSED_LP_T11_SHARED` 入册，已闭 = 46 Ox + 32 T11 + **7 LP** + 3 Kc）；义务图重生成 453 节点（450 open + 3 closed）/9 边——3 条 `existing_proof_candidate` 随闭账清零（v2a⇒a 与 3 条 shared_machine 边保留）。AXIOM 585 不变。
 
