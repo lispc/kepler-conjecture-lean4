@@ -71,6 +71,7 @@ import Kepler.Assembly.LpIneqProps
 -- nli A1 车道（2026-10-22）：rest 20 `FWGKMBZ` 的在库 G4 证书（605 分片 + Base，
 -- 205,418 叶；导出 `CFWGKMBZ_pos`）。证书模块自包含，不依赖 Assembly。
 import Kepler.Interval.Cases.CFWGKMBZ
+import Kepler.Interval.Cases.TaumD1Slot  -- sharp-exact-pilot-w1: nliT11_OMKYNLT_3336871894 真证接线（TM-hull 导数符号证书）
 -- nli A2-W2 车道（2026-10-30）：rest 9 `QITNPEA 3725403817` 的 G4 证书粘合
 --（964,984 叶 / 2,775 分片 + Base；`A2QITNPEAGlue`：ite 树 = atn2 逐臂桥 +
 -- `39/25 − dihY` 恒等式；导出 `nliRestQITNPEA3725403817_slot` 前提槽）。
@@ -3233,7 +3234,8 @@ theorem nliT11_8495326405 : mainEstimate_8495326405 := by
   linarith
 
 /-- mainEstimate 支 5/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_OMKYNLT_3336871894 : mainEstimate_OMKYNLT_3336871894 := sorry
+theorem nliT11_OMKYNLT_3336871894 : mainEstimate_OMKYNLT_3336871894 :=
+  Kepler.Text.mainEstimate_OMKYNLT_3336871894_proof
 
 /-- mainEstimate 支 6/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_5541487347 : mainEstimate_5541487347 := sorry
