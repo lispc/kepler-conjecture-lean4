@@ -1,5 +1,11 @@
 # Lean 4.36 迁移报告（MIGRATION-436）
 
+> **2026-12-01 换位注记（用户裁决）**：本报告描述的 4.36 默认世界已整体迁至
+**`lean/.lake-436`**（保留不删）；主仓默认池 = `lean/.lake`（4.32.2），
+`lean/lean-toolchain` = `leanprover/lean4:v4.32.2`，`lean/.lake-432` = 兼容符号链接
+→ `.lake`。4.36 世界恢复使用：`elan run leanprover/lean4:v4.36.0 -- lake …` 或临时翻
+lean-toolchain。下文「默认」字样均指 2026-11-27–12-01 窗口的历史状态。
+
 > 状态：**切换完成（2026-11-27）；Text 锥 868/868 全部编译通过，`textCapstone` 验收 = 标准三；
 > 2026-11-28 结构重构 + NLI P1 后为 885/885，见 §9**
 > （2026-11-27）。用户裁决：停掉 4.36 precompile / Tsk replay，直接升级 4.36；
