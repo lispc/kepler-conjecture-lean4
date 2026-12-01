@@ -1,6 +1,7 @@
 name = "kepler"
 # 2026-11-27 用户裁决：升级 Lean 4.36，默认构建 = Text-only 入口
-# （`Kepler.TextCapstone`，闭包 868 模块）。NLI / LP / Tsk / CertShards / tame-graph
+# （`Kepler.TextCapstone`，闭包 868 模块；2026-11-28 结构重构 NLI P1 后为
+# **885**，见 docs/MIGRATION-436.md）。NLI / LP / Tsk / CertShards / tame-graph
 # 等其余代码转为 legacy，保留源码与 target，但不再默认编译。
 defaultTargets = ["KeplerText"]
 
@@ -10,7 +11,7 @@ scope = "leanprover-community"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"   # 4.36 环境（2026-11-14 master+46）
 
 # 默认构建 target（defaultTargets 的唯一成员）：root = Kepler.TextCapstone，
-# 闭包 868 模块 —— 这是 4.36 下唯一允许的常规构建面。
+# 闭包 885 模块（2026-11-28 重构后口径）—— 这是 4.36 下唯一允许的常规构建面。
 # 验收语言仍是 `#print axioms Kepler.Assembly.textCapstone`（期望标准三、0 sorryAx）。
 [[lean_lib]]
 name = "KeplerText"
@@ -30,9 +31,10 @@ name = "Kepler"
 globs = ["Kepler.*"]
 
 # 验收 target（P0-1，4.32 artifact）：root = Kepler.Final，
-# 唯一验收语言 `#print axioms Kepler.the_kepler_conjecture_e2e` = 589（585 native
-# + 标准三 + sorryAx），闭包 9,137 模块。4.36 下同样不可全编；见
-# docs/wrapup/REPRODUCE.md §5 与 docs/MIGRATION-436.md。
+# 唯一验收语言 `#print axioms Kepler.the_kepler_conjecture_e2e`（**历史 legacy 口径
+# 589 = 585 native + 标准三 + sorryAx；现行锥内债务计数以 docs/priority-queue.md
+# 文件头为准，2026-12-01 起声明级 SORRIED 466**），闭包 9,137 模块。4.36 下同样
+# 不可全编；见 docs/wrapup/REPRODUCE.md §5 与 docs/MIGRATION-436.md。
 # 本 target 不进 defaultTargets（默认 = KeplerText）；全树构建仍被 AGENTS §4 禁止。
 # 静态自检：python3 scripts/check_acceptance_targets.py
 [[lean_lib]]

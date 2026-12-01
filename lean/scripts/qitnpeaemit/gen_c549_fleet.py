@@ -10,6 +10,14 @@ Every leaf is written as a complete file (no incremental editing / no regex): th
 whole text is re-emitted per leaf.  Read-only against the main repo.
 
 usage: python3 -I -B gen_fleet.py --leaves <c549_leaves_v2.json> --outdir <src> [--only idx]
+
+Data source (landed 2026-12-01, lane `repo-hygiene-exec-w1`): the v2 leaf table
+ships in-repo at `lean/scripts/qitnpeaemit/data/c549_leaves_v2.json`
+(sha256 c4388412a68502157ec59760368174e566e0d3715b9fc37ae0e14fd0028bb2d7,
+630,730 B).  Provenance: lane `c549-invguard-resplit-w1`
+(`~/c17_backup/lane_snapshots/c549-invguard-resplit-w1/c549_leaves_v2.json`,
+2026-11-30) — byte-identical copy; the 1,983-leaf fleet can now be regenerated
+from the repo alone.
 """
 import sys, os, json, argparse
 from fractions import Fraction as F

@@ -490,6 +490,56 @@ sync_snapshot()）；② **快照验证必须文件级（数量 + 字节 + SHA/m
 模块假阴性路径拼接 / 删目录看反 ls / farm 快照空目录误判已保护）；③ 长驻
 工具的状态与日志一律落 `~/c17_backup/`（durable），/tmp 只放可重生产物。
 
+**PR-72 池卫生：落库 mv/del 模块路径后池 olean 钉死 + 新树零 olean + 顶层裸
+import 件缺池 ⇒ plain-lean 岛不可入**（2026-12-01 `repo-hygiene-review-w1` 实证；
+当日 ≥4 车道独立命中，登记入册车道 = `repo-hygiene-exec-w1`）：
+
+- **现象（两类签名）**：
+  ① **池内 olean 建于模块移动/删除之前**：`.lake-432` 池的 `Jet6/Sem/Steps`
+  等 olean 建于 `998df1ec`（顶层 `Wt0MatanData` 迁入 `Wt0W/`）之前，import
+  记录仍钉已删除的顶层模块 ⇒ 任何 plain-lean 岛内复编在 `AccKit.lean:34` 报
+  `unknown module prefix 'Wt0MatanData'`；对「源码新、olean 旧」的 stale 件
+  （`AtanN`/`Sound`/`SegKit`/`Jet6`/`Wt0MatanData` + `Wt0W/` 34 件，共 38）
+  则报 unknown id——**stale olean 比缺 olean 更毒**（错误信息把定位引向假模块名）。
+  ② **新落库树池内零 olean + 顶层裸 import 件缺池**：11-29→12-01 落库面
+  `NLI6/T11Pilot` 379 + `NLI6/C549` 1,983 + `C549G5/C549W1` 21 + NLI6 顶层
+  25 ≈ **2,408 个 olean 缺**；顶层 `CellSound.olean`（源在 `lean/` 顶层、被
+  `NLI6/Cell6.lean:18`/`AccKit.lean:35` 裸 `import CellSound`）在 4.32 池不存在
+  ⇒ 岛协议第一跳即死。
+- **当日命中（≥4 次独立，互不知情）**：`nli6-jet6f-pilot-w1/DELIVERY.md:58`
+  （"main `.lake-432` pool cannot be imported with plain lean"）；
+  `nli6-import-slim-w1/Evidence.md:98-100`（被迫 HEAD-fresh 链重建）；
+  `repo-hygiene-review-w1` 10:29 从零复现（其第二探针同时再踩 PR-9 前半）；
+  另有第三车道由编排者转述。
+- **根因**：池是**时点快照，不是 HEAD 的函数**——落库 commit 只改 git 树、
+  池不跟着变；mv/del 类落库（`998df1ec`）没有伴随「池失效清单」，旧 olean
+  留在池里形成钉死 import 边。
+- **三查对策（开池/收线各跑一遍）**：
+  ① **开池先核对建池 HEAD**：开工第一动作记「新鲜度锚」——任一最近落库代表
+  模块的源 mtime vs 池内 olean mtime（或直接向编排者问池基线 commit）；
+  不对 HEAD 的池不直接用，走 CoW 克隆 + 按消费面增量补编（`cp -Rc` 复制式，
+  PR-36 纪律）。
+  ② **叶闭包 import 面复编抽查**：岛内正式编译前先抽 **1 个最深消费叶**
+  （不是 kit 件）做 `lean -o /tmp/x.olean <叶>` 探针——kit 件全绿 ≠ 叶可编
+  （stale 边藏在叶的传递闭包里；review 车道实测整链从当前源 4.32 干净复编
+  ≈40 CPU·s，叶级 ≈9.3 s/片，补编成本低）。
+  ③ **QUEUE/收线 DONE 标记核验**：凡依赖「池已修好」的收线声明，必须附链
+  健康探针证据（代表叶 `lean -o` rc=0 + 编排者亲跑 `#print axioms`），
+  不接受口头 DONE。
+- **编排者侧配套**：① mv/del 模块路径的落库 commit 在 message 附**池失效
+  清单**（哪些 olean 变孤儿/钉死、哪些新树段池内为零）；② 收线步加一次链
+  健康探针；③ 指定共享 HEAD-faithful 基池（jet6f/import-slim 系 CoW 克隆池
+  `pool432`）为车道克隆源，池修复降级为例行维护。
+- **同族条目（不同根因）**：PR-9（LEAN_PATH 首个 Kepler entry 独占解析）、
+  PR-69（扁平 olean 回灌错位）、PR-36（复制式池禁 symlink）。本条是**时点
+  漂移**（池内容对 git HEAD 过期），不是路径映射或解析规则问题。
+- **§7.1 晋升/降级建议（`repo-hygiene-exec-w1` 提议，§7.1 本体不动，编排者
+  终审）**：本条两周内 ≥4 车道独立命中（超 ≥2 门槛）且属池级基础设施事故，
+  **够格晋升 AGENTS §7.1**；§7.1 满 20 条须顶掉一条，建议顶掉候选 =
+  **§7.1-20（锁纪律：禁 exec 起 lean）**——事故源已被 PR-37 全文吸收、触发面
+  （手写脚本 exec 起 lean）由编排者统一脚本规避、近两周零复发；备选候选 =
+  §7.1-18（tactic 块行首 `-` bullet，纯编辑语法面、低频）。二选一留终审。
+
 ## E. 数学认知陷阱
 
 **PR-58 `Set (Fin n → ℝ)` 域构造与假设传递五则**（2026-11-24

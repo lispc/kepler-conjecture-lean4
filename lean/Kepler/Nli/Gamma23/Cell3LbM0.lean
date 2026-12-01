@@ -1,6 +1,7 @@
 /-
 Kepler.Nli.Gamma23.Cell3LbM0 — the **`m = 0` half of the pocket assembly**, which is
-missing in `Pocket.pocket_g23_of_data` (lane `gamma23-solidangle-w1`, unlanded).
+missing in `Pocket.pocket_g23_of_data` (lane `gamma23-solidangle-w1`, landed
+`cba1c50d` as part of the gamma23 Phase 1 batch).
 
 `Pocket.pocket_g23_of_data` takes, unconditionally,
 
@@ -19,6 +20,14 @@ no `lU` is needed at all.
   `Pocket.pocket_g23_of_data`, with the `lU`/`lU'` hypotheses removed).
 
 This does not change any landed statement; it adds the missing case.
+
+## ERRATA (2026-12-01, comment-only; lane `repo-hygiene-exec-w1`)
+
+The original header note "unlanded" was a lane-side snapshot remark and is
+stale: this file landed with the gamma23 Phase 1 batch (`cba1c50d`).  Any
+quantitative figure for the pocket assembly follows pq §1
+(`gamma23-solidangle-w1`, then `gamma23-quartic-w1` ERRATA ×4), not older
+docstring drafts.
 
 No `axiom` / `sorry` / `admit` / `native_decide`.
 -/

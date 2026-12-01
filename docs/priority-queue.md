@@ -39,11 +39,13 @@
   `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **420 未闭子债**
   （184 Ox γ4 + 126 LP + 80 T11 + 30 Kc）+ 1 hLP；已真证子债 76 条
   （46 Ox 线性 + 29 T11 + 1 LP）。
-  **桩口径注（`nli-debt-atlas-w1`，2026-11-30）**：机读台账 472 = 37 rest + 4 Tsk +
-  **5 `*Ids` 桩** + 426 子债；与本节「4 直挂 + 1 hLP」总额同、成员不同（4 直挂由
-  `*Ids`/子债装配、hLP 为 `:= by sorry`，均非 `:= sorry` 桩）——**两种分解不可互换**。
-  `python3 scripts/nli_debt_atlas.py --check` 即该校验（含 pq 472 正则对账刹车）。
-  **口径注（2026-11-30 编排者核对；同日 ERRATA 修正）**：本节 472 是**验收锥**
+  **桩口径注（`nli-debt-atlas-w1`，2026-11-30；2026-12-01 随 466 重钉）**：机读台账
+  466 = 37 rest + 4 Tsk + **5 `*Ids` 桩** + 420 子债；与本节「4 直挂 + 1 hLP」总额同、
+  成员不同（4 直挂由 `*Ids`/子债装配、hLP 为 `:= by sorry`，均非 `:= sorry` 桩）——
+  **两种分解不可互换**。
+  `python3 scripts/nli_debt_atlas.py --check` 即该校验（含 pq SORRIED 正则对账刹车）。
+  **口径注（2026-11-30 编排者核对；同日 ERRATA 修正）**：本节 SORRIED（写注时 472，
+  现行 466）是**验收锥**
   （根面/`textCapstone` 证明项）口径。全树源码 stub ≈**20.25k** = **19,314** LP 叶骨架
   （`Kepler/Text/LP/LPLeafRoot*`，deferred-compute、未建 olean、不在 Text capstone
   闭包）+ **444** Text 锥声明（官方 `scripts/sorry_census.py` 口径；**此前本注写的
@@ -53,7 +55,8 @@
   （`#print axioms` 标准三），**不是源码 token 数**；Text 444/371/115 均不在验收锥内，
   闭合/删除不改根面。
   记账链：46（`dfa7d044` wt0 真证）→ 542（`088cc10c` 四直挂拆 496 具名子债，粒度细化
-  零新增）→ 496（`6ed400a5` Ox 46 线性）→ 491（`c25ef645` T11 5）→ **472**（本件：`t11-engine-leaf-w1` T11 ENGINE-LEAF 19）。
+  零新增）→ 496（`6ed400a5` Ox 46 线性）→ 491（`c25ef645` T11 5）→ 472（`t11-engine-leaf-w1` T11 ENGINE-LEAF 19）→
+  471（`7a948d74` G5 `nliLp_5490182221` 真证）→ **466**（`9d9fc63a` T11 切片 A 5 条真证，现行）。
   历史：47（`d579b5ea`/RQWUDDU）、48（2026-11-26 wt1 真证；2026-11-27 仪器确认）；
   `nliCell3*` 已全闭（sqrt8 / wt2A / wt1 / **wt0**）。
 - 根面 **589 = 585 native + 标准三 + `sorryAx`**；基座 585 未动。wt2A 已闭只减 sorry 源（50→49）。**2026-11-23 池归零后编排者亲跑复现 589 同集（585/585 在册、UNEXPECTED 仅 `sorryAx`；续1425）。**
@@ -80,13 +83,16 @@
 |---|---|---|
 | M0 / 根面与可达图 | **wt2A 后仓面 SORRIED 49 / AXIOM 585**（`1ec06b28`，2026-11-20；根面 589 HEAD 精确态复现于 `84c3b4b4` 后，§8 续1425/1428） | 所有落库后重跑仪器；数字只在本文件头和地图维护 |
 | M1a / Text 清债 | **完成：Text 0** | 不重开旧 Text 战役；历史矩阵见 §2.1d |
-| M1b / 接口 | hTC 0；**hNL 471（37 rest + 4 tsk + 4 直挂 + 426 未闭子债）+ hLP 1**（SORRIED 472 @`t11-engine-leaf-w1`；已真证子债 70 = Ox 46 线性 + T11 24，直挂整件仍传导 sorry） | 主攻 nli 数学压缩；LP 独立处理 |
+| M1b / 接口 | hTC 0；**hNL 465（37 rest + 4 tsk + 4 直挂 + 420 未闭子债）+ hLP 1**（SORRIED 466 @`t11-fastwin-fleet-w1` 切片 A `9d9fc63a`；已真证子债 76 = Ox 46 线性 + T11 29 + LP 1，直挂整件仍传导 sorry；记账链 472→471→466 见文件头） | 主攻 nli 数学压缩；LP 独立处理 |
 | M2 / 信任基座 | 585 定格；manifest 数据源/生成器钉定已完成 | 抽样 replay、Docker 一键复现与最终公理断言，重算窗口另批 |
-| M3 / 北极限 | **472 = 471 `nli*` + 1 hLP**（拆债 542 → Ox 46 → T11 5 → T11 ENGINE-LEAF 19，@`t11-engine-leaf-w1`；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
+| M3 / 北极限 | **466 = 465 `nli*` + 1 hLP**（拆债 542 → Ox 46 → T11 5 → T11 ENGINE-LEAF 19 → G5 LP 1 → T11 切片 A 5，@`t11-fastwin-fleet-w1` `9d9fc63a`；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
 
 ### 0.1 剩余债务边界
 
-- **hNL**：48 条。逐条路线和已证负结果以 [`nli-campaign.md`](nli-campaign.md) 为准；
+- **hNL**：现役计数不再在本节存数——SORRIED 总额与构成（2026-12-01 起 466 = 37 rest +
+  4 tsk + 4 直挂 + 420 未闭子债 + 1 hLP；旧注「48 条」为 2026-11-27 基线 AR 快照，
+  已被 11-30 拆债改记账粒度，两种分解不可互换）一律以**本文件头**为准。
+  逐条路线和已证负结果以 [`nli-campaign.md`](nli-campaign.md) 为准；
   当前新侦察集中在二阶代数凹性、同盒联合包络、Bernstein 后端。
 - **hLP**：`lpArchiveCertificatesDebt`，待证 42,889 条 bound 叶（189 infeasible 已闭）。
   **现有 bound 叶已经使用 `Y/D` 对偶向量 + `checkDualCMTF` 弱对偶检查 + `by decide`**；
@@ -100,6 +106,9 @@
 证明车道施工期间主仓 tracked 零改动；编译走 3 槽信号量 + guard 护栏（≤3 lean ∧ ≤24 GB ∧ pressure<2）。
 每车道仍 ≤1 Lean，车道快照在 `~/c17_backup/lane_snapshots/<lane>/`。历史在飞表原文见
 [`history/priority-queue-inflight-2026-11-26.md`](history/priority-queue-inflight-2026-11-26.md)。
+**表头约定（2026-12-01，repo-hygiene-exec-w1）**：同车道收线时把发车行**原位改写**为
+完成态，不另起第二行；同名两行只允许「发车行 + 收线行」时序留痕且状态不得互相矛盾
+（本日已删 `t11-bfarm-pilot-w1`、`wkguesb-scope-pilot-w1` 两条收线后遗留的过期在飞行）。
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
@@ -245,7 +254,6 @@
 | `t11-aglue-w1`（T11 A-粘合批） | **在飞（2026-11-30 发车；用户明批「A-粘合：能做也做」；≤1 Lean；**4.32**；快照 `~/c17_backup/lane_snapshots/t11-aglue-w1/`）** | inventory 处置路线 `A-粘合` 桶（19 prep 形在库 + 1 原形在库，排除已消费的 `4717061266`）：逐行核对证书覆盖 → 共享 y2x 平方桥（或逐条小桥）→ 装配接线（`nliT11_<id>` 陈述冻结仅换 proof）。已知证书 `C2125338128M`/`C9368433105`/`C8631418063` 等在 `Interval/Cases/`。能闭几条闭几条；UNRESOLVED 列卡点；禁动 T11Glue（20 条已吃完）。目标：85 条 T11 直挂 sorry 实数减少 |
 | `c549-cover-tree-1983-w1`（C549 G5 前置：1,983 叶 cover 树） | **完成+落库 `d149eaab`（2026-11-30；编排者 4.32 闸亲验：18/18 rc=0、单件 4.6–6.0 GB、亲跑 `#print axioms` root_covers/root_covers_full/shard_covers 全标准三；快照 SHA 175/175、0 symlink；4.36 复核 18/18 由 lane GATE 供证）** | 纯新增 18 模块 `NLI6/CoverTree1983/`（Base + Shard0000..1111 + Root，+5,918 行）：depth-4 x 空间 shard 盒（切于 6469/1250，(63/25)²=3969/625 精确换位）+ 满二叉中点 trie + `shard_coversB := rfl` kernel 归约 + `root_covers_full`（1,983 逐叶抽象假设 → 根盒 `[4,3969/625]^6`；叶假设 Fin 维 = 各 shard 叶数 147/138/171/116/168/113/150/96/119/186/106/101/106/99/92/75）。**两个探针抓出的修复**：① leafB chunked-array 布局破 `maxRecDepth` 墙（≥92 叶单数组 `getElem` N 深递归爆默认预算；≤16 元素 chunk 后归约深度 ≤16——纯数据布局，零 set_option）；② Root 骨架叶层误写 depth-3（`#eval coversB`=false 判明数据 bug）修正为 depth-4 + 生成器断言。Python 数据校验 C1–C10（精确有理：16 盒=v2 depth-4 切分、零内部重叠、体积精确分划和=根体积）。**回灌**：`.lake-432` 补 NLI6 18 + Wt0W 57 + Wt0JetKit shim + Cover6（port-fix 池早于 Cover6 落库故缺）+ CoverTree 18 = 93 oleans、0 symlink；主池直探 Root `#print axioms` 标准三 rc=0（自足验证）。**G5 仅余 G4 叶舰队** |
 | `t11-aglue-w1`（T11 A-粘合批） | **完成：0 新闭——工单桶已被当日 `786332a9` 恰好消费（2026-11-30 收线；审计-only；快照 SHA 全过、0 symlink；主仓零改动）** | **头条：A-粘合桶 20/20 已闭**——19 条 prep 形 = `t11-engine-leaf-w1`（`786332a9`）内联 legacy T11Glue 恰好消费的那 19 条；第 20 条 `4717061266` = `c25ef645` 消费。open 集 85 条核对无 A-粘合残留（抽查全部为 B-farm 路线）。**工单前提陈旧根因**：inventory 处置列未随 786332a9 回写。**车道交付 = 对账凭证**：四层逐行审计 20/20 MATCH（bank 陈述 docstring 行号与 inventory 逐字一致；20 证书全在库、dyadic 盒解码后为 bank 盒外包裹；wiring 1:1 无错接、体内零 sorry）；共享 y2x 平方桥确认为已共用形态（`boxMem <cert>Box ![y1*y1,…]` + heval 胶水；`cayleytr0` 为 9→6 变元特化）；4.32 岛探针 **20/20 `#print axioms` 标准三**（编排者可复跑 `scripts/run_probe.sh`）。`patch.diff` = 0 字节占位（无可 patch，非 PR-71 缺陷）。**勘误**：inventory 第 8 列 20 行已由编排者回写「已消费(786332a9/c25ef645)」。**T11 剩余 85 条全部为 B/C-farm 路线**（52 直发 + 35 模板族 + 2 prep 桥），无更多在库免费资产 |
-| `t11-bfarm-pilot-w1`（T11 B-farm 直发标定 pilot） | **在飞（2026-11-30 发车；用户明批「先 1 条 B-farm 直发标定 pilot：发」；≤1 Lean；**4.32**；快照 `~/c17_backup/lane_snapshots/t11-bfarm-pilot-w1/`）** | 52 条直发桶选 1 条**中位复杂度**代表条目全程走通：farm 发射器（区间/B&B，带 inv 跨零守卫）→ 4.32 叶编译 → 粘合 bank → （全覆盖则接线 `nliT11_<id>`，bonus 85→84）。**首要产物 = CALIBRATION.md**：叶数、逐叶成本分布、发射器耗时、总 CPU·h + 其余 51 直发投影公式 + 35 模板族单独外推（注明假设）。对照锚 = C549 1,983 叶 ≈ 8.5 CPU·h ≈ 15.4 s/叶。certtm 保持 hold（区间/B&B 不动 certtm；若必须动 = 路线前提错，停下报告）。复用 C549 发射器/cover 树 API/mv2 搜索先例；叶爆量则 PAUSE_COST 不判数学 |
 | `t11-bfarm-pilot-w1`（T11 B-farm 直发标定 pilot） | **完成+落库 `0ecb941e`（2026-11-30 收线；117 模块 +27,251 行纯新增，T11Pilot/；编排者闸：去重后 Leaf55 重编 rc=0 + 亲跑 `#print axioms` `mainEstimate_7881254908_proved`/`bank_bridge`/`leaf_target_pos` 全标准三；快照 SHA 148/148、0 symlink；certtm hold）** | **选条与对账**：52 直发行中 4 条已被 `c25ef645` 消费 ⇒ 实际 open 48；选中 **`7881254908`**（中位复杂度 idx 20/48、5 自由维（众数组）、`taum` 算子、`max|atan arg|=0.565`）。**标定（110/110 全闭 @4.32）**：搜索 23.76 s（110 叶/109 splits/深 8/0 未闭，C1–C10 体积分划=1.0）+ 发射 10.70 s（149 节点 taum DAG：3 atan/6 sqrt/4 inv）；叶编译 **median 38.03 s / 7.07 GiB**（双峰：对称叶 20.8 s vs 非对称 39.2 s）；基建 7 模块仅 1.4%（形状泛型 `AlignP` 一次折 149 节点模板）；**单条全成本 1.1633 CPU·h**。**双锚收敛**：7881254908 Lean/HOL-azure = **54×**（C549 锚 45.7–70.5×）。**投影**：余 47 直发 = **3,382 CPU·h**（带 2,344–4,692，~494k 叶，3 槽 ~47 墙日）；**快赢片 = 最便宜 28 条 ≈190–210 CPU·h ≈ 2.6–2.9 墙日**（重头 10 条占 80%）；**35 模板族未加速 = BUDGET_EXHAUSTED**（119,260 CPU·h central，3.8–6.8 墙年——需降精度网格/checker 提速/分布式，非数学 NO-GO）。**新前置（Lean 侧）**：`AtanN.lean` 缺 |t|>1 倒数分支——28/33 含 atan 的 open 直发 + 35/35 模板条目需要。**共 import 阻塞已解**：`Wt0MatanData` 双声明撞名（Jet6 vs BankWt0W 17 FQN）→ 编排者去重 `998df1ec`（18 NLI6 独有块并入 canonical + Jet6 repoint + 删顶层杂件；重名以 bank 验证版为准）；wiring_nli.diff（85→84，2 行）已解锁、留 fleet 批。`.lake-432` 缺 `CellSound.olean`（顶层 `Wt0MatanData.olean` 随删件失效）待回灌 |
 | `atann-wide-w1`（Lean AtanN |t|>1 倒数分支） | **在飞（2026-11-30 发车；用户明批「AtanN |t|>1 倒数分支：发」；≤1 Lean；**4.32**；certtm hold；快照 `~/c17_backup/lane_snapshots/atann-wide-w1/`）** | T11 标定确定的 Lean 侧前置：`AtanN.lean` 纯新增 wide 节点（`stepAtanNWide` 等）——value 通道 `arctan t = ±π/2 − arctan(1/t)` + 有理 π/2 包络（优先复用 B4 的 `half_pi_mem`/`atnPtLo/atnPtHi`），一阶/二阶界 = `atnWideB` 数学（R>1: `min(1/(1+r2), 13/20)`）；`emit_leaf_v2.py` 通道 wide 选择 + 镜像逐位 parity。**E2E GO 闸 = 一片 arg 盒超 |1| 的真实条目叶**（T11 `taum+mud/flat` 单 cell，max_arg 1.009）kernel 标准三。解锁对账 = 28/33 直发 + 35/35 模板条目。纯新增；必须改既有 AtanN ⇒ 停呈 DEF-FIX。注意去重后状态（`998df1ec`：Jet6→canonical，顶层杂件已删，NLI6 链下游 olean 需按依赖序重编） |
 | `atann-wide-w1`（Lean AtanN |t|>1 倒数分支） | **完成+落库 `68643172`（2026-12-01 收线；编排者 4.32 闸：AtanN/Sound rc=0 + 亲跑 `#print axioms` ×3 新定理全标准三 + in-module 8 条审计全标准三（既有 4 条逐字不变）；快照 SHA 93/93、0 symlink；patch apply PASS 于 `f9026058`）** | **AtanN.lean +640/−0**：宽值端点 `atanPtLoQR/atanPtHiQR`（倒数归约 + 本地重证 `halfPi_memR`）+ `atanValueWide_mem`（**无侧条件**）+ second 通用帽（13/20 ≥ 3√3/8、1/(1+r2)、紧界抽取）+ `atanWideBQR`/`atanSecondWide_mem` + 宽盒 `atanBoxWideOfC/B` + 数据步 `dAtanWide` + **`stepAtanNWide`**；narrow tag-10 语义零变化。**Sound.lean +68/−0**：evalStep/stdStep **tag 11** 分支 + `stdStep_sound_atanW`（op≤6 ∨ =10 ∨ =11）；T11Pilot/AlignKit 3 行 tag 枚举强制面（陈述零变化）。**E2E（真实条目）**：T11 B-farm `4887115291`（dih_y_only，max_arg=1.833）角 cell、89 节点 DAG 含 1 个 tag-11、slack +0.804、decide+kernel rc=0 标准三；parity 17/17 逐位（坑：QR 盒字面量偏移分母 ⟨n,d⟩=n/(d+1) 已修）；回归 Leaf69 + C549CornerLeaf rc=0。**解锁 63 条 T11 条目**（28/48 open 直发 + 35/35 模板族）。移交：taum+mud/flat 需重建 mud/flat AST（归 B-farm 工单）；repo `.lake-432` NLI6 链 stale 仍在（后续 NLI6 车道自带重编）；t11 pilot 旧发射器须换主仓镜像（防影子 assert 已置） |
@@ -254,7 +262,6 @@
 | `atn-box-wide-w1`（checker kit B4：arctan wide 盒变体） | **完成+落库 `48bb13b5`（2026-11-30 收线；编排者 4.32 闸亲验：kit rc=0 8.83 s/3.4 GB、0 sorry、亲跑 `#print axioms` ×6 新审计全标准三、既有 30 条审计逐字不变（0-deletion）；快照 SHA 30/30、0 symlink；patch apply PASS 于 `8bbcf878`）** | `QitnpeaKit6.lean` **+382 行纯新增**：`atnUnaryBoxWide`（无 `hR1`）——值通道 range-reduction `arctan t = π/2 − arctan(t⁻¹)` + 有理 π/2 包络 `half_pi_mem` + 四分支紧点包络 `atnPtLo/atnPtHi`；second 通道 `atnWideB`（R≤1 取 `min(2R/((1+R²)(1+r2)), 13/20)`；R>1 取 `min(1/(1+r2), 13/20)`；13/20 ≥ 真上确界 3√3/8）。镜像 `jet6_v2.py`（+52/−1，逐盒 narrow/wide 选择，narrow 语义零变化）+ `emit_leaf_v2.py`（+161/−30 宽盒发射面）；parity 17/17 逐位 diff=0。**E2E GO**：WKGUESB case-140 忠实搜索**全闭 288 叶/深 17/0 未闭**（基线 3,125 未闭；154 s 收敛）；f_gamma 构建剩余 3 个最深对角 cell 的 blocker 已**不是 atn** 而是 **sqrt 通道跨负**（`sqrt_box` isqrt 断言，mv2 缺口 2，新工单候选）；QITNPEA 13/13 atn-blocked 叶解锁（slack +0.0151～+0.0318）；回归 C549CornerLeaf 重编 rc=0 标准三。**mv2 移交项 2 结案**；WKGUESB 路线 atn 前置消除 |
 | `sqrt-crosszero-w1`（WKGUESB blocker：sqrt 跨负通道） | **在飞（2026-11-30 发车；用户明批「发」；≤1 Lean；**4.32**；certtm hold；快照 `~/c17_backup/lane_snapshots/sqrt-crosszero-w1/`）** | B4 判定的最后前置：case-140 的 3 个最深对角 cell 构建败于 `sqrt_box` isqrt 断言（实参区间跨零）。路线候选：(a) 守卫+细分（实参切 `[ε,·]`，一阶界 1/(2√ε)）；(b) 对角 sqrt 差有理化换形；(c) 三支证书（`Wt0MatanNegSound` 先例）。数学约束先立后动：sqrt 在 0 导数无界 ⇒ 触零区间无有限 C² 包络；最深处 ε 不可有理可达则换形是唯一活路（如实报）。**E2E GO 闸 = f_gamma 全 cell 构建通过 + 帽 64 根盒 0 未闭**（对照 B4 基线 288 叶/154 s）。纯新增形态（B4 同款）；必须改既有定义 ⇒ 停下呈 DEF-FIX |
 | `sqrt-crosszero-w1`（WKGUESB blocker：sqrt 跨负通道） | **完成：E2E GO——落库 `860e488e`（2026-11-30 收线；编排者亲复跑 E2E：**290 叶/深 17/未闭 0/156 s** 与 lane 一致；快照 SHA 53/53、0 symlink；patch 3 hunks apply PASS；Lean kit 零改动 rc=0 + 10 条声明标准三；certtm hold）** | **修复 = 工单方案 (a) 守卫+分裂，纯镜像**：`jet6_v2.py` +32/−0（`SqrtCrossZero`/`InvCrossZero` 守卫 + j_sqrt/j_inv 四通道；叶规则 = 任一析取构建失败 ⇒ 强制分裂）。**诊断（含 B4 勘误 ×2）**：真失败 cell = **2 个**（root + 1 个 depth-1；B4 的「3 个最深对角」系 instr 脚本把 root 双计）；跨零纯系 mul 子节点通道 slop（VB [−546,10586] vs 真值 5020 严格正；DELTA 认证盒 [38.81,504.77] 严格正）⇒ 分裂 2 层即 discharge；B4「需 sqrt 域推理/换形」猜测证否——**kit 不可能加宽变体修复**（`hComp6` 强制 `Ib ⊇ VBq6`，跨零 VB 下 sqrt UnaryBox 原理上不存在）。**姊妹雷实锤**：pre-guard 镜像 `IV.inv` 在 `inv(sqrt(4·x1·DELTA))` 处**静默构建符号翻转垃圾区间**（全树 27 处）——已封堵；B4 口径审计 = **0/288 叶消费过跨零通道** ⇒ B4 判定全部 sound。parity 0 mismatch；QITNPEA 13/13 逐位一致（复现须取 git `48bb13b5^` 的 jet6_v2——B4 快照已被宽版覆盖）。**mv2 缺口 2 结案；WKGUESB route B 前置全清**，下一件 = 全 case 族 scoping/证书族发射（待批） |
-| `wkguesb-scope-pilot-w1`（WKGUESB route B：scoping + 单 case pilot） | **在飞（2026-11-30 发车；用户明批「发」；≤1 Lean；**4.32**；certtm hold；快照 `~/c17_backup/lane_snapshots/wkguesb-scope-pilot-w1/`）** | Phase 0 scoping：前台陈述→bank→case 族全景（对照原版 234 split 子案）+ **route theorem 缺口清单**（route B 尚无归约定理，对照 `Gamma4SharpRoute:76` 形态）。Phase 1 pilot = case-140 全链（搜索记录 `wkguesb_guard_leaves.json` → `emit_leaf_v2` 发射 → 4.32 逐叶 kernel 标准三 → case 装配定理）+ 单价标定。Phase 2 全族排产表（叶数/CPU·h/3 槽墙钟）+ fleet 工单草案；投影 >5 万叶则 PAUSE_COST 给缩小方案。本车道**不接线** Nli.lean（接线留 fleet 后收尾批）。镜像必须用 git HEAD 版 `jet6_v2.py`（含跨零守卫） |
 | `recon-rcyd-iyou-sym-w1`（Tsk route C + D 双侦察） | **在飞（2026-11-30 发车；用户明批「都发」；零 Lean（≤2 探针/对象）；快照 `~/c17_backup/lane_snapshots/recon-rcyd-iyou-sym-w1/`）** | 对象 1 = `nliTskRIBCYXUsym`（route C，原版 7.49 CPU·h/96 子案，8 析取，从未侦察）；对象 2 = `nliTskIYOUOBFsym`（route D，原版 11.37 CPU·h/80 子案，与 sharpv2 同族——重点判定是否换盒孪生、8 槽复用面、L23 同族缺口）。产出 = 各自陈述→bank 全链图 + 资产复用地图（file:line）+ route theorem 缺口 + 逐槽 GO/NO-GO + 闭合车道拆解。方法对齐 route A recon（当时发现半场在库） |
 | `recon-rcyd-iyou-sym-w1`（Tsk route C + D 双侦察） | **完成：双双 GO（2026-11-30 收线；零 Lean 零 certtm（纯 mpmath 复用 `sym-face-math-w1` 仪器）；快照 SHA 13/13、0 symlink、主仓零改动）** | **对象 1 route C `nliTskRIBCYXUsym`（Nli.lean:740）：GO，比 sharpv2 更简**——①全盒方向和槽 `g2+g3+g5+g6 ≥ 0` min **+0.1794**（n=300+64 角，argmin 在角）；②2D face 值证书 `0 < γ4(y1,2,2,y4,2,2)` min **+8.2338e-5**（= campaign §9.4 网格主支逐位吻合；薄区贴角，dy4=+0.04 已 +3.1e-3）；③压平面 = 等速对角压 (y2,y3,y5,y6)→(2,2,2,2)（≤4 轮 `monotoneOn_of_deriv_nonneg`），9 析取一支不碰；④**整盒 branch-1 纯**（9⁶ 普查 0/531,441）⇒ **完全避开 arctanK 包络墙**；⑤手写 Lean ≈430–670 行 + 证书发射 [EST] 60–490 CPU·h vs 农场 ≥2,010 ≈ **4–30× 便宜**。**对象 2 route D `nliTskIYOUOBFsym`（:723）：条件 GO**——方向和槽 `g3+g5+g6 ≥ 0` min +0.2447 + 3D slab 值证书 `{shorts=2}` min **+1.3125e-4**（= campaign 吻合）；slab 含 off-branch 细胞（13³ 普查 119/2,197）⇒ 撞 rung-128 包络墙——**rung-2048 修复用户已批（同 sharpv2 L23 批文，批一个修两件）** ⇒ 前置已满足。**关键否证**：「sym=sharpv2 换盒孪生」仅架构孪生（explicit-premise 路线定理形/叶机制/接线 hunk 复用），**8 槽 0 条直接复用**（sym 盒短轴全宽 ⇒ 单轴偏导实测变号，逐条搬迁必死）；有效孪生 = 方向和槽+压平面+低维值证书；旧 600–1,200 行口径作废（两件都不需排序/case-JSON 机制，主支全盒采样 0 负点）；R3 切维持 NO-GO。**前置**：certtm/bb_arb 发射批文（待用户）；rung-2048（已批）；4.36 batteries 钉嵌套（已裁定）。建议 route C 先行（无 rung 依赖） |
 | `rcyd-close-w1`（Tsk route C 收线：RIBCYXUsym） | **在飞（2026-12-01 发车；用户明批「RIBCYXUsym：发」；**certtm 有界解冻仅限 2D face γ4 证书发射**，收线回 hold；≤1 Lean；**4.32**；快照 `~/c17_backup/lane_snapshots/rcyd-close-w1/`）** | 按侦察路线执行三槽归约：①全盒方向和槽 `g2+g3+g5+g6 ≥ 0`（⚠️ 采样 +0.1794 非证明——Lean 侧真证策略 = 逐槽单调分解/角点+单调性/小型子证书，严格化失败即 PAUSE_COST 不硬凑）；②压平面 ≤4 轮 `monotoneOn_of_deriv_nonneg`（路径导数 = −方向和联动）；③2D face `γ4(y1,2,2,y4,2,2)` 值证书（min +8.2338e-5 薄区贴角，certtm/bb_arb 发射 + 消费引理）。整盒 branch-1 纯 ⇒ 不碰 arctanK 墙、9 析取按 branch-1 直接归约（explicit-premise 形照 `IyouSharpV2`/`Gamma4SharpRoute`）。手写预算 430–670 行。**验收 = `nliTskRIBCYXUsym` 标准三 + 472→471** |

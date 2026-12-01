@@ -37,6 +37,18 @@ is ~50× the leaf's true margin (≈ `0.04`, `gen/leaf_g1.py`).  Closing the lea
 therefore needs either a joint (non-independent) certificate or a much finer
 branch decomposition; that is the precise remainder reported in `DELIVERY.md`.
 
+## ERRATA (2026-12-01, comment-only; lane `repo-hygiene-exec-w1`)
+
+The figures in the previous section (assembled lower bound ≈ `−2.08`,
+loss ~50×, leaf margin ≈ `0.04`) are a lane-side docstring draft.  They disagree
+with the lane DELIVERY (−4.18 / ≈310× / 0.0135), and the margin was revised
+again by `gamma23-quartic-w1`'s ERRATA ×4 (leaf margin actually ≤ `0.0024`;
+per-slot monotonicity actually holds; the `m = 0` twin theorem covers the
+contradictory-hypotheses slice; Gate-box corner `D6 < 0`).  Authoritative
+numbers live in pq §1 (rows `gamma23-solidangle-w1` and `gamma23-quartic-w1`);
+this docstring is historical.  `DELIVERY.md` is not in-repo — see
+`~/c17_backup/lane_snapshots/gamma23-solidangle-w1/DELIVERY.md`.
+
 No `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Nli.Gamma23.Cell3

@@ -10,37 +10,40 @@
    路径可用 `--split-map` 覆盖）；
 4. 已闭清单：46 条 Ox 线性（`nliOx3q1h_n0_i*`，`6ed400a5`）+
    5 条 T11（`c25ef645`）+ 19 条 T11 ENGINE-LEAF（`t11-engine-leaf-w1`，legacy
-   T11Glue 粘合内联）——按 SPLIT_MAP.md §1–§4 的族分类归族；
+   T11Glue 粘合内联）+ 5 条 T11 切片 A（`t11-fastwin-fleet-w1`，`9d9fc63a`）+
+   1 条 LP（`nliLp_5490182221`，`c549-g5-assembly-w1`，`7a948d74`）
+   ——按 SPLIT_MAP.md §1–§4 的族分类归族；
 5. 闭合路线标签：SPLIT_MAP 注记列 + campaign 路由表（`docs/nli-campaign.md`
    §1.9 TerminalV11 census 的 ENGINE-LEAF/FARM-EMIT/MATH-REDUCE 分布、
    §1.1 的 `*Ids` 影子 VACUOUS 判定、§9.5 逐债卡位、`NLI52_MAP.tsv` 的
    rest/tsk route_tag）。无法继承的一律显式写 `UNKNOWN`，不猜。
 
-产物 `docs/nli-debt-atlas.tsv`（默认只写 open 行 = 472 条当前 `:= sorry`）：
+产物 `docs/nli-debt-atlas.tsv`（默认只写 open 行 = 466 条当前 `:= sorry`）：
     declaration  family  subdebt_seq  registry_id  status  file_line  engine_tag
 
 口径注意（与 pq 构成逐字不同、总额相同）：
-- 本台账 472 = 37 `nliRest*` + 4 `nliTsk*` + 5 `*Ids` 桩 + 426 未闭子债；
-- pq 文件头 472 = 37 rest + 4 tsk + **4 直挂** + 426 未闭子债 + **1 hLP**。
+- 本台账 466 = 37 `nliRest*` + 4 `nliTsk*` + 5 `*Ids` 桩 + 420 未闭子债；
+- pq 文件头 466 = 37 rest + 4 tsk + **4 直挂** + 420 未闭子债 + **1 hLP**。
   4 直挂（`nliOx3q1h`/`nliLpIneqs`/`nliMainNonlinearTerminalV11`/
   `nliKcblrqcIneqDef`）与 hLP 的证明体不是 `:= sorry`（直挂由 `*Ids`/子债
   装配；hLP 是 `:= by sorry`），不在文件直挂桩普查内；5 条 `*Ids` 是桩。
-  两边恰好都是 5 条，总额 472 对得上，成员集合不同（DELIVERY §2.1 有明细）。
+  两边恰好都是 5 条，总额 466 对得上，成员集合不同（DELIVERY §2.1 有明细）。
 
 自检刹车（任一失败：打印差值、**不写文件**、退出码 1）：
-- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 472 = Nli.lean 442 +
+- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 466 = Nli.lean 436 +
   KcSplit 30）；
-- open 行数 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 472；
+- open 行数 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 466；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
-- split_map 行数 == 496，且 496 = 426 open 子债 + 70 closed 子债；
-- 70 closed 必须精确等于「46 Ox 线性前缀 + 24 T11 具名（5 + 19 ENGINE-LEAF）」且这些声明在源文件里
+- split_map 行数 == 496，且 496 = 420 open 子债 + 76 closed 子债；
+- 76 closed 必须精确等于「46 Ox 线性前缀 + 29 T11 具名（5 GLUE/MATH +
+  19 ENGINE-LEAF + 5 切片 A fleet）+ 1 LP（G5 hleaf549）」且这些声明在源文件里
   已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件都会触发刹车；
 - 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
 
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 496 具名件全表（472 open + 70 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 496 具名件全表（466 open + 76 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -160,7 +163,22 @@ CLOSED_T11_ENGINE_LEAF = (
     "nliT11_4559601669",  # C4559601669
     "nliT11_1117202051",  # C1117202051
 )
-CLOSED_T11 = CLOSED_T11 + CLOSED_T11_ENGINE_LEAF
+# 5 条 T11 切片 A（`t11-fastwin-fleet-w1`，2026-12-01 `9d9fc63a`）：fleet 发射叶
+# 全链闭合（发射 → 4.32 叶 kernel 验证 → 装配 → 接线）。这 5 支在 campaign §1.9
+# census 口径是 FARM-EMIT（7881254908 = t11-bfarm-pilot-w1 pilot 110 叶原条目，
+# 切片 A 只补接线 0 新叶）；闭合 engine 归 ENGINE-LEAF。
+CLOSED_T11_SLICE_A = (
+    "nliT11_1348932091",
+    "nliT11_4821120729",
+    "nliT11_4887115291",
+    "nliT11_5557288534",
+    "nliT11_7881254908",
+)
+# 1 条 LP（`c549-g5-assembly-w1`，2026-12-01 `7a948d74`）：C549 全盒 `hleaf549`
+# （1,983 叶 fleet 装配）闭合；split_map 注记 lp-table 是 registry 共享维度，
+# 闭合 engine 归 ENGINE-LEAF。
+CLOSED_LP_G5 = ("nliLp_5490182221",)
+CLOSED_T11 = CLOSED_T11 + CLOSED_T11_ENGINE_LEAF + CLOSED_T11_SLICE_A
 
 # SPLIT_MAP 注记 -> campaign ENGINE 标签。注记本身是 direct-split-w1 的路由
 # 标签；这里按 campaign 统一词表归并。`farm/engine` 由上面的 T11 census 逐名
@@ -182,7 +200,7 @@ NOTE_TO_ENGINE = {
 
 # 5 条 `*Ids` 桩：campaign §1.1 判 3 条 VACUOUS（certLookupDomain -> True
 # 回落），2 条是真债（LP 127/127、Kc 28/28）。它们不在 split_map 的 496 具名件
-# 里，但属于 491 个 `:= sorry` 声明（见 DELIVERY 的口径说明）。
+# 里，但属于 466 个 `:= sorry` 声明（见 DELIVERY 的口径说明）。
 IDS_ENGINE = {
     "nliOx3q1hIds": "VACUOUS-IDS",
     "nliLpIneqsIds": "LP-GATED",
@@ -403,7 +421,7 @@ def parse_pq_sorried(path: Path) -> int:
     if not m:
         raise SystemExit(
             "ERROR: 无法从 pq 文件头解析声明级 SORRIED 数"
-            "（期望形如 `SORRIED 472（2026-11-30 声明级，...`）"
+            "（期望形如 `SORRIED 466（2026-12-01 声明级，...`）"
         )
     return int(m.group(1))
 
@@ -442,7 +460,7 @@ def engine_tag(name: str, row: SplitRow | None, status: str) -> str:
             if status == "closed":
                 if name in CLOSED_T11_GLUE:
                     return "GLUE"
-                if name in CLOSED_T11_ENGINE_LEAF:
+                if name in CLOSED_T11_ENGINE_LEAF or name in CLOSED_T11_SLICE_A:
                     return "ENGINE-LEAF"
                 return "MATH-REDUCE"
             if name in T11_ENGINE_LEAF:
@@ -456,6 +474,10 @@ def engine_tag(name: str, row: SplitRow | None, status: str) -> str:
             if note == "gamma4-corner":
                 return "CORNER-TABLE"
             return NOTE_TO_ENGINE.get(note, "UNKNOWN")
+        if fam == "LP" and status == "closed":
+            # 现仅 1 件（CLOSED_LP_G5，G5 全盒 hleaf 闭合）；后续 LP 闭合件
+            # 若走别的 engine，须先扩此分支再入账。
+            return "ENGINE-LEAF"
         return NOTE_TO_ENGINE.get(note, "UNKNOWN")
     if name in IDS_ENGINE:
         return IDS_ENGINE[name]
@@ -558,7 +580,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         bad = [n for n, c in Counter(split_names).items() if c > 1]
         raise SystemExit(f"ERROR: split_map 子债名重复：{bad}")
 
-    # ---- 已闭件：46 Ox 线性（注记+前缀双条件）+ 24 T11 具名（5 + 19 ENGINE-LEAF）----
+    # ---- 已闭件：46 Ox 线性（注记+前缀双条件）+ 29 T11 具名（5 GLUE/MATH +
+    # 19 ENGINE-LEAF + 5 切片 A）+ 1 LP（G5）----
     ox_linear = [
         r
         for r in split_rows
@@ -574,9 +597,16 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     if {r.subdebt for r in t11_closed} != set(CLOSED_T11):
         missing = set(CLOSED_T11) - {r.subdebt for r in t11_closed}
         raise SystemExit(f"ERROR: split_map 缺已闭 T11 件：{sorted(missing)}")
-    closed_expected = {r.subdebt for r in ox_linear} | set(CLOSED_T11)
-    if len(closed_expected) != 70:
-        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 70")
+    lp_closed = [r for r in split_rows if r.subdebt in CLOSED_LP_G5]
+    if {r.subdebt for r in lp_closed} != set(CLOSED_LP_G5):
+        raise SystemExit("ERROR: split_map 缺已闭 LP 件：nliLp_5490182221")
+    closed_expected = (
+        {r.subdebt for r in ox_linear}
+        | set(CLOSED_T11)
+        | set(CLOSED_LP_G5)
+    )
+    if len(closed_expected) != 76:
+        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 76")
 
     missing_decls = [r.subdebt for r in split_rows if r.subdebt not in by_name]
     if missing_decls:
@@ -599,8 +629,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     open_sub = {
         r.subdebt for r in split_rows if by_name[r.subdebt].stub
     }
-    if len(open_sub) != 426:
-        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 426")
+    if len(open_sub) != 420:
+        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 420")
 
     not_scanned = open_sub - stub_names
     if not_scanned:
@@ -628,7 +658,7 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
 
     if len(stub_names) != len(stubs):
         raise SystemExit("ERROR: stub 名字去重后数量不符")
-    # 472 口径 = Nli.lean + KcSplit 两个文件的 := sorry 总数（不硬编码 442/30，
+    # 466 口径 = Nli.lean + KcSplit 两个文件的 := sorry 总数（不硬编码 436/30，
     # 只打印分解；总额与 pq 对账）。
     nli_stubs = sum(1 for d in nli_decls if d.stub)
     kc_stubs = sum(1 for d in kc_decls if d.stub)
@@ -681,9 +711,9 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         raise SystemExit(
             f"ERROR: atlas open 行 {len(open_rows)} != 文件内 := sorry {total_stubs}"
         )
-    if include_closed and len(rows) != total_stubs + 70:
+    if include_closed and len(rows) != total_stubs + 76:
         raise SystemExit(
-            f"ERROR: --include-closed 行数 {len(rows)} != {total_stubs} + 70"
+            f"ERROR: --include-closed 行数 {len(rows)} != {total_stubs} + 76"
         )
 
     stats = {
@@ -777,7 +807,7 @@ def print_summary(rows: list[AtlasRow], stats: dict) -> None:
         f" closed {stats['closed_rows']})"
     )
     print(
-        "  note: pq 472 构成含 4 直挂 + 1 hLP（非 `:= sorry`）；"
+        "  note: pq 466 构成含 4 直挂 + 1 hLP（非 `:= sorry`）；"
         "本台账按桩普查以 5 条 `*Ids` 对账，总额相同、成员不同。"
     )
 
