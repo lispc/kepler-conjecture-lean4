@@ -21,7 +21,11 @@ carries the CORRECTED 6-term body below (LocalAuto1.lean:772 was a mis-port).
 
 import Kepler.Geom.Azim
 import Kepler.Text.PackingAuto5
-import Mathlib
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Real.Basic
 
 set_option maxHeartbeats 5000000
 

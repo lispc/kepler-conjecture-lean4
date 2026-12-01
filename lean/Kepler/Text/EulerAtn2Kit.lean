@@ -33,7 +33,16 @@ cross-checking `2*atn2(40, √128)` against `√128 · matan(2/25)/20`
 
 import Kepler.Text.SphereKit
 import Kepler.Text.IneqClosureDefs
-import Mathlib
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 namespace Kepler.Text
 

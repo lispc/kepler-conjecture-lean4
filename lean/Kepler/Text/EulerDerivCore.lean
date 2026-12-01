@@ -52,7 +52,17 @@ PackingAuto18/21/25 and touches no existing file.
 import Kepler.Text.SphereKit
 import Kepler.Text.EulerAtn2Kit
 import Kepler.Text.EulerSimplexGeom
-import Mathlib
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Order.Interval.Set.Defs
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Ring
 
 namespace Kepler.Text
 

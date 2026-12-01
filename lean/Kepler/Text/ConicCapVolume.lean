@@ -49,13 +49,38 @@ PA24:93 `conicCapP24`、PA23:65 `grutotiConicCap` 逐字节同体
 4. 两段多项式积分 ∫₀^{ar} s²t² + ∫_{ar}^r (r²−t²) = 2(1−a)r³/3。
 -/
 
-import Mathlib
+import Mathlib.Analysis.Complex.Norm
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.Normed.Lp.WithLp
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.ENNReal.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Set.Disjoint
+import Mathlib.Data.Set.Insert
+import Mathlib.Data.Set.Operations
+import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+import Mathlib.Order.Interval.Set.Defs
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Kepler.Geom.Azim
 import Kepler.Geom.AzimLemmas
 import Kepler.Geom.SectorArea
 import Kepler.Geom.Volume
 import Kepler.Geom.WedgeVolume
 import Kepler.Geom.Coplanar
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+import Mathlib.Analysis.Convex.Measure
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 set_option maxHeartbeats 5000000
 set_option linter.unusedVariables false

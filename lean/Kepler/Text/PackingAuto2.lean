@@ -110,7 +110,46 @@ import Kepler.Text.Polytope
 import Kepler.Text.Fan
 import Kepler.Text.PackingJGXZYGW
 import Kepler.Statement
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Algebra.Ring.Hom.Defs
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.Normed.Lp.WithLp
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Defs
+import Mathlib.Data.Finset.NAry
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Data.Nat.Cast.Order.Basic
+import Mathlib.Data.Nat.Init
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Set.Defs
+import Mathlib.Data.Set.Finite.Basic
+import Mathlib.Data.Set.Finite.Lemmas
+import Mathlib.Data.Set.Insert
+import Mathlib.Data.Set.Lattice
+import Mathlib.Data.Set.Operations
+import Mathlib.Data.SetLike.Basic
+import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+import Mathlib.Logic.Equiv.Defs
+import Mathlib.Order.BooleanAlgebra.Set
+import Mathlib.Order.Interval.Set.Defs
+import Mathlib.Order.SetNotation
+import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 set_option maxHeartbeats 5000000
 

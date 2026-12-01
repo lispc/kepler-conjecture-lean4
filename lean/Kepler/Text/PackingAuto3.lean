@@ -21,7 +21,31 @@ is represented directly by the corresponding nested tuple structure.
 
 import Kepler.Text.Polytope
 import Kepler.Statement
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.Normed.Lp.WithLp
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Defs
+import Mathlib.Data.Finset.NAry
+import Mathlib.Data.Fintype.Sets
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Finite.Basic
+import Mathlib.Data.Set.Finite.Lemmas
+import Mathlib.Data.Set.Operations
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
 set_option maxHeartbeats 5000000
 

@@ -75,7 +75,41 @@ import Kepler.Text.PackingAuto2
 import Kepler.Text.PackingAuto18
 import Kepler.Text.SphereKit
 import Kepler.Statement
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.Normed.Lp.WithLp
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Defs
+import Mathlib.Data.Finset.NAry
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Set.Defs
+import Mathlib.Data.Set.Finite.Basic
+import Mathlib.Data.Set.Insert
+import Mathlib.Data.Set.Operations
+import Mathlib.Logic.Basic
+import Mathlib.Logic.Equiv.Defs
+import Mathlib.Order.Interval.Set.Defs
+import Mathlib.Order.Interval.Set.Nat
+import Mathlib.Order.Lattice.Nat
+import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 set_option maxHeartbeats 5000000
 

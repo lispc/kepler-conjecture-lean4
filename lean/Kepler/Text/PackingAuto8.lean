@@ -39,7 +39,12 @@ import Kepler.Text.PackingAuto2
 import Kepler.Text.PackingAuto5
 import Kepler.Text.PackingAuto7
 import Kepler.Text.Polytope
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.LinearAlgebra.Pi
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 set_option maxHeartbeats 5000000
 

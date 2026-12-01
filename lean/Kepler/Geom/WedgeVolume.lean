@@ -15,7 +15,34 @@ Kepler.Geom.WedgeVolume — 球与楔形交体积（HOL Light Flyspeck `VOLUME_B
    `∫_{-r}^{r} (r²-t²)/2 dt = 2r³/3`。
 -/
 
-import Mathlib
+import Mathlib.Algebra.Ring.Hom.Defs
+import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.Complex.Norm
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.Normed.Lp.WithLp
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+import Mathlib.Analysis.SpecialFunctions.PolarCoord
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.ENNReal.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Set.Disjoint
+import Mathlib.Data.Set.Operations
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.Order.Interval.Set.Defs
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Kepler.Geom.Azim
 import Kepler.Geom.AzimLemmas
 import Kepler.Geom.SectorArea

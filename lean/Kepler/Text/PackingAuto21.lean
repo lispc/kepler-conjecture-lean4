@@ -133,7 +133,7 @@ import Kepler.Text.ConicCapVolume
 import Kepler.Text.EulerAssembly
 import Kepler.Geom.WedgeVolume
 import Kepler.Geom.LuneVolume
-import Mathlib
+
 import Kepler.Text.PackingAuto21.Part01
 import Kepler.Text.PackingAuto21.Part02
 

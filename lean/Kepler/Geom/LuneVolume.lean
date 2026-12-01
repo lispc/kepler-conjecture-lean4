@@ -12,6 +12,7 @@ Kepler.Geom.LuneVolume — HOL Light Flyspeck "lune" 体积结果
 import Kepler.Geom.WedgeVolume
 import Kepler.Geom.Aff
 import Kepler.Geom.Coplanar
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
 open Classical
 open Complex

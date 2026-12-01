@@ -75,7 +75,31 @@ Encoding notes (gaps / closest existing encodings):
 import Kepler.Text.Polytope
 import Kepler.Text.PlanarityAuto16
 import Kepler.Text.ConformingDefs
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Defs
+import Mathlib.Data.Finset.NAry
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Set.Defs
+import Mathlib.Data.Set.Finite.Basic
+import Mathlib.Data.Set.Insert
+import Mathlib.Data.Set.Operations
+import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+import Mathlib.Order.SetNotation
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+import Mathlib.Analysis.Convex.Extreme
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Analysis.Convex.KreinMilman
 
 set_option maxHeartbeats 5000000
 

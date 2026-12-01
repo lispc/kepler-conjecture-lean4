@@ -63,7 +63,10 @@
     （本车道实测踩雷：`I` 曾被抓成隐式变量，靠此开关拦下）。
 -/
 
-import Mathlib
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Data.List.Basic
+import Mathlib.Data.List.Iterate
+import Mathlib.Data.Real.Basic
 import Kepler.Geom.Azim
 
 set_option autoImplicit false

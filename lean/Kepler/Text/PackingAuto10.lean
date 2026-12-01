@@ -63,7 +63,34 @@ import Kepler.Text.PackingAuto7
 import Kepler.Text.PackingAuto8
 import Kepler.Text.PackingAuto11
 import Kepler.Text.Polytope
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.Normed.Lp.WithLp
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Data.Finset.Defs
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fintype.Defs
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Set.Defs
+import Mathlib.Data.Set.Finite.Basic
+import Mathlib.Data.Set.Insert
+import Mathlib.Data.Set.Operations
+import Mathlib.Logic.Equiv.Defs
+import Mathlib.Order.Interval.Set.Defs
+import Mathlib.Order.SetNotation
+import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
 set_option maxHeartbeats 5000000
 

@@ -13,9 +13,23 @@ Kepler.Geom.Volume — 体积层基础设施（HOL Light Flyspeck `vol1.hl` / `f
 来源副本：`/dev/shm/kepler-ref/flyspeck/text_formalization/volume/vol1.hl`。
 -/
 
-import Mathlib
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Data.ENNReal.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Kepler.Geom.Aff
 import Kepler.Geom.Azim
+import Mathlib.MeasureTheory.MeasurableSpace.Defs
+import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 open MeasureTheory
 open scoped Topology Pointwise

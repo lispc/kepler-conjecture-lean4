@@ -34,7 +34,11 @@ all produce the *same* object and compose.
 No `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
+import Mathlib.Data.Real.Basic
+import Mathlib.Order.Interval.Set.Defs
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.RealSqrt
 
 set_option autoImplicit false
 

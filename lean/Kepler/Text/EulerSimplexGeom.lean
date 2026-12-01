@@ -29,6 +29,7 @@ azim/Collinear3 kit），不 import PackingAuto18/21/25；PA18 私件
 
 import Kepler.Text.SphereKit
 import Kepler.Geom.LuneVolume
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
 open Kepler.Geom
 

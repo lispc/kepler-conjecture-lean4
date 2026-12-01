@@ -70,7 +70,24 @@ import Kepler.Text.PackingAuto3
 import Kepler.Text.PackingAuto11
 import Kepler.Text.Polytope
 import Kepler.Statement
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Finset.Defs
+import Mathlib.Data.Finset.NAry
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Set.Defs
+import Mathlib.Data.Set.Finite.Basic
+import Mathlib.Data.Set.Insert
+import Mathlib.Data.Set.Operations
+import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 5000000
 

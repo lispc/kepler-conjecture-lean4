@@ -36,7 +36,19 @@ import Kepler.Text.EulerAtn2Kit
 import Kepler.Text.EulerSimplexGeom
 import Kepler.Text.EulerDerivCore
 import Kepler.Geom.LuneVolume
-import Mathlib
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Insert
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
 open Kepler.Geom
 

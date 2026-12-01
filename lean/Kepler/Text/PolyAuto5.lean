@@ -71,7 +71,37 @@ geometric content.
 import Kepler.Text.Polytope
 import Kepler.Text.PlanarityAuto16
 import Kepler.Text.ConformingDefs
-import Mathlib
+import Mathlib.Algebra.Ring.Hom.Defs
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Analysis.Normed.Lp.WithLp
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Set.Defs
+import Mathlib.Data.Set.Disjoint
+import Mathlib.Data.Set.Insert
+import Mathlib.Data.Set.Lattice
+import Mathlib.Data.Set.Operations
+import Mathlib.Data.SetLike.Basic
+import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Order.Interval.Set.Defs
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.Continuous
+import Mathlib.Topology.ContinuousOn
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.LinearAlgebra.Matrix.DotProduct
 
 set_option maxHeartbeats 5000000
 

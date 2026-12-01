@@ -56,7 +56,10 @@ Encoding notes (gaps / closest existing encodings):
 
 import Kepler.Text.PlanarityComponent
 import Kepler.Geom.Volume
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 set_option maxHeartbeats 5000000
 
