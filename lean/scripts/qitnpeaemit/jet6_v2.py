@@ -14,7 +14,9 @@ Difference from v1 (`src/jet6.py`, the emitter of `QITNPEA13031_N13`):
   * VBq6/PBq6 are exposed UNROUNDED (the kit's literal rational values) since
     the mul/comp formulas consume them unrounded.
 
-Everything else mirrors QitnpeaKit6.lean definition-for-definition.
+Everything else mirrors `Kepler.Text.TaylorSecond.QitnpeaKit6`
+(`lean/Kepler/Text/TaylorSecond/QitnpeaKit6.lean`, SHA256 `e0ef47d0…`)
+definition-for-definition.
 """
 
 import json

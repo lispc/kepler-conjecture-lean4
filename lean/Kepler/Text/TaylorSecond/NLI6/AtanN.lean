@@ -9,8 +9,10 @@ Kepler.Text.TaylorSecond.NLI6.AtanN — lane `c549-nlicert-emit-w1` (2026-11-30)
 The value bracket is *canonical* (computed from the child's value box through
 the order-19/17 Taylor windows), so a cert node carries only the inflation
 bracket.  The Taylor window facts (`atanNLo` / `atanNHi`, their derivatives and
-the two monotonicity bounds) are copied from the frozen kit
-`scripts/qitnpeaemit/kit/QitnpeaKit6.lean` (SHA `aed63e5f…`) so this library
+the two monotonicity bounds) are copied from the frozen kit (the pre-wide
+1,311-line version, SHA `aed63e5f…`; the in-repo canonical is
+`lean/Kepler/Text/TaylorSecond/QitnpeaKit6.lean`, SHA `e0ef47d0…`, which keeps
+that excerpt unchanged and appends the wide-arctan additions), so this library
 module has no dependency on `scripts/`.  The second-derivative bound avoids the
 kit's calculus lemma: `2u/(1+u²) ≤ 2R/(1+R²)` is the algebraic identity
 `2(R−u)(1−uR) ≥ 0` on `[0,1]`.

@@ -188,7 +188,7 @@ bank 行（逐条行号由 W2 manifest 填）。盒超集陷阱：必须用 `cas
 | `PilotPin`（LP 单叶 pin） | `lean/Kepler/LP/PilotCM204880136538/PilotPin.lean` | `LpTerminalPin "204880136538_t0000"` 样板 + `pilotPinned`/`pilotCertified`（标准三；`b28f85ac`）；模板 `lean/scripts/lppin/`；章程 `docs/def-fix-charters/lp-id-binding/` |
 | `Ox3q1hS2aSupplyKit` / `Ox3q1hConcaveKit` / `Ox3q1hSliceRebate` | `lean/Kepler/Nli/Kernels/Ox3q1h/` | S2a/S2b 供给与凹性/切片工具 |
 | `NliWt0Corner` / `NliWt0LogKit` / `NliHminus` | `lean/Kepler/Nli/Kernels/Cell3/Wt0.lean`（两 namespace 合并）/ `lean/Kepler/Nli/Banks/Rest/NliHminus.lean` | wt0 角点/log 工具；`hminus` 窄盒 |
-| `QitnpeaTaylor6` / `QitnpeaKit6` | 快照 `qitnpea-hol2-lean-leaf-w1/` | 六变量 Taylor/Fin-6 jet/`mem_VBq6`/`pos_of_slack6`，30 条公理输出全标准三；**未入仓** |
+| `QitnpeaTaylor6` / `QitnpeaKit6` | `lean/Kepler/Text/TaylorSecond/` | 六变量 Taylor/Fin-6 jet/`mem_VBq6`/`pos_of_slack6`，30 条公理输出全标准三；**已入仓 `3f8442149`**（`QitnpeaKit6` 为 1,693 行 wide arctan 版；快照 `qitnpea-hol2-lean-leaf-w1/` 是 1,311 行旧版） |
 | `Wt0HOL2Kit`（439 行） | 快照 `wt0-hol2-cse-leaf-w1/` | 二阶复放 pp=3 与存档逐位一致；10 定理标准三；**未入仓** |
 | `PackingAuto25/Part01.lean` | `lean/Kepler/Text/PackingAuto25/` | `ox3q1hP25` = 230 条合取（DEF-FIX `b85eaade`；C1a 拆分后） |
 | HOL 侧 | `reference/flyspeck/text_formalization/nonlinear/` | `mk_all_ineq.hl:92-94`（六项）、`:157`（TerminalV11）、`:192`（pack）、`:214`（lp_ineqs）；`merge_ineq.hl:92`（ox3q1h=230）；`ineq.hl` 逐 bank；`ineqdata3q1h.hl` 46×5；`YSSKQOY.hl:31`（pack_ineq_def_a）；`tame_lemmas-compiled.hl:45-46`（kcblrqc） |

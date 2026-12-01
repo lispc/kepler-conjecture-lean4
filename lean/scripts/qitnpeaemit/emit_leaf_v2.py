@@ -27,7 +27,12 @@ sys.path.insert(0, _HERE)
 import jet6_v2 as J
 
 B = J.B
-KIT = os.path.join(_HERE, 'kit', 'QitnpeaKit6.lean')
+# Canonical kit (landed `3f8442149`): the in-repo Lean module source.  The old
+# `kit/QitnpeaKit6.lean` byte-copy was deleted by `qitnpea-kit-asset-w1`; this
+# path is resolved from `_HERE`, so it works from any cwd.
+_REPO_ROOT = os.path.normpath(os.path.join(_HERE, '..', '..', '..'))
+KIT = os.path.join(_REPO_ROOT, 'lean', 'Kepler', 'Text', 'TaylorSecond',
+                   'QitnpeaKit6.lean')
 DEC_TXT = '1000000000000'
 
 
