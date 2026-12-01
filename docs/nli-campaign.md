@@ -1782,6 +1782,10 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
   同盒 QED 13,337 s 外部锚；flip-hard 区采样 min +5.09e-2）。
 - **主路（立即可排，等农场/长跑裁决）**：重发正定向 case → bb_arb
   200k、**超时 ≥1,500 s** → 92,952 TM 叶 + ~7,039 裸区间叶 + 9 未闭叶
+  （**ERRATA 2026-12-01 `wkguesb-leafcount-recon-w1`**：「9 未闭叶」是 DFS frontier
+  （深度 1,4,…,22，含 depth-1）非硬区 ⇒ 200k 是截断下界、真实闭树 >100k（500k 复跑
+  被平台停，PAUSE）；另真实决策深度 median = d20（非本节 d17–18 旧记）；叶数根因 =
+  表示层界松（err/真余项 238–375×），centered order-2 TM 卡判 GO 见 pq §8）
   （贴对角带，同族 13 叶同型）→ **≈1,045 CPU·h**（prescan 344 + kernel
   697 + plain 2）+ 磁盘 ~20–40 GB；验收照 FARM_PLAN §5.3。
 - **旁路（半程实测，math 车道可选）**：四短维 ∂γ4/∂y_k ≥ +0.128
@@ -2052,6 +2056,12 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 
 **`nliMainNonlinearTerminalV11` —— 109 支合取（状态：3 MATH + 补粘可启动；85 农场支等解冻 ①②）**
 
+> **ERRATA（2026-12-01，`rest-scope-remainder-w1`）**：本节标题与下表「3 MATH + 2 粘合」
+> 已过期——`nliT11_6843920790`/`4828966562`/`6459846571`（3 MATH）与 `4717061266`/
+> `8405387449`（2 粘合）已于 2026-11-30 `c25ef645`（terminalv11-close-w1）**全部真证
+> 闭合**；另有 19 条 A-粘合与 6 条 B-farm 支同批闭合（V11 现 30 闭 / 79 未闭，
+> `Nli.lean:4487` 附近 docstring 同步过期）。现行口径以 pq 文件头为准。
+
 - **这是什么**：`Assembly.lean:1926`；陈述 `main_nonlinear_terminal_v11`
   （HOL `terminal.hl:24-44`），109 条 Main_estimate 支的**合取**。语句级
   展开已落库（LA1:1900–2158，T0）——剩的是证明与接线，不是语句缺口。
@@ -2124,7 +2134,7 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 | `nliRestZTGIJCF4_1_1_0_0` | hD 双证已闭；缺 hG=γ4≥0.05（角点表待批）；**hstep 6-D 预认证 UNRESOLVED，同 0_0_1_1** | 9.1 | §1.10 / §5 |
 | `nliKcblrqcIneqDef` | 等解冻④（无 LP 合取项可先收） | 9.3 | §1.1 / §1.7 |
 | `nliLpIneqs` | 等解冻④⑤ | 9.3 | §6 |
-| `nliMainNonlinearTerminalV11` | 3 MATH + 补粘可启动；85 支等解冻①② | 9.2 / 9.4 | §1.9 / §1.24 |
+| `nliMainNonlinearTerminalV11` | ~~3 MATH + 补粘可启动~~（ERRATA 2026-12-01：3 MATH + 2 粘合已闭 `c25ef645`，V11 现 30 闭/79 未闭）；79 支等解冻①② | 9.2 / 9.4 | §1.9 / §1.24 |
 | `nliOx3q1h` | **P0 已闭**；S2a 代表仍 BLOCKED，chain_idx2/y4 精确外证未闭；S2b-a 当前量产方案 **PAUSED／暂不采用**（pq 续1384），未落库、未减债 | 9.2 | §1.4 |
 | hLP `lpArchiveCertificatesDebt` | 等解冻④⑤ | 9.3 | §6 |
 

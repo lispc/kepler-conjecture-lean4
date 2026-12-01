@@ -612,6 +612,54 @@ a-公式——两者仅在 y5=y6 对称点巧合相符，角点自检发现不�
 对策：任何「X 不可行，因为数字」的定量判死入档前，必须先与已落库且
 axioms-clean 的对应规范形在**非对称一般点**数值比对一致；对称点核对不算数。
 
+**PR-72 晋升终审（2026-12-01，编排者）**：够格属实（当日 ≥5 车道命中），但
+**晋升方式 = 吸收而非新增编号**：PR-72 全文并入 **AGENTS §7.1-19（池纪律）** 同族吸收
+（先例：19 已吸收 PR-36/9），§7.1-19 增补「开池三查」精要 + PR-72/74 指针；**§7.1-20
+（锁纪律）不顶掉**——exec 锁泄漏虽近期零复发，但属全机器级事故源，保留。此决定关闭
+`repo-hygiene-exec-w1` 的晋升提议。
+
+**PR-73 声明 namespace ≠ 文件路径（三类高频变体，当日 3 车道独立踩中）**
+（2026-12-01：编排者 `kc-t0`/`lp-g5-bridge` 终验探针 + `kc-t0` 车道内探针；先例
+`C549NLI<i>` 无 `.C549.` 段，2026-11-30）：
+- 现象：`#print axioms`/`exact` 报 unknown constant，但 import 面完全正确、
+  olean 内名字存在——因为**定理的真实 namespace 由源文件内 `namespace` 命令决定，
+  与文件路径零关系**。当日三例：`NliKcblrqcSplit.lean` 的定理在
+  `Kepler.Assembly`（非 `Kepler.Nli.Assembly.NliKcblrqcSplit`）；
+  `LPRecipeG5Sample00.lean` 的定理在 `Kepler.Text.LP.G5`（非文件名派生）；
+  车道内探针曾把 `Kepler.Text.TaylorSecond.NLI6.C2570626711.bank_bridge_123`
+  写成不存在的 `...StmtBridge257` 路径形。
+- 对策：**首次 #check 任何外部模块声明前，先
+  `rg -n "^namespace" <file>.lean`**（或 `#check @全名` 试错两次即停、转 grep）；
+  探针模板注释里写「namespace 以源文件为准，不以路径为准」。关联 PR-13（unknown
+  先怀疑 import 面）——本条是第二成因：import 对、namespace 错。
+
+**PR-74 olean 身份 = (路径, 源版本) 二元组：拷贝式入池静默换体**
+（2026-12-01 编排者 `.lake` 换位 + P0-1 拷贝式池重建实证）：
+- 现象：①拷贝式入池用 `rsync --ignore-existing` 保错了方向——主池 11-25 代
+  陈旧 `Nli.olean`/`NliKcblrqcSplit.olean`（sorry 体）未被新池覆盖，编排者
+  axioms 探针当场读出假 `sorryAx`（真证已被陈旧体顶替显示）；改 `--update`
+  （新压旧）后全绿。②`kc-wave-a` 终探针解析到 12:24 旧 `pool432b/Nli.olean`
+  （早于 12:47 patched 编译）误报 sorryAx——**陈旧 olean 静默换体只能靠
+  axioms 闸抓**（文件名/路径完全一致、import 一切正常）。
+- 对策：**拷贝式入池一律 `rsync -a --update`（新压旧），禁 `--ignore-existing`**；
+  入池后必跑：①代表定理 `#print axioms` 探针（正好覆盖当日新真证件——sorry 体
+  与真证体在此处可区分）；②根面 589 行 sha `b2b6ebff` 核对；③任何「收线探针
+  说带 sorryAx」的结论，先查探针解析到的 olean mtime vs 最新编译 mtime 再采信
+  （`stat -f "%Sm"`，30 秒）。关联 PR-72（时点漂移）、PR-69（回灌错位）。
+- **standing practice（同日用户批）**：车道交付须附 olean 树；编排者收线
+  `rsync -a --update` 拷入主池 + 跑闸。
+
+**PR-75 长队列静默 reaper 死亡：完成通知不可信，须「标记 + 计数」双核验**
+（2026-12-01 `kc-wave-a-w1` ×2 + `t11-fastwin-sliceB-w1` ×2 外部 SIGTERM/SIGKILL）：
+- 现象：后台编译队列在 60–72 min 存活期边界被平台静默击杀，**零错误输出**——
+  死亡签名 = 队列日志最后一行「done LeafN」+ 下一叶 **0 字节 `.time/.out`**；
+  `kc-wave-a` 第一次误读「09:04 队列完成」（实为 320/646 中断），交付监视器
+  也差点二次误信。
+- 对策：①**队列分片 ≤45 min**（< reaper 窗口下界）；②每叶**幂等 resume**
+  （完成标记 + olean 存在性，重跑无害）；③完成判定 = **`QUEUE DONE` 标记 + 
+  olean 计数对账**，永不信完成通知本身（PR-22 的队列特化）；④收线探针证据
+  与 PR-74 的 mtime 核验合用。关联 PR-22（通知双向可能是假）、PR-13（事实源）。
+
 ## F. 外部散件索引（全文在各自出处，本册只登记不复制）
 
 | 出处 | 内容 |
