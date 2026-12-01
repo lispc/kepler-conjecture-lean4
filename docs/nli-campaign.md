@@ -3165,6 +3165,20 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   atlas 442+3=445、`496=400+96`（96 = 46 Ox 线性 + 5 Ox 包含派生 + 32 T11
   + 10 LP + 3 Kc）⇒ **SORRIED 453→445**。数学工作量压缩为 6 张 Ox large
   证书 + 3 张 LP odd 证书。
+- **B3 桥校准（`b3-gamma4-bridge-calib-w1`，2026-12-01）**：Goals 1/2 全绿——
+  `Kepler/Nli/Gamma4B3/` 9 模块 7,491 行，串行 9/9 rc=0、0 error、25 个 audit
+  目标全标准三；`RootCalib.e2e` 给出 `BIXPCGW9455898160` 低角子盒局部端到端
+  （`-0.00569 < gamma4fgcy`，非全盒债）。Goal 3 实测：8 片 B&B 3,027 叶、
+  单叶 42.95 s/10.30 GB ⇒ 舰队 **36.1 CPU·h = 31.4× HOL（1.148 h）**
+  ⇒ **`PAUSE_COST`（OVER-BAND，须用户明批）**；patch 快照-only（SHA 37/37、
+  apply-check PASS），债位 `Nli.lean:1477` 保持 sorry。
+- **FHB hybrid pilot（`fhb-hybrid-pilot-w1`，2026-12-01）**：双 Gate 完成，
+  R2-Hybrid = **`CONDITIONAL`**（12–30 带）。Gate-A：`case 14287` 闭包 411 叶
+  （HOL 273，1.51×，叶帽 ✓）、γ4 单叶 **151 s > 45 s 帽（3.35×）**；
+  Gate-B：因子化凹性证书 96 叶/191 节点（展开式 1,279 叶，**125× 形态杠杆**），
+  编译 247.79 s/6.29 GB、五条定理标准三；G3 双帽全过。D5 **7.9–13.1 CPU·h
+  vs HOL 31.39 h = 0.25–0.42×（PARITY）**；R1 备选 864 CPU·h 否决；
+  D3 源码字节 67–111× 转 **OVER-BAND**（卡片修订建议已档）。主仓零改动。
 
 ---
 
