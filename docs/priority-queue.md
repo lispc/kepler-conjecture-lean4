@@ -33,16 +33,16 @@
   （`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；
   口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
   入锥。债务轴看 SORRIED/AXIOM，不看树大小。
-- **SORRIED 445（2026-12-01 声明级，`nli-reductions`：3 条 LP `181212899` 反演对 + 5 条 Ox n=3 严格包含派生，共 8 条声明由上游开放件派生真证（`sorryAx` 经上游传导）；前值 453（`lp-t11-shared`））
-  = Assembly 445 + Text 0**；文件直挂口径 **442**（`Nli.lean` 415 + `NliKcblrqcSplit.lean` 27）。
+- **SORRIED 443（2026-12-01 声明级，`kc-geom-bridge-w1`：`nliKcblrqcAzimTriHi`（`5490182221` 几何桥）+ `nliKcblrqcAzimNontri`（`2570626711` 几何桥）2 条 Kc azim 原子真证；前值 445（`nli-reductions`））
+  = Assembly 443 + Text 0**；文件直挂口径 **440**（`Nli.lean` 415 + `NliKcblrqcSplit.lean` 25）。
   构成：36 `nliRest*` + 4 `nliTsk*` + 4 直挂（`nliKcblrqcIneqDef` / `nliLpIneqs` /
-  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **400 未闭子债**
-  （179 Ox γ4 + 117 LP + 77 T11 + 27 Kc）+ 1 hLP；已真证子债 96 条
-  （46 Ox 线性 + 5 Ox 包含派生 + 32 T11 + 10 LP + 3 Kc）。
-  **桩口径注（2026-12-01 DEF-FIX + fhb-sym-split + LP 共享桥 + 8 派生后）**：机读台账 **442** =
-  36 rest + 4 Tsk + **2 条真实 `*Ids` 桩** + 400 子债；三条 VACUOUS 影子
+  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **398 未闭子债**
+  （179 Ox γ4 + 117 LP + 77 T11 + 25 Kc）+ 1 hLP；已真证子债 98 条
+  （46 Ox 线性 + 5 Ox 包含派生 + 32 T11 + 10 LP + 5 Kc）。
+  **桩口径注（2026-12-01 DEF-FIX + fhb-sym-split + LP 共享桥 + 8 派生 + kc-geom-bridge 后）**：机读台账 **440** =
+  36 rest + 4 Tsk + **2 条真实 `*Ids` 桩** + 398 子债；三条 VACUOUS 影子
   （Ox/Main/Pack）已退役。与本节「4 直挂 + 1 hLP」的关系为
-  **文件桩数 442 + 3 = 验收锥 445**——4 直挂与 hLP 非 `:= sorry` 桩，
+  **文件桩数 440 + 3 = 验收锥 443**——4 直挂与 hLP 非 `:= sorry` 桩，
   两条真实 `*Ids` 仍在文件桩内，**两种分解不可互换**。
   `python3 scripts/nli_debt_atlas.py --check` 即该校验（含 pq SORRIED 正则对账刹车）。
   **口径注（2026-11-30 编排者核对；同日 ERRATA 修正）**：本节 SORRIED（写注时 472；
@@ -57,7 +57,10 @@
   闭合/删除不改根面。
   记账链：46（`dfa7d044` wt0 真证）→ 542（`088cc10c` 四直挂拆 496 具名子债，粒度细化
   零新增）→ 496（`6ed400a5` Ox 46 线性）→ 491（`c25ef645` T11 5）→ 472（`t11-engine-leaf-w1` T11 ENGINE-LEAF 19）→
-  471（`7a948d74` G5 `nliLp_5490182221` 真证）→ **466**（`9d9fc63a` T11 切片 A 5 条真证，现行）。
+  471（`7a948d74` G5 `nliLp_5490182221` 真证）→ 466（`9d9fc63a` T11 切片 A 5 条真证）→
+  465（`86446ef9` T11 切片 B）→ 462（`b418312e` Kc 波次 A 3）→ 459（`f14347b5` Kc T0 三原子）→
+  457（`686e353b` T11 纯代数 2）→ 456（`52002892` FHB rest 22）→ 453（`2b3e462a` LP×3 同 id 桥）→
+  445（`4e2837be2` nli-reductions 8 派生）→ **443**（`4e77a269d` `kc-geom-bridge-w1` 2 条 Kc azim 桥，现行）。
   历史：47（`d579b5ea`/RQWUDDU）、48（2026-11-26 wt1 真证；2026-11-27 仪器确认）；
   `nliCell3*` 已全闭（sqrt8 / wt2A / wt1 / **wt0**）。
 - 根面 **589 = 585 native + 标准三 + `sorryAx`**；基座 585 未动。wt2A 已闭只减 sorry 源（50→49）。**2026-11-23 池归零后编排者亲跑复现 589 同集（585/585 在册、UNEXPECTED 仅 `sorryAx`；续1425）。**
@@ -84,14 +87,14 @@
 |---|---|---|
 | M0 / 根面与可达图 | **wt2A 后仓面 SORRIED 49 / AXIOM 585**（`1ec06b28`，2026-11-20；根面 589 HEAD 精确态复现于 `84c3b4b4` 后，§8 续1425/1428） | 所有落库后重跑仪器；数字只在本文件头和地图维护 |
 | M1a / Text 清债 | **完成：Text 0** | 不重开旧 Text 战役；历史矩阵见 §2.1d |
-| M1b / 接口 | hTC 0；**hNL 444（36 rest + 4 tsk + 4 直挂 + 400 未闭子债）+ hLP 1**（SORRIED 445 @`nli-reductions`；已真证子债 96 = Ox 46 线性 + 5 包含派生 + T11 32 + LP 10 + Kc 3，直挂整件仍传导 sorry；记账链见文件头） | 主攻 nli 数学压缩；LP 独立处理 |
+| M1b / 接口 | hTC 0；**hNL 442（36 rest + 4 tsk + 4 直挂 + 398 未闭子债）+ hLP 1**（SORRIED 443 @`kc-geom-bridge-w1`；已真证子债 98 = Ox 46 线性 + 5 包含派生 + T11 32 + LP 10 + Kc 5，直挂整件仍传导 sorry；记账链见文件头） | 主攻 nli 数学压缩；LP 独立处理 |
 | M2 / 信任基座 | 585 定格；manifest 数据源/生成器钉定已完成 | 抽样 replay、Docker 一键复现与最终公理断言，重算窗口另批 |
-| M3 / 北极限 | **445 = 444 `nli*` + 1 hLP**（拆债 542 → Ox 46 → T11 32 → LP 10 → Kc 3（+8 派生闭）；最新真证 `nli-reductions` 8 条派生桥；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
+| M3 / 北极限 | **443 = 442 `nli*` + 1 hLP**（拆债 542 → Ox 46 → T11 32 → LP 10 → Kc 5（+8 派生闭）；最新真证 `kc-geom-bridge-w1` 2 条 Kc azim 几何桥；sqrt8、wt2A、wt1、RQWUDDU、wt0 已闭） | 先数学归约与复用，再证剩余计算核心；不以生成行数作为进展 |
 
 ### 0.1 剩余债务边界
 
-- **hNL**：现役计数不再在本节存数——SORRIED 总额与构成（2026-12-01 起 466 = 37 rest +
-  4 tsk + 4 直挂 + 420 未闭子债 + 1 hLP；旧注「48 条」为 2026-11-27 基线 AR 快照，
+- **hNL**：现役计数不再在本节存数——SORRIED 总额与构成（2026-12-01 起 443 = 36 rest +
+  4 tsk + 4 直挂 + 398 未闭子债 + 1 hLP；旧注「48 条」为 2026-11-27 基线 AR 快照，
   已被 11-30 拆债改记账粒度，两种分解不可互换）一律以**本文件头**为准。
   逐条路线和已证负结果以 [`nli-campaign.md`](nli-campaign.md) 为准；
   当前新侦察集中在二阶代数凹性、同盒联合包络、Bernstein 后端。
@@ -113,11 +116,11 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
-| `tool-sharp-exact-recon-w1`（工具侦察：SHARP_EXACT 精确代数/小区间桥） | **在飞（2026-12-01 发车；`agent_f9e85fcf`；零 Lean；快照 `~/c17_backup/lane_snapshots/tool-sharp-exact-recon-w1/`）** | 两条 `SHARP_EXACT_PLUS_INTERVAL` 债（`nliT11_OMKYNLT_3336871894` / `nliTskIYOUOBFsharpv2`）：原版 `prove` 等式/小区间案例考古 + 候选 Lean 路线 + 最小 pilot + PARITY CARD 草图；不改陈述/定义、不落库、不跑 Lean |
-| `tool-6d-width-recon-w1`（工具侦察：6D 维数/宽度表示与检查器） | **在飞（2026-12-01 发车；`agent_93938b20`；零 Lean；快照 `~/c17_backup/lane_snapshots/tool-6d-width-recon-w1/`）** | `nliLp_8293089898` / `nliRestIXPOTPA`：瓶颈解剖 + data-driven CertKit / centered TM / 非单调值证书 / Bernstein-DELTA 候选 + 最小 pilot + PARITY CARD 草图；不重复已否证路线 |
+| `tool-sharp-exact-recon-w1`（工具侦察：SHARP_EXACT 精确代数/小区间桥） | **完成（2026-12-01；`agent_f9e85fcf`；零 Lean；快照 SHA 13/13 OK、0 symlink）** | **GO（两条债，零新公理）**：① `nliT11_OMKYNLT_3336871894` = T1 精确角点+全域单调+1 导数符号 cert（`∂taum/∂y1 ∈ [+0.1797,+0.2911]` 全盒，三循环对称 maxdev 1e-15）；② `nliTskIYOUOBFsharpv2` = S1 补 `IyouSharpV2.lean:728` 8 slot + 1 接线；**关键考古**：exact = 单点求值等式（E1 `taum 2…2=0`、E2/E3 `gamma4fgcy…=0`，E2/E3 已真证），纯农场路线数学 NO-GO（锐点值恰 0）；最小 pilot `sharp-exact-pilot-w1` ≤1 天；风险：HOL sharp 无计时基线（D5 UNRESOLVED）、CARD B D3 7.9× OVER-BAND 需用户批、S1 需 certtm Rule P 批文 |
+| `tool-6d-width-recon-w1`（工具侦察：6D 维数/宽度表示与检查器） | **完成（2026-12-01；`agent_93938b20`；零 Lean；快照 SHA 7/7 OK、0 symlink）** | **量产 NO-GO（仅现 2⁻²⁵⁶ 组合 fold + 轴对齐二分 + 无导数塌缩口径；非数学 NO-GO）**：`nliLp_8293089898` 叶数 UNRESOLVED、两条债 D5 量级 10⁴–10⁶ CPU·h；**GO 仅限 corner-collapse pilot**（HOL `allow_derivatives`/`recurse.hl:189` MVT 端点代入；我方 `Jet.g`/`Sem.lean:558-560` 已有导数通道，缺 200–400 行 MVT 健全性引理 + `collapse(i,side)` 节点）；推荐 (e) 单调角点塌缩 + (d) π/4 atan 移位 + (a) 数据化证书作载体；24,690 CPU·h 是比值传播（457.2 h × ρ=54）非叶数×单叶 |
 | `tool-secondorder-recon-w1`（工具侦察：二阶符号/共享面/凹性 glue） | **在飞（2026-12-01 发车；`agent_d5ee65b3`；零 Lean；快照 `~/c17_backup/lane_snapshots/tool-secondorder-recon-w1/`）** | `nliRestQITNPEA1_1_2` / `nliRestZTGIJCF4_0_0_0_0`：f'' 形态/失败点 + HullTreeC / Bernstein / 精确因子化 / 凹性 glue 候选 + 最小 pilot + PARITY CARD 草图 |
 | `tool-press-seg-recon-w1`（工具侦察：可证分段/非等速压/cross-pair） | **在飞（2026-12-01 发车；`agent_0d5e1d2a`；零 Lean；快照 `~/c17_backup/lane_snapshots/tool-press-seg-recon-w1/`）** | `nliTskRIBCYXUsym`：route C 失败点 + 可证分段 / 非等速压 / cross-pair / V6 fallback 候选 + 最小 pilot + PARITY CARD 草图 |
-| `kc-geom-bridge-w1`（Kc azim 几何桥，闭 2 债） | **在飞（2026-12-01 发车；`agent_cfdc9095`；≤1 Lean；4.32；快照 `~/c17_backup/lane_snapshots/kc-geom-bridge-w1/`）** | 六步几何提取通用桥（double-bridge §2-C）→ 闭 `nliKcblrqcAzimTriHi`（←`nliLp_5490182221` @Nli.lean:5209）+ `nliKcblrqcAzimNontri`（←`nliLp_2570626711` @Nli.lean:5315）；目标 SORRIED 445→443；TriLo 留通用接口不接线；陈述冻结 / 零禁词 / wired KcSplit+Nli 编译 + 探针标准三 / 根面 sha 不变 |
+| `kc-geom-bridge-w1`（Kc azim 几何桥，闭 2 债） | **完成+落库 `4e77a269d`（2026-12-01；`agent_cfdc9095`；≤1 Lean；4.32；快照 SHA 35/35 OK、0 symlink）** | 六步几何提取通用桥（`AzimBridge.lean` 454 行）→ 闭 `nliKcblrqcAzimTriHi`（←`nliLp_5490182221`）+ `nliKcblrqcAzimNontri`（←`nliLp_2570626711`）；**SORRIED 445→443**；`kcAzimTriLo_of_lp573` 接口留给 wave B；编排者亲闸：AzimBridge/KcSplit/Nli/Assembly/Final 五件 fresh 岛编 0 error（KcSplit sorry 27→25，Nli 415）、两原子+桥件探针全标准三、根面 589 行 `b2b6ebff` 不变 |
 | `kc-tame-ineq-recon-w1`（Kc 24 行定价侦察） | **完成（2026-12-01；`agent_a6da5cc2`；零 Lean；快照 SHA 4/4 OK、0 symlink；主仓 tracked 零改动）** | **判词**：Batch 0 装配层（`KcArithKit` + 24 行参数化模板）**GO**（~650 行纯 Lean，PARITY <0.05 CPU·h）；Tier 1 8 行 **CONDITIONAL**（需 π/4-shift AtanN + 4 DIRECT 证书 + `2570626711` 几何桥）；Tier 2+3 16 行 **PAUSE_COST**（被 `8293089898` 24,690 CPU·h 阻塞）；「24 行仅靠 hmain+纯算术」**NO-GO**（24/24 均依赖 ≥1 条机器区间件）。装配：直挂 `nliKcblrqcIneqDef` @Nli.lean:5650 本体零 sorry，27 原子全闭即自动标准三；影子 `nliKcblrqcIneqDefIds` @:5766 28 条已闭 4、尚缺 24 条 `nliLp_*`。PARITY：装配层 PARITY；上游 26 id HOL 580.623 CPU·h vs 我方未加速 ≈27,700 CPU·h（OVER-BAND，需用户批） |
 | `nli-numeric-landscape-w1`（可信数值证书调研） | **收线（2026-11-29；`agent_9e72244e`；零 Lean；快照 SHA 4/4 OK）** | 关键判词：**“Lean 算术比 HOL 退步”不成立**——wt0 134.34 s 里算术只占 0.001%，72.9×/136.8× 是逐字面量声明物化成本。**两条轴**：wt0 叶数 1:1、单叶 73×；WKGUESB 100,000 叶（92,952 TM+7,039 plain+9）vs HOL 234 叶 = **427× 叶数**，但单叶便宜 ~100–130×，净 4.07×。**别人怎么做**：CoqInterval 反射+VM，同题比 HOL `verify_ineq` 快 **8–74×**，证明项 2 步；Isabelle codegen oracle（`Approximation.thy:981`，Flyspeck 枚举 8 条 `by eval`）；HOL LCF 不落 proof object。**Lean 侧**：LeanCert 2026（kernel/native 双模式）、Mathlib `inclusion`、`bv_decide`（verified LRAT+1 公理）；**无**公开 Flyspeck NLI Lean 移植/Lean-vs-HOL benchmark。**路线**：R1 一叶一 verified checker（Int/2^256 重算）= 首选（checker 在飞）；R2 合并字面量 ≤1.5×；R3 高阶 Taylor/仿射修叶数轴（**ERRATA 2026-11-29：3–6 阶实测 NO-GO；QITNPEA 的 62× 是 order-1 replay，order-2 SAFE-CSE 已 312/309 = 1.01×；真正杠杆是 order-2 *centered* 312→1；WKGUESB 非阶数可达**；需 SF/DEF-FIX + 卡）；R4 native ~300× 仅对照（违反 §2）。产物 `~/c17_backup/lane_snapshots/nli-numeric-landscape-w1/{LANDSCAPE,WHY-LEAN,RECOMMENDATION,SOURCES}.md` |
 | `nli-hotaylor-recon-w1`（高阶 Taylor 叶数探针） | **收线（2026-11-29；`agent_f54374bc`；零 Lean；快照 SHA 全验）** | **Taylor 3–6 阶 = NO-GO**（两对象 0× 叶数、per-leaf 3×–33×）；真正的杠杆是 **QITNPEA order-2 centered**：当前 bound 的 Hessian 通道比真 Hessian 宽 **107–192×**、6,552/6,552 区间跨零；根盒 order 1 不过（+4.0e-3）、**order 2 过（−2.769e-2）⇒ 312 → 1 叶**（remainder 30× 松则 8 叶），per-leaf 1.04–3× ⇒ net **13–104×**。**ERRATA**：QITNPEA 的 62.2× 是 order-1 `bb_arb` replay；order-2 SAFE-CSE 已 **312/309 = 1.01×**。**WKGUESB**：remainder 占 93.6%，但嵌套链实测 k: 7.56→…→**0.45** ⇒ 渐近是 guard/branch-point 项，不是 Taylor 幂；74× 叶数余量属 divisor-validity（47% 内部节点 `div越零`），非阶数可达。**边界**：1 叶结果是采样/乐观 remainder，需严格证书；13 个 atn-blocked 叶是 range-reduction 问题，与本结论正交。产物 `~/c17_backup/lane_snapshots/nli-hotaylor-recon-w1/`（66 文件/3.3 MB；`HOTAYLOR_RECON.md` 463 行；`DATA/run_all.sh` 可复跑） |
@@ -421,6 +424,12 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+
+- **2026-12-01（`kc-geom-bridge-w1` 落库 `4e77a269d`：2 条 Kc azim 几何桥真证；SORRIED 445→443；根面 589 `b2b6ebff` 不变）**：`AzimBridge.lean` 454 行纯新增（`Kepler.Nli.Kc`；零 axiom/sorry/admit/native_decide）+ `NliKcblrqcSplit.lean` 1 import + 2 处 `:= sorry` 替换（陈述逐字冻结）。核心 = 六步几何提取：`Contravening → FullySurrounded`；`wk_fan3` 三元环；`wk_azimDart_eq_dihV`；`dihV→dihY` 公开桥（`LocalAuto18/38`）；六长度 ∈[2,2.52]（三范数 ← `ballAnnulus`；三边 ← `Packing` ≥2 + ESTD `wk_estd_dist_le` ≤2.52）；实例化 `5490182221`（TriHi `<1.893`）与 `2570626711`（Nontri `1.15<`）。`kcAzimTriLo_of_lp573` 接口留 wave B。**编排者亲闸**：fresh 岛编 AzimBridge 6.45 s/6.56 GB、KcSplit 4.01 s/6.51 GB（sorry 27→25）、Nli 243.61 s/11.02 GB（0 error，sorry 415）、Assembly 6.44 s/9.48 GB、Final 5.87 s/9.41 GB；探针两原子+桥件全 `[propext, Classical.choice, Quot.sound]`；根面 589 行 sha `b2b6ebff…` 逐字节不变；`git apply --check` PASS；atlas 重钉 443（`--check` PASS）、义务图 441 节点/7 边（两条 Kc 共证边已消费）。
+
+- **2026-12-01（`tool-sharp-exact-recon-w1` 收线：两条 SHARP_EXACT 债判 GO，零新公理；精确件 = 单点求值等式，纯农场 NO-GO）**：零 Lean；快照 `~/c17_backup/lane_snapshots/tool-sharp-exact-recon-w1/`（RECON 258 行 + PARITY_CARD + EVIDENCE + logs；SHA 13/13 OK、0 symlink）。① `nliT11_OMKYNLT_3336871894`：推荐 T1 精确角点 + 全域单调 + 1 条导数符号 cert（`∂taum/∂y1 ∈ [+0.1797,+0.2911]` 全盒；三循环对称 maxdev 1e-15 ⇒ 只需 1 条 cert）；② `nliTskIYOUOBFsharpv2`：推荐 S1 补 `IyouSharpV2.lean:728` 8 slot + 1 接线（762 行分析归约已真证；8 slot 均为 1–2 维活盒）；③ 关键考古：exact 不是逐变量恒等式而是单点求值等式（E1 `taum 2…2=0`、E2/E3 `gamma4fgcy…=0`；E2/E3 已真证，E1 只差 40–70 行）；纯农场路线数学 NO-GO（锐点值恰 0，含角点盒下界必 <0）；④ 风险：HOL sharp 无计时基线（D5 UNRESOLVED；`sym` 11.37 CPU·h 是相邻不同条目，不得当基线）、CARD B D3 7.9× OVER-BAND 需用户明批、S1/P3 需 certtm Rule P 批文（U-5）；最小 pilot `sharp-exact-pilot-w1` ≤1 天（P0–P2；kill 线 = 精确部分 >150 行 / 叶数 >330 / 单叶 >114 s / 新公理）。
+
+- **2026-12-01（`tool-6d-width-recon-w1` 收线：两条 6D 债量产 NO-GO（当前口径），GO 仅限 corner-collapse pilot）**：零 Lean；快照 `~/c17_backup/lane_snapshots/tool-6d-width-recon-w1/`（RECON 323 行 + PARITY_CARD 88 + EVIDENCE 277 + logs 4；SHA 7/7 OK、0 symlink）。① 判词：`nliLp_8293089898` **NO-GO（仅限现 2⁻²⁵⁶ 组合 fold + 轴对齐二分 + 无导数塌缩的量产路线，非数学 NO-GO）**，叶数 UNRESOLVED；`nliRestIXPOTPA` **NO-GO（v1 普通区间 + dyadic 二分，实测 ≥3M 叶 / 30M 节点 17 pending / ≥500 CPU·h）**；两条量产发射 NO-GO（未批），D5 量级 10⁴–10⁶ CPU·h。② 共同缺口 = 检查器少一条规则：HOL `m_verifier_main.hl:62` 默认 `allow_derivatives=true`、`recurse.hl:189` 单调端点代入；我方 `Jet.g`（`Jet6.lean:83` `dPB`）与 `Sem.lean:558-560` 已有导数通道，缺 200–400 行 MVT 健全性引理 + cert 节点 `collapse(i,side)`（~16 B）。③ 推荐：8293 = (e) 单调角点塌缩 + (d) π/4 atan 移位（+16–63% 余量）+ (a) 数据化证书作载体；IXPOTPA = (e) corner-collapse（HOL 61 片）+ η 守卫有理化 + (c) 非中点切分（frac 0.64–0.81）。④ 关键勘误：24,690 CPU·h 是比值传播（457.2 h × ρ=54），非叶数×单叶；`2⁻²⁵⁶→2⁻⁶⁴` 仅 1.05×；工单引用的“395,784 B 打包表示”在仓内/快照均未找到，需核实。⑤ 最小 pilot：IXPOTPA split(1/2) 根盒 → Python 双搜索 → 2 张叶 Lean 端到端；kill 线 = 单叶 >76 CPU·s / 证书 >50 MB / 新公理 / 梯度定号在 ≥80% 胞塌不动。
 
 - **2026-12-01（`kc-tame-ineq-recon-w1` 收线：24 行分层定价 + 装配缺口图；Batch 0 GO、Tier 1 CONDITIONAL、Tier 2+3 被 8293089898 阻塞）**：零 Lean、主仓 tracked 零改动；快照 `~/c17_backup/lane_snapshots/kc-tame-ineq-recon-w1/`（RECON 17,702 B + PARITY_CARD + EVIDENCE + logs/lp_data_analysis.txt；SHA 4/4 OK、0 symlink）。① **HOL 配方**：`KCBLRQC.vhl:689-738` 27 条 `lp_data`（20 r=0 + 6 r>0 False + 1 `(5,0,1)`）逐行复算；`get_b_tame_ineq` 线性组合在 `:741-746`，r=0 收 `C_row ≤ Σ tauVEF`（`:754-809`），r>0 收纯数值矛盾（`:721-735` + BDJYFFB `:815-862`），`(5,0,1)` 收 `0.636623 ≤ Σ_{tri} tauVEF`（余量 +2.3e-5，`:865-874`）。② **24 条 open 行分级**：Tier 1 8 条（`R0_4_0`/`R0_5_0`/`R0_6_0`/`R0_7_0`/`False_3_0_3`/`False_4_0_2`/`False_6_0_1`/`Tausum501`，无 `quad_nonlinear_v10`，依赖 `3296257235`/`8519146937`/`4652969746 1,2` + 已闭 `2570626711` 几何桥）；Tier 2 13 条（+`3287695934` + `quad_v10` 16 id）；Tier 3 3 条（+`3862621143 side`）。**没有一条可仅靠 `hmain`+纯算术**；唯一 3 条纯 `hmain` 行 = T0 已闭。③ **装配**：直挂 `nliKcblrqcIneqDef`(:5650) 本体零 sorry，27 原子全闭即自动标准三；影子 `nliKcblrqcIneqDefIds`(:5766) 28 条已闭 4（`6184614449`/`5490182221`/`2570626711`/`JNTEFVP 1`），尚缺 24 条 `nliLp_*`。④ **成本/计划**：装配层 ~650–800 行、<0.05 CPU·h（PARITY）；上游 26 id HOL 580.623 CPU·h vs 我方未加速 ≈27,700 CPU·h（`8293089898` 独占 24,690，OVER-BAND 需用户批）。推荐 Batch 0（`KcArithKit` + 24 行模板，GO）→ Batch 1（π/4-shift AtanN + `3296257235` + `2570626711` 几何桥，收割 6 条 Tier 1）→ Batch 2（`8519146937` + `4652969746 1/2`，2 条）→ Batch 3（Tier 2+3 16 条挂起至 6D 引擎加速）。最大风险：`Tausum501` 余量 +2.3e-5，`anglesum_hi` 必须保持 `6.28319` 精度。
 

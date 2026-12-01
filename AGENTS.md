@@ -21,9 +21,11 @@
      `52002892`（`fhb-sym-split-w1`，rest 22 `nliRestFHBVYXZa` 经 sym23
      归约由 rest 23 派生真证）后 456、
      `2b3e462a`（`lp-t11-shared`，3 条 LP 债经 T11 同 id 共享证明）后 453、
-     `4e2837be2`（`nli-reductions`，3 条 LP 反演对 + 5 条 Ox 包含派生闭账）后 **445**
+     `4e2837be2`（`nli-reductions`，3 条 LP 反演对 + 5 条 Ox 包含派生闭账）后 445
      （444 `nli*` + 1 hLP，400 条未闭子债逐件闭合中，债务实体零新增；
-     同日 non-LP `True` 回落 DEF-FIX 只退役三条锥外 VACUOUS 影子，根面计数不变）——
+     同日 non-LP `True` 回落 DEF-FIX 只退役三条锥外 VACUOUS 影子，根面计数不变）、
+     `4e77a269d`（`kc-geom-bridge-w1`，Kc azim 2 条几何桥）后 **443**
+     （442 `nli*` + 1 hLP，398 条未闭子债逐件闭合中，债务实体零新增）——
      最新口径以 `docs/priority-queue.md` 文件头为准）；
   2. 每条公理的陈述是**封闭可判定的地面事实**（无自由变量、无对无限类型的量词），
      进 manifest、可 replay、注明数据源与生成器版本；
