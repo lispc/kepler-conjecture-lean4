@@ -4895,14 +4895,30 @@ theorem nliLp_6184614449 : CertifiedIneqHolds "6184614449" := by
   exact nliT11_6184614449 y1 y2 y3 y4 y5 y6 h1.1 h1.2 h2.1 h2.2 h3.1 h3.2
     h4.1 h4.2 h5.1 h5.2 h6.1 h6.2
 
-/-- lpIneqTable 键 "<id>"（lpIneqsIds[1]）。 -/
-theorem nliLp_4821120729 : CertifiedIneqHolds "4821120729" := sorry
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[1]）。T11 同 id 共享证明（`nliT11_4821120729`，
+盒/结论逐字同；2026-12-01 义务图 `existing_proof_candidate` 落地）。 -/
+theorem nliLp_4821120729 : CertifiedIneqHolds "4821120729" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "4821120729" ∈ lpIneqIds)]
+  intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6
+  exact nliT11_4821120729 y1 y2 y3 y4 y5 y6 h1.1 h1.2 h2.1 h2.2 h3.1 h3.2
+    h4.1 h4.2 h5.1 h5.2 h6.1 h6.2
 
-/-- lpIneqTable 键 "<id>"（lpIneqsIds[2]）。 -/
-theorem nliLp_8631418063 : CertifiedIneqHolds "8631418063" := sorry
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[2]）。T11 同 id 共享证明（`nliT11_8631418063`）。 -/
+theorem nliLp_8631418063 : CertifiedIneqHolds "8631418063" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "8631418063" ∈ lpIneqIds)]
+  intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6
+  exact nliT11_8631418063 y1 y2 y3 y4 y5 y6 h1.1 h1.2 h2.1 h2.2 h3.1 h3.2
+    h4.1 h4.2 h5.1 h5.2 h6.1 h6.2
 
-/-- lpIneqTable 键 "<id>"（lpIneqsIds[3]）。 -/
-theorem nliLp_8346775862 : CertifiedIneqHolds "8346775862" := sorry
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[3]）。T11 同 id 共享证明（`nliT11_8346775862`）。 -/
+theorem nliLp_8346775862 : CertifiedIneqHolds "8346775862" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "8346775862" ∈ lpIneqIds)]
+  intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6
+  exact nliT11_8346775862 y1 y2 y3 y4 y5 y6 h1.1 h1.2 h2.1 h2.2 h3.1 h3.2
+    h4.1 h4.2 h5.1 h5.2 h6.1 h6.2
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[4]）。 -/
 theorem nliLp_6762190381 : CertifiedIneqHolds "6762190381" := sorry
