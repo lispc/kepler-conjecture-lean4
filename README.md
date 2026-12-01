@@ -93,16 +93,19 @@ in `PLAN.md` §5. Pure Lean compilation work runs on the baseline laptop.
 > `lean/.lake-432/`); NLI/LP/Tsk/CertShards no longer build by default. See
 > [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md).
 >
-> **2026-12-01 update**: the live NLI debt ledger is kept in exactly one place —
+> **2026-12-02 update**: the live NLI debt ledger is kept in exactly one place —
 > the file head of [`docs/priority-queue.md`](docs/priority-queue.md) — currently
-> **SORRIED 443** declaration-level (Assembly 443 + Text 0; twenty-nine named debts
-> proved on 12-01; chain 472→471→466→465→462→459→457→456→453→445→443). The same day's non-LP
+> **SORRIED 442** declaration-level (Assembly 442 + Text 0; thirty named debts
+> proved on 12-01/12-02; chain 472→471→466→465→462→459→457→456→453→445→443→442).
+> The same day's non-LP
 > `True`-fallback DEF-FIX retired three out-of-cone VACUOUS shadow interfaces,
 > the FHB sym23 split derived `nliRestFHBVYXZa` from `nliRestFHBVYXZv2a`,
 > three LP debts were closed by same-id T11 shared proofs, 8 declarations were
-> derived (3 LP `181212899` revpairs + 5 Ox box-subsumption), and 2 Kc azim atoms
-> were closed by the `azimDart → dihY` geometric bridge (`kc-geom-bridge-w1`);
-> the file-stub ledger is 440 (440 + 3 = acceptance cone 443). The
+> derived (3 LP `181212899` revpairs + 5 Ox box-subsumption), 2 Kc azim atoms
+> were closed by the `azimDart → dihY` geometric bridge (`kc-geom-bridge-w1`),
+> and `nliT11_OMKYNLT_3336871894` was closed by the sharp-corner +
+> monotonicity + 144-leaf TM-hull proof (`sharp-exact-pilot-w1`);
+> the file-stub ledger is 439 (439 + 3 = acceptance cone 442). The
 > **48-sorry / 47-`nli*` figures below are the 2026-11-26/27 snapshot** — read
 > them as historical, not current.
 

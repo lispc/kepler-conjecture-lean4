@@ -24,8 +24,11 @@
      `4e2837be2`（`nli-reductions`，3 条 LP 反演对 + 5 条 Ox 包含派生闭账）后 445
      （444 `nli*` + 1 hLP，400 条未闭子债逐件闭合中，债务实体零新增；
      同日 non-LP `True` 回落 DEF-FIX 只退役三条锥外 VACUOUS 影子，根面计数不变）、
-     `4e77a269d`（`kc-geom-bridge-w1`，Kc azim 2 条几何桥）后 **443**
-     （442 `nli*` + 1 hLP，398 条未闭子债逐件闭合中，债务实体零新增）——
+     `4e77a269d`（`kc-geom-bridge-w1`，Kc azim 2 条几何桥）后 443
+     （442 `nli*` + 1 hLP，398 条未闭子债逐件闭合中，债务实体零新增）、
+     `1f3ae93dc`（`sharp-exact-pilot-w1` Phase A，`nliT11_OMKYNLT_3336871894` 锐角点 +
+     单调性 + 144 叶 TM-hull 真证）后 **442**
+     （441 `nli*` + 1 hLP，397 条未闭子债逐件闭合中，债务实体零新增）——
      最新口径以 `docs/priority-queue.md` 文件头为准）；
   2. 每条公理的陈述是**封闭可判定的地面事实**（无自由变量、无对无限类型的量词），
      进 manifest、可 replay、注明数据源与生成器版本；
