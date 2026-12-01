@@ -3171,7 +3171,8 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   （`-0.00569 < gamma4fgcy`，非全盒债）。Goal 3 实测：8 片 B&B 3,027 叶、
   单叶 42.95 s/10.30 GB ⇒ 舰队 **36.1 CPU·h = 31.4× HOL（1.148 h）**
   ⇒ **`PAUSE_COST`（OVER-BAND，须用户明批）**；patch 快照-only（SHA 37/37、
-  apply-check PASS），债位 `Nli.lean:1477` 保持 sorry。
+  apply-check PASS），债位 `Nli.lean:1477` 保持 sorry。**用户 2026-12-01 裁决：
+  记录归档暂缓（不批 36.1 CPU·h）**；重开需先做 γ4 叶成本削减或另行明批。
 - **FHB hybrid pilot（`fhb-hybrid-pilot-w1`，2026-12-01）**：双 Gate 完成，
   R2-Hybrid = **`CONDITIONAL`**（12–30 带）。Gate-A：`case 14287` 闭包 411 叶
   （HOL 273，1.51×，叶帽 ✓）、γ4 单叶 **151 s > 45 s 帽（3.35×）**；
