@@ -33,13 +33,12 @@
   （`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；
   口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
   入锥。债务轴看 SORRIED/AXIOM，不看树大小。
-- **SORRIED 471（2026-12-01 声明级，`c549-g5-assembly-w1`：`nliLp_5490182221` 真证落库 `7a948d74`；前值 `786332a9` 472）
-  = Assembly 471 + Text 0**；文件直挂口径同为 471（`Nli.lean` 441 + `NliKcblrqcSplit.lean` 30，
-  `declaration uses sorry` 警告精确吻合）。
+- **SORRIED 466（2026-12-01 声明级，`t11-fastwin-fleet-w1` 切片 A：5 条 T11 真证接线落库 `9d9fc63a`；前值 `7a948d74` 471）
+  = Assembly 466 + Text 0**；文件直挂口径同为 466（`Nli.lean` 436 + `NliKcblrqcSplit.lean` 30）。
   构成：37 `nliRest*` + 4 `nliTsk*` + 4 直挂（`nliKcblrqcIneqDef` / `nliLpIneqs` /
-  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **425 未闭子债**
-  （184 Ox γ4 + 126 LP + 85 T11 + 30 Kc）+ 1 hLP；已真证子债 71 条
-  （46 Ox 线性 + 24 T11 + 1 LP）。
+  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **420 未闭子债**
+  （184 Ox γ4 + 126 LP + 80 T11 + 30 Kc）+ 1 hLP；已真证子债 76 条
+  （46 Ox 线性 + 29 T11 + 1 LP）。
   **桩口径注（`nli-debt-atlas-w1`，2026-11-30）**：机读台账 472 = 37 rest + 4 Tsk +
   **5 `*Ids` 桩** + 426 子债；与本节「4 直挂 + 1 hLP」总额同、成员不同（4 直挂由
   `*Ids`/子债装配、hLP 为 `:= by sorry`，均非 `:= sorry` 桩）——**两种分解不可互换**。
@@ -408,6 +407,8 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+
+- **2026-12-01（`t11-fastwin-fleet-w1` 切片 A 收线落库 `9d9fc63a`：5 条 T11 真证接线；SORRIED 471→466；编排者亲跑 5 条 `#print axioms` 全标准三 + 根面 `b2b6ebff` 逐字节不变）**：265 文件 +52,528/−37（4 条目全套 F/AlignP/SB/CT/RT/叶 262 新 + `Common.lean` tag-11/sol0 + `AlignKit.lean` a=2 + `Nli.lean` 5 处接线，陈述行冻结）。闭合：`4821120729`（1 叶/7 s/2.1× HOL）、`5557288534`（42 叶/429 s）、`4887115291`（75 叶/tag-11+10 双 pattern，**首个 wide-atan 全链闭合**）、`1348932091`（124 叶）+ pilot `7881254908` 补接线（0 新叶）。Final 对 wired Nli 重编 rc=0。快照 `~/c17_backup/lane_snapshots/t11-fastwin-fleet-w1/`（SHA 5,147 全 OK、0 symlink）。**未闭 23 条如实记账**：`6789182745` 已发射仅编译截断（续跑 ≈2.5 CPU·h）；taum×5 + `5744538693` 9–24 CPU·h/条超切片预算（stop-loss 延后 follow-up）；`5550839403` ring-kernel 3 轮止损（限当前桥形）；`1834976363`/`7439076204` 搜索端需换劈分启发式；mud/flat×10 + taud×3 发射器就绪未实测。**池注**：wired `Nli.olean` 已装入 `/tmp/t11-fastwin-fleet-w1/pool432`，后续接线车道须按其时点重装或忽略。
 
 - **2026-12-01（发车 `nli6-import-slim-w1` + `lp-r1-scale-w1`；Jet6F 扁平化 pilot 排队待空槽；用户明批「都发」）**：① **`nli6-import-slim-w1`**（Phase 0 零 Lean 叶闭包 import 消费盘点 → Phase 1 Lean 4.32.2 池内 slim 链三叶 A/B + wt0w 抽样复编）：实锤元凶 = `Wt0JetKit.lean:16` 的 `import Mathlib.Tactic`（叶不用任何 tactic），目标 import 地板 3.75 s → ~1.2–2.0 s，42,889 LP 叶 + 全舰队白捡 ~20–30% 墙钟；② **`lp-r1-scale-w1`**（零 Lean 为主）：U-1 复验（`bb1_out.hl`/glpk 语义钉死 `azim_sum_neg[0]` 下标）+ 全量数据发射器原型 `emit_recipes.py`（3–5 图样本含 1 张多终端 split 树，把 76 CPU·h 总账钉成精确数）+ 可选第二终端 Lean 探针；③ **Jet6F 扁平化 pilot**（28 字段具象结构体 + 手写展开 6 路和，先 1 探针叶验证）排队待 `t11-fastwin`/`kc-wave-a` 收线空槽后发。派单记录与发车同批（本条）。
 
