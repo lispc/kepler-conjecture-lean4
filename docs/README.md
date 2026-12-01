@@ -17,7 +17,8 @@
   更早队列/战术/J 战役表在
   [`archive/priority-queue-legacy-2026-10.md`](archive/priority-queue-legacy-2026-10.md)。
 - [`history/lanes-landed.md`](history/lanes-landed.md) — 已完成车道总表。
-- [`handoff-2026-11-26.md`](handoff-2026-11-26.md) — **2026-11-26 交接（换 agent 用）**
+- [`handoff-2026-12-01.md`](handoff-2026-12-01.md) — **2026-12-01 交接（换 agent 用；池布局换位后基线 459 / 标准命令 / 当日战果 / 新雷区）**
+- [`handoff-2026-11-26.md`](handoff-2026-11-26.md) — 2026-11-26 交接（换 agent 用）
   （wt1 已闭 + B 落库；A/L3 1 箱探针在飞；用户三线计划 wt1/wt0/QITNPEA 的入口/边界/
   第一动作；census 修复与干净 checkout 先 `make gen-wt1`；PR-66）。
 - [`handoff-2026-11-20.md`](handoff-2026-11-20.md) — **2026-11-20 交接（换 agent 用）**
