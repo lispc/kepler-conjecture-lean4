@@ -33,12 +33,12 @@
   （`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；
   口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
   入锥。债务轴看 SORRIED/AXIOM，不看树大小。
-- **SORRIED 466（2026-12-01 声明级，`t11-fastwin-fleet-w1` 切片 A：5 条 T11 真证接线落库 `9d9fc63a`；前值 `7a948d74` 471）
-  = Assembly 466 + Text 0**；文件直挂口径同为 466（`Nli.lean` 436 + `NliKcblrqcSplit.lean` 30）。
+- **SORRIED 465（2026-12-01 声明级，`t11-fastwin-sliceB-w1`：`nliT11_6789182745`（471 叶）真证接线落库 `86446ef9`；前值 `9d9fc63a` 466）
+  = Assembly 465 + Text 0**；文件直挂口径同为 465（`Nli.lean` 435 + `NliKcblrqcSplit.lean` 30）。
   构成：37 `nliRest*` + 4 `nliTsk*` + 4 直挂（`nliKcblrqcIneqDef` / `nliLpIneqs` /
-  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **420 未闭子债**
-  （184 Ox γ4 + 126 LP + 80 T11 + 30 Kc）+ 1 hLP；已真证子债 76 条
-  （46 Ox 线性 + 29 T11 + 1 LP）。
+  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **419 未闭子债**
+  （184 Ox γ4 + 126 LP + 79 T11 + 30 Kc）+ 1 hLP；已真证子债 77 条
+  （46 Ox 线性 + 30 T11 + 1 LP）。
   **桩口径注（`nli-debt-atlas-w1`，2026-11-30；2026-12-01 随 466 重钉）**：机读台账
   466 = 37 rest + 4 Tsk + **5 `*Ids` 桩** + 420 子债；与本节「4 直挂 + 1 hLP」总额同、
   成员不同（4 直挂由 `*Ids`/子债装配、hLP 为 `:= by sorry`，均非 `:= sorry` 桩）——

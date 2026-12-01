@@ -1,397 +1,396 @@
 declaration	family	subdebt_seq	registry_id	status	file_line	engine_tag
-nliOx3q1h_n1_i0	Ox	2	OXLZLEZ 6346351218 1 0	open	lean/Kepler/Nli/Assembly/Nli.lean:1695	CORNER-TABLE
-nliOx3q1h_n2_i0	Ox	3	OXLZLEZ 6346351218 2 0	open	lean/Kepler/Nli/Assembly/Nli.lean:1698	CORNER-TABLE
-nliOx3q1h_n3_i0	Ox	4	OXLZLEZ 6346351218 3 0	open	lean/Kepler/Nli/Assembly/Nli.lean:1701	CORNER-TABLE
-nliOx3q1h_n4_i0	Ox	5	OXLZLEZ 6346351218 4 0	open	lean/Kepler/Nli/Assembly/Nli.lean:1704	CORNER-TABLE
-nliOx3q1h_n1_i1	Ox	7	OXLZLEZ 6346351218 1 1	open	lean/Kepler/Nli/Assembly/Nli.lean:1716	CORNER-TABLE
-nliOx3q1h_n2_i1	Ox	8	OXLZLEZ 6346351218 2 1	open	lean/Kepler/Nli/Assembly/Nli.lean:1719	CORNER-TABLE
-nliOx3q1h_n3_i1	Ox	9	OXLZLEZ 6346351218 3 1	open	lean/Kepler/Nli/Assembly/Nli.lean:1722	CORNER-TABLE
-nliOx3q1h_n4_i1	Ox	10	OXLZLEZ 6346351218 4 1	open	lean/Kepler/Nli/Assembly/Nli.lean:1725	CORNER-TABLE
-nliOx3q1h_n1_i2	Ox	12	OXLZLEZ 6346351218 1 2	open	lean/Kepler/Nli/Assembly/Nli.lean:1737	CORNER-TABLE
-nliOx3q1h_n2_i2	Ox	13	OXLZLEZ 6346351218 2 2	open	lean/Kepler/Nli/Assembly/Nli.lean:1740	CORNER-TABLE
-nliOx3q1h_n3_i2	Ox	14	OXLZLEZ 6346351218 3 2	open	lean/Kepler/Nli/Assembly/Nli.lean:1743	CORNER-TABLE
-nliOx3q1h_n4_i2	Ox	15	OXLZLEZ 6346351218 4 2	open	lean/Kepler/Nli/Assembly/Nli.lean:1746	CORNER-TABLE
-nliOx3q1h_n1_i3	Ox	17	OXLZLEZ 6346351218 1 3	open	lean/Kepler/Nli/Assembly/Nli.lean:1758	CORNER-TABLE
-nliOx3q1h_n2_i3	Ox	18	OXLZLEZ 6346351218 2 3	open	lean/Kepler/Nli/Assembly/Nli.lean:1761	CORNER-TABLE
-nliOx3q1h_n3_i3	Ox	19	OXLZLEZ 6346351218 3 3	open	lean/Kepler/Nli/Assembly/Nli.lean:1764	CORNER-TABLE
-nliOx3q1h_n4_i3	Ox	20	OXLZLEZ 6346351218 4 3	open	lean/Kepler/Nli/Assembly/Nli.lean:1767	CORNER-TABLE
-nliOx3q1h_n1_i4	Ox	22	OXLZLEZ 6346351218 1 4	open	lean/Kepler/Nli/Assembly/Nli.lean:1779	CORNER-TABLE
-nliOx3q1h_n2_i4	Ox	23	OXLZLEZ 6346351218 2 4	open	lean/Kepler/Nli/Assembly/Nli.lean:1782	CORNER-TABLE
-nliOx3q1h_n3_i4	Ox	24	OXLZLEZ 6346351218 3 4	open	lean/Kepler/Nli/Assembly/Nli.lean:1785	CORNER-TABLE
-nliOx3q1h_n4_i4	Ox	25	OXLZLEZ 6346351218 4 4	open	lean/Kepler/Nli/Assembly/Nli.lean:1788	CORNER-TABLE
-nliOx3q1h_n1_i5	Ox	27	OXLZLEZ 6346351218 1 5	open	lean/Kepler/Nli/Assembly/Nli.lean:1800	CORNER-TABLE
-nliOx3q1h_n2_i5	Ox	28	OXLZLEZ 6346351218 2 5	open	lean/Kepler/Nli/Assembly/Nli.lean:1803	CORNER-TABLE
-nliOx3q1h_n3_i5	Ox	29	OXLZLEZ 6346351218 3 5	open	lean/Kepler/Nli/Assembly/Nli.lean:1806	CORNER-TABLE
-nliOx3q1h_n4_i5	Ox	30	OXLZLEZ 6346351218 4 5	open	lean/Kepler/Nli/Assembly/Nli.lean:1809	CORNER-TABLE
-nliOx3q1h_n1_i6	Ox	32	OXLZLEZ 6346351218 1 6	open	lean/Kepler/Nli/Assembly/Nli.lean:1821	CORNER-TABLE
-nliOx3q1h_n2_i6	Ox	33	OXLZLEZ 6346351218 2 6	open	lean/Kepler/Nli/Assembly/Nli.lean:1824	CORNER-TABLE
-nliOx3q1h_n3_i6	Ox	34	OXLZLEZ 6346351218 3 6	open	lean/Kepler/Nli/Assembly/Nli.lean:1827	CORNER-TABLE
-nliOx3q1h_n4_i6	Ox	35	OXLZLEZ 6346351218 4 6	open	lean/Kepler/Nli/Assembly/Nli.lean:1830	CORNER-TABLE
-nliOx3q1h_n1_i7	Ox	37	OXLZLEZ 6346351218 1 7	open	lean/Kepler/Nli/Assembly/Nli.lean:1842	CORNER-TABLE
-nliOx3q1h_n2_i7	Ox	38	OXLZLEZ 6346351218 2 7	open	lean/Kepler/Nli/Assembly/Nli.lean:1845	CORNER-TABLE
-nliOx3q1h_n3_i7	Ox	39	OXLZLEZ 6346351218 3 7	open	lean/Kepler/Nli/Assembly/Nli.lean:1848	CORNER-TABLE
-nliOx3q1h_n4_i7	Ox	40	OXLZLEZ 6346351218 4 7	open	lean/Kepler/Nli/Assembly/Nli.lean:1851	CORNER-TABLE
-nliOx3q1h_n1_i8	Ox	42	OXLZLEZ 6346351218 1 8	open	lean/Kepler/Nli/Assembly/Nli.lean:1863	CORNER-TABLE
-nliOx3q1h_n2_i8	Ox	43	OXLZLEZ 6346351218 2 8	open	lean/Kepler/Nli/Assembly/Nli.lean:1866	CORNER-TABLE
-nliOx3q1h_n3_i8	Ox	44	OXLZLEZ 6346351218 3 8	open	lean/Kepler/Nli/Assembly/Nli.lean:1869	CORNER-TABLE
-nliOx3q1h_n4_i8	Ox	45	OXLZLEZ 6346351218 4 8	open	lean/Kepler/Nli/Assembly/Nli.lean:1872	CORNER-TABLE
-nliOx3q1h_n1_i9	Ox	47	OXLZLEZ 6346351218 1 9	open	lean/Kepler/Nli/Assembly/Nli.lean:1884	CORNER-TABLE
-nliOx3q1h_n2_i9	Ox	48	OXLZLEZ 6346351218 2 9	open	lean/Kepler/Nli/Assembly/Nli.lean:1887	CORNER-TABLE
-nliOx3q1h_n3_i9	Ox	49	OXLZLEZ 6346351218 3 9	open	lean/Kepler/Nli/Assembly/Nli.lean:1890	CORNER-TABLE
-nliOx3q1h_n4_i9	Ox	50	OXLZLEZ 6346351218 4 9	open	lean/Kepler/Nli/Assembly/Nli.lean:1893	CORNER-TABLE
-nliOx3q1h_n1_i10	Ox	52	OXLZLEZ 6346351218 1 10	open	lean/Kepler/Nli/Assembly/Nli.lean:1905	CORNER-TABLE
-nliOx3q1h_n2_i10	Ox	53	OXLZLEZ 6346351218 2 10	open	lean/Kepler/Nli/Assembly/Nli.lean:1908	CORNER-TABLE
-nliOx3q1h_n3_i10	Ox	54	OXLZLEZ 6346351218 3 10	open	lean/Kepler/Nli/Assembly/Nli.lean:1911	CORNER-TABLE
-nliOx3q1h_n4_i10	Ox	55	OXLZLEZ 6346351218 4 10	open	lean/Kepler/Nli/Assembly/Nli.lean:1914	CORNER-TABLE
-nliOx3q1h_n1_i11	Ox	57	OXLZLEZ 6346351218 1 11	open	lean/Kepler/Nli/Assembly/Nli.lean:1926	CORNER-TABLE
-nliOx3q1h_n2_i11	Ox	58	OXLZLEZ 6346351218 2 11	open	lean/Kepler/Nli/Assembly/Nli.lean:1929	CORNER-TABLE
-nliOx3q1h_n3_i11	Ox	59	OXLZLEZ 6346351218 3 11	open	lean/Kepler/Nli/Assembly/Nli.lean:1932	CORNER-TABLE
-nliOx3q1h_n4_i11	Ox	60	OXLZLEZ 6346351218 4 11	open	lean/Kepler/Nli/Assembly/Nli.lean:1935	CORNER-TABLE
-nliOx3q1h_n1_i12	Ox	62	OXLZLEZ 6346351218 1 12	open	lean/Kepler/Nli/Assembly/Nli.lean:1947	CORNER-TABLE
-nliOx3q1h_n2_i12	Ox	63	OXLZLEZ 6346351218 2 12	open	lean/Kepler/Nli/Assembly/Nli.lean:1950	CORNER-TABLE
-nliOx3q1h_n3_i12	Ox	64	OXLZLEZ 6346351218 3 12	open	lean/Kepler/Nli/Assembly/Nli.lean:1953	CORNER-TABLE
-nliOx3q1h_n4_i12	Ox	65	OXLZLEZ 6346351218 4 12	open	lean/Kepler/Nli/Assembly/Nli.lean:1956	CORNER-TABLE
-nliOx3q1h_n1_i13	Ox	67	OXLZLEZ 6346351218 1 13	open	lean/Kepler/Nli/Assembly/Nli.lean:1968	CORNER-TABLE
-nliOx3q1h_n2_i13	Ox	68	OXLZLEZ 6346351218 2 13	open	lean/Kepler/Nli/Assembly/Nli.lean:1971	CORNER-TABLE
-nliOx3q1h_n3_i13	Ox	69	OXLZLEZ 6346351218 3 13	open	lean/Kepler/Nli/Assembly/Nli.lean:1974	CORNER-TABLE
-nliOx3q1h_n4_i13	Ox	70	OXLZLEZ 6346351218 4 13	open	lean/Kepler/Nli/Assembly/Nli.lean:1977	CORNER-TABLE
-nliOx3q1h_n1_i14	Ox	72	OXLZLEZ 6346351218 1 14	open	lean/Kepler/Nli/Assembly/Nli.lean:1989	CORNER-TABLE
-nliOx3q1h_n2_i14	Ox	73	OXLZLEZ 6346351218 2 14	open	lean/Kepler/Nli/Assembly/Nli.lean:1992	CORNER-TABLE
-nliOx3q1h_n3_i14	Ox	74	OXLZLEZ 6346351218 3 14	open	lean/Kepler/Nli/Assembly/Nli.lean:1995	CORNER-TABLE
-nliOx3q1h_n4_i14	Ox	75	OXLZLEZ 6346351218 4 14	open	lean/Kepler/Nli/Assembly/Nli.lean:1998	CORNER-TABLE
-nliOx3q1h_n1_i15	Ox	77	OXLZLEZ 6346351218 1 15	open	lean/Kepler/Nli/Assembly/Nli.lean:2010	CORNER-TABLE
-nliOx3q1h_n2_i15	Ox	78	OXLZLEZ 6346351218 2 15	open	lean/Kepler/Nli/Assembly/Nli.lean:2013	CORNER-TABLE
-nliOx3q1h_n3_i15	Ox	79	OXLZLEZ 6346351218 3 15	open	lean/Kepler/Nli/Assembly/Nli.lean:2016	CORNER-TABLE
-nliOx3q1h_n4_i15	Ox	80	OXLZLEZ 6346351218 4 15	open	lean/Kepler/Nli/Assembly/Nli.lean:2019	CORNER-TABLE
-nliOx3q1h_n1_i16	Ox	82	OXLZLEZ 6346351218 1 16	open	lean/Kepler/Nli/Assembly/Nli.lean:2031	CORNER-TABLE
-nliOx3q1h_n2_i16	Ox	83	OXLZLEZ 6346351218 2 16	open	lean/Kepler/Nli/Assembly/Nli.lean:2034	CORNER-TABLE
-nliOx3q1h_n3_i16	Ox	84	OXLZLEZ 6346351218 3 16	open	lean/Kepler/Nli/Assembly/Nli.lean:2037	CORNER-TABLE
-nliOx3q1h_n4_i16	Ox	85	OXLZLEZ 6346351218 4 16	open	lean/Kepler/Nli/Assembly/Nli.lean:2040	CORNER-TABLE
-nliOx3q1h_n1_i17	Ox	87	OXLZLEZ 6346351218 1 17	open	lean/Kepler/Nli/Assembly/Nli.lean:2052	CORNER-TABLE
-nliOx3q1h_n2_i17	Ox	88	OXLZLEZ 6346351218 2 17	open	lean/Kepler/Nli/Assembly/Nli.lean:2055	CORNER-TABLE
-nliOx3q1h_n3_i17	Ox	89	OXLZLEZ 6346351218 3 17	open	lean/Kepler/Nli/Assembly/Nli.lean:2058	CORNER-TABLE
-nliOx3q1h_n4_i17	Ox	90	OXLZLEZ 6346351218 4 17	open	lean/Kepler/Nli/Assembly/Nli.lean:2061	CORNER-TABLE
-nliOx3q1h_n1_i18	Ox	92	OXLZLEZ 6346351218 1 18	open	lean/Kepler/Nli/Assembly/Nli.lean:2073	CORNER-TABLE
-nliOx3q1h_n2_i18	Ox	93	OXLZLEZ 6346351218 2 18	open	lean/Kepler/Nli/Assembly/Nli.lean:2076	CORNER-TABLE
-nliOx3q1h_n3_i18	Ox	94	OXLZLEZ 6346351218 3 18	open	lean/Kepler/Nli/Assembly/Nli.lean:2079	CORNER-TABLE
-nliOx3q1h_n4_i18	Ox	95	OXLZLEZ 6346351218 4 18	open	lean/Kepler/Nli/Assembly/Nli.lean:2082	CORNER-TABLE
-nliOx3q1h_n1_i19	Ox	97	OXLZLEZ 6346351218 1 19	open	lean/Kepler/Nli/Assembly/Nli.lean:2094	CORNER-TABLE
-nliOx3q1h_n2_i19	Ox	98	OXLZLEZ 6346351218 2 19	open	lean/Kepler/Nli/Assembly/Nli.lean:2097	CORNER-TABLE
-nliOx3q1h_n3_i19	Ox	99	OXLZLEZ 6346351218 3 19	open	lean/Kepler/Nli/Assembly/Nli.lean:2100	CORNER-TABLE
-nliOx3q1h_n4_i19	Ox	100	OXLZLEZ 6346351218 4 19	open	lean/Kepler/Nli/Assembly/Nli.lean:2103	CORNER-TABLE
-nliOx3q1h_n1_i20	Ox	102	OXLZLEZ 6346351218 1 20	open	lean/Kepler/Nli/Assembly/Nli.lean:2115	CORNER-TABLE
-nliOx3q1h_n2_i20	Ox	103	OXLZLEZ 6346351218 2 20	open	lean/Kepler/Nli/Assembly/Nli.lean:2118	CORNER-TABLE
-nliOx3q1h_n3_i20	Ox	104	OXLZLEZ 6346351218 3 20	open	lean/Kepler/Nli/Assembly/Nli.lean:2121	CORNER-TABLE
-nliOx3q1h_n4_i20	Ox	105	OXLZLEZ 6346351218 4 20	open	lean/Kepler/Nli/Assembly/Nli.lean:2124	CORNER-TABLE
-nliOx3q1h_n1_i21	Ox	107	OXLZLEZ 6346351218 1 21	open	lean/Kepler/Nli/Assembly/Nli.lean:2136	CORNER-TABLE
-nliOx3q1h_n2_i21	Ox	108	OXLZLEZ 6346351218 2 21	open	lean/Kepler/Nli/Assembly/Nli.lean:2139	CORNER-TABLE
-nliOx3q1h_n3_i21	Ox	109	OXLZLEZ 6346351218 3 21	open	lean/Kepler/Nli/Assembly/Nli.lean:2142	CORNER-TABLE
-nliOx3q1h_n4_i21	Ox	110	OXLZLEZ 6346351218 4 21	open	lean/Kepler/Nli/Assembly/Nli.lean:2145	CORNER-TABLE
-nliOx3q1h_n1_i22	Ox	112	OXLZLEZ 6346351218 1 22	open	lean/Kepler/Nli/Assembly/Nli.lean:2157	CORNER-TABLE
-nliOx3q1h_n2_i22	Ox	113	OXLZLEZ 6346351218 2 22	open	lean/Kepler/Nli/Assembly/Nli.lean:2160	CORNER-TABLE
-nliOx3q1h_n3_i22	Ox	114	OXLZLEZ 6346351218 3 22	open	lean/Kepler/Nli/Assembly/Nli.lean:2163	CORNER-TABLE
-nliOx3q1h_n4_i22	Ox	115	OXLZLEZ 6346351218 4 22	open	lean/Kepler/Nli/Assembly/Nli.lean:2166	CORNER-TABLE
-nliOx3q1h_n1_i23	Ox	117	OXLZLEZ 6346351218 1 23	open	lean/Kepler/Nli/Assembly/Nli.lean:2178	CORNER-TABLE
-nliOx3q1h_n2_i23	Ox	118	OXLZLEZ 6346351218 2 23	open	lean/Kepler/Nli/Assembly/Nli.lean:2181	CORNER-TABLE
-nliOx3q1h_n3_i23	Ox	119	OXLZLEZ 6346351218 3 23	open	lean/Kepler/Nli/Assembly/Nli.lean:2184	CORNER-TABLE
-nliOx3q1h_n4_i23	Ox	120	OXLZLEZ 6346351218 4 23	open	lean/Kepler/Nli/Assembly/Nli.lean:2187	CORNER-TABLE
-nliOx3q1h_n1_i24	Ox	122	OXLZLEZ 6346351218 1 24	open	lean/Kepler/Nli/Assembly/Nli.lean:2199	CORNER-TABLE
-nliOx3q1h_n2_i24	Ox	123	OXLZLEZ 6346351218 2 24	open	lean/Kepler/Nli/Assembly/Nli.lean:2202	CORNER-TABLE
-nliOx3q1h_n3_i24	Ox	124	OXLZLEZ 6346351218 3 24	open	lean/Kepler/Nli/Assembly/Nli.lean:2205	CORNER-TABLE
-nliOx3q1h_n4_i24	Ox	125	OXLZLEZ 6346351218 4 24	open	lean/Kepler/Nli/Assembly/Nli.lean:2208	CORNER-TABLE
-nliOx3q1h_n1_i25	Ox	127	OXLZLEZ 6346351218 1 25	open	lean/Kepler/Nli/Assembly/Nli.lean:2220	CORNER-TABLE
-nliOx3q1h_n2_i25	Ox	128	OXLZLEZ 6346351218 2 25	open	lean/Kepler/Nli/Assembly/Nli.lean:2223	CORNER-TABLE
-nliOx3q1h_n3_i25	Ox	129	OXLZLEZ 6346351218 3 25	open	lean/Kepler/Nli/Assembly/Nli.lean:2226	CORNER-TABLE
-nliOx3q1h_n4_i25	Ox	130	OXLZLEZ 6346351218 4 25	open	lean/Kepler/Nli/Assembly/Nli.lean:2229	CORNER-TABLE
-nliOx3q1h_n1_i26	Ox	132	OXLZLEZ 6346351218 1 26	open	lean/Kepler/Nli/Assembly/Nli.lean:2241	CORNER-TABLE
-nliOx3q1h_n2_i26	Ox	133	OXLZLEZ 6346351218 2 26	open	lean/Kepler/Nli/Assembly/Nli.lean:2244	CORNER-TABLE
-nliOx3q1h_n3_i26	Ox	134	OXLZLEZ 6346351218 3 26	open	lean/Kepler/Nli/Assembly/Nli.lean:2247	CORNER-TABLE
-nliOx3q1h_n4_i26	Ox	135	OXLZLEZ 6346351218 4 26	open	lean/Kepler/Nli/Assembly/Nli.lean:2250	CORNER-TABLE
-nliOx3q1h_n1_i27	Ox	137	OXLZLEZ 6346351218 1 27	open	lean/Kepler/Nli/Assembly/Nli.lean:2262	CORNER-TABLE
-nliOx3q1h_n2_i27	Ox	138	OXLZLEZ 6346351218 2 27	open	lean/Kepler/Nli/Assembly/Nli.lean:2265	CORNER-TABLE
-nliOx3q1h_n3_i27	Ox	139	OXLZLEZ 6346351218 3 27	open	lean/Kepler/Nli/Assembly/Nli.lean:2268	CORNER-TABLE
-nliOx3q1h_n4_i27	Ox	140	OXLZLEZ 6346351218 4 27	open	lean/Kepler/Nli/Assembly/Nli.lean:2271	CORNER-TABLE
-nliOx3q1h_n1_i28	Ox	142	OXLZLEZ 6346351218 1 28	open	lean/Kepler/Nli/Assembly/Nli.lean:2283	CORNER-TABLE
-nliOx3q1h_n2_i28	Ox	143	OXLZLEZ 6346351218 2 28	open	lean/Kepler/Nli/Assembly/Nli.lean:2286	CORNER-TABLE
-nliOx3q1h_n3_i28	Ox	144	OXLZLEZ 6346351218 3 28	open	lean/Kepler/Nli/Assembly/Nli.lean:2289	CORNER-TABLE
-nliOx3q1h_n4_i28	Ox	145	OXLZLEZ 6346351218 4 28	open	lean/Kepler/Nli/Assembly/Nli.lean:2292	CORNER-TABLE
-nliOx3q1h_n1_i29	Ox	147	OXLZLEZ 6346351218 1 29	open	lean/Kepler/Nli/Assembly/Nli.lean:2304	CORNER-TABLE
-nliOx3q1h_n2_i29	Ox	148	OXLZLEZ 6346351218 2 29	open	lean/Kepler/Nli/Assembly/Nli.lean:2307	CORNER-TABLE
-nliOx3q1h_n3_i29	Ox	149	OXLZLEZ 6346351218 3 29	open	lean/Kepler/Nli/Assembly/Nli.lean:2310	CORNER-TABLE
-nliOx3q1h_n4_i29	Ox	150	OXLZLEZ 6346351218 4 29	open	lean/Kepler/Nli/Assembly/Nli.lean:2313	CORNER-TABLE
-nliOx3q1h_n1_i30	Ox	152	OXLZLEZ 6346351218 1 30	open	lean/Kepler/Nli/Assembly/Nli.lean:2325	CORNER-TABLE
-nliOx3q1h_n2_i30	Ox	153	OXLZLEZ 6346351218 2 30	open	lean/Kepler/Nli/Assembly/Nli.lean:2328	CORNER-TABLE
-nliOx3q1h_n3_i30	Ox	154	OXLZLEZ 6346351218 3 30	open	lean/Kepler/Nli/Assembly/Nli.lean:2331	CORNER-TABLE
-nliOx3q1h_n4_i30	Ox	155	OXLZLEZ 6346351218 4 30	open	lean/Kepler/Nli/Assembly/Nli.lean:2334	CORNER-TABLE
-nliOx3q1h_n1_i31	Ox	157	OXLZLEZ 6346351218 1 31	open	lean/Kepler/Nli/Assembly/Nli.lean:2346	CORNER-TABLE
-nliOx3q1h_n2_i31	Ox	158	OXLZLEZ 6346351218 2 31	open	lean/Kepler/Nli/Assembly/Nli.lean:2349	CORNER-TABLE
-nliOx3q1h_n3_i31	Ox	159	OXLZLEZ 6346351218 3 31	open	lean/Kepler/Nli/Assembly/Nli.lean:2352	CORNER-TABLE
-nliOx3q1h_n4_i31	Ox	160	OXLZLEZ 6346351218 4 31	open	lean/Kepler/Nli/Assembly/Nli.lean:2355	CORNER-TABLE
-nliOx3q1h_n1_i32	Ox	162	OXLZLEZ 6346351218 1 32	open	lean/Kepler/Nli/Assembly/Nli.lean:2367	CORNER-TABLE
-nliOx3q1h_n2_i32	Ox	163	OXLZLEZ 6346351218 2 32	open	lean/Kepler/Nli/Assembly/Nli.lean:2370	CORNER-TABLE
-nliOx3q1h_n3_i32	Ox	164	OXLZLEZ 6346351218 3 32	open	lean/Kepler/Nli/Assembly/Nli.lean:2373	CORNER-TABLE
-nliOx3q1h_n4_i32	Ox	165	OXLZLEZ 6346351218 4 32	open	lean/Kepler/Nli/Assembly/Nli.lean:2376	CORNER-TABLE
-nliOx3q1h_n1_i33	Ox	167	OXLZLEZ 6346351218 1 33	open	lean/Kepler/Nli/Assembly/Nli.lean:2388	CORNER-TABLE
-nliOx3q1h_n2_i33	Ox	168	OXLZLEZ 6346351218 2 33	open	lean/Kepler/Nli/Assembly/Nli.lean:2391	CORNER-TABLE
-nliOx3q1h_n3_i33	Ox	169	OXLZLEZ 6346351218 3 33	open	lean/Kepler/Nli/Assembly/Nli.lean:2394	CORNER-TABLE
-nliOx3q1h_n4_i33	Ox	170	OXLZLEZ 6346351218 4 33	open	lean/Kepler/Nli/Assembly/Nli.lean:2397	CORNER-TABLE
-nliOx3q1h_n1_i34	Ox	172	OXLZLEZ 6346351218 1 34	open	lean/Kepler/Nli/Assembly/Nli.lean:2409	CORNER-TABLE
-nliOx3q1h_n2_i34	Ox	173	OXLZLEZ 6346351218 2 34	open	lean/Kepler/Nli/Assembly/Nli.lean:2412	CORNER-TABLE
-nliOx3q1h_n3_i34	Ox	174	OXLZLEZ 6346351218 3 34	open	lean/Kepler/Nli/Assembly/Nli.lean:2415	CORNER-TABLE
-nliOx3q1h_n4_i34	Ox	175	OXLZLEZ 6346351218 4 34	open	lean/Kepler/Nli/Assembly/Nli.lean:2418	CORNER-TABLE
-nliOx3q1h_n1_i35	Ox	177	OXLZLEZ 6346351218 1 35	open	lean/Kepler/Nli/Assembly/Nli.lean:2430	CORNER-TABLE
-nliOx3q1h_n2_i35	Ox	178	OXLZLEZ 6346351218 2 35	open	lean/Kepler/Nli/Assembly/Nli.lean:2433	CORNER-TABLE
-nliOx3q1h_n3_i35	Ox	179	OXLZLEZ 6346351218 3 35	open	lean/Kepler/Nli/Assembly/Nli.lean:2436	CORNER-TABLE
-nliOx3q1h_n4_i35	Ox	180	OXLZLEZ 6346351218 4 35	open	lean/Kepler/Nli/Assembly/Nli.lean:2439	CORNER-TABLE
-nliOx3q1h_n1_i36	Ox	182	OXLZLEZ 6346351218 1 36	open	lean/Kepler/Nli/Assembly/Nli.lean:2451	CORNER-TABLE
-nliOx3q1h_n2_i36	Ox	183	OXLZLEZ 6346351218 2 36	open	lean/Kepler/Nli/Assembly/Nli.lean:2454	CORNER-TABLE
-nliOx3q1h_n3_i36	Ox	184	OXLZLEZ 6346351218 3 36	open	lean/Kepler/Nli/Assembly/Nli.lean:2457	CORNER-TABLE
-nliOx3q1h_n4_i36	Ox	185	OXLZLEZ 6346351218 4 36	open	lean/Kepler/Nli/Assembly/Nli.lean:2460	CORNER-TABLE
-nliOx3q1h_n1_i37	Ox	187	OXLZLEZ 6346351218 1 37	open	lean/Kepler/Nli/Assembly/Nli.lean:2472	CORNER-TABLE
-nliOx3q1h_n2_i37	Ox	188	OXLZLEZ 6346351218 2 37	open	lean/Kepler/Nli/Assembly/Nli.lean:2475	CORNER-TABLE
-nliOx3q1h_n3_i37	Ox	189	OXLZLEZ 6346351218 3 37	open	lean/Kepler/Nli/Assembly/Nli.lean:2478	CORNER-TABLE
-nliOx3q1h_n4_i37	Ox	190	OXLZLEZ 6346351218 4 37	open	lean/Kepler/Nli/Assembly/Nli.lean:2481	CORNER-TABLE
-nliOx3q1h_n1_i38	Ox	192	OXLZLEZ 6346351218 1 38	open	lean/Kepler/Nli/Assembly/Nli.lean:2493	CORNER-TABLE
-nliOx3q1h_n2_i38	Ox	193	OXLZLEZ 6346351218 2 38	open	lean/Kepler/Nli/Assembly/Nli.lean:2496	CORNER-TABLE
-nliOx3q1h_n3_i38	Ox	194	OXLZLEZ 6346351218 3 38	open	lean/Kepler/Nli/Assembly/Nli.lean:2499	CORNER-TABLE
-nliOx3q1h_n4_i38	Ox	195	OXLZLEZ 6346351218 4 38	open	lean/Kepler/Nli/Assembly/Nli.lean:2502	CORNER-TABLE
-nliOx3q1h_n1_i39	Ox	197	OXLZLEZ 6346351218 1 39	open	lean/Kepler/Nli/Assembly/Nli.lean:2514	CORNER-TABLE
-nliOx3q1h_n2_i39	Ox	198	OXLZLEZ 6346351218 2 39	open	lean/Kepler/Nli/Assembly/Nli.lean:2517	CORNER-TABLE
-nliOx3q1h_n3_i39	Ox	199	OXLZLEZ 6346351218 3 39	open	lean/Kepler/Nli/Assembly/Nli.lean:2520	CORNER-TABLE
-nliOx3q1h_n4_i39	Ox	200	OXLZLEZ 6346351218 4 39	open	lean/Kepler/Nli/Assembly/Nli.lean:2523	CORNER-TABLE
-nliOx3q1h_n1_i40	Ox	202	OXLZLEZ 6346351218 1 40	open	lean/Kepler/Nli/Assembly/Nli.lean:2535	CORNER-TABLE
-nliOx3q1h_n2_i40	Ox	203	OXLZLEZ 6346351218 2 40	open	lean/Kepler/Nli/Assembly/Nli.lean:2538	CORNER-TABLE
-nliOx3q1h_n3_i40	Ox	204	OXLZLEZ 6346351218 3 40	open	lean/Kepler/Nli/Assembly/Nli.lean:2541	CORNER-TABLE
-nliOx3q1h_n4_i40	Ox	205	OXLZLEZ 6346351218 4 40	open	lean/Kepler/Nli/Assembly/Nli.lean:2544	CORNER-TABLE
-nliOx3q1h_n1_i41	Ox	207	OXLZLEZ 6346351218 1 41	open	lean/Kepler/Nli/Assembly/Nli.lean:2556	CORNER-TABLE
-nliOx3q1h_n2_i41	Ox	208	OXLZLEZ 6346351218 2 41	open	lean/Kepler/Nli/Assembly/Nli.lean:2559	CORNER-TABLE
-nliOx3q1h_n3_i41	Ox	209	OXLZLEZ 6346351218 3 41	open	lean/Kepler/Nli/Assembly/Nli.lean:2562	CORNER-TABLE
-nliOx3q1h_n4_i41	Ox	210	OXLZLEZ 6346351218 4 41	open	lean/Kepler/Nli/Assembly/Nli.lean:2565	CORNER-TABLE
-nliOx3q1h_n1_i42	Ox	212	OXLZLEZ 6346351218 1 42	open	lean/Kepler/Nli/Assembly/Nli.lean:2577	CORNER-TABLE
-nliOx3q1h_n2_i42	Ox	213	OXLZLEZ 6346351218 2 42	open	lean/Kepler/Nli/Assembly/Nli.lean:2580	CORNER-TABLE
-nliOx3q1h_n3_i42	Ox	214	OXLZLEZ 6346351218 3 42	open	lean/Kepler/Nli/Assembly/Nli.lean:2583	CORNER-TABLE
-nliOx3q1h_n4_i42	Ox	215	OXLZLEZ 6346351218 4 42	open	lean/Kepler/Nli/Assembly/Nli.lean:2586	CORNER-TABLE
-nliOx3q1h_n1_i43	Ox	217	OXLZLEZ 6346351218 1 43	open	lean/Kepler/Nli/Assembly/Nli.lean:2598	CORNER-TABLE
-nliOx3q1h_n2_i43	Ox	218	OXLZLEZ 6346351218 2 43	open	lean/Kepler/Nli/Assembly/Nli.lean:2601	CORNER-TABLE
-nliOx3q1h_n3_i43	Ox	219	OXLZLEZ 6346351218 3 43	open	lean/Kepler/Nli/Assembly/Nli.lean:2604	CORNER-TABLE
-nliOx3q1h_n4_i43	Ox	220	OXLZLEZ 6346351218 4 43	open	lean/Kepler/Nli/Assembly/Nli.lean:2607	CORNER-TABLE
-nliOx3q1h_n1_i44	Ox	222	OXLZLEZ 6346351218 1 44	open	lean/Kepler/Nli/Assembly/Nli.lean:2619	CORNER-TABLE
-nliOx3q1h_n2_i44	Ox	223	OXLZLEZ 6346351218 2 44	open	lean/Kepler/Nli/Assembly/Nli.lean:2622	CORNER-TABLE
-nliOx3q1h_n3_i44	Ox	224	OXLZLEZ 6346351218 3 44	open	lean/Kepler/Nli/Assembly/Nli.lean:2625	CORNER-TABLE
-nliOx3q1h_n4_i44	Ox	225	OXLZLEZ 6346351218 4 44	open	lean/Kepler/Nli/Assembly/Nli.lean:2628	CORNER-TABLE
-nliOx3q1h_n1_i45	Ox	227	OXLZLEZ 6346351218 1 45	open	lean/Kepler/Nli/Assembly/Nli.lean:2640	CORNER-TABLE
-nliOx3q1h_n2_i45	Ox	228	OXLZLEZ 6346351218 2 45	open	lean/Kepler/Nli/Assembly/Nli.lean:2643	CORNER-TABLE
-nliOx3q1h_n3_i45	Ox	229	OXLZLEZ 6346351218 3 45	open	lean/Kepler/Nli/Assembly/Nli.lean:2646	CORNER-TABLE
-nliOx3q1h_n4_i45	Ox	230	OXLZLEZ 6346351218 4 45	open	lean/Kepler/Nli/Assembly/Nli.lean:2649	CORNER-TABLE
-nliOx3q1hIds	Ox	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:3127	VACUOUS-IDS
-nliLp_6184614449	LP	231	6184614449	open	lean/Kepler/Nli/Assembly/Nli.lean:4727	LP-GATED
-nliLp_4821120729	LP	232	4821120729	open	lean/Kepler/Nli/Assembly/Nli.lean:4730	LP-GATED
-nliLp_8631418063	LP	233	8631418063	open	lean/Kepler/Nli/Assembly/Nli.lean:4733	LP-GATED
-nliLp_8346775862	LP	234	8346775862	open	lean/Kepler/Nli/Assembly/Nli.lean:4736	LP-GATED
-nliLp_6762190381	LP	235	6762190381	open	lean/Kepler/Nli/Assembly/Nli.lean:4739	LP-GATED
-nliLp_3137600529	LP	236	3137600529	open	lean/Kepler/Nli/Assembly/Nli.lean:4742	LP-GATED
-nliLp_6284721194	LP	237	6284721194	open	lean/Kepler/Nli/Assembly/Nli.lean:4745	LP-GATED
-nliLp_9185711902	LP	238	9185711902	open	lean/Kepler/Nli/Assembly/Nli.lean:4748	LP-GATED
-nliLp_6725783616	LP	239	6725783616	open	lean/Kepler/Nli/Assembly/Nli.lean:4751	LP-GATED
-nliLp_1248932983	LP	240	1248932983	open	lean/Kepler/Nli/Assembly/Nli.lean:4754	LP-GATED
-nliLp_1836408787	LP	241	1836408787	open	lean/Kepler/Nli/Assembly/Nli.lean:4757	LP-GATED
-nliLp_5943578801	LP	242	5943578801	open	lean/Kepler/Nli/Assembly/Nli.lean:4760	LP-GATED
-nliLp_2763799127	LP	243	2763799127	open	lean/Kepler/Nli/Assembly/Nli.lean:4763	LP-GATED
-nliLp_4306175952	LP	244	4306175952	open	lean/Kepler/Nli/Assembly/Nli.lean:4766	LP-GATED
-nliLp_2923748598	LP	245	2923748598	open	lean/Kepler/Nli/Assembly/Nli.lean:4769	LP-GATED
-nliLp_6410081357	LP	246	6410081357	open	lean/Kepler/Nli/Assembly/Nli.lean:4772	LP-GATED
-nliLp_7316455966	LP	247	7316455966	open	lean/Kepler/Nli/Assembly/Nli.lean:4775	LP-GATED
-nliLp_3425739813	LP	248	3425739813	open	lean/Kepler/Nli/Assembly/Nli.lean:4778	LP-GATED
-nliLp_5756588587	LP	249	5756588587	open	lean/Kepler/Nli/Assembly/Nli.lean:4781	LP-GATED
-nliLp_4222324842	LP	250	4222324842	open	lean/Kepler/Nli/Assembly/Nli.lean:4784	LP-GATED
-nliLp_9641946727	LP	251	9641946727	open	lean/Kepler/Nli/Assembly/Nli.lean:4787	LP-GATED
-nliLp_2390583444	LP	252	2390583444	open	lean/Kepler/Nli/Assembly/Nli.lean:4790	LP-GATED
-nliLp_7291663656	LP	253	7291663656	open	lean/Kepler/Nli/Assembly/Nli.lean:4793	LP-GATED
-nliLp_6987934000	LP	254	6987934000	open	lean/Kepler/Nli/Assembly/Nli.lean:4796	LP-GATED
-nliLp_7819193535	LP	255	7819193535	open	lean/Kepler/Nli/Assembly/Nli.lean:4799	LP-GATED
-nliLp_8384511215	LP	256	8384511215	open	lean/Kepler/Nli/Assembly/Nli.lean:4802	LP-GATED
-nliLp_4750199435	LP	257	4750199435	open	lean/Kepler/Nli/Assembly/Nli.lean:4805	LP-GATED
-nliLp_1894886027	LP	258	1894886027	open	lean/Kepler/Nli/Assembly/Nli.lean:4808	LP-GATED
-nliLp_5835568093	LP	259	5835568093	open	lean/Kepler/Nli/Assembly/Nli.lean:4811	LP-GATED
-nliLp_4002562507	LP	260	4002562507	open	lean/Kepler/Nli/Assembly/Nli.lean:4814	LP-GATED
-nliLp_7409690040	LP	261	7409690040	open	lean/Kepler/Nli/Assembly/Nli.lean:4817	LP-GATED
-nliLp_9925287433	LP	262	9925287433	open	lean/Kepler/Nli/Assembly/Nli.lean:4820	LP-GATED
-nliLp_4841020453	LP	263	4841020453	open	lean/Kepler/Nli/Assembly/Nli.lean:4823	LP-GATED
-nliLp_3139693500	LP	264	3139693500	open	lean/Kepler/Nli/Assembly/Nli.lean:4826	LP-GATED
-nliLp_3872614111	LP	265	3872614111	open	lean/Kepler/Nli/Assembly/Nli.lean:4829	LP-GATED
-nliLp_4041673283	LP	266	4041673283	open	lean/Kepler/Nli/Assembly/Nli.lean:4832	LP-GATED
-nliLp_1284543870	LP	267	1284543870	open	lean/Kepler/Nli/Assembly/Nli.lean:4835	LP-GATED
-nliLp_6619134733	LP	268	6619134733	open	lean/Kepler/Nli/Assembly/Nli.lean:4838	LP-GATED
-nliLp_8657368829	LP	269	8657368829	open	lean/Kepler/Nli/Assembly/Nli.lean:4841	LP-GATED
-nliLp_7743522046	LP	270	7743522046	open	lean/Kepler/Nli/Assembly/Nli.lean:4844	LP-GATED
-nliLp_5298513205	LP	271	5298513205	open	lean/Kepler/Nli/Assembly/Nli.lean:4847	LP-GATED
-nliLp_3636849632	LP	272	3636849632	open	lean/Kepler/Nli/Assembly/Nli.lean:4850	LP-GATED
-nliLp_6836427086	LP	273	6836427086	open	lean/Kepler/Nli/Assembly/Nli.lean:4853	LP-GATED
-nliLp_2151506422	LP	274	2151506422	open	lean/Kepler/Nli/Assembly/Nli.lean:4856	LP-GATED
-nliLp_181212899_5	LP	275	181212899 5	open	lean/Kepler/Nli/Assembly/Nli.lean:4859	LP-GATED
-nliLp_181212899_4	LP	276	181212899 4	open	lean/Kepler/Nli/Assembly/Nli.lean:4862	LP-GATED
-nliLp_181212899_3	LP	277	181212899 3	open	lean/Kepler/Nli/Assembly/Nli.lean:4865	LP-GATED
-nliLp_181212899_2	LP	278	181212899 2	open	lean/Kepler/Nli/Assembly/Nli.lean:4868	LP-GATED
-nliLp_181212899_1	LP	279	181212899 1	open	lean/Kepler/Nli/Assembly/Nli.lean:4871	LP-GATED
-nliLp_181212899_0	LP	280	181212899 0	open	lean/Kepler/Nli/Assembly/Nli.lean:4874	LP-GATED
-nliLp_8611785756	LP	281	8611785756	open	lean/Kepler/Nli/Assembly/Nli.lean:4877	LP-GATED
-nliLp_8282573160	LP	282	8282573160	open	lean/Kepler/Nli/Assembly/Nli.lean:4880	LP-GATED
-nliLp_4491491732	LP	283	4491491732	open	lean/Kepler/Nli/Assembly/Nli.lean:4883	LP-GATED
-nliLp_1550635295	LP	284	1550635295	open	lean/Kepler/Nli/Assembly/Nli.lean:4886	LP-GATED
-nliLp_9229542852	LP	285	9229542852	open	lean/Kepler/Nli/Assembly/Nli.lean:4889	LP-GATED
-nliLp_1085358243	LP	286	1085358243	open	lean/Kepler/Nli/Assembly/Nli.lean:4892	LP-GATED
-nliLp_3566713650	LP	287	3566713650	open	lean/Kepler/Nli/Assembly/Nli.lean:4895	LP-GATED
-nliLp_7718591733	LP	288	7718591733	open	lean/Kepler/Nli/Assembly/Nli.lean:4898	LP-GATED
-nliLp_7863247282	LP	289	7863247282	open	lean/Kepler/Nli/Assembly/Nli.lean:4901	LP-GATED
-nliLp_1642527039	LP	290	1642527039	open	lean/Kepler/Nli/Assembly/Nli.lean:4904	LP-GATED
-nliLp_4840774900	LP	291	4840774900	open	lean/Kepler/Nli/Assembly/Nli.lean:4907	LP-GATED
-nliLp_5451229371	LP	292	5451229371	open	lean/Kepler/Nli/Assembly/Nli.lean:4910	LP-GATED
-nliLp_6224332984	LP	293	6224332984	open	lean/Kepler/Nli/Assembly/Nli.lean:4913	LP-GATED
-nliLp_7761782916	LP	294	7761782916	open	lean/Kepler/Nli/Assembly/Nli.lean:4916	LP-GATED
-nliLp_9291937879	LP	295	9291937879	open	lean/Kepler/Nli/Assembly/Nli.lean:4919	LP-GATED
-nliLp_9225295803	LP	296	9225295803	open	lean/Kepler/Nli/Assembly/Nli.lean:4922	LP-GATED
-nliLp_7931207804	LP	297	7931207804	open	lean/Kepler/Nli/Assembly/Nli.lean:4925	LP-GATED
-nliLp_2563100177	LP	298	2563100177	open	lean/Kepler/Nli/Assembly/Nli.lean:4928	LP-GATED
-nliLp_5760733457	LP	299	5760733457	open	lean/Kepler/Nli/Assembly/Nli.lean:4931	LP-GATED
-nliLp_8082208587	LP	300	8082208587	open	lean/Kepler/Nli/Assembly/Nli.lean:4934	LP-GATED
-nliLp_9756015945	LP	301	9756015945	open	lean/Kepler/Nli/Assembly/Nli.lean:4937	LP-GATED
-nliLp_9251360200	LP	302	9251360200	open	lean/Kepler/Nli/Assembly/Nli.lean:4940	LP-GATED
-nliLp_5000076558	LP	303	5000076558	open	lean/Kepler/Nli/Assembly/Nli.lean:4943	LP-GATED
-nliLp_9922699028	LP	304	9922699028	open	lean/Kepler/Nli/Assembly/Nli.lean:4946	LP-GATED
-nliLp_3318775219	LP	305	3318775219	open	lean/Kepler/Nli/Assembly/Nli.lean:4949	LP-GATED
-nliLp_8248508703	LP	306	8248508703	open	lean/Kepler/Nli/Assembly/Nli.lean:4952	LP-GATED
-nliLp_6988401556	LP	307	6988401556	open	lean/Kepler/Nli/Assembly/Nli.lean:4955	LP-GATED
-nliLp_9995621667	LP	308	9995621667	open	lean/Kepler/Nli/Assembly/Nli.lean:4958	LP-GATED
-nliLp_9414951439	LP	309	9414951439	open	lean/Kepler/Nli/Assembly/Nli.lean:4961	LP-GATED
-nliLp_3020140039	LP	310	3020140039	open	lean/Kepler/Nli/Assembly/Nli.lean:4964	LP-GATED
-nliLp_5957966880	LP	311	5957966880	open	lean/Kepler/Nli/Assembly/Nli.lean:4967	LP-GATED
-nliLp_3526497018	LP	312	3526497018	open	lean/Kepler/Nli/Assembly/Nli.lean:4970	LP-GATED
-nliLp_4047599236	LP	313	4047599236	open	lean/Kepler/Nli/Assembly/Nli.lean:4973	LP-GATED
-nliLp_7726998381	LP	314	7726998381	open	lean/Kepler/Nli/Assembly/Nli.lean:4976	LP-GATED
-nliLp_7394240696	LP	315	7394240696	open	lean/Kepler/Nli/Assembly/Nli.lean:4979	LP-GATED
-nliLp_1395142356	LP	316	1395142356	open	lean/Kepler/Nli/Assembly/Nli.lean:4982	LP-GATED
-nliLp_4667071578	LP	317	4667071578	open	lean/Kepler/Nli/Assembly/Nli.lean:4985	LP-GATED
-nliLp_8519146937	LP	318	8519146937	open	lean/Kepler/Nli/Assembly/Nli.lean:4988	LP-GATED
-nliLp_3296257235	LP	319	3296257235	open	lean/Kepler/Nli/Assembly/Nli.lean:4991	LP-GATED
-nliLp_5735387903	LP	321	5735387903	open	lean/Kepler/Nli/Assembly/Nli.lean:5001	LP-GATED
-nliLp_9563139965_f	LP	322	9563139965 f	open	lean/Kepler/Nli/Assembly/Nli.lean:5004	LP-GATED
-nliLp_9563139965_e	LP	323	9563139965 e	open	lean/Kepler/Nli/Assembly/Nli.lean:5007	LP-GATED
-nliLp_9563139965_d	LP	324	9563139965 d	open	lean/Kepler/Nli/Assembly/Nli.lean:5010	LP-GATED
-nliLp_5584033259	LP	325	5584033259	open	lean/Kepler/Nli/Assembly/Nli.lean:5013	LP-GATED
-nliLp_5691615370	LP	326	5691615370	open	lean/Kepler/Nli/Assembly/Nli.lean:5016	LP-GATED
-nliLp_3862621143_back	LP	327	3862621143 back	open	lean/Kepler/Nli/Assembly/Nli.lean:5019	LP-GATED
-nliLp_3862621143_front	LP	328	3862621143 front	open	lean/Kepler/Nli/Assembly/Nli.lean:5022	LP-GATED
-nliLp_3862621143_side	LP	329	3862621143 side	open	lean/Kepler/Nli/Assembly/Nli.lean:5025	LP-GATED
-nliLp_8293089898	LP	330	8293089898	open	lean/Kepler/Nli/Assembly/Nli.lean:5028	LP-GATED
-nliLp_2513405547	LP	331	2513405547	open	lean/Kepler/Nli/Assembly/Nli.lean:5031	LP-GATED
-nliLp_6404645741	LP	332	6404645741	open	lean/Kepler/Nli/Assembly/Nli.lean:5034	LP-GATED
-nliLp_1968758929	LP	333	1968758929	open	lean/Kepler/Nli/Assembly/Nli.lean:5037	LP-GATED
-nliLp_6723997360	LP	334	6723997360	open	lean/Kepler/Nli/Assembly/Nli.lean:5040	LP-GATED
-nliLp_3253650737	LP	335	3253650737	open	lean/Kepler/Nli/Assembly/Nli.lean:5043	LP-GATED
-nliLp_8425800388	LP	336	8425800388	open	lean/Kepler/Nli/Assembly/Nli.lean:5046	LP-GATED
-nliLp_4092227918	LP	337	4092227918	open	lean/Kepler/Nli/Assembly/Nli.lean:5049	LP-GATED
-nliLp_4240815464_a_reduced	LP	338	4240815464 a reduced	open	lean/Kepler/Nli/Assembly/Nli.lean:5052	LP-GATED
-nliLp_2608321088x	LP	339	2608321088x	open	lean/Kepler/Nli/Assembly/Nli.lean:5055	LP-GATED
-nliLp_1611600345x	LP	340	1611600345x	open	lean/Kepler/Nli/Assembly/Nli.lean:5058	LP-GATED
-nliLp_2327525027	LP	341	2327525027	open	lean/Kepler/Nli/Assembly/Nli.lean:5061	LP-GATED
-nliLp_3508342905	LP	342	3508342905	open	lean/Kepler/Nli/Assembly/Nli.lean:5064	LP-GATED
-nliLp_5429228381	LP	343	5429228381	open	lean/Kepler/Nli/Assembly/Nli.lean:5067	LP-GATED
-nliLp_9893763499	LP	344	9893763499	open	lean/Kepler/Nli/Assembly/Nli.lean:5070	LP-GATED
-nliLp_8384429938	LP	345	8384429938	open	lean/Kepler/Nli/Assembly/Nli.lean:5073	LP-GATED
-nliLp_6078657299	LP	346	6078657299	open	lean/Kepler/Nli/Assembly/Nli.lean:5076	LP-GATED
-nliLp_6944699408_a_reduced	LP	347	6944699408 a reduced	open	lean/Kepler/Nli/Assembly/Nli.lean:5079	LP-GATED
-nliLp_7043724150_a_reduced_v2	LP	348	7043724150 a reduced v2	open	lean/Kepler/Nli/Assembly/Nli.lean:5082	LP-GATED
-nliLp_6170936724	LP	349	6170936724	open	lean/Kepler/Nli/Assembly/Nli.lean:5085	LP-GATED
-nliLp_8673686234_c	LP	350	8673686234 c	open	lean/Kepler/Nli/Assembly/Nli.lean:5088	LP-GATED
-nliLp_8673686234_b	LP	351	8673686234 b	open	lean/Kepler/Nli/Assembly/Nli.lean:5091	LP-GATED
-nliLp_8673686234_a	LP	352	8673686234 a	open	lean/Kepler/Nli/Assembly/Nli.lean:5094	LP-GATED
-nliLp_3287695934	LP	353	3287695934	open	lean/Kepler/Nli/Assembly/Nli.lean:5097	LP-GATED
-nliLp_2570626711	LP	354	2570626711	open	lean/Kepler/Nli/Assembly/Nli.lean:5100	LP-GATED
-nliLp_4652969746_2	LP	355	4652969746 2	open	lean/Kepler/Nli/Assembly/Nli.lean:5103	LP-GATED
-nliLp_4652969746_1	LP	356	4652969746 1	open	lean/Kepler/Nli/Assembly/Nli.lean:5106	LP-GATED
-nliLp_JNTEFVP_1	LP	357	JNTEFVP 1	open	lean/Kepler/Nli/Assembly/Nli.lean:5109	LP-GATED
-nliLpIneqsIds	LP	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:5400	LP-GATED
-nliT11_2445657182	T11	359	2445657182	open	lean/Kepler/Nli/Assembly/Nli.lean:3175	FARM-EMIT
-nliT11_9096461391	T11	360	9096461391	open	lean/Kepler/Nli/Assembly/Nli.lean:3178	FARM-EMIT
-nliT11_OMKYNLT_3336871894	T11	362	OMKYNLT 3336871894	open	lean/Kepler/Nli/Assembly/Nli.lean:3215	FARM-EMIT
-nliT11_5541487347	T11	363	5541487347	open	lean/Kepler/Nli/Assembly/Nli.lean:3218	FARM-EMIT
-nliT11_6833979866	T11	364	6833979866	open	lean/Kepler/Nli/Assembly/Nli.lean:3221	FARM-EMIT
-nliT11_4010906068	T11	365	4010906068	open	lean/Kepler/Nli/Assembly/Nli.lean:3224	FARM-EMIT
-nliT11_5026777310a	T11	367	5026777310a	open	lean/Kepler/Nli/Assembly/Nli.lean:3231	FARM-EMIT
-nliT11_5405130650	T11	368	5405130650	open	lean/Kepler/Nli/Assembly/Nli.lean:3234	FARM-EMIT
-nliT11_3603097872	T11	369	3603097872	open	lean/Kepler/Nli/Assembly/Nli.lean:3237	FARM-EMIT
-nliT11_2468307358	T11	370	2468307358	open	lean/Kepler/Nli/Assembly/Nli.lean:3240	FARM-EMIT
-nliT11_4680581274_delta_issue_cayleyR	T11	373	4680581274 delta issue-cayleyR	open	lean/Kepler/Nli/Assembly/Nli.lean:3305	FARM-EMIT
-nliT11_4680581274_delta_issue_cayleytr	T11	374	4680581274 delta issue-cayleytr	open	lean/Kepler/Nli/Assembly/Nli.lean:3308	FARM-EMIT
-nliT11_4680581274_2x	T11	376	4680581274 2x	open	lean/Kepler/Nli/Assembly/Nli.lean:3395	FARM-EMIT
-nliT11_4680581274_1x	T11	377	4680581274 1x	open	lean/Kepler/Nli/Assembly/Nli.lean:3398	FARM-EMIT
-nliT11_5550839403	T11	379	5550839403	open	lean/Kepler/Nli/Assembly/Nli.lean:3433	FARM-EMIT
-nliT11_5202826650_a	T11	388	5202826650 a	open	lean/Kepler/Nli/Assembly/Nli.lean:3669	FARM-EMIT
-nliT11_6762190381	T11	392	6762190381	open	lean/Kepler/Nli/Assembly/Nli.lean:3763	FARM-EMIT
-nliT11_7550003505_4_4_4	T11	393	7550003505 4 4 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3766	FARM-EMIT
-nliT11_7550003505_3_4_4	T11	394	7550003505 3 4 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3769	FARM-EMIT
-nliT11_7550003505_3_3_4	T11	395	7550003505 3 3 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3772	FARM-EMIT
-nliT11_7550003505_3_3_3	T11	396	7550003505 3 3 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3775	FARM-EMIT
-nliT11_7550003505_2_4_4	T11	397	7550003505 2 4 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3778	FARM-EMIT
-nliT11_7550003505_2_3_4	T11	398	7550003505 2 3 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3781	FARM-EMIT
-nliT11_7550003505_2_3_3	T11	399	7550003505 2 3 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3784	FARM-EMIT
-nliT11_7550003505_2_2_4	T11	400	7550003505 2 2 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3787	FARM-EMIT
-nliT11_7550003505_2_2_3	T11	401	7550003505 2 2 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3790	FARM-EMIT
-nliT11_7550003505_2_2_2	T11	402	7550003505 2 2 2	open	lean/Kepler/Nli/Assembly/Nli.lean:3793	FARM-EMIT
-nliT11_7550003505_1_4_4	T11	403	7550003505 1 4 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3796	FARM-EMIT
-nliT11_7550003505_1_3_4	T11	404	7550003505 1 3 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3799	FARM-EMIT
-nliT11_7550003505_1_3_3	T11	405	7550003505 1 3 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3802	FARM-EMIT
-nliT11_7550003505_1_2_4	T11	406	7550003505 1 2 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3805	FARM-EMIT
-nliT11_7550003505_1_2_3	T11	407	7550003505 1 2 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3808	FARM-EMIT
-nliT11_7550003505_1_2_2	T11	408	7550003505 1 2 2	open	lean/Kepler/Nli/Assembly/Nli.lean:3811	FARM-EMIT
-nliT11_7550003505_1_1_4	T11	409	7550003505 1 1 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3814	FARM-EMIT
-nliT11_7550003505_1_1_3	T11	410	7550003505 1 1 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3817	FARM-EMIT
-nliT11_7550003505_1_1_2	T11	411	7550003505 1 1 2	open	lean/Kepler/Nli/Assembly/Nli.lean:3820	FARM-EMIT
-nliT11_7550003505_1_1_1	T11	412	7550003505 1 1 1	open	lean/Kepler/Nli/Assembly/Nli.lean:3823	FARM-EMIT
-nliT11_7550003505_0_4_4	T11	413	7550003505 0 4 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3826	FARM-EMIT
-nliT11_7550003505_0_3_4	T11	414	7550003505 0 3 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3829	FARM-EMIT
-nliT11_7550003505_0_3_3	T11	415	7550003505 0 3 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3832	FARM-EMIT
-nliT11_7550003505_0_2_4	T11	416	7550003505 0 2 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3835	FARM-EMIT
-nliT11_7550003505_0_2_3	T11	417	7550003505 0 2 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3838	FARM-EMIT
-nliT11_7550003505_0_2_2	T11	418	7550003505 0 2 2	open	lean/Kepler/Nli/Assembly/Nli.lean:3841	FARM-EMIT
-nliT11_7550003505_0_1_4	T11	419	7550003505 0 1 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3844	FARM-EMIT
-nliT11_7550003505_0_1_3	T11	420	7550003505 0 1 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3847	FARM-EMIT
-nliT11_7550003505_0_1_2	T11	421	7550003505 0 1 2	open	lean/Kepler/Nli/Assembly/Nli.lean:3850	FARM-EMIT
-nliT11_7550003505_0_1_1	T11	422	7550003505 0 1 1	open	lean/Kepler/Nli/Assembly/Nli.lean:3853	FARM-EMIT
-nliT11_7550003505_0_0_4	T11	423	7550003505 0 0 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3856	FARM-EMIT
-nliT11_7550003505_0_0_3	T11	424	7550003505 0 0 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3859	FARM-EMIT
-nliT11_7550003505_0_0_2	T11	425	7550003505 0 0 2	open	lean/Kepler/Nli/Assembly/Nli.lean:3862	FARM-EMIT
-nliT11_7550003505_0_0_1	T11	426	7550003505 0 0 1	open	lean/Kepler/Nli/Assembly/Nli.lean:3865	FARM-EMIT
-nliT11_7550003505_0_0_0	T11	427	7550003505 0 0 0	open	lean/Kepler/Nli/Assembly/Nli.lean:3868	FARM-EMIT
-nliT11_5744538693	T11	428	5744538693	open	lean/Kepler/Nli/Assembly/Nli.lean:3871	FARM-EMIT
-nliT11_7823243247	T11	429	7823243247	open	lean/Kepler/Nli/Assembly/Nli.lean:3874	FARM-EMIT
-nliT11_9692636487	T11	430	9692636487	open	lean/Kepler/Nli/Assembly/Nli.lean:3877	FARM-EMIT
-nliT11_6877738680	T11	431	6877738680	open	lean/Kepler/Nli/Assembly/Nli.lean:3880	FARM-EMIT
-nliT11_7439076204	T11	432	7439076204	open	lean/Kepler/Nli/Assembly/Nli.lean:3883	FARM-EMIT
-nliT11_1008824382	T11	434	1008824382	open	lean/Kepler/Nli/Assembly/Nli.lean:3948	FARM-EMIT
-nliT11_8875146520	T11	435	8875146520	open	lean/Kepler/Nli/Assembly/Nli.lean:3951	FARM-EMIT
-nliT11_1586903463	T11	436	1586903463	open	lean/Kepler/Nli/Assembly/Nli.lean:3954	FARM-EMIT
-nliT11_1948775510	T11	437	1948775510	open	lean/Kepler/Nli/Assembly/Nli.lean:3957	FARM-EMIT
-nliT11_5708641738	T11	438	5708641738	open	lean/Kepler/Nli/Assembly/Nli.lean:3960	FARM-EMIT
-nliT11_2565248885	T11	439	2565248885	open	lean/Kepler/Nli/Assembly/Nli.lean:3963	FARM-EMIT
-nliT11_5429238960	T11	440	5429238960	open	lean/Kepler/Nli/Assembly/Nli.lean:3966	FARM-EMIT
-nliT11_2320951108	T11	441	2320951108	open	lean/Kepler/Nli/Assembly/Nli.lean:3969	FARM-EMIT
-nliT11_7997589055	T11	442	7997589055	open	lean/Kepler/Nli/Assembly/Nli.lean:3972	FARM-EMIT
-nliT11_5546286427	T11	443	5546286427	open	lean/Kepler/Nli/Assembly/Nli.lean:3975	FARM-EMIT
-nliT11_7903347843	T11	444	7903347843	open	lean/Kepler/Nli/Assembly/Nli.lean:3978	FARM-EMIT
-nliT11_3665919985	T11	445	3665919985	open	lean/Kepler/Nli/Assembly/Nli.lean:3981	FARM-EMIT
-nliT11_6601228004	T11	446	6601228004	open	lean/Kepler/Nli/Assembly/Nli.lean:3984	FARM-EMIT
-nliT11_1347067436	T11	448	1347067436	open	lean/Kepler/Nli/Assembly/Nli.lean:4039	FARM-EMIT
-nliT11_2314572187	T11	449	2314572187	open	lean/Kepler/Nli/Assembly/Nli.lean:4042	FARM-EMIT
-nliT11_7796879304	T11	450	7796879304	open	lean/Kepler/Nli/Assembly/Nli.lean:4045	FARM-EMIT
-nliT11_6789182745	T11	451	6789182745	open	lean/Kepler/Nli/Assembly/Nli.lean:4048	FARM-EMIT
-nliT11_7175074394	T11	453	7175074394	open	lean/Kepler/Nli/Assembly/Nli.lean:4055	FARM-EMIT
-nliT11_1834976363	T11	461	1834976363	open	lean/Kepler/Nli/Assembly/Nli.lean:4425	FARM-EMIT
-nliT11_9563139965_f	T11	462	9563139965 f	open	lean/Kepler/Nli/Assembly/Nli.lean:4428	FARM-EMIT
-nliT11_9563139965_e	T11	463	9563139965 e	open	lean/Kepler/Nli/Assembly/Nli.lean:4431	FARM-EMIT
-nliT11_9563139965_d	T11	464	9563139965 d	open	lean/Kepler/Nli/Assembly/Nli.lean:4434	FARM-EMIT
-nliT11_5691615370	T11	465	5691615370	open	lean/Kepler/Nli/Assembly/Nli.lean:4437	FARM-EMIT
-nliMainNonlinearTerminalV11Ids	T11	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:4716	VACUOUS-IDS
+nliOx3q1h_n1_i0	Ox	2	OXLZLEZ 6346351218 1 0	open	lean/Kepler/Nli/Assembly/Nli.lean:1696	CORNER-TABLE
+nliOx3q1h_n2_i0	Ox	3	OXLZLEZ 6346351218 2 0	open	lean/Kepler/Nli/Assembly/Nli.lean:1699	CORNER-TABLE
+nliOx3q1h_n3_i0	Ox	4	OXLZLEZ 6346351218 3 0	open	lean/Kepler/Nli/Assembly/Nli.lean:1702	CORNER-TABLE
+nliOx3q1h_n4_i0	Ox	5	OXLZLEZ 6346351218 4 0	open	lean/Kepler/Nli/Assembly/Nli.lean:1705	CORNER-TABLE
+nliOx3q1h_n1_i1	Ox	7	OXLZLEZ 6346351218 1 1	open	lean/Kepler/Nli/Assembly/Nli.lean:1717	CORNER-TABLE
+nliOx3q1h_n2_i1	Ox	8	OXLZLEZ 6346351218 2 1	open	lean/Kepler/Nli/Assembly/Nli.lean:1720	CORNER-TABLE
+nliOx3q1h_n3_i1	Ox	9	OXLZLEZ 6346351218 3 1	open	lean/Kepler/Nli/Assembly/Nli.lean:1723	CORNER-TABLE
+nliOx3q1h_n4_i1	Ox	10	OXLZLEZ 6346351218 4 1	open	lean/Kepler/Nli/Assembly/Nli.lean:1726	CORNER-TABLE
+nliOx3q1h_n1_i2	Ox	12	OXLZLEZ 6346351218 1 2	open	lean/Kepler/Nli/Assembly/Nli.lean:1738	CORNER-TABLE
+nliOx3q1h_n2_i2	Ox	13	OXLZLEZ 6346351218 2 2	open	lean/Kepler/Nli/Assembly/Nli.lean:1741	CORNER-TABLE
+nliOx3q1h_n3_i2	Ox	14	OXLZLEZ 6346351218 3 2	open	lean/Kepler/Nli/Assembly/Nli.lean:1744	CORNER-TABLE
+nliOx3q1h_n4_i2	Ox	15	OXLZLEZ 6346351218 4 2	open	lean/Kepler/Nli/Assembly/Nli.lean:1747	CORNER-TABLE
+nliOx3q1h_n1_i3	Ox	17	OXLZLEZ 6346351218 1 3	open	lean/Kepler/Nli/Assembly/Nli.lean:1759	CORNER-TABLE
+nliOx3q1h_n2_i3	Ox	18	OXLZLEZ 6346351218 2 3	open	lean/Kepler/Nli/Assembly/Nli.lean:1762	CORNER-TABLE
+nliOx3q1h_n3_i3	Ox	19	OXLZLEZ 6346351218 3 3	open	lean/Kepler/Nli/Assembly/Nli.lean:1765	CORNER-TABLE
+nliOx3q1h_n4_i3	Ox	20	OXLZLEZ 6346351218 4 3	open	lean/Kepler/Nli/Assembly/Nli.lean:1768	CORNER-TABLE
+nliOx3q1h_n1_i4	Ox	22	OXLZLEZ 6346351218 1 4	open	lean/Kepler/Nli/Assembly/Nli.lean:1780	CORNER-TABLE
+nliOx3q1h_n2_i4	Ox	23	OXLZLEZ 6346351218 2 4	open	lean/Kepler/Nli/Assembly/Nli.lean:1783	CORNER-TABLE
+nliOx3q1h_n3_i4	Ox	24	OXLZLEZ 6346351218 3 4	open	lean/Kepler/Nli/Assembly/Nli.lean:1786	CORNER-TABLE
+nliOx3q1h_n4_i4	Ox	25	OXLZLEZ 6346351218 4 4	open	lean/Kepler/Nli/Assembly/Nli.lean:1789	CORNER-TABLE
+nliOx3q1h_n1_i5	Ox	27	OXLZLEZ 6346351218 1 5	open	lean/Kepler/Nli/Assembly/Nli.lean:1801	CORNER-TABLE
+nliOx3q1h_n2_i5	Ox	28	OXLZLEZ 6346351218 2 5	open	lean/Kepler/Nli/Assembly/Nli.lean:1804	CORNER-TABLE
+nliOx3q1h_n3_i5	Ox	29	OXLZLEZ 6346351218 3 5	open	lean/Kepler/Nli/Assembly/Nli.lean:1807	CORNER-TABLE
+nliOx3q1h_n4_i5	Ox	30	OXLZLEZ 6346351218 4 5	open	lean/Kepler/Nli/Assembly/Nli.lean:1810	CORNER-TABLE
+nliOx3q1h_n1_i6	Ox	32	OXLZLEZ 6346351218 1 6	open	lean/Kepler/Nli/Assembly/Nli.lean:1822	CORNER-TABLE
+nliOx3q1h_n2_i6	Ox	33	OXLZLEZ 6346351218 2 6	open	lean/Kepler/Nli/Assembly/Nli.lean:1825	CORNER-TABLE
+nliOx3q1h_n3_i6	Ox	34	OXLZLEZ 6346351218 3 6	open	lean/Kepler/Nli/Assembly/Nli.lean:1828	CORNER-TABLE
+nliOx3q1h_n4_i6	Ox	35	OXLZLEZ 6346351218 4 6	open	lean/Kepler/Nli/Assembly/Nli.lean:1831	CORNER-TABLE
+nliOx3q1h_n1_i7	Ox	37	OXLZLEZ 6346351218 1 7	open	lean/Kepler/Nli/Assembly/Nli.lean:1843	CORNER-TABLE
+nliOx3q1h_n2_i7	Ox	38	OXLZLEZ 6346351218 2 7	open	lean/Kepler/Nli/Assembly/Nli.lean:1846	CORNER-TABLE
+nliOx3q1h_n3_i7	Ox	39	OXLZLEZ 6346351218 3 7	open	lean/Kepler/Nli/Assembly/Nli.lean:1849	CORNER-TABLE
+nliOx3q1h_n4_i7	Ox	40	OXLZLEZ 6346351218 4 7	open	lean/Kepler/Nli/Assembly/Nli.lean:1852	CORNER-TABLE
+nliOx3q1h_n1_i8	Ox	42	OXLZLEZ 6346351218 1 8	open	lean/Kepler/Nli/Assembly/Nli.lean:1864	CORNER-TABLE
+nliOx3q1h_n2_i8	Ox	43	OXLZLEZ 6346351218 2 8	open	lean/Kepler/Nli/Assembly/Nli.lean:1867	CORNER-TABLE
+nliOx3q1h_n3_i8	Ox	44	OXLZLEZ 6346351218 3 8	open	lean/Kepler/Nli/Assembly/Nli.lean:1870	CORNER-TABLE
+nliOx3q1h_n4_i8	Ox	45	OXLZLEZ 6346351218 4 8	open	lean/Kepler/Nli/Assembly/Nli.lean:1873	CORNER-TABLE
+nliOx3q1h_n1_i9	Ox	47	OXLZLEZ 6346351218 1 9	open	lean/Kepler/Nli/Assembly/Nli.lean:1885	CORNER-TABLE
+nliOx3q1h_n2_i9	Ox	48	OXLZLEZ 6346351218 2 9	open	lean/Kepler/Nli/Assembly/Nli.lean:1888	CORNER-TABLE
+nliOx3q1h_n3_i9	Ox	49	OXLZLEZ 6346351218 3 9	open	lean/Kepler/Nli/Assembly/Nli.lean:1891	CORNER-TABLE
+nliOx3q1h_n4_i9	Ox	50	OXLZLEZ 6346351218 4 9	open	lean/Kepler/Nli/Assembly/Nli.lean:1894	CORNER-TABLE
+nliOx3q1h_n1_i10	Ox	52	OXLZLEZ 6346351218 1 10	open	lean/Kepler/Nli/Assembly/Nli.lean:1906	CORNER-TABLE
+nliOx3q1h_n2_i10	Ox	53	OXLZLEZ 6346351218 2 10	open	lean/Kepler/Nli/Assembly/Nli.lean:1909	CORNER-TABLE
+nliOx3q1h_n3_i10	Ox	54	OXLZLEZ 6346351218 3 10	open	lean/Kepler/Nli/Assembly/Nli.lean:1912	CORNER-TABLE
+nliOx3q1h_n4_i10	Ox	55	OXLZLEZ 6346351218 4 10	open	lean/Kepler/Nli/Assembly/Nli.lean:1915	CORNER-TABLE
+nliOx3q1h_n1_i11	Ox	57	OXLZLEZ 6346351218 1 11	open	lean/Kepler/Nli/Assembly/Nli.lean:1927	CORNER-TABLE
+nliOx3q1h_n2_i11	Ox	58	OXLZLEZ 6346351218 2 11	open	lean/Kepler/Nli/Assembly/Nli.lean:1930	CORNER-TABLE
+nliOx3q1h_n3_i11	Ox	59	OXLZLEZ 6346351218 3 11	open	lean/Kepler/Nli/Assembly/Nli.lean:1933	CORNER-TABLE
+nliOx3q1h_n4_i11	Ox	60	OXLZLEZ 6346351218 4 11	open	lean/Kepler/Nli/Assembly/Nli.lean:1936	CORNER-TABLE
+nliOx3q1h_n1_i12	Ox	62	OXLZLEZ 6346351218 1 12	open	lean/Kepler/Nli/Assembly/Nli.lean:1948	CORNER-TABLE
+nliOx3q1h_n2_i12	Ox	63	OXLZLEZ 6346351218 2 12	open	lean/Kepler/Nli/Assembly/Nli.lean:1951	CORNER-TABLE
+nliOx3q1h_n3_i12	Ox	64	OXLZLEZ 6346351218 3 12	open	lean/Kepler/Nli/Assembly/Nli.lean:1954	CORNER-TABLE
+nliOx3q1h_n4_i12	Ox	65	OXLZLEZ 6346351218 4 12	open	lean/Kepler/Nli/Assembly/Nli.lean:1957	CORNER-TABLE
+nliOx3q1h_n1_i13	Ox	67	OXLZLEZ 6346351218 1 13	open	lean/Kepler/Nli/Assembly/Nli.lean:1969	CORNER-TABLE
+nliOx3q1h_n2_i13	Ox	68	OXLZLEZ 6346351218 2 13	open	lean/Kepler/Nli/Assembly/Nli.lean:1972	CORNER-TABLE
+nliOx3q1h_n3_i13	Ox	69	OXLZLEZ 6346351218 3 13	open	lean/Kepler/Nli/Assembly/Nli.lean:1975	CORNER-TABLE
+nliOx3q1h_n4_i13	Ox	70	OXLZLEZ 6346351218 4 13	open	lean/Kepler/Nli/Assembly/Nli.lean:1978	CORNER-TABLE
+nliOx3q1h_n1_i14	Ox	72	OXLZLEZ 6346351218 1 14	open	lean/Kepler/Nli/Assembly/Nli.lean:1990	CORNER-TABLE
+nliOx3q1h_n2_i14	Ox	73	OXLZLEZ 6346351218 2 14	open	lean/Kepler/Nli/Assembly/Nli.lean:1993	CORNER-TABLE
+nliOx3q1h_n3_i14	Ox	74	OXLZLEZ 6346351218 3 14	open	lean/Kepler/Nli/Assembly/Nli.lean:1996	CORNER-TABLE
+nliOx3q1h_n4_i14	Ox	75	OXLZLEZ 6346351218 4 14	open	lean/Kepler/Nli/Assembly/Nli.lean:1999	CORNER-TABLE
+nliOx3q1h_n1_i15	Ox	77	OXLZLEZ 6346351218 1 15	open	lean/Kepler/Nli/Assembly/Nli.lean:2011	CORNER-TABLE
+nliOx3q1h_n2_i15	Ox	78	OXLZLEZ 6346351218 2 15	open	lean/Kepler/Nli/Assembly/Nli.lean:2014	CORNER-TABLE
+nliOx3q1h_n3_i15	Ox	79	OXLZLEZ 6346351218 3 15	open	lean/Kepler/Nli/Assembly/Nli.lean:2017	CORNER-TABLE
+nliOx3q1h_n4_i15	Ox	80	OXLZLEZ 6346351218 4 15	open	lean/Kepler/Nli/Assembly/Nli.lean:2020	CORNER-TABLE
+nliOx3q1h_n1_i16	Ox	82	OXLZLEZ 6346351218 1 16	open	lean/Kepler/Nli/Assembly/Nli.lean:2032	CORNER-TABLE
+nliOx3q1h_n2_i16	Ox	83	OXLZLEZ 6346351218 2 16	open	lean/Kepler/Nli/Assembly/Nli.lean:2035	CORNER-TABLE
+nliOx3q1h_n3_i16	Ox	84	OXLZLEZ 6346351218 3 16	open	lean/Kepler/Nli/Assembly/Nli.lean:2038	CORNER-TABLE
+nliOx3q1h_n4_i16	Ox	85	OXLZLEZ 6346351218 4 16	open	lean/Kepler/Nli/Assembly/Nli.lean:2041	CORNER-TABLE
+nliOx3q1h_n1_i17	Ox	87	OXLZLEZ 6346351218 1 17	open	lean/Kepler/Nli/Assembly/Nli.lean:2053	CORNER-TABLE
+nliOx3q1h_n2_i17	Ox	88	OXLZLEZ 6346351218 2 17	open	lean/Kepler/Nli/Assembly/Nli.lean:2056	CORNER-TABLE
+nliOx3q1h_n3_i17	Ox	89	OXLZLEZ 6346351218 3 17	open	lean/Kepler/Nli/Assembly/Nli.lean:2059	CORNER-TABLE
+nliOx3q1h_n4_i17	Ox	90	OXLZLEZ 6346351218 4 17	open	lean/Kepler/Nli/Assembly/Nli.lean:2062	CORNER-TABLE
+nliOx3q1h_n1_i18	Ox	92	OXLZLEZ 6346351218 1 18	open	lean/Kepler/Nli/Assembly/Nli.lean:2074	CORNER-TABLE
+nliOx3q1h_n2_i18	Ox	93	OXLZLEZ 6346351218 2 18	open	lean/Kepler/Nli/Assembly/Nli.lean:2077	CORNER-TABLE
+nliOx3q1h_n3_i18	Ox	94	OXLZLEZ 6346351218 3 18	open	lean/Kepler/Nli/Assembly/Nli.lean:2080	CORNER-TABLE
+nliOx3q1h_n4_i18	Ox	95	OXLZLEZ 6346351218 4 18	open	lean/Kepler/Nli/Assembly/Nli.lean:2083	CORNER-TABLE
+nliOx3q1h_n1_i19	Ox	97	OXLZLEZ 6346351218 1 19	open	lean/Kepler/Nli/Assembly/Nli.lean:2095	CORNER-TABLE
+nliOx3q1h_n2_i19	Ox	98	OXLZLEZ 6346351218 2 19	open	lean/Kepler/Nli/Assembly/Nli.lean:2098	CORNER-TABLE
+nliOx3q1h_n3_i19	Ox	99	OXLZLEZ 6346351218 3 19	open	lean/Kepler/Nli/Assembly/Nli.lean:2101	CORNER-TABLE
+nliOx3q1h_n4_i19	Ox	100	OXLZLEZ 6346351218 4 19	open	lean/Kepler/Nli/Assembly/Nli.lean:2104	CORNER-TABLE
+nliOx3q1h_n1_i20	Ox	102	OXLZLEZ 6346351218 1 20	open	lean/Kepler/Nli/Assembly/Nli.lean:2116	CORNER-TABLE
+nliOx3q1h_n2_i20	Ox	103	OXLZLEZ 6346351218 2 20	open	lean/Kepler/Nli/Assembly/Nli.lean:2119	CORNER-TABLE
+nliOx3q1h_n3_i20	Ox	104	OXLZLEZ 6346351218 3 20	open	lean/Kepler/Nli/Assembly/Nli.lean:2122	CORNER-TABLE
+nliOx3q1h_n4_i20	Ox	105	OXLZLEZ 6346351218 4 20	open	lean/Kepler/Nli/Assembly/Nli.lean:2125	CORNER-TABLE
+nliOx3q1h_n1_i21	Ox	107	OXLZLEZ 6346351218 1 21	open	lean/Kepler/Nli/Assembly/Nli.lean:2137	CORNER-TABLE
+nliOx3q1h_n2_i21	Ox	108	OXLZLEZ 6346351218 2 21	open	lean/Kepler/Nli/Assembly/Nli.lean:2140	CORNER-TABLE
+nliOx3q1h_n3_i21	Ox	109	OXLZLEZ 6346351218 3 21	open	lean/Kepler/Nli/Assembly/Nli.lean:2143	CORNER-TABLE
+nliOx3q1h_n4_i21	Ox	110	OXLZLEZ 6346351218 4 21	open	lean/Kepler/Nli/Assembly/Nli.lean:2146	CORNER-TABLE
+nliOx3q1h_n1_i22	Ox	112	OXLZLEZ 6346351218 1 22	open	lean/Kepler/Nli/Assembly/Nli.lean:2158	CORNER-TABLE
+nliOx3q1h_n2_i22	Ox	113	OXLZLEZ 6346351218 2 22	open	lean/Kepler/Nli/Assembly/Nli.lean:2161	CORNER-TABLE
+nliOx3q1h_n3_i22	Ox	114	OXLZLEZ 6346351218 3 22	open	lean/Kepler/Nli/Assembly/Nli.lean:2164	CORNER-TABLE
+nliOx3q1h_n4_i22	Ox	115	OXLZLEZ 6346351218 4 22	open	lean/Kepler/Nli/Assembly/Nli.lean:2167	CORNER-TABLE
+nliOx3q1h_n1_i23	Ox	117	OXLZLEZ 6346351218 1 23	open	lean/Kepler/Nli/Assembly/Nli.lean:2179	CORNER-TABLE
+nliOx3q1h_n2_i23	Ox	118	OXLZLEZ 6346351218 2 23	open	lean/Kepler/Nli/Assembly/Nli.lean:2182	CORNER-TABLE
+nliOx3q1h_n3_i23	Ox	119	OXLZLEZ 6346351218 3 23	open	lean/Kepler/Nli/Assembly/Nli.lean:2185	CORNER-TABLE
+nliOx3q1h_n4_i23	Ox	120	OXLZLEZ 6346351218 4 23	open	lean/Kepler/Nli/Assembly/Nli.lean:2188	CORNER-TABLE
+nliOx3q1h_n1_i24	Ox	122	OXLZLEZ 6346351218 1 24	open	lean/Kepler/Nli/Assembly/Nli.lean:2200	CORNER-TABLE
+nliOx3q1h_n2_i24	Ox	123	OXLZLEZ 6346351218 2 24	open	lean/Kepler/Nli/Assembly/Nli.lean:2203	CORNER-TABLE
+nliOx3q1h_n3_i24	Ox	124	OXLZLEZ 6346351218 3 24	open	lean/Kepler/Nli/Assembly/Nli.lean:2206	CORNER-TABLE
+nliOx3q1h_n4_i24	Ox	125	OXLZLEZ 6346351218 4 24	open	lean/Kepler/Nli/Assembly/Nli.lean:2209	CORNER-TABLE
+nliOx3q1h_n1_i25	Ox	127	OXLZLEZ 6346351218 1 25	open	lean/Kepler/Nli/Assembly/Nli.lean:2221	CORNER-TABLE
+nliOx3q1h_n2_i25	Ox	128	OXLZLEZ 6346351218 2 25	open	lean/Kepler/Nli/Assembly/Nli.lean:2224	CORNER-TABLE
+nliOx3q1h_n3_i25	Ox	129	OXLZLEZ 6346351218 3 25	open	lean/Kepler/Nli/Assembly/Nli.lean:2227	CORNER-TABLE
+nliOx3q1h_n4_i25	Ox	130	OXLZLEZ 6346351218 4 25	open	lean/Kepler/Nli/Assembly/Nli.lean:2230	CORNER-TABLE
+nliOx3q1h_n1_i26	Ox	132	OXLZLEZ 6346351218 1 26	open	lean/Kepler/Nli/Assembly/Nli.lean:2242	CORNER-TABLE
+nliOx3q1h_n2_i26	Ox	133	OXLZLEZ 6346351218 2 26	open	lean/Kepler/Nli/Assembly/Nli.lean:2245	CORNER-TABLE
+nliOx3q1h_n3_i26	Ox	134	OXLZLEZ 6346351218 3 26	open	lean/Kepler/Nli/Assembly/Nli.lean:2248	CORNER-TABLE
+nliOx3q1h_n4_i26	Ox	135	OXLZLEZ 6346351218 4 26	open	lean/Kepler/Nli/Assembly/Nli.lean:2251	CORNER-TABLE
+nliOx3q1h_n1_i27	Ox	137	OXLZLEZ 6346351218 1 27	open	lean/Kepler/Nli/Assembly/Nli.lean:2263	CORNER-TABLE
+nliOx3q1h_n2_i27	Ox	138	OXLZLEZ 6346351218 2 27	open	lean/Kepler/Nli/Assembly/Nli.lean:2266	CORNER-TABLE
+nliOx3q1h_n3_i27	Ox	139	OXLZLEZ 6346351218 3 27	open	lean/Kepler/Nli/Assembly/Nli.lean:2269	CORNER-TABLE
+nliOx3q1h_n4_i27	Ox	140	OXLZLEZ 6346351218 4 27	open	lean/Kepler/Nli/Assembly/Nli.lean:2272	CORNER-TABLE
+nliOx3q1h_n1_i28	Ox	142	OXLZLEZ 6346351218 1 28	open	lean/Kepler/Nli/Assembly/Nli.lean:2284	CORNER-TABLE
+nliOx3q1h_n2_i28	Ox	143	OXLZLEZ 6346351218 2 28	open	lean/Kepler/Nli/Assembly/Nli.lean:2287	CORNER-TABLE
+nliOx3q1h_n3_i28	Ox	144	OXLZLEZ 6346351218 3 28	open	lean/Kepler/Nli/Assembly/Nli.lean:2290	CORNER-TABLE
+nliOx3q1h_n4_i28	Ox	145	OXLZLEZ 6346351218 4 28	open	lean/Kepler/Nli/Assembly/Nli.lean:2293	CORNER-TABLE
+nliOx3q1h_n1_i29	Ox	147	OXLZLEZ 6346351218 1 29	open	lean/Kepler/Nli/Assembly/Nli.lean:2305	CORNER-TABLE
+nliOx3q1h_n2_i29	Ox	148	OXLZLEZ 6346351218 2 29	open	lean/Kepler/Nli/Assembly/Nli.lean:2308	CORNER-TABLE
+nliOx3q1h_n3_i29	Ox	149	OXLZLEZ 6346351218 3 29	open	lean/Kepler/Nli/Assembly/Nli.lean:2311	CORNER-TABLE
+nliOx3q1h_n4_i29	Ox	150	OXLZLEZ 6346351218 4 29	open	lean/Kepler/Nli/Assembly/Nli.lean:2314	CORNER-TABLE
+nliOx3q1h_n1_i30	Ox	152	OXLZLEZ 6346351218 1 30	open	lean/Kepler/Nli/Assembly/Nli.lean:2326	CORNER-TABLE
+nliOx3q1h_n2_i30	Ox	153	OXLZLEZ 6346351218 2 30	open	lean/Kepler/Nli/Assembly/Nli.lean:2329	CORNER-TABLE
+nliOx3q1h_n3_i30	Ox	154	OXLZLEZ 6346351218 3 30	open	lean/Kepler/Nli/Assembly/Nli.lean:2332	CORNER-TABLE
+nliOx3q1h_n4_i30	Ox	155	OXLZLEZ 6346351218 4 30	open	lean/Kepler/Nli/Assembly/Nli.lean:2335	CORNER-TABLE
+nliOx3q1h_n1_i31	Ox	157	OXLZLEZ 6346351218 1 31	open	lean/Kepler/Nli/Assembly/Nli.lean:2347	CORNER-TABLE
+nliOx3q1h_n2_i31	Ox	158	OXLZLEZ 6346351218 2 31	open	lean/Kepler/Nli/Assembly/Nli.lean:2350	CORNER-TABLE
+nliOx3q1h_n3_i31	Ox	159	OXLZLEZ 6346351218 3 31	open	lean/Kepler/Nli/Assembly/Nli.lean:2353	CORNER-TABLE
+nliOx3q1h_n4_i31	Ox	160	OXLZLEZ 6346351218 4 31	open	lean/Kepler/Nli/Assembly/Nli.lean:2356	CORNER-TABLE
+nliOx3q1h_n1_i32	Ox	162	OXLZLEZ 6346351218 1 32	open	lean/Kepler/Nli/Assembly/Nli.lean:2368	CORNER-TABLE
+nliOx3q1h_n2_i32	Ox	163	OXLZLEZ 6346351218 2 32	open	lean/Kepler/Nli/Assembly/Nli.lean:2371	CORNER-TABLE
+nliOx3q1h_n3_i32	Ox	164	OXLZLEZ 6346351218 3 32	open	lean/Kepler/Nli/Assembly/Nli.lean:2374	CORNER-TABLE
+nliOx3q1h_n4_i32	Ox	165	OXLZLEZ 6346351218 4 32	open	lean/Kepler/Nli/Assembly/Nli.lean:2377	CORNER-TABLE
+nliOx3q1h_n1_i33	Ox	167	OXLZLEZ 6346351218 1 33	open	lean/Kepler/Nli/Assembly/Nli.lean:2389	CORNER-TABLE
+nliOx3q1h_n2_i33	Ox	168	OXLZLEZ 6346351218 2 33	open	lean/Kepler/Nli/Assembly/Nli.lean:2392	CORNER-TABLE
+nliOx3q1h_n3_i33	Ox	169	OXLZLEZ 6346351218 3 33	open	lean/Kepler/Nli/Assembly/Nli.lean:2395	CORNER-TABLE
+nliOx3q1h_n4_i33	Ox	170	OXLZLEZ 6346351218 4 33	open	lean/Kepler/Nli/Assembly/Nli.lean:2398	CORNER-TABLE
+nliOx3q1h_n1_i34	Ox	172	OXLZLEZ 6346351218 1 34	open	lean/Kepler/Nli/Assembly/Nli.lean:2410	CORNER-TABLE
+nliOx3q1h_n2_i34	Ox	173	OXLZLEZ 6346351218 2 34	open	lean/Kepler/Nli/Assembly/Nli.lean:2413	CORNER-TABLE
+nliOx3q1h_n3_i34	Ox	174	OXLZLEZ 6346351218 3 34	open	lean/Kepler/Nli/Assembly/Nli.lean:2416	CORNER-TABLE
+nliOx3q1h_n4_i34	Ox	175	OXLZLEZ 6346351218 4 34	open	lean/Kepler/Nli/Assembly/Nli.lean:2419	CORNER-TABLE
+nliOx3q1h_n1_i35	Ox	177	OXLZLEZ 6346351218 1 35	open	lean/Kepler/Nli/Assembly/Nli.lean:2431	CORNER-TABLE
+nliOx3q1h_n2_i35	Ox	178	OXLZLEZ 6346351218 2 35	open	lean/Kepler/Nli/Assembly/Nli.lean:2434	CORNER-TABLE
+nliOx3q1h_n3_i35	Ox	179	OXLZLEZ 6346351218 3 35	open	lean/Kepler/Nli/Assembly/Nli.lean:2437	CORNER-TABLE
+nliOx3q1h_n4_i35	Ox	180	OXLZLEZ 6346351218 4 35	open	lean/Kepler/Nli/Assembly/Nli.lean:2440	CORNER-TABLE
+nliOx3q1h_n1_i36	Ox	182	OXLZLEZ 6346351218 1 36	open	lean/Kepler/Nli/Assembly/Nli.lean:2452	CORNER-TABLE
+nliOx3q1h_n2_i36	Ox	183	OXLZLEZ 6346351218 2 36	open	lean/Kepler/Nli/Assembly/Nli.lean:2455	CORNER-TABLE
+nliOx3q1h_n3_i36	Ox	184	OXLZLEZ 6346351218 3 36	open	lean/Kepler/Nli/Assembly/Nli.lean:2458	CORNER-TABLE
+nliOx3q1h_n4_i36	Ox	185	OXLZLEZ 6346351218 4 36	open	lean/Kepler/Nli/Assembly/Nli.lean:2461	CORNER-TABLE
+nliOx3q1h_n1_i37	Ox	187	OXLZLEZ 6346351218 1 37	open	lean/Kepler/Nli/Assembly/Nli.lean:2473	CORNER-TABLE
+nliOx3q1h_n2_i37	Ox	188	OXLZLEZ 6346351218 2 37	open	lean/Kepler/Nli/Assembly/Nli.lean:2476	CORNER-TABLE
+nliOx3q1h_n3_i37	Ox	189	OXLZLEZ 6346351218 3 37	open	lean/Kepler/Nli/Assembly/Nli.lean:2479	CORNER-TABLE
+nliOx3q1h_n4_i37	Ox	190	OXLZLEZ 6346351218 4 37	open	lean/Kepler/Nli/Assembly/Nli.lean:2482	CORNER-TABLE
+nliOx3q1h_n1_i38	Ox	192	OXLZLEZ 6346351218 1 38	open	lean/Kepler/Nli/Assembly/Nli.lean:2494	CORNER-TABLE
+nliOx3q1h_n2_i38	Ox	193	OXLZLEZ 6346351218 2 38	open	lean/Kepler/Nli/Assembly/Nli.lean:2497	CORNER-TABLE
+nliOx3q1h_n3_i38	Ox	194	OXLZLEZ 6346351218 3 38	open	lean/Kepler/Nli/Assembly/Nli.lean:2500	CORNER-TABLE
+nliOx3q1h_n4_i38	Ox	195	OXLZLEZ 6346351218 4 38	open	lean/Kepler/Nli/Assembly/Nli.lean:2503	CORNER-TABLE
+nliOx3q1h_n1_i39	Ox	197	OXLZLEZ 6346351218 1 39	open	lean/Kepler/Nli/Assembly/Nli.lean:2515	CORNER-TABLE
+nliOx3q1h_n2_i39	Ox	198	OXLZLEZ 6346351218 2 39	open	lean/Kepler/Nli/Assembly/Nli.lean:2518	CORNER-TABLE
+nliOx3q1h_n3_i39	Ox	199	OXLZLEZ 6346351218 3 39	open	lean/Kepler/Nli/Assembly/Nli.lean:2521	CORNER-TABLE
+nliOx3q1h_n4_i39	Ox	200	OXLZLEZ 6346351218 4 39	open	lean/Kepler/Nli/Assembly/Nli.lean:2524	CORNER-TABLE
+nliOx3q1h_n1_i40	Ox	202	OXLZLEZ 6346351218 1 40	open	lean/Kepler/Nli/Assembly/Nli.lean:2536	CORNER-TABLE
+nliOx3q1h_n2_i40	Ox	203	OXLZLEZ 6346351218 2 40	open	lean/Kepler/Nli/Assembly/Nli.lean:2539	CORNER-TABLE
+nliOx3q1h_n3_i40	Ox	204	OXLZLEZ 6346351218 3 40	open	lean/Kepler/Nli/Assembly/Nli.lean:2542	CORNER-TABLE
+nliOx3q1h_n4_i40	Ox	205	OXLZLEZ 6346351218 4 40	open	lean/Kepler/Nli/Assembly/Nli.lean:2545	CORNER-TABLE
+nliOx3q1h_n1_i41	Ox	207	OXLZLEZ 6346351218 1 41	open	lean/Kepler/Nli/Assembly/Nli.lean:2557	CORNER-TABLE
+nliOx3q1h_n2_i41	Ox	208	OXLZLEZ 6346351218 2 41	open	lean/Kepler/Nli/Assembly/Nli.lean:2560	CORNER-TABLE
+nliOx3q1h_n3_i41	Ox	209	OXLZLEZ 6346351218 3 41	open	lean/Kepler/Nli/Assembly/Nli.lean:2563	CORNER-TABLE
+nliOx3q1h_n4_i41	Ox	210	OXLZLEZ 6346351218 4 41	open	lean/Kepler/Nli/Assembly/Nli.lean:2566	CORNER-TABLE
+nliOx3q1h_n1_i42	Ox	212	OXLZLEZ 6346351218 1 42	open	lean/Kepler/Nli/Assembly/Nli.lean:2578	CORNER-TABLE
+nliOx3q1h_n2_i42	Ox	213	OXLZLEZ 6346351218 2 42	open	lean/Kepler/Nli/Assembly/Nli.lean:2581	CORNER-TABLE
+nliOx3q1h_n3_i42	Ox	214	OXLZLEZ 6346351218 3 42	open	lean/Kepler/Nli/Assembly/Nli.lean:2584	CORNER-TABLE
+nliOx3q1h_n4_i42	Ox	215	OXLZLEZ 6346351218 4 42	open	lean/Kepler/Nli/Assembly/Nli.lean:2587	CORNER-TABLE
+nliOx3q1h_n1_i43	Ox	217	OXLZLEZ 6346351218 1 43	open	lean/Kepler/Nli/Assembly/Nli.lean:2599	CORNER-TABLE
+nliOx3q1h_n2_i43	Ox	218	OXLZLEZ 6346351218 2 43	open	lean/Kepler/Nli/Assembly/Nli.lean:2602	CORNER-TABLE
+nliOx3q1h_n3_i43	Ox	219	OXLZLEZ 6346351218 3 43	open	lean/Kepler/Nli/Assembly/Nli.lean:2605	CORNER-TABLE
+nliOx3q1h_n4_i43	Ox	220	OXLZLEZ 6346351218 4 43	open	lean/Kepler/Nli/Assembly/Nli.lean:2608	CORNER-TABLE
+nliOx3q1h_n1_i44	Ox	222	OXLZLEZ 6346351218 1 44	open	lean/Kepler/Nli/Assembly/Nli.lean:2620	CORNER-TABLE
+nliOx3q1h_n2_i44	Ox	223	OXLZLEZ 6346351218 2 44	open	lean/Kepler/Nli/Assembly/Nli.lean:2623	CORNER-TABLE
+nliOx3q1h_n3_i44	Ox	224	OXLZLEZ 6346351218 3 44	open	lean/Kepler/Nli/Assembly/Nli.lean:2626	CORNER-TABLE
+nliOx3q1h_n4_i44	Ox	225	OXLZLEZ 6346351218 4 44	open	lean/Kepler/Nli/Assembly/Nli.lean:2629	CORNER-TABLE
+nliOx3q1h_n1_i45	Ox	227	OXLZLEZ 6346351218 1 45	open	lean/Kepler/Nli/Assembly/Nli.lean:2641	CORNER-TABLE
+nliOx3q1h_n2_i45	Ox	228	OXLZLEZ 6346351218 2 45	open	lean/Kepler/Nli/Assembly/Nli.lean:2644	CORNER-TABLE
+nliOx3q1h_n3_i45	Ox	229	OXLZLEZ 6346351218 3 45	open	lean/Kepler/Nli/Assembly/Nli.lean:2647	CORNER-TABLE
+nliOx3q1h_n4_i45	Ox	230	OXLZLEZ 6346351218 4 45	open	lean/Kepler/Nli/Assembly/Nli.lean:2650	CORNER-TABLE
+nliOx3q1hIds	Ox	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:3128	VACUOUS-IDS
+nliLp_6184614449	LP	231	6184614449	open	lean/Kepler/Nli/Assembly/Nli.lean:4729	LP-GATED
+nliLp_4821120729	LP	232	4821120729	open	lean/Kepler/Nli/Assembly/Nli.lean:4732	LP-GATED
+nliLp_8631418063	LP	233	8631418063	open	lean/Kepler/Nli/Assembly/Nli.lean:4735	LP-GATED
+nliLp_8346775862	LP	234	8346775862	open	lean/Kepler/Nli/Assembly/Nli.lean:4738	LP-GATED
+nliLp_6762190381	LP	235	6762190381	open	lean/Kepler/Nli/Assembly/Nli.lean:4741	LP-GATED
+nliLp_3137600529	LP	236	3137600529	open	lean/Kepler/Nli/Assembly/Nli.lean:4744	LP-GATED
+nliLp_6284721194	LP	237	6284721194	open	lean/Kepler/Nli/Assembly/Nli.lean:4747	LP-GATED
+nliLp_9185711902	LP	238	9185711902	open	lean/Kepler/Nli/Assembly/Nli.lean:4750	LP-GATED
+nliLp_6725783616	LP	239	6725783616	open	lean/Kepler/Nli/Assembly/Nli.lean:4753	LP-GATED
+nliLp_1248932983	LP	240	1248932983	open	lean/Kepler/Nli/Assembly/Nli.lean:4756	LP-GATED
+nliLp_1836408787	LP	241	1836408787	open	lean/Kepler/Nli/Assembly/Nli.lean:4759	LP-GATED
+nliLp_5943578801	LP	242	5943578801	open	lean/Kepler/Nli/Assembly/Nli.lean:4762	LP-GATED
+nliLp_2763799127	LP	243	2763799127	open	lean/Kepler/Nli/Assembly/Nli.lean:4765	LP-GATED
+nliLp_4306175952	LP	244	4306175952	open	lean/Kepler/Nli/Assembly/Nli.lean:4768	LP-GATED
+nliLp_2923748598	LP	245	2923748598	open	lean/Kepler/Nli/Assembly/Nli.lean:4771	LP-GATED
+nliLp_6410081357	LP	246	6410081357	open	lean/Kepler/Nli/Assembly/Nli.lean:4774	LP-GATED
+nliLp_7316455966	LP	247	7316455966	open	lean/Kepler/Nli/Assembly/Nli.lean:4777	LP-GATED
+nliLp_3425739813	LP	248	3425739813	open	lean/Kepler/Nli/Assembly/Nli.lean:4780	LP-GATED
+nliLp_5756588587	LP	249	5756588587	open	lean/Kepler/Nli/Assembly/Nli.lean:4783	LP-GATED
+nliLp_4222324842	LP	250	4222324842	open	lean/Kepler/Nli/Assembly/Nli.lean:4786	LP-GATED
+nliLp_9641946727	LP	251	9641946727	open	lean/Kepler/Nli/Assembly/Nli.lean:4789	LP-GATED
+nliLp_2390583444	LP	252	2390583444	open	lean/Kepler/Nli/Assembly/Nli.lean:4792	LP-GATED
+nliLp_7291663656	LP	253	7291663656	open	lean/Kepler/Nli/Assembly/Nli.lean:4795	LP-GATED
+nliLp_6987934000	LP	254	6987934000	open	lean/Kepler/Nli/Assembly/Nli.lean:4798	LP-GATED
+nliLp_7819193535	LP	255	7819193535	open	lean/Kepler/Nli/Assembly/Nli.lean:4801	LP-GATED
+nliLp_8384511215	LP	256	8384511215	open	lean/Kepler/Nli/Assembly/Nli.lean:4804	LP-GATED
+nliLp_4750199435	LP	257	4750199435	open	lean/Kepler/Nli/Assembly/Nli.lean:4807	LP-GATED
+nliLp_1894886027	LP	258	1894886027	open	lean/Kepler/Nli/Assembly/Nli.lean:4810	LP-GATED
+nliLp_5835568093	LP	259	5835568093	open	lean/Kepler/Nli/Assembly/Nli.lean:4813	LP-GATED
+nliLp_4002562507	LP	260	4002562507	open	lean/Kepler/Nli/Assembly/Nli.lean:4816	LP-GATED
+nliLp_7409690040	LP	261	7409690040	open	lean/Kepler/Nli/Assembly/Nli.lean:4819	LP-GATED
+nliLp_9925287433	LP	262	9925287433	open	lean/Kepler/Nli/Assembly/Nli.lean:4822	LP-GATED
+nliLp_4841020453	LP	263	4841020453	open	lean/Kepler/Nli/Assembly/Nli.lean:4825	LP-GATED
+nliLp_3139693500	LP	264	3139693500	open	lean/Kepler/Nli/Assembly/Nli.lean:4828	LP-GATED
+nliLp_3872614111	LP	265	3872614111	open	lean/Kepler/Nli/Assembly/Nli.lean:4831	LP-GATED
+nliLp_4041673283	LP	266	4041673283	open	lean/Kepler/Nli/Assembly/Nli.lean:4834	LP-GATED
+nliLp_1284543870	LP	267	1284543870	open	lean/Kepler/Nli/Assembly/Nli.lean:4837	LP-GATED
+nliLp_6619134733	LP	268	6619134733	open	lean/Kepler/Nli/Assembly/Nli.lean:4840	LP-GATED
+nliLp_8657368829	LP	269	8657368829	open	lean/Kepler/Nli/Assembly/Nli.lean:4843	LP-GATED
+nliLp_7743522046	LP	270	7743522046	open	lean/Kepler/Nli/Assembly/Nli.lean:4846	LP-GATED
+nliLp_5298513205	LP	271	5298513205	open	lean/Kepler/Nli/Assembly/Nli.lean:4849	LP-GATED
+nliLp_3636849632	LP	272	3636849632	open	lean/Kepler/Nli/Assembly/Nli.lean:4852	LP-GATED
+nliLp_6836427086	LP	273	6836427086	open	lean/Kepler/Nli/Assembly/Nli.lean:4855	LP-GATED
+nliLp_2151506422	LP	274	2151506422	open	lean/Kepler/Nli/Assembly/Nli.lean:4858	LP-GATED
+nliLp_181212899_5	LP	275	181212899 5	open	lean/Kepler/Nli/Assembly/Nli.lean:4861	LP-GATED
+nliLp_181212899_4	LP	276	181212899 4	open	lean/Kepler/Nli/Assembly/Nli.lean:4864	LP-GATED
+nliLp_181212899_3	LP	277	181212899 3	open	lean/Kepler/Nli/Assembly/Nli.lean:4867	LP-GATED
+nliLp_181212899_2	LP	278	181212899 2	open	lean/Kepler/Nli/Assembly/Nli.lean:4870	LP-GATED
+nliLp_181212899_1	LP	279	181212899 1	open	lean/Kepler/Nli/Assembly/Nli.lean:4873	LP-GATED
+nliLp_181212899_0	LP	280	181212899 0	open	lean/Kepler/Nli/Assembly/Nli.lean:4876	LP-GATED
+nliLp_8611785756	LP	281	8611785756	open	lean/Kepler/Nli/Assembly/Nli.lean:4879	LP-GATED
+nliLp_8282573160	LP	282	8282573160	open	lean/Kepler/Nli/Assembly/Nli.lean:4882	LP-GATED
+nliLp_4491491732	LP	283	4491491732	open	lean/Kepler/Nli/Assembly/Nli.lean:4885	LP-GATED
+nliLp_1550635295	LP	284	1550635295	open	lean/Kepler/Nli/Assembly/Nli.lean:4888	LP-GATED
+nliLp_9229542852	LP	285	9229542852	open	lean/Kepler/Nli/Assembly/Nli.lean:4891	LP-GATED
+nliLp_1085358243	LP	286	1085358243	open	lean/Kepler/Nli/Assembly/Nli.lean:4894	LP-GATED
+nliLp_3566713650	LP	287	3566713650	open	lean/Kepler/Nli/Assembly/Nli.lean:4897	LP-GATED
+nliLp_7718591733	LP	288	7718591733	open	lean/Kepler/Nli/Assembly/Nli.lean:4900	LP-GATED
+nliLp_7863247282	LP	289	7863247282	open	lean/Kepler/Nli/Assembly/Nli.lean:4903	LP-GATED
+nliLp_1642527039	LP	290	1642527039	open	lean/Kepler/Nli/Assembly/Nli.lean:4906	LP-GATED
+nliLp_4840774900	LP	291	4840774900	open	lean/Kepler/Nli/Assembly/Nli.lean:4909	LP-GATED
+nliLp_5451229371	LP	292	5451229371	open	lean/Kepler/Nli/Assembly/Nli.lean:4912	LP-GATED
+nliLp_6224332984	LP	293	6224332984	open	lean/Kepler/Nli/Assembly/Nli.lean:4915	LP-GATED
+nliLp_7761782916	LP	294	7761782916	open	lean/Kepler/Nli/Assembly/Nli.lean:4918	LP-GATED
+nliLp_9291937879	LP	295	9291937879	open	lean/Kepler/Nli/Assembly/Nli.lean:4921	LP-GATED
+nliLp_9225295803	LP	296	9225295803	open	lean/Kepler/Nli/Assembly/Nli.lean:4924	LP-GATED
+nliLp_7931207804	LP	297	7931207804	open	lean/Kepler/Nli/Assembly/Nli.lean:4927	LP-GATED
+nliLp_2563100177	LP	298	2563100177	open	lean/Kepler/Nli/Assembly/Nli.lean:4930	LP-GATED
+nliLp_5760733457	LP	299	5760733457	open	lean/Kepler/Nli/Assembly/Nli.lean:4933	LP-GATED
+nliLp_8082208587	LP	300	8082208587	open	lean/Kepler/Nli/Assembly/Nli.lean:4936	LP-GATED
+nliLp_9756015945	LP	301	9756015945	open	lean/Kepler/Nli/Assembly/Nli.lean:4939	LP-GATED
+nliLp_9251360200	LP	302	9251360200	open	lean/Kepler/Nli/Assembly/Nli.lean:4942	LP-GATED
+nliLp_5000076558	LP	303	5000076558	open	lean/Kepler/Nli/Assembly/Nli.lean:4945	LP-GATED
+nliLp_9922699028	LP	304	9922699028	open	lean/Kepler/Nli/Assembly/Nli.lean:4948	LP-GATED
+nliLp_3318775219	LP	305	3318775219	open	lean/Kepler/Nli/Assembly/Nli.lean:4951	LP-GATED
+nliLp_8248508703	LP	306	8248508703	open	lean/Kepler/Nli/Assembly/Nli.lean:4954	LP-GATED
+nliLp_6988401556	LP	307	6988401556	open	lean/Kepler/Nli/Assembly/Nli.lean:4957	LP-GATED
+nliLp_9995621667	LP	308	9995621667	open	lean/Kepler/Nli/Assembly/Nli.lean:4960	LP-GATED
+nliLp_9414951439	LP	309	9414951439	open	lean/Kepler/Nli/Assembly/Nli.lean:4963	LP-GATED
+nliLp_3020140039	LP	310	3020140039	open	lean/Kepler/Nli/Assembly/Nli.lean:4966	LP-GATED
+nliLp_5957966880	LP	311	5957966880	open	lean/Kepler/Nli/Assembly/Nli.lean:4969	LP-GATED
+nliLp_3526497018	LP	312	3526497018	open	lean/Kepler/Nli/Assembly/Nli.lean:4972	LP-GATED
+nliLp_4047599236	LP	313	4047599236	open	lean/Kepler/Nli/Assembly/Nli.lean:4975	LP-GATED
+nliLp_7726998381	LP	314	7726998381	open	lean/Kepler/Nli/Assembly/Nli.lean:4978	LP-GATED
+nliLp_7394240696	LP	315	7394240696	open	lean/Kepler/Nli/Assembly/Nli.lean:4981	LP-GATED
+nliLp_1395142356	LP	316	1395142356	open	lean/Kepler/Nli/Assembly/Nli.lean:4984	LP-GATED
+nliLp_4667071578	LP	317	4667071578	open	lean/Kepler/Nli/Assembly/Nli.lean:4987	LP-GATED
+nliLp_8519146937	LP	318	8519146937	open	lean/Kepler/Nli/Assembly/Nli.lean:4990	LP-GATED
+nliLp_3296257235	LP	319	3296257235	open	lean/Kepler/Nli/Assembly/Nli.lean:4993	LP-GATED
+nliLp_5735387903	LP	321	5735387903	open	lean/Kepler/Nli/Assembly/Nli.lean:5003	LP-GATED
+nliLp_9563139965_f	LP	322	9563139965 f	open	lean/Kepler/Nli/Assembly/Nli.lean:5006	LP-GATED
+nliLp_9563139965_e	LP	323	9563139965 e	open	lean/Kepler/Nli/Assembly/Nli.lean:5009	LP-GATED
+nliLp_9563139965_d	LP	324	9563139965 d	open	lean/Kepler/Nli/Assembly/Nli.lean:5012	LP-GATED
+nliLp_5584033259	LP	325	5584033259	open	lean/Kepler/Nli/Assembly/Nli.lean:5015	LP-GATED
+nliLp_5691615370	LP	326	5691615370	open	lean/Kepler/Nli/Assembly/Nli.lean:5018	LP-GATED
+nliLp_3862621143_back	LP	327	3862621143 back	open	lean/Kepler/Nli/Assembly/Nli.lean:5021	LP-GATED
+nliLp_3862621143_front	LP	328	3862621143 front	open	lean/Kepler/Nli/Assembly/Nli.lean:5024	LP-GATED
+nliLp_3862621143_side	LP	329	3862621143 side	open	lean/Kepler/Nli/Assembly/Nli.lean:5027	LP-GATED
+nliLp_8293089898	LP	330	8293089898	open	lean/Kepler/Nli/Assembly/Nli.lean:5030	LP-GATED
+nliLp_2513405547	LP	331	2513405547	open	lean/Kepler/Nli/Assembly/Nli.lean:5033	LP-GATED
+nliLp_6404645741	LP	332	6404645741	open	lean/Kepler/Nli/Assembly/Nli.lean:5036	LP-GATED
+nliLp_1968758929	LP	333	1968758929	open	lean/Kepler/Nli/Assembly/Nli.lean:5039	LP-GATED
+nliLp_6723997360	LP	334	6723997360	open	lean/Kepler/Nli/Assembly/Nli.lean:5042	LP-GATED
+nliLp_3253650737	LP	335	3253650737	open	lean/Kepler/Nli/Assembly/Nli.lean:5045	LP-GATED
+nliLp_8425800388	LP	336	8425800388	open	lean/Kepler/Nli/Assembly/Nli.lean:5048	LP-GATED
+nliLp_4092227918	LP	337	4092227918	open	lean/Kepler/Nli/Assembly/Nli.lean:5051	LP-GATED
+nliLp_4240815464_a_reduced	LP	338	4240815464 a reduced	open	lean/Kepler/Nli/Assembly/Nli.lean:5054	LP-GATED
+nliLp_2608321088x	LP	339	2608321088x	open	lean/Kepler/Nli/Assembly/Nli.lean:5057	LP-GATED
+nliLp_1611600345x	LP	340	1611600345x	open	lean/Kepler/Nli/Assembly/Nli.lean:5060	LP-GATED
+nliLp_2327525027	LP	341	2327525027	open	lean/Kepler/Nli/Assembly/Nli.lean:5063	LP-GATED
+nliLp_3508342905	LP	342	3508342905	open	lean/Kepler/Nli/Assembly/Nli.lean:5066	LP-GATED
+nliLp_5429228381	LP	343	5429228381	open	lean/Kepler/Nli/Assembly/Nli.lean:5069	LP-GATED
+nliLp_9893763499	LP	344	9893763499	open	lean/Kepler/Nli/Assembly/Nli.lean:5072	LP-GATED
+nliLp_8384429938	LP	345	8384429938	open	lean/Kepler/Nli/Assembly/Nli.lean:5075	LP-GATED
+nliLp_6078657299	LP	346	6078657299	open	lean/Kepler/Nli/Assembly/Nli.lean:5078	LP-GATED
+nliLp_6944699408_a_reduced	LP	347	6944699408 a reduced	open	lean/Kepler/Nli/Assembly/Nli.lean:5081	LP-GATED
+nliLp_7043724150_a_reduced_v2	LP	348	7043724150 a reduced v2	open	lean/Kepler/Nli/Assembly/Nli.lean:5084	LP-GATED
+nliLp_6170936724	LP	349	6170936724	open	lean/Kepler/Nli/Assembly/Nli.lean:5087	LP-GATED
+nliLp_8673686234_c	LP	350	8673686234 c	open	lean/Kepler/Nli/Assembly/Nli.lean:5090	LP-GATED
+nliLp_8673686234_b	LP	351	8673686234 b	open	lean/Kepler/Nli/Assembly/Nli.lean:5093	LP-GATED
+nliLp_8673686234_a	LP	352	8673686234 a	open	lean/Kepler/Nli/Assembly/Nli.lean:5096	LP-GATED
+nliLp_3287695934	LP	353	3287695934	open	lean/Kepler/Nli/Assembly/Nli.lean:5099	LP-GATED
+nliLp_2570626711	LP	354	2570626711	open	lean/Kepler/Nli/Assembly/Nli.lean:5102	LP-GATED
+nliLp_4652969746_2	LP	355	4652969746 2	open	lean/Kepler/Nli/Assembly/Nli.lean:5105	LP-GATED
+nliLp_4652969746_1	LP	356	4652969746 1	open	lean/Kepler/Nli/Assembly/Nli.lean:5108	LP-GATED
+nliLp_JNTEFVP_1	LP	357	JNTEFVP 1	open	lean/Kepler/Nli/Assembly/Nli.lean:5111	LP-GATED
+nliLpIneqsIds	LP	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:5402	LP-GATED
+nliT11_2445657182	T11	359	2445657182	open	lean/Kepler/Nli/Assembly/Nli.lean:3176	FARM-EMIT
+nliT11_9096461391	T11	360	9096461391	open	lean/Kepler/Nli/Assembly/Nli.lean:3179	FARM-EMIT
+nliT11_OMKYNLT_3336871894	T11	362	OMKYNLT 3336871894	open	lean/Kepler/Nli/Assembly/Nli.lean:3216	FARM-EMIT
+nliT11_5541487347	T11	363	5541487347	open	lean/Kepler/Nli/Assembly/Nli.lean:3219	FARM-EMIT
+nliT11_6833979866	T11	364	6833979866	open	lean/Kepler/Nli/Assembly/Nli.lean:3222	FARM-EMIT
+nliT11_4010906068	T11	365	4010906068	open	lean/Kepler/Nli/Assembly/Nli.lean:3225	FARM-EMIT
+nliT11_5026777310a	T11	367	5026777310a	open	lean/Kepler/Nli/Assembly/Nli.lean:3232	FARM-EMIT
+nliT11_5405130650	T11	368	5405130650	open	lean/Kepler/Nli/Assembly/Nli.lean:3235	FARM-EMIT
+nliT11_3603097872	T11	369	3603097872	open	lean/Kepler/Nli/Assembly/Nli.lean:3238	FARM-EMIT
+nliT11_2468307358	T11	370	2468307358	open	lean/Kepler/Nli/Assembly/Nli.lean:3241	FARM-EMIT
+nliT11_4680581274_delta_issue_cayleyR	T11	373	4680581274 delta issue-cayleyR	open	lean/Kepler/Nli/Assembly/Nli.lean:3306	FARM-EMIT
+nliT11_4680581274_delta_issue_cayleytr	T11	374	4680581274 delta issue-cayleytr	open	lean/Kepler/Nli/Assembly/Nli.lean:3309	FARM-EMIT
+nliT11_4680581274_2x	T11	376	4680581274 2x	open	lean/Kepler/Nli/Assembly/Nli.lean:3396	FARM-EMIT
+nliT11_4680581274_1x	T11	377	4680581274 1x	open	lean/Kepler/Nli/Assembly/Nli.lean:3399	FARM-EMIT
+nliT11_5550839403	T11	379	5550839403	open	lean/Kepler/Nli/Assembly/Nli.lean:3434	FARM-EMIT
+nliT11_5202826650_a	T11	388	5202826650 a	open	lean/Kepler/Nli/Assembly/Nli.lean:3670	FARM-EMIT
+nliT11_6762190381	T11	392	6762190381	open	lean/Kepler/Nli/Assembly/Nli.lean:3764	FARM-EMIT
+nliT11_7550003505_4_4_4	T11	393	7550003505 4 4 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3767	FARM-EMIT
+nliT11_7550003505_3_4_4	T11	394	7550003505 3 4 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3770	FARM-EMIT
+nliT11_7550003505_3_3_4	T11	395	7550003505 3 3 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3773	FARM-EMIT
+nliT11_7550003505_3_3_3	T11	396	7550003505 3 3 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3776	FARM-EMIT
+nliT11_7550003505_2_4_4	T11	397	7550003505 2 4 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3779	FARM-EMIT
+nliT11_7550003505_2_3_4	T11	398	7550003505 2 3 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3782	FARM-EMIT
+nliT11_7550003505_2_3_3	T11	399	7550003505 2 3 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3785	FARM-EMIT
+nliT11_7550003505_2_2_4	T11	400	7550003505 2 2 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3788	FARM-EMIT
+nliT11_7550003505_2_2_3	T11	401	7550003505 2 2 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3791	FARM-EMIT
+nliT11_7550003505_2_2_2	T11	402	7550003505 2 2 2	open	lean/Kepler/Nli/Assembly/Nli.lean:3794	FARM-EMIT
+nliT11_7550003505_1_4_4	T11	403	7550003505 1 4 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3797	FARM-EMIT
+nliT11_7550003505_1_3_4	T11	404	7550003505 1 3 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3800	FARM-EMIT
+nliT11_7550003505_1_3_3	T11	405	7550003505 1 3 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3803	FARM-EMIT
+nliT11_7550003505_1_2_4	T11	406	7550003505 1 2 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3806	FARM-EMIT
+nliT11_7550003505_1_2_3	T11	407	7550003505 1 2 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3809	FARM-EMIT
+nliT11_7550003505_1_2_2	T11	408	7550003505 1 2 2	open	lean/Kepler/Nli/Assembly/Nli.lean:3812	FARM-EMIT
+nliT11_7550003505_1_1_4	T11	409	7550003505 1 1 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3815	FARM-EMIT
+nliT11_7550003505_1_1_3	T11	410	7550003505 1 1 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3818	FARM-EMIT
+nliT11_7550003505_1_1_2	T11	411	7550003505 1 1 2	open	lean/Kepler/Nli/Assembly/Nli.lean:3821	FARM-EMIT
+nliT11_7550003505_1_1_1	T11	412	7550003505 1 1 1	open	lean/Kepler/Nli/Assembly/Nli.lean:3824	FARM-EMIT
+nliT11_7550003505_0_4_4	T11	413	7550003505 0 4 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3827	FARM-EMIT
+nliT11_7550003505_0_3_4	T11	414	7550003505 0 3 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3830	FARM-EMIT
+nliT11_7550003505_0_3_3	T11	415	7550003505 0 3 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3833	FARM-EMIT
+nliT11_7550003505_0_2_4	T11	416	7550003505 0 2 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3836	FARM-EMIT
+nliT11_7550003505_0_2_3	T11	417	7550003505 0 2 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3839	FARM-EMIT
+nliT11_7550003505_0_2_2	T11	418	7550003505 0 2 2	open	lean/Kepler/Nli/Assembly/Nli.lean:3842	FARM-EMIT
+nliT11_7550003505_0_1_4	T11	419	7550003505 0 1 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3845	FARM-EMIT
+nliT11_7550003505_0_1_3	T11	420	7550003505 0 1 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3848	FARM-EMIT
+nliT11_7550003505_0_1_2	T11	421	7550003505 0 1 2	open	lean/Kepler/Nli/Assembly/Nli.lean:3851	FARM-EMIT
+nliT11_7550003505_0_1_1	T11	422	7550003505 0 1 1	open	lean/Kepler/Nli/Assembly/Nli.lean:3854	FARM-EMIT
+nliT11_7550003505_0_0_4	T11	423	7550003505 0 0 4	open	lean/Kepler/Nli/Assembly/Nli.lean:3857	FARM-EMIT
+nliT11_7550003505_0_0_3	T11	424	7550003505 0 0 3	open	lean/Kepler/Nli/Assembly/Nli.lean:3860	FARM-EMIT
+nliT11_7550003505_0_0_2	T11	425	7550003505 0 0 2	open	lean/Kepler/Nli/Assembly/Nli.lean:3863	FARM-EMIT
+nliT11_7550003505_0_0_1	T11	426	7550003505 0 0 1	open	lean/Kepler/Nli/Assembly/Nli.lean:3866	FARM-EMIT
+nliT11_7550003505_0_0_0	T11	427	7550003505 0 0 0	open	lean/Kepler/Nli/Assembly/Nli.lean:3869	FARM-EMIT
+nliT11_5744538693	T11	428	5744538693	open	lean/Kepler/Nli/Assembly/Nli.lean:3872	FARM-EMIT
+nliT11_7823243247	T11	429	7823243247	open	lean/Kepler/Nli/Assembly/Nli.lean:3875	FARM-EMIT
+nliT11_9692636487	T11	430	9692636487	open	lean/Kepler/Nli/Assembly/Nli.lean:3878	FARM-EMIT
+nliT11_6877738680	T11	431	6877738680	open	lean/Kepler/Nli/Assembly/Nli.lean:3881	FARM-EMIT
+nliT11_7439076204	T11	432	7439076204	open	lean/Kepler/Nli/Assembly/Nli.lean:3884	FARM-EMIT
+nliT11_1008824382	T11	434	1008824382	open	lean/Kepler/Nli/Assembly/Nli.lean:3949	FARM-EMIT
+nliT11_8875146520	T11	435	8875146520	open	lean/Kepler/Nli/Assembly/Nli.lean:3952	FARM-EMIT
+nliT11_1586903463	T11	436	1586903463	open	lean/Kepler/Nli/Assembly/Nli.lean:3955	FARM-EMIT
+nliT11_1948775510	T11	437	1948775510	open	lean/Kepler/Nli/Assembly/Nli.lean:3958	FARM-EMIT
+nliT11_5708641738	T11	438	5708641738	open	lean/Kepler/Nli/Assembly/Nli.lean:3961	FARM-EMIT
+nliT11_2565248885	T11	439	2565248885	open	lean/Kepler/Nli/Assembly/Nli.lean:3964	FARM-EMIT
+nliT11_5429238960	T11	440	5429238960	open	lean/Kepler/Nli/Assembly/Nli.lean:3967	FARM-EMIT
+nliT11_2320951108	T11	441	2320951108	open	lean/Kepler/Nli/Assembly/Nli.lean:3970	FARM-EMIT
+nliT11_7997589055	T11	442	7997589055	open	lean/Kepler/Nli/Assembly/Nli.lean:3973	FARM-EMIT
+nliT11_5546286427	T11	443	5546286427	open	lean/Kepler/Nli/Assembly/Nli.lean:3976	FARM-EMIT
+nliT11_7903347843	T11	444	7903347843	open	lean/Kepler/Nli/Assembly/Nli.lean:3979	FARM-EMIT
+nliT11_3665919985	T11	445	3665919985	open	lean/Kepler/Nli/Assembly/Nli.lean:3982	FARM-EMIT
+nliT11_6601228004	T11	446	6601228004	open	lean/Kepler/Nli/Assembly/Nli.lean:3985	FARM-EMIT
+nliT11_1347067436	T11	448	1347067436	open	lean/Kepler/Nli/Assembly/Nli.lean:4040	FARM-EMIT
+nliT11_2314572187	T11	449	2314572187	open	lean/Kepler/Nli/Assembly/Nli.lean:4043	FARM-EMIT
+nliT11_7796879304	T11	450	7796879304	open	lean/Kepler/Nli/Assembly/Nli.lean:4046	FARM-EMIT
+nliT11_7175074394	T11	453	7175074394	open	lean/Kepler/Nli/Assembly/Nli.lean:4057	FARM-EMIT
+nliT11_1834976363	T11	461	1834976363	open	lean/Kepler/Nli/Assembly/Nli.lean:4427	FARM-EMIT
+nliT11_9563139965_f	T11	462	9563139965 f	open	lean/Kepler/Nli/Assembly/Nli.lean:4430	FARM-EMIT
+nliT11_9563139965_e	T11	463	9563139965 e	open	lean/Kepler/Nli/Assembly/Nli.lean:4433	FARM-EMIT
+nliT11_9563139965_d	T11	464	9563139965 d	open	lean/Kepler/Nli/Assembly/Nli.lean:4436	FARM-EMIT
+nliT11_5691615370	T11	465	5691615370	open	lean/Kepler/Nli/Assembly/Nli.lean:4439	FARM-EMIT
+nliMainNonlinearTerminalV11Ids	T11	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:4718	VACUOUS-IDS
 nliKcblrqcAzimTriLo	Kc	467	5735387903	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:42	KC-GEOM-BRIDGE
 nliKcblrqcAzimTriHi	Kc	468	5490182221	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:49	KC-GEOM-BRIDGE
 nliKcblrqcAzimNontri	Kc	469	2570626711	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:56	GLUE-CANDIDATE
@@ -422,46 +421,46 @@ nliKcblrqcFalse_3_2_1	Kc	493	r>0 type (3,2,1)	open	lean/Kepler/Nli/Assembly/NliK
 nliKcblrqcFalse_4_0_2	Kc	494	r>0 type (4,0,2)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:247	LP-GATED
 nliKcblrqcFalse_4_1_1	Kc	495	r>0 type (4,1,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:253	LP-GATED
 nliKcblrqcTausum501	Kc	496	tausum (5,0,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:259	LP-GATED
-nliKcblrqcIneqDefIds	Kc	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:5551	LP-GATED
-nliRestIXPOTPA	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1188	CERTTM2-ENGINE
-nliRestTXQTPVC	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1195	CERTTM2-ENGINE
-nliRestQITNPEAv24003532128	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1213	CERTTM2-ENGINE
-nliRestPEMKWU	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1219	CERTTM2-ENGINE
-nliRestTEWNSCJ	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1226	CERTTM2-ENGINE
-nliRestQITNPEA5400790175b	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1233	CERTTM2-ENGINE
-nliRestQITNPEA5400790175a	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1239	CERTTM2-ENGINE
-nliRestQITNPEA3848804089	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1245	CERTTM2-ENGINE
-nliRestQITNPEA5814748276	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1251	CERTTM2-ENGINE
-nliRestQITNPEA6206775865	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1257	CERTTM2-ENGINE
-nliRestQITNPEA5653753305	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1263	CERTTM2-ENGINE
-nliRestBIXPCGW9455898160	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1270	CERTTM2-ENGINE
-nliRestFHBVYXZb	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1344	CERTTM2-ENGINE
-nliRestFHBVYXZa	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1349	CERTTM2-ENGINE
-nliRestFHBVYXZv2a	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1355	CERTTM2-ENGINE
-nliRestQITNPEA2134082733	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1362	CERTTM2-ENGINE
-nliRestQITNPEA1_2_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1382	CERTTM2-ENGINE
-nliRestQITNPEA1_1_2	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1388	CERTTM2-ENGINE
-nliRestQITNPEA1_1_1	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1394	CERTTM2-ENGINE
-nliRestQITNPEA1_1_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1400	CERTTM2-ENGINE
-nliRestQITNPEA9939613598	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1407	CERTTM2-ENGINE
-nliRestBIXPCGW7274157868a	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1413	CERTTM2-ENGINE
-nliRestGLFVCVK4y4subcrit	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1449	CERTTM2-ENGINE
-nliRestGLFVCVK4y4supercrit	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1456	CERTTM2-ENGINE
-nliRestGLFVCVK4y4crit	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1463	CERTTM2-ENGINE
-nliRestGLFVCVK4a8328676778	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1470	CERTTM2-ENGINE
-nliRestGLFVCVK4	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1476	CERTTM2-ENGINE
-nliRestZTGIJCF4_1_1_0_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1518	ZTGIJCF4-KIT
-nliRestZTGIJCF4_1_0_0_1	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1538	ZTGIJCF4-KIT
-nliRestZTGIJCF4_1_0_0_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1544	ZTGIJCF4-KIT
-nliRestZTGIJCF4_0_1_1_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1557	ZTGIJCF4-KIT
-nliRestZTGIJCF4_0_1_0_1	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1563	ZTGIJCF4-KIT
-nliRestZTGIJCF4_0_1_0_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1569	ZTGIJCF4-KIT
-nliRestZTGIJCF4_0_0_1_1	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1575	ZTGIJCF4-KIT
-nliRestZTGIJCF4_0_0_1_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1581	ZTGIJCF4-KIT
-nliRestZTGIJCF4_0_0_0_1	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1587	ZTGIJCF4-KIT
-nliRestZTGIJCF4_0_0_0_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1593	ZTGIJCF4-KIT
-nliTskIYOUOBFsharpv2	Tsk	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:726	MATH-REDUCE
-nliTskIYOUOBFsym	Tsk	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:732	CERTTM2-ENGINE
-nliTskRIBCYXUsym	Tsk	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:749	CERTTM2-ENGINE
-nliTskWKGUESBsym	Tsk	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:761	CERTTM2-ENGINE
-nliPackIneqDefAIds	Pack	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:5427	VACUOUS-IDS
+nliKcblrqcIneqDefIds	Kc	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:5553	LP-GATED
+nliRestIXPOTPA	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1189	CERTTM2-ENGINE
+nliRestTXQTPVC	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1196	CERTTM2-ENGINE
+nliRestQITNPEAv24003532128	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1214	CERTTM2-ENGINE
+nliRestPEMKWU	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1220	CERTTM2-ENGINE
+nliRestTEWNSCJ	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1227	CERTTM2-ENGINE
+nliRestQITNPEA5400790175b	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1234	CERTTM2-ENGINE
+nliRestQITNPEA5400790175a	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1240	CERTTM2-ENGINE
+nliRestQITNPEA3848804089	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1246	CERTTM2-ENGINE
+nliRestQITNPEA5814748276	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1252	CERTTM2-ENGINE
+nliRestQITNPEA6206775865	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1258	CERTTM2-ENGINE
+nliRestQITNPEA5653753305	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1264	CERTTM2-ENGINE
+nliRestBIXPCGW9455898160	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1271	CERTTM2-ENGINE
+nliRestFHBVYXZb	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1345	CERTTM2-ENGINE
+nliRestFHBVYXZa	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1350	CERTTM2-ENGINE
+nliRestFHBVYXZv2a	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1356	CERTTM2-ENGINE
+nliRestQITNPEA2134082733	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1363	CERTTM2-ENGINE
+nliRestQITNPEA1_2_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1383	CERTTM2-ENGINE
+nliRestQITNPEA1_1_2	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1389	CERTTM2-ENGINE
+nliRestQITNPEA1_1_1	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1395	CERTTM2-ENGINE
+nliRestQITNPEA1_1_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1401	CERTTM2-ENGINE
+nliRestQITNPEA9939613598	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1408	CERTTM2-ENGINE
+nliRestBIXPCGW7274157868a	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1414	CERTTM2-ENGINE
+nliRestGLFVCVK4y4subcrit	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1450	CERTTM2-ENGINE
+nliRestGLFVCVK4y4supercrit	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1457	CERTTM2-ENGINE
+nliRestGLFVCVK4y4crit	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1464	CERTTM2-ENGINE
+nliRestGLFVCVK4a8328676778	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1471	CERTTM2-ENGINE
+nliRestGLFVCVK4	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1477	CERTTM2-ENGINE
+nliRestZTGIJCF4_1_1_0_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1519	ZTGIJCF4-KIT
+nliRestZTGIJCF4_1_0_0_1	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1539	ZTGIJCF4-KIT
+nliRestZTGIJCF4_1_0_0_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1545	ZTGIJCF4-KIT
+nliRestZTGIJCF4_0_1_1_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1558	ZTGIJCF4-KIT
+nliRestZTGIJCF4_0_1_0_1	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1564	ZTGIJCF4-KIT
+nliRestZTGIJCF4_0_1_0_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1570	ZTGIJCF4-KIT
+nliRestZTGIJCF4_0_0_1_1	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1576	ZTGIJCF4-KIT
+nliRestZTGIJCF4_0_0_1_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1582	ZTGIJCF4-KIT
+nliRestZTGIJCF4_0_0_0_1	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1588	ZTGIJCF4-KIT
+nliRestZTGIJCF4_0_0_0_0	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1594	ZTGIJCF4-KIT
+nliTskIYOUOBFsharpv2	Tsk	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:727	MATH-REDUCE
+nliTskIYOUOBFsym	Tsk	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:733	CERTTM2-ENGINE
+nliTskRIBCYXUsym	Tsk	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:750	CERTTM2-ENGINE
+nliTskWKGUESBsym	Tsk	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:762	CERTTM2-ENGINE
+nliPackIneqDefAIds	Pack	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:5429	VACUOUS-IDS
