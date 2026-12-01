@@ -250,6 +250,10 @@
 6. **`#check` 报 unknown 先怀疑 import 面**：负探针必须按最新叶文件全集建
    import 闭包再逐名复核（unknown 两成因：改名 vs 闭包过窄）。（PR-4 尾/18）
 7. **grep 命中 ≠ 声明**：判「已落」必须 `rg -E '^(theorem|lemma|def|noncomputable def) <name>'` 或 `#check`。（PR-7）
+   **2026-12-01 增补（吸收 PR-73）**：unknown constant 的第二成因 = **声明
+   namespace ≠ 文件路径**（由源文件内 `namespace` 命令决定；当日 3 例：
+   `NliKcblrqcSplit`→`Kepler.Assembly`、`LPRecipeG5Sample00`→`Kepler.Text.LP.G5`、
+   `C549NLI<i>` 无 `.C549.` 段）——`#check` 两次试错即停，转 `rg -n "^namespace" <file>`。
 8. **`open Foo (…)` 写错一个名字整条失效**且只报该名一处：先 `#check` 真实命名空间。（PR-13）
 9. **验收双检**：`error` 计数 0 与 `#print axioms` 缺一不可——未解目标静默带
    `sorryAx`、helper 的 error 污染下游；`Set.ncard_eq_toFinset_card` 的 autoParam
@@ -281,6 +285,13 @@
     车道只读；写前 `test -L`、开池后 `find <池> -type l | wc -l` 须为 0；
     LEAN_PATH 首个含 `Kepler/` 顶层目录的 entry 独占解析——引用 /tmp olean 时
     该 entry 须含完整 Kepler/ 树（最简法：新 olean 装进 `.lake`）。（PR-36/9）
+    **2026-12-01 增补（吸收 PR-72/74，全文在登记册）**：池是时点快照不是 HEAD
+    的函数——**开池三查**：①记新鲜度锚（池基线 commit / 代表件 mtime 对比，
+    不对 HEAD 的池走 CoW 克隆 + 增量补编）；②正式编译前抽 1 个**最深消费叶**
+    探针（kit 全绿 ≠ 叶可编）；③收线声明须附链健康证据（QUEUE DONE 标记 +
+    olean 计数），不信口头 DONE。**拷贝式入池一律 `rsync -a --update`（新压旧），
+    禁 `--ignore-existing`**（陈旧 sorry 体 olean 静默换体只能靠入池后 axioms
+    探针 + 根面 sha 核对抓——PR-74）。
 20. **锁纪律**：编译脚本**禁 `exec` 起 lean**（exec 替换进程镜像、EXIT trap 不存活
     ⇒ 全局锁泄漏楔死全场，2026-11-19 实事故）；发现无主锁先取证（pgrep lean
     为空 + 无日志增长 + 无存活持锁脚本）再 rmdir，有效 PID 持锁绝不动。（PR-37）
