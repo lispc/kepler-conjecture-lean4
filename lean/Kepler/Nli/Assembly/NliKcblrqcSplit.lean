@@ -1,5 +1,6 @@
 import Kepler.Text.TameLp
 import Kepler.Nli.KcblrqcT0.T0Atoms  -- kc-t0-atoms-w1（2026-12-01）：切片② r=0 行 (0,3)/(1,3)/(2,2) 三原子真证接线
+import Kepler.Nli.Kc.AzimBridge  -- kc-geom-bridge-w1（2026-12-01）：切片①b/c azim 几何桥真证接线
 
 /-!
   Kepler/Nli/Assembly/NliKcblrqcSplit — direct-split-w1（2026-11-30）：
@@ -51,14 +52,14 @@ theorem nliKcblrqcAzimTriHi :
   ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)) (y : V3 × V3), Contravening V →
     y ∈ dartOfFan V (ESTD V) →
     (((hypermapOfFanTl V (ESTD V) hfan).face y).ncard = 3 →
-        azimDart V (ESTD V) y < (1.893:ℝ)) := sorry
+        azimDart V (ESTD V) y < (1.893:ℝ)) := Kepler.Nli.Kc.kcAzimTriHi
 
 /-- 切片①c：非三角面 azim 下界 ↔ 机器 ineq `2570626711`（证书幸存 legacy 位）。接口预留。 -/
 theorem nliKcblrqcAzimNontri :
   ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)) (y : V3 × V3), Contravening V →
     y ∈ dartOfFan V (ESTD V) →
     (3 < ((hypermapOfFanTl V (ESTD V) hfan).face y).ncard →
-        (1.15:ℝ) < azimDart V (ESTD V) y) := sorry
+        (1.15:ℝ) < azimDart V (ESTD V) y) := Kepler.Nli.Kc.kcAzimNontri
 
 /-- 切片② r=0 行 (0,3)：bTame 0 3 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_0_3 :
