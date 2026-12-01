@@ -33,12 +33,12 @@
   （`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；
   口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
   入锥。债务轴看 SORRIED/AXIOM，不看树大小。
-- **SORRIED 462（2026-12-01 声明级，`kc-wave-a-w1`：`nliLp_6184614449` / `nliLp_2570626711` / `nliLp_JNTEFVP_1` 三条真证接线落库 `b418312e`；前值 `86446ef9` 465）
-  = Assembly 462 + Text 0**；文件直挂口径同为 462（`Nli.lean` 432 + `NliKcblrqcSplit.lean` 30）。
+- **SORRIED 459（2026-12-01 声明级，`kc-t0-atoms-w1`：Kc T0 三原子 `R0_0_3`/`R0_1_3`/`R0_2_2` 真证接线落库 `f14347b5`；前值 `b418312e` 462）
+  = Assembly 459 + Text 0**；文件直挂口径同为 459（`Nli.lean` 432 + `NliKcblrqcSplit.lean` 27）。
   构成：37 `nliRest*` + 4 `nliTsk*` + 4 直挂（`nliKcblrqcIneqDef` / `nliLpIneqs` /
-  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **416 未闭子债**
-  （184 Ox γ4 + 123 LP + 79 T11 + 30 Kc）+ 1 hLP；已真证子债 80 条
-  （46 Ox 线性 + 30 T11 + 4 LP）。
+  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **413 未闭子债**
+  （184 Ox γ4 + 123 LP + 79 T11 + 27 Kc）+ 1 hLP；已真证子债 83 条
+  （46 Ox 线性 + 30 T11 + 4 LP + 3 Kc）。
   **桩口径注（`nli-debt-atlas-w1`，2026-11-30；2026-12-01 随 466 重钉）**：机读台账
   466 = 37 rest + 4 Tsk + **5 `*Ids` 桩** + 420 子债；与本节「4 直挂 + 1 hLP」总额同、
   成员不同（4 直挂由 `*Ids`/子债装配、hLP 为 `:= by sorry`，均非 `:= sorry` 桩）——
@@ -415,7 +415,9 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 
 ## 8. 变更日志（新 → 旧）
 
-- **2026-12-01（`wkguesb-centered-card-w1` 收线：决胜测量 GO——centered order-2 TM 实测 λ_c 中位 1/58（3.6× 真余项肥度），叶数外推实测紧度 54,486 叶（1.77× HOL WITHIN-BAND）/ production 紧度 27,223 叶（**0.88× HOL PARITY**）；卡判 WITHIN-BAND 无 OVER 维，GO 待用户发 pilot）**：零 Lean、主仓 tracked 零改动；快照 `~/c17_backup/lane_snapshots/wkguesb-centered-card-w1/`（PARITY_CARD + EVIDENCE + 7 可重跑脚本 + 45 数据文件 + SHA 53 文件全验、0 symlink）。① **余项常数 L 闭合（recon UNRESOLVED 首项）**：38 真实 dump 叶盒上 centered sound 非线性通道 0.0015–0.003 vs F2b charged err 0.10–0.42 ⇒ **λ_c 中位 1/58 [1/39,1/86]**、肥度仅 **3.6×**（F2b 122–420×），优于 recon 要求 10–30×，越过 (1/8,0) 拐点；36/38 盒原深度直接闭。② **树级无偏测量（新增）**：真实切分规则生成格 d15–19 闭包率 centered {0.60,0.80,0.83,0.73,0.80} vs F2b {0,0,0.13,0.23,0.60}；校准模拟器回放 F2b = 100,005 叶与真实树逐位一致 ✓。③ **叶数外推 + ERRATA（对 recon §5.1 的 195 CPU·h）**：实测紧度 **54,486 叶 / 454 CPU·h = 1.77× HOL（WITHIN-BAND）**；production 紧度 **27,223 叶 / 227 CPU·h = 0.88× HOL（PARITY）**；23.4k 未达已如实入卡。④ **不达标人口 <11% 已定位**（hull 守卫盒 5 + d26 对称链 div 尾 2）。⑤ **实现形态定版**：v4 Makino–Berz 式 TM 算术（deg-2 多项式 + 标量 eps + 级数几何/Lagrange 尾 + 值域并 hull）——即 pilot 该实现的形态；jet 机器双重验证（60dps 中心差分 worst 1.5e-11 + 4 内点包含性 PASS），修掉 2 真实 bug（div 级数系数、iv_atan 端点映射）。⑥ **PARITY CARD**：WITHIN-BAND 无 OVER 维；D1 STRUCTURAL-DIFF 附消除计划；D6 PARITY（标准三 + wt0-matan-neg 先例）；工单草案 `wkguesb-centered-pilot-w1`（1–2 真实子树 + G1–G4 硬闸 + 止损 450 行/3 轮）。健全性注记：per-leaf kernel 成本未测（28–32 s/叶 proxy，>2× 需重审 D5）。待用户裁决发 pilot。
+- **2026-12-01（`kc-t0-atoms-w1` 收线落库 `f14347b5`：Kc T0 三原子真证；SORRIED 462→459；编排者亲闸四绿）**：2 文件 +179/−3（`T0Atoms.lean` 175 行新模块 + `NliKcblrqcSplit.lean` 接线 +4/−3，陈述行逐字冻结，`Nli.lean` 零改动）。**路线（按 wave-a §4 勘误）**：`typeOfNode` 在 Lean 折算下按定义就是三张 meet-node 面集三元组 ⇒ wave-a 缺口 (a) NODE_TYPE_lemma 与 (b) `tauVEF_p2` 函数层差**均不存在**；不等式核 = 每四边形面 `0.206 ≤ tauVEF_p2` + 每三角形面 `0 ≤ tauVEF_p2`（消费 `hmain`）+ exceptional 支 card≥3 与 r=0 矛盾排除；`bTame 0 3 = bTame 1 3 = 0.618 = 0.206·3`、`bTame 2 2 = 0.412` 全精确；**G1–G7 零需求**。编排者闸：SHA 189 全 OK、patch 2 文件 5 hunk 干净 apply、T0Atoms/Split/Nli 全量 fresh 复编 rc=0（Nli 0 error）、亲跑三接线原子 `#print axioms` 全标准三（真 namespace = `Kepler.Assembly`）、直挂 `nliKcblrqcIneqDef` 带剩余 27 原子 sorryAx（预期）、Final rc=0 + 根面 589 行 `b2b6ebff` 逐字节不变、atlas 重钉 459（`CLOSED_KC_T0` 入账，`--check` PASS）。快照 `~/c17_backup/lane_snapshots/kc-t0-atoms-w1/`（SHA 189 项）。**附注**：车道自建递归补池驱动 `scripts/backfill_nli.py` + `pool432c`（13,709+ olean，含 patched Split/Nli）可复用为验收池；主仓 `.lake-432` 缺整个 NLI 证书层进一步坐实 P0-1。
+
+- **2026-12-01（`wkguesb-centered-card-w1` 收线：- **2026-12-01（`wkguesb-centered-card-w1` 收线：决胜测量 GO——centered order-2 TM 实测 λ_c 中位 1/58（3.6× 真余项肥度），叶数外推实测紧度 54,486 叶（1.77× HOL WITHIN-BAND）/ production 紧度 27,223 叶（**0.88× HOL PARITY**）；卡判 WITHIN-BAND 无 OVER 维，GO 待用户发 pilot）**：零 Lean、主仓 tracked 零改动；快照 `~/c17_backup/lane_snapshots/wkguesb-centered-card-w1/`（PARITY_CARD + EVIDENCE + 7 可重跑脚本 + 45 数据文件 + SHA 53 文件全验、0 symlink）。① **余项常数 L 闭合（recon UNRESOLVED 首项）**：38 真实 dump 叶盒上 centered sound 非线性通道 0.0015–0.003 vs F2b charged err 0.10–0.42 ⇒ **λ_c 中位 1/58 [1/39,1/86]**、肥度仅 **3.6×**（F2b 122–420×），优于 recon 要求 10–30×，越过 (1/8,0) 拐点；36/38 盒原深度直接闭。② **树级无偏测量（新增）**：真实切分规则生成格 d15–19 闭包率 centered {0.60,0.80,0.83,0.73,0.80} vs F2b {0,0,0.13,0.23,0.60}；校准模拟器回放 F2b = 100,005 叶与真实树逐位一致 ✓。③ **叶数外推 + ERRATA（对 recon §5.1 的 195 CPU·h）**：实测紧度 **54,486 叶 / 454 CPU·h = 1.77× HOL（WITHIN-BAND）**；production 紧度 **27,223 叶 / 227 CPU·h = 0.88× HOL（PARITY）**；23.4k 未达已如实入卡。④ **不达标人口 <11% 已定位**（hull 守卫盒 5 + d26 对称链 div 尾 2）。⑤ **实现形态定版**：v4 Makino–Berz 式 TM 算术（deg-2 多项式 + 标量 eps + 级数几何/Lagrange 尾 + 值域并 hull）——即 pilot 该实现的形态；jet 机器双重验证（60dps 中心差分 worst 1.5e-11 + 4 内点包含性 PASS），修掉 2 真实 bug（div 级数系数、iv_atan 端点映射）。⑥ **PARITY CARD**：WITHIN-BAND 无 OVER 维；D1 STRUCTURAL-DIFF 附消除计划；D6 PARITY（标准三 + wt0-matan-neg 先例）；工单草案 `wkguesb-centered-pilot-w1`（1–2 真实子树 + G1–G4 硬闸 + 止损 450 行/3 轮）。健全性注记：per-leaf kernel 成本未测（28–32 s/叶 proxy，>2× 需重审 D5）。待用户裁决发 pilot。
 
 - **2026-12-01（发车 `t11-poly-math2-w1`；- **2026-12-01（发车 `t11-poly-math2-w1`；用户明批「t11-poly-math2-w1：发」）**：纯代数闭 2 条 T11 债（~60 行，目标 SORRIED 462→460）：`nliT11_5744538693`（Gram 恒等式 `4x₁Δ+Δ₄²=upsX·upsX≥48²`，~15 行）+ `nliT11_1834976363`（trichotomy 消 `num1≠0` + 32 顶点 `num1(a_lo)≥5.508`，~35–50 行）；要求先 `#check` 核对实际陈述形状与 recon 推导、以机器验证为准、wired `Nli.lean` 岛编译 + 标准三。派单记录与发车同批（本条）。
 

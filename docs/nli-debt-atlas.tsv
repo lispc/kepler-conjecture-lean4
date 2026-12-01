@@ -388,36 +388,33 @@ nliT11_9563139965_e	T11	463	9563139965 e	open	lean/Kepler/Nli/Assembly/Nli.lean:
 nliT11_9563139965_d	T11	464	9563139965 d	open	lean/Kepler/Nli/Assembly/Nli.lean:4443	FARM-EMIT
 nliT11_5691615370	T11	465	5691615370	open	lean/Kepler/Nli/Assembly/Nli.lean:4446	FARM-EMIT
 nliMainNonlinearTerminalV11Ids	T11	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:4725	VACUOUS-IDS
-nliKcblrqcAzimTriLo	Kc	467	5735387903	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:42	KC-GEOM-BRIDGE
-nliKcblrqcAzimTriHi	Kc	468	5490182221	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:49	KC-GEOM-BRIDGE
-nliKcblrqcAzimNontri	Kc	469	2570626711	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:56	GLUE-CANDIDATE
-nliKcblrqcR0_0_3	Kc	470	r=0 row (0,3)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:63	LP-GATED
-nliKcblrqcR0_0_4	Kc	471	r=0 row (0,4)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:71	LP-GATED
-nliKcblrqcR0_0_5	Kc	472	r=0 row (0,5)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:79	LP-GATED
-nliKcblrqcR0_1_2	Kc	473	r=0 row (1,2)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:87	LP-GATED
-nliKcblrqcR0_1_3	Kc	474	r=0 row (1,3)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:95	LP-GATED
-nliKcblrqcR0_1_4	Kc	475	r=0 row (1,4)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:103	LP-GATED
-nliKcblrqcR0_2_1	Kc	476	r=0 row (2,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:111	LP-GATED
-nliKcblrqcR0_2_2	Kc	477	r=0 row (2,2)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:119	LP-GATED
-nliKcblrqcR0_2_3	Kc	478	r=0 row (2,3)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:127	LP-GATED
-nliKcblrqcR0_3_1	Kc	479	r=0 row (3,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:135	LP-GATED
-nliKcblrqcR0_3_2	Kc	480	r=0 row (3,2)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:143	LP-GATED
-nliKcblrqcR0_3_3	Kc	481	r=0 row (3,3)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:151	LP-GATED
-nliKcblrqcR0_4_0	Kc	482	r=0 row (4,0)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:159	LP-GATED
-nliKcblrqcR0_4_1	Kc	483	r=0 row (4,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:167	LP-GATED
-nliKcblrqcR0_4_2	Kc	484	r=0 row (4,2)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:175	LP-GATED
-nliKcblrqcR0_5_0	Kc	485	r=0 row (5,0)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:183	LP-GATED
-nliKcblrqcR0_5_1	Kc	486	r=0 row (5,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:191	LP-GATED
-nliKcblrqcR0_6_0	Kc	487	r=0 row (6,0)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:199	LP-GATED
-nliKcblrqcR0_6_1	Kc	488	r=0 row (6,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:207	LP-GATED
-nliKcblrqcR0_7_0	Kc	489	r=0 row (7,0)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:215	LP-GATED
-nliKcblrqcFalse_6_0_1	Kc	490	r>0 type (6,0,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:223	LP-GATED
-nliKcblrqcFalse_3_0_3	Kc	491	r>0 type (3,0,3)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:229	LP-GATED
-nliKcblrqcFalse_3_1_2	Kc	492	r>0 type (3,1,2)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:235	LP-GATED
-nliKcblrqcFalse_3_2_1	Kc	493	r>0 type (3,2,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:241	LP-GATED
-nliKcblrqcFalse_4_0_2	Kc	494	r>0 type (4,0,2)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:247	LP-GATED
-nliKcblrqcFalse_4_1_1	Kc	495	r>0 type (4,1,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:253	LP-GATED
-nliKcblrqcTausum501	Kc	496	tausum (5,0,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:259	LP-GATED
+nliKcblrqcAzimTriLo	Kc	467	5735387903	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:43	KC-GEOM-BRIDGE
+nliKcblrqcAzimTriHi	Kc	468	5490182221	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:50	KC-GEOM-BRIDGE
+nliKcblrqcAzimNontri	Kc	469	2570626711	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:57	GLUE-CANDIDATE
+nliKcblrqcR0_0_4	Kc	471	r=0 row (0,4)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:72	LP-GATED
+nliKcblrqcR0_0_5	Kc	472	r=0 row (0,5)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:80	LP-GATED
+nliKcblrqcR0_1_2	Kc	473	r=0 row (1,2)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:88	LP-GATED
+nliKcblrqcR0_1_4	Kc	475	r=0 row (1,4)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:104	LP-GATED
+nliKcblrqcR0_2_1	Kc	476	r=0 row (2,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:112	LP-GATED
+nliKcblrqcR0_2_3	Kc	478	r=0 row (2,3)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:128	LP-GATED
+nliKcblrqcR0_3_1	Kc	479	r=0 row (3,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:136	LP-GATED
+nliKcblrqcR0_3_2	Kc	480	r=0 row (3,2)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:144	LP-GATED
+nliKcblrqcR0_3_3	Kc	481	r=0 row (3,3)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:152	LP-GATED
+nliKcblrqcR0_4_0	Kc	482	r=0 row (4,0)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:160	LP-GATED
+nliKcblrqcR0_4_1	Kc	483	r=0 row (4,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:168	LP-GATED
+nliKcblrqcR0_4_2	Kc	484	r=0 row (4,2)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:176	LP-GATED
+nliKcblrqcR0_5_0	Kc	485	r=0 row (5,0)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:184	LP-GATED
+nliKcblrqcR0_5_1	Kc	486	r=0 row (5,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:192	LP-GATED
+nliKcblrqcR0_6_0	Kc	487	r=0 row (6,0)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:200	LP-GATED
+nliKcblrqcR0_6_1	Kc	488	r=0 row (6,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:208	LP-GATED
+nliKcblrqcR0_7_0	Kc	489	r=0 row (7,0)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:216	LP-GATED
+nliKcblrqcFalse_6_0_1	Kc	490	r>0 type (6,0,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:224	LP-GATED
+nliKcblrqcFalse_3_0_3	Kc	491	r>0 type (3,0,3)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:230	LP-GATED
+nliKcblrqcFalse_3_1_2	Kc	492	r>0 type (3,1,2)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:236	LP-GATED
+nliKcblrqcFalse_3_2_1	Kc	493	r>0 type (3,2,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:242	LP-GATED
+nliKcblrqcFalse_4_0_2	Kc	494	r>0 type (4,0,2)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:248	LP-GATED
+nliKcblrqcFalse_4_1_1	Kc	495	r>0 type (4,1,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:254	LP-GATED
+nliKcblrqcTausum501	Kc	496	tausum (5,0,1)	open	lean/Kepler/Nli/Assembly/NliKcblrqcSplit.lean:260	LP-GATED
 nliKcblrqcIneqDefIds	Kc	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:5572	LP-GATED
 nliRestIXPOTPA	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1196	CERTTM2-ENGINE
 nliRestTXQTPVC	rest	-	-	open	lean/Kepler/Nli/Assembly/Nli.lean:1203	CERTTM2-ENGINE
