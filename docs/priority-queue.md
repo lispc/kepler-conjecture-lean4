@@ -408,6 +408,8 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 
 ## 8. 变更日志（新 → 旧）
 
+- **2026-12-01（发车 `t11-fastwin-sliceB-w1` + `kc-t0-atoms-w1`；用户明批「T11 6789182745 和 kc t0 三原子都启动吧」）**：① **`t11-fastwin-sliceB-w1`**（4.32，≤1 Lean）：续编切片 A 遗留 `6789182745`（471 叶已发射，仅编译截断，≈2.5 CPU·h）→ 全链 + 接线 patch（以届时 HEAD 为基）；② **`kc-t0-atoms-w1`**（4.32，≤1 Lean）：T0 三原子 `R0_0_3`/`R0_1_3`/`R0_2_2` 经 `tauq_lo`/`taup_lo` 既有件真证接线（按 `kc-wave-a-w1` 勘误的消费面；G7 复用已落库 `deltaX_ge_128`；若 wave-a 的 wiring patch 已改同区以先落库者为准 rebase）。派单记录与发车同批（本条）。
+
 - **2026-12-01（发车 `nli6-jet6f-pilot-w1`；用户明批「发」）**：Jet6F 扁平化探针——28 字段具象 `Jet6` 结构体（v + g0..g5 + 下三角 e 21 通道）+ `dAddF`/`dMulF`/`dInvF`/`dSqrtF` 手写展开 step + 语义逐通道等值引理 + 同叶 A/B（对已落库 `L5557288534` 最重叶或 C549NLI80）+ 内核怪癖探针（28 字段 `decide`/投影/`rfl` 默认限额全过）。验收闸：提速 ≥2× 且展开膨胀 ≤10×；另报全 kit 移植工作量 [EST]。派单记录与发车同批（本条）。
 
 - **2026-12-01（`t11-fastwin-fleet-w1` 切片 A 收线落库 `9d9fc63a`：5 条 T11 真证接线；SORRIED 471→466；编排者亲跑 5 条 `#print axioms` 全标准三 + 根面 `b2b6ebff` 逐字节不变）**：265 文件 +52,528/−37（4 条目全套 F/AlignP/SB/CT/RT/叶 262 新 + `Common.lean` tag-11/sol0 + `AlignKit.lean` a=2 + `Nli.lean` 5 处接线，陈述行冻结）。闭合：`4821120729`（1 叶/7 s/2.1× HOL）、`5557288534`（42 叶/429 s）、`4887115291`（75 叶/tag-11+10 双 pattern，**首个 wide-atan 全链闭合**）、`1348932091`（124 叶）+ pilot `7881254908` 补接线（0 新叶）。Final 对 wired Nli 重编 rc=0。快照 `~/c17_backup/lane_snapshots/t11-fastwin-fleet-w1/`（SHA 5,147 全 OK、0 symlink）。**未闭 23 条如实记账**：`6789182745` 已发射仅编译截断（续跑 ≈2.5 CPU·h）；taum×5 + `5744538693` 9–24 CPU·h/条超切片预算（stop-loss 延后 follow-up）；`5550839403` ring-kernel 3 轮止损（限当前桥形）；`1834976363`/`7439076204` 搜索端需换劈分启发式；mud/flat×10 + taud×3 发射器就绪未实测。**池注**：wired `Nli.olean` 已装入 `/tmp/t11-fastwin-fleet-w1/pool432`，后续接线车道须按其时点重装或忽略。
