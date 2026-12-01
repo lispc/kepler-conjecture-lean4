@@ -122,6 +122,7 @@ import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT5557288534  -- T11 fast-win flee
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT4887115291  -- T11 fast-win fleet（wide tag-11）
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT1348932091  -- T11 fast-win fleet
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT6789182745  -- T11 fast-win fleet（slice B，t11-fastwin-sliceB-w1，2026-12-01）
+import Kepler.Nli.Banks.Rest.FhbHybridBridge  -- nliRestFHBVYXZa 纯代数 sym23 归约桥（fhb-sym-split-w1，2026-12-01）
 import Kepler.TextCapstone
 
 open Classical Metric Set
@@ -1351,16 +1352,21 @@ theorem nliRestFWGKMBZ : bank_FWGKMBZ := by
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
 theorem nliRestFHBVYXZb : bank_FHBVYXZb := sorry
 
-/-- rest 22/62：HOL ineq entry `FHBVYXZ a`（ineq.hl:914；PA21
-`bank_FHBVYXZa` / `proj_bank_FHBVYXZa`）。资产状态：deferred-compute。
--- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestFHBVYXZa : bank_FHBVYXZa := sorry
-
 /-- rest 23/62：HOL ineq entry `FHBVYXZv2 a`（ineq.hl:888；PA21
 `bank_FHBVYXZv2a` / `proj_bank_FHBVYXZv2a`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
 theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a := sorry
+
+/-- rest 22/62：HOL ineq entry `FHBVYXZ a`（ineq.hl:914；PA21
+`bank_FHBVYXZa` / `proj_bank_FHBVYXZa`）。资产状态：**派生态真证**
+（fhb-sym-split-w1，2026-12-01）：经 `Kepler.Text.fhb_a_of_v2a`（sym23
+不变性 + `0.0057 > 0`，标准三零 `sorryAx`）直接由 rest 23
+`nliRestFHBVYXZv2a` 推导，无独立债叶（合取位次于下方
+`nliPackNonlinearRest` 保持 22→23 不变）；待 `nliRestFHBVYXZv2a`
+经 `fhb-hybrid-pilot-w1` 闭合后两件同时全标准三。 -/
+theorem nliRestFHBVYXZa : bank_FHBVYXZa :=
+  Kepler.Text.fhb_a_of_v2a nliRestFHBVYXZv2a
 
 /-- rest 24/62：HOL ineq entry `QITNPEA 2134082733`（ineq.hl:864，盒
 [2hmin,2hplus]×[2,2hmin]³×[2hmin,√8]×[2,2hmin]²；PA21
