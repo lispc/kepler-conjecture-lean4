@@ -64,14 +64,14 @@
 
 ### 债在哪
 
-- **现役**：`priority-queue.md` 文件头（**2026-12-01 起 SORRIED 466 口径，数字只在 pq
+- **现役**：`priority-queue.md` 文件头（**2026-12-01 起 SORRIED 459 口径，数字只在 pq
   维护一份，此处不抄**；桩级机读分解见下条 atlas）。下面是 2026-11-27 基线 AR 仪器快照
   （历史留档）：SORRIED 48 = 47 `nli*` + 1 hLP；Text 0、AXIOM 585；仪器
   `K_REACH 315,346` / `K_SORRIED 48` / `K_UNIVERSE 387,267`。历史 AQ 51 / wt2A 49 / wt1 48）+
   [`trust-base.md`](trust-base.md)（信任基座依据与逐类对照）+
   [`e2e-reachability-map.md`](e2e-reachability-map.md)（逐基线 SORRIED/AXIOM 清单，
   tsv 为仪器原样输出）。
-- [`nli-debt-atlas.tsv`](nli-debt-atlas.tsv) — **NLI `:= sorry` 桩机读台账**（2026-12-01 重钉 **466 open 行**，列 = declaration/family/subdebt_seq/registry_id/status/file_line/engine_tag；由 `python3 scripts/nli_debt_atlas.py` 生成，`--check` 自检 open 数 = 两源文件内 `:= sorry` 数 = pq 文件头 SORRIED 466，不一致拒写；`--include-closed` 出 496 具名件全表 466+76。勿手改。）
+- [`nli-debt-atlas.tsv`](nli-debt-atlas.tsv) — **NLI `:= sorry` 桩机读台账**（2026-12-01 重钉 **459 open 行**，列 = declaration/family/subdebt_seq/registry_id/status/file_line/engine_tag；由 `python3 scripts/nli_debt_atlas.py` 生成，`--check` 自检 open 数 = 两源文件内 `:= sorry` 数 = pq 文件头 SORRIED 459，不一致拒写；`--include-closed` 出 496 具名件全表 459+76。勿手改。）
 - [`archive/scouts/axiom-ledger-2026-10-28.md`](archive/scouts/axiom-ledger-2026-10-28.md) —
   逐声明 axiom 台账（**点时快照 2026-10-28**，151-SORRIED/624-axiom 时代；已归档）。
 - [`archive/scouts/main-theorem-trust-audit-2026-10-22.md`](archive/scouts/main-theorem-trust-audit-2026-10-22.md) —
@@ -104,7 +104,7 @@
 - [`wrapup/TOP-KERNEL-106.tsv`](wrapup/TOP-KERNEL-106.tsv) — 106 个 `Top*Shard`
   逐件表（104 OK + 2 BUDGET_CAP；9 件抽样公理）。
 - [`obligations.tsv`](obligations.tsv) — 48 条义务 DRAFT（**2026-11-27 快照口径，
-  stale**；现役 nli* 计数与构成以 pq 文件头为准，2026-12-01 起 466）；
+  stale**；现役 nli* 计数与构成以 pq 文件头为准，2026-12-01 起 459）；
   HOL 映射与 hash 待 W2 填。
 
 ### 数学架构 / 陈述保真
