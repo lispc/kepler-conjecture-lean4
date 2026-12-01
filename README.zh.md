@@ -86,10 +86,11 @@ make reprove   # 从零重建 + 审计——Definition of Done
 ——唯一真债；wt1 全量 DC 证书闭合后 2026-11-26 `4bcbd7ad`；此前 wt2A 小模块验收
 2026-11-20 `1ec06b28` 时为 49；AQ 基线 `e4c384e6` 时为 51）。
 **2026-12-01 更新**：现役计数只在 [`docs/priority-queue.md`](docs/priority-queue.md)
-文件头维护一份——SORRIED **456**（声明级，Assembly 456 + Text 0；12-01 真证 16 件，
-记账链 472→471→466→465→462→459→457→456）。同日 non-LP `True` 回落 DEF-FIX
+文件头维护一份——SORRIED **453**（声明级，Assembly 453 + Text 0；12-01 真证 19 件，
+记账链 472→471→466→465→462→459→457→456→453）。同日 non-LP `True` 回落 DEF-FIX
 退役三条锥外 VACUOUS 影子接口，FHB sym23 归约使 `nliRestFHBVYXZa` 由
-`nliRestFHBVYXZv2a` 派生；文件桩口径为 453（453 + 3 = 验收锥 456）；
+`nliRestFHBVYXZv2a` 派生，3 条 LP 债经 T11 同 id 共享证明闭合；
+文件桩口径为 450（450 + 3 = 验收锥 453）；
 上文 48 条是 2026-11-26/27 时点快照，按历史读。
 
 **终局标准（用户 2026-11-06 裁决，见 `AGENTS.md` §1）**：不比 Flyspeck/Isabelle 更差——
@@ -103,7 +104,7 @@ make reprove   # 从零重建 + 审计——Definition of Done
 | 1 | 定理陈述 | ✅ 陈述已定稿 |
 | 2 | tame 平面图枚举 | ✅ 19,715 图 + 完备性真证；585 条 shard 公理 = 声明信任基座（数据与原版三路对账 SAME） |
 | 3 | 线性规划 | ✅ 43,078 终端 LP 证书已核；LP 检查器内核 soundness 真证；灌装债 = `lpArchiveCertificatesDebt`（锥内） |
-| 4 | 非线性不等式 | 🟡 **锥内 48 条 `nli*`（主战场；2026-12-01 起拆子债记账，现役 SORRIED 456 = 411 未闭子债 + 直挂 + hLP，见 pq 文件头）**：TSKAJXY 全盒装配**已落地**（6,612 叶 + 202 装配模块；`nliTskXLLIPLS` 标准三，SORRIED 52→51）、math5 五债连打（件 1 corner 已闭、件 2 挂起）、CertTM2 引擎路线已被 Gate-0 实测 NO-GO 关闭；sqrt/atan 档重型农场重放挂起（原版同为农场） |
+| 4 | 非线性不等式 | 🟡 **锥内 48 条 `nli*`（主战场；2026-12-01 起拆子债记账，现役 SORRIED 453 = 408 未闭子债 + 直挂 + hLP，见 pq 文件头）**：TSKAJXY 全盒装配**已落地**（6,612 叶 + 202 装配模块；`nliTskXLLIPLS` 标准三，SORRIED 52→51）、math5 五债连打（件 1 corner 已闭、件 2 挂起）、CertTM2 引擎路线已被 Gate-0 实测 NO-GO 关闭；sqrt/atan 档重型农场重放挂起（原版同为农场） |
 | 5 | 文字证明移植 | ✅ **Text 锥内 sorry 清零**（基线 AQ，2026-11-18）；锥外孤儿 5 条文件级 sorry（TameLp 1 + LA23 4）诚实保留不删 |
 | 6 | 集成与交付 | 🟡 e2e 已立且总装链真证；根面 589；SORRIED 48 = 47 `nli*` + 1 hLP（全 Assembly；wt1 全量证书闭合 2026-11-26；**2026-12-01：现役 457，见 pq 文件头**）；信任基座 manifest `--check` 全绿 |
 

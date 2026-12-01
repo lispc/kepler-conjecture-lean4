@@ -3147,6 +3147,13 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   `LpIneqProps`/桥/`Nli`/`Assembly`/`Final` 重建全 rc=0（`Nli` 426 sorry 警告），
   根面 589 行 sha256 `b2b6ebffac…` 不变；atlas `453+3=456`、obligation graph
   459 节点/12 边 `--check` PASS（v2a→a 边转 `dependent_proof_landed`）。
+- **LP×3 同 id 共享桥（`lp-t11-shared`，2026-12-01，落库 `2b3e462a`）**：
+  `6c524aa7` 义务图的 3 条 `existing_proof_candidate` 落地——`nliLp_4821120729` /
+  `nliLp_8631418063` / `nliLp_8346775862` 由已闭 T11 同 id 定理共享证明
+  （盒/结论逐字同；`eulerAX` vs `eulerAX_t11` 体同 defeq；桥形同
+  `nliLp_6184614449`）。`Nli` 重建 rc=0（423 sorry 警告 = 426−3）、0 error；
+  落库后三条标准三；根面 589/sha256 `b2b6ebff` 不变；atlas 450+3=453、
+  已闭子债 88 = 46 Ox + 32 T11 + 7 LP + 3 Kc ⇒ **SORRIED 456→453**。
 
 ---
 

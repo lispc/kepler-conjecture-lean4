@@ -19,8 +19,9 @@
      `f14347b5`（`kc-t0-atoms-w1`，Kc T0 三原子）后 459、
      `686e353b`（`t11-poly-math2-w1`，T11 纯代数 2 件）后 457、
      `52002892`（`fhb-sym-split-w1`，rest 22 `nliRestFHBVYXZa` 经 sym23
-     归约由 rest 23 派生真证）后 **456**
-     （455 `nli*` + 1 hLP，411 条未闭子债逐件闭合中，债务实体零新增；
+     归约由 rest 23 派生真证）后 456、
+     `2b3e462a`（`lp-t11-shared`，3 条 LP 债经 T11 同 id 共享证明）后 **453**
+     （452 `nli*` + 1 hLP，408 条未闭子债逐件闭合中，债务实体零新增；
      同日 non-LP `True` 回落 DEF-FIX 只退役三条锥外 VACUOUS 影子，根面计数不变）——
      最新口径以 `docs/priority-queue.md` 文件头为准）；
   2. 每条公理的陈述是**封闭可判定的地面事实**（无自由变量、无对无限类型的量词），
