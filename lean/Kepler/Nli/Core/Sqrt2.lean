@@ -23,7 +23,8 @@ No `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Text.SphereKit
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000

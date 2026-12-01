@@ -14,7 +14,12 @@ No `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Mathlib.Data.Int.Bitwise
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
 
 set_option maxHeartbeats 4000000
 

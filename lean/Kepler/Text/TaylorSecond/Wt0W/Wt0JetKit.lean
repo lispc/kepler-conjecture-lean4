@@ -13,7 +13,15 @@ blocks a direct `decide` on the `ℚ`-valued jet.)
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Text.TaylorSecond.Wt0W.Wt0RoundKit
-import Mathlib.Tactic
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Order.Floor.Ring
+import Mathlib.Analysis.Real.Sqrt
 
 namespace Kepler.Text.TaylorSecond
 namespace Wt0Jet

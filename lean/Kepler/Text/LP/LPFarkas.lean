@@ -21,7 +21,11 @@
   语义定形（HOL 对账：formal_lp/prove_flyspeck_lp.hl:287-348 infeasible
   支）、设计取舍与实测记录的所有权文档在 LPSchemaFarkas.lean 模块头。
 -/
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
 
 namespace Kepler.Text.LP
 
