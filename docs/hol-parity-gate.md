@@ -134,5 +134,13 @@
 5. 相关 ERRATA：pilot `centered.c` 的 atan 二阶系数 `−1/(g0t²)` 应为 `−g0/t²`；修复后
    F2b 7,913/7,913 叶全闭（0 回归），重剖树 708/1,255 → 17/18 叶。production 投影须按
    修正版重算，不得沿用 pilot 的 27,223 叶数字。
+6. **ERRATA（`wkguesb-branch-cert-w1`，2026-12-02）**：C 侧 `tm_unary` 的 **atan 三阶
+   系数 d3** 写成乘 `t³`，正确为除 `t³`（`(3g0²−1)/(3·t³)`，`t=1+g0²`）；`g0=1` 时偏大
+   **64×**（`t⁶`）。最小探针 `atan(x), x∈[0.9,1.1]`：`c3 5.3333… → 0.08333…`（=1/12，
+   与 Python `tm3` 一致）。修复后 F2b batch eps **median 0.351×**、5,620/7,914 盒 <0.5×、
+   0 盒 >1.5×、闭包标签 **0 变化**；支级 case eps 0.00802→0.00086。此前引用的 C 侧
+   eps/fat 数字偏松但**仍 sound**；Python prototype 数字不受影响。支级实测以本轮
+   `wkguesb-branch-cert-w1` 的 `data/branch_table.tsv` 为准：λ_case 80/80 PASS
+   （max 0.00666），fat_c 34/40 非空 PASS、6/40 marginal FAIL（max 2.271）。
 
 > 用户 2026-12-02 明批「按你建议发」= 采纳本修订（选项 2）。任何使用必须引用本节。
