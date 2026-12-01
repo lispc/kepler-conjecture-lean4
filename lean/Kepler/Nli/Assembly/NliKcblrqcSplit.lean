@@ -1,4 +1,5 @@
 import Kepler.Text.TameLp
+import Kepler.Nli.KcblrqcT0.T0Atoms  -- kc-t0-atoms-w1（2026-12-01）：切片② r=0 行 (0,3)/(1,3)/(2,2) 三原子真证接线
 
 /-!
   Kepler/Nli/Assembly/NliKcblrqcSplit — direct-split-w1（2026-11-30）：
@@ -65,7 +66,7 @@ theorem nliKcblrqcR0_0_3 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (0, 3, 0) →
       bTame 0 3 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := Kepler.Nli.KcblrqcT0.nliKcblrqcR0_0_3
 
 /-- 切片② r=0 行 (0,4)：bTame 0 4 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_0_4 :
@@ -97,7 +98,7 @@ theorem nliKcblrqcR0_1_3 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (1, 3, 0) →
       bTame 1 3 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := Kepler.Nli.KcblrqcT0.nliKcblrqcR0_1_3
 
 /-- 切片② r=0 行 (1,4)：bTame 1 4 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_1_4 :
@@ -121,7 +122,7 @@ theorem nliKcblrqcR0_2_2 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (2, 2, 0) →
       bTame 2 2 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := Kepler.Nli.KcblrqcT0.nliKcblrqcR0_2_2
 
 /-- 切片② r=0 行 (2,3)：bTame 2 3 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_2_3 :
