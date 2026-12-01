@@ -33,12 +33,12 @@
   （`CQITNPEAx3725403817` 的 2,777-shard replay 树 → 3 张 Bernstein 叶，源 −97.6%）；
   口径 II 从 39,125 升到 290,368 是 wt1 生成证书（`Text.TaylorSecond` ~251k 声明）
   入锥。债务轴看 SORRIED/AXIOM，不看树大小。
-- **SORRIED 465（2026-12-01 声明级，`t11-fastwin-sliceB-w1`：`nliT11_6789182745`（471 叶）真证接线落库 `86446ef9`；前值 `9d9fc63a` 466）
-  = Assembly 465 + Text 0**；文件直挂口径同为 465（`Nli.lean` 435 + `NliKcblrqcSplit.lean` 30）。
+- **SORRIED 462（2026-12-01 声明级，`kc-wave-a-w1`：`nliLp_6184614449` / `nliLp_2570626711` / `nliLp_JNTEFVP_1` 三条真证接线落库 `b418312e`；前值 `86446ef9` 465）
+  = Assembly 462 + Text 0**；文件直挂口径同为 462（`Nli.lean` 432 + `NliKcblrqcSplit.lean` 30）。
   构成：37 `nliRest*` + 4 `nliTsk*` + 4 直挂（`nliKcblrqcIneqDef` / `nliLpIneqs` /
-  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **419 未闭子债**
-  （184 Ox γ4 + 126 LP + 79 T11 + 30 Kc）+ 1 hLP；已真证子债 77 条
-  （46 Ox 线性 + 30 T11 + 1 LP）。
+  `nliMainNonlinearTerminalV11` / `nliOx3q1h`，陈述冻结仍传导 sorry）+ **416 未闭子债**
+  （184 Ox γ4 + 123 LP + 79 T11 + 30 Kc）+ 1 hLP；已真证子债 80 条
+  （46 Ox 线性 + 30 T11 + 4 LP）。
   **桩口径注（`nli-debt-atlas-w1`，2026-11-30；2026-12-01 随 466 重钉）**：机读台账
   466 = 37 rest + 4 Tsk + **5 `*Ids` 桩** + 420 子债；与本节「4 直挂 + 1 hLP」总额同、
   成员不同（4 直挂由 `*Ids`/子债装配、hLP 为 `:= by sorry`，均非 `:= sorry` 桩）——
@@ -415,7 +415,9 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 
 ## 8. 变更日志（新 → 旧）
 
-- **2026-12-01（`lp-g5-bridge-w1` 收线落库 `0c413c11`：LP 第一个零假设零 sorry 完整终端证书；G5 桥实测 4.7 行/族；全量外推 5,500–9,100 行；并 ERRATA `lp-r1-scale-w1` 发射器 rhs 符号）**：2 文件 +2,096（`LPRecipeG5Bridge.lean` + `LPRecipeG5Sample00.lean`）。端点 = `sample_00`：core 从图数据 + recipe 计算（无 96×150 字面量矩阵），`sample00_rowsValid` 真证（17 族 `row<Fam>_spec` + `rowValidOf` + main 行 `12 ≤ Σln`），`sample00_terminal_complete : checkRecipe = true ∧ sound` 零假设零 sorry；编排者亲跑 `#print axioms` 三定理全标准三（`sample00_check` = [propext, Quot.sound]，namespace 实为 `Kepler.Text.LP.G5`）。**定价**：79 族语义+模型层实测 **4.7 行/族**；行桥层全量 1,500–2,150 行（RECON 旧估减半）；几何层 W4–W8 4,000–7,000 不变 ⇒ **G5 全量 ≈5,500–9,100 行 [EST]**；新发现 = 内核不能归约 ℚ 上 `Int.floor/ceil` ⇒ p=3 字面量行表必须显式发射（353 行/17 族，可由可计算 Q-pair floor 消除，U-2）。**ERRATA → `lp-u6u7-closeout-w1` 已转发**：发射器 rhs 符号错 6 族（`ineq108/109/110/112/113/119`，LP-HL `Inequality.Round` 对取负 `Le` 形取整）+ `sol_sumK` (K−1)π→(K−2)π；10 张参考证书已修正（rhs 和仍全负），decide 成本测量不受影响、U-7 补钉须用修正行形。UNRESOLVED：几何语义层 W4–W8 留 `Sample00Sem` 接口（与 HOL `lp_ineqs`/`lp_cond` 同信任类）、真 π 对账、~137 族未建模。快照 `~/c17_backup/lane_snapshots/lp-g5-bridge-w1/`（63 文件 SHA 全 OK、0 symlink）。
+- **2026-12-01（`kc-wave-a-w1` 收线落库 `b418312e`：Kc 波次 A 三条真证；SORRIED 465→462；编排者全程接手收尾（用户令「车道总断，小的我做」））**：652 文件资产 + wiring（`patch_assets.diff` 114,607 行 + `patch_wiring.diff` 57 行，基线 `d8e2980f` 与切片 B hunk 异区干净 apply）。三条：`nliLp_6184614449`（现成真证 `nliT11_6184614449` 的支-形桥）、`nliLp_2570626711`（646 叶 C257 舰队 + `Root257.hleaf257` + `bank_bridge_123`）、`nliLp_JNTEFVP_1`（43-shard CJNTEFVP + `CJNTEFVP1Close` 装配桥）。**车道故障史与编排者接管**：队列两次静默中断（09:04/11:56，死亡签名 = 启动行 + 0 字节 `.time`、存活 60–72 min）+ Probe257 缺 import + 终探针吃旧 olean（pool432b `Nli.olean` 12:24 早于 12:47 patched 编译）误报 sorryAx——编排者亲自：定位 import 修法、装新 olean、主仓 wired `Nli.lean` 岛编译 rc=0（436.9 s/11.8 GB）、亲跑三定理 `#print axioms` 全标准三、Final rc=0 + 根面 589 行 `b2b6ebff` 逐字节不变、atlas 重钉 462（`CLOSED_KC_WAVE_A` 入账，`--check` PASS）。快照 `~/c17_backup/lane_snapshots/kc-wave-a-w1/`。**波次 B（π/4-shift AtanN + 5735387903）按序解锁待发**。
+
+- **2026-12-01（`lp-g5-bridge-w1` 收线落库 `0c413c11`：- **2026-12-01（`lp-g5-bridge-w1` 收线落库 `0c413c11`：LP 第一个零假设零 sorry 完整终端证书；G5 桥实测 4.7 行/族；全量外推 5,500–9,100 行；并 ERRATA `lp-r1-scale-w1` 发射器 rhs 符号）**：2 文件 +2,096（`LPRecipeG5Bridge.lean` + `LPRecipeG5Sample00.lean`）。端点 = `sample_00`：core 从图数据 + recipe 计算（无 96×150 字面量矩阵），`sample00_rowsValid` 真证（17 族 `row<Fam>_spec` + `rowValidOf` + main 行 `12 ≤ Σln`），`sample00_terminal_complete : checkRecipe = true ∧ sound` 零假设零 sorry；编排者亲跑 `#print axioms` 三定理全标准三（`sample00_check` = [propext, Quot.sound]，namespace 实为 `Kepler.Text.LP.G5`）。**定价**：79 族语义+模型层实测 **4.7 行/族**；行桥层全量 1,500–2,150 行（RECON 旧估减半）；几何层 W4–W8 4,000–7,000 不变 ⇒ **G5 全量 ≈5,500–9,100 行 [EST]**；新发现 = 内核不能归约 ℚ 上 `Int.floor/ceil` ⇒ p=3 字面量行表必须显式发射（353 行/17 族，可由可计算 Q-pair floor 消除，U-2）。**ERRATA → `lp-u6u7-closeout-w1` 已转发**：发射器 rhs 符号错 6 族（`ineq108/109/110/112/113/119`，LP-HL `Inequality.Round` 对取负 `Le` 形取整）+ `sol_sumK` (K−1)π→(K−2)π；10 张参考证书已修正（rhs 和仍全负），decide 成本测量不受影响、U-7 补钉须用修正行形。UNRESOLVED：几何语义层 W4–W8 留 `Sample00Sem` 接口（与 HOL `lp_ineqs`/`lp_cond` 同信任类）、真 π 对账、~137 族未建模。快照 `~/c17_backup/lane_snapshots/lp-g5-bridge-w1/`（63 文件 SHA 全 OK、0 symlink）。
 
 - **2026-12-01（`t11-fastwin-sliceB-w1` 收线落库 `86446ef9`：- **2026-12-01（`t11-fastwin-sliceB-w1` 收线落库 `86446ef9`：`nliT11_6789182745`（471 叶）真证；SORRIED 466→465；编排者亲跑 axioms 标准三 + 根面 `b2b6ebff` 不变）**：477 文件 +102,754/−1（F/AlignP/SB/CT/RT + Leaf0–470 + `Nli.lean` 接线 1 处，基线 `d8e2980f`）。**两个发现修正任务假设**：①切片 A 的「仅编译截断」实为生成器 bug——`AlignP` 双 pattern 未命名空间化 `ps{j}` 同名冲突，fleet 侧已修（`ps{k}_{pat}_{j}`），本车道重生成一次通过；②slice A 的 `mem_root` 配方在本条目全链卡死（simp 把步数耗在目标侧 rootBox 矩阵展开饿死 hb 侧）⇒ **recipe v2**（纯 kernel `have` 桥接 `leafLo/leafHi` 字面量 + 每维小 simp）471 叶全绿且更快（**12.22 s/叶 vs 14.4 s**）。叶墙钟合计 5,753.6 s ≈ 1.6 CPU·h，RSS max 6.36 GiB；2 次外部 SIGTERM/SIGKILL 幂等 resume 收线。编排者闸：SHA 1,967 全 OK、patch 477 头全规范、亲跑 `#print axioms nliT11_6789182745` = 标准三、Final 重编 rc=0 + 根面 589 行 `b2b6ebff` 逐字节不变；atlas 刹车重钉 465（`CLOSED_T11_SLICE_B` 入账，`--check` PASS）。快照 `~/c17_backup/lane_snapshots/t11-fastwin-sliceB-w1/`。**池注**：`/tmp/t11-fastwin-sliceB-w1/pool432` 的 `Nli.olean` 为 wired-6 版，后续接线车道重装。快赢片累计 **6/28**（4821120729/5557288534/4887115291/1348932091/7881254908/6789182745）。
 

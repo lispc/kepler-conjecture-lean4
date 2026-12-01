@@ -22,8 +22,8 @@
     declaration  family  subdebt_seq  registry_id  status  file_line  engine_tag
 
 口径注意（与 pq 构成逐字不同、总额相同）：
-- 本台账 465 = 37 `nliRest*` + 4 `nliTsk*` + 5 `*Ids` 桩 + 419 未闭子债；
-- pq 文件头 465 = 37 rest + 4 tsk + **4 直挂** + 419 未闭子债 + **1 hLP**。
+- 本台账 462 = 37 `nliRest*` + 4 `nliTsk*` + 5 `*Ids` 桩 + 416 未闭子债；
+- pq 文件头 462 = 37 rest + 4 tsk + **4 直挂** + 416 未闭子债 + **1 hLP**。
   4 直挂（`nliOx3q1h`/`nliLpIneqs`/`nliMainNonlinearTerminalV11`/
   `nliKcblrqcIneqDef`）与 hLP 的证明体不是 `:= sorry`（直挂由 `*Ids`/子债
   装配；hLP 是 `:= by sorry`），不在文件直挂桩普查内；5 条 `*Ids` 是桩。
@@ -34,8 +34,8 @@
   KcSplit 30）；
 - open 行数 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 466；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
-- split_map 行数 == 496，且 496 = 419 open 子债 + 77 closed 子债；
-- 77 closed 必须精确等于「46 Ox 线性前缀 + 29 T11 具名（5 GLUE/MATH +
+- split_map 行数 == 496，且 496 = 416 open 子债 + 80 closed 子债；
+- 80 closed 必须精确等于「46 Ox 线性前缀 + 29 T11 具名（5 GLUE/MATH +
   19 ENGINE-LEAF + 5 切片 A fleet）+ 1 LP（G5 hleaf549）」且这些声明在源文件里
   已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件都会触发刹车；
 - 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
@@ -43,7 +43,7 @@
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 496 具名件全表（465 open + 77 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 496 具名件全表（462 open + 80 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -183,6 +183,13 @@ CLOSED_LP_G5 = ("nliLp_5490182221",)
 # `mem_root` recipe v2 kernel-`have` 桥接，12.22 s/叶）。
 CLOSED_T11_SLICE_B = ("nliT11_6789182745",)
 CLOSED_T11 = CLOSED_T11 + CLOSED_T11_ENGINE_LEAF + CLOSED_T11_SLICE_A + CLOSED_T11_SLICE_B
+# 3 条 Kc wave A（`kc-wave-a-w1`，2026-12-01 `b418312e`）：`6184614449`（T11 真证支-形桥）
+# + `2570626711`（646 叶 C257 舰队）+ `JNTEFVP 1`（43-shard CJNTEFVP 装配桥）。
+CLOSED_KC_WAVE_A = (
+    "nliLp_6184614449",
+    "nliLp_JNTEFVP_1",
+    "nliLp_2570626711",
+)
 
 # SPLIT_MAP 注记 -> campaign ENGINE 标签。注记本身是 direct-split-w1 的路由
 # 标签；这里按 campaign 统一词表归并。`farm/engine` 由上面的 T11 census 逐名
@@ -601,16 +608,18 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     if {r.subdebt for r in t11_closed} != set(CLOSED_T11):
         missing = set(CLOSED_T11) - {r.subdebt for r in t11_closed}
         raise SystemExit(f"ERROR: split_map 缺已闭 T11 件：{sorted(missing)}")
-    lp_closed = [r for r in split_rows if r.subdebt in CLOSED_LP_G5]
-    if {r.subdebt for r in lp_closed} != set(CLOSED_LP_G5):
-        raise SystemExit("ERROR: split_map 缺已闭 LP 件：nliLp_5490182221")
+    lp_closed = [r for r in split_rows if r.subdebt in set(CLOSED_LP_G5) | set(CLOSED_KC_WAVE_A)]
+    if {r.subdebt for r in lp_closed} != set(CLOSED_LP_G5) | set(CLOSED_KC_WAVE_A):
+        missing = set(CLOSED_KC_WAVE_A) - {r.subdebt for r in lp_closed}
+        raise SystemExit(f"ERROR: split_map 缺已闭 LP 件：{sorted(missing)}")
     closed_expected = (
         {r.subdebt for r in ox_linear}
         | set(CLOSED_T11)
         | set(CLOSED_LP_G5)
+        | set(CLOSED_KC_WAVE_A)
     )
-    if len(closed_expected) != 77:
-        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 77")
+    if len(closed_expected) != 80:
+        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 80")
 
     missing_decls = [r.subdebt for r in split_rows if r.subdebt not in by_name]
     if missing_decls:
@@ -633,8 +642,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     open_sub = {
         r.subdebt for r in split_rows if by_name[r.subdebt].stub
     }
-    if len(open_sub) != 419:
-        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 419")
+    if len(open_sub) != 416:
+        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 416")
 
     not_scanned = open_sub - stub_names
     if not_scanned:
@@ -715,9 +724,9 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         raise SystemExit(
             f"ERROR: atlas open 行 {len(open_rows)} != 文件内 := sorry {total_stubs}"
         )
-    if include_closed and len(rows) != total_stubs + 77:
+    if include_closed and len(rows) != total_stubs + 80:
         raise SystemExit(
-            f"ERROR: --include-closed 行数 {len(rows)} != {total_stubs} + 77"
+            f"ERROR: --include-closed 行数 {len(rows)} != {total_stubs} + 80"
         )
 
     stats = {
