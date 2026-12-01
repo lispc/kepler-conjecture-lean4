@@ -2141,7 +2141,7 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 | `nliKcblrqcIneqDef` | 等解冻④（无 LP 合取项可先收） | 9.3 | §1.1 / §1.7 |
 | `nliLpIneqs` | 等解冻④⑤ | 9.3 | §6 |
 | `nliMainNonlinearTerminalV11` | ~~3 MATH + 补粘可启动~~（ERRATA 2026-12-01：3 MATH + 2 粘合已闭 `c25ef645`，V11 现 30 闭/79 未闭）；79 支等解冻①② | 9.2 / 9.4 | §1.9 / §1.24 |
-| `nliOx3q1h` | **P0 已闭**；**chain_idx2 数学全闭**（`ox-chainidx2-fleet-w1` 2026-12-01：8,608 叶纯有理 100% box1、min lb +4.9621e-07）；**表示层分段已实测**（`ox-segchain-w1`: k=88/m=8 单叶 274–345 s，3.1×；全量 ≈709 CPU·h ⇒ `PAUSE_COST` 待用户明批预算，`run_fleet.sh` 已备）；S2b-a 当前量产方案 **PAUSED／暂不采用**（pq 续1384），未落库、未减债 | 9.2 | §1.4 |
+| `nliOx3q1h` | **P0 已闭**；**chain_idx2 数学全闭**（`ox-chainidx2-fleet-w1` 2026-12-01：8,608 叶纯有理 100% box1、min lb +4.9621e-07）；**表示层分段已实测**（`ox-segchain-w1`: k=88/m=8 单叶 274–345 s，3.1×；全量 ≈709 CPU·h）；**用户 2026-12-01 裁决：全量路线暂停归档**（不批预算，patch 快照-only、不落库；重开需 DEF-FIX 两级 checker 新章程或重扫叶表后再评估）；S2b-a 当前量产方案 **PAUSED／暂不采用**（pq 续1384），未落库、未减债 | 9.2 | §1.4 |
 | hLP `lpArchiveCertificatesDebt` | 等解冻④⑤ | 9.3 | §6 |
 
 > 维护：相关车道收线/落库后更新对应卡；新判词以 §1.x 为准，本节只同步状态行。
@@ -3129,7 +3129,8 @@ SAFE-CSE 是语义保持的表示修复，不宣称对旧 CSE 的逐位复刻。
   数学全闭（8,608 叶纯有理 100% `box1`、min lb +4.9621e-07、700 节点共享 DAG）；未分段
   单叶 967.10 s ⇒ `PAUSE_COST`；AccKit 分段累加链（k=88/m=8）压到 **274–345 s/叶（3.1×）**
   但仍在 >200 s 档，全量 ≈**708–740 CPU·h ≈9.8–10.3 3-slot 墙日** ⇒ **`PAUSE_COST`
-  （限当前 kit 表示，非数学 NO-GO）**，预算需用户明批。信任增量：前车道 `jet6_v2`
+  （限当前 kit 表示，非数学 NO-GO）**。**用户 2026-12-01 裁决：全量路线暂停归档**
+  （不批预算；patch 快照-only、不落库；重开条件见 pq §8 同名条）。信任增量：前车道 `jet6_v2`
   模拟器查出 `j_inv` UB 通道真偏差（rounded `VB` vs Lean 未 rounded `dVB`，只影响 3 个
   inv 节点 Hessian 通道），修正后 outs 经内核 `jetListEqB` 逐 cell 43 通道比对 >2,000 cell
   0 失配。压 β 墙（0.31–0.47 s/cell）需表示层 DEF-FIX（≈90–130 节点子证书 + 字面 join
