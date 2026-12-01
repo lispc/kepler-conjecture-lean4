@@ -109,6 +109,13 @@ import Kepler.Interval.Cases.C9368433105  -- T11 ENGINE-LEAF 证书顶模块（t
 -- 16 shard × G4 舰队 1,983 叶 + A4-align 泛型 `AlignGen`）装配接线；
 -- `Close.hleaf549` 全盒叶正性（标准三）闭合下方 `nliLp_5490182221`。
 import Kepler.Text.TaylorSecond.NLI6.C549G5.Close
+-- Kc wave A（kc-wave-a-w1，2026-12-01）：三件接线 ——
+-- `nliLp_6184614449`（现成真证 `nliT11_6184614449` 的支-形桥）；
+-- `nliLp_JNTEFVP_1`（在库 43-shard G4 证书 `CJNTEFVP_1/` + `CJNTEFVP1Close` 装配桥）；
+-- `nliLp_2570626711`（646-叶 NLI6 舰队 `C2570626711` + `Root257.hleaf257`
+--   + `StmtBridge257.bank_bridge_123`）。
+import Kepler.Text.TaylorSecond.NLI6.C2570626711.Root257
+import Kepler.Nli.WaveA.CJNTEFVP1Close
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.Root  -- T11 B-farm pilot 7881254908 110-leaf NLI6 证书（t11-bfarm-pilot-w1，2026-11-30；998df1ec 去重后本可接线）
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT4821120729  -- T11 fast-win fleet（t11-fastwin-fleet-w1，2026-12-01）
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT5557288534  -- T11 fast-win fleet
@@ -4726,7 +4733,12 @@ theorem nliMainNonlinearTerminalV11Ids : AllCertified mainNonlinearTerminalV11Id
 语句，禁 True 占位）。id 顺序 = `lpIneqsIds`（IdLists.lean:484-611）。28 条
 kcblrqc 共享 id（IdLists.lean:680-684）亦在本块内逐键具名。 -/
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[0]）。 -/
-theorem nliLp_6184614449 : CertifiedIneqHolds "6184614449" := sorry
+theorem nliLp_6184614449 : CertifiedIneqHolds "6184614449" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "6184614449" ∈ lpIneqIds)]
+  intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6
+  exact nliT11_6184614449 y1 y2 y3 y4 y5 y6 h1.1 h1.2 h2.1 h2.2 h3.1 h3.2
+    h4.1 h4.2 h5.1 h5.2 h6.1 h6.2
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[1]）。 -/
 theorem nliLp_4821120729 : CertifiedIneqHolds "4821120729" := sorry
@@ -5099,7 +5111,11 @@ theorem nliLp_8673686234_a : CertifiedIneqHolds "8673686234 a" := sorry
 theorem nliLp_3287695934 : CertifiedIneqHolds "3287695934" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[123]）。 -/
-theorem nliLp_2570626711 : CertifiedIneqHolds "2570626711" := sorry
+theorem nliLp_2570626711 : CertifiedIneqHolds "2570626711" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "2570626711" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.C2570626711.bank_bridge_123
+    Kepler.Text.TaylorSecond.NLI6.C2570626711.hleaf257
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[124]）。 -/
 theorem nliLp_4652969746_2 : CertifiedIneqHolds "4652969746 2" := sorry
@@ -5108,7 +5124,10 @@ theorem nliLp_4652969746_2 : CertifiedIneqHolds "4652969746 2" := sorry
 theorem nliLp_4652969746_1 : CertifiedIneqHolds "4652969746 1" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[126]）。 -/
-theorem nliLp_JNTEFVP_1 : CertifiedIneqHolds "JNTEFVP 1" := sorry
+theorem nliLp_JNTEFVP_1 : CertifiedIneqHolds "JNTEFVP 1" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "JNTEFVP 1" ∈ lpIneqIds)]
+  exact Kepler.Nli.WaveA.CJNT.cjnt_bridge_126 Kepler.Nli.WaveA.CJNT.cPos
 
 /-- 中层骨架 4：HOL `lp_ineqs` 接口分量的注册表形态 `AllCertified idsLpIneqs`
 （`idsLpIneqs = lpIneqsIds`，127 条；`LpIneqProps.lpIneqTable` 把每条 id
