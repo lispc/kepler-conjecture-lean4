@@ -3,88 +3,139 @@
 > **2026-12-02 用户定调**：下一阶段重点 = 把叶数做到 HOL 量级；不走单族捷径，
 > 先把通用工具磨锐利，再回头批量收债。本文件是该工具的目标、设计、阶段与验收；
 > **实时数字仍以 `docs/priority-queue.md` 与车道快照为准**，本文件只引用不抄账。
+>
+> **v2 修订（2026-12-02，`taylor-cert-hol-t1-w1` 审计后）**：HOL 口径的三处转述
+> 已纠——① Hessian 是**全箱**包络（`∀x∈box`），不是点值；② `m_taylor_interval`
+> 的多项式部分是**仿射**，二阶只进余项；③ 每 pass 叶成本 1.402–3.606 s，我方
+> 269.61–338.92 s/叶 = **75–242× OVER-BAND**（旧「0.72–0.91×」是拿每叶比每语句箱，
+> 单位错约 103–266×）。旧文的「8,608 = HOL 445×」同因作废。证据
+> `~/c17_backup/lane_snapshots/taylor-cert-hol-t1-w1/`（`PARITY_CARD.md` §E、
+> `SPEC_NOTE.md` §C）。
 
 ## §1 一句话
 
 把「认证 Hessian / Taylor 数据的**生成**（C / Python）」与「**局部算术检查**（Lean）」
 分离：生成器不受信，Lean 只核证书的局部算术与余项，标准三、零 `sorryAx`。
-第一个实例 = **order-2 point-center Taylor model**，与 HOL `m_taylor_interval` 同形；
+第一实例分两个变体、**不得混称**：
+
+- **Variant A（HOL 同形，sound 基线）**：仿射多项式 `f(c)+∇f(c)·(x−c)` +
+  **全箱** Hessian 区间 `H_int` + `err/2` 余项；与 HOL `m_taylor_interval` 同形。
+- **Variant B（新对象）**：二次多项式 + 点/紧二阶数据 + **认证三阶余项界**；
+  HOL 该工具没有三阶导机制 ⇒ `NO-COUNTERPART`，不是「HOL 同形」。
+
 `leafCheckWith` 的显式 `w` 就是为换 Hessian 数据源留的接口。
 
-## §2 依据：为什么是现在
+## §2 依据：为什么是现在（v2 口径）
 
-1. **叶数是 Ox S2a 的全部缺口**：fleet y4 单族 **8,608 叶**；per-leaf 分段
-   269.61–338.92 CPU·s = HOL 372.5 s 的 **0.72–0.91×**（我们每叶不慢）；
-   8,608/族 = HOL 总叶数的 **445×**。P0 三签名重扫 8,608 / 8,608（同一分裂树）/
-   8,486 叶 ⇒ **叶数对 B 不敏感**，8.6k 是结构性下限。
-2. **HOL 叶层机制已经在库**：`HOL2JetN`（`Sem.lean:79`，centre v / centre g / box e）
-   = HOL `m_taylor_interval`；`dInfl/dVB`（`Jet6.lean:76-80`）=
-   `eval_m_taylor_error/bound`（`informal_taylor.hl:123-165`）；
-   `dSlackOk` + `pos_of_slackN`（`Jet6.lean:89` / `Sem.lean:552`）= `check_cell` pass 分支；
-   fleet 的 `lb = v.lo-(sum2q+errq/2)` 与最宽维中点二分逐式相同。
-3. **唯一瓶颈 = 认证 Hessian 通道的区间依赖膨胀**：depth-6 最坏 cell
+1. **叶数差距仍大，但比较单位要说清**：HOL OXLZLEZ = **230 个 prep 箱 →
+   7,318 个 azure 语句箱 → 1,601,434 个 pass 叶**（每语句箱中位 199 叶，
+   p10 111 / p90 356；`reference/flyspeck/azure/results/hashes.txt` + 日志实解析）。
+   我方 fleet y4 单族 **8,608 叶**；「族 ↔箱」映射未定（UNRESOLVED），
+   **不能再说「8,608/族 = HOL 总叶数 445×」**。
+2. **每叶成本才是已确证的 OVER-BAND**：HOL 每 **pass 叶** 1.402 s（全量加权）/
+   3.606 s（OXLZLEZ）/ 2.172 s（TSKAJXY）；我方每叶 **269.61–338.92 CPU·s**
+   ⇒ **75–242×**（D5，`docs/hol-parity-gate.md` §7.3 的 >3× 带宽）。
+   旧文「0.72–0.91×」见 §9 ERRATA。
+3. **HOL 叶层机制已在库，但语义要按审计对齐**：`HOL2JetN`（`NLI6/Sem.lean:79`）
+   对应 `m_taylor_interval`；`dInfl/dVB`（`Jet6.lean:76-80`）对应
+   `eval_m_taylor_error/bound`；`dSlackOk` + `pos_of_slackN`（`Jet6.lean:89` /
+   `Sem.lean:552`）对应 `check_cell` pass 分支；fleet 的 `lb` 与最宽维中点二分
+   逐式相同。**但**：f/∇f 是点区间，**Hessian 是全箱区间**，多项式部分仿射。
+4. **唯一瓶颈 = 认证 Hessian 通道的区间依赖膨胀**：depth-6 最坏 cell
    `max|e_kit|=490.96` vs 真 `H=0.0346`（**14,181×**），`errq/2=33.876` vs 真二阶项
    2.051e-3（**16,515×**）；tightest leaf（depth 13）`e` 76×、`errq/2` 72×、
-   slack +4.96e-7。fleet 的 `halfq` **不是** 2⁻²⁵⁶ 舍入（~1e-73），是依赖膨胀。
-4. **精确 Hessian oracle = 72 叶 = 119.6×**（同分裂规则、同目标）⇒ 10×+ 在数学/表示上
-   可达；72 叶已接近 HOL 每 item ~32–68 叶的量级。**oracle 是上限，不是证书**。
-5. **两条朴素收紧已失败**：order-3 Taylor root `max|e₃|=2.05e41`、`max|t₃|=2.07e42`；
-   符号微分 AST + 二阶 kit `max|e_grad|=1.12–1.58e7`（真 `|T|=0.29–0.58`）。
-   ⇒ 不能靠“再加一阶/二阶机制”或“朴素符号微分”解决，必须换数据表示。
-6. **跨 bank 复用**：T11 Hessian 通道占 kernel 99.5%（A2/混合都卡在紧度/e 通道）；
-   WKGUESB branch cert 的 fat/λ 本质是二阶数据；FHB γ4；ZTG/QITNPEA 二阶模型；
-   后续任何 6D 盒二阶不等式。**这不是 Ox 单族优化，是共用工具。**
+   slack +4.96e-7。fleet 的 `halfq` 是依赖膨胀，不是舍入。
+5. **oracle 72 叶只是上限探针，不是 parity 目标**：它把二阶数据理想化；若把
+   点 Hessian 代入 HOL 的 `err` 公式则**不 sound**；若用二次多项式 + 三阶余项，
+   那是另一个定理（Variant B）。72 叶证明「10×+ 在表示层可达」，但不能当验收锚。
+6. **两条朴素收紧已失败**：order-3 Taylor root `max|e₃|=2.05e41`；符号微分 AST +
+   二阶 kit `max|e_grad|=1.12–1.58e7`。⇒ 必须换数据表示，不是再加一阶机制。
+7. **跨 bank 复用**：T11 Hessian 通道占 kernel 99.5%；WKGUESB branch cert 的
+   fat/λ 是二阶数据；FHB γ4；ZTG/QITNPEA 二阶模型。这不是 Ox 单族优化，是共用工具。
 
-## §3 HOL 的路线对应哪个方案
+## §3 HOL 的路线
 
-HOL = **order-2 point-center Taylor model + interval remainder + adaptive bisection**：
+HOL = **仿射多项式 + 全箱 Hessian 区间余项 + 自适应二分**：
 
-- `m_taylor_interval`：中心点 `c` 的值 / 梯度 / 二阶数据按**点**算，余项用**区间界**
-  （`informal_taylor.hl:118-155`；误差 `eval_m_taylor_error/bound`）；
-- 分裂 = 最宽维二分 + 断点对位（`recurse.cc:539-553`）；生产 `try_mono = failwith`
-  （`informal_search.hl:129`），无单调剪枝；
-- 它**不是 Hessian oracle**；oracle 是我们把点数据理想化后的诊断上限。
-  HOL 的紧度来自点精确二阶数据，不是分裂规则。
+- 展开点 `c` = 盒中点，`y_i = float_inv2*(x_i+z_i)` 加法**上取整**
+  （`informal/informal_taylor.hl:61-77`；形式同式 `taylor/m_taylor.hl:244-260`）；
+- `f(c)`、`∇f(c)` 在退化点区间 `[c,c]` 上做区间求值（`m_lin_approx`，
+  `multivariate_taylor.vhl:33-36`）；Hessian 是**全箱** `∀x∈[lo,hi]` 的 ∂²f 区间
+  （`second_bounded`，`:2407-2410`）；三者都是 base-200、pp 位、外向舍入的区间；
+- 多项式部分 = `f(c)+∇f(c)·(x−c)`；余项
+  `err = Σ_i w_i(w_i|∂²_ii| + 2Σ_{j<i} w_j|∂²_ji|)`，上界
+  `f_hi + Σ_i w_i|df_i| + err/2`（`:737-743`、`:1290-1296`）；
+- 分裂 = 最宽维在父中心二分（`informal_search.hl:42-48,183-200`）；生产
+  `try_mono = failwith`（`informal/informal_search.hl:130`），无单调剪枝；
+- 终止 = pass 或 `depth ≥ 200`（`verifier/m_verifier_main.hl:559`）；
+  `max_width=1e-10`/`eps` 在生产路径不读。
 
-所以本工具的 Phase 1 = HOL 同形的 order-2 point-center 实例；Phase 2 再把它升级为
-可插拔的 affine / Taylor model 高阶多项式部分。
+所以 Phase 1 的主实例 = **Variant A（仿射 + 全箱 Hessian）**；Variant B 是升级，
+不是复刻。
 
 ## §4 工具设计（TaylorCert）
 
 ### §4.1 证书格式（生成器 → Lean）
 
-- **叶级数据**：中心点 `c`（dyadic）、多项式部分系数（有理 / 二进小数）、
-  余项 interval、局部算术链（每步的系数/界/结论）。
-- **生成器**：C / Python（`mpmath` / `flint`）算紧数据；发射 Lean 可读的 packed `Nat`
-  或有理字面量；生成器**不受信**。
-- **Lean 检查器**：`tmCheck` 只核局部算术（多项式求值、余项包含、符号结论）→
-  `tmCheck_sound`（标准三、零 `sorryAx`）；不重算全局 DAG。
-- **接口**：`leafCheckWith` 的显式 `w`（Hessian 数据源）接入；order-2 是第一个数据源；
-  Phase 2 换 affine/Taylor model 时检查器与 soundness 不重写。
-- **信任**：零新 `axiom` / `sorry` / `admit` / `native_decide`；证书检查全部在内核。
+每叶最小字段集（n = 6，按 `SPEC_NOTE.md` §A）：
 
-### §4.2 明确不做
+| # | 字段 | 义务 |
+|---|---|---|
+| 1 | `lo[6]`, `hi[6]` | 箱 `[lo,hi]`，`lo_i ≤ hi_i` |
+| 2 | `c[6]` | `lo_i ≤ c_i ≤ hi_i` |
+| 3 | `w[6]` | `w_i ≥ max(c_i−lo_i, hi_i−c_i)` |
+| 4 | `f_int`（2 端点） | `f(c) ∈ f_int` |
+| 5 | `g_int[6]` | `∂_i f(c) ∈ g_int_i` |
+| 6 | `H_int[21]`（下三角） | **`∀x∈[lo,hi], ∂²_{j,i}f(x) ∈ H_int[i,j]`（全箱）** |
+| 7 | `pp` / 舍入口径 | 声明 base-200/min_exp 50/pp 位，全部外向舍入 |
+| 8 | （可选）分裂路径 / 父箱 | 中点算术必须与生成器同一种 |
 
-- 不写单族 Ox 专用证明；不调分裂规则（oracle 用同一分裂规则已给 72 叶）；
-- 不做 order-3 朴素 Taylor（已失败）；不做 Lean 内全 affine 算术（除非 Phase 2
-  证明必要；先用证书携带的局部检查）。
+- 最小内容 = 80 个有理数（12+6+6+2+12+42）；现 `Jet` 存满 6×6 矩阵时按 110
+  记口径（15 个上三角项是死字段）。两种编码必须显式选择，不得混用。
+- Variant B 另带二次项系数与**三阶余项界** `ε_3`；该字段无 HOL 对应，登记
+  `NO-COUNTERPART`。
+- **生成器**：C / Python（`mpmath` / `flint`）算紧数据；发射 Lean 可读的 packed
+  `Nat` 或有理字面量；生成器**不受信**，必须声明函数表达式/DAG 版本/生成器版本。
+- **Lean 检查器**：`tmCheck` 只核局部算术（域/`w`、区间结构、多项式求值、余项、
+  符号结论）→ `tmCheck_sound`（标准三、零 `sorryAx`）；全箱 Hessian 包含这一
+  语义义务放在 `Valid` hypothesis（或由可选的 ∂²f 重放/三阶界证明提供）。
+- **接口**：`leafCheckWith` 的显式 `w`；Variant A 是第一个数据源；Phase 2 换
+  affine/Taylor model 时检查器与 soundness 不重写。
+- **信任**：零新 `axiom` / `sorry` / `admit` / `native_decide`；证书检查全在内核。
+
+### §4.2 Hessian 全箱包含：三条 sound 路线（本工具的核心选择）
+
+1. **(a) 重放 ∂²f 的符号表达式 DAG**，在箱上做区间求值（HOL 现状；成本 = DAG
+   长度，是 D5 的 75–242× 来源）。
+2. **(b) 点值 + 认证 Lipschitz/三阶界**：`|∂²f(x)−∂²f(c)| ≤ L·|x−c|`，`L` 由
+   箱上 ∂³f 的区间界给出。需要三阶导的箱上界（n=6 的三阶偏导 56 个，只需方向
+   三阶导的上界）。**这是新增义务，不是 HOL 同形。**
+3. **(c) 细分**：把箱分到「点值 + 局部 modulus」足够紧；叶数换紧度。
+
+禁止：把点 Hessian 直接写成箱界（不 sound）；把 `w` 调小（`pos_of_slackN` 的
+`hw` 前提不成立）；用宽度阈值终止。
+
+### §4.3 明确不做
+
+- 不写单族 Ox 专用证明；不调分裂规则；不做 order-3 朴素 Taylor；不做 Lean 内
+  全 affine 算术（除非 Phase 2 证明必要）。
 
 ## §5 阶段与验收
 
 | 阶段 | 内容 | 验收 / 闸 |
 |---|---|---|
-| **Phase 0**（零 Lean，1–2 周） | 证书格式规范；Python 生成器原型；在 700-node AD 上分开扫 `ε_H`（Hessian enclosure 宽度）与 `ε_3`（三阶余项）→ 叶数曲线 | 格式规范 + 基准表；确定 ≤100 叶的 `ε_H`/`ε_3` 阈值；不写 Lean |
-| **Phase 1**（Lean，3–6 周） | `TaylorCert` 检查器 + `soundness`；order-2 point-center 实例；`leafCheckWith` 接入；Ox pilot 族 | 标准三、零 `sorryAx`；pilot 族 **≤100 叶**（≥86×）；总 CPU·h ≤ 当前 1/10；数据 ≤ KB/叶；负控拒绝 |
+| **Phase 0**（零 Lean，1–2 周） | 证书格式规范（Variant A/B 分列）；Python 生成器原型；在 700-node AD 上**分开**扫 `ε_H`（Hessian **箱**包络宽度）与 `ε_3`（三阶余项）→ 叶数曲线 | 格式规范 + 基准表；给两个变体各自的 ≤100 叶阈值（或 sound 下限 + 原因）；数据 ≤600 B/叶；每叶 check wall 目标 ≤4.3 s（3× OXLZLEZ 3.606）；不写 Lean |
+| **Phase 1**（Lean，3–6 周） | `TaylorCert` 检查器 + `soundness`；**Variant A 实例**；`leafCheckWith` 接入；Ox pilot 族 | 标准三、零 `sorryAx`；pilot 族叶数对比 HOL（中位 199 叶/语句箱）与 8,608 基线；**若 Variant A 的 sound 下限 >100 叶，如实报下限与原因，由用户重定目标（AGENTS §7.2）**；总 CPU·h ≤ 当前 1/10；数据 ≤600 B/叶；负控拒绝 |
 | **Phase 2**（复用） | 可插拔 affine/Taylor model 高阶多项式部分；T11 / WKGUESB / FHB 跨 bank pilot；同一检查器接口 | 每个 bank 的叶数 / 每叶 / 总 CPU·h / 数据字节 / 信任类对比 |
 
-**验收锚**：精确 Hessian oracle **72 叶**；target **≤100 叶**；per-leaf 与总 CPU·h
-**双报**（防止“叶数降了、每叶变贵”）；标准三、零 `sorryAx`。
+**验收锚（v2）**：per-leaf 与总 CPU·h **双报**（防止「叶数降了、每叶变贵」）；
+Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sorryAx`。
 
 ## §6 跨 bank 复用
 
 | bank | 现状 | 本工具的用法 |
 |---|---|---|
-| Ox S2a 378 族 | 8,608 叶/族；820k 行 EST | order-2 point-center pilot；成功后按族铺开 |
+| Ox S2a 378 族 | 8,608 叶/族；820k 行 EST | **Variant A** pilot（全箱 Hessian）；成功后按族铺开 |
 | T11 `755` 农场 35 条 | 叶数比 943×–1,698×；A2 叶级条件 GO | Hessian/二阶数据通道；A2 的 `meanValueN` 可复用 |
 | T11 直挂 / Batch C | 500–900 CPU·h | 同一 TaylorCert 检查器；按叶数/每叶选型 |
 | WKGUESB branch cert | pilot/R&D 冻结；fat/λ trade-off | branch 级二阶数据；case 子域证书 |
@@ -93,28 +144,40 @@ HOL = **order-2 point-center Taylor model + interval remainder + adaptive bisect
 
 ## §7 风险 / UNRESOLVED
 
-- **atan / 三角点值的紧有理 enclosure**：目标 `-f''/S` 的点 Hessian 含 `atan`；
-  dyadic 有理逼近的位数/误差未定。
-- **三阶区间余项是否 ≤2×**：oracle 只理想化二阶数据，没有回答余项；Phase 0 必须
-  分开扫 `ε_H` 与 `ε_3`。
-- **局部检查的每叶成本**：若 `tmCheck` >30 s/叶，会吃掉叶数收益；需实测。
-- **数据总量**：KB/叶 × 42,889 终端（或 378 族 × ~100 叶）的 olean/源字节未定。
-- **HOL 点数据的精确口径**：`m_taylor_interval` 的 center/error 具体算术（HOL 内部
-  interval/float）需 T1 复核，不能只凭 recon 转述。
-- **p=3..6 / 其它 bank 的适配**：当前 pilot 只在 Ox y4 族 / box1；跨 bank 迁移未测。
+- **全箱 Hessian 是核心难点**：点值路线不 sound；三条 sound 路线 (a)/(b)/(c) 的
+  成本未定；(b) 需要认证三阶界（HOL 无此机制）。
+- **Variant B 的三阶界**：∂³f 的 56 个偏导箱上界未做探针；方向三阶导界是否足够紧
+  未测。
+- **每叶检查成本**：现 269.61–338.92 s/叶 vs 目标 ≤4.3 s（75–242× gap）；
+  若 `tmCheck` >4.3 s/叶，叶数收益会被吃掉。
+- **数据总量**：600 B/叶 × 42,889 终端（或 378 族 × ~100 叶）的 olean/源字节未定。
+- **atan / 三角点值的紧有理 enclosure**：位数/误差未定。
+- **分裂/舍入口径**：ML 生产用父中心上取整中点；legacy C 用 double 中点；两者
+  不得混用；路径 replay 必须同一种算术。
+- **p=3..6 / 其它 bank 的适配**：pilot 只在 Ox y4 族 / box1；跨 bank 迁移未测。
+- **HOL 757.3 CPU·h 的阶段拆分、adaptive pp 分布、732 语句箱↔230 prep 箱映射**
+  仍 UNRESOLVED（见快照 `PARITY_CARD.md`）。
 
 ## §8 与已否证路线的关系
 
-- **A1（round 中间量）FAIL**、**box-memo FAIL**：都不改变运算次数/数据源，对叶数无效。
-- **A2（一阶导数通道）**：kernel 5.5–6.8×，但一阶丢 0.57 裕度；本工具是其二阶推广，
-  且用证书携带避免 Lean 重算 Hessian DAG。
-- **混合证书 FAIL**：97 H + 52 F 仍 44.9 s，e 通道 16.4 s；本工具不做“部分节点精确”，
-  而是**全部叶用同一紧数据源**（order-2 point-center）。
+- **A1（round 中间量）FAIL**、**box-memo FAIL**：不改变运算次数/数据源，对叶数无效。
+- **A2（一阶导数通道）**：kernel 5.5–6.8×，但一阶丢 0.57 裕度；本工具是其全箱
+  二阶推广，且用证书携带避免 Lean 重算 Hessian DAG。
+- **混合证书 FAIL**：97 H + 52 F 仍 44.9 s；本工具不做「部分节点精确」，而是
+  **全部叶用同一紧数据源**（Variant A 全箱 Hessian）。
 - **order-3 Taylor / 符号微分**：已实测失败，不作为路线。
-- **分裂规则微调**：oracle 用同一分裂规则已给 72 叶，不作为主线。
+- **分裂规则微调**：oracle 用同一分裂规则已给 72 叶，不作主线。
 
 ## §9 证据与快照
 
+- **HOL T1 审计（v2 依据）**：`~/c17_backup/lane_snapshots/taylor-cert-hol-t1-w1/`
+  （`PARITY_CARD.md`、`SPEC_NOTE.md`、`DELIVERY.md`、`Evidence.md`、
+  `data/numbers.tsv`、`data/min_leaf_cert_sample.bin`、`logs/commands.sh`；
+  20 文件、0 symlink、SHA256SUMS 19/19 OK）。
+  **ERRATA 摘要**：① 「HOL 7,318 叶」= azure 语句箱数，不是叶数（真实 pass 叶
+  1,601,434）；② 「372.5 CPU·s/叶」= 每语句箱成本，每 pass 叶 1.402–3.606 s；
+  ③ 「二阶数据按点算」错，Hessian 是全箱；④ 「order-2 Taylor model」措辞错，
+  多项式部分是仿射；⑤ oracle 72 叶不是同对象，不能当 parity 目标。
 - Ox S2a / P0：`~/c17_backup/lane_snapshots/ox-s2a-box1-rescan-w1/`
   （`rescan.tsv`、`rescan_signatures.tsv`、`out/` 4 张叶表）。
 - HOL 叶引擎：`~/c17_backup/lane_snapshots/ox-hol-faithful-engine-w1/`
