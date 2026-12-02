@@ -170,6 +170,14 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
 
 ## §9 证据与快照
 
+- **Lean 检查器（已落库 `56311c8e9`，2026-12-02）**：`lean/Kepler/Text/TaylorCert/`
+  7 模块 1,388 行（`Expr`/`Box`/`Data`/`Check`/`Affine`/`Toy`/`ToyTrans`）。
+  Variant A = `AffineData` + `tmCheckA_sound`（`ValidA.h_mem` 承担全箱 Hessian）；
+  Variant B = `Expr` + `tmCheck_sound`（`NO-COUNTERPART`）；10 条 axioms 全标准三、
+  零 `sorryAx`。快照 `~/c17_backup/lane_snapshots/taylor-cert-checker-w1/`
+  （60 文件、0 symlink、SHA OK；`DELIVERY.md`、`probes/`、`patch.diff`）。
+  格式缺口 G1–G8 见 DELIVERY（pp/base-200、split path、满矩阵上三角、扁平
+  step list、缺字段解码、`w` 只上界、ε_H/ε_3 字段、6D 字节/≤4.3 s 未测）。
 - **HOL T1 审计（v2 依据）**：`~/c17_backup/lane_snapshots/taylor-cert-hol-t1-w1/`
   （`PARITY_CARD.md`、`SPEC_NOTE.md`、`DELIVERY.md`、`Evidence.md`、
   `data/numbers.tsv`、`data/min_leaf_cert_sample.bin`、`logs/commands.sh`；
