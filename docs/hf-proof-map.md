@@ -6,6 +6,8 @@
 >
 > ## 状态更新
 >
+> - **2026-12-02（`taylor-cert-pilot-w1` GO：C549 单叶端到端、零新信任、`e_mem` 0 行缺口；成本与旧叶同量级）**：`PilotC549.lean` 384 行纯新增（落库 `7b4828c6e`）：`ValidA` 从 Lean 侧根 jet 构造，`tmCheckA=true`，`tmCheckA_sound` 得同 `C549NLI0.leaf_pos` 陈述；`e_mem` = `r.J.e_mem`（`fold_sound` / `SJet` 字段，0 行缺口）；`pilotSlack_eq` = `0.25393418331904016`；6 条负控；14 条 axioms 标准三/`[propext]`。成本 22.39 s/6.87 GB/olean 322 KB vs 叶 9.35 s/6.69 GB/1.28 MB；**证书本体 ≈4.3 s 与旧叶同量级；`pilotCheck` 用旧 `dSlackOk` 搬运，不是独立净成本**——净成本要等 concrete cert + h_mem trace。实时数字以 pq 为准。
+>
 > - **2026-12-02（叶数单位首轮对表：旧 445×/43× 作废；总叶数比 **2.0×–4.4×**，不是数量级；per-leaf 75–242× 才是主因）**：HOL `prep.hl` 230 条 = 1 个不等式 id × 5 个 box 索引 × 46 个 component；每 prep 箱 **6,963 pass 叶**（1,601,434/230），199 叶/语句箱只是 1/31.8 的子箱份额。我方 378 族 × 8,608 = **3.25M**；对全 ox3q1h 1.60M = **2.03×**，对 S2a 的 107/230 子集 ≈745k = **4.37×**。旧「8,608 vs 199=43×」「378×8,608 vs 7,318=445×」均为单位错。总成本 322–405× 的分解 = 叶数 2.0–4.4× × 每叶 75–242× ⇒ **per-leaf 主导**，不是「100% 在叶数」。3× 门槛在射程内；≤13/≤100 叶是子箱口径的过严目标。待做：零 Lean 映射审计（46 box ↔ 5×46 prep；107 ↔ 230 声明；其余五轴叶数实测）。实时数字以 pq 为准。
 >
 > - **2026-12-02（TaylorCert 生成器收线：C549 `agg_ratio_H=17.15` 差 1.32×；Ox fleet 67.36 差 5.2×；Variant B 认证 T 不可达）**：`taylor-cert-gen-order2-w1`（84 文件、0 symlink、SHA 83/83 OK）：C549 93 节点全箱 `H_int` 到 **17.146**（目标 ≤13，差 **1.32×**），`slack=0.25393418331904016` 与 `C549NLI0` 注释逐位一致，生成 **0.0815 s/叶**；Ox fleet `agg_ratio_H` median **67.36**（49.66–87.38，差 ~5.2×）。认证 kit `e` 在 oracle 72 叶 0/72 pass、fleet 采样 11/11 pass。Variant B 抽样 T 代理 8/15/28/46 叶，但认证 naive T 35/43 箱域守卫失败、T 膨胀中位 8.3e4、8 fleet 叶 0/8 certified ⇒ 当前不可认证。发散通道 = A 的箱 Hessian 宽度 / B 的三阶箱上界，点值与分裂规则都不是。数据：exact-Q JSONL 11.3 KB/叶（A）⇒ 量产必须 packed；adapter 已对齐 `56311c8e9`（91 条 `CertA`，root BLOCKED）。下一步待定：C549 单叶端到端集成 vs `H_int` 收紧 R&D。实时数字以 pq 为准。
