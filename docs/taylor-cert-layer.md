@@ -326,6 +326,13 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   42 行 gap 表 **35 OK + 7 OK+DELTA_CASE，0 BLOCKED**。**UNRESOLVED**：
   `sRoot f = gamma4fgcy y lmfun` 函数级对齐未生成；整债有限 cell cover
   （中心 slack −0.188、低角 |e|≈81；FHB 41,471 / QITNPEA 964,984 HOL 叶）。
+- **wt1 DCJet→T2 适配 pilot（2026-12-03，已落库 `41399bfd5`）**：`DcT2`（522 行）
+  T2 形（value+一阶、无 Hessian）证书层 + soundness 链；pilot `DcT2W1DC15873`
+  两棵 107 节点 DAG，`Top_pos_via_T2` 与 landed `W1DC15873.Top_pos` 逐字同型。
+  **`pjWfB` 消掉**（无 `Packed`/`pjWfB`/`ValidA`/`h_mem`；matan 由 `JetMem` 证明）。
+  428 vs 6,139 行/叶（0.070×）、olean 0.065×、wall 0.80×、RSS 1.10×；221 叶外推
+  **1.51 vs 1.89 h、77.8 vs 1,197 MB**。6 负控；全部标准三、零 sorryAx。剩余假设
+  均为真证明（19 jet 字面/遍 + 盒几何）；最小再收紧 = `dMatan9` 结构化。
 - Ox S2a / P0：`~/c17_backup/lane_snapshots/ox-s2a-box1-rescan-w1/`
   （`rescan.tsv`、`rescan_signatures.tsv`、`out/` 4 张叶表）。
 - HOL 叶引擎：`~/c17_backup/lane_snapshots/ox-hol-faithful-engine-w1/`
