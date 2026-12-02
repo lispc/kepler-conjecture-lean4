@@ -300,7 +300,15 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   **成本**：Ox **1.20 s/叶 vs S1 QI 36.6 = ≈30×**；C549 **2.44 vs 7.22 = ≈3.0×**；
   投影 432 节点 **5.6 s/叶**、736 节点 **9.5 s/叶**（均在 10.8 s 3× 线内）。
   **UNRESOLVED**：tags 8/9/11 仍依赖 `pjWfB`（C549/Ox 不用）、C549 `ValidA` 用
-  packed root hint（不是 `pilotData r`）、432/736 是投影。
+  packed root hint（不是 `pilotData r`）、432/736 当时是投影（432 已由下条
+  Ox736 实测 2.43 s/叶；736 仍投影）。
+- **Ox736 集成（2026-12-03，已落库 `084d102f0`）**：432 节点 CSE+折叠 DAG（无
+  per-node hints）8 叶 `ValidA`（`cse0Valid..cse7Valid`，盒与 `OxSlice.oxCert0..7`
+  逐字节同）；per-cert tag-7 表 `A2=8·MM2/π`、`TWO_A1=4·MM1/π`，`a2V_mem`/
+  `twoA1V_mem` 证精确有理包含（margin 1.2e-12）⇒ CSE_HINTS §3.3 缺口闭合。
+  **checker-only 2.43 s/叶 = 0.43× 5.6 s 目标、0.22× 10.8 s 3× 线**（93 节点同机
+  1.24 s/叶）；exact fold 5.93、full 10.09。432 实测；**736 无 Lean 节点表 ⇒
+  UNRESOLVED**（投影 4.14/9.50 s/叶）。4 负控 kernel PASS；全部标准三、零 sorryAx。
 - Ox S2a / P0：`~/c17_backup/lane_snapshots/ox-s2a-box1-rescan-w1/`
   （`rescan.tsv`、`rescan_signatures.tsv`、`out/` 4 张叶表）。
 - HOL 叶引擎：`~/c17_backup/lane_snapshots/ox-hol-faithful-engine-w1/`
