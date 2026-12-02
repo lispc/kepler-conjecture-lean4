@@ -168,7 +168,7 @@ HOL = **仿射多项式 + 全箱 Hessian 区间余项 + 自适应二分**：
 | 阶段 | 内容 | 验收 / 闸 |
 |---|---|---|
 | **Phase 0**（零 Lean，1–2 周） | **完成（2026-12-02）**：TaylorCert 2.0 格式（A/B 分列、80 字段、schema 对齐 `AffineData`）；`ε_H`/`ε_3` 分扫（230 行结果） | **A: `ε_H ≤13.0` →100 叶**（12→77、14→122）；**B: `ε_3 ≤50`**；现 kit `ε_H=33–98`（median 57）= **2.5–7.5×**；真实 sup → A 7 叶 / B 8 叶；packed **582 B/叶**；check ≈74 ms/叶 [EST]；B 三阶认证 ~1e40× ⇒ 只走 A |
-| **Phase 1**（Lean，3–6 周） | **检查器已完成并落库**（`56311c8e9`）；**C549 单叶端到端 pilot 已完成并落库**（`7b4828c6e`）；**通用 h_mem trace 检查器已落库**（`9f1e6709f`）；**21 通道 Jet trace 已落库**（`69b682f19`，全箱 BLOCKED 核内证死）；**kit S1 语义检查器已落库**（`421a63dca`：`s1CheckC549`/`s1C549Hmem`/`s1C549Valid`/`s1C549_exists`，**C549 h_mem 首次独立证成**，不消费旧 `e_mem`；checker-only **1.52 s/叶**，full 4.93 s = 1.37× HOL，3× 内）。剩余 = **Ox tags 8/9/11**（C549 不用；Ox 族需要）+ **packed literal hints**（去掉 3.41 s `dataFold`）+ 族 pilot | 标准三、零 `sorryAx`；pilot 族叶数对比 HOL（整 prep 箱 6,963 叶/3× = ≤20.9k）与 8,608 基线；**若 Variant A 的 sound 下限 >3×，如实报下限与原因，由用户重定目标（AGENTS §7.2）**；总 CPU·h ≤ 当前 1/10；数据 ≤600 B/叶；负控拒绝（含「一致收窄 H + 同步改 slack」必须由 `Valid.e_mem` 拒） |
+| **Phase 1**（Lean，3–6 周） | **检查器已完成并落库**（`56311c8e9`）；**C549 单叶端到端 pilot 已完成并落库**（`7b4828c6e`）；**通用 h_mem trace 检查器已落库**（`9f1e6709f`）；**21 通道 Jet trace 已落库**（`69b682f19`，全箱 BLOCKED 核内证死）；**kit S1 语义检查器已落库**（`421a63dca`：`s1CheckC549`/`s1C549Hmem`/`s1C549Valid`/`s1C549_exists`，**C549 h_mem 首次独立证成**，不消费旧 `e_mem`；checker-only **1.52 s/叶**，full 4.93 s = 1.37× HOL，3× 内）。剩余 = **Ox tags 8/9/11**（C549 不用；Ox 族需要）+ **packed literal hints**（去掉 3.41 s `dataFold`）+ 族 pilot；**C549 全叶共享 DAG pilot 已落库 `fc70c23a6`**（83 vs 298 行/叶、−426k 行，kernel 地板不变；packed 同陈述 +24%） | 标准三、零 `sorryAx`；pilot 族叶数对比 HOL（整 prep 箱 6,963 叶/3× = ≤20.9k）与 8,608 基线；**若 Variant A 的 sound 下限 >3×，如实报下限与原因，由用户重定目标（AGENTS §7.2）**；总 CPU·h ≤ 当前 1/10；数据 ≤600 B/叶；负控拒绝（含「一致收窄 H + 同步改 slack」必须由 `Valid.e_mem` 拒） |
 | **Phase 2**（复用） | 可插拔 affine/Taylor model 高阶多项式部分；T11 / WKGUESB / FHB 跨 bank pilot；同一检查器接口 | 每个 bank 的叶数 / 每叶 / 总 CPU·h / 数据字节 / 信任类对比 |
 
 **验收锚（v2）**：per-leaf 与总 CPU·h **双报**（防止「叶数降了、每叶变贵」）；
@@ -309,6 +309,15 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   **checker-only 2.43 s/叶 = 0.43× 5.6 s 目标、0.22× 10.8 s 3× 线**（93 节点同机
   1.24 s/叶）；exact fold 5.93、full 10.09。432 实测；**736 无 Lean 节点表 ⇒
   UNRESOLVED**（投影 4.14/9.50 s/叶）。4 负控 kernel PASS；全部标准三、零 sorryAx。
+- **C549 全叶共享 DAG pilot（2026-12-03，已落库 `fc70c23a6`）**：全量扫描 1,983
+  个 landed 叶 ⇒ 93 节点骨架全同，**唯一字面差异 = 节点 82（sqrt 四个 QR 端点）**；
+  10 叶 `leaf_pos` 全过（一次 `checkNLI6` 判决），`StmtBridgeAll` 逐字重证 landed
+  `C549NLInnn.leaf_pos`（`sStep_eq` 为 `rfl`）。**83 vs 298 行/叶（−72.1%）、
+  olean 426 vs 1,314 KB（−67.6%）、wall −3.5%、user −9.5%**；外推 1,983 叶 =
+  164,589 vs 590,934 行（−426k）、5.15 vs 5.33 CPU·h——**源码/olean 省，kernel
+  地板不变**（`checkNLI6` ≈5.6 user s）。**packed 同陈述 +24%**（13.54 vs
+  10.92 s/叶）：packed 路线仍需 exact semantic root；packed 只用于 `ValidA` 形
+  交付。7 负控；全部标准三、零 sorryAx。
 - Ox S2a / P0：`~/c17_backup/lane_snapshots/ox-s2a-box1-rescan-w1/`
   （`rescan.tsv`、`rescan_signatures.tsv`、`out/` 4 张叶表）。
 - HOL 叶引擎：`~/c17_backup/lane_snapshots/ox-hol-faithful-engine-w1/`
