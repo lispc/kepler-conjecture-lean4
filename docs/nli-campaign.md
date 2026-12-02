@@ -18,7 +18,7 @@
 - **NLI 债务**：`ox-derive-72-w1` 落库 `ecd21a266`，72 条 Ox declaration 级派生（28 条 alias-only，按用户 2026-12-02 账本口径），SORRIED **442→370**、文件桩 **439→367**、open subdebts **397→325**；根面 589 行 sha `b2b6ebff…` 逐字节不变。
 - **Ox**：census 179 open = 72 可派生 + 107 essential（估 820k 行，split 631k/77%）；S2a scout 确认 `chain_idx2` 是**已证条件链**（`Ox3q1hChainBatch1.lean:307`），0/1,159 缺的是 `hsl`/`hbnd`（`Ox3q1hConcaveKit.lean:102`）；W1 后 live **689 槽/107 consumers/378 族**；全量 60–1150× HOL `OVER-BAND`（当前表示/预算，非数学 NO-GO）；P0 box1 另两 B 签名重扫在飞。
 - **T11**：76 open = **35 条 `7550003505` 模板族 + 41 条直挂**；前 10 快赢（`5550839403` 180 行等）；Batch B 20–50 CPU·h、Batch A 120–180、Batch C 500–900；`755` farm 外推 **3.78–6.81 wall-years**（当前 checker）⇒ `BUDGET_EXHAUSTED`（非数学 NO-GO）。
-- **性能**：A1 FAIL（round 中间量无效；**76% kernel = box 重复求值**，常量 box 4.78 s，~216 次/节点）；A2 成本 GO **5.5–6.8×**（kernel 17.3→2.8 s）但一阶紧度 NO-GO（root `V.lo=−0.3464`，丢 0.57 裕度，需精确 Hessian）；混合证书 pilot 已发（tight 节点精确 Hessian）。
+- **性能**：A1 FAIL（round 中间量无效；常量 box 4.78 s；**ERRATA（box-memo）：216 次/节点是语法引用计数，kernel 对同指针/`let` 只求值一次；sound box memo ≥ landed，Q1 4.15× 不可达**）；A2 成本 GO **5.5–6.8×**（kernel 17.3→2.8 s）但一阶紧度 NO-GO（root `V.lo=−0.3464`，丢 0.57 裕度，需精确 Hessian）；混合证书 pilot 已发（tight 节点精确 Hessian）。
 - **LP**：语义桥 **146/146** 桥外族 PASS、7 终端 p3–p6 PASS；p7/MED/H7 packed PASS（`decide` 7.8–8.1 s/6 GB；证明叶 60–72 s/12–14 GB/61 KB）；数据叶 **11.53 MB→45,888 B（Data）/86,952 B（Core+Data）**，全库 **5.82 GB 数据侧 / 9.21 GB 含证明叶**；`lp-data-leaf-pack-w1` 方案 C PASS（patch 6 文件 apply-check，未接库）；`lp-dat-fleet` 暂停 2,774/42,889。
 - **其他**：WKGUESB 冻结为 pilot/R&D（D1 4.09× 记录，不继续完整 recut）；FHB 暂停 79/411；重型车道晚间恢复。历史数字/逐条清单仍以 pq 与车道快照为准。
 
