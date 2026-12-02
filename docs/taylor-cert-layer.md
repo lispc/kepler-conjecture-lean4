@@ -325,7 +325,8 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   mm1/mm2 由 sol0/π 重算）端到端：`cellNliCheck`/`cellValidA` 标准三，5 负控。
   42 行 gap 表 **35 OK + 7 OK+DELTA_CASE，0 BLOCKED**。**UNRESOLVED**：
   `sRoot f = gamma4fgcy y lmfun` 函数级对齐未生成；整债有限 cell cover
-  （中心 slack −0.188、低角 |e|≈81；FHB 41,471 / QITNPEA 964,984 HOL 叶）。
+  （中心 slack −0.188、低角 |e|≈81；FHB 41,471 是 open 的 `FHBVYXZv2a`，
+  `QITNPEA3725403817` 已闭——见 `ox-debt-map-w1` ERRATA）。
 - **wt1 DCJet→T2 适配 pilot（2026-12-03，已落库 `41399bfd5`）**：`DcT2`（522 行）
   T2 形（value+一阶、无 Hessian）证书层 + soundness 链；pilot `DcT2W1DC15873`
   两棵 107 节点 DAG，`Top_pos_via_T2` 与 landed `W1DC15873.Top_pos` 逐字同型。
