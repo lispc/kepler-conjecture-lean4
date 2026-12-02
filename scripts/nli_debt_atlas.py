@@ -21,22 +21,22 @@
 产物 `docs/nli-debt-atlas.tsv`（默认只写 open 行 = 当前 `:= sorry`）：
     declaration  family  subdebt_seq  registry_id  status  file_line  engine_tag
 
-口径注意（2026-12-01 DEF-FIX + fhb-sym-split + kc-geom-bridge + sharp-exact 后，文件桩数比验收锥少 3）：
-- 本台账 = 36 `nliRest*` + 4 `nliTsk*` + 2 条真实 `*Ids` 桩 + 397 未闭子债
-  = **439**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；rest 22
+口径注意（2026-12-02 `ox-derive-72-w1` 后，文件桩数比验收锥少 3）：
+- 本台账 = 36 `nliRest*` + 4 `nliTsk*` + 2 条真实 `*Ids` 桩 + 325 未闭子债
+  = **367**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；rest 22
   `nliRestFHBVYXZa` 已由 rest 23 派生真证（`52002892`），不再是桩；
-- pq 文件头 **442** = 36 rest + 4 tsk + **4 直挂** + 397 未闭子债 + **1 hLP**。
+- pq 文件头 **370** = 36 rest + 4 tsk + **4 直挂** + 325 未闭子债 + **1 hLP**。
   4 直挂与 hLP 的证明体不是 `:= sorry`（直挂由子债装配；hLP 是 `:= by sorry`），
   不在文件直挂桩普查内；两条真实 `*Ids`（LP/Kc）是桩。
   因此 `文件桩数 + 3 = pq SORRIED`，成员集合不同、总额也不应再强行相等。
 
 自检刹车（任一失败：打印差值、**不写文件**、退出码 1）：
-- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 439 = Nli.lean 414 +
+- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 367 = Nli.lean 342 +
   KcSplit 25）；
-- open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 442；
+- open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 370；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
-- split_map 行数 == 496，且 496 = 397 open 子债 + 99 closed 子债；
-- 99 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 33 T11 具名 + 10 LP + 5 Kc」且这些声明
+- split_map 行数 == 496，且 496 = 325 open 子债 + 171 closed 子债；
+- 171 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 33 T11 具名 + 10 LP + 5 Kc」且这些声明
   在源文件里已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件
   都会触发刹车；
 - 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
@@ -44,7 +44,7 @@
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（439 open + 99 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（367 open + 171 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -205,6 +205,30 @@ CLOSED_OX_SUBSUMPTION = (
     "nliOx3q1h_n3_i13",
     "nliOx3q1h_n3_i10",
     "nliOx3q1h_n3_i2",
+)
+# 72 条 Ox declaration 级派生（`ox-derive-72-w1`，2026-12-02）：
+# 39 EXACT-TWIN + 1 EXACT-CLOSED + 13 BOX-INCL + 2 DOM-SLACK + 17 DOM-BOUND。
+# 其中 28 条为 alias-only（上游 representative 仍 `:= sorry`，axioms 带 sorryAx），
+# 按用户 2026-12-02 裁决计入账本；逐名清单见车道 DELIVERY §1。
+CLOSED_OX_W1 = (
+    "nliOx3q1h_n1_i18", "nliOx3q1h_n2_i12", "nliOx3q1h_n2_i17", "nliOx3q1h_n2_i23",
+    "nliOx3q1h_n2_i40", "nliOx3q1h_n3_i17", "nliOx3q1h_n3_i23", "nliOx3q1h_n3_i40",
+    "nliOx3q1h_n4_i0", "nliOx3q1h_n4_i13", "nliOx3q1h_n4_i16", "nliOx3q1h_n4_i17",
+    "nliOx3q1h_n4_i18", "nliOx3q1h_n4_i23", "nliOx3q1h_n4_i33", "nliOx3q1h_n4_i35",
+    "nliOx3q1h_n4_i36", "nliOx3q1h_n4_i38", "nliOx3q1h_n4_i40", "nliOx3q1h_n4_i42",
+    "nliOx3q1h_n4_i45", "nliOx3q1h_n4_i7", "nliOx3q1h_n4_i9", "nliOx3q1h_n3_i19",
+    "nliOx3q1h_n3_i32", "nliOx3q1h_n3_i43", "nliOx3q1h_n4_i19", "nliOx3q1h_n4_i20",
+    "nliOx3q1h_n4_i25", "nliOx3q1h_n4_i29", "nliOx3q1h_n4_i3", "nliOx3q1h_n4_i30",
+    "nliOx3q1h_n4_i31", "nliOx3q1h_n4_i39", "nliOx3q1h_n4_i43", "nliOx3q1h_n4_i44",
+    "nliOx3q1h_n1_i2", "nliOx3q1h_n1_i8", "nliOx3q1h_n1_i37", "nliOx3q1h_n1_i38",
+    "nliOx3q1h_n3_i24", "nliOx3q1h_n3_i28", "nliOx3q1h_n3_i35", "nliOx3q1h_n3_i42",
+    "nliOx3q1h_n4_i1", "nliOx3q1h_n4_i10", "nliOx3q1h_n4_i12", "nliOx3q1h_n4_i2",
+    "nliOx3q1h_n4_i24", "nliOx3q1h_n4_i34", "nliOx3q1h_n4_i37", "nliOx3q1h_n4_i41",
+    "nliOx3q1h_n4_i5", "nliOx3q1h_n2_i28", "nliOx3q1h_n2_i5", "nliOx3q1h_n2_i27",
+    "nliOx3q1h_n2_i33", "nliOx3q1h_n2_i42", "nliOx3q1h_n2_i7", "nliOx3q1h_n3_i12",
+    "nliOx3q1h_n3_i16", "nliOx3q1h_n3_i34", "nliOx3q1h_n3_i36", "nliOx3q1h_n3_i37",
+    "nliOx3q1h_n3_i6", "nliOx3q1h_n3_i7", "nliOx3q1h_n3_i9", "nliOx3q1h_n4_i26",
+    "nliOx3q1h_n4_i27", "nliOx3q1h_n2_i21", "nliOx3q1h_n3_i29", "nliOx3q1h_n4_i32",
 )
 CLOSED_T11 = CLOSED_T11 + CLOSED_T11_ENGINE_LEAF + CLOSED_T11_SLICE_A + CLOSED_T11_SLICE_B + CLOSED_T11_POLYMATH2 + CLOSED_T11_SHARP_EXACT
 # 3 条 Kc wave A（`kc-wave-a-w1`，2026-12-01 `b418312e`）：`6184614449`（T11 真证支-形桥）
@@ -655,9 +679,10 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         | set(CLOSED_LP_T11_SHARED)
         | set(CLOSED_LP_SYM_REV)
         | set(CLOSED_OX_SUBSUMPTION)
+        | set(CLOSED_OX_W1)
     )
-    if len(closed_expected) != 99:
-        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 99")
+    if len(closed_expected) != 171:
+        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 171")
 
     missing_decls = [r.subdebt for r in split_rows if r.subdebt not in by_name]
     if missing_decls:
@@ -680,8 +705,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     open_sub = {
         r.subdebt for r in split_rows if by_name[r.subdebt].stub
     }
-    if len(open_sub) != 397:
-        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 397")
+    if len(open_sub) != 325:
+        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 325")
 
     not_scanned = open_sub - stub_names
     if not_scanned:
