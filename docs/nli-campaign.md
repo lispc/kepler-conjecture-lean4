@@ -11,6 +11,17 @@
 >
 > 本文是它们的**当前汇总与索引**；旧文只作证词。
 
+## 0.0a 2026-12-03 状态快照（当日收线）
+
+> 实时数字以 `docs/priority-queue.md` 文件头/§1/§8 为准；本节只记判决与路线。
+
+- **T11**：`t11-debt-map-w1` 完成——76 open = **35 条 `7550003505` 模板 + 41 条直挂**；triple 只覆盖 35/76；4 uniform（`1_1_1`/`1_1_2`/`1_2_2`/`2_2_2`）main-only，其余 31 条 branch-required；**0 条 triple 互蕴含**（d-sum 点序压缩否证）。`packed-t11-probe` 先 NO-GO（3.18 s/叶），`packed-ops-ext-w1` 补 tags 5/6/10 后 **1.92 s/叶 < A2 2.31**，`4_4_4` 达到 **2.69× HOL（3× 带内）**；分支 emitter 用 `pCheckX`。
+- **Ox**：`ox-debt-map-w1` 107/42 两批零交集；最少 DAG 集 = **`gamma4fgcy` 值 DAG 家族**（覆盖 147 条 open Ox 数学债）。`ox-cover-builder-w1` **0/12 STOP**——432 `-f''/S` 无 sqrt/atan，**不能对齐** `dihY`/`gamma4fgcy`；12 条归约 **10 个正裕度槽**（4 单调 + 2 曲率 + 4 角点），107 全批改挂值 DAG/Hessian 路线；**`sRoot f = gamma4fgcy` 对齐是普遍缺口**（`AlignKit2.sRoot_f_eqP` 移植）。
+- **hard3 HOL 深调**：HOL 官方 azure **mono 未实现**（`informal_search.hl:129-130` `failwith`）；差距是**每叶成本**，packed 是唯一 D5 杠杆。IYOUOBF 最省 = **2D γ4 值 DAG + packed**（不复刻 sharp 三案）；829 的 24,690 h 是**比值传播**（HOL 实测 457.215 CPU·h、333 子盒）；QITNPEA1_1_2 走 **675 节点 γ4 DAG**（目标 3.5×）。先两条零 Lean 叶数 pilot（IYOUOBF 2D `hL23`、829 333 箱）。
+- **LP**：`nliLp_5490182221` 已真证（`7a948d74`，G5/NLI6 1,983 叶）；257 的 NLI6 fleet 形已建（`b418312e`，646 叶，舰队实测 PENDING）；旧 bb_arb 257 是 549 的 ~1.6× 量级。549/257 同算法只在 LP 行层面，257 多 `DIH_Y_INEQ` 单调延拓。
+- **wt1**：`wt1-full-reemission-w1` 原位 T2 **NO-GO**——pilot 428 行/24.6 s 是**边际成本**（import 原叶）；原位 0.79× 行/0.85× olean/1.22× wall。要回行数需通用 matan/Dlt 字面量检查器（`wt1-litcheck-pilot-w1` 在飞，kill wall >1.5× 原叶）。
+- **当前在飞/排队**：C549 全量、T11 main-only、hard3 叶数 pilot、wt1-litcheck；QITNPEA 675 节点 pilot、Ox 值 DAG/Hessian pilot 排队等 Lean 槽。
+
 ## 0.0 2026-12-02 状态快照（上午/下午）
 
 > 实时数字以 `docs/priority-queue.md` 文件头/§1/§8 为准；本节只记当日判决与关键实测，避免与账本重复。

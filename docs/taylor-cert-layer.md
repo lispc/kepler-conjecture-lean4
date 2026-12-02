@@ -327,6 +327,12 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   `sRoot f = gamma4fgcy y lmfun` 函数级对齐未生成；整债有限 cell cover
   （中心 slack −0.188、低角 |e|≈81；FHB 41,471 是 open 的 `FHBVYXZv2a`，
   `QITNPEA3725403817` 已闭——见 `ox-debt-map-w1` ERRATA）。
+- **Ox 107 与 432 的否定（2026-12-03，`ox-cover-builder-w1`，0/12 STOP）**：
+  432 `-f''/S` 只有 tags 0–5/7（无 sqrt/atan），`r.f` 是有理函数，**不能对齐**
+  12/12 含 `dihY`/`gamma4fgcy` 的目标；它只能承担 y4 二阶导凹性槽。12 条归约
+  **10 个正裕度槽**（4 单调 + 2 曲率 + 4 角点），107 全批改挂值 DAG/Hessian
+  路线（413/675 节点 + `AlignKit2.sRoot_f_eqP` 对齐）；数值见 pq
+  `ox-cover-builder-w1` 行。
 - **wt1 DCJet→T2 适配 pilot（2026-12-03，已落库 `41399bfd5`）**：`DcT2`（522 行）
   T2 形（value+一阶、无 Hessian）证书层 + soundness 链；pilot `DcT2W1DC15873`
   两棵 107 节点 DAG，`Top_pos_via_T2` 与 landed `W1DC15873.Top_pos` 逐字同型。
