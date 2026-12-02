@@ -2141,7 +2141,7 @@ L1 卡 `~/c17_backup/lane_snapshots/holparity-wt1-l1-backfill-w1/PARITY_CARD_wt1
 | `nliKcblrqcIneqDef` | 等解冻④（无 LP 合取项可先收） | 9.3 | §1.1 / §1.7 |
 | `nliLpIneqs` | 等解冻④⑤ | 9.3 | §6 |
 | `nliMainNonlinearTerminalV11` | ~~3 MATH + 补粘可启动~~（ERRATA 2026-12-01：3 MATH + 2 粘合已闭 `c25ef645`，V11 现 30 闭/79 未闭）；79 支等解冻①② | 9.2 / 9.4 | §1.9 / §1.24 |
-| `nliOx3q1h` | **P0 已闭**；**chain_idx2 数学全闭**（`ox-chainidx2-fleet-w1` 2026-12-01：8,608 叶纯有理 100% box1、min lb +4.9621e-07）；**表示层分段已实测**（`ox-segchain-w1`: k=88/m=8 单叶 274–345 s，3.1×；全量 ≈709 CPU·h）；**用户 2026-12-01 裁决：全量路线暂停归档**（不批预算，patch 快照-only、不落库；重开需 DEF-FIX 两级 checker 新章程或重扫叶表后再评估）；S2b-a 当前量产方案 **PAUSED／暂不采用**（pq 续1384），未落库、未减债 | 9.2 | §1.4 |
+| `nliOx3q1h` | **P0 已闭**；**chain_idx2 数学全闭**（`ox-chainidx2-fleet-w1` 2026-12-01：8,608 叶纯有理 100% box1、min lb +4.9621e-07）；**表示层分段已实测**（`ox-segchain-w1`: k=88/m=8 单叶 274–345 s，3.1×；全量 ≈709 CPU·h）；**用户 2026-12-01 裁决：全量路线暂停归档**（不批预算，patch 快照-only、不落库；重开需 DEF-FIX 两级 checker 新章程或重扫叶表后再评估）；S2b-a 当前量产方案 **PAUSED／暂不采用**（pq 续1384），未落库、未减债；**ERRATA 2026-12-02（`ox-s2a-chainidx2-scout-w1`）：「chain_idx2 数学全闭」仅指 `∂²(c2_mfuna)/∂y4²`、box1、单签名；其余五轴与其余签名未闭，S2a 有效面 689 槽/378 族** | 9.2 | §1.4 |
 | hLP `lpArchiveCertificatesDebt` | 等解冻④⑤ | 9.3 | §6 |
 
 > 维护：相关车道收线/落库后更新对应卡；新判词以 §1.x 为准，本节只同步状态行。
