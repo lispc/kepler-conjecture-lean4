@@ -341,6 +341,16 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   0.13 s/149 节点，**96% 成本 = 13 个委派 exact `inv/sqrt/atan`（4/6/3）**；
   要 <2.31 需 packed 规则 + domination soundness（定义层，未做）。4_4_4 投影
   **13.78 h packed vs 10.01 h A2**（vs 69.8 h S1）。6 负控。
+- **packed ops 扩展（2026-12-03，已落库 `7b9d984ca`）：上一条的 NO-GO 被推翻**。
+  `PackedExt`/`PackedJetX`/`PackedRuleX` 补齐 tags 5/6/10 的 packed 规则与
+  domination soundness：inv（`QI.inv` 两个 `Int.ediv` + 两符号 min/max 界）、
+  sqrt（用 `NNode.p0..p3` 声明括号 + 有理平方界，`Nat.sqrt`/`dSqrt` 不进 kernel）、
+  atan（`AtanN` 常量括号 `pPM1`/`pUnit`，从 Taylor 窗证），其余 tags 用
+  `pRuleWith` by rfl 复用。**T11 checker-only 1.92 s/叶 < A2 2.31（×0.83）、
+  旧 packed 3.18（×0.61）**，149 节点零委派；`t11PackedValidX_exists` 与
+  `t11Exists` 同型、标准三。**4_4_4 15,632 叶 = 8.34 h = 2.69× HOL（3× 带内）**。
+  残余 1.92 s = `dVB` 守卫膨胀（784 `mulUp` 双和）；浅层首个 sqrt 两路径都 ~0.8 s。
+  C549 93 节点 1.33→1.22、Ox 不变。5 负控 + 1 正控；全部标准三、零 sorryAx。
 - Ox S2a / P0：`~/c17_backup/lane_snapshots/ox-s2a-box1-rescan-w1/`
   （`rescan.tsv`、`rescan_signatures.tsv`、`out/` 4 张叶表）。
 - HOL 叶引擎：`~/c17_backup/lane_snapshots/ox-hol-faithful-engine-w1/`
