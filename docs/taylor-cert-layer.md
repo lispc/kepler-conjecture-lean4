@@ -33,13 +33,21 @@
 
 ## §2 依据：为什么是现在（v2 口径）
 
-1. **叶数差距要按「整箱」口径重算（2026-12-02 首轮对表）**：HOL `prep.hl` 230 条
-   = 1 个不等式 id × 5 个 box 索引 × 46 个 component；每 prep 箱 **6,963 pass 叶**
-   （1,601,434/230），199 叶/语句箱只是 1/31.8 的子箱份额。我方 378 族 × 8,608 叶
-   = **3.25M**；对全 ox3q1h 1.60M = **2.03×**，对 S2a 的 107/230 子集 = **4.37×**
-   ⇒ **叶数在 2–4.4×（下限），不是 43×/445×**。总成本 322–405× 的主因是
-   **per-leaf 75–242×**，不是叶数。≤13/≤100 叶是子箱口径的过严目标。
-   「族 ↔ prep 箱」的精确映射（46 ↔ 5×46；107 ↔ 230）待零 Lean 审计钉死。
+1. **叶数差距按「对象对得上」的口径重算（2026-12-02 unit-audit 修正）**：HOL
+   `prep.hl` 230 条 = 1 个 id 前缀 × **5 个 `mk_ineq` case（0–4）** × **46 个 record**；
+   5 不是 box 索引（0 = 四 simplex 常数相容性合计，1–4 = half/quarter simplex），
+   46 是 6D 子问题 record（caseno {1:13,2:25,3:4,4:4}）。230 条与
+   `nliOx3q1h_n<i>_i<j>` **1:1 registry 映射（230/230 PASS，`order_index=5j+i`）**。
+   HOL 叶：**7,318 语句箱 / 1,601,434 pass 叶** / 均值 6,962.76 叶每 prep 箱
+   （**中位 3,696，min 1，max 45,116**）/ 中位 199 叶每语句箱 / 3.606 s 每叶 /
+   **1,603.9 CPU·h**。我方 689 槽 / 107 consumers / 46 domain / 378 families /
+   8,608 叶每族。**like-for-like = 107 个 prep 箱实测叶和 995,048 ⇒ 3.27×**
+   （per-consumer 中位 7.88×、范围 1.14–102.07×）。
+   **ERRATA（`taylor-cert-unit-audit-w1`）**：旧「2.03× / 4.37×」作废——2.03× 的分母
+   是全部 230 箱而分子只覆盖 107 consumer；4.37× 是 107/230 均匀摊派 745,015，
+   不是实测。**3.27× > 3× 线，叶数不是 PASS**；「46 ↔ 5×46」是类别错误（46 是
+   live domain 去重；`S2A_SLOTS.box` 616/689 ≠ record j）。总成本的主因仍是
+   **per-leaf 75–242×**；≤13/≤100 叶是子箱口径的过严目标。
 2. **每叶成本才是已确证的 OVER-BAND**：HOL 每 **pass 叶** 1.402 s（全量加权）/
    3.606 s（OXLZLEZ）/ 2.172 s（TSKAJXY）；我方每叶 **269.61–338.92 CPU·s**
    ⇒ **75–242×**（D5，`docs/hol-parity-gate.md` §7.3 的 >3× 带宽）。
@@ -197,8 +205,9 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
 - **分裂/舍入口径**：ML 生产用父中心上取整中点；legacy C 用 double 中点；两者
   不得混用；路径 replay 必须同一种算术。
 - **p=3..6 / 其它 bank 的适配**：pilot 只在 Ox y4 族 / box1；跨 bank 迁移未测。
-- **HOL 757.3 CPU·h 的阶段拆分、adaptive pp 分布、732 语句箱↔230 prep 箱映射**
-  仍 UNRESOLVED（见快照 `PARITY_CARD.md`）。
+- **HOL 757.3 CPU·h 的阶段拆分、adaptive pp 分布**仍 UNRESOLVED（1,603.9 h 已由
+  azure 全量日志复算；757.3 h 不可复现，2.12×；`732 语句箱` 已勘误为 **7,318**；
+  230↔230 映射已由 `taylor-cert-unit-audit-w1` 钉死）。
 
 ## §8 与已否证路线的关系
 
@@ -217,7 +226,9 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   独立证成（不消费 `r.J.e_mem`/`SJet.J.e_mem`/`checkNLI_sound`/`hMulN`/`stepMulN`）；
   A/B 同一区间；7 条 kernel 负控 + semantic narrow。**成本**：checker-only **1.52 s/叶**；
   full 4.93 s（hint `dataFold` 3.41 s），1.37× HOL 3.606，3× 内。**限制**：tags 8/9/11
-  未支持（Ox 族需要）；C549 tampered `¬h_mem` UNRESOLVED（toy 覆盖）。快照
+  未支持（C549 不用；42 条 Ox 债实际是 **atan2/dih**，不是 matan——ERRATA
+  `taylor-cert-unit-audit-w1`；8/9/11 是 wt0/wt1 等 matan bank 需要）；C549 tampered
+  `¬h_mem` UNRESOLVED（toy 覆盖）。快照
   `~/c17_backup/lane_snapshots/taylor-cert-s1-checker-w1/`（28 文件、0 symlink、SHA OK）。
 - **Jet trace（已落库 `69b682f19`，2026-12-02）**：`lean/Kepler/Text/TaylorCert/JetTrace*.lean`
   6 文件 1,637 行；`jetTraceCheck_sound` 完全独立于 `r.J.e_mem`；**C549 全箱失败定位
@@ -229,7 +240,9 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   快照 `~/c17_backup/lane_snapshots/taylor-cert-jet-trace-w1/`（19 文件、0 symlink、SHA OK）。
 - **H_int 收紧（2026-12-02）**：`~/c17_backup/lane_snapshots/taylor-cert-tighten-w1/`
   （81 文件、0 symlink、SHA OK；零 Lean、主仓零改动）。`DELIVERY.md`、`Evidence.md`、
-  `results.tsv`、`gen/`、`data/`、`logs/`。关键：整箱 3× PASS（1.24×/2.03×）；
+  `results.tsv`、`gen/`、`data/`、`logs/`。关键：整箱 3× 线**按旧分母** PASS
+  （1.24×/2.03×）——**ERRATA（`taylor-cert-unit-audit-w1`）**：like-for-like 3.27×，
+  2.03× 不是对象对得上的口径（分母全 230、分子只 107 consumer）；
   C549 细分 k=1 9.691 @0.095 s/叶；Ox TM k=3 17.683 @35 s/叶；无 sound 路线
   ≤1 s/叶 且 ≤13；QTM/单 build 仿射 TM/float64 为未实现下一步。
 - **h_mem trace 检查器（已落库 `9f1e6709f`，2026-12-02）**：`lean/Kepler/Text/TaylorCert/Trace*.lean`
