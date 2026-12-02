@@ -318,6 +318,14 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   地板不变**（`checkNLI6` ≈5.6 user s）。**packed 同陈述 +24%**（13.54 vs
   10.92 s/叶）：packed 路线仍需 exact semantic root；packed 只用于 `ValidA` 形
   交付。7 负控；全部标准三、零 sorryAx。
+- **Ox atan2 语义桥 pilot（2026-12-03，已落库 `e2098ddce`）**：23 桥引理
+  （atan2→单变量 arctan 两符号臂、Δ≤0 三常数分支、lmfun/h0cut/bump、
+  `u·matan(u²)=arctan u`、`|t|>1` 倒数臂、`Δ≥50` 盒）+ 开放债
+  `nliRestBIXPCGW9455898160` 的 `C0` cell 413 节点证书（14 atn2 全 tag-11，
+  mm1/mm2 由 sol0/π 重算）端到端：`cellNliCheck`/`cellValidA` 标准三，5 负控。
+  42 行 gap 表 **35 OK + 7 OK+DELTA_CASE，0 BLOCKED**。**UNRESOLVED**：
+  `sRoot f = gamma4fgcy y lmfun` 函数级对齐未生成；整债有限 cell cover
+  （中心 slack −0.188、低角 |e|≈81；FHB 41,471 / QITNPEA 964,984 HOL 叶）。
 - Ox S2a / P0：`~/c17_backup/lane_snapshots/ox-s2a-box1-rescan-w1/`
   （`rescan.tsv`、`rescan_signatures.tsv`、`out/` 4 张叶表）。
 - HOL 叶引擎：`~/c17_backup/lane_snapshots/ox-hol-faithful-engine-w1/`
