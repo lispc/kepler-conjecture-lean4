@@ -16,6 +16,10 @@
 > 全文日志已移至 [`archive/priority-queue-2026-11-18-pre-nli-math.md`](archive/priority-queue-2026-11-18-pre-nli-math.md)。
 > 本文件只保留当前基线、真实在飞、可执行队列、待裁决和最近日志。
 
+> **近期重点（2026-12-02 用户定调）**：**TaylorCert 证书携带 Hessian/Taylor model 层**——
+> 目标是把叶数做到 HOL 量级；order-2 point-center 为第一实例，精确 Hessian oracle 锚 **72 叶**。
+> 章程：`docs/taylor-cert-layer.md`。不做单族捷径；先把通用工具磨锐利，再批量收债。
+
 > **2026-11-27 工具链迁移（用户裁决）**：默认已切 **Lean 4.36.0** + Mathlib
 > `fc4f59e`；默认构建 = Text-only `KeplerText`（`Kepler.TextCapstone`，闭包 885
 > 模块；2026-11-28 结构重构前为 868，NLI P1 后 885）。本文件下述 589 / 46-sorry 指标是 **4.32 legacy artifact** 的口径
@@ -116,6 +120,7 @@
 
 | 车道 | 回执 | 唯一目标与止损 |
 |---|---|---|
+| `taylor-cert-layer-w1`（TaylorCert：证书携带 Hessian/Taylor model 层） | **就绪 · 近期重点（用户 2026-12-02 定调；未发车）** | Phase 0（零 Lean，1–2 周）：证书格式 + Python 生成器原型 + **分开扫 `ε_H`（Hessian enclosure）/`ε_3`（三阶余项）→ 叶数曲线**；Phase 1（Lean，3–6 周）：`tmCheck` 局部检查器 + `soundness`（标准三/零 sorryAx）+ order-2 point-center 实例 + `leafCheckWith` 的 `w` 接入；Ox pilot 族 **≤100 叶**（oracle 72）、总 CPU·h ≤当前 1/10、数据 ≤KB/叶、负控拒绝；**不做单族捷径、不调分裂规则、不做 order-3 朴素 Taylor、不做 Lean 内全 affine**；章程 `docs/taylor-cert-layer.md`；≤1 Lean；kill = Phase 0 2 周无格式/基准、Phase 1 3 轮结构卡死 |
 | `tool-sharp-exact-recon-w1`（工具侦察：SHARP_EXACT 精确代数/小区间桥） | **完成（2026-12-01；`agent_f9e85fcf`；零 Lean；快照 SHA 13/13 OK、0 symlink）** | **GO（两条债，零新公理）**：① `nliT11_OMKYNLT_3336871894` = T1 精确角点+全域单调+1 导数符号 cert（`∂taum/∂y1 ∈ [+0.1797,+0.2911]` 全盒，三循环对称 maxdev 1e-15）；② `nliTskIYOUOBFsharpv2` = S1 补 `IyouSharpV2.lean:728` 8 slot + 1 接线；**关键考古**：exact = 单点求值等式（E1 `taum 2…2=0`、E2/E3 `gamma4fgcy…=0`，E2/E3 已真证），纯农场路线数学 NO-GO（锐点值恰 0）；最小 pilot `sharp-exact-pilot-w1` ≤1 天；风险：HOL sharp 无计时基线（D5 UNRESOLVED）、CARD B D3 7.9× OVER-BAND 需用户批、S1 需 certtm Rule P 批文 |
 | `tool-6d-width-recon-w1`（工具侦察：6D 维数/宽度表示与检查器） | **完成（2026-12-01；`agent_93938b20`；零 Lean；快照 SHA 7/7 OK、0 symlink）** | **量产 NO-GO（仅现 2⁻²⁵⁶ 组合 fold + 轴对齐二分 + 无导数塌缩口径；非数学 NO-GO）**：`nliLp_8293089898` 叶数 UNRESOLVED、两条债 D5 量级 10⁴–10⁶ CPU·h；**GO 仅限 corner-collapse pilot**（HOL `allow_derivatives`/`recurse.hl:189` MVT 端点代入；我方 `Jet.g`/`Sem.lean:558-560` 已有导数通道，缺 200–400 行 MVT 健全性引理 + `collapse(i,side)` 节点）；推荐 (e) 单调角点塌缩 + (d) π/4 atan 移位 + (a) 数据化证书作载体；24,690 CPU·h 是比值传播（457.2 h × ρ=54）非叶数×单叶 |
 | `tool-secondorder-recon-w1`（工具侦察：二阶符号/共享面/凹性 glue） | **完成（2026-12-01；`agent_d5ee65b3`；零 Lean；快照 SHA 7/7 OK、0 symlink；主仓 tracked 零改动）** | **ZTG `0_0_0_0` = GO（工具层）**：7 条 `ztgDMainSecond_yK ≤ 0` 是纯代数符号义务（`f''·√Δ` 根式全消）；HullTreeC/Bernstein 管线 + 96 角表 + 7 条凹性桥 + 装配全在树，缺 7 张证书；pilot = slot 6 y1-left（≤2 天；kill = 单叶 >100 s / >50 MB / 新公理 / 2 天无 `coversB`）；**QITNPEA1_1_2 = UNRESOLVED（工具层）**：主支超越值无多项式叶；1 叶 `R3_cert` 72.708 vs 预算 3.37e-2（2,156×）；全债 4 cell ≈292 叶 ≈74 h vs HOL 2.52 h = 29× OVER-BAND；不再试 1 叶/atan2 改形。HOL ERRATA：ZTG `0_0_0_0` in-repo 加总 **35.5 CPU·h**（archive 17.8 h 出处未找到） |
@@ -473,6 +478,8 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+
+- **2026-12-02（用户定调近期重点：TaylorCert 证书携带 Hessian/Taylor model 层；不做单族捷径，先磨通用工具）**：① **依据**：Ox S2a 8,608 叶/族，per-leaf 269.61–338.92 CPU·s = HOL 372.5 s 的 0.72–0.91× ⇒ 缺口 100% 在叶数；精确 Hessian oracle（同分裂/同目标）= **72 叶 = 119.6×**；瓶颈 = 认证 Hessian 区间依赖膨胀（最坏 14,181×、tightest 76×）。② **HOL 路线**：order-2 point-center Taylor model + interval remainder + adaptive bisection（`m_taylor_interval`），**不是 oracle**；机制已在库（`HOL2JetN`/`dInfl/dVB`/`dSlackOk`），缺的是紧数据源。③ **工具**：C/Python 生成紧 Taylor/Hessian 数据（不受信）+ Lean `tmCheck` 局部算术检查 + `soundness`（标准三、零 sorryAx）；`leafCheckWith` 的 `w` 为接口；Phase 0 格式/基准 → Phase 1 order-2 实例 → Phase 2 跨 bank（T11/WKGUESB/FHB/ZTG）。④ **验收**：pilot ≤100 叶；总 CPU·h ≤1/10；数据 ≤KB/叶；负控；per-leaf 与总成本双报。⑤ **章程**：`docs/taylor-cert-layer.md`；§1 已建 `taylor-cert-layer-w1` 就绪行。
 
 - **2026-12-02（LP 栈落库完成：5 层 42 文件；全部岛编 rc=0、关键 `_sound` 标准三、根面 589 sha 不变）**：① **LP-SEM 16**（`c3f532d2f`）：`LpSemKitX`/`LpSemFamX`/`LpCoreX`/`LpLitP3-P7`/`LpTermX` + 7 终端；16 岛编 rc=0；`P4_sound`/`P6_sound` 标准三；P6 449 s/22.07 GB 独占窗口。② **lp-packed-bridge 5**（`b81f75cba`）：`LpPackedAlign` + MED/H7（data+proof）；`MED_sound`/`H7_sound` 标准三；P7/P7Data 未落（由下一层替代）。③ **data-leaf 5**（`541f15ea4`）：`LpTermPackFam`/`LpTermPack` + P7 Graph/Core/Data（45,888 B Data / 86,952 B Core+Data）；P7 证明叶未落。④ **generic-sound 2**（`4c8d95843`）：`LpTermSound`（`TermX.soundSp`）+ 104 行 P7 瘦叶；`P7_sound`/`TermX.soundSp` 标准三。⑤ **align-share 14**（`ac9690975`）：1,130 模板行 + `alignRM/alignRM2` + `TermX.soundRM/soundRM2`；`alignRM2_sound`/`TermX.soundRM2` 标准三；standalone，P7 整合未做。⑥ **闸**：每层模块岛编全 rc=0；关键 axioms 探针全 `[propext, Classical.choice, Quot.sound]`；根面 589 行 sha `b2b6ebffac…` 逐字节不变；atlas `--check` PASS（367+3=370、496=325+171）；SORRIED 370 不变；无新禁词；工作树 clean。⑦ **注**：最终 P7 叶 = generic-sound 版（非 packed-bridge/data-leaf 版）；`alignRM2`/`soundRM2` 尚未接入 P7（后续整合）；未接线 `nliLpIneqs`/hLP。
 ⑧ **工具注**：`scripts/AxiomAudit.lean` 因 4.32 池缺 `Kepler/LP/HelloChecker.olean` 不可跑（pre-existing，非本次落库引入）；根面闸改用 `import Kepler.Final` 最小探针，输出 589 行 sha `b2b6ebffac…` 逐字节相同；HelloChecker olean 待补（不阻塞验收）。

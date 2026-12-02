@@ -16,6 +16,8 @@
   续1–续344 在 [`history/changelog-archive.md`](history/changelog-archive.md)。
   更早队列/战术/J 战役表在
   [`archive/priority-queue-legacy-2026-10.md`](archive/priority-queue-legacy-2026-10.md)。
+- [`taylor-cert-layer.md`](taylor-cert-layer.md) — **近期重点：证书携带 Hessian/Taylor model 层**
+  （order-2 point-center 第一实例；oracle 72 叶；C/Python 生成 + Lean `tmCheck`；跨 Ox/T11/WKGUESB/FHB；2026-12-02 用户定调）。
 - [`history/lanes-landed.md`](history/lanes-landed.md) — 已完成车道总表。
 - [`handoff-2026-12-01.md`](handoff-2026-12-01.md) — **2026-12-01 交接（换 agent 用；池布局换位后基线 457 / 标准命令 / 当日战果 / 新雷区）**
 - [`handoff-2026-11-26.md`](handoff-2026-11-26.md) — 2026-11-26 交接（换 agent 用）
