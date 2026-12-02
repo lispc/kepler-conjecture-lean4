@@ -68,6 +68,13 @@
    Variant B 需 `ε_3 ≤50`，但三阶认证 ~1e40× 超阈（HOL 无三阶机制）⇒ 只走 A。
    数据 **582 B/叶 packed**（1.16× 500 B 下界）；每叶 check ≈74 ms Lean [EST]，
    远低于 4.3 s 目标。
+9. **生成器探针（2026-12-02，`taylor-cert-gen-order2-w1`）**：C549 93 节点叶的
+   kit 全箱 `H_int` 已到 **`agg_ratio_H = 17.15`**（目标 ≤13，只差 **1.32×**），
+   `slack = 0.25393418331904016` 与既有注释逐位一致，生成 **0.0815 s/叶**；
+   Ox fleet 叶 median **67.36**（差 ~5.2×）。Variant B 的抽样 T 代理只需
+   8–46 叶、固定绝对 `ε_3` 1.5e-2 即 13 叶，但**认证** naive T 在 35/43 箱
+   域守卫失败、T 膨胀 1.9e3–2.2e5 ⇒ 当前表示不可认证。⇒ **两条线都不再是
+   「叶数公式」问题，A 的唯一缺口是 Hessian 箱宽，B 的唯一缺口是三阶箱上界。**
 
 ## §3 HOL 的路线
 
@@ -144,7 +151,7 @@ HOL = **仿射多项式 + 全箱 Hessian 区间余项 + 自适应二分**：
 | 阶段 | 内容 | 验收 / 闸 |
 |---|---|---|
 | **Phase 0**（零 Lean，1–2 周） | **完成（2026-12-02）**：TaylorCert 2.0 格式（A/B 分列、80 字段、schema 对齐 `AffineData`）；`ε_H`/`ε_3` 分扫（230 行结果） | **A: `ε_H ≤13.0` →100 叶**（12→77、14→122）；**B: `ε_3 ≤50`**；现 kit `ε_H=33–98`（median 57）= **2.5–7.5×**；真实 sup → A 7 叶 / B 8 叶；packed **582 B/叶**；check ≈74 ms/叶 [EST]；B 三阶认证 ~1e40× ⇒ 只走 A |
-| **Phase 1**（Lean，3–6 周） | **检查器已完成并落库**（`56311c8e9`：`tmCheckA`/`tmCheckA_sound`，10 条 axioms 标准三）；剩余 = **C549 93 节点叶的 `H_int` 全箱生成器探针**（目标 `agg_ratio_H ≤13`）→ `leafCheckWith` 接入 → Ox pilot 族 | 标准三、零 `sorryAx`；pilot 族叶数对比 HOL（中位 199 叶/语句箱）与 8,608 基线；**若 Variant A 的 sound 下限 >100 叶，如实报下限与原因，由用户重定目标（AGENTS §7.2）**；总 CPU·h ≤ 当前 1/10；数据 ≤600 B/叶；负控拒绝（含「一致收窄 H + 同步改 slack」必须由 `Valid.e_mem` 拒） |
+| **Phase 1**（Lean，3–6 周） | **检查器已完成并落库**（`56311c8e9`：`tmCheckA`/`tmCheckA_sound`，10 条 axioms 标准三）；**C549 全箱探针已完成**（`agg_ratio_H=17.15`，差 1.32×）；剩余 = C549 单叶端到端集成（用现有 kit `e_mem`，零新信任）与 Ox `H_int` 收紧（67.36→≤13）→ `leafCheckWith` 接入 → pilot 族 | 标准三、零 `sorryAx`；pilot 族叶数对比 HOL（中位 199 叶/语句箱）与 8,608 基线；**若 Variant A 的 sound 下限 >100 叶，如实报下限与原因，由用户重定目标（AGENTS §7.2）**；总 CPU·h ≤ 当前 1/10；数据 ≤600 B/叶；负控拒绝（含「一致收窄 H + 同步改 slack」必须由 `Valid.e_mem` 拒） |
 | **Phase 2**（复用） | 可插拔 affine/Taylor model 高阶多项式部分；T11 / WKGUESB / FHB 跨 bank pilot；同一检查器接口 | 每个 bank 的叶数 / 每叶 / 总 CPU·h / 数据字节 / 信任类对比 |
 
 **验收锚（v2）**：per-leaf 与总 CPU·h **双报**（防止「叶数降了、每叶变贵」）；
@@ -163,12 +170,14 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
 
 ## §7 风险 / UNRESOLVED
 
-- **全箱 Hessian 是核心难点**：Phase 0 已量化——kit 叶级 `ε_H=33–98`（median 57）
-  vs 阈值 13 ⇒ **2.5–7.5×** 是全部剩余缺口；点值路线不 sound；三条 sound 路线
+- **全箱 Hessian 是核心难点**：Phase 0 已量化——kit 叶级 `agg_ratio_H=33–98`
+  （median 57；生成器独立复测 Ox fleet 67.36）vs 阈值 13 ⇒ **2.5–5.2×**；
+  C549 93 节点已到 **17.15（1.32×）**。点值路线不 sound；三条 sound 路线
   (a) 重放 DAG / (b) 点+认证三阶界 / (c) 细分 的成本未定。**唯一剩余风险 =
   生成器能否便宜地造出 ≤13 的箱包络。**
-- **Variant B 的三阶界**：∂³f 的 56 个偏导箱上界未做探针；方向三阶导界是否足够紧
-  未测。
+- **Variant B 的三阶界**：∂³f 的 56 个偏导箱上界未做探针；生成器实测 naive
+  interval-AD 在 35/43 箱域守卫失败、T 膨胀中位 8.3e4；抽样代理只需 8–46 叶
+  ⇒ 若未来出现认证三阶箱上界机制（≤3–7× 真值），B 可重启。
 - **每叶检查成本**：Phase 0 估 Lean ≈74 ms/叶 [EST，未实测 6D]；远低于 4.3 s
   目标。旧引擎 269.61–338.92 s/叶是**旧表示**的 DAG 重放成本，不是新检查器成本；
   6D pilot 必须实测。
@@ -193,6 +202,12 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
 
 ## §9 证据与快照
 
+- **生成器（2026-12-02）**：`~/c17_backup/lane_snapshots/taylor-cert-gen-order2-w1/`
+  （84 文件、0 symlink、SHA 83/83 OK；零 Lean、主仓零改动）。`DELIVERY.md`、
+  `results.tsv`（248 行）、`gen/`、`cert/affine_data.jsonl`（91 条 `CertA`，
+  adapter 对齐 `56311c8e9`）、`cert/taylor_data.jsonl`（8 OK + 35 BLOCKED）、
+  `ADAPTER.md`、`logs/`。关键：C549 `agg_ratio_H=17.15`/0.0815 s/叶；
+  Ox fleet 67.36；B 认证 T 不可达、抽样 8–46 叶。
 - **Phase 0 格式/基准（2026-12-02）**：`~/c17_backup/lane_snapshots/taylor-cert-format-bench-w1/`
   （43 文件、0 symlink、SHA 42/42 OK；零 Lean、主仓零改动）。
   `TAYLOR_CERT_FORMAT.md`、`schema.json`、`results.tsv`（230 行）、`bench/`
