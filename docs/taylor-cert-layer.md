@@ -160,7 +160,7 @@ HOL = **仿射多项式 + 全箱 Hessian 区间余项 + 自适应二分**：
 | 阶段 | 内容 | 验收 / 闸 |
 |---|---|---|
 | **Phase 0**（零 Lean，1–2 周） | **完成（2026-12-02）**：TaylorCert 2.0 格式（A/B 分列、80 字段、schema 对齐 `AffineData`）；`ε_H`/`ε_3` 分扫（230 行结果） | **A: `ε_H ≤13.0` →100 叶**（12→77、14→122）；**B: `ε_3 ≤50`**；现 kit `ε_H=33–98`（median 57）= **2.5–7.5×**；真实 sup → A 7 叶 / B 8 叶；packed **582 B/叶**；check ≈74 ms/叶 [EST]；B 三阶认证 ~1e40× ⇒ 只走 A |
-| **Phase 1**（Lean，3–6 周） | **检查器已完成并落库**（`56311c8e9`）；**C549 单叶端到端 pilot 已完成并落库**（`7b4828c6e`）；**通用 h_mem trace 检查器已落库**（`9f1e6709f`）；**21 通道 Jet trace 已落库**（`69b682f19`：`jetTraceCheck_sound` 完全独立于 `r.J.e_mem`；C549 **全箱** BLOCKED——节点 82 sqrt 依赖爆炸核内证死；点箱 93 节点全过、21 项全含）。**结论：全箱 v/g 语义不可行，kit 的「点值 v/g + 导数膨胀 + 箱 e」S1 语义是必需的** ⇒ 剩余 = **kit S1 checker**（`dVB/dPB/dMul` 区间包含单调性，≈300–500 行）+ `stepX` 引理 + Ox `H_int` 收紧（3× 线已 PASS，子箱线 Ox `UNRESOLVED`）→ `leafCheckWith` 接入 → pilot 族 | 标准三、零 `sorryAx`；pilot 族叶数对比 HOL（整 prep 箱 6,963 叶/3× = ≤20.9k）与 8,608 基线；**若 Variant A 的 sound 下限 >3×，如实报下限与原因，由用户重定目标（AGENTS §7.2）**；总 CPU·h ≤ 当前 1/10；数据 ≤600 B/叶；负控拒绝（含「一致收窄 H + 同步改 slack」必须由 `Valid.e_mem` 拒） |
+| **Phase 1**（Lean，3–6 周） | **检查器已完成并落库**（`56311c8e9`）；**C549 单叶端到端 pilot 已完成并落库**（`7b4828c6e`）；**通用 h_mem trace 检查器已落库**（`9f1e6709f`）；**21 通道 Jet trace 已落库**（`69b682f19`，全箱 BLOCKED 核内证死）；**kit S1 语义检查器已落库**（`421a63dca`：`s1CheckC549`/`s1C549Hmem`/`s1C549Valid`/`s1C549_exists`，**C549 h_mem 首次独立证成**，不消费旧 `e_mem`；checker-only **1.52 s/叶**，full 4.93 s = 1.37× HOL，3× 内）。剩余 = **Ox tags 8/9/11**（C549 不用；Ox 族需要）+ **packed literal hints**（去掉 3.41 s `dataFold`）+ 族 pilot | 标准三、零 `sorryAx`；pilot 族叶数对比 HOL（整 prep 箱 6,963 叶/3× = ≤20.9k）与 8,608 基线；**若 Variant A 的 sound 下限 >3×，如实报下限与原因，由用户重定目标（AGENTS §7.2）**；总 CPU·h ≤ 当前 1/10；数据 ≤600 B/叶；负控拒绝（含「一致收窄 H + 同步改 slack」必须由 `Valid.e_mem` 拒） |
 | **Phase 2**（复用） | 可插拔 affine/Taylor model 高阶多项式部分；T11 / WKGUESB / FHB 跨 bank pilot；同一检查器接口 | 每个 bank 的叶数 / 每叶 / 总 CPU·h / 数据字节 / 信任类对比 |
 
 **验收锚（v2）**：per-leaf 与总 CPU·h **双报**（防止「叶数降了、每叶变贵」）；
@@ -212,6 +212,13 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
 
 ## §9 证据与快照
 
+- **S1 检查器（已落库 `421a63dca`，2026-12-02）**：`lean/Kepler/Text/TaylorCert/S1*.lean`
+  6 文件 1,510 行；`s1check_sound`；C549 `s1C549Hmem`/`s1C549Valid`/`s1C549_exists`
+  独立证成（不消费 `r.J.e_mem`/`SJet.J.e_mem`/`checkNLI_sound`/`hMulN`/`stepMulN`）；
+  A/B 同一区间；7 条 kernel 负控 + semantic narrow。**成本**：checker-only **1.52 s/叶**；
+  full 4.93 s（hint `dataFold` 3.41 s），1.37× HOL 3.606，3× 内。**限制**：tags 8/9/11
+  未支持（Ox 族需要）；C549 tampered `¬h_mem` UNRESOLVED（toy 覆盖）。快照
+  `~/c17_backup/lane_snapshots/taylor-cert-s1-checker-w1/`（28 文件、0 symlink、SHA OK）。
 - **Jet trace（已落库 `69b682f19`，2026-12-02）**：`lean/Kepler/Text/TaylorCert/JetTrace*.lean`
   6 文件 1,637 行；`jetTraceCheck_sound` 完全独立于 `r.J.e_mem`；**C549 全箱失败定位
   节点 82（sqrt）**：节点 19 `0 ± 20.18` → 节点 81 `[-1075.58, 7294.39]`（真值 ≈2719.3），
