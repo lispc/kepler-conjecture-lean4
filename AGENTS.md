@@ -28,7 +28,10 @@
      （442 `nli*` + 1 hLP，398 条未闭子债逐件闭合中，债务实体零新增）、
      `1f3ae93dc`（`sharp-exact-pilot-w1` Phase A，`nliT11_OMKYNLT_3336871894` 锐角点 +
      单调性 + 144 叶 TM-hull 真证）后 **442**
-     （441 `nli*` + 1 hLP，397 条未闭子债逐件闭合中，债务实体零新增）——
+     （441 `nli*` + 1 hLP，397 条未闭子债逐件闭合中，债务实体零新增）、
+     `ecd21a266`（`ox-derive-72-w1`，72 条 Ox declaration 级派生；其中 28 条 alias-only
+     上游 representative 仍 sorry，按用户 2026-12-02 账本口径计入）后 **370**
+     （369 `nli*` + 1 hLP，325 条未闭子债逐件闭合中）——
      最新口径以 `docs/priority-queue.md` 文件头为准）；
   2. 每条公理的陈述是**封闭可判定的地面事实**（无自由变量、无对无限类型的量词），
      进 manifest、可 replay、注明数据源与生成器版本；

@@ -86,14 +86,15 @@ make reprove   # 从零重建 + 审计——Definition of Done
 ——唯一真债；wt1 全量 DC 证书闭合后 2026-11-26 `4bcbd7ad`；此前 wt2A 小模块验收
 2026-11-20 `1ec06b28` 时为 49；AQ 基线 `e4c384e6` 时为 51）。
 **2026-12-02 更新**：现役计数只在 [`docs/priority-queue.md`](docs/priority-queue.md)
-文件头维护一份——SORRIED **442**（声明级，Assembly 442 + Text 0；12-01/02 真证 30 件，
-记账链 472→471→466→465→462→459→457→456→453→445→443→442）。同日 non-LP `True` 回落 DEF-FIX
+文件头维护一份——SORRIED **370**（声明级，Assembly 370 + Text 0；
+记账链 472→471→466→465→462→459→457→456→453→445→443→442→370）。同日 non-LP `True` 回落 DEF-FIX
 退役三条锥外 VACUOUS 影子接口，FHB sym23 归约使 `nliRestFHBVYXZa` 由
 `nliRestFHBVYXZv2a` 派生，3 条 LP 债经 T11 同 id 共享证明闭合，8 条派生闭账
 （3 条 LP `181212899` 反演对 + 5 条 Ox 严格包含），2 条 Kc azim 原子经
 `azimDart → dihY` 几何桥真证（`kc-geom-bridge-w1`），`nliT11_OMKYNLT_3336871894`
-经锐角点 + 单调性 + 144 叶 TM-hull 真证（`sharp-exact-pilot-w1`）；
-文件桩口径为 439（439 + 3 = 验收锥 442）；
+经锐角点 + 单调性 + 144 叶 TM-hull 真证（`sharp-exact-pilot-w1`），72 条 Ox
+经 `ox-derive-72-w1` 派生（其中 28 条 alias-only，上游 representative 仍 sorry，
+按用户 2026-12-02 账本口径计入）；文件桩口径为 367（367 + 3 = 验收锥 370）；
 上文 48 条是 2026-11-26/27 时点快照，按历史读。
 
 **终局标准（用户 2026-11-06 裁决，见 `AGENTS.md` §1）**：不比 Flyspeck/Isabelle 更差——
