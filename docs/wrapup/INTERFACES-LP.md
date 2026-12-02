@@ -10,6 +10,7 @@
 > （2026-11-18）。
 
 > **2026-12-02 更新（LP 生产路径；数字以 pq/快照为准）**：
+> - **落库（2026-12-02 完成）**：LP 栈 5 层 **42 文件**已落库——LP-SEM 16 `c3f532d2f`、lp-packed 5 `b81f75cba`、data-leaf 5 `541f15ea4`、generic-sound 2 `4c8d95843`、align-share 14 `ac9690975`；每层模块岛编全 rc=0，关键 `_sound`/`soundSp`/`soundRM2` 均标准三，根面 589 行 sha `b2b6ebff…` 逐字节不变，atlas `--check` PASS（367+3=370、496=325+171）。**最终 P7 叶 = generic-sound（data-leaf 压缩数据 + `TermX.soundSp`）**；`alignRM2`/`soundRM2` 为 standalone，尚未接入 P7；未接线 `nliLpIneqs`/hLP，SORRIED 370 不变。
 > - **数据来源**：原版 `formal_lp` 39 个 `.dat`（423.7 MB = 19,715 图/43,078 终端）可直导；`lp-dat-direct-w1` 1,134/1,134 抽样 PASS，bound 终端零求解 + lnsum 行。
 > - **检查器**：`lp-sparse-packed-checker-w1` O(nnz) 稀疏 + 单 `Nat` packed，4 终端 5.9–58.4× wall / 37–145× olean；全库投影 **41–55 CPU·h / 1.8–2.2 GB**（`lp-dat-fleet-w1` 实测投影 51.3 CPU·h，全量 2,774/42,889 暂停）。
 > - **语义桥**：`lp-semantic-bridge-full-w1` **146/146 桥外族** PASS（不是 62）；7 终端 p3–p6 PASS；p7/MED/H7 由 `lp-packed-bridge-p7-w1` packed 闭合（`decide` 7.8–8.1 s/6 GB；证明叶 60–72 s/12–14 GB/61 KB）；p7 终端级 dense 仍 RESOURCE-PAUSED。
