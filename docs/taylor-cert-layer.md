@@ -11,6 +11,12 @@
 > 单位错约 103–266×）。旧文的「8,608 = HOL 445×」同因作废。证据
 > `~/c17_backup/lane_snapshots/taylor-cert-hol-t1-w1/`（`PARITY_CARD.md` §E、
 > `SPEC_NOTE.md` §C）。
+>
+> **Phase 0 已收线（2026-12-02，`taylor-cert-format-bench-w1`）**：Variant A 的
+> ≤100 叶阈值 = **`ε_H ≤ 13.0`**；现 kit 叶级 `ε_H = 33–98`（median 57）⇒ 全部
+> 工程缺口 = **2.5–7.5× 的 Hessian 包络紧度**；真实逐项 sup 包络只需 ~5.46（根）/
+> ~2（叶）⇒ 7 叶。Variant B 当前不可行（三阶认证 ~1e40× 超阈）。格式 packed
+> **582 B/叶**。详见 §2.8 与 §5。
 
 ## §1 一句话
 
@@ -48,10 +54,20 @@
 5. **oracle 72 叶只是上限探针，不是 parity 目标**：它把二阶数据理想化；若把
    点 Hessian 代入 HOL 的 `err` 公式则**不 sound**；若用二次多项式 + 三阶余项，
    那是另一个定理（Variant B）。72 叶证明「10×+ 在表示层可达」，但不能当验收锚。
-6. **两条朴素收紧已失败**：order-3 Taylor root `max|e₃|=2.05e41`；符号微分 AST +
-   二阶 kit `max|e_grad|=1.12–1.58e7`。⇒ 必须换数据表示，不是再加一阶机制。
+6. **两条朴素收紧已失败**：order-3 Taylor root `max|e₃|=2.05e41`（**注**：该数来自
+   旧引擎；其 `third_deriv.py` 的 T 通道已发现 bug——`mul` 双计 6 个交叉项、`inv`
+   末项符号错，T 值偏大 4.53×；修正后仍 ~4e40 量级，B 的 NO-GO 不变，但后续引用
+   三阶数据必须用 Phase 0 的 `bench/ad3.py`）；符号微分 AST + 二阶 kit
+   `max|e_grad|=1.12–1.58e7`。⇒ 必须换数据表示，不是再加一阶机制。
 7. **跨 bank 复用**：T11 Hessian 通道占 kernel 99.5%；WKGUESB branch cert 的
    fat/λ 是二阶数据；FHB γ4；ZTG/QITNPEA 二阶模型。这不是 Ox 单族优化，是共用工具。
+8. **Phase 0 实测（2026-12-02，`taylor-cert-format-bench-w1`）**：Variant A 的
+   ≤100 叶阈值 **`ε_H ≤13.0`**（13→100、12→77、14→122）；现 kit 叶级
+   `ε_H = 33–98`（median 57，201 叶）⇒ **2.5–7.5×** 是全部剩余工程缺口；
+   真实逐项 sup 包络根 ~5.46 / 叶 ~2 ⇒ **7 叶**（safety 2.0 时 16）。
+   Variant B 需 `ε_3 ≤50`，但三阶认证 ~1e40× 超阈（HOL 无三阶机制）⇒ 只走 A。
+   数据 **582 B/叶 packed**（1.16× 500 B 下界）；每叶 check ≈74 ms Lean [EST]，
+   远低于 4.3 s 目标。
 
 ## §3 HOL 的路线
 
@@ -92,6 +108,9 @@ HOL = **仿射多项式 + 全箱 Hessian 区间余项 + 自适应二分**：
 
 - 最小内容 = 80 个有理数（12+6+6+2+12+42）；现 `Jet` 存满 6×6 矩阵时按 110
   记口径（15 个上三角项是死字段）。两种编码必须显式选择，不得混用。
+- **编码**：共享二进标度 `2^-48`（56 bit/数）⇒ Variant A **582 B/叶 packed**
+  （1.16× 500 B 内容下界；JSON 2,957 B/叶）；schema 字段名与已落库
+  `AffineData{c,w,fint,gint,Hint}` 逐字对齐（`56311c8e9`）。
 - Variant B 另带二次项系数与**三阶余项界** `ε_3`；该字段无 HOL 对应，登记
   `NO-COUNTERPART`。
 - **生成器**：C / Python（`mpmath` / `flint`）算紧数据；发射 Lean 可读的 packed
@@ -124,8 +143,8 @@ HOL = **仿射多项式 + 全箱 Hessian 区间余项 + 自适应二分**：
 
 | 阶段 | 内容 | 验收 / 闸 |
 |---|---|---|
-| **Phase 0**（零 Lean，1–2 周） | 证书格式规范（Variant A/B 分列）；Python 生成器原型；在 700-node AD 上**分开**扫 `ε_H`（Hessian **箱**包络宽度）与 `ε_3`（三阶余项）→ 叶数曲线 | 格式规范 + 基准表；给两个变体各自的 ≤100 叶阈值（或 sound 下限 + 原因）；数据 ≤600 B/叶；每叶 check wall 目标 ≤4.3 s（3× OXLZLEZ 3.606）；不写 Lean |
-| **Phase 1**（Lean，3–6 周） | `TaylorCert` 检查器 + `soundness`；**Variant A 实例**；`leafCheckWith` 接入；Ox pilot 族 | 标准三、零 `sorryAx`；pilot 族叶数对比 HOL（中位 199 叶/语句箱）与 8,608 基线；**若 Variant A 的 sound 下限 >100 叶，如实报下限与原因，由用户重定目标（AGENTS §7.2）**；总 CPU·h ≤ 当前 1/10；数据 ≤600 B/叶；负控拒绝 |
+| **Phase 0**（零 Lean，1–2 周） | **完成（2026-12-02）**：TaylorCert 2.0 格式（A/B 分列、80 字段、schema 对齐 `AffineData`）；`ε_H`/`ε_3` 分扫（230 行结果） | **A: `ε_H ≤13.0` →100 叶**（12→77、14→122）；**B: `ε_3 ≤50`**；现 kit `ε_H=33–98`（median 57）= **2.5–7.5×**；真实 sup → A 7 叶 / B 8 叶；packed **582 B/叶**；check ≈74 ms/叶 [EST]；B 三阶认证 ~1e40× ⇒ 只走 A |
+| **Phase 1**（Lean，3–6 周） | **检查器已完成并落库**（`56311c8e9`：`tmCheckA`/`tmCheckA_sound`，10 条 axioms 标准三）；剩余 = **C549 93 节点叶的 `H_int` 全箱生成器探针**（目标 `agg_ratio_H ≤13`）→ `leafCheckWith` 接入 → Ox pilot 族 | 标准三、零 `sorryAx`；pilot 族叶数对比 HOL（中位 199 叶/语句箱）与 8,608 基线；**若 Variant A 的 sound 下限 >100 叶，如实报下限与原因，由用户重定目标（AGENTS §7.2）**；总 CPU·h ≤ 当前 1/10；数据 ≤600 B/叶；负控拒绝（含「一致收窄 H + 同步改 slack」必须由 `Valid.e_mem` 拒） |
 | **Phase 2**（复用） | 可插拔 affine/Taylor model 高阶多项式部分；T11 / WKGUESB / FHB 跨 bank pilot；同一检查器接口 | 每个 bank 的叶数 / 每叶 / 总 CPU·h / 数据字节 / 信任类对比 |
 
 **验收锚（v2）**：per-leaf 与总 CPU·h **双报**（防止「叶数降了、每叶变贵」）；
@@ -144,13 +163,17 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
 
 ## §7 风险 / UNRESOLVED
 
-- **全箱 Hessian 是核心难点**：点值路线不 sound；三条 sound 路线 (a)/(b)/(c) 的
-  成本未定；(b) 需要认证三阶界（HOL 无此机制）。
+- **全箱 Hessian 是核心难点**：Phase 0 已量化——kit 叶级 `ε_H=33–98`（median 57）
+  vs 阈值 13 ⇒ **2.5–7.5×** 是全部剩余缺口；点值路线不 sound；三条 sound 路线
+  (a) 重放 DAG / (b) 点+认证三阶界 / (c) 细分 的成本未定。**唯一剩余风险 =
+  生成器能否便宜地造出 ≤13 的箱包络。**
 - **Variant B 的三阶界**：∂³f 的 56 个偏导箱上界未做探针；方向三阶导界是否足够紧
   未测。
-- **每叶检查成本**：现 269.61–338.92 s/叶 vs 目标 ≤4.3 s（75–242× gap）；
-  若 `tmCheck` >4.3 s/叶，叶数收益会被吃掉。
-- **数据总量**：600 B/叶 × 42,889 终端（或 378 族 × ~100 叶）的 olean/源字节未定。
+- **每叶检查成本**：Phase 0 估 Lean ≈74 ms/叶 [EST，未实测 6D]；远低于 4.3 s
+  目标。旧引擎 269.61–338.92 s/叶是**旧表示**的 DAG 重放成本，不是新检查器成本；
+  6D pilot 必须实测。
+- **数据总量**：582 B/叶 × 100 叶 × 378 族 ≈ **22 MB**（Variant A）；olean/源字节
+  预算未定。
 - **atan / 三角点值的紧有理 enclosure**：位数/误差未定。
 - **分裂/舍入口径**：ML 生产用父中心上取整中点；legacy C 用 double 中点；两者
   不得混用；路径 replay 必须同一种算术。
@@ -170,6 +193,13 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
 
 ## §9 证据与快照
 
+- **Phase 0 格式/基准（2026-12-02）**：`~/c17_backup/lane_snapshots/taylor-cert-format-bench-w1/`
+  （43 文件、0 symlink、SHA 42/42 OK；零 Lean、主仓零改动）。
+  `TAYLOR_CERT_FORMAT.md`、`schema.json`、`results.tsv`（230 行）、`bench/`
+  （`ad3.py`/`verify_ad3.py`/`sweep.py`/`sup_profile.py`/`ideal_tree.py`/
+  `kit_ratio.py`/`emit_cert.py`/`check_cert.py`）、`out/` 三张样本证书。
+  **关键实测**：A 阈值 `ε_H≤13`、kit 33–98、真实 sup → 7 叶、582 B/叶、
+  B 三阶 ~1e40× 超阈；`third_deriv.py` ERRATA 见 Evidence §E2。
 - **Lean 检查器（已落库 `56311c8e9`，2026-12-02）**：`lean/Kepler/Text/TaylorCert/`
   7 模块 1,388 行（`Expr`/`Box`/`Data`/`Check`/`Affine`/`Toy`/`ToyTrans`）。
   Variant A = `AffineData` + `tmCheckA_sound`（`ValidA.h_mem` 承担全箱 Hessian）；
