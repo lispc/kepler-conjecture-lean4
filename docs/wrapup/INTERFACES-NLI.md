@@ -8,6 +8,13 @@
 > 来源：`nli-campaign.md`（§1–§10）、`Kepler.Assembly` 源、`capstone-probe-w1`
 > （2026-11-27，条件 capstone = 585 native + 标准三）。
 
+> **2026-12-02 更新（计数以 pq 为准）**：SORRIED **370**（Assembly 370 + Text 0）、
+> 文件桩 **367**、open 子债 **325**（107 Ox + 117 LP + 76 T11 + 25 Kc）、closed **171**；
+> `ox-derive-72-w1` 已闭 72 条 Ox（28 alias-only，按用户账本口径）。
+> 下文的 **47 条/六分量开放数**是 2026-11-27 时点快照，作为结构索引仍有效，
+> **计数勿引用**；Ox 当前结构、S2a 689 槽/378 族、T11 76 open=35 模板+41 直挂、
+> 前 10 快赢与 Batch A/B/C 见 `docs/nli-campaign.md` §0.0 与 pq。
+
 ---
 
 ## 1. NLI 在主定理里的位置

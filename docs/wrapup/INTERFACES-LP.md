@@ -9,6 +9,13 @@
 > （2026-10-12）、`lp-w6-coverage-scout`（2026-10-23）、`lp-dual-representation-audit-w1`
 > （2026-11-18）。
 
+> **2026-12-02 更新（LP 生产路径；数字以 pq/快照为准）**：
+> - **数据来源**：原版 `formal_lp` 39 个 `.dat`（423.7 MB = 19,715 图/43,078 终端）可直导；`lp-dat-direct-w1` 1,134/1,134 抽样 PASS，bound 终端零求解 + lnsum 行。
+> - **检查器**：`lp-sparse-packed-checker-w1` O(nnz) 稀疏 + 单 `Nat` packed，4 终端 5.9–58.4× wall / 37–145× olean；全库投影 **41–55 CPU·h / 1.8–2.2 GB**（`lp-dat-fleet-w1` 实测投影 51.3 CPU·h，全量 2,774/42,889 暂停）。
+> - **语义桥**：`lp-semantic-bridge-full-w1` **146/146 桥外族** PASS（不是 62）；7 终端 p3–p6 PASS；p7/MED/H7 由 `lp-packed-bridge-p7-w1` packed 闭合（`decide` 7.8–8.1 s/6 GB；证明叶 60–72 s/12–14 GB/61 KB）；p7 终端级 dense 仍 RESOURCE-PAUSED。
+> - **数据叶压缩（新层，正交于 b2/稀疏 checker）**：`lp-data-leaf-pack-w1` 方案 C，P7 数据叶 **11.53 MB→45,888 B（Data）/86,952 B（Core+Data）**；全库 **5.82 GB 数据侧 / 9.21 GB 含证明叶**（现状 494 GB；b2 后的 17 GB 口径是证书层，不含语义元数据）。b2 单叶 49×、稀疏 checker 与数据叶压缩是三层，可叠加。
+> - **未接线**：`nliLpIneqs`/hLP 未动，SORRIED 不变；下一步 = 189 infeasible + 42,889 bound generator（pinned 片 + 冻结桥）+ LP id-binding。
+
 ---
 
 ## 1. LP 在主定理里的位置

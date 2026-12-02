@@ -144,3 +144,9 @@
    （max 0.00666），fat_c 34/40 非空 PASS、6/40 marginal FAIL（max 2.271）。
 
 > 用户 2026-12-02 明批「按你建议发」= 采纳本修订（选项 2）。任何使用必须引用本节。
+
+## §10 2026-12-02 性能对齐状态注
+
+- **WKGUESB**：支级证书冻结为 **pilot/R&D**，不继续完整 recut；D1 对 err-zero 下界 **4.09× OVER-BAND** 已记录，不做 P1/P2/P3 消除投资（用户 2026-12-02 裁决）。
+- **T11 同叶数**：A1（round 中间量）FAIL——A1a 1.51× 更慢、A1a′ 仅 −14%；Q1 常量 box → 4.78 s，**76% kernel 是 box 重复求值**。A2（证书携带导数通道）成本 GO **5.5–6.8×**（kernel 17.3→2.8 s），但一阶紧度 NO-GO（root `V.lo=−0.3464`，丢 0.57 裕度）⇒ 精确 Hessian 仍必要；混合证书 pilot 在飞。**Tsk 同机 22.9–34.9× 的差距尚未闭合**。
+- **LP**：数据叶压缩（`lp-data-leaf-pack-w1`）方案 C PASS：P7 **11.53 MB→45,888 B（Data）/86,952 B（Core+Data）**，全库 **5.82 GB 数据侧/9.21 GB 含证明**。它与此前的 b2 单叶 packed（49× olean）、`lp-sparse-packed-checker`（5.9–58.4× wall/37–145× olean）是**正交层**：证书/检查器 + 语义元数据，可叠加；全库从 recon 的现状 494 GB 降到 9.21 GB。
