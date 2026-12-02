@@ -153,7 +153,7 @@ HOL = **仿射多项式 + 全箱 Hessian 区间余项 + 自适应二分**：
 | 阶段 | 内容 | 验收 / 闸 |
 |---|---|---|
 | **Phase 0**（零 Lean，1–2 周） | **完成（2026-12-02）**：TaylorCert 2.0 格式（A/B 分列、80 字段、schema 对齐 `AffineData`）；`ε_H`/`ε_3` 分扫（230 行结果） | **A: `ε_H ≤13.0` →100 叶**（12→77、14→122）；**B: `ε_3 ≤50`**；现 kit `ε_H=33–98`（median 57）= **2.5–7.5×**；真实 sup → A 7 叶 / B 8 叶；packed **582 B/叶**；check ≈74 ms/叶 [EST]；B 三阶认证 ~1e40× ⇒ 只走 A |
-| **Phase 1**（Lean，3–6 周） | **检查器已完成并落库**（`56311c8e9`）；**C549 单叶端到端 pilot 已完成并落库**（`7b4828c6e`：`ValidA`/`tmCheckA`/同陈述，`e_mem` 0 行缺口，14 条 axioms 标准三）；**C549 全箱探针已完成**（`agg_ratio_H=17.15`，差 1.32×）；剩余 = concrete cert 独立检查成本（不等旧 `dSlackOk`）与 Ox `H_int` 收紧（67.36→≤20 或 ≤13）→ `leafCheckWith` 接入 → pilot 族 | 标准三、零 `sorryAx`；pilot 族叶数对比 HOL（整 prep 箱 6,963 叶/3× = ≤20.9k）与 8,608 基线；**若 Variant A 的 sound 下限 >3×，如实报下限与原因，由用户重定目标（AGENTS §7.2）**；总 CPU·h ≤ 当前 1/10；数据 ≤600 B/叶；负控拒绝（含「一致收窄 H + 同步改 slack」必须由 `Valid.e_mem` 拒） |
+| **Phase 1**（Lean，3–6 周） | **检查器已完成并落库**（`56311c8e9`）；**C549 单叶端到端 pilot 已完成并落库**（`7b4828c6e`）；**通用 h_mem trace 检查器已落库**（`9f1e6709f`：`traceCheck_sound` + `h_mem_of_traces`/`shared`，toy `x³+1` 端到端，91 节点 0.78 s，独立于 `r.J.e_mem`）；**C549 Jet 通道 A/B BLOCKED**（`c549Cert.nodes` 是 v/g/e 21 通道，无 per-node 区间证书；`dMul` 加权、`inv/sqrt/atan` 守卫；标量 trace 只覆盖 v）⇒ 剩余 = **Jet 通道 trace 或生成器 per-node 区间格式** + Ox `H_int` 收紧（67.36→≤20 或 ≤13）→ `leafCheckWith` 接入 → pilot 族 | 标准三、零 `sorryAx`；pilot 族叶数对比 HOL（整 prep 箱 6,963 叶/3× = ≤20.9k）与 8,608 基线；**若 Variant A 的 sound 下限 >3×，如实报下限与原因，由用户重定目标（AGENTS §7.2）**；总 CPU·h ≤ 当前 1/10；数据 ≤600 B/叶；负控拒绝（含「一致收窄 H + 同步改 slack」必须由 `Valid.e_mem` 拒） |
 | **Phase 2**（复用） | 可插拔 affine/Taylor model 高阶多项式部分；T11 / WKGUESB / FHB 跨 bank pilot；同一检查器接口 | 每个 bank 的叶数 / 每叶 / 总 CPU·h / 数据字节 / 信任类对比 |
 
 **验收锚（v2）**：per-leaf 与总 CPU·h **双报**（防止「叶数降了、每叶变贵」）；
@@ -204,6 +204,14 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
 
 ## §9 证据与快照
 
+- **h_mem trace 检查器（已落库 `9f1e6709f`，2026-12-02）**：`lean/Kepler/Text/TaylorCert/Trace*.lean`
+  6 文件 1,434 行；`traceCheck_sound`、`h_mem_of_traces`/`h_mem_of_shared_trace`/
+  `validA_of_traces`；toy `x³+1` 端到端（`h_mem` 独立于 `r.J.e_mem`）；13 条结构性负控 +
+  `narrowNotValid` 语义负控。91 节点 typecheck 425 ms / 增量 0.78 s / olean 883 KB；
+  `maxRecDepth 8000` 仅 elaboration。**C549 Jet 通道 A/B BLOCKED**（v/g/e 21 通道、
+  `dMul` 加权、`inv/sqrt/atan` 守卫、标量 trace 只覆盖 v）⇒ 需 Jet 通道 trace 或
+  per-node 区间格式。快照 `~/c17_backup/lane_snapshots/taylor-cert-hmem-trace-w1/`
+  （29 文件、0 symlink、SHA OK）。
 - **C549 单叶 pilot（已落库 `7b4828c6e`，2026-12-02）**：`lean/Kepler/Text/TaylorCert/PilotC549.lean`
   （384 行纯新增）；`ValidA` 从 Lean 侧根 jet 构造（不读 JSONL），`tmCheckA=true`，
   `tmCheckA_sound` 得同 `C549NLI0.leaf_pos` 陈述；`e_mem` 由 `r.J.e_mem` 搬运（0 行缺口）；
