@@ -289,6 +289,22 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   1,601,434）；② 「372.5 CPU·s/叶」= 每语句箱成本，每 pass 叶 1.402–3.606 s；
   ③ 「二阶数据按点算」错，Hessian 是全箱；④ 「order-2 Taylor model」措辞错，
   多项式部分是仿射；⑤ oracle 72 叶不是同对象，不能当 parity 目标。
+- **packed checker（2026-12-02，未落库；规则层 soundness 未闭）**：快照
+  `~/c17_backup/lane_snapshots/taylor-cert-packed-checker-w1/`（26 文件、0 symlink、
+  SHA 26/26 OK；patch 7 文件 1,811 行 `git apply --check` PASS，主仓 tracked 零改动）。
+  **实测（Ox `vol_t` 93 节点切片，同机同口径）**：packed `pCheck` **0.797 s/叶** vs
+  S1 QI `s1check` **19.08 s/叶** = **23.9×**（10–50× 目标内）；固定 import ≈3.4 s；
+  16 叶 16.15 s/8.59 GB。**投影**：8.6 ms/节点 ⇒ 432 节点 **3.7 s/叶**（10.8 s
+  3× 线内 2.9×、≈1.03× HOL 3.606）；再叠 CSE 432 ≈2.1 s（0.58× HOL）。
+  **已证（标准三、零 sorryAx）**：`PackedArith`（PInt/PQI 2^-48、外向舍入、
+  `covers_roundQI_p`）、`PackedOps`（add/neg/sub/mul、min4/max4 单调）、`PackedJet`
+  （PJet、packed dSum2/dErr/dInfl/dVB/dPB 对 kit 包含）、`PackedRule`（tag 0–4
+  packed；tag 7 per-cert 字面表；5/6/8/9/10/11 委派 `evalStep` + 外向重打包）、
+  `PackedNeg`（6 kernel 负控 + 4 正控）。**UNRESOLVED（未声称 `ValidA.h_mem`）**：
+  规则层 `wfP` 保持、`coversJet_pMulJet`（~120 行）、**权重桥 `wp ≥ w`（非二进宽度，
+  主缺口，~50 行）**、`pFold → nliCheckWith` 归约（~60 行）、`lit7` 守卫（1 行）⇒
+  约 250 行；**C549 节点 82 委派 sqrt FAIL**（kit `dSqrtOK` 对 packed 前缀宽几 ulp
+  即破），需 SF 放宽 / packed sqrt + 精确守卫 / 按 packed fold 重发括号。
 - Ox S2a / P0：`~/c17_backup/lane_snapshots/ox-s2a-box1-rescan-w1/`
   （`rescan.tsv`、`rescan_signatures.tsv`、`out/` 4 张叶表）。
 - HOL 叶引擎：`~/c17_backup/lane_snapshots/ox-hol-faithful-engine-w1/`
