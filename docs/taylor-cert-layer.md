@@ -334,6 +334,10 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   428 vs 6,139 行/叶（0.070×）、olean 0.065×、wall 0.80×、RSS 1.10×；221 叶外推
   **1.51 vs 1.89 h、77.8 vs 1,197 MB**。6 负控；全部标准三、零 sorryAx。剩余假设
   均为真证明（19 jet 字面/遍 + 盒几何）；最小再收紧 = `dMatan9` 结构化。
+  **ERRATA/NO-GO（`wt1-full-reemission-w1`，2026-12-03）**：上述 428 行/0.070×/
+  0.80×/1.51 h 是**边际成本**（pilot import 了 landed leaf）；原位自包含替换实测
+  **0.79× 行 / 0.85× olean / 1.22× wall**（221 叶 61.5 万行 / ~649 MB / ~2.46 h），
+  不安装。要回 0.07× 需通用 matan/Dlt 字面量检查器（新 tracked 层，DEF-FIX）。
 - **packed T11 探针（2026-12-03，已落库 `d884256b7`）**：packed `pCheck` 2^-96
   接受 T11 `1_1_1` 149 节点（tags 0–7/10，无 8/9/11，`pjWfB` 不触发）；
   `t11PackedValid_exists` 与 `NliT11.t11Exists` 逐字同型、标准三。但
