@@ -6,6 +6,8 @@
 >
 > ## 状态更新
 >
+> - **2026-12-02（`taylor-cert-tighten-w1` 收线：整 prep 箱 3× 线 **已 PASS（k=0 kit）**；子箱线 C549 PASS、Ox UNRESOLVED）**：整箱口径 8,608/族 = **1.24×** HOL 6,963；378 族 3.25M vs 1.60M = **2.03×** ⇒ **不需要更紧的 H**。子箱 ≤100 叶线：**C549 PASS**（细分 k=1 **9.691 @0.095 s/叶**，slack 0.253934→0.375281）；**Ox 未达**（TM k=3 17.683/max 25.819 @35.0 s/叶；kit union k=4 31.257 @8.53 s/叶；**无 sound 路线 ≤1 s/叶 且 ≤13**）。naive T 1e3–1e5×、N/D 丢相消 738,654 @16.6 s/叶，均不可用。认证缺口：(b) cover+子箱 `e_mem` < (c) TM replay/manifest < (a) N/D 重放。判词 `UNRESOLVED`（当前表示/引擎/预算；非数学 NO-GO）；下一步 R&D（未实现）= QTM / 单 build 仿射 TM / float64 外向区间。实时数字以 pq 为准。
+>
 > - **2026-12-02（`taylor-cert-hmem-trace-w1` GO：通用 trace 检查器 1,434 行，91 节点 0.78 s；C549 Jet 通道 A/B BLOCKED）**：落库 `9f1e6709f`：`traceCheck_sound` + `h_mem_of_traces`/`h_mem_of_shared_trace`/`validA_of_traces`；toy `x³+1` 端到端，`h_mem` 独立于 `r.J.e_mem`；13 条 `traceCheck=false` + `narrowNotValid`（一致收窄 H + 同步改 slack，补 pilot 缺口）；91 节点 typecheck 425 ms / 增量 0.78 s / olean 883 KB（`maxRecDepth 8000` 仅 elaboration）；17 条 axioms 标准三。**C549 A/B BLOCKED（精确定位）**：`c549Cert.nodes` 是 Jet v/g/e 21 通道，无 per-node 输出区间证书；`dMul cert.wq` 宽度加权、`inv/sqrt/atan` 带守卫；标量 `Trace` 只覆盖 v ⇒ 需 **Jet 通道 trace** 或生成器 per-node 区间格式。这是下一块拼图；不伪造、不消费旧 `e_mem`。
 >
 > - **2026-12-02（`taylor-cert-pilot-w1` GO：C549 单叶端到端、零新信任、`e_mem` 0 行缺口；成本与旧叶同量级）**：`PilotC549.lean` 384 行纯新增（落库 `7b4828c6e`）：`ValidA` 从 Lean 侧根 jet 构造，`tmCheckA=true`，`tmCheckA_sound` 得同 `C549NLI0.leaf_pos` 陈述；`e_mem` = `r.J.e_mem`（`fold_sound` / `SJet` 字段，0 行缺口）；`pilotSlack_eq` = `0.25393418331904016`；6 条负控；14 条 axioms 标准三/`[propext]`。成本 22.39 s/6.87 GB/olean 322 KB vs 叶 9.35 s/6.69 GB/1.28 MB；**证书本体 ≈4.3 s 与旧叶同量级；`pilotCheck` 用旧 `dSlackOk` 搬运，不是独立净成本**——净成本要等 concrete cert + h_mem trace。实时数字以 pq 为准。
