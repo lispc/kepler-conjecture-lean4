@@ -58,6 +58,7 @@ import Kepler.Nli.Banks.Tsk.PackIneqBiefjhuClose
 --（6,612 叶证书树 + PosTree 覆盖树，全标准三）闭合下方 `nliTskXLLIPLS`。
 import Kepler.Nli.Banks.Tsk.PackIneqTskXLLIPLSClose
 import Kepler.Text.TameLp
+import Kepler.Text.TaylorCert.Hl23Root
 import Kepler.Text.TameLpPerimeter
 import Kepler.Assembly.GoodListDefs
 import Kepler.Assembly.GoodListAll
@@ -734,7 +735,8 @@ theorem nliTskGXSA : bank_TSKAJXYGXSA := Kepler.NliBanks16.bank_TSKAJXYGXSA_prov
 `bank_TSKAJXYIYOUOBFsharpv2`，盒 [2hplus,√8]×[2,2.001]²×[2,2hmin]×
 [2,2.001]²）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliTskIYOUOBFsharpv2 : bank_TSKAJXYIYOUOBFsharpv2 := sorry
+theorem nliTskIYOUOBFsharpv2 : bank_TSKAJXYIYOUOBFsharpv2 :=
+  Kepler.Text.Hl23Root.hl23_bank
 
 /-- 1b 3/10：HOL ineq entry `TSKAJXY-IYOUOBF sym`（ineq.hl:223；PA21
 `bank_TSKAJXYIYOUOBFsym`，盒 [2hplus,√8]×[2.001,2hmin]×[2,2hmin]⁴，析取
