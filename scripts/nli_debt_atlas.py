@@ -21,19 +21,20 @@
 产物 `docs/nli-debt-atlas.tsv`（默认只写 open 行 = 当前 `:= sorry`）：
     declaration  family  subdebt_seq  registry_id  status  file_line  engine_tag
 
-口径注意（2026-12-03 `iyouobf-hl23-assembly-w1` 后，文件桩数比验收锥少 3）：
-- 本台账 = 36 `nliRest*` + 3 `nliTsk*` + 2 条真实 `*Ids` 桩 + 324 未闭子债
-  = **365**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；rest 22
+口径注意（2026-12-03 `qitnpea-rad2-terminal-close-w1` 后，文件桩数比验收锥少 3）：
+- 本台账 = 35 `nliRest*` + 3 `nliTsk*` + 2 条真实 `*Ids` 桩 + 324 未闭子债
+  = **364**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；rest 22
   `nliRestFHBVYXZa` 已由 rest 23 派生真证（`52002892`），不再是桩；
-- pq 文件头 **368** = 36 rest + 3 tsk + **4 直挂** + 324 未闭子债 + **1 hLP**。
+  `nliRestQITNPEA1_1_2` 已真证并接线（`c9b00f80c`）；
+- pq 文件头 **367** = 35 rest + 3 tsk + **4 直挂** + 324 未闭子债 + **1 hLP**。
   4 直挂与 hLP 的证明体不是 `:= sorry`（直挂由子债装配；hLP 是 `:= by sorry`），
   不在文件直挂桩普查内；两条真实 `*Ids`（LP/Kc）是桩。
   因此 `文件桩数 + 3 = pq SORRIED`，成员集合不同、总额也不应再强行相等。
 
 自检刹车（任一失败：打印差值、**不写文件**、退出码 1）：
-- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 365 = Nli.lean 340 +
+- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 364 = Nli.lean 339 +
   KcSplit 25）；
-- open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 368；
+- open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 367；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
 - split_map 行数 == 496，且 496 = 324 open 子债 + 172 closed 子债；
 - 172 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 34 T11 具名 + 10 LP + 5 Kc」且这些声明
@@ -44,7 +45,7 @@
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（365 open + 172 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（364 open + 172 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -717,12 +718,12 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
 
     top_stubs = stub_names - {r.subdebt for r in split_rows}
     top_fam = Counter(family_of(n) for n in top_stubs)
-    # 非子债桩 = 36 rest + 3 Tsk + 2 条真实 `*Ids`（LP/Kc）。
-    expect_top = Counter({"rest": 36, "Tsk": 3, "LP": 1, "Kc": 1})
-    if len(top_stubs) != 41 or top_fam != expect_top:
+    # 非子债桩 = 35 rest + 3 Tsk + 2 条真实 `*Ids`（LP/Kc）。
+    expect_top = Counter({"rest": 35, "Tsk": 3, "LP": 1, "Kc": 1})
+    if len(top_stubs) != 40 or top_fam != expect_top:
         raise SystemExit(
             f"ERROR: 非子债桩 {len(top_stubs)} / 族分布 {dict(top_fam)} 漂移"
-            f"（期望 41 / {dict(expect_top)}；Ids 说明见脚本头）"
+            f"（期望 40 / {dict(expect_top)}；Ids 说明见脚本头）"
         )
     # 两条顶桩必须恰是真实 `*Ids`（防止同名族顶债漂移顶替）。
     for fam in ("LP", "Kc"):
@@ -942,7 +943,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(
         f"top-level stubs: {stats['top_stubs']} {stats['top_fam']}"
-        "  (36 rest + 3 Tsk + 2 real *Ids)"
+        "  (35 rest + 3 Tsk + 2 real *Ids)"
     )
     print(
         f"atlas rows: {stats['rows']} (open {stats['open_rows']},"
