@@ -270,6 +270,19 @@ RC=0 但产物不写。复验时先 `ls -l <olean>` 再谈通过。
 delegated（`PackedAtanTight`/`PackedRuleXTight`，`4744a38f1`）。误判代价：
 route A premise 作废（413→763 节点、≈12.7 s/叶）。
 
+**PR-77 性能投影的单位必须是「Lean cert 叶」：HOL pass/cell 数 ≠ Lean 覆盖叶**
+（2026-12-03 `ox-ribcyxu-9disj-scout-w1` 实证）：RIBCYXU 的 **21,133** 是 HOL
+96 片 interval bank 的 **pass 箱数**（`ineqs1.txt:5794-5889`），不是 Lean 覆盖
+叶；`21,133 × 10.96 s = 58.7 CPU·h` 与 `21,133 × 172.85 s = 1,014.7 CPU·h`
+都是单位混乘。真实 Lean 锥覆盖 N≈4,073–5,002 cert 叶（待收敛），packed
+12.2–15.2 CPU·h、per-leaf 4.12×，exact 149–240 h。另 `rcyd-close-w1` 的
+「19k 叶/127 CPU·h」是 3,600 s 截断快照：18,570 accepted 只覆盖 3.666% 体积，
+全盒 ≥5.06e5 叶 ≈3,370 h。**规则**：任何 `N × s/叶` 投影前先钉
+① 单位 = Lean cert 叶（不是 HOL pass/cell/箱）；② 覆盖体积=1 或给出
+未覆盖份额；③ 检查截断/checkpoint 是否只覆盖子域；HOL pass 数只能作分母
+对照。跨表示常数同样要复核：`γ4/2>0.0057` 在 RIBCYXU 盒为假
+（min 4.1169e-5，与 QITNPEA 差 139×），不得跨族搬用。
+
 ## B. 陈述与审计纪律
 
 **PR-7 grep 命中 ≠ 声明**：同名符号可能只在注释/排期注记里（2026-11-09 实测

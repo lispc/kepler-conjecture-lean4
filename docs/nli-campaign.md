@@ -14,9 +14,9 @@
 
 | 族 | 当前路线 | 状态锚点（commit / 车道） | 下一道闸 |
 |---|---|---|---|
-| **Ox**（γ4 角点子债 + rest-bank atan2） | **`gamma4fgcy` 值 DAG 家族**（413 节点 C0 模板）+ packed 终端；普遍缺口 = 每债 `sRoot f = gamma4fgcy` 对齐（`AlignKit2.sRoot_f_eqP` 移植）；符号槽改挂 TaylorCert Variant A（仿射 + 全箱 Hessian） | 桥 `e2098ddce`；432 packed `084d102f0`；值 DAG pilot `ox-valuedag-pilot-w1`；Variant A 探针 GO `ox-variantA-probe-w1`；**wave0 `1a8b8d70b`**（413 对齐 MATCH、exact 172.85 s/叶 ⇒ 21,133 叶 1,014.7 CPU·h STOP）；**tag-11 tight B′ `4744a38f1`**（`pCheckXT` 10.96 s vs wide 18.51，21,133 叶投影 **58.7 CPU·h = 80 h 闸 73%**，`tightOnly` 14/14 packed） | **9 析取 bank**（γ4 ∨ 8 coord-cmp）的 wlog/ordered-cone 未建 + `γ4/2>0.0057` 终端未重跑；这两件闭合前 RIBCYXU 不接线 |
+| **Ox**（γ4 角点子债 + rest-bank atan2） | **`gamma4fgcy` 值 DAG 家族**（413 节点 C0 模板）+ packed 终端；普遍缺口 = 每债 `sRoot f = gamma4fgcy` 对齐（`AlignKit2.sRoot_f_eqP` 移植）；符号槽改挂 TaylorCert Variant A（仿射 + 全箱 Hessian） | 桥 `e2098ddce`；432 packed `084d102f0`；值 DAG pilot `ox-valuedag-pilot-w1`；Variant A 探针 GO `ox-variantA-probe-w1`；**wave0 `1a8b8d70b`**（413 对齐 MATCH；exact 172.85 s/叶）；**tag-11 tight B′ `4744a38f1`**（`pCheckXT` 10.96 s vs wide 18.51，`tightOnly` 14/14 packed）；**9 析取 scout `ox-ribcyxu-9disj-scout-w1`**：bank = 96 片 interval 证书、21,133 pass 箱 / 15.6 HOL CPU·h；锥 C 体积 1/24 | **Phase 0（零 Lean）锥覆盖收敛 → N_cert ≈4,073–5,002**；用户批 **per-leaf 4.12×（D5 OVER-BAND）**；然后 250–370 行 `ribCone`/`RibConeTree`/`covers_cone` 装配 + packed B′ 锥 fleet **12.2–15.2 CPU·h（0.78–0.98× HOL）**。**21,133 是 HOL pass 箱不是 Lean 叶**；exact 149–240 h NO-GO（表示）；`γ4/2>0.0057` 在 RIBCYXU 盒为假（min 4.1169e-5） |
 | **T11**（`7550003505` 模板 + 直挂） | **分支 portfolio emitter + `pCheckX`**（packed-ops-ext 后 1.92 s/叶；`4_4_4` = 2.69× HOL，3× 带内，用户明批接受）；4 条 uniform main-only；31 条 branch-required；41 条直挂按 Batch A/B/C | `t11-debt-map-w1` / `t11-branch-portfolio-w1`；`packed-ops-ext-w1` `7b9d984ca`；5550839403 真证 `2fb9a8426` | `t11-batchb-quickwin-w1`（排队：cayleytr + `4680581274_2x`，Batch B ≈20–50 CPU·h；2x 是 3665919985 的子盒接线，需成对做）→ `t11-boxb-emitter-w1`（可发，零 Lean 生成器扩展）→ **10 条 pure-taum P1 批量 ≈132 CPU·h / ~10,600 叶**（`t11-quickwin-census-w1` §0；`2468307358` 前车道超时被停，估计打折） |
-| **rest / Tsk** | **QITNPEA1_1_2 已闭**（rad2 3,757 叶 sound `pCheckTerm` tags 0–5 + g4 513 叶合并 4,270 叶 MTree；`c9b00f80c`）；IYOUOBFsharpv2 已闭（halfatn4 + 34 叶 DAG）；8293089898 = LP-gated，结构化稀疏 Hessian M4b 全 333 箱扫描 333/333 DONE、224,317 叶，研究引擎 1.52 CPU·h（NUMERICAL_ONLY） | 对齐/桥/装配骨架 `9076aa55d`；rad2 fleet 3,757 叶 3.39 s/叶 `qitnpea-rad2-terminal-close-w1`（`c9b00f80c`）；IYOUOBF `f4b39ce9c`；829 Hessian `829-sparse-hessian-w1` | QITNPEA 同族剩 `1_2_0`/`1_1_1`/`1_1_0`：`H_mono` 下角均为负（−41.2/−69.5/−99.4）⇒ 各需 cover/新数学，**不要重开单调性捷径**；829 `829-hessian-lean-w1` 正在做 M4a soundness + 真实叶 |
+| **rest / Tsk** | **QITNPEA1_1_2 已闭**（rad2 3,757 叶 sound `pCheckTerm` tags 0–5 + g4 513 叶合并 4,270 叶 MTree；`c9b00f80c`）；IYOUOBFsharpv2 已闭（halfatn4 + 34 叶 DAG）；8293089898 = LP-gated，结构化稀疏 Hessian M4b 全 333 箱扫描 333/333 DONE、224,317 叶，研究引擎 1.52 CPU·h（NUMERICAL_ONLY） | 对齐/桥/装配骨架 `9076aa55d`；rad2 fleet 3,757 叶 3.39 s/叶 `qitnpea-rad2-terminal-close-w1`（`c9b00f80c`）；IYOUOBF `f4b39ce9c`；829 Hessian `829-sparse-hessian-w1` | QITNPEA 同族剩 `1_2_0`/`1_1_1`/`1_1_0`：`H_mono` 下角均为负（−41.2/−69.5/−99.4）⇒ 各需 cover/新数学，**不要重开单调性捷径**；829 `829-hessian-lean-w1` 已做 M4b soundness + 真实叶（编排者亲验标准三）；下一步 = f2F→`taum` 根桥 + kernel 成本优化；DAG 共享与96/128-bit自适应精度两条 A/B 在飞，未落库 |
 | **LP / Kc** | LP：原版 `.dat` 直导 + sparse/packed checker + 语义桥（146 族表驱动）+ per-graph 共享 align；全库量产投影见 pq。Kc：9 条一跳跃（等 open LP 原子：5735/p1/p2/case50/Tame9a）+ 16 条 essential（q3/q4 四元桥） | `.dat` pilot `87eeeaf6e`；sparse/packed `599d72f4f`；语义桥 `c3f532d2f`；align 共享 `ac9690975`；KcArithKit `438474c9a`；azim 桥 `4e77a269d` | `lp-dat-fleet-w1` 恢复（暂停 checkpoint 2,774/42,889，等用户窗口）；Kc 等 LP 原子 |
 
 wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md)）。
@@ -38,6 +38,15 @@ wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md
   （`ox-cover-builder-w1` 0/12 STOP）；k^4 细分对 H11/H44 有硬地板
   （+0.889/−2.22，`ox-hessian-law-e1e2-w1`）；signed atan'' 只救点盒；
   atan2 窄化（tag-10 整盒 cover）42 条全灭（`Δ4` 盒内变号）。
+- **Ox / RIBCYXU 单位与常数 ERRATA（2026-12-03 `ox-ribcyxu-9disj-scout-w1`）**：
+  **21,133 是 HOL 96 片 interval bank 的 pass 箱数，不是 Lean 覆盖叶**；
+  `21,133×10.96 s`、`21,133×172.85 s` 都是单位混乘（58.7 h / 1,014.7 h 作废）。
+  真实锥 cert 叶 **N≈4,073–5,002**（待 Phase 0 收敛）；packed B′
+  **12.2–15.2 CPU·h = 0.78–0.98× HOL**，per-leaf **4.12×** 属 OVER-BAND；
+  exact 149–240 h NO-GO（表示）。`γ4/2>0.0057` 在 RIBCYXU 盒 **为假**
+  （min 4.1169e-5，与 QITNPEA 常数差 139×）。rcyd V6「19k 叶/127 h」是
+  3,600 s 截断快照（18,570 叶仅覆盖 3.666% 体积，全盒 ≥5.06e5 叶 ≈3,370 h）。
+  9 析取装配本身 **GO**（250–370 行机械件，无新数学）。
 - **QITNPEA**：order-3 interval jet 根盒不可认证（`R3_cert` 2,156× 预算）；
   naive 三阶 T 与 N/D 代数包络不可用；全 packed `pCheckXTerm` **为假**
   （`PackedJetX.pAtanJet` value 通道常量 `[-1,1]`）⇒ sound 路线 = delegating。
@@ -67,7 +76,10 @@ wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md
   叶/HOL urban pass=0.080；packed 旧标尺投影 119.6–186.9 CPU·h，低于
   HOL 两批基线，但不是已实现 Lean 成本。333/333 体积守恒、29 箱确定性、
   3,753 个新闭箱 50-dps 复核与 126/126 缩 H 负控全过；仍为
-  NUMERICAL_ONLY，下一闸是 Lean 单元件（`829-sparse-hessian-w1`）。
+  NUMERICAL_ONLY。M4b Lean 单元件已完成：真实 `leaf0_sound` 与
+  `checkLeaf_sound` 经编排者重编及 15 条 `#print axioms` 亲验均为标准三；
+  但单叶内核约 84 s，直接外推全量不可排产，下一闸是根桥与 kernel 降本，
+  尚未落库（`829-hessian-lean-w1`）。
   aware+M2a+polysafe 的统一 8 配置 ablation 显示三项弱次可加、零抵消，
   4 箱合计 21,882→13,508（−38.3%）；aware×M2a 增益重叠 0–9.2%，
   不与 M4 的降幅再相加，后续组合应直接评 M4+aware
