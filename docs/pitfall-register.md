@@ -260,6 +260,16 @@ RC=0 但产物不写。复验时先 `ls -l <olean>` 再谈通过。
 `PentR3_K*.olean → Kepler/Graphs/CertShards/PentR3/K*.olean` 重灌；重灌后
 `find <池>/Kepler/Graphs/CertShards -name '*.olean' | wc -l` 应 = 580。
 
+**PR-76 `pAtanJet` 的 value 通道是常量 `[-1,1]`，`pVB`/`dAtanOK` 只是 guard**
+（2026-12-03 `tag11-halfatn-packed-w1` 工单勘误实证）：`PackedJetX.lean:182-186`
+的 packed atan value 恒为 `[-1,1]`；`dAtanOK`/`pVB` 的 `|t|≤1` 只决定节点能否
+走 packed atan，**不提供值界**。推论：① 依赖 packed atan 值精度的终端
+（如 `pCheckXTerm`）在 γ4 上必为假，除非另加 tight 值通道；② halfatn4 /
+`π/2−atan(1/t)` 重写只换参数、不解决值通道，仍要新规则 + `Fcert_eq_target`
+桥；③ 正确解 = checker 级 tight 值通道 `f≤atan≤g` on `|t|≤1/2`、guard 外回落
+delegated（`PackedAtanTight`/`PackedRuleXTight`，`4744a38f1`）。误判代价：
+route A premise 作废（413→763 节点、≈12.7 s/叶）。
+
 ## B. 陈述与审计纪律
 
 **PR-7 grep 命中 ≠ 声明**：同名符号可能只在注释/排期注记里（2026-11-09 实测
