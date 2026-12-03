@@ -1027,5 +1027,470 @@ theorem jetMem_of_run {D : Set (Fin 3 → ℝ)} (B : Fin 3 → DC)
   simpa [hSf] using hmem
 
 
+/-! ## §9 Negative (`lkB`) endpoints and the extended `matan` node — additive
+
+The Phase 0 audit (`AUDIT.tsv`, 2026-12-03) of the 221 wt1 boxes found **60
+endpoint instances in 8 leaves whose exact rational endpoint is negative**;
+the landed `MatanData` (§6) only has positive `ArmData` endpoints.  A negative
+endpoint is proved by `MatanNegKit.lkB_matan_neg_pt` (exact-`ℚ` artanh
+bracket).  This section adds, without changing any landed definition:
+
+* `lkbNum`/`lkbDen`/`lkbHiNum`/`lkbHiDen` — the exact `ℤ` numerator and
+  denominator of `lkB5r q / q` and its upper companion (`q = qn/qd`);
+* `NegArmData` / `negArmCheck` / `negArmCheck_sound` — a negative point
+  bracket checked by pure integer arithmetic;
+* `Endpoint` — the union `pos arm | neg | zero`, with `check` and
+  `check_sound : ∀ r, lit.mem r → V.mem (matan r)`;
+* `MatanData2` / `matanCheck2` / `matanCheck2_sound` — a `matan` node whose
+  two endpoints are `Endpoint`s; the hull dispatch is the landed `hullCheck`.
+
+The audit found **zero** zero-endpoints in the 221 boxes (`zero_pts = 0`); the
+`zero` arm (`matan 0 = 1`) is included so the union is total and is exercised
+by a probe only.  Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
+-/
+
+/-- `945·qd^8·(lkB5r (qn/qd) / (qn/qd))`'s numerator minus the `945·qd^8`
+term is collected here: `lkB5r q / q = 1 + q²/3 + q⁴/5 + q⁶/7 + q⁸/9`. -/
+def lkbNum (qn qd : ℕ) : ℤ :=
+  945 * (qd : ℤ) ^ 8 + 315 * (qn : ℤ) ^ 2 * (qd : ℤ) ^ 6 +
+    189 * (qn : ℤ) ^ 4 * (qd : ℤ) ^ 4 + 135 * (qn : ℤ) ^ 6 * (qd : ℤ) ^ 2 +
+    105 * (qn : ℤ) ^ 8
+
+/-- The common denominator `945·qd^8`. -/
+def lkbDen (qd : ℕ) : ℤ := 945 * (qd : ℤ) ^ 8
+
+/-- Numerator of `lkB5r q / q + q^10/(1-q^2)` over `lkbHiDen`. -/
+def lkbHiNum (qn qd : ℕ) : ℤ :=
+  lkbNum qn qd * ((qd : ℤ) ^ 2 - (qn : ℤ) ^ 2) + 945 * (qn : ℤ) ^ 10
+
+/-- Denominator of the upper companion: `945·qd^8·(qd^2-qn^2)`. -/
+def lkbHiDen (qn qd : ℕ) : ℤ :=
+  945 * (qd : ℤ) ^ 8 * ((qd : ℤ) ^ 2 - (qn : ℤ) ^ 2)
+
+/-- `lkB5r q / q` as the integer fraction `lkbNum/lkbDen` (`q = qn/qd`). -/
+theorem lkb5r_div_eq {qn qd : ℕ} (hqn : (qn : ℚ) ≠ 0) (hqd : (qd : ℚ) ≠ 0) :
+    lkB5r ((qn : ℚ) / (qd : ℚ)) / ((qn : ℚ) / (qd : ℚ))
+      = (lkbNum qn qd : ℚ) / (lkbDen qd : ℚ) := by
+  simp only [lkB5r, lkbNum, lkbDen]
+  push_cast
+  field_simp
+  ring
+
+/-- The upper companion `Vhi` as the integer fraction `lkbHiNum/lkbHiDen`. -/
+theorem lkb5r_hi_eq {qn qd : ℕ} (hqn : (qn : ℚ) ≠ 0) (hqd : (qd : ℚ) ≠ 0)
+    (hq2 : ((qd : ℚ) ^ 2 - (qn : ℚ) ^ 2) ≠ 0) :
+    (lkB5r ((qn : ℚ) / (qd : ℚ)) + (qn : ℚ) / (qd : ℚ) *
+        (((qn : ℚ) / (qd : ℚ)) ^ 10 / (1 - ((qn : ℚ) / (qd : ℚ)) ^ 2)))
+      / ((qn : ℚ) / (qd : ℚ))
+      = (lkbHiNum qn qd : ℚ) / (lkbHiDen qn qd : ℚ) := by
+  have h1 : (1 : ℚ) - ((qn : ℚ) / (qd : ℚ)) ^ 2
+      = ((qd : ℚ) ^ 2 - (qn : ℚ) ^ 2) / (qd : ℚ) ^ 2 := by
+    field_simp
+  rw [h1]
+  simp only [lkB5r, lkbHiNum, lkbHiDen, lkbNum]
+  push_cast
+  field_simp
+  ring
+
+/-- A negative point endpoint: the point literal `A` (`A.lo = A.hi`), the
+rational sqrt brackets `ql = qn/qd`, `qh = rn/rd`, and the declared value
+bracket `Mv` (`Mv.k = 200`). -/
+structure NegArmData where
+  A : DC
+  qn : ℕ
+  qd : ℕ
+  rn : ℕ
+  rd : ℕ
+  Mv : DC
+
+/-- The point facts: exact point, nonnegative scale, negative sign. -/
+def negArmPointOk (d : NegArmData) : Bool :=
+  decide (d.A.lo = d.A.hi) && decide (0 ≤ d.A.k) && decide (d.A.lo < 0)
+
+/-- The rational range: `0 < ql ≤ qh < 1` (cross-multiplied). -/
+def negArmQOk (d : NegArmData) : Bool :=
+  decide (0 < d.qd) && decide (0 < d.rd) && decide (0 < d.qn) &&
+    decide (d.qn * d.rd ≤ d.rn * d.qd) && decide (d.rn < d.rd)
+
+/-- The two sqrt brackets `ql² ≤ -t ≤ qh²` (integers, `t = A.lo·2^-A.k`). -/
+def negArmSqrtOk (d : NegArmData) : Bool :=
+  decide ((d.qn : ℤ) ^ 2 * (2 : ℤ) ^ d.A.k.toNat ≤ (-d.A.lo) * (d.qd : ℤ) ^ 2) &&
+  decide ((-d.A.lo) * (d.rd : ℤ) ^ 2 ≤ (d.rn : ℤ) ^ 2 * (2 : ℤ) ^ d.A.k.toNat)
+
+/-- The dyadic literal `Mv` covers `[lkbNum/lkbDen, lkbHiNum/lkbHiDen]` at
+`2^-200`. -/
+def negArmBrOk (d : NegArmData) : Bool :=
+  decide (d.Mv.k = 200) &&
+  decide (d.Mv.lo * lkbDen d.qd ≤ lkbNum d.qn d.qd * (2 : ℤ) ^ 200) &&
+  decide (lkbHiNum d.rn d.rd * (2 : ℤ) ^ 200 ≤ d.Mv.hi * lkbHiDen d.rn d.rd)
+
+/-- **The negative point check** (all integer arithmetic). -/
+def negArmCheck (d : NegArmData) : Bool :=
+  negArmPointOk d && negArmQOk d && negArmSqrtOk d && negArmBrOk d
+
+/-- The point literal of a checked negative endpoint is exact. -/
+theorem negArmCheck_lo {d : NegArmData} (h : negArmCheck d = true) :
+    d.A.lo = d.A.hi := by
+  unfold negArmCheck at h
+  simp only [Bool.and_eq_true] at h
+  have hp : negArmPointOk d = true := h.1.1.1
+  unfold negArmPointOk at hp
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hp
+  exact hp.1.1
+
+set_option maxHeartbeats 8000000 in
+/-- **Negative point soundness**: the check yields `matan t` in the declared
+bracket at the exact rational point `t = A.lo·2^-A.k`. -/
+theorem negArmCheck_sound (d : NegArmData) (h : negArmCheck d = true) :
+    d.Mv.mem (matan ((d.A.lo : ℝ) * (2 : ℝ) ^ (-(d.A.k : ℤ)))) := by
+  unfold negArmCheck at h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨hpt, hqok⟩, hsok⟩, hbok⟩ := h
+  unfold negArmPointOk at hpt
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hpt
+  obtain ⟨⟨hdlo, hk⟩, htneg⟩ := hpt
+  unfold negArmQOk at hqok
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hqok
+  obtain ⟨⟨⟨⟨hqd, hrd⟩, hqn⟩, hord⟩, hq1⟩ := hqok
+  unfold negArmSqrtOk at hsok
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hsok
+  obtain ⟨hql2, hqh2⟩ := hsok
+  unfold negArmBrOk at hbok
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hbok
+  obtain ⟨⟨hMvk, hbr⟩, hbr2⟩ := hbok
+  -- rational names
+  set ql : ℚ := (d.qn : ℚ) / (d.qd : ℚ) with hql
+  set qh : ℚ := (d.rn : ℚ) / (d.rd : ℚ) with hqh
+  have hqdQ : (0 : ℚ) < (d.qd : ℚ) := by exact_mod_cast hqd
+  have hrdQ : (0 : ℚ) < (d.rd : ℚ) := by exact_mod_cast hrd
+  have hqnQ : (0 : ℚ) < (d.qn : ℚ) := by exact_mod_cast hqn
+  have hq0 : (0 : ℚ) < ql := by rw [hql]; exact div_pos hqnQ hqdQ
+  have horder : ql ≤ qh := by
+    rw [hql, hqh, div_le_div_iff₀ hqdQ hrdQ]
+    exact_mod_cast hord
+  have hq1' : qh < 1 := by
+    rw [hqh, div_lt_one hrdQ]
+    exact_mod_cast hq1
+  have h2k : (0 : ℚ) < (2 : ℚ) ^ d.A.k.toNat := by positivity
+  -- t
+  set tI : ℚ := (d.A.lo : ℚ) / (2 : ℚ) ^ d.A.k.toNat with htI
+  have ht0 : tI < 0 := by
+    rw [htI]
+    exact div_neg_of_neg_of_pos (by exact_mod_cast htneg) h2k
+  -- -t ≤ qh^2  (from the integer bracket)
+  have hneg : -tI ≤ qh ^ 2 := by
+    have h' : ((-d.A.lo : ℤ) * (d.rd : ℤ) ^ 2 : ℚ)
+        ≤ ((d.rn : ℤ) ^ 2 * (2 : ℤ) ^ d.A.k.toNat : ℚ) := by exact_mod_cast hqh2
+    push_cast at h'
+    rw [htI, hqh]
+    rw [← neg_div]
+    rw [div_pow]
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    linarith
+  have htm1 : -1 < tI := by
+    have hqh2' : qh ^ 2 < 1 := by nlinarith [hq0, hq1']
+    linarith
+  -- ql^2 ≤ -t
+  have hql2Q : ql ^ 2 ≤ -tI := by
+    have h' : ((d.qn : ℤ) ^ 2 * (2 : ℤ) ^ d.A.k.toNat : ℚ)
+        ≤ ((-d.A.lo : ℤ) * (d.qd : ℤ) ^ 2 : ℚ) := by exact_mod_cast hql2
+    push_cast at h'
+    rw [htI, hql, div_pow]
+    rw [← neg_div]
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    linarith
+  -- cast the two ℚ brackets to ℝ
+  have hql2R : ((ql : ℚ) : ℝ) ^ 2 ≤ -((tI : ℚ) : ℝ) := by
+    exact_mod_cast hql2Q
+  have hqh2R : -((tI : ℚ) : ℝ) ≤ ((qh : ℚ) : ℝ) ^ 2 := by
+    exact_mod_cast hneg
+  -- the landed negative point enclosure
+  have hV := lkB_matan_neg_pt tI ql qh
+    (QInterval.mk (lkB5r ql / ql) ((lkB5r qh + qh * (qh ^ 10 / (1 - qh ^ 2))) / qh))
+    htm1 ht0 hq0 horder hq1' hql2R hqh2R rfl
+  -- the ℚ→ℤ fraction identities for the two endpoints
+  have hVlo : (lkB5r ql / ql : ℚ) = (lkbNum d.qn d.qd : ℚ) / (lkbDen d.qd : ℚ) := by
+    rw [hql]
+    exact lkb5r_div_eq (ne_of_gt hqnQ) (ne_of_gt hqdQ)
+  have hq2 : ((d.rd : ℚ) ^ 2 - (d.rn : ℚ) ^ 2) ≠ 0 := by
+    have hlt : (d.rn : ℚ) < (d.rd : ℚ) := by exact_mod_cast hq1
+    have hpos : (0 : ℚ) < (d.rn : ℚ) := by
+      have h1 : (d.qn : ℚ) * (d.rd : ℚ) ≤ (d.rn : ℚ) * (d.qd : ℚ) := by exact_mod_cast hord
+      have h2 : (0 : ℚ) < (d.qn : ℚ) := by exact_mod_cast hqn
+      have h3 : (0 : ℚ) < (d.qd : ℚ) := by exact_mod_cast hqd
+      have h4 : (0 : ℚ) < (d.rd : ℚ) := by exact_mod_cast hrd
+      nlinarith
+    nlinarith
+  have hVhi : ((lkB5r qh + qh * (qh ^ 10 / (1 - qh ^ 2))) / qh : ℚ)
+      = (lkbHiNum d.rn d.rd : ℚ) / (lkbHiDen d.rn d.rd : ℚ) := by
+    rw [hqh]
+    exact lkb5r_hi_eq (ne_of_gt (by
+      have h1 : (d.qn : ℚ) * (d.rd : ℚ) ≤ (d.rn : ℚ) * (d.qd : ℚ) := by exact_mod_cast hord
+      have h2 : (0 : ℚ) < (d.qn : ℚ) := by exact_mod_cast hqn
+      have h3 : (0 : ℚ) < (d.qd : ℚ) := by exact_mod_cast hqd
+      have h4 : (0 : ℚ) < (d.rd : ℚ) := by exact_mod_cast hrd
+      nlinarith)) (ne_of_gt hrdQ) hq2
+  -- the two dyadic-vs-rational endpoint inequalities
+  have hden1 : (0 : ℝ) < (lkbDen d.qd : ℝ) := by
+    have : (0 : ℤ) < lkbDen d.qd := by unfold lkbDen; positivity
+    exact_mod_cast this
+  have hden2 : (0 : ℝ) < (lkbHiDen d.rn d.rd : ℝ) := by
+    have hz : (0 : ℤ) < (d.rd : ℤ) ^ 2 - (d.rn : ℤ) ^ 2 := by
+      have : (d.rn : ℤ) < d.rd := by exact_mod_cast hq1
+      nlinarith
+    have : (0 : ℤ) < lkbHiDen d.rn d.rd := by
+      unfold lkbHiDen
+      exact mul_pos (by positivity) hz
+    exact_mod_cast this
+  have hP2 : (0 : ℝ) < (2 : ℝ) ^ 200 := by positivity
+  have hlo0 : (d.Mv.lo : ℝ) * (2 : ℝ) ^ (-(200 : ℤ))
+      ≤ (lkbNum d.qn d.qd : ℝ) / (lkbDen d.qd : ℝ) := by
+    have hcast : ((d.Mv.lo : ℝ) * (lkbDen d.qd : ℝ))
+        ≤ ((lkbNum d.qn d.qd : ℝ) * (2 : ℝ) ^ 200) := by
+      have h' : ((d.Mv.lo * lkbDen d.qd : ℤ) : ℝ)
+          ≤ ((lkbNum d.qn d.qd * (2 : ℤ) ^ 200 : ℤ) : ℝ) := by exact_mod_cast hbr
+      push_cast at h'
+      norm_num at h' ⊢
+      linarith
+    have h1 : (d.Mv.lo : ℝ) ≤ ((lkbNum d.qn d.qd : ℝ) * (2 : ℝ) ^ 200)
+        / (lkbDen d.qd : ℝ) := (le_div_iff₀ hden1).mpr hcast
+    have h2 := mul_le_mul_of_nonneg_right h1 (le_of_lt (inv_pos.mpr hP2))
+    have h3 : (((lkbNum d.qn d.qd : ℝ) * (2 : ℝ) ^ 200) / (lkbDen d.qd : ℝ))
+        * ((2 : ℝ) ^ 200)⁻¹ = (lkbNum d.qn d.qd : ℝ) / (lkbDen d.qd : ℝ) := by
+      field_simp
+    rw [h3] at h2
+    rw [show (2 : ℝ) ^ (-(200 : ℤ)) = ((2 : ℝ) ^ 200)⁻¹ by norm_num [zpow_neg]]
+    exact h2
+  have hlo : (d.Mv.lo : ℝ) * (2 : ℝ) ^ (-(200 : ℤ)) ≤ ((lkB5r ql / ql : ℚ) : ℝ) := by
+    rw [hVlo]
+    push_cast
+    exact hlo0
+  have hhi0 : (lkbHiNum d.rn d.rd : ℝ) / (lkbHiDen d.rn d.rd : ℝ)
+      ≤ (d.Mv.hi : ℝ) * (2 : ℝ) ^ (-(200 : ℤ)) := by
+    have hcast : ((lkbHiNum d.rn d.rd : ℝ) * (2 : ℝ) ^ 200)
+        ≤ ((d.Mv.hi : ℝ) * (lkbHiDen d.rn d.rd : ℝ)) := by
+      have h' : ((lkbHiNum d.rn d.rd * (2 : ℤ) ^ 200 : ℤ) : ℝ)
+          ≤ ((d.Mv.hi * lkbHiDen d.rn d.rd : ℤ) : ℝ) := by exact_mod_cast hbr2
+      push_cast at h'
+      norm_num at h' ⊢
+      linarith
+    have h1 : ((lkbHiNum d.rn d.rd : ℝ) * (2 : ℝ) ^ 200) / (lkbHiDen d.rn d.rd : ℝ)
+        ≤ (d.Mv.hi : ℝ) := (div_le_iff₀ hden2).mpr hcast
+    have h2 := mul_le_mul_of_nonneg_right h1 (le_of_lt (inv_pos.mpr hP2))
+    have h3 : (((lkbHiNum d.rn d.rd : ℝ) * (2 : ℝ) ^ 200) / (lkbHiDen d.rn d.rd : ℝ))
+        * ((2 : ℝ) ^ 200)⁻¹ = (lkbHiNum d.rn d.rd : ℝ) / (lkbHiDen d.rn d.rd : ℝ) := by
+      field_simp
+    rw [h3] at h2
+    rw [show (2 : ℝ) ^ (-(200 : ℤ)) = ((2 : ℝ) ^ 200)⁻¹ by norm_num [zpow_neg]]
+    exact h2
+  have hhi : (((lkB5r qh + qh * (qh ^ 10 / (1 - qh ^ 2))) / qh : ℚ) : ℝ)
+      ≤ (d.Mv.hi : ℝ) * (2 : ℝ) ^ (-(200 : ℤ)) := by
+    rw [hVhi]
+    push_cast
+    exact hhi0
+  -- transport the point real value
+  have hpt : ((tI : ℚ) : ℝ) = (d.A.lo : ℝ) * (2 : ℝ) ^ (-(d.A.k : ℤ)) := by
+    rw [htI]
+    push_cast
+    rw [zpow_neg_natCast hk, div_eq_mul_inv]
+  rw [← hpt]
+  have hMv : d.Mv = ⟨(200 : ℤ), d.Mv.lo, d.Mv.hi⟩ := by
+    have hk := hMvk
+    cases h : d.Mv with
+    | mk k lo hi =>
+      rw [h] at hk
+      simp only at hk
+      subst hk
+      rfl
+  rw [hMv]
+  exact dc_mem_of_qinterval (k := 200) (lo := d.Mv.lo) (hi := d.Mv.hi) hlo hhi hV
+
+/-- An endpoint of a `matan` node: a positive arm, a negative `lkB` point
+bracket, or the zero point (`matan 0 = 1`). -/
+inductive Endpoint where
+  | pos (d : ArmData)
+  | neg (d : NegArmData)
+  | zero (A : DC)
+
+namespace Endpoint
+
+/-- The point literal of the endpoint. -/
+def lit : Endpoint → DC
+  | .pos d => d.A
+  | .neg d => d.A
+  | .zero A => A
+
+/-- The declared value bracket of the endpoint. -/
+def V : Endpoint → DC
+  | .pos d => d.Mv
+  | .neg d => d.Mv
+  | .zero _ => dInt 1
+
+/-- The endpoint check. -/
+def check : Endpoint → Bool
+  | .pos d => armCheck d
+  | .neg d => negArmCheck d
+  | .zero A => decide (A.lo = 0) && decide (A.hi = 0)
+
+theorem zero_check {A : DC} (h : check (.zero A) = true) : A.lo = 0 ∧ A.hi = 0 := by
+  unfold check at h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  exact h
+
+/-- **Endpoint soundness**: the check gives `matan r` in `V` for every `r` in
+the point literal. -/
+theorem check_sound (e : Endpoint) (h : check e = true) :
+    ∀ r, e.lit.mem r → e.V.mem (matan r) := by
+  cases e with
+  | pos d =>
+    show ∀ r, d.A.mem r → d.Mv.mem (matan r)
+    exact armCheck_sound d h
+  | neg d =>
+    show ∀ r, d.A.mem r → d.Mv.mem (matan r)
+    intro r hr
+    have hpt := negArmCheck_sound d h
+    have hloeq := negArmCheck_lo h
+    have hr' : r = (d.A.lo : ℝ) * (2 : ℝ) ^ (-(d.A.k : ℤ)) := by
+      have h1 := hr.1
+      have h2 := hr.2
+      rw [← hloeq] at h2
+      exact le_antisymm h2 h1
+    rw [hr']
+    exact hpt
+  | zero A =>
+    show ∀ r, A.mem r → (dInt 1).mem (matan r)
+    intro r hr
+    have h0 := zero_check h
+    have hr0 : r = 0 := by
+      have h1 := hr.1
+      have h2 := hr.2
+      rw [h0.1] at h1
+      rw [h0.2] at h2
+      have h1' : (0 : ℝ) ≤ r := by simpa using h1
+      exact le_antisymm (by simpa using h2) h1'
+    rw [hr0, lkB_matan_zero]
+    simpa using dInt_mem 1
+
+end Endpoint
+
+/-- A `matan` node with general endpoints (positive / negative / zero). -/
+structure MatanData2 where
+  A : DC
+  MvLo : DC
+  MvHi : DC
+  H : DC
+  lo : Endpoint
+  hi : Endpoint
+  hull : HullArm
+
+/-- A throwaway `SqrtData` for the endpoint-free `MatanData` view. -/
+def dummySqrt : SqrtData := ⟨dInt 0, 0, 0, 0, 0, 0⟩
+
+/-- The endpoint-free `MatanData` view of a `MatanData2` (used by the landed
+`matanCommon` / `hullCheck`). -/
+def mkCommon (A MvLo MvHi H : DC) (lo hi : Endpoint) (hull : HullArm) : MatanData :=
+  { A := A
+    MvLo := MvLo
+    MvHi := MvHi
+    H := H
+    lo := ⟨ArmKind.d9, Endpoint.lit lo, Endpoint.V lo, dummySqrt, dummySqrt⟩
+    hi := ⟨ArmKind.d9, Endpoint.lit hi, Endpoint.V hi, dummySqrt, dummySqrt⟩
+    hull := hull }
+
+/-- The endpoint-free `MatanData` view used by `matanCommon` / `hullCheck`. -/
+def MatanData2.toCommon (d : MatanData2) : MatanData :=
+  mkCommon d.A d.MvLo d.MvHi d.H d.lo d.hi d.hull
+
+/-- The four named pieces of the extended node check. -/
+def matanCommon2 (d : MatanData2) : Bool := matanCommon d.toCommon
+
+def matanLoOk (d : MatanData2) : Bool := Endpoint.check d.lo
+
+def matanHiOk (d : MatanData2) : Bool := Endpoint.check d.hi
+
+def matanHullOk (d : MatanData2) : Bool := hullCheck d.toCommon
+
+/-- **The extended `matan` node check**. -/
+def matanCheck2 (d : MatanData2) : Bool :=
+  matanCommon2 d && matanLoOk d && matanHiOk d && matanHullOk d
+
+set_option maxHeartbeats 8000000 in
+/-- **Extended `matan` node soundness**. -/
+theorem matanCheck2_sound (d : MatanData2) (h : matanCheck2 d = true)
+    {J : DCJet} {f : (Fin 3 → ℝ) → ℝ} {D : Set (Fin 3 → ℝ)}
+    (hJ : JetMem J f D) (hA : dcEq J.value d.A = true) :
+    JetMem (matanHull J d.MvLo d.MvHi d.H) (fun x => matan (f x)) D := by
+  obtain ⟨A, MvLo, MvHi, H, lo, hi, hull⟩ := d
+  have hc : matanCheck2 ⟨A, MvLo, MvHi, H, lo, hi, hull⟩ = true := h
+  unfold matanCheck2 at hc
+  simp only [Bool.and_eq_true] at hc
+  obtain ⟨⟨⟨hc, hloChk⟩, hhiChk⟩, hhull⟩ := hc
+  unfold matanCommon2 at hc
+  unfold matanLoOk at hloChk
+  unfold matanHiOk at hhiChk
+  unfold matanHullOk at hhull
+  have hcomm : matanCommon (mkCommon A MvLo MvHi H lo hi hull) = true := hc
+  have hhull' : hullCheck (mkCommon A MvLo MvHi H lo hi hull) = true := hhull
+  simp only [MatanData2.toCommon, mkCommon] at hcomm hhull'
+  obtain ⟨hloA, hhiA, hloMv, hhiMv, hlo1⟩ := matanCommon_sound hcomm
+  have hJeq : J.value = A := dcEq_sound hA
+  have hMvLoAny : ∀ r, (Endpoint.lit lo).mem r → (Endpoint.V lo).mem (matan r) :=
+    Endpoint.check_sound lo hloChk
+  have hMvHiAny : ∀ r, (Endpoint.lit hi).mem r → (Endpoint.V hi).mem (matan r) :=
+    Endpoint.check_sound hi hhiChk
+  have hMvLoPt : MvLo.mem (matan ((A.lo : ℝ) * (2:ℝ)^(-(A.k:ℤ)))) := by
+    have hm0 : (ptLo A).mem ((A.lo : ℝ) * (2:ℝ)^(-(A.k:ℤ))) := ptLo_mem A
+    have hm1 : (Endpoint.lit lo).mem ((A.lo : ℝ) * (2:ℝ)^(-(A.k:ℤ))) :=
+      (congrArg (fun X : DC => X.mem ((A.lo : ℝ) * (2:ℝ)^(-(A.k:ℤ)))) hloA).mpr hm0
+    have hm2 := hMvLoAny _ hm1
+    exact (congrArg (fun X : DC => X.mem (matan ((A.lo : ℝ) * (2:ℝ)^(-(A.k:ℤ))))) hloMv).mp hm2
+  have hMvHiPt : MvHi.mem (matan ((A.hi : ℝ) * (2:ℝ)^(-(A.k:ℤ)))) := by
+    have hm0 : (ptHi A).mem ((A.hi : ℝ) * (2:ℝ)^(-(A.k:ℤ))) := ptHi_mem A
+    have hm1 : (Endpoint.lit hi).mem ((A.hi : ℝ) * (2:ℝ)^(-(A.k:ℤ))) :=
+      (congrArg (fun X : DC => X.mem ((A.hi : ℝ) * (2:ℝ)^(-(A.k:ℤ)))) hhiA).mpr hm0
+    have hm2 := hMvHiAny _ hm1
+    exact (congrArg (fun X : DC => X.mem (matan ((A.hi : ℝ) * (2:ℝ)^(-(A.k:ℤ))))) hhiMv).mp hm2
+  have hMvLoJ : MvLo.mem (matan ((J.value.lo : ℝ) * (2:ℝ)^(-(J.value.k:ℤ)))) := by
+    have e : ((J.value.lo : ℝ) * (2:ℝ)^(-(J.value.k:ℤ)))
+        = ((A.lo : ℝ) * (2:ℝ)^(-(A.k:ℤ))) := by rw [hJeq]
+    rw [e]; exact hMvLoPt
+  have hMvHiJ : MvHi.mem (matan ((J.value.hi : ℝ) * (2:ℝ)^(-(J.value.k:ℤ)))) := by
+    have e : ((J.value.hi : ℝ) * (2:ℝ)^(-(J.value.k:ℤ)))
+        = ((A.hi : ℝ) * (2:ℝ)^(-(A.k:ℤ))) := by rw [hJeq]
+    rw [e]; exact hMvHiPt
+  have hlo1J : dLoGt J.value (dInt (-1)) = true :=
+    (congrArg (fun X : DC => dLoGt X (dInt (-1))) hJeq).trans hlo1
+  have hG : ∀ r, J.value.mem r → H.mem (deriv matan r) := by
+    intro r hr
+    have hrA : A.mem r := (congrArg (fun X : DC => X.mem r) hJeq).mp hr
+    cases hull with
+    | pos =>
+      rw [hullCheck_pos] at hhull'
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at hhull'
+      obtain ⟨⟨⟨⟨⟨⟨⟨hlo, hbigLo⟩, hden1Lo⟩, hden2Lo⟩, hbigHi⟩, hden1Hi⟩, hden2Hi⟩, hH⟩ := hhull'
+      have hge := dMatanDHullPos_mem hrA hlo hMvLoPt hMvHiPt hbigLo hden1Lo hden2Lo
+        hbigHi hden1Hi hden2Hi
+      exact (congrArg (fun X : DC => X.mem (deriv matan r)) (dcEq_sound hH)).mp hge
+    | neg =>
+      rw [hullCheck_neg] at hhull'
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at hhull'
+      obtain ⟨⟨⟨⟨⟨hhi, hden1Lo⟩, hden2Lo⟩, hden1Hi⟩, hden2Hi⟩, hH⟩ := hhull'
+      have hlo1R : -1 < (A.lo : ℝ) * (2:ℝ)^(-(A.k:ℤ)) := by
+        simpa [dInt] using dLoGt_sound hlo1
+      have hge := dMatanDHullNeg_mem hrA hhi hlo1R hMvLoPt hMvHiPt hden1Lo hden2Lo
+        hden1Hi hden2Hi
+      exact (congrArg (fun X : DC => X.mem (deriv matan r)) (dcEq_sound hH)).mp hge
+    | cross =>
+      rw [hullCheck_cross] at hhull'
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at hhull'
+      obtain ⟨⟨⟨⟨⟨⟨⟨hlo, hhi⟩, hden1Lo⟩, hden2Lo⟩, hbigHi⟩, hden1Hi⟩, hden2Hi⟩, hH⟩ := hhull'
+      have hlo1R : -1 < (A.lo : ℝ) * (2:ℝ)^(-(A.k:ℤ)) := by
+        simpa [dInt] using dLoGt_sound hlo1
+      have hge := dMatanDHullCross_mem hrA hlo hhi hlo1R hMvLoPt hMvHiPt hden1Lo hden2Lo
+        hbigHi hden1Hi hden2Hi
+      exact (congrArg (fun X : DC => X.mem (deriv matan r)) (dcEq_sound hH)).mp hge
+  exact matanHull_mem hJ hlo1J hMvLoJ hMvHiJ hG
+
+
 end Wt1LitCheck
 end Kepler.Text.TaylorCert

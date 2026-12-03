@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """gen_all.py — deterministic rebuild of the 221 generated wt1 modules.
 
-Chain per box (both generators are *untrusted*, the Lean kernel re-checks
-every emitted literal):
+Chain per box (the generator is *untrusted*, the Lean kernel re-checks every
+emitted literal):
 
-    gen_m9.py --id <stem> --out <tmp>/raw.lean
-    mk_l1.py  <tmp>/raw.lean <tmp>/<stem>.lean
+    gen_litcheck.py --form B --id <stem> --out <tmp>/<stem>.lean
+
+`--form A` emits the earlier per-leaf `Wt1LitCheck` form (no shared DAG); the
+default `B` form shares the box-independent node lists and constants through
+`Kepler.Text.TaylorCert.Wt1SharedDag` and saves ~410 lines per leaf.
 
 `manifest.sha256` records the sha256 of the 221 files as landed (originally the
 git blobs of commit 7855a963; re-pinned 2026-11-28 P5-b after the
@@ -41,6 +44,7 @@ sys.path.insert(0, HERE)
 
 GEN_M9 = os.path.join(HERE, 'gen_m9.py')
 MK_L1 = os.path.join(HERE, 'mk_l1.py')
+GEN_LIT = os.path.join(HERE, 'gen_litcheck.py')
 BOXES = os.path.join(HERE, 'boxes221.json')
 MANIFEST = os.path.join(HERE, 'manifest.sha256')
 
@@ -102,12 +106,18 @@ def _run(cmd):
     return proc.stdout
 
 
+FORM = 'B'
+
+
 def emit_one(stem, tmpdir):
     """Run the generator chain for one box; return the path of the emitted file."""
-    raw = os.path.join(tmpdir, stem + '.raw.lean')
     out = os.path.join(tmpdir, stem + '.lean')
-    _run([sys.executable, '-I', GEN_M9, '--boxes', BOXES, '--id', stem, '--out', raw])
-    _run([sys.executable, '-I', MK_L1, raw, out])
+    if FORM == 'legacy':
+        raw = os.path.join(tmpdir, stem + '.raw.lean')
+        _run([sys.executable, '-I', GEN_M9, '--boxes', BOXES, '--id', stem, '--out', raw])
+        _run([sys.executable, '-I', MK_L1, raw, out])
+        return out
+    _run([sys.executable, '-I', GEN_LIT, '--form', FORM, '--id', stem, '--out', out])
     return out
 
 
@@ -275,12 +285,16 @@ def main(argv=None):
     ap.add_argument('--write-manifest', action='store_true',
                     help='regenerate all 221 files, then re-pin manifest.sha256 '
                          '(explicit; incompatible with --check/--only)')
+    ap.add_argument('--form', default='B', choices=['A', 'B', 'legacy'],
+                    help='leaf form: B (default, shared DAG) / A (per-leaf) / legacy (gen_m9+mk_l1)')
     ap.add_argument('--quiet', action='store_true')
     args = ap.parse_args(argv)
 
     if args.write_manifest and (args.check or args.only or args.verify_manifest):
         ap.error('--write-manifest cannot be combined with '
                  '--check/--only/--verify-manifest')
+    global FORM
+    FORM = args.form
     rows, by_name = load_manifest()
     if args.verify_manifest:
         return cmd_verify(rows, args.out_dir)
