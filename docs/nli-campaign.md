@@ -16,7 +16,7 @@
 |---|---|---|---|
 | **Ox**（γ4 角点子债 + rest-bank atan2） | **`gamma4fgcy` 值 DAG 家族**（413 节点 C0 模板）+ packed 终端；普遍缺口 = 每债 `sRoot f = gamma4fgcy` 对齐（`AlignKit2.sRoot_f_eqP` 移植）；符号槽改挂 TaylorCert Variant A（仿射 + 全箱 Hessian） | 桥 `e2098ddce`；432 packed `084d102f0`；值 DAG pilot `ox-valuedag-pilot-w1`；Variant A 探针 GO `ox-variantA-probe-w1`；**wave0 `1a8b8d70b`**（413 对齐 MATCH；exact 172.85 s/叶）；**tag-11 tight B′ `4744a38f1`**（`pCheckXT` 10.96 s vs wide 18.51，`tightOnly` 14/14 packed）；**9 析取 scout `ox-ribcyxu-9disj-scout-w1`**：bank = 96 片 interval 证书、21,133 pass 箱 / 15.6 HOL CPU·h；锥 C 体积 1/24 | **Phase 0（零 Lean）锥覆盖收敛 → N_cert ≈4,073–5,002**；用户批 **per-leaf 4.12×（D5 OVER-BAND）**；然后 250–370 行 `ribCone`/`RibConeTree`/`covers_cone` 装配 + packed B′ 锥 fleet **12.2–15.2 CPU·h（0.78–0.98× HOL）**。**21,133 是 HOL pass 箱不是 Lean 叶**；exact 149–240 h NO-GO（表示）；`γ4/2>0.0057` 在 RIBCYXU 盒为假（min 4.1169e-5） |
 | **T11**（`7550003505` 模板 + 直挂） | **分支 portfolio emitter + `pCheckX`**（packed-ops-ext 后 1.92 s/叶；`4_4_4` = 2.69× HOL，3× 带内，用户明批接受）；4 条 uniform main-only；31 条 branch-required；41 条直挂按 Batch A/B/C | `t11-debt-map-w1` / `t11-branch-portfolio-w1`；`packed-ops-ext-w1` `7b9d984ca`；5550839403 真证 `2fb9a8426` | `t11-batchb-quickwin-w1`（排队：cayleytr + `4680581274_2x`，Batch B ≈20–50 CPU·h；2x 是 3665919985 的子盒接线，需成对做）→ `t11-boxb-emitter-w1`（可发，零 Lean 生成器扩展）→ **10 条 pure-taum P1 批量 ≈132 CPU·h / ~10,600 叶**（`t11-quickwin-census-w1` §0；`2468307358` 前车道超时被停，估计打折） |
-| **rest / Tsk** | **QITNPEA1_1_2 已闭**（rad2 3,757 叶 sound `pCheckTerm` tags 0–5 + g4 513 叶合并 4,270 叶 MTree；`c9b00f80c`）；IYOUOBFsharpv2 已闭（halfatn4 + 34 叶 DAG）；8293089898 = LP-gated，结构化稀疏 Hessian M4b 全 333 箱扫描 333/333 DONE、224,317 叶，研究引擎 1.52 CPU·h（NUMERICAL_ONLY） | 对齐/桥/装配骨架 `9076aa55d`；rad2 fleet 3,757 叶 3.39 s/叶 `qitnpea-rad2-terminal-close-w1`（`c9b00f80c`）；IYOUOBF `f4b39ce9c`；829 Hessian `829-sparse-hessian-w1` | QITNPEA 同族剩 `1_2_0`/`1_1_1`/`1_1_0`：`H_mono` 下角均为负（−41.2/−69.5/−99.4）⇒ 各需 cover/新数学，**不要重开单调性捷径**；829 `829-hessian-lean-w1` 已做 M4b soundness + 真实叶（编排者亲验标准三）；下一步 = f2F→`taum` 根桥 + kernel 成本优化；DAG 共享与96/128-bit自适应精度两条 A/B 在飞，未落库 |
+| **rest / Tsk** | **QITNPEA1_1_2 已闭**（rad2 3,757 叶 sound `pCheckTerm` tags 0–5 + g4 513 叶合并 4,270 叶 MTree；`c9b00f80c`）；IYOUOBFsharpv2 已闭（halfatn4 + 34 叶 DAG）；8293089898 = LP-gated，结构化稀疏 Hessian M4b 全 333 箱扫描 333/333 DONE、224,317 叶，研究引擎 1.52 CPU·h（NUMERICAL_ONLY） | 对齐/桥/装配骨架 `9076aa55d`；rad2 fleet 3,757 叶 3.39 s/叶 `qitnpea-rad2-terminal-close-w1`（`c9b00f80c`）；IYOUOBF `f4b39ce9c`；829 Hessian `829-sparse-hessian-w1` | QITNPEA 同族 census 完成：`1_1_1` 3,478 叶/9.88 h **GO**、`2_0` 7,841/17.64 h **GO**、`1_1_0` 12,547/41.46 h **CONDITIONAL**；合计 **23,866 叶/68.93 CPU·h、wall@3 23.08 h**，与 4,270 叶树零重叠，可发 Lean 车道（3 条声明，SORRIED 367→364）；`H_mono` 下角（真实 2hmin∈[2.4635,2.46352]）−68.87/−119.03/−40.93 均负 ⇒ 覆盖必要；829 `829-hessian-lean-w1` 已做 M4b soundness + 真实叶（编排者亲验标准三）；下一步 = f2F→`taum` 根桥 + kernel 成本优化；96-bit A/B 已完成：124/124闭合、证书−62%，但内核时间平价、RSS不降；DAG共享+多项式专用化是主降本方向，未落库 |
 | **LP / Kc** | LP：原版 `.dat` 直导 + sparse/packed checker + 语义桥（146 族表驱动）+ per-graph 共享 align；全库量产投影见 pq。Kc：9 条一跳跃（等 open LP 原子：5735/p1/p2/case50/Tame9a）+ 16 条 essential（q3/q4 四元桥） | `.dat` pilot `87eeeaf6e`；sparse/packed `599d72f4f`；语义桥 `c3f532d2f`；align 共享 `ac9690975`；KcArithKit `438474c9a`；azim 桥 `4e77a269d` | `lp-dat-fleet-w1` 恢复（暂停 checkpoint 2,774/42,889，等用户窗口）；Kc 等 LP 原子 |
 
 wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md)）。
@@ -50,10 +50,11 @@ wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md
 - **QITNPEA**：order-3 interval jet 根盒不可认证（`R3_cert` 2,156× 预算）；
   naive 三阶 T 与 N/D 代数包络不可用；全 packed `pCheckXTerm` **为假**
   （`PackedJetX.pAtanJet` value 通道常量 `[-1,1]`）⇒ sound 路线 = delegating。
-  **单调性捷径否证（2026-12-03 编排者核）**：`NliBanks3.H_mono_1..6`
-  （`rhoX − 8·deltaX` 逐坐标单调）不能闭剩余 QITNPEA1 盒——用其角点公式
-  `H(6.0650528,4,x3,x4,4,4)` 在 `2hmin=2.4627328` 下：`(i3,i4)=(1,2)` 为
-  **−12.03**、`(1,1)` −69.49、`(2,0)` −41.19、`(1,0)` −99.38；rad2 覆盖是必要的，
+  **单调性捷径否证（2026-12-03 编排者核 + `qitnpea-sibling-census-w1`）**：
+  `NliBanks3.H_mono_1..6`（`rhoX − 8·deltaX` 逐坐标单调）不能闭 QITNPEA1 盒；
+  真实 `2hmin∈[2.4635,2.46352]`（根 2.463508844…，非工作单的 2.4627328）下，
+  三盒 `H` 下角均 <0（−68.87 / −119.03 / −40.93，逐盒见 `census.tsv`；
+  弱界 `x≥6.0650528` 时 `(1,2)` 也仅 −12.03）；rad2 覆盖是必要的，
   不要重开「单调性一行闭合」（`1_1_2` 已由 rad2 cover 闭，`c9b00f80c`）。
 - **rest/其他**：**旧 rest 望远镜归约**已用尽（注意：QITNPEA 的 rad2 析取本身
   已由 3,757 叶 cover 闭，`c9b00f80c`，不要混淆）；CertTM2/Gate-0 实测 NO-GO（只否定该类
