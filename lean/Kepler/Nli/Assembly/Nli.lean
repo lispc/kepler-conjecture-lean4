@@ -123,6 +123,7 @@ import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT5557288534  -- T11 fast-win flee
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT4887115291  -- T11 fast-win fleet（wide tag-11）
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT1348932091  -- T11 fast-win fleet
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT6789182745  -- T11 fast-win fleet（slice B，t11-fastwin-sliceB-w1，2026-12-01）
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT5550839403  -- T11 main-only batch（t11-mainonly-emitter-w1，2026-12-03）
 import Kepler.Nli.Banks.Rest.FhbHybridBridge  -- nliRestFHBVYXZa 纯代数 sym23 归约桥（fhb-sym-split-w1，2026-12-01）
 import Kepler.TextCapstone
 
@@ -3619,7 +3620,8 @@ theorem nliT11_5550839403_delta : mainEstimate_5550839403_delta := by
   exact hpos
 
 /-- mainEstimate 支 22/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_5550839403 : mainEstimate_5550839403 := sorry
+theorem nliT11_5550839403 : mainEstimate_5550839403 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT5550839403.mainEstimate_5550839403_proved
 
 /-- mainEstimate 支 23/109（terminal.hl 清单序）；接口预留 补粘：证书在库 40,785 叶/498 分片（未粘，接线即用）. -/
 theorem nliT11_8405387449 : mainEstimate_8405387449 := by

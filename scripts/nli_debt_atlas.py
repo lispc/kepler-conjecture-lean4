@@ -22,21 +22,21 @@
     declaration  family  subdebt_seq  registry_id  status  file_line  engine_tag
 
 口径注意（2026-12-02 `ox-derive-72-w1` 后，文件桩数比验收锥少 3）：
-- 本台账 = 36 `nliRest*` + 4 `nliTsk*` + 2 条真实 `*Ids` 桩 + 325 未闭子债
-  = **367**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；rest 22
+- 本台账 = 36 `nliRest*` + 4 `nliTsk*` + 2 条真实 `*Ids` 桩 + 324 未闭子债
+  = **366**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；rest 22
   `nliRestFHBVYXZa` 已由 rest 23 派生真证（`52002892`），不再是桩；
-- pq 文件头 **370** = 36 rest + 4 tsk + **4 直挂** + 325 未闭子债 + **1 hLP**。
+- pq 文件头 **369** = 36 rest + 4 tsk + **4 直挂** + 324 未闭子债 + **1 hLP**。
   4 直挂与 hLP 的证明体不是 `:= sorry`（直挂由子债装配；hLP 是 `:= by sorry`），
   不在文件直挂桩普查内；两条真实 `*Ids`（LP/Kc）是桩。
   因此 `文件桩数 + 3 = pq SORRIED`，成员集合不同、总额也不应再强行相等。
 
 自检刹车（任一失败：打印差值、**不写文件**、退出码 1）：
-- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 367 = Nli.lean 342 +
+- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 366 = Nli.lean 341 +
   KcSplit 25）；
-- open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 370；
+- open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 369；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
-- split_map 行数 == 496，且 496 = 325 open 子债 + 171 closed 子债；
-- 171 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 33 T11 具名 + 10 LP + 5 Kc」且这些声明
+- split_map 行数 == 496，且 496 = 324 open 子债 + 172 closed 子债；
+- 172 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 34 T11 具名 + 10 LP + 5 Kc」且这些声明
   在源文件里已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件
   都会触发刹车；
 - 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
@@ -44,7 +44,7 @@
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（367 open + 171 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（366 open + 172 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -192,6 +192,9 @@ CLOSED_T11_POLYMATH2 = ("nliT11_5744538693", "nliT11_1834976363")
 # 1 条 T11（`sharp-exact-pilot-w1`，2026-12-01）：OMKYNLT `3336871894` 精确角点
 # + 全域单调 + 1 张导数符号 TM-hull 证书（144 叶）。
 CLOSED_T11_SHARP_EXACT = ("nliT11_OMKYNLT_3336871894",)
+# 1 条 T11 main-only（`t11-mainonly-emitter-w1`，2026-12-03）：`5550839403` DIH，
+# `dihY < 2`，83 叶（11.24 s/叶），RT 标准三；`Nli.lean` 接线 `:= sorry` → `:= RT…proved`。
+CLOSED_T11_MAINONLY = ("nliT11_5550839403",)
 # 3 条 LP 债经 T11 同 id 共享证明（2026-12-01 义务图 `existing_proof_candidate`
 # 落地；`nliLp_6184614449` 同款支-形桥）：盒与结论逐字同 `mainEstimate_<id>`。
 CLOSED_LP_T11_SHARED = ("nliLp_4821120729", "nliLp_8631418063", "nliLp_8346775862")
@@ -230,7 +233,7 @@ CLOSED_OX_W1 = (
     "nliOx3q1h_n3_i6", "nliOx3q1h_n3_i7", "nliOx3q1h_n3_i9", "nliOx3q1h_n4_i26",
     "nliOx3q1h_n4_i27", "nliOx3q1h_n2_i21", "nliOx3q1h_n3_i29", "nliOx3q1h_n4_i32",
 )
-CLOSED_T11 = CLOSED_T11 + CLOSED_T11_ENGINE_LEAF + CLOSED_T11_SLICE_A + CLOSED_T11_SLICE_B + CLOSED_T11_POLYMATH2 + CLOSED_T11_SHARP_EXACT
+CLOSED_T11 = CLOSED_T11 + CLOSED_T11_ENGINE_LEAF + CLOSED_T11_SLICE_A + CLOSED_T11_SLICE_B + CLOSED_T11_POLYMATH2 + CLOSED_T11_SHARP_EXACT + CLOSED_T11_MAINONLY
 # 3 条 Kc wave A（`kc-wave-a-w1`，2026-12-01 `b418312e`）：`6184614449`（T11 真证支-形桥）
 # + `2570626711`（646 叶 C257 舰队）+ `JNTEFVP 1`（43-shard CJNTEFVP 装配桥）。
 CLOSED_KC_WAVE_A = (
@@ -681,8 +684,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         | set(CLOSED_OX_SUBSUMPTION)
         | set(CLOSED_OX_W1)
     )
-    if len(closed_expected) != 171:
-        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 171")
+    if len(closed_expected) != 172:
+        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 172")
 
     missing_decls = [r.subdebt for r in split_rows if r.subdebt not in by_name]
     if missing_decls:
@@ -705,8 +708,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     open_sub = {
         r.subdebt for r in split_rows if by_name[r.subdebt].stub
     }
-    if len(open_sub) != 325:
-        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 325")
+    if len(open_sub) != 324:
+        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 324")
 
     not_scanned = open_sub - stub_names
     if not_scanned:
