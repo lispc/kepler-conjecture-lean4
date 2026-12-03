@@ -29,6 +29,7 @@ import Kepler.Nli.Assembly.NliKcblrqcSplit
 -- 无假设 `Wt0Sib7.nliCell3QZECFICwt0_uncond : bank_QZECFICwt0`（标准三、零 sorryAx）。
 import Kepler.Text.TaylorSecond.Wt0W.BankWt0W
 import Kepler.Text.PackingAuto25
+import Kepler.Text.TaylorCert.QitnpeaTermMergeTree  -- QITNPEA rad2+g4 merge 真证（qitnpea-rad2-terminal-close-w1）
 import Kepler.Nli.Banks.Rest.NliBanks
 import Kepler.Nli.Banks.Rest.NliBanks2
 import Kepler.Nli.Banks.Rest.NliBanks3
@@ -1403,7 +1404,8 @@ theorem nliRestQITNPEA1_2_0 : bank_QITNPEA1_2_0 := sorry
 `bank_QITNPEA1_1_2` / `proj_bank_QITNPEA1_1_2`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEA1_1_2 : bank_QITNPEA1_1_2 := sorry
+theorem nliRestQITNPEA1_1_2 : bank_QITNPEA1_1_2 :=
+  Kepler.Text.QitnpeaTermMerge.merge_bank_QITNPEA1_1_2
 
 /-- rest 29/62：HOL idv `QITNPEA1 1 1 9063653052 A`（同循环；PA21
 `bank_QITNPEA1_1_1` / `proj_bank_QITNPEA1_1_1`）。资产状态：
