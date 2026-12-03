@@ -1,5 +1,7 @@
 # Lean 4.36 迁移报告（MIGRATION-436）
 
+> **SNAPSHOT** — 2026-11-27 迁移报告（4.36 世界现存档于 `.lake-436`）；当前工具链裁决见 AGENTS §1。
+>
 > **2026-12-01 换位注记（用户裁决）**：本报告描述的 4.36 默认世界已整体迁至
 **`lean/.lake-436`**（保留不删）；主仓默认池 = `lean/.lake`（4.32.2），
 `lean/lean-toolchain` = `leanprover/lean4:v4.32.2`，`lean/.lake-432` = 兼容符号链接

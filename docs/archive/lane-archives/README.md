@@ -4,6 +4,14 @@
 （例如 F1 的 PA25 rewire、条件形分段件）。这些工件若只放在 `~/c17_backup/lane_snapshots/`，
 不在 git 里，会腐烂甚至丢失。本目录是它们的**入库归档位**。
 
+## 登记（非车道目录的归档文档）
+
+- [`hf-proof-map.md`](hf-proof-map.md) — Hales–Ferguson 证明主线 ↔ Lean 树对照
+  （2026-11-06 建，状态更新一–五十四）；**2026-12-03 退役归档**，原路径
+  `docs/hf-proof-map.md` 留 ARCHIVED 跳转页；配套证据
+  [`hf-proof-map-EVIDENCE.md`](hf-proof-map-EVIDENCE.md)。当前证明主线叙事由
+  `docs/architecture.md` + `docs/nli-campaign.md` 承担。
+
 ## 约定
 
 - 每个车道一个目录：`docs/lane-archives/<lane-name>/`。

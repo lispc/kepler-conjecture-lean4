@@ -1,5 +1,7 @@
 # HOL NLI 整体复核与提升（活文档）
 
+> **LIVE** — HOL NLI 复核与提升路线/决策日志；实时数字以 `priority-queue.md` 为准。
+>
 > **状态**：活文档，2026-11-29 起。**用途**：把“HOL NLI 整体复核 + Lean 复刻/提升”的
 > 路线、判词、阶段与决策集中在一处。**实时数字仍以
 > [`priority-queue.md`](priority-queue.md) 为唯一出处**；本文件只引用、不另抄一份。

@@ -1,5 +1,7 @@
 # TaylorCert：证书携带 Hessian / Taylor model 层（近期重点）
 
+> **LIVE** — TaylorCert 层章程（v2）；实时进度以 `priority-queue.md` 为准。
+>
 > **2026-12-02 用户定调**：下一阶段重点 = 把叶数做到 HOL 量级；不走单族捷径，
 > 先把通用工具磨锐利，再回头批量收债。本文件是该工具的目标、设计、阶段与验收；
 > **实时数字仍以 `docs/priority-queue.md` 与车道快照为准**，本文件只引用不抄账。

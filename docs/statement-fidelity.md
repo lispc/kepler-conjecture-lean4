@@ -1,5 +1,7 @@
 # statement-fidelity.md — 陈述保真度对照（Phase 1 交付）
 
+> **CANONICAL** — 终版陈述与 Flyspeck `the_kepler_conjecture` 对照及定理范围的唯一出处。
+
 目的（PLAN.md §4 Phase 1）：论证 `lean/Kepler/Statement.lean` 中的
 `Kepler.the_kepler_conjecture` 与 Flyspeck 的 `the_kepler_conjecture`
 语义一致，防止"证错了定理"。
@@ -58,6 +60,21 @@ Flyspeck 最终审计（`general/audit_formal_proof.hl:49`）以计数形态
 除 `real^3` ↔ `EuclideanSpace ℝ (Fin 3)` 这一标准表示差异外，
 陈述逐项对应；无常数篡改（`π`、`√18`、指数 3、2、阈值 `1 ≤ r` 均一致）。
 已知偏差：无。
+
+## 定理范围说明（2026-12-03）
+
+根定理与 Flyspeck 的 `the_kepler_conjecture` **都只证密度上界**：
+任意堆积的球计数被 `π·r³/√18 + c·r²` 控制。以下两点**不在**当前形式化
+陈述中，也**不是**未清偿的证明债：
+
+- **取等构形**：FCC（面心立方）与 HCP（六方密堆积）达到 `π/√18`
+  是下界/取等方向的内容，Flyspeck 的终点定理同样不含它；
+- **常数最优性**：`√18` 是最佳常数（不存在更小的上界常数）这一方向的
+  陈述与证明均不在范围内。
+
+换言之，本项目验收的命题与 Flyspeck 审计终点逐字同形（见上文逐项对照），
+「Kepler 猜想」的书版完整叙事（上界 + 取等 + 唯一性讨论）比两侧形式化
+陈述都宽；差额是口径选择，不是债务。
 
 ---
 

@@ -1,5 +1,7 @@
 # wt1 战役档案 — `nliCell3QZECFICwt1` / `bank_QZECFICwt1`
 
+> **SNAPSHOT** — wt1 战役档案（已关闭 2026-11-26）；只作证词与复用清单。
+>
 > 状态：**已关闭**（2026-11-26，`4bcbd7ad`）。SORRIED 49 → 48（47 `nli*` + 1 hLP）。
 > 验收：`#print axioms Kepler.Assembly.nliCell3QZECFICwt1` = `[propext, Classical.choice, Quot.sound]`
 > （接线前 `[sorryAx]`）；根面 `the_kepler_conjecture_e2e` 仍 589 = 585 native + 标准三 + `sorryAx`

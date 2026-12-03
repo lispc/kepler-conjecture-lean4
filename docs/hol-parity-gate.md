@@ -1,5 +1,7 @@
 # HOL 原版性能对齐闸（PARITY GATE）
 
+> **CANONICAL** — HOL 原版性能对齐（AGENTS §7.3）执行章程与 PARITY CARD 模板。
+>
 > **由来**：2026-11-25 用户裁定——「最近老是做出一个比 HOL 更差的方案，还要无脑推进……始终
 > 按照 HOL 原版作为性能目标，不对齐需要明确的原因解释。」本文件是该裁定的执行章程；
 > `AGENTS.md` §7.3 是硬规则摘要。wt1 差距的量化来历见 `docs/priority-queue.md` 续1511

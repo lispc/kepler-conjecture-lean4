@@ -1,5 +1,7 @@
 # 信任基座 — 与 Flyspeck/Isabelle 的逐类对照
 
+> **CANONICAL** — 信任基座（585 native）口径与逐类对照的唯一出处。
+>
 > 口径：**用户 2026-11-06 裁决** —— 终局是「不比 Flyspeck/Isabelle 更差」，不是完美标准三。
 > 已写入 `AGENTS.md` §1（验收式）。本文件是那份验收式的**依据与现状**。
 > 数字只引用不抄：基线以 `docs/priority-queue.md` 文件头为准。

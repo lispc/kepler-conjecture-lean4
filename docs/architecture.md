@@ -1,5 +1,8 @@
 # architecture.md — 证书格式与流水线架构
 
+> **LIVE**（技术设计文档）：信任模型与证书格式的当前权威描述；
+> 各 Phase「现状」小节为写作时点值，现役状态以 `priority-queue.md` 为准。
+>
 > 活文档：每个 Phase 先用小案例打通"求解器→证书→checker→Lean 定理"全链路，
 > 再规模化（PLAN.md §7 风险 4 的缓解）。本文件随各 Phase 推进持续补充。
 >
@@ -11,6 +14,28 @@
 可信基 = Lean 内核 + Mathlib + 本项目中经 `#print axioms` 审计的 checker 证明。
 `pipeline/` 下一切代码与输出均不受信任；所有计算性断言以证书形式进入 Lean，
 由内核重放 checker 核验。`native_decide` 全项目禁用。
+
+## 书版叙事与形式化结构的稳定差异（2026-12-03）
+
+《Dense Sphere Packings》的书版叙事与本形式化（与 Flyspeck 同构）之间存在
+以下**稳定差异**——它们是结构选择，不是缺口，也不随进度变化：
+
+- **星（star）= 扇 + hypermap**：书版的 star 概念在形式化侧拆为
+  fan（`FAN`）与 hypermap 两层对象承载，不存在单一的 star 类型。
+- **实际得分界是 `4π − 20·sol0 < tgt`，不是「8 点」**：书版以 8pt 打分
+  叙述，形式化（与 HOL 一致）实际使用的界以 `sol0`（与正四面体几何相关的立体角
+  常数）表达；按 8pt 口径读形式化义务会对不上数。
+- **19,715 张图统一走 LP/非线性排除**：形式化没有对图集做「只剩
+  FCC / HCP / G_pent 三图」的逐步筛选叙事；全部 tame 图统一进入
+  LP 与非线性不等式排除管线，FCC/HCP 的取等地位不在终点定理中
+  （见 [`statement-fidelity.md`](statement-fidelity.md) 定理范围说明）。
+- **Voronoi 的正确形式是 `vol Ω + A ≥ √32`**：带修正项 `A` 的形式，
+  不是朴素的 `vol Ω ≥ √32`；后者作为全称命题不成立。
+
+HOL 侧跳过分类定理、以 8 条 `by eval` 承担枚举，与本项目 585 条
+`native_decide` shard 公理属**同数据、同信任类别**的对照关系；
+该对照的口径与数字账本只在 [`trust-base.md`](trust-base.md) 维护，
+本文件不复制。
 
 ## Phase 2 — tame 平面图枚举
 

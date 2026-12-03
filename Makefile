@@ -2,9 +2,11 @@
 #
 # ⚠ 全树构建被 AGENTS §4 永久禁止（lake 全核扇出实测 12 路并发 → 内存枯竭 →
 #   内核事故；且默认 target 闭包不含根定理，build 成功不构成验收）。
-#   工具链默认（2026-11-27 用户裁决，Lean 4.36）：默认构建 = Text-only target
-#   `KeplerText`（roots = ["Kepler.TextCapstone"]，闭包 868 模块），见
-#   lean/lakefile.toml 的 defaultTargets 与 docs/MIGRATION-436.md。
+#   工具链默认（2026-12-01 用户裁决，Lean 4.32.2）：`.lake` = 4.32 池，
+#   `lean/lean-toolchain` = v4.32.2；4.36 世界整体存档于 `.lake-436`（保留不删）。
+#   默认构建 = Text-only target `KeplerText`（roots = ["Kepler.TextCapstone"]，
+#   闭包 885 模块），见 lean/lakefile.toml 的 defaultTargets 与
+#   docs/MIGRATION-436.md。
 #   legacy lib `Kepler`（glob 全部 Kepler/** ⇒ 11k 模块 + lean/Kepler.lean
 #   聚合器）永远不要构建；它保留仅为让单模块 target 有 glob 成员资格。
 #   下方 build/check/reprove 是闸门：打印指引并 exit 1（P0-2，
@@ -37,23 +39,25 @@ export PATH := $(HOME)/.elan/bin:$(PATH)
 # lean/scripts/wt1emit/），干净 checkout 里不存在，任何编译前都必须先物化。
 build check reprove: gen-wt1
 	@echo "ERROR: 禁止全树构建（lake build）—— AGENTS.md §4。"
-	@echo "  默认构建只有 defaultTargets = KeplerText（Text 锥 868 模块）；验收 root = Kepler.Final，"
+	@echo "  默认构建只有 defaultTargets = KeplerText（Text 锥 885 模块）；验收 root = Kepler.Final，"
 	@echo "  验收走编排者岛协议（单文件 lean -o）+ #print axioms。"
 	@echo "  零编译静态自检：make acceptance-check；考古对照：build/check-legacy-unsafe（勿跑）。"
 	@exit 1
 
-# 考古入口（4.32 口径保留）：只构建 defaultTargets（KeplerText，868 模块），
-# 不是 legacy 全树。legacy lib `Kepler` 的 glob 全树（11k 模块 + Kepler.lean
-# 聚合器）被 AGENTS §4 永久禁止；本目标仅为历史命令保留，勿在 4.36 下当作验收。
+# 考古入口：只构建 defaultTargets（KeplerText，885 模块），不是 legacy 全树。
+# legacy lib `Kepler` 的 glob 全树（11k 模块 + Kepler.lean 聚合器）被 AGENTS §4
+# 永久禁止；本目标仅为历史命令保留，勿当作验收（验收 = 岛协议 + 编排者亲跑
+# #print axioms）。
 build-legacy-unsafe:
 	@echo "WARNING: 只构建 defaultTargets（KeplerText），不是 legacy 全树。"
 	@echo "  legacy 全树（lib Kepler 的 glob，11k 模块）被 AGENTS §4 禁止；"
-	@echo "  4.36 下验收请改用岛协议直编单文件 + 编排者亲跑 #print axioms。"
+	@echo "  验收请用岛协议直编单文件 + 编排者亲跑 #print axioms（AGENTS §4/§5）。"
 	cd lean && lake build
 
 # 旧公理审计（2026-09 旧口径 4 探针 + 现已并入的根面探针，见 lean/scripts/AxiomAudit.lean）。
-# 该脚本是 4.32 口径：在 4.36 Text-only 树上因缺 Kepler.Assembly olean 会失败，
-# 仅供考古；现行验收语言 = `#print axioms Kepler.the_kepler_conjecture_e2e`
+# 该脚本依赖完整 4.32 池的 olean 面：在 Text-only 默认 target 之外缺
+# Kepler.Assembly olean 时会失败，仅供考古；现行验收语言 =
+# `#print axioms Kepler.the_kepler_conjecture_e2e`
 # （见 lean/Kepler/Final.lean 与 docs/MIGRATION-436.md）。
 check-legacy-unsafe: build-legacy-unsafe
 	cd lean && lake env lean scripts/AxiomAudit.lean

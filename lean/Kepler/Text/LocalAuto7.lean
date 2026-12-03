@@ -4274,7 +4274,7 @@ surface for the `yk11` route (`yk11_perimeterBound_of_core`, TameLp):
    is *provable* here and no longer needs to be threaded as an assumption
    downstream.
 2. `WSEWPCH_CORE` — the yk11 hcore master (`yk11_WSEWPCH_core` of the
-   roadmap, `docs/hf-proof-map.md` §5 second root): the face-sum statement
+   roadmap, `docs/archive/lane-archives/hf-proof-map.md` §5 second root): the face-sum statement
    `∀ U E' g, ConvexLocalFan U E' g → setSum g (arcV 0 d.1 d.2) ≤ 2*π`,
    derived from the perimeter bound (= the `WSEWPCH` statement shape) via
    `FAN_PERIMETER` and the dart↔vertex reindex along `WRGCVDR_BIJ`.

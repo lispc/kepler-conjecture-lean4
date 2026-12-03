@@ -1,5 +1,7 @@
 # 工具与操作入口
 
+> **LIVE** — 工具总入口；实时状态与实测数字以 `priority-queue.md` 为准。
+>
 > 2026-11-22 汇总。本文回答“工具在哪、怎么跑、看哪个输出、结果能证明什么”。
 > 实时状态与实测数字仍以 [`priority-queue.md`](priority-queue.md) 为准；硬规则仍以
 > [`../AGENTS.md`](../AGENTS.md) 为准。`/tmp` 和车道快照中的工具不是主仓 tracked 源码，

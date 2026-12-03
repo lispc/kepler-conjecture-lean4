@@ -34,7 +34,7 @@ kepler-conjecture-lean4/
 ├── README.md / README.zh.md
 ├── PLAN.md                 # 2026-10-10 计划快照（不是当前状态）
 ├── DECISIONS.md            # 决策日志（根级唯一 current 文档）
-├── lean/                   # Lean 4 工程（默认 toolchain v4.36.0；v4.32.2 legacy 保留在 .lake-432/）
+├── lean/                   # Lean 4 工程（默认 toolchain v4.32.2；4.36 世界存档于 .lake-436/）
 │   ├── Kepler/Statement.lean     # Phase 1：定理陈述
 │   ├── Kepler/Final.lean         # Phase 6：端到端定理 the_kepler_conjecture_e2e
 │   ├── Kepler/Assembly.lean      # Phase 6：装配脊柱（四接口）
@@ -70,32 +70,19 @@ make reprove   # 从零重建 + 审计——Definition of Done
 注：重型重计算（LP 重跑、非线性证书重放）当前挂起等强机器，见 `PLAN.md`
 §5 计算约束表；纯 Lean 编译工作在本机基线（笔记本）上全部可行。
 
-## 状态（2026-11-16）
+## 状态
 
-> **2026-11-27 工具链切换（用户裁决）**：默认 **Lean 4.36.0 + Mathlib `fc4f59e`**，
-> 默认构建 **Text-only**（`KeplerText`，root `Kepler.TextCapstone`，闭包 885 模块）。
-> **Text 锥已全量编过（885/885 oleans）**，`#print axioms Kepler.Assembly.textCapstone`
-> = `[propext, Classical.choice, Quot.sound]`（无 `sorryAx`、无 native）。下文 589 根面 /
-> 48-sorry 是 **4.32 legacy artifact** 口径（`lean/.lake-432/` 保留）；NLI/LP/Tsk/CertShards
-> 不再默认编译。详见 [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md)。
+> **工具链（2026-12-01 用户裁决）**：仓库默认 **Lean 4.32.2**
+> （`lean/lean-toolchain`；`.lake` = 4.32 池）。更早的 4.36 世界
+> （Text capstone，885/885 oleans）整体存档于 `.lake-436`，保留不删——
+> 见 [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md)。
 
-端到端对象 `Kepler.the_kepler_conjecture_e2e` 已立。实时公理面 = **589 行**
-= **585 个 `native_decide` 图枚举 shard 公理**（信任基座，2026-11-09 定格：
-580 shard-range + 5 tri-single-seed，仅 2 种形状）+ `propext` + `Classical.choice` +
-`Quot.sound` + `sorryAx`（锥内 **48 条 = 47 `nli*` + 1 hLP，全在 Assembly；Text 层 0**
-——唯一真债；wt1 全量 DC 证书闭合后 2026-11-26 `4bcbd7ad`；此前 wt2A 小模块验收
-2026-11-20 `1ec06b28` 时为 49；AQ 基线 `e4c384e6` 时为 51）。
-**2026-12-02 更新**：现役计数只在 [`docs/priority-queue.md`](docs/priority-queue.md)
-文件头维护一份——SORRIED **370**（声明级，Assembly 370 + Text 0；
-记账链 472→471→466→465→462→459→457→456→453→445→443→442→370）。同日 non-LP `True` 回落 DEF-FIX
-退役三条锥外 VACUOUS 影子接口，FHB sym23 归约使 `nliRestFHBVYXZa` 由
-`nliRestFHBVYXZv2a` 派生，3 条 LP 债经 T11 同 id 共享证明闭合，8 条派生闭账
-（3 条 LP `181212899` 反演对 + 5 条 Ox 严格包含），2 条 Kc azim 原子经
-`azimDart → dihY` 几何桥真证（`kc-geom-bridge-w1`），`nliT11_OMKYNLT_3336871894`
-经锐角点 + 单调性 + 144 叶 TM-hull 真证（`sharp-exact-pilot-w1`），72 条 Ox
-经 `ox-derive-72-w1` 派生（其中 28 条 alias-only，上游 representative 仍 sorry，
-按用户 2026-12-02 账本口径计入）；文件桩口径为 367（367 + 3 = 验收锥 370）；
-上文 48 条是 2026-11-26/27 时点快照，按历史读。
+端到端对象 `Kepler.the_kepler_conjecture_e2e` 已立。实时公理面 =
+**585 个 `native_decide` 图枚举 shard 公理**（信任基座，2026-11-09 定格：
+580 shard-range + 5 tri-single-seed，仅 2 种形状）+ `propext` +
+`Classical.choice` + `Quot.sound` + 剩余锥内 sorry 产生的 `sorryAx`
+——唯一真债。**现役债务计数（SORRIED、未闭子债、在飞车道）只有一个出处：
+[`docs/priority-queue.md`](docs/priority-queue.md) 文件头与 §1**，此处不再手抄。
 
 **终局标准（用户 2026-11-06 裁决，见 `AGENTS.md` §1）**：不比 Flyspeck/Isabelle 更差——
 即 585 条声明信任基座（与 Isabelle `by eval` 同类、同数据）+ 零 `sorryAx` 目标，
@@ -107,14 +94,14 @@ make reprove   # 从零重建 + 审计——Definition of Done
 |---|---|---|
 | 1 | 定理陈述 | ✅ 陈述已定稿 |
 | 2 | tame 平面图枚举 | ✅ 19,715 图 + 完备性真证；585 条 shard 公理 = 声明信任基座（数据与原版三路对账 SAME） |
-| 3 | 线性规划 | ✅ 43,078 终端 LP 证书已核；LP 检查器内核 soundness 真证；灌装债 = `lpArchiveCertificatesDebt`（锥内） |
-| 4 | 非线性不等式 | 🟡 **锥内 48 条 `nli*`（主战场；2026-12-01 起拆子债记账，现役 SORRIED 443 = 398 未闭子债 + 直挂 + hLP，见 pq 文件头）**：TSKAJXY 全盒装配**已落地**（6,612 叶 + 202 装配模块；`nliTskXLLIPLS` 标准三，SORRIED 52→51）、math5 五债连打（件 1 corner 已闭、件 2 挂起）、CertTM2 引擎路线已被 Gate-0 实测 NO-GO 关闭；sqrt/atan 档重型农场重放挂起（原版同为农场） |
-| 5 | 文字证明移植 | ✅ **Text 锥内 sorry 清零**（基线 AQ，2026-11-18）；锥外孤儿 5 条文件级 sorry（TameLp 1 + LA23 4）诚实保留不删 |
-| 6 | 集成与交付 | 🟡 e2e 已立且总装链真证；根面 589；SORRIED 48 = 47 `nli*` + 1 hLP（全 Assembly；wt1 全量证书闭合 2026-11-26；**2026-12-01：现役 443，见 pq 文件头**）；信任基座 manifest `--check` 全绿 |
+| 3 | 线性规划 | ✅ 43,078 条终端 LP 记录已登记；LP 检查器内核 soundness 真证；剩余证书灌装债见 pq |
+| 4 | 非线性不等式 | 🟡 **主战场**——剩余 `nli*` 锥内 sorry；现役计数见 pq 文件头，族级路线见 [`docs/nli-campaign.md`](docs/nli-campaign.md) |
+| 5 | 文字证明移植 | ✅ **Text 锥内 sorry 清零**；少量锥外文件级 sorry 诚实保留不删 |
+| 6 | 集成与交付 | 🟡 e2e 已立且总装链真证；信任基座 manifest `--check` 全绿；根面/债务现役数字见 pq |
 
 **数字在哪读**：唯一实时账本是
 [`docs/priority-queue.md`](docs/priority-queue.md)——在飞车道、排队、最近落库、
-塔群看板。指标定义与 cone / union 可达基线在
+里程碑看板。指标定义与 cone / union 可达基线在
 [`docs/e2e-reachability-map.md`](docs/e2e-reachability-map.md)。旧看板
 （`STATUS.md` / `HANDOFF.md` / `DEBT.md`）已归档到
 [`docs/archive/root/`](docs/archive/root/)，冻结于 2026-10-23，只作证词。

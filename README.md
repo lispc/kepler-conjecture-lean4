@@ -43,7 +43,7 @@ kepler-conjecture-lean4/
 ├── README.md / README.zh.md
 ├── PLAN.md                 # 2026-10-10 plan snapshot (not current status)
 ├── DECISIONS.md            # decision log (the only current root-level doc)
-├── lean/                   # the Lean 4 project (toolchain v4.36.0 default; v4.32.2 legacy in .lake-432/)
+├── lean/                   # the Lean 4 project (default toolchain v4.32.2; the 4.36 world is archived in .lake-436/)
 │   ├── Kepler/Statement.lean     # Phase 1: the theorem statement
 │   ├── Kepler/Final.lean         # Phase 6: end-to-end theorem `the_kepler_conjecture_e2e`
 │   ├── Kepler/Assembly.lean      # Phase 6: assembly spine (four interfaces)
@@ -81,41 +81,21 @@ Note: heavy recomputation (LP re-run, nonlinear certificate replays) is
 currently deferred pending a strong machine; see the compute-constraint table
 in `PLAN.md` §5. Pure Lean compilation work runs on the baseline laptop.
 
-## Status (as of 2026-11-16)
+## Status
 
-> **2026-11-27 toolchain switch (user ruling)**: the repo now defaults to
-> **Lean 4.36.0 + Mathlib `fc4f59e`**, with a **Text-only** default target
-> (`KeplerText`, root `Kepler.TextCapstone`, 885-module closure). The **Text cone
-> is fully compiled (885/885 oleans)** and
-> `#print axioms Kepler.Assembly.textCapstone` =
-> `[propext, Classical.choice, Quot.sound]` (no `sorryAx`, no native). The
-> 589-face / 48-sorry figures below are the **4.32 legacy artifact** (preserved in
-> `lean/.lake-432/`); NLI/LP/Tsk/CertShards no longer build by default. See
-> [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md).
->
-> **2026-12-02 update**: the live NLI debt ledger is kept in exactly one place —
-> the file head of [`docs/priority-queue.md`](docs/priority-queue.md) — currently
-> **SORRIED 370** declaration-level (Assembly 370 + Text 0; chain
-> 472→471→466→465→462→459→457→456→453→445→443→442→370). The same day's non-LP
-> `True`-fallback DEF-FIX retired three out-of-cone VACUOUS shadow interfaces,
-> the FHB sym23 split derived `nliRestFHBVYXZa` from `nliRestFHBVYXZv2a`,
-> three LP debts were closed by same-id T11 shared proofs, 8 declarations were
-> derived (3 LP `181212899` revpairs + 5 Ox box-subsumption), 2 Kc azim atoms
-> were closed by the `azimDart → dihY` geometric bridge (`kc-geom-bridge-w1`),
-> `nliT11_OMKYNLT_3336871894` was closed by the sharp-corner +
-> monotonicity + 144-leaf TM-hull proof (`sharp-exact-pilot-w1`), and 72 Ox
-> declarations were derived by `ox-derive-72-w1` (28 alias-only to upstream
-> still-sorry representatives, per the user's 2026-12-02 ledger ruling);
-> the file-stub ledger is 367 (367 + 3 = acceptance cone 370). The
-> **48-sorry / 47-`nli*` figures below are the 2026-11-26/27 snapshot** — read
-> them as historical, not current.
+> **Toolchain (user ruling 2026-12-01)**: the repo default is **Lean 4.32.2**
+> (`lean/lean-toolchain`; `.lake` = the 4.32 pool). The earlier 4.36 world
+> (Text capstone, 885/885 oleans) is archived in `.lake-436`, not deleted —
+> see [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md).
 
 The end-to-end object `Kepler.the_kepler_conjecture_e2e` stands. Its live axiom
-face is **589 lines** = **585 `native_decide` graph shard axioms** (the declared
-trust base, frozen 2026-11-09: 580 shard-range + 5 tri-single-seed, two shapes
-only) + `propext` + `Classical.choice` + `Quot.sound` + `sorryAx` (**48 cone
-sorries = 47 `nli*` + 1 hLP, all in Assembly; Text layer 0** — the only real
-debt; baseline AO `06285994`, 2026-11-15).
+face is **585 `native_decide` graph shard axioms** (the declared trust base,
+frozen 2026-11-09: 580 shard-range + 5 tri-single-seed, two shapes only) +
+`propext` + `Classical.choice` + `Quot.sound` + `sorryAx` from the remaining
+cone sorries — the only real debt. **Live debt counts (SORRIED, open sub-debts,
+in-flight lanes) live in exactly one place: the file head and §1 of
+[`docs/priority-queue.md`](docs/priority-queue.md)** — they are deliberately
+not copied here.
 
 **Terminal standard (user ruling 2026-11-06, `AGENTS.md` §1)**: no worse than
 Flyspeck/Isabelle — i.e. the 585 declared shard axioms (same class and same
@@ -129,14 +109,14 @@ Phase-level status (qualitative — **live numbers live in one place only**):
 |---|---|---|
 | 1 | Theorem statement | ✅ statement fixed |
 | 2 | Tame plane graph enumeration | ✅ 19,715 graphs + completeness proved; 585 shard axioms = declared trust base (data three-way reconciled SAME with the original) |
-| 3 | Linear programming | ✅ 43,078 terminal LP certificates checked; LP checkers kernel-proved; fill debt = `lpArchiveCertificatesDebt` (in cone) |
-| 4 | Nonlinear inequalities | 🟡 **47 `nli*` cone sorries (the main front; 2026-12-01: sub-debt bookkeeping, live SORRIED 443 = 398 open named sub-debts + direct-hangers + hLP — see pq file head)**: wt1 full-box DC certificate **closed** (`nliCell3QZECFICwt1`, 2026-11-26; 221 boxes + 10 assembly modules, all standard-three); TSKAJXY full-box assembly **landed** (6,612 leaves + 202 assembly modules; `nliTskXLLIPLS` proved standard-three, SORRIED 52→51), math5 five-debt lane (item 1 corner closed, item 2 suspended), CertTM2 engine route closed by measured Gate-0 NO-GO; sqrt/atan-tier heavy farm replay deferred (the original used a farm too) |
-| 5 | Text proof porting | ✅ **zero cone sorries in Text** (baseline AQ, 2026-11-18); 5 out-of-cone file-level sorries (TameLp 1 + LA23 4) kept honestly, not deleted |
-| 6 | Integration & delivery | 🟡 e2e stands, assembly chain proved; root face 589; SORRIED 48 = 47 `nli*` + 1 hLP (all Assembly; wt1 full-box DC certificate closed 2026-11-26; **2026-12-01: live figure is SORRIED 443, see pq file head**); trust-base manifest `--check` green |
+| 3 | Linear programming | ✅ 43,078 terminal LP records registered; LP checkers kernel-proved; remaining certificate-fill debt tracked in pq |
+| 4 | Nonlinear inequalities | 🟡 **the main front** — remaining `nli*` cone sorries; live counts in the pq file head, per-family routes in [`docs/nli-campaign.md`](docs/nli-campaign.md) |
+| 5 | Text proof porting | ✅ **zero cone sorries in Text**; a few out-of-cone file-level sorries kept honestly, not deleted |
+| 6 | Integration & delivery | 🟡 e2e stands, assembly chain proved; trust-base manifest `--check` green; live root-face/debt figures in pq |
 
 **Where to read the numbers.** There is exactly one live ledger:
 [`docs/priority-queue.md`](docs/priority-queue.md) — in-flight lanes, queue,
-recent landings, and the tower dashboard. Metric definitions and the cone /
+recent landings, and the milestone dashboard. Metric definitions and the cone /
 union reachability baselines are in
 [`docs/e2e-reachability-map.md`](docs/e2e-reachability-map.md). Older
 dashboards (`STATUS.md`, `HANDOFF.md`, `DEBT.md`) are archived under
