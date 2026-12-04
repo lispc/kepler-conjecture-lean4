@@ -584,7 +584,10 @@ python3 -I scripts/build_gaps.py
    **覆盖层不再是瓶颈，叶证书才是。**
 4. `ox-prep-leaf-channel-probe-w1`：**数值 `TWO-LEAF`**——每 prep 叶 4 mono + 1 pass
    （5 节点、1 证书/债）；但 **sound Hessian 包络缺件**（`∂²/∂³` 自然区间
-   228–37,396×/10^5–10^6；TM/一阶均失败）。`ox-aa-hessian-probe-w1` 在飞判 AA。
+   228–37,396×/10^5–10^6；TM/一阶均失败）。
+   **`ox-aa-hessian-probe-w1` 判 `AA-NO-GO`**（当前 DAG × 整箱 order-3 AA：
+   H 包络 57×–1.96e5×，5 节点树 FAIL；失效是 rigor 成本，余项 = 实际偏差的
+   8.3e3–1.5e5 倍；guard 反而全 PASS）。唯一希望 = DAG 解析改写（未测）。
 
 ### 6.2 修订后的 P0（按新假设）
 
@@ -593,8 +596,8 @@ python3 -I scripts/build_gaps.py
 | M-04 | `LpCoverBridge` | **P0 不变** | LP fleet 收尾（42,603/42,889）；hLP 唯一剩余 sorry；与 Ox 成本问题正交 |
 | M-05 | `LpBoundCertData` + pinning | **P0 不变** | 数据半边，fleet 产物即载荷；gate M-04 |
 | M-01 | `PrepCoverEmitter` | **P0，但 Ox 份额条件化** | rest/Tsk/LP 仍需；**若 route A（5 节点树）成立，Ox107 不走 prep**，解锁数 262→约 155；且叶证书单价 27.9–56.5 s 使「解锁」= 昂贵的乘法器 |
-| **新 P0-A** | **sound AA Hessian 包络**（route A） | **新增最高杠杆** | 若 AA 成立：5 节点/债、1 证书/债，Ox107 成本从 10^4 h 降到 ~10 h 量级；这是当前唯一能同时解决「2 叶」与「10–19.5×」的路线 |
-| **新 P0-B** | **packed 原生 atan（真一阶/二阶括号）+ check/slack 融合** | **新增（成本可行性）** | 若 AA 不成立，分裂路线要回 3× 带只能靠它（~5–6× ⇒ pi4 ~5–6 s）；它同时服务 rest/Tsk/LP 的 prep-box 证书 |
+| **P0-A（降为研究）** | **DAG 解析改写 + 再试 AA/5 节点树** | **研究 P1** | AA 探针判 `AA-NO-GO`（当前 DAG × 整箱 order-3 AA）：H 包络 57×–1.96e5×（目标 2.14×），5 节点树 mono 全 FAIL；失效是 rigor 成本（余项 = 实际偏差的 8.3e3–1.5e5 倍），不是模型精度。唯一希望 = 把 `t=−Δ4/√(4x1Δ)`/`solY` 12 项改写成良条件形式（中间 H ≤ 末量 10×）——未测 |
+| **P0-B（升为 Ox 主路径）** | **packed 原生 atan（真一阶/二阶括号）+ check/slack 融合** | **P0（成本可行性）** | 分裂路线值证书 27.9–56.5 s/叶 ⇒ 9.95–19.5×；要回 3× 带需 ~5–6× 降本（融合 ~1.8–1.9× + 原生 atan ≥1.7× + halfatn² + 二阶降维）；它同时服务 rest/Tsk/LP 的 prep-box 证书 |
 | M-02 | `OxXSpaceBridge` | **P1（Ox 可绕过）** | 身份引理已落库（`39f7de4e1`）；剩余 107 条陈述装配只服务 x-space replay；**route A 在 y 空间建树，不需要它**；Tsk/rest 的 x-space prep 仍可能需要 |
 | M-03 | `Gamma4ValueDag` | **P1（证书角色待定）** | 值 DAG 仍是表达式/数据资产，但证书路线被 per-leaf 成本 gate；若 AA 成立，AA jet 取代其证书角色，DAG 退为表达式来源 |
 
