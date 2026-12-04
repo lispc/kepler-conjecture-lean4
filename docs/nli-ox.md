@@ -14,7 +14,8 @@
 - **107 γ4 子债**：全部单正性、无析取；值 DAG 路线在 `n1_i30` 撞到 Δ sqrt guard
   与 `dMul` 二阶膨胀；x-space 桥已定理化（`xOxF_sq`）但值通道仍 NO-GO；
   当前主攻 = HOL `m_taylor_interval` + `M_verifier` 的 **pass/mono/glue 证书树**
-  （`ox-mtaylor-mono-glue-pilot-w1` 在飞，先 `n1_i30` 单盒）。
+  （`ox-mtaylor-mono-glue-pilot-w1` 已收线 CONDITIONAL：树语义移植 + 真证完成，
+  卡点是 `m_taylor_interval` 的一阶/二阶**通道宽度**，见 §2.4）。
 - **42 open rest/Tsk**：`nliTskWKGUESBsym` 是最大单债（HOL 636,861 pass 叶）；
   `nliTskRIBCYXUsym` 的 aware 路线已经 42.0 CPU·h = **2.69× HOL（WITHIN）**；
   `nliTskIYOUOBFsharpv2` 已闭，`nliTskIYOUOBFsym` 仍 open。
@@ -141,9 +142,17 @@
 - `m_taylor_interval` 只需 F 的 Hessian 界（`second_bounded`），不需要
   Variant A 探针里卡住的 `∂⁴F`；mono/glue 树是 `TaylorCert`/`MVTCollapse`
   之上缺的那层。
-- Lean pilot（`ox-mtaylor-mono-glue-pilot-w1`，在飞）：只打 `n1_i30` 单盒，
-  Phase 0 写 5 节点语义卡，Phase 1 最小树 + `MTreeCheck_sound`；
-  GO = ≤64 叶/≤128 节点、标准三、零 sorry。
+- Lean pilot（`ox-mtaylor-mono-glue-pilot-w1`，2026-12-04 收线 **CONDITIONAL**）：
+  `MTree.lean`（339 行）实现 `pass`/`mono`/`glue`/`ref` 四类节点 +
+  **`checkTree_sound`（标准三）**；实例 `n1i30TinyBox_pos`
+  （`∀x∈Btiny, 0<Fn1 x`，宽 `2^-13` 的全局最小角点邻域）= **10 节点 / 1 叶盒**
+  （1 ref + 1 glue + 6 mono + 1 pass），标准三、零 sorry。
+  **卡点钉死 = 通道宽度，不是树逻辑/叶数**：k=4 深角点盒 7 条内核负控
+  （`dSlackOk=false`、六轴 `checkCollapse=false`）；完美通道下 `y2,y3,y5,y6`
+  的 mono 余量仅 **+0.0616**（1.6×），kit 给 **≈−22（≈170× 膨胀）**；
+  `Δ`/`sqrt` 守卫在全盒构造即失败。最小补件 = **二阶 centered/affine 通道**
+  + `y1,y4` 各 2–8 段 glue（叶数 ≤16）；`F` 恒等桥（9 处 π/4 移位）仍未接线，
+  7 个 `ValidA` 是定理假设。convex-glue 未实现（`n1_i30` 的 H44>0 用不上）。
 
 ### 2.5 顶层 merge / combinator
 
@@ -177,7 +186,8 @@
 
 - `lean/Kepler/Text/TaylorCert/`：`OxGamma4Cell0Data`、`OxCse432*`、
   `OxRibcyxuData`、`OxRibcyxuAlign`、`PackedRuleXTight`、`NliUnifiedX`、
-  `ValidA`/`tmCheckA`、`MVTCollapse`。
+  `ValidA`/`tmCheckA`、`MVTCollapse`；`MTree`/`MTreeN1i30`（patch，未落库：
+  证书树 + `checkTree_sound` + 10 节点实例）。
 - `lean/Kepler/Nli/Assembly/Nli.lean`：`nliOx3q1h` + 230 条
   `nliOx3q1h_n*_i*`（约 1695–2850 行）；`nliTskIYOUOBFsym`/`nliTskRIBCYXUsym`/
   `nliTskWKGUESBsym`；`nliTskIYOUOBFsharpv2 := Hl23Root.hl23_bank`。
@@ -195,7 +205,9 @@
 - `ox-xspace-bridge-pilot-w1/`：`xOxF_sq` 标准三、值通道 NO-GO。
 - `tag11-halfatn-packed-w1` / `tag11-packed-soundness-w1`：`pCheckXT` 10.96 s。
 - `iyouobf-hl23-assembly-w1` / `iyouobf-hl23-tightatan-w1`：IYOUOBF 闭合。
-- `ox-mtaylor-mono-glue-pilot-w1`（在飞）。
+- `ox-mtaylor-mono-glue-pilot-w1/`：`MTree.lean` 339 行 + `MTreeN1i30.lean` 342 行；
+  `checkTree_sound`/`n1i30TinyBox_pos` 标准三；7 条内核负控、通道宽度 170×、
+  缺口清单（MTREE-CARD.md）。
 
 ### HOL
 
@@ -242,8 +254,9 @@
 
 ## 6. 下一步 / 开放问题
 
-1. **`m_taylor_interval` + mono/glue 最小树**（在飞）：`n1_i30` 单盒，
-   ≤64 叶/≤128 节点；GO 后再评估 4 条/107。
+1. **m_taylor 树补件**（CONDITIONAL 收线）：树语义已真证，下一步是
+   **二阶 centered/affine 通道**（数据层，禁库改动）+ `y1,y4` 分段 glue；
+   做成后重估 4 条/107 的叶数与单价。
 2. **WKGUESB 4 关系锥 aware 审计**（零 Lean，未批）：5 析取、锥体积 1/8；
    目标把名义 430 h 重估到 120–200 h 量级。
 3. **`OxXSpaceBridge` 是否落库**：306 行、`xOxF_sq` 标准三；与 NO-GO 证书解耦。
