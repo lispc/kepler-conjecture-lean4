@@ -598,6 +598,11 @@ python3 -I scripts/build_gaps.py
 | M-02 | `OxXSpaceBridge` | **P1（Ox 可绕过）** | 身份引理已落库（`39f7de4e1`）；剩余 107 条陈述装配只服务 x-space replay；**route A 在 y 空间建树，不需要它**；Tsk/rest 的 x-space prep 仍可能需要 |
 | M-03 | `Gamma4ValueDag` | **P1（证书角色待定）** | 值 DAG 仍是表达式/数据资产，但证书路线被 per-leaf 成本 gate；若 AA 成立，AA jet 取代其证书角色，DAG 退为表达式来源 |
 
+> **更新（2026-12-04 22:04）**：LP fleet 已完成 **42,889/42,889 bound 叶**、fail=0、
+> **46.5–46.6 CPU·h**（投影 0.91×）、零 sorryAx；快照 `lp-dat-fleet-w1/COMPLETE-20261204`
+> （SHA `f1da1724…`）。⇒ **M-05 的数据半边已就绪**，M-04 `LpCoverBridge` 接线成为
+> LP 链上唯一的剩余结构件。
+
 ### 6.3 口径提醒
 
 - §1.7 的 **23,877,492 pass 叶 ≈ 6,203 CPU·h 是 HOL 单价口径**；按我们的
