@@ -137,7 +137,9 @@ wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md
 - **普查/侦察**：`t11-quickwin-census-w1/T11-CENSUS.md`（76 条 open T11 的
   P1–P4 分级与成本）、`kc-quickwin-census-w1`（25 条 Kc，0 derivable）、
   `nli-ox-corner-census-w1`（179 → 72 复用 + 107 essential）、
-  `ox-debt-map-w1`、`t11-debt-map-w1`、`nli-8293089898-opt-recon-w1`。
+  `ox-debt-map-w1`、`t11-debt-map-w1`、`nli-8293089898-opt-recon-w1`、
+  `kepler-citation-survey-w1/SURVEY-KEPLER-CITATIONS.md`（2017 Flyspeck 论文
+  10 年引用调研：685 条去重、69 条清单、T1–T7 可迁移思路、E1–E5 零 Lean 提案）。
 - **车道快照**：`~/c17_backup/lane_snapshots/<lane>/`（DELIVERY/Evidence/SHA256SUMS；
   长实测证据只留快照，不进账本）。
 - **关键 commit**（近两周主线，完整链见 pq 文件头记账链）：
