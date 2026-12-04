@@ -562,3 +562,47 @@ python3 -I scripts/build_debt_arch.py <repo-root>
 python3 -I scripts/build_gaps.py
 ```
 （全部只读；输出只落 `out/`；主仓零写。`parse_hol.py` 需先于其余三个。）
+
+---
+
+## §6 POSTSCRIPT — P0 复核（2026-12-04 编排者，基于当日新实测）
+
+> 本文 §3 的 P0/P1/P2 是**生成时点**的排序（假设 x-space prep + 值 DAG 是主路线）。
+> 当日后续四条实测改变了假设，P0 需要按下面重读；**不是**否定 §3 的结构逻辑
+> （共享/语义/大债），而是给「解锁数」和「成本」加条件。
+
+### 6.1 新证据（均已落库或快照）
+
+1. `ox-hol-split-parity-w1`：HOL 规则 split + kit pass，叶数 **1.30–2.27×**（≤3× 带），
+   零失败叶；但**值证书 per-leaf 27.9–56.5 s**（`ox-leaf-checker-cost-w1`），
+   107 投影 **9.95–19.5×**。**M-01 的 leaf fleet 成本比 §1.7 的 2.43 s/叶高一个量级。**
+2. **ERRATA**：`pCheckXT` 10.96 s/叶是**包含性检查**，不是值证书（tag-11 tight 值 7 阶
+   + 常量导数 caps；tag-10 `pAtanJet` 全常量）；唯一值证书路径 = tag-11 wide delegated。
+   `ox-ribcyxu` aware 2.69× 的单价口径待按值证书复核（OPEN）。
+3. `ox-prep-cover-pilot-w1` GO：prep 4 op → `cover_point` 已落库（`ad596d62a`）；
+   通用 254 行，`Split[...]` 在 Oxl 语料 0 次；107 全量 ≈12k 行发射数据。
+   **覆盖层不再是瓶颈，叶证书才是。**
+4. `ox-prep-leaf-channel-probe-w1`：**数值 `TWO-LEAF`**——每 prep 叶 4 mono + 1 pass
+   （5 节点、1 证书/债）；但 **sound Hessian 包络缺件**（`∂²/∂³` 自然区间
+   228–37,396×/10^5–10^6；TM/一阶均失败）。`ox-aa-hessian-probe-w1` 在飞判 AA。
+
+### 6.2 修订后的 P0（按新假设）
+
+| # | 模块/研究 | 新定位 | 理由 |
+|---|---|---|---|
+| M-04 | `LpCoverBridge` | **P0 不变** | LP fleet 收尾（42,603/42,889）；hLP 唯一剩余 sorry；与 Ox 成本问题正交 |
+| M-05 | `LpBoundCertData` + pinning | **P0 不变** | 数据半边，fleet 产物即载荷；gate M-04 |
+| M-01 | `PrepCoverEmitter` | **P0，但 Ox 份额条件化** | rest/Tsk/LP 仍需；**若 route A（5 节点树）成立，Ox107 不走 prep**，解锁数 262→约 155；且叶证书单价 27.9–56.5 s 使「解锁」= 昂贵的乘法器 |
+| **新 P0-A** | **sound AA Hessian 包络**（route A） | **新增最高杠杆** | 若 AA 成立：5 节点/债、1 证书/债，Ox107 成本从 10^4 h 降到 ~10 h 量级；这是当前唯一能同时解决「2 叶」与「10–19.5×」的路线 |
+| **新 P0-B** | **packed 原生 atan（真一阶/二阶括号）+ check/slack 融合** | **新增（成本可行性）** | 若 AA 不成立，分裂路线要回 3× 带只能靠它（~5–6× ⇒ pi4 ~5–6 s）；它同时服务 rest/Tsk/LP 的 prep-box 证书 |
+| M-02 | `OxXSpaceBridge` | **P1（Ox 可绕过）** | 身份引理已落库（`39f7de4e1`）；剩余 107 条陈述装配只服务 x-space replay；**route A 在 y 空间建树，不需要它**；Tsk/rest 的 x-space prep 仍可能需要 |
+| M-03 | `Gamma4ValueDag` | **P1（证书角色待定）** | 值 DAG 仍是表达式/数据资产，但证书路线被 per-leaf 成本 gate；若 AA 成立，AA jet 取代其证书角色，DAG 退为表达式来源 |
+
+### 6.3 口径提醒
+
+- §1.7 的 **23,877,492 pass 叶 ≈ 6,203 CPU·h 是 HOL 单价口径**；按我们的
+  值证书 27.9–56.5 s/叶，未经 cost 工程会是 **~10–20×（6–12 万 CPU·h）**。
+  引用 P0「解锁数」时必须同时引用单价，否则会重犯 10.96 s 的错误。
+- `covers_debts` 仍不可相加（M-01/M-03 都覆盖 Ox107，但一个是 cover、一个是
+  DAG/数据）；route A 成立时二者对 Ox 都可绕过。
+- 本 POSTSCRIPT 只改排序解读，不改 §0–§5 的历史正文；数字以后续 pq 为准。
