@@ -281,7 +281,7 @@
 - **B′ 实测（§2.12，已落库）**：packed 原生 atan + 融合单遍把 c00 从
   wide 两遍 **29.57 s 压到 13.67 s（2.16×）**；相对 `pi4` 27.87 s = **2.04×**，
   107 投影 9.95×→**~4.9×**（仍 >3×；设计中的 root packed slack 后 ~9.7 s ≈3.4×）。
-  `c01` check PASS 但 slack 差 7.07e-5（常数二阶 cap）；≤7 s 目标 **NO-GO**。
+  `c01` check PASS 但 slack **−6.22e-5**（距 exact +8.55e-6 缺口 7.07e-5；常数二阶 cap）；≤7 s 目标 **NO-GO**。
 - **降本路线**（若走分裂）：融合 check+slack 单遍（~1.8–1.9×）+ packed 原生
   atan 真括号（≥1.7×）+ `halfatn²`（−78 节点）+ 二阶通道降维（~2×）
   ⇒ 合计 ~5–6×，`pi4` → **~5–6 s/叶**（可回带内）。**已实测**：前两条
@@ -352,7 +352,7 @@
 - **对象/判词**：`pAtanNativeJet`（packed 原生 atan，支配 `NLI6.dAtanWide`）+
   `pCheckFuse`（融合单遍 walk + 末端一次 root slack）× `n1_i30` `c00/c01`
   （pi4 449 节点）× 当前内核 ⇒ **NO-GO（≤7 s）**；`c00` 全链 **PASS**、
-  `c01` check PASS / slack 差 7.07e-5。**不判数学**。
+  `c01` check PASS / slack **−6.22e-5**（距 exact +8.55e-6 缺口 7.07e-5）。**不判数学**。
 - **实测**（同条件，base 6.00 s 已扣）：`pCheckXN`（单遍 walk）c00 **9.66** /
   c01 **10.64**；`pSlackXN` c00 **9.19**；**`pCheckFuse` c00 13.67 PASS**
   （`[propext]`，`pCheckFuse_validA` 标准三）。对照：wide delegated 两遍
@@ -366,7 +366,7 @@
   （check 8.7 + slack 3.2），**不是** `ox-ribcyxu` 93 节点口径的 96%；
   融合与 packed atan 两条杠杆各占一半。
 - **c01 两个失败面**：① 旧守卫 `0≤lo` 在跨 0 节点被拒 → 放宽 `-1<lo ∧ hi<1`
-  + 三分支值括号后 check 由 BLOCKED 转 PASS；② slack **−7.07e-5** 全部来自
+  + 三分支值括号后 check 由 BLOCKED 转 PASS；② slack **−6.22e-5**（距 exact 缺口 7.07e-5）全部来自
   二阶通道常数 cap `13/20`（c01 小自变量节点 tight/cap 比最大 ~6×）。
 - **已落地**（`ox-packed-atan-fusion-w1`，标准三、零 sorryAx）：`PackedAtanNative.lean`
   （760 行：Horner 多项式、三分支值括号、`covers_pAtanValueP`、`pAtanNativeJet` +
@@ -512,7 +512,7 @@
 - **B′ 实测：2.16×，仍 NO-GO（≤7 s）**（§2.12）：packed 原生 atan + 融合单遍把
   c00 从 wide 两遍 29.57 s 压到 **13.67 s PASS**（相对 pi4 27.87 = **2.04×**）；
   107 投影重估 **~4.9×**（仍 OVER-BAND）。`c01` check PASS 但 slack 差
-  **7.07e-5**（常数二阶 cap）；`pCheckXN` c00 9.66 / c01 10.64；tag-10 地板 7.40。
+  slack **−6.22e-5**（距 exact 缺口 7.07e-5；常数二阶 cap）；`pCheckXN` c00 9.66 / c01 10.64；tag-10 地板 7.40。
   **成本归因 ERRATA**：精确 QR atan 在本 449 节点 DAG 只占 ~40%（不是 96%），
   native atan 本体 ~0.1 s；walk 9.66 s = 28 通道 × 449 节点 ≈21 ms/节点是主项，
   root exact slack ≈4.0 s。剩余设计杠杆：root packed `pInfl`（~20 行）⇒ ~9.7 s；
@@ -551,7 +551,7 @@
    13–1180× 真 H；瓶颈收敛到 atan 三阶 sound 包络（29.3 = 25× 真 H）。
 3. **B′ 已实测并落库**（`PackedAtanNative` 760 行 + `PackedRuleXFuse` 371 行，
    §2.12）：c00 融合 **13.67 s PASS**、2.16× 于 wide 两遍；c01 check PASS /
-   slack 差 7.07e-5。≤7 s 目标 NO-GO（walk 9.66 = 28 通道 × 449 节点
+   slack −6.22e-5（距 exact 缺口 7.07e-5）。≤7 s 目标 NO-GO（walk 9.66 = 28 通道 × 449 节点
    ≈21 ms/节点；atan 本体仅 ~0.1 s）。下一步 = root packed slack + c01 cap
    镜像（小车道），之后才谈减通道/粗化网格。
 4. **DAG 改写已收线**（`REWRITE-NO-GO`，§2.11）：不可再作为 AA 的救兵；
