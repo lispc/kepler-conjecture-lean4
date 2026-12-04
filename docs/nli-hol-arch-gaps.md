@@ -507,12 +507,13 @@ DAG 数据**，以及 6 个真正的语义桥（见 §2.2）。
 7. **`IYOUOBF sharp v2` 未做逐叶考古**：其 azure 记录是 1 语句 0 pass（sharp 支走
    `sharp_theorems.hl` 精确 `prove`），本车道未读该 `prove` 的 8 条等式细节；
    因该债已闭，按「不重开已闭件」跳过，标 `NOT_NEEDED` 而非 UNRESOLVED。
-8. **M-02 已有部分（编排者 2026-12-04 补，落库前不计入资产表）**：未落库的
-   `OxXSpaceBridge.lean` patch（306 行）已把
-   **`xOxF_sq : HOL_expr(y²) = −LeanLHS(y)`** 证成标准三，另有
-   `solYSum_eq`/`vol4f_eq`/`gchi_eq_lin`（快照 `ox-xspace-bridge-pilot-w1/`）。
-   ⇒ M-02 剩余 = **107 条陈述级装配**（record 分支 + 盒对应），410–720 行 [EST]
-   应在该 patch 落库后复测；桥的身份引理本身不是缺口。
+8. **M-02 已有部分（编排者 2026-12-04 补）**：`OxXSpaceBridge.lean`（306 行）
+   已**落库 `39f7de4e1`**，把 **`xOxF_sq : HOL_expr(y²) = −LeanLHS(y)`** 证成
+   标准三，另有 `solYSum_eq`/`vol4f_eq`/`gchi_eq_lin`；`OxXSpaceCert.lean`
+   （285 行）同批落库（`xbox_fold_none`/`prefix_fold_some`，`[propext]`，
+   值通道 NO-GO 证据）。⇒ M-02 剩余 = **107 条陈述级装配**（record 分支 +
+   盒对应），410–720 行 [EST] 应在落库后复测；桥的身份引理本身不是缺口。
+   `MTree`/`MTreeN1i30` 也已落库（`8326bf953`），M-01 的 cover 地基可用。
 
 ---
 

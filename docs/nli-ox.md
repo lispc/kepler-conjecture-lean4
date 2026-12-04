@@ -198,13 +198,16 @@
 
 - `lean/Kepler/Text/TaylorCert/`：`OxGamma4Cell0Data`、`OxCse432*`、
   `OxRibcyxuData`、`OxRibcyxuAlign`、`PackedRuleXTight`、`NliUnifiedX`、
-  `ValidA`/`tmCheckA`、`MVTCollapse`；`MTree`/`MTreeN1i30`（patch，未落库：
-  证书树 + `checkTree_sound` + 10 节点实例）。
+  `ValidA`/`tmCheckA`、`MVTCollapse`；`MTree`/`MTreeN1i30`
+  （`8326bf953` 落库：`pass`/`mono`/`glue`/`ref` + `checkTree_sound`
+  标准三 + 10 节点/1 叶盒实例）。
 - `lean/Kepler/Nli/Assembly/Nli.lean`：`nliOx3q1h` + 230 条
   `nliOx3q1h_n*_i*`（约 1695–2850 行）；`nliTskIYOUOBFsym`/`nliTskRIBCYXUsym`/
   `nliTskWKGUESBsym`；`nliTskIYOUOBFsharpv2 := Hl23Root.hl23_bank`。
-- `lean/Kepler/Text/OxXSpaceBridge.lean`（patch，未落库）：`xOxF_sq` 等。
-- `lean/Kepler/Text/OxXSpaceCert.lean`（patch，未落库）：`xbox_fold_none` 负证。
+- `lean/Kepler/Text/OxXSpaceBridge.lean`（`39f7de4e1` 落库）：`xOxF_sq`、
+  `solYSum_eq`、`vol4f_eq`、`gchi_eq_lin`（标准三、零 sorry）。
+- `lean/Kepler/Text/OxXSpaceCert.lean`（`39f7de4e1` 落库）：
+  `xbox_fold_none`、`prefix_fold_some`（`[propext]`，值通道 NO-GO 证据）。
 
 ### 快照（`~/c17_backup/lane_snapshots/`）
 
@@ -286,13 +289,19 @@
    若 ≤3× 则整条 107 走 parity 复刻，不做 mono。
 2. **mono（beyond-HOL，暂停）**：树已真证；宽盒需二阶 centered/affine 通道
    + `y1,y4` 分段 glue；除非 parity 叶数不可接受，不再优先。
-2. **WKGUESB 4 关系锥 aware 审计**（零 Lean，未批）：5 析取、锥体积 1/8；
+3. **WKGUESB 4 关系锥 aware 审计**（零 Lean，未批）：5 析取、锥体积 1/8；
    目标把名义 430 h 重估到 120–200 h 量级。
-3. **`OxXSpaceBridge` 是否落库**：306 行、`xOxF_sq` 标准三；与 NO-GO 证书解耦。
-4. **107 的 4 条最小债**：在 m_taylor 树打通前不要重复值 DAG/x-space 值通道。
-5. **42 rest/Tsk 的 cover**：`nliTskIYOUOBFsym`（24,468 HOL 叶）、
+4. **M-01 translator pilot**（`ox-prep-cover-pilot-w1` 在飞）：prep 树
+   （`frac_left/right`、`bisect_left/right`）→ `PosTree6`/`MTree` cover +
+   `covers_point`，先 `n1_i30`（1 叶）+ `n1_i7`（2 叶）。
+5. **M-02 剩余 = 107 条陈述级装配**：桥身份引理已落库（`39f7de4e1`，
+   `xOxF_sq`/`solYSum_eq`/`vol4f_eq`/`gchi_eq_lin` 标准三）；缺的是每条
+   record 分支 + 盒对应的装配。
+6. **107 的 4 条最小债**：等 `ox-hol-split-parity-w1` 判「值 DAG vs m_taylor
+   pass」后再动；不要重复 x-space 值通道。
+7. **42 rest/Tsk 的 cover**：`nliTskIYOUOBFsym`（24,468 HOL 叶）、
    `nliTskWKGUESBsym`（636,861）仍未起 cover；RIBCYXU 的 cover/MTree/接线未做。
-6. **`n1_i30` Δ min 10.0 vs recon 114.8** 差异：标 OPEN，先对账再定价。
+8. **`n1_i30` Δ min 10.0 vs recon 114.8** 差异：标 OPEN，先对账再定价。
 
 ## 7. 证据索引
 
