@@ -14,18 +14,26 @@
 
 - **数学结构**：829 是一个四面体六边长上的析取不等式，左支为 Cayley–Menger
   代数量，右支为含三个二面角的截断 `taum` 下界。
-- **数值搜索**：M4b 结构化稀疏 Hessian 已使全部 **333/333** 个 prep 子盒闭合，
-  零错误、零预算耗尽；研究引擎全量扫描约 **1.52 CPU·h**（2026-12-03，
-  `829-sparse-hessian-w1`）。
-- **Lean soundness**：M4b 全闭式检查器和一张真实 `f2` 闭叶已端到端证明，
+- **数值搜索**：M4b 全 333 箱为 224,317 叶；加入 aware 后降至 **148,594 叶
+  （−33.76%）**，333/333 DONE、零 CAP/ERROR，研究引擎 CPU 比为 0.721×
+  （2026-12-04，`829-aware-m4-w1`）。原 M4b 全量扫描约 1.52 CPU·h。
+- **Lean soundness**：`f2` 的 M4b/Dyadic 检查器和真实叶、`f1` 的 Taylor-2
+  检查器与 7 张真实叶、aware 的 `f2c` 带假设检查器（≈4.6 s/叶，20 张最紧叶
+  内核闭合，fallback ≈0.1%/千叶）以及 `f2F = -0.026 - taum` 根桥均已落库；
   关键定理只有标准三公理，零 `sorryAx`、零新增公理、零 `native_decide`。
-- **当前最佳实测**：Dyadic 后端真实叶 **29.89 s / 8.59 GB**（2026-12-04，
-  编排者独立复验）。相对最初 95.64 s 约 3.20×，但仍不是量产成本。
-- **尚未完成**：全量 Lean 证书车队、`f2F < 0` 到 `taum > -0.026` 的根桥、
-  `lpIneqStatement_099` 装配。829 的债务状态不因此改变，实时口径见 pq。
-- **代码收拢**：生产链为 `lean/Kepler/Text/TaylorSecond/Hess829/` 下 34 个模块，
-  加统一入口 `lean/Kepler/Text/TaylorSecond/Hess829.lean`。历史对照臂和
-  未完成的 proof-replay 生成物不进入生产链，仍保留在车道快照。
+- **当前最佳实测**：`f2` Dyadic 真实叶 **29.89 s / 8.59 GB**；`f1` Taylor-2
+  单叶 22.0 s，两阶段 mono→T1 为 10.8 s；`f2c` **≈4.6 s / 7.82 GB**
+  （20 叶模块 92.88 s，2026-12-04 编排者复验）。按 aware 叶集
+  （f2 68,154 / f1 38,679 / f2c 41,761）投影，全量
+  **≈736 CPU·h ≈ HOL urban 1.23× / output 1.61×**（PROJECTION，fleet 未跑）。
+- **尚未完成**：全量 Lean 证书车队、精确 split/cover 树（引擎叶盒 float→有理
+  有 **332/333 向内 1-ulp**，不能直接当 cover）、`nliLp_8293089898` 接线。
+  根桥与 `f2c` 检查器已具备，但完整 cover 尚未供给，829 的债务状态不因此改变，
+  实时口径见 pq。
+- **代码收拢**：`Hess829/` 现有 51 个模块，另有
+  `lean/Kepler/Assembly/Hess829RootBridge.lean`；统一入口
+  `lean/Kepler/Text/TaylorSecond/Hess829.lean` 暴露 `f2`、`f1` 与根桥。
+  历史对照臂和未完成的 proof-replay 生成物不进入生产链，仍保留在车道快照。
 
 ## 1. 数学命题与几何意义
 
@@ -128,8 +136,13 @@ HOL 的搜索单位是 Taylor/区间证书 pass 箱。Lean 侧叶数、HOL pass 
 更要区分两个数量：333 是预处理起始盒数，224,317 是 M4 在这些盒上继续 B&B
 后的总叶数。若目标是降低 Lean 证书成本，后者以及每叶内核成本更重要。
 可检验的压缩方法包括：截断预处理树从不同深度启动 M4、自根盒完全取消预处理、
-以及对已完成的兄弟盒尝试父盒闭合后自底向上合并。`829-coarse-prep-w1` 已于 2026-12-04 发车验证这些方案，
-实验完成前不能声称 333 或 224,317 已可安全减少。
+以及对已完成的兄弟盒尝试父盒闭合后自底向上合并。`829-coarse-prep-w1` 的实测结论（2026-12-04）：
+最粗的全完成配置是 **d10 = 246 箱、222,386 叶（−0.86%）**，d12 为 302 箱、
+223,547 叶（−0.34%），收益均在噪声级；更粗配置有箱撞 CAP，根盒在 30k evals
+后仅覆盖 9.86%（只记 BUDGET_EXHAUSTED，不判数学）。自底向上合并 **0/332**
+可接受。765 个 DONE 内部节点的新旧子树叶数比中位 1.0000（p5 0.983、
+p95 1.000），说明总功对起始粒度基本不变。**最优策略 = 维持现有 333 箱**；
+预处理的价值是控制单箱规模、CAP 合规与调度，而不是减少总叶数。
 
 ## 3. 数值算法路线
 
@@ -156,8 +169,13 @@ M2a 用 π/4 与倒数归约、交错级数和闭式二阶界替换原 atan 通�
 - 三件套四箱合计 **21,882 → 13,508 叶，−38.3%**
   （`829-aware-m2a-polysafe-w1`）。
 
-这些结果验证逻辑组合，但**不能与 M4 的降幅继续相加**。合理的后续组合是
-M4 + aware，目前没有其实测结果。
+这些结果验证逻辑组合，但不能把不同实验的降幅直接相加。后续全量
+`829-aware-m4-w1` 已实测 M4 + aware：**224,317 → 148,594 叶（−33.76%）**，
+其中 `f1 = 38,679`、`f2 = 68,154`、新增 `f2c = 41,761`；333/333 DONE、
+0 CAP/ERROR、0 箱恶化，研究引擎 CPU 比为 0.721×。4 箱试点低估了这一收益。
+`f2c` 是带 `f1 ≥ 0` 假设的闭叶类别。Lean 检查器已落库（`CheckF2C`，
+**≈4.6 s/叶**，20 张引擎最紧叶内核闭合；精确镜像 1998/2000，2 张真超界
+各切一刀即闭 ⇒ fallback **≈0.1%/千叶**）。
 
 ### 3.3 切分和表示层负结果
 
@@ -253,6 +271,59 @@ import Kepler.Text.TaylorSecond.Hess829.Leaf0F
 
 也提供 `lean/Kepler/Text/TaylorSecond/Hess829.lean` 作为生产导入面。
 
+### 5.3 f1 Taylor-2 检查器
+
+早期 Taylor-1 分离求值在原始 `f1` 叶上闭率很低，合并多项式 Taylor-1 也不足；
+根因是数值引擎的 `f1_hi` 使用二阶余项，而 `pevT1` 只有一阶。
+`CheckF1T2` 改为：
+
+- 把 `1000·f1 = 4000·x₁Δ − 833·Δ₄²` 合并为 46 个整数单项式；
+- 中心值、6 个中心梯度和 21 个盒 Hessian 区间；
+- 复用 `NLI6.taylorN_upper` 的完整二阶上界。
+
+精确镜像对 524 张原始 `f1` 叶 **524/524 闭合**，7 张代表叶均已内核证明
+（`LeafT2_0..6`）。单叶约 22.0 s / 7.20 GB；两阶段 mono→T1 为 10.8 s /
+6.36 GB。初版 `CheckF1` 仍保留，既作历史对照，也被根桥使用；fleet 主路线是
+Taylor-2（`829-f1-t2-w1`）。
+
+### 5.4 根桥与 cover 接口
+
+`Hess829/RootBridge.lean` 已证明：
+
+- 多项式表与 `deltaX/deltaX4` 对齐；
+- `dihF` 与 `dihY` 对齐；
+- `rhoF`、`const1r` 与 statement 侧常数对齐；
+- `f1F` 与左支、`f2F (sq y) = -taum - 0.026` 与右支对齐；
+- statement 的 y-space 盒映射到 x-space `rootBox829`。
+
+`Kepler.Assembly.Hess829RootBridge` 进一步给出：
+
+```lean
+lpIneq099_of_cover :
+  (∀ x ∈ rootBox829.set, Cover829 x) → lpIneqStatement_099
+```
+
+`Cover829` 是 `f1F < 0 ∨ (f2F < 0 ∧ GoodAll)`。`GoodAll` 不能省：
+根盒存在 `Δ ≤ 0` 的点，那里 `f2F < 0` 本身并不携带 `taum` 意义。
+因此当前缺口是**构造完整 cover 并接线**，而不是根桥数学仍未完成。
+
+### 5.5 f2c 带假设检查器
+
+`Hess829/CheckF2C.lean`（946 行）证明 `f1F x ≥ 0 → f2F x < 0`，证书形态：
+δ4ₖ 符号通道 + θ 下界 7397/10000 + 逐 k dih 下界 + `C_hi − Σρ_lo·L_k < 0`；
+全部是有理区间界，**不需要 Hessian**（3,450 `qi_mul` vs f2 的 45,315）。
+
+`LeafF2C.lean`（665 行）取 20 张引擎最紧 f2c 叶（含 h2m = −1.559e−6），
+全部 `decide +kernel` 闭合；人均 **≈4.6 s / 7.82 GB**（编排者复编
+92.88 s / 7.82 GB）；`NegCtlF2C.lean`（137 行）3 负控全 `none`，且各带
+`f1F < 0` 的内核见证。精确镜像 2,000 叶 **1998/2000** 闭，2 张真超界
+（+0.0126 / +0.0055）**各切一刀即闭** ⇒ fallback ≈0.1%/千叶。
+
+两条 soundness 关键：① `δ4ₖ ≤ 0` 符号通道
+（`dih_k ≥ π/2 + atan(−d4hi/√(4·xhi·Dhi))`）是闭最紧叶的关键，float 引擎只在
+`d4lo > 0` 时用符号支，故 Lean 界更紧；② 该支必须用 **Δ 上界**——用下界
+不 sound（镜像曾以 200/200「更优」假象复现该 bug，已修正后重验）。
+
 ## 6. 内核降本实验
 
 以下均为真实 sub0、f2 叶 0 的实测。不同日期的绝对 wall 受机器负载影响，
@@ -299,7 +370,7 @@ NormNum/IsRat 在 256-bit 微基准约 4.2 s/节点，主要受 `Rat` gcd 归一
 
 ## 7. 生产代码地图
 
-`lean/Kepler/Text/TaylorSecond/Hess829/` 共 34 个模块，按职责收拢：
+`lean/Kepler/Text/TaylorSecond/Hess829/` 当前共 51 个模块，按职责收拢：
 
 | 层 | 文件 |
 |---|---|
@@ -307,7 +378,13 @@ NormNum/IsRat 在 256-bit 微基准约 4.2 s/节点，主要受 `Rat` gcd 归一
 | 区间与检查器 | `Ival`, `PolyEnc`, `DihVal`, `HEval`, `AsmG`, `AsmH`, `VChan`, `Checker` |
 | DAG 与等价证明 | `Hoist`, `DagA`, `PevS` |
 | Dyadic 后端 | `Dyad`, `DAdapt`, `PevF`, `CheckF` |
-| 真实叶与负控 | `Leaf0`, `Leaf0A`, `Leaf0S`, `Leaf0F`, `NegCtl`, `NegCtlA`, `NegCtlS`, `NegCtlF` |
+| f1 检查器 | `CheckF1`, `F1PolyT`, `CheckF1T2` |
+| f2c 检查器 | `CheckF2C`, `LeafF2C`, `NegCtlF2C` |
+| 根桥 | `RootBridge` |
+| 真实叶与负控 | `Leaf0`, `Leaf0A`, `Leaf0S`, `Leaf0F`, `NegCtl`, `NegCtlA`, `NegCtlS`, `NegCtlF`, `LeafF1_0`, `NegCtlF1`, `LeafT2_0..6`, `NegCtlT2` |
+
+Assembly 侧另有 `lean/Kepler/Assembly/Hess829RootBridge.lean`，把 `Cover829`
+接到 `lpIneqStatement_099`。统一入口导入 `Leaf0F`、`LeafT2_6` 和 `RootBridge`。
 
 `Hoist.lean` 虽不是最终最快路线，但 `DagA` 的等价证明依赖它，故保留。
 `Leaf0H/NegCtlH` 没有消费者，已剔除。
@@ -327,33 +404,40 @@ NormNum/IsRat 在 256-bit 微基准约 4.2 s/节点，主要受 `Rat` gcd 归一
    确定性、体积守恒和扰动负控；用于选算法和估计成本。
 2. **真实 Lean 叶证明**：`leaf0_sound` / `leaf0F_sound`、`checkLeaf_sound` /
    `checkLeafF_sound` 及负控，标准三公理、零 `sorryAx`。
-3. **829 根定理**：尚未装配。真实叶证明不等于
-   `nliLp_8293089898` 已关闭，更不等于 `Kepler.the_kepler_conjecture_e2e`
-   的 `sorryAx` 已减少。
+3. **829 根定理**：根桥 `lpIneq099_of_cover` 已落库，但完整 cover 尚未构造并
+   接到 `nliLp_8293089898`。真实叶和根桥不等于 829 已关闭，更不等于
+   `Kepler.the_kepler_conjecture_e2e` 的 `sorryAx` 已减少。
 
 Dyadic 独立复验（2026-12-04）包括：两张真实叶 RC=0、29 条关键公理输出
 （27 条标准三，内舍/错指数负控仅 `[propext]`）、独立镜像 124/124、
-六个负控、36 文件 patch apply-check。当前生产收拢为其中 34 个必需模块。
-本次主仓收拢后，34/34 模块已按依赖序岛编 RC=0，统一入口另行编译通过，
+六个负控、36 文件 patch apply-check。当时收拢为 34 个基础模块，后续扩展为
+上述 48 个模块。基础 34 模块已按依赖序岛编 RC=0，统一入口另行编译通过，
 编排者再次亲跑上述 29 条公理探针，输出逐条一致。
 
 ## 9. 剩余缺口与下一步
 
 按依赖顺序，而非按“看起来容易”排序：
 
-1. **根桥**：证明 `f2F = -0.026 - taum`，处理 `dihXf/atn2`、`rho/ly` 和
-   `solY 2⁶ = sol0r`，再接 `lpIneqStatement_099` 的右支。
-2. **生产发射器**：为全量叶生成 Correct/Covers 数据、sqrt bracket 和最终检查
-   输入；目前 Correct/Covers 只有真实叶 decide 供给。
-3. **成本分层定标**：当前 29.89 s 是一张 `f2` 叶，全量叶中 39% 是 `f1` 叶，
-   不能把 224,317 全部按同一单价外推；需分别测 `f1/f2` 和代表性深度。
-4. **进一步 kernel 降本**：Dyadic 尚未覆盖 `t1radG/s1Of/s2Of` 与少量 c1/π/atan
-   回落；可评父盒 Hessian 引用、数据驱动反射和证书瘦身。proof-replay 当前
-   粒度不作为提速路线继续扩张。
-5. **可选组合**：M4 + aware、逐节点精度、父级二阶界引用均未实测，不能预先
-   把收益相乘。
-6. **量产闸**：只有在根桥、代表叶成本和发射器均实测后，才决定是否做全
-   333 箱 Lean 证书。当前最佳单叶仍未达到直接量产条件。
+1. **f2c 检查器（完成）**：aware 的 41,761 张带 `f1 ≥ 0` 假设的 `f2c` 叶
+   已有 Lean 检查器（`CheckF2C`，**≈4.6 s/叶**，20 张最紧叶内核闭合；
+   镜像 1998/2000，fallback ≈0.1%/千叶）。
+2. **生产发射器与 cover 树**：从 aware 的**精确有理 split 树**生成 Correct/Covers、
+   sqrt bracket 和 `f1/f2/f2c` 分支证书，再构造完整 `Cover829` 并接
+   `nliLp_8293089898`。根桥本身已落库。注意引擎 `scan333` 的叶盒是 float
+   端点转有理，**332/333 子盒有向内 1-ulp**（`Leaf0.leafBox` 甚至超出 subbox0），
+   不能直接搬用；必须按 `subbox_split_tree.json` 精确重放（或补边界薄片）。
+   `f2c` 的 0.1%/千叶 fallback 在发射器里按「切一刀」处理。
+3. **成本分层定标**：`f2` 29.89 s、`f1` Taylor-2 22.0 s（两阶段 10.8 s）、
+   `f2c` ≈4.6 s，均实测。aware 叶集投影 **≈736 CPU·h ≈ HOL urban 1.23× /
+   output 1.61×**（PROJECTION：fleet 未跑，不含全部装配/模块固定开销）。
+4. **进一步 kernel 降本**：`f2` 的 T1-only 捷径已被判不 sound，完整 Hessian
+   不可省；Dyadic 塔内补全收益 <5%，不再投入。可评父盒 Hessian 引用、
+   数据驱动反射和证书瘦身，proof-replay 当前粒度不继续扩张。
+5. **可选组合**：逐节点精度、父级二阶界引用等未实测，不能预先把收益相乘；
+   不再把粗预处理或 Dyadic 补全当作主要杠杆。
+6. **量产闸**：`f2c` 与代表叶成本已实测，发射器/cover 树是最后前置件。
+   全量投影 ≈736 CPU·h（带内），但仍是投影；是否开跑车队由用户决定，
+   当前冻结（2026-12-04 用户「先别发射」）。
 
 ## 10. 复现与证据索引
 
@@ -384,7 +468,12 @@ lake env lean \
 - `829-hessian-dag-w1`：DAG 与多项式专用化；
 - `829-hessian-precision-w1`：96/128/256-bit A/B；
 - `829-dyadic-backend-w1`：当前最佳 Dyadic 实现；
-- `829-proof-replay-w1`：证明重放引理层、h2 实测与负结果。
+- `829-proof-replay-w1`：证明重放引理层、h2 实测与负结果；
+- `829-coarse-prep-w1`：粗预处理、截断与父盒合并 A/B；
+- `829-f1-t2-w1`：Taylor-2 `f1` 检查器与 7 张真实叶；
+- `829-root-bridge-w1`：x/y-space 根桥与 `lpIneq099_of_cover`；
+- `829-aware-m4-w1`：全 333 箱 aware+M4、148,594 叶；
+- `829-f2c-checker-w1`：`f2c` Lean 检查器（≈4.6 s/叶，fallback ≈0.1%）。
 
 外部方法参考：
 
