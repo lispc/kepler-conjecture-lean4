@@ -14,7 +14,7 @@
 
 | 族 | 当前路线 | 状态锚点（commit / 车道） | 下一道闸 |
 |---|---|---|---|
-| **Ox**（γ4 角点子债 + rest-bank atan2） | **`gamma4fgcy` 值 DAG 家族**（413 节点 C0 模板）+ packed 终端；普遍缺口 = 每债 `sRoot f = gamma4fgcy` 对齐（`AlignKit2.sRoot_f_eqP` 移植）；符号槽改挂 TaylorCert Variant A（仿射 + 全箱 Hessian） | 桥 `e2098ddce`；432 packed `084d102f0`；值 DAG pilot `ox-valuedag-pilot-w1`；Variant A 探针 GO `ox-variantA-probe-w1`；**wave0 `1a8b8d70b`**（413 对齐 MATCH；exact 172.85 s/叶）；**tag-11 tight B′ `4744a38f1`**（`pCheckXT` 10.96 s vs wide 18.51，`tightOnly` 14/14 packed）；**9 析取 scout `ox-ribcyxu-9disj-scout-w1`**：bank = 96 片 interval 证书、21,133 pass 箱 / 15.6 HOL CPU·h；锥 C 体积 1/24 | **Phase 0 + aware 审计完成（`ox-cone-aware-w1`，零 Lean）**：旧估 N_cert≈4,073–5,002 **低 ~10×**（level-3 meets-C 精确 43,345 格）；收敛投影 base **4.6–5.6×10⁴ 叶 ⇒ 140–171 CPU·h = HOL 9.0–10.9×（OVER）**；**aware（`B′=envelope(C∩B)`，锥线性序）减叶 42–56%**（39 个两边完整解析 top 盒精确配对 **10,808→6,300 = 0.583**），aware N **2.13–2.44×10⁴ ⇒ 65–74 CPU·h = 4.2–4.8×（OVER）**；**瓶颈转为 per-leaf 4.12×（D5）**（叶数因子 aware 后已 1.0–1.2×）。**ERRATA**：`cov` 体积和 0.962 vs 实际覆盖率 0.1271（7.6× 高估）；「packed 0.78–0.98× HOL 带内」作废。Lean 侧 aware 只需 `coneEnv` def + 16 行 `linarith`；下一步 = per-leaf 降本（仿 f2c 的免 Hessian 通道）或用户批 OVER-BAND；N 精确收敛续跑在飞。`21,133` 是 HOL pass 箱不是 Lean 叶；`γ4/2>0.0057` 在 RIBCYXU 盒为假（min 4.1169e-5） |
+| **Ox**（γ4 角点子债 + rest-bank atan2） | **`gamma4fgcy` 值 DAG 家族**（413 节点 C0 模板）+ packed 终端；普遍缺口 = 每债 `sRoot f = gamma4fgcy` 对齐（`AlignKit2.sRoot_f_eqP` 移植）；符号槽改挂 TaylorCert Variant A（仿射 + 全箱 Hessian） | 桥 `e2098ddce`；432 packed `084d102f0`；值 DAG pilot `ox-valuedag-pilot-w1`；Variant A 探针 GO `ox-variantA-probe-w1`；**wave0 `1a8b8d70b`**（413 对齐 MATCH；exact 172.85 s/叶）；**tag-11 tight B′ `4744a38f1`**（`pCheckXT` 10.96 s vs wide 18.51，`tightOnly` 14/14 packed）；**9 析取 scout `ox-ribcyxu-9disj-scout-w1`**：bank = 96 片 interval 证书、21,133 pass 箱 / 15.6 HOL CPU·h；锥 C 体积 1/24 | **Phase 0 + aware 审计收敛（`ox-cone-aware-w1`，零 Lean，2026-12-04）**：**精确 N_base = 24,211 叶 / N_aware = 13,797 叶**（两战役 `pending=0`、队列为空；60,848 / 28,512 节点）；aware **0.570（−43.0%）**。成本：base **73.7 CPU·h = HOL 4.73×（OVER）**；aware **42.0 CPU·h = HOL 2.69×（WITHIN-BAND ≤3×）**。因子分解 = 叶数因子 base 1.15 / aware **0.65**（已低于 HOL）× per-leaf **4.12×（D5）** ⇒ **瓶颈唯一在 per-leaf**（10.96 s→8 s 即 1.93×、→2.657 s 即 0.65×）。验证 5/5：确定性逐位、160 叶×914 点 60-dps 0 违例、2⁻⁴⁰ 缩盒/错传播负控均抓获、MC C-覆盖 1.000000、drop-in-C=0、x∉B′=0。**ERRATA（收敛取代外推）**：① `cov` 体积和 0.962 vs 实际覆盖率 0.1271；② scout 4,073–5,002 偏低约 **5×**（不是 10×）；③ BUDGET 期 4.6–5.6×10⁴ / aware 2.13–2.44×10⁴ / 65–74 CPU·h **作废**（分层密度外推误差 −0.5%，但 high-first 偏差使 BUDGET 值高约 2×）；level-3 meets-C 43,345 是枚举格数、不是叶数（实际 level-3 叶 20,118）。**Lean 含义**：aware 装配增量 = `coneEnv` def（2 轮扫）+ 16 行 `linarith`，逐叶零新增；退化 B′ 合法（`dBoxOK` 非严格 `≤`；50.1% cert 叶退化）。**下一步**：16 叶 pilot 量退化 B′ 叶 `pCheckXT` 单价（报告假设 25–50% 退化）；`21,133` 是 HOL pass 箱不是 Lean 叶；`γ4/2>0.0057` 在 RIBCYXU 盒为假（min 4.1169e-5） |
 | **T11**（`7550003505` 模板 + 直挂） | **分支 portfolio emitter + `pCheckX`**（packed-ops-ext 后 1.92 s/叶；`4_4_4` = 2.69× HOL，3× 带内，用户明批接受）；4 条 uniform main-only；31 条 branch-required；41 条直挂按 Batch A/B/C | `t11-debt-map-w1` / `t11-branch-portfolio-w1`；`packed-ops-ext-w1` `7b9d984ca`；5550839403 真证 `2fb9a8426` | `t11-batchb-quickwin-w1`（排队：cayleytr + `4680581274_2x`，Batch B ≈20–50 CPU·h；2x 是 3665919985 的子盒接线，需成对做）→ `t11-boxb-emitter-w1`（可发，零 Lean 生成器扩展）→ **10 条 pure-taum P1 批量 ≈132 CPU·h / ~10,600 叶**（`t11-quickwin-census-w1` §0；`2468307358` 前车道超时被停，估计打折） |
 | **rest / Tsk** | **QITNPEA1_1_2 已闭**（rad2 3,757 叶 sound `pCheckTerm` tags 0–5 + g4 513 叶合并 4,270 叶 MTree；`c9b00f80c`）；IYOUOBFsharpv2 已闭（halfatn4 + 34 叶 DAG）；8293089898 = LP-gated，结构化稀疏 Hessian M4b 全 333 箱扫描 333/333 DONE、224,317 叶，研究引擎 1.52 CPU·h（NUMERICAL_ONLY） | 对齐/桥/装配骨架 `9076aa55d`；rad2 fleet 3,757 叶 3.39 s/叶 `qitnpea-rad2-terminal-close-w1`（`c9b00f80c`）；IYOUOBF `f4b39ce9c`；829 Hessian `829-sparse-hessian-w1`；829 f1 T2 `5c4fed224`、根桥 `2ec99a20e`、f2c `3c74c3c8f` | QITNPEA 同族 census 完成：`1_1_1` 3,478 叶/9.88 h **GO**、`2_0` 7,841/17.64 h **GO**、`1_1_0` 12,547/41.46 h **CONDITIONAL**；合计 **23,866 叶/68.93 CPU·h、wall@3 23.08 h**，与 4,270 叶树零重叠，可发 Lean 车道（3 条声明，SORRIED 367→364）；`H_mono` 下角（真实 2hmin∈[2.4635,2.46352]）−68.87/−119.03/−40.93 均负 ⇒ 覆盖必要；829 已完成 M4b/Dyadic `f2`、Taylor-2 `f1`、`RootBridge`/`lpIneq099_of_cover` 与 `f2c` 检查器落库；aware+M4 全 333 箱 **224,317→148,594 叶（−33.76%）**；**全量投影 ≈736 CPU·h ≈ HOL urban 1.23× / output 1.61×**（f2 566 + f1 116 + f2c 54，PROJECTION）；完整 cover/`nliLp` 接线未完成，车队按用户令冻结。数学、算法、成本与代码地图集中见 [`nli-829-hessian.md`](nli-829-hessian.md) |
 | **LP / Kc** | LP：原版 `.dat` 直导 + sparse/packed checker + 语义桥（146 族表驱动）+ per-graph 共享 align；全库量产投影见 pq。Kc：9 条一跳跃（等 open LP 原子：5735/p1/p2/case50/Tame9a）+ 16 条 essential（q3/q4 四元桥） | `.dat` pilot `87eeeaf6e`；sparse/packed `599d72f4f`；语义桥 `c3f532d2f`；align 共享 `ac9690975`；KcArithKit `438474c9a`；azim 桥 `4e77a269d` | `lp-dat-fleet-w1` 恢复（暂停 checkpoint 2,774/42,889，等用户窗口）；Kc 等 LP 原子 |
@@ -44,8 +44,10 @@ wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md
 - **Ox / RIBCYXU 单位与常数 ERRATA（2026-12-03 `ox-ribcyxu-9disj-scout-w1`）**：
   **21,133 是 HOL 96 片 interval bank 的 pass 箱数，不是 Lean 覆盖叶**；
   `21,133×10.96 s`、`21,133×172.85 s` 都是单位混乘（58.7 h / 1,014.7 h 作废）。
-  真实锥 cert 叶 **N≈4,073–5,002**（待 Phase 0 收敛）；packed B′
-  **12.2–15.2 CPU·h = 0.78–0.98× HOL**，per-leaf **4.12×** 属 OVER-BAND；
+  真实锥 cert 叶 **收敛精确 = 24,211**（base）/ **13,797**（aware）
+  （`ox-cone-aware-w1` phase 2，见 §1 Ox 行；scout 4,073–5,002 偏低约 **5×**，
+  BUDGET 外推 4.6–5.6×10⁴ 已作废）；packed B′ base **73.7 CPU·h = 4.73× HOL（OVER）**、
+  aware **42.0 = 2.69×（WITHIN）**，per-leaf **4.12×** 仍是唯一主因；
   exact 149–240 h NO-GO（表示）。`γ4/2>0.0057` 在 RIBCYXU 盒 **为假**
   （min 4.1169e-5，与 QITNPEA 常数差 139×）。rcyd V6「19k 叶/127 h」是
   3,600 s 截断快照（18,570 叶仅覆盖 3.666% 体积，全盒 ≥5.06e5 叶 ≈3,370 h）。
@@ -90,7 +92,12 @@ wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md
   f2 近闭回退 widest，并在浅层
   尝试 Bernstein；sub278 减叶 7.9%，但朴素梯度选轴会严重退化；M4 的
   gaware 选轴合计也净变差 1.1%，widest 保持默认。Bernstein 只宜做粗层
-  闭包，不做逐叶 TM 替代（`829-poly-split-w1`）。
+  闭包，不做逐叶 TM 替代（`829-poly-split-w1`）。**E2 包络烘焙赛
+  （`829-envelope-bakeoff-w1`）**：A1 极大点中心 ε_H 2.2–4.8 但叶数
+  20.1–42.6×；A2 Bernstein-2 全 333 叶仅 −1.02% 而整叶 ops 1.22×
+  （总量 1.208×）；A3 Chebyshev-2 对角同号恒等。M4b 叶级 ε_H 已
+  8.9–13.9（33–98 是 Ox/e-通道口径），缺口 = Hessian 区间宽度≈|H|
+  而非基 ⇒ 换基无 ~100× 空间，二阶包络路线总体 **NO-GO**。
 - **wt1**：原位 T2 全量重发 NO-GO——pilot 的 0.07× 是**边际成本**假象
   （import 原叶）；原位替换 0.79× 行/1.22× wall。
 - **LP**：bound 叶已经是 weak-dual certificate（`Y/D` + `checkDualCMTF`），
