@@ -13,9 +13,11 @@
 
 - **107 γ4 子债**：全部单正性、无析取；值 DAG 路线在 `n1_i30` 撞到 Δ sqrt guard
   与 `dMul` 二阶膨胀；x-space 桥已定理化（`xOxF_sq`）但值通道仍 NO-GO；
-  当前主攻 = HOL `m_taylor_interval` + `M_verifier` 的 **pass/mono/glue 证书树**
-  （`ox-mtaylor-mono-glue-pilot-w1` 已收线 CONDITIONAL：树语义移植 + 真证完成，
-  卡点是 `m_taylor_interval` 的一阶/二阶**通道宽度**，见 §2.4）。
+  **HOL 生产路线已读实 = 纯 `pass`/`glue` 二分树（最宽轴中心切），
+  mono/raw/convex 全部禁用**（`m_verifier_main.hl:655-672`；urban 全日 23,237
+  case 实测 mono=0）；当前主攻 = **按 HOL 同规则复刻 split+`tmCheckA` pass 的叶数
+  parity**（`ox-hol-split-parity-w1` 在飞），m_taylor 证书树的 mono 降为
+  beyond-HOL 可选项（通道宽度 ~170× 挡住宽盒）。
 - **42 open rest/Tsk**：`nliTskWKGUESBsym` 是最大单债（HOL 636,861 pass 叶）；
   `nliTskRIBCYXUsym` 的 aware 路线已经 42.0 CPU·h = **2.69× HOL（WITHIN）**；
   `nliTskIYOUOBFsharpv2` 已闭，`nliTskIYOUOBFsym` 仍 open。
@@ -132,27 +134,37 @@
 
 ### 2.4 HOL `m_taylor_interval` + `M_verifier` 树（当前主攻）
 
-- HOL 的真实路线：`formal_ineqs/taylor/m_taylor.hl` 的
-  **`m_taylor_interval`（仿射多项式 + Hessian 界）** +
-  `verifier/certificate.hl` 的证书树：
+- **证书语言**：`formal_ineqs/taylor/m_taylor.hl` 的 **`m_taylor_interval`（仿射多项式
+  + Hessian 界）** + `verifier/certificate.hl` 的
   `Result_pass` / `Result_pass_mono` / `Result_mono` / `Result_glue` /
   `Result_ref`（`mono_status` 四字段：variable/decr_flag/df0_flag/ti_flag）。
-- 求解器不可信，`M_verifier` 在 HOL 内逐节点检查；mono/glue 让困难盒不必被
-  单个 Taylor 模型硬盖——这是它绕开 `dMul` 误差的结构原因。
-- `m_taylor_interval` 只需 F 的 Hessian 界（`second_bounded`），不需要
-  Variant A 探针里卡住的 `∂⁴F`；mono/glue 树是 `TaylorCert`/`MVTCollapse`
-  之上缺的那层。
-- Lean pilot（`ox-mtaylor-mono-glue-pilot-w1`，2026-12-04 收线 **CONDITIONAL**）：
-  `MTree.lean`（339 行）实现 `pass`/`mono`/`glue`/`ref` 四类节点 +
-  **`checkTree_sound`（标准三）**；实例 `n1i30TinyBox_pos`
-  （`∀x∈Btiny, 0<Fn1 x`，宽 `2^-13` 的全局最小角点邻域）= **10 节点 / 1 叶盒**
-  （1 ref + 1 glue + 6 mono + 1 pass），标准三、零 sorry。
-  **卡点钉死 = 通道宽度，不是树逻辑/叶数**：k=4 深角点盒 7 条内核负控
-  （`dSlackOk=false`、六轴 `checkCollapse=false`）；完美通道下 `y2,y3,y5,y6`
-  的 mono 余量仅 **+0.0616**（1.6×），kit 给 **≈−22（≈170× 膨胀）**；
-  `Δ`/`sqrt` 守卫在全盒构造即失败。最小补件 = **二阶 centered/affine 通道**
-  + `y1,y4` 各 2–8 段 glue（叶数 ≤16）；`F` 恒等桥（9 处 π/4 移位）仍未接线，
-  7 个 `ValidA` 是定理假设。convex-glue 未实现（`n1_i30` 的 H44>0 用不上）。
+- **但生产路径不用 mono/glue-convex**（2026-12-04 编排者读实 + urban 日志实证）：
+  - `verifier/m_verifier_main.hl:630-700` 的 `verify_disj_ineq0` 对全部
+    Flyspeck prep 生成物（`ineqm`/disj 路径）**强制**
+    `mono_pass_flag=false`、`convex_flag=false`、`allow_derivatives=false`、
+    `mono_depth=0`、`max_depth=200`（`:655-672`）。
+  - 搜索规则 `informal/informal_search.hl:181-205`：**纯 `pass`/`glue` 树**——
+    每步取**最宽轴**、在**盒中心**二分；先试 raw 区间（`eval0`），
+    再用 `m_taylor` **二阶上界**判 pass；不 pass 继续 split。
+    pass 公式 = `f_hi + Σ w_i|df_i| + ½Σ_{ij} w_i w_j|dd_ij| < 0`
+    （`taylor/m_taylor.hl:1123,1179-1255`）。
+  - **urban 生产日志实测**（`azure/results/urban/out`，脚本聚合）：
+    全日 23,237 case 全为 `prep-*`，**mono=0 / pass_mono=0 / pass_raw=0 /
+    glue_convex=0**；Ox 记录 `prep-OXLZLEZ 6346351218` =
+    **7,318 cases、1,601,434 pass 叶、Time 合计 1,603.91 CPU·h**
+    （max case 3,772.6 s；例 `(3 4,7)` 284 叶 / 1,151.3 s）。
+- **结论（重定向）**：HOL 的 Ox 生产路线是 **split-until-Taylor-2-pass**，
+  不是 mono 树。我们 `ox-mtaylor-mono-glue-pilot-w1` 的 mono 是**超出 HOL** 的尝试，
+  其卡点（通道宽度 ~170×）不影响 parity；`glue`/`ref`/`pass` 节点实现仍是
+  parity 复刻的正确资产。**未决 parity 问题** = 同一「最宽轴中心二分」规则下
+  我方 `tmCheckA` pass 的叶数 vs HOL 的逐 case 叶数（`ox-hol-split-parity-w1` 在飞：
+  `n1_i30` HOL 506 叶、`n1_i7` 661、`n2_i44` 583、`n3_i30` 595）。
+- **Lean 资产（pilot 已完成）**：`MTree.lean` 339 行实现四类节点 +
+  **`checkTree_sound`（标准三）**；实例 `n1i30TinyBox_pos`（宽 `2^-13` 角点邻域）
+  = 10 节点/1 叶盒，标准三。mono 在陈述宽盒被通道宽度挡住（完美余量 `+0.0616`
+  vs kit `≈−22`，≈170×；`Δ`/`sqrt` 守卫全盒构造失败），属 beyond-HOL 尝试；
+  `glue`/`ref`/`pass` 节点与 `tmCheckA` 正是 parity 复刻所需的资产，
+  mono 保留但不再作为 Ox 主路线。
 
 ### 2.5 顶层 merge / combinator
 
@@ -211,6 +223,14 @@
 
 ### HOL
 
+- `reference/flyspeck/azure/results/urban/out/**/stdout`（正式全量验证日志：
+  逐 case `pass`/`mono`/`glue`/`pass_mono` 统计 + `Time`；Ox = 7,318 cases）。
+- `reference/flyspeck/formal_ineqs/verifier/m_verifier_main.hl:630-700`
+  （`verify_disj_ineq0` 强制禁 mono/derivatives/convex；`:561` 的
+  `mono_depth=200` 只走非 disj 路径）。
+- `reference/flyspeck/formal_ineqs/informal/informal_search.hl:101-205`
+  （`check_cell`：raw → Taylor upper → split；`construct_certificate0`：
+  最宽轴中心二分；`try_mono` 存在但生产不启用）。
 - `reference/flyspeck/text_formalization/nonlinear/merge_ineq.hl`（`ox3q1h`、
   `combinator_lemma`、`ox3q1h_merge`）。
 - `reference/flyspeck/text_formalization/packing/OXLZLEZ3.hl:6195`
@@ -224,6 +244,13 @@
 
 ## 5. ERRATA / 负结果
 
+- **「mono/glue 是 HOL 绕开 `dMul` 的结构原因」作废**（2026-12-04 编排者读实）：
+  `m_verifier_main.hl:655-672` 的 `verify_disj_ineq0` 对 prep/`ineqm` 路径
+  **强制** `allow_derivatives=false` / `mono_depth=0` / `convex_flag=false`；
+  urban 全日 23,237 case 实测 **mono=0 / pass_mono=0 / pass_raw=0 /
+  glue_convex=0**，Ox 记录 7,318 cases = **1,601,434 pass 叶、1,603.91 CPU·h**。
+  HOL 的真实 Ox 路线 = **纯 `pass`/`glue` 二分树**（`informal_search.hl:181-205`），
+  pass = `f_hi + Σw|df| + ½Σww|dd| < 0`（`m_taylor.hl:1123,1179-1255`）。
 - **21,133 是 HOL pass 箱，不是 Lean 叶**；`21,133×10.96 s`、`21,133×172.85 s`
   是单位混乘。
 - **`cov` 不是 C 覆盖率**：体积和 0.962 vs 200k 点树走查 **0.1271**
@@ -254,9 +281,11 @@
 
 ## 6. 下一步 / 开放问题
 
-1. **m_taylor 树补件**（CONDITIONAL 收线）：树语义已真证，下一步是
-   **二阶 centered/affine 通道**（数据层，禁库改动）+ `y1,y4` 分段 glue；
-   做成后重估 4 条/107 的叶数与单价。
+1. **HOL split/pass parity**（在飞）：按 `informal_search.hl:181-205` 的
+   最宽轴中心二分 + `tmCheckA` pass，对 4 条最小债比叶数（HOL 506/583/595/661）；
+   若 ≤3× 则整条 107 走 parity 复刻，不做 mono。
+2. **mono（beyond-HOL，暂停）**：树已真证；宽盒需二阶 centered/affine 通道
+   + `y1,y4` 分段 glue；除非 parity 叶数不可接受，不再优先。
 2. **WKGUESB 4 关系锥 aware 审计**（零 Lean，未批）：5 析取、锥体积 1/8；
    目标把名义 430 h 重估到 120–200 h 量级。
 3. **`OxXSpaceBridge` 是否落库**：306 行、`xOxF_sq` 标准三；与 NO-GO 证书解耦。

@@ -18,7 +18,7 @@
 
 | 族 | 当前路线 | 状态锚点（commit / 车道） | 下一道闸 |
 |---|---|---|---|
-| **Ox**（γ4 角点子债 + rest-bank atan2） | 107 γ4 子债（单正性，413 值 DAG 家族）+ 42 rest/Tsk atan2（`gamma4fgcy` 值 DAG / `m_taylor_interval`）；RIBCYXU 9 析取走 aware 锥；符号槽待 `m_taylor_interval` + mono/glue 树 | 桥 `e2098ddce`；432 packed `084d102f0`；wave0 `1a8b8d70b`；tag-11 tight `4744a38f1`；RIBCYXU aware N 24,211→13,797、42.0 CPU·h=2.69×（WITHIN）；x-space 桥 `xOxF_sq` 标准三但值通道 NO-GO；m_taylor/mono/glue pilot **CONDITIONAL**（树 + `checkTree_sound` 标准三；卡点=通道宽度 170×） | **详见 [`nli-ox.md`](nli-ox.md)**：107/42 账本、值 DAG/S2a/x-space 负结果、m_taylor 树、ERRATA、代码地图。下一闸 = 二阶 centered/affine 通道 + `y1,y4` 分段 glue（`n1_i30` 宽盒）；WKGUESB 锥审计未批。实时数字见 pq。 |
+| **Ox**（γ4 角点子债 + rest-bank atan2） | 107 γ4 子债（单正性）+ 42 rest/Tsk atan2；**HOL 生产 = 纯 pass/glue 二分树（mono/raw/convex 全禁）** ⇒ 107 走同规则 split+`tmCheckA` pass parity；RIBCYXU 9 析取走 aware 锥 | 桥 `e2098ddce`；432 packed `084d102f0`；wave0 `1a8b8d70b`；tag-11 tight `4744a38f1`；RIBCYXU aware N 24,211→13,797、42.0 CPU·h=2.69×（WITHIN）；x-space 桥 `xOxF_sq` 标准三但值通道 NO-GO；m_taylor/mono/glue pilot **CONDITIONAL**（树标准三；mono 被通道宽度挡住，且 HOL 生产不用 mono） | **详见 [`nli-ox.md`](nli-ox.md)**：107/42 账本、值 DAG/S2a/x-space 负结果、HOL urban 实证（23,237 case mono=0）、m_taylor 树、ERRATA、代码地图。下一闸 = `ox-hol-split-parity-w1`（4 条最小债按 HOL 最宽轴中心二分比叶数）；WKGUESB 锥审计未批。实时数字见 pq。 |
 | **T11**（`7550003505` 模板 + 直挂） | **分支 portfolio emitter + `pCheckX`**（packed-ops-ext 后 1.92 s/叶；`4_4_4` = 2.69× HOL，3× 带内，用户明批接受）；4 条 uniform main-only；31 条 branch-required；41 条直挂按 Batch A/B/C | `t11-debt-map-w1` / `t11-branch-portfolio-w1`；`packed-ops-ext-w1` `7b9d984ca`；5550839403 真证 `2fb9a8426` | `t11-batchb-quickwin-w1`（排队：cayleytr + `4680581274_2x`，Batch B ≈20–50 CPU·h；2x 是 3665919985 的子盒接线，需成对做）→ `t11-boxb-emitter-w1`（可发，零 Lean 生成器扩展）→ **10 条 pure-taum P1 批量 ≈132 CPU·h / ~10,600 叶**（`t11-quickwin-census-w1` §0；`2468307358` 前车道超时被停，估计打折） |
 | **rest / Tsk** | QITNPEA 同族 census 完成（3 条 23,866 叶/68.93 CPU·h，可发）；8293089898 = M4b/Taylor-2/f2c + aware，全量投影 ≈736 CPU·h（urban 1.23×/output 1.61×），发射器/cover/接线冻结；IYOUOBFsharpv2 已闭 | `9076aa55d`；rad2 `c9b00f80c`；829 M4 `829-sparse-hessian-w1`、f1 T2 `5c4fed224`、根桥 `2ec99a20e`、f2c `3c74c3c8f`；aware+M4 `224,317→148,594 叶（−33.76%）` | **详见 [`nli-829-hessian.md`](nli-829-hessian.md)**：数学 / M4 / Lean / 成本 / E2 NO-GO / 剩余缺口。下一闸 = 用户裁决 829 发射（≈736 CPU·h，2–3 并发 ~10–13 天）或先跑 QITNPEA 三盒（68.93 CPU·h）。实时数字见 pq。 |
 | **LP / Kc** | LP：原版 `.dat` 直导 + sparse/packed checker + 语义桥（146 族表驱动）+ per-graph 共享 align；全库量产投影见 pq。Kc：9 条一跳跃（等 open LP 原子：5735/p1/p2/case50/Tame9a）+ 16 条 essential（q3/q4 四元桥） | `.dat` pilot `87eeeaf6e`；sparse/packed `599d72f4f`；语义桥 `c3f532d2f`；align 共享 `ac9690975`；KcArithKit `438474c9a`；azim 桥 `4e77a269d` | `lp-dat-fleet-w1` 恢复（暂停 checkpoint 2,774/42,889，等用户窗口）；Kc 等 LP 原子 |
@@ -41,7 +41,7 @@ wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md
   无效（kernel 对同指针/`let` 只求值一次）；A1 round 中间量无效；混合证书
   （97 H + 52 F）比一阶/精确两端都慢；**`pCheckX=true` 只是 rule-layer**，
   不能证叶正性——sound 终端 = `checkNLI6M`（exact）或 packed-terminal。
-- **Ox**：107 γ4 子债（单正性）+ 42 rest/Tsk atan2；值 DAG 在 `n1_i30` 撞 Δ sqrt guard 与 `dMul` 二阶膨胀；S2a 432 只测过 y4/1 family；x-space 值通道 NO-GO（`sqrt(Δ)` err/2=51.54 vs Σw|g|=5.29）；**m_taylor/mono/glue 树移植 CONDITIONAL**（`checkTree_sound` 标准三；宽盒卡在一阶/二阶通道宽度：mono `y2` 完美余量 +0.0616 vs kit ≈−22，≈170×）；RIBCYXU 单位/常数 ERRATA（21,133 是 HOL pass 箱、scout 4,073–5,002 偏低 ~5×、BUDGET 4.6–5.6×10⁴ 作废、50.1% 退化实为 `vr<1`）；IYOUOBFsharpv2 已闭（map stale）。
+- **Ox**：107 γ4 子债（单正性）+ 42 rest/Tsk atan2；**HOL 生产路线已读实 = 纯 `pass`/`glue` 二分树（最宽轴中心切；mono/raw/convex 禁用；urban 23,237 case 实测 mono=0）**，mono 树只是 beyond-HOL 尝试且被通道宽度挡住（完美余量 +0.0616 vs kit ≈−22，≈170×）；值 DAG 在 `n1_i30` 撞 Δ sqrt guard 与 `dMul` 二阶膨胀；S2a 432 只测过 y4/1 family；x-space 值通道 NO-GO（`sqrt(Δ)` err/2=51.54 vs Σw|g|=5.29）；RIBCYXU 单位/常数 ERRATA（21,133 是 HOL pass 箱、scout 4,073–5,002 偏低 ~5×、BUDGET 4.6–5.6×10⁴ 作废、50.1% 退化实为 `vr<1`）；IYOUOBFsharpv2 已闭（map stale）。
   **全文见 [`nli-ox.md`](nli-ox.md) §5。**
 - **QITNPEA**：order-3 interval jet 根盒不可认证（`R3_cert` 2,156× 预算）；
   naive 三阶 T 与 N/D 代数包络不可用；全 packed `pCheckXTerm` **为假**
@@ -95,6 +95,9 @@ wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md
 ## 4. 证据索引
 
 - **专题文档**：[`nli-829-hessian.md`](nli-829-hessian.md)（829 数学/M4/Lean/成本）、[`nli-ox.md`](nli-ox.md)（Ox 107/42/RIBCYXU/WKGUESB/路线/ERRATA）。
+- **逐债考古 × Lean 缺口 × 模块优先级**：[`nli-hol-arch-gaps.md`](nli-hol-arch-gaps.md)
+  （SNAPSHOT 2026-12-04：367 债全覆盖；36 条缺口，P0 5 = `PrepCoverEmitter` 262 债 /
+  `OxXSpaceBridge` 107 / `Gamma4ValueDag` 147 / `LpCoverBridge` / `LpBoundCertData`）。
 - **实时账本**：[`priority-queue.md`](priority-queue.md) 文件头（SORRIED 分解与
   记账链）+ §1（在飞/排队）+ §8（最近日志）；完成车道行在
   [`history/lanes-2026-11.md`](history/lanes-2026-11.md) /

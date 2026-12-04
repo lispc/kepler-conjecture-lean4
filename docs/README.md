@@ -116,6 +116,10 @@
   （+.tsv）、[`nli-original-proof-retriage-2026-12-01.md`](nli-original-proof-retriage-2026-12-01.md)
   （+.tsv）、[`nli-obligation-symmetry-2026-12-01.md`](nli-obligation-symmetry-2026-12-01.md)
   （+.tsv）、[`nli-5735387903-double-bridge-2026-12-01.md`](nli-5735387903-double-bridge-2026-12-01.md)。
+- [`nli-hol-arch-gaps.md`](nli-hol-arch-gaps.md) — **SNAPSHOT（2026-12-04）**：剩余
+  367 NLI 债逐族补细 HOL 考古（WKGUESB/IYOUOBF/T11 40 直挂/rest 35/TerminalV11/
+  LP117+hLP）× Lean 缺口矩阵（36 项）× 缺失模块 **P0/P1/P2**（21 项）；
+  机读 TSV 与复跑脚本在快照 `nli-hol-arch-gaps-w1/`。
 
 ### 历史（只增不改；纠正加 ERRATA）
 
