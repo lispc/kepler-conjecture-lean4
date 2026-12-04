@@ -176,6 +176,26 @@
 - 注意：merge 是**顶层几何组装**，不能替代 230 条数值 prep；prep 仍是每条
   自己的 x-space 证书。
 
+### 2.6 prep 覆盖层（M-01，已 GO，`ad596d62a`）
+
+- `OxPrepCover.lean`（254 行）：HOL prep 的 4 个 op（`bisect_left/right`、
+  `frac_left/right`）语义 + 精确 `QR` 切点（**切点由 op 计算，无数据通道**）
+  + `PrepCover`/`coverB`/`cover_point`（任意 `P` 通用）。
+- `OxPrepCoverInstances.lean`（543 行）：`n1_i7`（2 叶，主）与 `n1_i30`
+  （1 叶）全链内核闭合；`i7_coverB := rfl`，落地 `Cover6.PosTree6.coversB`
+  接受同一棵树；e2e 在**显式 x-space 叶证书假设**下证 `0 < Fn y`；
+  `xOxI7_sq` 自证桥。27 条 axioms 全标准三、零 sorryAx。
+- **关键结论**：
+  1. 根盒端点含 `4·hminus²`（无理）⇒ **x-space 重放 + `y²` 桥是唯一路线**；
+     叶盒建在有理外壳上，是 HOL 叶的外包（`i7Cut = 5908260709/1250000000
+     ≥ 精确切`）。
+  2. `Split[...]` 在 `ineqs0.txt` **0 次**；Oxl 语料只用 bisect/frac
+     （`bisect_left 26,804 / bisect_right 9,528 / frac_left 10,781 /
+     frac_right 5,108`）⇒ 107 全量不需要 `Split` 语义。
+  3. `C0/2 = 4·mm1` 精确成立，闭合 `unit6` 转写假设。
+  4. 全量 [EST] ≈ **12k 行发射数据**（4,426 叶 + 4,319 节点 + ~2.7k e2e）；
+     **瓶颈不是树层，而是 4,426 条 x-space 叶证书**（G7 值通道未测）。
+
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
 
 | 对象 | HOL pass 叶 | @2.43 s/叶 | @10.96 s/叶 | 备注 |
@@ -208,6 +228,9 @@
   `solYSum_eq`、`vol4f_eq`、`gchi_eq_lin`（标准三、零 sorry）。
 - `lean/Kepler/Text/OxXSpaceCert.lean`（`39f7de4e1` 落库）：
   `xbox_fold_none`、`prefix_fold_some`（`[propext]`，值通道 NO-GO 证据）。
+- `lean/Kepler/Text/OxPrepCover.lean` + `OxPrepCoverInstances.lean`
+  （`ad596d62a` 落库）：prep 4 op 语义/切点计算/`cover_point`；`n1_i7`+`n1_i30`
+  两实例 e2e、`xOxI7_sq`、3 条内核负控。
 
 ### 快照（`~/c17_backup/lane_snapshots/`）
 
@@ -291,9 +314,12 @@
    + `y1,y4` 分段 glue；除非 parity 叶数不可接受，不再优先。
 3. **WKGUESB 4 关系锥 aware 审计**（零 Lean，未批）：5 析取、锥体积 1/8；
    目标把名义 430 h 重估到 120–200 h 量级。
-4. **M-01 translator pilot**（`ox-prep-cover-pilot-w1` 在飞）：prep 树
-   （`frac_left/right`、`bisect_left/right`）→ `PosTree6`/`MTree` cover +
-   `covers_point`，先 `n1_i30`（1 叶）+ `n1_i7`（2 叶）。
+4. **M-01 树/覆盖层已打通**（`ox-prep-cover-pilot-w1` GO，`ad596d62a`）：
+   prep 4 op → `PrepCover` + `cover_point`；`n1_i7`/`n1_i30` e2e 标准三。
+   下一步 = ① 端点有理化通用库（[EST] 150–250 行）；② 107 条发射数据
+   （≈12k 行）；③ **4,426 条 x-space 叶证书**（G7 值通道，真正未知；等
+   split-parity/checker pilot 定价）；④ 4 个 simplex 型表达式层
+   （[EST] 480–600 行）。
 5. **M-02 剩余 = 107 条陈述级装配**：桥身份引理已落库（`39f7de4e1`，
    `xOxF_sq`/`solYSum_eq`/`vol4f_eq`/`gchi_eq_lin` 标准三）；缺的是每条
    record 分支 + 盒对应的装配。

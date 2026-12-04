@@ -514,6 +514,13 @@ DAG 数据**，以及 6 个真正的语义桥（见 §2.2）。
    值通道 NO-GO 证据）。⇒ M-02 剩余 = **107 条陈述级装配**（record 分支 +
    盒对应），410–720 行 [EST] 应在落库后复测；桥的身份引理本身不是缺口。
    `MTree`/`MTreeN1i30` 也已落库（`8326bf953`），M-01 的 cover 地基可用。
+9. **M-01 已有部分（编排者 2026-12-04 补）**：`ox-prep-cover-pilot-w1` 判 **GO**，
+   `OxPrepCover.lean`（254 行：4 个 prep op 语义 + 精确 `QR` 切点 +
+   `cover_point`）+ `OxPrepCoverInstances.lean`（543 行：`n1_i7` 2 叶 /
+   `n1_i30` 1 叶 e2e + `xOxI7_sq`）已落库 **`ad596d62a`**；27 条 axioms 标准三。
+   实测：`Split[...]` 在 `ineqs0.txt` **0 次**（Oxl 只需 bisect/frac）；
+   全量 [EST] **≈12k 行发射数据**（4,426 叶 + 4,319 节点 + ~2.7k e2e），
+   **瓶颈 = 4,426 条 x-space 叶证书**（G7 值通道，仍未测）。
 
 ---
 

@@ -75,9 +75,10 @@ wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md
 - **TaylorCert 层**（章程 [`taylor-cert-layer.md`](taylor-cert-layer.md)）：
   `tmCheckA`/`ValidA`（`56311c8e9`）、S1 检查器（`421a63dca`）、
   通用 `NliCert` API + `NliUnifiedX`（tag 11 + per-cert tag-7，`b1ae49303`）。
-- **证书树 / x-space 桥**：`MTree` 四类节点 + `checkTree_sound`（标准三，
-  `8326bf953`）、`OxXSpaceBridge` 的 `xOxF_sq`/`solYSum_eq`/`vol4f_eq`/
-  `gchi_eq_lin`（标准三，`39f7de4e1`）。
+- **证书树 / x-space 桥 / prep 覆盖**：`MTree` 四类节点 + `checkTree_sound`
+  （标准三，`8326bf953`）、`OxXSpaceBridge` 的 `xOxF_sq`/`solYSum_eq`/`vol4f_eq`/
+  `gchi_eq_lin`（标准三，`39f7de4e1`）、`OxPrepCover` 的 prep 4 op →
+  `cover_point`（`n1_i7`/`n1_i30` e2e，`ad596d62a`）。
 - **对齐机械**：`T11Pilot.AlignKit`（tag 0–7/10/11）、`AlignKit2.sRoot_f_eqP`、
   `hfoldPS` 一步 `rfl` + `FoldPS` 平衡树 + `Fcert_eq_target` 模式（QITNPEA `9076aa55d` 定型）。
 - **NLI6 kit**：`checkNLI6`/`checkNLI6M`、`Cover6`/`PosTree6`/`covers_point`
