@@ -19,7 +19,9 @@
   （≤3× 带）、零失败叶**（`ox-hol-split-parity-w1`，4 条最小债；§2.7）；
   **决定性变量是 atan 表示**（plain 有 ~0.045 常数墙，必须 π/4 range reduction）；
   CPU 在 @10.96 s/叶仍 4.52×，@2.43 s/叶 ≈1.02× ⇒ 剩余缺口全在 per-leaf。
-  mono 降为 beyond-HOL 可选项（`ox-prep-leaf-channel-probe-w1` 在飞）。
+  mono：**数值 TWO-LEAF**（每 prep 叶 4 mono+1 pass、1 证书/债），但
+  **sound Hessian 包络缺件**（`∂²/∂³` 自然区间 228–37,396×/10^5–10^6×；
+  kit 0/3 盒构造）⇒ 不是现成可落。
 - **42 open rest/Tsk**：`nliTskWKGUESBsym` 是最大单债（HOL 636,861 pass 叶）；
   `nliTskRIBCYXUsym` 的 aware 路线已经 42.0 CPU·h = **2.69× HOL（WITHIN）**；
   `nliTskIYOUOBFsharpv2` 已闭，`nliTskIYOUOBFsym` 仍 open。
@@ -231,6 +233,32 @@
   2.43 s 是 DAG432 口径，不等于全值检查器，需另测。
 - **限定**：只跑 4 条债（2,345 叶 = 107 的 0.24%），不外推其余 103 条；
   prep 单元镜像切点用我方外向盒重算（~1e-5 x 差）。
+### 2.8 prep 叶通道探针：数值上 `TWO-LEAF`，但 sound 包络缺件
+
+- **对象**：`n1_i7` 两 prep 叶 + `n1_i30` 单叶（盒 = Lean 有理 x 盒的 sqrt 像）。
+- **数值判词 `TWO-LEAF`**：每个 prep 叶用 **4 `mono` + 1 `pass` 的 5 节点树**
+  即可，零 glue；`y2,y3,y5,y6` 全宽单调增（完美通道余量 +0.023…+0.113），
+  坍缩后 `y4` 在 `(y1,y4)` 面单调减（+0.105…+0.169，**0 段**），
+  `y1` 直接在该 2 维面 `pass`（slack +1.8e-3/+4.0e-2/+3.3e-4）；
+  同一棵树在 `i7_root` 也过 ⇒ **1 证书/债**（2 是上界）。
+- **所需通道**：首个 mono 节点要求全箱 Hessian 包络 ≤ **1.77–2.14×** 真包络；
+  centered 数值通道给 **1.06–2.41×**（采样 sup，非 sound）。
+- **当前 kit 不可用**：三个目标盒 **0/3 能构造**（`i30` 在 `sqrt(Δ)`：
+  VB `[-12.75,597.51]` 需 1.044×；`i7` 两叶在 `inv(sqrt(4x1Δ))`：
+  需 4.01×/6.24×）；能构造的 k=4 子盒 Hessian 膨胀 **30–791×**，
+  k=4→8 只降 2.2–3.6× ⇒ mono 走 kit 需 **≥10^5 胞/债**——
+  「几百叶」对 kit mono 路线是低估。
+- **sound 缺件**：centered 通道需要全箱 `∂²F`/`∂³F` 的 sound 包络；
+  plain 自然区间 `∂²` 宽 **228–37,396×**、`∂³` 宽 ~10^5–10^6；
+  TM-2/TM-4 在导数节点相对误差 ~600% 也失败；一阶（只用梯度）路线
+  同样失败（自然 `∂F` 宽 451–4.8e4×、不定号，2D pass slack −7.3…−404）
+  ⇒ **缺口是依赖/抵消，不是阶数**。要 sound 地做 centered 通道，
+  需要 TM/affine 机器，或把盒缩小到自然区间够紧（≥10^5 胞/债）。
+- **`FULLBOX-GUARD`**：kit FAIL（i30 Δ 需 1.044×；i7 inv(sqrt) 需 4.01×/6.24×）；
+  affine 采样 PASS（Δ 下界 31.70–82.72 > 0）；sound 自然 `HΔ`：i7 两叶
+  PASS，`i30` 差 6.4（`HΔ` 自然区间需再紧 **5.6%**：503→≤475，真值 419）
+  ——这是最接近闭合的一件。
+- **限定**：3 盒 + 1 aux，不外推 107；所有 H/Δ 包络是有限采样 sup，不是 sound 界。
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
 
 | 对象 | HOL pass 叶 | @2.43 s/叶 | @10.96 s/叶 | 备注 |
@@ -349,16 +377,27 @@
   放大器是 `dMul` 的 `PB·PB`；不是 atan/sqrt。
 - **Variant A 的 ∂⁴F 全箱包络未决**：三种方法都差 6×；`h_mem` 是 slot 函数
   的坎，不是直接 F 的坎。
+- **当前 kit 在 prep 叶上 mono 不可用**（§2.8）：`n1_i7`/`n1_i30` 三盒
+  **0/3 构造**（sqrt(Δ)/inv(sqrt(4x1Δ)) guard）；能构造的 k=4 子盒 Hessian
+  膨胀 **30–791×**，k=4→8 只降 2.2–3.6× ⇒ ≥10^5 胞/债。
+- **一阶（梯度-only）路线也失败**：自然 `∂F` 区间宽 451–4.8e4×、全不定号，
+  2D 一阶 pass slack −7.3…−404 ⇒ 缺口是依赖/抵消，不是阶数；
+  换阶数不解决，只有换包络机器（TM/affine）或缩盒。
+- **sound centered 通道缺件**：centered 数值 1.06–2.41× 真 H（可过），
+  但 `∂²/∂³` 的 sound 自然区间 228–37,396×/10^5–10^6，TM-2/4 ~600% 误差
+  也失败 ⇒ 5 节点树目前只是数值目标，不是 Lean 可落。
 
 ## 6. 下一步 / 开放问题
 
 1. **HOL split/pass parity 已实测**（`ox-hol-split-parity-w1`）：叶数 1.30–2.27×
    （≤3× 带）、零失败叶；但 @10.96 s/叶 CPU 4.52×，@2.43 s/叶 ≈1.02×
-   ⇒ **下一步 = per-leaf 成本**：用 π/4 range-reduced atan 的 Lean 检查器在
-   1 条真实 Ox 叶上测单叶成本（目标 ≤~7 s；若 ≤4 s 则整条 107 落带）。
-2. **mono（beyond-HOL，暂停）**：树已真证；宽盒需二阶 centered/affine 通道
-   + `y1,y4` 分段 glue；`ox-prep-leaf-channel-probe-w1` 在飞量化可行性；
-   除非 per-leaf 降不下来，否则不再是主路线。
+   ⇒ **下一步 = per-leaf 成本**：`ox-leaf-checker-cost-w1` 在真实叶上测
+   **halfatn4（HOL 对齐）** 的 Lean 检查器成本（目标 ≤~7 s）；π/4 只作 fallback。
+2. **mono：数值 `TWO-LEAF`，但 sound 包络是硬缺口**（§2.8）：centered 通道下
+   每 prep 叶 4 mono + 1 pass（零 glue）、1 证书/债；但当前 kit 0/3 盒构造、
+   mono 膨胀 30–791×（分裂需 ≥10^5 胞/债），且 sound `∂²/∂³` 自然区间
+   228–37,396×/10^5–10^6、TM 也失败、一阶路线同样失败。
+   ⇒ 只有做出 sound centered/affine Hessian 包络，5 节点树才可落 Lean。
 3. **WKGUESB 4 关系锥 aware 审计**（零 Lean，未批）：5 析取、锥体积 1/8；
    目标把名义 430 h 重估到 120–200 h 量级。
 4. **M-01 树/覆盖层已打通**（`ox-prep-cover-pilot-w1` GO，`ad596d62a`）：
@@ -370,12 +409,17 @@
 5. **M-02 剩余 = 107 条陈述级装配**：桥身份引理已落库（`39f7de4e1`，
    `xOxF_sq`/`solYSum_eq`/`vol4f_eq`/`gchi_eq_lin` 标准三）；缺的是每条
    record 分支 + 盒对应的装配。
-6. **atan range reduction 落到 Lean**：`u=(t+1)/(1−t)` 的等价表示（多一个
-   `inv` + `add` 节点）+ 每叶表示选择（plain/shift）；这是 split parity 的
-   必要条件，也是 per-leaf 成本实验的前置件。
+6. **atan = halfatn4（HOL 对齐）**：HOL `atn x = 16·atn(halfatn⁴ x)`
+   （`trig/atn.hl:9-11,57`）；我们已有 `AtanHalf.atan_halfatn4_eq` +
+   `Hl23Fun` 359 节点 DAG + `PackedRuleXTight`。π/4 shift 只是 Python kit /
+   桥的等价表示，不是 Lean 主路线。
 7. **42 rest/Tsk 的 cover**：`nliTskIYOUOBFsym`（24,468 HOL 叶）、
    `nliTskWKGUESBsym`（636,861）仍未起 cover；RIBCYXU 的 cover/MTree/接线未做。
 8. **`n1_i30` Δ min 10.0 vs recon 114.8** 差异：标 OPEN，先对账再定价。
+9. **sound Hessian 包络研究**（未发）：唯一能兑现 §2.8 的 5 节点树的路径；
+   起点 = `i30` 的 `HΔ` 自然区间只差 5.6%（503→≤475），但 `∂²/∂³F` 的
+   sound 包络仍是 10^2–10^6× 缺口；先做零 Lean 可行性（符号化简 / affine
+   算术 / TM 导数节点），GO 判据 = 全箱 H 包络 ≤2.14× 真值且 sound。
 
 ## 7. 证据索引
 
