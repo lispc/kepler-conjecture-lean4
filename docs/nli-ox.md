@@ -15,9 +15,11 @@
   与 `dMul` 二阶膨胀；x-space 桥已定理化（`xOxF_sq`）但值通道仍 NO-GO；
   **HOL 生产路线已读实 = 纯 `pass`/`glue` 二分树（最宽轴中心切），
   mono/raw/convex 全部禁用**（`m_verifier_main.hl:655-672`；urban 全日 23,237
-  case 实测 mono=0）；当前主攻 = **按 HOL 同规则复刻 split+`tmCheckA` pass 的叶数
-  parity**（`ox-hol-split-parity-w1` 在飞），m_taylor 证书树的 mono 降为
-  beyond-HOL 可选项（通道宽度 ~170× 挡住宽盒）。
+  case 实测 mono=0）；**同规则 split + 我方 kit pass 实测叶数 1.30–2.27× HOL
+  （≤3× 带）、零失败叶**（`ox-hol-split-parity-w1`，4 条最小债；§2.7）；
+  **决定性变量是 atan 表示**（plain 有 ~0.045 常数墙，必须 π/4 range reduction）；
+  CPU 在 @10.96 s/叶仍 4.52×，@2.43 s/叶 ≈1.02× ⇒ 剩余缺口全在 per-leaf。
+  mono 降为 beyond-HOL 可选项（`ox-prep-leaf-channel-probe-w1` 在飞）。
 - **42 open rest/Tsk**：`nliTskWKGUESBsym` 是最大单债（HOL 636,861 pass 叶）；
   `nliTskRIBCYXUsym` 的 aware 路线已经 42.0 CPU·h = **2.69× HOL（WITHIN）**；
   `nliTskIYOUOBFsharpv2` 已闭，`nliTskIYOUOBFsym` 仍 open。
@@ -196,6 +198,39 @@
   4. 全量 [EST] ≈ **12k 行发射数据**（4,426 叶 + 4,319 节点 + ~2.7k e2e）；
      **瓶颈不是树层，而是 4,426 条 x-space 叶证书**（G7 值通道未测）。
 
+### 2.7 HOL split parity（实测，`ox-hol-split-parity-w1`）
+
+- **台账**：urban 148 个 stdout 的 `prep-OXLZLEZ 6346351218` 共 **7,318 case**；
+  `pass` 合计 **1,602,282**、`Time` 合计 **1,603.91 CPU·h**；`pass_raw/mono/
+  glue_convex/pass_mono` **全 0**、`glue = pass − 1` **7,318/7,318** 成立。
+  107 open = **4,426 case / 995,048 叶 / 1,009.58 h**（与独立台账逐债 107/107 相等；
+  min 506 = `n1_i30`，max 45,116 = `n1_i10`）。
+  **ERRATA**：此前编排口径 1,601,434 比逐块求和少 **848**，来源 UNRESOLVED；
+  107 合计与 Time 全对得上，故只影响总量口径。
+- **同规则切树 + 我方 kit pass**（最宽轴、盒中心、max_depth 200）：
+  | 债 | HOL 叶 | 我方叶 | 比值 | 深度 | guard | fail |
+  |---|---:|---:|---:|---:|---:|---:|
+  | `n1_i30` | 506 | 660 | **1.304×** | 31 | 16 | 0 |
+  | `n2_i44` | 583 | 900 | **1.544×** | 25 | 15 | 0 |
+  | `n3_i30` | 595 | 945 | **1.588×** | 28 | 15 | 0 |
+  | `n1_i7` | 661 | 1,072 | **1.622×** | 24 | 16 | 0 |
+  | `n1_i7`（prep 单元镜像） | 661 | 1,497 | **2.265×** | 24 | 31 | 0 |
+  ⇒ **义务数全部 ≤3× 带**；零失败叶。
+- **决定性发现 = atan 表示，不是 mono**：kit `atnw` 的 17 阶截断在 `|t|→1`
+  的点误差 ≈0.087/dih、总墙 ≈0.045，**不随盒宽收敛**（depth 60 仍 −0.045）；
+  用 atan2 式 π/4 range reduction `u=(t+1)/(1−t)` 后同一 depth-39 盒
+  slack 由 −0.047 变 **+0.0038**。auto-only 表示 `n1_i30` = **3.14×**（刚超带），
+  best2（pilot 规则 + auto）回到 **1.30×**。这是 mono pilot「kit 通道 −22」的
+  同一根因的一半：atan 值误差 + Hessian 通道叠加。
+- **Δ/sqrt 守卫**：只出现在 depth 0–4（15–16 个 inconclusive 盒，max x-width
+  2.06932 / depth-4 1.03466），**没有任何 x-width <1.03 的盒再触发**；
+  全部继续 split、0 失败叶；真 Δ 在角点 = **117.04 > 0**。不是数学障碍。
+- **CPU 两面**：叶数 1.30–2.27×（带内），但 @10.96 s/叶 = **4.52×**
+  （单债 3.8–5.2×）；@2.43 s/叶（`taylor-cert-ox736` 的 432 节点 DAG
+  checker-only 实测）≈ **1.02×**。**差的 3 倍全在 per-leaf，不在切树**；
+  2.43 s 是 DAG432 口径，不等于全值检查器，需另测。
+- **限定**：只跑 4 条债（2,345 叶 = 107 的 0.24%），不外推其余 103 条；
+  prep 单元镜像切点用我方外向盒重算（~1e-5 x 差）。
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
 
 | 对象 | HOL pass 叶 | @2.43 s/叶 | @10.96 s/叶 | 备注 |
@@ -211,6 +246,10 @@
   aware 叶数因子 0.65（已低于 HOL）。
 - 107/42 的上表是 **HOL 叶数 × 单价** 的规划值，不是我方 Lean 覆盖叶；
   我方 cover 可能像 FHB 那样压缩（HOL 41,304 → 我方 411），须以实际 cover 为准。
+- **107 实测修正（4 条最小债，§2.7）**：我方叶数 = HOL × **1.30–2.27**
+  （不是 1.0），所以 @2.43 s/叶的真实投影应乘该因子 ⇒ ≈ 880–1,080 CPU·h
+  （表内 671.7 偏低）；@10.96 s/叶 ≈ 3,900–4,900 CPU·h（表内 3,029 偏低）。
+  4 条实测 CPU 比：@10.96 = 4.52×、@2.43 ≈ 1.02×（DAG432 口径）。
 
 ## 4. 代码/资产地图
 
@@ -274,9 +313,15 @@
   `m_verifier_main.hl:655-672` 的 `verify_disj_ineq0` 对 prep/`ineqm` 路径
   **强制** `allow_derivatives=false` / `mono_depth=0` / `convex_flag=false`；
   urban 全日 23,237 case 实测 **mono=0 / pass_mono=0 / pass_raw=0 /
-  glue_convex=0**，Ox 记录 7,318 cases = **1,601,434 pass 叶、1,603.91 CPU·h**。
+  glue_convex=0**，Ox 记录 7,318 cases = **1,601,434 pass 叶（逐块求和
+  1,602,282，差 +848，来源 UNRESOLVED；见 §2.7）**、1,603.91 CPU·h。
   HOL 的真实 Ox 路线 = **纯 `pass`/`glue` 二分树**（`informal_search.hl:181-205`），
   pass = `f_hi + Σw|df| + ½Σww|dd| < 0`（`m_taylor.hl:1123,1179-1255`）。
+- **plain atan 有 ~0.045 常数墙**（`ox-hol-split-parity-w1`）：kit `atnw` 的
+  17 阶截断在 `|t|→1` 的点误差 ≈0.087/dih、总墙 ≈0.045，**不随盒宽收敛**
+  （depth 60 仍 −0.045）；必须用 π/4 range reduction `u=(t+1)/(1−t)`
+  （同一盒 −0.047 → +0.0038）。auto-only 表示 `n1_i30` = 3.14×（超 3× 带）；
+  best2 回到 1.30×。这是 mono pilot「kit 通道 −22」根因的另一半。
 - **21,133 是 HOL pass 箱，不是 Lean 叶**；`21,133×10.96 s`、`21,133×172.85 s`
   是单位混乘。
 - **`cov` 不是 C 覆盖率**：体积和 0.962 vs 200k 点树走查 **0.1271**
@@ -307,24 +352,27 @@
 
 ## 6. 下一步 / 开放问题
 
-1. **HOL split/pass parity**（在飞）：按 `informal_search.hl:181-205` 的
-   最宽轴中心二分 + `tmCheckA` pass，对 4 条最小债比叶数（HOL 506/583/595/661）；
-   若 ≤3× 则整条 107 走 parity 复刻，不做 mono。
+1. **HOL split/pass parity 已实测**（`ox-hol-split-parity-w1`）：叶数 1.30–2.27×
+   （≤3× 带）、零失败叶；但 @10.96 s/叶 CPU 4.52×，@2.43 s/叶 ≈1.02×
+   ⇒ **下一步 = per-leaf 成本**：用 π/4 range-reduced atan 的 Lean 检查器在
+   1 条真实 Ox 叶上测单叶成本（目标 ≤~7 s；若 ≤4 s 则整条 107 落带）。
 2. **mono（beyond-HOL，暂停）**：树已真证；宽盒需二阶 centered/affine 通道
-   + `y1,y4` 分段 glue；除非 parity 叶数不可接受，不再优先。
+   + `y1,y4` 分段 glue；`ox-prep-leaf-channel-probe-w1` 在飞量化可行性；
+   除非 per-leaf 降不下来，否则不再是主路线。
 3. **WKGUESB 4 关系锥 aware 审计**（零 Lean，未批）：5 析取、锥体积 1/8；
    目标把名义 430 h 重估到 120–200 h 量级。
 4. **M-01 树/覆盖层已打通**（`ox-prep-cover-pilot-w1` GO，`ad596d62a`）：
    prep 4 op → `PrepCover` + `cover_point`；`n1_i7`/`n1_i30` e2e 标准三。
    下一步 = ① 端点有理化通用库（[EST] 150–250 行）；② 107 条发射数据
-   （≈12k 行）；③ **4,426 条 x-space 叶证书**（G7 值通道，真正未知；等
-   split-parity/checker pilot 定价）；④ 4 个 simplex 型表达式层
+   （≈12k 行）；③ **4,426 条 x-space 叶证书**（G7 值通道；split parity 已给
+   叶数 1.3–2.3×，per-leaf 单价另测）；④ 4 个 simplex 型表达式层
    （[EST] 480–600 行）。
 5. **M-02 剩余 = 107 条陈述级装配**：桥身份引理已落库（`39f7de4e1`，
    `xOxF_sq`/`solYSum_eq`/`vol4f_eq`/`gchi_eq_lin` 标准三）；缺的是每条
    record 分支 + 盒对应的装配。
-6. **107 的 4 条最小债**：等 `ox-hol-split-parity-w1` 判「值 DAG vs m_taylor
-   pass」后再动；不要重复 x-space 值通道。
+6. **atan range reduction 落到 Lean**：`u=(t+1)/(1−t)` 的等价表示（多一个
+   `inv` + `add` 节点）+ 每叶表示选择（plain/shift）；这是 split parity 的
+   必要条件，也是 per-leaf 成本实验的前置件。
 7. **42 rest/Tsk 的 cover**：`nliTskIYOUOBFsym`（24,468 HOL 叶）、
    `nliTskWKGUESBsym`（636,861）仍未起 cover；RIBCYXU 的 cover/MTree/接线未做。
 8. **`n1_i30` Δ min 10.0 vs recon 114.8** 差异：标 OPEN，先对账再定价。
