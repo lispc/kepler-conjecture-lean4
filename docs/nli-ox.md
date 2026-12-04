@@ -278,9 +278,15 @@
 - **107 投影**（叶数 1.30–2.27×）：`pi4` **10,045 CPU·h = 9.95×**；
   `half4` **19,676 h = 19.5×**；3× 带 per-leaf 预算 **8.40 s（@1.30×）/
   4.84 s（@2.27×）** ⇒ 分裂路线当前**不在带内**。
+- **B′ 实测（§2.12，已落库）**：packed 原生 atan + 融合单遍把 c00 从
+  wide 两遍 **29.57 s 压到 13.67 s（2.16×）**；相对 `pi4` 27.87 s = **2.04×**，
+  107 投影 9.95×→**~4.9×**（仍 >3×；设计中的 root packed slack 后 ~9.7 s ≈3.4×）。
+  `c01` check PASS 但 slack 差 7.07e-5（常数二阶 cap）；≤7 s 目标 **NO-GO**。
 - **降本路线**（若走分裂）：融合 check+slack 单遍（~1.8–1.9×）+ packed 原生
   atan 真括号（≥1.7×）+ `halfatn²`（−78 节点）+ 二阶通道降维（~2×）
-  ⇒ 合计 ~5–6×，`pi4` → **~5–6 s/叶**（可回带内）。
+  ⇒ 合计 ~5–6×，`pi4` → **~5–6 s/叶**（可回带内）。**已实测**：前两条
+  合计只有 **2.16×**（融合 1.38× × 原生 atan 1.67×），且 atan 本体只占
+  ~0.1 s ⇒ 二项降维/减通道才是剩余主杠杆（§2.12）。
 - **ERRATA/OPEN**：`ox-ribcyxu` 的「`pCheckXT` 10.96 s/叶」是**包含性检查**
   口径，不是值证书成本；其 aware 2.69× 是否成立需按真实值证书路径复核
   （RIBCYXU 叶的 atan 区间可能不同，未重测）。
@@ -340,6 +346,36 @@
 - **判词边界**：只否定「这 4 类改写 × 当前 AA × 整箱」；不否定其它包络机器、
   更深切盒（前车道 k=4 仍 16×）、或 atan2 联合余项/几何改写（未测）。
   Ox 主路线仍是 **B′ packed 原生 atan + 融合**（§2.9），AA/5 节点树降为研究备选。
+
+### 2.12 B′ 实测：packed 原生 atan + 融合单遍 ⇒ 2.16×，≤7 s 目标 NO-GO
+
+- **对象/判词**：`pAtanNativeJet`（packed 原生 atan，支配 `NLI6.dAtanWide`）+
+  `pCheckFuse`（融合单遍 walk + 末端一次 root slack）× `n1_i30` `c00/c01`
+  （pi4 449 节点）× 当前内核 ⇒ **NO-GO（≤7 s）**；`c00` 全链 **PASS**、
+  `c01` check PASS / slack 差 7.07e-5。**不判数学**。
+- **实测**（同条件，base 6.00 s 已扣）：`pCheckXN`（单遍 walk）c00 **9.66** /
+  c01 **10.64**；`pSlackXN` c00 **9.19**；**`pCheckFuse` c00 13.67 PASS**
+  （`[propext]`，`pCheckFuse_validA` 标准三）。对照：wide delegated 两遍
+  **29.57**（16.11+13.46）、tag-10 常量地板 **7.40**。
+- **杠杆拆解**：packed 原生 atan 使 check 遍 16.11→9.66 = **1.67×**；融合去第二遍
+  再 **×1.38**；合计 **2.16×**（29.57→13.67）。相对 `pi4` 27.87 s = **2.04×**。
+- **≤7 s 不达的实测原因**：walk 9.66 s = 28 通道 packed Hessian × 449 节点
+  ≈ **21 ms/节点**（前缀 100→449 线性）；native atan 本体仅 ~0.1 s
+  （micro **7–10 ms/节点**）；root exact `dSlackOk` ≈ **4.0 s**。
+- **成本归因 ERRATA**：精确 QR atan 在本 449 节点 DAG 上占 wide 两遍的 **~40%**
+  （check 8.7 + slack 3.2），**不是** `ox-ribcyxu` 93 节点口径的 96%；
+  融合与 packed atan 两条杠杆各占一半。
+- **c01 两个失败面**：① 旧守卫 `0≤lo` 在跨 0 节点被拒 → 放宽 `-1<lo ∧ hi<1`
+  + 三分支值括号后 check 由 BLOCKED 转 PASS；② slack **−7.07e-5** 全部来自
+  二阶通道常数 cap `13/20`（c01 小自变量节点 tight/cap 比最大 ~6×）。
+- **已落地**（`ox-packed-atan-fusion-w1`，标准三、零 sorryAx）：`PackedAtanNative.lean`
+  （760 行：Horner 多项式、三分支值括号、`covers_pAtanValueP`、`pAtanNativeJet` +
+  `coversJet_pAtanNativeJet`）+ `PackedRuleXFuse.lean`（371 行：`pRuleXN`、
+  `pFuseNodes`/`pCheckFuse`、`pCheckXN`/`pSlackXN` 两遍对照）。
+- **剩余杠杆（设计已给，未实施）**：root slack 改 packed `pInfl`（`pInfl_dom`
+  桥 ~20 行）⇒ c00 **~9.7 s**；c01 二阶 cap 换 packed `atanWideBQR` 镜像
+  （~60 行 + ~10 ms/节点）⇒ c01 PASS。之后仍 >8.40 s 3× 预算，再压需
+  减通道或粗化网格（动余量/信任，须单独立项）。
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
 
 | 对象 | HOL pass 叶 | @2.43 s/叶 | @10.96 s/叶 | 备注 |
@@ -374,7 +410,9 @@
   `OxRibcyxuData`、`OxRibcyxuAlign`、`PackedRuleXTight`、`NliUnifiedX`、
   `ValidA`/`tmCheckA`、`MVTCollapse`；`MTree`/`MTreeN1i30`
   （`8326bf953` 落库：`pass`/`mono`/`glue`/`ref` + `checkTree_sound`
-  标准三 + 10 节点/1 叶盒实例）。
+  标准三 + 10 节点/1 叶盒实例）；`PackedAtanNative`/`PackedRuleXFuse`
+  （`ox-packed-atan-fusion-w1` 落库：packed 原生 atan 值证书 +
+  融合单遍 `pCheckFuse`，标准三）。
 - `lean/Kepler/Nli/Assembly/Nli.lean`：`nliOx3q1h` + 230 条
   `nliOx3q1h_n*_i*`（约 1695–2850 行）；`nliTskIYOUOBFsym`/`nliTskRIBCYXUsym`/
   `nliTskWKGUESBsym`；`nliTskIYOUOBFsharpv2 := Hl23Root.hl23_bank`。
@@ -471,6 +509,14 @@
   delegated，`pi4` **27.87 s/叶**、`half4` **54.6–56.5 s/叶**。
   107 分裂路线投影 **10,045–19,676 CPU·h = 9.95–19.5× HOL**（3× 预算 8.40/4.84 s）。
   `ox-ribcyxu` aware 2.69× 是否成立需按真实值证书路径复核（OPEN）。
+- **B′ 实测：2.16×，仍 NO-GO（≤7 s）**（§2.12）：packed 原生 atan + 融合单遍把
+  c00 从 wide 两遍 29.57 s 压到 **13.67 s PASS**（相对 pi4 27.87 = **2.04×**）；
+  107 投影重估 **~4.9×**（仍 OVER-BAND）。`c01` check PASS 但 slack 差
+  **7.07e-5**（常数二阶 cap）；`pCheckXN` c00 9.66 / c01 10.64；tag-10 地板 7.40。
+  **成本归因 ERRATA**：精确 QR atan 在本 449 节点 DAG 只占 ~40%（不是 96%），
+  native atan 本体 ~0.1 s；walk 9.66 s = 28 通道 × 449 节点 ≈21 ms/节点是主项，
+  root exact slack ≈4.0 s。剩余设计杠杆：root packed `pInfl`（~20 行）⇒ ~9.7 s；
+  c01 cap 镜像（~60 行）⇒ c01 PASS。再往下需减通道/粗化网格（须单独立项）。
 - **AA 路线在当前 DAG 上 NO-GO**（§2.10）：整箱 order-3 Taylor-tower AA 的
   H 包络 57×–1.96e5×（目标 2.14×），5 节点树第一个 mono 即 FAIL；
   **失效是 rigor 太贵**（sound 余项是实际偏差的 8.3e3–1.5e5 倍），不是模型不准；
@@ -493,19 +539,21 @@
 
 ## 6. 下一步 / 开放问题
 
-1. **分裂/值证书路线**（§2.7/§2.9）：叶数 1.30–2.27×（带内），但值证书
-   per-leaf 27.9–56.5 s，107 投影 **9.95–19.5×**。回带内只有一条有实测路线图：
-   **B′. packed 原生 atan + check/slack 融合 + halfatn² + 二阶降维**
-   （~5–6× ⇒ `pi4` ~5–6 s ≈ 1.8× HOL）；DAG 改写已测 NO-GO（§2.11），
-   AA/5 节点树降为研究备选。
+1. **分裂/值证书路线**（§2.7/§2.9/§2.12）：叶数 1.30–2.27×（带内），值证书
+   已从 27.9 s 降到 **13.67 s**（B′，2.04×），107 投影 **~4.9×**（仍 OVER）。
+   剩余设计杠杆：root packed `pInfl`（~20 行）⇒ ~9.7 s（~3.4×）；c01 二阶
+   cap 镜像（~60 行）⇒ c01 PASS。回 3× 带还需减通道/粗化网格（须单独立项）。
+   DAG 改写已测 NO-GO（§2.11），AA/5 节点树降为研究备选。
 2. **mono/AA：当前 DAG 下 NO-GO**（§2.10）：整箱 AA 的 sound H 包络
    57×–1.96e5×（目标 2.14×），5 节点树 mono 全 FAIL；失效是 rigor 成本
    （余项 = 实际偏差的 8.3e3–1.5e5 倍），不是模型精度；guard 反而全 PASS。
    **DAG 改写后续也 NO-GO**（§2.11）：最好 `sqrtsep` 压 5.6–179×，仍
    13–1180× 真 H；瓶颈收敛到 atan 三阶 sound 包络（29.3 = 25× 真 H）。
-3. **B′ 工程**（在飞 `ox-packed-atan-fusion-w1`）：融合 check+slack
-   （~1.8–1.9×）+ packed 原生 atan（≥1.7×）+ `halfatn²`（−78 节点）+
-   二阶通道降维（~2×）；需新 checker 规则，不是小补丁；GO ≤7 s/叶。
+3. **B′ 已实测并落库**（`PackedAtanNative` 760 行 + `PackedRuleXFuse` 371 行，
+   §2.12）：c00 融合 **13.67 s PASS**、2.16× 于 wide 两遍；c01 check PASS /
+   slack 差 7.07e-5。≤7 s 目标 NO-GO（walk 9.66 = 28 通道 × 449 节点
+   ≈21 ms/节点；atan 本体仅 ~0.1 s）。下一步 = root packed slack + c01 cap
+   镜像（小车道），之后才谈减通道/粗化网格。
 4. **DAG 改写已收线**（`REWRITE-NO-GO`，§2.11）：不可再作为 AA 的救兵；
    若未来重开，只能换对象（atan2 联合余项/几何改写）或换机器（degree-4+
    Taylor，估算 2–4×），须先附 parity card。
