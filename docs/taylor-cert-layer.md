@@ -14,6 +14,12 @@
 > `~/c17_backup/lane_snapshots/taylor-cert-hol-t1-w1/`（`PARITY_CARD.md` §E、
 > `SPEC_NOTE.md` §C）。
 >
+> **2026-12-04 ERRATA（`ox-d4-tm2-cheb-w1`）**：`ox-d4-envelope-scout-w1`
+> 的 TM-AD(1) 原型有两处网格缩放 soundness bug，其 k=8/k=16 条件 GO 与自适应
+> 估计全部作废；修复后的实用细分路线及本车道 TM-AD2 均未达 `n1_i30/CertA 6`
+> 目标。下文「单 build 仿射 TM」因此从后续候选移除。此勘仅限该 Python 原型，
+> 不影响已落库 Lean 检查器或其它生成器的 TM 数据；实时证据见 pq 与新车道快照。
+>
 > **Phase 0 已收线（2026-12-02，`taylor-cert-format-bench-w1`）**：Variant A 的
 > ≤100 叶阈值 = **`ε_H ≤ 13.0`**；现 kit 叶级 `ε_H = 33–98`（median 57）⇒ 全部
 > 工程缺口 = **2.5–7.5× 的 Hessian 包络紧度**；真实逐项 sup 包络只需 ~5.46（根）/
@@ -92,8 +98,8 @@
    ≤100 叶线**：C549 PASS（细分 k=1 **9.691 @0.095 s/叶**）；**Ox 未达**（TM k=3
    17.683 @35.0 s/叶；kit union k=4 31.257 @8.53 s/叶；无 sound 路线 ≤1 s/叶
    且 ≤13）。naive T 与 N/D 均不可用。⇒ **3× 已达标，不应再为子箱 13 牺牲成本；
-   Ox 的子箱收紧标 `UNRESOLVED`（当前表示/预算），下一步 R&D = QTM / 单 build
-   仿射 TM / float64 外向区间，未实现。**
+   Ox 的子箱收紧标 `UNRESOLVED`（当前表示/预算），下一步 R&D = QTM /
+   float64 外向区间 / dihedral 符号相消，未实现。**
 
 ## §3 HOL 的路线
 
@@ -193,7 +199,7 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   1.24× HOL 6,963；378 族 2.03×）⇒ **不需要更紧的 H**。子箱 ≤100 叶线：C549
   PASS（9.691 @0.095 s/叶）；Ox 未达（TM k=3 17.683 @35 s/叶；kit union k=4
   31.257 @8.53 s/叶），标 `UNRESOLVED`（当前表示/预算，非数学 NO-GO）；下一步
-  R&D = QTM / 单 build 仿射 TM / float64 外向区间，未实现。点值路线不 sound；
+  R&D = QTM / float64 外向区间 / dihedral 符号相消，未实现。点值路线不 sound；
   三条 sound 路线 (a) 重放 DAG / (b) 点+认证三阶界 / (c) 细分 的成本已实测。
 - **Variant B 的三阶界**：∂³f 的 56 个偏导箱上界未做探针；生成器实测 naive
   interval-AD 在 35/43 箱域守卫失败、T 膨胀中位 8.3e4；抽样代理只需 8–46 叶
@@ -246,7 +252,7 @@ Variant A 必须 sound；72 叶 oracle 只作上限探针；标准三、零 `sor
   （1.24×/2.03×）——**ERRATA（`taylor-cert-unit-audit-w1`）**：like-for-like 3.27×，
   2.03× 不是对象对得上的口径（分母全 230、分子只 107 consumer）；
   C549 细分 k=1 9.691 @0.095 s/叶；Ox TM k=3 17.683 @35 s/叶；无 sound 路线
-  ≤1 s/叶 且 ≤13；QTM/单 build 仿射 TM/float64 为未实现下一步。
+  ≤1 s/叶 且 ≤13；QTM/float64/dihedral 符号相消为未实现下一步。
 - **h_mem trace 检查器（已落库 `9f1e6709f`，2026-12-02）**：`lean/Kepler/Text/TaylorCert/Trace*.lean`
   6 文件 1,434 行；`traceCheck_sound`、`h_mem_of_traces`/`h_mem_of_shared_trace`/
   `validA_of_traces`；toy `x³+1` 端到端（`h_mem` 独立于 `r.J.e_mem`）；13 条结构性负控 +
