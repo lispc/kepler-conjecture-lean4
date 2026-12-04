@@ -18,6 +18,9 @@
 - [`nli-campaign.md`](nli-campaign.md) — **LIVE** nli* 非线性债族级路线导航
   （当前路线表、已验证负结果/不要重复路线、公共工具、下一道闸、证据索引；
   实时数字只引用 pq；2026-12-03 重组前全文见 §4 历史区）。
+- [`nli-829-hessian.md`](nli-829-hessian.md) — **829 专题总览**：数学命题、
+  M4 结构化稀疏 Hessian、全 333 箱扫描、Lean soundness、内核降本 A/B、
+  当前 Dyadic 生产链、负结果与剩余根桥/量产缺口（2026-12-04）。
 - [`taylor-cert-layer.md`](taylor-cert-layer.md) — **近期重点：证书携带
   Hessian/Taylor model 层**（Variant A 仿射 + 全箱 Hessian 第一实例；章程 v2，
   2026-12-02 用户定调）。
