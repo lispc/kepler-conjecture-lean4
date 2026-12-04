@@ -21,6 +21,9 @@
 - [`nli-829-hessian.md`](nli-829-hessian.md) — **829 专题总览**：数学命题、
   M4 结构化稀疏 Hessian、全 333 箱扫描、Lean soundness、内核降本 A/B、
   当前 Dyadic 生产链、负结果与剩余根桥/量产缺口（2026-12-04）。
+- [`nli-ox.md`](nli-ox.md) — **Ox 专题**：107 γ4 子债 + 42 rest/Tsk、
+  RIBCYXU 9 析取/aware、WKGUESB、值 DAG/S2a/x-space/m_taylor 路线、
+  成本与 ERRATA（2026-12-04）。
 - [`taylor-cert-layer.md`](taylor-cert-layer.md) — **近期重点：证书携带
   Hessian/Taylor model 层**（Variant A 仿射 + 全箱 Hessian 第一实例；章程 v2，
   2026-12-02 用户定调）。

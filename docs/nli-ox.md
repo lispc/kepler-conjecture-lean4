@@ -1,0 +1,262 @@
+# nli-ox.md — Ox 家族细节文档（LIVE）
+
+> **LIVE**（2026-12-04）：`nli*` 的 **Ox 家族**专题——对象、账本、路线、成本、
+> 资产地图与 ERRATA。**族级导航**在 [`nli-campaign.md`](nli-campaign.md)；
+> **实时计数唯一出处**在 [`priority-queue.md`](priority-queue.md) 文件头与 §1/§8，
+> 本文只写结构与可复算的估计，不抄实时计数。
+>
+> 范围：107 条 Ox γ4 子债（`nliOx3q1h_n1..n4_i*`）、42 条 rest/Tsk atan2 债、
+> RIBCYXU 9 析取 bank、WKGUESB/IYOUOBF 等大债，以及 413/432 DAG、x-space、
+> HOL `m_taylor_interval` 路线。829 专题在 [`nli-829-hessian.md`](nli-829-hessian.md)。
+
+## 0. 一句话现状
+
+- **107 γ4 子债**：全部单正性、无析取；值 DAG 路线在 `n1_i30` 撞到 Δ sqrt guard
+  与 `dMul` 二阶膨胀；x-space 桥已定理化（`xOxF_sq`）但值通道仍 NO-GO；
+  当前主攻 = HOL `m_taylor_interval` + `M_verifier` 的 **pass/mono/glue 证书树**
+  （`ox-mtaylor-mono-glue-pilot-w1` 在飞，先 `n1_i30` 单盒）。
+- **42 open rest/Tsk**：`nliTskWKGUESBsym` 是最大单债（HOL 636,861 pass 叶）；
+  `nliTskRIBCYXUsym` 的 aware 路线已经 42.0 CPU·h = **2.69× HOL（WITHIN）**；
+  `nliTskIYOUOBFsharpv2` 已闭，`nliTskIYOUOBFsym` 仍 open。
+- **RIBCYXU 锥**：精确 N_base 24,211 / N_aware 13,797；aware 减叶 43.0%；
+  退化 B′ pilot NO-GO；完整 cover/MTree/接线未做。
+
+## 1. 账本与对象
+
+### 1.1 107 条 γ4 子债（`nliOx3q1h` 的残余）
+
+- 来源：HOL `OXLZLEZ 6346351218` 的 **230 条**（5 case × 46 record，
+  `merge_ineq.hl:78-92`）。Lean 侧 `ox3q1hP25` 是 230 条合取
+  （`PackingAuto25.lean:94`），`nliOx3q1h` 逐条 `constructor` 接线
+  （`Nli.lean:2860`）。
+- 已闭：46 条线性（case 0，`6ed400a5`）+ 5 条 n=3 严格包含派生
+  （`4e2837be2`）+ 72 条 declaration 级派生（`ecd21a266`，其中 28 条
+  alias-only 按 2026-12-02 口径计入）⇒ **107 open**。
+- 形状（107/107）：单正性 `> 0`，无 ∨/∧/ite；
+  `gamma4fgcy (*1/2 if n=1) + B·dihY + a·y1 + b·Σ(y2,y3,y5,y6) + c > 0`
+  （n=1 另有 `bump(y1/2) - bump(y4/2)`）。
+- 结构：n1 **41** / n2 **35** / n3 **22** / n4 **9**；**22 个 B 签名**、
+  **46 个不同 6D domain tuple**；lmfun 阈值**不分叉**（642 个 y_i 区间无一跨
+  `2*h0 = 2.52`）⇒ 只需 `lmfun_eq_lin`/`lmfun_eq_zero`。
+- HOL pass 叶：**995,048**（urban r3658）；中位 **6,553**，min **506**
+  （`n1_i30`），max **45,116**（`n1_i10`）。
+
+### 1.2 42 条 rest/Tsk atan2 债
+
+- 42 行 = 38 `nliRest*` + 4 `nliTsk*`；已闭声明 2 条
+  （`nliRestRQWUDDU`、`nliRestFHBVYXZa` alias-only）+ `nliTskIYOUOBFsharpv2`
+  （2026-12-03 `f4b39ce9c`，SORRIED 369→368）⇒ **39 open（36 rest + 3 tsk）**。
+- open Tsk：`nliTskIYOUOBFsym`、`nliTskRIBCYXUsym`、`nliTskWKGUESBsym`。
+- atn2 节点分布：1×1 / 5×1 / 9×4 / 14×34 / 23×2，合计 564。
+- HOL pass 叶：39 条已知合计 **2,481,197**（urban）；中位 37,821；
+  最大 **`nliTskWKGUESBsym` 636,861**。`nliTskIYOUOBFsharpv2` 的 HOL 叶数
+  从未跑过（UNRESOLVED），不拿 `IYOUOBFsym` 24,468 或 Phase A 144 凑。
+
+### 1.3 RIBCYXU 9 析取 bank
+
+- 债：`nliTskRIBCYXUsym`（`Nli.lean:763`），陈述 `bank_TSKAJXYRIBCYXUsym`
+  （`PackingAuto21/Part01.lean:279`，HOL `ineq.hl:183`）。
+- 盒 `[2.001, 2hmin] × [2, 2hmin]⁵`；9 析取 =
+  `0 < gamma4 ∨ y1<y2 ∨ y1<y3 ∨ y1<y4 ∨ y1<y5 ∨ y1<y6 ∨ y2<y3 ∨ y2<y5 ∨ y2<y6`。
+- 否定 = 有序锥 C（8 条 GE），体积 **1/24**；锥外点由析取直接为真，**证书只需覆盖 C**。
+- HOL：96 片 interval 证书、**21,133 pass 箱 / 15.6 CPU·h**；wlog/ordered-cone
+  是 `merge_ineq.hl:1524 REAL_WLOG_SIMPLEX`（下游，不参与 bank 证明）。
+- Lean：`OxRibcyxuData`（413 节点 C0 单 cell）、`OxRibcyxuAlign`（`sRoot` MATCH）、
+  `PackedRuleXTight`（`pCheckXT` 10.96 s/叶）；完整 cover/MTree 未建。
+
+### 1.4 WKGUESB / 其它大债
+
+- `nliTskWKGUESBsym`（`Nli.lean:775`）：盒
+  `[2hplus,√8]×[2.01,2hmin]×[2,2hmin]×[2hplus,√8]×[2,2hmin]²`；
+  14 atn2、648 节点；`|t|=10.000063`（tag-10 不可能，tag-11 必须）；
+  HOL 636,861 pass 叶。
+- 语句是 **5 析取**：`0 < gamma4 ∨ y2<y3 ∨ y2<y5 ∨ y2<y6 ∨ y1<y4`；否定 =
+  4 关系锥 `{y2≥y3, y2≥y5, y2≥y6, y1≥y4}`，体积 **1/8**。
+  ⇒ 与 RIBCYXU 同型的 cone 优化**尚未审计**（零 Lean aware 审计待批）。
+- 其它 top：`GLFVCVK4` 297,446、`QITNPEA5400790175b` 151,359、`IXPOTPA`
+  131,816、`QITNPEA9939613598` 120,029、`TEWNSCJ` 116,314 叶。
+
+## 2. 路线与状态
+
+### 2.1 值 DAG（413 家族）
+
+- 模板：`gamma4fgcy` 值 DAG，按 atn2 数分 5 类
+  （104 / 371 / 569–585 / 641–693 / 1065–1069 节点）。
+- 已落库：`OxGamma4Cell0`（413 节点 C0 单 cell）、RIBCYXU 413 对齐
+  （`1a8b8d70b`）、`NliUnifiedX`（`b1ae49303`）、`OxAtanBridge`（`e2098ddce`）。
+- `n1_i30` pilot（`ox-valuedag-pilot-w1`）：451 节点、13 个 tag-11 atan、
+  9 个 π/4 移位；4 个角点点证书真证。两堵墙：
+  1. **Δ 的 sqrt guard**：盒上 `dVB(Δ) = [-12.75, 597.5]`，全盒值 DAG 不能构造；
+     k=4/8/16 的 value slack −4.30/−0.083/−0.0183 ⇒ 正 slack 需 k≳50（~1e7 叶）。
+  2. **二阶通道**：10-slot 归约 value 通道 k=4 256/256 过（worst +7.14），
+     但 `max H11.hi=+89.52`、`min H44.lo=−96.76`、`∂F/∂y4=-23.43`；
+     放大器 = `dMul` 的 `PB_a·PB_b`（中间 e≈−1.6e4/−1.8e4，~75×）。
+- Variant A 探针（`ox-variantA-probe-w1`）：仿射部分把 H11 包络 181.58→0.282
+  （643×；H44 966×），k=4 最坏盒 H11 slack +0.897 / H44 +0.095；但
+  `ValidA.h_mem` 的全箱 ∂⁴F 包络未解决（自然区间/TM-2/4/kit e 均差 6×）。
+
+### 2.2 S2a 432 `-f''/S`
+
+- 对象：`∂²(c2_mfuna)/∂y4² = S·g(y)`，`S=√Δ`；Gram 恒等式归约后纯有理
+  （0 sqrt/0 atn/0 acs，2 个 tag-7 字面）。
+- 节点：AST 736 → CSE 460 → **432**（10 rat + 6 coord + 185 add + 57 sub +
+  169 mul + 3 inv + 2 lit）。
+- 实测：`OxCse432*` 8 叶（`n2_i0` 的 y4 family、box1、B=0.129913），
+  **2.43 s/叶**；`OxSlice` 93 节点 1.20 s/叶。
+- 结构缺口：只有 **y4 轴**有 AST/Gram；y1/y2/y3/y5/y6 五轴没有；377/378
+  family 没有叶表；只覆盖 107、不覆盖 42；总量 2,196.3 h @2.43 也不比值 DAG
+  的 2,346.5 h 便宜 ⇒ **可选第二路线，不是主路线**。
+
+### 2.3 x-space prep 重放
+
+- HOL 对 107 的每条是 **x-space `ineqm`**（`x_i = y_i²`），用
+  `frac_left/right`、`bisect_left/right` 手工树 + 区间 Taylor；不是 y-space
+  值 DAG。4 条最小债的 prep 树：`n1_i7` 2 叶（x2 @439/1250），
+  `n1_i30`/`n2_i44`/`n3_i30` 各 1 叶；pass 叶 661/506/583/595。
+- 侦察（`ox-xspace-prep-recon-w1`）：107/107 解析（230/230 prep id；
+  7,318/7,318 `ineqm`）；107/107 顶层 x 盒 == Lean y 盒逐坐标平方；
+  230/230 split trie 体积和 = 1；表达式
+  `HOL_expr(x=y²) = −LeanLHS(y)` 403 点/债 max abs ≤3.22e-15；
+  `Σ4 solY = 2Σ6 dihY − 4π` 残差 3.11e-15。
+- **ERRATA**：prep 树叶 ≠ HOL pass 叶——107 合计 **4,426 prep 叶 vs
+  995,048 pass 叶**（后者是 Taylor 证书叶）；正确 1:1 是 prep 叶 ↔ 语句数
+  （230/230 0 差）。
+- 桥 pilot（`ox-xspace-bridge-pilot-w1`）：`OxXSpaceBridge.lean` 306 行，
+  **`xOxF_sq : HOL_expr(y²) = −LeanLHS(y)` 定理化**（标准三、零 sorry）；
+  但值通道 NO-GO：`sqrt(4·x₂·Δ)` dVB `[-1841.6,+14001.3]`、`dSqrtOK` 假；
+  `sqrt(Δ)` dVB `[-39.45,+74.20]`，`Σw|g|=5.29` 而 `err/2=51.54`
+  （`dMul` Hessian 放大）；≤16 盒 slack 全负；k=5 625 盒 median +0.048 /
+  min −4.47；min 每步 ÷4 ⇒ k≈8–10（~1e4 叶）才全覆盖，超预算 3 个量级。
+  **结论：x-space 没绕开 `dMul`；瓶颈是证书语言，不是坐标系。**
+
+### 2.4 HOL `m_taylor_interval` + `M_verifier` 树（当前主攻）
+
+- HOL 的真实路线：`formal_ineqs/taylor/m_taylor.hl` 的
+  **`m_taylor_interval`（仿射多项式 + Hessian 界）** +
+  `verifier/certificate.hl` 的证书树：
+  `Result_pass` / `Result_pass_mono` / `Result_mono` / `Result_glue` /
+  `Result_ref`（`mono_status` 四字段：variable/decr_flag/df0_flag/ti_flag）。
+- 求解器不可信，`M_verifier` 在 HOL 内逐节点检查；mono/glue 让困难盒不必被
+  单个 Taylor 模型硬盖——这是它绕开 `dMul` 误差的结构原因。
+- `m_taylor_interval` 只需 F 的 Hessian 界（`second_bounded`），不需要
+  Variant A 探针里卡住的 `∂⁴F`；mono/glue 树是 `TaylorCert`/`MVTCollapse`
+  之上缺的那层。
+- Lean pilot（`ox-mtaylor-mono-glue-pilot-w1`，在飞）：只打 `n1_i30` 单盒，
+  Phase 0 写 5 节点语义卡，Phase 1 最小树 + `MTreeCheck_sound`；
+  GO = ≤64 叶/≤128 节点、标准三、零 sorry。
+
+### 2.5 顶层 merge / combinator
+
+- HOL `merge_ineq.hl`：230 条定义为合取 `ox3q1h`；
+  `combinator_lemma` 用 **四个 `dih_y` 之和 = 2π** + 线性组合 `<0` 推出
+  目标 `gamma4/2 + bump + Σgamma4 > 0`；`ox3q1h_merge`（13 变量）在
+  `hminus_h0_hplus`（2.52）切分后用 `ASM_MESON_TAC`；
+  `OXLZLEZ3.hl:6195` 的 `real_model_ox3q1h_merge` 直接使用它。
+- 注意：merge 是**顶层几何组装**，不能替代 230 条数值 prep；prep 仍是每条
+  自己的 x-space 证书。
+
+## 3. 成本与 parity（估计，非实测 Lean 承诺）
+
+| 对象 | HOL pass 叶 | @2.43 s/叶 | @10.96 s/叶 | 备注 |
+|---|---:|---:|---:|---|
+| 107 γ4 | 995,048 | 671.7 CPU·h | 3,029.4 CPU·h | HOL 原版 per pass leaf 1.402–3.606 s |
+| 42 open rest/Tsk | 2,481,197 | 1,674.8 CPU·h | 7,554 CPU·h | 最大 WKGUESB 636,861 |
+| RIBCYXU aware | 13,797（我方） | 42.0 CPU·h | — | = HOL 2.69×（WITHIN ≤3×） |
+| RIBCYXU base | 24,211（我方） | 73.7 CPU·h | — | = HOL 4.73×（OVER） |
+| 4 条最小 x-space | 2,345（HOL pass） | 1.583 CPU·h | 7.139 CPU·h | 1.402 s/叶档 0.913 h |
+| 107 S2a | 3,253,824（378×8,608） | 2,196.3 CPU·h | — | 3.27× HOL，3× 线过不了 |
+
+- `pCheckXT` 10.96 s/叶的 per-leaf 4.12×（D5）仍是 RIBCYXU 的唯一主因；
+  aware 叶数因子 0.65（已低于 HOL）。
+- 107/42 的上表是 **HOL 叶数 × 单价** 的规划值，不是我方 Lean 覆盖叶；
+  我方 cover 可能像 FHB 那样压缩（HOL 41,304 → 我方 411），须以实际 cover 为准。
+
+## 4. 代码/资产地图
+
+### Lean
+
+- `lean/Kepler/Text/TaylorCert/`：`OxGamma4Cell0Data`、`OxCse432*`、
+  `OxRibcyxuData`、`OxRibcyxuAlign`、`PackedRuleXTight`、`NliUnifiedX`、
+  `ValidA`/`tmCheckA`、`MVTCollapse`。
+- `lean/Kepler/Nli/Assembly/Nli.lean`：`nliOx3q1h` + 230 条
+  `nliOx3q1h_n*_i*`（约 1695–2850 行）；`nliTskIYOUOBFsym`/`nliTskRIBCYXUsym`/
+  `nliTskWKGUESBsym`；`nliTskIYOUOBFsharpv2 := Hl23Root.hl23_bank`。
+- `lean/Kepler/Text/OxXSpaceBridge.lean`（patch，未落库）：`xOxF_sq` 等。
+- `lean/Kepler/Text/OxXSpaceCert.lean`（patch，未落库）：`xbox_fold_none` 负证。
+
+### 快照（`~/c17_backup/lane_snapshots/`）
+
+- `ox-debt-map-w1/OX_DEBT_MAP.md`：107/42 对账、HOL 叶、路线、Wave 0–4。
+- `ox-ribcyxu-9disj-scout-w1/`：9 析取装配、单位 ERRATA。
+- `ox-cone-aware-w1/OX-CONE-AWARE.md`：N 收敛、aware、验证、ERRATA。
+- `ox-valuedag-pilot-w1/`：451 节点、4 角点、两堵墙、`emit_*` 生成器。
+- `ox-variantA-probe-w1/`：H11/H44 包络 643–966×、∂⁴F 未决。
+- `ox-xspace-prep-recon-w1/`：107/107 prep 树、盒/表达式对账、G1–G6。
+- `ox-xspace-bridge-pilot-w1/`：`xOxF_sq` 标准三、值通道 NO-GO。
+- `tag11-halfatn-packed-w1` / `tag11-packed-soundness-w1`：`pCheckXT` 10.96 s。
+- `iyouobf-hl23-assembly-w1` / `iyouobf-hl23-tightatan-w1`：IYOUOBF 闭合。
+- `ox-mtaylor-mono-glue-pilot-w1`（在飞）。
+
+### HOL
+
+- `reference/flyspeck/text_formalization/nonlinear/merge_ineq.hl`（`ox3q1h`、
+  `combinator_lemma`、`ox3q1h_merge`）。
+- `reference/flyspeck/text_formalization/packing/OXLZLEZ3.hl:6195`
+  （`real_model_ox3q1h_merge`）。
+- `reference/flyspeck/formal_ineqs/taylor/m_taylor.hl`（`m_taylor_interval`、
+  `second_bounded`）。
+- `reference/flyspeck/formal_ineqs/verifier/certificate.hl` / `m_verifier.hl`
+  （pass/mono/glue/ref 树）。
+- `reference/flyspeck/azure/results/ineqs/ineqs0.txt` / `ineqs_all.txt`
+  （`prep-OXLZLEZ 6346351218 n i` 的 x-space 树）。
+
+## 5. ERRATA / 负结果
+
+- **21,133 是 HOL pass 箱，不是 Lean 叶**；`21,133×10.96 s`、`21,133×172.85 s`
+  是单位混乘。
+- **`cov` 不是 C 覆盖率**：体积和 0.962 vs 200k 点树走查 **0.1271**
+  （7.6× 高估）。
+- **BUDGET 外推 4.6–5.6×10⁴ 作废**：收敛精确 N_base = **24,211**（高约 2×）；
+  scout 4,073–5,002 偏低约 **5×**（不是 10×）；level-3 meets-C 43,345 是
+  枚举格、非叶数（level-3 叶 20,118）。
+- **「50.1% 退化」是 `vr<1`，不是 `lo=hi`**：真退化 d≥1 只 **10.84%**；
+  退化 B′ pilot NO-GO（d≥1 0.934–0.960×，p=0.098）。
+- **prep 树叶 ≠ HOL pass 叶**：107 合计 4,426 prep 叶 vs 995,048 pass 叶；
+  正确 1:1 是 prep 叶 ↔ 语句数（230/230 0 差）。
+- **IYOUOBFsharpv2 已闭**（`f4b39ce9c`，SORRIED 369→368）；`ox-debt-map-w1`
+  把它列为 open/Phase B BLOCKED 是 stale；42 open 数应为 **39（36 rest + 3 tsk）**。
+- **S2a 只测过 1 个 family**（`n2_i0` y4、8 叶、2.43 s/叶）；5 条轴无 AST、
+  377/378 family 无叶表；不是“已经能跑”的全族路线。
+- **S2a/432 的结构负结果**：`-f''/S` DAG 无 sqrt/atan，不能直接对齐
+  `dihY`/`gamma4fgcy`（`ox-cover-builder-w1` 0/12 STOP）；k^4 细分对 H11/H44
+  有硬地板（+0.889/−2.22，`ox-hessian-law-e1e2-w1`）；signed atan'' 只救点盒；
+  atan2 窄化（tag-10 整盒 cover）42 条全灭（`Δ4` 盒内变号）；rcyd V6
+  「19k 叶/127 h」是 3,600 s 截断快照（18,570 叶仅覆盖 3.666% 体积，全盒
+  ≥5.06e5 叶 ≈3,370 h）。
+- **x-space 没绕开 `dMul`**：`sqrt(Δ)` `err/2=51.54` vs `Σw|g|=5.29`；
+  值通道 ≤16 盒全负，k≈8–10（~1e4 叶）才全覆盖。
+- **值 DAG 10-slot 二阶通道 NO-GO**：H11 +89.52、H44 −96.76、∂F/∂y4 −23.43；
+  放大器是 `dMul` 的 `PB·PB`；不是 atan/sqrt。
+- **Variant A 的 ∂⁴F 全箱包络未决**：三种方法都差 6×；`h_mem` 是 slot 函数
+  的坎，不是直接 F 的坎。
+
+## 6. 下一步 / 开放问题
+
+1. **`m_taylor_interval` + mono/glue 最小树**（在飞）：`n1_i30` 单盒，
+   ≤64 叶/≤128 节点；GO 后再评估 4 条/107。
+2. **WKGUESB 4 关系锥 aware 审计**（零 Lean，未批）：5 析取、锥体积 1/8；
+   目标把名义 430 h 重估到 120–200 h 量级。
+3. **`OxXSpaceBridge` 是否落库**：306 行、`xOxF_sq` 标准三；与 NO-GO 证书解耦。
+4. **107 的 4 条最小债**：在 m_taylor 树打通前不要重复值 DAG/x-space 值通道。
+5. **42 rest/Tsk 的 cover**：`nliTskIYOUOBFsym`（24,468 HOL 叶）、
+   `nliTskWKGUESBsym`（636,861）仍未起 cover；RIBCYXU 的 cover/MTree/接线未做。
+6. **`n1_i30` Δ min 10.0 vs recon 114.8** 差异：标 OPEN，先对账再定价。
+
+## 7. 证据索引
+
+- 实时账本：[`priority-queue.md`](priority-queue.md) 文件头、Ox 行与 §8。
+- 族级导航：[`nli-campaign.md`](nli-campaign.md)。
+- 829 专题：[`nli-829-hessian.md`](nli-829-hessian.md)。
+- 机读台账：[`nli-debt-atlas.tsv`](nli-debt-atlas.tsv)、
+  [`nli-obligation-nodes.tsv`](nli-obligation-nodes.tsv)。
+- 快照：见 §4；所有数字以后附快照的 `SHA256SUMS` 与 `DELIVERY` 为准。
