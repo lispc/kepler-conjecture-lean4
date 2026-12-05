@@ -65,4 +65,59 @@ theorem pCheckTerm_rad2_bank {cert : NLICert 6} {ctx : NLCtx cert} {wp : Fin 6 �
   norm_num at h
   linarith
 
+/-! ## Compact-fleet support (lane `qitnpea-fleet-compact-w1`) -/
+
+/-- The certificate's node shapes match the shared `pshapes` template: one
+kernel decision for the whole fleet (the builder always uses `rad2Nodes`). -/
+theorem rad2Shape : rad2Nodes.map nodeShape = pshapes.map PShape6.src := by
+  decide +kernel
+
+/-- The leaf-box side conditions, stated over `ℚ` so that one `decide` covers
+all five families. -/
+structure BoxOk {lo hi cq wq : Fin 6 → QR} : Prop where
+  lo_le_cq : ∀ i, (lo i).toQ ≤ (cq i).toQ
+  cq_le_hi : ∀ i, (cq i).toQ ≤ (hi i).toQ
+  cq_sub_lo_le_wq : ∀ i, (cq i).toQ - (lo i).toQ ≤ (wq i).toQ
+  hi_sub_cq_le_wq : ∀ i, (hi i).toQ - (cq i).toQ ≤ (wq i).toQ
+  wq_nonneg : ∀ i, (0 : ℚ) ≤ (wq i).toQ
+
+/-- One decidable kernel check for the four endpoint pairs and width positivity. -/
+def boxOkB (lo hi cq wq : Fin 6 → QR) : Bool :=
+  (List.finRange 6).all (fun i => decide ((lo i).toQ ≤ (cq i).toQ)) &&
+  (List.finRange 6).all (fun i => decide ((cq i).toQ ≤ (hi i).toQ)) &&
+  (List.finRange 6).all (fun i => decide ((cq i).toQ - (lo i).toQ ≤ (wq i).toQ)) &&
+  (List.finRange 6).all (fun i => decide ((hi i).toQ - (cq i).toQ ≤ (wq i).toQ)) &&
+  (List.finRange 6).all (fun i => decide ((0 : ℚ) ≤ (wq i).toQ))
+
+theorem boxOkB_spec {lo hi cq wq : Fin 6 → QR} (h : boxOkB lo hi cq wq = true) :
+    BoxOk (lo := lo) (hi := hi) (cq := cq) (wq := wq) := by
+  unfold boxOkB at h
+  simp only [Bool.and_eq_true] at h
+  refine ⟨fun i => ?_, fun i => ?_, fun i => ?_, fun i => ?_, fun i => ?_⟩
+  · exact of_decide_eq_true (List.all_eq_true.mp h.1.1.1.1 i (List.mem_finRange i))
+  · exact of_decide_eq_true (List.all_eq_true.mp h.1.1.1.2 i (List.mem_finRange i))
+  · exact of_decide_eq_true (List.all_eq_true.mp h.1.1.2 i (List.mem_finRange i))
+  · exact of_decide_eq_true (List.all_eq_true.mp h.1.2 i (List.mem_finRange i))
+  · exact of_decide_eq_true (List.all_eq_true.mp h.2 i (List.mem_finRange i))
+
+/-- **The leaf context from one box check**: the four endpoint adapter facts of
+`T11Pilot.mkCtx` are extracted from `boxOkB`. -/
+noncomputable def mkCtxOf (cert : NLICert 6) (hok : boxOkB cert.lo cert.hi cert.cq cert.wq = true) :
+    NLCtx cert :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.mkCtx cert
+    (fun i => by exact_mod_cast (boxOkB_spec hok).lo_le_cq i)
+    (fun i => by exact_mod_cast (boxOkB_spec hok).cq_le_hi i)
+    (fun i => by exact_mod_cast (boxOkB_spec hok).cq_sub_lo_le_wq i)
+    (fun i => by exact_mod_cast (boxOkB_spec hok).hi_sub_cq_le_wq i)
+
+/-- **The rad2 leaf bank from one box check and one packed terminal check**. -/
+theorem rad2LeafBank (lo hi cq wq : Fin 6 → QR) (ctx : NLCtx (mkRad2Cert lo hi cq wq))
+    (hok : boxOkB lo hi cq wq = true)
+    (hcheck : pCheckTerm (rad2W (mkRad2Cert lo hi cq wq)) (mkRad2Cert lo hi cq wq) 0 = true)
+    (x : Fin 6 → ℝ) (hx : x ∈ ctx.D) :
+    yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 :=
+  pCheckTerm_rad2_bank (cert := mkRad2Cert lo hi cq wq) (ctx := ctx)
+    (wp := rad2W (mkRad2Cert lo hi cq wq))
+    (fun i => rad2W_le (mkRad2Cert lo hi cq wq) i) (boxOkB_spec hok).wq_nonneg rad2Shape hcheck x hx
+
 end Kepler.Text.QitnpeaRad2
