@@ -649,6 +649,28 @@
   shared-shape pilot。纪律偏差：215 个新 olean 写入主仓 `.lake`（新 namespace、
   无覆盖、untracked），已记档。
 
+### 2.21 shared-shape pilot：`PILOT-OK`（2026-12-05，落库 `37feb63ce`）
+
+- **S-1 解决**：`QitnpeaTermSoundX.lean` 257 行（`sStepOf_exists_of_evalStepX`、
+  `semTraceX`、`pCheckFuseTPS_pos`）。`semTraceX` 走
+  `nliCheckTraceWithX`/`nliRuleWithX` + `sStepOf`/`stdStep`（tags 0–6/10/11），
+  tag-11 不需要 `hvocab`；`pCheckFuseTPS_pos` 从 `pCheckFuseTPS` +
+  `nliCheckWithX` + root `dSlackOk` + `FoldPS fStepPS` 直接得 `0 < ff x`，
+  **无 `hfold : Fold sStepX`**、无 `wfP`/packed margin 链。
+- **两叶实测**（均 13 tag-11）：1261（pilot，449n）leaf+term **14.15+4.05 s**、
+  olean 2.23 MB/10.9 KB；189（auto，429n）**13.84+4.12 s**、2.32 MB/10.9 KB；
+  marginal **10.32/10.08 s/叶**（`pCheckFuseTPS` 9.14/8.63、`semTraceX`+终端
+  0.08/0.15、Shape decide ≤0.5）；shape fold 一次性 13.81/11.85 s。
+- **投影**：660 叶 ×10.32 = **3.56× HOL**（不含生成）/ **4.21×**（含生成）——
+  D5 仍 OVER-BAND（需用户明批），但语义终端不再是瓶颈（旧 packed 52.15 s/叶 =
+  18×）；剩余差距全在 `pCheckFuseTPS` 算术/节点数。
+- **ERRATA**：`ox-n1_i30-close-w1/out/leaves_table.tsv` 的 `slack_auto` 列是旧
+  区间启发式（叶 189 真实 auto = +0.01993/PASS）；`hfoldPS` 11.85–13.81 s（卡片
+  5–10 s 偏乐观）；每叶 449 节点 Shape decide ≤0.5 s（非显著）。
+- **含义**：终端从 52.15 → ~10.3 s/叶；下一闸 = 全 n1_i30 lane（`sRoot.f = FnI30`
+  表达式桥 + 660 叶 + 51 auto + per-shape `hfoldPS`），D5 需用户明批；若要回 3×
+  带内，还需算术后端 −30%。未证债务、未改 `Nli.lean`/SORRIED。
+
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
 
 | 对象 | HOL pass 叶 | @2.43 s/叶 | @10.96 s/叶 | 备注 |
