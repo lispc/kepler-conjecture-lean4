@@ -1,0 +1,123 @@
+# T11 战役路线图与现状（LIVE）
+
+> **LIVE**（2026-12-06 创建）：`nliT11_*`（`7550003505` 模板族 + 直挂件）的族级路线导航——
+> 目标与边界、当前路线、`2_2_2` 定案、已验证负结果、公共资产、在飞与下一道闸、证据索引。
+> **实时数字只有一个出处**：`docs/priority-queue.md` 文件头与 §1/§8；本文数字带日期/快照，
+> 引用处不抄实时计数。相关文档：[`nli-campaign.md`](nli-campaign.md)（族级总路线）、
+> [`nli-hol-arch-gaps.md`](nli-hol-arch-gaps.md)（T11 逐债 HOL 考古）、
+> [`nli-hol-upgrade.md`](nli-hol-upgrade.md)（HOL NLI 整体复核）。
+
+## 1. 目标与边界
+
+- **开放债**：T11 共 **75 条** = **35 条 `7550003505` 模板 triple** + **40 条直挂**
+  （2026-12-05 后；`5550839403` 已闭 `2fb9a8426`）。每闭一条 SORRIED −1。
+- **HOL 基线**：35 条 triple = **2,208.5 CPU·h / 12,447,113 pass 叶**；40 条直挂 =
+  **74.8 CPU·h / 1,157,064 pass 叶**（`docs/nli-hol-arch-gaps.md` §1.7，2026-12-04）。
+- **不是**旧农场外推：`99k–179k h` 已按用户令归档（`docs/archive/scouts/t11-farm-old-extrapolation-2026-12-02.md`），
+  当前 755 口径以 `t11-debt-map-w1` 的 12 完成级 339.2 h + 23 UNRESOLVED（3,025 h 量级）为准。
+- **信任**：标准三 / 零新增 `axiom`/`sorry`/`admit`/`native_decide`；checker 必须是内核
+  `decide`/`checkNLI6`/已落库 packed 路径，不得用 rule-layer `pCheckX=true` 冒充叶正性。
+- **HOL 算法是基线**：HOL 生产 = `informal_search.hl` 的 `pass`/`glue` 二分树（最宽轴中心切），
+  `mono_depth=0`（`try_mono` 在 azure `informal_search.hl:129-130` 是 `failwith`，不是可复刻资产）；
+  先对齐叶数 × 单叶成本，再谈叠加优化。
+
+## 2. 当前路线表
+
+| 组 | 内容 | 状态 / 锚点 | 下一闸 |
+|---|---|---|---|
+| **35 triples（755）** | 4 条 uniform main-only（`1_1_1`/`1_1_2`/`1_2_2`/`2_2_2`）+ 31 条 branch-required（15 has-4 + 16 other）；分支 portfolio 是 31 条的 qualitative GO | `t11-debt-map-w1`（109=76+33；0 条 triple 互蕴含）；`t11-branch-portfolio-w1`（31/35 cell 级可闭；`4_4_4` 完整树 ≥15.6k 叶 = 10.0 h = 3.23× HOL，已明批；packed 8.34 h = **2.69×**）；`t11-755-decomp-audit-w1`（A2 条件 GO；旧外推已归档） | 12 完成级 339.2 h 与 23 UNRESOLVED（3,025 h 量级）分批；**2_2_2 已 PARK（§3）**；其余先按 HOL 算法 + A2/m_taylor 定价，再决定是否量产 |
+| **40 直挂** | Batch A 10 条 Box B 纯 `taum`（`2468307358`/`1008824382`/`8875146520`/`1948775510`/`2565248885`/`2320951108`/`7997589055`/`7903347843`/`5546286427`/`3665919985`）；Batch B `cayleytr` + `4680581274_2x`（2x 需 3665 成对）；Batch C 8 条 tight/varied | `t11-quickwin-census-w1`（P1 13/P2 17/P3 11/P4 35；41 直挂 census est **298.3 CPU·h**，21/41 是 ~20k 通用占位 ⇒ 4.0× 是粗估）；`packed-ops-ext-w1`（1.92 s/叶；`4_4_4` 2.69×） | `t11-boxb-emitter-w1`（零 Lean，10 条 Box B 发射器）→ Batch A；`cayleytr` ~300 行；Batch C 需 8 条 tight 的叶数定价 |
+| **桥/接线** | `T11Branch755`（249 行：18 槽 + 4 uniform/4_4_4 展平 + 5 根约化）；`T11Pilot`/`AlignP`/`CT`/`RT` 资产；`pCheckX`/`PackedT11X` | `semantic-close-chain-w1` 落库；叶 fleet 未跑 | 先补 30 triple 展平桥，再做 ≤400 叶 packed pilot；批量前先按 HOL 算法定价 |
+
+## 3. `2_2_2` 定案（2026-12-05/06，PARKED）
+
+**对象**：`nliT11_7550003505_2_2_2`（`LocalAuto1.lean:1601`；`Nli.lean` 占位）。
+HOL 对象 `prep-7550003505 2 2 2` = **55 个 break_case 外盒**（`ineqs_all.txt:22512-22566`），
+batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
+
+**最终判词：当前表示/当前 checker 下没有 ≤3× 的 sound 路线；用户 2026-12-05「Park」。**
+
+| 路线 | 数字 | 判词 |
+|---|---|---|
+| 原 12.6×（38,853 叶） | 1,660 叶 @4.27% 前缀的线性外推，且与 HOL 55 外盒不同构 | **ERRATA 作废** |
+| A2 3,580 叶 / 1.41× | 接受判据 `v.hi+Σw|g|` 用中心梯度且丢 `err/2`，**不 sound**（toy `x1x2` on [1,2]² = 3.75 < 真最大 4）；落库 A2 通道在两真实叶 `iaCheck=false`（`certC135` root `V.lo=−38.216` vs 真值 +78.265；`certMain` `−0.7400` vs +1.251） | **ERRATA 作废** |
+| sound m_taylor / `checkNLI6` | 同 55 外盒 **8,530 叶 / coverage 1.0 = 0.890× HOL**；main 24.1 s、c 1.92 s；树价 **ESTIMATE 10.4–18.0×**（96,365–127,691 s vs 7,113.9 s） | **OVER-BAND（唯一 sound 量产路线）** |
+| H1：sqrt/atan Hessian 为主因 | 407 节点 qmul36 124,926；e36 78,660（63.0%）；transcendental e36 仅 **15.5%**，全删只省 **1.18×**；HOL `dummy_ddf` 只在不可达 mono/convex 路径 | **NO-GO** |
+| H2：修 `oMul` → root 转正 | c135 精确盒梯度一阶界 **−13.68 < 0**，任何 sound 一阶乘法救不了；首宽 >2× 节点是 **add 43**（非 mul）；sound 一阶细分树 ≈24.4k 叶 / **5.95×** | **NO-GO** |
+| H3：HOL 0.742 s 拆 search/checker | azure 只印 `total_time`，`formal_verification_time` 未打印 | **UNRESOLVED** |
+| CSE + 21 项下三角 Hessian | 静态 qmul **124,926→61,595（2.03×）** | 唯一剩余 no-new-trust 杠杆；仍 >3× |
+
+**不要重开**：(a) 按 3,580 叶/1.41× 量产；(b) 用 `v.hi+Σw|g|` 当 sound 接受判据；
+(c) 把 `iaStepRaw`/放宽守卫入库；(d) “HOL 不算 sqrt/atan Hessian”的假设（已否证）。
+
+**证据**：`t11-2_2_2-hol-baseline-w1`、`t11-2_2_2-a2-price-w1`、`t11-a2-channel-land-w1`、
+`t11-222-debug-w1`（快照与 SHA 见 §7）。
+
+## 4. 已验证负结果 / 不要重复
+
+- **triple 互蕴含 0 条**：1,190 有序对，78 对过 c/s 槽包含，**0 对**过 main 的 d-sum 点序
+  （最接近 `1_1_1⇒1_1_2` gap = 0.551286 = sol0）⇒ 点序压缩否证。
+- **mono 不是 HOL 资产**：HOL `try_mono` 在 azure 未实现；`t11-mono-search-w1` 的
+  `1_1_1` 0 成功、`2_2_2` 3.2×（sound abs 784 叶）只是 beyond-HOL 候选，且 T11Pilot 暂不发射 D 槽。
+- **`dummy_ddf` 不支撑“sqrt/atan 不算 Hessian”**：只在 `Result_mono`/`Result_glue` 凸性路径；
+  HOL m_taylor 仍算 sqrt/atan 二阶导。
+- **A2 通道 sound 但松**：`oMul` 用已膨胀 `V` 乘性放大半径；c135 加法律主导；精确一阶界仍 −13.68。
+- **`pCheckX=true` 只是 rule-layer**：不能证叶正性；sound 终端 = `checkNLI6`（exact）或 packed-terminal。
+- **旧农场外推 99k–179k h 已归档**；不要再当当前红旗（当前 755 口径见 `t11-debt-map-w1`）。
+- **9,586 是混合口径**：同源 batch3 = **9,583**；引用 HOL 2_2_2 用 9,583 / 1.976 h。
+
+## 5. 公共资产 / 代码地图
+
+- 陈述/定义：`lean/Kepler/Text/LocalAuto1.lean`（`r755Ineq_t11:1354`、`r755Body_t11`、
+  `mainEstimate_7550003505_*` ~1574–1676；`mainEstimate_2_2_2` :1601）。
+- 债务：`lean/Kepler/Nli/Assembly/Nli.lean`（`nliT11_*` ~3363–3537、`2_2_2` :3989）。
+- T11Pilot：`lean/Kepler/Text/TaylorSecond/NLI6/T11Pilot/`（`Root.lean`、`AlignKit`、
+  `AlignP*`/`CT*`/`F*`/`RT*`/`SB*`、`Leaf99`、`StmtBridge`）。
+- 755 桥：`lean/Kepler/Text/TaylorSecond/NLI6/T11Branch755.lean`（249 行）。
+- checker：`lean/Kepler/Text/TaylorCert/PackedRuleX.lean`（`pCheckX`）、
+  `PackedT11X.lean`（`t11PackedCheckX`）、`PackedRuleXFuse`/`PackedFuseTight`。
+- HOL：`reference/flyspeck/formal_ineqs/`（`informal_search.hl`、`m_verifier_main.hl`、
+  `taylor/m_taylor*.hl`、`verifier/certificate.hl`）；`text_formalization/nonlinear/break_case_log.hl`。
+- 机读：`docs/scouts/terminal11-inventory.tsv`、`docs/nli-debt-atlas.tsv`、
+  快照 `t11-quickwin-census-w1/t11_census.tsv`、`t11-debt-map-w1/T11_DEBT_MAP.md`。
+
+## 6. 在飞与下一道闸
+
+**在飞（2026-12-06）**：无 T11 Lean 车道；`2_2_2` PARKED。
+
+**下一道闸（按顺序）**
+
+1. **Batch B `cayleytr`**（1 债，~300 行，复用 `cayleytr0`/`LocalAuto22Close`）；`2x` 等 `3665919985` 成对。
+2. **零 Lean `t11-boxb-emitter-w1`**：10 条 Box B 的 T11Pilot 生成器（mud/flat），为 Batch A 铺路。
+3. **40 直挂重定价**：census 4.0× 是粗估（21/41 占位）；按 §3 的“HOL 算法 + 单叶成本”方法逐件定价，再决定 Batch A/C。
+4. **35 triples**：12 完成级 + 23 UNRESOLVED 分批；每批先给 HOL 叶数/单叶成本，不预乘优化。
+5. **A2 通道 patch**：Phase 0 的 10 文件/1,777 行 sound，但当前无用途；只在快照，未落主仓。
+
+## 7. 证据索引
+
+**快照**（`~/c17_backup/lane_snapshots/`）
+
+- `t11-quickwin-census-w1`（76 行 P1–P4、HOL 时间、est）
+- `t11-debt-map-w1`（triple/branch 地图、4 uniform、0 蕴含、339.2/3,025/298.3 h）
+- `t11-branch-portfolio-w1`（fidelity、31/35 cell 级、`4_4_4` 3.23×）
+- `t11-mono-search-w1`（`1_1_1` 0×、`2_2_2` 3.2× sound abs）
+- `t11-755-decomp-audit-w1`（HOL 2,208.47 h/6,320 subcases；A2 条件 GO；旧外推归档）
+- `t11-mainonly-emitter-w1` / `packed-ops-ext-w1`（`5550839403` 2.69×；1.92 s/叶）
+- `t11-2_2_2-hol-baseline-w1` / `t11-2_2_2-a2-price-w1` / `t11-a2-channel-land-w1` / `t11-222-debug-w1`
+
+**关键 commit**
+
+- `7b9d984ca`（packed-ops-ext）→ `2fb9a8426`（5550839403）→ `d884256b7`（packed T11 探针）→
+  `f1fd44734`（T11 generic）→ `a0389aa14`（2_2_2 基线）→ `5321c3fb5`（A2 价）→
+  `761caa6cb`（A2 BLOCKED/ERRATA）→ `0a94f963d`（PARK）→ `ed6ba1fc6`（debug NO-GO）。
+
+## 8. 口径与 ERRATA
+
+- **2026-12-06**：`2_2_2` 的 38,853 叶/12.6× 与 3,580 叶/1.41× 均作废（前者前缀外推、
+  后者界不 sound）；sound m_taylor 8,530 叶/10.4–18× 是当前唯一量产口径。
+- **2026-12-05**：HOL `2_2_2` 同源 batch3 = 9,583 叶/1.976 h；9,586 是两次 run 取 max 的混合。
+- **2026-12-03**：`4_4_4` 完整树 3.23×（A2）→ packed 2.69×；用户明批 OVER-BAND 接受，
+  不再做成本优化。
+- **旧 T11 农场 99k–179k h**：已归档，不是当前口径；当前看 `t11-debt-map-w1`。
+- 所有“叶数/单叶”数字必须标 MEASURED/ESTIMATE；不接受把 rule-layer `pCheckX=true`
+  当叶正性，也不接受 `v.hi+Σw|g|`（无 `err/2`）当 sound 判据。

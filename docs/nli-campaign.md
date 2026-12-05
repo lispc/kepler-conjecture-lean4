@@ -56,6 +56,8 @@ T11 `2_2_2` sound 路线 ≈19–34 h；合计 ≈2.70k–5.44k CPU·h。
 
 829 的数学命题、M4 算法、Lean 实现、成本实验与代码地图集中见
 [`nli-829-hessian.md`](nli-829-hessian.md)。
+T11 的 755 模板/直挂、HOL 叶数/单叶基线、`2_2_2` 定案与负结果见
+[`t11-campaign.md`](t11-campaign.md)。
 
 wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md)）。
 

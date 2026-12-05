@@ -28,6 +28,10 @@
   `hLP`/42,889 bound + 189 infeasible、checker/pin/叶装配/`LPCoverBridge`/
   `LpGeoCore`、88.133 CPU·h 实测账本、2 BLOCKED、LP117 边界；
   实时数字以 pq 为准。
+- [`t11-campaign.md`](t11-campaign.md) — **LIVE T11 战役专题**（2026-12-06）：
+  75 条 T11（35 `7550003505` triple + 40 直挂）、HOL 叶数/单叶基线、
+  **`2_2_2` 定案（12.6×/A2 1.41× 均作废；sound m_taylor 10.4–18×；PARK）**、
+  已验证负结果、Batch A/B/C 与证据索引；实时数字以 pq 为准。
 - [`taylor-cert-layer.md`](taylor-cert-layer.md) — **近期重点：证书携带
   Hessian/Taylor model 层**（Variant A 仿射 + 全箱 Hessian 第一实例；章程 v2，
   2026-12-02 用户定调）。
