@@ -33,7 +33,7 @@
 |---|---:|---|---|---|
 | hLP 终端 checker | 1 | **3.1× user-only / 3.5× user+sys** | **RED（贴线）** | pq §8 `lp-dat-fleet-w1`（HOL 15 h 不含对偶生成） |
 | Ox γ4 | 106 | **3.6–6.3×**；`n1_i30` 实测 3.82×/4.51× | **RED** | `nli-ox.md` §2.21–§2.23 |
-| T11 `2_2_2` | 1 | **1.16× A2 / 0.97× packed**（HOL 55 外盒 + A2 实测 3,580 叶 = 0.374× HOL 9,583 叶；755 DAG 每叶价 + emitter UNRESOLVED） | **PARITY/WITHIN** | `t11-2_2_2-hol-baseline-w1`（2026-12-05） |
+| T11 `2_2_2` | 1 | **1.41×（A2 通道，未落库）/ 7.68×（当前已落库全通道）**；HOL 55 外盒 + 3,580 叶 = 0.374× HOL 9,583 叶；main 407 节点 A2 2.87 s / 全通道 24.1 s | **CONDITIONAL**（需 A2 通道 + A2 感知发射器） | `t11-2_2_2-hol-baseline-w1` + `t11-2_2_2-a2-price-w1`（2026-12-05） |
 | T11 `4_4_4` | 1 | 3.23×（A2）→ **2.69×（packed）** | 边界（已明批） | `packed-ops-ext-w1` |
 | T11 直挂 40 | 40 | census 粗估 4.0×；逐件实测 0.33–2.69× | **待重定价**（`2_2_2` 已重定价为 PARITY） | `t11-quickwin-census-w1`、`t11-debt-map-w1` |
 | T11 triple 35 | 35 | 12 完成级 ≈1.5×；23 未定（3,025 h 量级） | MIXED/UNKNOWN | `t11-debt-map-w1` |
@@ -44,12 +44,13 @@
 | Tsk | 3 | 无 Lean 估计（HOL 394.5 CPU·h；RIBCYXU 已 aware 重定价） | **UNKNOWN** | 同上 |
 | Kc | 25 | 无时间模型（R0 行受 LP main estimate gate） | **UNKNOWN** | `kc-quickwin-census-w1` |
 
-**统计（2026-12-05 开放 366 债）**：已知硬红 **107**（hLP 1 + Ox 106）；
-已知带内 **6**（829、RIBCYXU aware ×2、T11 `1_1_1`/`1_1_2`/`2_2_2`）；
+**统计（2026-12-05 开放 366 债）**：确定硬红 **107**（hLP 1 + Ox 106）；
+条件红 **1**（T11 `2_2_2`：当前全通道 7.68×，A2 通道落库后 1.41×）；
+已知带内 **5**（829、RIBCYXU aware ×2、T11 `1_1_1`/`1_1_2`）；
 其余 **253 未知/待重定价**（T11 72 + LP 116 + rest 35 + Tsk 1 + Kc 25 + 直挂 4）。
 **红债的估计超额**：Ox 106 占绝大部分（≈2.65k–5.37k CPU·h），hLP 贴线（≈32–38 h）；
 合计 ≈2.68k–5.41k CPU·h。
-**2026-12-05 ERRATA（`t11-2_2_2-hol-baseline-w1`）**：`2_2_2` 的 38,853 叶 / 12.6× 作废——那是 1,660 叶 @4.27% 前缀的线性外推，且与 HOL 的 55 个 break_case 外盒不同构；在 HOL 55 外盒上实测 A2 完整树 **3,580 叶**（0.374× HOL 9,583 叶），A2 **1.16×** / packed **0.97×**。`9,586` 是两次 run 逐语句取 max 的混合，同源 batch3 为 **9,583 叶 / 0.7423 s/叶**。分解 `4.054 = 4.555（整盒 vs 55 外盒）× 2.383（m_taylor→A2）× 0.374（主形式+A2 vs prep+m_taylor）`。仍 UNRESOLVED：755 DAG 每叶 A2 价（1.5×/2×/3× 锚 ⇒ 1.74×/2.33×/3.49×）与 c/s/main Lean emitter；HOL 逐 pass 叶盒未落盘。
+**2026-12-05 ERRATA（`t11-2_2_2-hol-baseline-w1` + `t11-2_2_2-a2-price-w1`）**：`2_2_2` 的 38,853 叶 / 12.6× 作废——那是 1,660 叶 @4.27% 前缀的线性外推，且与 HOL 的 55 个 break_case 外盒不同构；在 HOL 55 外盒上实测 A2 完整树 **3,580 叶**（0.374× HOL 9,583 叶）。`9,586` 是两次 run 逐语句取 max 的混合，同源 batch3 为 **9,583 叶 / 0.7423 s/叶**。755 DAG 实测：main 407 节点 **A2 2.87 s**（1.90× 149 节点锚）/ **全通道 24.1 s**；树级分支混价 **2.786 h = 1.41×**（A2）/ **15.18 h = 7.68×**（当前已落库 `checkNLI6`）。**A2 通道 `IaKit/IaOp/IaOp2/IaStep/IaStep2`（~700 行）在 `t11-deriv-cert-channel-w1` 快照有 soundness、未落主仓**；还需 A2 感知发射器（sqrt/inv 括号按 `meanV` 出 p2/p3；当前全 jet `dVB` 在 `dSqrtOK A.cv V1` 首败 Leaf0 72 / certTaum 83 / certMain 84）。HOL 逐 pass 叶盒未落盘（不影响 55 外盒口径）。
 
 **不要**把已归档的 T11 农场旧外推（99k–179k h）或 TaylorCert pilot 的 75–242× 当作当前红旗：
 它们已被 A2/packed/S1 层取代或移出活跃口径（见 pq §8 文档清理与 `packed-ops-ext-w1`）。
