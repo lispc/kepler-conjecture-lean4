@@ -488,6 +488,38 @@
 - **限制**：>2 叶/chunk 未直接实测（线性假设；n=100 的 RSS 未测）；最大债
   45,116 HOL 叶不建议单模块；Mathlib-free 岛可去掉 4.07 s 地板（独立叶模块
   降到 ~10.1 s），但属结构性改动、未做。**不外推 107 到实测。**
+### 2.16 Mathlib-free 岛：`ISLAND-OK`（贴线）——类型层零 Mathlib，独立叶 9.96–10.57 s
+
+- **对象/判词**：把可执行 checker 路径复制成零 Mathlib 的 `PackedFastDefs` + 449 节点
+  c00 数据 + 薄叶 `decide` ⇒ **ISLAND-OK（贴线；钉「当前 copy-based 岛 + c00 实例」）**。
+  不判数学、不改任何 landed 声明。
+- **Phase 0 关键结论**：`QR/QI/Jet/NNode/NLICert` 字段只有 `Int/Nat/Fin/List`，
+  **类型层零 Mathlib**；`ℝ` 只在 `SJet`/`NLCtx`（soundness），`ℚ` 只在
+  `atanCoefQ/atanPolyQ`（证明专用，执行路径不经过）。checker 链的**直接** Mathlib
+  import 只有 11 个、全是证明层（tactic + `BigOperators.Fin` + `ArctanDeriv`）。
+  ⇒ **最小 Mathlib 集 = ∅**。
+- **Phase 1 import 曲线**：`import Mathlib` 空模块 **4.10 s**；只 import `NLI6.Jet6`
+  仍 **4.33 s**（所有切点都在同一 Mathlib 地板之上，项目模块间增量 ≈0.1–0.2 s）；
+  零-import 类型副本 **0.78 s**。**4.1 s 地板全部来自 Mathlib 证明依赖**。
+- **Phase 2 原型**：`PackedFastDefs.lean` **1,116 行 / 194 个 def/structure 逐字复制 /
+  零 import**，编译 **0.69 s**（olean 1.29 MB）；`FastData` 0.42 s；
+  `FastLeafC00` **direct 9.96 s / 2.38 GB**（`lake env` 6 次 10.49–10.65，中位
+  **10.57**，贴 10.5 线 +0.07）；同会话 landed c00 对照 **14.26 s / 7.55 GB**。
+  ⇒ **−3.6~−4.3 s（−25~−30%）**，**RSS −69%**。
+- **Bridge 已真证**：`bridge_fast_true_imp_landed_true`（岛 true ⇒ landed
+  `pCheckFuseTPS true`）+ `bridge_fast_true` + `data_same_c00`（449 节点逐字段
+  跨类型相等），`#print axioms` = **`[propext]`**，零 sorry/axiom/native_decide。
+- **诚实边界**：岛叶是 **checker-only**；生产形 `ValidA` 终端（含 `ℝ`/`SJet`）仍要
+  import landed 链（4.1 s）。生产化两条：**(a) 通用模拟桥**（`岛checker∘翻译 =
+  landed checker`，估 **400–700 行**，未写）⇒ 岛叶直接供终端；**(b) 双模块**：
+  岛叶 10 s + 薄终端 ~4.4 s（wall 并行 ~10 s、CPU 持平；终端按 chunk 批处理则
+  ~4.4/n）。⇒ **107 总 CPU 不变**（~3,670–6,390 CPU·h），岛的价值是
+  **细粒度独立叶 + 低 RSS（2.37 GB） + 无 Mathlib 地板**，不是总量。
+- **ERRATA（闭包计数）**：派单的「161 项目模块 / 1,054 Mathlib 文件」是简化解析口径；
+  车道全解析（含 `public/meta import` 传递闭包）= **156 项目模块 / 3,024 Mathlib
+  文件**（`import Mathlib` 全库 8,713）。定性结论不变（地板由证明层贡献）。
+- **限制**：只测 c00；岛叶是 checker-only；通用桥未写；`FastData` 复制 101 行/叶
+  （生产发射器需生成器）；不外推 107。
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
 
 | 对象 | HOL pass 叶 | @2.43 s/叶 | @10.96 s/叶 | 备注 |
@@ -642,6 +674,12 @@
   9.77 只在同模块追加叶时成立（两叶 25.84 = 15.69 + 10.15）；实用布局 = 每债
   一个模块或 50–100 叶/chunk（~10.2 s/叶），107 投影 3,670–6,390 CPU·h。
   去掉 Mathlib 地板需 Mathlib-free 岛（结构性重构，未做）。
+- **Mathlib-free 岛 `ISLAND-OK`（贴线）**（§2.16）：类型层零 Mathlib；零 import
+  `PackedFastDefs`（1,116 行/194 defs）0.69 s + 岛叶 **9.96 direct / 10.57
+  lake-env median**（landed 对照 14.26），RSS 2.38 GB（−69%）。Bridge
+  `bridge_fast_true_imp_landed_true`/`data_same_c00` 已真证（`[propext]`）。
+  **但岛叶是 checker-only**：`ValidA` 终端仍需 landed 链 4.1 s ⇒ 总 CPU 不变
+  （~3,670–6,390 CPU·h），价值在独立叶粒度 + 低 RSS。通用模拟桥 400–700 行未写。
 - **AA 路线在当前 DAG 上 NO-GO**（§2.10）：整箱 order-3 Taylor-tower AA 的
   H 包络 57×–1.96e5×（目标 2.14×），5 节点树第一个 mono 即 FAIL；
   **失效是 rigor 太贵**（sound 余项是实际偏差的 8.3e3–1.5e5 倍），不是模型不准；
@@ -680,8 +718,9 @@
    c01 **9.87 s PASS**（slack 转正），相对 wide 两遍 29.57 = **3.03×**、
    相对 pi4 27.87 = **2.85×**。关键增量 = 静态 tag-11 `wfP`（去 `pjWfB`）；
    packed 终端单独只省 0.45 s。**共享 pilot（§2.15）**：独立叶模块
-   14.1–14.4 s，分块 ~10.2 s/叶 ⇒ 107 3,670–6,390 CPU·h；下一步 = 减产线
-   或 Mathlib-free 岛（结构性，单独立项）。
+   14.1–14.4 s，分块 ~10.2 s/叶 ⇒ 107 3,670–6,390 CPU·h。**Mathlib-free 岛
+   （§2.16）ISLAND-OK 贴线**：岛叶 9.96–10.57 s、RSS 2.38 GB，但 checker-only；
+   生产化需通用模拟桥（400–700 行）或双模块，总量不变。
 4. **DAG 改写已收线**（`REWRITE-NO-GO`，§2.11）：不可再作为 AA 的救兵；
    若未来重开，只能换对象（atan2 联合余项/几何改写）或换机器（degree-4+
    Taylor，估算 2–4×），须先附 parity card。
