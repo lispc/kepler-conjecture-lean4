@@ -23,6 +23,35 @@
 | **rest / Tsk** | QITNPEA 同族 census 完成（3 条 23,866 叶/68.93 CPU·h，可发）；8293089898 = M4b/Taylor-2/f2c + aware，全量投影 ≈736 CPU·h（urban 1.23×/output 1.61×），发射器/cover/接线冻结；IYOUOBFsharpv2 已闭 | `9076aa55d`；rad2 `c9b00f80c`；829 M4 `829-sparse-hessian-w1`、f1 T2 `5c4fed224`、根桥 `2ec99a20e`、f2c `3c74c3c8f`；aware+M4 `224,317→148,594 叶（−33.76%）` | **详见 [`nli-829-hessian.md`](nli-829-hessian.md)**：数学 / M4 / Lean / 成本 / E2 NO-GO / 剩余缺口。下一闸 = 用户裁决 829 发射（≈736 CPU·h，2–3 并发 ~10–13 天）或先跑 QITNPEA 三盒（68.93 CPU·h）。实时数字见 pq。 |
 | **LP / Kc** | **LP 专题见 [`lp-campaign.md`](lp-campaign.md)**。LP：原版 `.dat` 直导 + sparse/packed checker + 语义桥（146 族表驱动）+ per-graph 共享 align；**`lp-dat-fleet-w1` 已完成 42,889/42,889、fail=0、46.5–46.6 CPU·h、零 sorryAx**，载荷数据就绪；通用覆盖桥 `LPCoverBridge` 已落库，债务本体仍等 M-05 + 几何核 + 全族语义；**2026-12-05 `lp-fullchain-cost-audit-w1`（`LP-COST-CONDITIONAL`）**：750–1,250 是 lane-hours 口径、高估 8.5–14.2×；hLP 增量 **88.0–88.1 CPU·h**（2 lanes 44 h / 3 lanes 29 h wall），加已花 53.0 + 3.1 + 30.3 = **144.2 CPU·h ≤150**；代码 3,000–5,900 行/9–18 车道周，2 BLOCKED（pin 载荷归属、族/下标归属），条件 = 5,500 条 1-shard pilot（**已由 `lp-hlp-pilot-w1` `LP-PILOT-OK` 满足**：22/22 片 5,500 条、master 标准三、无 checker 重展开；173 片外推 assembly 0.13 CPU·h；hLP 总 **88.133 CPU·h**；全 173 片 master 与 2 BLOCKED 仍 residual）。Kc：9 条一跳跃（等 open LP 原子：5735/p1/p2/case50/Tame9a）+ 16 条 essential；q3/q4 均值桥 `QuadIneqBridge` 已落库，仍受上游 LP 原子 gate | `.dat` pilot `87eeeaf6e`；sparse/packed `599d72f4f`；语义桥 `c3f532d2f`；align 共享 `ac9690975`；KcArithKit `438474c9a`；azim 桥 `4e77a269d`；LP fleet COMPLETE `f1da1724…`；`LPCoverBridge`/`QuadIneqBridge`/`T11Branch755` 语义链基础资产 | M-05 全量收线 → LP 几何核/全族语义 → `lpArchiveCertificates_of_cover` 接线；Kc q3/q4 等 26 v10 LP 原子+3287695934；T11 先 30 triple 展平与 ≤400 叶 packed pilot；`qitnpea-fleet-compact-w1` **COMPACT-OK**：两 fleet 501,838→73,072 行（14.6%）、268/268 模块、公开面/陈述不变，落库 `1c714a964`（SORRIED 不变） |
 
+### 1.1 红旗成本快照（2026-12-05，LIVE 派生统计）
+
+判据：AGENTS §7.3，**>3× HOL = OVER-BAND（红）**、1.2–3× = WITHIN、≤1.2× = PARITY。
+只收**当前路线**的实测/估计；无 Lean 估计的组单列 UNKNOWN，不冒充红/绿。
+底层 CPU·h 数字不在此重复，逐行给出处。
+
+| 组 | 债数 | 当前估计 vs HOL | 判词 | 依据 |
+|---|---:|---|---|---|
+| hLP 终端 checker | 1 | **3.1× user-only / 3.5× user+sys** | **RED（贴线）** | pq §8 `lp-dat-fleet-w1`（HOL 15 h 不含对偶生成） |
+| Ox γ4 | 106 | **3.6–6.3×**；`n1_i30` 实测 3.82×/4.51× | **RED** | `nli-ox.md` §2.21–§2.23 |
+| T11 `2_2_2` | 1 | **12.6×** | **RED** | `t11-debt-map-w1` |
+| T11 `4_4_4` | 1 | 3.23×（A2）→ **2.69×（packed）** | 边界（已明批） | `packed-ops-ext-w1` |
+| T11 直挂 40 | 40 | census 粗估 4.0×；逐件实测 0.33–2.69× | **待重定价**（仅 `2_2_2` 硬红） | `t11-quickwin-census-w1`、`t11-debt-map-w1` |
+| T11 triple 35 | 35 | 12 完成级 ≈1.5×；23 未定（3,025 h 量级） | MIXED/UNKNOWN | `t11-debt-map-w1` |
+| 829 | 1 | 2.0–2.6× | WITHIN | `nli-829-hessian.md` |
+| RIBCYXU aware | 2 | 2.4–2.6×（value-check） | WITHIN | `nli-ox.md` §2.18 |
+| LP117 | 117 | 无 Lean 估计（HOL 1,136.5 CPU·h） | **UNKNOWN** | `nli-hol-arch-gaps.md` §1.6/§1.7 |
+| rest | 35 | 无 Lean 估计（HOL 1,378.7 CPU·h） | **UNKNOWN** | 同上 §1.7 |
+| Tsk | 3 | 无 Lean 估计（HOL 394.5 CPU·h；RIBCYXU 已 aware 重定价） | **UNKNOWN** | 同上 |
+| Kc | 25 | 无时间模型（R0 行受 LP main estimate gate） | **UNKNOWN** | `kc-quickwin-census-w1` |
+
+**统计（2026-12-05 开放 366 债）**：已知硬红 **108**（hLP 1 + Ox 106 + T11 `2_2_2` 1）；
+已知带内 **5**（829、RIBCYXU aware ×2、T11 `1_1_1`/`1_1_2`）；
+其余 **253 未知/待重定价**（T11 72 + LP 116 + rest 35 + Tsk 1 + Kc 25 + 直挂 4）。
+**红债的估计超额**：Ox 106 占绝大部分（≈2.65k–5.37k CPU·h），hLP 贴线（≈32–38 h），
+T11 `2_2_2` ≈23 h；合计 ≈2.7k–5.4k CPU·h。
+**不要**把已归档的 T11 农场旧外推（99k–179k h）或 TaylorCert pilot 的 75–242× 当作当前红旗：
+它们已被 A2/packed/S1 层取代或移出活跃口径（见 pq §8 文档清理与 `packed-ops-ext-w1`）。
+
 829 的数学命题、M4 算法、Lean 实现、成本实验与代码地图集中见
 [`nli-829-hessian.md`](nli-829-hessian.md)。
 
