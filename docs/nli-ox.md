@@ -629,6 +629,26 @@
   `semTraceX` + 1 pilot 叶 + 1 auto 叶，实测墙钟/olean），D5 与全对象车道需
   用户明批（§7.3）。证据：`~/c17_backup/lane_snapshots/ox-shared-terminal-parity-w1/`
   （PARITY-CARD/WHY-GAP/Evidence，SHA 4/4）。
+
+### 2.20 岛叶批量终端：`BATCH-OK`（100 叶，2026-12-05）
+
+- **落库**：`0065499ce`，208 纯新增文件 18,283 行（Support + 100×DataX/LeafX
+  + Facts10/50/100 + Term10/50/100 + 生成器）；100/100 叶 PASS，`batch_*`
+  全标准三、零 sorry。
+- **三栏实测**（N=100，单 lean）：(a) 岛 check 均值 **10.68 s / 2.41 GB**
+  （Data 0.88 s）；(b) `hfold` 单独 **50.25 s / 8.79 GB**（交叉 n1_i30
+  54.83 s）；(c) 终端 **0.054 s/叶**（Term100 5.41 s）、Facts100
+  0.264 s/叶。
+- **per-leaf value path** = 10.68 + 0.88 + 0.054 = **11.61 s** vs landed
+  15.59（−26%），RSS 2.41 vs 7.70 GB；但**全部是 `ValidA given hfold`**，
+  hfold 未计入。
+- **数据**：n1_i30 best2 树 660 PASS 叶、0 mismatch；**609/660** 可套统一
+  449 节点 pilot 表（depth≥12 全可），51 个 depth 7–11 宽盒需 auto；
+  负控在 kernel 内 FAIL。
+- **含义**：岛布局省 wall/RSS，不省 hfold；n1_i30 的语义终端仍需 §2.19 的
+  shared-shape pilot。纪律偏差：215 个新 olean 写入主仓 `.lake`（新 namespace、
+  无覆盖、untracked），已记档。
+
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
 
 | 对象 | HOL pass 叶 | @2.43 s/叶 | @10.96 s/叶 | 备注 |
