@@ -32,7 +32,7 @@
 | **1. pin/pinned** | 每条记录一个 `T<id>` pin：packed 三段、`dual_check`、`gamma_lt`、`pin`、`pinned : LpTerminalCertifiedPinned id` | `lp-m05-pin-fleet-w1` 在飞；**14,978/42,889**（2026-12-05 18:23），fail=0；**7.383 CPU·s/条**；1.5 GB 源 / 3.9 GB olean；README：2 lean ≈48 h / 1 lean ≈90 h | M-05 收线 + 落库闸（apply-check、174 叶、manifest sha、`#print axioms`） |
 | **2. 叶装配** | 173 个 `LPLeaf` chunk：`lpAll<Chunk>Pinned` 用 `⟨M05.pin⟩` 转发；`lpAll<Chunk>` 冻结桥 | `lp-hlp-pilot-w1` **`LP-PILOT-OK`**：22/22 片（5,500/42,889）RC=0；master `lpAllPilotPinned` 标准三/零 sorryAx；**无 checker 重展开**（片内 `decide|checkDualCMTF` 0）；4.807 s/3.651 MB 每片；173 片外推 **0.231 h wall / 0.132 CPU·h** | 全 173 片 master（22 路已过；173 路需右嵌套 `List.mem_append`）；Hard00–77 与剩余 Root 未实编 |
 | **3. 覆盖桥** | `LPCoverBridge.lean`（296 行/7 定理）：`lpArchiveCertificates_of_cover`；两个显式前提 `LpGeoCore`（:251）+ `LpArchiveCertified`（:264） | 落库 `d9e410239`；**WAITING_M05 + WAITING_GEOCORE**；另缺全族语义与 ℝ 版逐终端链 | 供给两个前提后接 `lpArchiveCertificatesDebt` |
-| **3a. `LpArchiveCertified`** | 四件：① ℝ 版 `checkDualCMTF` 弱对偶（ℚ 版 `ColMajor.lean:809`）；② 记录↔产物恒等（pin/manifest，`LPCert.lean` NEEDS ①）；③ 模型行→发射整数行（`LPRecipeG5Bridge.lean:201` `emitRow_valid` 的 ℝ 版）；④ 12 阈；加 W6Data 19,715 树 + 逐终端 `Farkas ⇒ TerminalRefuted`；`LpSemFamX` 146 族（`ModelSat` 当前覆盖 79/216） | `lp-code-scope-w1` 在飞（零 Lean）给模块图/复用/2 BLOCKED | 1–2 周第一枪 `lp-archivecert-phaseA-w1`（待 scope 判词） |
+| **3a. `LpArchiveCertified`** | 四件：① ℝ 版 `checkDualCMTF` 弱对偶（ℚ 版 `ColMajor.lean:809`）；② 记录↔产物恒等（pin/manifest，`LPCert.lean` NEEDS ①）；③ 模型行→发射整数行（`LPRecipeG5Bridge.lean:201` `emitRow_valid` 的 ℝ 版）；④ 12 阈；加 W6Data 19,715 树 + 逐终端 `Farkas ⇒ TerminalRefuted`。**`lp-code-scope-w1` `LP-CODE-SCOPE-CONDITIONAL`**：`ModelSat` 79 族不够（bound 用 212、90.9% 终端含 out-of-Fam 行）⇒ 需内部 DEF-FIX `ModelSatX`（225 族）；pin 载荷可纯 Int `decide`（0.1–6 CPU·h）；13 文件/4,100–7,900 行/14–24 车道周 | **两条件**：DEF-FIX 批准 + Phase A payload ≤0.5 s 探针 | 第一枪 `lp-archivecert-phaseA-w1`（1.5–2.5 周，1 lean）；并行 `lp-modelsatx-w1`（2–4 周） |
 | **3b. `LpGeoCore`** | HOL `lp_ineqs_proofs` 3,162 + `lp_ineqs_proofs2` 1,396 + `lp_main_estimate` 2,179 行；Lean ESTIMATE **2,000–4,000 行**，可复用 legacy `LpSemantics` 1,377（含 `contraveningLpCond`）+ `TameLp` 10,980 + G5 1,316 + FamX 1,454 | WAITING_GEOCORE；`lp-code-scope-w1` 复核复用 | 与 3a 并行；scope 后拆 2–4 个可独立验收车道 |
 | **4. 接线** | `lpArchiveCertificates_of_cover` → `lpArchiveCertificatesDebt`；hLP 闭合（SORRIED 367→366） | 需 3a + 3b + 桥 | 接线 + `#print axioms`；117 LP 子债仍属 NLI |
 | **5. Kc** | `QuadIneqBridge`（125 行/4 定理）q3/q4 均值 + R0_0_4/0_5 接线形；16 essential + 26 v10 LP 原子 + `3287695934` | 落库；Kc 闭合 0，受 LP 原子 gate | LP 供给后接 Kc |
@@ -54,7 +54,7 @@
 | 叶装配 | 22/22 片 RC=0；**4.807 s / 3.651 MB** 每片；173 片外推 **0.132 CPU·h** | `lp-hlp-pilot-w1` `LP-PILOT-OK` 2026-12-05 |
 | **hLP 总增量** | **88.133 CPU·h**（pin 88.0 + assembly 0.13） | 同上；2 lanes 44 h / 3 lanes 29 h wall |
 | 含已花总账 | checker 53.0 + infeasible 3.1 + M-05 已跑 30.3 + 增量 88.1 = **144.2 CPU·h** | `lp-fullchain-cost-audit-w1` |
-| 代码侧 | **3,000–5,900 行 / 9–18 车道周**；`LpGeoCore` 2,000–4,000、`LpArchiveCertified` 1,000–1,900 | 审计 §E；`lp-code-scope-w1` 复核中 |
+| 代码侧 | **4,100–7,900 行 / 14–24 车道周**（审计 3,000–5,900/9–18 偏乐观，差在 10 型 split + DEF-FIX/TermB）；2–3 lanes wall 8–15 周；payload 0.1–6 CPU·h | `lp-code-scope-w1` 2026-12-05 |
 | LP117（另一债） | 117 open / 3,428 语句 / 6,800,018 pass 叶 / HOL ≈1,136.5 h | `docs/nli-hol-arch-gaps.md:287,296,342` |
 
 **口径**：HOL 15 h 是 LP checker 的验证步，**不含**对偶解生成、几何/覆盖、主 session；
@@ -117,15 +117,15 @@
 **在飞（2026-12-05）**
 
 - `lp-m05-pin-fleet-w1`：1 lean；14,978/42,889，fail=0；ETA ≈60 h。
-- `lp-code-scope-w1`：零 Lean；模块图/复用/2 BLOCKED/第一枪 Lean 车道；不占槽。
+- `lp-code-scope-w1`：**完成 `LP-CODE-SCOPE-CONDITIONAL`**；`ModelSatX` DEF-FIX + Phase A payload 探针两条件。
 
 **下一道闸（按顺序）**
 
 1. M-05 收线 + 落库闸：apply-check、174 个 `LPLeaf`、manifest sha、`#print axioms`。
 2. 全 173 片 master 装配：22/173 已过；173 路需右嵌套 `List.mem_append`
    （审计模板的 22 路左嵌套已由 pilot 修正）；Hard00–77 与剩余 Root 未实编。
-3. `lp-code-scope-w1` 判词 → 第一枪 Lean `lp-archivecert-phaseA-w1`（1–2 周，1 lean）；
-   与 `LpGeoCore` 复用审计并行。
+3. `lp-code-scope-w1` 判词 → 先批 DEF-FIX `ModelSatX`，再发第一枪 `lp-archivecert-phaseA-w1`
+   （1.5–2.5 周，1 lean；payload ≤0.5 s 探针）；与 `lp-modelsatx-w1`（2–4 周）并行。
 4. 2 BLOCKED：pin 载荷归属（Lean 内记录↔payload 绑定）、族/下标归属
    （W6Data light 树约束表 → `ModelSat → pin 行` 数据路径）。
 5. 接 `lpArchiveCertificates_of_cover` → `lpArchiveCertificatesDebt`；
@@ -141,7 +141,7 @@
 - `lp-m05-pin-fleet-w1`（在飞；pin 模块/manifest/logs）。
 - `lp-fullchain-cost-audit-w1`（`LP-FULLCHAIN-AUDIT.md`、`Evidence.md`、`gen/`）。
 - `lp-hlp-pilot-w1`（`LP-PILOT-OK`；22 片、45 axioms、负控、模板修正）。
-- `lp-code-scope-w1`（在飞）。
+- `lp-code-scope-w1`（`LP-CODE-SCOPE-CONDITIONAL`；`LP-CODE-SCOPE.md` 649 行 + Evidence）。
 - `lp-semantic-bridge-w1` / `lp-semantic-bridge-full-w1`（146 族 / `LpSemFamX`）。
 - `lp-packed-single-leaf-w2`（b2 单叶 395,784 B）。
 
@@ -176,4 +176,5 @@
   不是 CPU/性能；不要把它们算进 88.1 h。
 - **LP117 vs hLP**：117 条 `nliLp_*`（6.8M 叶/HOL 1,136.5 h）是另一债；
   不要把 M-05 的 42,889 叶与 LP117 的 6.8M 叶混写。
+- **2026-12-05**：代码侧从审计 **3,000–5,900 行 / 9–18 车道周** 修订为 **4,100–7,900 行 / 14–24 车道周**（`lp-code-scope-w1`；差在 10 型 split `extra_ineqs` 与 DEF-FIX/TermB 通用层）。payload 成本另从审计的 88 h 口径降为 **0.1–6 CPU·h**（`LpLitP` 纯 Int `decide`，不含 pin 88 h）。
 - 189 infeasible 已闭；M-05 只覆盖 42,889 bound。
