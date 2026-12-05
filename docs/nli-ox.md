@@ -579,6 +579,12 @@
   §4.2-5b 估 **150–300 行**，未建——建成即可去 per-leaf exact fold，
   n1_i30 回到 ~2 h、107 投影回 ~3,670–6,390 band）；(b) 明批 13–46 CPU·h
   单债 fleet；(c) 暂缓 n1_i30。
+- **fused 类比的静态缺口（2026-12-05 编排者核）**：`sStepOf`
+  （`NLI6/T11Pilot/Common.lean:274`）**已覆盖 tags 0–6 / 10 / 11（含 atan）
+  与 tag-7 三常量**，dim 6；`hstepOf` 给 `S.X = evalStep …`；`S1Sem.s1encl_atan`、
+  `nliRuleWithX`/`s1TagOKX` 均已在。缺的只是 `semTrace` 的 **WithX 版**
+  （`nliCheckTraceWithX` + 声明 hints 的语义链）+ `pCheckFuseTPS` 的
+  margin/slack 分解 + 共享 `hfoldPS` 接线——不是新数学，是模板改造。
 - **证据**：`~/c17_backup/lane_snapshots/ox-n1_i30-close-w1/`
   （DELIVERY/Evidence/ERRATA 待入）。
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
