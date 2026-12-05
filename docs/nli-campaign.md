@@ -33,9 +33,9 @@
 |---|---:|---|---|---|
 | hLP 终端 checker | 1 | **3.1× user-only / 3.5× user+sys** | **RED（贴线）** | pq §8 `lp-dat-fleet-w1`（HOL 15 h 不含对偶生成） |
 | Ox γ4 | 106 | **3.6–6.3×**；`n1_i30` 实测 3.82×/4.51× | **RED** | `nli-ox.md` §2.21–§2.23 |
-| T11 `2_2_2` | 1 | **12.6×** | **RED** | `t11-debt-map-w1` |
+| T11 `2_2_2` | 1 | **1.16× A2 / 0.97× packed**（HOL 55 外盒 + A2 实测 3,580 叶 = 0.374× HOL 9,583 叶；755 DAG 每叶价 + emitter UNRESOLVED） | **PARITY/WITHIN** | `t11-2_2_2-hol-baseline-w1`（2026-12-05） |
 | T11 `4_4_4` | 1 | 3.23×（A2）→ **2.69×（packed）** | 边界（已明批） | `packed-ops-ext-w1` |
-| T11 直挂 40 | 40 | census 粗估 4.0×；逐件实测 0.33–2.69× | **待重定价**（仅 `2_2_2` 硬红） | `t11-quickwin-census-w1`、`t11-debt-map-w1` |
+| T11 直挂 40 | 40 | census 粗估 4.0×；逐件实测 0.33–2.69× | **待重定价**（`2_2_2` 已重定价为 PARITY） | `t11-quickwin-census-w1`、`t11-debt-map-w1` |
 | T11 triple 35 | 35 | 12 完成级 ≈1.5×；23 未定（3,025 h 量级） | MIXED/UNKNOWN | `t11-debt-map-w1` |
 | 829 | 1 | 1.23× urban / 1.61× output（aware+M4 投影；`debt_arch` 的 252.7 h 是另一聚合口径，不混用） | WITHIN | `nli-829-hessian.md` §2/§4 |
 | RIBCYXU aware | 2 | 2.4–2.6×（value-check） | WITHIN | `nli-ox.md` §2.18 |
@@ -44,11 +44,13 @@
 | Tsk | 3 | 无 Lean 估计（HOL 394.5 CPU·h；RIBCYXU 已 aware 重定价） | **UNKNOWN** | 同上 |
 | Kc | 25 | 无时间模型（R0 行受 LP main estimate gate） | **UNKNOWN** | `kc-quickwin-census-w1` |
 
-**统计（2026-12-05 开放 366 债）**：已知硬红 **108**（hLP 1 + Ox 106 + T11 `2_2_2` 1）；
-已知带内 **5**（829、RIBCYXU aware ×2、T11 `1_1_1`/`1_1_2`）；
+**统计（2026-12-05 开放 366 债）**：已知硬红 **107**（hLP 1 + Ox 106）；
+已知带内 **6**（829、RIBCYXU aware ×2、T11 `1_1_1`/`1_1_2`/`2_2_2`）；
 其余 **253 未知/待重定价**（T11 72 + LP 116 + rest 35 + Tsk 1 + Kc 25 + 直挂 4）。
-**红债的估计超额**：Ox 106 占绝大部分（≈2.65k–5.37k CPU·h），hLP 贴线（≈32–38 h），
-T11 `2_2_2` ≈23 h；合计 ≈2.7k–5.4k CPU·h。
+**红债的估计超额**：Ox 106 占绝大部分（≈2.65k–5.37k CPU·h），hLP 贴线（≈32–38 h）；
+合计 ≈2.68k–5.41k CPU·h。
+**2026-12-05 ERRATA（`t11-2_2_2-hol-baseline-w1`）**：`2_2_2` 的 38,853 叶 / 12.6× 作废——那是 1,660 叶 @4.27% 前缀的线性外推，且与 HOL 的 55 个 break_case 外盒不同构；在 HOL 55 外盒上实测 A2 完整树 **3,580 叶**（0.374× HOL 9,583 叶），A2 **1.16×** / packed **0.97×**。`9,586` 是两次 run 逐语句取 max 的混合，同源 batch3 为 **9,583 叶 / 0.7423 s/叶**。分解 `4.054 = 4.555（整盒 vs 55 外盒）× 2.383（m_taylor→A2）× 0.374（主形式+A2 vs prep+m_taylor）`。仍 UNRESOLVED：755 DAG 每叶 A2 价（1.5×/2×/3× 锚 ⇒ 1.74×/2.33×/3.49×）与 c/s/main Lean emitter；HOL 逐 pass 叶盒未落盘。
+
 **不要**把已归档的 T11 农场旧外推（99k–179k h）或 TaylorCert pilot 的 75–242× 当作当前红旗：
 它们已被 A2/packed/S1 层取代或移出活跃口径（见 pq §8 文档清理与 `packed-ops-ext-w1`）。
 
