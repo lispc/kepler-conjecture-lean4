@@ -520,6 +520,29 @@
   文件**（`import Mathlib` 全库 8,713）。定性结论不变（地板由证明层贡献）。
 - **限制**：只测 c00；岛叶是 checker-only；通用桥未写；`FastData` 复制 101 行/叶
   （生产发射器需生成器）；不外推 107。
+### 2.17 通用岛桥：`BRIDGE-OK`——任意 cert 的岛 true ⇒ landed ValidA
+
+- **对象/判词**：把 c00 专用桥推广到任意 `cert/nodes/pre/wp/lit`，证明
+  「岛 checker ∘ 翻译 = landed checker」并接 landed `ValidA` ⇒ **BRIDGE-OK**。
+  纯新增 `Kepler/OxIsland/`（9 文件，2,241 行；`BatchTerm` 模板因依赖外部
+  `OxShareData` 未落库，留快照）。
+- **实现**：岛 defs（194 def、零 import，namespace 拍平 `OxI`，body 未改；
+  逐字比对 189/194，5 条差异全是记法噪声）；翻译层 `tQR/tQI/tJet/tNNode/
+  tNLICert/tPInt/tPQI/tPJet/tWP` + ~175 条逐 def 交换引理；递归模拟
+  `c_idxGetG/c_evalStep/c_pRuleWith/c_pRuleXWith/c_pRuleXNT/c_pFuseNodesTS/
+  c_pCheckFuseTPS`；终端 `island_validA` 经 landed `pCheckFuseTPS_validA`。
+- **机器证据（编排者独立复编）**：9 模块 RC=0、零 error、零 sorry；
+  `c_pCheckFuseTPS`/`island_true_imp_landed_true` = **`[propext, Quot.sound]`**；
+  `island_validA` = **标准三**；`leaf_c00`/`leaf_c01` = **`[propext]`**。
+  岛叶 direct **10.53/10.74 s、2.38/2.40 GB**（车道 10.38–11.40）；landed
+  对照 15.59 s / 7.70 GB；批量终端 2 叶 **5.19 s → 2.60 s/叶**（目标 ≤4.4）。
+- **生产含义**：岛叶 10.5 s + 批量终端（N 叶摊薄）⇒ **~10.6 s/叶**、RSS 2.4 GB；
+  总 CPU 与分块 layout 基本相同（~3,670–6,390 CPU·h），但获得**独立叶粒度 +
+  低 RSS**（3 并发 ~7.2 GB 而非 22 GB）。`BatchTerm` 模板需按债生成 data/facts
+  模块后再启用。
+- **限制**：只实测 c00/c01；107 叶未量产；桥证明行数 1,011（超 900 预算 +111，
+  为模板/接口行）；`OxI` 是 landed defs 的逐字副本，未来 landed 定义变更会
+  使桥断裂（作为漂移检测，需同步）。
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
 
 | 对象 | HOL pass 叶 | @2.43 s/叶 | @10.96 s/叶 | 备注 |
@@ -680,6 +703,10 @@
   `bridge_fast_true_imp_landed_true`/`data_same_c00` 已真证（`[propext]`）。
   **但岛叶是 checker-only**：`ValidA` 终端仍需 landed 链 4.1 s ⇒ 总 CPU 不变
   （~3,670–6,390 CPU·h），价值在独立叶粒度 + 低 RSS。通用模拟桥 400–700 行未写。
+- **通用岛桥 `BRIDGE-OK`**（§2.17）：任意 cert/nodes 的「岛 true ⇒ landed
+  true」+ `island_validA` 真证；岛叶 10.53/10.74 s、RSS 2.38 GB，批量终端
+  2.60 s/叶。落库 9 文件（2,241 行，标准三/零 sorry）；`BatchTerm` 模板
+  需 data/facts 模块后再启用。总 CPU 不变，价值在独立叶粒度 + 低 RSS。
 - **AA 路线在当前 DAG 上 NO-GO**（§2.10）：整箱 order-3 Taylor-tower AA 的
   H 包络 57×–1.96e5×（目标 2.14×），5 节点树第一个 mono 即 FAIL；
   **失效是 rigor 太贵**（sound 余项是实际偏差的 8.3e3–1.5e5 倍），不是模型不准；
@@ -719,8 +746,10 @@
    相对 pi4 27.87 = **2.85×**。关键增量 = 静态 tag-11 `wfP`（去 `pjWfB`）；
    packed 终端单独只省 0.45 s。**共享 pilot（§2.15）**：独立叶模块
    14.1–14.4 s，分块 ~10.2 s/叶 ⇒ 107 3,670–6,390 CPU·h。**Mathlib-free 岛
-   （§2.16）ISLAND-OK 贴线**：岛叶 9.96–10.57 s、RSS 2.38 GB，但 checker-only；
-   生产化需通用模拟桥（400–700 行）或双模块，总量不变。
+   （§2.16）ISLAND-OK 贴线**：岛叶 9.96–10.57 s、RSS 2.38 GB。**通用岛桥
+   （§2.17）BRIDGE-OK 已落库**：任意 cert 的岛 true ⇒ landed ValidA（标准三），
+   岛叶 10.53/10.74 s、批量终端 2.60 s/叶；生产布局 = 岛叶 + 批量终端
+   （~10.6 s/叶），总 CPU 不变、粒度/RSS 更优；`BatchTerm` 需 data/facts 后再启用。
 4. **DAG 改写已收线**（`REWRITE-NO-GO`，§2.11）：不可再作为 AA 的救兵；
    若未来重开，只能换对象（atan2 联合余项/几何改写）或换机器（degree-4+
    Taylor，估算 2–4×），须先附 parity card。
