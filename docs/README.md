@@ -59,6 +59,9 @@
   优化与实验台账（precompile 口径、Track A/B、Design P 等；实时数字见文内实测标注）。
 - [`hol-parity-gate.md`](hol-parity-gate.md) — HOL 原版性能对齐章程与 PARITY CARD
   模板（AGENTS §7.3）。
+- [`kepler-paper-review-zh.md`](kepler-paper-review-zh.md) — **零 Lean 论文对照（2026-12-05）**：
+  2017 Forum Math. Pi 的 Flyspeck 论文中文摘要要点 + 按 `lean/Kepler` 顶层模块族的
+  「得/失/未来启发」+ 5 条优先级建议（实时状态仍以 pq 为准）。
 - 战略讨论稿（`strategy/`，历史前提被后续实测修正处以 pq 为准）：
   [`../strategy/nli-next-phase-20261123b.md`](../strategy/nli-next-phase-20261123b.md)、
   [`../strategy/nli-strategy-20261123.md`](../strategy/nli-strategy-20261123.md)、
