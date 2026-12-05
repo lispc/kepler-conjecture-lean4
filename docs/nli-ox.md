@@ -547,24 +547,32 @@
   为模板/接口行）；`OxI` 是 landed defs 的逐字副本，未来 landed 定义变更会
   使桥断裂（作为漂移检测，需同步）。
 
-### 2.18 语义终端墙（ERRATA）：10.2–10.6 s/叶只是 value check（2026-12-05，`ox-n1_i30-close-w1` 中期）
+### 2.18 语义终端墙（ERRATA）：10.2–10.6 s/叶只是 value check（2026-12-05，`ox-n1_i30-close-w1` 收线）
 
 - **对象/判词**：`n1_i30` 660 叶 split tree 的真实叶 1261（449 节点 pi4 DAG、
-  30-digit y 盒），单 lean；判词 **PAUSE_COST**（pinned：当前 DAG + landed exact
-  semantic terminal + 1 lean；§7.2，不判数学 NO-GO）。
-- **实测**：`checkNLI6 preC cert` = **253.6 s / 12.3 GB**（PASS，`[propext]`）；
-  `Fold evalStep` 单跑 = **44.0 s / 8.8 GB**；`sStepX` 精确 fold ≈ **134 s**
-  （车道复测中）；Hl23 同型 359 节点（小分母）full check = 55–66 s / 11.2 GB。
+  30-digit y 盒），单 lean；判词 **PAUSE_COST / BLOCKED**（已收线；支持资产
+  落库 `9650c42fd`；pinned：当前 DAG + landed exact semantic terminal + 1 lean；
+  §7.2，不判数学 NO-GO）。
+- **实测**（叶 1261，449 节点 pi4，30-digit y 盒）：**packed 全链
+  `52.15 s / 8.98 GB`**（`pCheckFuseTPS` + `sStepX` fold +
+  `pCheckFuseTPS_validA` + 新终端 `nli_pos_of_validA_dSlack`，标准三）；
+  exact `checkNLI6 + leaf_pos_of` = **264.25 s / 12.33 GB**（`checkNLI6`
+  253.60 + 终端 10.6；分解 = `evalStep` 44.0 + 精确 slack/box 199.6 +
+  soundness 10.6）；`sStepX` fold **54.83 s / 8.83 GB**（本 DAG；
+  **ERRATA：134 s 属另一 DAG**）；Hl23 同型 359 节点 full check =
+  55–66 s / 11.2 GB。
 - **机理**：`island_validA`（`Terminal.lean:52`）与 `pCheckFuseTPS_validA` 都以
   `hfold : Fold (sStepX L cert ctx) … = some (r :: rs)` 为前提；
   `nliCheckTraceWithX_sound` 的语义包络归纳必须物化语义 jet。packed/岛只替换
   syntactic rule check（§2.12–§2.17），**不替换语义 fold**。
 - **ERRATA**：§2.15 的 10.2 s/叶、§2.16 的 9.96–10.57 s、§2.17 的 10.6 s/叶
   全是 **value-check-only**，不是端到端叶成本。107 的 3,670–6,390 CPU·h 需加
-  语义终端，不是可达口径（按 n1_i30 叶型粗算：每叶 +134–253 s、叶数 1.29–2.26M
-  ⇒ +48k–159k CPU·h，仅作量级警示，待专门重定价）。
-- **n1_i30 自身投影**：660 叶 = **13–46 CPU·h** @1 lean（计划 1.8 h）；vs HOL
-  n1_i30 0.53 h = **20–87×**（OVER 3× 带，fleet 需用户明批）。
+  语义终端，不是可达口径（按 n1_i30 叶型粗算：packed 52 s/叶 ⇒
+  +18.7k–32.7k CPU·h；exact 264 s/叶 ⇒ +94k–166k CPU·h，叶数 1.29–2.26M；
+  仅作量级警示，待专门重定价）。
+- **n1_i30 自身投影**：660 叶 = **9.6 CPU·h** packed @1 lean（岛叶替换
+  8.6 h）/ **48.4 h** exact（计划 1.8 h）；vs HOL n1_i30 0.53 h =
+  **18× / 91×**（OVER 3× 带，fleet 需用户明批）。
 - **表示非均匀**：642/660 叶在 pilot(pi4) 表示下 PASS，18/660 需 auto
   （min-width per node）；uniform `SHIFT_NEG` fail 19/660、全 14-shift_lo
   fail 574/660 ⇒ **单一静态 DAG 桥不存在**，需 per-pattern ≥3–16 变体或再切
@@ -577,8 +585,13 @@
   `QitnpeaTermSound.pCheckTerm_sound` + `semTrace` + `hfoldPS := rfl` 一次，
   RIBCYXU 的 `ribFold`/`FoldPS_widen` 已落库；`pCheckFuseTPS` 的 fused 类比
   §4.2-5b 估 **150–300 行**，未建——建成即可去 per-leaf exact fold，
-  n1_i30 回到 ~2 h、107 投影回 ~3,670–6,390 band）；(b) 明批 13–46 CPU·h
+  n1_i30 回到 ~2 h、107 投影回 ~3,670–6,390 band）；(b) 明批 **9.6 CPU·h**
   单债 fleet；(c) 暂缓 n1_i30。
+- **已落库支持资产（`9650c42fd`，编排者闸）**：`OxN1I30BridgeB.lean`（122 行；
+  `xOxF_sqB`/`xOxF_sqB_FnI30`，qQ sliver 修复）+ `OxN1I30CoverProto.lean`
+  （1,375 行；`tree_coversB` = 660 叶 `PosTree6` cover、`i30RootBox_le_b0`）；
+  两模块 RC=0、亲跑 `#print axioms` 标准三、零 sorry；**无 `Nli.lean` 改动、
+  SORRIED 不变、债仍 sorry**。
 - **fused 类比的静态缺口（2026-12-05 编排者核）**：`sStepOf`
   （`NLI6/T11Pilot/Common.lean:274`）**已覆盖 tags 0–6 / 10 / 11（含 atan）
   与 tag-7 三常量**，dim 6；`hstepOf` 给 `S.X = evalStep …`；`S1Sem.s1encl_atan`、
