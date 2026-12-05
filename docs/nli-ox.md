@@ -23,10 +23,12 @@
   **sound Hessian 包络缺件**（`∂²/∂³` 自然区间 228–37,396×/10^5–10^6×；
   kit 0/3 盒构造）⇒ 不是现成可落。
 - **42 open rest/Tsk**：`nliTskWKGUESBsym` 是最大单债（HOL 636,861 pass 叶）；
-  `nliTskRIBCYXUsym` 的 aware 路线已经 42.0 CPU·h = **2.69× HOL（WITHIN）**；
-  `nliTskIYOUOBFsharpv2` 已闭，`nliTskIYOUOBFsym` 仍 open。
+  `nliTskRIBCYXUsym` aware 重定价完成 = **2.40–2.60× HOL（value-check-only，
+  WITHIN）**，语义终端另计（§2.18/§3）；`nliTskIYOUOBFsharpv2` 已闭，
+  `nliTskIYOUOBFsym` 仍 open。
 - **RIBCYXU 锥**：精确 N_base 24,211 / N_aware 13,797；aware 减叶 43.0%；
-  退化 B′ pilot NO-GO；完整 cover/MTree/接线未做。
+  全量 t 分布 `max|Ic| = 0.7232`（0 节点 ≥1）；退化 B′ pilot NO-GO；
+  完整 cover/MTree/接线未做；终端 = rad2 式 shared shape fold（未建）。
 
 ## 1. 账本与对象
 
@@ -287,9 +289,10 @@
   ⇒ 合计 ~5–6×，`pi4` → **~5–6 s/叶**（可回带内）。**已实测**：前两条
   合计只有 **2.16×**（融合 1.38× × 原生 atan 1.67×），且 atan 本体只占
   ~0.1 s ⇒ 二项降维/减通道才是剩余主杠杆（§2.12）。
-- **ERRATA/OPEN**：`ox-ribcyxu` 的「`pCheckXT` 10.96 s/叶」是**包含性检查**
-  口径，不是值证书成本；其 aware 2.69× 是否成立需按真实值证书路径复核
-  （RIBCYXU 叶的 atan 区间可能不同，未重测）。
+- **ERRATA/OPEN（已结）**：`ox-ribcyxu` 的「`pCheckXT` 10.96 s/叶」是**包含性检查**
+  口径，不是值证书成本；`ox-ribcyxu-value-reprice-w1` 已按真实值证书全量重定价：
+  值 check **2.40–2.60× HOL = WITHIN**；终端另计（packed 199.9 / exact 1,012.9
+  CPU·h = 12.8× / 65×），唯一可行终端 = rad2 式 shared shape fold（未建）。
 - **限定**：2 叶、1 条债；不外推 107；`half4`/`pi4` 为 sound 恒等式表示。
 ### 2.10 sound AA Hessian 探针：`AA-NO-GO`（当前 DAG）
 
@@ -606,13 +609,14 @@
 |---|---:|---:|---:|---|
 | 107 γ4 | 995,048 | 671.7 CPU·h | 3,029.4 CPU·h | HOL 原版 per pass leaf 1.402–3.606 s |
 | 42 open rest/Tsk | 2,481,197 | 1,674.8 CPU·h | 7,554 CPU·h | 最大 WKGUESB 636,861 |
-| RIBCYXU aware | 13,797（我方） | 42.0 CPU·h | — | = HOL 2.69×（WITHIN ≤3×） |
-| RIBCYXU base | 24,211（我方） | 73.7 CPU·h | — | = HOL 4.73×（OVER） |
+| RIBCYXU aware | 13,797（我方） | — | — | 值 check 2.40–2.60×（WITHIN）；终端另计（§2.18） |
+| RIBCYXU base | 24,211（我方） | — | — | 值 check 4.40×（OVER）；终端另计 |
 | 4 条最小 x-space | 2,345（HOL pass） | 1.583 CPU·h | 7.139 CPU·h | 1.402 s/叶档 0.913 h |
 | 107 S2a | 3,253,824（378×8,608） | 2,196.3 CPU·h | — | 3.27× HOL，3× 线过不了 |
 
-- `pCheckXT` 10.96 s/叶的 per-leaf 4.12×（D5）仍是 RIBCYXU 的唯一主因；
-  aware 叶数因子 0.65（已低于 HOL）。
+- `pCheckXT` 10.96 s/叶的 4.12× 是旧包含性口径（ERRATA，§2.18 已按真实值证书
+  全量重定价：aware 值 check 2.40–2.60× WITHIN）；终端另计；aware 叶数因子 0.65
+  （已低于 HOL）。
 - 107/42 的上表是 **HOL 叶数 × 单价** 的规划值，不是我方 Lean 覆盖叶；
   我方 cover 可能像 FHB 那样压缩（HOL 41,304 → 我方 411），须以实际 cover 为准。
 - **107 实测修正（4 条最小债，§2.7）**：我方叶数 = HOL × **1.30–2.27**
