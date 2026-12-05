@@ -37,7 +37,7 @@
 | T11 `4_4_4` | 1 | 3.23×（A2）→ **2.69×（packed）** | 边界（已明批） | `packed-ops-ext-w1` |
 | T11 直挂 40 | 40 | census 粗估 4.0×；逐件实测 0.33–2.69× | **待重定价**（仅 `2_2_2` 硬红） | `t11-quickwin-census-w1`、`t11-debt-map-w1` |
 | T11 triple 35 | 35 | 12 完成级 ≈1.5×；23 未定（3,025 h 量级） | MIXED/UNKNOWN | `t11-debt-map-w1` |
-| 829 | 1 | 2.0–2.6× | WITHIN | `nli-829-hessian.md` |
+| 829 | 1 | 1.23× urban / 1.61× output（aware+M4 投影；`debt_arch` 的 252.7 h 是另一聚合口径，不混用） | WITHIN | `nli-829-hessian.md` §2/§4 |
 | RIBCYXU aware | 2 | 2.4–2.6×（value-check） | WITHIN | `nli-ox.md` §2.18 |
 | LP117 | 117 | 无 Lean 估计（HOL 1,136.5 CPU·h） | **UNKNOWN** | `nli-hol-arch-gaps.md` §1.6/§1.7 |
 | rest | 35 | 无 Lean 估计（HOL 1,378.7 CPU·h） | **UNKNOWN** | 同上 §1.7 |
