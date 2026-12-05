@@ -614,3 +614,25 @@ python3 -I scripts/build_gaps.py
 - `covers_debts` 仍不可相加（M-01/M-03 都覆盖 Ox107，但一个是 cover、一个是
   DAG/数据）；route A 成立时二者对 Ox 都可绕过。
 - 本 POSTSCRIPT 只改排序解读，不改 §0–§5 的历史正文；数字以后续 pq 为准。
+
+### 6.4 后续路线图登记（2026-12-05）
+
+GLFVCVK 的 `Split[...]` 解码/五盒共享生成器路线，以及 WKGUESB 的
+「5 析取剪枝 → 有序锥 → aware 传播 → 分层成本闸」路线，已登记在
+[`nli-ox.md`](nli-ox.md) §2.14。两项均为**设计已记录、尚未发车**；
+本文保持考古快照，不复制其后续执行状态。
+
+### 6.5 连续语义生产线的基础资产（2026-12-05）
+
+`semantic-close-chain-w1` 已交付三项通用模块，编排者独立重编与 21 条
+关键公理探针均为标准三、零 `sorryAx`：
+
+- `Text/LP/LPCoverBridge.lean`：`lpArchiveCertificates_of_cover` 的冻结签名
+  接线形；债务本体仍等待 M-05、`LpGeoCore`、全族语义与 ℝ 终端引理链。
+- `Nli/Kc/QuadIneqBridge.lean`：q3/q4 均值桥与两条 R0 接线形；16 essential
+  仍受上游 LP 原子 gate。
+- `TaylorSecond/NLI6/T11Branch755.lean`：4 uniform 与 `4_4_4` 的展平桥和
+  根约化；叶 fleet 尚未执行，后续先补 30 triple 并做有界 packed pilot。
+
+三项均为基础资产，未接既有债，**SORRIED 不变**；不得据此把 M-04/M-06/M-07
+标为完成。
