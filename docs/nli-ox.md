@@ -600,9 +600,35 @@
   与 tag-7 三常量**，dim 6；`hstepOf` 给 `S.X = evalStep …`；`S1Sem.s1encl_atan`、
   `nliRuleWithX`/`s1TagOKX` 均已在。缺的只是 `semTrace` 的 **WithX 版**
   （`nliCheckTraceWithX` + 声明 hints 的语义链）+ `pCheckFuseTPS` 的
-  margin/slack 分解 + 共享 `hfoldPS` 接线——不是新数学，是模板改造。
+  margin/slack 分解 + 共享 `hfoldPS` 接线——**但 PARITY CARD 实测
+  `pCheckTerm_sound` 的 `hvocab` 不接受 tag 11（§2.19），tag-11 语义链另需
+  +100–300 行；对象级另需表达式桥 3–5k 生成行等**。
 - **证据**：`~/c17_backup/lane_snapshots/ox-n1_i30-close-w1/`
   （DELIVERY/Evidence/ERRATA 待入）。
+
+### 2.19 shared-shape 终端 PARITY CARD：`CARD-CONDITIONAL`（2026-12-05）
+
+- **六维**：D1 义务数 **1.304× WITHIN**（HOL 506 pass + 505 glue = 1,011 vs
+  我方 660 PASS + 659 split = 1,319）；D5 **OVER-BAND 4.0–5.8×**（最好实测
+  checker 9.77 s/叶 vs 含生成 3× 预算 6.83 s、不含 8.70 s；需用户明批）；
+  D6 **PARITY**（两侧 kernel 检查；我方装配级更严，无 `deserialization` 公理）；
+  D2–D4 **STRUCTURAL-DIFF**（LCF 0 proof object vs DTT 必存；下界与消除路径见卡）。
+- **三处勘正**：HOL 是 **506 pass + 505 glue**（非 660；660 是我方 kit 树），
+  per-leaf **3.782 s**（非 ~2.9）；HOL pp=**6**（每叶自适应 1–6，非 8）；
+  `pCheckTerm_sound` 的 `hvocab` **不接受 tag 11**（`s1TagOK = op≤6 ∨ op=10`，
+  `QitnpeaTermSound.lean:196`），本 DAG 有 **13 个 tag-11**。
+- **S-1 showstopper**：`sStepOf`/`hstepOf`/`S1Ox.s1encl_atanWide`/
+  `pRuleXNT_soundS` 有 tag-11 checker 侧支持，但 `semTrace` 走非 X 的
+  `nliCheckTraceWith`/`s1TagOK`，全树无 `semTraceX` ⇒ 需 +100–300 行 tag-11
+  语义链。对象级总 scope ≈**4–7k 行**（150–300 只覆盖终端胶水；另有表达式桥
+  3–5k 生成行、shape 数据 450–900 行、每叶发射 ~2.4 MB）。
+- **shape 数**：`hfoldPS` 每 shape 一次、per-leaf 0，但对象有 **≥16–17 个
+  shape**（642 pilot + 16 种 auto 签名）；per-leaf 仍有 449 节点 Shape decide
+  + checker decide。
+- **建议**：不按 150–300 行原范围直接开全对象车道；先发 pilot（tag-11
+  `semTraceX` + 1 pilot 叶 + 1 auto 叶，实测墙钟/olean），D5 与全对象车道需
+  用户明批（§7.3）。证据：`~/c17_backup/lane_snapshots/ox-shared-terminal-parity-w1/`
+  （PARITY-CARD/WHY-GAP/Evidence，SHA 4/4）。
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
 
 | 对象 | HOL pass 叶 | @2.43 s/叶 | @10.96 s/叶 | 备注 |
