@@ -24,6 +24,10 @@
 - [`nli-ox.md`](nli-ox.md) — **Ox 专题**：107 γ4 子债 + 42 rest/Tsk、
   RIBCYXU 9 析取/aware、WKGUESB、值 DAG/S2a/x-space/m_taylor 路线、
   成本与 ERRATA（2026-12-04）。
+- [`lp-campaign.md`](lp-campaign.md) — **LIVE LP 战役专题**（2026-12-05）：
+  `hLP`/42,889 bound + 189 infeasible、checker/pin/叶装配/`LPCoverBridge`/
+  `LpGeoCore`、88.133 CPU·h 实测账本、2 BLOCKED、LP117 边界；
+  实时数字以 pq 为准。
 - [`taylor-cert-layer.md`](taylor-cert-layer.md) — **近期重点：证书携带
   Hessian/Taylor model 层**（Variant A 仿射 + 全箱 Hessian 第一实例；章程 v2，
   2026-12-02 用户定调）。

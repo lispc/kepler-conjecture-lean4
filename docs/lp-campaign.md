@@ -1,0 +1,179 @@
+# LP 战役路线图与现状（LIVE）
+
+> **LIVE**（2026-12-05 创建）：`hLP` / LP 证书链的族级路线导航——目标与边界、
+> 当前路线、实测账本、已验证负结果、公共资产、在飞与下一道闸、证据索引。
+> **实时数字只有一个出处**：`docs/priority-queue.md` 文件头与 §1/§3/§8；
+> 本文数字带日期/快照，引用处不抄实时计数。
+> 相关文档：[`nli-campaign.md`](nli-campaign.md)（族级总路线）、
+> [`nli-hol-arch-gaps.md`](nli-hol-arch-gaps.md)（LP117 与 Lean 缺口）、
+> [`wrapup/INTERFACES-LP.md`](wrapup/INTERFACES-LP.md)（收工接口）。
+
+## 1. 目标与边界
+
+- **hLP** = `Kepler.Assembly.lpArchiveCertificatesDebt`
+  （`lean/Kepler/Assembly.lean:222`，当前 `sorry`）。闭合它 = SORRIED **367→366**。
+- **记录规模**：**43,078 终端 = 42,889 bound + 189 infeasible**；19,715 张 tame 图
+  （root 19,237 + 多终端 478）；源 = `reference/flyspeck/formal_lp/glpk/binary`
+  的 39+1 个 `.dat`。189 infeasible 已闭（`LPLeafInfeas00` 另支）。
+- **不是 LP117**：`nliLp_*` 的 **117 条 open**（3,428 语句、6,800,018 pass 叶、
+  HOL ≈**1,136.5 CPU·h**）是 **NLI 债**，不由 hLP 自动关闭；
+  见 `docs/nli-hol-arch-gaps.md:287,291,296,342`。
+- **Kc/T11 联动**：Kc 9 条一跳跃 + 16 条 essential 受 `nliLpIneqs` /
+  `nliKcblrqcIneqDef` 与 26 条 v10 LP 原子 + `3287695934` gate；
+  T11 的 30 triple 展平 + ≤400 叶 packed pilot **不依赖 LP**，可并行。
+- **信任**：标准三 / 零新增 `axiom`/`sorry`/`admit`/`native_decide`；
+  hLP 的 checker 是内核 `decide`（`checkDualCMTF`），不新增信任类别。
+
+## 2. 当前路线表
+
+| 阶段 | 内容 | 状态 / 锚点 | 下一闸 |
+|---|---|---|---|
+| **0. 数据/checker** | `.dat` 直导 + sparse/packed checker + per-record `checkDualCMTF` | `lp-dat-fleet-w1` **42,889/42,889、fail=0、46.5 CPU·h user-only（53.0 user+sys）、零 sorryAx**；b2 **395,784 B/叶** vs A0 19,404,032（2.04%/49×）；快照 COMPLETE `f1da1724…` | 数据已就绪，不重跑 `.dat`/SoPlex |
+| **1. pin/pinned** | 每条记录一个 `T<id>` pin：packed 三段、`dual_check`、`gamma_lt`、`pin`、`pinned : LpTerminalCertifiedPinned id` | `lp-m05-pin-fleet-w1` 在飞；**14,978/42,889**（2026-12-05 18:23），fail=0；**7.383 CPU·s/条**；1.5 GB 源 / 3.9 GB olean；README：2 lean ≈48 h / 1 lean ≈90 h | M-05 收线 + 落库闸（apply-check、174 叶、manifest sha、`#print axioms`） |
+| **2. 叶装配** | 173 个 `LPLeaf` chunk：`lpAll<Chunk>Pinned` 用 `⟨M05.pin⟩` 转发；`lpAll<Chunk>` 冻结桥 | `lp-hlp-pilot-w1` **`LP-PILOT-OK`**：22/22 片（5,500/42,889）RC=0；master `lpAllPilotPinned` 标准三/零 sorryAx；**无 checker 重展开**（片内 `decide|checkDualCMTF` 0）；4.807 s/3.651 MB 每片；173 片外推 **0.231 h wall / 0.132 CPU·h** | 全 173 片 master（22 路已过；173 路需右嵌套 `List.mem_append`）；Hard00–77 与剩余 Root 未实编 |
+| **3. 覆盖桥** | `LPCoverBridge.lean`（296 行/7 定理）：`lpArchiveCertificates_of_cover`；两个显式前提 `LpGeoCore`（:251）+ `LpArchiveCertified`（:264） | 落库 `d9e410239`；**WAITING_M05 + WAITING_GEOCORE**；另缺全族语义与 ℝ 版逐终端链 | 供给两个前提后接 `lpArchiveCertificatesDebt` |
+| **3a. `LpArchiveCertified`** | 四件：① ℝ 版 `checkDualCMTF` 弱对偶（ℚ 版 `ColMajor.lean:809`）；② 记录↔产物恒等（pin/manifest，`LPCert.lean` NEEDS ①）；③ 模型行→发射整数行（`LPRecipeG5Bridge.lean:201` `emitRow_valid` 的 ℝ 版）；④ 12 阈；加 W6Data 19,715 树 + 逐终端 `Farkas ⇒ TerminalRefuted`；`LpSemFamX` 146 族（`ModelSat` 当前覆盖 79/216） | `lp-code-scope-w1` 在飞（零 Lean）给模块图/复用/2 BLOCKED | 1–2 周第一枪 `lp-archivecert-phaseA-w1`（待 scope 判词） |
+| **3b. `LpGeoCore`** | HOL `lp_ineqs_proofs` 3,162 + `lp_ineqs_proofs2` 1,396 + `lp_main_estimate` 2,179 行；Lean ESTIMATE **2,000–4,000 行**，可复用 legacy `LpSemantics` 1,377（含 `contraveningLpCond`）+ `TameLp` 10,980 + G5 1,316 + FamX 1,454 | WAITING_GEOCORE；`lp-code-scope-w1` 复核复用 | 与 3a 并行；scope 后拆 2–4 个可独立验收车道 |
+| **4. 接线** | `lpArchiveCertificates_of_cover` → `lpArchiveCertificatesDebt`；hLP 闭合（SORRIED 367→366） | 需 3a + 3b + 桥 | 接线 + `#print axioms`；117 LP 子债仍属 NLI |
+| **5. Kc** | `QuadIneqBridge`（125 行/4 定理）q3/q4 均值 + R0_0_4/0_5 接线形；16 essential + 26 v10 LP 原子 + `3287695934` | 落库；Kc 闭合 0，受 LP 原子 gate | LP 供给后接 Kc |
+
+**成本账（2026-12-05 实测/审计，详见 §3）**：hLP **增量 88.133 CPU·h**
+（pin 88.0 + assembly 0.132；2 lanes 44 h / 3 lanes 29 h wall）；
+加已花 checker 53.0 + infeasible 3.1 + M-05 已跑 30.3 = **144.2 CPU·h**。
+代码侧 **3,000–5,900 行 / 9–18 车道周**，另有 2 个 BLOCKED（§4）。
+
+## 3. 实测账本
+
+| 项 | 数字 | 来源 / 日期 |
+|---|---:|---|
+| LP checker（42,889 bound） | **46.5 CPU·h user-only / 53.0 user+sys**；3.9 s/record；零 sorryAx | `lp-dat-fleet-w1` 2026-12-04；`docs/priority-queue.md` §8 |
+| HOL 原版 LP | **43,078 个 / ≈15 h**（2.4 GHz，**不含对偶解生成**） | 2017 Forum Math. Pi §9 p.24；`docs/kepler-paper-review-zh.md` §3.5 |
+| 比值 | **3.1× user-only / 3.5× user+sys**（3× 带边缘/略超） | 同上；口径必须写 user-only vs user+sys |
+| b2 packed 单叶 | **395,784 B** vs A0 19,404,032 B = **2.04% / 49.0×** | `lp-packed-single-leaf-w2`（2026-11-19） |
+| M-05 pin | **7.383 CPU·s/条**（14,750 条，fail=0）；全量 **88.0 CPU·h**；1.5 GB 源 / **3.9 GB olean** | M-05 在飞；`lp-fullchain-cost-audit-w1` 2026-12-05 |
+| 叶装配 | 22/22 片 RC=0；**4.807 s / 3.651 MB** 每片；173 片外推 **0.132 CPU·h** | `lp-hlp-pilot-w1` `LP-PILOT-OK` 2026-12-05 |
+| **hLP 总增量** | **88.133 CPU·h**（pin 88.0 + assembly 0.13） | 同上；2 lanes 44 h / 3 lanes 29 h wall |
+| 含已花总账 | checker 53.0 + infeasible 3.1 + M-05 已跑 30.3 + 增量 88.1 = **144.2 CPU·h** | `lp-fullchain-cost-audit-w1` |
+| 代码侧 | **3,000–5,900 行 / 9–18 车道周**；`LpGeoCore` 2,000–4,000、`LpArchiveCertified` 1,000–1,900 | 审计 §E；`lp-code-scope-w1` 复核中 |
+| LP117（另一债） | 117 open / 3,428 语句 / 6,800,018 pass 叶 / HOL ≈1,136.5 h | `docs/nli-hol-arch-gaps.md:287,296,342` |
+
+**口径**：HOL 15 h 是 LP checker 的验证步，**不含**对偶解生成、几何/覆盖、主 session；
+我们的 46.5/53.0 h 是同一 checker 的 Lean 内核重放；88.1 h 是 hLP 的**增量**
+（M-05 pin + 装配），不是“检查器 88 h”。750–1,250 h 的 ERRATA 见 §4。
+
+## 4. 已验证负结果 / 不要重复
+
+- **不要新增 dual checker**：bound 叶已经是 weak-dual certificate；
+  `checkDualCMTF_sound`（`ColMajor.lean:809`）就是 soundness 出口，
+  “新增 dual checker”不是新收益（pq §4）。
+- **不要重跑 `.dat`/SoPlex**：`lp-dat-fleet-w1` 42,889/42,889 已完成；
+  重跑只烧算力，不改变账本。
+- **750–1,250 CPU·h 是 lane-hours 口径且高估 8.5–14.2×**：
+  原式 = 42,889 × 60 s（A0/P7 字面叶，78% 在 `align` 68.9 s），
+  且“2 车道 16–26 天”= 750–1,250 ÷2÷24；M-05 packed 实测 7.383 s/条。
+  不要再拿 750–1,250 当 CPU 下限（2026-12-05 ERRATA）。
+- **checker PASS ≠ hLP 闭合**：`LPCert` 的 `LpTerminalCertified` 是 id-insensitive
+  存在形；记录↔产物恒等（pin/manifest）与覆盖/几何语义仍是缺口。
+- **不要跨记录借 pin**：`LpTerminalPin.idCanonical` 使跨记录的证书借用成为类型错误；
+  每个 pin 必须指向自己的 `T<id>`。
+- **不要混 LP117**：117 条 `nliLp_*`（6.8M 叶、HOL 1,136.5 h）是 NLI 债，
+  不在 hLP、M-05、88 h 里；混写会把 88 h 说成千小时级。
+- **不要用 A0 19 MB/叶**：b2 395,784 B/叶；17 GB（旧 b2 口径）已是上限，
+  M-05 实际 3.9 GB olean。
+- **不要新 `native_decide`/axiom/sorry**；585 信任基座冻结。
+- **189 infeasible 已闭**，不属于 M-05 bound 波；不要重复开。
+
+## 5. 公共资产 / 文件地图
+
+**checker / 数据**
+
+- `lean/Kepler/LP/ColMajor.lean`：`checkDualCMTF`（:773）、`checkDualCMTF_sound`（:809）。
+- `lean/LpSparseCheck.lean`、`lean/LpPackedCheck.lean`（`599d72f4f`）。
+- `lean/Kepler/Text/LP/LPIds.lean`（44,528 行，43,078 id）、
+  `LPLeaf*.lean`（174 个：173 bound 片 + `LPLeafInfeas00`）、
+  `LPSchema.lean`（440）、`LPRecipeG5Bridge.lean`（1,316；`emitRow_valid` :201）、
+  `LPRecipeG5Sample00.lean`、`LPFarkas.lean`/`LPFarkasCM.lean`。
+- M-05：`lean/Kepler/LP/M05/PinKit.lean` + 42,889 个 `T<id>.lean`（生成物）+
+  `manifest.tsv`；`lp-m05-pin-fleet-w1/gen/` 的 `m05gen.py`/`gen_leaves.py`/`compile_leaf.py`。
+
+**语义 / 几何 / 桥**
+
+- `lean/Kepler/Text/LP/LPCert.lean`（89 行；`LpTerminalCertified` :61、
+  `LpTerminalCertifiedPinned`、`LpTerminalPin`；NEEDS ①②）。
+- `lean/Kepler/Text/LP/LPCoverBridge.lean`（296 行/7 定理；
+  `LpGeoCore` :251、`LpArchiveCertified` :264、`lpArchiveCertificates_of_cover` :287）。
+- `lean/legacy/Kepler/Text/LP/LpSemantics.lean`（1,377 行，含 `contraveningLpCond`）。
+- `lean/LpSemFamX.lean`（1,454 行，146 族）；`lean/Kepler/Text/TameLp/`（10,980 行）。
+- `docs/wrapup/INTERFACES-LP.md`、`docs/def-fix-charters/lp-id-binding/charter.md`。
+
+**文档 / 台账**
+
+- `docs/priority-queue.md` §1/§3/§8；`docs/nli-campaign.md` LP/Kc 行；
+  `docs/nli-hol-arch-gaps.md` LP117；`docs/scouts/lp-family-census.tsv`；
+  `docs/kepler-paper-review-zh.md` §3.5（论文 §9 对照）。
+
+## 6. 在飞与下一道闸
+
+**在飞（2026-12-05）**
+
+- `lp-m05-pin-fleet-w1`：1 lean；14,978/42,889，fail=0；ETA ≈60 h。
+- `lp-code-scope-w1`：零 Lean；模块图/复用/2 BLOCKED/第一枪 Lean 车道；不占槽。
+
+**下一道闸（按顺序）**
+
+1. M-05 收线 + 落库闸：apply-check、174 个 `LPLeaf`、manifest sha、`#print axioms`。
+2. 全 173 片 master 装配：22/173 已过；173 路需右嵌套 `List.mem_append`
+   （审计模板的 22 路左嵌套已由 pilot 修正）；Hard00–77 与剩余 Root 未实编。
+3. `lp-code-scope-w1` 判词 → 第一枪 Lean `lp-archivecert-phaseA-w1`（1–2 周，1 lean）；
+   与 `LpGeoCore` 复用审计并行。
+4. 2 BLOCKED：pin 载荷归属（Lean 内记录↔payload 绑定）、族/下标归属
+   （W6Data light 树约束表 → `ModelSat → pin 行` 数据路径）。
+5. 接 `lpArchiveCertificates_of_cover` → `lpArchiveCertificatesDebt`；
+   SORRIED 367→366；随后 Kc LP 原子。
+
+**不要**把 88.1 h 的 CPU 账当成代码完成时间；代码侧 9–18 车道周是独立的长 pole。
+
+## 7. 证据索引
+
+**快照**（`~/c17_backup/lane_snapshots/`）
+
+- `lp-dat-fleet-w1`（COMPLETE `f1da1724…`；42,889 done JSON + 8 shard rows）。
+- `lp-m05-pin-fleet-w1`（在飞；pin 模块/manifest/logs）。
+- `lp-fullchain-cost-audit-w1`（`LP-FULLCHAIN-AUDIT.md`、`Evidence.md`、`gen/`）。
+- `lp-hlp-pilot-w1`（`LP-PILOT-OK`；22 片、45 axioms、负控、模板修正）。
+- `lp-code-scope-w1`（在飞）。
+- `lp-semantic-bridge-w1` / `lp-semantic-bridge-full-w1`（146 族 / `LpSemFamX`）。
+- `lp-packed-single-leaf-w2`（b2 单叶 395,784 B）。
+
+**关键 commit**
+
+- `87eeeaf6e`（`.dat` pilot）→ `599d72f4f`（sparse/packed）→
+  `c3f532d2f`（146 族语义桥）→ `ac9690975`（align 共享）→
+  `2ef8cfce7`（LP fleet COMPLETE 文档）→ `d9e410239`（`LPCoverBridge`/Kc/T11 桥）。
+- 2026-12-05 文档：`1c714a964`（compact 落库，QITNPEA 相关）、
+  `4f88efbab`（LP audit/pilot 落档）、`6e83970d1`（code scope 派单）。
+
+**关联文档**
+
+- [`nli-campaign.md`](nli-campaign.md) §1 LP/Kc 行、§3 公共工具；
+- [`nli-hol-arch-gaps.md`](nli-hol-arch-gaps.md) LP117 / `LpCoverBridge` / `LpBoundCertData`；
+- [`kepler-paper-review-zh.md`](kepler-paper-review-zh.md) §3.5（HOL §9 15 h 对照）；
+- [`wrapup/INTERFACES-LP.md`](wrapup/INTERFACES-LP.md)（收工接口）。
+
+## 8. 口径与 ERRATA
+
+- **2026-12-05**：750–1,250 h 是 **lane-hours**（÷2÷24 = 16–26 天）且按 A0/P7
+  字面叶 60 s/条估；M-05 packed 实测 7.383 s/条 ⇒ hLP 增量 **88.0–88.1 CPU·h**，
+  高估 **8.5–14.2×**。见 `lp-fullchain-cost-audit-w1`；pq §3 已改。
+- **2026-12-05**：checker 的 46.5 CPU·h 是 **user-only**；user+sys = **53.0**
+  （3.1× vs 3.5× HOL 15 h）。报告必须写清口径。
+- **2026-12-05**：LP pilot 的 `pilot_master.lean.tmpl` 有 2 个模板 bug
+  （`lpEasy00Ids`→`lpEasyIds00`；`List.mem_append` 左嵌套导致 22 路 `rcases` 失败）；
+  `lp-hlp-pilot-w1` 已本地修正，陈述零变化。
+- **2026-12-05**：pilot 只覆盖 **22/173 片**（5,500/42,889 = 12.8%），
+  Hard00–77 与剩余 Root 未实编；全 173 片 master 是 residual。
+- **2026-12-05**：2 BLOCKED 是**保真**问题（pin 载荷归属、族/下标归属），
+  不是 CPU/性能；不要把它们算进 88.1 h。
+- **LP117 vs hLP**：117 条 `nliLp_*`（6.8M 叶/HOL 1,136.5 h）是另一债；
+  不要把 M-05 的 42,889 叶与 LP117 的 6.8M 叶混写。
+- 189 infeasible 已闭；M-05 只覆盖 42,889 bound。
