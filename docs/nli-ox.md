@@ -11,7 +11,7 @@
 
 ## 0. 一句话现状
 
-- **107 γ4 子债**：全部单正性、无析取；值 DAG 路线在 `n1_i30` 撞到 Δ sqrt guard
+- **106 γ4 子债**（107 − 1：`n1_i30` 已于 2026-12-05 真证，`4fd7a3876`，SORRIED 367→366）：全部单正性、无析取；值 DAG 路线在 `n1_i30` 撞到 Δ sqrt guard
   与 `dMul` 二阶膨胀；x-space 桥已定理化（`xOxF_sq`）但值通道仍 NO-GO；
   **HOL 生产路线已读实 = 纯 `pass`/`glue` 二分树（最宽轴中心切），
   mono/raw/convex 全部禁用**（`m_verifier_main.hl:655-672`；urban 全日 23,237
@@ -703,11 +703,32 @@
 - **结论**：不改陈述/landed 定义、不加公理、`decide +kernel`、≤450 行下，
   8.99/9.08 s 是当前 checker 的**局部最优**；D5 的 3× 线（8.70/6.83 s）
   未达。全 n1_i30 lane 仍为 **3.56×/4.21×**（§2.21，D5 OVER）——只能用户
-  明批，或换证书语义/信任（新 parity card）。
+  明批，或换证书语义/信任（新 parity card）；**已明批并收线**（§2.23，`4fd7a3876`）。
 - **ERRATA**：首轮 CSE「449→162（−64%）」是工具伪影（op-1/7 key 漏 `a`
   载荷），作废；base 4.07–4.53 s 漂移使同 raw 可差 ±0.4 s 边际（口径必须
   同 base）；189 的 row-bound/hybrid 探针用 tight atan，需 wide 分支
   （`R>1`）才能判 189 混合上限（1261 的结论不受影响）。
+
+### 2.23 `n1_i30` 全量收线：`FULL-OK`（2026-12-05，落库 `4fd7a3876`）
+
+- **对象**：`Kepler.Assembly.nliOx3q1h_n1_i30`（`Nli.lean:2458`），660 叶
+  x-space cover；陈述逐字未改。用户 2026-12-05「批」明批 D5 OVER-BAND
+  （3.56×/4.21× 卡片；实测 3.82× 不含生成 / 4.51× 含生成，ERRATA 差 ~7%
+  = 每模块 import base ≈0.45 s/叶）。
+- **证明**：660/660 叶 `pCheckFuseTPS = true`（axioms `[propext]`）、
+  660/660 y-正性与 x-正性标准三、1,980 声明普查 0 `sorryAx`；
+  `tree.coversB` 结构 `rfl` + `covers_i30RootBox`；最终定理
+  `#print axioms` = 标准三。
+- **成本**：70/70 模块 RC=0、**7,316 s 墙钟、11.08 s/叶、峰值 RSS 8,511 MB**、
+  0 FAIL、全程 1 lean。负控：tag-11→10 tamper `pCheckFuseTPS=false`、
+  切点错 1e-8 `coversB=false`、篡改证书 shape `¬eq`。
+- **编排者闸**：patch 10,026,846 B / 86 文件 apply-check PASS；
+  85 个 olean 经 `diff -r` 源等同后入主池；`Nli.lean` 重编 rc=0；
+  亲跑 `#print axioms Kepler.Assembly.nliOx3q1h_n1_i30` = 标准三；
+  `Assembly.lean`/`Final.lean` 重编 rc=0，根面 589 行 sha256
+  `b2b6ebffac…`（585 native + 标准三 + `sorryAx`）逐字节不变。
+- **记账**：SORRIED 367→366；Ox 未闭子债 107→106；DQ 口径不变。
+  其余 106 条 Ox γ4 的 per-leaf 成本未变，仍需逐条明批或新 parity card。
 
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
 

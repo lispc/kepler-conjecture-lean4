@@ -22,22 +22,22 @@
     declaration  family  subdebt_seq  registry_id  status  file_line  engine_tag
 
 口径注意（2026-12-03 `qitnpea-rad2-terminal-close-w1` 后，文件桩数比验收锥少 3）：
-- 本台账 = 35 `nliRest*` + 3 `nliTsk*` + 2 条真实 `*Ids` 桩 + 324 未闭子债
-  = **364**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；rest 22
+- 本台账 = 35 `nliRest*` + 3 `nliTsk*` + 2 条真实 `*Ids` 桩 + 323 未闭子债
+  = **363**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；rest 22
   `nliRestFHBVYXZa` 已由 rest 23 派生真证（`52002892`），不再是桩；
   `nliRestQITNPEA1_1_2` 已真证并接线（`c9b00f80c`）；
-- pq 文件头 **367** = 35 rest + 3 tsk + **4 直挂** + 324 未闭子债 + **1 hLP**。
+- pq 文件头 **366** = 35 rest + 3 tsk + **4 直挂** + 323 未闭子债 + **1 hLP**。
   4 直挂与 hLP 的证明体不是 `:= sorry`（直挂由子债装配；hLP 是 `:= by sorry`），
   不在文件直挂桩普查内；两条真实 `*Ids`（LP/Kc）是桩。
   因此 `文件桩数 + 3 = pq SORRIED`，成员集合不同、总额也不应再强行相等。
 
 自检刹车（任一失败：打印差值、**不写文件**、退出码 1）：
-- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 364 = Nli.lean 339 +
+- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 363 = Nli.lean 338 +
   KcSplit 25）；
-- open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 367；
+- open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 366；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
-- split_map 行数 == 496，且 496 = 324 open 子债 + 172 closed 子债；
-- 172 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 34 T11 具名 + 10 LP + 5 Kc」且这些声明
+- split_map 行数 == 496，且 496 = 323 open 子债 + 173 closed 子债；
+- 173 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 34 T11 具名 + 10 LP + 5 Kc」且这些声明
   在源文件里已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件
   都会触发刹车；
 - 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
@@ -45,7 +45,7 @@
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（364 open + 172 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（363 open + 173 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -210,6 +210,9 @@ CLOSED_OX_SUBSUMPTION = (
     "nliOx3q1h_n3_i10",
     "nliOx3q1h_n3_i2",
 )
+# 1 条 Ox γ4 全量真证（`ox-n1_i30-full-w1`，2026-12-05 `4fd7a3876`）：
+# 660 叶 x-space cover，`nliOx3q1h_n1_i30` `:= sorry` → `OxN1I30Full.Main`。
+CLOSED_OX_N1I30 = ("nliOx3q1h_n1_i30",)
 # 72 条 Ox declaration 级派生（`ox-derive-72-w1`，2026-12-02）：
 # 39 EXACT-TWIN + 1 EXACT-CLOSED + 13 BOX-INCL + 2 DOM-SLACK + 17 DOM-BOUND。
 # 其中 28 条为 alias-only（上游 representative 仍 `:= sorry`，axioms 带 sorryAx），
@@ -683,10 +686,11 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         | set(CLOSED_LP_T11_SHARED)
         | set(CLOSED_LP_SYM_REV)
         | set(CLOSED_OX_SUBSUMPTION)
+        | set(CLOSED_OX_N1I30)
         | set(CLOSED_OX_W1)
     )
-    if len(closed_expected) != 172:
-        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 172")
+    if len(closed_expected) != 173:
+        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 173")
 
     missing_decls = [r.subdebt for r in split_rows if r.subdebt not in by_name]
     if missing_decls:
@@ -709,8 +713,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     open_sub = {
         r.subdebt for r in split_rows if by_name[r.subdebt].stub
     }
-    if len(open_sub) != 324:
-        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 324")
+    if len(open_sub) != 323:
+        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 323")
 
     not_scanned = open_sub - stub_names
     if not_scanned:
