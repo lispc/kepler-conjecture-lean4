@@ -488,6 +488,7 @@
 - **限制**：>2 叶/chunk 未直接实测（线性假设；n=100 的 RSS 未测）；最大债
   45,116 HOL 叶不建议单模块；Mathlib-free 岛可去掉 4.07 s 地板（独立叶模块
   降到 ~10.1 s），但属结构性改动、未做。**不外推 107 到实测。**
+  **ERRATA（§2.18）：本节 10.2 s/叶是 value-check-only，语义终端 fold 另计。**
 ### 2.16 Mathlib-free 岛：`ISLAND-OK`（贴线）——类型层零 Mathlib，独立叶 9.96–10.57 s
 
 - **对象/判词**：把可执行 checker 路径复制成零 Mathlib 的 `PackedFastDefs` + 449 节点
@@ -520,6 +521,7 @@
   文件**（`import Mathlib` 全库 8,713）。定性结论不变（地板由证明层贡献）。
 - **限制**：只测 c00；岛叶是 checker-only；通用桥未写；`FastData` 复制 101 行/叶
   （生产发射器需生成器）；不外推 107。
+  **ERRATA（§2.18）：岛叶 9.96–10.57 s 是 checker-only；语义 fold 另计。**
 ### 2.17 通用岛桥：`BRIDGE-OK`——任意 cert 的岛 true ⇒ landed ValidA
 
 - **对象/判词**：把 c00 专用桥推广到任意 `cert/nodes/pre/wp/lit`，证明
@@ -539,10 +541,46 @@
 - **生产含义**：岛叶 10.5 s + 批量终端（N 叶摊薄）⇒ **~10.6 s/叶**、RSS 2.4 GB；
   总 CPU 与分块 layout 基本相同（~3,670–6,390 CPU·h），但获得**独立叶粒度 +
   低 RSS**（3 并发 ~7.2 GB 而非 22 GB）。`BatchTerm` 模板需按债生成 data/facts
-  模块后再启用。
+  模块后再启用。**ERRATA（§2.18）：10.6 s/叶是 value-check-only；语义终端
+  `hfold` 另计，`island_validA` 仍以它为前提下。**
 - **限制**：只实测 c00/c01；107 叶未量产；桥证明行数 1,011（超 900 预算 +111，
   为模板/接口行）；`OxI` 是 landed defs 的逐字副本，未来 landed 定义变更会
   使桥断裂（作为漂移检测，需同步）。
+
+### 2.18 语义终端墙（ERRATA）：10.2–10.6 s/叶只是 value check（2026-12-05，`ox-n1_i30-close-w1` 中期）
+
+- **对象/判词**：`n1_i30` 660 叶 split tree 的真实叶 1261（449 节点 pi4 DAG、
+  30-digit y 盒），单 lean；判词 **PAUSE_COST**（pinned：当前 DAG + landed exact
+  semantic terminal + 1 lean；§7.2，不判数学 NO-GO）。
+- **实测**：`checkNLI6 preC cert` = **253.6 s / 12.3 GB**（PASS，`[propext]`）；
+  `Fold evalStep` 单跑 = **44.0 s / 8.8 GB**；`sStepX` 精确 fold ≈ **134 s**
+  （车道复测中）；Hl23 同型 359 节点（小分母）full check = 55–66 s / 11.2 GB。
+- **机理**：`island_validA`（`Terminal.lean:52`）与 `pCheckFuseTPS_validA` 都以
+  `hfold : Fold (sStepX L cert ctx) … = some (r :: rs)` 为前提；
+  `nliCheckTraceWithX_sound` 的语义包络归纳必须物化语义 jet。packed/岛只替换
+  syntactic rule check（§2.12–§2.17），**不替换语义 fold**。
+- **ERRATA**：§2.15 的 10.2 s/叶、§2.16 的 9.96–10.57 s、§2.17 的 10.6 s/叶
+  全是 **value-check-only**，不是端到端叶成本。107 的 3,670–6,390 CPU·h 需加
+  语义终端，不是可达口径（按 n1_i30 叶型粗算：每叶 +134–253 s、叶数 1.29–2.26M
+  ⇒ +48k–159k CPU·h，仅作量级警示，待专门重定价）。
+- **n1_i30 自身投影**：660 叶 = **13–46 CPU·h** @1 lean（计划 1.8 h）；vs HOL
+  n1_i30 0.53 h = **20–87×**（OVER 3× 带，fleet 需用户明批）。
+- **表示非均匀**：642/660 叶在 pilot(pi4) 表示下 PASS，18/660 需 auto
+  （min-width per node）；uniform `SHIFT_NEG` fail 19/660、全 14-shift_lo
+  fail 574/660 ⇒ **单一静态 DAG 桥不存在**，需 per-pattern ≥3–16 变体或再切
+  18 叶；正 perm shifted atoms 还需 `t<1` 证明。
+- **qQ sliver（非阻塞）**：`i30RootBox ⊆ split root R` 成立（x2/x3/x5/x6 hi
+  slack 3.94e-4）；`qQ = 6.068931`，`sqrt(qQ) = 2.46352004 > 2.46352` ⇒
+  `xOxF_sq` 的 `y2 ≤ 2*hminus` 在 sliver 上失败；需 `xOxF_sqB`
+  （y ≤ 2.4636；y/2 ≤ 1.2318 ≤ h0，`gchi_eq_lin` 仍成立），可证。
+- **后续**（待用户）：(a) **shared-shape 语义终端**（rad2 型；先例：
+  `QitnpeaTermSound.pCheckTerm_sound` + `semTrace` + `hfoldPS := rfl` 一次，
+  RIBCYXU 的 `ribFold`/`FoldPS_widen` 已落库；`pCheckFuseTPS` 的 fused 类比
+  §4.2-5b 估 **150–300 行**，未建——建成即可去 per-leaf exact fold，
+  n1_i30 回到 ~2 h、107 投影回 ~3,670–6,390 band）；(b) 明批 13–46 CPU·h
+  单债 fleet；(c) 暂缓 n1_i30。
+- **证据**：`~/c17_backup/lane_snapshots/ox-n1_i30-close-w1/`
+  （DELIVERY/Evidence/ERRATA 待入）。
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
 
 | 对象 | HOL pass 叶 | @2.43 s/叶 | @10.96 s/叶 | 备注 |
