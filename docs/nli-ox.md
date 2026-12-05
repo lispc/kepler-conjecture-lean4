@@ -671,6 +671,44 @@
   表达式桥 + 660 叶 + 51 auto + per-shape `hfoldPS`），D5 需用户明批；若要回 3×
   带内，还需算术后端 −30%。未证债务、未改 `Nli.lean`/SORRIED。
 
+### 2.22 算术后端 −30%：`BACKEND-NO-GO`（2026-12-05，无 patch）
+
+- **对象（钉死）**：`PackedFuseTight.pCheckFuseTPS` + 449/429 节点 emitted
+  `pi4` DAG + 2⁻⁹⁶ packed `Int` + `decide +kernel` + 标准三；**不是数学 NO-GO**，
+  不判命题真假。
+- **基线复测**：叶 1261 **8.99 s**（base 4.53 / raw 13.52）、叶 189 **9.08 s**
+  （base 4.07 / raw 13.15）；walk-only 4.13/3.61；`nodes.length` 检查 ≈0。
+- **四类候选全实测 NO-GO**：
+  - **(a) CSE / 更小 DAG**：修正 key 后真 CSE 只合并 1 个零字面量
+    （`mkc ⟨0,0⟩`，449→448 / 429→428）；AC CSE 437/417；全 AC 展平-排序
+    434/414 个 term 但重建 binary **600/580**（更差）。1261 all-plain
+    411 节点 slack **−0.0374**（fail）；189 all-plain 411 通过但实测
+    **9.90 s** > 429 节点 9.08 ⇒ **节点数不是成本代理**。1261 passing
+    近最小 445 节点（−0.9%，slack +0.000221）。
+  - **(b) 21 Hessian → 一阶+界**：行和三角界 R 比真值 **5.72×**
+    （0.027545 vs 0.004816），1261 root slack **+0.000757 → −0.010608**
+    （允许仅 1.314×）。混合精确子集最多 **3/21** 对（slack +0.000333，
+    ~0.3–0.45 s），5 对即 fail；soundness 证明 >450 行（且 189 需
+    wide-atan 复核）⇒ 只登记，不实现。
+  - **(c) packed 算术微优化**：显式前缀 k **9.13**（基线 8.99）、
+    `forceJet` 9.46、局部 `forcePQI` 9.10、共享 `pPSum`/`pInflA` 19.50、
+    memoized `vb/pb` 30.48（3.4× 慢）、去 `pVB` 守卫 9.23。列表模型
+    `length` 2.48 vs `k` 0.67，但真实 kernel 无收益——`pre.length` 已摊销；
+    kernel 无条件/跨通道 memoization。
+  - **(d) 其它后端**（定点/浮点/更窄 scale/位宽）：新信任类别，需新
+    parity card 与 soundness 全套重证；不在本轮。
+- **负控**：叶 1261 第 1 个 tag-11（node 80）降 tag-10，
+  `pCheckFuseTPS = false`、`[propext]`（13.71 s / 7.55 GB）⇒ pass 依赖
+  13 个 wide-atan 节点。
+- **结论**：不改陈述/landed 定义、不加公理、`decide +kernel`、≤450 行下，
+  8.99/9.08 s 是当前 checker 的**局部最优**；D5 的 3× 线（8.70/6.83 s）
+  未达。全 n1_i30 lane 仍为 **3.56×/4.21×**（§2.21，D5 OVER）——只能用户
+  明批，或换证书语义/信任（新 parity card）。
+- **ERRATA**：首轮 CSE「449→162（−64%）」是工具伪影（op-1/7 key 漏 `a`
+  载荷），作废；base 4.07–4.53 s 漂移使同 raw 可差 ±0.4 s 边际（口径必须
+  同 base）；189 的 row-bound/hybrid 探针用 tight atan，需 wide 分支
+  （`R>1`）才能判 189 混合上限（1261 的结论不受影响）。
+
 ## 3. 成本与 parity（估计，非实测 Lean 承诺）
 
 | 对象 | HOL pass 叶 | @2.43 s/叶 | @10.96 s/叶 | 备注 |
