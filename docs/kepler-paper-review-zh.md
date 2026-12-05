@@ -199,6 +199,8 @@ Taylor 区间方法是论文 §5 的技术核心（p.13–15）：对 `g` 在区
 
 - 按论文 §9 的路线收线：对偶证书 + case split 已经是我们的路线，**不要重开 dual checker**；优先 M-05 全量、`LpCoverBridge`、全族语义桥，把 42,889 条 bound 叶接到 `¬Contravening V`。
 - 用论文的 15 h 作为 D5 锚，但报告时必须带“硬件/是否含生成/是否含桥”的口径；把“46.5 CPU·h”与“750–1,250 CPU·h 全链”分开写，避免拿局部数字冒充全链 parity。
+
+> **2026-12-05 ERRATA（`lp-fullchain-cost-audit-w1`）**：本文与旧 pq 的「750–1,250 CPU·h」是 **lane-hours 口径**（÷2÷24 = 16–26 天），且按 A0/P7 字面叶 60 s/条估；M-05 packed 实测 **7.383 CPU·s/条** ⇒ hLP 增量 **88.0–88.1 CPU·h**，加已花 checker 53.0 + infeasible 3.1 + M-05 已跑 30.3 = **144.2 CPU·h**，旧区间高估 **8.5–14.2×**。代码侧 3,000–5,900 行/9–18 车道周；条件 = 5,500 条 1-shard pilot。实时口径以 pq §3 为准。
 - 保持 per-record replay 与 packed b2；不要回到单体 `decide`，也不要把 `LpTerminalCertified` 的索引盲谓词当成已闭（pq/trust-base 的已知缺陷）。
 
 ### 3.6 `Nli`：bank 架构成熟，但 per-leaf 成本是主矛盾
@@ -333,7 +335,7 @@ Taylor 区间方法是论文 §5 的技术核心（p.13–15）：对 `g` 在区
 | mono/AA/5 节点树、DAG 改写、CSE、Hessian 一阶+界 | `docs/nli-ox.md` §2.10–§2.22 全部实测 NO-GO |
 | 新 `native_decide` / 新 `axiom` / 新 `sorry` | AGENTS §2；585 是冻结基座，不是可扩额度 |
 | 把 `Text 0` 说成“源码零 sorry” | pq 文件头口径：Text 0 = capstone 证明项；源码 stub 不在锥内 |
-| 把 46.5 CPU·h 当 LP 全链成本 | pq §3：全链 750–1,250 CPU·h，46.5 只是数据/检查局部 |
+| 把 46.5 CPU·h 当 LP 全链成本 | pq §3（2026-12-05 audit）：全链 **88.1–144.2 CPU·h**，46.5 只是 checker；750–1,250 是 lane-hours ERRATA |
 
 
 
@@ -343,7 +345,7 @@ Taylor 区间方法是论文 §5 的技术核心（p.13–15）：对 `g` 在区
 
 3. **P1：做 T4 锥组合的零 Lean 覆盖率审计。** 对 RIBCYXU 9 析取、WKGUESB 5 析取，用 LP 找 `a_i≥0` 使 `Σa_i f_i<0` 在整箱成立；这是论文析取/单调性段落（p.14–15）的自然延伸，且不重开 mono 树。判据：≥30% 箱可由单条组合式闭且 op 数 ≤1.3× 单支，再考虑 Lean。它直接服务 Ox 的 107/42 债，不动已落库的 split parity。
 
-4. **P1：LP 按论文 §9 收线，不重开 dual checker。** 论文 43,078 个 LP 15 h 验完（p.24）；我们的数据/检查已到 42,889/42,889、46.5 CPU·h，但 `lpArchiveCertificatesDebt` 仍是 1 hLP、42,889 bound 叶未接线。优先级应是 M-05 全量 + `LpCoverBridge` + 全族语义，把 per-record 接到 `¬Contravening V`；报告 D5 时把“46.5 CPU·h 局部”与“750–1,250 CPU·h 全链”分开，并注明硬件/生成口径。
+4. **P1：LP 按论文 §9 收线，不重开 dual checker。** 论文 43,078 个 LP 15 h 验完（p.24）；我们的数据/检查已到 42,889/42,889、46.5 CPU·h，但 `lpArchiveCertificatesDebt` 仍是 1 hLP、42,889 bound 叶未接线。优先级应是 M-05 全量 + `LpCoverBridge` + 全族语义，把 per-record 接到 `¬Contravening V`；报告 D5 时把“46.5 CPU·h 局部”与“88.1–144.2 CPU·h 全链”分开（750–1,250 为 lane-hours ERRATA），并注明硬件/生成口径。
 
 5. **P2：把论文 §10 的审计做法变成 CI/流程。** 具体三件：archive 主文件 hash + Lean/Python/AFP 三方指纹（防 18,762 vs 19,715 类口径漂移）；`Final` 的 `#print axioms` 集合与 585 manifest 逐项对账；退役 `Statement.lean` 的重复占位、只保留一个根陈述。这三件不改变数学，却是“证对定理、信任可见、可外部复核”的最低成本保障；也是本项目相对论文“两助手 + 手工翻译”最应该制度化的优势。
 
