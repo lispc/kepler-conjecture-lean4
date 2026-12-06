@@ -90,6 +90,11 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
 
 **下一道闸（按顺序）**
 
+0. **W3 `t11-222-land-w1`**（施工图 = `t11-222-debtclose-audit-w1`，`PLAN-CONDITIONAL`）：
+   唯一 gate = 新桥 **C1–C4**（packed 走查 ⇒ `checkNLI6`，~880 行/5 模块）；P0 探针 =
+   C1 切片 / `hfoldPS : rfl`（N=407）/ `checkNLI6` tag-11 单价 / 参数化批 RSS。参数化证书
+   每叶仅 **84 QR** 变化；231 叶批 + 128 基建 ≈ 359 模块；内核 6.9–10.6 h、墙钟 4–6 h
+   （2 主+1 副；main RSS 8.9 GB）。回落：C1 卡死 ⇒ 仅 c+s（42.6%）可闭，main 须明批 16.6×。
 1. **Batch B `cayleytr`**（1 债，~300 行，复用 `cayleytr0`/`LocalAuto22Close`）；`2x` 等 `3665919985` 成对。
 2. **零 Lean `t11-boxb-emitter-w1`**：10 条 Box B 的 T11Pilot 生成器（mud/flat），为 Batch A 铺路。
 3. **40 直挂重定价**：census 4.0× 是粗估（21/41 占位）；按 §3 的“HOL 算法 + 单叶成本”方法逐件定价，再决定 Batch A/C。
@@ -109,6 +114,7 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
 - `t11-2_2_2-hol-baseline-w1` / `t11-2_2_2-a2-price-w1` / `t11-a2-channel-land-w1` / `t11-222-debug-w1`
 - `t11-222-perfprobe-w1`（2026-12-06 packed 端到端定价 + 降本复刻：README/src/logs；`PQI.mul` 447 µs、mulS 77 µs、mulS+sym 3.74 s/叶）
 - `t11-222-packed-muls-w1`（2026-12-06 规则降本落库 `bf3a1db90`：3 模块 753 行 + 42 叶闸 + PARITY CARD；`pCheckFuseSym` main 3.765 s）
+- `t11-222-debtclose-audit-w1`（2026-12-06 W3 施工图 `PLAN-CONDITIONAL`：C1–C4 桥 ~880 行、84 QR/叶、359 模块、6.9–10.6 h 内核）
 
 **关键 commit**
 
