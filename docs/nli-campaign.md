@@ -33,7 +33,7 @@
 |---|---:|---|---|---|
 | hLP 终端 checker | 1 | **3.1× user-only / 3.5× user+sys** | **RED（贴线）** | pq §8 `lp-dat-fleet-w1`（HOL 15 h 不含对偶生成） |
 | Ox γ4 | 106 | **3.6–6.3×**；`n1_i30` 实测 3.82×/4.51× | **RED** | `nli-ox.md` §2.21–§2.23 |
-| T11 `2_2_2` | 1 | **2.72×（WITHIN-BAND，已证明化）**：`pCheckFuseSym`（符号分派乘 + 对称 Hessian，落库 `bf3a1db90`）42 叶 42/42、main 3.765 s / c 0.352 s；m_taylor 8,530 叶 = 0.890× HOL 9,583；10.4–18× 为 `checkNLI6` 旧口径（ERRATA） | **WITHIN-BAND；W2 全树 / W3 落库排队** | `t11-222-packed-muls-w1`（2026-12-06） |
+| T11 `2_2_2` | 1 | **纯检查器 2.72× / 端到端树价 3.37×（W2 实测）**：`pCheckFuseSym`（符号分派乘 + 对称 Hessian，落库 `bf3a1db90`）全树 8,530/8,530、纯 kernel 19,347 s = 2.72×、check wall 20,796 s = 2.92×、data 3,183 s、**总 23,979 s = 6.66 h = 3.37×**；m_taylor 8,530 叶 = 0.890× HOL 9,583；10.4–18× 为 `checkNLI6` 旧口径（ERRATA） | **纯检查器 WITHIN-BAND；端到端 OVER-BAND（ERRATA）；W3 落库前复测** | `t11-222-packed-muls-w1` + `t11-222-tree2-w1`（2026-12-06） |
 | T11 `4_4_4` | 1 | 3.23×（A2）→ **2.69×（packed）** | 边界（已明批） | `packed-ops-ext-w1` |
 | T11 直挂 40 | 40 | census 粗估 4.0×；逐件实测 0.33–2.69× | **待重定价**（`2_2_2` 见上，sound 路线 RED） | `t11-quickwin-census-w1`、`t11-debt-map-w1` |
 | T11 triple 35 | 35 | 12 完成级 ≈1.5×；23 未定（3,025 h 量级） | MIXED/UNKNOWN | `t11-debt-map-w1` |

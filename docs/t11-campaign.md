@@ -45,6 +45,7 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
 | sound m_taylor / `checkNLI6` | 同 55 外盒 **8,530 叶 / coverage 1.0 = 0.890× HOL**；main 24.1 s、c 1.92 s；树价 **ESTIMATE 10.4–18.0×**（96,365–127,691 s vs 7,113.9 s）——**2026-12-06 ERRATA：未打包 `checkNLI6` 口径** | **OVER-BAND（旧口径）** |
 | sound m_taylor / packed 端到端（tag 11 + `pCheckFuseTP`） | 42 抽样叶**全过**（含最紧 −1.69e-4）；main **6.66 s** / c **0.63 s** / s ≤0.1 s；树 ≈ **9.5 h ≈ 4.8×**（实测 `t11-222-perfprobe-w1`） | OVER-BAND（实测） |
 | 同上 + 符号分派乘 + 对称 Hessian（**已落库 `bf3a1db90`**） | 42 叶 **42/42**（自跑闸，零 error）；main **3.765 s** / c **0.352 s** / s 0.083 s；全树 ≈ **5.38 h ≈ 2.72×**；`pCheckFuseSym_validA` 标准三、零 sorryAx | **WITHIN-BAND（已证明化）** |
+| W2 全树端到端（8,530/8,530，落库 `pCheckFuseSym`） | **TREE2-OK**：8,530/8,530、0 失败/0 error/0 sorryAx；纯 kernel 19,347 s = **2.72×**；check wall 20,796 s = 2.92×（含 231 import ≈1,041 s）；data wall 3,183 s；**全流程 23,979 s = 6.66 h = 3.37×** | **纯检查器 WITHIN-BAND；端到端 OVER-BAND（ERRATA）** |
 | H1：sqrt/atan Hessian 为主因 | 407 节点 qmul36 124,926；e36 78,660（63.0%）；transcendental e36 仅 **15.5%**，全删只省 **1.18×**；HOL `dummy_ddf` 只在不可达 mono/convex 路径 | **NO-GO** |
 | H2：修 `oMul` → root 转正 | c135 精确盒梯度一阶界 **−13.68 < 0**，任何 sound 一阶乘法救不了；首宽 >2× 节点是 **add 43**（非 mul）；sound 一阶细分树 ≈24.4k 叶 / **5.95×** | **NO-GO** |
 | H3：HOL 0.742 s 拆 search/checker | azure 只印 `total_time`，`formal_verification_time` 未打印 | **UNRESOLVED** |
@@ -86,7 +87,7 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
 
 ## 6. 在飞与下一道闸
 
-**在飞（2026-12-06）**：W1 `t11-222-packed-muls-w1` 已落库 `bf3a1db90`（2.72×）；W2 `t11-222-tree2-w1`（全树 8,530 叶端到端）与 W3 `t11-222-land-w1`（参数化证书 + 桥 + 55 box cover）排队。
+**在飞（2026-12-06）**：W1 `t11-222-packed-muls-w1` 已落库 `bf3a1db90`（2.72× 纯检查器）；W2 `t11-222-tree2-w1` 已收线 `TREE2-OK`（8,530/8,530；端到端 3.37× 记 ERRATA）；W3 `t11-222-land-w1` 在飞（P2 叶批 + P3 装配，落库前按端到端口径复测）。
 
 **下一道闸（按顺序）**
 
@@ -114,6 +115,7 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
 - `t11-2_2_2-hol-baseline-w1` / `t11-2_2_2-a2-price-w1` / `t11-a2-channel-land-w1` / `t11-222-debug-w1`
 - `t11-222-perfprobe-w1`（2026-12-06 packed 端到端定价 + 降本复刻：README/src/logs；`PQI.mul` 447 µs、mulS 77 µs、mulS+sym 3.74 s/叶）
 - `t11-222-packed-muls-w1`（2026-12-06 规则降本落库 `bf3a1db90`：3 模块 753 行 + 42 叶闸 + PARITY CARD；`pCheckFuseSym` main 3.765 s）
+- `t11-222-tree2-w1`（2026-12-06 全树 8,530/8,530 `TREE2-OK` + 端到端价：纯 kernel 2.72× / check wall 2.92× / data 3,183 s / 总 3.37×；`TREE2.md`、`out/leaf_results.tsv`、`out/summary.json`）
 - `t11-222-debtclose-audit-w1`（2026-12-06 W3 施工图 `PLAN-CONDITIONAL`：C1–C4 桥 ~880 行、84 QR/叶、359 模块、6.9–10.6 h 内核）
 - `t11-222-land-w1`（2026-12-06 W3 P0 落库 `96051585a`：桥 7 模块 1,781 行、main 叶 3.90 s、25 叶批 97.4 s/9.12 GB）
 
@@ -125,6 +127,7 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
 
 ## 8. 口径与 ERRATA
 
+- **2026-12-06**：W2 全树实测 **8,530/8,530 = true**；**端到端树价 23,979 s = 3.37×**（纯 kernel 19,347 s = 2.72×、check wall 20,796 s、data 3,183 s）。此前「2.72× WITHIN-BAND」是纯检查器口径，端到端已 >3×，按 §7.3 记 **OVER-BAND ERRATA**；W3 P3 必须按四口径（纯 kernel / check wall / data wall / 总 wall）复测，>3× 时先报数、由用户明批后再落库。
 - **2026-12-06**：W1 `t11-222-packed-muls-w1` 落库 `bf3a1db90`：`pCheckFuseSym`（符号分派乘 + 对称 Hessian，753 行，标准三/零 sorryAx）42 叶 42/42、main 3.765 s ⇒ 全树 **2.72× WITHIN-BAND**；探针复刻 `PerfMulS` 的 `0≤J.lo ∧ I.hi≤0` 分支角点错误已记 ERRATA（复刻值不作 sound 证据）。
 - **2026-12-06**：`2_2_2` 的 38,853 叶/12.6× 与 3,580 叶/1.41× 均作废（前者前缀外推、
   后者界不 sound）；sound m_taylor 8,530 叶/10.4–18× 是 `checkNLI6` 口径——**同日 ERRATA：
