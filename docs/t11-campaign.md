@@ -25,7 +25,7 @@
 
 | 组 | 内容 | 状态 / 锚点 | 下一闸 |
 |---|---|---|---|
-| **35 triples（755）** | 4 条 uniform main-only（`1_1_1`/`1_1_2`/`1_2_2`/`2_2_2`）+ 31 条 branch-required（15 has-4 + 16 other）；分支 portfolio 是 31 条的 qualitative GO | `t11-debt-map-w1`（109=76+33；0 条 triple 互蕴含）；`t11-branch-portfolio-w1`（31/35 cell 级可闭；`4_4_4` 完整树 ≥15.6k 叶 = 10.0 h = 3.23× HOL，已明批；packed 8.34 h = **2.69×**）；`t11-755-decomp-audit-w1`（A2 条件 GO；旧外推已归档） | 12 完成级 339.2 h 与 23 UNRESOLVED（3,025 h 量级）分批；**2_2_2 已 PARK（§3）**；其余先按 HOL 算法 + A2/m_taylor 定价，再决定是否量产 |
+| **35 triples（755）** | 4 条 uniform main-only（`1_1_1`/`1_1_2`/`1_2_2`/`2_2_2`）+ 31 条 branch-required（15 has-4 + 16 other）；分支 portfolio 是 31 条的 qualitative GO | `t11-debt-map-w1`（109=76+33；0 条 triple 互蕴含）；`t11-branch-portfolio-w1`（31/35 cell 级可闭；`4_4_4` 完整树 ≥15.6k 叶 = 10.0 h = 3.23× HOL，已明批；packed 8.34 h = **2.69×**；**ERRATA 2026-12-07：15.6k/2.69× 为 89.4% 覆盖截断口径，55 盒 cheap-first 实测 ≥27k，见 §8**）；`t11-755-decomp-audit-w1`（A2 条件 GO；旧外推已归档） | 12 完成级 339.2 h 与 23 UNRESOLVED（3,025 h 量级）分批；**2_2_2 已 PARK（§3）**；其余先按 HOL 算法 + A2/m_taylor 定价，再决定是否量产 |
 | **40 直挂** | Batch A 10 条 Box B 纯 `taum`（`2468307358`/`1008824382`/`8875146520`/`1948775510`/`2565248885`/`2320951108`/`7997589055`/`7903347843`/`5546286427`/`3665919985`）；Batch B `cayleytr` + `4680581274_2x`（2x 需 3665 成对）；Batch C 8 条 tight/varied | `t11-quickwin-census-w1`（P1 13/P2 17/P3 11/P4 35；41 直挂 census est **298.3 CPU·h**，21/41 是 ~20k 通用占位 ⇒ 4.0× 是粗估）；`packed-ops-ext-w1`（1.92 s/叶；`4_4_4` 2.69×） | `t11-boxb-emitter-w1`（零 Lean，10 条 Box B 发射器）→ Batch A；`cayleytr` ~300 行；Batch C 需 8 条 tight 的叶数定价 |
 | **桥/接线** | `T11Branch755`（249 行：18 槽 + 4 uniform/4_4_4 展平 + 5 根约化）；`T11Pilot`/`AlignP`/`CT`/`RT` 资产；`pCheckX`/`PackedT11X` | `semantic-close-chain-w1` 落库；叶 fleet 未跑 | 先补 30 triple 展平桥，再做 ≤400 叶 packed pilot；批量前先按 HOL 算法定价 |
 
@@ -126,6 +126,8 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
   `761caa6cb`（A2 BLOCKED/ERRATA）→ `0a94f963d`（PARK）→ `ed6ba1fc6`（debug NO-GO）。
 
 ## 8. 口径与 ERRATA
+
+- **2026-12-07**：`t11-755-shared-scout-w1` 收线：共享树两种拓扑（固定 55 盒公共前沿、单根自适应原设计）均 **NO-GO**；仅 15 条 has-4 簇 `CONDITIONAL`（EST 1.6–2.3×）。单根 `2_2_2`=8,406、`1_2_2`=133,378 完成级；shared 4-uniform `R_work=0.39`（<2）且全长 >1M。**ERRATA**：`4_4_4` 的 15.6k/3.23×/2.69× 是 89.4% 覆盖截断口径；55 盒 cheap-first 实测 ≥27k（不同拓扑，勿混用）；线性体积投影系统性高估（2_2_2 pilot 11×），所有 `leaves/coverage` 全长数均为上界 EST。
 
 - **2026-12-06**：W2 全树实测 **8,530/8,530 = true**；**端到端树价 23,979 s = 3.37×**（纯 kernel 19,347 s = 2.72×、check wall 20,796 s、data 3,183 s）。此前「2.72× WITHIN-BAND」是纯检查器口径，端到端已 >3×，按 §7.3 记 **OVER-BAND ERRATA**；W3 P3 必须按四口径（纯 kernel / check wall / data wall / 总 wall）复测，>3× 时先报数、由用户明批后再落库。
 - **2026-12-06**：W1 `t11-222-packed-muls-w1` 落库 `bf3a1db90`：`pCheckFuseSym`（符号分派乘 + 对称 Hessian，753 行，标准三/零 sorryAx）42 叶 42/42、main 3.765 s ⇒ 全树 **2.72× WITHIN-BAND**；探针复刻 `PerfMulS` 的 `0≤J.lo ∧ I.hi≤0` 分支角点错误已记 ERRATA（复刻值不作 sound 证据）。
