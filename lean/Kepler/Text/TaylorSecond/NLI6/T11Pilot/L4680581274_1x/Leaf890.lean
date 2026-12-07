@@ -1,0 +1,171 @@
+/-
+T11 B-farm entry `4680581274_1x` NLI6 leaf `Leaf890` (lane `t11-cayley-geom-land-w1`,
+2026-12-01). Disjunct 1, atan pattern , box depth 19,
+nodes 55. Python-side slack: 0.872140746.
+-/
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.AlignP4680581274_1x
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.CT4680581274_1x
+
+namespace Kepler.Text.TaylorSecond
+namespace NLI6
+namespace T11Pilot
+namespace L4680581274_1x
+namespace Leaf890
+
+open Kepler.Text
+open Kepler.Text.TaylorSecond.Wt0Jet (QR QI dZero dOne dCst QR.toQ)
+
+set_option autoImplicit false
+
+def leafLo : Fin 6 → QR := ![⟨(125539 : Int), 19999⟩, ⟨(4 : Int), 0⟩, ⟨(4 : Int), 0⟩, ⟨(2430619 : Int), 249999⟩, ⟨(4 : Int), 0⟩, ⟨(4 : Int), 0⟩]
+
+def leafHi : Fin 6 → QR := ![⟨(3969 : Int), 624⟩, ⟨(81469 : Int), 19999⟩, ⟨(81469 : Int), 19999⟩, ⟨(2445673 : Int), 249999⟩, ⟨(4 : Int), 0⟩, ⟨(4 : Int), 0⟩]
+
+def leafCq : Fin 6 → QR := ![⟨(252547 : Int), 39999⟩, ⟨(161469 : Int), 39999⟩, ⟨(161469 : Int), 39999⟩, ⟨(1219073 : Int), 124999⟩, ⟨(4 : Int), 0⟩, ⟨(4 : Int), 0⟩]
+
+def leafWq : Fin 6 → QR := ![⟨(1469 : Int), 39999⟩, ⟨(1469 : Int), 39999⟩, ⟨(1469 : Int), 39999⟩, ⟨(7527 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩]
+
+def cert : NLICert6 where
+  lo := leafLo
+  hi := leafHi
+  cq := leafCq
+  wq := leafWq
+  nodes := [
+    ⟨0, 0, 0, ⟨(0 : Int), 0⟩, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨1, 0, 0, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨1, 3, 0, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 1, 2, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨3, 0, 1, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨1, 1, 0, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 4, 5, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨1, 2, 0, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 6, 7, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨3, 0, 2, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 8, 9, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨1, 4, 0, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 10, 11, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨1, 5, 0, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 12, 13, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 3, 14, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 5, 11, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨3, 0, 5, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 1, 17, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 18, 7, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 19, 2, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨3, 0, 11, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 20, 21, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 22, 13, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 16, 23, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 15, 24, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 7, 13, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 1, 5, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨3, 0, 7, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 27, 28, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 29, 2, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 30, 11, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨3, 0, 13, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 31, 32, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 26, 33, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 25, 34, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 5, 7, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 36, 2, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨3, 0, 37, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 35, 38, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 1, 7, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 40, 11, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨3, 0, 41, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 39, 42, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 1, 5, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 44, 13, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨3, 0, 45, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 43, 46, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 2, 11, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨4, 48, 13, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨3, 0, 49, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨2, 47, 50, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨0, 0, 0, ⟨(10 : Int), 0⟩, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨3, 51, 52, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+    ⟨3, 0, 53, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩,
+  ]
+
+theorem cq_low (i : Fin 6) : ((cert.lo i).toQ : ℝ) ≤ ((cert.cq i).toQ : ℝ) := by
+  fin_cases i <;> norm_num [cert, leafLo, leafCq, QR.toQ]
+
+theorem cq_high (i : Fin 6) : ((cert.cq i).toQ : ℝ) ≤ ((cert.hi i).toQ : ℝ) := by
+  fin_cases i <;> norm_num [cert, leafHi, leafCq, QR.toQ]
+
+theorem w_ge_lo (i : Fin 6) :
+    ((cert.cq i).toQ : ℝ) - ((cert.lo i).toQ : ℝ) ≤ ((cert.wq i).toQ : ℝ) := by
+  fin_cases i <;> norm_num [cert, leafLo, leafCq, leafWq, QR.toQ]
+
+theorem w_ge_hi (i : Fin 6) :
+    ((cert.hi i).toQ : ℝ) - ((cert.cq i).toQ : ℝ) ≤ ((cert.wq i).toQ : ℝ) := by
+  fin_cases i <;> norm_num [cert, leafHi, leafCq, leafWq, QR.toQ]
+
+noncomputable def ctxC : NLCtx cert := mkCtx cert cq_low cq_high w_ge_lo w_ge_hi
+
+theorem leafCheck : checkNLI6 preC cert = true := by
+  decide +kernel
+
+theorem leafShape : cert.nodes.map nodeShape = AlignP4680581274_1x.templateShapes1_ := by
+  decide +kernel
+
+theorem mem_root {x : Fin 6 → ℝ} (hx : (CT4680581274_1x.leafB ⟨890, by decide⟩).mem x) : SB4680581274_1x.rootBox.mem x := by
+  intro i
+  fin_cases i
+  · have hb := hx ⟨0, by decide⟩
+    have hb' : ((leafLo ⟨0, by decide⟩).toQ : ℝ) ≤ x ⟨0, by decide⟩ ∧
+        x ⟨0, by decide⟩ ≤ ((leafHi ⟨0, by decide⟩).toQ : ℝ) := hb
+    simp only [leafLo, leafHi, QR.toQ] at hb'
+    refine ⟨le_trans ?_ hb'.1, le_trans hb'.2 ?_⟩
+    · simp only [SB4680581274_1x.rootBox, leafLo, QR.toQ]; norm_num
+    · simp only [SB4680581274_1x.rootBox, leafHi, QR.toQ]; norm_num
+  · have hb := hx ⟨1, by decide⟩
+    have hb' : ((leafLo ⟨1, by decide⟩).toQ : ℝ) ≤ x ⟨1, by decide⟩ ∧
+        x ⟨1, by decide⟩ ≤ ((leafHi ⟨1, by decide⟩).toQ : ℝ) := hb
+    simp only [leafLo, leafHi, QR.toQ] at hb'
+    refine ⟨le_trans ?_ hb'.1, le_trans hb'.2 ?_⟩
+    · simp only [SB4680581274_1x.rootBox, leafLo, QR.toQ]; norm_num
+    · simp only [SB4680581274_1x.rootBox, leafHi, QR.toQ]; norm_num
+  · have hb := hx ⟨2, by decide⟩
+    have hb' : ((leafLo ⟨2, by decide⟩).toQ : ℝ) ≤ x ⟨2, by decide⟩ ∧
+        x ⟨2, by decide⟩ ≤ ((leafHi ⟨2, by decide⟩).toQ : ℝ) := hb
+    simp only [leafLo, leafHi, QR.toQ] at hb'
+    refine ⟨le_trans ?_ hb'.1, le_trans hb'.2 ?_⟩
+    · simp only [SB4680581274_1x.rootBox, leafLo, QR.toQ]; norm_num
+    · simp only [SB4680581274_1x.rootBox, leafHi, QR.toQ]; norm_num
+  · have hb := hx ⟨3, by decide⟩
+    have hb' : ((leafLo ⟨3, by decide⟩).toQ : ℝ) ≤ x ⟨3, by decide⟩ ∧
+        x ⟨3, by decide⟩ ≤ ((leafHi ⟨3, by decide⟩).toQ : ℝ) := hb
+    simp only [leafLo, leafHi, QR.toQ] at hb'
+    refine ⟨le_trans ?_ hb'.1, le_trans hb'.2 ?_⟩
+    · simp only [SB4680581274_1x.rootBox, leafLo, QR.toQ]; norm_num
+    · simp only [SB4680581274_1x.rootBox, leafHi, QR.toQ]; norm_num
+  · have hb := hx ⟨4, by decide⟩
+    have hb' : ((leafLo ⟨4, by decide⟩).toQ : ℝ) ≤ x ⟨4, by decide⟩ ∧
+        x ⟨4, by decide⟩ ≤ ((leafHi ⟨4, by decide⟩).toQ : ℝ) := hb
+    simp only [leafLo, leafHi, QR.toQ] at hb'
+    refine ⟨le_trans ?_ hb'.1, le_trans hb'.2 ?_⟩
+    · simp only [SB4680581274_1x.rootBox, leafLo, QR.toQ]; norm_num
+    · simp only [SB4680581274_1x.rootBox, leafHi, QR.toQ]; norm_num
+  · have hb := hx ⟨5, by decide⟩
+    have hb' : ((leafLo ⟨5, by decide⟩).toQ : ℝ) ≤ x ⟨5, by decide⟩ ∧
+        x ⟨5, by decide⟩ ≤ ((leafHi ⟨5, by decide⟩).toQ : ℝ) := hb
+    simp only [leafLo, leafHi, QR.toQ] at hb'
+    refine ⟨le_trans ?_ hb'.1, le_trans hb'.2 ?_⟩
+    · simp only [SB4680581274_1x.rootBox, leafLo, QR.toQ]; norm_num
+    · simp only [SB4680581274_1x.rootBox, leafHi, QR.toQ]; norm_num
+theorem target_pos (x : Fin 6 → ℝ) (hx : (CT4680581274_1x.leafB ⟨890, by decide⟩).mem x) : SB4680581274_1x.bankP x := by
+  have hm := mem_root hx
+  refine Or.inr ( (SB4680581274_1x.disj_ok_1 hm ?_))
+  exact AlignP4680581274_1x.leaf_target_pos1_ cert ctxC leafCheck leafShape x hx
+
+#print axioms leafCheck
+#print axioms leafShape
+#print axioms target_pos
+
+end Leaf890
+end L4680581274_1x
+end T11Pilot
+end NLI6
+end Kepler.Text.TaylorSecond
