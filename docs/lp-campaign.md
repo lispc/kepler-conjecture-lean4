@@ -49,6 +49,14 @@
 加已花 checker 53.0 + infeasible 3.1 + M-05 已跑 30.3 = **144.2 CPU·h**。
 代码侧 **3,000–5,900 行 / 9–18 车道周**，另有 2 个 BLOCKED（§4）。
 
+> **ERRATA（2026-12-08 `lp-recost-m05-actuals-w1` E-01/E-02）**：上段分解写错——
+> 88.1 已含 30.3 sunk，「53.0+3.1+30.3+88.1」字面相加 =174.5；审计原表正确分解 =
+> **86.4 sunk + 57.8 remaining = 144.2**（`LP-FULLCHAIN-AUDIT.md:114-120`）。
+> M-05 完成态实测 **94.31 CPU·h（user+sys；72.35 是 Σuser）**，同口径 all-in =
+> **150.54 不含 payload / 156.5–163.6 含 payload 6–13**；150 h 线越界属
+> `PAUSE_COST`，非数学 NO-GO。全 15 条见
+> `lp-recost-m05-actuals-w1/LP-RECOST-DELTA.md §4`。
+
 ## 3. 实测账本
 
 | 项 | 数字 | 来源 / 日期 |
