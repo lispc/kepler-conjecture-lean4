@@ -128,6 +128,7 @@ import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT1348932091  -- T11 fast-win flee
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT6789182745  -- T11 fast-win fleet（slice B，t11-fastwin-sliceB-w1，2026-12-01）
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT5550839403  -- T11 main-only batch（t11-mainonly-emitter-w1，2026-12-03）
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT4680581274_delta_issue_cayleytr  -- cayleytr（t11-cayley-geom-land-w1，2026-12-07）
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT6762190381  -- 6762（t11-cayley-geom-land-w1，2026-12-07）
 import Kepler.Nli.Banks.Rest.FhbHybridBridge  -- nliRestFHBVYXZa 纯代数 sym23 归约桥（fhb-sym-split-w1，2026-12-01）
 import Kepler.TextCapstone
 import Kepler.Text.OxN1I30Full.Main
@@ -3959,7 +3960,8 @@ theorem nliT11_8346775862 : mainEstimate_8346775862 := by
     linarith
 
 /-- mainEstimate 支 35/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
-theorem nliT11_6762190381 : mainEstimate_6762190381 := sorry
+theorem nliT11_6762190381 : mainEstimate_6762190381 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT6762190381.mainEstimate_6762190381_proved
 
 /-- mainEstimate 支 36/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7550003505_4_4_4 : mainEstimate_7550003505_4_4_4 := sorry
