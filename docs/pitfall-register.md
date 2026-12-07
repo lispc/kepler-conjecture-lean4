@@ -610,6 +610,14 @@ import 件缺池 ⇒ plain-lean 岛不可入**（2026-12-01 `repo-hygiene-review
 （2026-12-07 同车道）：`MulRightMono ℚ` 实例缺席导致 `gcongr`/`mono` 类
 自动化静默失败；ℚ 上的移位/缩放单调桥改写为 `linear_combination` 显式组合。
 
+**PR-85 kernel β-归约无参数共享：定义体内复用变量必须 `let` 绑定**
+（2026-12-07 `lp-archivecert-phaseA-w1` D0 实证）：`def f x := g (mapRows x) (h (mapRows x))`
+型定义在 `decide` 内核求值里每次引用都从头β-归约重算——`cmOfMapped` 的 `ms`
+被引用 cols 次 ⇒ 每列整体重求值 mapRows（O(cols²·nnz·dr-eval)，RSS 爆 20 GB+、
+决定不收敛）。修复 = 定义体 `let ms := mapRows x; …` 共享一次。任何被 decide
+内核执行的生成器定义，凡同一子表达式引用 >1 次必须先 let 绑定；性能异常
+先查 β-归约重算。
+
 ## E. 数学认知陷阱
 
 **PR-58 `Set (Fin n → ℝ)` 域构造与假设传递五则**（2026-11-24
