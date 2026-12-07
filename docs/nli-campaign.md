@@ -179,3 +179,36 @@ wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md
 | §9.0 – §9.6 | 逐债执行卡、覆盖对账、成本普查 | 历史文件（勿按旧卡排产） |
 | §10 | wt0 / QITNPEA HOL 复刻战役（2026-11-26…28） | 历史文件 |
 | §11 | 2026-11-29 checker 阶段结论 | 历史文件 |
+
+## 6. 2026-12-07 近期结论（指针）
+
+> 详细 handoff：[`handoff-2026-12-07.md`](handoff-2026-12-07.md)；实时数字见 pq §1/§8。
+
+### 6.1 GitHub issues
+- Issue #1 trust585：`NO-GO`（当前 Iso-DAG + v1 LP；实测下界 45.56M 节点、R≤41×<100×）；
+  585 基座按 `AGENTS.md` §1 维持。
+- Issue #2 NLI 非尖锐：`CONDITIONAL`（仅 Ox 层 3 6.88–10.72×；T11/829 负）；
+  Phase-1 `n1_i30` 单盒内核对价待用户明批。
+- Issue #3 T11-755 共享树：固定 55 盒公共前沿与单根自适应均 `NO-GO`；
+  仅 15 条 has-4 簇 `CONDITIONAL`（1.6–2.3×）；不立项 Phase 1。
+
+### 6.2 T11 `2_2_2`
+- W1 `bf3a1db90`：2.72× 纯检查器；W2 `TREE2-OK` 8,530/8,530、端到端 3.37×；
+  W3 `P2-OK`+`P3-OK`：8,530/8,530、55 RT+Top、axioms 标准三、端到端 **4.36× OVER-BAND**
+  （未落库）。
+- perfopt `patch-perf.diff` 4.13×、+guards 3.83×；perfopt2 在飞争 ≤3×；
+  压缩 `patch-P3-compact.diff` 253,724 行（−61.7%），pilot 后等 perfopt2。
+
+### 6.3 T11 direct / rest35
+- `t11-boxb-emitter-w1`（零 Lean，在飞）：10 条 Box B 精确叶数/源；Batch A 早估
+  ≈11.6k 叶 / 6–9 CPU·h packed。
+- `t11-direct-kitbridge-w1`：30 条 rest35，**19 kit+bridge-ready / 11 no-bridge**；
+  QITNPEA1 桥真证，三条 cover **3,478/7,841/12,547 叶**；**SORRIED 不变**。
+- `t11-glfvcvk4-scout-w1`：`CONDITIONAL`；82 盒、**395,042** pass 叶（ERRATA 非 406,806）；
+  R-a 18.7–38× OVER / R-b 1.2–1.7× WITHIN / R-c 0.1–0.5× PARITY（需新 kit）。
+- `t11-cayley-geom-gap-w1`（零 Lean，在飞）：cayleytr/1x/6762/6601/520_a 的
+  HOL 专用证明骨架 → Lean kit 映射；不实现/不编译。
+
+### 6.4 已记录、未派（零 Lean 算法缺口）
+QITNPEA1 cover、GLF y4crit 定标、ZTG gap、IXPOTPA gap、FHB/Pocket gap；
+范围与产出见 pq §2.5。用户 2026-12-07 明确“先记录、暂时不发”。

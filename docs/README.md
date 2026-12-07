@@ -13,8 +13,9 @@
   （§2–§6）、最近日志窗口（§8）。完成/暂停车道行按月迁至
   [`history/lanes-2026-11.md`](history/lanes-2026-11.md) /
   [`history/lanes-2026-12.md`](history/lanes-2026-12.md)；更早日志窗口见 §4 历史区。
-- **[`handoff-2026-12-01.md`](handoff-2026-12-01.md)** — **最新交接**（换 agent 用；
-  `.lake` 换位后基线 / 标准命令 / 当日战果 / 新雷区）。旧 handoff 见 §4 历史区。
+- **[`handoff-2026-12-07.md`](handoff-2026-12-07.md)** — **最新交接**（2026-12-07）：
+  GitHub issues #1–#3 结论、T11 `2_2_2` W1–W3/perfopt/压缩、T11 direct/rest35/GLF
+  近况、下一步与缺口；数字以 pq 为准。旧 handoff（2026-12-01 等）见 §4 历史区。
 - [`nli-campaign.md`](nli-campaign.md) — **LIVE** nli* 非线性债族级路线导航
   （当前路线表、已验证负结果/不要重复路线、公共工具、下一道闸、证据索引；
   实时数字只引用 pq；2026-12-03 重组前全文见 §4 历史区）。

@@ -252,6 +252,12 @@ y4 ≤ 2hminus；前者 y2 下界 2.001 其余 ≤2hminus）。sharp v2 的闭�
 `GLFVCVK4 + GLFVCVK4a` 是 `gamma_qx_hypl`（`merge_ineq.hl:5022-5025`）。
 ⇒ 缺口是 **case 树生成 + 5 个盒的 root 对齐**，不是未知数学。
 
+> **ERRATA 2026-12-07（GLF 逐行对账）**：上表/账本的 `GLFVCVK4` 5 条 pass 叶合计
+> **406,806 有误**；逐行和 = **395,042**（azure 去重）/394,987（atan2），925 语句精确。
+> `Split[...]` 已解码：索引 i↔y_{i+1}、切点 y=2h0=2.52，盒数 2^|Split| =
+> 64/4/8/2/4 = **82**，82/82 ⊂ bank 盒、0 gap；详见
+> `~/c17_backup/lane_snapshots/t11-glfvcvk4-scout-w1/GLFVCVK4-PLAN.md`。
+
 **其余 30 条的构造深度分档**（证据见 §2.2）：
 
 - **有专用 kit + 部分桥（18）**：FHB 2（`FhbSeamKit6`/`FhbHybridBridge`/`FhbEtaCurve`）、
