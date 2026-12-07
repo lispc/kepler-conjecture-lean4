@@ -46,10 +46,10 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
 | sound m_taylor / packed 端到端（tag 11 + `pCheckFuseTP`） | 42 抽样叶**全过**（含最紧 −1.69e-4）；main **6.66 s** / c **0.63 s** / s ≤0.1 s；树 ≈ **9.5 h ≈ 4.8×**（实测 `t11-222-perfprobe-w1`） | OVER-BAND（实测） |
 | 同上 + 符号分派乘 + 对称 Hessian（**已落库 `bf3a1db90`**） | 42 叶 **42/42**（自跑闸，零 error）；main **3.765 s** / c **0.352 s** / s 0.083 s；全树 ≈ **5.38 h ≈ 2.72×**；`pCheckFuseSym_validA` 标准三、零 sorryAx | **WITHIN-BAND（已证明化）** |
 | W2 全树端到端（8,530/8,530，落库 `pCheckFuseSym`） | **TREE2-OK**：8,530/8,530、0 失败/0 error/0 sorryAx；纯 kernel 19,347 s = **2.72×**；check wall 20,796 s = 2.92×（含 231 import ≈1,041 s）；data wall 3,183 s；**全流程 23,979 s = 6.66 h = 3.37×** | **纯检查器 WITHIN-BAND；端到端 OVER-BAND（ERRATA）** |
-| W3 全交付 354 模块（`t11-222-land-w1` P2/P3） | 8,530/8,530、55 RT + `P2Top` 全绿；`P2Top.mainEstimate_7550003505_2_2_2_proved` axioms 标准三；岛协议 101.9 s/14.0 GB；`patch-P3.diff` 43.45 MB/355 文件 apply-check PASS；纯 kernel **2.99–3.25×**、端到端 **31,014 s = 8.62 h = 4.36×** | **OVER-BAND（待用户明批，不落库）** |
+| W3 全交付 354 模块（`t11-222-land-w1` P2/P3） | 8,530/8,530、55 RT + `P2Top` 全绿；`P2Top.mainEstimate_7550003505_2_2_2_proved` axioms 标准三；岛协议 101.9 s/14.0 GB；`patch-P3.diff` 43.45 MB/355 文件 apply-check PASS；纯 kernel **2.99–3.25×**、端到端 **31,014 s = 8.62 h = 4.36×** | **已落库 `015f71cf5`（2026-12-07 用户选 B：W3+perfopt+perfopt2 全栈，3.45–3.50×；SORRIED 366→365；主池 365/365 rc=0 + 亲跑 axioms 标准三）** |
 | perfopt X checker（`t11-222-perfopt-w1`） | 5 X 模块 + 232 叶模块；`ss` 主叶 kernel −6.5%、叶批 wall −6%、端到端 **29.4 ks = 4.13×**；+`perfopt_guards.py` **27.2 ks = 3.83×**；仍 >3× | **PERF-NO-GO / PARTIAL；不落库** |
-| perfopt2（`t11-222-perfopt2-w1`，收线 2026-12-07） | `PERF2-CONDITIONAL`：`dMul`-常量退化**真证 GO**（`PackedJetConst`+`pRuleSymK`，主叶 kernel −10.5%/c135 −25.4%，125 叶全过）；RT/CT `dxp` **NO-GO**（kernel 证书算术归约非 elaboration，≥20% 闸 FAIL）；全树投影 **24.5–24.9 ks = 3.45–3.50×**，距 ≤3× 差 ≈3.2–3.5 ks 无已知 sound 杠杆；**ERRATA：perfopt guards 脚本括号 bug ⇒ 3.83× 口径存疑** | **≤3× 线关闭（当前方法下）；落库菜单 4.36× vs 3.45–3.50× 待明批** |
-| 压缩（`t11-222-srccompact-w1`） | `patch-P3-compact.diff` **253,724 行（−61.7%）**；leaf −61.0%、RT −84.1%；pilot s45+RT26 全绿；S2 暂停 17/287 后按 rebase 只跑 pilot | **待 perfopt2；不落库** |
+| perfopt2（`t11-222-perfopt2-w1`，收线 2026-12-07） | `PERF2-CONDITIONAL`：`dMul`-常量退化**真证 GO**（`PackedJetConst`+`pRuleSymK`，主叶 kernel −10.5%/c135 −25.4%，125 叶全过）；RT/CT `dxp` **NO-GO**（kernel 证书算术归约非 elaboration，≥20% 闸 FAIL）；全树投影 **24.5–24.9 ks = 3.45–3.50×**，距 ≤3× 差 ≈3.2–3.5 ks 无已知 sound 杠杆；**ERRATA：perfopt guards 脚本括号 bug ⇒ 3.83× 口径存疑** | **用户选 B 并随 W3 一并落库（`015f71cf5`，3.45–3.50×）；≤3× 线当前方法关闭** |
+| 压缩（`t11-222-srccompact-w1`） | **K pilot PASS**：A-K 253,952（−61.7%）/B-K 288,072（−56.6%），231 批/8,530 叶逐语句等价 0 failures，RT/CT sha 同（无需 rebase）；同-checker A/B guards **wall −52%/user −84%**；B-K s45 −83.8%、RT26 −62.2% | **交付 = W3-B commit 后以 `src_k_guard/` 231 `P2L*`+55 `P2RT*` 替换已落库文件**；替换重编进行中（23/287，待 pRuleX 后接回），`patch-P3-compact.diff` 转历史归档 |
 | H1：sqrt/atan Hessian 为主因 | 407 节点 qmul36 124,926；e36 78,660（63.0%）；transcendental e36 仅 **15.5%**，全删只省 **1.18×**；HOL `dummy_ddf` 只在不可达 mono/convex 路径 | **NO-GO** |
 | H2：修 `oMul` → root 转正 | c135 精确盒梯度一阶界 **−13.68 < 0**，任何 sound 一阶乘法救不了；首宽 >2× 节点是 **add 43**（非 mul）；sound 一阶细分树 ≈24.4k 叶 / **5.95×** | **NO-GO** |
 | H3：HOL 0.742 s 拆 search/checker | azure 只印 `total_time`，`formal_verification_time` 未打印 | **UNRESOLVED** |
@@ -91,7 +91,7 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
 
 ## 6. 在飞与下一道闸
 
-**在飞（2026-12-07）**：W1 已落库 `bf3a1db90`（2.72× 纯检查器）；W2 `TREE2-OK`（8,530/8,530；端到端 3.37×）；W3 `P2-OK`+`P3-OK`（4.36× OVER-BAND，未落库）；perfopt 4.13×（+guards 3.83× 口径因脚本 bug 存疑，不落库）；perfopt2 收线 `PERF2-CONDITIONAL`（`dMul` 真证 GO、`dxp` NO-GO；全栈投影 **3.45–3.50×**，≤3× 关闭）；压缩 pilot 半绿（A 4/4 且 CPU ≤ 基线），等 perfopt2 结果后再议全量；cayley/geom gap 收线 `CG-GO`（专用 5,276 叶 vs 通用 100k）。**W3 落库菜单待明批：4.36× 原版 vs 3.45–3.50× 全栈。**
+**在飞（2026-12-07）**：W1 已落库 `bf3a1db90`（2.72× 纯检查器）；W2 `TREE2-OK`（8,530/8,530；端到端 3.37×）；W3 `P2-OK`+`P3-OK`（4.36× OVER-BAND，未落库）；perfopt 4.13×（+guards 3.83× 口径因脚本 bug 存疑，不落库）；perfopt2 收线 `PERF2-CONDITIONAL`（`dMul` 真证 GO、`dxp` NO-GO；全栈投影 **3.45–3.50×**，≤3× 关闭）；压缩 pilot 半绿（A 4/4 且 CPU ≤ 基线），等 perfopt2 结果后再议全量；cayley/geom gap 收线 `CG-GO`（专用 5,276 叶 vs 通用 100k）。**W3 已按用户选 B 落库（`015f71cf5`，3.45–3.50× 全栈，SORRIED 366→365）；压缩 B-K 替换续跑中（23/287）。**
 
 **下一道闸（按顺序）**
 
@@ -100,7 +100,7 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
    C1 切片 / `hfoldPS : rfl`（N=407）/ `checkNLI6` tag-11 单价 / 参数化批 RSS。参数化证书
    每叶仅 **84 QR** 变化；231 叶批 + 128 基建 ≈ 359 模块；内核 6.9–10.6 h、墙钟 4–6 h
    （2 主+1 副；main RSS 8.9 GB）。回落：C1 卡死 ⇒ 仅 c+s（42.6%）可闭，main 须明批 16.6×。
-   **2026-12-07 更新**：P2/P3 全绿（8,530/8,530、55 RT+`P2Top`、岛协议 101.9 s/14.0 GB、亲跑 axioms 标准三、apply-check PASS）；端到端 **31,014 s = 4.36× OVER-BAND**，待用户明批后落库；不自行 commit。
+   **2026-12-07 更新**：P2/P3 全绿后用户选 B（W3+perfopt+perfopt2 全栈）→ **已落库 `015f71cf5`**（主池 365/365 rc=0、亲跑 axioms 标准三、端到端 3.45–3.50×）；压缩 B-K 替换为后续交付（重编中）。
 1. **Batch B `cayleytr`**（1 债，~300 行，复用 `cayleytr0`/`LocalAuto22Close`）；`2x` 等 `3665919985` 成对。
 2. **零 Lean `t11-boxb-emitter-w1`**：10 条 Box B 的 T11Pilot 生成器（mud/flat），为 Batch A 铺路。
 3. **40 直挂重定价**：census 4.0× 是粗估（21/41 占位）；按 §3 的“HOL 算法 + 单叶成本”方法逐件定价，再决定 Batch A/C。
@@ -122,7 +122,7 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
 - `t11-222-packed-muls-w1`（2026-12-06 规则降本落库 `bf3a1db90`：3 模块 753 行 + 42 叶闸 + PARITY CARD；`pCheckFuseSym` main 3.765 s）
 - `t11-222-tree2-w1`（2026-12-06 全树 8,530/8,530 `TREE2-OK` + 端到端价：纯 kernel 2.72× / check wall 2.92× / data 3,183 s / 总 3.37×；`TREE2.md`、`out/leaf_results.tsv`、`out/summary.json`）
 - `t11-222-debtclose-audit-w1`（2026-12-06 W3 施工图 `PLAN-CONDITIONAL`：C1–C4 桥 ~880 行、84 QR/叶、359 模块、6.9–10.6 h 内核）
-- `t11-222-land-w1`（2026-12-06 P0 落库 `96051585a`；2026-12-07 P2/P3 交付：8,530/8,530、55 RT+`P2Top` 全绿、`patch-P3.diff` 43.45 MB/355 文件 apply-check PASS、端到端 31,014 s = 4.36× 待明批；快照含 `DELIVERY-P2.md`）
+- `t11-222-land-w1`（2026-12-06 P0 落库 `96051585a`；2026-12-07 P2/P3 交付后**全栈落库 `015f71cf5`**（3.45–3.50×，SORRIED 366→365）；快照含 `DELIVERY-P2.md`）
 - `t11-222-perfopt-w1`（2026-12-07 X checker 降本：`patch-perf.diff` 5 X + 232 叶；4.13×，+guards 3.83×；`PERF-REPORT.md`）
 - `t11-222-perfopt2-w1`（2026-12-07 在飞：`dMul`-常量退化 + RT/CT `dxp`，争 ≤3×）
 - `t11-222-srccompact-w1`（2026-12-07 源码压缩：`patch-P3-compact.diff` 253,724 行/−61.7%；pilot；`REBASE-PLAN.md`）
