@@ -23,7 +23,9 @@
   M4 结构化稀疏 Hessian、全 333 箱扫描、Lean soundness、内核降本 A/B、
   当前 Dyadic 生产链、负结果与剩余根桥/量产缺口（2026-12-04）。
 - [`hol-float-vs-exact.md`](hol-float-vs-exact.md) — **技术说明（2026-12-07）**：
-  HOL Flyspeck 的浮点区间为什么 sound（形式侧全在 `:real`、浮点=二进有理、运行时被已证引理背书）、
+  HOL Flyspeck 的浮点区间为什么 sound（形式侧全在 `:real`、浮点=base-200 截断浮点
+  （LCF 规则+预证定理表+`arith_cache`，非硬件指令；2026-12-07 per issue#4 修订）、
+  运行时被已证引理背书）、
   我方精确有理 kernel 重查贵几十倍的代价拆解、三条追平路线与 §7.3 接口（`file:line` 证据索引）。
 - [`nli-ox.md`](nli-ox.md) — **Ox 专题**：107 γ4 子债 + 42 rest/Tsk、
   RIBCYXU 9 析取/aware、WKGUESB、值 DAG/S2a/x-space/m_taylor 路线、
