@@ -24,6 +24,7 @@ import Kepler.Nli.Banks.Cell3.NliSqrt8  -- nliCell3QZECFICwt0sqrt8 真证（cell
 import Kepler.Nli.Banks.Rest.NliQitnpea  -- nliRestQITNPEA4003532128a 纯代数真证（qitnpea-w1）
 import Kepler.Nli.Banks.Cell3.W1DCAssemblyFinal  -- nliCell3QZECFICwt1 真证（wt1 D1=221 DC 证书组装，2026-11-26）
 import Kepler.Nli.Assembly.NliKcblrqcSplit
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot755.P2Top
 -- wt0 银行落地（wt0-land-432-w1，2026-11-30）：8 cell 全量证书树（cell0 + 7 sib，
 -- w-form t>1 DEF-FIX 后 cell2/4/5/6/7 无假设）+ R1 公式桥 + 八盒覆盖，
 -- 无假设 `Wt0Sib7.nliCell3QZECFICwt0_uncond : bank_QZECFICwt0`（标准三、零 sorryAx）。
@@ -3986,7 +3987,8 @@ theorem nliT11_7550003505_2_2_4 : mainEstimate_7550003505_2_2_4 := sorry
 theorem nliT11_7550003505_2_2_3 : mainEstimate_7550003505_2_2_3 := sorry
 
 /-- mainEstimate 支 45/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_2_2_2 : mainEstimate_7550003505_2_2_2 := sorry
+theorem nliT11_7550003505_2_2_2 : mainEstimate_7550003505_2_2_2 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot755.P2Top.mainEstimate_7550003505_2_2_2_proved
 
 /-- mainEstimate 支 46/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7550003505_1_4_4 : mainEstimate_7550003505_1_4_4 := sorry
