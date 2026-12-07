@@ -37,6 +37,13 @@
 | **4. 接线** | `lpArchiveCertificates_of_cover` → `lpArchiveCertificatesDebt`；hLP 闭合（SORRIED 367→366） | 需 3a + 3b + 桥 | 接线 + `#print axioms`；117 LP 子债仍属 NLI |
 | **5. Kc** | `QuadIneqBridge`（125 行/4 定理）q3/q4 均值 + R0_0_4/0_5 接线形；16 essential + 26 v10 LP 原子 + `3287695934` | 落库；Kc 闭合 0，受 LP 原子 gate | LP 供给后接 Kc |
 
+> **189 infeasible（`LPLeafInfeas00`）ERRATA（2026-12-08 `lp-infeas-scoping-w1`）**：189 条
+> 自 `7ba6b5b7b`（2026-10-17）起**已内核真闭**（转发 `T<…>.rowCore/row_check`，0 sorry；
+> `lpAllInfeas00` 标准三；dense 重编 3.1 CPU·h/4.52 GB olean，OVER-BAND ≈47×）。
+> 真实剩余 = L1 记录 pin / L2 语义桥 / L3 全局接线（唯一消费者 `LPAll.lean` 在
+> `lean/legacy/`）；路线 C（复用 TermX/farkasCheckSp 等）目标 **0.1–0.4 CPU·h WITHIN-BAND**，
+> gate payload ≤0.5 s / sound ≤30 s（详见 pq §8 与快照 `lp-infeas-scoping-w1`）。
+
 **成本账（2026-12-05 实测/审计，详见 §3）**：hLP **增量 88.133 CPU·h**
 （pin 88.0 + assembly 0.132；2 lanes 44 h / 3 lanes 29 h wall）；
 加已花 checker 53.0 + infeasible 3.1 + M-05 已跑 30.3 = **144.2 CPU·h**。
