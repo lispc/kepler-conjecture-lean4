@@ -37,3 +37,7 @@ pipeline/interval/bb_arb
 pipeline/interval/out/cert/
 lean/scripts/planarity.hl
 pipeline/interval/out/prod549/
+
+# M-05 pin 生成物（42,889 个 T*.lean，1.4 GB）：generator + manifest 在 lean/scripts/m05/，
+# tar 在快照；同目录 PinKit.lean 是 tracked 源码，不受影响。
+lean/Kepler/LP/M05/T*.lean

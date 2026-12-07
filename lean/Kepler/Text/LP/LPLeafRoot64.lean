@@ -8,1263 +8,1514 @@
   闭合 = LP 重跑产物模块（`socert.py --col-major` 形，PilotCM204880136538
   在库样板）转发；语义核心与退化防线见 `Kepler.Text.LP.LPCert`。
 -/
+
 import Kepler.Text.LP.LPIds
+import Kepler.Text.LP.LPSchema
+import Kepler.LP.M05.T149379701867t0000
+import Kepler.LP.M05.T117601552360t0000
+import Kepler.LP.M05.T215561803855t0000
+import Kepler.LP.M05.T229561957004t0000
+import Kepler.LP.M05.T138768937428t0000
+import Kepler.LP.M05.T248516555464t0000
+import Kepler.LP.M05.T95088664785t0000
+import Kepler.LP.M05.T223328530653t0000
+import Kepler.LP.M05.T42692727561t0000
+import Kepler.LP.M05.T1110649580t0000
+import Kepler.LP.M05.T240965573069t0000
+import Kepler.LP.M05.T74819722170t0000
+import Kepler.LP.M05.T19712704873t0000
+import Kepler.LP.M05.T243301412886t0000
+import Kepler.LP.M05.T127773183635t0000
+import Kepler.LP.M05.T63753474512t0000
+import Kepler.LP.M05.T226138487986t0000
+import Kepler.LP.M05.T102873339585t0000
+import Kepler.LP.M05.T238193202148t0000
+import Kepler.LP.M05.T188862748463t0000
+import Kepler.LP.M05.T65653701586t0000
+import Kepler.LP.M05.T64780270052t0000
+import Kepler.LP.M05.T65759907937t0000
+import Kepler.LP.M05.T125836197092t0000
+import Kepler.LP.M05.T38157961633t0000
+import Kepler.LP.M05.T176312131071t0000
+import Kepler.LP.M05.T167804191447t0000
+import Kepler.LP.M05.T103686053254t0000
+import Kepler.LP.M05.T132677386941t0000
+import Kepler.LP.M05.T207715976265t0000
+import Kepler.LP.M05.T138929160576t0000
+import Kepler.LP.M05.T218231491808t0000
+import Kepler.LP.M05.T220038394257t0000
+import Kepler.LP.M05.T21788728064t0000
+import Kepler.LP.M05.T217295620627t0000
+import Kepler.LP.M05.T7317529177t0000
+import Kepler.LP.M05.T119020885694t0000
+import Kepler.LP.M05.T70380028340t0000
+import Kepler.LP.M05.T143591285859t0000
+import Kepler.LP.M05.T23042268304t0000
+import Kepler.LP.M05.T18465689644t0000
+import Kepler.LP.M05.T86406339734t0000
+import Kepler.LP.M05.T62663920022t0000
+import Kepler.LP.M05.T142067704893t0000
+import Kepler.LP.M05.T167731325031t0000
+import Kepler.LP.M05.T22038235454t0000
+import Kepler.LP.M05.T52402183172t0000
+import Kepler.LP.M05.T39020323722t0000
+import Kepler.LP.M05.T113000418972t0000
+import Kepler.LP.M05.T89309347775t0000
+import Kepler.LP.M05.T242075507361t0000
+import Kepler.LP.M05.T146719685633t0000
+import Kepler.LP.M05.T145077819367t0000
+import Kepler.LP.M05.T41394143978t0000
+import Kepler.LP.M05.T201033993081t0000
+import Kepler.LP.M05.T247810235908t0000
+import Kepler.LP.M05.T148500593304t0000
+import Kepler.LP.M05.T90551330049t0000
+import Kepler.LP.M05.T128840045893t0000
+import Kepler.LP.M05.T138298228943t0000
+import Kepler.LP.M05.T199888979652t0000
+import Kepler.LP.M05.T76223942428t0000
+import Kepler.LP.M05.T10034667184t0000
+import Kepler.LP.M05.T160228795137t0000
+import Kepler.LP.M05.T181664464852t0000
+import Kepler.LP.M05.T8905798145t0000
+import Kepler.LP.M05.T49256949604t0000
+import Kepler.LP.M05.T72424092895t0000
+import Kepler.LP.M05.T162795839753t0000
+import Kepler.LP.M05.T158091721711t0000
+import Kepler.LP.M05.T192778932612t0000
+import Kepler.LP.M05.T122233333521t0000
+import Kepler.LP.M05.T188058646912t0000
+import Kepler.LP.M05.T67561199155t0000
+import Kepler.LP.M05.T240873043076t0000
+import Kepler.LP.M05.T77699268690t0000
+import Kepler.LP.M05.T158939578534t0000
+import Kepler.LP.M05.T64431482586t0000
+import Kepler.LP.M05.T59558746003t0000
+import Kepler.LP.M05.T180382289535t0000
+import Kepler.LP.M05.T224325018622t0000
+import Kepler.LP.M05.T184733132436t0000
+import Kepler.LP.M05.T88372906846t0000
+import Kepler.LP.M05.T63978837312t0000
+import Kepler.LP.M05.T126806520949t0000
+import Kepler.LP.M05.T107565081048t0000
+import Kepler.LP.M05.T63647556810t0000
+import Kepler.LP.M05.T132579431898t0000
+import Kepler.LP.M05.T143457509160t0000
+import Kepler.LP.M05.T192518031588t0000
+import Kepler.LP.M05.T186671765162t0000
+import Kepler.LP.M05.T213688198779t0000
+import Kepler.LP.M05.T70543773477t0000
+import Kepler.LP.M05.T164242284568t0000
+import Kepler.LP.M05.T228946315778t0000
+import Kepler.LP.M05.T246475011146t0000
+import Kepler.LP.M05.T116329804031t0000
+import Kepler.LP.M05.T226840499665t0000
+import Kepler.LP.M05.T122965558120t0000
+import Kepler.LP.M05.T188171934801t0000
+import Kepler.LP.M05.T24161751378t0000
+import Kepler.LP.M05.T19982071009t0000
+import Kepler.LP.M05.T160433578321t0000
+import Kepler.LP.M05.T166924696807t0000
+import Kepler.LP.M05.T168290028232t0000
+import Kepler.LP.M05.T57699628829t0000
+import Kepler.LP.M05.T183458256385t0000
+import Kepler.LP.M05.T64293201474t0000
+import Kepler.LP.M05.T152692239311t0000
+import Kepler.LP.M05.T154705296605t0000
+import Kepler.LP.M05.T19245568743t0000
+import Kepler.LP.M05.T85864587402t0000
+import Kepler.LP.M05.T41418224412t0000
+import Kepler.LP.M05.T118894897845t0000
+import Kepler.LP.M05.T44084177118t0000
+import Kepler.LP.M05.T171655837816t0000
+import Kepler.LP.M05.T185817539533t0000
+import Kepler.LP.M05.T76690794087t0000
+import Kepler.LP.M05.T203133292436t0000
+import Kepler.LP.M05.T203881227689t0000
+import Kepler.LP.M05.T140103713110t0000
+import Kepler.LP.M05.T191959958607t0000
+import Kepler.LP.M05.T143562647107t0000
+import Kepler.LP.M05.T241153487811t0000
+import Kepler.LP.M05.T119818136442t0000
+import Kepler.LP.M05.T87673843632t0000
+import Kepler.LP.M05.T21488155631t0000
+import Kepler.LP.M05.T149068574156t0000
+import Kepler.LP.M05.T249742243517t0000
+import Kepler.LP.M05.T173446817582t0000
+import Kepler.LP.M05.T170855889219t0000
+import Kepler.LP.M05.T203293294197t0000
+import Kepler.LP.M05.T211116783753t0000
+import Kepler.LP.M05.T1204521548t0000
+import Kepler.LP.M05.T182976252287t0000
+import Kepler.LP.M05.T218615967199t0000
+import Kepler.LP.M05.T200645229518t0000
+import Kepler.LP.M05.T177548225398t0000
+import Kepler.LP.M05.T55736185960t0000
+import Kepler.LP.M05.T230362455355t0000
+import Kepler.LP.M05.T133490548252t0000
+import Kepler.LP.M05.T41276722559t0000
+import Kepler.LP.M05.T175160498851t0000
+import Kepler.LP.M05.T215956934905t0000
+import Kepler.LP.M05.T132443487529t0000
+import Kepler.LP.M05.T176708416947t0000
+import Kepler.LP.M05.T85195639688t0000
+import Kepler.LP.M05.T154148180048t0000
+import Kepler.LP.M05.T212267400691t0000
+import Kepler.LP.M05.T137943406596t0000
+import Kepler.LP.M05.T206561605763t0000
+import Kepler.LP.M05.T89641716299t0000
+import Kepler.LP.M05.T61220810688t0000
+import Kepler.LP.M05.T197469997216t0000
+import Kepler.LP.M05.T129795694710t0000
+import Kepler.LP.M05.T182542660706t0000
+import Kepler.LP.M05.T8216399721t0000
+import Kepler.LP.M05.T230903171885t0000
+import Kepler.LP.M05.T9020462204t0000
+import Kepler.LP.M05.T131511560694t0000
+import Kepler.LP.M05.T187185707925t0000
+import Kepler.LP.M05.T133825930856t0000
+import Kepler.LP.M05.T237639924612t0000
+import Kepler.LP.M05.T103297116105t0000
+import Kepler.LP.M05.T63293537704t0000
+import Kepler.LP.M05.T871918850t0000
+import Kepler.LP.M05.T73348566099t0000
+import Kepler.LP.M05.T56418707640t0000
+import Kepler.LP.M05.T149830960734t0000
+import Kepler.LP.M05.T218338257110t0000
+import Kepler.LP.M05.T198246620064t0000
+import Kepler.LP.M05.T18440034042t0000
+import Kepler.LP.M05.T89991238270t0000
+import Kepler.LP.M05.T246820756233t0000
+import Kepler.LP.M05.T137004332854t0000
+import Kepler.LP.M05.T27390950371t0000
+import Kepler.LP.M05.T40266694875t0000
+import Kepler.LP.M05.T156660577702t0000
+import Kepler.LP.M05.T76976920609t0000
+import Kepler.LP.M05.T240929245810t0000
+import Kepler.LP.M05.T34957863318t0000
+import Kepler.LP.M05.T47702296303t0000
+import Kepler.LP.M05.T203324896396t0000
+import Kepler.LP.M05.T210370935662t0000
+import Kepler.LP.M05.T63455462211t0000
+import Kepler.LP.M05.T129707539741t0000
+import Kepler.LP.M05.T155300522408t0000
+import Kepler.LP.M05.T158418049152t0000
+import Kepler.LP.M05.T26167222049t0000
+import Kepler.LP.M05.T205793450792t0000
+import Kepler.LP.M05.T203529381307t0000
+import Kepler.LP.M05.T107100136889t0000
+import Kepler.LP.M05.T46682677752t0000
+import Kepler.LP.M05.T223257353253t0000
+import Kepler.LP.M05.T66288272739t0000
+import Kepler.LP.M05.T112189305441t0000
+import Kepler.LP.M05.T196810245191t0000
+import Kepler.LP.M05.T81788969015t0000
+import Kepler.LP.M05.T107070923385t0000
+import Kepler.LP.M05.T10805166815t0000
+import Kepler.LP.M05.T173199483083t0000
+import Kepler.LP.M05.T242830446699t0000
+import Kepler.LP.M05.T58398793283t0000
+import Kepler.LP.M05.T208514235438t0000
+import Kepler.LP.M05.T66566107991t0000
+import Kepler.LP.M05.T29955402706t0000
+import Kepler.LP.M05.T57160417840t0000
+import Kepler.LP.M05.T241277270595t0000
+import Kepler.LP.M05.T186037158664t0000
+import Kepler.LP.M05.T90828820751t0000
+import Kepler.LP.M05.T213649926087t0000
+import Kepler.LP.M05.T2851194776t0000
+import Kepler.LP.M05.T8326346965t0000
+import Kepler.LP.M05.T250547764798t0000
+import Kepler.LP.M05.T178371379412t0000
+import Kepler.LP.M05.T103351013913t0000
+import Kepler.LP.M05.T51688112493t0000
+import Kepler.LP.M05.T128274182937t0000
+import Kepler.LP.M05.T162424475240t0000
+import Kepler.LP.M05.T101703743561t0000
+import Kepler.LP.M05.T59237429898t0000
+import Kepler.LP.M05.T161240454642t0000
+import Kepler.LP.M05.T13750302810t0000
+import Kepler.LP.M05.T168111619192t0000
+import Kepler.LP.M05.T194928154271t0000
+import Kepler.LP.M05.T82237969472t0000
+import Kepler.LP.M05.T132900397800t0000
+import Kepler.LP.M05.T160623770571t0000
+import Kepler.LP.M05.T62847799940t0000
+import Kepler.LP.M05.T132947300545t0000
+import Kepler.LP.M05.T152310885790t0000
+import Kepler.LP.M05.T72487696862t0000
+import Kepler.LP.M05.T200928291354t0000
+import Kepler.LP.M05.T113389301060t0000
+import Kepler.LP.M05.T127214513249t0000
+import Kepler.LP.M05.T121668932205t0000
+import Kepler.LP.M05.T55187838725t0000
+import Kepler.LP.M05.T32950233569t0000
+import Kepler.LP.M05.T237372414187t0000
+import Kepler.LP.M05.T24299355407t0000
+import Kepler.LP.M05.T59460696818t0000
+import Kepler.LP.M05.T27429384801t0000
+import Kepler.LP.M05.T211024728936t0000
+import Kepler.LP.M05.T229131175592t0000
+import Kepler.LP.M05.T173125730475t0000
+import Kepler.LP.M05.T202724030187t0000
+import Kepler.LP.M05.T181709711202t0000
+import Kepler.LP.M05.T181100343973t0000
+import Kepler.LP.M05.T127983922090t0000
+import Kepler.LP.M05.T12753170031t0000
 set_option maxRecDepth 4096
 
 namespace Kepler.Text.LP
 
 /-- `149379701867_t0000`（easy_6#255）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT149379701867t0000 : LpTerminalCertified "149379701867_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T149379701867t0000` (packed .dat bound certificate). -/
+theorem lpT149379701867t0000 : LpTerminalCertifiedPinned "149379701867_t0000" :=
+  ⟨Kepler.LP.M05.T149379701867t0000.pin⟩
 
 /-- `117601552360_t0000`（easy_6#256）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT117601552360t0000 : LpTerminalCertified "117601552360_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T117601552360t0000` (packed .dat bound certificate). -/
+theorem lpT117601552360t0000 : LpTerminalCertifiedPinned "117601552360_t0000" :=
+  ⟨Kepler.LP.M05.T117601552360t0000.pin⟩
 
 /-- `215561803855_t0000`（easy_6#257）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT215561803855t0000 : LpTerminalCertified "215561803855_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T215561803855t0000` (packed .dat bound certificate). -/
+theorem lpT215561803855t0000 : LpTerminalCertifiedPinned "215561803855_t0000" :=
+  ⟨Kepler.LP.M05.T215561803855t0000.pin⟩
 
 /-- `229561957004_t0000`（easy_6#258）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT229561957004t0000 : LpTerminalCertified "229561957004_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T229561957004t0000` (packed .dat bound certificate). -/
+theorem lpT229561957004t0000 : LpTerminalCertifiedPinned "229561957004_t0000" :=
+  ⟨Kepler.LP.M05.T229561957004t0000.pin⟩
 
 /-- `138768937428_t0000`（easy_6#259）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT138768937428t0000 : LpTerminalCertified "138768937428_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T138768937428t0000` (packed .dat bound certificate). -/
+theorem lpT138768937428t0000 : LpTerminalCertifiedPinned "138768937428_t0000" :=
+  ⟨Kepler.LP.M05.T138768937428t0000.pin⟩
 
 /-- `248516555464_t0000`（easy_6#260）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT248516555464t0000 : LpTerminalCertified "248516555464_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T248516555464t0000` (packed .dat bound certificate). -/
+theorem lpT248516555464t0000 : LpTerminalCertifiedPinned "248516555464_t0000" :=
+  ⟨Kepler.LP.M05.T248516555464t0000.pin⟩
 
 /-- `95088664785_t0000`（easy_6#261）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT95088664785t0000 : LpTerminalCertified "95088664785_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T95088664785t0000` (packed .dat bound certificate). -/
+theorem lpT95088664785t0000 : LpTerminalCertifiedPinned "95088664785_t0000" :=
+  ⟨Kepler.LP.M05.T95088664785t0000.pin⟩
 
 /-- `223328530653_t0000`（easy_6#262）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT223328530653t0000 : LpTerminalCertified "223328530653_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T223328530653t0000` (packed .dat bound certificate). -/
+theorem lpT223328530653t0000 : LpTerminalCertifiedPinned "223328530653_t0000" :=
+  ⟨Kepler.LP.M05.T223328530653t0000.pin⟩
 
 /-- `42692727561_t0000`（easy_6#263）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT42692727561t0000 : LpTerminalCertified "42692727561_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T42692727561t0000` (packed .dat bound certificate). -/
+theorem lpT42692727561t0000 : LpTerminalCertifiedPinned "42692727561_t0000" :=
+  ⟨Kepler.LP.M05.T42692727561t0000.pin⟩
 
 /-- `1110649580_t0000`（easy_6#264）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT1110649580t0000 : LpTerminalCertified "1110649580_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T1110649580t0000` (packed .dat bound certificate). -/
+theorem lpT1110649580t0000 : LpTerminalCertifiedPinned "1110649580_t0000" :=
+  ⟨Kepler.LP.M05.T1110649580t0000.pin⟩
 
 /-- `240965573069_t0000`（easy_6#265）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT240965573069t0000 : LpTerminalCertified "240965573069_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T240965573069t0000` (packed .dat bound certificate). -/
+theorem lpT240965573069t0000 : LpTerminalCertifiedPinned "240965573069_t0000" :=
+  ⟨Kepler.LP.M05.T240965573069t0000.pin⟩
 
 /-- `74819722170_t0000`（easy_6#266）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT74819722170t0000 : LpTerminalCertified "74819722170_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T74819722170t0000` (packed .dat bound certificate). -/
+theorem lpT74819722170t0000 : LpTerminalCertifiedPinned "74819722170_t0000" :=
+  ⟨Kepler.LP.M05.T74819722170t0000.pin⟩
 
 /-- `19712704873_t0000`（easy_6#267）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT19712704873t0000 : LpTerminalCertified "19712704873_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T19712704873t0000` (packed .dat bound certificate). -/
+theorem lpT19712704873t0000 : LpTerminalCertifiedPinned "19712704873_t0000" :=
+  ⟨Kepler.LP.M05.T19712704873t0000.pin⟩
 
 /-- `243301412886_t0000`（easy_6#268）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT243301412886t0000 : LpTerminalCertified "243301412886_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T243301412886t0000` (packed .dat bound certificate). -/
+theorem lpT243301412886t0000 : LpTerminalCertifiedPinned "243301412886_t0000" :=
+  ⟨Kepler.LP.M05.T243301412886t0000.pin⟩
 
 /-- `127773183635_t0000`（easy_6#269）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT127773183635t0000 : LpTerminalCertified "127773183635_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T127773183635t0000` (packed .dat bound certificate). -/
+theorem lpT127773183635t0000 : LpTerminalCertifiedPinned "127773183635_t0000" :=
+  ⟨Kepler.LP.M05.T127773183635t0000.pin⟩
 
 /-- `63753474512_t0000`（easy_6#270）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT63753474512t0000 : LpTerminalCertified "63753474512_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T63753474512t0000` (packed .dat bound certificate). -/
+theorem lpT63753474512t0000 : LpTerminalCertifiedPinned "63753474512_t0000" :=
+  ⟨Kepler.LP.M05.T63753474512t0000.pin⟩
 
 /-- `226138487986_t0000`（easy_6#271）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT226138487986t0000 : LpTerminalCertified "226138487986_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T226138487986t0000` (packed .dat bound certificate). -/
+theorem lpT226138487986t0000 : LpTerminalCertifiedPinned "226138487986_t0000" :=
+  ⟨Kepler.LP.M05.T226138487986t0000.pin⟩
 
 /-- `102873339585_t0000`（easy_6#272）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT102873339585t0000 : LpTerminalCertified "102873339585_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T102873339585t0000` (packed .dat bound certificate). -/
+theorem lpT102873339585t0000 : LpTerminalCertifiedPinned "102873339585_t0000" :=
+  ⟨Kepler.LP.M05.T102873339585t0000.pin⟩
 
 /-- `238193202148_t0000`（easy_6#273）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT238193202148t0000 : LpTerminalCertified "238193202148_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T238193202148t0000` (packed .dat bound certificate). -/
+theorem lpT238193202148t0000 : LpTerminalCertifiedPinned "238193202148_t0000" :=
+  ⟨Kepler.LP.M05.T238193202148t0000.pin⟩
 
 /-- `188862748463_t0000`（easy_6#274）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT188862748463t0000 : LpTerminalCertified "188862748463_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T188862748463t0000` (packed .dat bound certificate). -/
+theorem lpT188862748463t0000 : LpTerminalCertifiedPinned "188862748463_t0000" :=
+  ⟨Kepler.LP.M05.T188862748463t0000.pin⟩
 
 /-- `65653701586_t0000`（easy_6#276）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT65653701586t0000 : LpTerminalCertified "65653701586_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T65653701586t0000` (packed .dat bound certificate). -/
+theorem lpT65653701586t0000 : LpTerminalCertifiedPinned "65653701586_t0000" :=
+  ⟨Kepler.LP.M05.T65653701586t0000.pin⟩
 
 /-- `64780270052_t0000`（easy_6#277）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT64780270052t0000 : LpTerminalCertified "64780270052_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T64780270052t0000` (packed .dat bound certificate). -/
+theorem lpT64780270052t0000 : LpTerminalCertifiedPinned "64780270052_t0000" :=
+  ⟨Kepler.LP.M05.T64780270052t0000.pin⟩
 
 /-- `65759907937_t0000`（easy_6#278）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT65759907937t0000 : LpTerminalCertified "65759907937_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T65759907937t0000` (packed .dat bound certificate). -/
+theorem lpT65759907937t0000 : LpTerminalCertifiedPinned "65759907937_t0000" :=
+  ⟨Kepler.LP.M05.T65759907937t0000.pin⟩
 
 /-- `125836197092_t0000`（easy_6#279）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT125836197092t0000 : LpTerminalCertified "125836197092_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T125836197092t0000` (packed .dat bound certificate). -/
+theorem lpT125836197092t0000 : LpTerminalCertifiedPinned "125836197092_t0000" :=
+  ⟨Kepler.LP.M05.T125836197092t0000.pin⟩
 
 /-- `38157961633_t0000`（easy_6#280）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT38157961633t0000 : LpTerminalCertified "38157961633_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T38157961633t0000` (packed .dat bound certificate). -/
+theorem lpT38157961633t0000 : LpTerminalCertifiedPinned "38157961633_t0000" :=
+  ⟨Kepler.LP.M05.T38157961633t0000.pin⟩
 
 /-- `176312131071_t0000`（easy_6#281）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT176312131071t0000 : LpTerminalCertified "176312131071_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T176312131071t0000` (packed .dat bound certificate). -/
+theorem lpT176312131071t0000 : LpTerminalCertifiedPinned "176312131071_t0000" :=
+  ⟨Kepler.LP.M05.T176312131071t0000.pin⟩
 
 /-- `167804191447_t0000`（easy_6#283）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT167804191447t0000 : LpTerminalCertified "167804191447_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T167804191447t0000` (packed .dat bound certificate). -/
+theorem lpT167804191447t0000 : LpTerminalCertifiedPinned "167804191447_t0000" :=
+  ⟨Kepler.LP.M05.T167804191447t0000.pin⟩
 
 /-- `103686053254_t0000`（easy_6#284）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT103686053254t0000 : LpTerminalCertified "103686053254_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T103686053254t0000` (packed .dat bound certificate). -/
+theorem lpT103686053254t0000 : LpTerminalCertifiedPinned "103686053254_t0000" :=
+  ⟨Kepler.LP.M05.T103686053254t0000.pin⟩
 
 /-- `132677386941_t0000`（easy_6#285）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT132677386941t0000 : LpTerminalCertified "132677386941_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T132677386941t0000` (packed .dat bound certificate). -/
+theorem lpT132677386941t0000 : LpTerminalCertifiedPinned "132677386941_t0000" :=
+  ⟨Kepler.LP.M05.T132677386941t0000.pin⟩
 
 /-- `207715976265_t0000`（easy_6#286）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT207715976265t0000 : LpTerminalCertified "207715976265_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T207715976265t0000` (packed .dat bound certificate). -/
+theorem lpT207715976265t0000 : LpTerminalCertifiedPinned "207715976265_t0000" :=
+  ⟨Kepler.LP.M05.T207715976265t0000.pin⟩
 
 /-- `138929160576_t0000`（easy_6#287）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT138929160576t0000 : LpTerminalCertified "138929160576_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T138929160576t0000` (packed .dat bound certificate). -/
+theorem lpT138929160576t0000 : LpTerminalCertifiedPinned "138929160576_t0000" :=
+  ⟨Kepler.LP.M05.T138929160576t0000.pin⟩
 
 /-- `218231491808_t0000`（easy_6#288）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT218231491808t0000 : LpTerminalCertified "218231491808_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T218231491808t0000` (packed .dat bound certificate). -/
+theorem lpT218231491808t0000 : LpTerminalCertifiedPinned "218231491808_t0000" :=
+  ⟨Kepler.LP.M05.T218231491808t0000.pin⟩
 
 /-- `220038394257_t0000`（easy_6#289）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT220038394257t0000 : LpTerminalCertified "220038394257_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T220038394257t0000` (packed .dat bound certificate). -/
+theorem lpT220038394257t0000 : LpTerminalCertifiedPinned "220038394257_t0000" :=
+  ⟨Kepler.LP.M05.T220038394257t0000.pin⟩
 
 /-- `21788728064_t0000`（easy_6#290）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT21788728064t0000 : LpTerminalCertified "21788728064_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T21788728064t0000` (packed .dat bound certificate). -/
+theorem lpT21788728064t0000 : LpTerminalCertifiedPinned "21788728064_t0000" :=
+  ⟨Kepler.LP.M05.T21788728064t0000.pin⟩
 
 /-- `217295620627_t0000`（easy_6#291）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT217295620627t0000 : LpTerminalCertified "217295620627_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T217295620627t0000` (packed .dat bound certificate). -/
+theorem lpT217295620627t0000 : LpTerminalCertifiedPinned "217295620627_t0000" :=
+  ⟨Kepler.LP.M05.T217295620627t0000.pin⟩
 
 /-- `7317529177_t0000`（easy_6#292）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT7317529177t0000 : LpTerminalCertified "7317529177_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T7317529177t0000` (packed .dat bound certificate). -/
+theorem lpT7317529177t0000 : LpTerminalCertifiedPinned "7317529177_t0000" :=
+  ⟨Kepler.LP.M05.T7317529177t0000.pin⟩
 
 /-- `119020885694_t0000`（easy_6#293）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT119020885694t0000 : LpTerminalCertified "119020885694_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T119020885694t0000` (packed .dat bound certificate). -/
+theorem lpT119020885694t0000 : LpTerminalCertifiedPinned "119020885694_t0000" :=
+  ⟨Kepler.LP.M05.T119020885694t0000.pin⟩
 
 /-- `70380028340_t0000`（easy_6#294）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT70380028340t0000 : LpTerminalCertified "70380028340_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T70380028340t0000` (packed .dat bound certificate). -/
+theorem lpT70380028340t0000 : LpTerminalCertifiedPinned "70380028340_t0000" :=
+  ⟨Kepler.LP.M05.T70380028340t0000.pin⟩
 
 /-- `143591285859_t0000`（easy_6#295）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT143591285859t0000 : LpTerminalCertified "143591285859_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T143591285859t0000` (packed .dat bound certificate). -/
+theorem lpT143591285859t0000 : LpTerminalCertifiedPinned "143591285859_t0000" :=
+  ⟨Kepler.LP.M05.T143591285859t0000.pin⟩
 
 /-- `23042268304_t0000`（easy_6#296）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT23042268304t0000 : LpTerminalCertified "23042268304_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T23042268304t0000` (packed .dat bound certificate). -/
+theorem lpT23042268304t0000 : LpTerminalCertifiedPinned "23042268304_t0000" :=
+  ⟨Kepler.LP.M05.T23042268304t0000.pin⟩
 
 /-- `18465689644_t0000`（easy_6#297）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT18465689644t0000 : LpTerminalCertified "18465689644_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T18465689644t0000` (packed .dat bound certificate). -/
+theorem lpT18465689644t0000 : LpTerminalCertifiedPinned "18465689644_t0000" :=
+  ⟨Kepler.LP.M05.T18465689644t0000.pin⟩
 
 /-- `86406339734_t0000`（easy_6#298）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT86406339734t0000 : LpTerminalCertified "86406339734_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T86406339734t0000` (packed .dat bound certificate). -/
+theorem lpT86406339734t0000 : LpTerminalCertifiedPinned "86406339734_t0000" :=
+  ⟨Kepler.LP.M05.T86406339734t0000.pin⟩
 
 /-- `62663920022_t0000`（easy_6#299）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT62663920022t0000 : LpTerminalCertified "62663920022_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T62663920022t0000` (packed .dat bound certificate). -/
+theorem lpT62663920022t0000 : LpTerminalCertifiedPinned "62663920022_t0000" :=
+  ⟨Kepler.LP.M05.T62663920022t0000.pin⟩
 
 /-- `142067704893_t0000`（easy_6#300）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT142067704893t0000 : LpTerminalCertified "142067704893_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T142067704893t0000` (packed .dat bound certificate). -/
+theorem lpT142067704893t0000 : LpTerminalCertifiedPinned "142067704893_t0000" :=
+  ⟨Kepler.LP.M05.T142067704893t0000.pin⟩
 
 /-- `167731325031_t0000`（easy_6#301）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT167731325031t0000 : LpTerminalCertified "167731325031_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T167731325031t0000` (packed .dat bound certificate). -/
+theorem lpT167731325031t0000 : LpTerminalCertifiedPinned "167731325031_t0000" :=
+  ⟨Kepler.LP.M05.T167731325031t0000.pin⟩
 
 /-- `22038235454_t0000`（easy_6#302）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT22038235454t0000 : LpTerminalCertified "22038235454_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T22038235454t0000` (packed .dat bound certificate). -/
+theorem lpT22038235454t0000 : LpTerminalCertifiedPinned "22038235454_t0000" :=
+  ⟨Kepler.LP.M05.T22038235454t0000.pin⟩
 
 /-- `52402183172_t0000`（easy_6#304）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT52402183172t0000 : LpTerminalCertified "52402183172_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T52402183172t0000` (packed .dat bound certificate). -/
+theorem lpT52402183172t0000 : LpTerminalCertifiedPinned "52402183172_t0000" :=
+  ⟨Kepler.LP.M05.T52402183172t0000.pin⟩
 
 /-- `39020323722_t0000`（easy_6#305）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT39020323722t0000 : LpTerminalCertified "39020323722_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T39020323722t0000` (packed .dat bound certificate). -/
+theorem lpT39020323722t0000 : LpTerminalCertifiedPinned "39020323722_t0000" :=
+  ⟨Kepler.LP.M05.T39020323722t0000.pin⟩
 
 /-- `113000418972_t0000`（easy_6#306）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT113000418972t0000 : LpTerminalCertified "113000418972_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T113000418972t0000` (packed .dat bound certificate). -/
+theorem lpT113000418972t0000 : LpTerminalCertifiedPinned "113000418972_t0000" :=
+  ⟨Kepler.LP.M05.T113000418972t0000.pin⟩
 
 /-- `89309347775_t0000`（easy_6#307）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT89309347775t0000 : LpTerminalCertified "89309347775_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T89309347775t0000` (packed .dat bound certificate). -/
+theorem lpT89309347775t0000 : LpTerminalCertifiedPinned "89309347775_t0000" :=
+  ⟨Kepler.LP.M05.T89309347775t0000.pin⟩
 
 /-- `242075507361_t0000`（easy_6#308）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT242075507361t0000 : LpTerminalCertified "242075507361_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T242075507361t0000` (packed .dat bound certificate). -/
+theorem lpT242075507361t0000 : LpTerminalCertifiedPinned "242075507361_t0000" :=
+  ⟨Kepler.LP.M05.T242075507361t0000.pin⟩
 
 /-- `146719685633_t0000`（easy_6#309）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT146719685633t0000 : LpTerminalCertified "146719685633_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T146719685633t0000` (packed .dat bound certificate). -/
+theorem lpT146719685633t0000 : LpTerminalCertifiedPinned "146719685633_t0000" :=
+  ⟨Kepler.LP.M05.T146719685633t0000.pin⟩
 
 /-- `145077819367_t0000`（easy_6#310）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT145077819367t0000 : LpTerminalCertified "145077819367_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T145077819367t0000` (packed .dat bound certificate). -/
+theorem lpT145077819367t0000 : LpTerminalCertifiedPinned "145077819367_t0000" :=
+  ⟨Kepler.LP.M05.T145077819367t0000.pin⟩
 
 /-- `41394143978_t0000`（easy_6#311）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT41394143978t0000 : LpTerminalCertified "41394143978_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T41394143978t0000` (packed .dat bound certificate). -/
+theorem lpT41394143978t0000 : LpTerminalCertifiedPinned "41394143978_t0000" :=
+  ⟨Kepler.LP.M05.T41394143978t0000.pin⟩
 
 /-- `201033993081_t0000`（easy_6#312）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT201033993081t0000 : LpTerminalCertified "201033993081_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T201033993081t0000` (packed .dat bound certificate). -/
+theorem lpT201033993081t0000 : LpTerminalCertifiedPinned "201033993081_t0000" :=
+  ⟨Kepler.LP.M05.T201033993081t0000.pin⟩
 
 /-- `247810235908_t0000`（easy_6#313）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT247810235908t0000 : LpTerminalCertified "247810235908_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T247810235908t0000` (packed .dat bound certificate). -/
+theorem lpT247810235908t0000 : LpTerminalCertifiedPinned "247810235908_t0000" :=
+  ⟨Kepler.LP.M05.T247810235908t0000.pin⟩
 
 /-- `148500593304_t0000`（easy_6#314）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT148500593304t0000 : LpTerminalCertified "148500593304_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T148500593304t0000` (packed .dat bound certificate). -/
+theorem lpT148500593304t0000 : LpTerminalCertifiedPinned "148500593304_t0000" :=
+  ⟨Kepler.LP.M05.T148500593304t0000.pin⟩
 
 /-- `90551330049_t0000`（easy_6#315）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT90551330049t0000 : LpTerminalCertified "90551330049_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T90551330049t0000` (packed .dat bound certificate). -/
+theorem lpT90551330049t0000 : LpTerminalCertifiedPinned "90551330049_t0000" :=
+  ⟨Kepler.LP.M05.T90551330049t0000.pin⟩
 
 /-- `128840045893_t0000`（easy_6#316）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT128840045893t0000 : LpTerminalCertified "128840045893_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T128840045893t0000` (packed .dat bound certificate). -/
+theorem lpT128840045893t0000 : LpTerminalCertifiedPinned "128840045893_t0000" :=
+  ⟨Kepler.LP.M05.T128840045893t0000.pin⟩
 
 /-- `138298228943_t0000`（easy_6#317）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT138298228943t0000 : LpTerminalCertified "138298228943_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T138298228943t0000` (packed .dat bound certificate). -/
+theorem lpT138298228943t0000 : LpTerminalCertifiedPinned "138298228943_t0000" :=
+  ⟨Kepler.LP.M05.T138298228943t0000.pin⟩
 
 /-- `199888979652_t0000`（easy_6#318）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT199888979652t0000 : LpTerminalCertified "199888979652_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T199888979652t0000` (packed .dat bound certificate). -/
+theorem lpT199888979652t0000 : LpTerminalCertifiedPinned "199888979652_t0000" :=
+  ⟨Kepler.LP.M05.T199888979652t0000.pin⟩
 
 /-- `76223942428_t0000`（easy_6#319）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT76223942428t0000 : LpTerminalCertified "76223942428_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T76223942428t0000` (packed .dat bound certificate). -/
+theorem lpT76223942428t0000 : LpTerminalCertifiedPinned "76223942428_t0000" :=
+  ⟨Kepler.LP.M05.T76223942428t0000.pin⟩
 
 /-- `10034667184_t0000`（easy_6#320）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT10034667184t0000 : LpTerminalCertified "10034667184_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T10034667184t0000` (packed .dat bound certificate). -/
+theorem lpT10034667184t0000 : LpTerminalCertifiedPinned "10034667184_t0000" :=
+  ⟨Kepler.LP.M05.T10034667184t0000.pin⟩
 
 /-- `160228795137_t0000`（easy_6#321）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT160228795137t0000 : LpTerminalCertified "160228795137_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T160228795137t0000` (packed .dat bound certificate). -/
+theorem lpT160228795137t0000 : LpTerminalCertifiedPinned "160228795137_t0000" :=
+  ⟨Kepler.LP.M05.T160228795137t0000.pin⟩
 
 /-- `181664464852_t0000`（easy_6#322）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT181664464852t0000 : LpTerminalCertified "181664464852_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T181664464852t0000` (packed .dat bound certificate). -/
+theorem lpT181664464852t0000 : LpTerminalCertifiedPinned "181664464852_t0000" :=
+  ⟨Kepler.LP.M05.T181664464852t0000.pin⟩
 
 /-- `8905798145_t0000`（easy_6#323）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT8905798145t0000 : LpTerminalCertified "8905798145_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T8905798145t0000` (packed .dat bound certificate). -/
+theorem lpT8905798145t0000 : LpTerminalCertifiedPinned "8905798145_t0000" :=
+  ⟨Kepler.LP.M05.T8905798145t0000.pin⟩
 
 /-- `49256949604_t0000`（easy_6#324）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT49256949604t0000 : LpTerminalCertified "49256949604_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T49256949604t0000` (packed .dat bound certificate). -/
+theorem lpT49256949604t0000 : LpTerminalCertifiedPinned "49256949604_t0000" :=
+  ⟨Kepler.LP.M05.T49256949604t0000.pin⟩
 
 /-- `72424092895_t0000`（easy_6#325）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT72424092895t0000 : LpTerminalCertified "72424092895_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T72424092895t0000` (packed .dat bound certificate). -/
+theorem lpT72424092895t0000 : LpTerminalCertifiedPinned "72424092895_t0000" :=
+  ⟨Kepler.LP.M05.T72424092895t0000.pin⟩
 
 /-- `162795839753_t0000`（easy_6#326）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT162795839753t0000 : LpTerminalCertified "162795839753_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T162795839753t0000` (packed .dat bound certificate). -/
+theorem lpT162795839753t0000 : LpTerminalCertifiedPinned "162795839753_t0000" :=
+  ⟨Kepler.LP.M05.T162795839753t0000.pin⟩
 
 /-- `158091721711_t0000`（easy_6#327）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT158091721711t0000 : LpTerminalCertified "158091721711_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T158091721711t0000` (packed .dat bound certificate). -/
+theorem lpT158091721711t0000 : LpTerminalCertifiedPinned "158091721711_t0000" :=
+  ⟨Kepler.LP.M05.T158091721711t0000.pin⟩
 
 /-- `192778932612_t0000`（easy_6#328）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT192778932612t0000 : LpTerminalCertified "192778932612_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T192778932612t0000` (packed .dat bound certificate). -/
+theorem lpT192778932612t0000 : LpTerminalCertifiedPinned "192778932612_t0000" :=
+  ⟨Kepler.LP.M05.T192778932612t0000.pin⟩
 
 /-- `122233333521_t0000`（easy_6#329）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT122233333521t0000 : LpTerminalCertified "122233333521_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T122233333521t0000` (packed .dat bound certificate). -/
+theorem lpT122233333521t0000 : LpTerminalCertifiedPinned "122233333521_t0000" :=
+  ⟨Kepler.LP.M05.T122233333521t0000.pin⟩
 
 /-- `188058646912_t0000`（easy_6#330）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT188058646912t0000 : LpTerminalCertified "188058646912_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T188058646912t0000` (packed .dat bound certificate). -/
+theorem lpT188058646912t0000 : LpTerminalCertifiedPinned "188058646912_t0000" :=
+  ⟨Kepler.LP.M05.T188058646912t0000.pin⟩
 
 /-- `67561199155_t0000`（easy_6#331）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT67561199155t0000 : LpTerminalCertified "67561199155_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T67561199155t0000` (packed .dat bound certificate). -/
+theorem lpT67561199155t0000 : LpTerminalCertifiedPinned "67561199155_t0000" :=
+  ⟨Kepler.LP.M05.T67561199155t0000.pin⟩
 
 /-- `240873043076_t0000`（easy_6#332）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT240873043076t0000 : LpTerminalCertified "240873043076_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T240873043076t0000` (packed .dat bound certificate). -/
+theorem lpT240873043076t0000 : LpTerminalCertifiedPinned "240873043076_t0000" :=
+  ⟨Kepler.LP.M05.T240873043076t0000.pin⟩
 
 /-- `77699268690_t0000`（easy_6#333）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT77699268690t0000 : LpTerminalCertified "77699268690_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T77699268690t0000` (packed .dat bound certificate). -/
+theorem lpT77699268690t0000 : LpTerminalCertifiedPinned "77699268690_t0000" :=
+  ⟨Kepler.LP.M05.T77699268690t0000.pin⟩
 
 /-- `158939578534_t0000`（easy_6#334）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT158939578534t0000 : LpTerminalCertified "158939578534_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T158939578534t0000` (packed .dat bound certificate). -/
+theorem lpT158939578534t0000 : LpTerminalCertifiedPinned "158939578534_t0000" :=
+  ⟨Kepler.LP.M05.T158939578534t0000.pin⟩
 
 /-- `64431482586_t0000`（easy_6#335）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT64431482586t0000 : LpTerminalCertified "64431482586_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T64431482586t0000` (packed .dat bound certificate). -/
+theorem lpT64431482586t0000 : LpTerminalCertifiedPinned "64431482586_t0000" :=
+  ⟨Kepler.LP.M05.T64431482586t0000.pin⟩
 
 /-- `59558746003_t0000`（easy_6#336）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT59558746003t0000 : LpTerminalCertified "59558746003_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T59558746003t0000` (packed .dat bound certificate). -/
+theorem lpT59558746003t0000 : LpTerminalCertifiedPinned "59558746003_t0000" :=
+  ⟨Kepler.LP.M05.T59558746003t0000.pin⟩
 
 /-- `180382289535_t0000`（easy_6#337）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT180382289535t0000 : LpTerminalCertified "180382289535_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T180382289535t0000` (packed .dat bound certificate). -/
+theorem lpT180382289535t0000 : LpTerminalCertifiedPinned "180382289535_t0000" :=
+  ⟨Kepler.LP.M05.T180382289535t0000.pin⟩
 
 /-- `224325018622_t0000`（easy_6#338）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT224325018622t0000 : LpTerminalCertified "224325018622_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T224325018622t0000` (packed .dat bound certificate). -/
+theorem lpT224325018622t0000 : LpTerminalCertifiedPinned "224325018622_t0000" :=
+  ⟨Kepler.LP.M05.T224325018622t0000.pin⟩
 
 /-- `184733132436_t0000`（easy_6#339）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT184733132436t0000 : LpTerminalCertified "184733132436_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T184733132436t0000` (packed .dat bound certificate). -/
+theorem lpT184733132436t0000 : LpTerminalCertifiedPinned "184733132436_t0000" :=
+  ⟨Kepler.LP.M05.T184733132436t0000.pin⟩
 
 /-- `88372906846_t0000`（easy_6#340）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT88372906846t0000 : LpTerminalCertified "88372906846_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T88372906846t0000` (packed .dat bound certificate). -/
+theorem lpT88372906846t0000 : LpTerminalCertifiedPinned "88372906846_t0000" :=
+  ⟨Kepler.LP.M05.T88372906846t0000.pin⟩
 
 /-- `63978837312_t0000`（easy_6#341）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT63978837312t0000 : LpTerminalCertified "63978837312_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T63978837312t0000` (packed .dat bound certificate). -/
+theorem lpT63978837312t0000 : LpTerminalCertifiedPinned "63978837312_t0000" :=
+  ⟨Kepler.LP.M05.T63978837312t0000.pin⟩
 
 /-- `126806520949_t0000`（easy_6#342）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT126806520949t0000 : LpTerminalCertified "126806520949_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T126806520949t0000` (packed .dat bound certificate). -/
+theorem lpT126806520949t0000 : LpTerminalCertifiedPinned "126806520949_t0000" :=
+  ⟨Kepler.LP.M05.T126806520949t0000.pin⟩
 
 /-- `107565081048_t0000`（easy_6#343）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT107565081048t0000 : LpTerminalCertified "107565081048_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T107565081048t0000` (packed .dat bound certificate). -/
+theorem lpT107565081048t0000 : LpTerminalCertifiedPinned "107565081048_t0000" :=
+  ⟨Kepler.LP.M05.T107565081048t0000.pin⟩
 
 /-- `63647556810_t0000`（easy_6#344）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT63647556810t0000 : LpTerminalCertified "63647556810_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T63647556810t0000` (packed .dat bound certificate). -/
+theorem lpT63647556810t0000 : LpTerminalCertifiedPinned "63647556810_t0000" :=
+  ⟨Kepler.LP.M05.T63647556810t0000.pin⟩
 
 /-- `132579431898_t0000`（easy_6#345）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT132579431898t0000 : LpTerminalCertified "132579431898_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T132579431898t0000` (packed .dat bound certificate). -/
+theorem lpT132579431898t0000 : LpTerminalCertifiedPinned "132579431898_t0000" :=
+  ⟨Kepler.LP.M05.T132579431898t0000.pin⟩
 
 /-- `143457509160_t0000`（easy_6#346）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT143457509160t0000 : LpTerminalCertified "143457509160_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T143457509160t0000` (packed .dat bound certificate). -/
+theorem lpT143457509160t0000 : LpTerminalCertifiedPinned "143457509160_t0000" :=
+  ⟨Kepler.LP.M05.T143457509160t0000.pin⟩
 
 /-- `192518031588_t0000`（easy_6#347）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT192518031588t0000 : LpTerminalCertified "192518031588_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T192518031588t0000` (packed .dat bound certificate). -/
+theorem lpT192518031588t0000 : LpTerminalCertifiedPinned "192518031588_t0000" :=
+  ⟨Kepler.LP.M05.T192518031588t0000.pin⟩
 
 /-- `186671765162_t0000`（easy_6#348）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT186671765162t0000 : LpTerminalCertified "186671765162_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T186671765162t0000` (packed .dat bound certificate). -/
+theorem lpT186671765162t0000 : LpTerminalCertifiedPinned "186671765162_t0000" :=
+  ⟨Kepler.LP.M05.T186671765162t0000.pin⟩
 
 /-- `213688198779_t0000`（easy_6#349）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT213688198779t0000 : LpTerminalCertified "213688198779_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T213688198779t0000` (packed .dat bound certificate). -/
+theorem lpT213688198779t0000 : LpTerminalCertifiedPinned "213688198779_t0000" :=
+  ⟨Kepler.LP.M05.T213688198779t0000.pin⟩
 
 /-- `70543773477_t0000`（easy_6#350）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT70543773477t0000 : LpTerminalCertified "70543773477_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T70543773477t0000` (packed .dat bound certificate). -/
+theorem lpT70543773477t0000 : LpTerminalCertifiedPinned "70543773477_t0000" :=
+  ⟨Kepler.LP.M05.T70543773477t0000.pin⟩
 
 /-- `164242284568_t0000`（easy_6#351）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT164242284568t0000 : LpTerminalCertified "164242284568_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T164242284568t0000` (packed .dat bound certificate). -/
+theorem lpT164242284568t0000 : LpTerminalCertifiedPinned "164242284568_t0000" :=
+  ⟨Kepler.LP.M05.T164242284568t0000.pin⟩
 
 /-- `228946315778_t0000`（easy_6#352）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT228946315778t0000 : LpTerminalCertified "228946315778_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T228946315778t0000` (packed .dat bound certificate). -/
+theorem lpT228946315778t0000 : LpTerminalCertifiedPinned "228946315778_t0000" :=
+  ⟨Kepler.LP.M05.T228946315778t0000.pin⟩
 
 /-- `246475011146_t0000`（easy_6#353）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT246475011146t0000 : LpTerminalCertified "246475011146_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T246475011146t0000` (packed .dat bound certificate). -/
+theorem lpT246475011146t0000 : LpTerminalCertifiedPinned "246475011146_t0000" :=
+  ⟨Kepler.LP.M05.T246475011146t0000.pin⟩
 
 /-- `116329804031_t0000`（easy_6#354）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT116329804031t0000 : LpTerminalCertified "116329804031_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T116329804031t0000` (packed .dat bound certificate). -/
+theorem lpT116329804031t0000 : LpTerminalCertifiedPinned "116329804031_t0000" :=
+  ⟨Kepler.LP.M05.T116329804031t0000.pin⟩
 
 /-- `226840499665_t0000`（easy_6#355）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT226840499665t0000 : LpTerminalCertified "226840499665_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T226840499665t0000` (packed .dat bound certificate). -/
+theorem lpT226840499665t0000 : LpTerminalCertifiedPinned "226840499665_t0000" :=
+  ⟨Kepler.LP.M05.T226840499665t0000.pin⟩
 
 /-- `122965558120_t0000`（easy_6#356）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT122965558120t0000 : LpTerminalCertified "122965558120_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T122965558120t0000` (packed .dat bound certificate). -/
+theorem lpT122965558120t0000 : LpTerminalCertifiedPinned "122965558120_t0000" :=
+  ⟨Kepler.LP.M05.T122965558120t0000.pin⟩
 
 /-- `188171934801_t0000`（easy_6#357）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT188171934801t0000 : LpTerminalCertified "188171934801_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T188171934801t0000` (packed .dat bound certificate). -/
+theorem lpT188171934801t0000 : LpTerminalCertifiedPinned "188171934801_t0000" :=
+  ⟨Kepler.LP.M05.T188171934801t0000.pin⟩
 
 /-- `24161751378_t0000`（easy_6#358）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT24161751378t0000 : LpTerminalCertified "24161751378_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T24161751378t0000` (packed .dat bound certificate). -/
+theorem lpT24161751378t0000 : LpTerminalCertifiedPinned "24161751378_t0000" :=
+  ⟨Kepler.LP.M05.T24161751378t0000.pin⟩
 
 /-- `19982071009_t0000`（easy_6#359）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT19982071009t0000 : LpTerminalCertified "19982071009_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T19982071009t0000` (packed .dat bound certificate). -/
+theorem lpT19982071009t0000 : LpTerminalCertifiedPinned "19982071009_t0000" :=
+  ⟨Kepler.LP.M05.T19982071009t0000.pin⟩
 
 /-- `160433578321_t0000`（easy_6#361）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT160433578321t0000 : LpTerminalCertified "160433578321_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T160433578321t0000` (packed .dat bound certificate). -/
+theorem lpT160433578321t0000 : LpTerminalCertifiedPinned "160433578321_t0000" :=
+  ⟨Kepler.LP.M05.T160433578321t0000.pin⟩
 
 /-- `166924696807_t0000`（easy_6#362）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT166924696807t0000 : LpTerminalCertified "166924696807_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T166924696807t0000` (packed .dat bound certificate). -/
+theorem lpT166924696807t0000 : LpTerminalCertifiedPinned "166924696807_t0000" :=
+  ⟨Kepler.LP.M05.T166924696807t0000.pin⟩
 
 /-- `168290028232_t0000`（easy_6#363）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT168290028232t0000 : LpTerminalCertified "168290028232_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T168290028232t0000` (packed .dat bound certificate). -/
+theorem lpT168290028232t0000 : LpTerminalCertifiedPinned "168290028232_t0000" :=
+  ⟨Kepler.LP.M05.T168290028232t0000.pin⟩
 
 /-- `57699628829_t0000`（easy_6#364）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT57699628829t0000 : LpTerminalCertified "57699628829_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T57699628829t0000` (packed .dat bound certificate). -/
+theorem lpT57699628829t0000 : LpTerminalCertifiedPinned "57699628829_t0000" :=
+  ⟨Kepler.LP.M05.T57699628829t0000.pin⟩
 
 /-- `183458256385_t0000`（easy_6#365）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT183458256385t0000 : LpTerminalCertified "183458256385_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T183458256385t0000` (packed .dat bound certificate). -/
+theorem lpT183458256385t0000 : LpTerminalCertifiedPinned "183458256385_t0000" :=
+  ⟨Kepler.LP.M05.T183458256385t0000.pin⟩
 
 /-- `64293201474_t0000`（easy_6#366）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT64293201474t0000 : LpTerminalCertified "64293201474_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T64293201474t0000` (packed .dat bound certificate). -/
+theorem lpT64293201474t0000 : LpTerminalCertifiedPinned "64293201474_t0000" :=
+  ⟨Kepler.LP.M05.T64293201474t0000.pin⟩
 
 /-- `152692239311_t0000`（easy_6#367）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT152692239311t0000 : LpTerminalCertified "152692239311_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T152692239311t0000` (packed .dat bound certificate). -/
+theorem lpT152692239311t0000 : LpTerminalCertifiedPinned "152692239311_t0000" :=
+  ⟨Kepler.LP.M05.T152692239311t0000.pin⟩
 
 /-- `154705296605_t0000`（easy_6#368）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT154705296605t0000 : LpTerminalCertified "154705296605_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T154705296605t0000` (packed .dat bound certificate). -/
+theorem lpT154705296605t0000 : LpTerminalCertifiedPinned "154705296605_t0000" :=
+  ⟨Kepler.LP.M05.T154705296605t0000.pin⟩
 
 /-- `19245568743_t0000`（easy_6#369）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT19245568743t0000 : LpTerminalCertified "19245568743_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T19245568743t0000` (packed .dat bound certificate). -/
+theorem lpT19245568743t0000 : LpTerminalCertifiedPinned "19245568743_t0000" :=
+  ⟨Kepler.LP.M05.T19245568743t0000.pin⟩
 
 /-- `85864587402_t0000`（easy_6#370）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT85864587402t0000 : LpTerminalCertified "85864587402_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T85864587402t0000` (packed .dat bound certificate). -/
+theorem lpT85864587402t0000 : LpTerminalCertifiedPinned "85864587402_t0000" :=
+  ⟨Kepler.LP.M05.T85864587402t0000.pin⟩
 
 /-- `41418224412_t0000`（easy_6#371）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT41418224412t0000 : LpTerminalCertified "41418224412_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T41418224412t0000` (packed .dat bound certificate). -/
+theorem lpT41418224412t0000 : LpTerminalCertifiedPinned "41418224412_t0000" :=
+  ⟨Kepler.LP.M05.T41418224412t0000.pin⟩
 
 /-- `118894897845_t0000`（easy_6#372）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT118894897845t0000 : LpTerminalCertified "118894897845_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T118894897845t0000` (packed .dat bound certificate). -/
+theorem lpT118894897845t0000 : LpTerminalCertifiedPinned "118894897845_t0000" :=
+  ⟨Kepler.LP.M05.T118894897845t0000.pin⟩
 
 /-- `44084177118_t0000`（easy_6#373）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT44084177118t0000 : LpTerminalCertified "44084177118_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T44084177118t0000` (packed .dat bound certificate). -/
+theorem lpT44084177118t0000 : LpTerminalCertifiedPinned "44084177118_t0000" :=
+  ⟨Kepler.LP.M05.T44084177118t0000.pin⟩
 
 /-- `171655837816_t0000`（easy_6#374）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT171655837816t0000 : LpTerminalCertified "171655837816_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T171655837816t0000` (packed .dat bound certificate). -/
+theorem lpT171655837816t0000 : LpTerminalCertifiedPinned "171655837816_t0000" :=
+  ⟨Kepler.LP.M05.T171655837816t0000.pin⟩
 
 /-- `185817539533_t0000`（easy_6#375）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT185817539533t0000 : LpTerminalCertified "185817539533_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T185817539533t0000` (packed .dat bound certificate). -/
+theorem lpT185817539533t0000 : LpTerminalCertifiedPinned "185817539533_t0000" :=
+  ⟨Kepler.LP.M05.T185817539533t0000.pin⟩
 
 /-- `76690794087_t0000`（easy_6#376）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT76690794087t0000 : LpTerminalCertified "76690794087_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T76690794087t0000` (packed .dat bound certificate). -/
+theorem lpT76690794087t0000 : LpTerminalCertifiedPinned "76690794087_t0000" :=
+  ⟨Kepler.LP.M05.T76690794087t0000.pin⟩
 
 /-- `203133292436_t0000`（easy_6#377）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT203133292436t0000 : LpTerminalCertified "203133292436_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T203133292436t0000` (packed .dat bound certificate). -/
+theorem lpT203133292436t0000 : LpTerminalCertifiedPinned "203133292436_t0000" :=
+  ⟨Kepler.LP.M05.T203133292436t0000.pin⟩
 
 /-- `203881227689_t0000`（easy_6#378）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT203881227689t0000 : LpTerminalCertified "203881227689_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T203881227689t0000` (packed .dat bound certificate). -/
+theorem lpT203881227689t0000 : LpTerminalCertifiedPinned "203881227689_t0000" :=
+  ⟨Kepler.LP.M05.T203881227689t0000.pin⟩
 
 /-- `140103713110_t0000`（easy_6#379）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT140103713110t0000 : LpTerminalCertified "140103713110_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T140103713110t0000` (packed .dat bound certificate). -/
+theorem lpT140103713110t0000 : LpTerminalCertifiedPinned "140103713110_t0000" :=
+  ⟨Kepler.LP.M05.T140103713110t0000.pin⟩
 
 /-- `191959958607_t0000`（easy_6#380）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT191959958607t0000 : LpTerminalCertified "191959958607_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T191959958607t0000` (packed .dat bound certificate). -/
+theorem lpT191959958607t0000 : LpTerminalCertifiedPinned "191959958607_t0000" :=
+  ⟨Kepler.LP.M05.T191959958607t0000.pin⟩
 
 /-- `143562647107_t0000`（easy_6#381）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT143562647107t0000 : LpTerminalCertified "143562647107_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T143562647107t0000` (packed .dat bound certificate). -/
+theorem lpT143562647107t0000 : LpTerminalCertifiedPinned "143562647107_t0000" :=
+  ⟨Kepler.LP.M05.T143562647107t0000.pin⟩
 
 /-- `241153487811_t0000`（easy_6#382）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT241153487811t0000 : LpTerminalCertified "241153487811_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T241153487811t0000` (packed .dat bound certificate). -/
+theorem lpT241153487811t0000 : LpTerminalCertifiedPinned "241153487811_t0000" :=
+  ⟨Kepler.LP.M05.T241153487811t0000.pin⟩
 
 /-- `119818136442_t0000`（easy_6#383）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT119818136442t0000 : LpTerminalCertified "119818136442_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T119818136442t0000` (packed .dat bound certificate). -/
+theorem lpT119818136442t0000 : LpTerminalCertifiedPinned "119818136442_t0000" :=
+  ⟨Kepler.LP.M05.T119818136442t0000.pin⟩
 
 /-- `87673843632_t0000`（easy_6#384）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT87673843632t0000 : LpTerminalCertified "87673843632_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T87673843632t0000` (packed .dat bound certificate). -/
+theorem lpT87673843632t0000 : LpTerminalCertifiedPinned "87673843632_t0000" :=
+  ⟨Kepler.LP.M05.T87673843632t0000.pin⟩
 
 /-- `21488155631_t0000`（easy_6#385）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT21488155631t0000 : LpTerminalCertified "21488155631_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T21488155631t0000` (packed .dat bound certificate). -/
+theorem lpT21488155631t0000 : LpTerminalCertifiedPinned "21488155631_t0000" :=
+  ⟨Kepler.LP.M05.T21488155631t0000.pin⟩
 
 /-- `149068574156_t0000`（easy_6#386）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT149068574156t0000 : LpTerminalCertified "149068574156_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T149068574156t0000` (packed .dat bound certificate). -/
+theorem lpT149068574156t0000 : LpTerminalCertifiedPinned "149068574156_t0000" :=
+  ⟨Kepler.LP.M05.T149068574156t0000.pin⟩
 
 /-- `249742243517_t0000`（easy_6#387）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT249742243517t0000 : LpTerminalCertified "249742243517_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T249742243517t0000` (packed .dat bound certificate). -/
+theorem lpT249742243517t0000 : LpTerminalCertifiedPinned "249742243517_t0000" :=
+  ⟨Kepler.LP.M05.T249742243517t0000.pin⟩
 
 /-- `173446817582_t0000`（easy_6#388）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT173446817582t0000 : LpTerminalCertified "173446817582_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T173446817582t0000` (packed .dat bound certificate). -/
+theorem lpT173446817582t0000 : LpTerminalCertifiedPinned "173446817582_t0000" :=
+  ⟨Kepler.LP.M05.T173446817582t0000.pin⟩
 
 /-- `170855889219_t0000`（easy_6#389）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT170855889219t0000 : LpTerminalCertified "170855889219_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T170855889219t0000` (packed .dat bound certificate). -/
+theorem lpT170855889219t0000 : LpTerminalCertifiedPinned "170855889219_t0000" :=
+  ⟨Kepler.LP.M05.T170855889219t0000.pin⟩
 
 /-- `203293294197_t0000`（easy_6#390）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT203293294197t0000 : LpTerminalCertified "203293294197_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T203293294197t0000` (packed .dat bound certificate). -/
+theorem lpT203293294197t0000 : LpTerminalCertifiedPinned "203293294197_t0000" :=
+  ⟨Kepler.LP.M05.T203293294197t0000.pin⟩
 
 /-- `211116783753_t0000`（easy_6#391）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT211116783753t0000 : LpTerminalCertified "211116783753_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T211116783753t0000` (packed .dat bound certificate). -/
+theorem lpT211116783753t0000 : LpTerminalCertifiedPinned "211116783753_t0000" :=
+  ⟨Kepler.LP.M05.T211116783753t0000.pin⟩
 
 /-- `1204521548_t0000`（easy_6#392）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT1204521548t0000 : LpTerminalCertified "1204521548_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T1204521548t0000` (packed .dat bound certificate). -/
+theorem lpT1204521548t0000 : LpTerminalCertifiedPinned "1204521548_t0000" :=
+  ⟨Kepler.LP.M05.T1204521548t0000.pin⟩
 
 /-- `182976252287_t0000`（easy_6#393）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT182976252287t0000 : LpTerminalCertified "182976252287_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T182976252287t0000` (packed .dat bound certificate). -/
+theorem lpT182976252287t0000 : LpTerminalCertifiedPinned "182976252287_t0000" :=
+  ⟨Kepler.LP.M05.T182976252287t0000.pin⟩
 
 /-- `218615967199_t0000`（easy_6#394）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT218615967199t0000 : LpTerminalCertified "218615967199_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T218615967199t0000` (packed .dat bound certificate). -/
+theorem lpT218615967199t0000 : LpTerminalCertifiedPinned "218615967199_t0000" :=
+  ⟨Kepler.LP.M05.T218615967199t0000.pin⟩
 
 /-- `200645229518_t0000`（easy_6#395）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT200645229518t0000 : LpTerminalCertified "200645229518_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T200645229518t0000` (packed .dat bound certificate). -/
+theorem lpT200645229518t0000 : LpTerminalCertifiedPinned "200645229518_t0000" :=
+  ⟨Kepler.LP.M05.T200645229518t0000.pin⟩
 
 /-- `177548225398_t0000`（easy_6#396）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT177548225398t0000 : LpTerminalCertified "177548225398_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T177548225398t0000` (packed .dat bound certificate). -/
+theorem lpT177548225398t0000 : LpTerminalCertifiedPinned "177548225398_t0000" :=
+  ⟨Kepler.LP.M05.T177548225398t0000.pin⟩
 
 /-- `55736185960_t0000`（easy_6#397）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT55736185960t0000 : LpTerminalCertified "55736185960_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T55736185960t0000` (packed .dat bound certificate). -/
+theorem lpT55736185960t0000 : LpTerminalCertifiedPinned "55736185960_t0000" :=
+  ⟨Kepler.LP.M05.T55736185960t0000.pin⟩
 
 /-- `230362455355_t0000`（easy_6#398）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT230362455355t0000 : LpTerminalCertified "230362455355_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T230362455355t0000` (packed .dat bound certificate). -/
+theorem lpT230362455355t0000 : LpTerminalCertifiedPinned "230362455355_t0000" :=
+  ⟨Kepler.LP.M05.T230362455355t0000.pin⟩
 
 /-- `133490548252_t0000`（easy_6#399）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT133490548252t0000 : LpTerminalCertified "133490548252_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T133490548252t0000` (packed .dat bound certificate). -/
+theorem lpT133490548252t0000 : LpTerminalCertifiedPinned "133490548252_t0000" :=
+  ⟨Kepler.LP.M05.T133490548252t0000.pin⟩
 
 /-- `41276722559_t0000`（easy_6#400）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT41276722559t0000 : LpTerminalCertified "41276722559_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T41276722559t0000` (packed .dat bound certificate). -/
+theorem lpT41276722559t0000 : LpTerminalCertifiedPinned "41276722559_t0000" :=
+  ⟨Kepler.LP.M05.T41276722559t0000.pin⟩
 
 /-- `175160498851_t0000`（easy_6#401）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT175160498851t0000 : LpTerminalCertified "175160498851_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T175160498851t0000` (packed .dat bound certificate). -/
+theorem lpT175160498851t0000 : LpTerminalCertifiedPinned "175160498851_t0000" :=
+  ⟨Kepler.LP.M05.T175160498851t0000.pin⟩
 
 /-- `215956934905_t0000`（easy_6#402）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT215956934905t0000 : LpTerminalCertified "215956934905_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T215956934905t0000` (packed .dat bound certificate). -/
+theorem lpT215956934905t0000 : LpTerminalCertifiedPinned "215956934905_t0000" :=
+  ⟨Kepler.LP.M05.T215956934905t0000.pin⟩
 
 /-- `132443487529_t0000`（easy_6#403）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT132443487529t0000 : LpTerminalCertified "132443487529_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T132443487529t0000` (packed .dat bound certificate). -/
+theorem lpT132443487529t0000 : LpTerminalCertifiedPinned "132443487529_t0000" :=
+  ⟨Kepler.LP.M05.T132443487529t0000.pin⟩
 
 /-- `176708416947_t0000`（easy_6#404）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT176708416947t0000 : LpTerminalCertified "176708416947_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T176708416947t0000` (packed .dat bound certificate). -/
+theorem lpT176708416947t0000 : LpTerminalCertifiedPinned "176708416947_t0000" :=
+  ⟨Kepler.LP.M05.T176708416947t0000.pin⟩
 
 /-- `85195639688_t0000`（easy_6#405）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT85195639688t0000 : LpTerminalCertified "85195639688_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T85195639688t0000` (packed .dat bound certificate). -/
+theorem lpT85195639688t0000 : LpTerminalCertifiedPinned "85195639688_t0000" :=
+  ⟨Kepler.LP.M05.T85195639688t0000.pin⟩
 
 /-- `154148180048_t0000`（easy_6#406）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT154148180048t0000 : LpTerminalCertified "154148180048_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T154148180048t0000` (packed .dat bound certificate). -/
+theorem lpT154148180048t0000 : LpTerminalCertifiedPinned "154148180048_t0000" :=
+  ⟨Kepler.LP.M05.T154148180048t0000.pin⟩
 
 /-- `212267400691_t0000`（easy_6#407）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT212267400691t0000 : LpTerminalCertified "212267400691_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T212267400691t0000` (packed .dat bound certificate). -/
+theorem lpT212267400691t0000 : LpTerminalCertifiedPinned "212267400691_t0000" :=
+  ⟨Kepler.LP.M05.T212267400691t0000.pin⟩
 
 /-- `137943406596_t0000`（easy_6#408）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT137943406596t0000 : LpTerminalCertified "137943406596_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T137943406596t0000` (packed .dat bound certificate). -/
+theorem lpT137943406596t0000 : LpTerminalCertifiedPinned "137943406596_t0000" :=
+  ⟨Kepler.LP.M05.T137943406596t0000.pin⟩
 
 /-- `206561605763_t0000`（easy_6#409）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT206561605763t0000 : LpTerminalCertified "206561605763_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T206561605763t0000` (packed .dat bound certificate). -/
+theorem lpT206561605763t0000 : LpTerminalCertifiedPinned "206561605763_t0000" :=
+  ⟨Kepler.LP.M05.T206561605763t0000.pin⟩
 
 /-- `89641716299_t0000`（easy_6#410）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT89641716299t0000 : LpTerminalCertified "89641716299_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T89641716299t0000` (packed .dat bound certificate). -/
+theorem lpT89641716299t0000 : LpTerminalCertifiedPinned "89641716299_t0000" :=
+  ⟨Kepler.LP.M05.T89641716299t0000.pin⟩
 
 /-- `61220810688_t0000`（easy_6#411）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT61220810688t0000 : LpTerminalCertified "61220810688_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T61220810688t0000` (packed .dat bound certificate). -/
+theorem lpT61220810688t0000 : LpTerminalCertifiedPinned "61220810688_t0000" :=
+  ⟨Kepler.LP.M05.T61220810688t0000.pin⟩
 
 /-- `197469997216_t0000`（easy_6#412）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT197469997216t0000 : LpTerminalCertified "197469997216_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T197469997216t0000` (packed .dat bound certificate). -/
+theorem lpT197469997216t0000 : LpTerminalCertifiedPinned "197469997216_t0000" :=
+  ⟨Kepler.LP.M05.T197469997216t0000.pin⟩
 
 /-- `129795694710_t0000`（easy_6#413）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT129795694710t0000 : LpTerminalCertified "129795694710_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T129795694710t0000` (packed .dat bound certificate). -/
+theorem lpT129795694710t0000 : LpTerminalCertifiedPinned "129795694710_t0000" :=
+  ⟨Kepler.LP.M05.T129795694710t0000.pin⟩
 
 /-- `182542660706_t0000`（easy_6#414）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT182542660706t0000 : LpTerminalCertified "182542660706_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T182542660706t0000` (packed .dat bound certificate). -/
+theorem lpT182542660706t0000 : LpTerminalCertifiedPinned "182542660706_t0000" :=
+  ⟨Kepler.LP.M05.T182542660706t0000.pin⟩
 
 /-- `8216399721_t0000`（easy_6#415）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT8216399721t0000 : LpTerminalCertified "8216399721_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T8216399721t0000` (packed .dat bound certificate). -/
+theorem lpT8216399721t0000 : LpTerminalCertifiedPinned "8216399721_t0000" :=
+  ⟨Kepler.LP.M05.T8216399721t0000.pin⟩
 
 /-- `230903171885_t0000`（easy_6#416）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT230903171885t0000 : LpTerminalCertified "230903171885_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T230903171885t0000` (packed .dat bound certificate). -/
+theorem lpT230903171885t0000 : LpTerminalCertifiedPinned "230903171885_t0000" :=
+  ⟨Kepler.LP.M05.T230903171885t0000.pin⟩
 
 /-- `9020462204_t0000`（easy_6#417）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT9020462204t0000 : LpTerminalCertified "9020462204_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T9020462204t0000` (packed .dat bound certificate). -/
+theorem lpT9020462204t0000 : LpTerminalCertifiedPinned "9020462204_t0000" :=
+  ⟨Kepler.LP.M05.T9020462204t0000.pin⟩
 
 /-- `131511560694_t0000`（easy_6#418）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT131511560694t0000 : LpTerminalCertified "131511560694_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T131511560694t0000` (packed .dat bound certificate). -/
+theorem lpT131511560694t0000 : LpTerminalCertifiedPinned "131511560694_t0000" :=
+  ⟨Kepler.LP.M05.T131511560694t0000.pin⟩
 
 /-- `187185707925_t0000`（easy_6#419）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT187185707925t0000 : LpTerminalCertified "187185707925_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T187185707925t0000` (packed .dat bound certificate). -/
+theorem lpT187185707925t0000 : LpTerminalCertifiedPinned "187185707925_t0000" :=
+  ⟨Kepler.LP.M05.T187185707925t0000.pin⟩
 
 /-- `133825930856_t0000`（easy_6#420）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT133825930856t0000 : LpTerminalCertified "133825930856_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T133825930856t0000` (packed .dat bound certificate). -/
+theorem lpT133825930856t0000 : LpTerminalCertifiedPinned "133825930856_t0000" :=
+  ⟨Kepler.LP.M05.T133825930856t0000.pin⟩
 
 /-- `237639924612_t0000`（easy_6#421）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT237639924612t0000 : LpTerminalCertified "237639924612_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T237639924612t0000` (packed .dat bound certificate). -/
+theorem lpT237639924612t0000 : LpTerminalCertifiedPinned "237639924612_t0000" :=
+  ⟨Kepler.LP.M05.T237639924612t0000.pin⟩
 
 /-- `103297116105_t0000`（easy_6#422）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT103297116105t0000 : LpTerminalCertified "103297116105_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T103297116105t0000` (packed .dat bound certificate). -/
+theorem lpT103297116105t0000 : LpTerminalCertifiedPinned "103297116105_t0000" :=
+  ⟨Kepler.LP.M05.T103297116105t0000.pin⟩
 
 /-- `63293537704_t0000`（easy_6#423）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT63293537704t0000 : LpTerminalCertified "63293537704_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T63293537704t0000` (packed .dat bound certificate). -/
+theorem lpT63293537704t0000 : LpTerminalCertifiedPinned "63293537704_t0000" :=
+  ⟨Kepler.LP.M05.T63293537704t0000.pin⟩
 
 /-- `871918850_t0000`（easy_6#424）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT871918850t0000 : LpTerminalCertified "871918850_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T871918850t0000` (packed .dat bound certificate). -/
+theorem lpT871918850t0000 : LpTerminalCertifiedPinned "871918850_t0000" :=
+  ⟨Kepler.LP.M05.T871918850t0000.pin⟩
 
 /-- `73348566099_t0000`（easy_6#425）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT73348566099t0000 : LpTerminalCertified "73348566099_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T73348566099t0000` (packed .dat bound certificate). -/
+theorem lpT73348566099t0000 : LpTerminalCertifiedPinned "73348566099_t0000" :=
+  ⟨Kepler.LP.M05.T73348566099t0000.pin⟩
 
 /-- `56418707640_t0000`（easy_6#427）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT56418707640t0000 : LpTerminalCertified "56418707640_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T56418707640t0000` (packed .dat bound certificate). -/
+theorem lpT56418707640t0000 : LpTerminalCertifiedPinned "56418707640_t0000" :=
+  ⟨Kepler.LP.M05.T56418707640t0000.pin⟩
 
 /-- `149830960734_t0000`（easy_6#428）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT149830960734t0000 : LpTerminalCertified "149830960734_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T149830960734t0000` (packed .dat bound certificate). -/
+theorem lpT149830960734t0000 : LpTerminalCertifiedPinned "149830960734_t0000" :=
+  ⟨Kepler.LP.M05.T149830960734t0000.pin⟩
 
 /-- `218338257110_t0000`（easy_6#429）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT218338257110t0000 : LpTerminalCertified "218338257110_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T218338257110t0000` (packed .dat bound certificate). -/
+theorem lpT218338257110t0000 : LpTerminalCertifiedPinned "218338257110_t0000" :=
+  ⟨Kepler.LP.M05.T218338257110t0000.pin⟩
 
 /-- `198246620064_t0000`（easy_6#430）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT198246620064t0000 : LpTerminalCertified "198246620064_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T198246620064t0000` (packed .dat bound certificate). -/
+theorem lpT198246620064t0000 : LpTerminalCertifiedPinned "198246620064_t0000" :=
+  ⟨Kepler.LP.M05.T198246620064t0000.pin⟩
 
 /-- `18440034042_t0000`（easy_6#431）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT18440034042t0000 : LpTerminalCertified "18440034042_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T18440034042t0000` (packed .dat bound certificate). -/
+theorem lpT18440034042t0000 : LpTerminalCertifiedPinned "18440034042_t0000" :=
+  ⟨Kepler.LP.M05.T18440034042t0000.pin⟩
 
 /-- `89991238270_t0000`（easy_6#432）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT89991238270t0000 : LpTerminalCertified "89991238270_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T89991238270t0000` (packed .dat bound certificate). -/
+theorem lpT89991238270t0000 : LpTerminalCertifiedPinned "89991238270_t0000" :=
+  ⟨Kepler.LP.M05.T89991238270t0000.pin⟩
 
 /-- `246820756233_t0000`（easy_6#433）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT246820756233t0000 : LpTerminalCertified "246820756233_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T246820756233t0000` (packed .dat bound certificate). -/
+theorem lpT246820756233t0000 : LpTerminalCertifiedPinned "246820756233_t0000" :=
+  ⟨Kepler.LP.M05.T246820756233t0000.pin⟩
 
 /-- `137004332854_t0000`（easy_6#434）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT137004332854t0000 : LpTerminalCertified "137004332854_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T137004332854t0000` (packed .dat bound certificate). -/
+theorem lpT137004332854t0000 : LpTerminalCertifiedPinned "137004332854_t0000" :=
+  ⟨Kepler.LP.M05.T137004332854t0000.pin⟩
 
 /-- `27390950371_t0000`（easy_6#435）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT27390950371t0000 : LpTerminalCertified "27390950371_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T27390950371t0000` (packed .dat bound certificate). -/
+theorem lpT27390950371t0000 : LpTerminalCertifiedPinned "27390950371_t0000" :=
+  ⟨Kepler.LP.M05.T27390950371t0000.pin⟩
 
 /-- `40266694875_t0000`（easy_6#436）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT40266694875t0000 : LpTerminalCertified "40266694875_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T40266694875t0000` (packed .dat bound certificate). -/
+theorem lpT40266694875t0000 : LpTerminalCertifiedPinned "40266694875_t0000" :=
+  ⟨Kepler.LP.M05.T40266694875t0000.pin⟩
 
 /-- `156660577702_t0000`（easy_6#437）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT156660577702t0000 : LpTerminalCertified "156660577702_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T156660577702t0000` (packed .dat bound certificate). -/
+theorem lpT156660577702t0000 : LpTerminalCertifiedPinned "156660577702_t0000" :=
+  ⟨Kepler.LP.M05.T156660577702t0000.pin⟩
 
 /-- `76976920609_t0000`（easy_6#438）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT76976920609t0000 : LpTerminalCertified "76976920609_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T76976920609t0000` (packed .dat bound certificate). -/
+theorem lpT76976920609t0000 : LpTerminalCertifiedPinned "76976920609_t0000" :=
+  ⟨Kepler.LP.M05.T76976920609t0000.pin⟩
 
 /-- `240929245810_t0000`（easy_6#439）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT240929245810t0000 : LpTerminalCertified "240929245810_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T240929245810t0000` (packed .dat bound certificate). -/
+theorem lpT240929245810t0000 : LpTerminalCertifiedPinned "240929245810_t0000" :=
+  ⟨Kepler.LP.M05.T240929245810t0000.pin⟩
 
 /-- `34957863318_t0000`（easy_6#440）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT34957863318t0000 : LpTerminalCertified "34957863318_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T34957863318t0000` (packed .dat bound certificate). -/
+theorem lpT34957863318t0000 : LpTerminalCertifiedPinned "34957863318_t0000" :=
+  ⟨Kepler.LP.M05.T34957863318t0000.pin⟩
 
 /-- `47702296303_t0000`（easy_6#441）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT47702296303t0000 : LpTerminalCertified "47702296303_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T47702296303t0000` (packed .dat bound certificate). -/
+theorem lpT47702296303t0000 : LpTerminalCertifiedPinned "47702296303_t0000" :=
+  ⟨Kepler.LP.M05.T47702296303t0000.pin⟩
 
 /-- `203324896396_t0000`（easy_6#442）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT203324896396t0000 : LpTerminalCertified "203324896396_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T203324896396t0000` (packed .dat bound certificate). -/
+theorem lpT203324896396t0000 : LpTerminalCertifiedPinned "203324896396_t0000" :=
+  ⟨Kepler.LP.M05.T203324896396t0000.pin⟩
 
 /-- `210370935662_t0000`（easy_6#443）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT210370935662t0000 : LpTerminalCertified "210370935662_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T210370935662t0000` (packed .dat bound certificate). -/
+theorem lpT210370935662t0000 : LpTerminalCertifiedPinned "210370935662_t0000" :=
+  ⟨Kepler.LP.M05.T210370935662t0000.pin⟩
 
 /-- `63455462211_t0000`（easy_6#444）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT63455462211t0000 : LpTerminalCertified "63455462211_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T63455462211t0000` (packed .dat bound certificate). -/
+theorem lpT63455462211t0000 : LpTerminalCertifiedPinned "63455462211_t0000" :=
+  ⟨Kepler.LP.M05.T63455462211t0000.pin⟩
 
 /-- `129707539741_t0000`（easy_6#445）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT129707539741t0000 : LpTerminalCertified "129707539741_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T129707539741t0000` (packed .dat bound certificate). -/
+theorem lpT129707539741t0000 : LpTerminalCertifiedPinned "129707539741_t0000" :=
+  ⟨Kepler.LP.M05.T129707539741t0000.pin⟩
 
 /-- `155300522408_t0000`（easy_6#446）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT155300522408t0000 : LpTerminalCertified "155300522408_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T155300522408t0000` (packed .dat bound certificate). -/
+theorem lpT155300522408t0000 : LpTerminalCertifiedPinned "155300522408_t0000" :=
+  ⟨Kepler.LP.M05.T155300522408t0000.pin⟩
 
 /-- `158418049152_t0000`（easy_6#447）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT158418049152t0000 : LpTerminalCertified "158418049152_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T158418049152t0000` (packed .dat bound certificate). -/
+theorem lpT158418049152t0000 : LpTerminalCertifiedPinned "158418049152_t0000" :=
+  ⟨Kepler.LP.M05.T158418049152t0000.pin⟩
 
 /-- `26167222049_t0000`（easy_6#448）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT26167222049t0000 : LpTerminalCertified "26167222049_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T26167222049t0000` (packed .dat bound certificate). -/
+theorem lpT26167222049t0000 : LpTerminalCertifiedPinned "26167222049_t0000" :=
+  ⟨Kepler.LP.M05.T26167222049t0000.pin⟩
 
 /-- `205793450792_t0000`（easy_6#449）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT205793450792t0000 : LpTerminalCertified "205793450792_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T205793450792t0000` (packed .dat bound certificate). -/
+theorem lpT205793450792t0000 : LpTerminalCertifiedPinned "205793450792_t0000" :=
+  ⟨Kepler.LP.M05.T205793450792t0000.pin⟩
 
 /-- `203529381307_t0000`（easy_6#450）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT203529381307t0000 : LpTerminalCertified "203529381307_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T203529381307t0000` (packed .dat bound certificate). -/
+theorem lpT203529381307t0000 : LpTerminalCertifiedPinned "203529381307_t0000" :=
+  ⟨Kepler.LP.M05.T203529381307t0000.pin⟩
 
 /-- `107100136889_t0000`（easy_6#451）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT107100136889t0000 : LpTerminalCertified "107100136889_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T107100136889t0000` (packed .dat bound certificate). -/
+theorem lpT107100136889t0000 : LpTerminalCertifiedPinned "107100136889_t0000" :=
+  ⟨Kepler.LP.M05.T107100136889t0000.pin⟩
 
 /-- `46682677752_t0000`（easy_6#452）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT46682677752t0000 : LpTerminalCertified "46682677752_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T46682677752t0000` (packed .dat bound certificate). -/
+theorem lpT46682677752t0000 : LpTerminalCertifiedPinned "46682677752_t0000" :=
+  ⟨Kepler.LP.M05.T46682677752t0000.pin⟩
 
 /-- `223257353253_t0000`（easy_6#453）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT223257353253t0000 : LpTerminalCertified "223257353253_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T223257353253t0000` (packed .dat bound certificate). -/
+theorem lpT223257353253t0000 : LpTerminalCertifiedPinned "223257353253_t0000" :=
+  ⟨Kepler.LP.M05.T223257353253t0000.pin⟩
 
 /-- `66288272739_t0000`（easy_6#454）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT66288272739t0000 : LpTerminalCertified "66288272739_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T66288272739t0000` (packed .dat bound certificate). -/
+theorem lpT66288272739t0000 : LpTerminalCertifiedPinned "66288272739_t0000" :=
+  ⟨Kepler.LP.M05.T66288272739t0000.pin⟩
 
 /-- `112189305441_t0000`（easy_6#455）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT112189305441t0000 : LpTerminalCertified "112189305441_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T112189305441t0000` (packed .dat bound certificate). -/
+theorem lpT112189305441t0000 : LpTerminalCertifiedPinned "112189305441_t0000" :=
+  ⟨Kepler.LP.M05.T112189305441t0000.pin⟩
 
 /-- `196810245191_t0000`（easy_6#456）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT196810245191t0000 : LpTerminalCertified "196810245191_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T196810245191t0000` (packed .dat bound certificate). -/
+theorem lpT196810245191t0000 : LpTerminalCertifiedPinned "196810245191_t0000" :=
+  ⟨Kepler.LP.M05.T196810245191t0000.pin⟩
 
 /-- `81788969015_t0000`（easy_6#457）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT81788969015t0000 : LpTerminalCertified "81788969015_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T81788969015t0000` (packed .dat bound certificate). -/
+theorem lpT81788969015t0000 : LpTerminalCertifiedPinned "81788969015_t0000" :=
+  ⟨Kepler.LP.M05.T81788969015t0000.pin⟩
 
 /-- `107070923385_t0000`（easy_6#458）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT107070923385t0000 : LpTerminalCertified "107070923385_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T107070923385t0000` (packed .dat bound certificate). -/
+theorem lpT107070923385t0000 : LpTerminalCertifiedPinned "107070923385_t0000" :=
+  ⟨Kepler.LP.M05.T107070923385t0000.pin⟩
 
 /-- `10805166815_t0000`（easy_6#459）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT10805166815t0000 : LpTerminalCertified "10805166815_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T10805166815t0000` (packed .dat bound certificate). -/
+theorem lpT10805166815t0000 : LpTerminalCertifiedPinned "10805166815_t0000" :=
+  ⟨Kepler.LP.M05.T10805166815t0000.pin⟩
 
 /-- `173199483083_t0000`（easy_6#460）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT173199483083t0000 : LpTerminalCertified "173199483083_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T173199483083t0000` (packed .dat bound certificate). -/
+theorem lpT173199483083t0000 : LpTerminalCertifiedPinned "173199483083_t0000" :=
+  ⟨Kepler.LP.M05.T173199483083t0000.pin⟩
 
 /-- `242830446699_t0000`（easy_6#461）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT242830446699t0000 : LpTerminalCertified "242830446699_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T242830446699t0000` (packed .dat bound certificate). -/
+theorem lpT242830446699t0000 : LpTerminalCertifiedPinned "242830446699_t0000" :=
+  ⟨Kepler.LP.M05.T242830446699t0000.pin⟩
 
 /-- `58398793283_t0000`（easy_6#462）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT58398793283t0000 : LpTerminalCertified "58398793283_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T58398793283t0000` (packed .dat bound certificate). -/
+theorem lpT58398793283t0000 : LpTerminalCertifiedPinned "58398793283_t0000" :=
+  ⟨Kepler.LP.M05.T58398793283t0000.pin⟩
 
 /-- `208514235438_t0000`（easy_6#463）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT208514235438t0000 : LpTerminalCertified "208514235438_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T208514235438t0000` (packed .dat bound certificate). -/
+theorem lpT208514235438t0000 : LpTerminalCertifiedPinned "208514235438_t0000" :=
+  ⟨Kepler.LP.M05.T208514235438t0000.pin⟩
 
 /-- `66566107991_t0000`（easy_6#464）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT66566107991t0000 : LpTerminalCertified "66566107991_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T66566107991t0000` (packed .dat bound certificate). -/
+theorem lpT66566107991t0000 : LpTerminalCertifiedPinned "66566107991_t0000" :=
+  ⟨Kepler.LP.M05.T66566107991t0000.pin⟩
 
 /-- `29955402706_t0000`（easy_6#465）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT29955402706t0000 : LpTerminalCertified "29955402706_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T29955402706t0000` (packed .dat bound certificate). -/
+theorem lpT29955402706t0000 : LpTerminalCertifiedPinned "29955402706_t0000" :=
+  ⟨Kepler.LP.M05.T29955402706t0000.pin⟩
 
 /-- `57160417840_t0000`（easy_6#466）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT57160417840t0000 : LpTerminalCertified "57160417840_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T57160417840t0000` (packed .dat bound certificate). -/
+theorem lpT57160417840t0000 : LpTerminalCertifiedPinned "57160417840_t0000" :=
+  ⟨Kepler.LP.M05.T57160417840t0000.pin⟩
 
 /-- `241277270595_t0000`（easy_6#467）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT241277270595t0000 : LpTerminalCertified "241277270595_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T241277270595t0000` (packed .dat bound certificate). -/
+theorem lpT241277270595t0000 : LpTerminalCertifiedPinned "241277270595_t0000" :=
+  ⟨Kepler.LP.M05.T241277270595t0000.pin⟩
 
 /-- `186037158664_t0000`（easy_6#468）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT186037158664t0000 : LpTerminalCertified "186037158664_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T186037158664t0000` (packed .dat bound certificate). -/
+theorem lpT186037158664t0000 : LpTerminalCertifiedPinned "186037158664_t0000" :=
+  ⟨Kepler.LP.M05.T186037158664t0000.pin⟩
 
 /-- `90828820751_t0000`（easy_6#469）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT90828820751t0000 : LpTerminalCertified "90828820751_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T90828820751t0000` (packed .dat bound certificate). -/
+theorem lpT90828820751t0000 : LpTerminalCertifiedPinned "90828820751_t0000" :=
+  ⟨Kepler.LP.M05.T90828820751t0000.pin⟩
 
 /-- `213649926087_t0000`（easy_6#470）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT213649926087t0000 : LpTerminalCertified "213649926087_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T213649926087t0000` (packed .dat bound certificate). -/
+theorem lpT213649926087t0000 : LpTerminalCertifiedPinned "213649926087_t0000" :=
+  ⟨Kepler.LP.M05.T213649926087t0000.pin⟩
 
 /-- `2851194776_t0000`（easy_6#471）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT2851194776t0000 : LpTerminalCertified "2851194776_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T2851194776t0000` (packed .dat bound certificate). -/
+theorem lpT2851194776t0000 : LpTerminalCertifiedPinned "2851194776_t0000" :=
+  ⟨Kepler.LP.M05.T2851194776t0000.pin⟩
 
 /-- `8326346965_t0000`（easy_6#472）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT8326346965t0000 : LpTerminalCertified "8326346965_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T8326346965t0000` (packed .dat bound certificate). -/
+theorem lpT8326346965t0000 : LpTerminalCertifiedPinned "8326346965_t0000" :=
+  ⟨Kepler.LP.M05.T8326346965t0000.pin⟩
 
 /-- `250547764798_t0000`（easy_6#473）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT250547764798t0000 : LpTerminalCertified "250547764798_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T250547764798t0000` (packed .dat bound certificate). -/
+theorem lpT250547764798t0000 : LpTerminalCertifiedPinned "250547764798_t0000" :=
+  ⟨Kepler.LP.M05.T250547764798t0000.pin⟩
 
 /-- `178371379412_t0000`（easy_6#474）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT178371379412t0000 : LpTerminalCertified "178371379412_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T178371379412t0000` (packed .dat bound certificate). -/
+theorem lpT178371379412t0000 : LpTerminalCertifiedPinned "178371379412_t0000" :=
+  ⟨Kepler.LP.M05.T178371379412t0000.pin⟩
 
 /-- `103351013913_t0000`（easy_6#475）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT103351013913t0000 : LpTerminalCertified "103351013913_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T103351013913t0000` (packed .dat bound certificate). -/
+theorem lpT103351013913t0000 : LpTerminalCertifiedPinned "103351013913_t0000" :=
+  ⟨Kepler.LP.M05.T103351013913t0000.pin⟩
 
 /-- `51688112493_t0000`（easy_6#476）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT51688112493t0000 : LpTerminalCertified "51688112493_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T51688112493t0000` (packed .dat bound certificate). -/
+theorem lpT51688112493t0000 : LpTerminalCertifiedPinned "51688112493_t0000" :=
+  ⟨Kepler.LP.M05.T51688112493t0000.pin⟩
 
 /-- `128274182937_t0000`（easy_6#477）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT128274182937t0000 : LpTerminalCertified "128274182937_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T128274182937t0000` (packed .dat bound certificate). -/
+theorem lpT128274182937t0000 : LpTerminalCertifiedPinned "128274182937_t0000" :=
+  ⟨Kepler.LP.M05.T128274182937t0000.pin⟩
 
 /-- `162424475240_t0000`（easy_6#478）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT162424475240t0000 : LpTerminalCertified "162424475240_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T162424475240t0000` (packed .dat bound certificate). -/
+theorem lpT162424475240t0000 : LpTerminalCertifiedPinned "162424475240_t0000" :=
+  ⟨Kepler.LP.M05.T162424475240t0000.pin⟩
 
 /-- `101703743561_t0000`（easy_6#479）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT101703743561t0000 : LpTerminalCertified "101703743561_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T101703743561t0000` (packed .dat bound certificate). -/
+theorem lpT101703743561t0000 : LpTerminalCertifiedPinned "101703743561_t0000" :=
+  ⟨Kepler.LP.M05.T101703743561t0000.pin⟩
 
 /-- `59237429898_t0000`（easy_6#480）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT59237429898t0000 : LpTerminalCertified "59237429898_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T59237429898t0000` (packed .dat bound certificate). -/
+theorem lpT59237429898t0000 : LpTerminalCertifiedPinned "59237429898_t0000" :=
+  ⟨Kepler.LP.M05.T59237429898t0000.pin⟩
 
 /-- `161240454642_t0000`（easy_6#481）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT161240454642t0000 : LpTerminalCertified "161240454642_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T161240454642t0000` (packed .dat bound certificate). -/
+theorem lpT161240454642t0000 : LpTerminalCertifiedPinned "161240454642_t0000" :=
+  ⟨Kepler.LP.M05.T161240454642t0000.pin⟩
 
 /-- `13750302810_t0000`（easy_6#482）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT13750302810t0000 : LpTerminalCertified "13750302810_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T13750302810t0000` (packed .dat bound certificate). -/
+theorem lpT13750302810t0000 : LpTerminalCertifiedPinned "13750302810_t0000" :=
+  ⟨Kepler.LP.M05.T13750302810t0000.pin⟩
 
 /-- `168111619192_t0000`（easy_6#483）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT168111619192t0000 : LpTerminalCertified "168111619192_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T168111619192t0000` (packed .dat bound certificate). -/
+theorem lpT168111619192t0000 : LpTerminalCertifiedPinned "168111619192_t0000" :=
+  ⟨Kepler.LP.M05.T168111619192t0000.pin⟩
 
 /-- `194928154271_t0000`（easy_6#484）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT194928154271t0000 : LpTerminalCertified "194928154271_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T194928154271t0000` (packed .dat bound certificate). -/
+theorem lpT194928154271t0000 : LpTerminalCertifiedPinned "194928154271_t0000" :=
+  ⟨Kepler.LP.M05.T194928154271t0000.pin⟩
 
 /-- `82237969472_t0000`（easy_6#485）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT82237969472t0000 : LpTerminalCertified "82237969472_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T82237969472t0000` (packed .dat bound certificate). -/
+theorem lpT82237969472t0000 : LpTerminalCertifiedPinned "82237969472_t0000" :=
+  ⟨Kepler.LP.M05.T82237969472t0000.pin⟩
 
 /-- `132900397800_t0000`（easy_6#486）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT132900397800t0000 : LpTerminalCertified "132900397800_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T132900397800t0000` (packed .dat bound certificate). -/
+theorem lpT132900397800t0000 : LpTerminalCertifiedPinned "132900397800_t0000" :=
+  ⟨Kepler.LP.M05.T132900397800t0000.pin⟩
 
 /-- `160623770571_t0000`（easy_6#487）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT160623770571t0000 : LpTerminalCertified "160623770571_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T160623770571t0000` (packed .dat bound certificate). -/
+theorem lpT160623770571t0000 : LpTerminalCertifiedPinned "160623770571_t0000" :=
+  ⟨Kepler.LP.M05.T160623770571t0000.pin⟩
 
 /-- `62847799940_t0000`（easy_6#488）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT62847799940t0000 : LpTerminalCertified "62847799940_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T62847799940t0000` (packed .dat bound certificate). -/
+theorem lpT62847799940t0000 : LpTerminalCertifiedPinned "62847799940_t0000" :=
+  ⟨Kepler.LP.M05.T62847799940t0000.pin⟩
 
 /-- `132947300545_t0000`（easy_6#489）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT132947300545t0000 : LpTerminalCertified "132947300545_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T132947300545t0000` (packed .dat bound certificate). -/
+theorem lpT132947300545t0000 : LpTerminalCertifiedPinned "132947300545_t0000" :=
+  ⟨Kepler.LP.M05.T132947300545t0000.pin⟩
 
 /-- `152310885790_t0000`（easy_6#490）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT152310885790t0000 : LpTerminalCertified "152310885790_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T152310885790t0000` (packed .dat bound certificate). -/
+theorem lpT152310885790t0000 : LpTerminalCertifiedPinned "152310885790_t0000" :=
+  ⟨Kepler.LP.M05.T152310885790t0000.pin⟩
 
 /-- `72487696862_t0000`（easy_6#491）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT72487696862t0000 : LpTerminalCertified "72487696862_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T72487696862t0000` (packed .dat bound certificate). -/
+theorem lpT72487696862t0000 : LpTerminalCertifiedPinned "72487696862_t0000" :=
+  ⟨Kepler.LP.M05.T72487696862t0000.pin⟩
 
 /-- `200928291354_t0000`（easy_6#492）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT200928291354t0000 : LpTerminalCertified "200928291354_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T200928291354t0000` (packed .dat bound certificate). -/
+theorem lpT200928291354t0000 : LpTerminalCertifiedPinned "200928291354_t0000" :=
+  ⟨Kepler.LP.M05.T200928291354t0000.pin⟩
 
 /-- `113389301060_t0000`（easy_6#493）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT113389301060t0000 : LpTerminalCertified "113389301060_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T113389301060t0000` (packed .dat bound certificate). -/
+theorem lpT113389301060t0000 : LpTerminalCertifiedPinned "113389301060_t0000" :=
+  ⟨Kepler.LP.M05.T113389301060t0000.pin⟩
 
 /-- `127214513249_t0000`（easy_6#494）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT127214513249t0000 : LpTerminalCertified "127214513249_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T127214513249t0000` (packed .dat bound certificate). -/
+theorem lpT127214513249t0000 : LpTerminalCertifiedPinned "127214513249_t0000" :=
+  ⟨Kepler.LP.M05.T127214513249t0000.pin⟩
 
 /-- `121668932205_t0000`（easy_6#495）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT121668932205t0000 : LpTerminalCertified "121668932205_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T121668932205t0000` (packed .dat bound certificate). -/
+theorem lpT121668932205t0000 : LpTerminalCertifiedPinned "121668932205_t0000" :=
+  ⟨Kepler.LP.M05.T121668932205t0000.pin⟩
 
 /-- `55187838725_t0000`（easy_6#496）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT55187838725t0000 : LpTerminalCertified "55187838725_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T55187838725t0000` (packed .dat bound certificate). -/
+theorem lpT55187838725t0000 : LpTerminalCertifiedPinned "55187838725_t0000" :=
+  ⟨Kepler.LP.M05.T55187838725t0000.pin⟩
 
 /-- `32950233569_t0000`（easy_6#497）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT32950233569t0000 : LpTerminalCertified "32950233569_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T32950233569t0000` (packed .dat bound certificate). -/
+theorem lpT32950233569t0000 : LpTerminalCertifiedPinned "32950233569_t0000" :=
+  ⟨Kepler.LP.M05.T32950233569t0000.pin⟩
 
 /-- `237372414187_t0000`（easy_6#498）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT237372414187t0000 : LpTerminalCertified "237372414187_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T237372414187t0000` (packed .dat bound certificate). -/
+theorem lpT237372414187t0000 : LpTerminalCertifiedPinned "237372414187_t0000" :=
+  ⟨Kepler.LP.M05.T237372414187t0000.pin⟩
 
 /-- `24299355407_t0000`（easy_6#499）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT24299355407t0000 : LpTerminalCertified "24299355407_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T24299355407t0000` (packed .dat bound certificate). -/
+theorem lpT24299355407t0000 : LpTerminalCertifiedPinned "24299355407_t0000" :=
+  ⟨Kepler.LP.M05.T24299355407t0000.pin⟩
 
 /-- `59460696818_t0000`（easy_6#500）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT59460696818t0000 : LpTerminalCertified "59460696818_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T59460696818t0000` (packed .dat bound certificate). -/
+theorem lpT59460696818t0000 : LpTerminalCertifiedPinned "59460696818_t0000" :=
+  ⟨Kepler.LP.M05.T59460696818t0000.pin⟩
 
 /-- `27429384801_t0000`（easy_6#501）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT27429384801t0000 : LpTerminalCertified "27429384801_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T27429384801t0000` (packed .dat bound certificate). -/
+theorem lpT27429384801t0000 : LpTerminalCertifiedPinned "27429384801_t0000" :=
+  ⟨Kepler.LP.M05.T27429384801t0000.pin⟩
 
 /-- `211024728936_t0000`（easy_6#502）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT211024728936t0000 : LpTerminalCertified "211024728936_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T211024728936t0000` (packed .dat bound certificate). -/
+theorem lpT211024728936t0000 : LpTerminalCertifiedPinned "211024728936_t0000" :=
+  ⟨Kepler.LP.M05.T211024728936t0000.pin⟩
 
 /-- `229131175592_t0000`（easy_6#503）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT229131175592t0000 : LpTerminalCertified "229131175592_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T229131175592t0000` (packed .dat bound certificate). -/
+theorem lpT229131175592t0000 : LpTerminalCertifiedPinned "229131175592_t0000" :=
+  ⟨Kepler.LP.M05.T229131175592t0000.pin⟩
 
 /-- `173125730475_t0000`（easy_6#504）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT173125730475t0000 : LpTerminalCertified "173125730475_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T173125730475t0000` (packed .dat bound certificate). -/
+theorem lpT173125730475t0000 : LpTerminalCertifiedPinned "173125730475_t0000" :=
+  ⟨Kepler.LP.M05.T173125730475t0000.pin⟩
 
 /-- `202724030187_t0000`（easy_6#505）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT202724030187t0000 : LpTerminalCertified "202724030187_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T202724030187t0000` (packed .dat bound certificate). -/
+theorem lpT202724030187t0000 : LpTerminalCertifiedPinned "202724030187_t0000" :=
+  ⟨Kepler.LP.M05.T202724030187t0000.pin⟩
 
 /-- `181709711202_t0000`（easy_6#506）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT181709711202t0000 : LpTerminalCertified "181709711202_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T181709711202t0000` (packed .dat bound certificate). -/
+theorem lpT181709711202t0000 : LpTerminalCertifiedPinned "181709711202_t0000" :=
+  ⟨Kepler.LP.M05.T181709711202t0000.pin⟩
 
 /-- `181100343973_t0000`（easy_6#507）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT181100343973t0000 : LpTerminalCertified "181100343973_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T181100343973t0000` (packed .dat bound certificate). -/
+theorem lpT181100343973t0000 : LpTerminalCertifiedPinned "181100343973_t0000" :=
+  ⟨Kepler.LP.M05.T181100343973t0000.pin⟩
 
 /-- `127983922090_t0000`（easy_6#508）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT127983922090t0000 : LpTerminalCertified "127983922090_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T127983922090t0000` (packed .dat bound certificate). -/
+theorem lpT127983922090t0000 : LpTerminalCertifiedPinned "127983922090_t0000" :=
+  ⟨Kepler.LP.M05.T127983922090t0000.pin⟩
 
 /-- `12753170031_t0000`（easy_6#509）
-NEEDS(deferred-compute): LP 重跑（SoPlex 主批/glpsol 对偶尾部）产物转发闭合。 -/
-theorem lpT12753170031t0000 : LpTerminalCertified "12753170031_t0000" := by
-  sorry
+M-05 pin: payload module `Kepler.LP.M05.T12753170031t0000` (packed .dat bound certificate). -/
+theorem lpT12753170031t0000 : LpTerminalCertifiedPinned "12753170031_t0000" :=
+  ⟨Kepler.LP.M05.T12753170031t0000.pin⟩
 
-/-- 本片量化装配（真实推导，逐叶具名分发；250 条）。 -/
-theorem lpAllRoot64 : AllLpTerminalCertified lpRootIds64 := by
+theorem lpAllRoot64Pinned : AllLpTerminalCertifiedPinned lpRootIds64 := by
   intro id hid
   simp only [lpRootIds64, List.mem_cons] at hid
   rcases hid with rfl | hid
@@ -1765,5 +2016,12 @@ theorem lpAllRoot64 : AllLpTerminalCertified lpRootIds64 := by
   · exact lpT181100343973t0000
   rcases hid with rfl | hid
   · exact lpT127983922090t0000
+  rcases hid with rfl | hnil
   · exact lpT12753170031t0000
+  · simp at hnil
 
+/-- Frozen forwarding to the old predicate (downstream consumers unchanged). -/
+theorem lpAllRoot64 : AllLpTerminalCertified lpRootIds64 :=
+  AllLpTerminalCertifiedPinned.toCertified lpAllRoot64Pinned
+
+end Kepler.Text.LP
