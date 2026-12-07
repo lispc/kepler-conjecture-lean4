@@ -22,11 +22,11 @@
     declaration  family  subdebt_seq  registry_id  status  file_line  engine_tag
 
 口径注意（2026-12-03 `qitnpea-rad2-terminal-close-w1` 后，文件桩数比验收锥少 3）：
-- 本台账 = 35 `nliRest*` + 3 `nliTsk*` + 2 条真实 `*Ids` 桩 + 322 未闭子债
-  = **362**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；rest 22
+- 本台账 = 35 `nliRest*` + 3 `nliTsk*` + 2 条真实 `*Ids` 桩 + 321 未闭子债
+  = **361**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；rest 22
   `nliRestFHBVYXZa` 已由 rest 23 派生真证（`52002892`），不再是桩；
   `nliRestQITNPEA1_1_2` 已真证并接线（`c9b00f80c`）；
-- pq 文件头 **365** = 35 rest + 3 tsk + **4 直挂** + 322 未闭子债 + **1 hLP**。
+- pq 文件头 **364** = 35 rest + 3 tsk + **4 直挂** + 321 未闭子债 + **1 hLP**。
   4 直挂与 hLP 的证明体不是 `:= sorry`（直挂由子债装配；hLP 是 `:= by sorry`），
   不在文件直挂桩普查内；两条真实 `*Ids`（LP/Kc）是桩。
   因此 `文件桩数 + 3 = pq SORRIED`，成员集合不同、总额也不应再强行相等。
@@ -36,8 +36,8 @@
   KcSplit 25）；
 - open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 366；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
-- split_map 行数 == 496，且 496 = 322 open 子债 + 174 closed 子债；
-- 173 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 35 T11 具名（含 W3-B）+ 10 LP + 5 Kc」且这些声明
+- split_map 行数 == 496，且 496 = 321 open 子债 + 175 closed 子债；
+- 173 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 36 T11 具名（含 W3-B、cayleytr）+ 10 LP + 5 Kc」且这些声明
   在源文件里已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件
   都会触发刹车；
 - 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
@@ -45,7 +45,7 @@
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（362 open + 174 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（361 open + 175 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -246,6 +246,12 @@ CLOSED_T11_W3B = (
     "nliT11_7550003505_2_2_2",
 )
 CLOSED_T11 = CLOSED_T11 + CLOSED_T11_W3B
+# cayleytr（`t11-cayley-geom-land-w1`，2026-12-07 落库）：`nliT11_4680581274_delta_issue_cayleytr`
+# 真证接线（search 4 叶 = HOL pass；编排者亲跑 axioms 标准三零 sorryAx）。
+CLOSED_T11_CAYLEYTR = (
+    "nliT11_4680581274_delta_issue_cayleytr",
+)
+CLOSED_T11 = CLOSED_T11 + CLOSED_T11_CAYLEYTR
 # 3 条 Kc wave A（`kc-wave-a-w1`，2026-12-01 `b418312e`）：`6184614449`（T11 真证支-形桥）
 # + `2570626711`（646 叶 C257 舰队）+ `JNTEFVP 1`（43-shard CJNTEFVP 装配桥）。
 CLOSED_KC_WAVE_A = (
@@ -697,8 +703,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         | set(CLOSED_OX_N1I30)
         | set(CLOSED_OX_W1)
     )
-    if len(closed_expected) != 174:
-        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 174")
+    if len(closed_expected) != 175:
+        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 175")
 
     missing_decls = [r.subdebt for r in split_rows if r.subdebt not in by_name]
     if missing_decls:
@@ -721,8 +727,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     open_sub = {
         r.subdebt for r in split_rows if by_name[r.subdebt].stub
     }
-    if len(open_sub) != 322:
-        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 322")
+    if len(open_sub) != 321:
+        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 321")
 
     not_scanned = open_sub - stub_names
     if not_scanned:
