@@ -283,6 +283,12 @@ route A premise 作废（413→763 节点、≈12.7 s/叶）。
 对照。跨表示常数同样要复核：`γ4/2>0.0057` 在 RIBCYXU 盒为假
 （min 4.1169e-5，与 QITNPEA 差 139×），不得跨族搬用。
 
+**PR-80 RPN 证书 `ite` guard 极性：负条件取 then 分支**（2026-12-07
+`t11-glfvcvk4-rbrc-calib-w1` 实证，`emit_lean.py:1575`）：bb_arb 证书 RPN
+栈里的 `ite`，guard 求值为**负**时走 `then`（而非常规 else）——发射器若按
+直觉映射 `ite c a b → if c then a else b`，含 `ite` 的叶会全错。发射/复刻
+任何含 `ite` 的证书前，先单叶探针验证极性，再量产。
+
 ## B. 陈述与审计纪律
 
 **PR-7 grep 命中 ≠ 声明**：同名符号可能只在注释/排期注记里（2026-11-09 实测
@@ -564,6 +570,18 @@ import 件缺池 ⇒ plain-lean 岛不可入**（2026-12-01 `repo-hygiene-review
   **§7.1-20（锁纪律：禁 exec 起 lean）**——事故源已被 PR-37 全文吸收、触发面
   （手写脚本 exec 起 lean）由编排者统一脚本规避、近两周零复发；备选候选 =
   §7.1-18（tactic 块行首 `-` bullet，纯编辑语法面、低频）。二选一留终审。
+
+**PR-78 `lake env` 必须在 lake 项目根（`lean/`）下运行；车道目录裸调必失败**
+（2026-12-07 `t11-glfvcvk4-rbrc-calib-w1` 实证）：从 `/tmp/<lane>/` 直接
+`lake env lean …` 拿不到主池环境（lake 找不到 `lean-toolchain`/`lakefile` 的
+根）。解法二选一：① 岛协议——显式 `LEAN_PATH` 指向主池 + 直调 `lean`
+（`lake env` 都不用）；② 编译命令 `cwd` 固定在仓库 `lean/`。编排者驱动脚本
+（build_tree 等）一律走 ②，车道脚本一律走 ①。
+
+**PR-79 `lean --run` 只吃源文件，不吃 olean**（2026-12-07 同车道实证）：
+`lean --run <file>.olean` 直接报错——`--run` 的语义是编译并运行**源**文件的
+`main`；要执行已编译产物里的探针时，写一个临时 `.lean` 源（import 目标模块）
+再 `--run` 该源。
 
 ## E. 数学认知陷阱
 
