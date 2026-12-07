@@ -583,6 +583,21 @@ import 件缺池 ⇒ plain-lean 岛不可入**（2026-12-01 `repo-hygiene-review
 `main`；要执行已编译产物里的探针时，写一个临时 `.lean` 源（import 目标模块）
 再 `--run` 该源。
 
+**PR-81 槽信号量释放：`os.rmdir` 只删空目录，槽内 pid 文件必致静默泄漏**
+（2026-12-07 编排者 build_tree.py 实证，多方取槽当天即触发）：取槽时在
+`/tmp/lean_slotN.d/` 写 pid 文件、释放时 `os.rmdir` ——非空目录 `OSError`
+被 `except: pass` 吞掉，**槽只进不出**：单驱动自死锁（自己持有全部 3 槽
+等待自己释放）+ 其他车道永久等槽。修复 = 先 `os.remove(pid)` 再 `rmdir`
+（兜底 `shutil.rmtree`）。任何「mkdir 取锁 / rmdir 释放」的锁都必须先清空
+目录内容，且释放失败不许静默。
+
+**PR-82 `copy2`/`rsync -a` 保留源 mtime + mtime-skip 驱动 = 全量误跳**
+（2026-12-07 B-K 287 件替换首跑实证）：交付文件用 `shutil.copy2` 落树，
+其 mtime 是车道生成时刻（早于池内 olean）⇒ 驱动「olean 比 source 新即跳过」
+把 287 件全新文件全部误判 already-built，池里仍是旧体且无任何报错。
+修复 = 交付后统一 `touch` 或驱动改 sha 对比；`--update` 语义同理不可信。
+新池/替换后必须抽 1 件 sha 对账（池体 vs 期望体）再放量。
+
 ## E. 数学认知陷阱
 
 **PR-58 `Set (Fin n → ℝ)` 域构造与假设传递五则**（2026-11-24
