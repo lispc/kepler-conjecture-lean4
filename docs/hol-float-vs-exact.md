@@ -217,8 +217,15 @@ packed 单元）`[rev 2026-12-07 per issue#4]`。
   `ExactDyadic`；判据 **B ≤ 0.33×C ⇒ GO（建产线 kit）/ 0.33–0.7 ⇒ PARTIAL /
   >0.7 ⇒ NO-GO（(a2) 关闭）**；判词 `DYADIC-TRUNC-GO/PARTIAL/NO-GO`。
   **本路线在探针出数前不立项、不派 Lean 量产车道。**
-- 判词：**UNRESOLVED（等探针）**；若 GO，立项仍需 §7.3 级 PARITY CARD
-  （HOL 原值钉 `arith_float.hl`/`arith_num.hl` 机制行号）+ 明确它替代哪一段 verify 成本。
+- 判词：~~UNRESOLVED（等探针）~~ **`NO-GO`（2026-12-07 探针实测，ERRATA 更新）**：
+  `dyadic-trunc-probe-w1` 三臂实测——**精确 256-bit 定点（C）比 64-bit 截断二进浮点（B）
+  便宜 2.2–3.4×**（B/C = 2.24/2.36/3.41 @30k/100k/300k 步，全超 0.7 阈值；每步价
+  B 1.59–2.80 ms vs C 0.69–0.82 ms）。机理：**Lean kernel 每步成本由归约机制
+  （whnf 步数/分支/Int 结构体/toNat）主导，字宽不是变量**——精确不截断的 D 臂
+  mantissa 涨到 6.5M bit 仍与 B 同价（1.59 vs 1.63 ms/步）。⇒ 「缩小字宽」路线关闭；
+  未来浮点/算术优化应指向「减少每步归约步数」。证据：快照
+  `~/c17_backup/lane_snapshots/dyadic-trunc-probe-w1/`（BENCH 25 行、ANALYSIS、
+  20 定理零 sorryAx、三方数值一致）。process 坑见雷区册 PR-83/84。
 
 ### (b) 压薄 kernel 重查的证书（现役）
 - 内容：不改数表示，改"kernel 必须重查什么"——RT/CT 共享终端、K 模块常量分派、

@@ -598,6 +598,18 @@ import 件缺池 ⇒ plain-lean 岛不可入**（2026-12-01 `repo-hygiene-review
 修复 = 交付后统一 `touch` 或驱动改 sha 对比；`--update` 语义同理不可信。
 新池/替换后必须抽 1 件 sha 对账（池体 vs 期望体）再放量。
 
+**PR-83 kernel 单价测量必须用「累加器返值」形态；decide Bool 命令式链有平坦快路径**
+（2026-12-07 `dyadic-trunc-probe-w1` 实证）：首版基准把链写成 Bool 命题的
+命令式 `decide` 序列，漏了递归调用仍得到「~3 ms/步」的平坦曲线——Bool
+`decide` 在该形态下存在快速路径，对单价不敏感，一步定终身。修复 = 每条
+基准必须返回累加值（sumN 型线性已验证）且证明结论依赖**全部**步；另
+大 `Rational` 上的 `decide`/`norm_cast` 会 kernel 卡死——等值/数值事实先
+降到 `Nat`/`Int` 层原生 `decide`（字面量等值族）。
+
+**PR-84 新 Mathlib `MulRightMono` 在 ℚ 上不合成；ℚ 移位桥用 `linear_combination`**
+（2026-12-07 同车道）：`MulRightMono ℚ` 实例缺席导致 `gcongr`/`mono` 类
+自动化静默失败；ℚ 上的移位/缩放单调桥改写为 `linear_combination` 显式组合。
+
 ## E. 数学认知陷阱
 
 **PR-58 `Set (Fin n → ℝ)` 域构造与假设传递五则**（2026-11-24
