@@ -132,6 +132,7 @@ import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT6762190381  -- 6762（t11-cayley
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT4680581274_1x  -- 1x（t11-cayley-geom-land-w1，2026-12-08）
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT5546286427  -- 5546 atan-bracket 391 叶（t11-5546-land-w1，2026-12-08）
 import Kepler.Nli.Banks.Rest.FhbHybridBridge  -- nliRestFHBVYXZa 纯代数 sym23 归约桥（fhb-sym-split-w1，2026-12-01）
+import Kepler.Nli.Banks.Rest.Nli5691615370  -- 5691615370 双债纯代数 LemmaA + 双行 glue（nli-5691615370-plemma-w1，2026-12-08）
 import Kepler.TextCapstone
 import Kepler.Text.OxN1I30Full.Main
 
@@ -4805,7 +4806,8 @@ theorem nliT11_9563139965_e : mainEstimate_9563139965_e := sorry
 theorem nliT11_9563139965_d : mainEstimate_9563139965_d := sorry
 
 /-- mainEstimate 支 108/109（terminal.hl 清单序）；LP 共享 id（lpIneqTable 命中）. -/
-theorem nliT11_5691615370 : mainEstimate_5691615370 := sorry
+theorem nliT11_5691615370 : mainEstimate_5691615370 :=
+  Kepler.Nli5691615370.mainEstimate_5691615370_proved
 
 /-- mainEstimate 支 109/109（terminal.hl 清单序）；接口预留 补粘：证书在库 Cases.C4717061266（补粘合引理）. -/
 theorem nliT11_4717061266 : mainEstimate_4717061266 := by
@@ -5413,7 +5415,10 @@ theorem nliLp_9563139965_d : CertifiedIneqHolds "9563139965 d" := sorry
 theorem nliLp_5584033259 : CertifiedIneqHolds "5584033259" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[95]）。 -/
-theorem nliLp_5691615370 : CertifiedIneqHolds "5691615370" := sorry
+theorem nliLp_5691615370 : CertifiedIneqHolds "5691615370" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "5691615370" ∈ lpIneqIds)]
+  exact Kepler.Nli5691615370.lpIneqStatement_095_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[96]）。 -/
 theorem nliLp_3862621143_back : CertifiedIneqHolds "3862621143 back" := sorry
