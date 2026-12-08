@@ -626,6 +626,26 @@ typeclass inference 要为每个字面量合成 `OfNat Int`/`Neg`——单文件
 显式构造子后 **0.12 s**（约 500×）。批量生成器一律用构造子形，禁裸 Int
 字面量；大列表字面量性能异常先查字面量合成。
 
+**PR-87 大模块 olean 写盘器栈溢出：`writeModule` 的 `symbolFrequencyExt` 需大栈**
+（2026-12-08 `u2-mega-accessor-w1` B0169 首轮 rc=134 实证，crash report
+lean-2026-12-08-134510.ips）：巨型模块（9,080 槽 / 20k+ binder，accessor 形式
+源 17.1 MB）在**证明面全部通过后**，olean 写盘器的
+`LibrarySuggestions.symbolFrequencyExt` 递归（depth 9,323）超 8 MB 默认栈
+⇒ rc=134 (SIGABRT)，表象像编译失败实则纯基础设施。修复 = 编译命令外包
+`ulimit -s 65520`（64 MB 栈）重试即过。诊断要点：rc=134 + crash report 指向
+writeModule/栈 ⇒ 先查 crash 前日志的 axioms 打印（已打印 = 证明面 OK，勿重试
+证明路线）；大模块（>10 MB 源）岛编译一律加大栈。
+
+**PR-88 发射器 `unfold` 列表必须拓扑排序：单遍按序展开会漏新暴露片**
+（2026-12-08 `t11-boxb-f0fix-w1` 实证，修正 f7fix 的「ring_nf atan 原子残留」
+初判）：Lean `unfold [a, b, c…]` 按列表序**单遍**处理——若 A 的展开体新暴露 B
+而 B 排在 A 之后未被展开，B 以原子形态存活到收尾 `ring_nf`/`simp` 造成
+「不可证」假象（1008824382 `Fcert_eq_target_0` 卡死 ~2h 级）。发射器按 term
+首遇序拼接 unfold 列表在双 wrapper 析取债上必然踩雷。修复 = 暴露边表
+（A 定义体含 B ⇒ A 先于 B）+ 稳定 Kahn 拓扑排序；已合法列表恒等。
+诊断要点：卡点先做两侧 `pp.deepTerms false` 全量 dump 的 LCP/LCS + token
+多重集 diff，找「折叠原子 vs 完全展开」分歧窗口，勿凭表象归因 ring_nf。
+
 ## E. 数学认知陷阱
 
 **PR-58 `Set (Fin n → ℝ)` 域构造与假设传递五则**（2026-11-24
