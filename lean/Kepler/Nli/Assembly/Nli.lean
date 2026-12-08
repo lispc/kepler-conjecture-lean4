@@ -25,6 +25,7 @@ import Kepler.Nli.Banks.Rest.NliQitnpea  -- nliRestQITNPEA4003532128a 纯代数�
 import Kepler.Nli.Banks.Cell3.W1DCAssemblyFinal  -- nliCell3QZECFICwt1 真证（wt1 D1=221 DC 证书组装，2026-11-26）
 import Kepler.Nli.Assembly.NliKcblrqcSplit
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot755.P2Top
+import Kepler.Text.TaylorSecond.NLI6.IxpotpaE1.G3Bridge  -- nliRestIXPOTPA 真证（ixpotpa-e1-close-w1，E1 6D→3D Möbius 164 叶，标准三）
 -- wt0 银行落地（wt0-land-432-w1，2026-11-30）：8 cell 全量证书树（cell0 + 7 sib，
 -- w-form t>1 DEF-FIX 后 cell2/4/5/6/7 无假设）+ R1 公式桥 + 八盒覆盖，
 -- 无假设 `Wt0Sib7.nliCell3QZECFICwt0_uncond : bank_QZECFICwt0`（标准三、零 sorryAx）。
@@ -1207,7 +1208,8 @@ theorem nliRestQITNPEA4003532128a : bank_QITNPEA4003532128a :=
 `proj_bank_IXPOTPA`——PA25 `IXPOTPA_MERGED` 已按逐应用法消费此投影）。
 资产状态：deferred-compute（证书不在库）。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestIXPOTPA : bank_IXPOTPA := sorry
+theorem nliRestIXPOTPA : bank_IXPOTPA :=
+  Kepler.Text.TaylorSecond.NLI6.IxpotpaE1.bank_IXPOTPA_proved
 
 /-- rest 8/62：HOL ineq entry `TXQTPVC`（ineq.hl:1241，盒
 [2hmin,2hplus]×[2,2hmin]²×[2,√8]×[2,2hmin]²；PA21 `bank_TXQTPVC` /
