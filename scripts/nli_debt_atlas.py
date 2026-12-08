@@ -36,8 +36,8 @@
   KcSplit 25）；
 - open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 366；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
-- split_map 行数 == 496，且 496 = 319 open 子债 + 177 closed 子债；
-- 177 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 38 T11 具名（含 W3-B、cayleytr、6762、1x）+ 10 LP + 5 Kc」且这些声明
+- split_map 行数 == 496，且 496 = 316 open 子债 + 180 closed 子债；
+- 180 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 40 T11 具名（含 W3-B、cayleytr、6762、1x、5546、5691615370）+ 11 LP + 5 Kc」且这些声明
   在源文件里已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件
   都会触发刹车；
 - 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
@@ -45,7 +45,7 @@
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（359 open + 177 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（316 open + 180 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -202,6 +202,8 @@ CLOSED_LP_T11_SHARED = ("nliLp_4821120729", "nliLp_8631418063", "nliLp_834677586
 # 3 条 LP 181212899 反演对派生（2026-12-01 义务对称轮 2，落库 `4e2837be2`）：
 # `mk_iqd` rev 显式对称（swap y2/y3,y5/y6，dihY_sym23P25 回写）。
 CLOSED_LP_SYM_REV = ("nliLp_181212899_0", "nliLp_181212899_2", "nliLp_181212899_4")
+# 5691615370 LP 行（`nli-5691615370-plemma-w1`，2026-12-08 落库 `44ae25e10`）：与 T11 行同证双闭
+CLOSED_LP_569 = ("nliLp_5691615370",)
 # 5 条 Ox n=3 严格包含派生（同批）：small ⊆ large，盒包含实例化。
 CLOSED_OX_SUBSUMPTION = (
     "nliOx3q1h_n3_i18",
@@ -267,6 +269,22 @@ CLOSED_T11_4680581274_1X = (
     "nliT11_4680581274_1x",
 )
 CLOSED_T11 = CLOSED_T11 + CLOSED_T11_4680581274_1X
+# 5546（`t11-5546-land-w1`，2026-12-08 落库 `34347e56c`）：`nliT11_5546286427` 真证接线
+# （391 叶 atan-bracket fleet RT5546286427 + CT/F/SB/AlignP + NLI6/TaylorCert 支持件共 415 文件；
+# depsweep stale=0/missing=0、Nli 岛编 rc=0、编排者亲跑 axioms 标准三零 sorryAx、根面 589 不变）。
+CLOSED_T11_5546 = (
+    "nliT11_5546286427",
+)
+CLOSED_T11 = CLOSED_T11 + CLOSED_T11_5546
+# 5691615370 双债（`nli-5691615370-plemma-w1`，2026-12-08 落库 `44ae25e10`）：纯代数 LemmaA
+# （精确锐界 ≈ −0.04864 @ (2,559/250,2,559/250)，多项式分解恒等式零采样零新 axiom）
+# + 双行 glue 同闭 T11/LP 两行（scout SCOUT569-GO 先行；编排者亲跑双 axioms 标准三、根面 589 不变）。
+CLOSED_569_DUAL = (
+    "nliT11_5691615370",
+    "nliLp_5691615370",
+)
+CLOSED_T11 = CLOSED_T11 + ("nliT11_5691615370",)
+
 # 3 条 Kc wave A（`kc-wave-a-w1`，2026-12-01 `b418312e`）：`6184614449`（T11 真证支-形桥）
 # + `2570626711`（646 叶 C257 舰队）+ `JNTEFVP 1`（43-shard CJNTEFVP 装配桥）。
 CLOSED_KC_WAVE_A = (
@@ -701,9 +719,9 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     if {r.subdebt for r in t11_closed} != set(CLOSED_T11):
         missing = set(CLOSED_T11) - {r.subdebt for r in t11_closed}
         raise SystemExit(f"ERROR: split_map 缺已闭 T11 件：{sorted(missing)}")
-    lp_closed = [r for r in split_rows if r.subdebt in set(CLOSED_LP_G5) | set(CLOSED_KC_WAVE_A) | set(CLOSED_KC_T0) | set(CLOSED_KC_AZIM) | set(CLOSED_LP_T11_SHARED) | set(CLOSED_LP_SYM_REV)]
-    if {r.subdebt for r in lp_closed} != set(CLOSED_LP_G5) | set(CLOSED_KC_WAVE_A) | set(CLOSED_KC_T0) | set(CLOSED_KC_AZIM) | set(CLOSED_LP_T11_SHARED) | set(CLOSED_LP_SYM_REV):
-        missing = (set(CLOSED_KC_WAVE_A) | set(CLOSED_KC_T0) | set(CLOSED_KC_AZIM) | set(CLOSED_LP_T11_SHARED) | set(CLOSED_LP_SYM_REV)) - {r.subdebt for r in lp_closed}
+    lp_closed = [r for r in split_rows if r.subdebt in set(CLOSED_LP_G5) | set(CLOSED_KC_WAVE_A) | set(CLOSED_KC_T0) | set(CLOSED_KC_AZIM) | set(CLOSED_LP_T11_SHARED) | set(CLOSED_LP_SYM_REV) | set(CLOSED_LP_569)]
+    if {r.subdebt for r in lp_closed} != set(CLOSED_LP_G5) | set(CLOSED_KC_WAVE_A) | set(CLOSED_KC_T0) | set(CLOSED_KC_AZIM) | set(CLOSED_LP_T11_SHARED) | set(CLOSED_LP_SYM_REV) | set(CLOSED_LP_569):
+        missing = (set(CLOSED_KC_WAVE_A) | set(CLOSED_KC_T0) | set(CLOSED_KC_AZIM) | set(CLOSED_LP_T11_SHARED) | set(CLOSED_LP_SYM_REV) | set(CLOSED_LP_569)) - {r.subdebt for r in lp_closed}
         raise SystemExit(f"ERROR: split_map 缺已闭 LP 件：{sorted(missing)}")
     closed_expected = (
         {r.subdebt for r in ox_linear}
@@ -714,12 +732,13 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         | set(CLOSED_KC_AZIM)
         | set(CLOSED_LP_T11_SHARED)
         | set(CLOSED_LP_SYM_REV)
+        | set(CLOSED_LP_569)
         | set(CLOSED_OX_SUBSUMPTION)
         | set(CLOSED_OX_N1I30)
         | set(CLOSED_OX_W1)
     )
-    if len(closed_expected) != 177:
-        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 177")
+    if len(closed_expected) != 180:
+        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 180")
 
     missing_decls = [r.subdebt for r in split_rows if r.subdebt not in by_name]
     if missing_decls:
@@ -742,8 +761,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     open_sub = {
         r.subdebt for r in split_rows if by_name[r.subdebt].stub
     }
-    if len(open_sub) != 319:
-        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 319")
+    if len(open_sub) != 316:
+        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 316")
 
     not_scanned = open_sub - stub_names
     if not_scanned:
