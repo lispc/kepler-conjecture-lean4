@@ -1533,6 +1533,412 @@ theorem stepAtanNWide {n : Nat} {D : Set (Fin n → ℝ)} {c : Fin n → ℝ} {w
     · rw [eLN_at_of_not_le h, Jet.eL_at_of_not_le h]
       exact key j i (le_of_lt (lt_of_not_ge h))
 
+/-! ## Tag-12 `atan`: tighter value window on `|s| ∈ [4/5, 1]`
+
+Lane `t11-5546-atan-bracket-w1` (2026-12-07).
+
+The order-19/17 Taylor value windows (`atanNLo`/`atanNHi`) have the gap
+`atanNLo s - atanNHi s ≈ s^18/18` on `[0,1]`; at `s = 0.9197` this is
+`0.0107`, wider than the true margin `0.0076` of the T11 Box-B debt
+`5546286427`.  On `s ∈ [4/5, 1]` the exact identity
+
+  `atan s = π/4 + atan ((s-1)/(1+s))`   (`s > -1`)
+
+moves the argument to `u = (s-1)/(1+s) ∈ [-1/9, 0]`, where the very same
+windows have gap ≤ `4.2e-20`; the `π/4` bracket contributes `2.5e-21`.
+
+The new pointwise envelopes `atanPtLoQRT`/`atanPtHiQRT` (and their positive
+halves) plug that branch into the tag-12 value channel.  Every existing
+declaration is untouched: `atanValue`, `atanValueWide`, `dAtan`, `dAtanWide`
+and all order-19/17 lemmas keep their definitions and statements.
+
+Trust: no `axiom` / `sorry` / `admit` / `native_decide`; no `set_option`.
+-/
+
+/-- `4/5` as a `QR`. -/
+def dFourFifths : QR := ⟨4, 4⟩
+
+theorem toQ_dFourFifths : dFourFifths.toQ = 4 / 5 := by
+  norm_num [dFourFifths, QR.toQ]
+
+/-- Rational lower endpoint of `π/4` (from `Real.pi_gt_d20`). -/
+def qPi4LoR : QR := ⟨314159265358979323846, 4 * 10 ^ 20 - 1⟩
+
+/-- Rational upper endpoint of `π/4` (from `Real.pi_lt_d20`). -/
+def qPi4HiR : QR := ⟨314159265358979323847, 4 * 10 ^ 20 - 1⟩
+
+theorem toQ_qPi4LoR :
+    qPi4LoR.toQ = (314159265358979323846 : ℚ) / (4 * 10 ^ 20) := by
+  norm_num [qPi4LoR, QR.toQ]
+
+theorem toQ_qPi4HiR :
+    qPi4HiR.toQ = (314159265358979323847 : ℚ) / (4 * 10 ^ 20) := by
+  norm_num [qPi4HiR, QR.toQ]
+
+theorem quarterPi_memR :
+    ((qPi4LoR.toQ : ℚ) : ℝ) ≤ Real.pi / 4 ∧
+      Real.pi / 4 ≤ ((qPi4HiR.toQ : ℚ) : ℝ) := by
+  have hpi1 : ((314159265358979323846 : ℚ) / (10 : ℚ) ^ 20 : ℝ) ≤ Real.pi := by
+    have h := Real.pi_gt_d20
+    norm_num at h ⊢
+    exact le_of_lt h
+  have hpi2 : Real.pi ≤ ((314159265358979323847 : ℚ) / (10 : ℚ) ^ 20 : ℝ) := by
+    have h := Real.pi_lt_d20
+    norm_num at h ⊢
+    exact le_of_lt h
+  constructor
+  · have hc : ((qPi4LoR.toQ : ℚ) : ℝ)
+        = ((314159265358979323846 : ℚ) / (10 : ℚ) ^ 20 : ℝ) / 4 := by
+      rw [toQ_qPi4LoR]
+      push_cast
+      ring
+    rw [hc]
+    linarith
+  · have hc : ((qPi4HiR.toQ : ℚ) : ℝ)
+        = ((314159265358979323847 : ℚ) / (10 : ℚ) ^ 20 : ℝ) / 4 := by
+      rw [toQ_qPi4HiR]
+      push_cast
+      ring
+    rw [hc]
+    linarith
+
+/-- `u = (q-1)/(1+q)` in exact `QR` arithmetic (the `π/4`-shift argument). -/
+def atanSubArg (q : QR) : QR :=
+  QR.mul (QR.sub q dOne) (QR.inv (QR.add dOne q))
+
+theorem cast_atanSubArg (q : QR) :
+    ((atanSubArg q).toQ : ℝ)
+      = (((q.toQ : ℚ) : ℝ) - 1) / (((q.toQ : ℚ) : ℝ) + 1) := by
+  simp only [atanSubArg, toQ_mul, toQ_sub, toQ_inv, toQ_add, toQ_dOne]
+  push_cast
+  rw [div_eq_mul_inv]
+  ring
+
+/-- Tight positive lower envelope: `π/4 + atanNHi ((q-1)/(1+q))` on `[4/5, 1]`,
+delegating to the old pointwise envelope elsewhere. -/
+def atanPosLoQRT (q : QR) : QR :=
+  if (dFourFifths.le q && q.le dOne) = true
+  then QR.add qPi4LoR (atanNHiQR (atanSubArg q))
+  else atanPtLoQR q
+
+/-- Tight positive upper envelope: `π/4 + atanNLo ((q-1)/(1+q))` on `[4/5, 1]`,
+delegating to the old pointwise envelope elsewhere. -/
+def atanPosHiQRT (q : QR) : QR :=
+  if (dFourFifths.le q && q.le dOne) = true
+  then QR.add qPi4HiR (atanNLoQR (atanSubArg q))
+  else atanPtHiQR q
+
+theorem atanPosLoQRT_le (q : QR) (hq0 : (0 : ℝ) ≤ ((q.toQ : ℚ) : ℝ)) :
+    ((atanPosLoQRT q).toQ : ℝ) ≤ Real.arctan ((q.toQ : ℚ) : ℝ) := by
+  by_cases hband : (dFourFifths.le q && q.le dOne) = true
+  · have h45 : (4 : ℚ) / 5 ≤ q.toQ := by
+      have h1 := (toQ_le dFourFifths q).mp (Bool.and_eq_true_iff.mp hband).1
+      rwa [toQ_dFourFifths] at h1
+    have hq1 : q.toQ ≤ 1 := by
+      have h2 := (toQ_le q dOne).mp (Bool.and_eq_true_iff.mp hband).2
+      rwa [toQ_dOne] at h2
+    have h45r : (4 : ℝ) / 5 ≤ ((q.toQ : ℚ) : ℝ) := by
+      have h : (((4 : ℚ) / 5 : ℚ) : ℝ) ≤ ((q.toQ : ℚ) : ℝ) := by exact_mod_cast h45
+      norm_num at h ⊢
+      exact h
+    have hq1r : ((q.toQ : ℚ) : ℝ) ≤ 1 := by
+      have h : ((q.toQ : ℚ) : ℝ) ≤ ((1 : ℚ) : ℝ) := by exact_mod_cast hq1
+      norm_num at h ⊢
+      exact h
+    have hden : (0 : ℝ) < ((q.toQ : ℚ) : ℝ) + 1 := by linarith
+    have hu0 : (((atanSubArg q).toQ : ℚ) : ℝ) ≤ 0 := by
+      rw [cast_atanSubArg]
+      exact div_nonpos_of_nonpos_of_nonneg (by linarith) (le_of_lt hden)
+    have hu1 : (((atanSubArg q).toQ : ℚ) : ℝ) < 1 := by linarith
+    have hadd := Real.arctan_add (x := (1 : ℝ))
+      (y := (((atanSubArg q).toQ : ℚ) : ℝ)) (by nlinarith)
+    have harg : (1 + (((atanSubArg q).toQ : ℚ) : ℝ))
+          / (1 - 1 * (((atanSubArg q).toQ : ℚ) : ℝ)) = ((q.toQ : ℚ) : ℝ) := by
+      rw [cast_atanSubArg]
+      field_simp
+      ring
+    rw [Real.arctan_one, harg] at hadd
+    rw [atanPosLoQRT, if_pos hband, toQ_add]
+    have hcast : ((atanNHiQR (atanSubArg q)).toQ : ℝ)
+        = atanNHi (((atanSubArg q).toQ : ℚ) : ℝ) := cast_atanNHiQR _
+    have hwin : atanNHi (((atanSubArg q).toQ : ℚ) : ℝ)
+        ≤ Real.arctan (((atanSubArg q).toQ : ℚ) : ℝ) :=
+      atanNHi_le_arctan_of_nonpos hu0
+    have hpi := quarterPi_memR.1
+    push_cast
+    linarith
+  · rw [atanPosLoQRT, if_neg hband]
+    exact atanPtLoQR_le_arctan q
+
+theorem arctan_le_atanPosHiQRT (q : QR) (hq0 : (0 : ℝ) ≤ ((q.toQ : ℚ) : ℝ)) :
+    Real.arctan ((q.toQ : ℚ) : ℝ) ≤ ((atanPosHiQRT q).toQ : ℝ) := by
+  by_cases hband : (dFourFifths.le q && q.le dOne) = true
+  · have h45 : (4 : ℚ) / 5 ≤ q.toQ := by
+      have h1 := (toQ_le dFourFifths q).mp (Bool.and_eq_true_iff.mp hband).1
+      rwa [toQ_dFourFifths] at h1
+    have hq1 : q.toQ ≤ 1 := by
+      have h2 := (toQ_le q dOne).mp (Bool.and_eq_true_iff.mp hband).2
+      rwa [toQ_dOne] at h2
+    have h45r : (4 : ℝ) / 5 ≤ ((q.toQ : ℚ) : ℝ) := by
+      have h : (((4 : ℚ) / 5 : ℚ) : ℝ) ≤ ((q.toQ : ℚ) : ℝ) := by exact_mod_cast h45
+      norm_num at h ⊢
+      exact h
+    have hq1r : ((q.toQ : ℚ) : ℝ) ≤ 1 := by
+      have h : ((q.toQ : ℚ) : ℝ) ≤ ((1 : ℚ) : ℝ) := by exact_mod_cast hq1
+      norm_num at h ⊢
+      exact h
+    have hden : (0 : ℝ) < ((q.toQ : ℚ) : ℝ) + 1 := by linarith
+    have hu0 : (((atanSubArg q).toQ : ℚ) : ℝ) ≤ 0 := by
+      rw [cast_atanSubArg]
+      exact div_nonpos_of_nonpos_of_nonneg (by linarith) (le_of_lt hden)
+    have hu1 : (((atanSubArg q).toQ : ℚ) : ℝ) < 1 := by linarith
+    have hadd := Real.arctan_add (x := (1 : ℝ))
+      (y := (((atanSubArg q).toQ : ℚ) : ℝ)) (by nlinarith)
+    have harg : (1 + (((atanSubArg q).toQ : ℚ) : ℝ))
+          / (1 - 1 * (((atanSubArg q).toQ : ℚ) : ℝ)) = ((q.toQ : ℚ) : ℝ) := by
+      rw [cast_atanSubArg]
+      field_simp
+      ring
+    rw [Real.arctan_one, harg] at hadd
+    rw [atanPosHiQRT, if_pos hband, toQ_add]
+    have hcast : ((atanNLoQR (atanSubArg q)).toQ : ℝ)
+        = atanNLo (((atanSubArg q).toQ : ℚ) : ℝ) := cast_atanNLoQR _
+    have hwin : Real.arctan (((atanSubArg q).toQ : ℚ) : ℝ)
+        ≤ atanNLo (((atanSubArg q).toQ : ℚ) : ℝ) :=
+      arctan_le_atanNLo_of_nonpos hu0
+    have hpi := quarterPi_memR.2
+    push_cast
+    linarith
+  · rw [atanPosHiQRT, if_neg hband]
+    exact arctan_le_atanPtHiQR q
+
+/-- Pointwise lower `arctan` enclosure with the `π/4` shift on `|q| ∈ [4/5, 1]`
+(odd extension for negative `q`). -/
+def atanPtLoQRT (q : QR) : QR :=
+  if dZero.le q = true then atanPosLoQRT q
+  else QR.neg (atanPosHiQRT (QR.neg q))
+
+/-- Pointwise upper `arctan` enclosure with the `π/4` shift on `|q| ∈ [4/5, 1]`
+(odd extension for negative `q`). -/
+def atanPtHiQRT (q : QR) : QR :=
+  if dZero.le q = true then atanPosHiQRT q
+  else QR.neg (atanPosLoQRT (QR.neg q))
+
+theorem atanPtLoQRT_le_arctan (q : QR) :
+    ((atanPtLoQRT q).toQ : ℝ) ≤ Real.arctan ((q.toQ : ℚ) : ℝ) := by
+  by_cases h0 : dZero.le q = true
+  · have hq0 : (0 : ℚ) ≤ q.toQ := by
+      have h := (toQ_le dZero q).mp h0
+      rwa [toQ_dZero] at h
+    have hq0r : (0 : ℝ) ≤ ((q.toQ : ℚ) : ℝ) := by exact_mod_cast hq0
+    rw [atanPtLoQRT, if_pos h0]
+    exact atanPosLoQRT_le q hq0r
+  · have h0f : dZero.le q = false := by simpa using h0
+    have hqneg : q.toQ < 0 := by
+      have h := toQ_le_false h0f
+      rwa [toQ_dZero] at h
+    have hqnegr : ((q.toQ : ℚ) : ℝ) < 0 := by exact_mod_cast hqneg
+    have hr0 : (0 : ℝ) ≤ (((QR.neg q).toQ : ℚ) : ℝ) := by
+      rw [cast_negQR]
+      linarith
+    have hhi := arctan_le_atanPosHiQRT (QR.neg q) hr0
+    rw [atanPtLoQRT, if_neg h0]
+    have hcastn : ((QR.neg (atanPosHiQRT (QR.neg q))).toQ : ℝ)
+        = - (((atanPosHiQRT (QR.neg q)).toQ : ℚ) : ℝ) := cast_negQR _
+    rw [hcastn]
+    have hqcast : (((QR.neg q).toQ : ℚ) : ℝ) = - ((q.toQ : ℚ) : ℝ) := cast_negQR q
+    have harc : Real.arctan ((q.toQ : ℚ) : ℝ)
+        = - Real.arctan (((QR.neg q).toQ : ℚ) : ℝ) := by
+      rw [hqcast, Real.arctan_neg]
+      ring
+    rw [harc]
+    linarith
+
+theorem arctan_le_atanPtHiQRT (q : QR) :
+    Real.arctan ((q.toQ : ℚ) : ℝ) ≤ ((atanPtHiQRT q).toQ : ℝ) := by
+  by_cases h0 : dZero.le q = true
+  · have hq0 : (0 : ℚ) ≤ q.toQ := by
+      have h := (toQ_le dZero q).mp h0
+      rwa [toQ_dZero] at h
+    have hq0r : (0 : ℝ) ≤ ((q.toQ : ℚ) : ℝ) := by exact_mod_cast hq0
+    rw [atanPtHiQRT, if_pos h0]
+    exact arctan_le_atanPosHiQRT q hq0r
+  · have h0f : dZero.le q = false := by simpa using h0
+    have hqneg : q.toQ < 0 := by
+      have h := toQ_le_false h0f
+      rwa [toQ_dZero] at h
+    have hqnegr : ((q.toQ : ℚ) : ℝ) < 0 := by exact_mod_cast hqneg
+    have hr0 : (0 : ℝ) ≤ (((QR.neg q).toQ : ℚ) : ℝ) := by
+      rw [cast_negQR]
+      linarith
+    have hlo := atanPosLoQRT_le (QR.neg q) hr0
+    rw [atanPtHiQRT, if_neg h0]
+    have hcastn : ((QR.neg (atanPosLoQRT (QR.neg q))).toQ : ℝ)
+        = - (((atanPosLoQRT (QR.neg q)).toQ : ℚ) : ℝ) := cast_negQR _
+    rw [hcastn]
+    have hqcast : (((QR.neg q).toQ : ℚ) : ℝ) = - ((q.toQ : ℚ) : ℝ) := cast_negQR q
+    have harc : Real.arctan ((q.toQ : ℚ) : ℝ)
+        = - Real.arctan (((QR.neg q).toQ : ℚ) : ℝ) := by
+      rw [hqcast, Real.arctan_neg]
+      ring
+    rw [harc]
+    linarith
+
+/-- The tag-12 value bracket: pointwise tight envelopes at the endpoints. -/
+def atanValueT (I : QI) : QI := ⟨atanPtLoQRT I.lo, atanPtHiQRT I.hi⟩
+
+/-- `atanValueT` is a valid `arctan` enclosure on every interval. -/
+theorem atanValueT_mem {I : QI} {t : ℝ} (ht : I.toQI.mem t) :
+    (atanValueT I).toQI.mem (Real.arctan t) := by
+  simp only [QInterval.mem, QI.toQI, atanValueT] at ht ⊢
+  constructor
+  · calc ((atanPtLoQRT I.lo).toQ : ℝ)
+        ≤ Real.arctan ((I.lo.toQ : ℚ) : ℝ) := atanPtLoQRT_le_arctan I.lo
+    _ ≤ Real.arctan t := Real.arctan_mono ht.1
+  · calc Real.arctan t ≤ Real.arctan ((I.hi.toQ : ℚ) : ℝ) := Real.arctan_mono ht.2
+    _ ≤ ((atanPtHiQRT I.hi).toQ : ℝ) := arctan_le_atanPtHiQRT I.hi
+
+/-- `uC` tag 12: the value-side box on the child's value interval, with the
+tight value bracket and the wide first/second channels. -/
+noncomputable def atanBoxTOfC {n : Nat} {D : Set (Fin n → ℝ)} {c : Fin n → ℝ}
+    {wQ : Fin n → ℚ} {f : (Fin n → ℝ) → ℝ} {J : HOL2JetN D c wQ f} {X : Jet n}
+    (h : JetEqN J X) : UnaryBox Real.arctan J.v where
+  firstFun := fun t => (1 + t ^ 2)⁻¹
+  secondFun := fun t => -2 * t / (1 + t ^ 2) ^ 2
+  value := (atanValueT X.v).toQI
+  first := (atanFirst X.v).toQI
+  second := (atanSecondWide X.v).toQI
+  smooth := fun _ _ => Real.contDiff_arctan.contDiffAt
+  first_eq := fun t _ => by
+    simpa [one_div] using (Real.hasDerivAt_arctan t).deriv
+  second_eq := fun t _ => by
+    have e1 : deriv Real.arctan =ᶠ[𝓝 t] (fun s : ℝ => 1 / (1 + s ^ 2)) := by
+      filter_upwards with s
+      exact congrFun Real.deriv_arctan s
+    rw [e1.deriv_eq]
+    have e2 : (fun s : ℝ => 1 / (1 + s ^ 2)) = fun s : ℝ => (1 + s ^ 2)⁻¹ :=
+      funext fun s => one_div (1 + s ^ 2)
+    rw [e2]
+    have h1 : HasDerivAt (fun s : ℝ => 1 + s ^ 2) (0 + 2 * t) t := by
+      have h2 : HasDerivAt (fun s : ℝ => s ^ 2) (2 * t) t := by
+        have h3 := hasDerivAt_pow 2 t
+        rwa [show (2:ℕ) * t ^ (2 - 1) = 2 * t by norm_num] at h3
+      exact ((hasDerivAt_const t (1:ℝ)).add h2)
+    have h := h1.inv (by positivity : (1:ℝ) + t ^ 2 ≠ 0)
+    have h0 : HasDerivAt (fun s : ℝ => (1 + s ^ 2)⁻¹) (-(0 + 2 * t) / (1 + t ^ 2) ^ 2) t := by
+      have efg : (fun s : ℝ => (1 + s ^ 2)⁻¹) = fun s : ℝ => ((fun s : ℝ => 1 + s ^ 2) s)⁻¹ := rfl
+      rw [← efg]
+      exact h
+    rw [h0.deriv]
+    ring
+  value_mem := fun t ht => by
+    rw [h.v] at ht
+    exact atanValueT_mem ht
+  first_mem := fun t ht => by
+    rw [h.v] at ht
+    exact atanFirst_mem ht
+  second_mem := fun t ht => by
+    rw [h.v] at ht
+    exact atanSecondWide_mem ht
+
+/-- `uB` tag 12: the inflation-side box on the child's inflation interval. -/
+noncomputable def atanBoxTOfB {n : Nat} {D : Set (Fin n → ℝ)} {c : Fin n → ℝ}
+    {wQ : Fin n → ℚ} {f : (Fin n → ℝ) → ℝ} {J : HOL2JetN D c wQ f}
+    {V : QI} (hV : VBqN J = V.toQI) :
+    UnaryBox Real.arctan (VBqN J) where
+  firstFun := fun t => (1 + t ^ 2)⁻¹
+  secondFun := fun t => -2 * t / (1 + t ^ 2) ^ 2
+  value := piWide.toQI
+  first := (atanFirst V).toQI
+  second := (atanSecondWide V).toQI
+  smooth := fun _ _ => Real.contDiff_arctan.contDiffAt
+  first_eq := fun t _ => by
+    simpa [one_div] using (Real.hasDerivAt_arctan t).deriv
+  second_eq := fun t _ => by
+    have e1 : deriv Real.arctan =ᶠ[𝓝 t] (fun s : ℝ => 1 / (1 + s ^ 2)) := by
+      filter_upwards with s
+      exact congrFun Real.deriv_arctan s
+    rw [e1.deriv_eq]
+    have e2 : (fun s : ℝ => 1 / (1 + s ^ 2)) = fun s : ℝ => (1 + s ^ 2)⁻¹ :=
+      funext fun s => one_div (1 + s ^ 2)
+    rw [e2]
+    have h1 : HasDerivAt (fun s : ℝ => 1 + s ^ 2) (0 + 2 * t) t := by
+      have h2 : HasDerivAt (fun s : ℝ => s ^ 2) (2 * t) t := by
+        have h3 := hasDerivAt_pow 2 t
+        rwa [show (2:ℕ) * t ^ (2 - 1) = 2 * t by norm_num] at h3
+      exact ((hasDerivAt_const t (1:ℝ)).add h2)
+    have h := h1.inv (by positivity : (1:ℝ) + t ^ 2 ≠ 0)
+    have h0 : HasDerivAt (fun s : ℝ => (1 + s ^ 2)⁻¹) (-(0 + 2 * t) / (1 + t ^ 2) ^ 2) t := by
+      have efg : (fun s : ℝ => (1 + s ^ 2)⁻¹) = fun s : ℝ => ((fun s : ℝ => 1 + s ^ 2) s)⁻¹ := rfl
+      rw [← efg]
+      exact h
+    rw [h0.deriv]
+    ring
+  value_mem := fun t _ => arctan_mem_piWide t
+  first_mem := fun t ht => by
+    rw [hV] at ht
+    exact atanFirst_mem ht
+  second_mem := fun t ht => by
+    rw [hV] at ht
+    exact atanSecondWide_mem ht
+
+/-- The tag-12 `atan` data step: tight value channel, wide first/second
+channels (no side condition, like `dAtanWide`). -/
+def dAtanT {n : Nat} (w : Fin n → QR) (A : Jet n) : Jet n :=
+  let PA : Fin n → QI := fun i => dPB w A i
+  let V2 := dVB w A
+  let UF := atanFirst V2
+  let US := atanSecondWide V2
+  { v := roundQI (atanValueT A.v)
+    g := fun i => roundQI ((atanFirst A.v).mul (A.g i))
+    e := fun i j => roundQI (((US.mul (PA j)).mul (PA i)).add (UF.mul (A.e i j))) }
+
+/-- **`stepAtanNT`**: `dAtanT` is the grid value of the composed `hCompN Real.arctan`
+through the tag-12 boxes. -/
+theorem stepAtanNT {n : Nat} {D : Set (Fin n → ℝ)} {c : Fin n → ℝ} {wQ : Fin n → ℚ}
+    {fa : (Fin n → ℝ) → ℝ} {Ja : HOL2JetN D c wQ fa} {Xa : Jet n} (ha : JetEqN Ja Xa)
+    {w : Fin n → QR} (hW : ∀ i, (w i).toQ = wQ i)
+    (hconv : ∀ x ∈ D, ∀ t ∈ Set.Icc (0 : ℝ) 1, (fun i => c i + t * (x i - c i)) ∈ D)
+    (hw : ∀ x ∈ D, ∀ i, |x i - c i| ≤ (wQ i : ℝ)) :
+    JetEqN (gridJetN (hCompN Real.arctan Ja (atanBoxTOfC ha)
+        (atanBoxTOfB (V := dVB w Xa) (VBq_eqN ha hW)) hconv hw))
+      (dAtanT w Xa) where
+  v := by
+    show roundOutK ((atanValueT Xa.v).toQI) = (roundQI (atanValueT Xa.v)).toQI
+    rw [toQI_roundQI]
+  g := fun i => by
+    show roundOutK (((atanFirst Xa.v).toQI).mul (Ja.g i))
+      = (roundQI ((atanFirst Xa.v).mul (Xa.g i))).toQI
+    rw [toQI_roundQI, toQI_mul, ← ha.g i]
+  e := fun i j => by
+    have key : ∀ (p q : Fin n) (hpq : q ≤ p),
+        (gridJetN (hCompN Real.arctan Ja (atanBoxTOfC ha)
+          (atanBoxTOfB (V := dVB w Xa) (VBq_eqN ha hW)) hconv hw)).e p q hpq
+          = ((dAtanT w Xa).e p q).toQI := by
+      intro p q hpq
+      have hae : Ja.e p q hpq = (Xa.e p q).toQI := by
+        rw [← eLN_at_of_le hpq, ← Jet.eL_at_of_le hpq]; exact ha.e p q
+      show roundOutK (QInterval.add
+          (QInterval.mul (QInterval.mul ((atanSecondWide (dVB w Xa)).toQI) (PBqN Ja q))
+            (PBqN Ja p))
+          (QInterval.mul ((atanFirst (dVB w Xa)).toQI) (Ja.e p q hpq)))
+        = (roundQI (QI.add
+            (QI.mul (QI.mul (atanSecondWide (dVB w Xa)) (dPB w Xa q)) (dPB w Xa p))
+            (QI.mul (atanFirst (dVB w Xa)) (Xa.e p q)))).toQI
+      simp only [toQI_roundQI, toQI_add, toQI_mul,
+        PBq_eqN ha hW q, PBq_eqN ha hW p, hae]
+    by_cases h : j ≤ i
+    · rw [eLN_at_of_le h, Jet.eL_at_of_le h]
+      exact key i j h
+    · rw [eLN_at_of_not_le h, Jet.eL_at_of_not_le h]
+      exact key j i (le_of_lt (lt_of_not_ge h))
+
+#print axioms quarterPi_memR
+#print axioms atanPtLoQRT_le_arctan
+#print axioms arctan_le_atanPtHiQRT
+#print axioms atanValueT_mem
+#print axioms stepAtanNT
+
 #print axioms halfPi_memR
 #print axioms atanPtLoQR_le_arctan
 #print axioms arctan_le_atanPtHiQR

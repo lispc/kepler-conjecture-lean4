@@ -183,6 +183,11 @@ noncomputable def evalStep {n : Nat} (cert : NLICert n) (prev : List (Jet n))
   | 11 => match idxGetG prev nd.a with
           | some A => some (dAtanWide cert.wq A)
           | none => none
+  -- 12: tight atan (pi/4-shift value channel on |t| in [4/5,1]; see
+  -- `AtanN.dAtanT` / `AtanN.atanValueT_mem`)
+  | 12 => match idxGetG prev nd.a with
+          | some A => some (dAtanT cert.wq A)
+          | none => none
   | _ => none
 
 /-- The semantic mirror of `evalStep` for the computable tags `0`–`6`
@@ -272,6 +277,16 @@ noncomputable def stdStep {n : Nat} (cert : NLICert n) (ctx : NLCtx cert)
                 ctx.hconv ctx.hw),
               dAtanWide cert.wq A.X,
               stepAtanNWide A.ok ctx.hW ctx.hconv ctx.hw⟩
+          | none => none
+  -- 12: tight atan (the tag-12 boxes; agreement by `stepAtanNT`)
+  | 12 => match idxGetG prev nd.a with
+          | some A =>
+            some ⟨fun x => Real.arctan (A.f x),
+              gridJetN (hCompN Real.arctan A.J (atanBoxTOfC A.ok)
+                (atanBoxTOfB (V := dVB cert.wq A.X) (VBq_eqN A.ok ctx.hW))
+                ctx.hconv ctx.hw),
+              dAtanT cert.wq A.X,
+              stepAtanNT A.ok ctx.hW ctx.hconv ctx.hw⟩
           | none => none
   | _ => none
 
@@ -550,6 +565,46 @@ theorem stdStep_sound_atanW {n : Nat} (cert : NLICert n) (ctx : NLCtx cert) :
     · exact stdStep_sound cert ctx prev nd X hok h6 h
     · exact stdStep_sound_atan cert ctx prev nd X hok (Or.inr h10') h
     · exact absurd h11' h11
+
+/-- `stdStep` mirrors `evalStep` on the computable tags `0`–`6`, tag `10`,
+tag `11` and tag `12` (tight `atan`); extends `stdStep_sound_atanW` by the
+tag-12 branch (lane `t11-5546-atan-bracket-w1`). -/
+theorem stdStep_sound_atanW12 {n : Nat} (cert : NLICert n) (ctx : NLCtx cert) :
+    ∀ (prev : List (SJet ctx.D ctx.c ctx.wQ)) (nd : NNode n) (X : Jet n),
+      nodeOK nd = true → (nd.op ≤ 6 ∨ nd.op = 10 ∨ nd.op = 11 ∨ nd.op = 12) →
+      evalStep cert (prev.map (·.X)) nd = some X →
+      ∃ S, stdStep cert ctx prev nd = some S ∧ S.X = X := by
+  intro prev nd X hok hop h
+  by_cases h12 : nd.op = 12
+  · cases nd with
+    | mk op a b p0 p1 p2 p3 n0 n1 lit =>
+      simp only at h12
+      subst h12
+      have hA' := idxGetG_map (fun S : SJet ctx.D ctx.c ctx.wQ => S.X) prev a
+      cases hA : idxGetG prev a with
+      | none =>
+        have hA'' : idxGetG (prev.map (fun S => S.X)) a = none := by rw [hA', hA]; rfl
+        simp only [evalStep, hA''] at h
+        exact absurd h (by simp)
+      | some A =>
+        have hA'' : idxGetG (prev.map (fun S => S.X)) a = some A.X := by rw [hA', hA]; rfl
+        simp only [evalStep, hA'', Option.some.injEq] at h
+        have hstd : stdStep cert ctx prev ⟨12, a, b, p0, p1, p2, p3, n0, n1, lit⟩
+            = some ⟨fun x => Real.arctan (A.f x),
+                gridJetN (hCompN Real.arctan A.J (atanBoxTOfC A.ok)
+                  (atanBoxTOfB (V := dVB cert.wq A.X) (VBq_eqN A.ok ctx.hW))
+                  ctx.hconv ctx.hw),
+                dAtanT cert.wq A.X,
+                stepAtanNT A.ok ctx.hW ctx.hconv ctx.hw⟩ := by
+          simp only [stdStep, hA]
+        exact ⟨_, hstd, h⟩
+  · have hop3 : nd.op ≤ 6 ∨ nd.op = 10 ∨ nd.op = 11 := by
+      rcases hop with h6 | h10 | h11 | h12'
+      · exact Or.inl h6
+      · exact Or.inr (Or.inl h10)
+      · exact Or.inr (Or.inr h11)
+      · exact absurd h12' h12
+    exact stdStep_sound_atanW cert ctx prev nd X hok hop3 h
 
 /-! ## Public names at the frozen dimension -/
 

@@ -198,11 +198,12 @@ theorem const1Mem : const1V.toQI.mem const1 := by
 /-! ## 3. Shared NLI6 precondition, semantic context builder, and leaf pass -/
 
 /-- Triple-constant precondition: tags `0`–`6`, tag `10` (narrow `atan`), tag `11`
-(wide `atan`), and tag `7` for `piLit` (`a = 0`), `const1Lit` (`a = 1`) or
-`sol0Lit` (`a = 2`). -/
+(wide `atan`), tag `12` (tight `atan`), and tag `7` for `piLit` (`a = 0`),
+`const1Lit` (`a = 1`) or `sol0Lit` (`a = 2`). -/
 def preC (nd : NNode 6) : Bool :=
   nodeOK nd &&
     (decide (nd.op ≤ 6) || decide (nd.op = 10) || decide (nd.op = 11) ||
+      decide (nd.op = 12) ||
       (decide (nd.op = 7) &&
         ((decide (nd.a = 0) && jetEqB nd.lit piLit) ||
          (decide (nd.a = 1) && jetEqB nd.lit const1Lit) ||
@@ -289,12 +290,14 @@ theorem hstepOf {cert : NLICert6} (ctx : NLCtx cert) :
   · have h7branch : ((decide (nd.a = 0) && jetEqB nd.lit piLit) ||
         (decide (nd.a = 1) && jetEqB nd.lit const1Lit) ||
         (decide (nd.a = 2) && jetEqB nd.lit sol0Lit)) = true := by
-      rcases Bool.or_eq_true_iff.mp hop with h6ab | h7c
-      · rcases Bool.or_eq_true_iff.mp h6ab with h610 | h11
-        · rcases Bool.or_eq_true_iff.mp h610 with h6 | h10
-          · have h6' : nd.op ≤ 6 := of_decide_eq_true h6; omega
-          · have h10' : nd.op = 10 := of_decide_eq_true h10; omega
-        · have h11' : nd.op = 11 := of_decide_eq_true h11; omega
+      rcases Bool.or_eq_true_iff.mp hop with h6abc12 | h7c
+      · rcases Bool.or_eq_true_iff.mp h6abc12 with h6abc | h12
+        · rcases Bool.or_eq_true_iff.mp h6abc with h610 | h11
+          · rcases Bool.or_eq_true_iff.mp h610 with h6 | h10
+            · have h6' : nd.op ≤ 6 := of_decide_eq_true h6; omega
+            · have h10' : nd.op = 10 := of_decide_eq_true h10; omega
+          · have h11' : nd.op = 11 := of_decide_eq_true h11; omega
+        · have h12' : nd.op = 12 := of_decide_eq_true h12; omega
       · exact (Bool.and_eq_true_iff.mp h7c).2
     have hX : X = nd.lit := by
       simp only [evalStep, h7, Option.some.injEq] at h
@@ -319,16 +322,18 @@ theorem hstepOf {cert : NLICert6} (ctx : NLCtx cert) :
       rw [hX, jetEqB_eq hlit]; rfl
   · have hs : sStepOf ctx prev nd = stdStep cert ctx prev nd := by
       simp only [sStepOf, if_neg h7]
-    have hop' : nd.op ≤ 6 ∨ nd.op = 10 ∨ nd.op = 11 := by
-      rcases Bool.or_eq_true_iff.mp hop with h6ab | h7c
-      · rcases Bool.or_eq_true_iff.mp h6ab with h610 | h11
-        · rcases Bool.or_eq_true_iff.mp h610 with h6 | h10
-          · exact Or.inl (of_decide_eq_true h6)
-          · exact Or.inr (Or.inl (of_decide_eq_true h10))
-        · exact Or.inr (Or.inr (of_decide_eq_true h11))
+    have hop' : nd.op ≤ 6 ∨ nd.op = 10 ∨ nd.op = 11 ∨ nd.op = 12 := by
+      rcases Bool.or_eq_true_iff.mp hop with h6abc12 | h7c
+      · rcases Bool.or_eq_true_iff.mp h6abc12 with h6abc | h12
+        · rcases Bool.or_eq_true_iff.mp h6abc with h610 | h11
+          · rcases Bool.or_eq_true_iff.mp h610 with h6 | h10
+            · exact Or.inl (of_decide_eq_true h6)
+            · exact Or.inr (Or.inl (of_decide_eq_true h10))
+          · exact Or.inr (Or.inr (Or.inl (of_decide_eq_true h11)))
+        · exact Or.inr (Or.inr (Or.inr (of_decide_eq_true h12)))
       · have h7' : nd.op = 7 := of_decide_eq_true (Bool.and_eq_true_iff.mp h7c).1
         exact absurd h7' h7
-    obtain ⟨S, hS, hSX⟩ := stdStep_sound_atanW cert ctx prev nd X hok hop' h
+    obtain ⟨S, hS, hSX⟩ := stdStep_sound_atanW12 cert ctx prev nd X hok hop' h
     exact ⟨S, by rw [hs]; exact hS, hSX⟩
 
 /-- Concrete leaf positivity wrapper: `generalize` keeps `Fold` stuck during
