@@ -213,3 +213,19 @@ wt1 / wt0 / cell3 已全闭（战役档案：[`wt1-campaign.md`](wt1-campaign.md
 ### 6.4 已记录、未派（零 Lean 算法缺口）
 QITNPEA1 cover、GLF y4crit 定标、ZTG gap、IXPOTPA gap、FHB/Pocket gap；
 范围与产出见 pq §2.5。用户 2026-12-07 明确“先记录、暂时不发”。
+（2026-12-08 更新：ZTG gap 已由 `t11-ztg-gap-w1` 收线消化；IXPOTPA gap 由
+`t11-ixpotpa-gap-w1` 收线；余 FHB/Pocket 一条。）
+
+### 6.5 2026-12-08 近期结论（指针）
+详见 [`handoff-2026-12-08.md`](handoff-2026-12-08.md)；要点：
+- **LP117**：pilot `LP117-PILOT-CONDITIONAL`（叶数 21.5× 是唯一瓶颈）→ 证书落库
+  `8c2c86454`（锥外支持资产、`nliLp_8611785756` 仍 sorry）→ G5 TM-2 叶数 3.64× →
+  `G5OPT-CONDITIONAL`（**TM-1-slim 1.55–1.98 s/叶 = 价格解定形**；tag-12 叶数腿证伪，
+  G5 pilot 叶数归因 ERRATA 作废）⇒ fleet 维持 NO（除非叶数新杠杆或明批 4.1–5.4×）。
+- **ZTG**：K2T pilot 激活（`1_1_0_0`，池内自足）；trio 3 scaled-sign 残差（6.6–28 h）
+  仍待批；1100/0000 残差路线停凿维持。
+- **γ23**：`G23WRAP-NO-GO`（59-atan 工厂判死）→ `G23TM-CONDITIONAL`（certtm 细胞级
+  走通、义务域六支全不触发、D5 7.1–18× 待批）→ reprice 探针排队；certtm 回 hold。
+- **triple 33**：`T33REPRICE-CONDITIONAL` 平坦乘数债级被打破（A=3 带内候选 /
+  C=1 `1_2_2` OVER / B=29；P0 四 completion run）。
+- **Box B Batch A**：f7fix + f0fix ⇒ **9/9 发射链就绪**，落地仅余 D5 明批 + 5546 落库。

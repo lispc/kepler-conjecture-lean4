@@ -129,7 +129,21 @@
 
 ## 6. 在飞与下一道闸
 
-**在飞（2026-12-05）**
+> **2026-12-08 刷新**（详见 pq §1/§8 与 [`handoff-2026-12-08.md`](handoff-2026-12-08.md)；
+> 下方 12-05 清单保留作历史）：
+> ① M-05 fleet **COMPLETE**（42,889/42,889 fail=0）+ LP Phase 2 落库 `55a4a116e`；
+> ② WO-1 S1 落库 `e1b880224`、A′ packed `CONCRETE-KEYS-PACKED-GO`（672 批 rc=0、
+> 2.35 CPU·h）；**WO-2 `WO2-PACKED-GO` 交付齐**（patch + 658 MB tar + LANDING）——
+> **编排者落地闸待跑**（tar 入池 + `LpPackedEq` 编译 + 亲跑 axioms + commit）；
+> ③ WO-3 GO 部分落库 `57aede4f7`（X 镜像 8 件；`Assembly.lean:222` 一行不可达 =
+> U1 供给定理缺位）；WO-4 落库 `defa624b5`；④ **U2 census 收线**（310/2/3 零真失败）
+> + **mega accessor 突破**（B0169 证明面全过、`LpU2Accessor` 结构计数；PR-87/88）——
+> **312/312 收满 = mega 收线 + accessor×2 补齐**，随后 U2 落地闸；⑤ U1 CK1d 战役
+> 52/199 暂停（CK1 落库 `68282f7d1`），5546 落库后恢复；⑥ **LP117 pilot 证书落库
+> `8c2c86454`**（锥外支持资产；G5/G5OPT 两轮把 LP117 价格解定形 TM-1-slim
+> 1.55–1.98 s/叶、叶数腿证伪 ⇒ fleet 维持 NO）。
+
+**在飞（2026-12-05，历史）**
 
 - `lp-m05-pin-fleet-w1`：1 lean；14,978/42,889，fail=0；ETA ≈60 h。
 - `lp-code-scope-w1`：**完成 `LP-CODE-SCOPE-CONDITIONAL`**；`ModelSatX` DEF-FIX + Phase A payload 探针两条件。

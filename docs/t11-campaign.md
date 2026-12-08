@@ -91,7 +91,18 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
 
 ## 6. 在飞与下一道闸
 
-**在飞（2026-12-07）**：W1 已落库 `bf3a1db90`（2.72× 纯检查器）；W2 `TREE2-OK`（8,530/8,530；端到端 3.37×）；W3 `P2-OK`+`P3-OK`（4.36× OVER-BAND，未落库）；perfopt 4.13×（+guards 3.83× 口径因脚本 bug 存疑，不落库）；perfopt2 收线 `PERF2-CONDITIONAL`（`dMul` 真证 GO、`dxp` NO-GO；全栈投影 **3.45–3.50×**，≤3× 关闭）；压缩 pilot 半绿（A 4/4 且 CPU ≤ 基线），等 perfopt2 结果后再议全量；cayley/geom gap 收线 `CG-GO`（专用 5,276 叶 vs 通用 100k）。**W3 已按用户选 B 落库（`015f71cf5`，3.45–3.50× 全栈，SORRIED 366→365）；压缩 B-K 替换已落库 `6ba370e27`（2026-12-08，287/287 fail=0、双 axioms 标准三）。**
+**2026-12-08 刷新（详见 pq §1/§8 与 [`handoff-2026-12-08.md`](handoff-2026-12-08.md)）**：
+① **Box B Batch A 闸 = 9/9 发射链就绪**（f7fix `F7FIX-CONDITIONAL` 6/7 + f0fix
+`F0FIX-OK` 收官 `1008824382`——ERRATA：真根因 = 发射器 unfold 列表次序 bug 非 ring_nf
+残留，PR-88 入册）；仅余 **D5 明批**（18.85 CPU·h = 7.25× / 边际 0.96× 双口径）+
+5546 落库。② **5546+T10 联合落地在飞**（415 文件已 apply；重建 ~218+/391；驱动两次
+让窗 mega 收线；落库序列 depsweep → Nli 接线 → 亲跑 axioms → atlas 362→361）。
+③ **cayley 1x packed**：`1X-PACKED-GO`（1,241 叶、5.41 s/叶）替换 commit 排 5546 后。
+④ **triple 33**：`T33REPRICE-CONDITIONAL` 平坦乘数债级被打破（A=3 带内候选、
+C=1 `1_2_2` OVER 4.19–5.86×、B=29；P0 四 completion run）——§1.1 的 triple 33
+"OVER" 族级口径维持、债级改写。⑤ **LP117 证书落库 `8c2c86454`**（锥外支持资产）。
+
+**在飞（2026-12-07 时点，历史）**：W1 已落库 `bf3a1db90`（2.72× 纯检查器）；W2 `TREE2-OK`（8,530/8,530；端到端 3.37×）；W3 `P2-OK`+`P3-OK`（4.36× OVER-BAND，未落库）；perfopt 4.13×（+guards 3.83× 口径因脚本 bug 存疑，不落库）；perfopt2 收线 `PERF2-CONDITIONAL`（`dMul` 真证 GO、`dxp` NO-GO；全栈投影 **3.45–3.50×**，≤3× 关闭）；压缩 pilot 半绿（A 4/4 且 CPU ≤ 基线），等 perfopt2 结果后再议全量；cayley/geom gap 收线 `CG-GO`（专用 5,276 叶 vs 通用 100k）。**W3 已按用户选 B 落库（`015f71cf5`，3.45–3.50× 全栈，SORRIED 366→365）；压缩 B-K 替换已落库 `6ba370e27`（2026-12-08，287/287 fail=0、双 axioms 标准三）。**
 
 **下一道闸（按顺序）**
 
@@ -135,6 +146,15 @@ batch3 **9,583 pass 叶 / 7,113.9 s = 1.976 h / 0.7423 s 每叶**。
 
 ## 8. 口径与 ERRATA
 
+- **2026-12-08**：① `T33REPRICE-CONDITIONAL`：triple 33 平坦乘数（azure×3.45–3.50）
+  在债级被打破——`0_1_1` 高估 7–96×、`1_2_2` 低估 1.2–1.7×；分堆 A=3（`0_1_1`
+  PARITY 0.04–0.47×、`0_4_4`/`1_4_4` WITHIN）/ C=1（`1_2_2` 4.19–5.86×）/ B=29；
+  校准门 2_2_2 构成计价 +0.05%；**ERRATA E1**：工单类叶数比（uniform 1.0–1.3×/
+  has-4 1.6–2.3×）与机器证据冲突（观测全 ≤0.91；疑 shared-scout R_work 串写），
+  按证据为准。② f0fix ERRATA：`1008824382` 卡点真根因 = 发射器 unfold 列表次序
+  bug（非 ring_nf atan 残留）；PR-88 入册。③ 1x packed `1X-PACKED-GO`：中位
+  5.41 s/叶（模块级 1.72×、边际 ≈3×）；`1X-IMPORT-NO-GAIN-WITHIN-SURFACE`
+  （地板 = 共享基座闭包装载，gate 4.65 s 结构性不可达）。
 - **2026-12-07**：`t11-755-shared-scout-w1` 收线：共享树两种拓扑（固定 55 盒公共前沿、单根自适应原设计）均 **NO-GO**；仅 15 条 has-4 簇 `CONDITIONAL`（EST 1.6–2.3×）。单根 `2_2_2`=8,406、`1_2_2`=133,378 完成级；shared 4-uniform `R_work=0.39`（<2）且全长 >1M。**ERRATA**：`4_4_4` 的 15.6k/3.23×/2.69× 是 89.4% 覆盖截断口径；55 盒 cheap-first 实测 ≥27k（不同拓扑，勿混用）；线性体积投影系统性高估（2_2_2 pilot 11×），所有 `leaves/coverage` 全长数均为上界 EST。
 
 - **2026-12-06**：W2 全树实测 **8,530/8,530 = true**；**端到端树价 23,979 s = 3.37×**（纯 kernel 19,347 s = 2.72×、check wall 20,796 s、data 3,183 s）。此前「2.72× WITHIN-BAND」是纯检查器口径，端到端已 >3×，按 §7.3 记 **OVER-BAND ERRATA**；W3 P3 必须按四口径（纯 kernel / check wall / data wall / 总 wall）复测，>3× 时先报数、由用户明批后再落库。
