@@ -136,6 +136,7 @@ import Kepler.Nli.Banks.Rest.FhbHybridBridge  -- nliRestFHBVYXZa 纯代数 sym23
 import Kepler.Nli.Banks.Rest.Nli5691615370  -- 5691615370 双债纯代数 LemmaA + 双行 glue（nli-5691615370-plemma-w1，2026-12-08）
 import Kepler.Text.TaylorSecond.NLI6.C5735387903.Root573  -- 5735387903 packed K2T 12-shard 证书（lp-5735-packed-close-w1，2026-12-08）
 import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root829  -- 8293089898 packed K2 5D 证书（lp-829-wave1-close-w2，2026-12-09）
+import Kepler.Text.TaylorSecond.NLI6.Wkg2D.WkgBridge  -- TSKAJXY-WKGUESB sym 6D→2D 降维 + 330 叶 packed K2 证书闭合（tsk-wkguesb-2d-close-w3，2026-12-09）
 import Kepler.TextCapstone
 import Kepler.Text.OxN1I30Full.Main
 
@@ -782,7 +783,8 @@ theorem nliTskTADIAMB : bank_TSKAJXYTADIAMB := Kepler.NliBanks2.nliTSKAJXYTADIAM
 `bank_TSKAJXYWKGUESBsym`，盒 [2hplus,√8]×[2.01,2hmin]×[2,2hmin]×
 [2hplus,√8]×[2,2hmin]²，析取四排序支）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliTskWKGUESBsym : bank_TSKAJXYWKGUESBsym := sorry
+theorem nliTskWKGUESBsym : bank_TSKAJXYWKGUESBsym :=
+  Kepler.Text.TaylorSecond.NLI6.Wkg2D.bank_TSKAJXYWKGUESBsym_proved
 
 /-- 1b 8/10：HOL ineq entry `TSKAJXY-XLLIPLS`（ineq.hl:304；PA21
 `bank_TSKAJXYXLLIPLS`，盒 [2hplus,√8]×[2,2.01]²×[2hplus,2.8]×[2,2.01]²）。
