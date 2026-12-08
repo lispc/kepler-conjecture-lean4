@@ -53,9 +53,11 @@ noncomputable def lprhoFan (v : V3) : ℝ :=
 /-- HOL `ye_fan`（lp_ineqs_defs.hl:16）：dart 二元组距离。 -/
 noncomputable def lpyeFan (d : V3 × V3) : ℝ := dist d.1 d.2
 
-/-- HOL `rhazim_fan`（lp_ineqs_defs.hl:25）：abs 系数 × azim_dart。 -/
+/-- HOL `rhazim_fan`（lp_ineqs_defs.hl:25）：abs 系数 × azim_dart。
+ERRATA（CK1d，2026-12-08）：初版误写 `lmfun ‖d.1‖`；HOL `h_dart x =
+norm (FST x) / 2`（tame_defs.hl:272），已改 `lmfun (‖d.1‖ / 2)`。 -/
 noncomputable def lprhazimFan (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : ℝ :=
-  |1 + lpConst1 * (1 - lmfun ‖d.1‖)| * azimDart V E d
+  |1 + lpConst1 * (1 - lmfun (‖d.1‖ / 2))| * azimDart V E d
 
 /-- HOL `azim2_fan`（lp_ineqs_defs.hl:8）。 -/
 noncomputable def lpazim2Fan (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : ℝ :=
@@ -170,7 +172,7 @@ theorem nonnegX_lpGeoPoint (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
       show 0 ≤ azimDart V E (g d)
       exact azimDart_nonneg V E (g d)
   | .inl (.rhazim d) =>
-      show 0 ≤ |1 + lpConst1 * (1 - lmfun ‖(g d).1‖)| * azimDart V E (g d)
+      show 0 ≤ |1 + lpConst1 * (1 - lmfun (‖(g d).1‖ / 2))| * azimDart V E (g d)
       exact mul_nonneg (abs_nonneg _) (azimDart_nonneg V E (g d))
   | .inl (.rho x) =>
       show 0 ≤ |1 + lpConst1 * (1 - lmfun (‖h x‖ / 2))|
@@ -219,11 +221,11 @@ theorem nonnegX_lpGeoPoint (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
       show 0 ≤ azimDart V E (Function.invFun (fFanPairExt 0 V E) (g d))
       exact azimDart_nonneg V E _
   | .rhazim2 d =>
-      show 0 ≤ |1 + lpConst1 * (1 - lmfun ‖(fFanPairExt 0 V E (g d)).1‖)|
+      show 0 ≤ |1 + lpConst1 * (1 - lmfun (‖(fFanPairExt 0 V E (g d)).1‖ / 2))|
         * azimDart V E (fFanPairExt 0 V E (g d))
       exact mul_nonneg (abs_nonneg _) (azimDart_nonneg V E _)
   | .rhazim3 d =>
-      show 0 ≤ |1 + lpConst1 * (1 - lmfun ‖(Function.invFun (fFanPairExt 0 V E) (g d)).1‖)|
+      show 0 ≤ |1 + lpConst1 * (1 - lmfun (‖(Function.invFun (fFanPairExt 0 V E) (g d)).1‖ / 2))|
         * azimDart V E (Function.invFun (fFanPairExt 0 V E) (g d))
       exact mul_nonneg (abs_nonneg _) (azimDart_nonneg V E _)
   | .y8 d =>
