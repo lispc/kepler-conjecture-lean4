@@ -229,3 +229,19 @@ QITNPEA1 cover、GLF y4crit 定标、ZTG gap、IXPOTPA gap、FHB/Pocket gap；
 - **triple 33**：`T33REPRICE-CONDITIONAL` 平坦乘数债级被打破（A=3 带内候选 /
   C=1 `1_2_2` OVER / B=29；P0 四 completion run）。
 - **Box B Batch A**：f7fix + f0fix ⇒ **9/9 发射链就绪**，落地仅余 D5 明批 + 5546 落库。
+
+### 6.6 可复用高效结构杠杆（2026-12-08 实战沉淀，新 NLI 车道开工前必查）
+
+2026-12-08 晚两条标杆件实测证明，结构降维与平滑化可将 NLI 成本压至 HOL 原版的 **0.004×–0.33×**：
+1. **L1 单调降维 + 对称群剪枝（5×–10× 降叶，LP117/T11 常规标配）**：
+   - 标杆：`lp-5735-packed-close-w1`（`cd3f70021`）借已落库 `dih_y_mono_p22` 将 6D 降至 `x4=4` 5D 面 + Klein $V_4$ 对称剪枝，叶数从 3,891 压至 **534 叶（0.092× HOL）**，总编译 **0.1696 CPU·h = 0.330× HOL `urban`（`PARITY`）**。
+   - 适用面：所有含单调边（常见 `y4`）或 `(y2,y6)↔(y3,y5)` 翼对称 / $V_4$ / $S_3$ 对称的 LP117/T11 债。
+2. **L2 精确 $\pi/4$ Cayley 移位 + 公共 `sqrt(D)` 塌缩 + 多态 `PackedFuseSymK2 {n}`（零新 checker，全族通用）**：
+   - 标杆：`ixpotpa-g23-e2-packed-w1`（`G23E2-CONDITIONAL`）将 25.4k 含 `ite` 树塌缩为 265 节点平滑 DAG，复用已落库 `34347e56c` `PackedFuseSymK2T`（tags `{0..7,11}`），全 135 细胞 **17,568 叶（0.133× HOL）**，中心 **17.18 CPU·h = 0.38× HOL（`PARITY`）**，较一阶 `CertTM` 省 **540×–820×**。
+   - 适用面：几乎所有含 `atn2`/`dihY`/`solY` 的 NLI 债。
+3. **L3 加性分离降维（6D → 3D+3D / 低维拼接 + 耦合项下界，100×–1000× 降叶）**：
+   - 标杆：`ixpotpa-g23-e1-3d-w1`（`G23E1-GO`）利用 `γ23 = G(y1,y2,y6) + G(y1,y3,y5) + 0.008·dih` 与 `¬b1∧¬b2∧¬b3∧¬b4 ⇒ 0.008·dihY ≥ 0.01556722`，化为 1-`sqrt` 3D 90 节点 DAG + `PackedFuseSymK2 {n:=3}` + 2-Band `b3` 多项式杀灭，全覆盖仅 **612 叶（0.00464× HOL，少 215×）**，预计 **0.18–0.46 CPU·h（0.004–0.010× HOL，`PARITY`）**。
+   - 适用面：`rest` / `Tsk` 双翼/多面体拼接类大债与可拆分支；单个四面体强耦合债（Ox 106 / 829）不适用。
+
+全库普查车道 `nli-structural-levers-census-w1`（零 Lean，覆盖全部未闭 + 已闭 NLI 债）已于 2026-12-08 晚派出，详见 `priority-queue.md` §1。
+
