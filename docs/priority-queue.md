@@ -421,6 +421,7 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-12-08（17:10 用户令「U1 暂停1.5h。让路」→ 已执行）**：CK1d 战役暂停——驱动 86258 + 在飞片 Pent155 lean 双 TERM、Pent155 olean 预删防残缺、slot3 释放（孤儿锁按 §7.1-20 取证后清）；`logs/PAUSED_20261208_1710` 落盘；**18:36 自动 resume**（后台 waiter 已挂，幂等 skip-existing 续跑）；进度定格 92/199。让出的槽给 PLEMMA / ox-tmslim-gprod 排队件 + 5546 尾巴（40 叶 + RT）。
 - **2026-12-08（`t11-ztg-k2t-pilot-w1` 收线：`ZTG-K2T-PILOT-NO-GO`）**：ZTG 1100 全 8 盒重搜实测我方 TM1 叶 283,707 = **44.1×** HOL（逐盒 32.4–46.7×）——价格腿场景 A 1.74× WITHIN 但实际供给 6.3–76.7× OVER；桥 `ZtgDisjCover` 111 行一次过（析取叶编译风险退役）、R1/M1 两叶通道内核打通、NC×2 真拒、C2（无 Hl23Align 型对齐件）实测确认。判词钉「当前 K2T+析取叶表示」，非数学否证；与 LP117 同构（价格腿有戏、叶数腿是墙）。ZTG 舰队维持 NO；活性残余 = trio 3 债 scaled-sign（6.6–28 CPU·h，待另批）或叶数侧新想法。快照 8 项/SHA 40 件。
 - **2026-12-08（用户批「量产前置（G1–G4）：批」→ `ox-tmslim-gprod-w1` 派出）**：OXSLIM-GO 实测（0.168）授权的量产基建道——G1 通用 SlimAgree 健全性引理（lp117 §6.5 缺口，一次证明全族受益）/ G2 R-manifest 余项数据通道 / G3 106 债词表差集表 / S4 fleet 工单草案（0.168/0.30 双口径 PARITY CARD；fleet 发射另批）。另：Ox 探针 agent 进程收线后停止，零损失。
 - **2026-12-08（`nli-tmslim-ox-1leaf-w1` 收线：`OXSLIM-GO`，当日发当日收）**：TM-1-slim 因子在 Ox 族实测确权——**批量因子 0.168**（slim 2.15 vs full 12.80 CPU·s/叶）、SlimAgree `[propext]` 零 sorryAx、负控真拒、S0 镜像 10/10。Ox 106 族外推提案：D5 ×0.168 = 610–1,068h = **0.60–1.06× HOL（实测）**，RED→WITHIN-BAND 单跳确权（保守包络 1.08–1.89× 仍在带内）。SLIMGEN 产线化顺序第②步完成；量产前置 G1 通用 SlimAgree 引理 + G2 R-manifest + G3 词表差集表 + G4 用户明批。快照 24 文件 + SHA 全 OK。
