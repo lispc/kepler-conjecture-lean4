@@ -1,6 +1,7 @@
 import Kepler.Text.TameLp
 import Kepler.Nli.KcblrqcT0.T0Atoms  -- kc-t0-atoms-w1（2026-12-01）：切片② r=0 行 (0,3)/(1,3)/(2,2) 三原子真证接线
 import Kepler.Nli.Kc.AzimBridge  -- kc-geom-bridge-w1（2026-12-01）：切片①b/c azim 几何桥真证接线
+import Kepler.Text.TaylorSecond.NLI6.C5735387903.Root573  -- lp-5735-packed-close-w1（2026-12-08）：切片①a 5735387903 packed K2T 接线
 
 /-!
   Kepler/Nli/Assembly/NliKcblrqcSplit — direct-split-w1（2026-11-30）：
@@ -45,7 +46,8 @@ theorem nliKcblrqcAzimTriLo :
   ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)) (y : V3 × V3), Contravening V →
     y ∈ dartOfFan V (ESTD V) →
     (((hypermapOfFanTl V (ESTD V) hfan).face y).ncard = 3 →
-        (0.852:ℝ) < azimDart V (ESTD V) y) := sorry
+        (0.852:ℝ) < azimDart V (ESTD V) y) :=
+  Kepler.Nli.Kc.kcAzimTriLo_of_lp573 Kepler.Text.TaylorSecond.NLI6.C5735387903.lp573_proved
 
 /-- 切片①b：三角面 azim 上界 ↔ 机器 ineq `5490182221`（ineq.hl:2722-2729；C549 族）。 -/
 theorem nliKcblrqcAzimTriHi :

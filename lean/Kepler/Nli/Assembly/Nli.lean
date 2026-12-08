@@ -133,6 +133,7 @@ import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT4680581274_1x  -- 1x（t11-cayle
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT5546286427  -- 5546 atan-bracket 391 叶（t11-5546-land-w1，2026-12-08）
 import Kepler.Nli.Banks.Rest.FhbHybridBridge  -- nliRestFHBVYXZa 纯代数 sym23 归约桥（fhb-sym-split-w1，2026-12-01）
 import Kepler.Nli.Banks.Rest.Nli5691615370  -- 5691615370 双债纯代数 LemmaA + 双行 glue（nli-5691615370-plemma-w1，2026-12-08）
+import Kepler.Text.TaylorSecond.NLI6.C5735387903.Root573  -- 5735387903 packed K2T 12-shard 证书（lp-5735-packed-close-w1，2026-12-08）
 import Kepler.TextCapstone
 import Kepler.Text.OxN1I30Full.Main
 
@@ -5400,7 +5401,10 @@ theorem nliLp_5490182221 : CertifiedIneqHolds "5490182221" := by
     Kepler.Text.TaylorSecond.NLI6.C549G5.Close.hleaf549
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[90]）。 -/
-theorem nliLp_5735387903 : CertifiedIneqHolds "5735387903" := sorry
+theorem nliLp_5735387903 : CertifiedIneqHolds "5735387903" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "5735387903" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.C5735387903.lp573_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[91]）。 -/
 theorem nliLp_9563139965_f : CertifiedIneqHolds "9563139965 f" := sorry
