@@ -243,5 +243,12 @@ QITNPEA1 cover、GLF y4crit 定标、ZTG gap、IXPOTPA gap、FHB/Pocket gap；
    - 标杆：`ixpotpa-g23-e1-3d-w1`（`G23E1-GO`）利用 `γ23 = G(y1,y2,y6) + G(y1,y3,y5) + 0.008·dih` 与 `¬b1∧¬b2∧¬b3∧¬b4 ⇒ 0.008·dihY ≥ 0.01556722`，化为 1-`sqrt` 3D 90 节点 DAG + `PackedFuseSymK2 {n:=3}` + 2-Band `b3` 多项式杀灭，全覆盖仅 **612 叶（0.00464× HOL，少 215×）**，预计 **0.18–0.46 CPU·h（0.004–0.010× HOL，`PARITY`）**。
    - 适用面：`rest` / `Tsk` 双翼/多面体拼接类大债与可拆分支；单个四面体强耦合债（Ox 106 / 829）不适用。
 
-全库普查车道 `nli-structural-levers-census-w1`（零 Lean，覆盖全部未闭 + 已闭 NLI 债）已于 2026-12-08 晚派出，详见 `priority-queue.md` §1。
+全库普查车道 `nli-structural-levers-census-w1`（零 Lean，覆盖全部未闭 + 已闭 NLI 债）已于 2026-12-08 晚收线 `LEVERS-CENSUS-DONE`（全库 352 open 债 17,298 h → Full 3,886 h = 0.63× HOL `PARITY`），并进一步沉淀三条实战经验：
+4. **L4 欧氏 Schläfli 恒等式 + Padé [3/2] 零-`sqrt` 零-`atan` 导数消奇点（`tsk-wkguesb-2d-mono-scout-w1`，`WKGUESB-2D-GO`）**：
+   - 面对 $\Delta = 0$ 退化角点导致 `1/sqrt(Δ)` 破坏 `dSqrtOK` 的单调导数墙，用欧氏 Schläfli 恒等式 $\sum y_j \partial_2\mathrm{dih}_j = 0$ + 初等 Padé [3/2] 上界 $\arctan(u) \le u(15+4u^2)/(15+9u^2)$ 消去 $\sqrt{\Delta}$ 与 `atan`，得到纯有理无奇点导数下界 $Q(y) > 0$（285 叶，0 `sqrt` 0 `atan`，连 $\Delta=0$ 角点直接过），将 383.32 h 大债 `WKGUESBsym` 压至 **330 叶 / ~8 min（快 HOL 1,840–2,900×）**。
+5. **L5 代数 `num1` 单调降维 + `sol0V` 紧化（`lp-batchA-stage0-search-w1`，`BATCHA-S0-GO`）**：
+   - `taum` 底边单调性 ⟺ 纯多项式 `num1 > 0`（复用 `Gamma4Deriv2.dihXf_hasDerivAt_x4/x5/x6`，零超越导数）；同时将 `const1·π` 重组为高 500× 精度的 `sol0V`，消除紧角爆炸。Batch A 四债（HOL 67,815 叶 / 29.09 h）压至 **4,267 叶 / 1.30–1.65 h（0.088× HOL `PARITY`）**。
+6. **L6 Möbius $\pi/4$ 移位再压 3.7×（`ixpotpa-e1-close-w1`，`da2126d19`）**：
+   - `arctan(p/q) = π/4 + arctan((p-q)/(p+q))` 把 `|t|≈1` 移回 `[-0.33, +0.64]`，彻底避免 `pAtanValuePX` 截断退化，将 `IXPOTPA` 3D 叶数从 612 再压至 **164 叶 / 0.0650 h（快 HOL 698×）**。
+
 
