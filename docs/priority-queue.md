@@ -433,6 +433,7 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ---
 
 ## 8. 变更日志（新 → 旧）
+- **2026-12-08（U1 CK1d 落库 `1da80d8cf`：`GEO-CK1d-OK`）**：205 文件（199 分片覆盖全 19,715 张 archive 图 + `LpNodesCheck`/`LpNodesAll`/`LpGeoCoreMain`/`LpConstBounds`/`LpDihBridge`/`LpGeoPoint`），206 olean 入主池；`LpNodesAll` + `LpGeoCoreMain` 主池重编 rc=0，亲跑 `goodListNodesArchiveAll` 与 `LpGeoCoreX_mainHalf_closed` 全标准三、零 sorryAx，根面 589 不变。U1 侧假设全清。
 - **2026-12-08（结构杠杆沉淀入 `docs/nli-campaign.md` §6.6 + `nli-structural-levers-census-w1` 派出）**：将 L1（单调降维+对称剪枝）、L2（$\pi/4$ 移位+公共 `sqrt(D)`+`PackedFuseSymK2`）、L3（6D→3D+3D 加性分离）写入 `docs/nli-campaign.md` §6.6；派出零 Lean 全库普查道 `nli-structural-levers-census-w1`，对全部未闭与已闭 NLI 债扫数量级加速机会。
 - **2026-12-08（`ixpotpa-e1-close-w1` 派出，用户批「发」）**：≤1 Lean 3 槽协议，按 E1 6D→3D 规格（18 纯新增模块 + `Nli.lean:1209` 1 行接线）闭合 `IXPOTPA`（−1 SORRIED，预计 <1 h，不触 `certtm` hold）。
 - **2026-12-08（`ixpotpa-g23-e1-3d-w1` 收线：`G23E1-GO`，当日发当日收）**：6D→3D 精确加性分解 + 1-`sqrt` 3D 平滑 CSE（90/86 节点）+ 已落库 `PackedFuseSymK2 {n:=3}`（零新 checker）+ 2-Band `b3` 多项式杀灭 → **612 叶（0.00464× HOL，少 215×；比 E2 少 29×）**，612/612 守卫全过、50,000/50,000 6D 义务点 0 漏点；预计 **0.18–0.46 CPU·h（0.004–0.010× HOL，`PARITY`）**，18 模块 + 1 行接线即可闭 `IXPOTPA`（−1 SORRIED）。待批即发 `ixpotpa-e1-close-w1`。快照 18 文件 SHA 17/17 OK。
