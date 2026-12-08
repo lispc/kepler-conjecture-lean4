@@ -45,3 +45,7 @@ lean/Kepler/LP/M05/T*.lean
 # WO-2 packed 批模块生成物（672 个 Packed*.lean，1.30 GB）：tar + manifest + 生成器在 lean/scripts/m05/wo2/，
 # 协议同 M-05 pin（.gitignore 规则同款）；不进 git。
 lean/Kepler/LP/M05/Packed/
+
+# U2 装配批模块生成物（315 批 B*.lean + demo）：tar + manifest 在快照，生成器在 lean/scripts/u2/；不进 git。
+lean/Kepler/LP/U2Asm/
+
