@@ -2,9 +2,15 @@
 T11 B-farm entry `4680581274_1x` NLI6 leaf `Leaf773` (lane `t11-cayley-geom-land-w1`,
 2026-12-01). Disjunct 1, atan pattern , box depth 23,
 nodes 55. Python-side slack: 1.29940455.
+Packed re-emission (lane `cayley-1x-packed-reemit-w1`, 2026-12-08):
+`leafCheck` now goes through the K2 base packed walk
+(`Kepler.Text.TaylorCert.PackedToNLI6LeafKitK2.checkNLI6_of_packedK2`);
+every statement, the certificate data and the module path are byte-identical
+to the landed unpacked leaf (commit 3cb853b84). Cost-only change.
 -/
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.AlignP4680581274_1x
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.CT4680581274_1x
+import Kepler.Text.TaylorCert.PackedToNLI6LeafKitK2
 
 namespace Kepler.Text.TaylorSecond
 namespace NLI6
@@ -14,6 +20,8 @@ namespace Leaf773
 
 open Kepler.Text
 open Kepler.Text.TaylorSecond.Wt0Jet (QR QI dZero dOne dCst QR.toQ)
+open Kepler.Text.TaylorCert.Packed
+open Kepler.Text.TaylorCert.Packed.T755
 
 set_option autoImplicit false
 
@@ -104,8 +112,21 @@ theorem w_ge_hi (i : Fin 6) :
 
 noncomputable def ctxC : NLCtx cert := mkCtx cert cq_low cq_high w_ge_lo w_ge_hi
 
-theorem leafCheck : checkNLI6 preC cert = true := by
+theorem hwP : ∀ i, 0 ≤ (cert.wq i).toQ := by
+  intro i
+  fin_cases i <;> norm_num [cert, leafWq, QR.toQ]
+
+theorem hpreAll : cert.nodes.all preC = true := by
   decide +kernel
+
+theorem hboxOK : NLI6.dBoxOK cert = true := by
+  decide +kernel
+
+theorem hpacked : pCheckFuseSymK2 lit7P755 (wp755 cert) cert = true := by
+  decide +kernel
+
+theorem leafCheck : checkNLI6 preC cert = true :=
+  checkNLI6_of_packedK2 cert hwP hpreAll hboxOK hpacked
 
 theorem leafShape : cert.nodes.map nodeShape = AlignP4680581274_1x.templateShapes1_ := by
   decide +kernel
