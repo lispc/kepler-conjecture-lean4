@@ -157,6 +157,8 @@ import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root251  -- 2513405547 packed K
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root607res  -- 6078657299 纯多项式 5D 证书（lp-v10-residual-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root325res  -- 3253650737 纯多项式 5D 证书（lp-v10-residual-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.RootGateres  -- 3287695934 gate 纯多项式 5D 证书（lp-v10-residual-w1，2026-12-09）
+import Kepler.Text.TaylorSecond.NLI6.Taum161.StmtBridge  -- 1611600345x halfatn 4D 证书（taum-kit-b-goref-w1，2026-12-10）
+import Kepler.Text.TaylorSecond.NLI6.Taum260.StmtBridge  -- 2608321088x halfatn 5D 证书（taum-kit-b-goref-w1，2026-12-10）
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root838res  -- 8384429938 双条件 6D 空性树（lp-v10-residual-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root232res  -- 2327525027 双条件 6D 树（lp-v10-residual-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root842res  -- 8425800388 单目标 6D 树（lp-v10-residual-w1，2026-12-09）
@@ -5535,10 +5537,16 @@ theorem nliLp_4092227918 : CertifiedIneqHolds "4092227918" := sorry
 theorem nliLp_4240815464_a_reduced : CertifiedIneqHolds "4240815464 a reduced" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[108]）。 -/
-theorem nliLp_2608321088x : CertifiedIneqHolds "2608321088x" := sorry
+theorem nliLp_2608321088x : CertifiedIneqHolds "2608321088x" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "2608321088x" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.Taum260.lp260_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[109]）。 -/
-theorem nliLp_1611600345x : CertifiedIneqHolds "1611600345x" := sorry
+theorem nliLp_1611600345x : CertifiedIneqHolds "1611600345x" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "1611600345x" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.Taum161.lp161_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[110]）。 -/
 theorem nliLp_2327525027 : CertifiedIneqHolds "2327525027" := by
