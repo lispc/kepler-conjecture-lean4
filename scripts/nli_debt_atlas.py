@@ -32,12 +32,12 @@
   因此 `文件桩数 + 3 = pq SORRIED`，成员集合不同、总额也不应再强行相等。
 
 自检刹车（任一失败：打印差值、**不写文件**、退出码 1）：
-- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 338 = Nli.lean 314 +
-  KcSplit 24）；
+- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 326 = Nli.lean 310 +
+  KcSplit 16）；
 - open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 366；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
-- split_map 行数 == 496，且 496 = 300 open 子债 + 196 closed 子债；
-- 196 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 49 T11 具名（含 W3-B、cayleytr、6762、1x、5546、5691615370、Box B 9）+ 17 LP（含 829 W1/W23、5735）+ 6 Kc（含 AzimTriLo）」且这些声明
+- split_map 行数 == 496，且 496 = 288 open 子债 + 208 closed 子债；
+- 208 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 49 T11 具名（含 W3-B、cayleytr、6762、1x、5546、5691615370、Box B 9）+ 21 LP（含 829 W1/W23、5735、BatchA 4）+ 14 Kc（含 AzimTriLo、BatchA 8）」且这些声明
   在源文件里已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件
   都会触发刹车；
 - 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
@@ -45,7 +45,7 @@
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（300 open + 196 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（288 open + 208 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -293,6 +293,25 @@ CLOSED_LP_5735 = (
 )
 CLOSED_KC_AZIM_5735 = (
     "nliKcblrqcAzimTriLo",
+)
+# Batch A 收官（`lp-batchA-close-w2`，2026-12-09 落库）：LP 4（8519146937 / 3296257235 /
+# 4652969746_1/_2）+ Kc 8（R0_{4,5,6,7}_0、False_{3_0_3,4_0_2,6_0_1}、Tausum501，
+# 经 `Kepler.Nli.Kc.BatchAPBridge`）；编排者亲跑 12 条 axioms 标准三、根面 589 不变。
+CLOSED_LP_BATCHA = (
+    "nliLp_8519146937",
+    "nliLp_3296257235",
+    "nliLp_4652969746_1",
+    "nliLp_4652969746_2",
+)
+CLOSED_KC_BATCHA = (
+    "nliKcblrqcR0_4_0",
+    "nliKcblrqcR0_5_0",
+    "nliKcblrqcR0_6_0",
+    "nliKcblrqcR0_7_0",
+    "nliKcblrqcFalse_3_0_3",
+    "nliKcblrqcFalse_4_0_2",
+    "nliKcblrqcFalse_6_0_1",
+    "nliKcblrqcTausum501",
 )
 # 8293089898（`lp-829-wave1-close-w2`，2026-12-09 落库 `724af2b32`）：35 模块 1,356 张 5D 叶
 # （23.79 min vs HOL 598.31 h / 279 万叶）；`Nli.lean:5439` 接线；编排者亲跑 axioms
@@ -759,9 +778,9 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     if {r.subdebt for r in t11_closed} != set(CLOSED_T11):
         missing = set(CLOSED_T11) - {r.subdebt for r in t11_closed}
         raise SystemExit(f"ERROR: split_map 缺已闭 T11 件：{sorted(missing)}")
-    lp_closed = [r for r in split_rows if r.subdebt in set(CLOSED_LP_G5) | set(CLOSED_KC_WAVE_A) | set(CLOSED_KC_T0) | set(CLOSED_KC_AZIM) | set(CLOSED_LP_T11_SHARED) | set(CLOSED_LP_SYM_REV) | set(CLOSED_LP_569)]
-    if {r.subdebt for r in lp_closed} != set(CLOSED_LP_G5) | set(CLOSED_KC_WAVE_A) | set(CLOSED_KC_T0) | set(CLOSED_KC_AZIM) | set(CLOSED_LP_T11_SHARED) | set(CLOSED_LP_SYM_REV) | set(CLOSED_LP_569):
-        missing = (set(CLOSED_KC_WAVE_A) | set(CLOSED_KC_T0) | set(CLOSED_KC_AZIM) | set(CLOSED_LP_T11_SHARED) | set(CLOSED_LP_SYM_REV) | set(CLOSED_LP_569)) - {r.subdebt for r in lp_closed}
+    lp_closed = [r for r in split_rows if r.subdebt in set(CLOSED_LP_G5) | set(CLOSED_KC_WAVE_A) | set(CLOSED_KC_T0) | set(CLOSED_KC_AZIM) | set(CLOSED_LP_T11_SHARED) | set(CLOSED_LP_SYM_REV) | set(CLOSED_LP_569) | set(CLOSED_LP_BATCHA) | set(CLOSED_KC_BATCHA)]
+    if {r.subdebt for r in lp_closed} != set(CLOSED_LP_G5) | set(CLOSED_KC_WAVE_A) | set(CLOSED_KC_T0) | set(CLOSED_KC_AZIM) | set(CLOSED_LP_T11_SHARED) | set(CLOSED_LP_SYM_REV) | set(CLOSED_LP_569) | set(CLOSED_LP_BATCHA) | set(CLOSED_KC_BATCHA):
+        missing = (set(CLOSED_KC_WAVE_A) | set(CLOSED_KC_T0) | set(CLOSED_KC_AZIM) | set(CLOSED_LP_T11_SHARED) | set(CLOSED_LP_SYM_REV) | set(CLOSED_LP_569) | set(CLOSED_LP_BATCHA) | set(CLOSED_KC_BATCHA)) - {r.subdebt for r in lp_closed}
         raise SystemExit(f"ERROR: split_map 缺已闭 LP 件：{sorted(missing)}")
     closed_expected = (
         {r.subdebt for r in ox_linear}
@@ -777,12 +796,14 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         | set(CLOSED_KC_AZIM_5735)
         | set(CLOSED_LP_829_W1)
         | set(CLOSED_LP_829_W23)
+        | set(CLOSED_LP_BATCHA)
+        | set(CLOSED_KC_BATCHA)
         | set(CLOSED_OX_SUBSUMPTION)
         | set(CLOSED_OX_N1I30)
         | set(CLOSED_OX_W1)
     )
-    if len(closed_expected) != 196:
-        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 196")
+    if len(closed_expected) != 208:
+        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 208")
 
     missing_decls = [r.subdebt for r in split_rows if r.subdebt not in by_name]
     if missing_decls:
@@ -805,8 +826,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     open_sub = {
         r.subdebt for r in split_rows if by_name[r.subdebt].stub
     }
-    if len(open_sub) != 300:
-        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 300")
+    if len(open_sub) != 288:
+        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 288")
 
     not_scanned = open_sub - stub_names
     if not_scanned:
