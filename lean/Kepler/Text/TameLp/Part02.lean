@@ -4739,4 +4739,112 @@ private theorem yk11_perimeterBound_of_core (V : Set V3) (hlpfan : LpFan V (ESTD
   have hcl := yk10_convexLocalFan V hlpfan hd1 hfo (by omega)
   exact hcore _ _ _ hcl
 
+/-! ### 9l.6d —— hLP M2.5 三族 diag3/pent-diag public wrappers
+（lane `hlp-m25-faceonly-w1` 上游补件，2026-12-10；纯新增，既有声明零改动）
+
+HOL 对应：`ineq_tau4_diag3_tauVEF`（`lp_main_estimate-compiled.hl:1234`）与
+`ineq_tau5_diags_tauVEF`（`:1329`）。数值核直接消费 `lp_main_estimate` 的
+`JEJTVGB_quad_diag_concl`（`hmain.2.2.2.2.2`）/ `JEJTVGB_pent_diag_concl`
+（`hmain.2.2.1`），装配复用本文件既有的 `yk10_*`/`yk6_*`/`yk8_*` 私有件。
+`hnonedge` 前提 = HOL 定理里的 `y4'` 界在局部 fan（`vPrime_p2`/`ePrime_p2`）
+上的形式（4-面恰两条非边、5-面恰五条非边）。 -/
+
+/-- `ineq_tau4_diag3_tauVEF` 装配（k=4，非边 `≥ 3`）。 -/
+private theorem yk10_tau4_diag3_aux (V : Set V3) (hlpfan : LpFan V (ESTD V))
+    (hineq : JEJTVGB_quad_diag_concl) {d : V3 × V3}
+    (hd1 : d ∈ dart1OfFan V (ESTD V))
+    (hcard : ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d).ncard = 4)
+    (hdiag : ∀ v w : V3, v ≠ w →
+      v ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      w ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      {v, w} ∉ ePrime_p2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      (3 : ℝ) ≤ dist v w) :
+    (0.467 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+  have hfan : FAN 0 V (ESTD V) := hlpfan.1
+  have hfs : FullySurrounded V (ESTD V) := hlpfan.2.1
+  have hsub : V ⊆ ballAnnulus := hlpfan.2.2.2.1
+  have hpack : Packing V := hlpfan.2.2.2.2
+  have hconf := p6g_fullySurrounded_conforming V (ESTD V) hfan hfs
+  have hV : V.Finite := yk10_packingFinite hpack hsub
+  have hfo : (hypermapOfFanTl V (ESTD V) hfan).face d = yk2_faceOrbit 0 V (ESTD V) hfan d := rfl
+  set f := (hypermapOfFanTl V (ESTD V) hfan).face d with hfd
+  have hk2 : 2 < f.ncard := by rw [hcard]; omega
+  have hcl := yk10_convexLocalFan V hlpfan hd1 hfo hk2
+  have h4eq : (vPrime_p2 V f).ncard = 4 := by
+    rw [yk8_ncard_vPrime_eq hfan hconf hV d hd1 f hfo, hcard]
+  have hdiag' : ∀ v w : V3, v ≠ w → v ∈ vPrime_p2 V f → w ∈ vPrime_p2 V f →
+      {v, w} ∉ ePrime_p2 (ESTD V) f → (3 : ℝ) ≤ dist v w := by
+    intro v w hvw hv hw hne
+    exact hdiag v w hvw (hfd ▸ hv) (hfd ▸ hw) (hfd ▸ hne)
+  have hstd : ∀ v w : V3, {v, w} ∈ ePrime_p2 (ESTD V) f →
+      2 ≤ dist v w ∧ dist v w ≤ 2 * h0 := fun v w hw => yk6_local_std hfan hpack f hw
+  have hkey := hineq (vPrime_p2 V f) (ePrime_p2 (ESTD V) f) f hcl
+    (yk6_packing_vPrime f hpack) (yk6_vPrime_sub_ballAnnulus f hsub) h4eq hdiag' hstd
+  rw [yk6_tauVEF_eq_tauFun_ePrime hlpfan d hd1 f hfo]
+  exact hkey
+
+/-- `ineq_tau5_diags_tauVEF` 装配（k=5，非边 `≥ sqrt8`）。 -/
+private theorem yk10_tau5_diags_aux (V : Set V3) (hlpfan : LpFan V (ESTD V))
+    (hineq : JEJTVGB_pent_diag_concl) {d : V3 × V3}
+    (hd1 : d ∈ dart1OfFan V (ESTD V))
+    (hcard : ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d).ncard = 5)
+    (hdiag : ∀ v w : V3, v ≠ w →
+      v ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      w ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      {v, w} ∉ ePrime_p2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      Real.sqrt 8 ≤ dist v w) :
+    (0.616 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+  have hfan : FAN 0 V (ESTD V) := hlpfan.1
+  have hfs : FullySurrounded V (ESTD V) := hlpfan.2.1
+  have hsub : V ⊆ ballAnnulus := hlpfan.2.2.2.1
+  have hpack : Packing V := hlpfan.2.2.2.2
+  have hconf := p6g_fullySurrounded_conforming V (ESTD V) hfan hfs
+  have hV : V.Finite := yk10_packingFinite hpack hsub
+  have hfo : (hypermapOfFanTl V (ESTD V) hfan).face d = yk2_faceOrbit 0 V (ESTD V) hfan d := rfl
+  set f := (hypermapOfFanTl V (ESTD V) hfan).face d with hfd
+  have hk2 : 2 < f.ncard := by rw [hcard]; omega
+  have hcl := yk10_convexLocalFan V hlpfan hd1 hfo hk2
+  have h5eq : (vPrime_p2 V f).ncard = 5 := by
+    rw [yk8_ncard_vPrime_eq hfan hconf hV d hd1 f hfo, hcard]
+  have hdiag' : ∀ v w : V3, v ≠ w → v ∈ vPrime_p2 V f → w ∈ vPrime_p2 V f →
+      {v, w} ∉ ePrime_p2 (ESTD V) f → Real.sqrt 8 ≤ dist v w := by
+    intro v w hvw hv hw hne
+    exact hdiag v w hvw (hfd ▸ hv) (hfd ▸ hw) (hfd ▸ hne)
+  have hstd : ∀ v w : V3, {v, w} ∈ ePrime_p2 (ESTD V) f →
+      2 ≤ dist v w ∧ dist v w ≤ 2 * h0 := fun v w hw => yk6_local_std hfan hpack f hw
+  have hkey := hineq (vPrime_p2 V f) (ePrime_p2 (ESTD V) f) f hcl
+    (yk6_packing_vPrime f hpack) (yk6_vPrime_sub_ballAnnulus f hsub) h5eq hdiag' hstd
+  rw [yk6_tauVEF_eq_tauFun_ePrime hlpfan d hd1 f hfo]
+  exact hkey
+
+/-- **HOL `ineq_tau4_diag3_tauVEF`**（`lp_main_estimate-compiled.hl:1234`）：
+4-dart 的局部 4-fan 非边 `≥ 3`（= 两条对角 `y4' ≥ 3` 的局部形式）⟹
+`0.467 ≤ tauVEF`。数值核 = `hmain.2.2.2.2.2`（`JEJTVGB_quad_diag_concl`）。 -/
+theorem ineq_tau4_diag3_tauVEF (V : Set V3) (hlpfan : LpFan V (ESTD V))
+    (hineq : JEJTVGB_quad_diag_concl) (d : V3 × V3)
+    (hd : d ∈ dartsK 4 (hypermapOfFanTl V (ESTD V) hlpfan.1))
+    (hnonedge : ∀ v w : V3, v ≠ w →
+      v ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      w ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      {v, w} ∉ ePrime_p2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      (3 : ℝ) ≤ dist v w) :
+    (0.467 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+  obtain ⟨hdarts, hcard⟩ := hd
+  exact yk10_tau4_diag3_aux V hlpfan hineq (dartsTl_mem hdarts) hcard hnonedge
+
+/-- **HOL `ineq_tau5_diags_tauVEF`**（`lp_main_estimate-compiled.hl:1329`）：
+5-dart 的局部 5-fan 非边 `≥ sqrt8`（= 五条对角 `y4' ≥ sqrt8` 的局部形式）⟹
+`0.616 ≤ tauVEF`。数值核 = `hmain.2.2.1`（`JEJTVGB_pent_diag_concl`）。 -/
+theorem ineq_tau5_diags_tauVEF (V : Set V3) (hlpfan : LpFan V (ESTD V))
+    (hineq : JEJTVGB_pent_diag_concl) (d : V3 × V3)
+    (hd : d ∈ dartsK 5 (hypermapOfFanTl V (ESTD V) hlpfan.1))
+    (hnonedge : ∀ v w : V3, v ≠ w →
+      v ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      w ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      {v, w} ∉ ePrime_p2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      Real.sqrt 8 ≤ dist v w) :
+    (0.616 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+  obtain ⟨hdarts, hcard⟩ := hd
+  exact yk10_tau5_diags_aux V hlpfan hineq (dartsTl_mem hdarts) hcard hnonedge
+
 end Kepler.Text.TameLp
