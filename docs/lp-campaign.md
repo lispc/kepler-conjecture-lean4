@@ -78,6 +78,17 @@
 
 ## 4. 已验证负结果 / 不要重复
 
+- **hLP 的 R 桥证书路线已证伪（2026-12-09 `lp-hlp-x2r-bridge-w1`，`HLP-X2R-NO-GO`）**：
+  `LpArchiveCertifiedR` 本身为假——`TreeOKR` 终端义务是自由点上的全称命题，而
+  `ModelSatR` 只断言 97 个根族，其余 111 族 `famGuard` = 行陈述本身（内核 `rfl`）；
+  单终端图 19,237 中 18,508（96.2%）含非根行且 `acc = MainSatX` 无处可供。归档图
+  `QuadData[418]`（= `.dat` `204880136538_t0000`）的精确有理见证 P0 满足
+  `NonnegX ∧ ModelSatR ∧ MainSatX`（4,347 行 0 违例、最小余量 5.56e-4），经已落库
+  `treeWalkR` 直接反驳该证书。**不要再沿 G1–G4 派证书舰队（~280 CPU·h 无数学收益）**；
+  修复须 `ModelSatR_strong`（全行无守卫）+ U1 111 非根族几何供给（`ineq119/120` 仍
+  gated 于 26 条 v10 原子）。证据快照 `~/c17_backup/lane_snapshots/lp-hlp-x2r-bridge-w1/`
+  （REPORT 188 行 + `exact_witness.json` + 16 脚本，SHA 21/21 OK）；入档件
+  `lean/Kepler/Text/LP/GeoCore/LpModelSatRGap.lean`（92 行，`ceb76084b`，4 axioms 标准三）。
 - **不要新增 dual checker**：bound 叶已经是 weak-dual certificate；
   `checkDualCMTF_sound`（`ColMajor.lean:809`）就是 soundness 出口，
   “新增 dual checker”不是新收益（pq §4）。
@@ -129,6 +140,13 @@
 
 ## 6. 在飞与下一道闸
 
+> **2026-12-09 刷新**（详见 pq §1/§8）：
+> ① `lp-829-wave23-close-w1` 落库 `0afb084b0`（`LP829-W23-GO`）：83 模块 3,522 叶闭 4 债
+> （−4 SORRIED），1.42 CPU·h = 0.0063× RECOST；② **hLP 证书路线封死**：
+> `lp-hlp-x2r-bridge-w1` 判 `HLP-X2R-NO-GO`——`LpArchiveCertifiedR` 被精确见证反驳（见 §4），
+> G1–G4 舰队取消，待用户裁决重设计或接受 hLP 保持 sorry；③ `829` 家族 5 兄弟已全部落库
+> （`8293089898` + wave23 四件），后续只剩非 829 的 LP 子债与 `ineq119/120` 上游 v10 原子。
+>
 > **2026-12-08 刷新**（详见 pq §1/§8 与 [`handoff-2026-12-08.md`](handoff-2026-12-08.md)；
 > 下方 12-05 清单保留作历史）：
 > ① M-05 fleet **COMPLETE**（42,889/42,889 fail=0）+ LP Phase 2 落库 `55a4a116e`；

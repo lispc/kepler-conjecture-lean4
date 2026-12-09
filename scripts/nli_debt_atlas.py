@@ -32,12 +32,12 @@
   因此 `文件桩数 + 3 = pq SORRIED`，成员集合不同、总额也不应再强行相等。
 
 自检刹车（任一失败：打印差值、**不写文件**、退出码 1）：
-- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 362 = Nli.lean 334 +
-  KcSplit 25）；
+- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 338 = Nli.lean 314 +
+  KcSplit 24）；
 - open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 366；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
-- split_map 行数 == 496，且 496 = 316 open 子债 + 180 closed 子债；
-- 180 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 40 T11 具名（含 W3-B、cayleytr、6762、1x、5546、5691615370）+ 11 LP + 5 Kc」且这些声明
+- split_map 行数 == 496，且 496 = 300 open 子债 + 196 closed 子债；
+- 196 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 49 T11 具名（含 W3-B、cayleytr、6762、1x、5546、5691615370、Box B 9）+ 17 LP（含 829 W1/W23、5735）+ 6 Kc（含 AzimTriLo）」且这些声明
   在源文件里已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件
   都会触发刹车；
 - 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
@@ -45,7 +45,7 @@
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（316 open + 180 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（300 open + 196 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -284,6 +284,46 @@ CLOSED_569_DUAL = (
     "nliLp_5691615370",
 )
 CLOSED_T11 = CLOSED_T11 + ("nliT11_5691615370",)
+
+# 5735 + AzimTriLo（`lp-5735-packed-close-w1`，2026-12-08 落库 `cd3f70021`）：双接线同闭
+# `nliLp_5735387903`（534 认证叶 = 0.092× HOL，`dih_y_mono_p22` 5D 降维 + V4 对称）
+# 与 `nliKcblrqcAzimTriLo`（Kc azim 几何桥）；编排者亲跑双 axioms 标准三、根面 589 不变。
+CLOSED_LP_5735 = (
+    "nliLp_5735387903",
+)
+CLOSED_KC_AZIM_5735 = (
+    "nliKcblrqcAzimTriLo",
+)
+# 8293089898（`lp-829-wave1-close-w2`，2026-12-09 落库 `724af2b32`）：35 模块 1,356 张 5D 叶
+# （23.79 min vs HOL 598.31 h / 279 万叶）；`Nli.lean:5439` 接线；编排者亲跑 axioms
+# 标准三、根面 589 不变。
+CLOSED_LP_829_W1 = (
+    "nliLp_8293089898",
+)
+# 829 wave2/3 四兄弟（`lp-829-wave23-close-w1`，2026-12-09 落库 `0afb084b0`）：83 模块
+# 3,522 叶（640/1,076、196/890、672/783、251/773；1.42 CPU·h = 0.0063× RECOST
+# 223.59 h）；4 处 Nli 接线同闭；编排者亲跑 4 条 axioms 标准三、根面 589 不变。
+CLOSED_LP_829_W23 = (
+    "nliLp_6404645741",
+    "nliLp_1968758929",
+    "nliLp_6723997360",
+    "nliLp_2513405547",
+)
+# Box B Batch A（`t11-boxb-batchA-fleet-w1`，2026-12-09 落库 `957432b1e`）：313 模块
+# 13,203 叶（实测 11.22 h vs D5 投影 18.85 h）+ 9 处 Nli 接线；编排者亲跑 9 条
+# axioms 标准三、根面 589 不变。
+CLOSED_T11_BOXB = (
+    "nliT11_1008824382",
+    "nliT11_1948775510",
+    "nliT11_2320951108",
+    "nliT11_2468307358",
+    "nliT11_2565248885",
+    "nliT11_3665919985",
+    "nliT11_7903347843",
+    "nliT11_7997589055",
+    "nliT11_8875146520",
+)
+CLOSED_T11 = CLOSED_T11 + CLOSED_T11_BOXB
 
 # 3 条 Kc wave A（`kc-wave-a-w1`，2026-12-01 `b418312e`）：`6184614449`（T11 真证支-形桥）
 # + `2570626711`（646 叶 C257 舰队）+ `JNTEFVP 1`（43-shard CJNTEFVP 装配桥）。
@@ -733,12 +773,16 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         | set(CLOSED_LP_T11_SHARED)
         | set(CLOSED_LP_SYM_REV)
         | set(CLOSED_LP_569)
+        | set(CLOSED_LP_5735)
+        | set(CLOSED_KC_AZIM_5735)
+        | set(CLOSED_LP_829_W1)
+        | set(CLOSED_LP_829_W23)
         | set(CLOSED_OX_SUBSUMPTION)
         | set(CLOSED_OX_N1I30)
         | set(CLOSED_OX_W1)
     )
-    if len(closed_expected) != 180:
-        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 180")
+    if len(closed_expected) != 196:
+        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 196")
 
     missing_decls = [r.subdebt for r in split_rows if r.subdebt not in by_name]
     if missing_decls:
@@ -761,8 +805,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     open_sub = {
         r.subdebt for r in split_rows if by_name[r.subdebt].stub
     }
-    if len(open_sub) != 316:
-        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 316")
+    if len(open_sub) != 300:
+        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 300")
 
     not_scanned = open_sub - stub_names
     if not_scanned:
@@ -770,9 +814,10 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
 
     top_stubs = stub_names - {r.subdebt for r in split_rows}
     top_fam = Counter(family_of(n) for n in top_stubs)
-    # 非子债桩 = 35 rest + 3 Tsk + 2 条真实 `*Ids`（LP/Kc）。
-    expect_top = Counter({"rest": 35, "Tsk": 3, "LP": 1, "Kc": 1})
-    if len(top_stubs) != 40 or top_fam != expect_top:
+    # 非子债桩 = 34 rest + 2 Tsk + 2 条真实 `*Ids`（LP/Kc）
+    # （`nliRestQITNPEA1_1_2` 与 `nliTskIYOUOBFsharpv2` 已真证，故 rest 35→34、Tsk 3→2）。
+    expect_top = Counter({"rest": 34, "Tsk": 2, "LP": 1, "Kc": 1})
+    if len(top_stubs) != 38 or top_fam != expect_top:
         raise SystemExit(
             f"ERROR: 非子债桩 {len(top_stubs)} / 族分布 {dict(top_fam)} 漂移"
             f"（期望 40 / {dict(expect_top)}；Ids 说明见脚本头）"
@@ -995,7 +1040,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(
         f"top-level stubs: {stats['top_stubs']} {stats['top_fam']}"
-        "  (35 rest + 3 Tsk + 2 real *Ids)"
+        "  (34 rest + 2 Tsk + 2 real *Ids)"
     )
     print(
         f"atlas rows: {stats['rows']} (open {stats['open_rows']},"
