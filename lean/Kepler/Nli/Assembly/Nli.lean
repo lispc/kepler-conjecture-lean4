@@ -147,6 +147,7 @@ import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT3665919985  -- Box B Batch A（t
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT8875146520  -- Box B Batch A（t11-boxb-batchA-fleet-w1，2026-12-08）
 import Kepler.Nli.Banks.Rest.FhbHybridBridge  -- nliRestFHBVYXZa 纯代数 sym23 归约桥（fhb-sym-split-w1，2026-12-01）
 import Kepler.Nli.Banks.Rest.Nli5691615370  -- 5691615370 双债纯代数 LemmaA + 双行 glue（nli-5691615370-plemma-w1，2026-12-08）
+import Kepler.Nli.Banks.Rest.Nli8673686234  -- 8673686234 b/c 纯代数 5 项恒等式 + 常数链（g23sweep-close-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.C5735387903.Root573  -- 5735387903 packed K2T 12-shard 证书（lp-5735-packed-close-w1，2026-12-08）
 import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root829  -- 8293089898 packed K2 5D 证书（lp-829-wave1-close-w2，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root640  -- 6404645741 packed K2 5D 证书（lp-829-wave23-close-w1，2026-12-09）
@@ -5154,8 +5155,13 @@ theorem nliLp_8346775862 : CertifiedIneqHolds "8346775862" := by
   exact nliT11_8346775862 y1 y2 y3 y4 y5 y6 h1.1 h1.2 h2.1 h2.2 h3.1 h3.2
     h4.1 h4.2 h5.1 h5.2 h6.1 h6.2
 
-/-- lpIneqTable 键 "<id>"（lpIneqsIds[4]）。 -/
-theorem nliLp_6762190381 : CertifiedIneqHolds "6762190381" := sorry
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[4]）。T11 同 id 共享证明（`nliT11_6762190381`，lp-t11-shared 模板）。 -/
+theorem nliLp_6762190381 : CertifiedIneqHolds "6762190381" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "6762190381" ∈ lpIneqIds)]
+  intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6
+  exact nliT11_6762190381 y1 y2 y3 y4 y5 y6 h1.1 h1.2 h2.1 h2.2 h3.1 h3.2
+    h4.1 h4.2 h5.1 h5.2 h6.1 h6.2
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[5]）。 -/
 theorem nliLp_3137600529 : CertifiedIneqHolds "3137600529" := sorry
@@ -5545,11 +5551,19 @@ theorem nliLp_7043724150_a_reduced_v2 : CertifiedIneqHolds "7043724150 a reduced
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[118]）。 -/
 theorem nliLp_6170936724 : CertifiedIneqHolds "6170936724" := sorry
 
-/-- lpIneqTable 键 "<id>"（lpIneqsIds[119]）。 -/
-theorem nliLp_8673686234_c : CertifiedIneqHolds "8673686234 c" := sorry
+set_option maxRecDepth 8000 in
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[119]）。纯代数 5 项恒等式 + 全有理常数链（g23sweep-close-w1）。 -/
+theorem nliLp_8673686234_c : CertifiedIneqHolds "8673686234 c" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "8673686234 c" ∈ lpIneqIds)]
+  exact Kepler.Nli8673686234.lpIneqStatement_119_proved
 
-/-- lpIneqTable 键 "<id>"（lpIneqsIds[120]）。 -/
-theorem nliLp_8673686234_b : CertifiedIneqHolds "8673686234 b" := sorry
+set_option maxRecDepth 8000 in
+/-- lpIneqTable 键 "<id>"（lpIneqsIds[120]）。由 _c 的广义恒等式定理覆盖（y4 = 3 钉死、阈值经 `y4 >= y1` 下放；g23sweep-close-w1）。 -/
+theorem nliLp_8673686234_b : CertifiedIneqHolds "8673686234 b" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "8673686234 b" ∈ lpIneqIds)]
+  exact Kepler.Nli8673686234.lpIneqStatement_120_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[121]）。 -/
 theorem nliLp_8673686234_a : CertifiedIneqHolds "8673686234 a" := sorry
