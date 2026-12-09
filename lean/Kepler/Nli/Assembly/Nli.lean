@@ -154,6 +154,9 @@ import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root640  -- 6404645741 packed K
 import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root196  -- 1968758929 packed K2 5D 证书（lp-829-wave23-close-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root672  -- 6723997360 packed K2 5D 证书（lp-829-wave23-close-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root251  -- 2513405547 packed K2 5D 证书（lp-829-wave23-close-w1，2026-12-09）
+import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root607res  -- 6078657299 纯多项式 5D 证书（lp-v10-residual-w1，2026-12-09）
+import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root325res  -- 3253650737 纯多项式 5D 证书（lp-v10-residual-w1，2026-12-09）
+import Kepler.Text.TaylorSecond.NLI6.LP829Res.RootGateres  -- 3287695934 gate 纯多项式 5D 证书（lp-v10-residual-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.Wkg2D.WkgBridge  -- TSKAJXY-WKGUESB sym 6D→2D 降维 + 330 叶 packed K2 证书闭合（tsk-wkguesb-2d-close-w3，2026-12-09）
 import Kepler.TextCapstone
 import Kepler.Text.OxN1I30Full.Main
@@ -5507,7 +5510,10 @@ theorem nliLp_6723997360 : CertifiedIneqHolds "6723997360" := by
   exact Kepler.Text.TaylorSecond.NLI6.LP829Family.lp672_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[104]）。 -/
-theorem nliLp_3253650737 : CertifiedIneqHolds "3253650737" := sorry
+theorem nliLp_3253650737 : CertifiedIneqHolds "3253650737" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "3253650737" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.LP829Res.lp325_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[105]）。 -/
 theorem nliLp_8425800388 : CertifiedIneqHolds "8425800388" := sorry
@@ -5540,7 +5546,10 @@ theorem nliLp_9893763499 : CertifiedIneqHolds "9893763499" := sorry
 theorem nliLp_8384429938 : CertifiedIneqHolds "8384429938" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[115]）。 -/
-theorem nliLp_6078657299 : CertifiedIneqHolds "6078657299" := sorry
+theorem nliLp_6078657299 : CertifiedIneqHolds "6078657299" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "6078657299" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.LP829Res.lp607_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[116]）。 -/
 theorem nliLp_6944699408_a_reduced : CertifiedIneqHolds "6944699408 a reduced" := sorry
@@ -5569,7 +5578,10 @@ theorem nliLp_8673686234_b : CertifiedIneqHolds "8673686234 b" := by
 theorem nliLp_8673686234_a : CertifiedIneqHolds "8673686234 a" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[122]）。 -/
-theorem nliLp_3287695934 : CertifiedIneqHolds "3287695934" := sorry
+theorem nliLp_3287695934 : CertifiedIneqHolds "3287695934" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "3287695934" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.LP829Res.lpGate_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[123]）。 -/
 theorem nliLp_2570626711 : CertifiedIneqHolds "2570626711" := by
