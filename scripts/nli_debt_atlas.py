@@ -32,12 +32,12 @@
   因此 `文件桩数 + 3 = pq SORRIED`，成员集合不同、总额也不应再强行相等。
 
 自检刹车（任一失败：打印差值、**不写文件**、退出码 1）：
-- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 326 = Nli.lean 310 +
+- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 323 = Nli.lean 307 +
   KcSplit 16）；
 - open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 366；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
-- split_map 行数 == 496，且 496 = 288 open 子债 + 208 closed 子债；
-- 208 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 49 T11 具名（含 W3-B、cayleytr、6762、1x、5546、5691615370、Box B 9）+ 21 LP（含 829 W1/W23、5735、BatchA 4）+ 14 Kc（含 AzimTriLo、BatchA 8）」且这些声明
+- split_map 行数 == 496，且 496 = 285 open 子债 + 211 closed 子债；
+- 211 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 49 T11 具名（含 W3-B、cayleytr、6762、1x、5546、5691615370、Box B 9）+ 24 LP（含 829 W1/W23、5735、BatchA 4、γ23 零叶 3）+ 14 Kc（含 AzimTriLo、BatchA 8）」且这些声明
   在源文件里已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件
   都会触发刹车；
 - 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
@@ -45,7 +45,7 @@
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（288 open + 208 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（285 open + 211 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -312,6 +312,16 @@ CLOSED_KC_BATCHA = (
     "nliKcblrqcFalse_4_0_2",
     "nliKcblrqcFalse_6_0_1",
     "nliKcblrqcTausum501",
+)
+# γ23 零叶三件（`g23sweep-close-w1`，2026-12-09 落库）：`nliLp_6762190381`（T11 同 id
+# 5 行桥接）+ `nliLp_8673686234_c`（广义 5 项 ring 恒等式 + 全有理链，
+# `Nli8673686234.lean` 526 行）+ `nliLp_8673686234_b`（由 _c 广义定理覆盖）；
+# `nliOx3q1h_n1_i17` BLOCKED（上游 n1_i18 = alias(n1_i16 := sorry) 传递 sorryAx；
+# ERRATA-4：scout L0「无条件 −2」应记 −1）。编排者亲跑 3 条 axioms 标准三、根面 589 不变。
+CLOSED_LP_G23SWEEP = (
+    "nliLp_6762190381",
+    "nliLp_8673686234_c",
+    "nliLp_8673686234_b",
 )
 # 8293089898（`lp-829-wave1-close-w2`，2026-12-09 落库 `724af2b32`）：35 模块 1,356 张 5D 叶
 # （23.79 min vs HOL 598.31 h / 279 万叶）；`Nli.lean:5439` 接线；编排者亲跑 axioms
@@ -798,12 +808,13 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         | set(CLOSED_LP_829_W23)
         | set(CLOSED_LP_BATCHA)
         | set(CLOSED_KC_BATCHA)
+        | set(CLOSED_LP_G23SWEEP)
         | set(CLOSED_OX_SUBSUMPTION)
         | set(CLOSED_OX_N1I30)
         | set(CLOSED_OX_W1)
     )
-    if len(closed_expected) != 208:
-        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 208")
+    if len(closed_expected) != 211:
+        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 211")
 
     missing_decls = [r.subdebt for r in split_rows if r.subdebt not in by_name]
     if missing_decls:
@@ -826,8 +837,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     open_sub = {
         r.subdebt for r in split_rows if by_name[r.subdebt].stub
     }
-    if len(open_sub) != 288:
-        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 288")
+    if len(open_sub) != 285:
+        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 285")
 
     not_scanned = open_sub - stub_names
     if not_scanned:
