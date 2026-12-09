@@ -22,22 +22,22 @@
     declaration  family  subdebt_seq  registry_id  status  file_line  engine_tag
 
 口径注意（2026-12-03 `qitnpea-rad2-terminal-close-w1` 后，文件桩数比验收锥少 3）：
-- 本台账 = 35 `nliRest*` + 3 `nliTsk*` + 2 条真实 `*Ids` 桩 + 319 未闭子债
-  = **359**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；rest 22
+- 本台账 = 34 `nliRest*` + 2 `nliTsk*` + 2 条真实 `*Ids` 桩 + 282 未闭子债
+  = **320**；三条 VACUOUS 影子（Ox/Main/Pack）已退役，不再入帐；rest 22
   `nliRestFHBVYXZa` 已由 rest 23 派生真证（`52002892`），不再是桩；
   `nliRestQITNPEA1_1_2` 已真证并接线（`c9b00f80c`）；
-- pq 文件头 **362** = 35 rest + 3 tsk + **4 直挂** + 319 未闭子债 + **1 hLP**。
+- pq 文件头 **320** = 34 rest + 2 tsk + **4 直挂** + 279 未闭子债 + **1 hLP**。
   4 直挂与 hLP 的证明体不是 `:= sorry`（直挂由子债装配；hLP 是 `:= by sorry`），
   不在文件直挂桩普查内；两条真实 `*Ids`（LP/Kc）是桩。
   因此 `文件桩数 + 3 = pq SORRIED`，成员集合不同、总额也不应再强行相等。
 
 自检刹车（任一失败：打印差值、**不写文件**、退出码 1）：
-- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 320 = Nli.lean 304 +
+- open 行数 == 两个源文件内 `:= sorry` 桩数（当前 317 = Nli.lean 301 +
   KcSplit 16）；
-- open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 366；
+- open 行数 + 3 == `docs/priority-queue.md` 文件头当前声明级 SORRIED 数（当前 320；
   正则取 `SORRIED <n>（...声明级`，不硬编码）；
-- split_map 行数 == 496，且 496 = 282 open 子债 + 214 closed 子债；
-- 214 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 49 T11 具名（含 W3-B、cayleytr、6762、1x、5546、5691615370、Box B 9）+ 27 LP（含 829 W1/W23、5735、BatchA 4、γ23 零叶 3、v10 残差 3）+ 14 Kc（含 AzimTriLo、BatchA 8）」且这些声明
+- split_map 行数 == 496，且 496 = 279 open 子债 + 217 closed 子债；
+- 217 closed 必须精确等于「46 Ox 线性 + 5 Ox 包含派生 + 72 Ox 派生 + 1 Ox n1_i30 + 49 T11 具名（含 W3-B、cayleytr、6762、1x、5546、5691615370、Box B 9）+ 30 LP（含 829 W1/W23、5735、BatchA 4、γ23 零叶 3、v10 残差 6）+ 14 Kc（含 AzimTriLo、BatchA 8）」且这些声明
   在源文件里已不是 `:= sorry`；任何一个已闭件回退成 sorry、或新增未登记闭件
   都会触发刹车；
 - 每个 split_map 子债名都能在两个源文件中找到同名声明（防改名/搬移漂移）。
@@ -45,7 +45,7 @@
 用法：
     python3 scripts/nli_debt_atlas.py             # 校验 + 写 docs/nli-debt-atlas.tsv
     python3 scripts/nli_debt_atlas.py --check     # 只校验，不写
-    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（282 open + 214 closed）
+    python3 scripts/nli_debt_atlas.py --include-closed   # 具名件全表（279 open + 217 closed）
     python3 scripts/nli_debt_atlas.py --summary   # 打印族/状态/引擎标签分布
 
 本脚本只读 Lean 源与外部 split_map；除 `--out` 指定的 TSV 外不写任何文件。
@@ -338,14 +338,19 @@ CLOSED_LP_829_W23 = (
     "nliLp_6723997360",
     "nliLp_2513405547",
 )
-# v10 残差波 1–2 + gate 三件（`lp-v10-residual-w1`，2026-12-09 落库）：`nliLp_6078657299`
-# （纯多项式 5D 归约：sign 12 + main 713 叶）+ `nliLp_3253650737`（5D 双证书：sign 6 +
-# main 509 叶）+ `nliLp_3287695934`（gate：单叶 sign + main 24 叶）；3 处 `Nli.lean` 接线；
-# 编排者亲跑 3 条 axioms 标准三、根面 589 不变。
+# v10 残差波 1–2 + gate 三件（`lp-v10-residual-w1`，2026-12-09 落库 `12bafd82f`）：
+# `nliLp_6078657299`（纯多项式 5D 归约：sign 12 + main 713 叶）+ `nliLp_3253650737`
+# （5D 双证书：sign 6 + main 509 叶）+ `nliLp_3287695934`（gate：单叶 sign + main 24 叶）；
+# 波 4/5 三件（同日落库 `e46905396`）：`nliLp_8384429938`（1556 叶 A529+B1027 双条件
+# 6D 空性树）+ `nliLp_2327525027`（179 叶 A140+B39）+ `nliLp_8425800388`（859 叶单目标
+# 简化）；6 处 `Nli.lean` 接线；编排者亲跑 6 条 axioms 标准三、根面 589 不变。
 CLOSED_LP_V10RES = (
     "nliLp_6078657299",
     "nliLp_3253650737",
     "nliLp_3287695934",
+    "nliLp_8384429938",
+    "nliLp_2327525027",
+    "nliLp_8425800388",
 )
 # Box B Batch A（`t11-boxb-batchA-fleet-w1`，2026-12-09 落库 `957432b1e`）：313 模块
 # 13,203 叶（实测 11.22 h vs D5 投影 18.85 h）+ 9 处 Nli 接线；编排者亲跑 9 条
@@ -823,8 +828,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
         | set(CLOSED_OX_N1I30)
         | set(CLOSED_OX_W1)
     )
-    if len(closed_expected) != 214:
-        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 214")
+    if len(closed_expected) != 217:
+        raise SystemExit(f"ERROR: 已闭清单 {len(closed_expected)} != 217")
 
     missing_decls = [r.subdebt for r in split_rows if r.subdebt not in by_name]
     if missing_decls:
@@ -847,8 +852,8 @@ def build(repo: Path, split_map_path: Path, include_closed: bool, pq_path: Path)
     open_sub = {
         r.subdebt for r in split_rows if by_name[r.subdebt].stub
     }
-    if len(open_sub) != 282:
-        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 282")
+    if len(open_sub) != 279:
+        raise SystemExit(f"ERROR: open 子债 {len(open_sub)} != 279")
 
     not_scanned = open_sub - stub_names
     if not_scanned:
