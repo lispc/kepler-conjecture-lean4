@@ -311,6 +311,8 @@ Interval 叶级去重/对称、靠重分片省总时间。详见 roadmap §5。
 ## 8. 变更日志（新 → 旧）
 > 2026-12-09 整理后，§8 旧条目中的「§1 行 / §1 在飞」指针指向已迁入 `history/lanes-2026-12.md` 的对应车道行。
 
+- **2026-12-09 22:5x（n3i30 全链绿：叶批 103/103 → negctl 29/29 → Tree → Main 全 rc=0 标准三，零 sorryAx；进入接线打包）**：叶批 103/103 rc=0（跨三次平台瞬断 27→66→103）；negctl 29/29 组真拒（`pcheck_bad=false` [propext] + `mem_bad` 标准三）；**Tree rc=0**（`tree_coversB`/`covers_root` 标准三；952 叶 `coversB=rfl`；修复 = 树项子节点加括号 + 103 批命名空间 open）；**Main rc=0**（`nliOx3q1h_n3_i30_proof` 标准三零 sorryAx）。下一步：`gen_wire.py` 重锚当前 HEAD `a92b2d695` + apply-check → 岛编 Nli → ProbeAccept（`#print axioms Kepler.Assembly.nliOx3q1h_n3_i30`）→ 打包交编排者。池锚 `98daaca00`，只补缺口 olean 不整池刷新。**若落地 = Ox 债 −1。**
+
 - **2026-12-09 22:2x（161 的 5 个 `Fcert_eq_target` 桥全绿：F0..F4 rc=0/err=0，axioms 标准三零 sorryAx；GO 闸②过）**：岛池编译（32 GB rsync 池 + 根级 oleans 补全）下，161 的 5 个 form combo 桥全部通过——此前 21:05 红（7 错 → 1 错 → 0）的三类根因（hA coord 节点、`f_two x = 2` cast、rw 列表顺序）修复生效。下一步：AF0..AF8 + Common 编译队列（已发、信号量排队）→ 161 首叶探针 + 1 负控真拒 → 报编排者放量。
 
 - **2026-12-09 22:1x（用户批「好」：350 无帽 6D 搜索发出——为暴力路线真实叶数定价）**：配置 = y4 自由 6D、P-first、halfatn、b=−1.503、exact 2^-96 mirror、同分裂序/形式组合；**无叶数帽 + 3 h CPU 预算**（零 Lean、不占槽、nice 19，与 161/260 并行）；里程碑 20k/30k/50k/100k 各报叶数+F/P 拆分+增速；跑完报精确叶数/minF/minP，3 h 未收敛报 PAUSE_COST（§7.2：预算耗尽非数学 NO-GO）。目的 = 若真实叶数 ~2–3 万则宽帽一夜可收；若 5 万+ 则按 HOL parity 需多晚。161/260 主线不受影响。
