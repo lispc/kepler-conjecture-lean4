@@ -766,6 +766,16 @@ axioms-clean 的对应规范形在**非对称一般点**数值比对一致；对
   olean 计数对账**，永不信完成通知本身（PR-22 的队列特化）；④收线探针证据
   与 PR-74 的 mtime 核验合用。关联 PR-22（通知双向可能是假）、PR-13（事实源）。
 
+**PR-76 本 pin 的 Mathlib 战术模块在 module-system 下不向 classic 文件导出 tactic（`import Mathlib.Tactic.Linarith` ≠ 可用 `linarith`）**
+（2026-12-09 `ox-v4-n3i30-close-w1` 8 组探针实测；`t11-has1-wave0` ERRATA-4 邻接证据）：
+- 现象：4.32.2 pin 的 Mathlib 战术模块已用 module-system（`module` / `public meta`），
+  `import Mathlib.Tactic.Linarith` 在 classic 文件里**不导出 `linarith` elab**——
+  生成器发射 `linarith` 的叶批报 `Unknown identifier linarith`（`LeafG00B0` 单批 12+ 处）；
+  `norm_num` 经其它 import 路径可用、`linarith` 不可，**同一 Mathlib 包内不同 tactic 的可见性不可外推**。
+- 对策：①量产模板只用已在目标 import 闭包实测可用的原语（`norm_num`/`simp`/`le_trans`/`gcongr` 等）；
+  ②换 tactic 前先写单文件探针在**接收模块实际 import 闭包**里跑 `example`（8 组探针成本分钟级）；
+  ③批错整批重生成（PR-32），不做增量补丁。`BoxBounds` 能用 `linarith` 是因为其闭包另有路径，不可类比。
+
 ## F. 外部散件索引（全文在各自出处，本册只登记不复制）
 
 | 出处 | 内容 |
