@@ -45,10 +45,10 @@ def quadFaceData (ctx : LpGeoCtx) (n : LpSplitNode) (i : Nat) : Prop :=
   (∀ v w : V3, ({v, w} : Set V3) ∈ ePrime_p2 ctx.E f ↔
     (({v, w} = ({v0, v1} : Set V3)) ∨ ({v, w} = ({v1, v2} : Set V3)) ∨
      ({v, w} = ({v2, v3} : Set V3)) ∨ ({v, w} = ({v3, v0} : Set V3)))) ∧
-  dist v0 v2 = y4pFan ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)) ∧
-  dist v1 v3 = y4pFan ctx.V ctx.E (fFanPairExt 0 ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i))) ∧
-  (3 : ℝ) ≤ y4pFan ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)) ∧
-  (3 : ℝ) ≤ y4pFan ctx.V ctx.E (fFanPairExt 0 ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)))
+  dist v0 v2 = y4pFan ctx.V ctx.E (fFanPairExt 0 ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i))) ∧
+  dist v1 v3 = y4pFan ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)) ∧
+  (3 : ℝ) ≤ y4pFan ctx.V ctx.E (fFanPairExt 0 ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i))) ∧
+  (3 : ℝ) ≤ y4pFan ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i))
 
 /-- Pent face data at a 5-dart: `vPrime`/`ePrime` = the split face's vertex /
 edge lists, the five diagonals are the fan `y4'` iterates, each `≥ sqrt8`. -/
@@ -70,16 +70,16 @@ def pentFaceData (ctx : LpGeoCtx) (n : LpSplitNode) (i : Nat) : Prop :=
     (({v, w} = ({v0, v1} : Set V3)) ∨ ({v, w} = ({v1, v2} : Set V3)) ∨
      ({v, w} = ({v2, v3} : Set V3)) ∨ ({v, w} = ({v3, v4} : Set V3)) ∨
      ({v, w} = ({v4, v0} : Set V3)))) ∧
-  dist v0 v2 = y4pFan ctx.V ctx.E d0 ∧
-  dist v1 v3 = y4pFan ctx.V ctx.E d1 ∧
-  dist v2 v4 = y4pFan ctx.V ctx.E d2 ∧
-  dist v3 v0 = y4pFan ctx.V ctx.E d3 ∧
-  dist v4 v1 = y4pFan ctx.V ctx.E d4 ∧
-  Real.sqrt 8 ≤ y4pFan ctx.V ctx.E d0 ∧
+  dist v0 v2 = y4pFan ctx.V ctx.E d1 ∧
+  dist v1 v3 = y4pFan ctx.V ctx.E d2 ∧
+  dist v2 v4 = y4pFan ctx.V ctx.E d3 ∧
+  dist v3 v0 = y4pFan ctx.V ctx.E d4 ∧
+  dist v4 v1 = y4pFan ctx.V ctx.E d0 ∧
   Real.sqrt 8 ≤ y4pFan ctx.V ctx.E d1 ∧
   Real.sqrt 8 ≤ y4pFan ctx.V ctx.E d2 ∧
   Real.sqrt 8 ≤ y4pFan ctx.V ctx.E d3 ∧
-  Real.sqrt 8 ≤ y4pFan ctx.V ctx.E d4
+  Real.sqrt 8 ≤ y4pFan ctx.V ctx.E d4 ∧
+  Real.sqrt 8 ≤ y4pFan ctx.V ctx.E d0
 
 /-- `quadFaceData` ⟹ the `ineq118` model row (via `FamBridge`). -/
 theorem mSatRX_ineq118_of_quadFaceData (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
