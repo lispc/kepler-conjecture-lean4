@@ -776,6 +776,12 @@ axioms-clean 的对应规范形在**非对称一般点**数值比对一致；对
   ②换 tactic 前先写单文件探针在**接收模块实际 import 闭包**里跑 `example`（8 组探针成本分钟级）；
   ③批错整批重生成（PR-32），不做增量补丁。`BoxBounds` 能用 `linarith` 是因为其闭包另有路径，不可类比。
 
+**PR-77 `decide`（尤其 `+kernel`）对 ℚ/Rat 多项式命题会卡死：Rat 正则化走 `Nat.gcd` 的 wf 递归，kernel 求值器不归约**
+（2026-12-09 `t11-782-s3-close-w1` 实测；`t11-has1-wave0` 相邻但未触 kernel 路径）：
+- 现象：对 ℚ 系数多项式命题直接 `decide`/`decide +kernel` 不返回——`Rat` 的加乘触发 gcd 归一化（`Nat.gcd` well-founded 递归），kernel 卡在归约；批量发射时会表现为「编译挂起不报错」而非失败。
+- 对策：① 计算绕开 `Rat`：`norm_num [deltaXQ, QR.toQ]` 把 QR/ℚ 字面量推成 ℝ 数值（T1 路线实测 11.5 s/叶）；② 整数缩放：3 次齐次多项式 → `deltaXZ` + `deltaQ_div`，每 corner `decide +kernel` 在 ℤ 上（预估 8.8 h → 0.5–1 h）；③ 批量前先小批探针实测 s/叶。
+- 关联（同车道战术资产）：`permQRσ LO` 与证书字面盒**非 defeq** → T5 逐坐标 `fin_cases <;> rfl` cast；树叶原子必须 `PosTreeN.leaf` 包裹；`import Kepler.Text` 不是模块。
+
 ## F. 外部散件索引（全文在各自出处，本册只登记不复制）
 
 | 出处 | 内容 |
