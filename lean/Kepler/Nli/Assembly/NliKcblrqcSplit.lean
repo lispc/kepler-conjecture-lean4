@@ -2,6 +2,7 @@ import Kepler.Text.TameLp
 import Kepler.Nli.KcblrqcT0.T0Atoms  -- kc-t0-atoms-w1（2026-12-01）：切片② r=0 行 (0,3)/(1,3)/(2,2) 三原子真证接线
 import Kepler.Nli.Kc.AzimBridge  -- kc-geom-bridge-w1（2026-12-01）：切片①b/c azim 几何桥真证接线
 import Kepler.Text.TaylorSecond.NLI6.C5735387903.Root573  -- lp-5735-packed-close-w1（2026-12-08）：切片①a 5735387903 packed K2T 接线
+import Kepler.Nli.Kc.BatchAPBridge  -- lp-batchA-close-w2（2026-12-09）：切片②③④ Batch A 8 条原子真证接线
 
 /-!
   Kepler/Nli/Assembly/NliKcblrqcSplit — direct-split-w1（2026-11-30）：
@@ -165,7 +166,7 @@ theorem nliKcblrqcR0_4_0 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (4, 0, 0) →
       bTame 4 0 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := Kepler.Nli.Kc.BatchAPBridge.kcR0_4_0
 
 /-- 切片② r=0 行 (4,1)：bTame 4 1 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_4_1 :
@@ -189,7 +190,7 @@ theorem nliKcblrqcR0_5_0 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (5, 0, 0) →
       bTame 5 0 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := Kepler.Nli.Kc.BatchAPBridge.kcR0_5_0
 
 /-- 切片② r=0 行 (5,1)：bTame 5 1 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_5_1 :
@@ -205,7 +206,7 @@ theorem nliKcblrqcR0_6_0 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (6, 0, 0) →
       bTame 6 0 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := Kepler.Nli.Kc.BatchAPBridge.kcR0_6_0
 
 /-- 切片② r=0 行 (6,1)：bTame 6 1 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_6_1 :
@@ -221,19 +222,19 @@ theorem nliKcblrqcR0_7_0 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (7, 0, 0) →
       bTame 7 0 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := Kepler.Nli.Kc.BatchAPBridge.kcR0_7_0
 
 /-- 切片③ r>0 矛盾行 (6,0,1) ⇒ False。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcFalse_6_0_1 :
   ∀ (hmain : lp_main_estimate) (V : Set V3) (hfan : FAN 0 V (ESTD V)),
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
-      typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (6, 0, 1) → False := sorry
+      typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (6, 0, 1) → False := Kepler.Nli.Kc.BatchAPBridge.kcFalse_6_0_1
 
 /-- 切片③ r>0 矛盾行 (3,0,3) ⇒ False。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcFalse_3_0_3 :
   ∀ (hmain : lp_main_estimate) (V : Set V3) (hfan : FAN 0 V (ESTD V)),
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
-      typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (3, 0, 3) → False := sorry
+      typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (3, 0, 3) → False := Kepler.Nli.Kc.BatchAPBridge.kcFalse_3_0_3
 
 /-- 切片③ r>0 矛盾行 (3,1,2) ⇒ False。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcFalse_3_1_2 :
@@ -251,7 +252,7 @@ theorem nliKcblrqcFalse_3_2_1 :
 theorem nliKcblrqcFalse_4_0_2 :
   ∀ (hmain : lp_main_estimate) (V : Set V3) (hfan : FAN 0 V (ESTD V)),
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
-      typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (4, 0, 2) → False := sorry
+      typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (4, 0, 2) → False := Kepler.Nli.Kc.BatchAPBridge.kcFalse_4_0_2
 
 /-- 切片③ r>0 矛盾行 (4,1,1) ⇒ False。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcFalse_4_1_1 :
@@ -266,7 +267,7 @@ theorem nliKcblrqcTausum501 :
     typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (5, 0, 1) →
     (0.6366:ℝ) ≤ setSum {f | f ∈ setOfFaceMeetingNode
         (hypermapOfFanTl V (ESTD V) hfan) d ∧ f.ncard = 3}
-      (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+      (fun f => tauVEF_p2 V (ESTD V) f) := Kepler.Nli.Kc.BatchAPBridge.kcTausum501
 
 end Kepler.Assembly
 

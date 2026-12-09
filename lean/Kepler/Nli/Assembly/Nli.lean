@@ -24,6 +24,10 @@ import Kepler.Nli.Banks.Cell3.NliSqrt8  -- nliCell3QZECFICwt0sqrt8 真证（cell
 import Kepler.Nli.Banks.Rest.NliQitnpea  -- nliRestQITNPEA4003532128a 纯代数真证（qitnpea-w1）
 import Kepler.Nli.Banks.Cell3.W1DCAssemblyFinal  -- nliCell3QZECFICwt1 真证（wt1 D1=221 DC 证书组装，2026-11-26）
 import Kepler.Nli.Assembly.NliKcblrqcSplit
+import Kepler.Text.TaylorSecond.NLI6.C3296257235.StmtBridge  -- lp-batchA-close-w2（2026-12-09）：3296257235 (LP#88) StmtBridge 真证
+import Kepler.Text.TaylorSecond.NLI6.C8519146937.StmtBridge  -- lp-batchA-close-w2（2026-12-09）：8519146937 (LP#87) StmtBridge 真证
+import Kepler.Text.TaylorSecond.NLI6.C4652969746.C1.StmtBridge  -- lp-batchA-close-w2（2026-12-09）：4652969746 1 (LP#125) StmtBridge 真证
+import Kepler.Text.TaylorSecond.NLI6.C4652969746.C2.StmtBridge  -- lp-batchA-close-w2（2026-12-09）：4652969746 2 (LP#124) StmtBridge 真证
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot755.P2Top
 import Kepler.Text.TaylorSecond.NLI6.IxpotpaE1.G3Bridge  -- nliRestIXPOTPA 真证（ixpotpa-e1-close-w1，E1 6D→3D Möbius 164 叶，标准三）
 -- wt0 银行落地（wt0-land-432-w1，2026-11-30）：8 cell 全量证书树（cell0 + 7 sib，
@@ -5415,10 +5419,16 @@ theorem nliLp_1395142356 : CertifiedIneqHolds "1395142356" := sorry
 theorem nliLp_4667071578 : CertifiedIneqHolds "4667071578" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[87]）。 -/
-theorem nliLp_8519146937 : CertifiedIneqHolds "8519146937" := sorry
+theorem nliLp_8519146937 : CertifiedIneqHolds "8519146937" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "8519146937" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.C8519146937.lpp2_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[88]）。 -/
-theorem nliLp_3296257235 : CertifiedIneqHolds "3296257235" := sorry
+theorem nliLp_3296257235 : CertifiedIneqHolds "3296257235" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "3296257235" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.C3296257235.lpp1_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[89]）。 -/
 theorem nliLp_5490182221 : CertifiedIneqHolds "5490182221" := by
@@ -5555,10 +5565,16 @@ theorem nliLp_2570626711 : CertifiedIneqHolds "2570626711" := by
     Kepler.Text.TaylorSecond.NLI6.C2570626711.hleaf257
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[124]）。 -/
-theorem nliLp_4652969746_2 : CertifiedIneqHolds "4652969746 2" := sorry
+theorem nliLp_4652969746_2 : CertifiedIneqHolds "4652969746 2" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "4652969746 2" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.C4652969746.C2.lpc502_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[125]）。 -/
-theorem nliLp_4652969746_1 : CertifiedIneqHolds "4652969746 1" := sorry
+theorem nliLp_4652969746_1 : CertifiedIneqHolds "4652969746 1" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "4652969746 1" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.C4652969746.C1.lpc501_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[126]）。 -/
 theorem nliLp_JNTEFVP_1 : CertifiedIneqHolds "JNTEFVP 1" := by

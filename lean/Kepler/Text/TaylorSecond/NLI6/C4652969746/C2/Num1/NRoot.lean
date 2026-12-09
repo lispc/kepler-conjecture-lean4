@@ -1,0 +1,176 @@
+/-
+Kepler.Text.TaylorSecond.NLI6.C4652969746.C2.Num1.NRoot — lane `lp-batchA-close-w2` (2026-12-09).
+
+End-to-end assembly for c50_2 num1 / LP #124 y5-slot (4652969746 2): all 18 certified
+leaves in 1 inlined shard block(s) via the top PosTree6, then the
+exit theorem `num1cert` on the full y-box (leaves cover 100% of the box,
+n_pruned = 0, so no domain hypothesis is needed).
+
+Generated whole-file by `emit_num1.py`. Trust: standard three only; zero new axioms.
+-/
+import Kepler.Text.TaylorSecond.NLI6.C4652969746.C2.Num1.NCommon
+
+namespace Kepler.Text.TaylorSecond.NLI6.C4652969746.C2.Num1
+
+open Kepler.Text
+open Kepler.Text.TaylorSecond.Wt0Jet (QR)
+open Kepler.Text.TaylorSecond.NLI6 (Box6 PosTree6)
+
+set_option autoImplicit false
+
+namespace Shard00
+
+def shardBox : Box6 := (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6)
+
+private theorem l0 : ∀ x, (Box6.mk ![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩] ![⟨(213 : Int), 99⟩, ⟨(213 : Int), 99⟩, ⟨(213 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l1 : ∀ x, (Box6.mk ![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩] ![⟨(213 : Int), 99⟩, ⟨(213 : Int), 99⟩, ⟨(213 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(239 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l2 : ∀ x, (Box6.mk ![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩] ![⟨(239 : Int), 99⟩, ⟨(213 : Int), 99⟩, ⟨(213 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l3 : ∀ x, (Box6.mk ![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩] ![⟨(239 : Int), 99⟩, ⟨(213 : Int), 99⟩, ⟨(213 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(239 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l4 : ∀ x, (Box6.mk ![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩] ![⟨(213 : Int), 99⟩, ⟨(413 : Int), 199⟩, ⟨(239 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 199⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l5 : ∀ x, (Box6.mk ![⟨(2 : Int), 0⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(2 : Int), 0⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩] ![⟨(213 : Int), 99⟩, ⟨(439 : Int), 199⟩, ⟨(239 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 199⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l6 : ∀ x, (Box6.mk ![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩] ![⟨(213 : Int), 99⟩, ⟨(413 : Int), 199⟩, ⟨(239 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(239 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 199⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l7 : ∀ x, (Box6.mk ![⟨(2 : Int), 0⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(2 : Int), 0⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩] ![⟨(213 : Int), 99⟩, ⟨(439 : Int), 199⟩, ⟨(239 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(239 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 199⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l8 : ∀ x, (Box6.mk ![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩] ![⟨(239 : Int), 99⟩, ⟨(413 : Int), 199⟩, ⟨(239 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 199⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l9 : ∀ x, (Box6.mk ![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩] ![⟨(239 : Int), 99⟩, ⟨(413 : Int), 199⟩, ⟨(239 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(239 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 199⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l10 : ∀ x, (Box6.mk ![⟨(113 : Int), 49⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(113 : Int), 49⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩] ![⟨(239 : Int), 99⟩, ⟨(439 : Int), 199⟩, ⟨(239 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 199⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 49⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l11 : ∀ x, (Box6.mk ![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩] ![⟨(213 : Int), 99⟩, ⟨(239 : Int), 99⟩, ⟨(213 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l12 : ∀ x, (Box6.mk ![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩] ![⟨(213 : Int), 99⟩, ⟨(239 : Int), 99⟩, ⟨(213 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(239 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l13 : ∀ x, (Box6.mk ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩] ![⟨(239 : Int), 99⟩, ⟨(239 : Int), 99⟩, ⟨(213 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 49⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l14 : ∀ x, (Box6.mk ![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩] ![⟨(213 : Int), 99⟩, ⟨(239 : Int), 99⟩, ⟨(239 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l15 : ∀ x, (Box6.mk ![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩] ![⟨(213 : Int), 99⟩, ⟨(239 : Int), 99⟩, ⟨(239 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(239 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l16 : ∀ x, (Box6.mk ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩] ![⟨(239 : Int), 99⟩, ⟨(239 : Int), 99⟩, ⟨(239 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+private theorem l17 : ∀ x, (Box6.mk ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]).mem x → 0 < Ncert x :=
+  leafBank0 ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩] ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩] ![⟨(239 : Int), 99⟩, ⟨(239 : Int), 99⟩, ⟨(239 : Int), 99⟩, ⟨(41771 : Int), 19999⟩, ⟨(239 : Int), 99⟩, ⟨(113 : Int), 49⟩] ![⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 99⟩, ⟨(1771 : Int), 19999⟩, ⟨(13 : Int), 99⟩, ⟨(13 : Int), 49⟩] (by decide +kernel) (by decide +kernel)
+
+def shardTree : PosTree6 (fun x => 0 < Ncert x) :=
+  PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 1 ⟨(113 : Int), 49⟩
+    (PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 2 ⟨(113 : Int), 49⟩
+    (PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 0 ⟨(113 : Int), 49⟩
+    (PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 4 ⟨(113 : Int), 49⟩
+    (PosTree6.leaf (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l0)
+    (PosTree6.leaf (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l1))
+    (PosTree6.node (⟨![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 4 ⟨(113 : Int), 49⟩
+    (PosTree6.leaf (⟨![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l2)
+    (PosTree6.leaf (⟨![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l3)))
+    (PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 0 ⟨(113 : Int), 49⟩
+    (PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 4 ⟨(113 : Int), 49⟩
+    (PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 1 ⟨(213 : Int), 99⟩
+    (PosTree6.leaf (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l4)
+    (PosTree6.leaf (⟨![⟨(2 : Int), 0⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l5))
+    (PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 1 ⟨(213 : Int), 99⟩
+    (PosTree6.leaf (⟨![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l6)
+    (PosTree6.leaf (⟨![⟨(2 : Int), 0⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l7)))
+    (PosTree6.node (⟨![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 1 ⟨(213 : Int), 99⟩
+    (PosTree6.node (⟨![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 4 ⟨(113 : Int), 49⟩
+    (PosTree6.leaf (⟨![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l8)
+    (PosTree6.leaf (⟨![⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(213 : Int), 99⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l9))
+    (PosTree6.leaf (⟨![⟨(113 : Int), 49⟩, ⟨(213 : Int), 99⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l10))))
+    (PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 2 ⟨(113 : Int), 49⟩
+    (PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 0 ⟨(113 : Int), 49⟩
+    (PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 4 ⟨(113 : Int), 49⟩
+    (PosTree6.leaf (⟨![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l11)
+    (PosTree6.leaf (⟨![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l12))
+    (PosTree6.leaf (⟨![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(113 : Int), 49⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l13))
+    (PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 0 ⟨(113 : Int), 49⟩
+    (PosTree6.node (⟨![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 4 ⟨(113 : Int), 49⟩
+    (PosTree6.leaf (⟨![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l14)
+    (PosTree6.leaf (⟨![⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩], ![⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l15))
+    (PosTree6.node (⟨![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) 4 ⟨(113 : Int), 49⟩
+    (PosTree6.leaf (⟨![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(113 : Int), 49⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l16)
+    (PosTree6.leaf (⟨![⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩, ⟨(113 : Int), 49⟩, ⟨(2 : Int), 0⟩], ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]⟩ : Box6) l17))))
+
+theorem shard_covers : shardTree.coversB = true := by rfl
+
+theorem shard_pos (x : Fin 6 → ℝ) (hx : shardBox.mem x) : 0 < Ncert x :=
+  PosTree6.covers_point shardTree shard_covers hx
+
+end Shard00
+
+def topTree : PosTree6 (fun x => 0 < Ncert x) :=
+  PosTree6.leaf Shard00.shardBox Shard00.shard_pos
+
+theorem topTree_covers : topTree.coversB = true := by rfl
+
+/-- The exit box (exact QR literals: `[2, 2.52]` per slot, `y4 ≤ 2.1771` for c50_2). -/
+def rootBox : Box6 where
+  lo := ![⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩]
+  hi := ![⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(21771 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩]
+
+theorem hleaf_full (x : Fin 6 → ℝ) (hx : rootBox.mem x) : 0 < Ncert x :=
+  PosTree6.covers_point topTree topTree_covers hx
+
+set_option maxHeartbeats 1600000 in
+theorem num1cert_c502 :
+    ∀ y1 y2 y3 y4 y5 y6 : ℝ,
+      ((2 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
+      ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
+      ((2 : ℝ) ≤ y3 ∧ y3 ≤ (2.52 : ℝ)) →
+      ((2 : ℝ) ≤ y4 ∧ y4 ≤ (2.1771 : ℝ)) →
+      ((2 : ℝ) ≤ y5 ∧ y5 ≤ (2.52 : ℝ)) →
+      ((2 : ℝ) ≤ y6 ∧ y6 ≤ (2.52 : ℝ)) →
+    0 < num1 (rho y2) (rho y3) (rho y1 + aC)
+      (xrr y1 y3 y5) (xrr y1 y2 y6) (xrr y2 y3 y4) := by
+  intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6
+  have hy0 : (0:ℝ) < y1 := by linarith
+  have hy1 : (0:ℝ) < y2 := by linarith
+  have hy2 : (0:ℝ) < y3 := by linarith
+  have hlo2 : ∀ i : Fin 6, ((rootBox.lo i).toQ : ℝ) = (2 : ℝ) := by
+    intro i
+    fin_cases i <;>
+      simp only [rootBox, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+        QR.toQ] <;> norm_num
+  have hhi2 : ∀ i : Fin 6, ((rootBox.hi i).toQ : ℝ) =
+      (if i = 3 then (2.1771 : ℝ) else (2.52 : ℝ)) := by
+    intro i
+    fin_cases i <;>
+      simp only [rootBox, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
+        QR.toQ] <;> norm_num <;> decide
+  have hymem : rootBox.mem ![y1, y2, y3, y4, y5, y6] := by
+    intro i
+    rw [hlo2 i, hhi2 i]
+    fin_cases i
+    · exact ⟨h1.1, h1.2⟩
+    · exact ⟨h2.1, h2.2⟩
+    · exact ⟨h3.1, h3.2⟩
+    · exact ⟨h4.1, h4.2⟩
+    · exact ⟨h5.1, h5.2⟩
+    · exact ⟨h6.1, h6.2⟩
+  have hN : (0:ℝ) < Ncert ![y1, y2, y3, y4, y5, y6] := hleaf_full _ hymem
+  rw [Ncert_eq_Zt] at hN
+  rw [Zt_eq_target ![y1, y2, y3, y4, y5, y6] (ne_of_gt hy0) (ne_of_gt hy1) (ne_of_gt hy2)] at hN
+  have hP12 : (0:ℝ) < y1 * y2 := by nlinarith
+  have hP : (0:ℝ) < y1 * y2 * y3 := by nlinarith
+  have hP2 : (0:ℝ) < (![y1, y2, y3, y4, y5, y6] 0 * ![y1, y2, y3, y4, y5, y6] 1 * ![y1, y2, y3, y4, y5, y6] 2) ^ 2 := pow_pos hP 2
+  have h4 : (0:ℝ) < 4 := by norm_num
+  have hkey : (0:ℝ) < 4 * (((![y1, y2, y3, y4, y5, y6] 0 * ![y1, y2, y3, y4, y5, y6] 1 * ![y1, y2, y3, y4, y5, y6] 2) ^ 2 * num1 (ee1 ![y1, y2, y3, y4, y5, y6]) (ee2 ![y1, y2, y3, y4, y5, y6]) (ee3 ![y1, y2, y3, y4, y5, y6]) (xrr (y1) (y3) (y5)) (xrr (y1) (y2) (y6)) (xrr (y2) (y3) (y4))) / 4) := mul_pos h4 hN
+  rw [← mul_div_assoc] at hkey
+  rw [mul_div_cancel_left₀ _ h4.ne'] at hkey
+  -- extract num1 > 0 from `0 < P² · num1` with `0 < P²`
+  have hgoal : (0:ℝ) < num1 (ee1 ![y1, y2, y3, y4, y5, y6]) (ee2 ![y1, y2, y3, y4, y5, y6]) (ee3 ![y1, y2, y3, y4, y5, y6]) (xrr (y1) (y3) (y5)) (xrr (y1) (y2) (y6)) (xrr (y2) (y3) (y4)) := by
+    by_contra hcon
+    push_neg at hcon
+    have hc2 : (![y1, y2, y3, y4, y5, y6] 0 * ![y1, y2, y3, y4, y5, y6] 1 * ![y1, y2, y3, y4, y5, y6] 2) ^ 2 * num1 (ee1 ![y1, y2, y3, y4, y5, y6]) (ee2 ![y1, y2, y3, y4, y5, y6]) (ee3 ![y1, y2, y3, y4, y5, y6]) (xrr (y1) (y3) (y5)) (xrr (y1) (y2) (y6)) (xrr (y2) (y3) (y4)) ≤ 0 := by nlinarith [hP2, hcon]
+    linarith [hkey, hc2]
+  unfold ee1 ee2 ee3 at hgoal
+  exact hgoal
+
+#print axioms num1cert_c502
+
+end Kepler.Text.TaylorSecond.NLI6.C4652969746.C2.Num1
