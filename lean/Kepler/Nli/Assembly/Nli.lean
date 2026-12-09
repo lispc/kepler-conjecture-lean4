@@ -169,6 +169,7 @@ import Kepler.TextCapstone
 import Kepler.Text.OxN1I30Full.Main
 import Kepler.Text.Oxn3i30.Main
 import Kepler.Text.Oxn2_i44.Main
+import Kepler.Text.Oxn1_i7.Main
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
@@ -1925,7 +1926,7 @@ theorem nliOx3q1h_n0_i7 : (∀ y1 y12 y23 y34 y41 : ℝ, (2 * hminus) ≤ y1 →
   linarith [hmn.1, hmn.2, hcon.1, hcon.2, hp.1, hp.2]
 
 /-- ox3q1hP25 合取支 37/230 ↔ `ox3q1hIds[36]` = "OXLZLEZ 6346351218 1 7". -/
-theorem nliOx3q1h_n1_i7 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.114872) * dihY y1 y2 y3 y4 y5 y6 + 0.116669 * y1 + 0.080919 * (y2 + y3 + y5 + y6) + (-0.7251449999999999) > 0) := sorry
+theorem nliOx3q1h_n1_i7 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2 * hminus) ≤ y4 → y4 ≤ (2 * h0) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + (-0.114872) * dihY y1 y2 y3 y4 y5 y6 + 0.116669 * y1 + 0.080919 * (y2 + y3 + y5 + y6) + (-0.7251449999999999) > 0) := Kepler.Text.Oxn1_i7.Main.nliOx3q1h_n1_i7_proof
 
 /-- ox3q1hP25 合取支 38/230 ↔ `ox3q1hIds[37]` = "OXLZLEZ 6346351218 2 7". -/
 theorem nliOx3q1h_n2_i7 : (∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y2 → y2 ≤ (2 * hminus) → (2) ≤ y3 → y3 ≤ (2 * hminus) → (2) ≤ y4 → y4 ≤ (hminus + 1) → (2) ≤ y5 → y5 ≤ (2 * hminus) → (2) ≤ y6 → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.114872) * dihY y1 y2 y3 y4 y5 y6 + 0.08743 * y1 + (-0.080919) * (y2 + y3 + y5 + y6) + 0.595546 > 0) := by
