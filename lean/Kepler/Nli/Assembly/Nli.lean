@@ -132,6 +132,15 @@ import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT4680581274_delta_issue_cayleytr 
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT6762190381  -- 6762（t11-cayley-geom-land-w1，2026-12-07）
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT4680581274_1x  -- 1x（t11-cayley-geom-land-w1，2026-12-08）
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT5546286427  -- 5546 atan-bracket 391 叶（t11-5546-land-w1，2026-12-08）
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT1008824382  -- Box B Batch A（t11-boxb-batchA-fleet-w1，2026-12-08）
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT2565248885  -- Box B Batch A（t11-boxb-batchA-fleet-w1，2026-12-08）
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT7903347843  -- Box B Batch A（t11-boxb-batchA-fleet-w1，2026-12-08）
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT7997589055  -- Box B Batch A（t11-boxb-batchA-fleet-w1，2026-12-08）
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT2468307358  -- Box B Batch A（t11-boxb-batchA-fleet-w1，2026-12-08）
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT2320951108  -- Box B Batch A（t11-boxb-batchA-fleet-w1，2026-12-08）
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT1948775510  -- Box B Batch A（t11-boxb-batchA-fleet-w1，2026-12-08）
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT3665919985  -- Box B Batch A（t11-boxb-batchA-fleet-w1，2026-12-08）
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT8875146520  -- Box B Batch A（t11-boxb-batchA-fleet-w1，2026-12-08）
 import Kepler.Nli.Banks.Rest.FhbHybridBridge  -- nliRestFHBVYXZa 纯代数 sym23 归约桥（fhb-sym-split-w1，2026-12-01）
 import Kepler.Nli.Banks.Rest.Nli5691615370  -- 5691615370 双债纯代数 LemmaA + 双行 glue（nli-5691615370-plemma-w1，2026-12-08）
 import Kepler.Text.TaylorSecond.NLI6.C5735387903.Root573  -- 5735387903 packed K2T 12-shard 证书（lp-5735-packed-close-w1，2026-12-08）
@@ -3444,7 +3453,8 @@ theorem nliT11_5405130650 : mainEstimate_5405130650 := sorry
 theorem nliT11_3603097872 : mainEstimate_3603097872 := sorry
 
 /-- mainEstimate 支 13/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_2468307358 : mainEstimate_2468307358 := sorry
+theorem nliT11_2468307358 : mainEstimate_2468307358 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT2468307358.mainEstimate_2468307358_proved
 
 /-- mainEstimate 支 14/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_2171548893 : mainEstimate_2171548893 := by
@@ -4209,41 +4219,49 @@ theorem nliT11_6459846571 : mainEstimate_6459846571 := by
     linarith
 
 /-- mainEstimate 支 77/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_1008824382 : mainEstimate_1008824382 := sorry
+theorem nliT11_1008824382 : mainEstimate_1008824382 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT1008824382.mainEstimate_1008824382_proved
 
 /-- mainEstimate 支 78/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_8875146520 : mainEstimate_8875146520 := sorry
+theorem nliT11_8875146520 : mainEstimate_8875146520 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT8875146520.mainEstimate_8875146520_proved
 
 /-- mainEstimate 支 79/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_1586903463 : mainEstimate_1586903463 := sorry
 
 /-- mainEstimate 支 80/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_1948775510 : mainEstimate_1948775510 := sorry
+theorem nliT11_1948775510 : mainEstimate_1948775510 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT1948775510.mainEstimate_1948775510_proved
 
 /-- mainEstimate 支 81/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_5708641738 : mainEstimate_5708641738 := sorry
 
 /-- mainEstimate 支 82/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_2565248885 : mainEstimate_2565248885 := sorry
+theorem nliT11_2565248885 : mainEstimate_2565248885 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT2565248885.mainEstimate_2565248885_proved
 
 /-- mainEstimate 支 83/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_5429238960 : mainEstimate_5429238960 := sorry
 
 /-- mainEstimate 支 84/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_2320951108 : mainEstimate_2320951108 := sorry
+theorem nliT11_2320951108 : mainEstimate_2320951108 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT2320951108.mainEstimate_2320951108_proved
 
 /-- mainEstimate 支 85/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7997589055 : mainEstimate_7997589055 := sorry
+theorem nliT11_7997589055 : mainEstimate_7997589055 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT7997589055.mainEstimate_7997589055_proved
 
 /-- mainEstimate 支 86/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_5546286427 : mainEstimate_5546286427 :=
   Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT5546286427.mainEstimate_5546286427_proved
 
 /-- mainEstimate 支 87/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7903347843 : mainEstimate_7903347843 := sorry
+theorem nliT11_7903347843 : mainEstimate_7903347843 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT7903347843.mainEstimate_7903347843_proved
 
 /-- mainEstimate 支 88/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_3665919985 : mainEstimate_3665919985 := sorry
+theorem nliT11_3665919985 : mainEstimate_3665919985 :=
+  Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT3665919985.mainEstimate_3665919985_proved
 
 /-- mainEstimate 支 89/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_6601228004 : mainEstimate_6601228004 := sorry
