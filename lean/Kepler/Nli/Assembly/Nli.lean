@@ -160,6 +160,7 @@ import Kepler.Text.TaylorSecond.NLI6.LP829Res.RootGateres  -- 3287695934 gate �
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root838res  -- 8384429938 双条件 6D 空性树（lp-v10-residual-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root232res  -- 2327525027 双条件 6D 树（lp-v10-residual-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root842res  -- 8425800388 单目标 6D 树（lp-v10-residual-w1，2026-12-09）
+import Kepler.Text.TaylorSecond.NLI6.LP542Res.StmtBridge  -- 5429228381 C1 降维波（lp-v10-residual-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.Wkg2D.WkgBridge  -- TSKAJXY-WKGUESB sym 6D→2D 降维 + 330 叶 packed K2 证书闭合（tsk-wkguesb-2d-close-w3，2026-12-09）
 import Kepler.TextCapstone
 import Kepler.Text.OxN1I30Full.Main
@@ -5546,7 +5547,10 @@ theorem nliLp_2327525027 : CertifiedIneqHolds "2327525027" := by
 theorem nliLp_3508342905 : CertifiedIneqHolds "3508342905" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[112]）。 -/
-theorem nliLp_5429228381 : CertifiedIneqHolds "5429228381" := sorry
+theorem nliLp_5429228381 : CertifiedIneqHolds "5429228381" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "5429228381" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.LP542Res.lp542_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[113]）。 -/
 theorem nliLp_9893763499 : CertifiedIneqHolds "9893763499" := sorry
