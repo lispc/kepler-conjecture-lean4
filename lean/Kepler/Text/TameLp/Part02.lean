@@ -4847,4 +4847,90 @@ theorem ineq_tau5_diags_tauVEF (V : Set V3) (hlpfan : LpFan V (ESTD V))
   obtain ⟨hdarts, hcard⟩ := hd
   exact yk10_tau5_diags_aux V hlpfan hineq (dartsTl_mem hdarts) hcard hnonedge
 
+
+/-! ## Gap-4 (`hlp-modelsatx-m2-gap4`): `ineq_tau4_pro_tauVEF`
+
+The quad-`pro` companion of `ineq_tau4_diag3_tauVEF`: the numeric core
+`JEJTVGB_quad_pro_concl` (`hmain.2.2.2.2.1`, HOL `appendix.hl:166`) at a
+4-dart with one exceptional edge in `[2h0, sqrt 8]` and all non-edges
+`≥ sqrt 8`.  Wrapper shape mirrors the HOL `ineq_tau4_pro_tauVEF_aux`
+(`lp_main_estimate-compiled.hl:1134`); the exceptional-edge witness for
+`quad_pro_concl` is `{d.1, d.2}` and `yk6_local_std` supplies the other
+edges' `[2, 2h0]` bounds.
+-/
+
+/-- `yk10_tau4_pro_aux`: the `quad_pro` numeric core at k=4 with exceptional
+edge `{d.1, d.2}` (`2h0 ≤ y6 ≤ sqrt8`) and non-edges `≥ sqrt8`. -/
+private theorem yk10_tau4_pro_aux (V : Set V3) (hlpfan : LpFan V (ESTD V))
+    (hineq : JEJTVGB_quad_pro_concl) {d : V3 × V3}
+    (hd1 : d ∈ dart1OfFan V (ESTD V))
+    (hcard : ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d).ncard = 4)
+    (hex : 2 * h0 ≤ y6Fan d ∧ y6Fan d ≤ Real.sqrt 8)
+    (hnonedge : ∀ v w : V3, v ≠ w →
+      v ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      w ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      {v, w} ∉ ePrime_p2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      Real.sqrt 8 ≤ dist v w) :
+    (0.477 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+  have hfan : FAN 0 V (ESTD V) := hlpfan.1
+  have hfs : FullySurrounded V (ESTD V) := hlpfan.2.1
+  have hsub : V ⊆ ballAnnulus := hlpfan.2.2.2.1
+  have hpack : Packing V := hlpfan.2.2.2.2
+  have hconf := p6g_fullySurrounded_conforming V (ESTD V) hfan hfs
+  have hV : V.Finite := yk10_packingFinite hpack hsub
+  have hfo : (hypermapOfFanTl V (ESTD V) hfan).face d = yk2_faceOrbit 0 V (ESTD V) hfan d := rfl
+  set f := (hypermapOfFanTl V (ESTD V) hfan).face d with hfd
+  have hk2 : 2 < f.ncard := by rw [hcard]; omega
+  have hcl := yk10_convexLocalFan V hlpfan hd1 hfo hk2
+  have h4eq : (vPrime_p2 V f).ncard = 4 := by
+    rw [yk8_ncard_vPrime_eq hfan hconf hV d hd1 f hfo, hcard]
+  have hdiag' : ∀ v w : V3, v ≠ w → v ∈ vPrime_p2 V f → w ∈ vPrime_p2 V f →
+      {v, w} ∉ ePrime_p2 (ESTD V) f → Real.sqrt 8 ≤ dist v w := by
+    intro v w hvw hv hw hne
+    exact hnonedge v w hvw (hfd ▸ hv) (hfd ▸ hw) (hfd ▸ hne)
+  -- exceptional-edge witness {d.1, d.2}
+  have hmemdart : d ∈ f := by
+    rw [hfd]; exact Hypermap.mem_face_self _ _
+  have hmemE : ({d.1, d.2} : Set V3) ∈ ePrime_p2 (ESTD V) f := by
+    rw [yk6_in_ePrime]
+    exact ⟨hd1, Or.inl hmemdart⟩
+  have hstd : ∀ v w : V3, ({v, w} : Set V3) ∈ ePrime_p2 (ESTD V) f →
+      ({v, w} : Set V3) ≠ ({d.1, d.2} : Set V3) →
+      2 ≤ dist v w ∧ dist v w ≤ 2 * h0 := by
+    intro v w hw _
+    exact yk6_local_std hfan hpack f hw
+  have hexw : ∃ v0 w0 : V3,
+      (∀ v w : V3, ({v, w} : Set V3) ∈ ePrime_p2 (ESTD V) f →
+        ({v, w} : Set V3) ≠ ({v0, w0} : Set V3) →
+        2 ≤ dist v w ∧ dist v w ≤ 2 * h0) ∧
+      ({v0, w0} : Set V3) ∈ ePrime_p2 (ESTD V) f ∧
+      2 * h0 ≤ dist v0 w0 ∧ dist v0 w0 ≤ Real.sqrt 8 :=
+    ⟨d.1, d.2, hstd, hmemE, by simpa [y6Fan] using hex.1,
+      by simpa [y6Fan] using hex.2⟩
+  have hkey := hineq (vPrime_p2 V f) (ePrime_p2 (ESTD V) f) f hcl
+    (yk6_packing_vPrime f hpack) (yk6_vPrime_sub_ballAnnulus f hsub) h4eq hdiag' hexw
+  rw [yk6_tauVEF_eq_tauFun_ePrime hlpfan d hd1 f hfo]
+  exact hkey
+
+/-- **HOL `ineq_tau4_pro_tauVEF`** (`lp_main_estimate-compiled.hl:1184`,
+aux at `:1134`): a 4-dart with one exceptional edge `y6 ∈ [2h0, sqrt8]`,
+all other edges in `[2, 2h0]` and all non-edges `≥ sqrt8` (the `quad_pro`
+split-pentagon branch) satisfies `0.477 ≤ tauVEF`.  Numeric core =
+`hmain.2.2.2.2.1` (`JEJTVGB_quad_pro_concl`). -/
+theorem ineq_tau4_pro_tauVEF (V : Set V3) (hlpfan : LpFan V (ESTD V))
+    (hineq : JEJTVGB_quad_pro_concl) (d : V3 × V3)
+    (hd : d ∈ dartsK 4 (hypermapOfFanTl V (ESTD V) hlpfan.1))
+    (hex : 2 * h0 ≤ y6Fan d ∧ y6Fan d ≤ Real.sqrt 8)
+    (hnonedge : ∀ v w : V3, v ≠ w →
+      v ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      w ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      {v, w} ∉ ePrime_p2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      Real.sqrt 8 ≤ dist v w) :
+    (0.477 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+  obtain ⟨hdarts, hcard⟩ := hd
+  exact yk10_tau4_pro_aux V hlpfan hineq (dartsTl_mem hdarts) hcard hex hnonedge
+
+#print axioms yk10_tau4_pro_aux
+#print axioms ineq_tau4_pro_tauVEF
+
 end Kepler.Text.TameLp
