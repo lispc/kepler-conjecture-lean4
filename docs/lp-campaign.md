@@ -80,15 +80,26 @@
 
 - **hLP 的 R 桥证书路线已证伪（2026-12-09 `lp-hlp-x2r-bridge-w1`，`HLP-X2R-NO-GO`）**：
   `LpArchiveCertifiedR` 本身为假——`TreeOKR` 终端义务是自由点上的全称命题，而
-  `ModelSatR` 只断言 97 个根族，其余 111 族 `famGuard` = 行陈述本身（内核 `rfl`）；
+  `ModelSatR` 只断言 97 个根族，其余自指族 `famGuard` = 行陈述本身（内核 `rfl`）；
   单终端图 19,237 中 18,508（96.2%）含非根行且 `acc = MainSatX` 无处可供。归档图
   `QuadData[418]`（= `.dat` `204880136538_t0000`）的精确有理见证 P0 满足
   `NonnegX ∧ ModelSatR ∧ MainSatX`（4,347 行 0 违例、最小余量 5.56e-4），经已落库
-  `treeWalkR` 直接反驳该证书。**不要再沿 G1–G4 派证书舰队（~280 CPU·h 无数学收益）**；
-  修复须 `ModelSatR_strong`（全行无守卫）+ U1 111 非根族几何供给（`ineq119/120` 仍
-  gated 于 26 条 v10 原子）。证据快照 `~/c17_backup/lane_snapshots/lp-hlp-x2r-bridge-w1/`
+  `treeWalkR` 直接反驳该证书。**不要再沿 G1–G4 派证书舰队（~280 CPU·h 无数学收益）**。
+  证据快照 `~/c17_backup/lane_snapshots/lp-hlp-x2r-bridge-w1/`
   （REPORT 188 行 + `exact_witness.json` + 16 脚本，SHA 21/21 OK）；入档件
   `lean/Kepler/Text/LP/GeoCore/LpModelSatRGap.lean`（92 行，`ceb76084b`，4 axioms 标准三）。
+  **ERRATA（2026-12-09 `hlp-strongmodel-scope-w1` 复核后精化）**：①本文初稿写的
+  「修复 = `ModelSatR_strong` 全行无守卫」**字面为假**——RHBLO/RHBHI 守卫
+  `yn ⋚ 2.18` 是分支条件，在 yn>2.18 的 fan 节点上该行不成立（12 张多终端图必然如此）；
+  正确形状 = **真守卫强谓词**（root97=True / ineq106=图条件 / RHB=yn 二分 /
+  `ineq119/120`=y-box / 条件族=各自 box），分支族由 `TreeOKR.split` 的 `bc`/`acc`
+  沿真路径 discharge（= HOL `verify_lp_case` 形状）。②「geo 与 cert 自毁」说法过强：
+  HOL 形状下二者相容且同时为真，矛盾恰是 discharge `Contravening`；真正的障碍只是
+  弱 `ModelSatR` ≠ 行集合。③单终端 19,237 图死因**唯一化**在 `ineq119`（11,836 图）+
+  `ineq120`（13,961 图）（并集精确），桥已落库（`LpGeoIneq106.lean:331/349`）且 y-box
+  前提被根族行逐 dart 蕴含；上游 = v10 残 10 条 + gate `3287695934`（7/17 已闭）。
+  重设计裁决 = `MIXED-A+D`（平行件机制 + 真守卫内容），里程碑 M0–M4 见
+  `~/c17_backup/lane_snapshots/hlp-strongmodel-scope-w1/REPORT.md` §7（SHA 16/16 OK）。
 - **不要新增 dual checker**：bound 叶已经是 weak-dual certificate；
   `checkDualCMTF_sound`（`ColMajor.lean:809`）就是 soundness 出口，
   “新增 dual checker”不是新收益（pq §4）。
@@ -144,8 +155,10 @@
 > ① `lp-829-wave23-close-w1` 落库 `0afb084b0`（`LP829-W23-GO`）：83 模块 3,522 叶闭 4 债
 > （−4 SORRIED），1.42 CPU·h = 0.0063× RECOST；② **hLP 证书路线封死**：
 > `lp-hlp-x2r-bridge-w1` 判 `HLP-X2R-NO-GO`——`LpArchiveCertifiedR` 被精确见证反驳（见 §4），
-> G1–G4 舰队取消，待用户裁决重设计或接受 hLP 保持 sorry；③ `829` 家族 5 兄弟已全部落库
-> （`8293089898` + wave23 四件），后续只剩非 829 的 LP 子债与 `ineq119/120` 上游 v10 原子。
+> G1–G4 舰队取消；同日 `hlp-strongmodel-scope-w1` 复核维持 NO-GO 并定出重设计裁决
+> `MIXED-A+D`（真守卫强谓词平行件，M0–M4 里程碑），待用户批 M0+M1；③ `829` 家族 5 兄弟已全部落库
+> （`8293089898` + wave23 四件），后续只剩非 829 的 LP 子债与 `ineq119/120` 上游 v10 原子
+> （10 条 + gate，10:00 后又落 batchA 12 条但非 v10）。
 >
 > **2026-12-08 刷新**（详见 pq §1/§8 与 [`handoff-2026-12-08.md`](handoff-2026-12-08.md)；
 > 下方 12-05 清单保留作历史）：
