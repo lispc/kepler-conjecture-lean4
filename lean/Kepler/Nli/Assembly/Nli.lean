@@ -173,6 +173,11 @@ import Kepler.Text.Oxn3i30.Main
 import Kepler.Text.Oxn2_i44.Main
 import Kepler.Text.Oxn1_i7.Main
 import Kepler.Nli.Has140.Close444  -- T11-nonhas1 7550003505_4_4_4 Has140MonoKit + 64叶零Mathlib 3D证书（t11-has140-w0-w1，2026-12-10）
+import Kepler.Text.TaylorSecond.NLI6.BernP1.GroupALP    -- Wave P1 LP POLY-ONLY 4/4 (094/106/118/121, bernpoly-p1-poly-w1, 2026-12-10)
+import Kepler.Text.TaylorSecond.NLI6.BernP1.GroupAT11   -- Wave P1 T11 fast 2/2 (7439/7175, bernpoly-p1-poly-w1, 2026-12-10)
+import Kepler.Text.TaylorSecond.NLI6.BernP1.CayleyR468  -- Wave P1 10-var Cayley-Menger 1-leaf (bernpoly-p1-poly-w1, 2026-12-10)
+import Kepler.Text.TaylorSecond.NLI6.BernP1.Taud660     -- Wave P1 taudD2numX 6601228004 1-leaf (bernpoly-p1-poly-w1, 2026-12-10)
+import Kepler.Text.TaylorSecond.NLI6.BernP1.Taud969     -- Wave P1 taudD2numX 9692636487 8-leaf (bernpoly-p1-poly-w1, 2026-12-10)
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
@@ -3544,7 +3549,8 @@ theorem nliT11_4680581274_delta_top_issue : mainEstimate_4680581274_delta_top_is
   linarith
 
 /-- mainEstimate 支 16/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_4680581274_delta_issue_cayleyR : mainEstimate_4680581274_delta_issue_cayleyR := sorry
+theorem nliT11_4680581274_delta_issue_cayleyR : mainEstimate_4680581274_delta_issue_cayleyR :=
+  Kepler.Text.TaylorSecond.NLI6.BernP1.CayleyR468.mainEstimate_4680581274_delta_issue_cayleyR_proved
 
 /-- mainEstimate 支 17/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_4680581274_delta_issue_cayleytr : mainEstimate_4680581274_delta_issue_cayleytr :=
@@ -4183,13 +4189,15 @@ theorem nliT11_7823243247 : mainEstimate_7823243247 :=
   Kepler.Text.TaylorSecond.NLI6.Has1Family.mainEstimate_7823243247S3
 
 /-- mainEstimate 支 73/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_9692636487 : mainEstimate_9692636487 := sorry
+theorem nliT11_9692636487 : mainEstimate_9692636487 :=
+  Kepler.Text.TaylorSecond.NLI6.BernP1.Taud969.mainEstimate_9692636487_proved
 
 /-- mainEstimate 支 74/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_6877738680 : mainEstimate_6877738680 := sorry
 
 /-- mainEstimate 支 75/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7439076204 : mainEstimate_7439076204 := sorry
+theorem nliT11_7439076204 : mainEstimate_7439076204 :=
+  Kepler.Text.TaylorSecond.NLI6.BernP1.GroupAT11.mainEstimate_7439076204_proved
 
 set_option maxHeartbeats 1000000 in
 /-- mainEstimate 支 76/109（terminal.hl 清单序）；接口预留 MATH-REDUCE：645 slab deltaY（64 顶点枚举，campaign §1.9 MATH-REDUCE）. -/
@@ -4299,7 +4307,8 @@ theorem nliT11_3665919985 : mainEstimate_3665919985 :=
   Kepler.Nli.Slim.T11_3665919985.mainEstimate_3665919985_proved
 
 /-- mainEstimate 支 89/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_6601228004 : mainEstimate_6601228004 := sorry
+theorem nliT11_6601228004 : mainEstimate_6601228004 :=
+  Kepler.Text.TaylorSecond.NLI6.BernP1.Taud660.mainEstimate_6601228004_proved
 
 /-- Verbatim copy of goal 1 of `Kepler.Interval.Cases.C3078028960Goals`. -/
 private def nliT11_glue_g_C3078028960_1 : Kepler.Interval.IExpr 6 := (.sub (.const ⟨0, 0⟩) (.add (.add (.sub (.sub (.add (.mul (.neg (.var 0)) (.var 3)) (.mul (.var 1) (.var 4))) (.mul (.var 2) (.var 4))) (.mul (.var 1) (.var 5))) (.mul (.var 2) (.var 5))) (.mul (.var 3) (.add (.add (.sub (.add (.add (.neg (.var 0)) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5)))))
@@ -4371,7 +4380,8 @@ theorem nliT11_4887115291 : mainEstimate_4887115291 :=
   Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT4887115291.mainEstimate_4887115291_proved
 
 /-- mainEstimate 支 96/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7175074394 : mainEstimate_7175074394 := sorry
+theorem nliT11_7175074394 : mainEstimate_7175074394 :=
+  Kepler.Text.TaylorSecond.NLI6.BernP1.GroupAT11.mainEstimate_7175074394_proved
 
 /-- Verbatim copy of goal 1 of `Kepler.Interval.Cases.C2485876245bGoals`. -/
 private def nliT11_glue_g_C2485876245b_1 : Kepler.Interval.IExpr 6 := (.sub (.const ⟨0, 0⟩) (.mul (.add (.sub (.add (.add (.sub (.mul (.neg (.var 1)) (.var 2)) (.mul (.var 0) (.var 3))) (.mul (.var 1) (.var 4))) (.mul (.var 2) (.var 5))) (.mul (.var 4) (.var 5))) (.mul (.var 0) (.add (.add (.sub (.add (.add (.neg (.var 0)) (.var 1)) (.var 2)) (.var 3)) (.var 4)) (.var 5)))) (.neg (.const ⟨1, 0⟩))))
@@ -5485,7 +5495,10 @@ theorem nliLp_9563139965_e : CertifiedIneqHolds "9563139965 e" := sorry
 theorem nliLp_9563139965_d : CertifiedIneqHolds "9563139965 d" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[94]）。 -/
-theorem nliLp_5584033259 : CertifiedIneqHolds "5584033259" := sorry
+theorem nliLp_5584033259 : CertifiedIneqHolds "5584033259" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "5584033259" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.BernP1.GroupALP.lpIneqStatement_094_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[95]）。 -/
 theorem nliLp_5691615370 : CertifiedIneqHolds "5691615370" := by
@@ -5545,7 +5558,10 @@ theorem nliLp_8425800388 : CertifiedIneqHolds "8425800388" := by
   exact Kepler.Text.TaylorSecond.NLI6.LP829Res.lp842_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[106]）。 -/
-theorem nliLp_4092227918 : CertifiedIneqHolds "4092227918" := sorry
+theorem nliLp_4092227918 : CertifiedIneqHolds "4092227918" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "4092227918" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.BernP1.GroupALP.lpIneqStatement_106_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[107]）。 -/
 theorem nliLp_4240815464_a_reduced : CertifiedIneqHolds "4240815464 a reduced" := sorry
@@ -5605,7 +5621,10 @@ theorem nliLp_6944699408_a_reduced : CertifiedIneqHolds "6944699408 a reduced" :
 theorem nliLp_7043724150_a_reduced_v2 : CertifiedIneqHolds "7043724150 a reduced v2" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[118]）。 -/
-theorem nliLp_6170936724 : CertifiedIneqHolds "6170936724" := sorry
+theorem nliLp_6170936724 : CertifiedIneqHolds "6170936724" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "6170936724" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.BernP1.GroupALP.lpIneqStatement_118_proved
 
 set_option maxRecDepth 8000 in
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[119]）。纯代数 5 项恒等式 + 全有理常数链（g23sweep-close-w1）。 -/
@@ -5622,7 +5641,10 @@ theorem nliLp_8673686234_b : CertifiedIneqHolds "8673686234 b" := by
   exact Kepler.Nli8673686234.lpIneqStatement_120_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[121]）。 -/
-theorem nliLp_8673686234_a : CertifiedIneqHolds "8673686234 a" := sorry
+theorem nliLp_8673686234_a : CertifiedIneqHolds "8673686234 a" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "8673686234 a" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.BernP1.GroupALP.lpIneqStatement_121_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[122]）。 -/
 theorem nliLp_3287695934 : CertifiedIneqHolds "3287695934" := by
