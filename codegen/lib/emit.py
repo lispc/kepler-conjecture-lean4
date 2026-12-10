@@ -18,6 +18,10 @@ from pathlib import Path
 from typing import Iterable, Mapping
 
 FORBIDDEN_CODE_RE = re.compile(r"\b(sorry|admit|axiom|native_decide)\b")
+HEAVY_IMPORT_RE = re.compile(
+    r"^\s*import\s+(Mathlib\b|Kepler\.Text\.(?:LocalAuto|PackingAuto|SphereKit|Hypermap|Planarity)|Kepler\.TextCapstone\b|Kepler\.Assembly\b|.*Align[A-Za-z0-9_]*\b)",
+    re.M,
+)
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -97,6 +101,7 @@ def assert_safe_lean_source(
     max_lines: int = 2000,
     allow_exceed_max_lines: bool = False,
     require_header: bool = True,
+    forbid_heavy_imports: bool = False,
 ) -> None:
     """Validate generated Lean source before writing to disk."""
     if require_header:
@@ -109,6 +114,14 @@ def assert_safe_lean_source(
     m = FORBIDDEN_CODE_RE.search(code_only)
     if m:
         raise ValueError(f"Forbidden token `{m.group(1)}` found in generated Lean code")
+
+    if forbid_heavy_imports:
+        hm = HEAVY_IMPORT_RE.search(code_only)
+        if hm:
+            raise ValueError(
+                f"Heavy import `{hm.group(1)}` forbidden in leaf/core module "
+                "(split zero-Mathlib Core from Sound/Bridge; see codegen/README.md)"
+            )
 
     nlines = source.count("\n") + (0 if source.endswith("\n") else 1)
     if not allow_exceed_max_lines and nlines > max_lines:
@@ -124,6 +137,7 @@ def write_lean_file(
     max_lines: int = 2000,
     allow_exceed_max_lines: bool = False,
     require_header: bool = True,
+    forbid_heavy_imports: bool = False,
 ) -> str:
     """Validate and atomically write a generated `.lean` file, returning its sha256."""
     assert_safe_lean_source(
@@ -131,6 +145,7 @@ def write_lean_file(
         max_lines=max_lines,
         allow_exceed_max_lines=allow_exceed_max_lines,
         require_header=require_header,
+        forbid_heavy_imports=forbid_heavy_imports,
     )
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)

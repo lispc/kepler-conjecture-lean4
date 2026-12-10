@@ -73,6 +73,26 @@ def run_selftests() -> list[str]:
         errs.append("selftest check_git_policy(21, 100) != IGNORED_WITH_MANIFEST")
     if emit.check_git_policy(1, 5001) != "IGNORED_WITH_MANIFEST":
         errs.append("selftest check_git_policy(1, 5001) != IGNORED_WITH_MANIFEST")
+    # 7. Zero-Mathlib leaf/core heavy-import guard
+    try:
+        emit.assert_safe_lean_source(
+            hdr + "import Kepler.Nli.Engines.OxCore\nnoncomputable def ok := true\n",
+            forbid_heavy_imports=True,
+        )
+    except Exception as e:
+        errs.append(f"selftest light core import rejected: {e}")
+    for bad_imp in (
+        "import Mathlib",
+        "import Mathlib.Data.Real.Basic",
+        "import Kepler.Text.LocalAuto22",
+        "import Kepler.Text.SphereKit",
+        "import Kepler.Text.TaylorSecond.NLI6.T11Pilot.AlignP8875146520",
+    ):
+        try:
+            emit.assert_safe_lean_source(hdr + bad_imp + "\n", forbid_heavy_imports=True)
+            errs.append(f"selftest failed to reject heavy import `{bad_imp}`")
+        except ValueError:
+            pass
     return errs
 
 
