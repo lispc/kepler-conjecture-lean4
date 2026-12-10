@@ -187,6 +187,7 @@ import Kepler.Nli.Has140.Close444  -- T11-nonhas1 7550003505_4_4_4 Has140MonoKit
 import Kepler.Nli.Has140.CloseW1   -- T11-nonhas1 W1 8 debts (t11-has140-w123-w1, 2026-12-10)
 import Kepler.Nli.Has140.CloseW2   -- T11-nonhas1 W2 7 debts (t11-has140-w123-w1, 2026-12-10)
 import Kepler.Nli.Has140.CloseW3   -- T11-nonhas1 W3 3 debts (t11-has140-w123-w1, 2026-12-10)
+import Kepler.Nli.Has140.CloseHas1 -- T11-has1 all 14 debts (t11-has1-has140-close-w1, 2026-12-10)
 import Kepler.Text.TaylorSecond.NLI6.BernP1.GroupALP    -- Wave P1 LP POLY-ONLY 4/4 (094/106/118/121, bernpoly-p1-poly-w1, 2026-12-10)
 import Kepler.Text.TaylorSecond.NLI6.BernP1.GroupAT11   -- Wave P1 T11 fast 2/2 (7439/7175, bernpoly-p1-poly-w1, 2026-12-10)
 import Kepler.Text.TaylorSecond.NLI6.BernP1.CayleyR468  -- Wave P1 10-var Cayley-Menger 1-leaf (bernpoly-p1-poly-w1, 2026-12-10)
@@ -4069,31 +4070,40 @@ theorem nliT11_7550003505_2_2_2 : mainEstimate_7550003505_2_2_2 :=
   Kepler.Text.TaylorSecond.NLI6.T11Pilot755.P2Top.mainEstimate_7550003505_2_2_2_proved
 
 /-- mainEstimate 支 46/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_1_4_4 : mainEstimate_7550003505_1_4_4 := sorry
+theorem nliT11_7550003505_1_4_4 : mainEstimate_7550003505_1_4_4 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_1_4_4_proved
 
 /-- mainEstimate 支 47/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_1_3_4 : mainEstimate_7550003505_1_3_4 := sorry
+theorem nliT11_7550003505_1_3_4 : mainEstimate_7550003505_1_3_4 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_1_3_4_proved
 
 /-- mainEstimate 支 48/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_1_3_3 : mainEstimate_7550003505_1_3_3 := sorry
+theorem nliT11_7550003505_1_3_3 : mainEstimate_7550003505_1_3_3 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_1_3_3_proved
 
 /-- mainEstimate 支 49/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_1_2_4 : mainEstimate_7550003505_1_2_4 := sorry
+theorem nliT11_7550003505_1_2_4 : mainEstimate_7550003505_1_2_4 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_1_2_4_proved
 
 /-- mainEstimate 支 50/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_1_2_3 : mainEstimate_7550003505_1_2_3 := sorry
+theorem nliT11_7550003505_1_2_3 : mainEstimate_7550003505_1_2_3 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_1_2_3_proved
 
 /-- mainEstimate 支 51/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_1_2_2 : mainEstimate_7550003505_1_2_2 := sorry
+theorem nliT11_7550003505_1_2_2 : mainEstimate_7550003505_1_2_2 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_1_2_2_proved
 
 /-- mainEstimate 支 52/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_1_1_4 : mainEstimate_7550003505_1_1_4 := sorry
+theorem nliT11_7550003505_1_1_4 : mainEstimate_7550003505_1_1_4 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_1_1_4_proved
 
 /-- mainEstimate 支 53/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_1_1_3 : mainEstimate_7550003505_1_1_3 := sorry
+theorem nliT11_7550003505_1_1_3 : mainEstimate_7550003505_1_1_3 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_1_1_3_proved
 
 /-- mainEstimate 支 54/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_1_1_2 : mainEstimate_7550003505_1_1_2 := sorry
+theorem nliT11_7550003505_1_1_2 : mainEstimate_7550003505_1_1_2 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_1_1_2_proved
 
 private theorem deltaSupply7823243247 :
     Kepler.Text.TaylorSecond.NLI6.Has1Family.DeltaSupply :=
@@ -4131,16 +4141,20 @@ theorem nliT11_7550003505_0_2_2 : mainEstimate_7550003505_0_2_2 :=
   Kepler.Nli.Has140.CloseW2.mainEstimate_7550003505_0_2_2_proved
 
 /-- mainEstimate 支 62/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_0_1_4 : mainEstimate_7550003505_0_1_4 := sorry
+theorem nliT11_7550003505_0_1_4 : mainEstimate_7550003505_0_1_4 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_0_1_4_proved
 
 /-- mainEstimate 支 63/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_0_1_3 : mainEstimate_7550003505_0_1_3 := sorry
+theorem nliT11_7550003505_0_1_3 : mainEstimate_7550003505_0_1_3 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_0_1_3_proved
 
 /-- mainEstimate 支 64/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_0_1_2 : mainEstimate_7550003505_0_1_2 := sorry
+theorem nliT11_7550003505_0_1_2 : mainEstimate_7550003505_0_1_2 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_0_1_2_proved
 
 /-- mainEstimate 支 65/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_0_1_1 : mainEstimate_7550003505_0_1_1 := sorry
+theorem nliT11_7550003505_0_1_1 : mainEstimate_7550003505_0_1_1 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_0_1_1_proved
 
 /-- mainEstimate 支 66/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7550003505_0_0_4 : mainEstimate_7550003505_0_0_4 :=
@@ -4155,7 +4169,8 @@ theorem nliT11_7550003505_0_0_2 : mainEstimate_7550003505_0_0_2 :=
   Kepler.Nli.Has140.CloseW3.mainEstimate_7550003505_0_0_2_proved
 
 /-- mainEstimate 支 69/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_0_0_1 : mainEstimate_7550003505_0_0_1 := sorry
+theorem nliT11_7550003505_0_0_1 : mainEstimate_7550003505_0_0_1 :=
+  Kepler.Nli.Has140.CloseHas1.mainEstimate_7550003505_0_0_1_proved
 
 /-- mainEstimate 支 70/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7550003505_0_0_0 : mainEstimate_7550003505_0_0_0 :=
