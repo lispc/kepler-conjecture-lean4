@@ -11,16 +11,20 @@
 ## 1. 目标与边界
 
 - **hLP** = `Kepler.Assembly.lpArchiveCertificatesDebt`
-  （`lean/Kepler/Assembly.lean:222`，当前 `sorry`）。闭合它 = SORRIED **367→366**。
+  （`lean/Kepler/Assembly.lean:222`，当前 `sorry`）。闭合它 = SORRIED **−1**
+  （历史锚 367→366；**2026-12-10 实时账见 pq 文件头 = 297**，本数只作里程碑引用）。
 - **记录规模**：**43,078 终端 = 42,889 bound + 189 infeasible**；19,715 张 tame 图
   （root 19,237 + 多终端 478）；源 = `reference/flyspeck/formal_lp/glpk/binary`
   的 39+1 个 `.dat`。189 infeasible 已闭（`LPLeafInfeas00` 另支）。
 - **不是 LP117**：`nliLp_*` 的 **117 条 open**（3,428 语句、6,800,018 pass 叶、
   HOL ≈**1,136.5 CPU·h**）是 **NLI 债**，不由 hLP 自动关闭；
   见 `docs/nli-hol-arch-gaps.md:287,291,296,342`。
-- **Kc/T11 联动**：Kc 9 条一跳跃 + 16 条 essential 受 `nliLpIneqs` /
-  `nliKcblrqcIneqDef` 与 26 条 v10 LP 原子 + `3287695934` gate；
-  T11 的 30 triple 展平 + ≤400 叶 packed pilot **不依赖 LP**，可并行。
+- **Kc/T11 联动（2026-12-10 更新）**：Kc 16 条 essential 中 **13 条 Q3 已闭**
+  （`d0efab176`，no-hlpineq 管线，13/13 标准三零 sorryAx）；剩 3 条 Q4 等
+  `3862621143 side`（LP #98），其中 2 条再等 p3 `4667071578`。
+  `quad_nonlinear_v10` 实为 **17 个 id**（非 26），**11/11 残差（10 原子 + gate
+  `3287695934`）已于 2026-12-09/10 全部落库**。T11 的 30 triple 展平 +
+  ≤400 叶 packed pilot **不依赖 LP**，可并行。
 - **信任**：标准三 / 零新增 `axiom`/`sorry`/`admit`/`native_decide`；
   hLP 的 checker 是内核 `decide`（`checkDualCMTF`），不新增信任类别。
 
@@ -34,8 +38,31 @@
 | **3. 覆盖桥** | `LPCoverBridge.lean`（296 行/7 定理）：`lpArchiveCertificates_of_cover`；两个显式前提 `LpGeoCore`（:251）+ `LpArchiveCertified`（:264） | 落库 `d9e410239`；**WAITING_M05 + WAITING_GEOCORE**；另缺全族语义与 ℝ 版逐终端链 | 供给两个前提后接 `lpArchiveCertificatesDebt` |
 | **3a. `LpArchiveCertified`** | 四件：① ℝ 版 `checkDualCMTF` 弱对偶（ℚ 版 `ColMajor.lean:809`）；② 记录↔产物恒等（pin/manifest，`LPCert.lean` NEEDS ①）；③ 模型行→发射整数行（`LPRecipeG5Bridge.lean:201` `emitRow_valid` 的 ℝ 版）；④ 12 阈；加 W6Data 19,715 树 + 逐终端 `Farkas ⇒ TerminalRefuted`。**`lp-code-scope-w1` `LP-CODE-SCOPE-CONDITIONAL`**：`ModelSat` 79 族不够（bound 用 212、90.9% 终端含 out-of-Fam 行）⇒ 需内部 DEF-FIX `ModelSatX`（225 族）；pin 载荷可纯 Int `decide`（0.1–6 CPU·h）；13 文件/4,100–7,900 行/14–24 车道周 | **两条件**：DEF-FIX 批准 + Phase A payload ≤0.5 s 探针 | 第一枪 `lp-archivecert-phaseA-w1`（2026-12-07 收线+落库 `e1b880224`：五模块 rc=0、22/22 探针标准三；gate 实测 `GATE-EXCEEDED`，详见 pq）；并行 `lp-modelsatx-w1`（2–4 周） |
 | **3b. `LpGeoCore`** | HOL `lp_ineqs_proofs` 3,162 + `lp_ineqs_proofs2` 1,396 + `lp_main_estimate` 2,179 行；Lean ESTIMATE **2,000–4,000 行**，可复用 legacy `LpSemantics` 1,377（含 `contraveningLpCond`）+ `TameLp` 10,980 + G5 1,316 + FamX 1,454 | WAITING_GEOCORE；`lp-code-scope-w1` 复核复用 | 与 3a 并行；scope 后拆 2–4 个可独立验收车道 |
-| **4. 接线** | `lpArchiveCertificates_of_cover` → `lpArchiveCertificatesDebt`；hLP 闭合（SORRIED 367→366） | 需 3a + 3b + 桥 | 接线 + `#print axioms`；117 LP 子债仍属 NLI |
-| **5. Kc** | `QuadIneqBridge`（125 行/4 定理）q3/q4 均值 + R0_0_4/0_5 接线形；16 essential + 26 v10 LP 原子 + `3287695934` | 落库；Kc 闭合 0，受 LP 原子 gate | LP 供给后接 Kc |
+| **4. 接线** | `lpArchiveCertificates_of_cover` → `lpArchiveCertificatesDebt`；hLP 闭合（SORRIED −1；历史锚 367→366） | 需 3a + 3b + 桥；**2026-12-10：M3/M2.5 路线已把 3a 拆成 `LpArchiveCertifiedR2`/`R2G` + `LpGeoCoreX`/`LpGeoCoreR2`，桥已落库** | 接线 + `#print axioms`；117 LP 子债仍属 NLI |
+| **5. Kc** | `QuadIneqBridge` q3/q4 均值 + 16 essential；**v10 实为 17 id（残差 11/11 全闭）** | **13/16 已闭** `d0efab176`（Q3 no-hlpineq 管线，13/13 标准三）；Q4 3 行等 `3862621143 side` #98（2 条再等 p3 `4667071578`） | side/p3 LP 事实落库后接 Q4 3 行 |
+
+### 2.1 2026-12-10 hLP 里程碑状态（实时数字以 pq §1/§8 为准）
+
+| 里程碑 | 状态（2026-12-10） | 关键证据 / 落库 |
+|---|---|---|
+| **M0 侦察** | GO | 19,715 图 / 43,078 终端；19,237 单终端图 100% V1-infeasible |
+| **M1 机制** | 完成 | `LpModelSatR2`/`TreeOKR2`/`treeWalkR2` + `LpGeoCoreR2`（`3f9c4a900`） |
+| **M2 109 族** | **103/109 真证 + 6 债全部闭合或带守卫** | ineq118/tau5h/debt 模板 `aabc9111a`；tauB4h `baa2662ae`（Part02 `ineq_tau4_pro_tauVEF`）；perimZ `a8e8960f7`（Ptolemy）；crossdiag `99aeab287`（`LpCrossdiagGuardBridge` 446 行：5 条 HOL guard + `hlpineq` 055 r 形）；yapex `2e437f22d`+`9ff21665b`（`YapexGuardCore₂`：`hE`+`LpIneqs`+`CARD (face d2)=3`+2 条 apex-split） |
+| **M2.5 462 face-only** | pins **4,167/4,181 = 99.67%**（4,082 + 85 repair）；树零公理；装配 S0 完成；**中心缺口 = split transport** | `patch_n1_pins.diff`（463 文件/110.3 MB/sha `be7a9d3d…`）；14 条 M-05 残差（6 budget + 8 deficit）；每图装配草案与 M4 对齐（`hlp-m25-assembly-s0-w1`）；`LpArchiveCertifiedR2G` 桥 `bf763ab50`；缺口 B2 `TreeOKR2F` 双轨 600–1,200 行 / 1–2 周 / M–H |
+| **M3 19,237 单终端** | **S1-GO，全舰队未启动** | `gen_m3.py` + 3 试点（R1/R3/P0）rc=0 全标准三零 sorryAx；覆盖 19,237/19,237 全为 root97/`ineq106`/`ineq119-120`；fleet 形 **12.8 s CPU/记录 ⇒ 68.4 CPU·h / 23 h @3 槽**；全内核形 ≈350 s/rec ⇒ ≈1,870 CPU·h（不采用）；literal payload >13 min/rec **规模化 NO-GO** |
+| **M4 切换** | 桥已落库，差本体与逐图证书 | M3 直接喂 `LpArchiveCertifiedR2`（`LpGeoCoreR2.lean:76`）→ `lpCoverBridgeR2` → `Assembly.lean:222` 一行；M2.5 用 `LpArchiveCertifiedR2G` + `LpGeoCoreX`；剩余 = `LpGeoCoreX` 本体、462 逐图 `TreeOKR2` 证书、一行切换 |
+
+**bound 叶的统一路线（M05-REUSE，2026-12-10 关键发现）**：M05 全记录 bound pins
+覆盖全部 **42,889** bound 终端（M2.5 4,181 + M3 19,237 + mixed 19,471），
+全部 `G < 12D`（M3 max 11.99988），已编译沉没 **94.31 CPU·h**；bound 叶统一走
+`TermBound.sound_real`（真实 `.dat` 记录需 `TermBound.sound_real_perm`，见 §8），
+**不必消费 wave-1 reduced Farkas pins**（后者 objective=0、含 guard/diag 行，
+需额外 Farkas 叶层 + `TermG`）。
+
+**M3 启动前置（未启动）**：① G8——`dartStd4Box` 的 y5/y6 ≤ 2.52 半仍缺
+（root `y5_hi/y6_hi` rhs=3；试点以 `hbox119/120` 前提携带）；② `hln` 顺序敏感
+已由 `TermBound.sound_real_perm` 解决；③ 用户裁决 fleet 68.4 CPU·h；
+④ pins 波资产落库（`patch_n1_pins.diff`，进行中）。
 
 > **189 infeasible（`LPLeafInfeas00`）ERRATA（2026-12-08 `lp-infeas-scoping-w1`）**：189 条
 > 自 `7ba6b5b7b`（2026-10-17）起**已内核真闭**（转发 `T<…>.rowCore/row_check`，0 sorry；
@@ -71,6 +98,10 @@
 | 含已花总账 | checker 53.0 + infeasible 3.1 + M-05 已跑 30.3 + 增量 88.1 = **144.2 CPU·h** | `lp-fullchain-cost-audit-w1` |
 | 代码侧 | **4,100–7,900 行 / 14–24 车道周**（审计 3,000–5,900/9–18 偏乐观，差在 10 型 split + DEF-FIX/TermB）；2–3 lanes wall 8–15 周；payload 0.1–6 CPU·h | `lp-code-scope-w1` 2026-12-05 |
 | LP117（另一债） | 117 open / 3,428 语句 / 6,800,018 pass 叶 / HOL ≈1,136.5 h | `docs/nli-hol-arch-gaps.md:287,296,342` |
+| **M2.5 pins 波（462 face-only 图）** | 463 模块（462 Pins + PinNegCtl）**rc=0、0 fail**；16,902 CPU·s = **4.69 CPU·h**；mean 36.5 s；覆盖 **4,167/4,181 = 99.67%**；14 条 M-05 残差 | `hlp-m25-faceonly-w1` 2026-12-10（pq §1/§8） |
+| **M3 fleet 形（S1 实测）** | **12.8 s CPU/记录 ⇒ 68.4 CPU·h / 23 h @3 槽**；全内核 `RecordFacts` ≈350 s/rec ⇒ ≈1,870 CPU·h（不采用）；literal payload 中位 >13 min/rec ⇒ **规模化 NO-GO** | `hlp-m25-m3-build-w1` 2026-12-10 |
+| **M05 全记录 bound pins** | 覆盖全部 42,889 bound 终端（`G < 12D`）；已编译 94.31 CPU·h；bound 叶统一 `TermBound.sound_real`（+`sound_real_perm`） | `hlp-m25-assembly-s0-w1` 2026-12-10 |
+| **Kc Q3 切片** | 13 行闭（10 r=0 + 3 False）；13/13 标准三零 sorryAx；下游 Nli 407 s/Assembly 24 s/Final 11 s；SORRIED −13 | `d0efab176` 2026-12-10（pq §8） |
 
 **口径**：HOL 15 h 是 LP checker 的验证步，**不含**对偶解生成、几何/覆盖、主 session；
 我们的 46.5/53.0 h 是同一 checker 的 Lean 内核重放；88.1 h 是 hLP 的**增量**
@@ -117,6 +148,15 @@
   不在 hLP、M-05、88 h 里；混写会把 88 h 说成千小时级。
 - **不要用 A0 19 MB/叶**：b2 395,784 B/叶；17 GB（旧 b2 口径）已是上限，
   M-05 实际 3.9 GB olean。
+- **M3 literal payload 规模化 NO-GO（2026-12-10 `hlp-m25-m3-build-w1`）**：
+  `pin.lp = T.coreOfLit` 的 literal payload 中位记录 **>13 min CPU**（全内核 + literal
+  实测），不可按 19,237 记录量产；fleet 形（packed + `RecordFacts` 前提）实测
+  **12.8 s CPU/记录**。全内核 `RecordFacts` 形 ≈350 s/rec（≈1,870 CPU·h，15.7 GB
+  ⇒ 1 并发）也不采用。
+- **不要为 bound 叶另造 reduced Farkas 叶层（2026-12-10）**：M05 全记录 pins 已覆盖
+  全部 42,889 bound 终端（`G < 12D`）且已编译沉没 94.31 CPU·h；bound 叶走
+  `TermBound.sound_real`（真实 `.dat` 记录用 `TermBound.sound_real_perm` 处理
+  `hln` 顺序敏感），wave-1 reduced pins 的 objective=0/guard/diag 行不需要。
 - **不要新 `native_decide`/axiom/sorry**；585 信任基座冻结。
 - **189 infeasible 已闭**，不属于 M-05 bound 波；不要重复开。
 
@@ -151,6 +191,21 @@
 
 ## 6. 在飞与下一道闸
 
+> **2026-12-10 刷新**（详见 pq §1/§8；当前账 SORRIED 297 = pq 文件头）：
+> ① **M2**：103/109 真证 + 6 债全部闭合/带守卫——tauB4h `baa2662ae`、perimZ
+> `a8e8960f7`、yapex `2e437f22d`+`9ff21665b`（`YapexGuardCore₂`）、crossdiag
+> `99aeab287`（5 guard + `hlpineq` 055）。② **M2.5**：462 图 pins **4,167/4,181 =
+> 99.67%**；装配 S0 完成（462 树零公理、M05-REUSE、M4 对齐）；中心缺口 =
+> **split transport**（B2 `TreeOKR2F` 600–1,200 行/1–2 周/M–H）；`LpArchiveCertifiedR2G`
+> 桥 `bf763ab50`。③ **M3**：S1-GO（生成器 + 3 试点全标准三零 sorryAx；覆盖
+> 19,237/19,237；fleet 形 **68.4 CPU·h / 23 h @3 槽**；`hln` 顺序敏感由
+> `TermBound.sound_real_perm` 修复；**G8 y5/y6 ≤ 2.52 半仍缺**）；**全舰队未启动**。
+> ④ **M4**：R2G 桥已落库；剩余 `LpGeoCoreX` 本体 + 462 逐图证书 + 一行切换。
+> ⑤ **Kc**：13 条 Q3 行闭 `d0efab176`（10 r=0 + 3 False，13/13 标准三零 sorryAx）；
+> Q4 3 行等 `3862621143 side`（#98），2 条再等 p3。
+> **下一道闸（按顺序）**：1. M2.5 split transport B2；2. M3 fleet（G8 + 用户批
+> 68.4 CPU·h）；3. M4 切换；4. side/p3 的 LP 事实。mixed 16 图重 pin 仍属用户门。
+>
 > **2026-12-09 刷新**（详见 pq §1/§8）：
 > ① `lp-829-wave23-close-w1` 落库 `0afb084b0`（`LP829-W23-GO`）：83 模块 3,522 叶闭 4 债
 > （−4 SORRIED），1.42 CPU·h = 0.0063× RECOST；② **hLP 证书路线封死**：
@@ -238,12 +293,33 @@
   不要把 M-05 的 42,889 叶与 LP117 的 6.8M 叶混写。
 - **2026-12-05**：代码侧从审计 **3,000–5,900 行 / 9–18 车道周** 修订为 **4,100–7,900 行 / 14–24 车道周**（`lp-code-scope-w1`；差在 10 型 split `extra_ineqs` 与 DEF-FIX/TermB 通用层）。payload 成本另从审计的 88 h 口径降为 **0.1–6 CPU·h**（`LpLitP` 纯 Int `decide`，不含 pin 88 h）。
 - 189 infeasible 已闭；M-05 只覆盖 42,889 bound。
+- **2026-12-10**：`quad_nonlinear_v10` 实为 **17 个 id**（HOL `lp_details.hl:33-68`；
+  `LpGeoQuadAtoms.lean:485` 亦 17），`QuadIneqBridge.lean:15/29/31` 的「26 条」陈旧；
+  v10 残差 **11/11 = 10 原子 + 1 gate `3287695934` 全部已闭**（见 §9 收官快照）。
+- **2026-12-10**：Kc 16 口径修正——**13 条 Q3 当前可闭且已闭**（`d0efab176`）；
+  3 条 Q4 全等 `3862621143 side`（LP #98，`Nli.lean:5491 := sorry`），其中
+  `R0_1_2`/`R0_2_1` 再等 p3 `4667071578`；原「14 可闭 + 2 等 p3」隐含 side 先闭。
+- **2026-12-10**：M3 S0 的 0.5–1.1 s/rec 是 packed 口径；S1 实测 fleet 形
+  **12.8 s CPU/记录 ⇒ 68.4 CPU·h / 23 h @3 槽**；literal payload 中位 >13 min/rec
+  → 规模化 NO-GO。`TermBound.sound_real` 的 `hln` 是顺序敏感等式，真实 `.dat`
+  记录需 `TermBound.sound_real_perm`（`List.Perm` + `lsumR_perm`）。
+- **2026-12-10**：pq 头 312 的账曾漏记 `e43311785`（另一会话，T11 782/755 −2）；
+  本日收盘账 = **297**（312 − 2 T11 − 13 Kc Q3），stubs 294（Nli 291 + KcSplit 3）、
+  open 256、closed 240；atlas `--check` PASS。
 
 ## 9. v10 残差舰队：十原子 + gate 状态（2026-12-09 快照）
 
 > 对象 = `quad_nonlinear_v10` 残差：**10 原子 + 1 gate**，目标 **−11 SORRIED**。
 > 本快照按用户 2026-12-09 指示入档（「十原子状态记录到 LP 战役文档，尤其 350 细节；350 暂缓」）。
 > **实时数字仍以 `docs/priority-queue.md` §1/§8 为准**，本节为战役档案。
+
+> **2026-12-10 收官快照（本节以下 2026-12-09 快照只作历史）**：十一目标全部收线——
+> 607/325/gate328 `12bafd82f`、838/232/842 `e46905396`、542 `573525962`、
+> 989 `963a55222`、161/260 `13ec4ca28`、**350 Route B `c556dc95e`**（976 叶 =
+> 57,389 叶 6D 暴力树的 1/58.8；4D 单调性钉扎 + `LP829Res.lp232_proved`；
+> 41 模块 12,076 行、49.98 min；编排者独立复核 axioms 标准三、根面 589 逐项相同）。
+> `quad_nonlinear_v10` 残差 **11/11 全闭**，SORRIED −11 已入账；hLP M2 的 LP 侧
+> 数值核依赖全部就位。
 
 ### 9.1 总表（截至 2026-12-09 22:5x）
 
