@@ -80,6 +80,7 @@ flowchart TD
 3. **跨债共享 `ShapeBank` / `Bridge` / `MonoKit`**：同族债（如 Ox 103、T11-has1 15、LP TAUMCOMBO）的表达树形状与桥引理参数化后只写一份，严禁每债复制粘贴 30 份 `BridgeG*.lean`。
 4. **对称性尽量在根部 WLOG 一次消去**：对 $V_4$/$Z_2$/$S_3$ 不变不等式，优先在根部按边序做 2/4/6 路 `WLOG`（如 `y4 ≤ y5 ≤ y6`），把覆盖树直接缩为 $1/|G|$，避免生成数万条 T5 传输叶。
 5. **保持工具模块轻量解耦**：公共小引理（如 `tsk_atan1_eval`、`BernPoly`）独立成轻量文件，不要让不相关的下游模块传递导入大型证明树或引发命名空间冲突。
+6. **Codegen 准入与远期紧凑编码备忘**：新生成器统一落入 [`codegen/<family>/`](../codegen/README.md)（复用 `codegen/lib/`，`≤ 20` 文件且 `≤ 5,000` 行进 git，超出走 `.gitignore` + `manifest.sha256`）。**远期 R&D 备忘（2026-12-10 立项备忘、暂不施工）**：后续有空可试验将批量证书数据压成单行 `ByteArray` / `Array Nat` 字面量（或外置数据 + 轻量纯内核解码器），实现数据与代码彻底分离。
 
 ---
 

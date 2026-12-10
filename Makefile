@@ -77,6 +77,10 @@ gen-wt1:
 check-wt1:
 	python3 -I lean/scripts/check_wt1_generated.py
 
+# Codegen 静态治理闸（零编译）：校验 codegen/REGISTRY.tsv 与 codegen/lib/emit.py 自检。
+check-codegen:
+	python3 scripts/check_codegen.py
+
 cache:
 	cd lean && lake exe cache get
 

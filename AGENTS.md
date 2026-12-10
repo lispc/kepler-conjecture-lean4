@@ -34,6 +34,7 @@
   1. [`docs/nli-algorithm-playbook.md`](docs/nli-algorithm-playbook.md) — 30 秒算法选型决策树、十大武器库（`BernPoly`/`Has1`/`K2T`/L4 等）、代码瘦身 5 条铁律与反模式；预计墙钟 **> 5 h** 或单叶成本明显高于 HOL 基线（> 3×）须先汇报审批，严禁盲跑暴力农场。
   2. [`docs/nli-checker-inventory.md`](docs/nli-checker-inventory.md) — **「黄金 4 件套」准入**（新债仅限 `BernPoly` / `K2T` / `Has1` / 紧凑 `OxIsland`，禁止在 `TaylorCert/` 派生新分叉；新引擎一律放 `lean/Kepler/Nli/Engines/`；历史活引擎与 `CertTM` **永久冻结/退役**）。
 - **Text 模块规范**：[`docs/text-hol-index.md`](docs/text-hol-index.md)（`python3 scripts/gen_text_hol_index.py` 重建）列出全部 `Kepler.Text.*` 模块的 HOL `.hl` 对应与 `T0/T1/T2/T3` 爆炸层级（**T3 93 模块在 4.32 池冻结不动**）。**目录铁律**：禁止再把新 NLI/LP 放进 `lean/Kepler/Text/` 根目录；禁止新增 `*Auto<N>` / `Part<N>` 或 >2,000 行巨石文件，新 Text 模块放入按章节划分的子目录（`Tame/`、`Local/`、`Packing/` 等）。
+- **Codegen 治理规范（2026-12-10 确立）**：[`codegen/README.md`](codegen/README.md) + [`codegen/REGISTRY.tsv`](codegen/REGISTRY.tsv)（静态闸 `make check-codegen`）。所有新生成器落入 `codegen/<family>/` 并复用 `codegen/lib/{emit,slot_compile}.py`（3 行来源头 + `noncomputable def` + 禁造边与 `-/` 检查）；**进 git 硬门槛**：`≤ 20` 文件且 `≤ 5,000` 行可 tracked 进 git，超出则一律走 `.gitignore` + 生成器 + 紧凑输入 + `manifest.sha256`。
 
 ## 4. 本机编译与内存硬护栏
 

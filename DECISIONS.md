@@ -15,6 +15,7 @@
 | **ADR-7 性能对齐与预算** | 2026-12-10 | 保留禁盲跑 >3× 暴力农场精神，简化旧 `hol-parity-analyst` 六维卡流程：按 `docs/nli-algorithm-playbook.md` 开工 5 条核查，预计墙钟 >5 h 须先汇报审批；资源预算耗尽只记 `PAUSE_COST` 不判数学 NO-GO |
 | **ADR-8 Text 目录与分层重构** | 2026-12-10 | 禁止再向 `Kepler/Text/` 放入新 NLI/LP 或根目录平铺 `*Auto<N>`/`Part<N>`；按 `T0/T1/T2/T3` 爆炸层级整理（T3 93 模块在 4.32 冻结） |
 | **ADR-9 本机并发与验证硬闸** | 2026-11-19 / 11-23 | 禁裸 `lake build`；唯一合法编译 = 单文件 `lean --threads=1` + 3 槽锁 `/tmp/lean_slot{1,2,3}.d`（`lean ≤ 3 ∧ RSS ≤ 24 GB ∧ pressure < 2`）+ `PPID=1` 自杀 + 0 symlink 池；subagent 永不超时；验收 root = `Kepler.Final`（`KeplerAcceptance`）+ 编排者亲跑 `#print axioms` |
+| **ADR-10 Codegen 治理与代码瘦身门槛** | 2026-12-10 | 新生成器归口 `codegen/<family>/` + `REGISTRY.tsv` + `codegen/lib/` + `make check-codegen`；`≤20` 文件且 `≤5,000` 行可 tracked 进 git，超出走 `.gitignore` + `manifest.sha256`；新代码强制紧凑格式压薄 5–10×；`ByteArray`/`Array Nat` 单行字面量数据-代码分离列为远期 R&D 备忘（暂不施工） |
 
 ---
 

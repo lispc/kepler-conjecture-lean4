@@ -1,0 +1,21 @@
+family	status	git_policy	entry_script	output_glob	manifest_path	notes
+text_hol_index	ACTIVE	TRACKED	scripts/gen_text_hol_index.py	docs/text-hol-index.{md,tsv}	-	Rebuilds Text<->HOL index & blast-radius tiers
+nli_ox_island	ACTIVE	TRACKED	lean/scripts/ox_island_batch_emit.py	lean/Kepler/Text/OxN1I30Full/*	-	Ox island batch terminal emitter (to be superseded by compact Ox emitter under codegen/nli_ox/)
+lp_m25_pins	ACTIVE	TRACKED	lean/scripts/m25/emit_pins.py	lean/Kepler/Text/LP/M25/*	-	M2.5 462 face-only reduced-pin & split-tree emitters (gen_trees.py, gen_pins.py, emit_pins.py)
+lp_m05_pins	ACTIVE	IGNORED_WITH_MANIFEST	lean/scripts/m05/m05gen.py	lean/Kepler/LP/M05/T*.lean	lean/scripts/m05/manifest.sha256	42,889 LP bound pins (1.4 GB, gitignored) + WO-2 packed batches
+lp_u2_asm	ACTIVE	IGNORED_WITH_MANIFEST	lean/scripts/u2/gen_u2.py	lean/Kepler/LP/U2Asm/*	-	315 U2 per-graph TreeOKX assembly batches (gitignored)
+wt1_dc_leaves	FROZEN	IGNORED_WITH_MANIFEST	lean/scripts/wt1emit/gen_all.py	lean/Kepler/Text/TaylorSecond/W1DC_*.lean	lean/scripts/wt1emit/manifest.sha256	221 wt1 DC leaves (make gen-wt1 / make check-wt1)
+qitnpea_rad2	FROZEN	TRACKED	lean/scripts/qitnpeaemit/	lean/Kepler/Text/QitnpeaRad2Fleet/*	-	235 QITNPEA rad2 fleet modules
+goodlist_shards	FROZEN	TRACKED	lean/scripts/gen_goodlist_shards.py	lean/Kepler/Assembly/GoodList*	-	P6-C good_list kernel shards (23 facts closed)
+idlists	FROZEN	TRACKED	lean/scripts/gen_idlists.py	lean/Kepler/Text/IneqClosureDefs.lean	-	Six Assembly nonlinearInequalities ID lists
+top_kernel_shards	FROZEN	TRACKED	lean/scripts/gen_top_shards.py	lean/Kepler/Graphs/CertData/*Top*	-	106 Top* kernel reshard shards
+lp_skeleton	FROZEN	TRACKED	lean/scripts/gen_lp_skeleton.py	lean/Kepler/Text/LP/LPLeaf*.lean	-	LP per-record skeleton generator (T2 wave)
+lp_infeas_farkas	FROZEN	TRACKED	pipeline/lp/emit_infeas_batch.py	lean/Kepler/Text/LP/*Infeas*	-	189 infeasible LP Farkas certificates (closed)
+lp_w6a_align	FROZEN	TRACKED	pipeline/lp/gen_w6a_align.py	lean/Kepler/Text/LP/W6Data/*	-	W6-A archive alignment & RecordIds emitter
+lp_socert_legacy	LEGACY	TRACKED	pipeline/lp/socert.py	pipeline/lp/*	-	SoPlex exact-rational dual -> Lean converter (pilot retired)
+graphs_certshards	LEGACY	TRACKED	pipeline/graphs/shardgen.py	lean/Kepler/Graphs/CertShards/*	-	580 legacy native_decide shards (being replaced by ProdCert Iso-DAG)
+interval_1stgen	LEGACY	TRACKED	pipeline/interval/emit_lean.py	lean/Kepler/Interval/Cases/*	-	1st-gen interval/RPN/hull/mono emitters (750 live cases, frozen)
+interval_certtm2	LEGACY	TRACKED	pipeline/interval/certtm2/emit_tm2.py	lean/Kepler/Interval/CertTM*	-	Retired CertTM2 emitter (permanently deprecated 2026-12-10)
+nli6d_cert6	LEGACY	TRACKED	pipeline/nli6d/cert6.py	lean/Kepler/Text/TaylorSecond/NLI6/*	-	Early 6D NLI certificate prototype
+t11_pilot_external	FROZEN	TRACKED	-	lean/Kepler/Text/TaylorSecond/NLI6/T11Pilot*	-	3,618 T11Pilot* modules (1.71M L, 12.56 GB .olean; external lane generators in ~/c17_backup/)
+ox_v4_external	FROZEN	TRACKED	-	lean/Kepler/Text/Oxn*	-	548 Oxn1_i7/Oxn2_i44/Oxn3i30 modules (520k L, 2.49 GB .olean; to be replaced by compact Ox emitter)
