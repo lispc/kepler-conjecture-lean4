@@ -8,134 +8,125 @@ rebuilt with a certificate-based computation paradigm:
 > The supremum of the density of congruent sphere packings in Euclidean 3-space
 > is **π / √18 ≈ 0.74048**.
 
-This is not a re-invention of the proof. The blueprint is Hales'
-*Dense Sphere Packings* (Cambridge, 2012) — the book that was written to be
-formalized — with the Flyspeck project (HOL Light/Isabelle, 2014) as a
-read-only reference, not an input. Every computational claim (graph
-enumeration, linear programs, nonlinear inequalities) is backed by a
-**certificate checked by a small verified checker**; no generator or solver
-code is ever trusted.
+The mathematical blueprint is Hales' *Dense Sphere Packings* (Cambridge, 2012),
+with the original Flyspeck project (HOL Light / Isabelle, 2014) as a read-only
+reference. Every computational claim (tame graph enumeration, linear programs,
+nonlinear inequalities) is verified by a **small kernel-sound checker** inside
+Lean 4; no external generator or solver is trusted.
 
 ## Design principles
 
-- **Certifying algorithms.** Untrusted generators (plantri/nauty, SoPlex /
-  QSopt_ex, dReal, Arb/FLINT) produce certificates; Lean-side checkers verify
-  them inside the kernel. The trusted base is the Lean kernel plus small
-  checkers — nothing else.
-- **`native_decide` is banned project-wide** (it would pull the compiler into
-  the trusted base), with one chartered, scoped exception: the Phase 2 graph
-  enumeration shards (**585 shard axioms as of 2026-11-09** — declared trust
-  base, frozen; footprint in `DECISIONS.md` / `docs/trust-base.md`).
-- **Statement fidelity is the single quality valve.** The final statement is
-  semantically aligned with Flyspeck's `the_kepler_conjecture`; all deviations
-  are registered in `docs/statement-fidelity.md`, and statement changes only
-  land through the SF channel (`docs/statement-fix-proposals.md`).
-- **Honest accounting.** Sorries carry `-- NEEDS` annotations; the live
-  operational ledger (`docs/priority-queue.md`) and the live axiom face of the
-  end-to-end theorem are the objective progress meters. Unverifiable evidence
-  is downgraded, not kept. Numbers are either measured (with a commit and date)
-  or marked stale — never hand-copied between documents.
+- **Pure Standard Three target (`[propext, Classical.choice, Quot.sound]`).**
+  The project's end-state goal is **zero `sorryAx` and zero `native_decide`**
+  (user ruling 2026-12-10). The 585 Phase 2 graph-enumeration `native_decide`
+  shards frozen in November 2026 are a transitional base currently being
+  eliminated family-by-family via the pure-kernel Iso-DAG engine
+  (`Kepler/Graphs/ProdCert/*`). Adding any new `axiom`, `sorry`, `admit`, or
+  `native_decide` is strictly forbidden.
+- **Certifying algorithms.** Untrusted generators/solvers produce compact
+  certificates (Iso-DAG proof steps, sparse LP duals, multivariate integer
+  Bernstein tensors, Taylor/interval trees); Lean's kernel checks them.
+- **Statement fidelity & top-level bridges.** The core statement
+  `Kepler.the_kepler_conjecture_e2e` aligns with Flyspeck's
+  `the_kepler_conjecture` (audited in [`docs/statement-fidelity.md`](docs/statement-fidelity.md)).
+  In addition, [`lean/Kepler/DensityBridge.lean`](lean/Kepler/DensityBridge.lean)
+  proves the exact statements of both **SAIR / Sphere-Packing-Lean**
+  (`SpherePackingConstant 3 = ENNReal.ofReal (Real.pi / Real.sqrt 18)`,
+  including the unconditional FCC lower bound) and **lean-eval**
+  (`Δ 3 = Real.pi / Real.sqrt 18`) directly from `the_kepler_conjecture` under
+  Standard Three.
+- **Honest accounting.** Live debt counts are never hand-copied across docs —
+  they live in exactly one ledger:
+  [`docs/priority-queue.md`](docs/priority-queue.md).
 
 ## Repository layout
 
 ```
 kepler-conjecture-lean4/
 ├── README.md / README.zh.md
-├── PLAN.md                 # 2026-10-10 plan snapshot (not current status)
-├── DECISIONS.md            # decision log (the only current root-level doc)
-├── lean/                   # the Lean 4 project (default toolchain v4.32.2; the 4.36 world is archived in .lake-436/)
-│   ├── Kepler/Statement.lean     # Phase 1: the theorem statement
-│   ├── Kepler/Final.lean         # Phase 6: end-to-end theorem `the_kepler_conjecture_e2e`
-│   ├── Kepler/Assembly.lean      # Phase 6: assembly spine (four interfaces)
-│   ├── Kepler/Graphs/            # Phase 2: tame graph enumeration checkers
-│   ├── Kepler/LP/                # Phase 3: LP certificate checkers
-│   ├── Kepler/Interval/          # Phase 4: interval/Taylor certificate checkers
-│   ├── Kepler/Geom/              # volume/measure/azimuth foundations
-│   ├── Kepler/Text/              # Phase 5: text-proof porting modules
-│   └── scripts/                  # gates, debt ledger, generators
-├── pipeline/               # untrusted generators/solver wrappers (never trusted)
-├── certificates/           # certificate registry (SHA-256 + reproduction commands)
-├── reference/              # read-only clones (flyspeck et al., LOCK.md pins hashes)
+├── AGENTS.md                 # active rules for agents & contributors
+├── DECISIONS.md              # Active ADRs summary + append-only decision log
+├── lean/                     # Lean 4 project (default toolchain v4.32.2; 4.36 Text pool archived in .lake-436/)
+│   ├── Kepler/Statement.lean       # Phase 1: Flyspeck-aligned statement
+│   ├── Kepler/DensityBridge.lean   # 3-in-1 bridge to SAIR / Sphere-Packing-Lean & lean-eval + FCC lower bound
+│   ├── Kepler/TextCapstone.lean    # Pure-Text entry (`textCapstone`: Standard Three, 0 sorryAx)
+│   ├── Kepler/Assembly.lean        # Phase 6: assembly spine
+│   ├── Kepler/Final.lean           # Phase 6: end-to-end root `the_kepler_conjecture_e2e`
+│   ├── Kepler/Graphs/              # Phase 2: tame graph enumeration + ProdCert pure-kernel Iso-DAG engine
+│   ├── Kepler/LP/                  # Phase 3: LP certificate checkers
+│   ├── Kepler/Nli/                 # Phase 4: NLI assembly, banks, kernels, and new engines (`Nli/Engines/`)
+│   ├── Kepler/Interval/            # Legacy 1st-gen interval/TM checkers (frozen)
+│   ├── Kepler/Geom/                # Volume, measure, and azimuth foundations
+│   ├── Kepler/Text/                # Phase 5: text-proof formalization (indexed in `docs/text-hol-index.md`)
+│   ├── legacy/                     # Read-only archive of zero-ref retired modules
+│   └── scripts/                    # AxiomAudit.lean, gates, generators
+├── pipeline/                 # Untrusted generators/solver wrappers
+├── certificates/             # Certificate registry (SHA-256 + reproduction metadata)
+├── reference/                # Read-only reference clones (Flyspeck, AFP Flyspeck-Tame)
 └── docs/
-    ├── README.md                    # navigation: what to read for what
-    ├── nli-algorithm-playbook.md    # ★ NLI proof algorithm selection & best practices (BernPoly, L1–L9, compact emitters)
-    ├── priority-queue.md            # the live ledger: in-flight + queue + recent log
-    ├── archive/            # history (scouts / handoffs / projects / lane-archives /
-    │                       #   root docs). Read-only testimony, not current state.
-    ├── assets/             # artifacts/drafts/probe logs
-    └── statement-fix-proposals-patches/  # SF-channel patch archive (active)
+    ├── README.md                    # Documentation map
+    ├── priority-queue.md            # ★ Single live ledger (SORRIED counts, in-flight lanes, log)
+    ├── nli-algorithm-playbook.md    # ★ NLI algorithm decision tree & best practices (BernPoly, K2T, Has1, etc.)
+    ├── nli-checker-inventory.md     # ★ Golden 4 NLI checker stack & frozen legacy inventory
+    ├── text-hol-index.md            # ★ Kepler.Text <-> HOL Light .hl index & blast-radius tiers
+    ├── archive/                     # Read-only historical plans, strategies, campaigns, snapshots
+    └── history/                     # Monthly lane logs & archived handoffs
 ```
 
-## Building and verifying
+## Verifying & compiling
 
-Requirements: [elan](https://github.com/leanprover/elan) (the toolchain,
-currently **Lean v4.32.2**, is pinned by `lean/lean-toolchain`).
+Requirements: [elan](https://github.com/leanprover/elan) (**Lean v4.32.2**,
+pinned by `lean/lean-toolchain`).
+
+> **Important (do NOT run raw `lake build`):** `lake` fans out across all CPU
+> cores without a concurrency cap; compiling heavy certificate shards in
+> parallel exhausts 36 GB RAM. `make build` / `make check` / `make reprove` are
+> intentionally gated (`exit 1`) to prevent accidental full-tree builds.
+
+Use the sanctioned verification and single-module build commands instead:
 
 ```sh
-make build     # cd lean && lake build
-make check     # build + axiom audit (no sorryAx, no self-introduced axioms
-               # beyond the chartered shard exceptions)
-make reprove   # clean rebuild from scratch + audit — the Definition of Done
+# 1. Static acceptance & target integrity check (22 assertions)
+make acceptance-check          # python3 scripts/check_acceptance_targets.py
+
+# 2. Live axiom audit of the end-to-end theorem (uses prebuilt .lake pool)
+cd lean && lake env lean scripts/AxiomAudit.lean
+
+# 3. Single-module guarded compilation (replace path as needed)
+cd lean && nice -n 19 lake env lean --threads=1 -o .lake/build/lib/lean/Kepler/DensityBridge.olean Kepler/DensityBridge.lean
 ```
 
-Note: heavy recomputation (LP re-run, nonlinear certificate replays) is
-currently deferred pending a strong machine; see the compute-constraint table
-in `PLAN.md` §5. Pure Lean compilation work runs on the baseline laptop.
+See [`docs/tools.md`](docs/tools.md) and [`AGENTS.md`](AGENTS.md) §4–5 for the
+3-slot compilation guard and island verification protocol.
 
 ## Status
 
-> **Toolchain (user ruling 2026-12-01)**: the repo default is **Lean 4.32.2**
-> (`lean/lean-toolchain`; `.lake` = the 4.32 pool). The earlier 4.36 world
-> (Text capstone, 885/885 oleans) is archived in `.lake-436`, not deleted —
-> see [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md).
+> **Toolchain:** Default pool is **Lean 4.32.2** (`lean/.lake`). The earlier
+> Lean 4.36.0 Text-only build (`Kepler.TextCapstone`, 885/885 `.olean`s,
+> Standard Three) is archived in `lean/.lake-436/` — see
+> [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md).
 
-The end-to-end object `Kepler.the_kepler_conjecture_e2e` stands. Its live axiom
-face is **585 `native_decide` graph shard axioms** (the declared trust base,
-frozen 2026-11-09: 580 shard-range + 5 tri-single-seed, two shapes only) +
-`propext` + `Classical.choice` + `Quot.sound` + `sorryAx` from the remaining
-cone sorries — the only real debt. **Live debt counts (SORRIED, open sub-debts,
-in-flight lanes) live in exactly one place: the file head and §1 of
-[`docs/priority-queue.md`](docs/priority-queue.md)** — they are deliberately
-not copied here.
-
-**Terminal standard (user ruling 2026-11-06, `AGENTS.md` §1)**: no worse than
-Flyspeck/Isabelle — i.e. the 585 declared shard axioms (same class and same
-data as Isabelle's `by eval`) + a zero-`sorryAx` goal. **Not** "standard three
-alone" — "true standard-three" is explicitly out of scope (the 23 goodList
-facts are already kernel-proved, matching HOL).
-
-Phase-level status (qualitative — **live numbers live in one place only**):
-
-| Phase | Content | Status |
-|---|---|---|
-| 1 | Theorem statement | ✅ statement fixed |
-| 2 | Tame plane graph enumeration | ✅ 19,715 graphs + completeness proved; 585 shard axioms = declared trust base (data three-way reconciled SAME with the original) |
-| 3 | Linear programming | ✅ 43,078 terminal LP records registered; LP checkers kernel-proved; remaining certificate-fill debt tracked in pq |
-| 4 | Nonlinear inequalities | 🟡 **the main front** — remaining `nli*` cone sorries; live counts in the pq file head, per-family routes in [`docs/nli-campaign.md`](docs/nli-campaign.md) |
-| 5 | Text proof porting | ✅ **zero cone sorries in Text**; a few out-of-cone file-level sorries kept honestly, not deleted |
-| 6 | Integration & delivery | 🟡 e2e stands, assembly chain proved; trust-base manifest `--check` green; live root-face/debt figures in pq |
-
-**Where to read the numbers.** There is exactly one live ledger:
-[`docs/priority-queue.md`](docs/priority-queue.md) — in-flight lanes, queue,
-recent landings, and the milestone dashboard. Metric definitions and the cone /
-union reachability baselines are in
-[`docs/e2e-reachability-map.md`](docs/e2e-reachability-map.md). Older
-dashboards (`STATUS.md`, `HANDOFF.md`, `DEBT.md`) are archived under
-[`docs/archive/root/`](docs/archive/root/) as read-only testimony frozen at
-2026-10-23. Decisions are in
-[`DECISIONS.md`](DECISIONS.md); the phase plan (a 2026-10-10 snapshot, not
-current status) is in [`PLAN.md`](PLAN.md).
-
-The live debt graph of the main theorem is still one command:
+The end-to-end theorem `Kepler.the_kepler_conjecture_e2e` stands. Its sole
+objective meter is:
 
 ```lean
 #print axioms Kepler.the_kepler_conjecture_e2e
 ```
 
+**Live numbers (remaining `sorryAx` debts, in-flight lanes, recent landings)
+live in exactly one place: [`docs/priority-queue.md`](docs/priority-queue.md).**
+
+| Phase | Scope | Qualitative Status |
+|---|---|---|
+| 1 | Statement & external bridges | ✅ Flyspeck-aligned `Statement.lean` + Standard-Three `DensityBridge.lean` (SAIR + lean-eval + FCC lower bound) |
+| 2 | Tame plane graph enumeration | 🟡 19,715 graphs + completeness proved; **585 → 0 pure-kernel `ProdCert` Iso-DAG elimination in progress** (`TriIsoCert` landed, `Quad` running, `Hex`/`Pent` next) |
+| 3 | Linear programming (`hLP`) | 🟡 43,078 terminal LP records registered; kernel checkers & GeoCore bridges actively closing (see [`docs/lp-campaign.md`](docs/lp-campaign.md)) |
+| 4 | Nonlinear inequalities (`nli*`) | 🟡 **Main front** — rapidly closing & slimming via `BernPoly` (0-leaf integer Bernstein), `K2T`, `Has1`, and compact emitters (see [`docs/nli-campaign.md`](docs/nli-campaign.md) & [`docs/nli-recost-2026-12-10.md`](docs/nli-recost-2026-12-10.md)) |
+| 5 | Text proof formalization | ✅ **Zero cone sorries** (`Kepler.Assembly.textCapstone` = Standard Three) |
+| 6 | Integration & verification | 🟡 End-to-end assembly proved; `make acceptance-check` green |
+
 ## References
 
 - T. Hales, *Dense Sphere Packings: A Blueprint for Formal Proofs*, Cambridge, 2012
 - T. Hales et al., *A Formal Proof of the Kepler Conjecture*, Forum of Mathematics, Pi, 2017
-- T. Hales, *Some algorithms arising in the proof of the Kepler conjecture*, arXiv:math/0205209
-- Flyspeck: `flyspeck/flyspeck`, `flyspeck/kepler98`; mathlib4: `leanprover-community/mathlib4`
-- Tools: plantri/nauty, SoPlex, QSopt_ex, VIPR, dReal, Arb/FLINT
+- Flyspeck: `flyspeck/flyspeck`, `flyspeck/kepler98`; AFP Flyspeck-Tame; mathlib4

@@ -1,7 +1,39 @@
-# DECISIONS.md — 决策日志
+# DECISIONS.md — 决策日志（Active ADRs + 历史归档）
 
-> 依据 PLAN.md §2：任何偏离已锁定决策的变更必须先在此记录理由并向人类汇报。
-> 新条目追加在顶部（倒序）。
+> 新条目追加在「决策明细」顶部（倒序）；历史条目只加状态标牌或 `ERRATA`，不删改原文。
+
+## 现行有效裁决速查表（Active ADRs，2026-12-10 核定）
+
+| ADR | 日期 | 现行裁决 |
+|---|---|---|
+| **ADR-1 终局标准** | 2026-12-10 | **真·标准三**（`[propext, Classical.choice, Quot.sound]`，**零 `sorryAx`、零 `native_decide`**）；取代 2026-11-06「永久保留 585 native」裁决。585 现为过渡基座，经 `ProdCert` Iso-DAG 逐族清零 |
+| **ADR-2 收工主轴** | 2026-12-10 | 全无条件标准三完赛为主轴；2026-11-27 条件收工方案（`wrapup-plan.md`）降级归档 |
+| **ADR-3 工具链窗口** | 2026-12-01 / 12-10 | 默认 **Lean 4.32.2**（`.lake`），短期维持冻结护住 16+ GB `.olean`；`.lake-436/` 存档保留。等 585→0 与 NLI/hLP 收官（或旧 `Interval/Cases` 替换清空）后统一窗口升级 4.36+、做 Text T3 解耦并迁移引擎 |
+| **ADR-4 禁造边与通道** | 长期有效 | 零新增 `axiom`/`sorry`/`admit`/`native_decide`；陈述改动仅走 SF 通道（`docs/statement-fix-proposals.md`），定义改动仅走 DEF-FIX 通道（`docs/def-fix-charters/`） |
+| **ADR-5 顶层外部陈述桥** | 2026-12-10 | 在最顶层以纯新增模块 `Kepler/DensityBridge.lean` 直通 `SAIR/Sphere-Packing-Lean` 与 `lean-eval` 陈述（含无条件 FCC 下界），不改动底层 Flyspeck 对齐陈述 |
+| **ADR-6 NLI 黄金 4 件套与瘦身替换** | 2026-12-10 | 新 NLI 债仅限 `BernPoly` / `K2T` / `Has1` / 紧凑 `OxIsland`；新引擎一律放 `lean/Kepler/Nli/Engines/`；历史活引擎冻结不动、`CertTM` 永久退役（不再特批解冻）；鼓励用新数学算法替换存量臃肿老代码 |
+| **ADR-7 性能对齐与预算** | 2026-12-10 | 保留禁盲跑 >3× 暴力农场精神，简化旧 `hol-parity-analyst` 六维卡流程：按 `docs/nli-algorithm-playbook.md` 开工 5 条核查，预计墙钟 >5 h 须先汇报审批；资源预算耗尽只记 `PAUSE_COST` 不判数学 NO-GO |
+| **ADR-8 Text 目录与分层重构** | 2026-12-10 | 禁止再向 `Kepler/Text/` 放入新 NLI/LP 或根目录平铺 `*Auto<N>`/`Part<N>`；按 `T0/T1/T2/T3` 爆炸层级整理（T3 93 模块在 4.32 冻结） |
+| **ADR-9 本机并发与验证硬闸** | 2026-11-19 / 11-23 | 禁裸 `lake build`；唯一合法编译 = 单文件 `lean --threads=1` + 3 槽锁 `/tmp/lean_slot{1,2,3}.d`（`lean ≤ 3 ∧ RSS ≤ 24 GB ∧ pressure < 2`）+ `PPID=1` 自杀 + 0 symlink 池；subagent 永不超时；验收 root = `Kepler.Final`（`KeplerAcceptance`）+ 编排者亲跑 `#print axioms` |
+
+---
+
+## 2026-12-10 — 终局升级「真·标准三」+ 6 项历史裁决重估 + 黄金 4 件套与文档大整理（用户「完全同意。执行吧。」）
+
+**背景**：近期技术突破彻底改变了 11 月的算力与工程前提：① `Kepler/Graphs/ProdCert/*`（Iso-DAG + 紧凑编码 + 增量不变量）已将 Tri 彻底纯内核化并正在推进 Quad 144 片（580→500），585 清零已完全可行；② `BernPoly`（0 叶整数 Bernstein）+ `K2T` + `Has1` 将海量 NLI 债压缩 100–1,000×（`C549`+`C257` 删 2,656 文件、`TSKAJXY-XLLIPLS` 6,512→52 叶删 6,808 文件、`7823243247` 26,915 叶/20 h→7 叶/91 s）；③ `Kepler/DensityBridge.lean` 已直通 `SAIR/Sphere-Packing-Lean` 与 `lean-eval`；④ hLP 接近全贯通。
+
+**拍板（6 项重估全部核准）**：
+1. **终局升级为「真·标准三」**（取代 2026-11-06「585 永不消去」与 2026-08-10 长期保留假设）：`#print axioms Kepler.the_kepler_conjecture_e2e = [propext, Classical.choice, Quot.sound]`，585 降格为正在逐族清零的过渡基座。
+2. **条件收工方案（`wrapup-plan.md`）降级归档**：主轴为全无条件标准三完赛。
+3. **`CertTM` 永久退役（Deprecated）**：由“临时 hold”改为永久冻结退役，不再特批解冻；新 NLI 债统一收敛至「黄金 4 件套」（`docs/nli-checker-inventory.md`），199 个离线死 checker 原型（含整套 `Hess829` 53 文件）0 重编归档至 `lean/legacy/`。
+4. **简化 §7.3 HOL 对齐流程**：以 `docs/nli-algorithm-playbook.md` 5 条开工核查与「墙钟 >5 h 须审批 / 禁盲跑 >3× 暴力农场」替代旧 `.zcode/agents/hol-parity-analyst` 六维卡强流程。
+5. **Lean 4.32.2 冻结的主动解锁条件**：短期继续冻结 4.32.2 保护 16+ GB `.olean`；等 585→0 与 NLI/hLP 收官（或旧 `Interval/Cases` 清空）后，在统一窗口联动完成 4.36+ 升级、Text T3 定义解耦与引擎迁入 `Kepler/Nli/Engines/`。
+6. **11 月初战术裁决与文档清理**：`mnt11` 常驻槽、“树越大越好”、旧 `auto_gate.sh` roots 步均标 `COMPLETED / SUPERSEDED`；`AGENTS.md` 瘦身重写、`README*` 纠错重写、`PLAN.md`/`strategy/`/旧 handoff 与已完成快照归档至 `docs/archive/` 与 `docs/history/`。
+
+## 2026-12-01 — 默认池换回 Lean 4.32.2 + 2026-11-27/28 4.36 Text 迁移与结构重构补录（用户裁决）
+
+- **2026-11-27/28**：完成 Text 锥 885/885 模块在 Lean 4.36.0 全编译通过（`textCapstone` 标准三）及无语义变动的 A3/B3/B5/C1a/C1b/NLI P1–P6 重构（详见 `docs/MIGRATION-436.md` §9）。
+- **2026-11-30 & 12-01**：用户裁决默认池切回 **Lean 4.32.2**（`.lake` = 4.32 池，`.lake-432` 为兼容 symlink），原 4.36 Text 世界完整保留在 `.lake-436/` 不删；NLI 新车道统一默认 4.32.2。
 
 ## 2026-11-23 — 验收 root 显式化 + 池健康三条硬检查（用户批 practices P0-1/2/3；三起 ERRATA 入档）
 
@@ -113,6 +145,8 @@ Assembly 改为 import（`1ec06b28`）。SORRIED 源码计数 50→49
   两者同文件不同行，但 `auto_gate.sh` 的 diff-vs-patch 比对要求树面只含本笔改动 ⇒ **必须串行落库**。
 
 ## 2026-11-06 — mnt11 设常驻车道（用户指令）
+
+> **状态**：`SUPERSEDED`（2026-12-10）— Text 锥清零后已转为按 ROI 动态排产，不再固定预留常驻槽位。
 
 **拍板**（用户，2026-11-06）：「好，之后一直保留一个 lane 做 mnt11 吧」。
 
@@ -243,6 +277,8 @@ graph↔list↔hypermap 桥；`asfutbf`（`hypermap_of_fan_neg`）与 `elllnyz` 
 
 ## 2026-11-03 — lane 选题原则改为「最快增大 e2e tree」；T0 接口物化记录（用户「同意」）
 
+> **状态**：`COMPLETED / SUPERSEDED`（2026-12-10）— Text 锥 sorry 已清零，选题原则转为按总 CPU·h ROI 与算法杠杆推进。
+
 **拍板**（用户，2026-11-03 晚，问「如果安排 lane 的原则是最快增大 e2e tree，该做什么」并对编排者方案「同意」）：
 
 1. **选题原则**：批 3 起按「预期新节点 ÷ agent 时」选槽。机制依据：`:= sorry` 声明体就是
@@ -289,6 +325,8 @@ K-REACH/COVERAGE/SHIMS/ORPHANS + axiom 护栏。F1 不再单独落库，其 kit 
 
 ## 2026-11-03 — 本机禁重型计算：hNL/mnt/rest 证书农场全面暂停；冻结期不启动任何 sub-agent（用户「本机还是暂时不允许跑重型计算，所以 mnt / rest 这些都暂时不跑。现在先不要启动任何 sub agents，等我们讨论清楚确认再启动」）
 
+> **状态**：`SUPERSEDED`（2026-11-19 / 12-10）— 冻结期早已结束；现行并发护栏见 ADR-9（3 槽信号量 `lean ≤ 3 ∧ RSS ≤ 24 GB ∧ pressure < 2`），新算法（`BernPoly`/`K2T`/`Has1`）已在本机常规运行。
+
 **拍板**（用户，2026-11-03 上午，在编排者给出 hNL/mnt 核时估算之后——mnt 109 全链 ≈1,600–7,700 核时、本机 50 片/h 内存限并发、
 rest 55 更重 1.5–5×）：
 1. **本机暂不允许重型计算** ⟹ 非线性不等式证书农场（mnt11 T0–T3、nli rest 55、tsk 8、cell3 5、PA25 real_model 26）
@@ -306,6 +344,8 @@ rest 55 更重 1.5–5×）：
 装配可继续推进但 e2e 计数不动（债收敛到 farm 根 CUXVZOZ / P_BBQUESTION / ear_acute，均在暂停的农场内）。
 
 ## 2026-11-02 — 车道池上限逐步降为 3（用户「以后我们 agent 数量逐渐降到三个。bodyclosed 至少留一个，la35/pa12 至少留一个」）
+
+> **状态**：`COMPLETED / SUPERSEDED`（2026-12-10）— `bodyclosed`/`la35`/`pa12` 已清零，现行并发约束按物理资源 3 槽信号量（`lean ≤ 3`）执行。
 
 **拍板**（用户，2026-11-02 傍晚，紧接 18:02 的 5 小时 API quota 中断事件之后）：并发 sub-agent 车道上限从 5
 （当日午后曾临时放宽到 6）**逐步降到 3**。组成约束：**bodyclosed 程序 ≥ 1 条**（CLOSED_SY_cs / W6–W7 收口链），
@@ -574,6 +614,8 @@ Classical.choice。组合器 `Kepler/Assembly/GoodListAll.lean` 为纯内核
 
 
 ## 2026-08-10 — 修订"禁用 native_decide"：枚举完备性计算改为限定范围 native_decide
+
+> **状态**：`TRANSITIONAL / BEING RETIRED`（2026-12-10，见 ADR-1）— 585 条图枚举 `native_decide` 降级为过渡基座，正经 `Kepler/Graphs/ProdCert/*` 纯内核 Iso-DAG 逐族清零至真·标准三。
 
 **变更**：PLAN.md §2 的"`native_decide` 禁用"修订为——**仅** tame 图枚举的
 完备性计算（`next_tame` 工作列表闭包 + 终图同构比对的 Bool 求值）允许

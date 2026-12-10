@@ -6,119 +6,106 @@
 
 > 三维欧氏空间中全等球堆积的密度上确界 = **π / √18 ≈ 0.74048**。
 
-本项目不重新发明证明：蓝图是 Hales《Dense Sphere Packings》（Cambridge, 2012，
-为形式化而写的书），Flyspeck 项目（HOL Light/Isabelle，2014）作为只读对照参考
-而非输入。所有计算性断言（图枚举、线性规划、非线性不等式）均由**证书 + 已验证
-checker** 支撑——不信任任何生成器/求解器的代码本身。
+数学蓝图来自 Hales《Dense Sphere Packings》（Cambridge, 2012），原版 Flyspeck
+（HOL Light / Isabelle, 2014）仅作只读参考。全部计算性断言（tame 图枚举、线性规划、
+非线性不等式）均由 **Lean 内核可信的小型 checker** 核验，不信任任何外部生成器或求解器。
 
 ## 设计原则
 
-- **证书化计算**：不受信任的生成器（plantri/nauty、SoPlex / QSopt_ex、dReal、
-  Arb/FLINT）产出证书，Lean 侧 checker 在内核中核验。可信基 = Lean 内核 +
-  小 checker，仅此而已。
-- **`native_decide` 全项目禁用**（它会把编译器纳入可信基），唯一特许例外 =
-  Phase 2 图枚举分片（**585 条 shard 公理**，2026-11-09 定格；足迹登记于
-  `DECISIONS.md` / `docs/trust-base.md`）。
-- **陈述保真是唯一质量阀门**：终版陈述与 Flyspeck `the_kepler_conjecture`
-  语义一致；所有折算登记于 `docs/statement-fidelity.md`；陈述改动仅经 SF 通道
-  （`docs/statement-fix-proposals.md`）。
-- **诚实记账**：sorry 必须带 `-- NEEDS` 注记；实时运营账本
-  （`docs/priority-queue.md`）与端到端定理的实时公理面是客观进度刻度。
-  不可复现的证据一律降级，不保留。数字要么带 commit 与日期实测，要么标 stale
-  ——**禁止在文档之间手抄**。
+- **终局目标：真·标准三（`[propext, Classical.choice, Quot.sound]`）**。
+  项目终局目标是 **零 `sorryAx` 且零 `native_decide`**（2026-12-10 用户裁决升级）。
+  2026-11-09 定格的 585 条 Phase 2 图枚举 `native_decide` 分片现为过渡基座，正通过
+  纯内核 Iso-DAG 引擎（`Kepler/Graphs/ProdCert/*`）逐族清零；严禁再新增任何
+  `axiom` / `sorry` / `admit` / `native_decide`。
+- **证书化计算**：不受信任的外部工具生成紧凑证书（Iso-DAG 证明步、稀疏 LP 对偶、
+  多元整数 Bernstein 张量、Taylor/区间树），由 Lean 内核直接核验。
+- **陈述保真与顶层外部陈述桥**：核心定理 `Kepler.the_kepler_conjecture_e2e` 与
+  Flyspeck `the_kepler_conjecture` 逐条对齐（见 [`docs/statement-fidelity.md`](docs/statement-fidelity.md)）。
+  此外，[`lean/Kepler/DensityBridge.lean`](lean/Kepler/DensityBridge.lean) 在标准三下
+  从 `the_kepler_conjecture` 直接推出 **SAIR / Sphere-Packing-Lean** 陈述
+  （`SpherePackingConstant 3 = ENNReal.ofReal (Real.pi / Real.sqrt 18)`，含无条件 FCC 下界）
+  与 **lean-eval** 陈述（`Δ 3 = Real.pi / Real.sqrt 18`）。
+- **诚实记账、单点数字**：实时债务计数绝不在文档间手抄，唯一出处为
+  [`docs/priority-queue.md`](docs/priority-queue.md)。
 
 ## 仓库结构
 
 ```
 kepler-conjecture-lean4/
 ├── README.md / README.zh.md
-├── PLAN.md                 # 2026-10-10 计划快照（不是当前状态）
-├── DECISIONS.md            # 决策日志（根级唯一 current 文档）
-├── lean/                   # Lean 4 工程（默认 toolchain v4.32.2；4.36 世界存档于 .lake-436/）
-│   ├── Kepler/Statement.lean     # Phase 1：定理陈述
-│   ├── Kepler/Final.lean         # Phase 6：端到端定理 the_kepler_conjecture_e2e
-│   ├── Kepler/Assembly.lean      # Phase 6：装配脊柱（四接口）
-│   ├── Kepler/Graphs/            # Phase 2：tame 图枚举 checker
-│   ├── Kepler/LP/                # Phase 3：LP 证书 checker
-│   ├── Kepler/Interval/          # Phase 4：区间/Taylor 证书 checker
-│   ├── Kepler/Geom/              # 体积/测度/方位角地基
-│   ├── Kepler/Text/              # Phase 5：文字证明移植模块
-│   └── scripts/                  # 闸门 / 账本 / 生成器
-├── pipeline/               # 不受信任的生成器与求解器封装（永不入可信基）
-├── certificates/           # 证书登记处（SHA-256 + 复现命令）
-├── reference/              # 只读参考克隆（flyspeck 等，LOCK.md 锁 hash）
+├── AGENTS.md                 # 现行硬规则与工程宪法
+├── DECISIONS.md              # 顶部 Active ADRs 速查表 + 追加式历史决策日志
+├── lean/                     # Lean 4 工程（默认 v4.32.2；4.36 纯 Text 池存档于 .lake-436/）
+│   ├── Kepler/Statement.lean       # Phase 1：与 Flyspeck 对齐的定理陈述
+│   ├── Kepler/DensityBridge.lean   # 三合一顶层桥（SAIR / Sphere-Packing-Lean + lean-eval + FCC 下界）
+│   ├── Kepler/TextCapstone.lean    # 纯 Text 入口（textCapstone：标准三、零 sorryAx）
+│   ├── Kepler/Assembly.lean        # Phase 6：总装脊柱
+│   ├── Kepler/Final.lean           # Phase 6：端到端根定理 the_kepler_conjecture_e2e
+│   ├── Kepler/Graphs/              # Phase 2：tame 图枚举 + ProdCert 纯内核 Iso-DAG 引擎
+│   ├── Kepler/LP/                  # Phase 3：LP 证书检查器
+│   ├── Kepler/Nli/                 # Phase 4：NLI 总装、bank、kernel 与新引擎（Nli/Engines/）
+│   ├── Kepler/Interval/            # 1 代区间/TM 检查器（冻结）
+│   ├── Kepler/Geom/                # 体积、测度与方位角地基
+│   ├── Kepler/Text/                # Phase 5：文字证明模块（索引见 docs/text-hol-index.md）
+│   ├── legacy/                     # 零引用退役模块只读归档
+│   └── scripts/                    # AxiomAudit.lean、闸门、生成器
+├── pipeline/                 # 不受信任的生成器与求解器封装
+├── certificates/             # 证书登记处（SHA-256 与复现元数据）
+├── reference/                # 只读参考克隆（Flyspeck、AFP Flyspeck-Tame）
 └── docs/
-    ├── README.md                    # 导航：想查什么去哪个文件
-    ├── nli-algorithm-playbook.md    # ★ NLI 算法选型与最佳实践指南（BernPoly、L1–L9、紧凑发射规范）
-    ├── priority-queue.md            # 唯一实时账本：在飞 + 排队 + 最近日志
-    ├── archive/            # 历史（scouts / handoffs / projects / lane-archives /
-    │                       #   根级旧总览）。只读证词，不是当前状态。
-    ├── assets/             # 产物/草稿/探针日志
-    └── statement-fix-proposals-patches/  # SF 通道补丁存档（活跃）
+    ├── README.md                    # 文档地图
+    ├── priority-queue.md            # ★ 唯一实时账本（SORRIED 计数、在飞车道、日志）
+    ├── nli-algorithm-playbook.md    # ★ NLI 算法选型决策树与最佳实践（BernPoly / K2T / Has1）
+    ├── nli-checker-inventory.md     # ★ NLI 黄金 4 件套与历史引擎冻结总账
+    ├── text-hol-index.md            # ★ Kepler.Text ↔ HOL Light .hl 双向索引与爆炸层级
+    ├── archive/                     # 只读历史归档（旧计划、旧战略稿、已完结战役与快照）
+    └── history/                     # 按月车道日志与历史交接档
 ```
 
-## 构建与验证
+## 验证与编译
 
-前置：[elan](https://github.com/leanprover/elan)（工具链由
-`lean/lean-toolchain` 锁定，当前 **Lean v4.32.2**）。
+前置：[elan](https://github.com/leanprover/elan)（**Lean v4.32.2**，由 `lean/lean-toolchain` 锁定）。
+
+> **重要提示（严禁裸跑 `lake build`）**：`lake` 无并发上限，默认全核扇出编译重型证书分片会耗尽 36 GB 内存。`make build` / `make check` / `make reprove` 已刻意设为闸门拒绝执行（`exit 1`）。
+
+请使用受护的单模块编译与验收命令：
 
 ```sh
-make build     # cd lean && lake build
-make check     # 构建 + 公理审计（无 sorryAx、除特许 shard 外无自引入公理）
-make reprove   # 从零重建 + 审计——Definition of Done
+# 1. 静态目标与配置自检（22 条断言）
+make acceptance-check          # python3 scripts/check_acceptance_targets.py
+
+# 2. 端到端根定理公理面探针（基于已有 .lake 池）
+cd lean && lake env lean scripts/AxiomAudit.lean
+
+# 3. 单模块受护编译示例
+cd lean && nice -n 19 lake env lean --threads=1 -o .lake/build/lib/lean/Kepler/DensityBridge.olean Kepler/DensityBridge.lean
 ```
 
-注：重型重计算（LP 重跑、非线性证书重放）当前挂起等强机器，见 `PLAN.md`
-§5 计算约束表；纯 Lean 编译工作在本机基线（笔记本）上全部可行。
+三槽编译护栏与岛协议详见 [`docs/tools.md`](docs/tools.md) 与 [`AGENTS.md`](AGENTS.md) §4–5。
 
-## 状态
+## 项目状态
 
-> **工具链（2026-12-01 用户裁决）**：仓库默认 **Lean 4.32.2**
-> （`lean/lean-toolchain`；`.lake` = 4.32 池）。更早的 4.36 世界
-> （Text capstone，885/885 oleans）整体存档于 `.lake-436`，保留不删——
-> 见 [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md)。
+> **工具链**：默认池为 **Lean 4.32.2**（`lean/.lake`）。更早的 Lean 4.36.0 纯 Text 世界（`Kepler.TextCapstone`，885/885 `.olean`，标准三）完整存档于 `lean/.lake-436/`，见 [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md)。
 
-端到端对象 `Kepler.the_kepler_conjecture_e2e` 已立。实时公理面 =
-**585 个 `native_decide` 图枚举 shard 公理**（信任基座，2026-11-09 定格：
-580 shard-range + 5 tri-single-seed，仅 2 种形状）+ `propext` +
-`Classical.choice` + `Quot.sound` + 剩余锥内 sorry 产生的 `sorryAx`
-——唯一真债。**现役债务计数（SORRIED、未闭子债、在飞车道）只有一个出处：
-[`docs/priority-queue.md`](docs/priority-queue.md) 文件头与 §1**，此处不再手抄。
-
-**终局标准（用户 2026-11-06 裁决，见 `AGENTS.md` §1）**：不比 Flyspeck/Isabelle 更差——
-即 585 条声明信任基座（与 Isabelle `by eval` 同类、同数据）+ 零 `sorryAx` 目标，
-**不是**「只剩标准三公理」（"真·标准三"明确不做；goodList 23 条已改 kernel 证明追平 HOL）。
-
-阶段级状态（定性——**实时数字只有一个出处**）：
-
-| Phase | 内容 | 状态 |
-|---|---|---|
-| 1 | 定理陈述 | ✅ 陈述已定稿 |
-| 2 | tame 平面图枚举 | ✅ 19,715 图 + 完备性真证；585 条 shard 公理 = 声明信任基座（数据与原版三路对账 SAME） |
-| 3 | 线性规划 | ✅ 43,078 条终端 LP 记录已登记；LP 检查器内核 soundness 真证；剩余证书灌装债见 pq |
-| 4 | 非线性不等式 | 🟡 **主战场**——剩余 `nli*` 锥内 sorry；现役计数见 pq 文件头，族级路线见 [`docs/nli-campaign.md`](docs/nli-campaign.md) |
-| 5 | 文字证明移植 | ✅ **Text 锥内 sorry 清零**；少量锥外文件级 sorry 诚实保留不删 |
-| 6 | 集成与交付 | 🟡 e2e 已立且总装链真证；信任基座 manifest `--check` 全绿；根面/债务现役数字见 pq |
-
-**数字在哪读**：唯一实时账本是
-[`docs/priority-queue.md`](docs/priority-queue.md)——在飞车道、排队、最近落库、
-里程碑看板。指标定义与 cone / union 可达基线在
-[`docs/e2e-reachability-map.md`](docs/e2e-reachability-map.md)。旧看板
-（`STATUS.md` / `HANDOFF.md` / `DEBT.md`）已归档到
-[`docs/archive/root/`](docs/archive/root/)，冻结于 2026-10-23，只作证词。
-决策见 [`DECISIONS.md`](DECISIONS.md)；阶段计划见 [`PLAN.md`](PLAN.md)
-（2026-10-10 快照，不是当前状态）。
-
-主定理的实时债务图仍然是一条命令：
+端到端定理 `Kepler.the_kepler_conjecture_e2e` 已立，唯一客观验收式为：
 
 ```lean
 #print axioms Kepler.the_kepler_conjecture_e2e
 ```
 
+**实时数字（剩余 `sorryAx` 债、在飞车道、近期落库）只有一个出处：[`docs/priority-queue.md`](docs/priority-queue.md)。**
+
+| Phase | 内容 | 定性状态 |
+|---|---|---|
+| 1 | 定理陈述与外部桥 | ✅ Flyspeck 对齐陈述 `Statement.lean` + 标准三 `DensityBridge.lean`（SAIR + lean-eval + FCC 下界） |
+| 2 | tame 平面图枚举 | 🟡 19,715 图 + 完备性真证；**585 → 0 纯内核 `ProdCert` Iso-DAG 替换推进中**（`TriIsoCert` 已落库，`Quad` 在跑，`Hex`/`Pent` 接续） |
+| 3 | 线性规划（`hLP`） | 🟡 43,078 终端 LP 已登记；内核检查器与 GeoCore 桥持续收口（见 [`docs/lp-campaign.md`](docs/lp-campaign.md)） |
+| 4 | 非线性不等式（`nli*`） | 🟡 **主战场**——依托 `BernPoly`（0 叶整数 Bernstein）、`K2T`、`Has1` 与紧凑发射器高速闭合与瘦身（见 [`docs/nli-campaign.md`](docs/nli-campaign.md) 与 [`docs/nli-recost-2026-12-10.md`](docs/nli-recost-2026-12-10.md)） |
+| 5 | 文字证明形式化 | ✅ **Text 锥内 sorry 清零**（`Kepler.Assembly.textCapstone` = 标准三） |
+| 6 | 总装与验收 | 🟡 端到端装配链真证；`make acceptance-check` 全绿 |
+
 ## 参考资料
 
 - T. Hales,《Dense Sphere Packings: A Blueprint for Formal Proofs》, Cambridge, 2012
 - T. Hales et al.,《A Formal Proof of the Kepler Conjecture》, Forum of Mathematics, Pi, 2017
-- T. Hales,《Some algorithms arising in the proof of the Kepler conjecture》, arXiv:math/0205209
-- Flyspeck：`flyspeck/flyspeck`、`flyspeck/kepler98`；mathlib4：`leanprover-community/mathlib4`
-- 工具：plantri/nauty、SoPlex、QSopt_ex、VIPR、dReal、Arb/FLINT
+- Flyspeck：`flyspeck/flyspeck`、`flyspeck/kepler98`；AFP Flyspeck-Tame；mathlib4
