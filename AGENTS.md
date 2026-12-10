@@ -40,9 +40,9 @@
 
 - **永久禁止裸 `lake build`（多目标 / 全树 / Assembly / shard）**：`lake` 无并发上限，默认全核扇出（12 路 × 10+ GB RSS）会直接触发 swap 枯竭与 macOS kernel panic。
 - **唯一合法编译方式**：独立单文件 `nice -n 19 lake env lean --threads=1 -o <out.olean> <src.lean>`（或直调 `lean` + 显式 `LEAN_PATH`）。
-- **全局并发硬闸（3 槽信号量）**：
-  - 同一时刻全机 **`lean` 进程数 ≤ 3 ∧ `lean` 总 RSS ≤ 24 GB ∧ `kern.memorystatus_vm_pressure_level` < 2**（不以 `Pages free` 或 `swapused` 单独告警）。
-  - 每车道 ≤ 1 个 `lean`；所有编译脚本必须通过原子目录锁 `/tmp/lean_slot{1,2,3}.d` 取槽、退出 `trap` 释放（**禁 `exec` 起 lean**，否则 trap 不触发致锁泄漏），并内嵌孤儿自杀检查（`[ "$PPID" = "1" ] && exit 1`）。
+- **全局并发硬闸（5 槽信号量，2026-12-10 放宽）**：
+  - 同一时刻全机 **`lean` 进程数 ≤ 5 ∧ `lean` 总 RSS ≤ 24 GB ∧ `kern.memorystatus_vm_pressure_level` < 2**（不以 `Pages free` 或 `swapused` 单独告警）。
+  - 每车道 ≤ 1 个 `lean`；所有编译脚本必须通过原子目录锁 `/tmp/lean_slot{1,2,3,4,5}.d` 取槽、退出 `trap` 释放（**禁 `exec` 起 lean**，否则 trap 不触发致锁泄漏），并内嵌孤儿自杀检查（`[ "$PPID" = "1" ] && exit 1`）。
 - **Pool 纪律（0 symlink）**：建 island 池一律复制式（`cp -c -R` / `rsync -a --update`，**禁 `ln -sfn`、禁 `--ignore-existing`**），建完核查 `find <池> -type l | wc -l` = 0。`LEAN_PATH` 首个含 `Kepler/` 的目录独占解析。
 - **CertShards 历史 precompile 口径**：若需重建旧 `CertShards`（580 R 族），须走 `precompileModules` + `--load-dynlib`（实测 13.9×），但正常优先走 `ProdCert` 纯内核替换。
 
@@ -51,7 +51,7 @@
 - **验收 root = `Kepler.Final`**（`lean/lakefile.toml` 命名 target `KeplerAcceptance`，roots = `["Kepler.Final"]`；`defaultTargets = ["KeplerText"]` 仅含 Text 锥，**不是**全库验收；静态自检 `python3 scripts/check_acceptance_targets.py` / `make acceptance-check`）。
 - **标准落库四步法**（`auto_gate.sh` 的全树 Text roots 构建步已永久禁用）：
   1. **备份与静态审计**：车道产物先备份至 `~/c17_backup/lane_snapshots/<lane>/`（0 symlink）；核查零新增 `sorry`/`admit`/`axiom`/`native_decide`；检查 `git status` 严防混入并发会话文件。
-  2. **主仓三槽受护编译**：按拓扑序单文件编译新/改模块 → 视涉及范围重编 `Kepler.Nli.Assembly.Nli` / `Kepler.Assembly` / `Kepler.Final`（改 `Assembly.lean` 必重编 `Assembly.olean` `rc=0`，不信旧 olean）。
+  2. **主仓五槽受护编译**：按拓扑序单文件编译新/改模块 → 视涉及范围重编 `Kepler.Nli.Assembly.Nli` / `Kepler.Assembly` / `Kepler.Final`（改 `Assembly.lean` 必重编 `Assembly.olean` `rc=0`，不信旧 olean）。
   3. **编排者亲跑 `#print axioms` 与根面比对**：对每条新闭合定理验证 `[propext, Classical.choice, Quot.sound]`（0 `sorryAx`）；复跑 `Kepler.the_kepler_conjecture_e2e` 与基线逐字节 diff（除非本笔刻意消去 `native_decide` shard）。
   4. **单笔提交与对账**：一个落库一笔 commit（`git add` 精确指定本笔路径）；更新 `docs/priority-queue.md`（及涉及的 live 战役文档）。
 

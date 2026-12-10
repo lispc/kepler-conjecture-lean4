@@ -14,10 +14,15 @@
 | **ADR-6 NLI 黄金 4 件套与瘦身替换** | 2026-12-10 | 新 NLI 债仅限 `BernPoly` / `K2T` / `Has1` / 紧凑 `OxIsland`；新引擎一律放 `lean/Kepler/Nli/Engines/`；历史活引擎冻结不动、`CertTM` 永久退役（不再特批解冻）；鼓励用新数学算法替换存量臃肿老代码 |
 | **ADR-7 性能对齐与预算** | 2026-12-10 | 保留禁盲跑 >3× 暴力农场精神，简化旧 `hol-parity-analyst` 六维卡流程：按 `docs/nli-algorithm-playbook.md` 开工 5 条核查，预计墙钟 >5 h 须先汇报审批；资源预算耗尽只记 `PAUSE_COST` 不判数学 NO-GO |
 | **ADR-8 Text 目录与分层重构** | 2026-12-10 | 禁止再向 `Kepler/Text/` 放入新 NLI/LP 或根目录平铺 `*Auto<N>`/`Part<N>`；按 `T0/T1/T2/T3` 爆炸层级整理（T3 93 模块在 4.32 冻结） |
-| **ADR-9 本机并发与验证硬闸** | 2026-11-19 / 11-23 | 禁裸 `lake build`；唯一合法编译 = 单文件 `lean --threads=1` + 3 槽锁 `/tmp/lean_slot{1,2,3}.d`（`lean ≤ 3 ∧ RSS ≤ 24 GB ∧ pressure < 2`）+ `PPID=1` 自杀 + 0 symlink 池；subagent 永不超时；验收 root = `Kepler.Final`（`KeplerAcceptance`）+ 编排者亲跑 `#print axioms` |
+| **ADR-9 本机并发与验证硬闸** | 2026-11-19 / 12-10 | 禁裸 `lake build`；唯一合法编译 = 单文件 `lean --threads=1` + **5 槽锁** `/tmp/lean_slot{1,2,3,4,5}.d`（**`lean ≤ 5 ∧ RSS ≤ 24 GB ∧ pressure < 2`**，2026-12-10 放宽）+ `PPID=1` 自杀 + 0 symlink 池；subagent 永不超时；验收 root = `Kepler.Final`（`KeplerAcceptance`）+ 编排者亲跑 `#print axioms` |
 | **ADR-10 Codegen 治理与代码瘦身门槛** | 2026-12-10 | 新生成器归口 `codegen/<family>/` + `REGISTRY.tsv` + `codegen/lib/`（含零-Mathlib `Core/Sound` 拆层与 `forbid_heavy_imports` 硬闸）+ `make check-codegen`；`≤20` 文件且 `≤5,000` 行可 tracked 进 git，超出走 `.gitignore` + `manifest.sha256`；新代码强制紧凑格式压薄 5–10×；`ByteArray`/`Array Nat` 单行字面量数据-代码分离与 **`LP/M05 v2`（`CertCore` 零 Mathlib + 173 批 × ~250 条 + `noncomputable def`，42,889→173 文件、94 h→15–22 h，等 hLP 闭合 `lpArchiveCertificatesDebt` 后或 4.36+ 升级窗口前花 ~2–3 h 墙钟一次替换）** 列为已批后续工程备忘 |
 
 ---
+
+## 2026-12-10 — 本机编译并发硬闸放宽至 5 槽（用户裁决，立即生效）
+
+- **拍板**：将本机并发硬闸由 `lean ≤ 3`（3 槽）放宽为 **`lean ≤ 5 ∧ lean 总 RSS ≤ 24 GB ∧ kern.memorystatus_vm_pressure_level < 2`**，合作锁扩为 `/tmp/lean_slot{1,2,3,4,5}.d`；总内存红线（24 GB）、禁裸 `lake build`、每车道 ≤ 1 `lean`、单文件 `--threads=1`、`PPID=1` 孤儿自杀保持不变。
+- **动机**：零-Mathlib `Core` 模块与轻量 `ProdCert`/`Has140` 单进程 RSS 仅 0.7–4.5 GB，3 槽常把总内存压在 10–15 GB 浪费核数；5 槽 + 24 GB 总红线可同时让轻模块与 1–2 个重模块安全满载。同步更新 `AGENTS.md` §4/§5、`codegen/lib/slot_compile.py`、`codegen/README.md`。
 
 ## 2026-12-10 — 终局升级「真·标准三」+ 6 项历史裁决重估 + 黄金 4 件套与文档大整理（用户「完全同意。执行吧。」）
 

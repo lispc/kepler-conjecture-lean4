@@ -1,10 +1,10 @@
-"""Unified 3-slot cooperative Lean 4.32.2 single-file compiler wrapper.
+"""Unified 5-slot cooperative Lean 4.32.2 single-file compiler wrapper.
 
-Enforces AGENTS.md §4 hard guards:
-- Global lean process count <= 3
+Enforces AGENTS.md §4 hard guards (relaxed to 5 slots on 2026-12-10):
+- Global lean process count <= 5
 - Global lean RSS <= 24 GB (configurable headroom via `max_other_rss_gb`)
 - macOS `kern.memorystatus_vm_pressure_level` < 2
-- Cooperative atomic slot lock `/tmp/lean_slot{1,2,3}.d` released on exit
+- Cooperative atomic slot lock `/tmp/lean_slot{1,2,3,4,5}.d` released on exit
 - Orphan parent guard (`os.getppid() == 1` -> abort)
 - Single-threaded `--threads=1` with `nice -n 19`, atomic `.olean` swap
 """
@@ -19,7 +19,8 @@ import time
 from pathlib import Path
 
 DEFAULT_LEAN_BIN = "/Users/zhangzhuo/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean"
-SLOT_PATHS = [f"/tmp/lean_slot{i}.d" for i in (1, 2, 3)]
+MAX_LEAN_PROCS = 5
+SLOT_PATHS = [f"/tmp/lean_slot{i}.d" for i in range(1, MAX_LEAN_PROCS + 1)]
 
 
 def default_lean_path(repo_root: str | os.PathLike[str], pool_lib: str | None = None) -> str:
@@ -63,12 +64,12 @@ def _sys_stats() -> tuple[int, int, float]:
 
 
 def acquire_slot(max_other_rss_gb: float = 16.0, poll_sec: float = 5.0) -> str:
-    """Block until guard passes and one of `/tmp/lean_slot{1,2,3}.d` is acquired."""
+    """Block until guard passes and one of `/tmp/lean_slot{1..5}.d` is acquired."""
     while True:
         if os.getppid() == 1:
             raise RuntimeError("Parent process died (PPID=1); aborting to prevent orphan burn")
         pressure, cnt, rss_gb = _sys_stats()
-        if pressure < 2 and cnt < 3 and rss_gb <= max_other_rss_gb:
+        if pressure < 2 and cnt < MAX_LEAN_PROCS and rss_gb <= max_other_rss_gb:
             for sp in SLOT_PATHS:
                 try:
                     os.mkdir(sp)
@@ -96,7 +97,7 @@ def compile_single_lean(
     max_other_rss_gb: float = 16.0,
     log_path: str | os.PathLike[str] | None = None,
 ) -> tuple[int, float]:
-    """Compile one `.lean` file into `olean_out` under the 3-slot guard."""
+    """Compile one `.lean` file into `olean_out` under the 5-slot guard."""
     out = Path(olean_out)
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(f".olean.tmp.{os.getpid()}")
