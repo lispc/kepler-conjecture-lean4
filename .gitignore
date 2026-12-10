@@ -82,3 +82,8 @@ lean/Kepler/Nli/OxCompact/WaveA/*
 lean/Kepler/Nli/T11Direct/Cert*.lean
 lean/Kepler/Nli/T11Direct/Taud*Polys.lean
 lean/Kepler/Nli/T11Direct/MonoPolyCerts.lean
+
+# M3 19,237-graph 无条件 Fleet 生成物（962 零-Mathlib Core 批 > 5k 行门槛，ADR-10）：
+# 生成器与 sha256 清单在 codegen/lp_m3/；10 波 Sound + M3All19237（11 文件 / 4,751 行）保留 tracked。
+lean/Kepler/Text/LP/M3/Fleet/B*Core.lean
+
