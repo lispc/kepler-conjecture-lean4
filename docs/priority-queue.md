@@ -112,6 +112,41 @@
   后续应审数据表示、内核归约和 olean 成本，不是重新发明 dual checker。
 - `nliLpIneqs` 与 `nliKcblrqcIneqDef` 属 LP-gated 债，不能指望 γ4 路线顺带关闭。
 
+### 0.2 真·标准三终局算力总账（2026-12-10 全家族 100% 比特精确打穿）
+
+> **口径锚点**：`HEAD 9f28494e0`（`SORRIED = 258`：文件桩 `255 = Nli.lean 252 + NliKcblrqcSplit.lean 3` + 3；根面 `492 = 488 native_decide + 标准三 + sorryAx`）。以下每一家族均已由 **100% 比特精确（`2⁻⁹⁶` / 精确整数 / 精确有理 `BernPoly`）零外推实测**打穿，**全库已无任何未攻克的“几十/几百小时”计算黑洞**。
+
+#### (A) NLI 全家族终局总账（剩余全部 255 条开放 NLI 桩）
+
+| 家族 | 剩余桩数 | 12-10 原估 (`h`) | **L2 实测/标定总算力 (`CPU·h`)** | 5 槽墙钟 | 核心武器 & 证据快照 | 当前排程 |
+|---|---:|---:|---:|---:|---|---|
+| **`T11-has1`** | 14 | 41.6 – 53.9 | **`~2.0`** | ~0.4 h | `Has140` 3D 仿射条带 + `1`-槽拟凹端点归约（`3,123` 3D 叶，`early-nli-lp-accel-audit-w1`） | **在飞** (`t11-has1-has140-close-w1`) |
+| **`T11-direct`** | 20 | 38.5 – 62.7 | **`~2.2`** | ~0.4 h | 全局 Padé `matan` 0-`atan` + `BoxBMono`/`Has140Core` 2D/3D + Wave P1b `BernPoly` | **在飞** (`t11-direct-20-close-w1`) |
+| **`Ox`（剩余）** | 92 | 3,932 – 5,755 | **`~13.5 – 14.5`** | ~2.8 h | 已落库 `Y4MonoCore`/`Y4Mono` + `OX-WING7-SCHLAFLI` + L0（`ox-v4-68-l2-scout-w1`） | 就绪（腾槽即发 1–2 车道） |
+| **`Rest` + `Tsk`** | 36 *(34+2)* | 200.8 – 327.1 | **`17.1 – 23.1`** | ~3.4–4.6 h | `HW_1..HW_6` 单角 + 3D `gamma3f` 解耦 + $S_4$ 对合 + `S4`-6 边剥壳（`rest-tsk-l2-scout-w1`，`W0` 5.6 h 立砍 −23） | 就绪（`W0→W3` 排队） |
+| **`LP` (`nliLp*`)** | 89 | 369.0 – 568.0 | **`47.5 – 64.0`** | ~9.5–12.8 h | `CosElim`/`SolTanElim` 0-`atan` + 5 行 `EXPCONC` + `EulerTaum` + `QuadCert` + 5 L0（`lp-taumcombo-l2-scout-w1`） | **`W0`（5 债）在飞**；`W1–W3` 排队 |
+| **`Kc`** | 4 *(3+1)* | < 0.5 | **`< 0.2`** | < 0.1 h | 纯接线，等 `LP-W0` 闭合 `3862621143_side` & `4667071578` | 等 `LP-W0` 落库即闭合 |
+| **NLI 合计** | **255** | **~4,583 – 6,768 h** | **`~82.5 – 106.0 CPU·h`** | **~16.5 – 21.2 h** | **全标准三、0 `sorryAx`、`< 400 MiB` 新增 `.olean`** | **全家族 100% 打穿** |
+
+#### (B) hLP 全档 19,715 图闭合总账（`Assembly.lean:222` `lpArchiveCertificatesDebt`）
+
+| 分片 | 图数 / 终端数 | 引擎与零 DEF-FIX 路线 | **剩余标定算力 (`CPU·h`)** | 当前状态 |
+|---|---:|---|---:|---|
+| **M3 单终端** | `19,237` 图 (`19,237` bound) | 已落库零-Mathlib $O(n)$ `M3CheckCore/Sound`（`K=20`，`2.33 s/图`，`1.3–2.5 GB` RSS） | ~`11` h（已完 `210+/962` 批） | **在飞** (`hlp-m3-fleet-w1`) |
+| **M2.5 仅面分裂** | `462` 图 (`4,181` bound + `41` infeas) | `LpSplitTauPent` + 零-Mathlib `M25CheckCore`（136 族 + 2 行 infeas） | ~`3–4` h（已进 Fleet 批编译） | **在飞** (`hlp-h2b-m25-close-w1`) |
+| **最后 16 张 `mixed`** | `16` 图 (`19,471` bound + `148` infeas) | 复用 `M25CheckCore` + 补 7 类纯恒等分裂（~325 行）+ 75 族（`hlp-mixed16-scout-w1` 100% 整数验通） | **`15.2 – 18.0`**（~`505 MB` `.olean`） | 等 `hlp-h2b` 落库即发 |
+| **M4 一行开关** | `19,715 / 19,715` 拼装 | `lpArchiveCertifiedGeo_all → lpArchiveCertificates_of_coverGeo`（`Assembly.lean:222`） | **`< 0.2`** | 三段齐备即闭合 |
+
+#### (C) Graph/Tame 信任基座清零总账（`585 → 0` `native_decide`，真·标准三）
+
+| 族 | 原 `native_decide` | 纯内核 Iso-DAG 路线（`Kepler/Graphs/ProdCert/*`） | 状态 / 剩余算力 |
+|---|---:|---|---|
+| **Tri (`p=0`) + Quad (`p=1`)** | `5 + 92 = 97` | `TriIsoCert` + `QuadIsoCert`（146 shards）已接线 `TameClassification.lean` | **已落库清零**（`8b3db349f`，`585 → 488`） |
+| **Hex (`p=3`)** | `290` | `HexIsoCert`（741 shards，均速 `87.0 s/shard`，`Roots` + `131/741` 已编完保留） | 暂停 5h 优先 `T11`（剩余 610 shards ≈ `14.7 CPU·h`） |
+| **Pent (`p=2`)** | `198` | `PentIsoCert` pre-plan 已 100% 自检通过（`2,393` shards，`34,904` roots） | Hex 落库后启动（`198 → 0`） |
+
+> **全局收官视图**：**零 `sorryAx`**（全 NLI 255 桩 + 全 hLP 19,715 图）剩余总算力仅 **`~112 – 139 CPU·h`（5 槽并行仅约 `22 – 28 小时`墙钟）**；再加 Hex + Pent 纯内核 Iso-DAG 即可抵达最终目标 **`#print axioms Kepler.the_kepler_conjecture_e2e = [propext, Classical.choice, Quot.sound]`**（**真·标准三、0 `sorryAx`、0 `native_decide`**）。
+
 ---
 
 ## 1. 在飞

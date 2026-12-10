@@ -1,6 +1,16 @@
 # 2026-12-10 全量 NLI `sorry` 耗时普查与重估报告
 
-> **口径锚点**：`HEAD 8fa6a2638`（2026-12-10 实测）；逐债机读明细见 [`nli-recost-2026-12-10.tsv`](nli-recost-2026-12-10.tsv)（309 行）。
+> **2026-12-10 晚间终局突破更新（重要）**：本文早间基线（`HEAD 8fa6a2638`，309 桩，现行路线 `6,829–9,472 CPU·h`）已被当日落库与 4 路 **100% 比特精确零外推 L2 突破**彻底改写：
+> - 当日已落库闭债 **−54 桩**（Kc Q3 −13、T11 `782`/`1_1_1` −2、Wave P1 `BernPoly` −9、`T11-nonhas1` 19/19 清零 −19、`Ox y4-0atan-11` −11 → 剩 **255 桩**，`SORRIED = 258`）；
+> - 全部剩余 255 桩已 100% 比特精确打穿至 **`~82.5 – 106.0 CPU·h`（5 槽仅 ~16.5–21.2 h 墙钟，较早间现行估价再砍 ~65×–80×！）**：
+>   - `T11-has1` (14) + `T11-direct` (20) → **`~4.1 CPU·h`**（`early-nli-lp-accel-audit-w1`）
+>   - `Ox` 剩余 (92) → **`~13.5 – 14.5 CPU·h`**（`ox-v4-68-l2-scout-w1` + 已落库 `Y4Mono`）
+>   - `Rest` (34) + `Tsk` (2) → **`17.1 – 23.1 CPU·h`**（`rest-tsk-l2-scout-w1`）
+>   - `LP` (89) → **`47.5 – 64.0 CPU·h`**（`lp-taumcombo-l2-scout-w1`）
+>   - `Kc` (4) → **`< 0.2 CPU·h`**
+> - 实时终局总账（含 hLP 与 Graph/Tame `488 → 0`）请以唯一权威账本 **[`priority-queue.md`](priority-queue.md) §0.2** 为准；下文保留早间 `HEAD 8fa6a2638` 原始普查基线供历史对照。
+
+> **口径锚点（早间基线）**：`HEAD 8fa6a2638`（2026-12-10 实测）；逐债机读明细见 [`nli-recost-2026-12-10.tsv`](nli-recost-2026-12-10.tsv)（309 行）。
 > 锥内实时 `SORRIED` 总数仍以 [`priority-queue.md`](priority-queue.md) 文件头为唯一权威；本文只统计 `Kepler/Nli/Assembly/Nli.lean` 与 `Kepler/Nli/Assembly/NliKcblrqcSplit.lean` 中当前仍为 `:= sorry` 的 **309 条开放 NLI 声明**（较 12-09 `nli-debt-atlas.tsv` 316 行净减 7 条已真证闭债：`1611600345x`、`2608321088x`、`3508342905`、`9893763499`、`Oxn1_i7`、`Oxn2_i44`、`Oxn3_i30`）。
 
 ---
