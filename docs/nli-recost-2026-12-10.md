@@ -138,3 +138,11 @@
    - `Kc` 16 原子随 hLP S4 顺手接线（**−17 条 sorry，`~1–3 h`**！）；
    - LP Top 10 `TAUMCOMBO` 批量套 `350` Route B + `TaumSlotKit`（**先啃下 LP 65% 耗时**）。
 3. **派 1 条零-Lean 侦察车道验证「`T11-nonhas1` `has-4`/`has-0` 分板单调性」**：若命中，将直接把第二大头（`1,176–1,626 h`）砍掉一大半。
+
+---
+
+## 7. ERRATA（2026-12-10，编排者；来源 `kc-16-unlock-s0-w1` 审计）
+
+- **Kc 行（§2 / §3）的「仅剩 D1 接线 + LP `4667071578`」不完整**：漏 `3862621143 side`（LP #98，`Nli.lean:5491 := sorry`，`ineq119TauVEF` 在 c≤3.01 分支两次消费）。机器事实（审计 `KC-16-UNLOCK-S0-PARTIAL`）：**13 行当前可闭**（10 Q3 r=0 + 3 Q3 False；9 个 LP 事实已证、S4 已消 htauq/hsplit）；**3 条 Q4 行全等 side**（`R0_1_2`/`R0_2_1` 再等 p3，`R0_3_1` 只需 p2）。side 闭后 14/2，side+p3 后 16/0。原文「−17 条 sorry，~1–3 h」仅对应 side 先闭的口径。
+- **`QuadIneqBridge.lean:15/29/31` 的「26 条 v10 原子」陈旧**：`quad_nonlinear_v10` 实为 **17 个 id**（HOL `lp_details.hl:33-68`；`LpGeoQuadAtoms.lean:485` 亦 17）。v10 残差 11/11 = 10 个原子（607/325/838/232/842/542/989/161/260/350）+ 1 gate（3287695934）全部已证；另 7 个 v10 早期已闭。
+- `delta_y_not_neg` 无同名 Lean 定理：Lean 侧由 `DELTA_Y_POS_4POINTS`（`LocalAuto38:1336`）承担；`QuadIneqBridge.lean:35` 的列名是陈述口径，不是缺口。
