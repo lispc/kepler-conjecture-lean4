@@ -1,0 +1,396 @@
+/-
+Kepler.Text.TaylorSecond.NLI6.Taum350B.PyAlign — lane `lp350-routeB-w1` (2026-12-10).
+Shape-generic positional fold over 59-node DAG, tags={}.
+Trust: standard three only; zero new axioms.
+-/
+import Kepler.Text.TaylorSecond.NLI6.T11Pilot.AlignKit
+import Kepler.Text.TaylorSecond.NLI6.Taum350B.Py
+
+namespace Kepler.Text.TaylorSecond.NLI6.Taum350B.PyAlign
+
+open Kepler.Text
+open Kepler.Text.TaylorSecond.NLI6.Taum350B.Py
+open Kepler.Text.TaylorSecond.Wt0Jet (QR dZero)
+open Kepler.Text.TaylorSecond.NLI6.T11Pilot
+  (PShape6 Shape6 posOkS posOkSB posOkS_of_posOkSB FoldPS FoldPS_step fStepPS nodeShape)
+
+set_option autoImplicit false
+
+def ps0 : PShape6 := ⟨⟨0, 0, 0, ⟨(0 : Int), 0⟩⟩, 0, 0⟩
+def ps1 : PShape6 := ⟨⟨1, 0, 0, dZero⟩, 0, 0⟩
+def ps2 : PShape6 := ⟨⟨1, 1, 0, dZero⟩, 0, 1⟩
+def ps3 : PShape6 := ⟨⟨1, 2, 0, dZero⟩, 0, 2⟩
+def ps4 : PShape6 := ⟨⟨1, 3, 0, dZero⟩, 0, 3⟩
+def ps5 : PShape6 := ⟨⟨1, 4, 0, dZero⟩, 0, 4⟩
+def ps6 : PShape6 := ⟨⟨1, 5, 0, dZero⟩, 0, 5⟩
+def ps7 : PShape6 := ⟨⟨4, 2, 2, dZero⟩, 4, 4⟩
+def ps8 : PShape6 := ⟨⟨4, 3, 3, dZero⟩, 4, 4⟩
+def ps9 : PShape6 := ⟨⟨4, 4, 4, dZero⟩, 4, 4⟩
+def ps10 : PShape6 := ⟨⟨0, 0, 0, ⟨(3969 : Int), 624⟩⟩, 9, 9⟩
+def ps11 : PShape6 := ⟨⟨0, 0, 0, ⟨(4 : Int), 0⟩⟩, 10, 10⟩
+def ps12 : PShape6 := ⟨⟨4, 10, 9, dZero⟩, 1, 2⟩
+def ps13 : PShape6 := ⟨⟨3, 0, 10, dZero⟩, 12, 2⟩
+def ps14 : PShape6 := ⟨⟨3, 0, 9, dZero⟩, 13, 4⟩
+def ps15 : PShape6 := ⟨⟨2, 13, 7, dZero⟩, 1, 7⟩
+def ps16 : PShape6 := ⟨⟨2, 15, 8, dZero⟩, 0, 7⟩
+def ps17 : PShape6 := ⟨⟨2, 16, 14, dZero⟩, 0, 2⟩
+def ps18 : PShape6 := ⟨⟨2, 17, 11, dZero⟩, 0, 6⟩
+def ps19 : PShape6 := ⟨⟨2, 18, 11, dZero⟩, 0, 7⟩
+def ps20 : PShape6 := ⟨⟨4, 12, 19, dZero⟩, 7, 0⟩
+def ps21 : PShape6 := ⟨⟨4, 7, 11, dZero⟩, 13, 9⟩
+def ps22 : PShape6 := ⟨⟨3, 0, 7, dZero⟩, 21, 14⟩
+def ps23 : PShape6 := ⟨⟨3, 0, 11, dZero⟩, 22, 11⟩
+def ps24 : PShape6 := ⟨⟨2, 10, 22, dZero⟩, 13, 1⟩
+def ps25 : PShape6 := ⟨⟨2, 24, 8, dZero⟩, 0, 16⟩
+def ps26 : PShape6 := ⟨⟨2, 25, 9, dZero⟩, 0, 16⟩
+def ps27 : PShape6 := ⟨⟨2, 26, 23, dZero⟩, 0, 3⟩
+def ps28 : PShape6 := ⟨⟨2, 27, 11, dZero⟩, 0, 16⟩
+def ps29 : PShape6 := ⟨⟨4, 21, 28, dZero⟩, 7, 0⟩
+def ps30 : PShape6 := ⟨⟨4, 8, 11, dZero⟩, 21, 18⟩
+def ps31 : PShape6 := ⟨⟨3, 0, 8, dZero⟩, 30, 22⟩
+def ps32 : PShape6 := ⟨⟨2, 10, 7, dZero⟩, 21, 24⟩
+def ps33 : PShape6 := ⟨⟨2, 32, 31, dZero⟩, 0, 1⟩
+def ps34 : PShape6 := ⟨⟨2, 33, 9, dZero⟩, 0, 24⟩
+def ps35 : PShape6 := ⟨⟨2, 34, 11, dZero⟩, 0, 23⟩
+def ps36 : PShape6 := ⟨⟨2, 35, 23, dZero⟩, 0, 12⟩
+def ps37 : PShape6 := ⟨⟨4, 30, 36, dZero⟩, 6, 0⟩
+def ps38 : PShape6 := ⟨⟨4, 7, 8, dZero⟩, 30, 29⟩
+def ps39 : PShape6 := ⟨⟨4, 38, 9, dZero⟩, 0, 29⟩
+def ps40 : PShape6 := ⟨⟨3, 0, 39, dZero⟩, 39, 0⟩
+def ps41 : PShape6 := ⟨⟨4, 10, 8, dZero⟩, 30, 32⟩
+def ps42 : PShape6 := ⟨⟨4, 41, 11, dZero⟩, 0, 30⟩
+def ps43 : PShape6 := ⟨⟨3, 0, 42, dZero⟩, 42, 0⟩
+def ps44 : PShape6 := ⟨⟨4, 10, 7, dZero⟩, 33, 36⟩
+def ps45 : PShape6 := ⟨⟨4, 44, 11, dZero⟩, 0, 33⟩
+def ps46 : PShape6 := ⟨⟨3, 0, 45, dZero⟩, 45, 0⟩
+def ps47 : PShape6 := ⟨⟨4, 9, 11, dZero⟩, 37, 35⟩
+def ps48 : PShape6 := ⟨⟨4, 47, 11, dZero⟩, 0, 36⟩
+def ps49 : PShape6 := ⟨⟨3, 0, 48, dZero⟩, 48, 0⟩
+def ps50 : PShape6 := ⟨⟨2, 40, 43, dZero⟩, 9, 6⟩
+def ps51 : PShape6 := ⟨⟨2, 50, 46, dZero⟩, 0, 4⟩
+def ps52 : PShape6 := ⟨⟨2, 51, 49, dZero⟩, 0, 2⟩
+def ps53 : PShape6 := ⟨⟨2, 20, 29, dZero⟩, 32, 23⟩
+def ps54 : PShape6 := ⟨⟨2, 53, 37, dZero⟩, 0, 16⟩
+def ps55 : PShape6 := ⟨⟨2, 54, 52, dZero⟩, 0, 2⟩
+def ps56 : PShape6 := ⟨⟨0, 0, 0, ⟨(98 : Int), 0⟩⟩, 55, 55⟩
+def ps57 : PShape6 := ⟨⟨3, 0, 55, dZero⟩, 56, 1⟩
+def ps58 : PShape6 := ⟨⟨2, 56, 57, dZero⟩, 1, 0⟩
+
+def sp58 : List PShape6 := [ps58]
+def sp57 : List PShape6 := [ps57, ps58]
+def sp56 : List PShape6 := [ps56, ps57, ps58]
+def sp55 : List PShape6 := [ps55, ps56, ps57, ps58]
+def sp54 : List PShape6 := [ps54, ps55, ps56, ps57, ps58]
+def sp53 : List PShape6 := [ps53, ps54, ps55, ps56, ps57, ps58]
+def sp52 : List PShape6 := [ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp51 : List PShape6 := [ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp50 : List PShape6 := [ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp49 : List PShape6 := [ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp48 : List PShape6 := [ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp47 : List PShape6 := [ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp46 : List PShape6 := [ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp45 : List PShape6 := [ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp44 : List PShape6 := [ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp43 : List PShape6 := [ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp42 : List PShape6 := [ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp41 : List PShape6 := [ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp40 : List PShape6 := [ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp39 : List PShape6 := [ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp38 : List PShape6 := [ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp37 : List PShape6 := [ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp36 : List PShape6 := [ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp35 : List PShape6 := [ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp34 : List PShape6 := [ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp33 : List PShape6 := [ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp32 : List PShape6 := [ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp31 : List PShape6 := [ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp30 : List PShape6 := [ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp29 : List PShape6 := [ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp28 : List PShape6 := [ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp27 : List PShape6 := [ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp26 : List PShape6 := [ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp25 : List PShape6 := [ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp24 : List PShape6 := [ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp23 : List PShape6 := [ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp22 : List PShape6 := [ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp21 : List PShape6 := [ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp20 : List PShape6 := [ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp19 : List PShape6 := [ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp18 : List PShape6 := [ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp17 : List PShape6 := [ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp16 : List PShape6 := [ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp15 : List PShape6 := [ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp14 : List PShape6 := [ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp13 : List PShape6 := [ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp12 : List PShape6 := [ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp11 : List PShape6 := [ps11, ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp10 : List PShape6 := [ps10, ps11, ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp9 : List PShape6 := [ps9, ps10, ps11, ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp8 : List PShape6 := [ps8, ps9, ps10, ps11, ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp7 : List PShape6 := [ps7, ps8, ps9, ps10, ps11, ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp6 : List PShape6 := [ps6, ps7, ps8, ps9, ps10, ps11, ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp5 : List PShape6 := [ps5, ps6, ps7, ps8, ps9, ps10, ps11, ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp4 : List PShape6 := [ps4, ps5, ps6, ps7, ps8, ps9, ps10, ps11, ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp3 : List PShape6 := [ps3, ps4, ps5, ps6, ps7, ps8, ps9, ps10, ps11, ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp2 : List PShape6 := [ps2, ps3, ps4, ps5, ps6, ps7, ps8, ps9, ps10, ps11, ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp1 : List PShape6 := [ps1, ps2, ps3, ps4, ps5, ps6, ps7, ps8, ps9, ps10, ps11, ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+def sp0 : List PShape6 := [ps0, ps1, ps2, ps3, ps4, ps5, ps6, ps7, ps8, ps9, ps10, ps11, ps12, ps13, ps14, ps15, ps16, ps17, ps18, ps19, ps20, ps21, ps22, ps23, ps24, ps25, ps26, ps27, ps28, ps29, ps30, ps31, ps32, ps33, ps34, ps35, ps36, ps37, ps38, ps39, ps40, ps41, ps42, ps43, ps44, ps45, ps46, ps47, ps48, ps49, ps50, ps51, ps52, ps53, ps54, ps55, ps56, ps57, ps58]
+
+def templateShapes : List Shape6 := sp0.map PShape6.src
+theorem hposB : posOkSB 0 sp0 = true := by decide +kernel
+theorem hpos : posOkS 0 sp0 := posOkS_of_posOkSB 0 sp0 hposB
+
+noncomputable def fTail : List ((Fin 6 → ℝ) → ℝ) := [f57, f56, f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0]
+
+theorem hstp0 : fStepPS [] ps0 = some f0 := rfl
+theorem hstp1 : fStepPS [f0] ps1 = some f1 := rfl
+theorem hstp2 : fStepPS [f1, f0] ps2 = some f2 := rfl
+theorem hstp3 : fStepPS [f2, f1, f0] ps3 = some f3 := rfl
+theorem hstp4 : fStepPS [f3, f2, f1, f0] ps4 = some f4 := rfl
+theorem hstp5 : fStepPS [f4, f3, f2, f1, f0] ps5 = some f5 := rfl
+theorem hstp6 : fStepPS [f5, f4, f3, f2, f1, f0] ps6 = some f6 := rfl
+theorem hstp7 : fStepPS [f6, f5, f4, f3, f2, f1, f0] ps7 = some f7 := rfl
+theorem hstp8 : fStepPS [f7, f6, f5, f4, f3, f2, f1, f0] ps8 = some f8 := rfl
+theorem hstp9 : fStepPS [f8, f7, f6, f5, f4, f3, f2, f1, f0] ps9 = some f9 := rfl
+theorem hstp10 : fStepPS [f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps10 = some f10 := rfl
+theorem hstp11 : fStepPS [f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps11 = some f11 := rfl
+theorem hstp12 : fStepPS [f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps12 = some f12 := rfl
+theorem hstp13 : fStepPS [f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps13 = some f13 := rfl
+theorem hstp14 : fStepPS [f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps14 = some f14 := rfl
+theorem hstp15 : fStepPS [f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps15 = some f15 := rfl
+theorem hstp16 : fStepPS [f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps16 = some f16 := rfl
+theorem hstp17 : fStepPS [f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps17 = some f17 := rfl
+theorem hstp18 : fStepPS [f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps18 = some f18 := rfl
+theorem hstp19 : fStepPS [f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps19 = some f19 := rfl
+theorem hstp20 : fStepPS [f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps20 = some f20 := rfl
+theorem hstp21 : fStepPS [f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps21 = some f21 := rfl
+theorem hstp22 : fStepPS [f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps22 = some f22 := rfl
+theorem hstp23 : fStepPS [f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps23 = some f23 := rfl
+theorem hstp24 : fStepPS [f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps24 = some f24 := rfl
+theorem hstp25 : fStepPS [f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps25 = some f25 := rfl
+theorem hstp26 : fStepPS [f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps26 = some f26 := rfl
+theorem hstp27 : fStepPS [f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps27 = some f27 := rfl
+theorem hstp28 : fStepPS [f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps28 = some f28 := rfl
+theorem hstp29 : fStepPS [f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps29 = some f29 := rfl
+theorem hstp30 : fStepPS [f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps30 = some f30 := rfl
+theorem hstp31 : fStepPS [f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps31 = some f31 := rfl
+theorem hstp32 : fStepPS [f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps32 = some f32 := rfl
+theorem hstp33 : fStepPS [f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps33 = some f33 := rfl
+theorem hstp34 : fStepPS [f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps34 = some f34 := rfl
+theorem hstp35 : fStepPS [f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps35 = some f35 := rfl
+theorem hstp36 : fStepPS [f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps36 = some f36 := rfl
+theorem hstp37 : fStepPS [f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps37 = some f37 := rfl
+theorem hstp38 : fStepPS [f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps38 = some f38 := rfl
+theorem hstp39 : fStepPS [f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps39 = some f39 := rfl
+theorem hstp40 : fStepPS [f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps40 = some f40 := rfl
+theorem hstp41 : fStepPS [f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps41 = some f41 := rfl
+theorem hstp42 : fStepPS [f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps42 = some f42 := rfl
+theorem hstp43 : fStepPS [f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps43 = some f43 := rfl
+theorem hstp44 : fStepPS [f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps44 = some f44 := rfl
+theorem hstp45 : fStepPS [f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps45 = some f45 := rfl
+theorem hstp46 : fStepPS [f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps46 = some f46 := rfl
+theorem hstp47 : fStepPS [f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps47 = some f47 := rfl
+theorem hstp48 : fStepPS [f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps48 = some f48 := rfl
+theorem hstp49 : fStepPS [f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps49 = some f49 := rfl
+theorem hstp50 : fStepPS [f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps50 = some f50 := rfl
+theorem hstp51 : fStepPS [f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps51 = some f51 := rfl
+theorem hstp52 : fStepPS [f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps52 = some f52 := rfl
+theorem hstp53 : fStepPS [f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps53 = some f53 := rfl
+theorem hstp54 : fStepPS [f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps54 = some f54 := rfl
+theorem hstp55 : fStepPS [f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps55 = some f55 := rfl
+theorem hstp56 : fStepPS [f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps56 = some f56 := rfl
+theorem hstp57 : fStepPS [f56, f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps57 = some f57 := rfl
+theorem hstp58 : fStepPS [f57, f56, f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ps58 = some f58 := rfl
+
+theorem g0 : FoldPS fStepPS sp0 [] = FoldPS fStepPS sp1 [f0] :=
+  FoldPS_step fStepPS ps0 sp1 [] f0 hstp0
+theorem g1 : FoldPS fStepPS sp1 [f0] = FoldPS fStepPS sp2 [f1, f0] :=
+  FoldPS_step fStepPS ps1 sp2 [f0] f1 hstp1
+theorem g2 : FoldPS fStepPS sp2 [f1, f0] = FoldPS fStepPS sp3 [f2, f1, f0] :=
+  FoldPS_step fStepPS ps2 sp3 [f1, f0] f2 hstp2
+theorem g3 : FoldPS fStepPS sp3 [f2, f1, f0] = FoldPS fStepPS sp4 [f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps3 sp4 [f2, f1, f0] f3 hstp3
+theorem g4 : FoldPS fStepPS sp4 [f3, f2, f1, f0] = FoldPS fStepPS sp5 [f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps4 sp5 [f3, f2, f1, f0] f4 hstp4
+theorem g5 : FoldPS fStepPS sp5 [f4, f3, f2, f1, f0] = FoldPS fStepPS sp6 [f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps5 sp6 [f4, f3, f2, f1, f0] f5 hstp5
+theorem g6 : FoldPS fStepPS sp6 [f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp7 [f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps6 sp7 [f5, f4, f3, f2, f1, f0] f6 hstp6
+theorem g7 : FoldPS fStepPS sp7 [f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp8 [f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps7 sp8 [f6, f5, f4, f3, f2, f1, f0] f7 hstp7
+theorem g8 : FoldPS fStepPS sp8 [f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp9 [f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps8 sp9 [f7, f6, f5, f4, f3, f2, f1, f0] f8 hstp8
+theorem g9 : FoldPS fStepPS sp9 [f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp10 [f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps9 sp10 [f8, f7, f6, f5, f4, f3, f2, f1, f0] f9 hstp9
+theorem g10 : FoldPS fStepPS sp10 [f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp11 [f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps10 sp11 [f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f10 hstp10
+theorem g11 : FoldPS fStepPS sp11 [f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp12 [f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps11 sp12 [f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f11 hstp11
+theorem g12 : FoldPS fStepPS sp12 [f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp13 [f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps12 sp13 [f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f12 hstp12
+theorem g13 : FoldPS fStepPS sp13 [f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp14 [f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps13 sp14 [f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f13 hstp13
+theorem g14 : FoldPS fStepPS sp14 [f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp15 [f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps14 sp15 [f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f14 hstp14
+theorem g15 : FoldPS fStepPS sp15 [f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp16 [f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps15 sp16 [f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f15 hstp15
+theorem g16 : FoldPS fStepPS sp16 [f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp17 [f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps16 sp17 [f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f16 hstp16
+theorem g17 : FoldPS fStepPS sp17 [f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp18 [f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps17 sp18 [f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f17 hstp17
+theorem g18 : FoldPS fStepPS sp18 [f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp19 [f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps18 sp19 [f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f18 hstp18
+theorem g19 : FoldPS fStepPS sp19 [f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp20 [f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps19 sp20 [f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f19 hstp19
+theorem g20 : FoldPS fStepPS sp20 [f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp21 [f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps20 sp21 [f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f20 hstp20
+theorem g21 : FoldPS fStepPS sp21 [f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp22 [f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps21 sp22 [f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f21 hstp21
+theorem g22 : FoldPS fStepPS sp22 [f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp23 [f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps22 sp23 [f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f22 hstp22
+theorem g23 : FoldPS fStepPS sp23 [f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp24 [f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps23 sp24 [f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f23 hstp23
+theorem g24 : FoldPS fStepPS sp24 [f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp25 [f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps24 sp25 [f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f24 hstp24
+theorem g25 : FoldPS fStepPS sp25 [f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp26 [f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps25 sp26 [f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f25 hstp25
+theorem g26 : FoldPS fStepPS sp26 [f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp27 [f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps26 sp27 [f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f26 hstp26
+theorem g27 : FoldPS fStepPS sp27 [f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp28 [f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps27 sp28 [f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f27 hstp27
+theorem g28 : FoldPS fStepPS sp28 [f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp29 [f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps28 sp29 [f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f28 hstp28
+theorem g29 : FoldPS fStepPS sp29 [f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp30 [f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps29 sp30 [f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f29 hstp29
+theorem g30 : FoldPS fStepPS sp30 [f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp31 [f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps30 sp31 [f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f30 hstp30
+theorem g31 : FoldPS fStepPS sp31 [f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp32 [f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps31 sp32 [f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f31 hstp31
+theorem g32 : FoldPS fStepPS sp32 [f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp33 [f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps32 sp33 [f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f32 hstp32
+theorem g33 : FoldPS fStepPS sp33 [f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp34 [f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps33 sp34 [f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f33 hstp33
+theorem g34 : FoldPS fStepPS sp34 [f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp35 [f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps34 sp35 [f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f34 hstp34
+theorem g35 : FoldPS fStepPS sp35 [f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp36 [f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps35 sp36 [f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f35 hstp35
+theorem g36 : FoldPS fStepPS sp36 [f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp37 [f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps36 sp37 [f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f36 hstp36
+theorem g37 : FoldPS fStepPS sp37 [f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp38 [f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps37 sp38 [f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f37 hstp37
+theorem g38 : FoldPS fStepPS sp38 [f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp39 [f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps38 sp39 [f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f38 hstp38
+theorem g39 : FoldPS fStepPS sp39 [f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp40 [f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps39 sp40 [f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f39 hstp39
+theorem g40 : FoldPS fStepPS sp40 [f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp41 [f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps40 sp41 [f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f40 hstp40
+theorem g41 : FoldPS fStepPS sp41 [f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp42 [f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps41 sp42 [f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f41 hstp41
+theorem g42 : FoldPS fStepPS sp42 [f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp43 [f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps42 sp43 [f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f42 hstp42
+theorem g43 : FoldPS fStepPS sp43 [f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp44 [f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps43 sp44 [f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f43 hstp43
+theorem g44 : FoldPS fStepPS sp44 [f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp45 [f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps44 sp45 [f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f44 hstp44
+theorem g45 : FoldPS fStepPS sp45 [f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp46 [f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps45 sp46 [f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f45 hstp45
+theorem g46 : FoldPS fStepPS sp46 [f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp47 [f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps46 sp47 [f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f46 hstp46
+theorem g47 : FoldPS fStepPS sp47 [f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp48 [f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps47 sp48 [f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f47 hstp47
+theorem g48 : FoldPS fStepPS sp48 [f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp49 [f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps48 sp49 [f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f48 hstp48
+theorem g49 : FoldPS fStepPS sp49 [f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp50 [f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps49 sp50 [f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f49 hstp49
+theorem g50 : FoldPS fStepPS sp50 [f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp51 [f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps50 sp51 [f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f50 hstp50
+theorem g51 : FoldPS fStepPS sp51 [f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp52 [f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps51 sp52 [f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f51 hstp51
+theorem g52 : FoldPS fStepPS sp52 [f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp53 [f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps52 sp53 [f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f52 hstp52
+theorem g53 : FoldPS fStepPS sp53 [f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp54 [f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps53 sp54 [f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f53 hstp53
+theorem g54 : FoldPS fStepPS sp54 [f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp55 [f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps54 sp55 [f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f54 hstp54
+theorem g55 : FoldPS fStepPS sp55 [f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp56 [f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps55 sp56 [f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f55 hstp55
+theorem g56 : FoldPS fStepPS sp56 [f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp57 [f56, f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps56 sp57 [f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f56 hstp56
+theorem g57 : FoldPS fStepPS sp57 [f56, f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS sp58 [f57, f56, f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps57 sp58 [f56, f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f57 hstp57
+theorem g58 : FoldPS fStepPS sp58 [f57, f56, f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] = FoldPS fStepPS [] [f58, f57, f56, f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] :=
+  FoldPS_step fStepPS ps58 [] [f57, f56, f55, f54, f53, f52, f51, f50, f49, f48, f47, f46, f45, f44, f43, f42, f41, f40, f39, f38, f37, f36, f35, f34, f33, f32, f31, f30, f29, f28, f27, f26, f25, f24, f23, f22, f21, f20, f19, f18, f17, f16, f15, f14, f13, f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] f58 hstp58
+theorem hfoldPS : FoldPS fStepPS sp0 [] = some (f58 :: fTail) := by
+  have h_t0_1_3 := Eq.trans g1 g2
+  have h_t0_0_3 := Eq.trans g0 h_t0_1_3
+  have h_t0_3_5 := Eq.trans g3 g4
+  have h_t0_5_7 := Eq.trans g5 g6
+  have h_t0_3_7 := Eq.trans h_t0_3_5 h_t0_5_7
+  have h_t0_0_7 := Eq.trans h_t0_0_3 h_t0_3_7
+  have h_t0_8_10 := Eq.trans g8 g9
+  have h_t0_7_10 := Eq.trans g7 h_t0_8_10
+  have h_t0_10_12 := Eq.trans g10 g11
+  have h_t0_12_14 := Eq.trans g12 g13
+  have h_t0_10_14 := Eq.trans h_t0_10_12 h_t0_12_14
+  have h_t0_7_14 := Eq.trans h_t0_7_10 h_t0_10_14
+  have h_t0_0_14 := Eq.trans h_t0_0_7 h_t0_7_14
+  have h_t0_15_17 := Eq.trans g15 g16
+  have h_t0_14_17 := Eq.trans g14 h_t0_15_17
+  have h_t0_17_19 := Eq.trans g17 g18
+  have h_t0_19_21 := Eq.trans g19 g20
+  have h_t0_17_21 := Eq.trans h_t0_17_19 h_t0_19_21
+  have h_t0_14_21 := Eq.trans h_t0_14_17 h_t0_17_21
+  have h_t0_21_23 := Eq.trans g21 g22
+  have h_t0_23_25 := Eq.trans g23 g24
+  have h_t0_21_25 := Eq.trans h_t0_21_23 h_t0_23_25
+  have h_t0_25_27 := Eq.trans g25 g26
+  have h_t0_27_29 := Eq.trans g27 g28
+  have h_t0_25_29 := Eq.trans h_t0_25_27 h_t0_27_29
+  have h_t0_21_29 := Eq.trans h_t0_21_25 h_t0_25_29
+  have h_t0_14_29 := Eq.trans h_t0_14_21 h_t0_21_29
+  have h_t0_0_29 := Eq.trans h_t0_0_14 h_t0_14_29
+  have h_t0_30_32 := Eq.trans g30 g31
+  have h_t0_29_32 := Eq.trans g29 h_t0_30_32
+  have h_t0_32_34 := Eq.trans g32 g33
+  have h_t0_34_36 := Eq.trans g34 g35
+  have h_t0_32_36 := Eq.trans h_t0_32_34 h_t0_34_36
+  have h_t0_29_36 := Eq.trans h_t0_29_32 h_t0_32_36
+  have h_t0_36_38 := Eq.trans g36 g37
+  have h_t0_38_40 := Eq.trans g38 g39
+  have h_t0_36_40 := Eq.trans h_t0_36_38 h_t0_38_40
+  have h_t0_40_42 := Eq.trans g40 g41
+  have h_t0_42_44 := Eq.trans g42 g43
+  have h_t0_40_44 := Eq.trans h_t0_40_42 h_t0_42_44
+  have h_t0_36_44 := Eq.trans h_t0_36_40 h_t0_40_44
+  have h_t0_29_44 := Eq.trans h_t0_29_36 h_t0_36_44
+  have h_t0_45_47 := Eq.trans g45 g46
+  have h_t0_44_47 := Eq.trans g44 h_t0_45_47
+  have h_t0_47_49 := Eq.trans g47 g48
+  have h_t0_49_51 := Eq.trans g49 g50
+  have h_t0_47_51 := Eq.trans h_t0_47_49 h_t0_49_51
+  have h_t0_44_51 := Eq.trans h_t0_44_47 h_t0_47_51
+  have h_t0_51_53 := Eq.trans g51 g52
+  have h_t0_53_55 := Eq.trans g53 g54
+  have h_t0_51_55 := Eq.trans h_t0_51_53 h_t0_53_55
+  have h_t0_55_57 := Eq.trans g55 g56
+  have h_t0_57_59 := Eq.trans g57 g58
+  have h_t0_55_59 := Eq.trans h_t0_55_57 h_t0_57_59
+  have h_t0_51_59 := Eq.trans h_t0_51_55 h_t0_55_59
+  have h_t0_44_59 := Eq.trans h_t0_44_51 h_t0_51_59
+  have h_t0_29_59 := Eq.trans h_t0_29_44 h_t0_44_59
+  have h_t0_0_59 := Eq.trans h_t0_0_29 h_t0_29_59
+  exact h_t0_0_59
+
+theorem leaf_target_pos (cert : NLICert6) (ctx : NLCtx cert)
+    (hchk : checkNLI6 T11Pilot.preC cert = true)
+    (hshape : cert.nodes.map nodeShape = templateShapes) :
+    ∀ x ∈ ctx.D, 0 < PyTarget x := by
+  have h := T11Pilot.leaf_ff_pos cert ctx hchk sp0 hshape hpos f58 fTail hfoldPS
+  intro x hx
+  have hf := congrFun PyCert_eq_target x
+  rw [← hf]
+  exact h x hx
+
+#print axioms leaf_target_pos
+
+end Kepler.Text.TaylorSecond.NLI6.Taum350B.PyAlign

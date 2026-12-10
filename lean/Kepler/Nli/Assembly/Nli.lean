@@ -159,6 +159,7 @@ import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root325res  -- 3253650737 纯多�
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.RootGateres  -- 3287695934 gate 纯多项式 5D 证书（lp-v10-residual-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.Taum161.StmtBridge  -- 1611600345x halfatn 4D 证书（taum-kit-b-goref-w1，2026-12-10）
 import Kepler.Text.TaylorSecond.NLI6.Taum260.StmtBridge  -- 2608321088x halfatn 5D 证书（taum-kit-b-goref-w1，2026-12-10）
+import Kepler.Text.TaylorSecond.NLI6.Taum350B.StmtBridge  -- 3508342905 Route B 976 叶证书（lp350-routeB-w1，2026-12-10）
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root838res  -- 8384429938 双条件 6D 空性树（lp-v10-residual-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root232res  -- 2327525027 双条件 6D 树（lp-v10-residual-w1，2026-12-09）
 import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root842res  -- 8425800388 单目标 6D 树（lp-v10-residual-w1，2026-12-09）
@@ -5556,7 +5557,10 @@ theorem nliLp_2327525027 : CertifiedIneqHolds "2327525027" := by
   exact Kepler.Text.TaylorSecond.NLI6.LP829Res.lp232_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[111]）。 -/
-theorem nliLp_3508342905 : CertifiedIneqHolds "3508342905" := sorry
+theorem nliLp_3508342905 : CertifiedIneqHolds "3508342905" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "3508342905" ∈ lpIneqIds)]
+  exact Kepler.Text.TaylorSecond.NLI6.Taum350B.lpIneqStatement_111_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[112]）。 -/
 theorem nliLp_5429228381 : CertifiedIneqHolds "5429228381" := by
