@@ -21,12 +21,12 @@
 -/
 
 import Kepler.Text.TameSpine.Reduction3CoreSplitNormal
-import Kepler.Text.Reduction5Ml1Leaves
+import Kepler.Text.Tame.Reduction.Reduction5Ml1Leaves
 import Kepler.Text.TameSpine.JcajyduAqLeaf12B
-import Kepler.Text.Reduction4Subseg8
-import Kepler.Text.Reduction3DefsAssumptionInst
-import Kepler.Text.MoreLemma2Island2
-import Kepler.Text.MoreLemma2Island3
+import Kepler.Text.Tame.Reduction.Reduction4Subseg8
+import Kepler.Text.Tame.Reduction.Reduction3DefsAssumptionInst
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island2
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island3
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

@@ -21,20 +21,20 @@
 -/
 
 import Kepler.Text.TameSpine.Reduction3J5CorePartsWiring
-import Kepler.Text.Reduction5TwelveT
+import Kepler.Text.Tame.Reduction.Reduction5TwelveT
 import Kepler.Text.TameSpine.JcajyduBetwnBase
 import Kepler.Text.TameSpine.Reduction3J5ZTranMeF
 import Kepler.Text.TameSpine.Reduction3J5IndexfSizeZTranPre
 import Kepler.Text.TameSpine.Reduction3J5PowerCorePublic
 import Kepler.Text.TameSpine.JcajyduRed2Tav2
-import Kepler.Text.MoreLemma2Naming
-import Kepler.Text.MoreLemma2Island1
-import Kepler.Text.MoreLemma2Island2
-import Kepler.Text.MoreLemma2Island3
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Naming
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island1
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island2
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island3
 import Kepler.Text.TameLp
-import Kepler.Text.Reduction4
-import Kepler.Text.Reduction3Thm6B
-import Kepler.Text.MoreLemma2a23
+import Kepler.Text.Tame.Reduction.Reduction4
+import Kepler.Text.Tame.Reduction.Reduction3Thm6B
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2a23
 import Kepler.Text.ListKit
 
 set_option autoImplicit false

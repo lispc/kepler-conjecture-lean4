@@ -37,7 +37,7 @@
 import Kepler.Text.TameSpine.Reduction3Kbwpbhq1
 import Kepler.Text.TameSpine.Reduction3PnxvwfsChain
 import Kepler.Text.TameSpine.ChainTav2Interface
-import Kepler.Text.Reduction5
+import Kepler.Text.Tame.Reduction.Reduction5
 
 set_option autoImplicit false
 

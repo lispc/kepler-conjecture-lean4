@@ -50,8 +50,8 @@
 
 import Kepler.Text.TameSpine.Reduction3Pnxvwfs
 import Kepler.Text.TameSpine.Reduction3ChainTower
-import Kepler.Text.ChainSpineBridge
-import Kepler.Text.ChainBridgeParts
+import Kepler.Text.Tame.Chain.ChainSpineBridge
+import Kepler.Text.Tame.Chain.ChainBridgeParts
 
 set_option autoImplicit false
 

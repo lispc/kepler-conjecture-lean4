@@ -34,12 +34,12 @@
   主仓 tracked 零改动（本文件经 patch 交付）。
 -/
 
-import Kepler.Text.Reduction5K5
-import Kepler.Text.Reduction5J5NotNextCore
-import Kepler.Text.Reduction5J5NotNextCore0I
-import Kepler.Text.Reduction5J5Termination
-import Kepler.Text.Reduction5J7W4
-import Kepler.Text.Reduction3DefsAssumptionInst
+import Kepler.Text.Tame.Reduction.Reduction5K5
+import Kepler.Text.Tame.Reduction.Reduction5J5NotNextCore
+import Kepler.Text.Tame.Reduction.Reduction5J5NotNextCore0I
+import Kepler.Text.Tame.Reduction.Reduction5J5Termination
+import Kepler.Text.Tame.Reduction.Reduction5J7W4
+import Kepler.Text.Tame.Reduction.Reduction3DefsAssumptionInst
 import Kepler.Text.TameSpine.JcajyduShell
 import Kepler.Text.TameSpine.JcajyduRed5Top
 import Kepler.Text.TameSpine.JcajyduOfNum

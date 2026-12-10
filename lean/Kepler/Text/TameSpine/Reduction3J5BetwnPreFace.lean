@@ -34,11 +34,11 @@ import Kepler.Text.TameSpine.Reduction3J5ZTranMeF
 import Kepler.Text.TameSpine.JcajyduRed2Tav2
 import Kepler.Text.TameSpine.TameList3
 import Kepler.Text.TameSpine.TameList59
-import Kepler.Text.PwssratFace
-import Kepler.Text.Reduction3Thm6B
-import Kepler.Text.Reduction4
-import Kepler.Text.MoreLemma2a23
-import Kepler.Text.MoreLemma2Island1
+import Kepler.Text.Tame.Pwssrat.PwssratFace
+import Kepler.Text.Tame.Reduction.Reduction3Thm6B
+import Kepler.Text.Tame.Reduction.Reduction4
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2a23
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island1
 import Kepler.Text.ListKit
 
 set_option autoImplicit false

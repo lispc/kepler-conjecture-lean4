@@ -28,7 +28,7 @@
 -/
 
 import Kepler.Text.TameSpine.Reduction3LnrxInductionSpine
-import Kepler.Text.ChainBridgeParts
+import Kepler.Text.Tame.Chain.ChainBridgeParts
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

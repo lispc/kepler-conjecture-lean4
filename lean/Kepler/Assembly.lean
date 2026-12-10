@@ -46,14 +46,14 @@ import Kepler.Nli.Banks.Rest.NliBanks3
 import Kepler.Nli.Banks.Rest.NliBanks4
 import Kepler.Nli.Banks.Rest.NliBanks5
 import Kepler.Nli.Banks.Rest.NliBanks8
-import Kepler.Text.TameCorrMain
+import Kepler.Text.Tame.Corr.TameCorrMain
 import Kepler.Nli.Kernels.Gamma4.Gamma4Feed
 import Kepler.Text.Hypermap
 import Kepler.Text.ContraFan
 import Kepler.Text.LocalAuto16
 -- J5-9 会师（2026-11-11）：`jcajydu` 接口占位填证——Reduction5 侧
 -- `jcajyduReduction5`（U 段 + K 链 + D1 全链真证，标准三零未证公理）。
-import Kepler.Text.Reduction5J5JcajyduFinal
+import Kepler.Text.Tame.Reduction.Reduction5J5JcajyduFinal
 -- la1concl-reroute（2026-10，lane la1concl-reroute-w1；施工图
 -- la1reroute-w1）：LocalConcl 装配层进 e2e 锥——(c1) 上移装配点。本文件两个
 -- 消费点（linearProgrammingResults / textCapstone）改引
@@ -62,7 +62,7 @@ import Kepler.Text.Reduction5J5JcajyduFinal
 -- 债随证明项流动）。无环：全树零 LocalConcl importer + 模块闭包
 -- 计算（la1reroute-w1 §1.2）。
 import Kepler.Text.LocalConcl
-import Kepler.Text.PackingConcl
+import Kepler.Text.Packing.PackConcl
 import Kepler.Nli.Banks.Tsk.PackIneqBiefjhuClose
 -- TSKAJXY-XLLIPLS 全盒装配落地（tskasm-land-w1，2026-11-18）：`packIneqTskXLLIPLS`
 --（6,612 叶证书树 + PosTree 覆盖树，全标准三）闭合下方 `nliTskXLLIPLS`。

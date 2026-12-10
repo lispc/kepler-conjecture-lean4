@@ -16,9 +16,9 @@
   纪律：零公理、零占位证明、零反射式判定；主仓 tracked 零写入。
 -/
 
-import Kepler.Text.Reduction5BetwnBase
-import Kepler.Text.ChainListsL2
-import Kepler.Text.MoreLemma2Island3
+import Kepler.Text.Tame.Reduction.Reduction5BetwnBase
+import Kepler.Text.Tame.Chain.ChainListsL2
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island3
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

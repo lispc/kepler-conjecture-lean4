@@ -21,8 +21,8 @@ import Kepler.Text.TameSpine.Reduction3KbwpbhqCases2
 import Kepler.Text.TameSpine.Reduction3KbwpbhqBetwn
 import Kepler.Text.TameSpine.Reduction3PnxvwfsChain
 import Kepler.Text.TameSpine.Reduction3ChainFinalBridge
-import Kepler.Text.Reduction3Thm6B
-import Kepler.Text.Reduction4
+import Kepler.Text.Tame.Reduction.Reduction3Thm6B
+import Kepler.Text.Tame.Reduction.Reduction4
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

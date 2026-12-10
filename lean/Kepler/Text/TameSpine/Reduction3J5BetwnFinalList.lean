@@ -9,7 +9,7 @@
 -/
 
 import Kepler.Text.TameSpine.JcajyduBetwnRot
-import Kepler.Text.Reduction5BetwnBase
+import Kepler.Text.Tame.Reduction.Reduction5BetwnBase
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

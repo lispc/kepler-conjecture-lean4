@@ -14,7 +14,7 @@
 
 import Kepler.Text.TameSpine.Reduction3J5IndexfYltSizel
 import Kepler.Text.TameSpine.Reduction3J5PowerCoreFace
-import Kepler.Text.Reduction4
+import Kepler.Text.Tame.Reduction.Reduction4
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

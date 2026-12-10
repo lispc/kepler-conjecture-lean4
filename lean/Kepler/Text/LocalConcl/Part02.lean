@@ -8,7 +8,7 @@ import Kepler.Text.LocalAuto4
 import Kepler.Text.LocalAuto11
 import Kepler.Text.LocalAuto8
 import Kepler.Text.LocalAuto12
-import Kepler.Text.LocalAuto13
+import Kepler.Text.Local.Yxionxl2
 import Kepler.Text.LocalAuto14
 import Kepler.Text.LocalAuto15
 import Kepler.Text.LocalAuto16
@@ -25,18 +25,18 @@ import Kepler.Text.LocalAuto26
 import Kepler.Text.LocalAuto27
 import Kepler.Text.LocalAuto28
 import Kepler.Text.LocalAuto29
-import Kepler.Text.LocalAuto30
+import Kepler.Text.Local.Uaghhbm
 import Kepler.Text.LocalAuto31
-import Kepler.Text.LocalAuto32
+import Kepler.Text.Local.Miqmcsn
 import Kepler.Text.LocalAuto33
 import Kepler.Text.LocalAuto34
 import Kepler.Text.LocalAuto35
 import Kepler.Text.LocalAuto36
 import Kepler.Text.LocalAuto37
 import Kepler.Text.LocalAuto38
-import Kepler.Text.VasMasterKit
-import Kepler.Text.VasTuaKit
-import Kepler.Text.YebwjngKit
+import Kepler.Text.Local.Vasyyau.VasMasterKit
+import Kepler.Text.Local.Vasyyau.VasTuaKit
+import Kepler.Text.Local.Vasyyau.YebwjngKit
 import Mathlib
 
 import Kepler.Text.LocalConcl.Part01

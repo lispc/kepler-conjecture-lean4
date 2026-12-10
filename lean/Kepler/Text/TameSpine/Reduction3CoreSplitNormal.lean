@@ -21,10 +21,10 @@
   **纪律**：零 axiom/sorry/admit/native_decide；本节零 parts 依赖。
 -/
 
-import Kepler.Text.Reduction5BetwnBase
+import Kepler.Text.Tame.Reduction.Reduction5BetwnBase
 import Kepler.Text.TameLp
-import Kepler.Text.Reduction4
-import Kepler.Text.Reduction4Subseg3
+import Kepler.Text.Tame.Reduction.Reduction4
+import Kepler.Text.Tame.Reduction.Reduction4Subseg3
 import Kepler.Text.TameSpine.TameList70
 import Kepler.Text.TameSpine.TameList3
 import Kepler.Text.TameSpine.TameList53
@@ -41,8 +41,8 @@ import Kepler.Text.TameSpine.JcajyduAqLeaf12I
 import Kepler.Text.TameSpine.JcajyduAqLeaf12J
 import Kepler.Text.TameSpine.JcajyduAqLeaf12T
 import Kepler.Text.TameSpine.JcajyduBetwnBase
-import Kepler.Text.MoreLemma2Island1
-import Kepler.Text.Reduction3Thm6B
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island1
+import Kepler.Text.Tame.Reduction.Reduction3Thm6B
 import Kepler.Text.TameSpine.JcajyduAqSnd
 import Kepler.Text.TameSpine.JcajyduAqLeaf8W0
 import Kepler.Text.TameSpine.JcajyduAqLeaf12A

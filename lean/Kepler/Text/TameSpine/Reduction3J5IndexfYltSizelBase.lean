@@ -14,13 +14,13 @@
 -/
 
 import Kepler.Text.TameSpine.Reduction3J5PowerCoreFace
-import Kepler.Text.MoreLemma2a23
-import Kepler.Text.MoreLemma2Island1
-import Kepler.Text.MoreLemma2Island2
-import Kepler.Text.MoreLemma2Island3
-import Kepler.Text.MoreLemma2PartsFst
-import Kepler.Text.MoreLemma2QuotientAlt
-import Kepler.Text.ChainBridgeParts
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2a23
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island1
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island2
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island3
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2PartsFst
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2QuotientAlt
+import Kepler.Text.Tame.Chain.ChainBridgeParts
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

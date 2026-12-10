@@ -1,8 +1,8 @@
 # Kepler.Text ↔ HOL Light Flyspeck 双向索引与重构地图
 
-> **GENERATED** — 由 `python3 scripts/gen_text_hol_index.py` 生成（实测 `fe797e0dd`，2026-12-10）。机读全表见 [`text-hol-index.tsv`](text-hol-index.tsv)。
+> **GENERATED** — 由 `python3 scripts/gen_text_hol_index.py` 生成（实测 `6388e29d0`，2026-12-10）。机读全表见 [`text-hol-index.tsv`](text-hol-index.tsv)。
 
-覆盖 `Kepler.TextCapstone` 闭包内全部 **798** 个 `Kepler.Text.*` 模块（共 **612,478** 行、**19,545** 条声明；其中 **645** 个模块已自动关联到具体 HOL `.hl` 文件；完整 `TextCapstone` 闭包为 886 模块，其余 88 个在 `Graphs`/`Interval`/`Geom`/`Assembly`/`Statement`/`Nli`）。
+覆盖 `Kepler.TextCapstone` 闭包内全部 **798** 个 `Kepler.Text.*` 模块（共 **612,488** 行、**19,545** 条声明；其中 **645** 个模块已自动关联到具体 HOL `.hl` 文件；完整 `TextCapstone` 闭包为 886 模块，其余 88 个在 `Graphs`/`Interval`/`Geom`/`Assembly`/`Statement`/`Nli`）。
 
 ## 1. 重构爆炸半径分层（防误炸 NLI/LP 已编 `.olean`）
 
@@ -10,7 +10,7 @@
 
 | 层级 | 含义（下游受影响重型 NLI/LP 模块数） | 模块数 | 行数 | 重构策略 |
 |---|---|---:|---:|---|
-| **T0** | **0**（仅 Text 内部 + 顶层壳） | 537 | 166,396 | 安全可随时改目录/拆文件（~10–15 min 局部重编，0 NLI shard 受损） |
+| **T0** | **0**（仅 Text 内部 + 顶层壳） | 537 | 166,406 | 安全可随时改目录/拆文件（~10–15 min 局部重编，0 NLI shard 受损） |
 | **T1** | **1–50**（仅少量轻型 NLI/LP 胶水） | 150 | 132,067 | 低风险可择机整理（~15–30 min） |
 | **T2** | **51–500**（中等 NLI 依赖） | 18 | 60,864 | 暂缓，需要时单独评估 |
 | **T3** | **501–5,923**（7 个胖入口及其上游） | 93 | 253,151 | **4.32 池冻结不动**；等升级工具链或先做 `Defs` 解耦后一次性重命名/拆分 |
@@ -30,7 +30,7 @@
 | `trigonometry/volume/ineq` | 18 | 7,135 | 0 | 9 | 0 | 9 | 7 |
 | `packing` | 45 | 149,457 | 3 | 13 | 0 | 29 | 45 |
 | `local` | 177 | 262,427 | 12 | 120 | 16 | 29 | 120 |
-| `tame` | 527 | 141,816 | 522 | 4 | 0 | 1 | 447 |
+| `tame` | 527 | 141,826 | 522 | 4 | 0 | 1 | 447 |
 | `general/misc` | 5 | 908 | 0 | 2 | 1 | 2 | 0 |
 
 ## 4. 超大文件清单（≥4,000 行，共 49 个）
@@ -65,25 +65,25 @@
 | 5,808 | **T3** | 5,923 | `ok` | `Kepler.Text.PackingAuto2` | `packing/pack_defs.hl,packing/pack_concl.hl,general/sphere.hl` |
 | 5,671 | **T3** | 1,010 | `ok` | `Kepler.Text.ClosedSyKit` | `local/WJSCPRO.hl,local/dih2k.hl` |
 | 5,659 | **T3** | 1,010 | `missing` | `Kepler.Text.LocalAuto35.Part03` | `local/TECOXBM.hl,local/QKNVMLB.hl,local/local_lemmas1.hl,local/NKEZBFC.hl` |
-| 5,584 | **T0** | 0 | `missing` | `Kepler.Text.LocalConcl.Part02` | `local/hexagons.hl,local/JEJTVGB.hl,local/appendix.hl,local/QKNVMLB.hl` |
+| 5,584 | **T0** | 0 | `ok` | `Kepler.Text.LocalConcl.Part02` | `local/hexagons.hl,local/JEJTVGB.hl,local/appendix.hl,local/QKNVMLB.hl` |
 | 5,464 | **T1** | 1 | `missing` | `Kepler.Text.PackingAuto25.Part02` | `local/CUXVZOZ.hl,leg/collect_geom2.hl,packing/OXLZLEZ3.hl,general/sphere.hl` |
 | 5,324 | **T1** | 5 | `ok` | `Kepler.Text.LocalAuto33` | `local/AUEAHEH.hl,local/ARDBZYE.hl` |
 | 5,243 | **T3** | 4,559 | `ok` | `Kepler.Text.LocalAuto1` | `local/appendix.hl` |
 | 5,243 | **T3** | 1,010 | `ok` | `Kepler.Text.LocalAuto37` | `local/lunar_deform.hl,local/appendix.hl` |
-| 5,220 | **T0** | 0 | `missing` | `Kepler.Text.LocalConcl.Part03` | `-` |
+| 5,220 | **T0** | 0 | `ok` | `Kepler.Text.LocalConcl.Part03` | `-` |
 | 5,209 | **T2** | 446 | `ok` | `Kepler.Text.FanBaseKit` | `local/YXIONXL2.hl` |
 | 5,093 | **T1** | 1 | `missing` | `Kepler.Text.PackingAuto25.Part03` | `nonlinear/merge_ineq.hl,packing/OXLZLEZ3.hl,general/sphere.hl` |
 | 4,936 | **T1** | 5 | `ok` | `Kepler.Text.TameLp.Part02` | `fan/hypermap_and_fan.hl,fan/CFYXFTY.hl,local/LVDUCXU.hl,local/localization.hl` |
 | 4,885 | **T3** | 1,010 | `ok` | `Kepler.Text.LocalAuto23` | `local/JOTSWIX.hl,local/JKQEWGV.hl` |
 | 4,878 | **T3** | 5,872 | `missing` | `Kepler.Text.PackingAuto21.Part02` | `packing/TSKAJXY3.hl,packing/TSKAJXY2.hl,nonlinear/ineq.hl,nonlinear/merge_ineq.hl` |
 | 4,859 | **T2** | 446 | `ok` | `Kepler.Text.LocalAuto18` | `local/WJSCPRO.hl,local/IUNBUIG.hl,local/AURSIPD.hl,local/CNICGSF.hl` |
-| 4,758 | **T0** | 0 | `missing` | `Kepler.Text.LocalConcl.Part01` | `local/hexagons.hl,local/CNICGSF.hl,local/OCBICBY.hl,local/VASYYAU.hl` |
+| 4,758 | **T0** | 0 | `ok` | `Kepler.Text.LocalConcl.Part01` | `local/hexagons.hl,local/CNICGSF.hl,local/OCBICBY.hl,local/VASYYAU.hl` |
 | 4,598 | **T3** | 1,010 | `ok` | `Kepler.Text.LocalAuto38` | `local/terminal.hl` |
 | 4,508 | **T3** | 5,893 | `ok` | `Kepler.Text.PackingAuto13` | `packing/URRPHBZ2.hl,packing/SLTSTLO.hl,packing/DDZUPHJ.hl,general/sphere.hl` |
 | 4,492 | **T1** | 5 | `ok` | `Kepler.Text.LocalAuto29` | `local/HIJQAHA.hl` |
 | 4,326 | **T3** | 5,923 | `ok` | `Kepler.Text.TopologyFan` | `fan/topology.hl` |
 | 4,220 | **T2** | 446 | `ok` | `Kepler.Text.LocalAuto19` | `local/pent_hex.hl,nonlinear/nonlin_def.hl` |
-| 4,147 | **T0** | 0 | `ok` | `Kepler.Text.LocalAuto23Vas` | `local/JOTSWIX.hl` |
+| 4,147 | **T0** | 0 | `ok` | `Kepler.Text.Local.JotswixVas` | `local/JOTSWIX.hl` |
 | 4,061 | **T1** | 5 | `ok` | `Kepler.Text.ContraFanDeep` | `tame/CKQOWSA_4.hl,tame/CKQOWSA_3.hl,packing/pack_defs.hl` |
 | 4,060 | **T3** | 5,923 | `missing` | `Kepler.Text.Hypermap.Part02` | `hypermap/hypermap.hl` |
 
@@ -134,7 +134,6 @@
 | `Kepler.Text.LocalAuto10` | `local` | 1,736 | T3 | 1,010 | `local/LVDUCXU.hl,local/WRGCVDR.hl` | `FINITE_AND_LOOP_IMP_BIJ_S_IM_S,FIN_LOOP_IMP_BIJ_ITSELF,FX_IN_S_IMP_ORBIT_SUBSET` |
 | `Kepler.Text.LocalAuto11` | `local` | 1,743 | T3 | 1,010 | `local/lp_details.hl,local/PQCSXWG.hl,local/TECOXBM.hl,local/localization.hl` | `FORALL_BIJ_SQUARE_p11,EXISTS_BIJ_SQUARE_p11,CONTINUOUS_WITHIN_SQRT_COMPOSE_p11` |
 | `Kepler.Text.LocalAuto12` | `local` | 1,240 | T2 | 446 | `local/YXIONXL.hl,local/appendix.hl,local/SGTRNAF.hl,local/UXCKFPE.hl` | `TRANSTER_IS_UNADORNED,TRANSFER_SUBSET_BB,DSV_LE_DSV_TRANSFER` |
-| `Kepler.Text.LocalAuto13` | `local` | 1,455 | T0 | 0 | `local/YXIONXL2.hl` | `SUBSET_SYM_0_p13,UNIONS_IMAGE_FAN_SYM_0_p13,FINITE_SYM_0_p13` |
 | `Kepler.Text.LocalAuto14` | `local` | 7,896 | T3 | 1,010 | `local/ZLZTHIC.hl,general/sphere.hl,local/appendix.hl` | `NONPLANAR_OPEN_p14,YBTASCZ1_p14,YBTASCZ2_p14` |
 | `Kepler.Text.LocalAuto15` | `local` | 759 | T3 | 1,010 | `local/VPWSHTO.hl,local/appendix.hl` | `VPWSHTO_p15,POINTS_IN_BALL_ANNULUS_NOT_COLLINEAR_p15,POINTS_IN_BALL_ANNULUS_NOT_COLLINEAR2_p15` |
 | `Kepler.Text.LocalAuto16` | `local` | 1,880 | T1 | 5 | `local/JEJTVGB.hl,local/XIVPHKS.hl,local/BKOSSGE.hl,local/CQAOQLR.hl` | `BKOSSGE_p16,JEJTVGB_case_breakdown_p16,lp_main_estimate_JEJTVGB_p16` |
@@ -151,7 +150,6 @@
 | `Kepler.Text.LocalAuto22Close` | `local` | 2,307 | T1 | 5 | `local/OCBICBY.hl,nonlinear/nonlin_def.hl,local/terminal.hl,nonlinear/functional_equation.hl` | `OCBICBY_4T3_p22',OCBICBY_6T1_p22_of_ht4nn,OCBICBY_6T1_p22_of_ht4nn_only` |
 | `Kepler.Text.LocalAuto23` | `local` | 4,885 | T3 | 1,010 | `local/JOTSWIX.hl,local/JKQEWGV.hl` | `LFLACKU_p23,IS_SCS_STABLE_SYSTEM_p23,IS_SCS_TRI_STABLE_SYSTEM_p23` |
 | `Kepler.Text.LocalAuto23Jotswix` | `local` | 551 | T1 | 5 | `local/JOTSWIX.hl` | `TAUM_EXTREMAL_p23',LFLACKU_p23'` |
-| `Kepler.Text.LocalAuto23Vas` | `local` | 4,147 | T0 | 0 | `local/JOTSWIX.hl` | `PERIODIC_INJ_MOD_p23,NEHXMWH_p23,BZQNDMN_p23` |
 | `Kepler.Text.LocalAuto24` | `local` | 3,868 | T2 | 446 | `local/WKEIDFT.hl,local/OTMTOTJ.hl,local/UXCKFPE.hl` | `PROPERTY_OF_K_SCS_p24,WKEIDFT_concl_p24,WKEIDFT_A` |
 | `Kepler.Text.LocalAuto25` | `local` | 2,548 | T2 | 446 | `local/VASYYAU.hl,local/ZITHLQN.hl` | `CHOOSE_MOD_3_p25,SMALL_BALL_ANNULUS_6_p25,SMALL_BALL_ANNULUS_6_sqrt8_p25` |
 | `Kepler.Text.LocalAuto26` | `local` | 2,976 | T1 | 5 | `local/RRCWNSJ.hl,local/AXJRPNC.hl,local/PPBTYDQ.hl,local/GBYCPXS.hl` | `RRCWNSJ_p26,AXJRPNC_p26,BBPRIME_IMP_BB_p26` |
@@ -159,9 +157,7 @@
 | `Kepler.Text.LocalAuto28` | `local` | 8,047 | T2 | 446 | `local/NUXCOEA.hl,local/IMJXPHR.hl,local/ODXLSTC.hl` | `WL_IN_BALL_ANNULUS_p28,MMS_IMP_BBPRIME_p28,CHANGE_A_SCS_MODL_p28` |
 | `Kepler.Text.LocalAuto29` | `local` | 4,492 | T1 | 5 | `local/HIJQAHA.hl` | `PSORT_5_EXPLICIT_p29,EXPAND_STAB_DIAG_5M3_p29,JCYFMRP_V2_p29` |
 | `Kepler.Text.LocalAuto3` | `local` | 2,808 | T3 | 1,010 | `local/WRGCVDR.hl,general/sphere.hl,local/localization.hl` | `HYPERMAP,PAIRS_IN_UNIONS,X_IN_HYP_ORBITS` |
-| `Kepler.Text.LocalAuto30` | `local` | 1,741 | T0 | 0 | `local/UAGHHBM.hl` | `PERIODIC_PSORT_p30,A_LE_A_OVERRIDE_p30,B_OVERRIDE_LE_B_p30` |
 | `Kepler.Text.LocalAuto31` | `local` | 3,100 | T2 | 446 | `local/ODXLSTC.hl` | `WW_DEFOR_DEFORMATION_p31,DEFORMATION_IN_BALL_ANNULUS_p31,DEFORMATION_DIST_LE_A_p31` |
-| `Kepler.Text.LocalAuto32` | `local` | 3,694 | T0 | 0 | `local/MIQMCSN.hl,local/HIJQAHA.hl` | `PSORT_5_EXPLICIT_p32,EXPAND_STAB_DIAG_4M7_p32,EXPAND_STAB_DIAG_4M8_p32` |
 | `Kepler.Text.LocalAuto33` | `local` | 5,324 | T1 | 5 | `local/AUEAHEH.hl,local/ARDBZYE.hl` | `YXIONXL2_p33,YXIONXL3_p33,XWNHLMD_MM_p33` |
 | `Kepler.Text.LocalAuto34` | `local` | 8,379 | T2 | 446 | `local/IMJXPHR.hl,fan/fan.hl` | `MHAEYJNv1_concl_p34,ZLZTHICv1_concl_p34,MHAEYJN_prop_p34` |
 | `Kepler.Text.LocalAuto35` | `local` | 100 | T3 | 1,010 | `local/QKNVMLB.hl` | `-` |
@@ -236,10 +232,8 @@
 | `Kepler.Text.PackingAuto13` | `packing` | 4,508 | T3 | 5,893 | `packing/URRPHBZ2.hl,packing/SLTSTLO.hl,packing/DDZUPHJ.hl,general/sphere.hl` | `EVENTUALLY_RADIAL_RCONE_GE_ABC_A,EVENTUALLY_RADIAL_RCONE_GE_ABC_B,EVENTUALLY_RADIAL_AFF_GE` |
 | `Kepler.Text.PackingAuto14` | `packing` | 3,170 | T3 | 5,893 | `packing/QZKSYKG.hl,packing/marchal2.hl` | `LEFT_ACTION_LIST_1_PROPERTIES_ALT,MCELL2_PERMUTE_01,RVFXZBU_p14` |
 | `Kepler.Text.PackingAuto15` | `packing` | 7,111 | T3 | 5,893 | `packing/marchal3.hl` | `HD_IN_ROGERS,ROGERS_SUBSET_VORONOI_CLOSED,FINITE_MCELL_SET_lemma1` |
-| `Kepler.Text.PackingAuto16` | `packing` | 2,367 | T0 | 0 | `packing/QZYZMJC.hl,packing/KIZHLTL.hl,packing/pack_concl.hl,packing/UPFZBZM_support_lemmas.hl` | `QZYZMJC,KIZHLTL1,KIZHLTL2` |
 | `Kepler.Text.PackingAuto17` | `packing` | 956 | T3 | 5,893 | `packing/URRPHBZ3.hl,packing/AJRIPQN.hl` | `URRPHBZ3,AJRIPQN` |
 | `Kepler.Text.PackingAuto18` | `packing` | 10,860 | T3 | 5,891 | `packing/leaf_cell.hl,packing/sum_gamma.hl,packing/YSSKQOY.hl,trigonometry/trig2.hl` | `p18cc_FACET_OF_SEGMENT,p18cc_NWVRFMF,p18cc_COPLANAR_IMP_AFF_DIM` |
-| `Kepler.Text.PackingAuto19` | `packing` | 1,217 | T0 | 0 | `packing/UPFZBZM_support_lemmas.hl,packing/UPFZBZM.hl,packing/RDWKARC.hl,packing/pack1.hl` | `FINITE_edgeX,FINITE_critical_edgeX,SUM_SET_OF_2_ELEMENTS` |
 | `Kepler.Text.PackingAuto2` | `packing` | 5,808 | T3 | 5,923 | `packing/pack_defs.hl,packing/pack_concl.hl,general/sphere.hl` | `p2g_INITIAL_SUBLIST_APPEND,p2g_INITIAL_SUBLIST_UNIQUE,p2g_INITIAL_SUBLIST_TRANS` |
 | `Kepler.Text.PackingAuto20` | `packing` | 2,981 | T3 | 5,873 | `packing/TSKAJXY1.hl,general/sphere.hl` | `KY_COPLANAR_3,NEGLIGIBLE_MEASURE_UNION_klema,SOL_SOLID_TRIANGLE` |
 | `Kepler.Text.PackingAuto21` | `packing` | 141 | T3 | 5,872 | `packing/TSKAJXY2.hl,packing/TSKAJXY3.hl,packing/TSKAJXY1.hl,nonlinear/merge_ineq.hl` | `-` |
@@ -268,15 +262,15 @@
 | `Kepler.Text.PolyAuto3` | `packing` | 1,840 | T3 | 5,892 | `fan/polyhedron.hl,fan/fan.hl` | `FAN_TRANSLATION_EQ,FAN_LINEAR_IMAGE_EQ,BASE_POINT_FAN_TRANSLATION_EQ` |
 | `Kepler.Text.PolyAuto5` | `packing` | 944 | T3 | 5,892 | `fan/polyhedron.hl` | `CONTINUOUS_ON_LIFT_DOT,AFFINITE_HULL_BALL_EQ_UNIV,INTERIOR_AFFINIE_HUL_EQ_UNIV` |
 | `Kepler.Text.PolyAuto7` | `packing` | 3,005 | T3 | 5,892 | `fan/polyhedron.hl` | `EXPAND_EDGE_POLYTOPE,SUR_FCHANGED,AMHFNXP` |
-| `Kepler.Text.MoreLemma2Aux` | `tame` | 107 | T0 | 0 | `tame/more_lemma2.hl,tame/QCDVKEA.hl,tame/PNXVWFS.hl,tame/PPLHULJ.hl` | `minNumLE,minNotEqImpEq,indexlHd` |
-| `Kepler.Text.MoreLemma2Island1` | `tame` | 343 | T0 | 0 | `tame/tame_list.hl` | `memLast,memfMap,cardLeSize` |
-| `Kepler.Text.MoreLemma2Island2` | `tame` | 214 | T0 | 0 | `tame/tame_list.hl,tame/tame_defs2.hl` | `flatten_pia0,pia0_ne_nil,pia0_cons_ne` |
-| `Kepler.Text.MoreLemma2Island3` | `tame` | 390 | T0 | 0 | `tame/tame_list.hl` | `listPairsGetElem,nextElListPairsFst,inverseNodeMapList` |
-| `Kepler.Text.MoreLemma2Naming` | `tame` | 253 | T0 | 0 | `tame/AQ23.hl,tame/AQ4.hl,tame/AQ8.hl,tame/DANGEYJ.hl` | `lastFlatten2,leSucPre,memImpNotNil` |
-| `Kepler.Text.MoreLemma2PartsFst` | `tame` | 381 | T0 | 0 | `tame/tame_list.hl,hypermap/hypermap.hl` | `listPairsGetElem,nextElListPairsFst,fListFstOfDarts` |
-| `Kepler.Text.MoreLemma2QuotientAlt` | `tame` | 273 | T0 | 0 | `tame/tame_list.hl` | `pia0_append_one,flattenHead,nextEl_cons_rest` |
-| `Kepler.Text.MoreLemma2QuotientAlt2` | `tame` | 325 | T0 | 0 | `tame/tame_list.hl` | `flatten_append_shape,getElem_append_right_len,getElem_append_cons_right` |
-| `Kepler.Text.MoreLemma2a23` | `tame` | 164 | T0 | 0 | `tame/PPLHULJ.hl,tame/PWSSRAT.hl,tame/QCDVKEA.hl,tame/tame_defs2.hl` | `markedListOfDart,memFListPower,ytranMeF` |
+| `Kepler.Text.Tame.MoreLemma2.MoreLemma2Aux` | `tame` | 107 | T0 | 0 | `tame/more_lemma2.hl,tame/QCDVKEA.hl,tame/PNXVWFS.hl,tame/PPLHULJ.hl` | `minNumLE,minNotEqImpEq,indexlHd` |
+| `Kepler.Text.Tame.MoreLemma2.MoreLemma2Island1` | `tame` | 343 | T0 | 0 | `tame/tame_list.hl` | `memLast,memfMap,cardLeSize` |
+| `Kepler.Text.Tame.MoreLemma2.MoreLemma2Island2` | `tame` | 214 | T0 | 0 | `tame/tame_list.hl,tame/tame_defs2.hl` | `flatten_pia0,pia0_ne_nil,pia0_cons_ne` |
+| `Kepler.Text.Tame.MoreLemma2.MoreLemma2Island3` | `tame` | 390 | T0 | 0 | `tame/tame_list.hl` | `listPairsGetElem,nextElListPairsFst,inverseNodeMapList` |
+| `Kepler.Text.Tame.MoreLemma2.MoreLemma2Naming` | `tame` | 253 | T0 | 0 | `tame/AQ23.hl,tame/AQ4.hl,tame/AQ8.hl,tame/DANGEYJ.hl` | `lastFlatten2,leSucPre,memImpNotNil` |
+| `Kepler.Text.Tame.MoreLemma2.MoreLemma2PartsFst` | `tame` | 381 | T0 | 0 | `tame/tame_list.hl,hypermap/hypermap.hl` | `listPairsGetElem,nextElListPairsFst,fListFstOfDarts` |
+| `Kepler.Text.Tame.MoreLemma2.MoreLemma2QuotientAlt` | `tame` | 273 | T0 | 0 | `tame/tame_list.hl` | `pia0_append_one,flattenHead,nextEl_cons_rest` |
+| `Kepler.Text.Tame.MoreLemma2.MoreLemma2QuotientAlt2` | `tame` | 325 | T0 | 0 | `tame/tame_list.hl` | `flatten_append_shape,getElem_append_right_len,getElem_append_cons_right` |
+| `Kepler.Text.Tame.MoreLemma2.MoreLemma2a23` | `tame` | 164 | T0 | 0 | `tame/PPLHULJ.hl,tame/PWSSRAT.hl,tame/QCDVKEA.hl,tame/tame_defs2.hl` | `markedListOfDart,memFListPower,ytranMeF` |
 | `Kepler.Text.TameLp` | `tame` | 53 | T1 | 5 | `tame/CDTETAT.hl,tame/JGTDEBU.hl,fan/hypermap_and_fan.hl,tame/CRTTXAT.hl` | `-` |
 | `Kepler.Text.TameLp.Part01` | `tame` | 6,238 | T1 | 5 | `fan/fan_defs.hl,fan/fan.hl` | `COMPONENTS_HYPERMAP_OF_FAN,DART_EXISTS_TL,SURROUNDED_IMP_CARD_SET_OF_EDGE_GE_3_TL` |
 | `Kepler.Text.TameLp.Part02` | `tame` | 4,936 | T1 | 5 | `fan/hypermap_and_fan.hl,fan/CFYXFTY.hl,local/LVDUCXU.hl,local/localization.hl` | `MQMSMAB_adm2,MQMSMAB_adm3,AFF_GT_SUBSET_CLOSURE_DARTSET_LEADS_INTO_FAN` |

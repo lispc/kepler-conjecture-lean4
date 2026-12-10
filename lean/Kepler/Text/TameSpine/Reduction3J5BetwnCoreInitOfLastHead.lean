@@ -17,11 +17,11 @@ import Kepler.Text.TameSpine.Reduction3J5PartOfZkLast
 import Kepler.Text.TameSpine.Reduction3J5BetwnFinalList
 import Kepler.Text.TameSpine.Reduction3J5PartsBetwnFinal
 import Kepler.Text.TameSpine.Reduction3J5BetwnPreFace
-import Kepler.Text.Reduction5J5Termination
-import Kepler.Text.Reduction5J5Shallow
+import Kepler.Text.Tame.Reduction.Reduction5J5Termination
+import Kepler.Text.Tame.Reduction.Reduction5J5Shallow
 import Kepler.Text.TameSpine.JcajyduRed2Tav2
-import Kepler.Text.MoreLemma2a23
-import Kepler.Text.MoreLemma2Island1
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2a23
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island1
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

@@ -33,7 +33,7 @@
 -/
 import Kepler
 import Kepler.Assembly
-import Kepler.Text.PackingConcl
+import Kepler.Text.Packing.PackConcl
 
 open Lean
 

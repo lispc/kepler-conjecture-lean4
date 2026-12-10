@@ -14,8 +14,8 @@ import Kepler.Text.TameSpine.Reduction3J5BetwnCoreFinalSide
 import Kepler.Text.TameSpine.Reduction3J5BetwnCoreInitOfLastHead
 import Kepler.Text.TameSpine.Reduction3J5PartOfZkLast
 import Kepler.Text.TameSpine.Reduction3J5PartOfXHead
-import Kepler.Text.MoreLemma2Naming
-import Kepler.Text.MoreLemma2Island1
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Naming
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island1
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

@@ -28,14 +28,14 @@ import Kepler.Text.TameSpine.Reduction3J5IndexfYltSizelBase
 import Kepler.Text.TameSpine.Reduction3J5IndexfYltSizelAtom
 import Kepler.Text.TameSpine.Reduction3J5ZTranMeF
 import Kepler.Text.TameSpine.JcajyduRed2Tav2
-import Kepler.Text.PwssratFace
-import Kepler.Text.MoreLemma2a23
-import Kepler.Text.MoreLemma2Island1
-import Kepler.Text.Reduction5McCore
-import Kepler.Text.MoreLemma2Island3
-import Kepler.Text.MoreLemma2Naming
-import Kepler.Text.Reduction4
-import Kepler.Text.Reduction1W2e
+import Kepler.Text.Tame.Pwssrat.PwssratFace
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2a23
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island1
+import Kepler.Text.Tame.Reduction.Reduction5McCore
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island3
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Naming
+import Kepler.Text.Tame.Reduction.Reduction4
+import Kepler.Text.Tame.Reduction.Reduction1W2e
 
 set_option autoImplicit false
 set_option maxHeartbeats 8000000

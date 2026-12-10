@@ -39,7 +39,7 @@
 
 import Kepler.Text.TameSpine.Reduction3Pnxvwfs
 import Kepler.Text.TameSpine.JcajyduBetwnMap
-import Kepler.Text.PwssratFace
+import Kepler.Text.Tame.Pwssrat.PwssratFace
 
 set_option autoImplicit false
 

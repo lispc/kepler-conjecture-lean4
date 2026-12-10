@@ -16,7 +16,7 @@ import Kepler.Text.TameSpine.JcajyduBetwnBase
 import Kepler.Text.TameSpine.JcajyduAqZUnlock
 import Kepler.Text.TameSpine.JcajyduAqZIndexf
 import Kepler.Text.TameSpine.JcajyduAqTowerBase
-import Kepler.Text.MoreLemma2a23
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2a23
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

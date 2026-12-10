@@ -29,9 +29,9 @@
   └────────────────────────────────────────────────────────────────
 -/
 
-import Kepler.Text.Reduction5Base
-import Kepler.Text.ChainListsL2
-import Kepler.Text.ChainMarkedTranslate
+import Kepler.Text.Tame.Reduction.Reduction5Base
+import Kepler.Text.Tame.Chain.ChainListsL2
+import Kepler.Text.Tame.Chain.ChainMarkedTranslate
 import Kepler.Text.TameSpine.TameList17
 import Kepler.Text.TameSpine.TameList12
 import Kepler.Text.TameSpine.TameList59

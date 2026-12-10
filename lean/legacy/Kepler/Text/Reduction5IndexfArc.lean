@@ -12,7 +12,7 @@
   **纪律**：零公理、零占位证明、零反射式判定。
 -/
 
-import Kepler.Text.Reduction5Base
+import Kepler.Text.Tame.Reduction.Reduction5Base
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

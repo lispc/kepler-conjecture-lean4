@@ -21,8 +21,8 @@
   链侧消费者不 import 本文件。
 -/
 
-import Kepler.Text.Reduction5K5
-import Kepler.Text.Reduction3DefsAssumptionInst
+import Kepler.Text.Tame.Reduction.Reduction5K5
+import Kepler.Text.Tame.Reduction.Reduction3DefsAssumptionInst
 import Kepler.Text.TameSpine.JcajyduShell
 
 set_option autoImplicit false

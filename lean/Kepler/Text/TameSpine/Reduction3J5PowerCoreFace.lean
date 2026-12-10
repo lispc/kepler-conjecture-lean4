@@ -21,9 +21,9 @@
 
 import Kepler.Text.TameSpine.Reduction3J5PowerCore
 import Kepler.Text.TameSpine.Reduction3Pbflhet1
-import Kepler.Text.MoreLemma2Naming
-import Kepler.Text.Reduction5J5Termination
-import Kepler.Text.Reduction5TwelveT
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Naming
+import Kepler.Text.Tame.Reduction.Reduction5J5Termination
+import Kepler.Text.Tame.Reduction.Reduction5TwelveT
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

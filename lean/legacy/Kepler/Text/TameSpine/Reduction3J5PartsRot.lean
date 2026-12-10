@@ -8,7 +8,7 @@
   纪律：零公理、零占位证明、零反射式判定；主仓 tracked 零写入。
 -/
 
-import Kepler.Text.Reduction5BetwnBase
+import Kepler.Text.Tame.Reduction.Reduction5BetwnBase
 import Kepler.Text.TameSpine.Reduction3J5CoreFinal
 
 set_option autoImplicit false

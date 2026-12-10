@@ -6,8 +6,8 @@
 -/
 
 import Kepler.Text.TameSpine.Reduction3J5IndexfYltSizelPreCount
-import Kepler.Text.MoreLemma2Island1
-import Kepler.Text.Reduction5Kbwpbhq
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island1
+import Kepler.Text.Tame.Reduction.Reduction5Kbwpbhq
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

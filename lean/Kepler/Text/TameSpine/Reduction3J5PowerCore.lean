@@ -39,22 +39,22 @@
   纪律：零公理、零占位证明、零反射式判定；主仓 tracked 零写入。
 -/
 
-import Kepler.Text.Reduction5J5M2Core
-import Kepler.Text.Reduction5J5Pnxvwfs
-import Kepler.Text.Reduction5J5Tav2Bridge
-import Kepler.Text.Reduction5TwelveT
+import Kepler.Text.Tame.Reduction.Reduction5J5M2Core
+import Kepler.Text.Tame.Reduction.Reduction5J5Pnxvwfs
+import Kepler.Text.Tame.Reduction.Reduction5J5Tav2Bridge
+import Kepler.Text.Tame.Reduction.Reduction5TwelveT
 import Kepler.Text.TameSpine.Reduction3PnxvwfsChain
 import Kepler.Text.TameSpine.Reduction3KbwpbhqCases2
 import Kepler.Text.TameSpine.Reduction3KbwpbhqBetwn
 import Kepler.Text.TameSpine.Reduction3J5ZTranMeF
 import Kepler.Text.TameSpine.Reduction3ChainFinalBridge
-import Kepler.Text.Reduction3Thm6B
-import Kepler.Text.Reduction4
-import Kepler.Text.Reduction5BetwnBase
+import Kepler.Text.Tame.Reduction.Reduction3Thm6B
+import Kepler.Text.Tame.Reduction.Reduction4
+import Kepler.Text.Tame.Reduction.Reduction5BetwnBase
 import Kepler.Text.TameSpine.JcajyduBetwnBase
-import Kepler.Text.ChainSpineBridge
-import Kepler.Text.Reduction5Qcdvkea
-import Kepler.Text.MoreLemma2a23
+import Kepler.Text.Tame.Chain.ChainSpineBridge
+import Kepler.Text.Tame.Reduction.Reduction5Qcdvkea
+import Kepler.Text.Tame.MoreLemma2.MoreLemma2a23
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

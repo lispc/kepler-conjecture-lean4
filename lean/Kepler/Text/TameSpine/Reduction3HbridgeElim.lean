@@ -93,9 +93,9 @@ import Kepler.Text.TameSpine.JcajyduAqLeaf1B
 import Kepler.Text.TameSpine.JcajyduRed2Trans
 import Kepler.Text.TameSpine.JcajyduAqZIndexf
 import Kepler.Text.TameSpine.JcajyduAqZUnlock
-import Kepler.Text.ChainBridgeParts
-import Kepler.Text.Reduction3DefsNewVertex
-import Kepler.Text.Reduction5Base
+import Kepler.Text.Tame.Chain.ChainBridgeParts
+import Kepler.Text.Tame.Reduction.Reduction3DefsNewVertex
+import Kepler.Text.Tame.Reduction.Reduction5Base
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

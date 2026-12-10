@@ -20,7 +20,7 @@
   └──────────────────────────────────────────────────────────────
 -/
 
-import Kepler.Text.Reduction5Base
+import Kepler.Text.Tame.Reduction.Reduction5Base
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

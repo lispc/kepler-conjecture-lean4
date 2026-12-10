@@ -42,11 +42,11 @@
 
 import Kepler.Text.TameSpine.Reduction3NewvertexPreppedTransformSpine
 import Kepler.Text.TameSpine.Reduction3HbridgeElim
-import Kepler.Text.ChainSpineBridge
-import Kepler.Text.Reduction4
+import Kepler.Text.Tame.Chain.ChainSpineBridge
+import Kepler.Text.Tame.Reduction.Reduction4
 import Kepler.Text.TameSpine.JcajyduTowerConsumers
 import Kepler.Text.TameSpine.ChainTav2Interface
-import Kepler.Text.ChainBridgeParts
+import Kepler.Text.Tame.Chain.ChainBridgeParts
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

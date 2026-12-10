@@ -17,7 +17,7 @@
   **纪律**：零 axiom/sorry/admit/native_decide；主仓 tracked 零改动。
 -/
 
-import Kepler.Text.Reduction5Tav2
+import Kepler.Text.Tame.Reduction.Reduction5Tav2
 import Kepler.Text.TameSpine.ChainTav2Interface
 import Kepler.Text.TameSpine.JcajyduAqTowerTop
 
