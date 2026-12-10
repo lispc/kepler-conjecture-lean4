@@ -26,6 +26,7 @@
 
 `lean/scripts/*` 与 `pipeline/*` 中的历史脚本暂不强制搬迁以免破坏旧命令，已全部登记于 [`REGISTRY.tsv`](REGISTRY.tsv) 并标注 `ACTIVE` 或 `LEGACY-FROZEN`。
 
-## 4. 远期 R&D 备忘（2026-12-10 用户批准立项备忘，暂不施工）
+## 4. 远期 R&D 与后续重写备忘（2026-12-10 用户批准入账，暂不施工）
 
 - **数据与代码分离（紧凑单行字面量 / `ByteArray` / `Array Nat`）**：对高密度证书族（如批量 `Ox` 盒表、稀疏 `LP` 矩阵、`ProdCert` 步流），未来可评估将结构化多行 Lean 数据压缩为单行 `ByteArray` / `Array Nat`（或外置 `.cert` + `include_str`）配合轻量纯内核解码器，将单族源码行数再压缩一个量级。当前冲刺期先不实施，待主战役收尾后择机立项试验。
+- **`LP/M05 v2` 零-Mathlib 合批重写（42,889 → 173 文件）**：现行 `LP/M05` 的 42,889 个单记录文件已编完（3.64 GB `.olean`，已 `.gitignore`），其中 ~53.6 / 94.31 CPU·h 消耗在反复加载 `LP/Cert.lean` 拉入的整棵 `Mathlib`。**用户拍板节奏**：冲刺期不动现成池子，先让 hLP 闭合 `lpArchiveCertificatesDebt` 落库；随后（或 4.36+ 升级窗口前）拆出零-Mathlib 的 `Kepler/LP/CertCore.lean` 并合批为 **173 个批次文件（每批 ~250 条、`noncomputable def` + 单条 `by decide`）**，预计 15–22 CPU·h（单进程 <500 MB RSS、墙钟 ~2–3 h，`.olean` <1.2 GB）一次替换 42,889 碎文件与 672 `PackedA*` 桥。
