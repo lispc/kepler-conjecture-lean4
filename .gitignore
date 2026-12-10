@@ -73,6 +73,6 @@ lean/Kepler/Text/LP/M25/Fleet/Waves/
 
 # OxCompact WaveA 生成物（54 债 / 229 生成文件 / 22.9k 行 > 5k 行门槛）：
 # 生成器、紧凑 cert JSON 与 sha256 清单在 codegen/nli_ox_compact/；ExtCore/ExtBridge 保留 tracked。
-lean/Kepler/Nli/OxCompact/WaveA/
+lean/Kepler/Nli/OxCompact/WaveA/*
 !lean/Kepler/Nli/OxCompact/WaveA/ExtCore.lean
 !lean/Kepler/Nli/OxCompact/WaveA/ExtBridge.lean
