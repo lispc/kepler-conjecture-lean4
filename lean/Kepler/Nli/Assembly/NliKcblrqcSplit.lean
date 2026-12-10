@@ -3,6 +3,9 @@ import Kepler.Nli.KcblrqcT0.T0Atoms  -- kc-t0-atoms-w1（2026-12-01）：切片�
 import Kepler.Nli.Kc.AzimBridge  -- kc-geom-bridge-w1（2026-12-01）：切片①b/c azim 几何桥真证接线
 import Kepler.Text.TaylorSecond.NLI6.C5735387903.Root573  -- lp-5735-packed-close-w1（2026-12-08）：切片①a 5735387903 packed K2T 接线
 import Kepler.Nli.Kc.BatchAPBridge  -- lp-batchA-close-w2（2026-12-09）：切片②③④ Batch A 8 条原子真证接线
+import Kepler.Nli.Kc.Q3Q4RowWiring  -- kc-16-q3-wiring-w1（2026-12-10）：10 条 Q3 r=0 行接线
+import Kepler.Nli.Kc.Q3Q4RowWiring2  -- kc-16-q3-wiring-w1（2026-12-10）：3 条 Q3 False 行接线
+import Kepler.Nli.Kc.KcQ3PerDartNoLp  -- kc-16-q3-wiring-w1（2026-12-10）：no-hlpineq 逐 dart Q3 供给
 
 /-!
   Kepler/Nli/Assembly/NliKcblrqcSplit — direct-split-w1（2026-11-30）：
@@ -78,7 +81,10 @@ theorem nliKcblrqcR0_0_4 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (0, 4, 0) →
       bTame 0 4 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring.nliKcblrqcR0_0_4_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片② r=0 行 (0,5)：bTame 0 5 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_0_5 :
@@ -86,7 +92,10 @@ theorem nliKcblrqcR0_0_5 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (0, 5, 0) →
       bTame 0 5 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring.nliKcblrqcR0_0_5_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片② r=0 行 (1,2)：bTame 1 2 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_1_2 :
@@ -110,7 +119,10 @@ theorem nliKcblrqcR0_1_4 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (1, 4, 0) →
       bTame 1 4 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring.nliKcblrqcR0_1_4_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片② r=0 行 (2,1)：bTame 2 1 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_2_1 :
@@ -134,7 +146,10 @@ theorem nliKcblrqcR0_2_3 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (2, 3, 0) →
       bTame 2 3 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring.nliKcblrqcR0_2_3_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片② r=0 行 (3,1)：bTame 3 1 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_3_1 :
@@ -150,7 +165,10 @@ theorem nliKcblrqcR0_3_2 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (3, 2, 0) →
       bTame 3 2 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring.nliKcblrqcR0_3_2_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片② r=0 行 (3,3)：bTame 3 3 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_3_3 :
@@ -158,7 +176,10 @@ theorem nliKcblrqcR0_3_3 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (3, 3, 0) →
       bTame 3 3 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring.nliKcblrqcR0_3_3_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片② r=0 行 (4,0)：bTame 4 0 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_4_0 :
@@ -174,7 +195,10 @@ theorem nliKcblrqcR0_4_1 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (4, 1, 0) →
       bTame 4 1 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring.nliKcblrqcR0_4_1_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片② r=0 行 (4,2)：bTame 4 2 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_4_2 :
@@ -182,7 +206,10 @@ theorem nliKcblrqcR0_4_2 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (4, 2, 0) →
       bTame 4 2 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring.nliKcblrqcR0_4_2_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片② r=0 行 (5,0)：bTame 5 0 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_5_0 :
@@ -198,7 +225,10 @@ theorem nliKcblrqcR0_5_1 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (5, 1, 0) →
       bTame 5 1 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring.nliKcblrqcR0_5_1_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片② r=0 行 (6,0)：bTame 6 0 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_6_0 :
@@ -214,7 +244,10 @@ theorem nliKcblrqcR0_6_1 :
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
       typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (6, 1, 0) →
       bTame 6 1 ≤ setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hfan) d)
-        (fun f => tauVEF_p2 V (ESTD V) f) := sorry
+        (fun f => tauVEF_p2 V (ESTD V) f) := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring.nliKcblrqcR0_6_1_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片② r=0 行 (7,0)：bTame 7 0 ≤ Σ face-meeting tauVEF。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcR0_7_0 :
@@ -240,13 +273,19 @@ theorem nliKcblrqcFalse_3_0_3 :
 theorem nliKcblrqcFalse_3_1_2 :
   ∀ (hmain : lp_main_estimate) (V : Set V3) (hfan : FAN 0 V (ESTD V)),
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
-      typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (3, 1, 2) → False := sorry
+      typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (3, 1, 2) → False := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring2.nliKcblrqcFalse_3_1_2_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片③ r>0 矛盾行 (3,2,1) ⇒ False。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcFalse_3_2_1 :
   ∀ (hmain : lp_main_estimate) (V : Set V3) (hfan : FAN 0 V (ESTD V)),
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
-      typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (3, 2, 1) → False := sorry
+      typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (3, 2, 1) → False := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring2.nliKcblrqcFalse_3_2_1_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片③ r>0 矛盾行 (4,0,2) ⇒ False。机器 ineq 对位 UNRESOLVED（LP 共享池，RECON §8）。 -/
 theorem nliKcblrqcFalse_4_0_2 :
@@ -258,7 +297,10 @@ theorem nliKcblrqcFalse_4_0_2 :
 theorem nliKcblrqcFalse_4_1_1 :
   ∀ (hmain : lp_main_estimate) (V : Set V3) (hfan : FAN 0 V (ESTD V)),
     Contravening V → ∀ d ∈ dartOfFan V (ESTD V),
-      typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (4, 1, 1) → False := sorry
+      typeOfNode (hypermapOfFanTl V (ESTD V) hfan) d = (4, 1, 1) → False := by
+  intro hmain V hfan hc d hd htype
+  exact Kepler.Nli.Kc.Q3Q4RowWiring2.nliKcblrqcFalse_4_1_1_of_q3 hmain V hfan hc d hd htype
+    (Kepler.Nli.Kc.Q3Q4NoLp.kcQ3PerDart_uncond V hfan hmain hc hd)
 
 /-- 切片④：(5,0,1) 三角和 0.6366 ≤ Σ 三角面 tauVEF（HOL lp_data 末行）。 -/
 theorem nliKcblrqcTausum501 :
