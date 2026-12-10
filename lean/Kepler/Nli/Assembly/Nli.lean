@@ -29,6 +29,8 @@ import Kepler.Text.TaylorSecond.NLI6.C8519146937.StmtBridge  -- lp-batchA-close-
 import Kepler.Text.TaylorSecond.NLI6.C4652969746.C1.StmtBridge  -- lp-batchA-close-w2（2026-12-09）：4652969746 1 (LP#125) StmtBridge 真证
 import Kepler.Text.TaylorSecond.NLI6.C4652969746.C2.StmtBridge  -- lp-batchA-close-w2（2026-12-09）：4652969746 2 (LP#124) StmtBridge 真证
 import Kepler.Text.TaylorSecond.NLI6.T11Pilot755.P2Top
+import Kepler.Text.TaylorSecond.NLI6.Has1Family.Has1Bridge782S3  -- t11-782-close-bern-w1: 7-leaf Bernstein closure of 7823243247 (标准三)
+import Kepler.Text.TaylorSecond.NLI6.Has1Family.Has1Bridge111    -- t11-has1-wave0-mono-and-111-w1 + t11-782-close-bern-w1: 1_1_1 closure via 782 supply (标准三)
 import Kepler.Text.TaylorSecond.NLI6.IxpotpaE1.G3Bridge  -- nliRestIXPOTPA 真证（ixpotpa-e1-close-w1，E1 6D→3D Möbius 164 叶，标准三）
 -- wt0 银行落地（wt0-land-432-w1，2026-11-30）：8 cell 全量证书树（cell0 + 7 sib，
 -- w-form t>1 DEF-FIX 后 cell2/4/5/6/7 无假设）+ R1 公式桥 + 八盒覆盖，
@@ -4064,8 +4066,16 @@ theorem nliT11_7550003505_1_1_3 : mainEstimate_7550003505_1_1_3 := sorry
 /-- mainEstimate 支 54/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7550003505_1_1_2 : mainEstimate_7550003505_1_1_2 := sorry
 
-/-- mainEstimate 支 55/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_1_1_1 : mainEstimate_7550003505_1_1_1 := sorry
+private theorem deltaSupply7823243247 :
+    Kepler.Text.TaylorSecond.NLI6.Has1Family.DeltaSupply :=
+  fun x1 x2 x3 x4 x5 x6 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 he =>
+    (Kepler.Text.TaylorSecond.NLI6.Has1Family.mainEstimate_7823243247S3 x1 x2 x3 x4 x5 x6
+      h1 h2 h3 h4 h5 h6 (by norm_num; exact h7) h8 (by norm_num; exact h9) h10
+      (by norm_num; exact h11) h12).resolve_right (not_lt.mpr he)
+
+/-- mainEstimate 支 55/109（terminal.hl 清单序）；真证接线（`t11-has1-wave0-mono-and-111-w1` + `t11-782-close-bern-w1`，标准三）. -/
+theorem nliT11_7550003505_1_1_1 : mainEstimate_7550003505_1_1_1 :=
+  Kepler.Text.TaylorSecond.NLI6.Has1Family.mainEstimate_7550003505_1_1_1_of_supply deltaSupply7823243247
 
 /-- mainEstimate 支 56/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7550003505_0_4_4 : mainEstimate_7550003505_0_4_4 := sorry
@@ -4167,8 +4177,9 @@ theorem nliT11_5744538693 : mainEstimate_5744538693 := by
     unfold delta4SquaredX_t11
     exact sq_pos_of_ne_zero hD4
 
-/-- mainEstimate 支 72/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7823243247 : mainEstimate_7823243247 := sorry
+/-- mainEstimate 支 72/109（terminal.hl 清单序）；真证接线（`t11-782-close-bern-w1`，7 叶 Bernstein + S3，标准三）. -/
+theorem nliT11_7823243247 : mainEstimate_7823243247 :=
+  Kepler.Text.TaylorSecond.NLI6.Has1Family.mainEstimate_7823243247S3
 
 /-- mainEstimate 支 73/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_9692636487 : mainEstimate_9692636487 := sorry
