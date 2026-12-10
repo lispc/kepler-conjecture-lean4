@@ -133,8 +133,8 @@
 | 分片 | 图数 / 终端数 | 引擎与零 DEF-FIX 路线 | **剩余标定算力 (`CPU·h`)** | 当前状态 |
 |---|---:|---|---:|---|
 | **M3 单终端** | `19,237` 图 (`19,237` bound) | 已落库零-Mathlib $O(n)$ `M3CheckCore/Sound`（`K=20`，`2.33 s/图`，`1.3–2.5 GB` RSS） | ~`11` h（已完 `210+/962` 批） | **在飞** (`hlp-m3-fleet-w1`) |
-| **M2.5 仅面分裂** | `462` 图 (`4,181` bound + `41` infeas) | `LpSplitTauPent` + 零-Mathlib `M25CheckCore`（136 族 + 2 行 infeas） | ~`3–4` h（已进 Fleet 批编译） | **在飞** (`hlp-h2b-m25-close-w1`) |
-| **最后 16 张 `mixed`** | `16` 图 (`19,471` bound + `148` infeas) | 复用 `M25CheckCore` + 补 7 类纯恒等分裂（~325 行）+ 75 族（`hlp-mixed16-scout-w1` 100% 整数验通） | **`15.2 – 18.0`**（~`505 MB` `.olean`） | 等 `hlp-h2b` 落库即发 |
+| **M2.5 仅面分裂** | `462` 图 (`4,181` bound + `41` infeas) | `LpSplitTauPent` (50/50 pent) + 零-Mathlib `M25CheckCore`（275 Core 批 + 10 Sound 波，`2.805 CPU·h`，`166 MB` `.olean`） | **0（已完成 `0ffd3923d`）** | **已落库（`0ffd3923d`，12/12 std3）** |
+| **最后 16 张 `mixed`** | `16` 图 (`19,471` bound + `148` infeas) | 复用 `LpSplitTauPent` + `M25CheckCore` + 7 类纯恒等分裂 + 75 族（`hlp-mixed16-scout-w1` 100% 整数验通） | **`15.2 – 18.0`**（~`505 MB` `.olean`） | **在飞** (`hlp-mixed16-close-w1`) |
 | **M4 一行开关** | `19,715 / 19,715` 拼装 | `lpArchiveCertifiedGeo_all → lpArchiveCertificates_of_coverGeo`（`Assembly.lean:222`） | **`< 0.2`** | 三段齐备即闭合 |
 
 #### (C) Graph/Tame 信任基座清零总账（`585 → 0` `native_decide`，真·标准三）
