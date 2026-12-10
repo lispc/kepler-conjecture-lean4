@@ -143,7 +143,7 @@
 |---|---:|---|---|
 | **Tri (`p=0`) + Quad (`p=1`)** | `5 + 92 = 97` | `TriIsoCert` + `QuadIsoCert`（146 shards）已接线 `TameClassification.lean` | **已落库清零**（`8b3db349f`，`585 → 488`） |
 | **Hex (`p=3`)** | `290` | `HexIsoCert`（741 shards，均速 `87.0 s/shard`，`Roots` + `131/741` 已编完保留） | 暂停 5h 优先 `T11`（剩余 610 shards ≈ `14.7 CPU·h`） |
-| **Pent (`p=2`)** | `198` | `PentIsoCert` pre-plan 已 100% 自检通过（`2,393` shards，`34,904` roots） | Hex 落库后启动（`198 → 0`） |
+| **Pent (`p=2`)** | `198` | `PentIsoCert` **方案 B（~380 行版本化 `ProdCert` v2，Tri/Quad/Hex 零重编）**：`526` shards / `1.83M` splits / `localArch` 免 329 MB `Pent.olean` / `maxRSS 4.53 GiB`（`pent-m4-speedup-scout-w1` 32,269/32,269 独立校验 PASS） | **`20.8 CPU·h`**（原 `68.5 h`，白省 `47.7 h`；5 槽仅 `~4.3–4.6 h`，Hex 落库后启动） |
 
 > **全局收官视图**：**零 `sorryAx`**（全 NLI 255 桩 + 全 hLP 19,715 图）剩余总算力仅 **`~112 – 139 CPU·h`（5 槽并行仅约 `22 – 28 小时`墙钟）**；再加 Hex + Pent 纯内核 Iso-DAG 即可抵达最终目标 **`#print axioms Kepler.the_kepler_conjecture_e2e = [propext, Classical.choice, Quot.sound]`**（**真·标准三、0 `sorryAx`、0 `native_decide`**）。
 
