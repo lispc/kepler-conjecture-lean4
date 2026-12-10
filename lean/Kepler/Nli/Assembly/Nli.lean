@@ -173,6 +173,7 @@ import Kepler.Text.OxN1I30Full.Main
 import Kepler.Text.Oxn3i30.Main
 import Kepler.Text.Oxn2_i44.Main
 import Kepler.Text.Oxn1_i7.Main
+import Kepler.Nli.Has140.Close444  -- T11-nonhas1 7550003505_4_4_4 Has140MonoKit + 64叶零Mathlib 3D证书（t11-has140-w0-w1，2026-12-10）
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
@@ -4009,7 +4010,8 @@ theorem nliT11_6762190381 : mainEstimate_6762190381 :=
   Kepler.Text.TaylorSecond.NLI6.T11Pilot.RT6762190381.mainEstimate_6762190381_proved
 
 /-- mainEstimate 支 36/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
-theorem nliT11_7550003505_4_4_4 : mainEstimate_7550003505_4_4_4 := sorry
+theorem nliT11_7550003505_4_4_4 : mainEstimate_7550003505_4_4_4 :=
+  Kepler.Nli.Has140.Close444.mainEstimate_7550003505_4_4_4_proved
 
 /-- mainEstimate 支 37/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7550003505_3_4_4 : mainEstimate_7550003505_3_4_4 := sorry

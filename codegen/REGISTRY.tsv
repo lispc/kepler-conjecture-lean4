@@ -21,3 +21,4 @@ t11_pilot_external	FROZEN	TRACKED	-	lean/Kepler/Text/TaylorSecond/NLI6/T11Pilot*
 ox_v4_external	FROZEN	TRACKED	-	lean/Kepler/Text/Oxn*	-	548 Oxn1_i7/Oxn2_i44/Oxn3i30 modules (520k L, 2.49 GB .olean; to be replaced by compact Ox emitter)
 nli_slim_certp_certd	ACTIVE	TRACKED	codegen/nli_slim/gen_slim_certp_certd.py	lean/Kepler/Nli/Slim/{DeltaXCorners,QitnpeaCertP}.lean	-	Replaces 5 legacy Interval/Cases CertP+CertD files (91k L / 987 MB -> 480 L / 2.76 MB)
 graphs_prodcert	ACTIVE	IGNORED_WITH_MANIFEST	codegen/prodcert/gen_isodag_cert.cc	lean/Kepler/Graphs/QuadIsoCert/*	codegen/prodcert/manifest_quad.sha256	Pure-kernel Two-Phase Iso-DAG certificate generator (Quad 146 files / 153k L, 585->488)
+nli_has140	ACTIVE	TRACKED	codegen/nli_has140/emit_has140.py	lean/Kepler/Nli/Has140/*	-	T11-nonhas1 3D-collapsed zero-Mathlib packed-K2 certificate emitter (19 debts total)
