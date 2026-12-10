@@ -58,3 +58,9 @@ lean/Kepler/Graphs/QuadIsoCert/
 lean/Kepler/Nli/Has140/Cert*.lean
 !lean/Kepler/Nli/Has140/Cert444.lean
 
+# OxCompact Y4/WingSlab 生成物（SharedDeriv + Oxn1_i* 等 >20 文件 / >5k 行）：
+# 生成器、紧凑 cert JSON 与 sha256 清单在 codegen/nli_ox_compact/；不进 git。
+lean/Kepler/Nli/OxCompact/SharedDeriv/
+lean/Kepler/Nli/OxCompact/Oxn1_i*/
+
+
