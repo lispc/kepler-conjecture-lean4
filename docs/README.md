@@ -25,6 +25,9 @@
   什么类型的多项式/超越不等式用什么算法做——30 秒选型决策树、十大武器库（含 `BernPoly.lean`
   多元整数 Bernstein、`Has1DeltaZ`、`C549/C257` 单 `dih`、Route B 条件单调、`HAS1-SLAB`、
   L4 Schläfli+Padé、`TSKXLL` 6D→2D、`OxIsland`/K2T）、代码/olean 瘦身 5 条铁律与反模式速查。
+- **[`nli-checker-inventory.md`](nli-checker-inventory.md)** — **★ LIVE（2026-12-10，NLI Checker 引擎总账与「黄金 4 件套」）**：
+  明确 4 套官方活跃引擎（`BernPoly` / `K2T` / `Has1` / 紧凑 `OxIsland`）、历史活引擎冻结名单
+  （`Interval` / `CertTM` / `Wt0JetKit` / `Packed*` 旧版）与已归档的 199 个死试验模块（含整套 `Hess829`）。
 - [`nli-campaign.md`](nli-campaign.md) — **LIVE** nli* 非线性债族级路线导航
   （当前路线表、已验证负结果/不要重复路线、公共工具、下一道闸、证据索引；
   实时数字只引用 pq；2026-12-03 重组前全文见 §4 历史区）。

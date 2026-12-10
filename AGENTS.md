@@ -86,7 +86,10 @@
   下一步；历史只读侦察在 `docs/archive/scouts/nli-*`；实时数字仍以 pq / 地图为准）。
 - **★ NLI 算法选型与最佳实践指南（新 NLI 车道开工前必读）**：
   `docs/nli-algorithm-playbook.md`（按不等式类型选算法的 30 秒决策树、含 `BernPoly.lean`
-  在内的十大武器库、代码/olean 瘦身 5 条铁律与已证伪反模式；2026-12-10 确立）。
+  在内的十大武器库、代码/olean 瘦身 5 条铁律与已证伪反模式；2026-12-10 确立）；
+  **NLI Checker 引擎总账与「黄金 4 件套」准入规范**见 `docs/nli-checker-inventory.md`
+  （新 NLI 债仅限使用 `BernPoly`/`K2T`/`Has1`/紧凑 `OxIsland`，禁止派生新分叉；新引擎放
+  `lean/Kepler/Nli/Engines/`；历史活引擎冻结不动以保护 16+ GB `.olean`）。
 - **★ Text 模块 ↔ HOL 双向索引与目录规范（2026-12-10 确立）**：
   `docs/text-hol-index.md`（+ `.tsv`，可由 `python3 scripts/gen_text_hol_index.py` 重建）
   列出 Text 锥全部 798 个 `Kepler.Text.*` 模块的 HOL `.hl` 对应与 `T0/T1/T2/T3` 编译爆炸层级

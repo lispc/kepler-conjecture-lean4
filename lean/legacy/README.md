@@ -14,6 +14,8 @@
 > `docs/MIGRATION-436.md` §9 P5/P6/P5-b 行。
 >
 > **2026-12-10 Text Layer 0 整理更新**：再将 **13 个零外部引用死叶**（19,253 行，全在 B5 迁出下游后成为新一层孤儿，含 18,051 行 `ZTGDgrad0011.lean`：`ChainSimpleHypermap`, `LocalFanStepW32..35`, `LocalFanStepW5W4..5`, `MoreLemma2ChainUniqA/B`, `Wt1TowerSymm/Tower`, `ZTGDgrad0011`, `TameSpine/Reduction3J5IndexfPowAdd`）原样 `git mv` 迁入 `lean/legacy/Kepler/Text/`（内容零改动、0 编译代价、`git mv` 可逆）。
+>
+> **2026-12-10 NLI Checker 清淤更新**：将 **199 个 `IN_FINAL = 0` 且零外部引用的离线 NLI checker/试验原型**原样 `git mv` 迁入 `lean/legacy/`（0 编译代价、`git mv` 可逆，详账见 `docs/nli-checker-inventory.md` §4）：整套 `TaylorSecond/Hess829/` + `Hess829.lean` + `Assembly/Hess829RootBridge.lean`（53 文件，8 个死 Hessian checker）、`TaylorSecond/NLI6/` 根目录 41 个离线基准/探针、`TaylorCert/` 88 个离线原型（含 `C549Pilot/*`、`Toy*`、`NliUnified*`、`Ox*` 死原型等）+ 随之解绑的 12 个 `NLI6/C549/*` 残叶、`Interval/` 5 个离线模块。
 
 ## 规则
 
