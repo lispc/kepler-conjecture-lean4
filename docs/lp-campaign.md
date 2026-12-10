@@ -48,7 +48,7 @@
 | **M0 侦察** | GO | 19,715 图 / 43,078 终端；19,237 单终端图 100% V1-infeasible |
 | **M1 机制** | 完成 | `LpModelSatR2`/`TreeOKR2`/`treeWalkR2` + `LpGeoCoreR2`（`3f9c4a900`） |
 | **M2 109 族** | **103/109 真证 + 6 债全部闭合或带守卫** | ineq118/tau5h/debt 模板 `aabc9111a`；tauB4h `baa2662ae`（Part02 `ineq_tau4_pro_tauVEF`）；perimZ `a8e8960f7`（Ptolemy）；crossdiag `99aeab287`（`LpCrossdiagGuardBridge` 446 行：5 条 HOL guard + `hlpineq` 055 r 形）；yapex `2e437f22d`+`9ff21665b`（`YapexGuardCore₂`：`hE`+`LpIneqs`+`CARD (face d2)=3`+2 条 apex-split） |
-| **M2.5 462 face-only** | pins **4,167/4,181 = 99.67%**（4,082 + 85 repair）；树零公理；装配 S0 完成；**中心缺口 = split transport** | `patch_n1_pins.diff`（463 文件/110.3 MB/sha `be7a9d3d…`）；14 条 M-05 残差（6 budget + 8 deficit）；每图装配草案与 M4 对齐（`hlp-m25-assembly-s0-w1`）；`LpArchiveCertifiedR2G` 桥 `bf763ab50`；缺口 B2 `TreeOKR2F` 双轨 600–1,200 行 / 1–2 周 / M–H |
+| **M2.5 462 face-only** | pins **4,167/4,181 = 99.67%**（4,082 + 85 repair）；树零公理；装配 S0 完成；**中心缺口 = split transport** | `patch_n1_pins.diff`（463 文件/110.3 MB/sha `be7a9d3d…`；**已落库 `71f78f341`**）；14 条 M-05 残差（6 budget + 8 deficit）；每图装配草案与 M4 对齐（`hlp-m25-assembly-s0-w1`）；`LpArchiveCertifiedR2G` 桥 `bf763ab50`；缺口 B2 `TreeOKR2F` 双轨 600–1,200 行 / 1–2 周 / M–H |
 | **M3 19,237 单终端** | **S1-GO，全舰队未启动** | `gen_m3.py` + 3 试点（R1/R3/P0）rc=0 全标准三零 sorryAx；覆盖 19,237/19,237 全为 root97/`ineq106`/`ineq119-120`；fleet 形 **12.8 s CPU/记录 ⇒ 68.4 CPU·h / 23 h @3 槽**；全内核形 ≈350 s/rec ⇒ ≈1,870 CPU·h（不采用）；literal payload >13 min/rec **规模化 NO-GO** |
 | **M4 切换** | 桥已落库，差本体与逐图证书 | M3 直接喂 `LpArchiveCertifiedR2`（`LpGeoCoreR2.lean:76`）→ `lpCoverBridgeR2` → `Assembly.lean:222` 一行；M2.5 用 `LpArchiveCertifiedR2G` + `LpGeoCoreX`；剩余 = `LpGeoCoreX` 本体、462 逐图 `TreeOKR2` 证书、一行切换 |
 
@@ -98,7 +98,7 @@
 | 含已花总账 | checker 53.0 + infeasible 3.1 + M-05 已跑 30.3 + 增量 88.1 = **144.2 CPU·h** | `lp-fullchain-cost-audit-w1` |
 | 代码侧 | **4,100–7,900 行 / 14–24 车道周**（审计 3,000–5,900/9–18 偏乐观，差在 10 型 split + DEF-FIX/TermB）；2–3 lanes wall 8–15 周；payload 0.1–6 CPU·h | `lp-code-scope-w1` 2026-12-05 |
 | LP117（另一债） | 117 open / 3,428 语句 / 6,800,018 pass 叶 / HOL ≈1,136.5 h | `docs/nli-hol-arch-gaps.md:287,296,342` |
-| **M2.5 pins 波（462 face-only 图）** | 463 模块（462 Pins + PinNegCtl）**rc=0、0 fail**；16,902 CPU·s = **4.69 CPU·h**；mean 36.5 s；覆盖 **4,167/4,181 = 99.67%**；14 条 M-05 残差 | `hlp-m25-faceonly-w1` 2026-12-10（pq §1/§8） |
+| **M2.5 pins 波（462 face-only 图）** | 463 模块（462 Pins + PinNegCtl）**rc=0、0 fail**；16,902 CPU·s = **4.69 CPU·h**；mean 36.5 s；覆盖 **4,167/4,181 = 99.67%**；14 条 M-05 残差 | `hlp-m25-faceonly-w1` 2026-12-10（pq §1/§8；已落库 `71f78f341`） |
 | **M3 fleet 形（S1 实测）** | **12.8 s CPU/记录 ⇒ 68.4 CPU·h / 23 h @3 槽**；全内核 `RecordFacts` ≈350 s/rec ⇒ ≈1,870 CPU·h（不采用）；literal payload 中位 >13 min/rec ⇒ **规模化 NO-GO** | `hlp-m25-m3-build-w1` 2026-12-10 |
 | **M05 全记录 bound pins** | 覆盖全部 42,889 bound 终端（`G < 12D`）；已编译 94.31 CPU·h；bound 叶统一 `TermBound.sound_real`（+`sound_real_perm`） | `hlp-m25-assembly-s0-w1` 2026-12-10 |
 | **Kc Q3 切片** | 13 行闭（10 r=0 + 3 False）；13/13 标准三零 sorryAx；下游 Nli 407 s/Assembly 24 s/Final 11 s；SORRIED −13 | `d0efab176` 2026-12-10（pq §8） |
