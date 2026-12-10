@@ -193,6 +193,7 @@ import Kepler.Text.TaylorSecond.NLI6.BernP1.GroupAT11   -- Wave P1 T11 fast 2/2 
 import Kepler.Text.TaylorSecond.NLI6.BernP1.CayleyR468  -- Wave P1 10-var Cayley-Menger 1-leaf (bernpoly-p1-poly-w1, 2026-12-10)
 import Kepler.Text.TaylorSecond.NLI6.BernP1.Taud660     -- Wave P1 taudD2numX 6601228004 1-leaf (bernpoly-p1-poly-w1, 2026-12-10)
 import Kepler.Text.TaylorSecond.NLI6.BernP1.Taud969     -- Wave P1 taudD2numX 9692636487 8-leaf (bernpoly-p1-poly-w1, 2026-12-10)
+import Kepler.Nli.Engines.LpCompact.CloseW0            -- Wave W0 LpCompact 5/5 (3862621143_side, 4667071578, 181212899_1/3/5; lp-w0-compact-kit-w1, 2026-12-10)
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
@@ -5364,7 +5365,10 @@ theorem nliLp_6836427086 : CertifiedIneqHolds "6836427086" := sorry
 theorem nliLp_2151506422 : CertifiedIneqHolds "2151506422" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[44]）。 -/
-theorem nliLp_181212899_5 : CertifiedIneqHolds "181212899 5" := sorry
+theorem nliLp_181212899_5 : CertifiedIneqHolds "181212899 5" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "181212899 5" ∈ lpIneqIds)]
+  exact Kepler.Nli.Engines.LpCompact.lpW0_181212899_5
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[45]）。 -/
 theorem nliLp_181212899_4 : CertifiedIneqHolds "181212899 4" := by
@@ -5375,7 +5379,10 @@ theorem nliLp_181212899_4 : CertifiedIneqHolds "181212899 4" := by
   simpa [Kepler.Text.dihY_sym23P25] using h
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[46]）。 -/
-theorem nliLp_181212899_3 : CertifiedIneqHolds "181212899 3" := sorry
+theorem nliLp_181212899_3 : CertifiedIneqHolds "181212899 3" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "181212899 3" ∈ lpIneqIds)]
+  exact Kepler.Nli.Engines.LpCompact.lpW0_181212899_3
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[47]）。 -/
 theorem nliLp_181212899_2 : CertifiedIneqHolds "181212899 2" := by
@@ -5386,7 +5393,10 @@ theorem nliLp_181212899_2 : CertifiedIneqHolds "181212899 2" := by
   simpa [Kepler.Text.dihY_sym23P25] using h
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[48]）。 -/
-theorem nliLp_181212899_1 : CertifiedIneqHolds "181212899 1" := sorry
+theorem nliLp_181212899_1 : CertifiedIneqHolds "181212899 1" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "181212899 1" ∈ lpIneqIds)]
+  exact Kepler.Nli.Engines.LpCompact.lpW0_181212899_1
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[49]）。 -/
 theorem nliLp_181212899_0 : CertifiedIneqHolds "181212899 0" := by
@@ -5505,7 +5515,10 @@ theorem nliLp_7394240696 : CertifiedIneqHolds "7394240696" := sorry
 theorem nliLp_1395142356 : CertifiedIneqHolds "1395142356" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[86]）。 -/
-theorem nliLp_4667071578 : CertifiedIneqHolds "4667071578" := sorry
+theorem nliLp_4667071578 : CertifiedIneqHolds "4667071578" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "4667071578" ∈ lpIneqIds)]
+  exact Kepler.Nli.Engines.LpCompact.lpW0_4667071578
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[87]）。 -/
 theorem nliLp_8519146937 : CertifiedIneqHolds "8519146937" := by
@@ -5560,7 +5573,10 @@ theorem nliLp_3862621143_back : CertifiedIneqHolds "3862621143 back" := sorry
 theorem nliLp_3862621143_front : CertifiedIneqHolds "3862621143 front" := sorry
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[98]）。 -/
-theorem nliLp_3862621143_side : CertifiedIneqHolds "3862621143 side" := sorry
+theorem nliLp_3862621143_side : CertifiedIneqHolds "3862621143 side" := by
+  unfold CertifiedIneqHolds lpIneqProp
+  rw [if_pos (by decide : "3862621143 side" ∈ lpIneqIds)]
+  exact Kepler.Nli.Engines.LpCompact.lpW0_3862621143_side
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[99]）。 -/
 theorem nliLp_8293089898 : CertifiedIneqHolds "8293089898" := by
