@@ -12,6 +12,8 @@
 > `Kepler/Nli/*` 新路径（删 shim + P6 搬 36 件 Text 模块 + P5-b 搬 `NliBanks21` 的连带；
 > 仅 import 行，正文零改动），以保持「`git mv` 复活」路径可解析。清单见
 > `docs/MIGRATION-436.md` §9 P5/P6/P5-b 行。
+>
+> **2026-12-10 Text Layer 0 整理更新**：再将 **13 个零外部引用死叶**（19,253 行，全在 B5 迁出下游后成为新一层孤儿，含 18,051 行 `ZTGDgrad0011.lean`：`ChainSimpleHypermap`, `LocalFanStepW32..35`, `LocalFanStepW5W4..5`, `MoreLemma2ChainUniqA/B`, `Wt1TowerSymm/Tower`, `ZTGDgrad0011`, `TameSpine/Reduction3J5IndexfPowAdd`）原样 `git mv` 迁入 `lean/legacy/Kepler/Text/`（内容零改动、0 编译代价、`git mv` 可逆）。
 
 ## 规则
 

@@ -87,6 +87,13 @@
 - **★ NLI 算法选型与最佳实践指南（新 NLI 车道开工前必读）**：
   `docs/nli-algorithm-playbook.md`（按不等式类型选算法的 30 秒决策树、含 `BernPoly.lean`
   在内的十大武器库、代码/olean 瘦身 5 条铁律与已证伪反模式；2026-12-10 确立）。
+- **★ Text 模块 ↔ HOL 双向索引与目录规范（2026-12-10 确立）**：
+  `docs/text-hol-index.md`（+ `.tsv`，可由 `python3 scripts/gen_text_hol_index.py` 重建）
+  列出 Text 锥全部 798 个 `Kepler.Text.*` 模块的 HOL `.hl` 对应与 `T0/T1/T2/T3` 编译爆炸层级
+  （**T3 核弹区 93 模块在 4.32 池冻结不动**）。**新增代码目录铁律**：禁止再把新的 NLI/LP
+  模块放进 `lean/Kepler/Text/`（新 NLI 放 `lean/Kepler/Nli/`，新 LP 不向 `Kepler/Text/` 根目录
+  平铺）；禁止在 `lean/Kepler/Text/` 根目录新增 `*Auto<N>`/`Part<N>` 或 >2,000 行巨石文件，
+  新 Text 模块放进按章节划分的子目录（`Tame/`、`Local/`、`Packing/` 等）。
 
 ## 2. 禁造边（最高优先）
 

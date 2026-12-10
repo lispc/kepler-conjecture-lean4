@@ -67,6 +67,10 @@
 - [`statement-fidelity.md`](statement-fidelity.md) — 与 Flyspeck
   `the_kepler_conjecture` 的逐条对照 + 定理范围说明（只证密度上界；
   FCC/HCP 取等不在当前陈述中）。
+- [`text-hol-index.md`](text-hol-index.md) / [`text-hol-index.tsv`](text-hol-index.tsv) —
+  **GENERATED（2026-12-10，`python3 scripts/gen_text_hol_index.py`）**：
+  `Kepler.TextCapstone` 闭包内全部 798 个 `Kepler.Text.*` 模块 ↔ HOL Light `.hl` 双向映射、
+  超大文件清单、`T0/T1/T2/T3` 下游 NLI/LP 编译爆炸层级与新增代码目录铁律。
 - [`module-map.md`](module-map.md) / [`local-manifest.md`](local-manifest.md) /
   [`packing-manifest.md`](packing-manifest.md) — 章节 → 模块映射与移植清单
   （勾选表为写作时点快照；现役进度以 pq 为准）。
