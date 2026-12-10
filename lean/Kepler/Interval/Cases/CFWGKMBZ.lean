@@ -38,7 +38,7 @@
   No sorry, no native_decide, no new axioms; kernel checks only.
 -/
 import Kepler.Interval.Cases.CFWGKMBZ.Base
-import Kepler.Interval.Cases.CFWGKMBZ.CertD
+import Kepler.Nli.Slim.DeltaXCorners
 import Kepler.Text.SphereKit
 
 set_option maxHeartbeats 1000000
@@ -211,7 +211,7 @@ theorem CFWGKMBZ_pos (ρ : Fin 7 → ℝ) (hρ : boxMem CFWGKMBZBox ρ) :
   -- the Bernstein certificate, instantiated at x_i = (rho i)^2
   have hD : (0:ℝ) < deltaX ((ρ 1) * (ρ 1)) ((ρ 2) * (ρ 2)) ((ρ 3) * (ρ 3))
       ((ρ 4) * (ρ 4)) ((ρ 5) * (ρ 5)) ((ρ 6) * (ρ 6)) :=
-    Kepler.Interval.Cases.CFWGKMBZ.CertD.certD_pos
+    Kepler.Nli.Slim.DeltaXCorners.cfwgkmbz_certD_pos
       ((ρ 1) * (ρ 1)) ((ρ 2) * (ρ 2)) ((ρ 3) * (ρ 3)) ((ρ 4) * (ρ 4))
       ((ρ 5) * (ρ 5)) ((ρ 6) * (ρ 6)) hx1l hx1h hx2l hx2h hx3l hx3h
       hx4l hx4h hx5l hx5h hx6l hx6h

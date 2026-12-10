@@ -42,7 +42,7 @@
   No sorry, no native_decide, no new axioms; kernel checks only.
 -/
 import Kepler.Interval.Cases.C2125338128M.Base
-import Kepler.Interval.Cases.C2125338128M.CertD
+import Kepler.Nli.Slim.DeltaXCorners
 import Kepler.Text.SphereKit
 
 set_option maxHeartbeats 1000000
@@ -140,7 +140,7 @@ theorem C2125338128M_pos (ρ : Fin 6 → ℝ) (hρ : boxMem C2125338128MBox ρ) 
     exact (hρ 5).2
   -- the Bernstein certificate, instantiated at the box coordinates
   have hD : (0:ℝ) < deltaX (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) :=
-    Kepler.Interval.Cases.C2125338128M.CertD.certD_pos
+    Kepler.Nli.Slim.DeltaXCorners.c2125338128m_certD_pos
       (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) h1l h1h h2l h2h h3l h3h
       h4l h4h h5l h5h h6l h6h
   rw [evalReal_eq_deltaX]

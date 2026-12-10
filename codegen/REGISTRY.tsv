@@ -19,3 +19,4 @@ interval_certtm2	LEGACY	TRACKED	pipeline/interval/certtm2/emit_tm2.py	lean/Keple
 nli6d_cert6	LEGACY	TRACKED	pipeline/nli6d/cert6.py	lean/Kepler/Text/TaylorSecond/NLI6/*	-	Early 6D NLI certificate prototype
 t11_pilot_external	FROZEN	TRACKED	-	lean/Kepler/Text/TaylorSecond/NLI6/T11Pilot*	-	3,618 T11Pilot* modules (1.71M L, 12.56 GB .olean; external lane generators in ~/c17_backup/)
 ox_v4_external	FROZEN	TRACKED	-	lean/Kepler/Text/Oxn*	-	548 Oxn1_i7/Oxn2_i44/Oxn3i30 modules (520k L, 2.49 GB .olean; to be replaced by compact Ox emitter)
+nli_slim_certp_certd	ACTIVE	TRACKED	codegen/nli_slim/gen_slim_certp_certd.py	lean/Kepler/Nli/Slim/{DeltaXCorners,QitnpeaCertP}.lean	-	Replaces 5 legacy Interval/Cases CertP+CertD files (91k L / 987 MB -> 480 L / 2.76 MB)

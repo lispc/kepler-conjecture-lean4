@@ -48,8 +48,8 @@
 -/
 import Kepler.Interval.Cases.CQITNPEAx3725403817.Base
 import Kepler.Interval.Cases.CQITNPEAx3725403817.CertA
-import Kepler.Interval.Cases.CQITNPEAx3725403817.CertD
-import Kepler.Interval.Cases.CQITNPEAx3725403817.CertP
+import Kepler.Nli.Slim.DeltaXCorners
+import Kepler.Nli.Slim.QitnpeaCertP
 import Kepler.Text.SphereKit
 import Kepler.Interval.Trans
 
@@ -289,7 +289,7 @@ theorem CQITNPEAx3725403817_pos (ρ : Fin 7 → ℝ) (hρ : boxMem CQITNPEAx3725
       hx4l hx4h hx5l hx5h hx6l hx6h
   have hD : (0:ℝ) < deltaX ((ρ 1) * (ρ 1)) ((ρ 2) * (ρ 2)) ((ρ 3) * (ρ 3))
       ((ρ 4) * (ρ 4)) ((ρ 5) * (ρ 5)) ((ρ 6) * (ρ 6)) :=
-    Kepler.Interval.Cases.CQITNPEAx3725403817.CertD.certD_pos
+    Kepler.Nli.Slim.DeltaXCorners.cqitnpea_certD_pos
       ((ρ 1) * (ρ 1)) ((ρ 2) * (ρ 2)) ((ρ 3) * (ρ 3)) ((ρ 4) * (ρ 4))
       ((ρ 5) * (ρ 5)) ((ρ 6) * (ρ 6)) hx1l hx1h hx2l hx2h hx3l hx3h
       hx4l hx4h hx5l hx5h hx6l hx6h
@@ -298,7 +298,7 @@ theorem CQITNPEAx3725403817_pos (ρ : Fin 7 → ℝ) (hρ : boxMem CQITNPEAx3725
       - 4 * ((115/8192:ℝ)) ^ 2 * ((ρ 1) * (ρ 1))
       * deltaX ((ρ 1) * (ρ 1)) ((ρ 2) * (ρ 2)) ((ρ 3) * (ρ 3))
         ((ρ 4) * (ρ 4)) ((ρ 5) * (ρ 5)) ((ρ 6) * (ρ 6)) :=
-    Kepler.Interval.Cases.CQITNPEAx3725403817.CertP.certP_pos
+    Kepler.Nli.Slim.QitnpeaCertP.cqitnpea_certP_pos
       ((ρ 1) * (ρ 1)) ((ρ 2) * (ρ 2)) ((ρ 3) * (ρ 3)) ((ρ 4) * (ρ 4))
       ((ρ 5) * (ρ 5)) ((ρ 6) * (ρ 6)) hx1l hx1h hx2l hx2h hx3l hx3h
       hx4l hx4h hx5l hx5h hx6l hx6h
