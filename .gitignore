@@ -76,3 +76,9 @@ lean/Kepler/Text/LP/M25/Fleet/Waves/
 lean/Kepler/Nli/OxCompact/WaveA/*
 !lean/Kepler/Nli/OxCompact/WaveA/ExtCore.lean
 !lean/Kepler/Nli/OxCompact/WaveA/ExtBridge.lean
+
+# T11Direct 零-Mathlib 证书生成物（125 文件 / >5k 行门槛，ADR-10）：
+# 生成器与 sha256 清单在 codegen/nli_t11_direct/；14 个 Core/Sound/Align/MonoKit/Close* 保留 tracked。
+lean/Kepler/Nli/T11Direct/Cert*.lean
+lean/Kepler/Nli/T11Direct/Taud*Polys.lean
+lean/Kepler/Nli/T11Direct/MonoPolyCerts.lean
