@@ -13,7 +13,7 @@
   (`rfl` bridge) + `tsk_eval` (the base expression denotes
   `gamma4fgcy · lmfun`).  No new axiom/sorry/native_decide.
 -/
-import Kepler.Nli.Banks.Tsk.PackIneqTskXLLIPLSClose
+import Kepler.Nli.Banks.Tsk.PackIneqTskXLLIPLSAtan1Eval
 import Kepler.Interval.Cases.RcysFaceTree
 import Kepler.Nli.Banks.Rest.NliBanks17
 
