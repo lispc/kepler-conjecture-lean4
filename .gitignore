@@ -63,4 +63,10 @@ lean/Kepler/Nli/Has140/Cert*.lean
 lean/Kepler/Nli/OxCompact/SharedDeriv/
 lean/Kepler/Nli/OxCompact/Oxn1_i*/
 
+# M2.5 462-graph 无条件 Fleet 生成物（275 零-Mathlib Core 批 + 10 瘦 Sound 波）：
+# 生成器与 sha256 清单在 codegen/lp_m25/；引擎与 M25All462 保留 tracked。
+lean/Kepler/Text/LP/M25/Fleet/Core/
+lean/Kepler/Text/LP/M25/Fleet/Waves/
+
+
 
