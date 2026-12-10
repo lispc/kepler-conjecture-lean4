@@ -9,6 +9,8 @@
 > 章节映射见文末。旧文只作证词，勿按它们排产。
 
 > **总分结构（2026-12-04 用户定调）**：本文只保留族级概述/路线/下一道闸；
+> **★ 算法选型与最佳实践指南（新 NLI 车道开工前必读）→ [`nli-algorithm-playbook.md`](nli-algorithm-playbook.md)**；
+> 全库最新耗时重估 → [`nli-recost-2026-12-10.md`](nli-recost-2026-12-10.md)；
 > 大战役细节拆到专题文档：**829 → [`nli-829-hessian.md`](nli-829-hessian.md)**、
 > **Ox → [`nli-ox.md`](nli-ox.md)**。实时数字仍只引用 pq。
 

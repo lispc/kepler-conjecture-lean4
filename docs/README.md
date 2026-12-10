@@ -21,9 +21,15 @@
   上一棒 [`handoff-2026-12-08.md`](handoff-2026-12-08.md)（2026-12-08；LP117 证书落库、
   Box B 9/9 就绪、triple 33 平坦乘数债级打破、γ23 双探针、mega accessor、PR-87/88）
   与更旧 handoff 见 §4 历史区。
+- **[`nli-algorithm-playbook.md`](nli-algorithm-playbook.md)** — **★ LIVE PLAYBOOK（2026-12-10，所有新 NLI 车道开工前必读）**：
+  什么类型的多项式/超越不等式用什么算法做——30 秒选型决策树、十大武器库（含 `BernPoly.lean`
+  多元整数 Bernstein、`Has1DeltaZ`、`C549/C257` 单 `dih`、Route B 条件单调、`HAS1-SLAB`、
+  L4 Schläfli+Padé、`TSKXLL` 6D→2D、`OxIsland`/K2T）、代码/olean 瘦身 5 条铁律与反模式速查。
 - [`nli-campaign.md`](nli-campaign.md) — **LIVE** nli* 非线性债族级路线导航
   （当前路线表、已验证负结果/不要重复路线、公共工具、下一道闸、证据索引；
   实时数字只引用 pq；2026-12-03 重组前全文见 §4 历史区）。
+- [`nli-recost-2026-12-10.md`](nli-recost-2026-12-10.md) / [`nli-recost-2026-12-10.tsv`](nli-recost-2026-12-10.tsv) —
+  **2026-12-10 全量 NLI `sorry` 耗时普查与重估**（309 条开放 NLI 桩实测标定、最大头批与 6 项优化杠杆）。
 - [`nli-829-hessian.md`](nli-829-hessian.md) — **829 专题总览**：数学命题、
   M4 结构化稀疏 Hessian、全 333 箱扫描、Lean soundness、内核降本 A/B、
   当前 Dyadic 生产链、负结果与剩余根桥/量产缺口（2026-12-04）。

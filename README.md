@@ -57,8 +57,9 @@ kepler-conjecture-lean4/
 ├── certificates/           # certificate registry (SHA-256 + reproduction commands)
 ├── reference/              # read-only clones (flyspeck et al., LOCK.md pins hashes)
 └── docs/
-    ├── README.md           # navigation: what to read for what
-    ├── priority-queue.md   # the live ledger: in-flight + queue + recent log
+    ├── README.md                    # navigation: what to read for what
+    ├── nli-algorithm-playbook.md    # ★ NLI proof algorithm selection & best practices (BernPoly, L1–L9, compact emitters)
+    ├── priority-queue.md            # the live ledger: in-flight + queue + recent log
     ├── archive/            # history (scouts / handoffs / projects / lane-archives /
     │                       #   root docs). Read-only testimony, not current state.
     ├── assets/             # artifacts/drafts/probe logs

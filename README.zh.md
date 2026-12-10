@@ -48,8 +48,9 @@ kepler-conjecture-lean4/
 ├── certificates/           # 证书登记处（SHA-256 + 复现命令）
 ├── reference/              # 只读参考克隆（flyspeck 等，LOCK.md 锁 hash）
 └── docs/
-    ├── README.md           # 导航：想查什么去哪个文件
-    ├── priority-queue.md   # 唯一实时账本：在飞 + 排队 + 最近日志
+    ├── README.md                    # 导航：想查什么去哪个文件
+    ├── nli-algorithm-playbook.md    # ★ NLI 算法选型与最佳实践指南（BernPoly、L1–L9、紧凑发射规范）
+    ├── priority-queue.md            # 唯一实时账本：在飞 + 排队 + 最近日志
     ├── archive/            # 历史（scouts / handoffs / projects / lane-archives /
     │                       #   根级旧总览）。只读证词，不是当前状态。
     ├── assets/             # 产物/草稿/探针日志

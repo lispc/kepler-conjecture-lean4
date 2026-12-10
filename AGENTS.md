@@ -84,6 +84,9 @@
 - 唯一验收语言：`#print axioms`。任何"完成了"的说法都必须附这条命令的输出。
 - **nli 战役路线图/结论**：`docs/nli-campaign.md`（活文档：分诊 / 已闭件 / 负结果 /
   下一步；历史只读侦察在 `docs/archive/scouts/nli-*`；实时数字仍以 pq / 地图为准）。
+- **★ NLI 算法选型与最佳实践指南（新 NLI 车道开工前必读）**：
+  `docs/nli-algorithm-playbook.md`（按不等式类型选算法的 30 秒决策树、含 `BernPoly.lean`
+  在内的十大武器库、代码/olean 瘦身 5 条铁律与已证伪反模式；2026-12-10 确立）。
 
 ## 2. 禁造边（最高优先）
 
