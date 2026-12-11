@@ -94,3 +94,11 @@ lean/Kepler/Nli/T11Direct/MonoPolyCerts.lean
 # 生成器与 sha256 清单在 codegen/lp_m3/；10 波 Sound + M3All19237（11 文件 / 4,751 行）保留 tracked。
 lean/Kepler/Text/LP/M3/Fleet/B*Core.lean
 
+# Phase 2 Tier 1 Core Diet 零-Mathlib 生成分片（Wave D2-D4 63 文件 / 16.4k 行 > 5k 行门槛，ADR-10）：
+# 生成器与 sha256 清单在 codegen/nli_tier1_diet/；19 个核心/Close 模块保留 tracked。
+lean/Kepler/Nli/Tier1Diet/BiefShard*.lean
+lean/Kepler/Nli/Tier1Diet/Lp989Shard*.lean
+lean/Kepler/Nli/Tier1Diet/L2Lp_*/
+lean/Kepler/Nli/Tier1Diet/L2Omk/
+lean/Kepler/Nli/Tier1Diet/L2T11_*/
+
