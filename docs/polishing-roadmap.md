@@ -76,14 +76,16 @@
 ### Stage 3 — Optional `Kepler 2.0` Research Pilots *(Post-`v1.0-std3`, Strictly Time-Boxed & ROI-Gated)*
 > **Reality Check (Tier C — Open Math, Not Targeted)**: Global 2-point Cohn–Elkies LP (`~0.77978`, Rupert Li 2024) and 3-point/$k$-point SDP (`0.77308`, Cohn–de Laat–Salmon 2022) remain strictly above $\Delta_3 = \pi/\sqrt{18} \approx 0.74048$; Marchal cells (2011) remain the cleanest known spatial partition (Hales 2024).
 
-1. **Pilot 4 — `LeanSMS` + `PBLean` SAT/PB Graph Enumeration (~1 day)**:
-   - Tame graphs have `13 ≤ |V| ≤ 15` (`≤ 105` edge vars) and `tame13a` is natively pseudo-Boolean. Benchmark `LeanSMS` + `PBLean` (`arXiv:2602.08692`) VeriPB trace size & pure-kernel checking on `Quad S7` to evaluate whether a pure-kernel SAT/PB certificate can replace `next_tame` Iso-DAG + 400 KB AFP graph-generation invariants.
-2. **Pilot 3a Follow-Up — Rational SOS for LP Master Polynomial Envelopes (3-Step ROI-Gated Experiment)**:
-   - `Pilot 3a` (`kepler2-pilot3a-lp-envelopes-w1`) found 6 deg-5 $\cos(\mathrm{dihY})$ envelopes (`48.6×` sharper) covering `58/97` LP cuts, blocked only by 2nd-order `K2T`'s $O(\varepsilon^{-2})$ wall. Evaluate a lean **Rational SOS** backend in 3 gated steps:
-     - **`M0` (0-Lean Feasibility)**: Test offline SDP → exact rational Putinar SOS $P(x) - \sum s_i g_i = v^T L D L^T v$ (paired with the 11-orbit 3D $\sqrt{u}$ master envelope) with 0 or minimal subdivision.
-     - **`M1` (Prototype)**: Implement ~300 lines of zero-Mathlib `Kepler/Nli/Engines/SosCert/` and measure real cold-build time on the 6 envelopes.
-     - **`M2` (ROI Gate)**: Adopt **only if** `M1` proves `> 3×` net cold-build speedup over our already-fast `flat56` LP stack (`~7–9 CPU·h → < 2–3 CPU·h`); otherwise keep `flat56`.
-3. **Optional `Tier 2` Micro-Polish**: Data/code separation (`ByteArray` / bit-packed `Array Nat` literals) for `ProdCert` if worthwhile after Pilot 4.
+1. **Pilot 4 + `JCAJYDU` 135k-LOC Bypass (`kepler2-jcajydu-bypass-scout-w1`, In Flight 0-Lean)**:
+   - Tame graphs have `13 ≤ |V| ≤ 15` (`≤ 105` edge vars) and `tame13a` + `S7` are natively pseudo-Boolean. Test whether direct **`Hypermap → SAT/PB` (`LeanSMS` + `PBLean`/`VeriPB`)** or a direct static-axiom `fgraph` enumerator can bypass Bauer–Nipkow's 2006 `PlaneGraphs` inductive construction — potentially collapsing the **`135k`-LOC (`518`-file) `JCAJYDU` bridge → `~2.5k–4.5k` LOC**!
+2. **`Rest/QITNPEA` & `T11` Parametric Master Collapse (`kepler2-t11-qitnpea-collapse-scout-w1`, Completed 0-Lean — `GO` / `PARTIAL-GO`, 0 Text edits)**:
+   - **`RM1 + RM2` (Pilot 1 Joint Reuse)**: Absorb `8` `Rest` debts (`5814/BIX9455/6206/5653/ZTG_0000/3848` + `GLFVCVK4a8328/5400790175b`) into Pilot 1's `M1`/`M3` (`~28×` speedup, `−1.39–1.88 CPU·h`, retires `SH_DFERM_MSSMSS`).
+   - **`RM5` (`GLFVCVK4y4supercrit`) & `RM3b` (`M_Q1_SUB` `3→1`)**: `4.48×` + `2.60×` speedup (`−1.08–1.46 CPU·h`).
+   - **`TM1` (`M_T11_BOXB13` `13→1`) + `TM3` (`T11-DIH5` `5→4`) + `RM9` (`QITNPEA3725403817`+`FWGKMBZ` `1.17M → 2` `BernPoly` L)**: Collapse `T11Pilot` Box B (`13 → 1` via one 431-leaf 3D master) & eliminate remaining legacy G4/T11 whales.
+3. **Pilot 3a Follow-Up — Rational SOS & `S7` Dead/Rare-Cut Pruning (`kepler2-lp-sos-deadcuts-scout-w1`, In Flight 0-Lean)**:
+   - Evaluate exact rational Putinar SOS ($P - \sum s_i g_i = v^T L D L^T v$) for the 6 deg-5 `cos(dihY)` envelopes (`M0` → `M1` → `M2` strictly gated on `> 3×` speedup over `flat56` `~7–9 CPU·h`), plus `S7` 3,011-graph dead/rare LP cut pruning.
+4. **Quickest Community Releases (Post-`v1.0-std3` Window)**:
+   - Surgical Mathlib 4 PR **U01** (`AtanHalf` + Padé `[3/2]` `arctan` bounds, `~200 L`), standalone Reservoir packages **`lean-bernpoly` (L01, `~1.4k L`)** & **`lean-farkas-lp` (L03, `~1.8k L`)**, and open `SpherePacking` definition alignment (**U05**) with `SAIR/Sphere-Packing-Lean` / `lean-eval` / `Formal Conjectures`.
 
 ---
 
@@ -92,9 +94,16 @@
    - Move from frozen `v4.32.2` to `v4.37.0+` (crucial for long-term credibility post-v4.34 kernel hardening; all `Interval/Cases` `#13956` blockers are already deleted in Stage 1, and rebuilding the slimmed `~30–38 CPU·h` tree takes only ~6–7 h wall on 5 slots!).
    - Enable Lean 4's graduated **`module` system** (`.olean` / `.olean.private` / `.olean.server` splitting → `.olean` shrinks further to `~1.8–2.5 GiB` and incremental builds accelerate).
    - Run **`lake shake`** to eliminate all 109 blanket `import Mathlib` files.
-2. **Text Refactoring (Part 1 Structural First → Part 2 Small-Module Pilot)**:
-   - **Part 1 (Structural, no internal proof rewrites)**: Decouple T3 93 modules into `Defs`/`Proofs`, reorganize flat `*Auto<N>` files into HOL-aligned chapters (`Text/{Hypermap,Fan,Trig,Packing,Local,Tame}/`), and evaluate splitting `PackingAuto21` (`16.5 GB`) / `LocalAuto35` (`10.0 GB`) during reorganization so the entire repo compiles comfortably inside 16 GB RAM.
-   - **Part 2 Pilot (2–3 sample modules)**: Rewrite 2–3 representative Text modules in idiomatic Mathlib 4 style (`MeasureTheory`/`Convex`, combinatorial hypermaps, spherical convexity) to measure readability vs. effort before deciding whether to scale Part 2.
+2. **Text Refactoring & Aggressive LOC Compression Waterfall (`612.5k` Pure Text → `342k` / `183k` / `~90k` Floor)**:
+   > Evidence base: `text-mathlib-synergy-scout-w1/REPORT.md` & `text-moonshot-loc-slash-scout-w1/REPORT.md` (non-overlapping 3-tier waterfall).
+   - **Part 1 — Tier 1 Surgical & Structural (`612.5k → ~342.5k`, `−44.1%`, Low Risk)**:
+     - **Mini-Pilot M1 (`0.5–1d`, 0 risk)**: Purge `11` dead orphan files (`4.5k L`, incl. `VectorAngleLemmas.lean`) + `110` dead modules pulled in by `TextCapstone.lean`'s blanket import (`19.6k L`) + `64.0k L` unreachable decls (incl. `115` dead `sorry`s) + `21.9k L` reachable verbatim duplicate clones + `41.5k L` stale worker diaries/HOL pastes.
+     - Decouple T3 93 modules into `Defs`/`Proofs`, reorganize flat `*Auto<N>` files into HOL-aligned chapters (`Text/{Hypermap,Fan,Trig,Packing,Local,Tame}/`), add `Geom.Coplanar ↔ Mathlib Coplanar` bridge, adopt Lean 4.37 `grind`/`fun_prop`/`lake shake` (`−98k L`) + direct Mathlib drop-ins (`−25k L`), and evaluate splitting `PackingAuto21` (`16.5 GB`) / `LocalAuto35` (`10.0 GB`) for 16 GB laptop builds.
+   - **Part 2 — Golden Pilots & Tier 2 Sweet Spot (`→ ~183.5k`, `−70.0%` / `3.3×`)**:
+     - Run **5 Golden Mathlib Pilots (`2,269 L → ~685 L`, `3.3×`, 0 T2/T3 blast)**: `Geom.SimplexVolume` (using Mathlib 4.36 `Affine.Simplex.volume` → births **PR U02 Cayley-Menger**), `P22EdgeFacets`, `LocalFanStepBW3bI`, `ConformingAuto5`, `Tame.Reduction.Reduction1W1d` (template for 150 `T0` Tame files).
+     - Run **Mini-Pilot M2 (`1d`)**: Offload heavy manual Text geometry inequalities (`real_model_ox3q1h_merge` `786→45 L`, `Gamma4Env+Atoms` `678→55 L`, `pm12w4cb2JointX_p35` `323→55 L`) to Pilot 1 / `BernPoly` / `FlatCore` + $D_k/S_4$ symmetry factoring (`−63k L` across Tier 2), plus `TameSpine`/`Reduction` collapse (`−40k L`) and `Fin k → V3`/`Convex`/`Affine` unification (`−56k L`).
+   - **Part 3 — Optional Tier 3 Moonshot (`→ ~90.2k` Floor, `−85.3%` / `6.8×`)**:
+     - Gated strictly on **Mini-Pilot M3 / `kepler2-jcajydu-bypass-scout-w1`**: bypassing `PlaneGraphs` (`135k L` `JCAJYDU` bridge → `~2.5k–4.5k L`) + Gonthier `Equiv.Perm` `Hypermap` (`~1.8k L`) + modernized $S^2$ `LocalFan` (`~38k L`) + streamlined `Marchal/Rogers` (`~28k L`).
 3. **NLI Engine Consolidation & CI**:
    - Consolidate all active NLI engines cleanly under `lean/Kepler/Nli/Engines/` (ensuring zero legacy engines remain).
    - Enable GitHub Actions CI (`check_codegen`, `materialize_certs --verify`, lint, incremental checks) and GitHub Releases prebuilt `.olean` cache.
@@ -104,5 +113,5 @@
 ### Stage 5 — Triple-Kernel Verification & `v2.0` Academic/Community Release *(Specific Choices to Reconfirm With User)*
 1. **Multi-Kernel Independent Verification**: Run **`leanchecker`** (C++), **`lean4export` → `nanoda`** (Rust), and **`lean4lean`** (Lean self-hosted kernel) across the entire slimmed Lean 4.37+ `Kepler.Final` proof tree.
 2. **Documentation & Blueprint**: Deploy **`leanblueprint`** (bridging Hales's *Dense Sphere Packings* via `docs/text-hol-index.tsv`) + **`doc-gen4`** API docs on GitHub Pages.
-3. **Ecosystem & Upstreaming**: Connect the unconditional $d=3$ proof with `SAIR/Sphere-Packing-Lean` ($d=8, 24$), `lean-eval`, and Google DeepMind `Formal Conjectures`; upstream reusable libraries (`BernPoly`, `FlatCore`, `DenseCore`, Schläfli/Padé bounds).
+3. **Ecosystem & Upstreaming**: Connect the unconditional $d=3$ proof with `SAIR/Sphere-Packing-Lean` ($d=8, 24$), `lean-eval`, and Google DeepMind `Formal Conjectures` (**PR U05**); submit Mathlib 4 PRs **U02–U04** (Cayley-Menger, Dihedral/Girard solid angle, Schläfli differential formula) & **U06–U07** (Polytope facets, Hypermaps); publish standalone zero-Mathlib Reservoir libraries **`lean-bernpoly` (L01)**, **`lean-flatjet` (L02)**, **`lean-farkas-lp` (L03)**, **`lean-isodag` (L04)** (plus optional Mathlib incubators `lean-hypermap` / `lean-sphere-geom-3d`).
 4. **Archival & Publication**: Add `LICENSE`, `CITATION.cff`, companion paper (venue TBD), and permanent **Zenodo DOI** artifact bundle (git repo + in-git seeds + Dockerfile + `verify.py` + multi-kernel verification logs), and tag **`v2.0`**.
