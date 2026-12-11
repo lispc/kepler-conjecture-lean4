@@ -96,6 +96,7 @@ import Kepler.Interval.Cases.CQITNPEAx3725403817
 import Kepler.Interval.Cases.C6096597438b
 import Kepler.TextCapstone
 import Kepler.Text.Tame.Tight.TextCapstoneTight
+import Kepler.Text.LP.DenseCore.AllHlpS7
 import Kepler.Nli.Assembly.Nli  -- P4: NLI 债区原样搬出（2026-11-28）
 
 open Classical Metric Set
@@ -300,14 +301,36 @@ theorem assembly (hNL : TheNonlinearInequalities) (hLP : LinearProgrammingResult
   intro g hpg ht
   exact Kepler.Graphs.tame_classification_tight_s7 hpg ht
 
-/-- 闭合形态：消费三个接口占位 + 已闭合的 `goodListArchive` 后的主定理。
-`#print axioms` 的 sorryAx 清单即全项目债务图（docs/phase6-spine.md §1）。 -/
+/-- **DenseCore S7 unified hLP interface (True Standard Three, ZERO `sorryAx`, ZERO `native_decide`)**:
+Closes all `3,129` graphs of `Kepler.Text.LP.DenseCore.tameArchiveListsS7`
+(`2,664` M3 + `449` M2.5 + `16` Mixed16 Track 2A; `8,603` leaves). -/
+theorem linearProgrammingResultsTightS7 :
+    LinearProgrammingResultsOn Kepler.Text.LP.DenseCore.tameArchiveListsS7 :=
+  fun V hfan ⟨hlpineq, hmain, ⟨L, hLa, hiso⟩⟩ =>
+    Kepler.Text.LP.DenseCore.lpArchiveCertificatesTightS7 hlpineq hmain V hfan L hLa hiso
+
+/-- **DenseCore S7 assembly theorem**: wires `tame_classification_tight_s7`,
+`tameClassificationTightS7_filter`, `goodListArchiveS7`, and
+`linearProgrammingResultsTightS7` into `Kepler.Text.Tame.Tight.TextCapstoneTight`. -/
+theorem assemblyS7 (hNL : TheNonlinearInequalities)
+    (hLP : LinearProgrammingResultsOn Kepler.Text.LP.DenseCore.tameArchiveListsS7)
+    (hTC : Kepler.Text.Tame.Tight.TextCapstoneTight) : TheKeplerConjecture := by
+  refine hTC Kepler.Text.LP.DenseCore.tameArchiveListsS7
+    ⟨?_, ⟨Kepler.Text.LP.DenseCore.goodListArchiveS7, hLP⟩, hNL⟩
+  intro g hpg ht
+  exact Kepler.Text.LP.DenseCore.tameClassificationTightS7_filter g hpg ht
+    (Kepler.Graphs.tame_classification_tight_s7 hpg ht)
+
+/-- 闭合形态：消费 `nonlinearInequalities` + 已闭合的 `linearProgrammingResultsTightS7`
+（3,129 图 DenseCore S7 纯内核零 `sorryAx`）+ `goodListArchiveS7` + `textCapstoneTight`。 -/
 theorem the_kepler_conjecture_from_interfaces : TheKeplerConjecture :=
-  assembly nonlinearInequalities (linearProgrammingResults nonlinearInequalities)
+  assemblyS7 nonlinearInequalities linearProgrammingResultsTightS7
     Kepler.Text.Tame.Tight.textCapstoneTight
 
 /-! ## 5. 公理审计 -/
 
+#print axioms linearProgrammingResultsTightS7
+#print axioms assemblyS7
 #print axioms assembly
 #print axioms contraveningFan
 #print axioms the_kepler_conjecture_from_interfaces

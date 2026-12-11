@@ -111,3 +111,6 @@ lean/Kepler/Nli/OxCompact/Masters/Shards/
 lean/Kepler/Nli/Tier1Diet/W64b5b/Shards/
 
 
+# Unified DenseCore hLP S7 Fleet 零-Mathlib 生成分片（189 文件 > 20 文件门槛，ADR-10）：
+# 生成器、3.3 MiB 紧凑种子与 sha256 清单在 codegen/lp_densecore/；18 个引擎/Sound/S7Filter/NegCtl/AllHlpS7 模块保留 tracked。
+lean/Kepler/Text/LP/DenseCore/Fleet/
