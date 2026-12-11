@@ -36,6 +36,7 @@ from codegen.lib import emit  # noqa: E402
 
 GENERATOR_ID = "codegen/nli_lp_compact/emit_lp_l2plus.py"
 CORE_L2PLUS_IMPORT = "Kepler.Nli.Engines.LpCompact.CoreL2Plus"
+CORE_FLAT56_IMPORT = "Kepler.Nli.Engines.LpCompact.FlatCore"
 SCALE_SQRT = 10**12
 
 
@@ -284,9 +285,11 @@ def emit_batched_tree_section(
     tree: dict,
     *,
     max_batch_evals: int = 8,
+    engine: str = "l2plus",
 ) -> str:
     """Emit a tree + proof decomposed into `<= max_batch_evals` `by decide` micro-batches
     with materialized `CBox6` boxes (zero nested closures, < 600 MB peak RSS)."""
+    checker = "checkLpTreeFlat56" if engine == "flat56" else "checkLpTreeL2Plus"
     decls: list[str] = []
     counter = [0]
 
@@ -313,7 +316,7 @@ def emit_batched_tree_section(
             decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
             decls.append(f"{vis}noncomputable def {tname} : LpTreeL2Plus :=\n{format_lp_tree_l2plus(node)}")
             decls.append(
-                f"{vis}theorem {hname} : checkLpTreeL2Plus {dags_expr} ({guard_expr}) {sp_s} {xname} {tname} = true := by decide +kernel"
+                f"{vis}theorem {hname} : {checker} {dags_expr} ({guard_expr}) {sp_s} {xname} {tname} = true := by decide +kernel"
             )
             return xname, tname, hname
 
@@ -332,8 +335,8 @@ def emit_batched_tree_section(
             decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
             decls.append(f"{vis}noncomputable def {tname} : LpTreeL2Plus := .bisect {dim} {qr_lit(cut)} {tL} {tR}")
             decls.append(
-                f"{vis}theorem {hname} : checkLpTreeL2Plus {dags_expr} ({guard_expr}) {sp_s} {xname} {tname} = true :=\n"
-                f"  checkLpTreeL2Plus_bisect_eq {xL} {xR} (by decide +kernel) {hL} {hR}"
+                f"{vis}theorem {hname} : {checker} {dags_expr} ({guard_expr}) {sp_s} {xname} {tname} = true :=\n"
+                f"  {checker}_bisect_eq {xL} {xR} (by decide +kernel) {hL} {hR}"
             )
             return xname, tname, hname
 
@@ -355,8 +358,8 @@ def emit_batched_tree_section(
                 f"{vis}noncomputable def {tname} : LpTreeL2Plus := .monoPin {dim} {th} {node['t']} {sqrt_list_lit(node['s'])} {tC}"
             )
             decls.append(
-                f"{vis}theorem {hname} : checkLpTreeL2Plus {dags_expr} ({guard_expr}) {sp_s} {xname} {tname} = true :=\n"
-                f"  checkLpTreeL2Plus_monoPin_eq {xC} (by decide +kernel) {hC}"
+                f"{vis}theorem {hname} : {checker} {dags_expr} ({guard_expr}) {sp_s} {xname} {tname} = true :=\n"
+                f"  {checker}_monoPin_eq {xC} (by decide +kernel) {hC}"
             )
             return xname, tname, hname
 
@@ -378,8 +381,8 @@ def emit_batched_tree_section(
                 f"{vis}noncomputable def {tname} : LpTreeL2Plus := .concaveSplit {dim} {node['t']} {sqrt_list_lit(node['s'])} {tLo} {tHi}"
             )
             decls.append(
-                f"{vis}theorem {hname} : checkLpTreeL2Plus {dags_expr} ({guard_expr}) {sp_s} {xname} {tname} = true :=\n"
-                f"  checkLpTreeL2Plus_concaveSplit_eq {xLo} {xHi} (by decide +kernel) {hLo} {hHi}"
+                f"{vis}theorem {hname} : {checker} {dags_expr} ({guard_expr}) {sp_s} {xname} {tname} = true :=\n"
+                f"  {checker}_concaveSplit_eq {xLo} {xHi} (by decide +kernel) {hLo} {hHi}"
             )
             return xname, tname, hname
 
@@ -395,9 +398,11 @@ def wrap_zero_mathlib_module(
     note: str,
     body: str,
     extra_imports: list[str] | None = None,
+    engine: str = "l2plus",
 ) -> str:
     hdr = emit.make_header(GENERATOR_ID, input_sha256, note=note)
-    imps = [CORE_L2PLUS_IMPORT] + (extra_imports or [])
+    base_imp = CORE_FLAT56_IMPORT if engine == "flat56" else CORE_L2PLUS_IMPORT
+    imps = [base_imp] + (extra_imports or [])
     imp_block = "\n".join(f"import {m}" for m in imps)
     return (
         hdr
@@ -422,6 +427,7 @@ def emit_cert_json_sharded(
     max_evals: int = 350,
     max_batch_evals: int = 8,
     max_lines: int = 2000,
+    engine: str = "l2plus",
 ) -> dict:
     """Emit zero-Mathlib Lean 4 shard file(s) from one L2+ JSON certificate file."""
     raw_bytes = json_path.read_bytes()
@@ -460,6 +466,7 @@ def emit_cert_json_sharded(
                         f"box_{pfx}", f"tree_{pfx}", f"cert_{pfx}",
                         sh["box"], sh["sym_pairs"], sh["tree"],
                         max_batch_evals=max_batch_evals,
+                        engine=engine,
                     )
                 )
                 fname = (
@@ -469,8 +476,13 @@ def emit_cert_json_sharded(
                 )
                 src = wrap_zero_mathlib_module(
                     namespace, in_sha,
-                    note=f"Zero-Mathlib L2+ cert for {decl} / {st['stage_id']} (shard {sid}, {sh['leaves']}L/{sh['evals']}ev)",
+                    note=(
+                        f"Zero-Mathlib L2+ cert for {decl} / {st['stage_id']} (shard {sid}, {sh['leaves']}L/{sh['evals']}ev)"
+                        if engine == "l2plus"
+                        else f"Zero-Mathlib Flat56 cert for {decl} / {st['stage_id']} (shard {sid}, {sh['leaves']}L/{sh['evals']}ev)"
+                    ),
                     body=body,
+                    engine=engine,
                 )
                 if len(src.splitlines()) > max_lines and cur_max_evals > 40:
                     oversized = True
@@ -510,6 +522,7 @@ def emit_combined_pilot_file(
     *,
     max_batch_evals: int = 8,
     max_lines: int = 2000,
+    engine: str = "l2plus",
 ) -> dict:
     """Emit all stages of one or more small JSON cert files into a single zero-Mathlib `.lean` file."""
     h = hashlib.sha256()
@@ -543,6 +556,7 @@ def emit_combined_pilot_file(
                     f"box_{pfx}", f"tree_{pfx}", f"cert_{pfx}",
                     box, sym_pairs, tree,
                     max_batch_evals=max_batch_evals,
+                    engine=engine,
                 )
             )
             sections.append(sec)
@@ -558,8 +572,13 @@ def emit_combined_pilot_file(
     in_sha = h.hexdigest()
     src = wrap_zero_mathlib_module(
         namespace, in_sha,
-        note="Zero-Mathlib L2+ end-to-end JSON pilot certificates",
+        note=(
+            "Zero-Mathlib L2+ end-to-end JSON pilot certificates"
+            if engine == "l2plus"
+            else "Zero-Mathlib Flat56 end-to-end JSON pilot certificates"
+        ),
         body="\n".join(sections),
+        engine=engine,
     )
     sha = emit.write_lean_file(out_file, src, max_lines=max_lines, forbid_heavy_imports=True)
     return {
@@ -579,6 +598,7 @@ def main() -> int:
     ap.add_argument("--namespace", type=str, default="Kepler.Nli.LpCompact.L2Plus", help="Target Lean namespace.")
     ap.add_argument("--max-evals", type=int, default=350, help="Max evaluations per shard (default: 350).")
     ap.add_argument("--max-batch-evals", type=int, default=8, help="Max evaluations per `by decide` micro-batch (default: 8).")
+    ap.add_argument("--engine", choices=("l2plus", "flat56"), default="l2plus", help="Target LP engine: l2plus (2^-96 PJet, default) or flat56 (2^-56 FlatCore).")
     ap.add_argument("--manifest", type=Path, default=None, help="Optional output path for sha256 manifest.")
     ap.add_argument("--summary-json", type=Path, default=None, help="Optional summary JSON output path.")
     args = ap.parse_args()
@@ -587,6 +607,7 @@ def main() -> int:
         res = emit_combined_pilot_file(
             args.cert_json, args.single_file, args.namespace,
             max_batch_evals=args.max_batch_evals,
+            engine=args.engine,
         )
         print(f"Wrote {res['file']}: {res['lines']} lines (sha256={res['sha256'][:12]}...)")
         if args.summary_json is not None:
@@ -604,6 +625,7 @@ def main() -> int:
             jp, args.out_dir, args.namespace,
             max_evals=args.max_evals,
             max_batch_evals=args.max_batch_evals,
+            engine=args.engine,
         )
         all_summaries.append(s)
         for f in s["files"]:
