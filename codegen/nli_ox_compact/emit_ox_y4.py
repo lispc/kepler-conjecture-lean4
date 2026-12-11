@@ -16,6 +16,7 @@ Architecture (strict ADR-10 Zero-Mathlib Core/Sound split):
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
@@ -23,10 +24,10 @@ import time
 from fractions import Fraction as F
 from pathlib import Path
 
-REPO_ROOT = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
+HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
 sys.path.insert(0, str(REPO_ROOT))
-sys.path.insert(0, "/tmp/ox-y4-0atan-11-w1/oxcompact_ref/codegen/nli_ox_compact")
-sys.path.insert(0, "/tmp/ox-y4-0atan-11-w1/work")
+sys.path.insert(0, str(HERE))
 
 from codegen.lib import emit  # noqa: E402
 from emit_ox_compact import (  # noqa: E402
@@ -36,27 +37,55 @@ from emit_ox_compact import (  # noqa: E402
     qr_lit,
     vec6_lit,
 )
-from solve_ox_y4_all11 import (  # noqa: E402
-    ALL_11_DEBTS,
-    NLI_PATH,
-    WING_ORBITS,
-    Y4Engine,
-    lm_mask_of,
-    make_f_eval,
-    mk_ox_deriv_nodes_exact,
-    pin_lo,
-    solve_tree,
-    wing_orbit_box,
-    wing_slab_d2,
-)
 
 GENERATOR_ID = "codegen/nli_ox_compact/emit_ox_y4.py"
 ENGINE_MOD = "Kepler.Nli.Engines.OxCompact"
 PKG_PREFIX = "Kepler.Nli.OxCompact"
+NLI_PATH = REPO_ROOT / "lean" / "Kepler" / "Nli" / "Assembly" / "Nli.lean"
 
-OUT_SRC = Path("/tmp/ox-y4-0atan-11-w1/src/Kepler/Nli/OxCompact")
-CERTS_DIR = Path("/tmp/ox-y4-0atan-11-w1/certs")
-CERTS_DIR.mkdir(parents=True, exist_ok=True)
+ALL_11_DEBTS = [
+    "n1_i0", "n1_i1", "n1_i9", "n1_i10", "n1_i11", "n1_i12",
+    "n1_i13", "n1_i14", "n1_i15", "n1_i19", "n1_i20",
+]
+
+# 7 canonical V4 wing-slab orbits: (name, m1, m2, m4, m5)
+WING_ORBITS = [
+    ("0R", False, False, False, False),
+    ("1R", True,  False, False, False),
+    ("2a", True,  True,  False, False),
+    ("2b", True,  False, True,  False),
+    ("2c", True,  False, False, True),
+    ("3R", True,  True,  True,  False),
+    ("4R", True,  True,  True,  True),
+]
+
+OUT_SRC = REPO_ROOT / "lean" / "Kepler" / "Nli" / "OxCompact"
+CERTS_DIR = HERE / "certs_y4"
+
+
+def pin_lo(lo: list[F], hi: list[F], d: int):
+    nlo, nhi = list(lo), list(hi)
+    nhi[d] = nlo[d]
+    return nlo, nhi
+
+
+def wing_slab_d2(lo: list[F], hi: list[F], cut: F):
+    nlo, nhi = list(lo), list(hi)
+    nhi[1] = cut
+    return nlo, nhi
+
+
+def lm_mask_of(lo: list[F], hi: list[F]) -> list[bool]:
+    cut2h0 = F(63, 25)
+    res = []
+    for a, b in zip(lo, hi):
+        if b <= cut2h0:
+            res.append(True)
+        elif a >= cut2h0:
+            res.append(False)
+        else:
+            raise ValueError(f"Axis straddles 2*h0: [{a}, {b}]")
+    return res
 
 H0 = F("1.26")
 HPLUS = F("1.3254")
@@ -96,8 +125,8 @@ def sha256_str(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
-def emit_shared_deriv(eng: Y4Engine, debts: dict[str, dict]) -> dict:
-    """Solve & emit `Kepler.Nli.OxCompact.SharedDeriv` (7 shared derivs, 11 zero-Mathlib shards + Cfg + Main)."""
+def emit_shared_deriv(debts: dict[str, dict], out_src: Path, certs_dir: Path) -> dict:
+    """Emit `Kepler.Nli.OxCompact.SharedDeriv` from saved `certs_y4/shared_*.json`."""
     r_u7_lo = [2 * H0, W_LO, W_LO, 2 * H0, W_LO, W_LO]
     r_u7_hi = [2 * HPLUS, W_HI, W_HI, 2 * HPLUS, W_HI, W_HI]
     r_01_lo = [2 * HM_LO, W_LO, W_LO, 2 * H0, W_LO, W_LO]
@@ -125,25 +154,14 @@ def emit_shared_deriv(eng: Y4Engine, debts: dict[str, dict]) -> dict:
     ]
 
     pkg = f"{PKG_PREFIX}.SharedDeriv"
-    out_dir = OUT_SRC / "SharedDeriv"
+    out_dir = out_src / "SharedDeriv"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     solved = {}
     all_shard_mods: list[str] = []
 
     for key, lpre, mode, use_v4, lm, cB, cA, cBb, lo, hi, ssize in specs:
-        nodes = mk_ox_deriv_nodes_exact(mode, True, True, lm, cB, cA, cBb)
-        dag = eng.compile_dag(nodes)
-        has_sqrt = mode != "d4Alg"
-        res = solve_tree(
-            eng,
-            lambda a, b, d=dag, hs=has_sqrt: (lambda r: (r[0], 0, r[1], r[2]))(eng.eval_box(d, a, b, hs)),
-            lo, hi, use_v4=use_v4, max_leaves=1000
-        )
-        assert res["ok"], f"SharedDeriv {key} failed!"
-        res.update({"key": key, "lpre": lpre, "mode": mode, "use_v4": use_v4, "lm": lm,
-                    "cB": str(cB), "cA": str(cA), "cBb": str(cBb), "ssize": ssize})
-        (CERTS_DIR / f"shared_{key}.json").write_text(json.dumps(res))
+        res = json.loads((certs_dir / f"shared_{key}.json").read_text(encoding="utf-8"))
         solved[key] = res
         print(f"  [SharedDeriv] {key:8s} mode={mode:5s} cert={res['cert_count']:3d} mir={res['mirror_count']:3d}")
 
@@ -317,7 +335,6 @@ def emit_shared_deriv(eng: Y4Engine, debts: dict[str, dict]) -> dict:
 
 
 def emit_active_debt(
-    eng: Y4Engine,
     debt: str,
     info: dict,
     *,
@@ -326,40 +343,21 @@ def emit_active_debt(
     pin_y1: bool,
     d4_ref: str | None,   # "d4_u7" or "d4_01" or None
     d2_ref: str,          # "d2_u6", "d2_01", "d2_i14", "d2_1920"
+    out_src: Path,
+    certs_dir: Path,
 ) -> dict:
-    """Solve all 7 W7 wing-slab orbits and emit `Kepler.Nli.OxCompact.Ox<debt>`."""
+    """Emit `Kepler.Nli.OxCompact.Ox<debt>` from saved `certs_y4/debt_<debt>.json`."""
     lm = lm_mask_of(info["root_lo"], info["root_hi"])
-    face_lo, face_hi = list(info["root_lo"]), list(info["root_hi"])
-    if pin_y4:
-        face_lo, face_hi = pin_lo(face_lo, face_hi, 3)
-    if pin_y1:
-        face_lo, face_hi = pin_lo(face_lo, face_hi, 0)
-
-    ev_f = make_f_eval(eng, info, lm)
-    orbits_res = []
-    tot_cert = 0
-    tot_mir = 0
-    for oname, m1, m2, m4, m5 in WING_ORBITS:
-        olo, ohi = wing_orbit_box(face_lo, face_hi, cut, m1, m2, m4, m5)
-        r = solve_tree(eng, ev_f, olo, ohi, use_v4=True, max_leaves=1000)
-        assert r["ok"], f"{debt} orbit {oname} failed!"
-        r["oname"] = oname
-        r["mask"] = (m1, m2, m4, m5)
-        orbits_res.append(r)
-        tot_cert += r["cert_count"]
-        tot_mir += r["mirror_count"]
-
-    (CERTS_DIR / f"debt_{debt}.json").write_text(json.dumps({
-        "debt": debt, "cut": str(cut), "pin_y4": pin_y4, "pin_y1": pin_y1,
-        "d4_ref": d4_ref, "d2_ref": d2_ref,
-        "tot_cert": tot_cert, "tot_mir": tot_mir, "orbits": orbits_res,
-    }))
+    saved = json.loads((certs_dir / f"debt_{debt}.json").read_text(encoding="utf-8"))
+    orbits_res = saved["orbits"]
+    tot_cert = saved["tot_cert"]
+    tot_mir = saved["tot_mir"]
     print(f"  [DEBT] {debt:7s} cut={str(cut):4s} y4={int(pin_y4)} y1={int(pin_y1)} "
           f"cert={tot_cert:3d} mir={tot_mir:3d} orbits={[r['cert_count'] for r in orbits_res]}")
 
     mod_leaf = f"Ox{debt}"
     pkg = f"{PKG_PREFIX}.{mod_leaf}"
-    out_dir = OUT_SRC / mod_leaf
+    out_dir = out_src / mod_leaf
     out_dir.mkdir(parents=True, exist_ok=True)
 
     in_sha = sha256_str(json.dumps([r["cert_leaves"] for r in orbits_res]) + info["stmt"])
@@ -616,11 +614,11 @@ def emit_active_debt(
     return {"debt": debt, "shards": shard_names, "cert": tot_cert, "mirror": tot_mir}
 
 
-def emit_l0_dom_debt(debt: str, dom_debt: str, info: dict) -> dict:
+def emit_l0_dom_debt(debt: str, dom_debt: str, info: dict, out_src: Path) -> dict:
     """Emit 0-leaf L0 dominance proof (`Oxn1_i11/Main.lean`, `Oxn1_i12/Main.lean` from `Oxn1_i13`)."""
     mod_leaf = f"Ox{debt}"
     pkg = f"{PKG_PREFIX}.{mod_leaf}"
-    out_dir = OUT_SRC / mod_leaf
+    out_dir = out_src / mod_leaf
     out_dir.mkdir(parents=True, exist_ok=True)
     in_sha = sha256_str(f"L0:{debt}:{dom_debt}:{info['stmt']}")
     hdr = emit.make_header(GENERATOR_ID, in_sha, note=f"0-leaf L0 dominance closure of nliOx3q1h_{debt} from nliOx3q1h_{dom_debt}")
@@ -654,14 +652,19 @@ end {pkg}.Main
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Emit zero-Mathlib Ox-F4-y4-0atan-11 Lean certs from saved JSON seeds.")
+    ap.add_argument("--certs-dir", type=Path, default=CERTS_DIR)
+    ap.add_argument("--out-src", type=Path, default=OUT_SRC)
+    ap.add_argument("--plan-out", type=Path, default=None)
+    args = ap.parse_args()
+
     t0 = time.time()
-    eng = Y4Engine()
     debts = {d: parse_ox_debt_from_nli(NLI_PATH, d) for d in ALL_11_DEBTS}
 
-    print("=== 1. Solving & emitting SharedDeriv ===")
-    sd = emit_shared_deriv(eng, debts)
+    print("=== 1. Emitting SharedDeriv from saved certs ===")
+    sd = emit_shared_deriv(debts, args.out_src, args.certs_dir)
 
-    print("\n=== 2. Solving & emitting all 11 debts ===")
+    print("\n=== 2. Emitting all 11 debts from saved certs ===")
     plan = [
         ("n1_i20", F("2.28"), False, False, None,    "d2_1920"),
         ("n1_i19", F("2.28"), False, False, None,    "d2_1920"),
@@ -675,11 +678,13 @@ def main():
     ]
     results = {}
     for dname, cut, py4, py1, d4r, d2r in plan:
-        results[dname] = emit_active_debt(eng, dname, debts[dname], cut=cut, pin_y4=py4, pin_y1=py1, d4_ref=d4r, d2_ref=d2r)
+        results[dname] = emit_active_debt(
+            dname, debts[dname], cut=cut, pin_y4=py4, pin_y1=py1,
+            d4_ref=d4r, d2_ref=d2r, out_src=args.out_src, certs_dir=args.certs_dir,
+        )
     for dom in ("n1_i11", "n1_i12"):
-        results[dom] = emit_l0_dom_debt(dom, "n1_i13", debts[dom])
+        results[dom] = emit_l0_dom_debt(dom, "n1_i13", debts[dom], args.out_src)
 
-    # Write final triage_11.tsv
     deriv_tot = sum(v["cert_count"] for v in sd["solved"].values())
     face_tot = sum(v["cert"] for v in results.values())
     print(f"\n=== SUMMARY ({time.time() - t0:.1f}s) ===")
@@ -687,15 +692,16 @@ def main():
     print(f"  Face W7 cert leaves:     {face_tot} ({sum(len(v['shards']) for v in results.values())} zero-Mathlib shards)")
     print(f"  GRAND TOTAL cert leaves: {deriv_tot + face_tot}")
 
-    # Save compile order manifest for sequential 5-slot compilation
-    compile_plan = {
-        "shared_deriv_shards": sd["shards"],
-        "debts_order": [p[0] for p in plan] + ["n1_i11", "n1_i12"],
-        "debt_shards": {d: results[d]["shards"] for d in results},
-        "deriv_leaves": {k: v["cert_count"] for k, v in sd["solved"].items()},
-        "face_leaves": {d: results[d]["cert"] for d in results},
-    }
-    Path("/tmp/ox-y4-0atan-11-w1/work/compile_plan.json").write_text(json.dumps(compile_plan, indent=2))
+    if args.plan_out is not None:
+        compile_plan = {
+            "shared_deriv_shards": sd["shards"],
+            "debts_order": [p[0] for p in plan] + ["n1_i11", "n1_i12"],
+            "debt_shards": {d: results[d]["shards"] for d in results},
+            "deriv_leaves": {k: v["cert_count"] for k, v in sd["solved"].items()},
+            "face_leaves": {d: results[d]["cert"] for d in results},
+        }
+        args.plan_out.parent.mkdir(parents=True, exist_ok=True)
+        args.plan_out.write_text(json.dumps(compile_plan, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

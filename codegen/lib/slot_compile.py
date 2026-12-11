@@ -18,7 +18,17 @@ import sys
 import time
 from pathlib import Path
 
-DEFAULT_LEAN_BIN = "/Users/zhangzhuo/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean"
+def _resolve_default_lean_bin() -> str:
+    env_bin = os.environ.get("LEAN_BIN")
+    if env_bin:
+        return env_bin
+    elan_432 = Path.home() / ".elan/toolchains/leanprover--lean4---v4.32.2/bin/lean"
+    if elan_432.is_file():
+        return str(elan_432)
+    return shutil.which("lean") or str(elan_432)
+
+
+DEFAULT_LEAN_BIN = _resolve_default_lean_bin()
 MAX_LEAN_PROCS = 5
 SLOT_PATHS = [f"/tmp/lean_slot{i}.d" for i in range(1, MAX_LEAN_PROCS + 1)]
 

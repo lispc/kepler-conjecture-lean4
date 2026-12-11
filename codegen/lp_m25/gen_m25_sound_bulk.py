@@ -13,8 +13,11 @@ import re
 import sys
 from pathlib import Path
 
-REPO = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
-LANE = Path("/tmp/hlp-h2b-m25-close-w1")
+import os
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+LANE = Path(os.environ.get("LP_M25_WORK_DIR", str(HERE)))
 sys.path.insert(0, str(REPO / "codegen" / "lib"))
 import emit as E  # noqa: E402
 

@@ -46,7 +46,13 @@ def main() -> None:
     for script in ["gen_a2c.py", "gen_mono_certs.py", "gen_a2a.py", "gen_a2b.py", "gen_a2b_extra.py"]:
         print(f"=== Running {script} ===", flush=True)
         subprocess.run([sys.executable, str(HERE / script)], check=True)
-    write_manifest()
+    if "--write-manifest" in sys.argv:
+        write_manifest()
+    else:
+        chk, errs = emit.verify_manifest(MANIFEST, REPO)
+        if errs:
+            raise SystemExit(f"Manifest verification FAILED ({len(errs)} errors): {errs[:5]}")
+        print(f"Verified {MANIFEST} ({chk} files OK).")
 
 
 if __name__ == "__main__":

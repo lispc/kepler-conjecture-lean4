@@ -10,14 +10,15 @@ import sys
 import time
 from pathlib import Path
 
-LANE = Path("/tmp/hlp-m3-fleet-w1")
+HERE = Path(__file__).resolve().parent
+LANE = Path(os.environ.get("LP_M3_WORK_DIR", str(HERE)))
 SRC_DIR = LANE / "src/Kepler/Text/LP/M3/Fleet"
 CORE_OUT = LANE / "core_olean/Kepler/Text/LP/M3/Fleet"
 LOG_DIR = LANE / "logs/batches"
 TSV_PATH = LANE / "logs/m3_fleet.tsv"
 FAIL_PATH = LANE / "logs/failures.tsv"
 
-sys.path.insert(0, str(LANE / "gen"))
+sys.path.insert(0, str(HERE))
 import compile1 as C  # noqa: E402
 
 

@@ -17,16 +17,16 @@ import os
 import sys
 from pathlib import Path
 
-REPO = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
-LANE = Path("/tmp/hlp-h2b-m25-close-w1")
-SNAP_S0 = Path.home() / "c17_backup/lane_snapshots/hlp-m25-assembly-s0-w1/out/m25_graphs.tsv"
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+LANE = Path(os.environ.get("LP_M25_WORK_DIR", str(HERE)))
+SNAP_S0 = Path(os.environ.get("LP_M25_GRAPHS_TSV", str(LANE / "m25_graphs.tsv")))
 
 sys.path.insert(0, str(REPO / "codegen" / "lib"))
 sys.path.insert(0, str(REPO / "pipeline" / "lp"))
-sys.path.insert(0, str(Path.home() / "c17_backup/lane_snapshots/lp-m05-pin-fleet-w1/gen"))
-sys.path.insert(0, str(Path.home() / "c17_backup/lane_snapshots/hlp-m25-m3-build-w1/scripts"))
-sys.path.insert(0, str(LANE / "gen"))
-os.environ.setdefault("M05_HARD7", str(LANE / "hard_7.stub"))
+sys.path.insert(0, str(REPO / "lean" / "scripts" / "m05"))
+sys.path.insert(0, str(REPO / "codegen" / "lp_m3"))
+sys.path.insert(0, str(HERE))
 
 import emit as E  # noqa: E402
 import gen_farkas as G  # noqa: E402

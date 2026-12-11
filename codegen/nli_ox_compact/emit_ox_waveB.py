@@ -31,9 +31,10 @@ import time
 from fractions import Fraction as F
 from pathlib import Path
 
-REPO_ROOT = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
+HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
 sys.path.insert(0, str(REPO_ROOT))
-sys.path.insert(0, str(REPO_ROOT / "codegen/nli_ox_compact"))
+sys.path.insert(0, str(HERE))
 
 from codegen.lib import emit  # noqa: E402
 from emit_ox_compact import (  # noqa: E402
@@ -771,11 +772,11 @@ def emit_close_waveB(out_src: Path, all_38_debts: list[str]) -> None:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--certs-dir", type=Path, default=Path("/tmp/ox-rest92-waveB-w1/certs"))
-    ap.add_argument("--out-src", type=Path, default=Path("/tmp/ox-rest92-waveB-w1/src/Kepler/Nli/OxCompact/WaveB"))
-    ap.add_argument("--summary", type=Path, default=Path("/tmp/ox-rest92-waveB-w1/work/solve_summary.json"))
-    ap.add_argument("--plan-out", type=Path, default=Path("/tmp/ox-rest92-waveB-w1/work/compile_plan.json"))
-    ap.add_argument("--wiring-out", type=Path, default=Path("/tmp/ox-rest92-waveB-w1/nli_wiring_waveB.tsv"))
+    ap.add_argument("--certs-dir", type=Path, default=HERE / "certs_waveB")
+    ap.add_argument("--out-src", type=Path, default=REPO_ROOT / "lean/Kepler/Nli/OxCompact/WaveB")
+    ap.add_argument("--summary", type=Path, default=HERE / "certs_waveB/solve_summary.json")
+    ap.add_argument("--plan-out", type=Path, default=None)
+    ap.add_argument("--wiring-out", type=Path, default=None)
     args = ap.parse_args()
 
     t0 = time.time()
@@ -820,21 +821,25 @@ def main():
     print(f"\n=== 4. Emitting CloseWaveB.lean & nli_wiring_waveB.tsv ===")
     emit_close_waveB(args.out_src, all_38)
 
-    wiring_lines = ["declaration\tshort\tkind\tproof_ref\n"]
-    l0_src_map = dict(l0_ordered)
-    for d in all_38:
-        kind = f"L0({l0_src_map[d]})" if d in l0_src_map else "active"
-        wiring_lines.append(f"nliOx3q1h_{d}\t{d}\t{kind}\t{PKG_PREFIX}.Ox{d}.Main.nliOx3q1h_{d}_proof\n")
-    args.wiring_out.write_text("".join(wiring_lines))
+    if args.wiring_out is not None:
+        wiring_lines = ["declaration\tshort\tkind\tproof_ref\n"]
+        l0_src_map = dict(l0_ordered)
+        for d in all_38:
+            kind = f"L0({l0_src_map[d]})" if d in l0_src_map else "active"
+            wiring_lines.append(f"nliOx3q1h_{d}\t{d}\t{kind}\t{PKG_PREFIX}.Ox{d}.Main.nliOx3q1h_{d}_proof\n")
+        args.wiring_out.parent.mkdir(parents=True, exist_ok=True)
+        args.wiring_out.write_text("".join(wiring_lines))
 
-    compile_plan = {
-        "shared_deriv_shards": sd["shards"],
-        "active_order": active_order,
-        "l0_order": [t for t, _ in l0_ordered],
-        "debts_order": all_38,
-        "debt_shards": {d: results[d]["shards"] for d in all_38},
-    }
-    args.plan_out.write_text(json.dumps(compile_plan, indent=2))
+    if args.plan_out is not None:
+        compile_plan = {
+            "shared_deriv_shards": sd["shards"],
+            "active_order": active_order,
+            "l0_order": [t for t, _ in l0_ordered],
+            "debts_order": all_38,
+            "debt_shards": {d: results[d]["shards"] for d in all_38},
+        }
+        args.plan_out.parent.mkdir(parents=True, exist_ok=True)
+        args.plan_out.write_text(json.dumps(compile_plan, indent=2))
     print(f"\n=== EMIT COMPLETE in {time.time() - t0:.2f}s ===")
     print(f"  SharedDeriv shards: {len(sd['shards'])}")
     print(f"  Active debt shards: {tot_debt_shards}")

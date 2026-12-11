@@ -23,7 +23,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-REPO_ROOT = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "codegen"))
 from lib.emit import make_header, sha256_bytes, write_lean_file, check_git_policy
 
@@ -630,7 +630,7 @@ end Kepler.Nli.Slim.QitnpeaCertP
 
 
 def main() -> None:
-    out_root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/slim-certp-certd-w1/src")
+    out_root = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO_ROOT
     input_sha = audit_specs()
 
     p1 = out_root / "lean/Kepler/Nli/Slim/DeltaXCorners.lean"

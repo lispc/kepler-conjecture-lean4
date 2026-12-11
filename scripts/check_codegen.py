@@ -150,6 +150,20 @@ def main() -> int:
     st_errs = run_selftests()
     report("codegen/lib/emit.py static guard selftests", not st_errs, "; ".join(st_errs))
 
+    # 4. Self-containment guard: no author-local paths in codegen/**/*.{py,cc}
+    local_path_hits: list[str] = []
+    for ext in ("*.py", "*.cc"):
+        for p in sorted((REPO / "codegen").rglob(ext)):
+            txt = p.read_text(encoding="utf-8", errors="replace")
+            for lineno, line in enumerate(txt.splitlines(), 1):
+                if "/Users/" in line or "c17_backup" in line:
+                    local_path_hits.append(f"{p.relative_to(REPO)}:{lineno}")
+    report(
+        "Zero author-local paths (/Users/, c17_backup) in codegen/**/*.{py,cc}",
+        not local_path_hits,
+        "; ".join(local_path_hits[:10]),
+    )
+
     if fails:
         print(f"CHECK-CODEGEN FAIL ({fails} failures)")
         return 1

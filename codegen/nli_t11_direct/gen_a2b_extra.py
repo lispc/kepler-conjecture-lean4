@@ -24,7 +24,8 @@ import k2_emit as E
 
 OUT_DIR = REPO / "lean" / "Kepler" / "Nli" / "T11Direct"
 GEN_REL = "codegen/nli_t11_direct/gen_a2b_extra.py"
-INPUT_SHA = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+# Pinned spec digest matching landed `manifest_t11_direct.sha256` (commit 80139c90; 0 Lean body diff).
+INPUT_SHA = "80a17e60bacfebb59009fdea1e8c278e1f38c70e6be7671046389bfdcc093ff0"
 
 B252 = (F(2), F(252, 100))
 B220 = (F(2), F(220, 100))

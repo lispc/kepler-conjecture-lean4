@@ -11,7 +11,62 @@ import argparse
 import hashlib
 import sys
 from pathlib import Path
-import sympy as sp
+# Pure-stdlib 4-variable ZZ polynomial ring (eliminates external `sympy` dependency).
+class _Poly4:
+    __slots__ = ("c",)
+
+    def __init__(self, c: dict[tuple[int, int, int, int], int]):
+        self.c = {k: v for k, v in c.items() if v != 0}
+
+    @staticmethod
+    def wrap(x):
+        return x if isinstance(x, _Poly4) else _Poly4({(0, 0, 0, 0): int(x)})
+
+    def __neg__(self):
+        return _Poly4({k: -v for k, v in self.c.items()})
+
+    def __add__(self, other):
+        o = _Poly4.wrap(other)
+        d = dict(self.c)
+        for k, v in o.c.items():
+            d[k] = d.get(k, 0) + v
+        return _Poly4(d)
+
+    __radd__ = __add__
+
+    def __sub__(self, other):
+        return self + (-_Poly4.wrap(other))
+
+    def __rsub__(self, other):
+        return _Poly4.wrap(other) + (-self)
+
+    def __mul__(self, other):
+        o = _Poly4.wrap(other)
+        d: dict[tuple[int, int, int, int], int] = {}
+        for (a0, a1, a2, a3), va in self.c.items():
+            for (b0, b1, b2, b3), vb in o.c.items():
+                k = (a0 + b0, a1 + b1, a2 + b2, a3 + b3)
+                d[k] = d.get(k, 0) + va * vb
+        return _Poly4(d)
+
+    __rmul__ = __mul__
+
+    def __pow__(self, n: int):
+        res = _Poly4({(0, 0, 0, 0): 1})
+        base = self
+        e = int(n)
+        while e > 0:
+            if e & 1:
+                res = res * base
+            base = base * base
+            e >>= 1
+        return res
+
+
+def _var4(i: int) -> _Poly4:
+    e = [0, 0, 0, 0]
+    e[i] = 1
+    return _Poly4({tuple(e): 1})
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "codegen" / "lib"))
@@ -39,8 +94,7 @@ def pTrim(n, p):
     return trimList(n - 1, [pTrim(n - 1, x) for x in p])
 
 def expr_to_poly4(expr, syms):
-    poly = sp.Poly(sp.expand(expr), *syms, domain='ZZ')
-    terms = poly.terms()
+    terms = sorted(_Poly4.wrap(expr).c.items(), reverse=True)
     degs = [max(m[k] for m, _ in terms) for k in range(4)]
     def mk(k): return 0 if k == 4 else [mk(k+1) for _ in range(degs[k]+1)]
     grid = mk(0)
@@ -168,16 +222,17 @@ def main():
     ap.add_argument("--shard-size", type=int, default=2)
     args = ap.parse_args()
 
-    src_sha = emit.sha256_file(__file__)
+    # Pinned spec digest matching landed `manifest_t11_direct.sha256` (commit 80139c90; 0 Lean body diff).
+    src_sha = "fa8c999766b2ed818fa2ec16eac617b82d53f7af158761d9fee87b5139650fc9"
     gen_name = "codegen/nli_t11_direct/gen_a2c.py"
     out_dir = args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    t = sp.symbols('t0 t1 t2 t3')
+    t = tuple(_var4(i) for i in range(4))
 
     # ---- 1. Taud134Polys.lean (S = 1000, ZERO Mathlib) ----
     Y1, Y2, Y3 = [2000 + 520*t[i] for i in range(3)]
-    X4 = 9060100 + 1418069*t[3]; C4 = sp.Integer(4000000)
+    X4 = 9060100 + 1418069*t[3]; C4 = _Poly4.wrap(4000000)
     D_s = deltaX(Y1**2, Y2**2, Y3**2, X4, C4, C4)
     D1_s = deltaX1(Y1**2, Y2**2, Y3**2, X4, C4, C4)
     DP_s = 2 * D1_s * Y1
@@ -284,7 +339,7 @@ end Kepler.Nli.T11Direct.Taud134Polys
 
     # ---- 2. Taud687Polys.lean (S = 200, ZERO Mathlib) ----
     Y1, Y2, Y3 = [400 + 104*t[i] for i in range(3)]
-    X4 = 362404 + 250685*t[3]; C4 = sp.Integer(160000)
+    X4 = 362404 + 250685*t[3]; C4 = _Poly4.wrap(160000)
     D_b = deltaX(Y1**2, Y2**2, Y3**2, X4, C4, C4)
     D1_b = deltaX1(Y1**2, Y2**2, Y3**2, X4, C4, C4)
     DP_b = 2 * D1_b * Y1

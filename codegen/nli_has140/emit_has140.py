@@ -25,10 +25,12 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
-REPO_ROOT = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
-SCOUT_DIR = Path("/Users/zhangzhuo/c17_backup/lane_snapshots/t11-has140-scout-w1")
+HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
+DEFAULT_SEEDS_JSON = HERE / "seeds_all19.json"
 
 sys.path.insert(0, str(REPO_ROOT))
+sys.path.insert(0, str(HERE))
 from codegen.lib.emit import (
     check_git_policy,
     make_header,
@@ -38,7 +40,6 @@ from codegen.lib.emit import (
     write_manifest,
 )
 
-sys.path.insert(0, "/Users/zhangzhuo/c17_backup/lane_snapshots/tsk-wkguesb-2d-close-w1/src")
 from packed_k2_mirror import (
     PJetEnv, PS, pqi_from_frac,
 )
@@ -417,7 +418,7 @@ def emit_debt_cert(
     results_cache: dict | None = None,
 ):
     assert 1 <= max_chunk_main <= 45, f"max_chunk_main must be <= 45, got {max_chunk_main}"
-    results = results_cache if results_cache is not None else json.loads((SCOUT_DIR / "results_all19.json").read_text())
+    results = results_cache if results_cache is not None else json.loads(DEFAULT_SEEDS_JSON.read_text())
     info = results[debt_key]
     m0, m3, m2 = info["cfg"]
     tag = debt_key.replace("_", "")
@@ -629,7 +630,8 @@ def main():
     ap.add_argument("--debt", help="Single debt key, e.g. 4_4_4")
     ap.add_argument("--out", help="Output .lean path (for --debt)")
     ap.add_argument("--all18", action="store_true", help="Emit all 18 W1-W3 Cert<tag>.lean files")
-    ap.add_argument("--out-dir", help="Output directory (for --all18)")
+    ap.add_argument("--out-dir", default=str(REPO_ROOT / "lean" / "Kepler" / "Nli" / "Has140"), help="Output directory (for --all18)")
+    ap.add_argument("--seeds-json", type=Path, default=DEFAULT_SEEDS_JSON, help="Compact seeds JSON (default codegen/nli_has140/seeds_all19.json)")
     ap.add_argument("--manifest", help="Optional manifest_has140.sha256 output path (for --all18)")
     ap.add_argument("--meta-json", help="Optional metadata JSON output path (for --all18)")
     ap.add_argument("--max-chunk-main", type=int, default=40, help="Max main leaves per decide (<=45)")
@@ -639,7 +641,7 @@ def main():
     if args.all18:
         out_dir = Path(args.out_dir)
         out_dir.mkdir(parents=True, exist_ok=True)
-        results_cache = json.loads((SCOUT_DIR / "results_all19.json").read_text())
+        results_cache = json.loads(args.seeds_json.read_text())
         all_meta = []
         rel_paths = []
         total_lines = 0

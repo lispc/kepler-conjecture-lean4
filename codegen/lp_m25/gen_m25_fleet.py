@@ -5,7 +5,7 @@
     so EVERY Core compile has <= 25 leaves and <= 3.2 GB RSS!)
   - 10 thin Sound wave assemblies: `Kepler/Text/LP/M25/Fleet/Waves/W{00..09}Sound.lean`
   - Top-level master theorem: `Kepler/Text/LP/M25/Fleet/M25All462.lean`
-  - Compilation plan: `/tmp/hlp-h2b-m25-close-w1/gen/fleet_plan.json`
+  - Compilation plan: optional `--plan-out` (default: none)
 
 Follows ADR-10 (`codegen/README.md`) & `AGENTS.md` §2/§3/§7:
   - Canonical 3-line header (`E.make_header`)
@@ -15,32 +15,197 @@ Follows ADR-10 (`codegen/README.md`) & `AGENTS.md` §2/§3/§7:
 """
 from __future__ import annotations
 
+import argparse
 import ast
 import hashlib
 import json
+import lzma
 import os
 import re
+import struct
 import sys
+import time
 from pathlib import Path
 
-REPO = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
-LANE = Path("/tmp/hlp-h2b-m25-close-w1")
-SRC_ROOT = LANE / "src"
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+SRC_ROOT = REPO / "lean"
 CORE_DIR = SRC_ROOT / "Kepler/Text/LP/M25/Fleet/Core"
 WAVE_DIR = SRC_ROOT / "Kepler/Text/LP/M25/Fleet/Waves"
 MASTER_PATH = SRC_ROOT / "Kepler/Text/LP/M25/Fleet/M25All462.lean"
-PLAN_PATH = LANE / "gen/fleet_plan.json"
+DEFAULT_SEED = HERE / "seeds/m25_fleet_462.bin.xz"
+SEED_MAGIC = b"KM25S001"
 
 sys.path.insert(0, str(REPO / "codegen" / "lib"))
-sys.path.insert(0, str(LANE / "gen"))
-
 import emit as E  # noqa: E402
-import gen_m25_batch as B  # noqa: E402
 
 PACK_MAX_LEAVES = 20
 SPLIT_THRESHOLD = 25
 CHUNK_SIZE = 18
 N_WAVES = 10
+
+
+def _decode_varint(buf: bytes, pos: int) -> tuple[int, int]:
+    val = 0
+    shift = 0
+    while True:
+        b = buf[pos]
+        pos += 1
+        val |= (b & 0x7F) << shift
+        if not (b & 0x80):
+            return val, pos
+        shift += 7
+
+
+def _pack_chunks(rows: list[tuple[int, int, int]], fbits: int, mw: int, chunk_size: int = 16) -> list[tuple[int, int]]:
+    chunks: list[tuple[int, int]] = []
+    for start in range(0, len(rows), chunk_size):
+        seg = rows[start : start + chunk_size]
+        word = 0
+        shift = 0
+        for fcode, idx, mult in seg:
+            word |= fcode << shift
+            shift += fbits
+            word |= idx << shift
+            shift += 8
+            word |= mult << shift
+            shift += mw
+        chunks.append((len(seg), word))
+    return chunks
+
+
+def _fmt_faces(faces: list[list[int]]) -> str:
+    return "[" + ", ".join("[" + ", ".join(map(str, f)) + "]" for f in faces) + "]"
+
+
+def _fmt_chunks_inline(chunks: list[tuple[int, int]]) -> str:
+    if not chunks:
+        return "[]"
+    return "[" + ", ".join(f"({cnt}, 0x{w:x})" for cnt, w in chunks) + "]"
+
+
+def _ps_expr_for(hid: str, path_ops: list[tuple]) -> str:
+    expr = f"(PathState.root L{hid})"
+    for op in path_ops:
+        if op[0] == "quad":
+            v0, v1, v2, v3 = op[1]
+            expr = f"({expr}.stepQuad {v0} {v1} {v2} {v3} {op[2]})"
+        else:
+            v0, v1, v2, v3, v4 = op[1]
+            expr = f"({expr}.stepPent {v0} {v1} {v2} {v3} {v4} {op[2]})"
+    return expr
+
+
+def load_archive_indexed() -> tuple[list[tuple[list[list[int]], str]], dict[tuple[tuple[int, ...], ...], str]]:
+    arch_dir = REPO / "lean/Kepler/Graphs/ArchiveData"
+    ordered: list[tuple[list[list[int]], str]] = []
+    out: dict[tuple[tuple[int, ...], ...], str] = {}
+    for fn in ("Tri.lean", "Quad.lean", "Pent.lean", "Hex.lean"):
+        txt = (arch_dir / fn).read_text()
+        for line in txt.splitlines():
+            s = line.strip().rstrip(",")
+            if s.startswith("[["):
+                g = ast.literal_eval(s)
+                ordered.append((g, fn))
+                out[tuple(tuple(f) for f in g)] = fn
+    assert len(ordered) == 19715
+    return ordered, out
+
+
+def load_graphs_from_seed(seed_path: Path, arch_ordered: list[tuple[list[list[int]], str]]) -> list[dict]:
+    """Deterministically unpack all 462 M2.5 graphs + split trees + 4,222 leaves from compact binary+lzma seed."""
+    raw = lzma.decompress(seed_path.read_bytes())
+    assert raw[:8] == SEED_MAGIC, f"Bad M25 seed magic in {seed_path}"
+    n_graphs, tot_leaves, tot_m3, tot_m2, spec_len = struct.unpack_from("<HIIII", raw, 8)
+    pos = 8 + struct.calcsize("<HIIII")
+    graph_specs = json.loads(raw[pos : pos + spec_len].decode("utf-8"))
+    pos += spec_len
+
+    lf_fmt = "<BBHH"
+    lf_sz = struct.calcsize(lf_fmt)
+    lf_meta_start = pos
+    m3_fc_start = lf_meta_start + tot_leaves * lf_sz
+    m3_ix_start = m3_fc_start + tot_m3
+    m3_ml_start = m3_ix_start + tot_m3
+
+    # Scan m3_ml to locate m2_fc_start
+    m3_ml_pos = m3_ml_start
+    m3_mls: list[int] = [0] * tot_m3
+    for i in range(tot_m3):
+        val, m3_ml_pos = _decode_varint(raw, m3_ml_pos)
+        m3_mls[i] = val
+    m2_fc_start = m3_ml_pos
+    m2_ix_start = m2_fc_start + tot_m2
+    m2_ml_start = m2_ix_start + tot_m2
+    m2_ml_pos = m2_ml_start
+    m2_mls: list[int] = [0] * tot_m2
+    for i in range(tot_m2):
+        val, m2_ml_pos = _decode_varint(raw, m2_ml_pos)
+        m2_mls[i] = val
+    assert m2_ml_pos == len(raw)
+
+    lf_idx = 0
+    m3_off = 0
+    m2_off = 0
+    graphs: list[dict] = []
+    for hid, aidx, n_lf, compact_ast in graph_specs:
+        faces0, arch_file = arch_ordered[aidx]
+        leaf_by_ti: dict[int, dict] = {}
+        for ti in range(n_lf):
+            flags, mw, n3, n2 = struct.unpack_from(lf_fmt, raw, lf_meta_start + lf_idx * lf_sz)
+            lf_idx += 1
+            infeas = bool(flags & 1)
+            p = flags >> 1
+            m3_rows = [(raw[m3_fc_start + m3_off + k], raw[m3_ix_start + m3_off + k], m3_mls[m3_off + k]) for k in range(n3)]
+            m3_off += n3
+            m2_rows = [(raw[m2_fc_start + m2_off + k], raw[m2_ix_start + m2_off + k], m2_mls[m2_off + k]) for k in range(n2)]
+            m2_off += n2
+            leaf_by_ti[ti] = dict(
+                ti=ti,
+                infeas=infeas,
+                p=p,
+                mw=mw,
+                m3_chunks=_pack_chunks(m3_rows, fbits=7, mw=mw, chunk_size=16),
+                m2_chunks=_pack_chunks(m2_rows, fbits=6, mw=mw, chunk_size=16),
+                n_m3=n3,
+                n_m2=n2,
+            )
+
+        def hydrate(node, path_ops: list[tuple]) -> dict:
+            tag = node[0]
+            if tag == "L":
+                lf = leaf_by_ti[node[1]]
+                lf["path_ops"] = list(path_ops)
+                return dict(kind="leaf", leaf=lf)
+            if tag == "Q":
+                sf = node[1]
+                return dict(kind="quad", sface=sf, kids=[hydrate(k, path_ops + [("quad", sf, ci)]) for ci, k in enumerate(node[2])])
+            if tag == "P":
+                sf = node[1]
+                return dict(kind="pent", sface=sf, kids=[hydrate(k, path_ops + [("pent", sf, ci)]) for ci, k in enumerate(node[2])])
+            raise ValueError(tag)
+
+        ast_tree = hydrate(compact_ast, [])
+        leaves: list[dict] = []
+        collect_leaves(ast_tree, leaves)
+        n_quad, n_pent = count_splits(ast_tree)
+        graphs.append(dict(
+            hid=hid,
+            dat="",
+            gi=-1,
+            arch_file=arch_file,
+            faces0=faces0,
+            ast=ast_tree,
+            leaves=leaves,
+            n_leaves=len(leaves),
+            n_infeas=sum(1 for lf in leaves if lf["infeas"]),
+            n_quad=n_quad,
+            n_pent=n_pent,
+            n_m3=sum(lf["n_m3"] for lf in leaves),
+            n_m2=sum(lf["n_m2"] for lf in leaves),
+        ))
+    assert lf_idx == tot_leaves and m3_off == tot_m3 and m2_off == tot_m2
+    return graphs
 
 
 def load_archive_set() -> dict[tuple[tuple[int, ...], ...], str]:
@@ -92,7 +257,7 @@ def fmt_cert(hid: str, node: dict) -> str:
 def fmt_proof(hid: str, node: dict, path_ops: list[tuple]) -> str:
     if node["kind"] == "leaf":
         return f"lok_{hid}_{node['leaf']['ti']}"
-    pse = B.ps_expr_for(hid, path_ops)
+    pse = _ps_expr_for(hid, path_ops)
     if node["kind"] == "quad":
         v0, v1, v2, v3 = node["sface"]
         ks = " ".join(
@@ -114,17 +279,17 @@ def fmt_proof(hid: str, node: dict, path_ops: list[tuple]) -> str:
     )
 
 
-def build_graph_record(row: dict, archive_set: dict) -> dict:
+def build_graph_record(row: dict, archive_set: dict, B_mod) -> dict:
     hid = row["hid"]
     gi = int(row["gi"])
-    entry = B.M.cached_dat(row["dat"])[gi]
-    cert = B.cached_certs(row["dat"])[gi]
-    hid2, faces0 = B.G.parse_record(cert["hypermap_string"])
+    entry = B_mod.M.cached_dat(row["dat"])[gi]
+    cert = B_mod.cached_certs(row["dat"])[gi]
+    hid2, faces0 = B_mod.G.parse_record(cert["hypermap_string"])
     assert str(hid2) == hid
     arch_file = archive_set.get(tuple(tuple(f) for f in faces0))
     assert arch_file is not None, f"Graph {hid} faces0 not found verbatim in ArchiveData!"
     ti_box = [0]
-    ast_tree = B.build_tree_ast(entry, cert["root_case"], ti_box, [])
+    ast_tree = B_mod.build_tree_ast(entry, cert["root_case"], ti_box, [])
     n_leaves = ti_box[0]
     assert n_leaves == int(row["nterm"])
     leaves: list[dict] = []
@@ -153,15 +318,15 @@ def emit_leaf_defs_and_proofs(hid: str, leaves: list[dict], private: bool) -> li
     for lf in leaves:
         ti = lf["ti"]
         inf_s = "true" if lf["infeas"] else "false"
-        m3_s = B.fmt_chunks_inline(lf["m3_chunks"])
-        m2_s = B.fmt_chunks_inline(lf["m2_chunks"])
+        m3_s = _fmt_chunks_inline(lf["m3_chunks"])
+        m2_s = _fmt_chunks_inline(lf["m2_chunks"])
         lines.append(
             f"{vis}noncomputable def lf_{hid}_{ti} : M25TreeCert := "
             f".leaf {inf_s} {lf['p']} {lf['mw']} {m3_s} {m2_s}"
         )
     for lf in leaves:
         ti = lf["ti"]
-        pse = B.ps_expr_for(hid, lf["path_ops"])
+        pse = _ps_expr_for(hid, lf["path_ops"])
         lines.append(
             f"{vis}theorem lok_{hid}_{ti} : "
             f"checkM25TreeAux {pse} lf_{hid}_{ti} = true := by decide +kernel"
@@ -176,7 +341,7 @@ def emit_normal_core_batch(mod_short: str, graphs: list[dict]) -> dict:
     for g in graphs:
         hid = g["hid"]
         sec: list[str] = []
-        sec.append(f"def L{hid} : List (List Nat) := {B.fmt_faces(g['faces0'])}")
+        sec.append(f"def L{hid} : List (List Nat) := {_fmt_faces(g['faces0'])}")
         sec.extend(emit_leaf_defs_and_proofs(hid, g["leaves"], private=True))
         sec.append(f"noncomputable def cert_{hid} : M25TreeCert := {fmt_cert(hid, g['ast'])}")
         sec.append(f"theorem ok_{hid} : checkM25Tree L{hid} cert_{hid} = true :=")
@@ -240,7 +405,7 @@ def emit_split_core_graph(mod_short: str, g: dict) -> list[dict]:
             imps.append(f"import {chunk_mods[0]}")
         sec: list[str] = []
         if ci == 0:
-            sec.append(f"def L{hid} : List (List Nat) := {B.fmt_faces(g['faces0'])}")
+            sec.append(f"def L{hid} : List (List Nat) := {_fmt_faces(g['faces0'])}")
         sec.extend(emit_leaf_defs_and_proofs(hid, ch, private=False))
         in_hash = hashlib.sha256(
             f"{hid}:chunk{ci}:{len(ch)}".encode()
@@ -480,17 +645,37 @@ end Kepler.Text.LP.M25.Fleet.M25All462
 
 
 def main() -> None:
+    global SRC_ROOT, CORE_DIR, WAVE_DIR, MASTER_PATH
+    ap = argparse.ArgumentParser(description="Emit all 462 M2.5 face-only Core + Wave + Master modules.")
+    ap.add_argument("--seed", type=Path, default=DEFAULT_SEED, help="Compact binary+lzma M2.5 seed file")
+    ap.add_argument("--from-dat", action="store_true", help="Re-extract from Flyspeck .dat instead of --seed")
+    ap.add_argument("--src-root", type=Path, default=REPO / "lean", help="Lean source root (default: <repo>/lean)")
+    ap.add_argument("--plan-out", type=Path, default=None, help="Optional path to write fleet_plan.json")
+    args = ap.parse_args()
+
+    SRC_ROOT = args.src_root
+    CORE_DIR = SRC_ROOT / "Kepler/Text/LP/M25/Fleet/Core"
+    WAVE_DIR = SRC_ROOT / "Kepler/Text/LP/M25/Fleet/Waves"
+    MASTER_PATH = SRC_ROOT / "Kepler/Text/LP/M25/Fleet/M25All462.lean"
+
+    t0 = time.monotonic()
     print("Loading ArchiveData (19,715 graphs) for exact verbatim verification...")
-    archive_set = load_archive_set()
+    arch_ordered, archive_set = load_archive_indexed()
     print(f"Loaded {len(archive_set)} ArchiveData graphs.")
 
-    rows = B.load_m25_index()
-    print(f"Parsing all {len(rows)} M2.5 face-only graphs from HOL .dat archives...")
-    graphs: list[dict] = []
-    for idx, r in enumerate(rows):
-        graphs.append(build_graph_record(r, archive_set))
-        if (idx + 1) % 100 == 0 or idx + 1 == len(rows):
-            print(f"  parsed {idx + 1}/{len(rows)} graphs...")
+    if args.from_dat:
+        sys.path.insert(0, str(HERE))
+        import gen_m25_batch as B_mod  # noqa: E402
+        rows = B_mod.load_m25_index()
+        print(f"Parsing all {len(rows)} M2.5 face-only graphs from HOL .dat archives...")
+        graphs: list[dict] = []
+        for idx, r in enumerate(rows):
+            graphs.append(build_graph_record(r, archive_set, B_mod))
+            if (idx + 1) % 100 == 0 or idx + 1 == len(rows):
+                print(f"  parsed {idx + 1}/{len(rows)} graphs...")
+    else:
+        print(f"Loading all 462 M2.5 face-only graphs from compact seed {args.seed}...")
+        graphs = load_graphs_from_seed(args.seed, arch_ordered)
 
     tot_leaves = sum(g["n_leaves"] for g in graphs)
     tot_infeas = sum(g["n_infeas"] for g in graphs)
@@ -581,8 +766,10 @@ def main() -> None:
         waves=plan_waves,
         master=master_item,
     )
-    PLAN_PATH.write_text(json.dumps(plan, indent=2) + "\n")
-    print("DONE! Summary:", json.dumps(plan["summary"], indent=2))
+    if args.plan_out is not None:
+        args.plan_out.parent.mkdir(parents=True, exist_ok=True)
+        args.plan_out.write_text(json.dumps(plan, indent=2) + "\n")
+    print(f"DONE in {time.monotonic() - t0:.1f}s! Summary:", json.dumps(plan["summary"], indent=2))
 
 
 if __name__ == "__main__":

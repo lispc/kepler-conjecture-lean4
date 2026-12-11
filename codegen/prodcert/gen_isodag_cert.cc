@@ -6,6 +6,7 @@
 //   --max-splits <N>           (target max splits per shard module, default 1000)
 //   --max-root-splits <N>      (max splits per individual `by decide` root theorem, default = max-splits)
 //   --min-shared <N>           (promote shared nodes with >=2 merges and >=N splits, default 80)
+//   --archive-dir <DIR>        (directory with {Tri,Quad,Pent,Hex}.lean or .ML, default lean/Kepler/Graphs/ArchiveData)
 //   --out-dir <DIR>            (output directory for Roots.lean, S*.lean, Main.lean, plan.tsv)
 //   --ns <NAMESPACE>           (Lean module prefix, e.g. Kepler.Graphs.TriIsoCert)
 //   --only-shard <NAME>        (optional: only write Roots.lean + specified shard Sxxx, for calibration)
@@ -908,7 +909,14 @@ static vector<Graph> loadArchiveML(const string& path) {
     size_t nr = fread(&buf[0], 1, sz, fp); (void)nr;
     fclose(fp);
     vector<Graph> res;
-    size_t pos = buf.find('='); pos = buf.find('[', pos); pos++;
+    size_t pos = buf.find(":= [");
+    if (pos != string::npos) {
+        pos = buf.find('[', pos);
+    } else {
+        pos = buf.find('=');
+        pos = buf.find('[', pos);
+    }
+    pos++;
     int depth = 1, curFaceLen = 0, maxV = -1;
     Graph cur; bool inGraph = false, inFace = false;
     while (pos < buf.size() && depth > 0) {
@@ -935,10 +943,14 @@ struct ArchiveIndex {
     vector<Graph> graphs;
     vector<CanonInfo> canons;
     unordered_map<string, int> byCode;
-    void load(int p) {
-        static const char* names[] = {"Tri.ML", "Quad.ML", "Pent.ML", "Hex.ML"};
-        graphs = loadArchiveML(
-            string("/Users/zhangzhuo/repos/kepler-conjecture-lean4/reference/afp-flyspeck-tame/Archives/") + names[p]);
+    void load(int p, const string& archiveDir = "lean/Kepler/Graphs/ArchiveData") {
+        static const char* stems[] = {"Tri", "Quad", "Pent", "Hex"};
+        string base = archiveDir.empty() ? "lean/Kepler/Graphs/ArchiveData" : archiveDir;
+        string leanPath = base + "/" + stems[p] + ".lean";
+        string mlPath = base + "/" + stems[p] + ".ML";
+        struct stat st;
+        string chosen = (stat(leanPath.c_str(), &st) == 0) ? leanPath : mlPath;
+        graphs = loadArchiveML(chosen);
         canons.resize(graphs.size());
         for (size_t i = 0; i < graphs.size(); ++i) {
             canons[i] = canonInfo(graphs[i]);
@@ -1988,6 +2000,7 @@ int main(int argc, char** argv) {
     int maxRootSplits = -1;
     int minShared = 80;
     string outDir = "";
+    string archiveDir = "lean/Kepler/Graphs/ArchiveData";
     string ns = "Kepler.Graphs.TriIsoCert";
     string onlyShard = "";
     bool planOnly = false;
@@ -2009,6 +2022,8 @@ int main(int argc, char** argv) {
             minShared = atoi(argv[++i]);
         } else if (a == "--out-dir" && i + 1 < argc) {
             outDir = argv[++i];
+        } else if (a == "--archive-dir" && i + 1 < argc) {
+            archiveDir = argv[++i];
         } else if (a == "--ns" && i + 1 < argc) {
             ns = argv[++i];
         } else if (a == "--only-shard" && i + 1 < argc) {
@@ -2024,7 +2039,7 @@ int main(int argc, char** argv) {
 
     GlobalDag dag;
     dag.p = p;
-    dag.arch.load(p);
+    dag.arch.load(p, archiveDir);
     auto t1 = chrono::steady_clock::now();
     fprintf(stderr, "[gen_isodag] Loaded archive for p=%d (%zu graphs) in %.2f s\n",
             p, dag.arch.graphs.size(), chrono::duration<double>(t1 - t0).count());

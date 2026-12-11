@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT_DIR = Path(__file__).resolve().parent
 
 sys.path.insert(0, str(REPO_ROOT))

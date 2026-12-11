@@ -13,8 +13,9 @@ import sys
 import time
 from pathlib import Path
 
-REPO = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
-LANE = Path("/tmp/hlp-m3-fleet-w1")
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+LANE = Path(os.environ.get("LP_M3_WORK_DIR", str(HERE)))
 CORE_OLEAN = LANE / "core_olean"
 POOL_LIB = LANE / "pool/lib"
 SRC_ROOT = LANE / "src"

@@ -7,28 +7,90 @@ Uses `codegen/lib/emit.py` with `forbid_heavy_imports=True`, `max_lines=2000`,
 """
 from __future__ import annotations
 
+import argparse
 import ast
 import hashlib
+import lzma
 import os
+import struct
 import sys
 import time
 from pathlib import Path
 
-REPO = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
-LANE = Path("/tmp/hlp-m3-fleet-w1")
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+DEFAULT_SEED = HERE / "seeds" / "m3_fleet_19237.bin.xz"
+DEFAULT_OUT_DIR = REPO / "lean" / "Kepler" / "Text" / "LP" / "M3" / "Fleet"
+
 sys.path.insert(0, str(REPO / "codegen" / "lib"))
-sys.path.insert(0, str(REPO / "pipeline" / "lp"))
-sys.path.insert(0, str(Path.home() / "c17_backup/lane_snapshots/lp-m05-pin-fleet-w1/gen"))
-sys.path.insert(0, str(Path.home() / "c17_backup/lane_snapshots/hlp-m25-m3-build-w1/scripts"))
-os.environ.setdefault("M05_HARD7", str(LANE / "work/hard_7.stub"))
-
 import emit as E  # noqa: E402
-import m05gen as M  # noqa: E402
-import gen_m3  # noqa: E402
 
-M3_FAMS = sorted(gen_m3.ROOT97 | {"ineq106", "ineq119", "ineq120"})
-FAM_CODE = {nm: i for i, nm in enumerate(M3_FAMS)}
 BATCH_SIZE = 20
+SEED_MAGIC = b"KM3S0001"
+
+
+def _decode_varint(buf: bytes, pos: int) -> tuple[int, int]:
+    val = 0
+    shift = 0
+    while True:
+        b = buf[pos]
+        pos += 1
+        val |= (b & 0x7F) << shift
+        if not (b & 0x80):
+            return val, pos
+        shift += 7
+
+
+def load_records_from_seed(seed_path: Path, archive_lists: list[list[list[int]]]) -> list[dict]:
+    """Deterministically unpack all 19,237 M3 records from compact lossless binary+lzma seed."""
+    raw = lzma.decompress(seed_path.read_bytes())
+    assert raw[:8] == SEED_MAGIC, f"Bad M3 seed magic in {seed_path}"
+    pos = 8
+    (n_dats,) = struct.unpack_from("<H", raw, pos)
+    pos += 2
+    dats: list[str] = []
+    for _ in range(n_dats):
+        (dl,) = struct.unpack_from("<B", raw, pos)
+        pos += 1
+        dats.append(raw[pos : pos + dl].decode("utf-8"))
+        pos += dl
+    n_recs, n_rows_total = struct.unpack_from("<II", raw, pos)
+    pos += 8
+
+    meta_fmt = "<IQBHHBH"
+    meta_sz = struct.calcsize(meta_fmt)
+    meta_end = pos + n_recs * meta_sz
+    fc_start = meta_end
+    ix_start = fc_start + n_rows_total
+    ml_start = ix_start + n_rows_total
+
+    ml_pos = ml_start
+    row_off = 0
+    records: list[dict] = []
+    for i in range(n_recs):
+        aidx, hid_i, dat_i, gi, nrows, p, nnz = struct.unpack_from(meta_fmt, raw, pos + i * meta_sz)
+        m3_rows: list[tuple[int, int, int]] = []
+        for _ in range(nrows):
+            fc = raw[fc_start + row_off]
+            ix = raw[ix_start + row_off]
+            ml, ml_pos = _decode_varint(raw, ml_pos)
+            m3_rows.append((fc, ix, ml))
+            row_off += 1
+        mw, chunks = pack_m3_chunks(m3_rows, chunk_size=16)
+        records.append(dict(
+            archive_idx=aidx,
+            hid=str(hid_i),
+            dat=dats[dat_i],
+            gi=gi,
+            p=p,
+            faces=archive_lists[aidx],
+            mw=mw,
+            chunks=chunks,
+            n_m3_rows=nrows,
+            nnz=nnz,
+        ))
+    assert row_off == n_rows_total and ml_pos == len(raw)
+    return records
 
 
 def pack_m3_chunks(rows: list[tuple[int, int, int]], chunk_size: int = 16) -> tuple[int, list[tuple[int, int]]]:
@@ -132,11 +194,16 @@ def emit_batch_core(batch_idx: int, recs: list[dict], out_path: Path) -> str:
     )
 
 
-def main() -> None:
-    t0 = time.monotonic()
-    archive_lists, archive_idx_map = load_archive_index()
+def load_records_from_dat(m3_tsv: Path, archive_idx_map: dict[tuple[tuple[int, ...], ...], int]) -> list[dict]:
+    sys.path.insert(0, str(REPO / "pipeline" / "lp"))
+    sys.path.insert(0, str(REPO / "lean" / "scripts" / "m05"))
+    sys.path.insert(0, str(HERE))
+    import m05gen as M  # noqa: E402
+    import gen_m3  # noqa: E402
 
-    m3_tsv = Path.home() / "c17_backup/lane_snapshots/hlp-m25-assembly-s0-w1/out/m3_graphs.tsv"
+    m3_fams = sorted(gen_m3.ROOT97 | {"ineq106", "ineq119", "ineq120"})
+    fam_code = {nm: i for i, nm in enumerate(m3_fams)}
+
     rows_m3 = [l.split("\t") for l in m3_tsv.read_text().splitlines()[1:]]
     assert len(rows_m3) == 19237, len(rows_m3)
 
@@ -160,8 +227,8 @@ def main() -> None:
             m3_rows: list[tuple[int, int, int]] = []
             for sec in ("cons", "tgts", "bnds"):
                 for nm, idxs, mults in t[sec]:
-                    if nm in FAM_CODE:
-                        fc = FAM_CODE[nm]
+                    if nm in fam_code:
+                        fc = fam_code[nm]
                         for k, m in zip(idxs, mults):
                             mi = int(m)
                             if mi > 0:
@@ -186,16 +253,35 @@ def main() -> None:
 
     assert len(records) == 19237
     records.sort(key=lambda r: r["archive_idx"])
+    return records
 
-    out_dir = LANE / "src/Kepler/Text/LP/M3/Fleet"
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Emit all 962 zero-Mathlib M3 Core batch modules.")
+    ap.add_argument("--seed", type=Path, default=DEFAULT_SEED, help="Compact binary+lzma M3 seed file")
+    ap.add_argument("--from-dat", action="store_true", help="Re-extract from Flyspeck .dat instead of --seed")
+    ap.add_argument("--m3-tsv", type=Path, default=None, help="Path to m3_graphs.tsv (required with --from-dat)")
+    ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output dir for B000Core..B961Core.lean")
+    ap.add_argument("--work-dir", type=Path, default=None, help="Optional dir for index/non_m3/manifest metadata")
+    args = ap.parse_args()
+
+    t0 = time.monotonic()
+    archive_lists, archive_idx_map = load_archive_index()
+
+    if args.from_dat:
+        assert args.m3_tsv is not None, "--m3-tsv is required with --from-dat"
+        records = load_records_from_dat(args.m3_tsv, archive_idx_map)
+    else:
+        records = load_records_from_seed(args.seed, archive_lists)
+
+    assert len(records) == 19237
+    seen_arch = {r["archive_idx"] for r in records}
+
+    out_dir = args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Emit non-M3 archive indices (478 graphs = 462 M2.5 + 16 mixed)
     non_m3 = [i for i in range(len(archive_lists)) if i not in seen_arch]
     assert len(non_m3) == 478, len(non_m3)
-    (LANE / "work/non_m3_archive_indices.tsv").write_text(
-        "archive_idx\n" + "\n".join(str(i) for i in non_m3) + "\n"
-    )
 
     n_batches = (len(records) + BATCH_SIZE - 1) // BATCH_SIZE
     assert n_batches == 962, n_batches
@@ -222,13 +308,19 @@ def main() -> None:
                 f"{r['p']}\t{r['n_m3_rows']}\t{r['nnz']}\t{r['mw']}\n"
             )
 
-    (LANE / "work/m3_fleet_index.tsv").write_text("".join(idx_lines))
-    n_manifest = E.write_manifest(LANE / "work/manifest_m3_core.sha256", rel_paths, LANE / "src")
+    if args.work_dir is not None:
+        args.work_dir.mkdir(parents=True, exist_ok=True)
+        (args.work_dir / "non_m3_archive_indices.tsv").write_text(
+            "archive_idx\n" + "\n".join(str(i) for i in non_m3) + "\n"
+        )
+        (args.work_dir / "m3_fleet_index.tsv").write_text("".join(idx_lines))
+        E.write_manifest(args.work_dir / "manifest_m3_core.sha256", rel_paths, out_dir.parents[4])
+
     dt = time.monotonic() - t0
     print(
         f"Generated {n_batches} Core batches covering {len(records)} graphs in {dt:.1f}s "
         f"(max_lines={max_lines} <= 2000, total_src={total_bytes/(1024*1024):.1f} MB, "
-        f"manifest_entries={n_manifest}, non_m3={len(non_m3)}).",
+        f"non_m3={len(non_m3)}).",
         flush=True,
     )
 

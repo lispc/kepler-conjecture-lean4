@@ -11,15 +11,16 @@ import sys
 import time
 from pathlib import Path
 
-LANE = Path("/tmp/hlp-h2b-m25-close-w1")
+HERE = Path(__file__).resolve().parent
+LANE = Path(os.environ.get("LP_M25_WORK_DIR", str(HERE)))
 SRC_ROOT = LANE / "src"
 CORE_POOL = LANE / "core_pool"
 MAIN_POOL = LANE / "pool/lib"
-PLAN_PATH = LANE / "gen/fleet_plan.json"
+PLAN_PATH = HERE / "fleet_plan.json"
 METRICS_TSV = LANE / "logs/fleet_metrics.tsv"
 BATCH_LOGS = LANE / "logs/fleet"
 
-sys.path.insert(0, str(LANE / "gen"))
+sys.path.insert(0, str(HERE))
 import compile1  # noqa: E402
 
 

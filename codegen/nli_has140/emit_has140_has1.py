@@ -18,7 +18,7 @@ import sys
 from fractions import Fraction as F
 from pathlib import Path
 
-REPO_ROOT = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -424,7 +424,7 @@ def emit_debt_cert(
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out-dir", required=True, help="Output directory for Cert*.lean")
+    ap.add_argument("--out-dir", default=str(REPO_ROOT / "lean" / "Kepler" / "Nli" / "Has140"), help="Output directory for Cert*.lean")
     ap.add_argument("--manifest", help="Optional manifest_has140_has1.sha256 output path")
     ap.add_argument("--meta-json", help="Optional cert_meta_has1.json output path")
     ap.add_argument("--max-chunk-main", type=int, default=40)

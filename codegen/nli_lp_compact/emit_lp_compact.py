@@ -1207,12 +1207,12 @@ def main() -> int:
     ap.add_argument(
         "--dylib",
         type=Path,
-        default=Path("/tmp/lp-w0-compact-kit-w1/scout/liblp_k2t_emit.dylib"),
+        default=REPO_ROOT / "codegen" / "nli_lp_compact" / "liblp_k2t_emit.dylib",
     )
     ap.add_argument(
         "--summary-json",
         type=Path,
-        default=Path("/tmp/lp-w0-compact-kit-w1/w0_emit_summary.json"),
+        default=REPO_ROOT / "codegen" / "nli_lp_compact" / "w0_emit_summary.json",
     )
     args = ap.parse_args()
     emit_w0(args.out_dir, args.dylib, args.summary_json)

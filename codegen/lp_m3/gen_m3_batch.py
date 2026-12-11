@@ -15,13 +15,13 @@ import os
 import sys
 from pathlib import Path
 
-REPO = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
-LANE = Path("/tmp/hlp-h3-s2-m3batch-w1")
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+LANE = Path(os.environ.get("LP_M3_WORK_DIR", str(HERE)))
 sys.path.insert(0, str(REPO / "codegen" / "lib"))
 sys.path.insert(0, str(REPO / "pipeline" / "lp"))
-sys.path.insert(0, str(Path.home() / "c17_backup/lane_snapshots/lp-m05-pin-fleet-w1/gen"))
-sys.path.insert(0, str(Path.home() / "c17_backup/lane_snapshots/hlp-m25-m3-build-w1/scripts"))
-os.environ.setdefault("M05_HARD7", str(LANE / "work/hard_7.stub"))
+sys.path.insert(0, str(REPO / "lean" / "scripts" / "m05"))
+sys.path.insert(0, str(HERE))
 
 import emit as E  # noqa: E402
 import gen_farkas as G  # noqa: E402
@@ -402,7 +402,7 @@ def main() -> None:
     emit_m25_core_module("Kepler.Text.LP.M3.Pilots.R3Core", r3_recs, src_dir / "R3Core.lean")
     emit_m25_sound_module("Kepler.Text.LP.M3.Pilots.R3Sound", "Kepler.Text.LP.M3.Pilots.R3Core", r3_recs, src_dir / "R3Sound.lean")
 
-    m3_tsv = Path.home() / "c17_backup/lane_snapshots/hlp-m25-assembly-s0-w1/out/m3_graphs.tsv"
+    m3_tsv = Path(os.environ.get("LP_M3_GRAPHS_TSV", str(LANE / "work/m3_graphs.tsv")))
     e6_rows = [l.split("\t") for l in m3_tsv.read_text().splitlines()[1:] if l.split("\t")[2] == "easy_6.dat"]
     chosen = [("easy_6.dat", 320, 0)]
     for r in e6_rows:

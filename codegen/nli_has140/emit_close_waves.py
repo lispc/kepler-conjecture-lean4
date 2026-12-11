@@ -7,10 +7,10 @@ import json
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
-LANE_DIR = Path("/tmp/t11-has140-w123-w1")
-SRC_DIR = LANE_DIR / "src/Kepler/Nli/Has140"
-META_PATH = LANE_DIR / "gen/cert_meta.json"
+HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
+SRC_DIR = REPO_ROOT / "lean/Kepler/Nli/Has140"
+META_PATH = HERE / "cert_meta.json"
 
 sys.path.insert(0, str(REPO_ROOT))
 from codegen.lib.emit import make_header, sha256_bytes, write_lean_file

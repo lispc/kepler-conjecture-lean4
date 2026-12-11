@@ -30,13 +30,33 @@ import argparse
 import hashlib
 import json
 import sys
+import tarfile
 import time
 from fractions import Fraction as F
 from pathlib import Path
 
-REPO_ROOT = Path("/Users/zhangzhuo/repos/kepler-conjecture-lean4")
+HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
 sys.path.insert(0, str(REPO_ROOT))
-sys.path.insert(0, str(REPO_ROOT / "codegen" / "nli_ox_compact"))
+sys.path.insert(0, str(HERE))
+
+_TAR_CACHE: dict[Path, dict[str, bytes]] = {}
+
+
+def load_cert_json(certs_src: Path, name: str) -> dict:
+    """Load JSON cert from either a directory or a `.tar.gz` bundle."""
+    if certs_src.is_dir():
+        return json.loads((certs_src / name).read_text(encoding="utf-8"))
+    if certs_src not in _TAR_CACHE:
+        entries: dict[str, bytes] = {}
+        with tarfile.open(certs_src, "r:gz") as tf:
+            for m in tf.getmembers():
+                if m.isfile():
+                    f = tf.extractfile(m)
+                    if f is not None:
+                        entries[Path(m.name).name] = f.read()
+        _TAR_CACHE[certs_src] = entries
+    return json.loads(_TAR_CACHE[certs_src][name].decode("utf-8"))
 
 from codegen.lib import emit  # noqa: E402
 from emit_ox_compact import (  # noqa: E402
@@ -375,7 +395,7 @@ def emit_shared_deriv_from_certs(out_src: Path, certs_dir: Path, shared_specs: l
 
     loaded = {}
     for sp in shared_specs:
-        loaded[sp["key"]] = json.loads((certs_dir / f"shared_{sp['key']}.json").read_text())
+        loaded[sp["key"]] = load_cert_json(certs_dir, f"shared_{sp['key']}.json")
 
     in_sha = sha256_str(json.dumps({k: loaded[k]["res"]["cert_leaves"] for k in sorted(loaded)}, sort_keys=True))
     hdr = emit.make_header(GENERATOR_ID, in_sha, note="Zero-Mathlib shared Euclidean-Schläfli d4Lm & d2 certs for Wave A (54 Ox debts)")
@@ -528,7 +548,7 @@ def emit_shared_deriv_from_certs(out_src: Path, certs_dir: Path, shared_specs: l
 
 
 def emit_active_debt_from_cert(out_src: Path, certs_dir: Path, d: str, info: dict) -> dict:
-    data = json.loads((certs_dir / f"debt_{d}.json").read_text())
+    data = load_cert_json(certs_dir, f"debt_{d}.json")
     plan = data["plan"]
     own_d1 = data["own_d1"]
     own_d2 = data["own_d2"]
@@ -923,19 +943,20 @@ end {PKG_PREFIX}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--solve", action="store_true", help="Solve certs from scratch using libpbhr_y4.dylib")
-    ap.add_argument("--work-dir", type=Path, default=Path("/tmp/ox-rest92-waveA-w1/work"))
-    ap.add_argument("--out-src", type=Path, default=Path("/tmp/ox-rest92-waveA-w1/src/Kepler/Nli/OxCompact/WaveA"))
-    ap.add_argument("--certs-dir", type=Path, default=Path("/tmp/ox-rest92-waveA-w1/certs"))
-    ap.add_argument("--manifest", type=Path, default=Path("/tmp/ox-rest92-waveA-w1/manifest_ox_waveA.sha256"))
+    ap.add_argument("--work-dir", type=Path, default=None)
+    ap.add_argument("--out-src", type=Path, default=REPO_ROOT / "lean/Kepler/Nli/OxCompact/WaveA")
+    ap.add_argument("--certs-dir", type=Path, default=HERE / "certs_waveA.tar.gz")
+    ap.add_argument("--manifest", type=Path, default=None)
     args = ap.parse_args()
 
     t0 = time.time()
     # Parse all 54 debts from Nli.lean
     if args.solve:
+        assert args.work_dir is not None, "--work-dir required with --solve"
         scout = json.loads((args.work_dir / "scout_per_debt.json").read_text())
         active_names = list(scout.keys())
     else:
-        idx_tmp = json.loads((args.certs_dir / "waveA_index.json").read_text())
+        idx_tmp = load_cert_json(args.certs_dir, "waveA_index.json")
         active_names = [p["debt"] for p in idx_tmp["active"]]
     all54_names = active_names + [tgt for tgt, _ in L0_PAIRS]
     debts = {d: parse_ox_debt_from_nli(NLI_PATH, d) for d in all54_names}
@@ -944,7 +965,7 @@ def main():
         print("=== 1. Solving all Wave A SharedDeriv + 49 active certs ===")
         index = solve_all_certs(args.work_dir, args.certs_dir, debts)
     else:
-        index = json.loads((args.certs_dir / "waveA_index.json").read_text())
+        index = load_cert_json(args.certs_dir, "waveA_index.json")
 
     print("\n=== 2. Emitting WaveA.SharedDeriv ===")
     sd_out = emit_shared_deriv_from_certs(args.out_src, args.certs_dir, index["shared"])
@@ -959,34 +980,32 @@ def main():
         res = emit_l0_dom_debt(args.out_src, tgt, src, debts[tgt])
         debt_shards[tgt] = []
 
-    print("=== 4. Emitting WaveA.CloseWaveA + nli_wiring.tsv + manifest ===")
+    print("=== 4. Emitting WaveA.CloseWaveA ===")
     emit_close_waveA(args.out_src, all54_names, args.certs_dir)
 
-    # Write nli_wiring.tsv for conflict-free orchestrator landing
-    wiring_lines = ["declaration\tshort\ttarget_proof\timport_mod"]
-    for d in all54_names:
-        wiring_lines.append(f"nliOx3q1h_{d}\t{d}\t{PKG_PREFIX}.nliOx3q1h_{d}_proof\t{PKG_PREFIX}.CloseWaveA")
-    (args.work_dir / "nli_wiring.tsv").write_text("\n".join(wiring_lines) + "\n", encoding="utf-8")
+    if args.work_dir is not None:
+        args.work_dir.mkdir(parents=True, exist_ok=True)
+        wiring_lines = ["declaration\tshort\ttarget_proof\timport_mod"]
+        for d in all54_names:
+            wiring_lines.append(f"nliOx3q1h_{d}\t{d}\t{PKG_PREFIX}.nliOx3q1h_{d}_proof\t{PKG_PREFIX}.CloseWaveA")
+        (args.work_dir / "nli_wiring.tsv").write_text("\n".join(wiring_lines) + "\n", encoding="utf-8")
 
-    # Write compile_plan.json
-    compile_plan = {
-        "shared_deriv_shards": sd_out["shards"],
-        "debts_order": all54_names,
-        "debt_shards": debt_shards,
-    }
-    (args.work_dir / "compile_plan.json").write_text(json.dumps(compile_plan, indent=2))
+        compile_plan = {
+            "shared_deriv_shards": sd_out["shards"],
+            "debts_order": all54_names,
+            "debt_shards": debt_shards,
+        }
+        (args.work_dir / "compile_plan.json").write_text(json.dumps(compile_plan, indent=2))
 
-    # Write deterministic manifest_ox_waveA.sha256 over ALL files under WaveA/
     lean_files = sorted(args.out_src.rglob("*.lean"))
-    # Manifest paths relative to repo lean/ parent (matching manifest_ox_y4.sha256 style: lean/Kepler/Nli/OxCompact/WaveA/...)
-    manifest_lines = []
-    tot_lines = 0
-    for lf in lean_files:
-        rel = Path("lean/Kepler/Nli/OxCompact/WaveA") / lf.relative_to(args.out_src)
-        h = hashlib.sha256(lf.read_bytes()).hexdigest()
-        manifest_lines.append(f"{h}  {rel.as_posix()}")
-        tot_lines += sum(1 for _ in lf.open(encoding="utf-8"))
-    args.manifest.write_text("\n".join(manifest_lines) + "\n", encoding="utf-8")
+    tot_lines = sum(sum(1 for _ in lf.open(encoding="utf-8")) for lf in lean_files)
+    if args.manifest is not None:
+        manifest_lines = []
+        for lf in lean_files:
+            rel = Path("lean/Kepler/Nli/OxCompact/WaveA") / lf.relative_to(args.out_src)
+            h = hashlib.sha256(lf.read_bytes()).hexdigest()
+            manifest_lines.append(f"{h}  {rel.as_posix()}")
+        args.manifest.write_text("\n".join(manifest_lines) + "\n", encoding="utf-8")
 
     sd_leaves = sum(sp["cert_count"] for sp in index["shared"])
     d1_leaves = sum(p["own_d1_leaves"] for p in index["active"])
@@ -998,7 +1017,8 @@ def main():
     print(f"  SharedDeriv cert leaves:     {sd_leaves:4d} ({len(sd_out['shards'])} zero-Mathlib shards)")
     print(f"  Own d1 / own d2 / face:      {d1_leaves} / {d2_leaves} / {f_leaves}")
     print(f"  GRAND TOTAL cert leaves:     {grand:4d} ({sum(len(v) for v in debt_shards.values())} debt shards)")
-    print(f"  Manifest written:            {args.manifest} ({len(manifest_lines)} entries)")
+    if args.manifest is not None:
+        print(f"  Manifest written:            {args.manifest} ({len(lean_files)} entries)")
 
 
 if __name__ == "__main__":
