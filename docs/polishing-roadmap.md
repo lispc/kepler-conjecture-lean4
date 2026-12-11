@@ -85,6 +85,7 @@
    - **Target outcome**: `Kepler.Final` `.olean` drops `~15.0 → ~3.5–4.5 GiB` (−72%), tracked LOC `~3.85M → ~1.3–1.5M` (−65%), cold build `~188–230 → ~95–125 CPU·h`.
 
 #### Backlog (Tier 2 — Recorded for Later, Not Scheduled in Phase 2)
+- **Unified `FlatCore (flat56)` Re-Emit & Cleanup of Legacy LP Shards (User-Recorded 2026-12-11)**: To reach True Standard Three fastest, `lp-flat56-all85-close-w1` reuses the already-compiled `CoreL2Plus` `.olean`s from W1 (95 shards) and W2 (58 shards) while compiling all remaining W1/W2/W3 shards with the `7.65×`–`11.16×` faster `FlatCore (flat56)` engine (`7aff1bc84`). After Standard Three, re-emit and recompile those reused W1/W2 (and any earlier `W0` `CoreL2Plus`) shards under `flat56` so all LP compact certificates share one fast engine (`~2.5×`–`11×` faster cold rebuilds), and retire/slim the older `CoreL2Plus` / `LpCompact` paths where superseded.
 - Data/code separation (`ByteArray` / bit-packed `Array Nat` literals) for `M3`, `Mixed16`, and `ProdCert` (stretch target: cold build `~65–85 CPU·h`).
 - Splitting `Text/PackingAuto21` (`16.5 GB`) and `Text/LocalAuto35` (`10.0 GB`) if not already resolved by Phase 3.
 
