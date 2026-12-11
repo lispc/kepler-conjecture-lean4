@@ -15,6 +15,7 @@
 | **75% Legacy `.olean` Diet** (`Kepler.Final` 10.26 / 13.59 GiB legacy NLI whales) | **MUST FIX** — execute **Phase 2 Tier 1 Core Diet**. Record **Tier 2** (`ByteArray`/bit-packed `M3`/`Mixed16`/`ProdCert`) in backlog for later. |
 | **4 Single-File RAM Bombs** (`Pent` 20.6 GB, `PackingAuto21` 16.5 GB, `Nli.lean` 14.4 GB, `LocalAuto35` 10.0 GB) | **Pragmatic**: fix the easy ones (`Nli.lean` split, `ArchiveData/Pent.lean` chunked `noncomputable`); document/label any hard ones (`PackingAuto21`, `LocalAuto35`) rather than over-investing. |
 | **Toolchain & Entry-Point Consistency** (`lakefile.toml` vs `lean-toolchain`, `Statement.lean:126`, unconditional `SAIR`/`lean-eval` exports) | **MUST FIX (P0/P1)**. |
+| **Text Refactoring Depth (Phase 3)** | **Part 1 first** (structural T3 `Defs`/`Proofs` split + HOL-chapter reorganization + `module` + `lake shake`), then **pilot Part 2** (deeper Mathlib-idiomatic rewrite on a few sample modules) before deciding whether to scale Part 2. |
 | **Public Release Cadence** | **Two-stage release**: **`v1.0-std3`** immediately after Phase 1 (locks priority + clean reproducible snapshot), followed by **`v2.0`** after Phases 2–4 (slimmed, Lean 4.37+, modernized). |
 | **Deferred Decisions** (revisit at Phase 3/4 entry) | Triple-kernel verification timing (`nanoda` + `lean4lean`), `LICENSE` choice, `leanblueprint` granularity, and paper publication strategy. |
 
