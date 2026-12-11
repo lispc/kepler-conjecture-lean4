@@ -2341,7 +2341,7 @@ int main(int argc, char** argv) {
             }
             fprintf(fp, "    S%03d.ok_%d\n\n", shSeed, kSeed);
             fprintf(fp, "theorem Main.same_%d_tame_tight : ∀ g : Graph, TameEnumP %d g → tameTightS7 g → inIso g.fgraph ({x | x ∈ %s} : Set (fgraph Nat)) :=\n", p, p, archDataName(p));
-            fprintf(fp, "  same_%d_tame_tight\n\n", p);
+            fprintf(fp, "  %s.same_%d_tame_tight\n\n", leanNs.c_str(), p);
             fprintf(fp, "theorem same_%d_tame_tight_archive : ∀ g : Graph, TameEnumP %d g → tameTightS7 g → inIso g.fgraph Archive := by\n", p, p);
             fprintf(fp, "  intro g hte ht\n");
             fprintf(fp, "  obtain ⟨y, hm, hiso⟩ := same_%d_tame_tight g hte ht\n", p);

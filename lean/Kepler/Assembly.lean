@@ -95,6 +95,7 @@ import Kepler.Interval.Cases.CQITNPEAx3725403817
 -- `sinGen` 在 (1,2.25) 的覆盖空洞）；closed atan(1) 走 `atan1K` pi4D。
 import Kepler.Interval.Cases.C6096597438b
 import Kepler.TextCapstone
+import Kepler.Text.Tame.Tight.TextCapstoneTight
 import Kepler.Nli.Assembly.Nli  -- P4: NLI 债区原样搬出（2026-11-28）
 
 open Classical Metric Set
@@ -294,16 +295,16 @@ HOL tactic 脚本逐步对应：
   ↦ 第二分量拆为 `⟨goodListArchive, hLP⟩`；
 - `MP_TAC Good_list_archive.good_list_archive` ↦ 引用已闭合的 `goodListArchive`。 -/
 theorem assembly (hNL : TheNonlinearInequalities) (hLP : LinearProgrammingResults)
-    (hTC : TextCapstone) : TheKeplerConjecture := by
+    (hTC : Kepler.Text.Tame.Tight.TextCapstoneTight) : TheKeplerConjecture := by
   refine hTC tameArchiveLists ⟨?_, ⟨goodListArchive, hLP⟩, hNL⟩
   intro g hpg ht
-  exact Kepler.Graphs.tame_classification hpg ht
+  exact Kepler.Graphs.tame_classification_tight_s7 hpg ht
 
 /-- 闭合形态：消费三个接口占位 + 已闭合的 `goodListArchive` 后的主定理。
 `#print axioms` 的 sorryAx 清单即全项目债务图（docs/phase6-spine.md §1）。 -/
 theorem the_kepler_conjecture_from_interfaces : TheKeplerConjecture :=
   assembly nonlinearInequalities (linearProgrammingResults nonlinearInequalities)
-    textCapstone
+    Kepler.Text.Tame.Tight.textCapstoneTight
 
 /-! ## 5. 公理审计 -/
 
