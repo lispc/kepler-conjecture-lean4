@@ -106,3 +106,8 @@ lean/Kepler/Nli/Tier1Diet/L2T11_*/
 # 生成器、1.6 MiB 紧凑种子与 sha256 清单在 codegen/nli_ox_4masters/；13 个引擎/主定理/CloseAll230 保留 tracked。
 lean/Kepler/Nli/OxCompact/Masters/Shards/
 
+# Phase 2 Tier 1 W6+W4b+W5b 零-Mathlib 生成分片（72 文件 / 43.4k 行 > 20 文件门槛，ADR-10）：
+# 生成器、2.3 MiB 紧凑种子与 sha256 清单在 codegen/nli_tier1_w64b5b/；10 个引擎/Close/NegCtl 模块保留 tracked。
+lean/Kepler/Nli/Tier1Diet/W64b5b/Shards/
+
+

@@ -1,0 +1,582 @@
+#!/usr/bin/env python3
+"""Self-contained zero-Mathlib emitter for Waves W4b (5 targets) & W5b (shared d4 + 7 targets).
+
+Ingests compact enriched JSON seeds from `codegen/nli_tier1_w64b5b/seeds/` and emits strictly
+zero-Mathlib Lean 4 certificate shards under `lean/Kepler/Nli/Tier1Diet/W64b5b/Shards/`.
+Every emitted file passes `codegen/lib/emit.py`'s `forbid_heavy_imports=True` and `max_lines<=2000`
+static guards, uses pure-kernel `by decide +kernel` with micro-batching, and has ZERO local paths.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from fractions import Fraction as F
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parent.parent
+if (REPO_ROOT / "codegen" / "lib" / "emit.py").is_file():
+    sys.path.insert(0, str(REPO_ROOT))
+    from codegen.lib import emit
+else:
+    emit = None
+
+GENERATOR_ID = "codegen/nli_tier1_w64b5b/emit_w4b_w5b.py"
+
+SEED_ORDER = [
+    # Wave W4b (5 targets — 1.93 GiB -> ~8 MiB)
+    "w4b_2320951108",
+    "w4b_7903347843",
+    "w4b_7997589055",
+    "w4b_2565248885",
+    "w4b_1008824382",
+    # Wave W5b (shared d4 + 7 targets — 279 MiB -> ~29.6 MiB)
+    "w5b_shared_d4",
+    "w5b_8293089898",
+    "w5b_2513405547",
+    "w5b_6404645741",
+    "w5b_1968758929",
+    "w5b_6723997360",
+    "w5b_2608321088x",
+    "w5b_3508342905",
+]
+
+
+def parse_q(s) -> F:
+    return F(str(s))
+
+
+def qr_lit(q: F) -> str:
+    q = F(q)
+    return f"⟨({q.numerator} : Int), {q.denominator - 1}⟩"
+
+
+SCALE_SQRT = 10**12
+
+
+def qr_list_lit(qs: list) -> str:
+    if not qs:
+        return "[]"
+    return "[" + ", ".join(qr_lit(F(int(x), SCALE_SQRT)) for x in qs) + "]"
+
+
+def vec6_lit(qs: list[F]) -> str:
+    assert len(qs) == 6
+    return "vec6 " + " ".join(qr_lit(q) for q in qs)
+
+
+def box_lit(box: list[tuple[F, F]]) -> str:
+    return f"⟨{vec6_lit([a for a, _ in box])}, {vec6_lit([b for _, b in box])}⟩"
+
+
+def bool_lit(v: bool) -> str:
+    return "true" if v else "false"
+
+
+def sym_pairs_lit(sp: list[tuple[int, int]]) -> str:
+    if not sp:
+        return "[]"
+    return "[" + ", ".join(f"({a}, {b})" for a, b in sp) + "]"
+
+
+def filter_sym_pairs(sp: list[tuple[int, int]], dim: int, to_hi: bool) -> list[tuple[int, int]]:
+    if to_hi:
+        return [(a, b) for (a, b) in sp if a != dim]
+    return [(a, b) for (a, b) in sp if b != dim]
+
+
+def dag_expr(d: dict) -> str:
+    k = d["kind"]
+    if k == "cleanDeriv":
+        return f"mkCleanDerivAdapter {d['idx']} {bool_lit(d['neg'])} {qr_lit(parse_q(d['c']))}"
+    if k == "dirtyDeriv":
+        return f"mkDirtyDerivAdapter {d['idx']} {bool_lit(d['neg'])} {qr_lit(parse_q(d['c']))}"
+    if k == "eulerTaum":
+        cy = [parse_q(x) for x in d["cy"]]
+        return f"mkEulerTaumAdapter {qr_lit(parse_q(d['cDih']))} {qr_lit(parse_q(d['c0']))} ({vec6_lit(cy)})"
+    if k == "deltaGt":
+        return f"mkDeltaGtNodes {qr_lit(parse_q(d['sVal']))} {qr_lit(parse_q(d['thresh']))} {d['ia']} {d['ib']} {d['ic']}"
+    if k == "w4b2320":
+        return "mkW4b2320Nodes"
+    if k == "w4b7903":
+        return "mkW4b7903Nodes"
+    if k == "w4b7997":
+        return "mkW4b7997Nodes"
+    if k == "w4b2565":
+        return "mkW4b2565Nodes"
+    if k == "w4b1008":
+        return "mkW4b1008Nodes"
+    if k == "x4StarGt":
+        return f"mkX4StarGtNodes {qr_lit(parse_q(d['inv1pCtan']))} {qr_lit(parse_q(d['lbSq']))}"
+    if k == "scoutTaum":
+        return f"mkScoutTaumNodes {qr_lit(parse_q(d['cTan']))} {qr_lit(parse_q(d['cTau']))} {d['dih1Mode']}"
+    if k == "d234Lt":
+        return f"mkD234LtNodes {qr_lit(parse_q(d['thresh']))}"
+    raise ValueError(f"Unknown DAG kind: {k}")
+
+
+def dags_list_expr(dags: list[dict]) -> str:
+    return "[" + ", ".join(dag_expr(d) for d in dags) + "]"
+
+
+def eval_count(node: dict) -> int:
+    k = node["k"]
+    if k in ("k2t", "quad", "dualChol", "disj"):
+        return 1
+    if k == "symPrune":
+        return 0
+    if k == "bisect":
+        return eval_count(node["l"]) + eval_count(node["r"])
+    if k == "monoPin":
+        return 1 + eval_count(node["ch"])
+    if k == "simMonoPin":
+        return len(node["tags"]) + eval_count(node["child"])
+    if k == "concaveSplit":
+        return 1 + eval_count(node["lo"]) + eval_count(node["hi"])
+    raise ValueError(f"Unknown node kind: {k}")
+
+
+def format_lp_leaf(node: dict) -> str:
+    k = node["k"]
+    if k == "k2t":
+        return f".k2t {node['t']} {qr_list_lit(node.get('s', []))}"
+    if k == "quad":
+        return f".quad {node['t']} {qr_list_lit(node.get('s', []))}"
+    if k == "dualChol":
+        lam = " ".join(str(int(v)) for v in node["lam"])
+        return f".dualChol {node['t']} {qr_list_lit(node.get('s', []))} (vec6Nat {lam})"
+    raise ValueError(f"Unknown LpTreeL2Plus leaf kind: {k}")
+
+
+def format_sim_tree(node: dict, indent: int = 2) -> str:
+    pad = " " * indent
+    k = node["k"]
+    if k in ("k2t", "quad", "dualChol"):
+        return f"{pad}{format_lp_leaf(node)}"
+    if k == "disj":
+        return f"{pad}.disj {node['d']} ({format_lp_leaf(node['c'])})"
+    if k == "symPrune":
+        return f"{pad}.symPrune {node['a']} {node['b']}"
+    if k == "bisect":
+        ls = format_sim_tree(node["l"], indent + 1)
+        rs = format_sim_tree(node["r"], indent + 1)
+        return f"{pad}.bisect {node['dim']} {qr_lit(parse_q(node['cut']))} (\n{ls}) (\n{rs})"
+    if k == "monoPin":
+        ch = format_sim_tree(node["ch"], indent + 1)
+        return f"{pad}.monoPin {node['dim']} {bool_lit(bool(node['hi']))} {node['t']} {qr_list_lit(node.get('s', []))} (\n{ch})"
+    if k == "simMonoPin":
+        tags_s = "[" + ", ".join(str(int(t)) for t in node["tags"]) + "]"
+        sq_s = "[" + ", ".join(qr_list_lit(sq) for sq in node["sqrts"]) + "]"
+        ch = format_sim_tree(node["child"], indent + 1)
+        return f"{pad}.simMonoPin {node['dim']} {bool_lit(node['side'] == 'hi')} {tags_s} {sq_s} (\n{ch})"
+    if k == "concaveSplit":
+        lo_s = format_sim_tree(node["lo"], indent + 1)
+        hi_s = format_sim_tree(node["hi"], indent + 1)
+        return f"{pad}.concaveSplit {node['dim']} {node['t']} {qr_list_lit(node.get('s', []))} (\n{lo_s}) (\n{hi_s})"
+    raise ValueError(f"Unknown SimTreeL2Plus kind: {k}")
+
+
+def emit_batched_sim_section(
+    prefix: str,
+    dags_name: str,
+    root_box: list[tuple[F, F]],
+    sym_pairs: list[tuple[int, int]],
+    tree: dict,
+    *,
+    max_batch_evals: int = 6,
+) -> list[str]:
+    decls: list[str] = []
+    counter = [0]
+
+    def fresh() -> int:
+        i = counter[0]
+        counter[0] += 1
+        return i
+
+    def rec(cur_box: list[tuple[F, F]], cur_sp: list[tuple[int, int]], node: dict, is_root: bool):
+        ev = eval_count(node)
+        sp_s = sym_pairs_lit(cur_sp)
+        k = node["k"]
+        if ev <= max_batch_evals or k in ("k2t", "quad", "dualChol", "disj", "symPrune"):
+            idx = fresh()
+            xname = f"box_{prefix}" if is_root else f"{prefix}_x{idx}"
+            tname = f"tree_{prefix}" if is_root else f"{prefix}_t{idx}"
+            hname = f"cert_{prefix}" if is_root else f"{prefix}_h{idx}"
+            vis = "" if is_root else "private "
+            decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
+            decls.append(f"{vis}noncomputable def {tname} : SimTreeL2Plus :=\n{format_sim_tree(node)}")
+            decls.append(
+                f"{vis}theorem {hname} : checkSimTreeL2Plus {dags_name} none {sp_s} {xname} {tname} = true := by decide +kernel"
+            )
+            return xname, tname, hname
+
+        if k == "bisect":
+            dim = node["dim"]
+            cut = parse_q(node["cut"])
+            bL = list(cur_box); bL[dim] = (cur_box[dim][0], cut)
+            bR = list(cur_box); bR[dim] = (cut, cur_box[dim][1])
+            xL, tL, hL = rec(bL, cur_sp, node["l"], False)
+            xR, tR, hR = rec(bR, cur_sp, node["r"], False)
+            idx = fresh()
+            xname = f"box_{prefix}" if is_root else f"{prefix}_x{idx}"
+            tname = f"tree_{prefix}" if is_root else f"{prefix}_t{idx}"
+            hname = f"cert_{prefix}" if is_root else f"{prefix}_h{idx}"
+            vis = "" if is_root else "private "
+            decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
+            decls.append(f"{vis}noncomputable def {tname} : SimTreeL2Plus := .bisect {dim} {qr_lit(cut)} {tL} {tR}")
+            decls.append(
+                f"{vis}theorem {hname} : checkSimTreeL2Plus {dags_name} none {sp_s} {xname} {tname} = true :=\n"
+                f"  checkSimTree_bisect_eq {xL} {xR} (by decide +kernel) {hL} {hR}"
+            )
+            return xname, tname, hname
+
+        if k == "monoPin":
+            dim = node["dim"]
+            to_hi = bool(node["hi"])
+            bC = list(cur_box)
+            bC[dim] = (cur_box[dim][1], cur_box[dim][1]) if to_hi else (cur_box[dim][0], cur_box[dim][0])
+            nsp = filter_sym_pairs(cur_sp, dim, to_hi)
+            xC, tC, hC = rec(bC, nsp, node["ch"], False)
+            idx = fresh()
+            xname = f"box_{prefix}" if is_root else f"{prefix}_x{idx}"
+            tname = f"tree_{prefix}" if is_root else f"{prefix}_t{idx}"
+            hname = f"cert_{prefix}" if is_root else f"{prefix}_h{idx}"
+            vis = "" if is_root else "private "
+            decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
+            decls.append(
+                f"{vis}noncomputable def {tname} : SimTreeL2Plus := "
+                f".monoPin {dim} {bool_lit(to_hi)} {node['t']} {qr_list_lit(node.get('s', []))} {tC}"
+            )
+            decls.append(
+                f"{vis}theorem {hname} : checkSimTreeL2Plus {dags_name} none {sp_s} {xname} {tname} = true :=\n"
+                f"  checkSimTree_monoPin_eq {xC} (by decide +kernel) {hC}"
+            )
+            return xname, tname, hname
+
+        if k == "simMonoPin":
+            dim = node["dim"]
+            to_hi = node["side"] == "hi"
+            bC = list(cur_box)
+            bC[dim] = (cur_box[dim][1], cur_box[dim][1]) if to_hi else (cur_box[dim][0], cur_box[dim][0])
+            nsp = filter_sym_pairs(cur_sp, dim, to_hi)
+            xC, tC, hC = rec(bC, nsp, node["child"], False)
+            idx = fresh()
+            xname = f"box_{prefix}" if is_root else f"{prefix}_x{idx}"
+            tname = f"tree_{prefix}" if is_root else f"{prefix}_t{idx}"
+            hname = f"cert_{prefix}" if is_root else f"{prefix}_h{idx}"
+            vis = "" if is_root else "private "
+            tags_s = "[" + ", ".join(str(int(t)) for t in node["tags"]) + "]"
+            sq_s = "[" + ", ".join(qr_list_lit(sq) for sq in node["sqrts"]) + "]"
+            decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
+            decls.append(
+                f"{vis}noncomputable def {tname} : SimTreeL2Plus := "
+                f".simMonoPin {dim} {bool_lit(to_hi)} {tags_s} {sq_s} {tC}"
+            )
+            decls.append(
+                f"{vis}theorem {hname} : checkSimTreeL2Plus {dags_name} none {sp_s} {xname} {tname} = true :=\n"
+                f"  checkSimTree_simMonoPin_eq {xC} (by decide +kernel) {hC}"
+            )
+            return xname, tname, hname
+
+        if k == "concaveSplit":
+            dim = node["dim"]
+            bLo = list(cur_box); bLo[dim] = (cur_box[dim][0], cur_box[dim][0])
+            bHi = list(cur_box); bHi[dim] = (cur_box[dim][1], cur_box[dim][1])
+            nspLo = filter_sym_pairs(cur_sp, dim, False)
+            nspHi = filter_sym_pairs(cur_sp, dim, True)
+            xLo, tLo, hLo = rec(bLo, nspLo, node["lo"], False)
+            xHi, tHi, hHi = rec(bHi, nspHi, node["hi"], False)
+            idx = fresh()
+            xname = f"box_{prefix}" if is_root else f"{prefix}_x{idx}"
+            tname = f"tree_{prefix}" if is_root else f"{prefix}_t{idx}"
+            hname = f"cert_{prefix}" if is_root else f"{prefix}_h{idx}"
+            vis = "" if is_root else "private "
+            decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
+            decls.append(
+                f"{vis}noncomputable def {tname} : SimTreeL2Plus := "
+                f".concaveSplit {dim} {node['t']} {qr_list_lit(node.get('s', []))} {tLo} {tHi}"
+            )
+            decls.append(
+                f"{vis}theorem {hname} : checkSimTreeL2Plus {dags_name} none {sp_s} {xname} {tname} = true :=\n"
+                f"  checkSimTree_concaveSplit_eq {xLo} {xHi} (by decide +kernel) {hLo} {hHi}"
+            )
+            return xname, tname, hname
+
+        raise ValueError(f"Unknown node kind: {k}")
+
+    rec(root_box, sym_pairs, tree, True)
+    return decls
+
+
+def write_checked(path: Path, body: str, seed_sha: str, max_lines: int = 2000) -> str:
+    if emit is not None:
+        hdr = emit.make_header(GENERATOR_ID, seed_sha)
+        src = hdr + body
+        return emit.write_checked_lean(
+            path, src, max_lines=max_lines, forbid_heavy_imports=True, check_header=True
+        )
+    hdr = (
+        f"-- GENERATED BY: {GENERATOR_ID}\n"
+        f"-- INPUT_SHA256: {seed_sha}\n"
+        "-- DO NOT HAND-EDIT (modify the generator and re-emit instead)\n\n"
+    )
+    src = hdr + body
+    lines = src.splitlines()
+    assert len(lines) <= max_lines, f"{path.name}: {len(lines)} lines > {max_lines}"
+    assert "-/" not in src, f"{path.name}: forbidden block-comment closer"
+    for bad in ("sorry", "admit", "axiom", "native_decide", "import Mathlib"):
+        assert bad not in src, f"{path.name}: forbidden token {bad}"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(src, encoding="utf-8")
+    return hashlib.sha256(src.encode("utf-8")).hexdigest()
+
+
+def shard_header(imports: list[str], extra_open: str = "") -> str:
+    imp_lines = "\n".join(f"import {m}" for m in imports)
+    return (
+        f"{imp_lines}\n\n"
+        "namespace Kepler.Nli.Tier1Diet.W64b5b.Shards\n\n"
+        "open Kepler.Nli.Engines.OxCompact (vec6 CBox6)\n"
+        "open Kepler.Nli.Engines.LpCompact (vec6Nat cbox_ext mkCleanDerivAdapter mkDirtyDerivAdapter mkEulerTaumAdapter)\n"
+        "open Kepler.Nli.Tier1Diet.W64b5b\n"
+        f"{extra_open}"
+        "\n"
+        "set_option autoImplicit false\n"
+        "set_option maxRecDepth 200000\n"
+        "set_option maxHeartbeats 8000000\n\n"
+    )
+
+
+def emit_target(seed_path: Path, out_dir: Path, max_shard_evals: int, max_batch_evals: int) -> list[str]:
+    raw = seed_path.read_bytes()
+    seed_sha = hashlib.sha256(raw).hexdigest()
+    data = json.loads(raw.decode("utf-8"))
+    tid = data["id"]  # e.g. W4b_2320951108, W5b_8293089898
+    written_modules: list[str] = []
+
+    trees = data["trees"]
+    total_ev = sum(eval_count(t["tree"]) for t in trees)
+
+    if total_ev <= max_shard_evals:
+        # Emit all trees for this target in a single zero-Mathlib shard file!
+        parts = [shard_header(["Kepler.Nli.Tier1Diet.W64b5b.LpExtCore"])]
+        for t in trees:
+            t_prefix = f"{tid}_{t['name']}"
+            dname = f"dags_{t_prefix}"
+            box = [(parse_q(a), parse_q(b)) for a, b in t["box"]]
+            sp = [(int(a), int(b)) for a, b in t["symPairs"]]
+            parts.append(f"abbrev {dname} : List (Nat → List OxI.QR → List (OxI.NNode 6)) :=\n  {dags_list_expr(t['dags'])}\n")
+            decls = emit_batched_sim_section(t_prefix, dname, box, sp, t["tree"], max_batch_evals=max_batch_evals)
+            parts.append("\n\n".join(decls) + "\n\n")
+        parts.append("end Kepler.Nli.Tier1Diet.W64b5b.Shards\n")
+        out_path = out_dir / f"{tid}.lean"
+        sha = write_checked(out_path, "".join(parts), seed_sha, max_lines=2000)
+        nlines = len(out_path.read_text().splitlines())
+        print(f"  wrote {out_path.name}: {nlines} lines, {total_ev} evals (sha256={sha[:12]})")
+        written_modules.append(tid)
+        return written_modules
+
+    # Auto-shard large target: split any tree exceeding max_shard_evals into S0, S1, ... sub-shards!
+    sub_idx = [0]
+    sub_imports: list[str] = []
+    root_parts: list[str] = []
+
+    for t in trees:
+        t_prefix = f"{tid}_{t['name']}"
+        dname = f"dags_{t_prefix}"
+        dags_expr_s = dags_list_expr(t["dags"])
+        box = [(parse_q(a), parse_q(b)) for a, b in t["box"]]
+        sp = [(int(a), int(b)) for a, b in t["symPairs"]]
+        ev = eval_count(t["tree"])
+
+        if ev <= max_shard_evals:
+            # Emit this smaller companion tree (e.g. x4StarLb, d4Pin) in a dedicated sub-shard or directly in root!
+            if ev <= 100:
+                root_parts.append(f"abbrev {dname} : List (Nat → List OxI.QR → List (OxI.NNode 6)) :=\n  {dags_expr_s}\n\n")
+                decls = emit_batched_sim_section(t_prefix, dname, box, sp, t["tree"], max_batch_evals=max_batch_evals)
+                root_parts.append("\n\n".join(decls) + "\n\n")
+            else:
+                smod = f"{tid}_S{sub_idx[0]}"
+                sub_idx[0] += 1
+                sub_imports.append(f"Kepler.Nli.Tier1Diet.W64b5b.Shards.{smod}")
+                sbody = (
+                    shard_header(["Kepler.Nli.Tier1Diet.W64b5b.LpExtCore"])
+                    + f"abbrev {dname} : List (Nat → List OxI.QR → List (OxI.NNode 6)) :=\n  {dags_expr_s}\n\n"
+                    + "\n\n".join(emit_batched_sim_section(t_prefix, dname, box, sp, t["tree"], max_batch_evals=max_batch_evals))
+                    + "\n\nend Kepler.Nli.Tier1Diet.W64b5b.Shards\n"
+                )
+                sp_path = out_dir / f"{smod}.lean"
+                sha = write_checked(sp_path, sbody, seed_sha, max_lines=2000)
+                print(f"  wrote {sp_path.name}: {len(sp_path.read_text().splitlines())} lines, {ev} evals (sha256={sha[:12]})")
+                written_modules.append(smod)
+            continue
+
+        # Split large tree at bisect / monoPin / simMonoPin / concaveSplit into sub-shards of <= max_shard_evals!
+        root_decls: list[str] = []
+        root_decls.append(f"abbrev {dname} : List (Nat → List OxI.QR → List (OxI.NNode 6)) :=\n  {dags_expr_s}")
+        rcnt = [0]
+
+        def rf() -> int:
+            i = rcnt[0]
+            rcnt[0] += 1
+            return i
+
+        def split_rec(cur_box: list[tuple[F, F]], cur_sp: list[tuple[int, int]], node: dict, is_root: bool):
+            nev = eval_count(node)
+            sp_s = sym_pairs_lit(cur_sp)
+            k = node["k"]
+            if nev <= max_shard_evals or k in ("k2t", "quad", "dualChol", "disj", "symPrune"):
+                si = sub_idx[0]
+                sub_idx[0] += 1
+                smod = f"{tid}_S{si}"
+                sub_pref = f"{t_prefix}_S{si}"
+                sub_dname = f"dags_{sub_pref}"
+                sub_imports.append(f"Kepler.Nli.Tier1Diet.W64b5b.Shards.{smod}")
+                sbody = (
+                    shard_header(["Kepler.Nli.Tier1Diet.W64b5b.LpExtCore"])
+                    + f"abbrev {sub_dname} : List (Nat → List OxI.QR → List (OxI.NNode 6)) :=\n  {dags_expr_s}\n\n"
+                    + "\n\n".join(emit_batched_sim_section(sub_pref, sub_dname, cur_box, cur_sp, node, max_batch_evals=max_batch_evals))
+                    + "\n\nend Kepler.Nli.Tier1Diet.W64b5b.Shards\n"
+                )
+                sp_path = out_dir / f"{smod}.lean"
+                sha = write_checked(sp_path, sbody, seed_sha, max_lines=2000)
+                print(f"  wrote {sp_path.name}: {len(sp_path.read_text().splitlines())} lines, {nev} evals (sha256={sha[:12]})")
+                written_modules.append(smod)
+                return f"box_{sub_pref}", f"tree_{sub_pref}", f"cert_{sub_pref}"
+
+            if k == "bisect":
+                dim = node["dim"]
+                cut = parse_q(node["cut"])
+                bL = list(cur_box); bL[dim] = (cur_box[dim][0], cut)
+                bR = list(cur_box); bR[dim] = (cut, cur_box[dim][1])
+                xL, tL, hL = split_rec(bL, cur_sp, node["l"], False)
+                xR, tR, hR = split_rec(bR, cur_sp, node["r"], False)
+                i = rf()
+                xname = f"box_{t_prefix}" if is_root else f"{t_prefix}_rx{i}"
+                tname = f"tree_{t_prefix}" if is_root else f"{t_prefix}_rt{i}"
+                hname = f"cert_{t_prefix}" if is_root else f"{t_prefix}_rh{i}"
+                vis = "" if is_root else "private "
+                root_decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
+                root_decls.append(f"{vis}noncomputable def {tname} : SimTreeL2Plus := .bisect {dim} {qr_lit(cut)} {tL} {tR}")
+                root_decls.append(
+                    f"{vis}theorem {hname} : checkSimTreeL2Plus {dname} none {sp_s} {xname} {tname} = true :=\n"
+                    f"  checkSimTree_bisect_eq {xL} {xR} (by decide +kernel) {hL} {hR}"
+                )
+                return xname, tname, hname
+
+            if k == "monoPin":
+                dim = node["dim"]
+                to_hi = bool(node["hi"])
+                bC = list(cur_box)
+                bC[dim] = (cur_box[dim][1], cur_box[dim][1]) if to_hi else (cur_box[dim][0], cur_box[dim][0])
+                nsp = filter_sym_pairs(cur_sp, dim, to_hi)
+                xC, tC, hC = split_rec(bC, nsp, node["ch"], False)
+                i = rf()
+                xname = f"box_{t_prefix}" if is_root else f"{t_prefix}_rx{i}"
+                tname = f"tree_{t_prefix}" if is_root else f"{t_prefix}_rt{i}"
+                hname = f"cert_{t_prefix}" if is_root else f"{t_prefix}_rh{i}"
+                vis = "" if is_root else "private "
+                root_decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
+                root_decls.append(
+                    f"{vis}noncomputable def {tname} : SimTreeL2Plus := "
+                    f".monoPin {dim} {bool_lit(to_hi)} {node['t']} {qr_list_lit(node.get('s', []))} {tC}"
+                )
+                root_decls.append(
+                    f"{vis}theorem {hname} : checkSimTreeL2Plus {dname} none {sp_s} {xname} {tname} = true :=\n"
+                    f"  checkSimTree_monoPin_eq {xC} (by decide +kernel) {hC}"
+                )
+                return xname, tname, hname
+
+            if k == "simMonoPin":
+                dim = node["dim"]
+                to_hi = node["side"] == "hi"
+                bC = list(cur_box)
+                bC[dim] = (cur_box[dim][1], cur_box[dim][1]) if to_hi else (cur_box[dim][0], cur_box[dim][0])
+                nsp = filter_sym_pairs(cur_sp, dim, to_hi)
+                xC, tC, hC = split_rec(bC, nsp, node["child"], False)
+                i = rf()
+                xname = f"box_{t_prefix}" if is_root else f"{t_prefix}_rx{i}"
+                tname = f"tree_{t_prefix}" if is_root else f"{t_prefix}_rt{i}"
+                hname = f"cert_{t_prefix}" if is_root else f"{t_prefix}_rh{i}"
+                vis = "" if is_root else "private "
+                tags_s = "[" + ", ".join(str(int(t)) for t in node["tags"]) + "]"
+                sq_s = "[" + ", ".join(qr_list_lit(sq) for sq in node["sqrts"]) + "]"
+                root_decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
+                root_decls.append(
+                    f"{vis}noncomputable def {tname} : SimTreeL2Plus := "
+                    f".simMonoPin {dim} {bool_lit(to_hi)} {tags_s} {sq_s} {tC}"
+                )
+                root_decls.append(
+                    f"{vis}theorem {hname} : checkSimTreeL2Plus {dname} none {sp_s} {xname} {tname} = true :=\n"
+                    f"  checkSimTree_simMonoPin_eq {xC} (by decide +kernel) {hC}"
+                )
+                return xname, tname, hname
+
+            if k == "concaveSplit":
+                dim = node["dim"]
+                bLo = list(cur_box); bLo[dim] = (cur_box[dim][0], cur_box[dim][0])
+                bHi = list(cur_box); bHi[dim] = (cur_box[dim][1], cur_box[dim][1])
+                nspLo = filter_sym_pairs(cur_sp, dim, False)
+                nspHi = filter_sym_pairs(cur_sp, dim, True)
+                xLo, tLo, hLo = split_rec(bLo, nspLo, node["lo"], False)
+                xHi, tHi, hHi = split_rec(bHi, nspHi, node["hi"], False)
+                i = rf()
+                xname = f"box_{t_prefix}" if is_root else f"{t_prefix}_rx{i}"
+                tname = f"tree_{t_prefix}" if is_root else f"{t_prefix}_rt{i}"
+                hname = f"cert_{t_prefix}" if is_root else f"{t_prefix}_rh{i}"
+                vis = "" if is_root else "private "
+                root_decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
+                root_decls.append(
+                    f"{vis}noncomputable def {tname} : SimTreeL2Plus := "
+                    f".concaveSplit {dim} {node['t']} {qr_list_lit(node.get('s', []))} {tLo} {tHi}"
+                )
+                root_decls.append(
+                    f"{vis}theorem {hname} : checkSimTreeL2Plus {dname} none {sp_s} {xname} {tname} = true :=\n"
+                    f"  checkSimTree_concaveSplit_eq {xLo} {xHi} (by decide +kernel) {hLo} {hHi}"
+                )
+                return xname, tname, hname
+
+            raise ValueError(f"Unknown node kind: {k}")
+
+        split_rec(box, sp, t["tree"], True)
+        root_parts.append("\n\n".join(root_decls) + "\n\n")
+
+    root_body = (
+        shard_header(["Kepler.Nli.Tier1Diet.W64b5b.LpExtCore"] + sub_imports)
+        + "".join(root_parts)
+        + "end Kepler.Nli.Tier1Diet.W64b5b.Shards\n"
+    )
+    out_path = out_dir / f"{tid}.lean"
+    sha = write_checked(out_path, root_body, seed_sha, max_lines=2000)
+    print(f"  wrote {out_path.name} (root aggregator, {len(sub_imports)} sub-shards): {len(out_path.read_text().splitlines())} lines (sha256={sha[:12]})")
+    written_modules.append(tid)
+    return written_modules
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Emit Waves W4b & W5b zero-Mathlib Lean 4 shards.")
+    ap.add_argument("--seeds-dir", type=Path, default=SCRIPT_DIR / "seeds")
+    ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "lean/Kepler/Nli/Tier1Diet/W64b5b/Shards")
+    ap.add_argument("--max-shard-evals", type=int, default=220)
+    ap.add_argument("--max-batch-evals", type=int, default=6)
+    ap.add_argument("--targets", nargs="*", default=None, help="Subset of seed basenames (default: all 13)")
+    args = ap.parse_args()
+
+    targets = args.targets if args.targets else SEED_ORDER
+    all_mods: list[str] = []
+    for name in targets:
+        sp = args.seeds_dir / f"{name}.json"
+        if not sp.is_file():
+            raise FileNotFoundError(f"Missing seed file: {sp}")
+        print(f"=== Emitting {name} ===")
+        mods = emit_target(sp, args.out_dir, args.max_shard_evals, args.max_batch_evals)
+        all_mods.extend(mods)
+    print(f"\nDone: emitted {len(all_mods)} zero-Mathlib shard modules for {len(targets)} targets.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
