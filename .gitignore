@@ -102,3 +102,7 @@ lean/Kepler/Nli/Tier1Diet/L2Lp_*/
 lean/Kepler/Nli/Tier1Diet/L2Omk/
 lean/Kepler/Nli/Tier1Diet/L2T11_*/
 
+# Pilot 1 OXLZLEZ 4 Master Parametric Theorems 零-Mathlib 生成分片（186 文件 > 20 文件门槛，ADR-10）：
+# 生成器、1.6 MiB 紧凑种子与 sha256 清单在 codegen/nli_ox_4masters/；13 个引擎/主定理/CloseAll230 保留 tracked。
+lean/Kepler/Nli/OxCompact/Masters/Shards/
+
