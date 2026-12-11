@@ -10,7 +10,7 @@
 
 | Topic | Decision |
 |---|---|
-| **Execution Sequence (Confirmed 2026-12-11 14:58)** | **Stage 1** (7-lane landing + 3 unified backports → `~30–38 CPU·h`) → **Stage 2** (freeze & tag **`v1.0-std3`**) → **Stage 3** (optional Kepler 2.0 R&D pilots: `Pilot 4` SAT/PB & `Pilot 3a` Rational SOS) → **Stage 4** (upgrade **Lean 4.37+** + `module` + `lake shake` + **Text Part 1** structural refactoring & Part 2 small-module pilot) → **Stage 5** (triple-kernel audit + **`v2.0`** community release). |
+| **Execution Sequence (Confirmed 2026-12-11 14:58)** | **Stage 1** (7-lane landing + 3 unified backports + optional S7 LP dead/rare-cut pruning → `~27–35 CPU·h`) → **Stage 2** (freeze & tag **`v1.0-std3`**) → **Stage 3** (Kepler 2.0 R&D: **Route B2 `StaticPeel`** `155k`-LOC bypass [in flight!] + `Rest/T11` masters [in flight!]; Rational SOS closed `NO-GO`) → **Stage 4** (upgrade **Lean 4.37+** + `module` + `lake shake` + **Text Part 1** structural refactoring & Part 2 small-module pilot) → **Stage 5** (triple-kernel audit + **`v2.0`** community release). |
 | **P0 `codegen/` Self-Containment** | **FIXED / ENFORCED** — zero hardcoded local paths (`/Users/`, `c17_backup`, `/tmp/`, checked by `scripts/check_codegen.py`), compact seeds stored directly in git (`≤ 100 MB` budget), 1-command `scripts/materialize_certs.py --verify` + bounded-RAM `scripts/verify.py`. |
 | **Legacy `.olean` Diet & Unified Engines** | **Executed upfront** — Tier 1 Core Diet (77 whales + `Interval/Cases` + `W6 wt1 1,056×`), `Pilot 1` (`230 → 4` Ox masters), `DenseCore` unified `S7` hLP (`31.2 → ~1.1 CPU·h`), `FlatCore (flat56)` on LP & Rest, plus the 3 Stage-1 backports before tagging `v1.0-std3`. |
 | **4 Single-File RAM Bombs** | **Pragmatic**: fix easy high-ROI ones in Stage 1 (`Nli.lean` 6-file split `14.4 → ≤4 GB`, `ArchiveData/Pent.lean` 16-chunk `noncomputable` `20.6 → ≤2 GB`); document/label hard ones (`Text/PackingAuto21` `16.5 GB`, `Text/LocalAuto35` `10.0 GB`) in `docs/AUDIT.md` (optionally split in Stage 4 Text Part 1). |
@@ -37,13 +37,13 @@
 ## 3. Five-Stage Execution Plan (Post-7-Lanes)
 
 ### Current 7-Lane Wave Completing Right Now (Pre-Stage 1)
-1. `pent-m4-s7-80shards-close-w1` — `PentIsoCertS7` 80 shards (`3.75 CPU·h`), drops `native_decide 198 → 0`.
-2. `lp-flat56-all85-close-w1` — `flat56` closes all 85 `nliLpIneqs` (reusing 153 compiled W1/W2 shards for speed).
-3. `hlp-densecore-unified-w1` — unified zero-Mathlib `DenseCore` engine + full `S7` hLP switch (`M3 S7` + `M2.5 S7` + `Mixed16` Track 2A `1,786` leaves = `~1.0–1.4 CPU·h` / `~35–45 MB`).
-4. `rest-flat56-all36-close-w1` — `RestCompact/Flat56` bridge closing all 36/36 open `Rest + Tsk` debts (`~2.5–4.0 CPU·h`).
-5. `tier1-diet-exec-w1` — 62 pre-solved legacy whales + all 31/31 `Interval/Cases` (eliminates sole Lean 4.33+ `#13956` blocker).
-6. `tier1-diet-w64b5b-exec-w1` — `W6` (`wt1` `792 → 0.75 MiB` `1,056×`, `wt0`, `Qitnpea`) + `W4b` + `W5b`.
-7. `pilot1-ox-4masters-close-w1` — replaces all 230 `OXLZLEZ` debts (`2.62 GiB`) with 4 Master Parametric Theorems (`~12–15 MiB` / `~35 MB` incl. engines).
+1. `pent-m4-s7-80shards-close-w1` — **LANDED (`1e132ea1b` + `f25cc98d0`)**: `PentIsoCertS7` 80 shards (`4.24 CPU·h`), **`native_decide 198 → 0`** verified on `the_kepler_conjecture_e2e`!
+2. `lp-flat56-all85-close-w1` *(in flight)* — `flat56` closes all 85 `nliLpIneqs` (reusing 153 compiled W1/W2 shards for speed).
+3. `hlp-densecore-unified-w1` *(in flight)* — unified zero-Mathlib `DenseCore` engine + full `S7` hLP switch (`M3 S7` + `M2.5 S7` + `Mixed16` Track 2A `1,786` leaves = `~1.0–1.4 CPU·h` / `~35–45 MB`).
+4. `rest-flat56-all36-close-w1` *(in flight)* — `RestCompact/Flat56` bridge closing all 36/36 open `Rest + Tsk` debts (`~2.5–4.0 CPU·h`).
+5. `tier1-diet-exec-w1` — **LANDED pure-additive (`7befbb4d9`)**: 53/53 Wave D2–D4 whales + all `Interval/Cases` (`3.04 GiB → 72.4 MiB = 43.0×`, eliminates Lean 4.33+ `#13956` blocker).
+6. `tier1-diet-w64b5b-exec-w1` — **LANDED pure-additive (`042cab8a3`)**: `W6` (`wt1` `2,028×` shards, `wt0`, `Qitnpea`) + `W4b` + `W5b` (15/15 Std3, `3.37 GiB → 84.2 MiB = 41.0×`).
+7. `pilot1-ox-4masters-close-w1` — **LANDED pure-additive (`58ca2d406`)**: replaces all 230 `OXLZLEZ` debts (`2.62 GiB`) with 4 Master Parametric Theorems (`55.8 MiB = 48.1×`, 246/246 Std3).
 
 ---
 
@@ -76,14 +76,19 @@
 ### Stage 3 — Optional `Kepler 2.0` Research Pilots *(Post-`v1.0-std3`, Strictly Time-Boxed & ROI-Gated)*
 > **Reality Check (Tier C — Open Math, Not Targeted)**: Global 2-point Cohn–Elkies LP (`~0.77978`, Rupert Li 2024) and 3-point/$k$-point SDP (`0.77308`, Cohn–de Laat–Salmon 2022) remain strictly above $\Delta_3 = \pi/\sqrt{18} \approx 0.74048$; Marchal cells (2011) remain the cleanest known spatial partition (Hales 2024).
 
-1. **Pilot 4 + `JCAJYDU` 135k-LOC Bypass (`kepler2-jcajydu-bypass-scout-w1`, In Flight 0-Lean)**:
-   - Tame graphs have `13 ≤ |V| ≤ 15` (`≤ 105` edge vars) and `tame13a` + `S7` are natively pseudo-Boolean. Test whether direct **`Hypermap → SAT/PB` (`LeanSMS` + `PBLean`/`VeriPB`)** or a direct static-axiom `fgraph` enumerator can bypass Bauer–Nipkow's 2006 `PlaneGraphs` inductive construction — potentially collapsing the **`135k`-LOC (`518`-file) `JCAJYDU` bridge → `~2.5k–4.5k` LOC**!
-2. **`Rest/QITNPEA` & `T11` Parametric Master Collapse (`kepler2-t11-qitnpea-collapse-scout-w1`, Completed 0-Lean — `GO` / `PARTIAL-GO`, 0 Text edits)**:
+1. **Route B2 `StaticPeel` + `ProdCert V3` — `155k`-LOC `JCAJYDU` Bypass (`kepler2-jcajydu-bypass-scout-w1` Completed → `STRONG GO`; `kepler2-staticpeel-b2-proto-w1` IN FLIGHT)**:
+   - **SAT/PB (`Pilot 4` / `VeriPB`) closed `NO-GO`**: Graph-only A1 is provably unsound on 2-connected `Hex S7` (Whitney flip on `Hex[1540]`), $\chi=2 + \text{GoodList}$ without single-cycle links admits a Pinched 2-Sphere counterexample (`NC-4`), and Rotation-System PB hits 5M-node caps on `Tri n=14` / `Quad n=13`.
+   - **Route B2 `StaticPeel` (`STRONG GO`, zero SAT)**: Combines two pillars *already proved* in our repo — `RXOKSKC` (`Hypermap → fgraph ℕ`, `3.1k` LOC) and Gonthier's Jordan Curve Theorem (`Hypermap/Part01.lean:4939` `not_exists_isMoebiusContour_of_planar`) — to peel open planar holes directly on `fgraph`, bypassing `491/518` `JCAJYDU` files (`115.3k` LOC) + `Hypermap.Part02` (`6.7k` LOC) + Bauer–Nipkow `Kepler/Graphs/` (`~30k` LOC) = **`~150k–160k` LOC eliminated** for `~5.0k–7.5k` LOC! Machine-verified `19,715/19,715` archive replay (`0` violations) and `3,016/3,016` exact `S7` enumeration from scratch in `26.72 s` C++ (`~6.5–8.5 CPU·h` est. Lean, `Quad S7` smaller than `ProdCert V2`). Active prototype `kepler2-staticpeel-b2-proto-w1` executing `Tri + Quad S7` right now.
+2. **`Rest/QITNPEA` & `T11` Parametric Master Collapse (`kepler2-t11-qitnpea-collapse-scout-w1` Completed `GO` → `kepler2-rest-t11-masters-w1` IN FLIGHT, 0 Text edits)**:
    - **`RM1 + RM2` (Pilot 1 Joint Reuse)**: Absorb `8` `Rest` debts (`5814/BIX9455/6206/5653/ZTG_0000/3848` + `GLFVCVK4a8328/5400790175b`) into Pilot 1's `M1`/`M3` (`~28×` speedup, `−1.39–1.88 CPU·h`, retires `SH_DFERM_MSSMSS`).
    - **`RM5` (`GLFVCVK4y4supercrit`) & `RM3b` (`M_Q1_SUB` `3→1`)**: `4.48×` + `2.60×` speedup (`−1.08–1.46 CPU·h`).
-   - **`TM1` (`M_T11_BOXB13` `13→1`) + `TM3` (`T11-DIH5` `5→4`) + `RM9` (`QITNPEA3725403817`+`FWGKMBZ` `1.17M → 2` `BernPoly` L)**: Collapse `T11Pilot` Box B (`13 → 1` via one 431-leaf 3D master) & eliminate remaining legacy G4/T11 whales.
-3. **Pilot 3a Follow-Up — Rational SOS & `S7` Dead/Rare-Cut Pruning (`kepler2-lp-sos-deadcuts-scout-w1`, In Flight 0-Lean)**:
-   - Evaluate exact rational Putinar SOS ($P - \sum s_i g_i = v^T L D L^T v$) for the 6 deg-5 `cos(dihY)` envelopes (`M0` → `M1` → `M2` strictly gated on `> 3×` speedup over `flat56` `~7–9 CPU·h`), plus `S7` 3,011-graph dead/rare LP cut pruning.
+   - **`TM1` (`M_T11_BOXB13` `13→1`) + `TM3` (`T11-DIH5` `5→4`) + `TM4` (`4010←7881`) + `RM9` (`QITNPEA3725403817`+`FWGKMBZ` `1.17M → 2` `BernPoly` L)**: Collapse `T11Pilot` Box B (`13 → 1` via one 431-leaf 3D master) & eliminate remaining legacy G4/T11 whales.
+3. **LP Rational SOS (`M0`) & `S7` Dead/Rare-Cut Pruning (`kepler2-lp-sos-deadcuts-scout-w1` Completed, 8/8 NegCtl PASS)**:
+   - **Axis A — Rational Putinar SOS vs `flat56`: `SOS-NO-GO` (KEEP `flat56`)**: Although exact 0-subdivision rational SOS succeeded live on 3D $\sqrt{u}, 1/\sqrt{u}$ (6/6) and 6D `cos(dihY)` Form C `k=3` (`0` subdiv vs `2,944` `K2T` leaves), **81.7% (`10.40/12.73 CPU·h`)** of LP NLI is transcendental (`taum` 52.2%, `solY` 8.2%, `rhazim` 5.6%), capping total LP speedup at `1.04×–1.07×` (far below the `> 3×` gate).
+   - **Axis B — `S7` Dead & Heavy-Rare LP-Cut Pruning: `PRUNE-GO` (`127 → 101` cuts, `−2.911 CPU·h` = `−22.9%`, `~300×` ROI)**:
+     - **Tier 0 (`DEAD_GLOBAL`, `0` hLP edits)**: `−16` globally unused cuts (`−0.401 h`, `0` leaf delta).
+     - **Tier 1 (`Tier 0` + FREE WHALE KILL `5451229371`)**: `−17` cuts (`−1.265 h`, **`0` extra splits!**).
+     - **Tier 3 (`Tier 0` + `TOP10_RARE_WHALES`)**: `mixed16_sb_fast` rebranching (`+1,217` L ≈ `30 s` hLP, `3,003/3,003` exact-int PASS) drops **`−26` cuts (`127 → 101`, `−2.911 h` tot / `−1.896 h` unc)** while preserving all `8` `Text/Local`-consumed cuts (`9563139965 d/e/f`, etc.). Queued cleanly for post-Std3 / Stage 1–3 cleanup (`~27–35 CPU·h` total cold build!).
 4. **Quickest Community Releases (Post-`v1.0-std3` Window)**:
    - Surgical Mathlib 4 PR **U01** (`AtanHalf` + Padé `[3/2]` `arctan` bounds, `~200 L`), standalone Reservoir packages **`lean-bernpoly` (L01, `~1.4k L`)** & **`lean-farkas-lp` (L03, `~1.8k L`)**, and open `SpherePacking` definition alignment (**U05**) with `SAIR/Sphere-Packing-Lean` / `lean-eval` / `Formal Conjectures`.
 
@@ -102,8 +107,8 @@
    - **Part 2 — Golden Pilots & Tier 2 Sweet Spot (`→ ~183.5k`, `−70.0%` / `3.3×`)**:
      - Run **5 Golden Mathlib Pilots (`2,269 L → ~685 L`, `3.3×`, 0 T2/T3 blast)**: `Geom.SimplexVolume` (using Mathlib 4.36 `Affine.Simplex.volume` → births **PR U02 Cayley-Menger**), `P22EdgeFacets`, `LocalFanStepBW3bI`, `ConformingAuto5`, `Tame.Reduction.Reduction1W1d` (template for 150 `T0` Tame files).
      - Run **Mini-Pilot M2 (`1d`)**: Offload heavy manual Text geometry inequalities (`real_model_ox3q1h_merge` `786→45 L`, `Gamma4Env+Atoms` `678→55 L`, `pm12w4cb2JointX_p35` `323→55 L`) to Pilot 1 / `BernPoly` / `FlatCore` + $D_k/S_4$ symmetry factoring (`−63k L` across Tier 2), plus `TameSpine`/`Reduction` collapse (`−40k L`) and `Fin k → V3`/`Convex`/`Affine` unification (`−56k L`).
-   - **Part 3 — Optional Tier 3 Moonshot (`→ ~90.2k` Floor, `−85.3%` / `6.8×`)**:
-     - Gated strictly on **Mini-Pilot M3 / `kepler2-jcajydu-bypass-scout-w1`**: bypassing `PlaneGraphs` (`135k L` `JCAJYDU` bridge → `~2.5k–4.5k L`) + Gonthier `Equiv.Perm` `Hypermap` (`~1.8k L`) + modernized $S^2$ `LocalFan` (`~38k L`) + streamlined `Marchal/Rogers` (`~28k L`).
+   - **Part 3 — Tier 3 Moonshot (`→ ~90.2k` Floor, `−85.3%` / `6.8×`)**:
+     - Powered by **Route B2 `StaticPeel` (`kepler2-staticpeel-b2-proto-w1` in flight)**: bypassing `PlaneGraphs` (`~150k–160k` LOC total across `JCAJYDU` + `Hypermap.Part02` + `Kepler/Graphs/` → `~5.0k–7.5k` LOC) + Gonthier `Equiv.Perm` `Hypermap` (`~1.8k L`) + modernized $S^2$ `LocalFan` (`~38k L`) + streamlined `Marchal/Rogers` (`~28k L`).
 3. **NLI Engine Consolidation & CI**:
    - Consolidate all active NLI engines cleanly under `lean/Kepler/Nli/Engines/` (ensuring zero legacy engines remain).
    - Enable GitHub Actions CI (`check_codegen`, `materialize_certs --verify`, lint, incremental checks) and GitHub Releases prebuilt `.olean` cache.
