@@ -107,3 +107,20 @@
 2. **Documentation & Blueprint**: Deploy `leanblueprint` (bridging Hales's *Dense Sphere Packings* via `docs/text-hol-index.tsv`) + `doc-gen4` API docs on GitHub Pages.
 3. **Ecosystem & Upstreaming**: Connect unconditional $d=3$ proof with `SAIR/Sphere-Packing-Lean` ($d=8, 24$), `lean-eval`, and Google DeepMind `Formal Conjectures`; consider upstreaming reusable libraries (`BernPoly`, `M3CheckCore`, Schläfli/Padé bounds).
 4. **Archival & Publication**: Add `LICENSE`, `CITATION.cff`, companion paper (venue TBD), and permanent **Zenodo DOI** artifact bundle (git repo + seeds + Dockerfile + `verify.py` + kernel verification logs).
+
+---
+
+## 4. Kepler 2.0 Algorithmic & Mathematical Simplification Pilots (Post-2014 Advances)
+
+> **Evidence Base**: `~/c17_backup/lane_snapshots/kepler-modern-math-scout-w1/REPORT.md` (2012–2026 sphere-packing & formalization survey).
+> **Reality Check (Tier C — Open Math, Not Targeted)**: Global 2-point Cohn–Elkies LP (`~0.77978`, Rupert Li 2024) and 3-point/$k$-point SDP (`0.77308`, Cohn–de Laat–Salmon 2022) remain strictly above $\Delta_3 = \pi/\sqrt{18} \approx 0.74048$; Marchal cells (2011) remain the cleanest known spatial partition (Hales 2024).
+> **User Scope Priority**: Try Pilots 1–4 in order of immediate skip/diet payoff; defer **Text-side deep mathematical rewrites** (`local`/`packing`/`hypermap`) until after Phase 3 Part 1 structural cleanup.
+
+| Priority | Pilot | Target & Mechanism | Potential Payoff | Scheduling Window |
+| :---: | :--- | :--- | :--- | :--- |
+| **P1** | **Pilot 3a — Master Polynomial Envelopes for LP Cuts** (+ optional 3b SOCP on `Mixed16`) | 96/127 LP inequalities are affine cuts of just 4 functions (`62 dih*`, `26 taum`, `4 solY`, `4 rhazim`). Certify `≤ 6` polynomial under/over-estimators per canonical box + millisecond `BernPoly` derivations (3b tests SOCP quadratic cuts with rational $LDL^T$ duals on `Mixed16`'s 19,619 splits). | **Can directly accelerate/skip unstarted `LP W3` (25 debts, ~7.5 h)** if verified fast; and collapses `127 → ~10–20` LP theorems in `v2.0`! | **Immediate (0-Lean, 4–8 h)** |
+| **P2** | **Pilot 1 — Parametric Quadratic `OXLZLEZ` Collapse (`230 → ≤ 4`)** | All 230 `OXLZLEZ` inequalities are 46 piecewise-linear slices of ONE 4-cell cluster inequality. Combine our Schläfli wing-monotonicity (6D→2D) with global quadratic lower bounds $\Phi(y_1, \mathrm{dih}, w)$. | **Directly skips per-debt Ox replacement in Phase 2 Tier 1 Diet** (`~2.6 GiB → ~5 MB`, `230 → 1–4` theorems!). | **Immediate (0-Lean, ~4 h)** |
+| **P3** | **Pilot 2 — Tighter `tame` Local Vertex Bounds (`19,715 → ~2,600–5,000`)** | `Tame.lean:77` restricts `admissible₂` to `except = 0`, leaving 58% of vertices unconstrained while 66.4% of graphs sit within 9.1% of `squanderTarget`. Solve 6 tiny local LPs from *existing* LP inequalities to get provable `squanderVertex` for `(4,0,1)`, `(3,1,1)`, `r ≥ 2`. | Shrinks tame archive `3×–7.5×` & slashes Pent enumeration tree (`v2.0` cold-build win; requires small Text `packing_gives_tame` update so does NOT replace imminent `Pent M4`). | **Data calibration right after P1/P2 (0-Lean, ~4 h); Lean adoption in `v2.0`** |
+| **P4** | **Pilot 4 — `LeanSMS` + `PBLean` SAT/PB Graph Enumeration** | Tame graphs have `13 ≤ |V| ≤ 15` (`≤ 105` edge vars) and `tame13a` is natively pseudo-Boolean. Benchmark `LeanSMS` + `PBLean` (`arXiv:2602.08692`) VeriPB trace size & pure-kernel checking on `Quad` (1,253 graphs). | Potential `v2.0` replacement for `next_tame` Iso-DAG + 400 KB AFP graph-generation invariants (pure-kernel std3 required). | **Post-`v1.0-std3` (`v2.0` R&D, ~1 day)** |
+| **Later** | **Text-Side Conceptual Shortcuts** | Mathlib 4 `MeasureTheory`/`Convex` for `packing`, Gonthier-style combinatorial hypermaps for `hypermap`/`planarity`, spherical convexity + Schläfli/KKT for `LocalFan`. | `2.5×–3.5×` Text LOC reduction (`612k → ~180k–240k`). | **Deferred** (after Phase 3 Part 1 structural cleanup & small-module Part 2 pilot) |
+
