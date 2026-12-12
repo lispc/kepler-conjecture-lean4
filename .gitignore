@@ -120,3 +120,8 @@ lean/Kepler/Text/LP/DenseCore/Fleet/
 lean/Kepler/Graphs/StaticCert/TriCert*.lean
 lean/Kepler/Graphs/StaticCert/QuadCert*.lean
 
+# Kepler 2.0 Rest/QITNPEA + T11 7 Master Parametric Theorems 零-Mathlib 生成分片（58 文件 > 20 文件门槛，ADR-10）：
+# 生成器、677 KiB 紧凑种子与 sha256 清单在 codegen/nli_masters/；25 个引擎/主定理/NegControls 保留 tracked。
+lean/Kepler/Nli/Masters/Shards/
+
+
