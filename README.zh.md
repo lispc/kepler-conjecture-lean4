@@ -2,30 +2,54 @@
 
 [English README](README.md)
 
-在 **Lean 4 + Mathlib** 中以证书化计算范式重造的**开普勒猜想**端到端形式化证明：
+在 **Lean 4 + Mathlib** 中以证书化计算范式从零重造的**开普勒猜想**端到端形式化证明：
 
 > 三维欧氏空间中全等球堆积的密度上确界 = **π / √18 ≈ 0.74048**。
 
+**里程碑（2026-12-14，commit `bd14a8c26`）：真·标准三已达成！**
+端到端主定理 `Kepler.the_kepler_conjecture_e2e`（`lean/Kepler/Final.lean`）已在
+Lean 4 内核完成验证，**零 `sorryAx`**、**零 `native_decide`**、**零自定义公理**：
+
+```lean
+#print axioms Kepler.the_kepler_conjecture_e2e
+-- 'Kepler.the_kepler_conjecture_e2e' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
 数学蓝图来自 Hales《Dense Sphere Packings》（Cambridge, 2012），原版 Flyspeck
 （HOL Light / Isabelle, 2014）仅作只读参考。全部计算性断言（tame 图枚举、线性规划、
-非线性不等式）均由 **Lean 内核可信的小型 checker** 核验，不信任任何外部生成器或求解器。
+非线性不等式）均由**单一 Lean 4 内核内的小型可信 checker** 核验，不信任任何外部
+生成器、求解器或第二证明助手。
+
+## 原版 Flyspeck（HOL Light / Isabelle）vs 本项目（Lean 4）对比
+
+| 维度 | 原版 Flyspeck（Hales 等, 2014 / *Forum Math. Pi* 2017） | 本项目 Lean 4 重证（`kepler-conjecture-lean4`, 2026） |
+|---|---|---|
+| **证明助手与系统架构** | 拆分为**两个**证明助手：**HOL Light**（文字证明、LP、NLI）+ **Isabelle/HOL**（tame 图枚举 `Flyspeck-Tame`） | **单一统一证明助手（Lean 4 + Mathlib）**，四大支柱（Text、Graphs、LP、NLI）与三合一外部陈述桥全部同核闭环 |
+| **可靠性（Soundness）/ 可信基（TCB）假设** | • HOL Light OCaml 内核 + Isabelle/HOL 内核<br>• **跨系统接口假设**：Isabelle 的 tame 图分类结论作为外部假设（`import_tame_classification`）引入 HOL Light<br>• Isabelle 图档核验依赖反射 / SML 代码求值 | • **单一 Lean 4 内核**（`[propext, Classical.choice, Quot.sound]`）<br>• **零 `sorryAx`**、**零 `native_decide`（`Lean.ofReduceBool`）**、**零自定义或跨系统公理**<br>• Stage 5 规划三内核独立复核（`leanchecker` C++ + `nanoda` Rust + `lean4lean`） |
+| **全量冷编译验证速度** | **~5,000+ CPU·小时**（主要为非线性不等式，需 Microsoft Azure 云集群） | **~30–38 CPU·小时** *(Stage 1–2 收尾后目标，不含 Mathlib；8–12 核工作站约 3–5 小时墙钟——**提速 >130×**)* |
+| **Phase 2：tame 平面图枚举** | Isabelle/HOL 中运行 Bauer–Nipkow `PlaneGraphs` 生成器（`19,715` 张 tame 图；去对称前 `23,509` 张） | • 纯内核 **Iso-DAG（`ProdCert`）** + **`TameTight S7`** 紧化筛（**`19,715 → 3,129` 图，缩减 `6.3×`**），零 `native_decide`<br>• Route B2 **`StaticPeel`**（基于 Jordan 曲线定理直接在 `fgraph` 静态剥离，退役 ~15.5 万行动态 `JCAJYDU`/`PlaneGraphs`，正在收尾落库） |
+| **Phase 3：线性规划（`hLP`）** | ~50,000 道 GLPK 线性规划在 HOL Light 中逐一核验，覆盖 `19,715` 张图（~30–100+ CPU·h） | 零-Mathlib **`DenseCore`** 精确整数 Farkas 对偶检查器 + Strong Branching（`Mixed16` Track 2A）：全部 **`3,129` 张 `S7` 图 / `8,603` 叶仅需 `2.87 CPU·h`**（零 `native_decide`） |
+| **Phase 4：非线性不等式（`NLI`）** | HOL Light 统一采用**一阶仿射 Taylor 区间**（`m_taylor_interval` + 全箱 Hessian 界），~985 道不等式、数百万细分叶、~5,000 CPU·h | 按数学结构分治的**多范式证书引擎栈**：<br>• **`BernPoly`**：0 叶精确整数多元 Bernstein 张量正性验证<br>• **`FlatCore (flat56)`**：56 位定点扁平数组内核 Taylor 求值器（比 96 位有理数快 `4×–18×`）<br>• **参数化母定理（Masters）**：`230` 道 `OXLZLEZ` 坍缩为 **`4` 条母定理**（`48×` 瘦身），`31` 道 `Rest+T11` 坍缩为 `7` 条母定理（`34×` 瘦身）<br>• **降维 / Schläfli / Möbius / `Has140` / `K2T`** |
+| **代表性 NLI 单题实测对比** | • `8293089898`：`598.3 CPU·h` / `279 万` 叶<br>• `WKGUESB`：`383.3 CPU·h` / `636,861` 叶<br>• `OXLZLEZ`（230 题）：`160 万` 叶<br>• `QITNPEA3725403817`：`117 万` 叶 | • `8293089898`：**`23.8 分钟`** / `1,356` 叶（**快 `1,500×`**）<br>• `WKGUESB`：**`44.6 秒`** / `330` 叶（**快 `30,900×`**）<br>• `OXLZLEZ`：**4 条参数化母定理**（`55.8 MiB` `.olean`）<br>• `QITNPEA3725403817` + `FWGKMBZ`：**`2` 张 `BernPoly` 叶** |
+| **顶层定理陈述覆盖** | Flyspeck 计数形式（`the_kepler_conjecture`） | **三合一**：Flyspeck `the_kepler_conjecture_e2e` + **SAIR / `Sphere-Packing-Lean`**（`SpherePackingConstant 3 = ENNReal.ofReal (π / √18)`，含无条件 FCC 下界）+ **`lean-eval`**（`Δ 3 = π / √18`） |
 
 ## 设计原则
 
-- **终局目标：真·标准三（`[propext, Classical.choice, Quot.sound]`）**。
-  项目终局目标是 **零 `sorryAx` 且零 `native_decide`**（2026-12-10 用户裁决升级）。
-  2026-11-09 定格的 585 条 Phase 2 图枚举 `native_decide` 分片现为过渡基座，正通过
-  纯内核 Iso-DAG 引擎（`Kepler/Graphs/ProdCert/*`）逐族清零；严禁再新增任何
-  `axiom` / `sorry` / `admit` / `native_decide`。
-- **证书化计算**：不受信任的外部工具生成紧凑证书（Iso-DAG 证明步、稀疏 LP 对偶、
-  多元整数 Bernstein 张量、Taylor/区间树），由 Lean 内核直接核验。
+- **真·标准三（`[propext, Classical.choice, Quot.sound]`）**：
+  整条端到端证明**零 `sorryAx`、零 `native_decide`**。历史过渡的 585 条图枚举
+  `native_decide` 分片已全部通过纯内核 Iso-DAG 证书（`Kepler/Graphs/ProdCert/*`）
+  清零；严禁再新增任何 `axiom` / `sorry` / `admit` / `native_decide`。
+- **证书化计算**：不受信任的外部工具生成紧凑证书（Iso-DAG 证明步、精确整数 Farkas
+  对偶、多元整数 Bernstein 张量、56 位定点扁平 Taylor 树），由 Lean 内核直接核验。
 - **陈述保真与顶层外部陈述桥**：核心定理 `Kepler.the_kepler_conjecture_e2e` 与
   Flyspeck `the_kepler_conjecture` 逐条对齐（见 [`docs/statement-fidelity.md`](docs/statement-fidelity.md)）。
   此外，[`lean/Kepler/DensityBridge.lean`](lean/Kepler/DensityBridge.lean) 在标准三下
-  从 `the_kepler_conjecture` 直接推出 **SAIR / Sphere-Packing-Lean** 陈述
+  从 `the_kepler_conjecture_e2e` 直接推出 **SAIR / Sphere-Packing-Lean** 陈述
   （`SpherePackingConstant 3 = ENNReal.ofReal (Real.pi / Real.sqrt 18)`，含无条件 FCC 下界）
   与 **lean-eval** 陈述（`Δ 3 = Real.pi / Real.sqrt 18`）。
-- **诚实记账、单点数字**：实时债务计数绝不在文档间手抄，唯一出处为
+- **诚实记账与后续打磨**：达成真·标准三后的清理、可复现打包（`v1.0-std3`）、Route B2
+  `StaticPeel`、Lean 4.37+ 升级与 Text 重构均记录于
+  [`docs/polishing-roadmap.md`](docs/polishing-roadmap.md) 与
   [`docs/priority-queue.md`](docs/priority-queue.md)。
 
 ## 仓库结构
@@ -81,28 +105,29 @@ cd lean && lake env lean scripts/AxiomAudit.lean
 cd lean && nice -n 19 lake env lean --threads=1 -o .lake/build/lib/lean/Kepler/DensityBridge.olean Kepler/DensityBridge.lean
 ```
 
-三槽编译护栏与岛协议详见 [`docs/tools.md`](docs/tools.md) 与 [`AGENTS.md`](AGENTS.md) §4–5。
+五槽编译护栏与岛协议详见 [`docs/tools.md`](docs/tools.md) 与 [`AGENTS.md`](AGENTS.md) §4–5。
 
 ## 项目状态
 
-> **工具链**：默认池为 **Lean 4.32.2**（`lean/.lake`）。更早的 Lean 4.36.0 纯 Text 世界（`Kepler.TextCapstone`，885/885 `.olean`，标准三）完整存档于 `lean/.lake-436/`，见 [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md)。
+> **工具链**：默认池为 **Lean 4.32.2**（`lean/.lake`）。更早的 Lean 4.36.0 纯 Text 世界（`Kepler.TextCapstone`，885/885 `.olean`，标准三）完整存档于 `lean/.lake-436/`，见 [`docs/MIGRATION-436.md`](docs/MIGRATION-436.md)。**Lean 4.37+** 统一升级（v4.34+ 强化内核）已排入 [`docs/polishing-roadmap.md`](docs/polishing-roadmap.md) Stage 4。
 
-端到端定理 `Kepler.the_kepler_conjecture_e2e` 已立，唯一客观验收式为：
+端到端定理 `Kepler.the_kepler_conjecture_e2e` 已达成**真·标准三**（`bd14a8c26`），唯一客观验收式为：
 
 ```lean
 #print axioms Kepler.the_kepler_conjecture_e2e
+-- 'Kepler.the_kepler_conjecture_e2e' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-**实时数字（剩余 `sorryAx` 债、在飞车道、近期落库）只有一个出处：[`docs/priority-queue.md`](docs/priority-queue.md)。**
+**后续打磨路线与详细台账见 [`docs/polishing-roadmap.md`](docs/polishing-roadmap.md) 与 [`docs/priority-queue.md`](docs/priority-queue.md)。**
 
-| Phase | 内容 | 定性状态 |
+| Phase | 内容 | 状态 |
 |---|---|---|
-| 1 | 定理陈述与外部桥 | ✅ Flyspeck 对齐陈述 `Statement.lean` + 标准三 `DensityBridge.lean`（SAIR + lean-eval + FCC 下界） |
-| 2 | tame 平面图枚举 | 🟡 19,715 图 + 完备性真证；**585 → 0 纯内核 `ProdCert` Iso-DAG 替换推进中**（`TriIsoCert` 已落库，`Quad` 在跑，`Hex`/`Pent` 接续） |
-| 3 | 线性规划（`hLP`） | 🟡 43,078 终端 LP 已登记；内核检查器与 GeoCore 桥持续收口（见 [`docs/lp-campaign.md`](docs/lp-campaign.md)） |
-| 4 | 非线性不等式（`nli*`） | 🟡 **主战场**——依托 `BernPoly`（0 叶整数 Bernstein）、`K2T`、`Has1` 与紧凑发射器高速闭合与瘦身（见 [`docs/nli-campaign.md`](docs/nli-campaign.md) 与 [`docs/nli-recost-2026-12-10.md`](docs/nli-recost-2026-12-10.md)） |
-| 5 | 文字证明形式化 | ✅ **Text 锥内 sorry 清零**（`Kepler.Assembly.textCapstone` = 标准三） |
-| 6 | 总装与验收 | 🟡 端到端装配链真证；`make acceptance-check` 全绿 |
+| 1 | 定理陈述与外部桥 | ✅ Flyspeck 对齐陈述 `Statement.lean` + 标准三 `DensityBridge.lean`（SAIR + `lean-eval` + 无条件 FCC 下界） |
+| 2 | tame 平面图枚举 | ✅ **真·标准三（零 `native_decide`）**——纯内核 `ProdCert` Iso-DAG + `TameTight S7`（`3,129` 图）；Route B2 `StaticPeel` 正在收尾落库 |
+| 3 | 线性规划（`hLP`） | ✅ **真·标准三（零 `sorryAx`）**——零-Mathlib `DenseCore` + `Mixed16` Track 2A，`2.87 CPU·h` 覆盖全部 `3,129` 张 `S7` 图 |
+| 4 | 非线性不等式（`nli*`） | ✅ **真·标准三（零 `sorryAx`）**——`BernPoly` + `FlatCore (flat56)` + `Ox4M`/参数化母定理 + `Has140`/`K2T`；Stage 1 遗留清理与回迁推进中 |
+| 5 | 文字证明形式化 | ✅ **真·标准三（零 `sorryAx`）**——`Kepler.Assembly.textCapstoneTight` |
+| 6 | 总装与验收 | ✅ **真·标准三（零 `sorryAx`、零 `native_decide`）**——`Kepler.the_kepler_conjecture_e2e` 已验收；`v1.0-std3` 复现打包推进中 |
 
 ## 参考资料
 
