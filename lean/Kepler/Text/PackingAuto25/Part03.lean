@@ -18,7 +18,6 @@ open Kepler.Geom Set Classical MeasureTheory
 open scoped Pointwise
 namespace Kepler.Text
 
-private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
 
 -- refactor-c1a split marker: end of preamble, verbatim body follows
 

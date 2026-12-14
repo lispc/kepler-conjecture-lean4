@@ -18,9 +18,6 @@ namespace Kepler.Text
 -- refactor-c1a split marker: end of preamble, verbatim body follows
 
 
--- 4.36: `Set` is a structure, so `s x` no longer elaborates (no `CoeFun (Set α) …`).
--- Restore the 4.32 application reading file-locally (HOL quotes `mcell_set V X`).
-private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
 
 open Kepler.Geom Set Classical MeasureTheory
 open scoped Pointwise
