@@ -124,4 +124,17 @@ lean/Kepler/Graphs/StaticCert/QuadCert*.lean
 # 生成器、677 KiB 紧凑种子与 sha256 清单在 codegen/nli_masters/；25 个引擎/主定理/NegControls 保留 tracked。
 lean/Kepler/Nli/Masters/Shards/
 
+# Stage 1 Polish Backport 3 零-Mathlib 生成分片（17 文件 / 10k+ 行 > 5k 行门槛，ADR-10）：
+# 生成器、1.07 MiB 紧凑种子与 sha256 清单在 codegen/nli_backport3/；7 个手写 Close/Bridge/NegCtl 保留 tracked。
+lean/Kepler/Nli/Backport3/Backport3PolyCore.lean
+lean/Kepler/Nli/Backport3/Cert111.lean
+lean/Kepler/Nli/Backport3/IyouSharpV2Core.lean
+lean/Kepler/Nli/Backport3/IyouSharpV2Cert.lean
+lean/Kepler/Nli/Backport3/IyouSharpV2Fold.lean
+lean/Kepler/Nli/Backport3/IxpotpaFlat56Core.lean
+lean/Kepler/Nli/Backport3/IxpotpaFlat56Cert.lean
+lean/Kepler/Nli/Backport3/IxpotpaFlat56Fold.lean
+lean/Kepler/Nli/Backport3/W0/
+
+
 
