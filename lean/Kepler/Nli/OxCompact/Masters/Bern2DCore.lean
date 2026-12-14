@@ -71,7 +71,7 @@ end RatQ
 
 /-! ## 2. Exact degree-3 polynomial & separable 2D Bernstein transform -/
 
-/-- Rational degree <= 3 polynomial in centered coordinates `(u1 = y1 - m1, u4 = y4 - m4)`. -/
+/-- Rational degree <= 5 polynomial in centered coordinates `(u1 = y1 - m1, u4 = y4 - m4)`. -/
 structure RPoly2D where
   m1  : RatQ
   m4  : RatQ
@@ -85,12 +85,25 @@ structure RPoly2D where
   c21 : RatQ
   c12 : RatQ
   c03 : RatQ
+  c40 : RatQ := RatQ.zero
+  c31 : RatQ := RatQ.zero
+  c22 : RatQ := RatQ.zero
+  c13 : RatQ := RatQ.zero
+  c04 : RatQ := RatQ.zero
+  c50 : RatQ := RatQ.zero
+  c41 : RatQ := RatQ.zero
+  c32 : RatQ := RatQ.zero
+  c23 : RatQ := RatQ.zero
+  c14 : RatQ := RatQ.zero
+  c05 : RatQ := RatQ.zero
 
 def RPoly2D.ofPoly2D (p : Poly2D) : RPoly2D :=
   ⟨RatQ.ofQR p.m1, RatQ.ofQR p.m4,
    RatQ.ofQR p.c00, RatQ.ofQR p.c10, RatQ.ofQR p.c01,
    RatQ.ofQR p.c20, RatQ.ofQR p.c11, RatQ.ofQR p.c02,
-   RatQ.ofQR p.c30, RatQ.ofQR p.c21, RatQ.ofQR p.c12, RatQ.ofQR p.c03⟩
+   RatQ.ofQR p.c30, RatQ.ofQR p.c21, RatQ.ofQR p.c12, RatQ.ofQR p.c03,
+   RatQ.ofQR p.c40, RatQ.ofQR p.c31, RatQ.ofQR p.c22, RatQ.ofQR p.c13, RatQ.ofQR p.c04,
+   RatQ.ofQR p.c50, RatQ.ofQR p.c41, RatQ.ofQR p.c32, RatQ.ofQR p.c23, RatQ.ofQR p.c14, RatQ.ofQR p.c05⟩
 
 /-- Convex combination `(1 - t) * pLo + t * pHi` (assumes same `(m1, m4)`). -/
 def RPoly2D.comb (t : RatQ) (pLo pHi : RPoly2D) : RPoly2D :=
@@ -99,7 +112,9 @@ def RPoly2D.comb (t : RatQ) (pLo pHi : RPoly2D) : RPoly2D :=
   ⟨pLo.m1, pLo.m4,
    mix pLo.c00 pHi.c00, mix pLo.c10 pHi.c10, mix pLo.c01 pHi.c01,
    mix pLo.c20 pHi.c20, mix pLo.c11 pHi.c11, mix pLo.c02 pHi.c02,
-   mix pLo.c30 pHi.c30, mix pLo.c21 pHi.c21, mix pLo.c12 pHi.c12, mix pLo.c03 pHi.c03⟩
+   mix pLo.c30 pHi.c30, mix pLo.c21 pHi.c21, mix pLo.c12 pHi.c12, mix pLo.c03 pHi.c03,
+   mix pLo.c40 pHi.c40, mix pLo.c31 pHi.c31, mix pLo.c22 pHi.c22, mix pLo.c13 pHi.c13, mix pLo.c04 pHi.c04,
+   mix pLo.c50 pHi.c50, mix pLo.c41 pHi.c41, mix pLo.c32 pHi.c32, mix pLo.c23 pHi.c23, mix pLo.c14 pHi.c14, mix pLo.c05 pHi.c05⟩
 
 /-- Add `cA * y1 + cBb * wsum + cC` and (if `hasBump`) exact rational
 `KBUMP * ((y4/2 - h0)^2 - (y1/2 - h0)^2)` in centered coordinates `(u1, u4)`. -/
@@ -142,9 +157,92 @@ def p2b3 (c0 c1 c2 c3 : RatQ) : RatQ × RatQ × RatQ × RatQ :=
 def allPos4 (q : RatQ × RatQ × RatQ × RatQ) : Bool :=
   q.1.posB && q.2.1.posB && q.2.2.1.posB && q.2.2.2.posB
 
+/-- True iff all degree-4 and degree-5 coefficients of `p` are zero. -/
+def RPoly2D.isDeg3 (p : RPoly2D) : Bool :=
+  p.c40.n == 0 && p.c31.n == 0 && p.c22.n == 0 && p.c13.n == 0 && p.c04.n == 0 &&
+  p.c50.n == 0 && p.c41.n == 0 && p.c32.n == 0 && p.c23.n == 0 && p.c14.n == 0 && p.c05.n == 0
+
+/-- 1D degree-5 affine reparametrization `u = r0 + r1 * t`:
+expands `a0 + a1*u + a2*u^2 + a3*u^3 + a4*u^4 + a5*u^5` into power coeffs `(c0..c5)` of `t`. -/
+def shiftPoly5 (a0 a1 a2 a3 a4 a5 r0 r1 : RatQ) :
+    RatQ × RatQ × RatQ × RatQ × RatQ × RatQ :=
+  let r0_2 := RatQ.mul r0 r0
+  let r0_3 := RatQ.mul r0_2 r0
+  let r0_4 := RatQ.mul r0_3 r0
+  let r0_5 := RatQ.mul r0_4 r0
+  let r1_2 := RatQ.mul r1 r1
+  let r1_3 := RatQ.mul r1_2 r1
+  let r1_4 := RatQ.mul r1_3 r1
+  let r1_5 := RatQ.mul r1_4 r1
+  let q2 : RatQ := ⟨2, 0⟩; let q3 : RatQ := ⟨3, 0⟩; let q4 : RatQ := ⟨4, 0⟩
+  let q5 : RatQ := ⟨5, 0⟩; let q6 : RatQ := ⟨6, 0⟩; let q10 : RatQ := ⟨10, 0⟩
+  let c0 := RatQ.add a0 (RatQ.add (RatQ.mul a1 r0) (RatQ.add (RatQ.mul a2 r0_2)
+              (RatQ.add (RatQ.mul a3 r0_3) (RatQ.add (RatQ.mul a4 r0_4) (RatQ.mul a5 r0_5)))))
+  let c1 := RatQ.mul r1 (RatQ.add a1 (RatQ.add (RatQ.mul q2 (RatQ.mul a2 r0))
+              (RatQ.add (RatQ.mul q3 (RatQ.mul a3 r0_2))
+                (RatQ.add (RatQ.mul q4 (RatQ.mul a4 r0_3)) (RatQ.mul q5 (RatQ.mul a5 r0_4))))))
+  let c2 := RatQ.mul r1_2 (RatQ.add a2 (RatQ.add (RatQ.mul q3 (RatQ.mul a3 r0))
+              (RatQ.add (RatQ.mul q6 (RatQ.mul a4 r0_2)) (RatQ.mul q10 (RatQ.mul a5 r0_3)))))
+  let c3 := RatQ.mul r1_3 (RatQ.add a3 (RatQ.add (RatQ.mul q4 (RatQ.mul a4 r0))
+              (RatQ.mul q10 (RatQ.mul a5 r0_2))))
+  let c4 := RatQ.mul r1_4 (RatQ.add a4 (RatQ.mul q5 (RatQ.mul a5 r0)))
+  let c5 := RatQ.mul r1_5 a5
+  (c0, c1, c2, c3, c4, c5)
+
+/-- 1D degree-5 power-to-Bernstein conversion on `[0, 1]`. -/
+def p2b5 (c0 c1 c2 c3 c4 c5 : RatQ) : RatQ × RatQ × RatQ × RatQ × RatQ × RatQ :=
+  let q1_5 : RatQ := ⟨1, 4⟩; let q2_5 : RatQ := ⟨2, 4⟩; let q3_5 : RatQ := ⟨3, 4⟩
+  let q4_5 : RatQ := ⟨4, 4⟩; let q1_10 : RatQ := ⟨1, 9⟩; let q3_10 : RatQ := ⟨3, 9⟩
+  let b0 := c0
+  let b1 := RatQ.add c0 (RatQ.mul q1_5 c1)
+  let b2 := RatQ.add c0 (RatQ.add (RatQ.mul q2_5 c1) (RatQ.mul q1_10 c2))
+  let b3 := RatQ.add c0 (RatQ.add (RatQ.mul q3_5 c1) (RatQ.add (RatQ.mul q3_10 c2) (RatQ.mul q1_10 c3)))
+  let b4 := RatQ.add c0 (RatQ.add (RatQ.mul q4_5 c1) (RatQ.add (RatQ.mul q3_5 c2)
+              (RatQ.add (RatQ.mul q2_5 c3) (RatQ.mul q1_5 c4))))
+  let b5 := RatQ.add c0 (RatQ.add c1 (RatQ.add c2 (RatQ.add c3 (RatQ.add c4 c5))))
+  (b0, b1, b2, b3, b4, b5)
+
+def allPos6 (q : RatQ × RatQ × RatQ × RatQ × RatQ × RatQ) : Bool :=
+  q.1.posB && q.2.1.posB && q.2.2.1.posB && q.2.2.2.1.posB && q.2.2.2.2.1.posB && q.2.2.2.2.2.posB
+
+/-- Check 2D degree-5 polynomial `p(y1 - m1, y4 - m4) > 0` on `[a1, b1] x [a4, b4]`
+via exact bivariate degree-(5, 5) Bernstein coefficients (1 leaf!). -/
+def checkRPoly2DBern5 (p : RPoly2D) (a1 b1 a4 b4 : RatQ) : Bool :=
+  let s0 := RatQ.sub a1 p.m1
+  let s1 := RatQ.sub b1 a1
+  let r0 := RatQ.sub a4 p.m4
+  let r1 := RatQ.sub b4 a4
+  -- Step 1: shift each u4^k slice (k = 0..5) along u1 = s0 + s1*t1
+  let (a00, a10, a20, a30, a40, a50) := shiftPoly5 p.c00 p.c10 p.c20 p.c30 p.c40 p.c50 s0 s1
+  let (a01, a11, a21, a31, a41, _)   := shiftPoly5 p.c01 p.c11 p.c21 p.c31 p.c41 RatQ.zero s0 s1
+  let (a02, a12, a22, a32, _, _)     := shiftPoly5 p.c02 p.c12 p.c22 p.c32 RatQ.zero RatQ.zero s0 s1
+  let (a03, a13, a23, _, _, _)       := shiftPoly5 p.c03 p.c13 p.c23 RatQ.zero RatQ.zero RatQ.zero s0 s1
+  let (a04, a14, _, _, _, _)         := shiftPoly5 p.c04 p.c14 RatQ.zero RatQ.zero RatQ.zero RatQ.zero s0 s1
+  let a05 := p.c05
+  -- Step 2: shift each t1^i row (i = 0..5) along u4 = r0 + r1*t4
+  let (c00, c01, c02, c03, c04, c05) := shiftPoly5 a00 a01 a02 a03 a04 a05 r0 r1
+  let (c10, c11, c12, c13, c14, c15) := shiftPoly5 a10 a11 a12 a13 a14 RatQ.zero r0 r1
+  let (c20, c21, c22, c23, c24, c25) := shiftPoly5 a20 a21 a22 a23 RatQ.zero RatQ.zero r0 r1
+  let (c30, c31, c32, c33, c34, c35) := shiftPoly5 a30 a31 a32 RatQ.zero RatQ.zero RatQ.zero r0 r1
+  let (c40, c41, c42, c43, c44, c45) := shiftPoly5 a40 a41 RatQ.zero RatQ.zero RatQ.zero RatQ.zero r0 r1
+  let (c50, c51, c52, c53, c54, c55) := (a50, RatQ.zero, RatQ.zero, RatQ.zero, RatQ.zero, RatQ.zero)
+  -- Step 3: separable 1D-then-1D power-to-Bernstein on 6x6 grid
+  let (d00, d01, d02, d03, d04, d05) := p2b5 c00 c01 c02 c03 c04 c05
+  let (d10, d11, d12, d13, d14, d15) := p2b5 c10 c11 c12 c13 c14 c15
+  let (d20, d21, d22, d23, d24, d25) := p2b5 c20 c21 c22 c23 c24 c25
+  let (d30, d31, d32, d33, d34, d35) := p2b5 c30 c31 c32 c33 c34 c35
+  let (d40, d41, d42, d43, d44, d45) := p2b5 c40 c41 c42 c43 c44 c45
+  let (d50, d51, d52, d53, d54, d55) := p2b5 c50 c51 c52 c53 c54 c55
+  allPos6 (p2b5 d00 d10 d20 d30 d40 d50) &&
+  allPos6 (p2b5 d01 d11 d21 d31 d41 d51) &&
+  allPos6 (p2b5 d02 d12 d22 d32 d42 d52) &&
+  allPos6 (p2b5 d03 d13 d23 d33 d43 d53) &&
+  allPos6 (p2b5 d04 d14 d24 d34 d44 d54) &&
+  allPos6 (p2b5 d05 d15 d25 d35 d45 d55)
+
 /-- Check 2D degree-3 polynomial `p(y1 - m1, y4 - m4) > 0` on `[a1, b1] x [a4, b4]`
-via exact bivariate degree-(3, 3) Bernstein coefficients (1 leaf!). -/
-def checkRPoly2DBern (p : RPoly2D) (a1 b1 a4 b4 : RatQ) : Bool :=
+via exact bivariate degree-(3, 3) Bernstein coefficients (fast path when `p.isDeg3`). -/
+def checkRPoly2DBern3 (p : RPoly2D) (a1 b1 a4 b4 : RatQ) : Bool :=
   let s0 := RatQ.sub a1 p.m1
   let s1 := RatQ.sub b1 a1
   let r0 := RatQ.sub a4 p.m4
@@ -208,6 +306,12 @@ def checkRPoly2DBern (p : RPoly2D) (a1 b1 a4 b4 : RatQ) : Bool :=
   allPos4 (p2b3 d01 d11 d21 d31) &&
   allPos4 (p2b3 d02 d12 d22 d32) &&
   allPos4 (p2b3 d03 d13 d23 d33)
+
+/-- Dispatch exact 2D Bernstein positivity check: fast degree-(3,3) when `p.isDeg3`,
+full degree-(5,5) otherwise! -/
+def checkRPoly2DBern (p : RPoly2D) (a1 b1 a4 b4 : RatQ) : Bool :=
+  if p.isDeg3 then checkRPoly2DBern3 p a1 b1 a4 b4
+  else checkRPoly2DBern5 p a1 b1 a4 b4
 
 /-! ## 3. Canonical 7 V4 wing corners & full 7-corner slice checker -/
 

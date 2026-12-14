@@ -59,27 +59,13 @@ private theorem m2d_H_LL_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
       oxGenFCfg (cornerOxCfg ⟨true, true, true, cdLo_H_LL, w.1, w.2.1, w.2.2.1, w.2.2.2, pLo_H_LL k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · refine oxCorner2D_gt_poly cfgLo_H_LL_0 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_0 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_lo_0 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_lo_0 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_0, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_lo_0_0
-  · refine oxCorner2D_gt_poly cfgLo_H_LL_1 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_1 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_lo_1 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_lo_1 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_1, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_lo_1_0
-  · refine oxCorner2D_gt_poly cfgLo_H_LL_2 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_2 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_lo_2 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_lo_2 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_2, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_lo_2_0
-  · refine oxCorner2D_gt_poly cfgLo_H_LL_3 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_3 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_lo_3 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_lo_3 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_3, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_lo_3_0
-  · refine oxCorner2D_gt_poly cfgLo_H_LL_4 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_4 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_lo_4 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_lo_4 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_4, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_lo_4_0
-  · refine oxCorner2D_gt_poly cfgLo_H_LL_5 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_5 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_lo_5 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_lo_5 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_5, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_lo_5_0
-  · refine oxCorner2D_gt_poly cfgLo_H_LL_6 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_6 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_lo_6 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_lo_6 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_lo_6, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_lo_6_0
+  · exact oxCorner2D_gt_poly cfgLo_H_LL_0 root2_H_LL Shards.M2D_H_LL_Tree.batches_lo_0 Shards.M2D_H_LL_Tree.tree_lo_0 Shards.M2D_H_LL_Tree.hroot_lo_0 Shards.M2D_H_LL_Tree.hbatches_lo_0 Shards.M2D_H_LL_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgLo_H_LL_1 root2_H_LL Shards.M2D_H_LL_Tree.batches_lo_1 Shards.M2D_H_LL_Tree.tree_lo_1 Shards.M2D_H_LL_Tree.hroot_lo_1 Shards.M2D_H_LL_Tree.hbatches_lo_1 Shards.M2D_H_LL_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgLo_H_LL_2 root2_H_LL Shards.M2D_H_LL_Tree.batches_lo_2 Shards.M2D_H_LL_Tree.tree_lo_2 Shards.M2D_H_LL_Tree.hroot_lo_2 Shards.M2D_H_LL_Tree.hbatches_lo_2 Shards.M2D_H_LL_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgLo_H_LL_3 root2_H_LL Shards.M2D_H_LL_Tree.batches_lo_3 Shards.M2D_H_LL_Tree.tree_lo_3 Shards.M2D_H_LL_Tree.hroot_lo_3 Shards.M2D_H_LL_Tree.hbatches_lo_3 Shards.M2D_H_LL_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgLo_H_LL_4 root2_H_LL Shards.M2D_H_LL_Tree.batches_lo_4 Shards.M2D_H_LL_Tree.tree_lo_4 Shards.M2D_H_LL_Tree.hroot_lo_4 Shards.M2D_H_LL_Tree.hbatches_lo_4 Shards.M2D_H_LL_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgLo_H_LL_5 root2_H_LL Shards.M2D_H_LL_Tree.batches_lo_5 Shards.M2D_H_LL_Tree.tree_lo_5 Shards.M2D_H_LL_Tree.hroot_lo_5 Shards.M2D_H_LL_Tree.hbatches_lo_5 Shards.M2D_H_LL_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgLo_H_LL_6 root2_H_LL Shards.M2D_H_LL_Tree.batches_lo_6 Shards.M2D_H_LL_Tree.tree_lo_6 Shards.M2D_H_LL_Tree.hroot_lo_6 Shards.M2D_H_LL_Tree.hbatches_lo_6 Shards.M2D_H_LL_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_H_LL_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_H_LL.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_H_LL.hi 0) : ℝ) →
@@ -89,27 +75,13 @@ private theorem m2d_H_LL_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
       oxGenFCfg (cornerOxCfg ⟨true, true, true, cdHi_H_LL, w.1, w.2.1, w.2.2.1, w.2.2.2, pHi_H_LL k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · refine oxCorner2D_gt_poly cfgHi_H_LL_0 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_0 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_hi_0 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_hi_0 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_0, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_hi_0_0
-  · refine oxCorner2D_gt_poly cfgHi_H_LL_1 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_1 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_hi_1 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_hi_1 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_1, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_hi_1_0
-  · refine oxCorner2D_gt_poly cfgHi_H_LL_2 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_2 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_hi_2 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_hi_2 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_2, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_hi_2_0
-  · refine oxCorner2D_gt_poly cfgHi_H_LL_3 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_3 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_hi_3 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_hi_3 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_3, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_hi_3_0
-  · refine oxCorner2D_gt_poly cfgHi_H_LL_4 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_4 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_hi_4 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_hi_4 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_4, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_hi_4_0
-  · refine oxCorner2D_gt_poly cfgHi_H_LL_5 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_5 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_hi_5 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_hi_5 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_5, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_hi_5_0
-  · refine oxCorner2D_gt_poly cfgHi_H_LL_6 root2_H_LL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_6 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.tree_hi_6 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.hroot_hi_6 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree.batches_hi_6, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_S00.ok_hi_6_0
+  · exact oxCorner2D_gt_poly cfgHi_H_LL_0 root2_H_LL Shards.M2D_H_LL_Tree.batches_hi_0 Shards.M2D_H_LL_Tree.tree_hi_0 Shards.M2D_H_LL_Tree.hroot_hi_0 Shards.M2D_H_LL_Tree.hbatches_hi_0 Shards.M2D_H_LL_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgHi_H_LL_1 root2_H_LL Shards.M2D_H_LL_Tree.batches_hi_1 Shards.M2D_H_LL_Tree.tree_hi_1 Shards.M2D_H_LL_Tree.hroot_hi_1 Shards.M2D_H_LL_Tree.hbatches_hi_1 Shards.M2D_H_LL_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgHi_H_LL_2 root2_H_LL Shards.M2D_H_LL_Tree.batches_hi_2 Shards.M2D_H_LL_Tree.tree_hi_2 Shards.M2D_H_LL_Tree.hroot_hi_2 Shards.M2D_H_LL_Tree.hbatches_hi_2 Shards.M2D_H_LL_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgHi_H_LL_3 root2_H_LL Shards.M2D_H_LL_Tree.batches_hi_3 Shards.M2D_H_LL_Tree.tree_hi_3 Shards.M2D_H_LL_Tree.hroot_hi_3 Shards.M2D_H_LL_Tree.hbatches_hi_3 Shards.M2D_H_LL_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgHi_H_LL_4 root2_H_LL Shards.M2D_H_LL_Tree.batches_hi_4 Shards.M2D_H_LL_Tree.tree_hi_4 Shards.M2D_H_LL_Tree.hroot_hi_4 Shards.M2D_H_LL_Tree.hbatches_hi_4 Shards.M2D_H_LL_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgHi_H_LL_5 root2_H_LL Shards.M2D_H_LL_Tree.batches_hi_5 Shards.M2D_H_LL_Tree.tree_hi_5 Shards.M2D_H_LL_Tree.hroot_hi_5 Shards.M2D_H_LL_Tree.hbatches_hi_5 Shards.M2D_H_LL_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgHi_H_LL_6 root2_H_LL Shards.M2D_H_LL_Tree.batches_hi_6 Shards.M2D_H_LL_Tree.tree_hi_6 Shards.M2D_H_LL_Tree.hroot_hi_6 Shards.M2D_H_LL_Tree.hbatches_hi_6 Shards.M2D_H_LL_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_H_HL_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_H_HL.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_H_HL.hi 0) : ℝ) →
@@ -119,27 +91,13 @@ private theorem m2d_H_HL_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
       oxGenFCfg (cornerOxCfg ⟨true, false, true, cdLo_H_HL, w.1, w.2.1, w.2.2.1, w.2.2.2, pLo_H_HL k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · refine oxCorner2D_gt_poly cfgLo_H_HL_0 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_0 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_lo_0 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_lo_0 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_0, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S00.ok_lo_0_0
-  · refine oxCorner2D_gt_poly cfgLo_H_HL_1 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_1 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_lo_1 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_lo_1 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_1, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S02.ok_lo_1_0
-  · refine oxCorner2D_gt_poly cfgLo_H_HL_2 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_2 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_lo_2 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_lo_2 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_2, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S03.ok_lo_2_0
-  · refine oxCorner2D_gt_poly cfgLo_H_HL_3 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_3 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_lo_3 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_lo_3 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_3, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S03.ok_lo_3_0
-  · refine oxCorner2D_gt_poly cfgLo_H_HL_4 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_4 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_lo_4 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_lo_4 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_4, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S03.ok_lo_4_0
-  · refine oxCorner2D_gt_poly cfgLo_H_HL_5 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_5 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_lo_5 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_lo_5 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_5, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S03.ok_lo_5_0
-  · refine oxCorner2D_gt_poly cfgLo_H_HL_6 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_6 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_lo_6 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_lo_6 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_lo_6, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S03.ok_lo_6_0
+  · exact oxCorner2D_gt_poly cfgLo_H_HL_0 root2_H_HL Shards.M2D_H_HL_Tree.batches_lo_0 Shards.M2D_H_HL_Tree.tree_lo_0 Shards.M2D_H_HL_Tree.hroot_lo_0 Shards.M2D_H_HL_Tree.hbatches_lo_0 Shards.M2D_H_HL_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgLo_H_HL_1 root2_H_HL Shards.M2D_H_HL_Tree.batches_lo_1 Shards.M2D_H_HL_Tree.tree_lo_1 Shards.M2D_H_HL_Tree.hroot_lo_1 Shards.M2D_H_HL_Tree.hbatches_lo_1 Shards.M2D_H_HL_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgLo_H_HL_2 root2_H_HL Shards.M2D_H_HL_Tree.batches_lo_2 Shards.M2D_H_HL_Tree.tree_lo_2 Shards.M2D_H_HL_Tree.hroot_lo_2 Shards.M2D_H_HL_Tree.hbatches_lo_2 Shards.M2D_H_HL_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgLo_H_HL_3 root2_H_HL Shards.M2D_H_HL_Tree.batches_lo_3 Shards.M2D_H_HL_Tree.tree_lo_3 Shards.M2D_H_HL_Tree.hroot_lo_3 Shards.M2D_H_HL_Tree.hbatches_lo_3 Shards.M2D_H_HL_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgLo_H_HL_4 root2_H_HL Shards.M2D_H_HL_Tree.batches_lo_4 Shards.M2D_H_HL_Tree.tree_lo_4 Shards.M2D_H_HL_Tree.hroot_lo_4 Shards.M2D_H_HL_Tree.hbatches_lo_4 Shards.M2D_H_HL_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgLo_H_HL_5 root2_H_HL Shards.M2D_H_HL_Tree.batches_lo_5 Shards.M2D_H_HL_Tree.tree_lo_5 Shards.M2D_H_HL_Tree.hroot_lo_5 Shards.M2D_H_HL_Tree.hbatches_lo_5 Shards.M2D_H_HL_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgLo_H_HL_6 root2_H_HL Shards.M2D_H_HL_Tree.batches_lo_6 Shards.M2D_H_HL_Tree.tree_lo_6 Shards.M2D_H_HL_Tree.hroot_lo_6 Shards.M2D_H_HL_Tree.hbatches_lo_6 Shards.M2D_H_HL_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_H_HL_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
     (qrToQ (root2_H_HL.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_H_HL.hi 0) : ℝ) →
@@ -149,29 +107,13 @@ private theorem m2d_H_HL_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
       oxGenFCfg (cornerOxCfg ⟨true, false, true, cdHi_H_HL, w.1, w.2.1, w.2.2.1, w.2.2.2, pHi_H_HL k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · refine oxCorner2D_gt_poly cfgHi_H_HL_0 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_0 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_hi_0 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_hi_0 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_0, List.mem_cons, List.not_mem_nil, or_false] at hb
-    rcases hb with rfl | rfl
-    · exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S01.ok_hi_0_0
-    · exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S02.ok_hi_0_1
-  · refine oxCorner2D_gt_poly cfgHi_H_HL_1 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_1 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_hi_1 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_hi_1 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_1, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S03.ok_hi_1_0
-  · refine oxCorner2D_gt_poly cfgHi_H_HL_2 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_2 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_hi_2 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_hi_2 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_2, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S03.ok_hi_2_0
-  · refine oxCorner2D_gt_poly cfgHi_H_HL_3 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_3 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_hi_3 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_hi_3 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_3, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S03.ok_hi_3_0
-  · refine oxCorner2D_gt_poly cfgHi_H_HL_4 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_4 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_hi_4 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_hi_4 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_4, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S03.ok_hi_4_0
-  · refine oxCorner2D_gt_poly cfgHi_H_HL_5 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_5 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_hi_5 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_hi_5 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_5, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S03.ok_hi_5_0
-  · refine oxCorner2D_gt_poly cfgHi_H_HL_6 root2_H_HL Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_6 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.tree_hi_6 Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.hroot_hi_6 ?_ Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
-    intro b hb; simp only [Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree.batches_hi_6, List.mem_cons, List.not_mem_nil, or_false] at hb
-    subst hb; exact Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_S03.ok_hi_6_0
+  · exact oxCorner2D_gt_poly cfgHi_H_HL_0 root2_H_HL Shards.M2D_H_HL_Tree.batches_hi_0 Shards.M2D_H_HL_Tree.tree_hi_0 Shards.M2D_H_HL_Tree.hroot_hi_0 Shards.M2D_H_HL_Tree.hbatches_hi_0 Shards.M2D_H_HL_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgHi_H_HL_1 root2_H_HL Shards.M2D_H_HL_Tree.batches_hi_1 Shards.M2D_H_HL_Tree.tree_hi_1 Shards.M2D_H_HL_Tree.hroot_hi_1 Shards.M2D_H_HL_Tree.hbatches_hi_1 Shards.M2D_H_HL_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgHi_H_HL_2 root2_H_HL Shards.M2D_H_HL_Tree.batches_hi_2 Shards.M2D_H_HL_Tree.tree_hi_2 Shards.M2D_H_HL_Tree.hroot_hi_2 Shards.M2D_H_HL_Tree.hbatches_hi_2 Shards.M2D_H_HL_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgHi_H_HL_3 root2_H_HL Shards.M2D_H_HL_Tree.batches_hi_3 Shards.M2D_H_HL_Tree.tree_hi_3 Shards.M2D_H_HL_Tree.hroot_hi_3 Shards.M2D_H_HL_Tree.hbatches_hi_3 Shards.M2D_H_HL_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgHi_H_HL_4 root2_H_HL Shards.M2D_H_HL_Tree.batches_hi_4 Shards.M2D_H_HL_Tree.tree_hi_4 Shards.M2D_H_HL_Tree.hroot_hi_4 Shards.M2D_H_HL_Tree.hbatches_hi_4 Shards.M2D_H_HL_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgHi_H_HL_5 root2_H_HL Shards.M2D_H_HL_Tree.batches_hi_5 Shards.M2D_H_HL_Tree.tree_hi_5 Shards.M2D_H_HL_Tree.hroot_hi_5 Shards.M2D_H_HL_Tree.hbatches_hi_5 Shards.M2D_H_HL_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly cfgHi_H_HL_6 root2_H_HL Shards.M2D_H_HL_Tree.batches_hi_6 Shards.M2D_H_HL_Tree.tree_hi_6 Shards.M2D_H_HL_Tree.hroot_hi_6 Shards.M2D_H_HL_Tree.hbatches_hi_6 Shards.M2D_H_HL_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
 
 /-- **Master Theorem M2a (`H_LL`)**: covers all 4 half-quarter slices with `y1, y4 ∈ [2.4635, 2.52]`. -/
 theorem master_H_LL {cB cA cBb cC a1 b1 a4 b4 : QR}

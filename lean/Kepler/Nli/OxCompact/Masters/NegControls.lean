@@ -11,6 +11,7 @@ genuinely reject false / tampered certificates:
 6. `neg6_m2d_oob_leaf_rejected`: out-of-bounds leaf rejected by `checkLeaf2D = false`.
 -/
 import Kepler.Nli.OxCompact.Masters.Bern2DCore
+import Kepler.Nli.Engines.FlatJet56.Core
 import Kepler.Nli.OxCompact.Masters.Shards.WingCfg
 import Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
 import Kepler.Nli.OxCompact.Masters.Shards.Wing_H_pos_y4pin_L_Tree
@@ -21,6 +22,7 @@ import Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_S00
 namespace Kepler.Nli.OxCompact.Masters.NegControls
 
 open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
+open Kepler.Nli.Engines.FlatJet56
 open Kepler.Nli.OxCompact.Masters.Shards.WingCfg
 open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
 
@@ -28,9 +30,9 @@ set_option autoImplicit false
 set_option maxRecDepth 200000
 set_option maxHeartbeats 2000000
 
-/-- NEG-1: Shifting `Q_H c0_0000 lo` master polynomial up by `+3e-4` causes leaf 0 to fail (`false`). -/
+/-- NEG-1: Shifting `Q_H c0_0000 lo` master polynomial up by `+0.02` causes batch 0 to fail (`false`). -/
 noncomputable def shiftedPoly_Q_H_0 : Poly2D :=
-  { polyLo_Q_H_0 with c00 := ⟨polyLo_Q_H_0.c00.n + 300, polyLo_Q_H_0.c00.d⟩ }
+  { polyLo_Q_H_0 with c00 := ⟨polyLo_Q_H_0.c00.n + 20000, polyLo_Q_H_0.c00.d⟩ }
 
 noncomputable def shiftedCfg_Q_H_0 : Poly2DCfg :=
   { cfgLo_Q_H_0 with poly := shiftedPoly_Q_H_0 }
@@ -69,7 +71,7 @@ noncomputable def testLeafD2 : LeafD2 :=
   ⟨root_H_HH_neg_d2_lo.lo, root_H_HH_neg_d2_lo.hi⟩
 
 theorem neg5_false_concavity_H_HH_posB_rejected :
-    checkD2WingLeaf falseConcavCfg root_H_HH_neg_d2_lo testLeafD2 = false := by
+    checkD2WingLeafFlat56 falseConcavCfg root_H_HH_neg_d2_lo testLeafD2 = false := by
   decide +kernel
 
 /-- NEG-6: Out-of-bounds leaf outside `root2_Q_L` rejected by `checkLeaf2D = false`. -/

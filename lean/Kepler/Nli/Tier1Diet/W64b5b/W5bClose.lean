@@ -14,6 +14,7 @@ matching `Kepler.Assembly.lpIneqProp "<id>"` (defeq to `CertifiedIneqHolds "<id>
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Nli.Tier1Diet.W64b5b.LpExtSound
+import Kepler.Nli.Engines.FlatJet56.Sound
 import Kepler.Nli.Tier1Diet.W64b5b.Shards.W5b_SharedD4
 import Kepler.Nli.Tier1Diet.W64b5b.Shards.W5b_8293089898
 import Kepler.Nli.Tier1Diet.W64b5b.Shards.W5b_2513405547
@@ -35,11 +36,38 @@ open Kepler.Nli.Kc
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 FoldI deltaXY boxValidB)
 open Kepler.Assembly (x1DeltaY delta4SquaredY)
 open Kepler.Nli.Engines.LpCompact
+open Kepler.Nli.Engines.FlatJet56
 open Kepler.Nli.Slim.DeltaXCorners (deltaX_pos_of_allCornersDeltaXZ)
 
 set_option autoImplicit false
 set_option maxRecDepth 300000
 set_option maxHeartbeats 8000000
+
+private theorem checkSimTreeFlat56_sound_v
+    (mkDags : List (Nat → List OxI.QR → List (OxI.NNode 6)))
+    (Fs : List ((Fin 6 → ℝ) → ℝ))
+    (tagOk : Nat → Nat → Bool)
+    (guard : Option LpGuard)
+    (root : CBox6)
+    (hlen : mkDags.length = Fs.length)
+    (hspec : ∀ (idx : Nat) (mk : Nat → List OxI.QR → List (OxI.NNode 6)) (F : (Fin 6 → ℝ) → ℝ),
+      mkDags[idx]? = some mk → Fs[idx]? = some F →
+      (∀ tags sqrts nd, nd ∈ mk tags sqrts → nd.op ≤ 7 ∨ nd.op = 11) ∧
+      (∀ (b : CBox6) (hv : boxValidB b.lo b.hi = true) (tags : Nat) (sqrts : List OxI.QR) (r : FlatJet6),
+        (∀ x, (tBox b).mem x → (tBox root).mem x) →
+        tagOk idx tags = true →
+        pEvalRootFlat56 (mkFlatBox56 b) (mk tags sqrts) = some r →
+        mk tags sqrts ≠ [] →
+        ∃ ff fs, FoldI evalLpFunI (mk tags sqrts) [] = some (ff :: fs) ∧
+          (∀ x, (tBox b).mem x → ff x = F x))) :
+    ∀ (tree : SimTreeL2Plus) (symPairs : List (Fin 6 × Fin 6)) (cur : CBox6),
+      (∀ x, (tBox cur).mem x → (tBox root).mem x) →
+      simTreeTagOk tagOk tree = true →
+      checkSimTreeFlat56 mkDags guard symPairs cur tree = true →
+      ∀ x, (tBox cur).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) → guardActive guard x →
+        ∃ F ∈ Fs, 0 < F x :=
+  checkSimTreeFlat56_sound mkDags Fs tagOk guard root hlen
+    (fun idx mk F hmk hF => (hspec idx mk F hmk hF).2)
 
 /-! ## 1. Shared Adapter Vocabulary Lemmas -/
 
@@ -455,7 +483,7 @@ private theorem shared_d4Ext_pos :
       0 < cleanDerivTarget 0 false 0 x := by
   have htag : simTreeTagOk (fun _ _ => true) Shards.tree_W5b_SharedD4_d4Ext = true := by
     decide +kernel
-  have hsound := checkSimTreeL2Plus_sound Shards.dags_W5b_SharedD4_d4Ext
+  have hsound := checkSimTreeFlat56_sound_v Shards.dags_W5b_SharedD4_d4Ext
     [cleanDerivTarget 0 false 0] (fun _ _ => true) none Shards.box_W5b_SharedD4_d4Ext
     rfl ?_ Shards.tree_W5b_SharedD4_d4Ext [] Shards.box_W5b_SharedD4_d4Ext
     (fun _ h => h) htag Shards.cert_W5b_SharedD4_d4Ext
@@ -623,10 +651,10 @@ private theorem scout_tagOk_spec (cTan cTau : OxI.QR) (dih1Mode : Nat) (root : C
       (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
       (301 / 100 ≤ x 4 ∧ x 4 ≤ 39 / 10) ∧ (2 ≤ x 5 ∧ x 5 ≤ 63 / 25)) :
     (∀ tags sqrts nd, nd ∈ mkScoutTaumNodes cTan cTau dih1Mode tags sqrts → nd.op ≤ 7 ∨ nd.op = 11) ∧
-    (∀ (b : CBox6) (_ : boxValidB b.lo b.hi = true) (tags : Nat) (sqrts : List OxI.QR) (r : OxI.PJet 6),
+    (∀ (b : CBox6) (_ : boxValidB b.lo b.hi = true) (tags : Nat) (sqrts : List OxI.QR) (r : FlatJet6),
       (∀ x, (tBox b).mem x → (tBox root).mem x) →
       (decide (tags % 4 = 0 ∨ tags % 4 = 2) && decide ((tags / 4) % 4 = 0 ∨ (tags / 4) % 4 = 1)) = true →
-      pEvalRoot (wpOfBox b) (mkLpCert b (mkScoutTaumNodes cTan cTau dih1Mode tags sqrts)) = some r →
+      pEvalRootFlat56 (mkFlatBox56 b) (mkScoutTaumNodes cTan cTau dih1Mode tags sqrts) = some r →
       mkScoutTaumNodes cTan cTau dih1Mode tags sqrts ≠ [] →
       ∃ ff fs, FoldI evalLpFunI (mkScoutTaumNodes cTan cTau dih1Mode tags sqrts) [] = some (ff :: fs) ∧
         (∀ x, (tBox b).mem x → ff x = scoutTaumVal (qrToQ cTan : ℝ) (qrToQ cTau : ℝ) x)) := by
@@ -642,10 +670,10 @@ private theorem scout_tagOk_spec (cTan cTau : OxI.QR) (dih1Mode : Nat) (root : C
 
 private theorem x4StarGt_spec (inv1pCtan lbSq : OxI.QR) (root : CBox6) :
     (∀ tags sqrts nd, nd ∈ mkX4StarGtNodes inv1pCtan lbSq tags sqrts → nd.op ≤ 7 ∨ nd.op = 11) ∧
-    (∀ (b : CBox6) (_ : boxValidB b.lo b.hi = true) (tags : Nat) (sqrts : List OxI.QR) (r : OxI.PJet 6),
+    (∀ (b : CBox6) (_ : boxValidB b.lo b.hi = true) (tags : Nat) (sqrts : List OxI.QR) (r : FlatJet6),
       (∀ x, (tBox b).mem x → (tBox root).mem x) →
       true = true →
-      pEvalRoot (wpOfBox b) (mkLpCert b (mkX4StarGtNodes inv1pCtan lbSq tags sqrts)) = some r →
+      pEvalRootFlat56 (mkFlatBox56 b) (mkX4StarGtNodes inv1pCtan lbSq tags sqrts) = some r →
       mkX4StarGtNodes inv1pCtan lbSq tags sqrts ≠ [] →
       ∃ ff fs, FoldI evalLpFunI (mkX4StarGtNodes inv1pCtan lbSq tags sqrts) [] = some (ff :: fs) ∧
         (∀ x, (tBox b).mem x → ff x = x4StarGtVal (qrToQ inv1pCtan : ℝ) (qrToQ lbSq : ℝ) x)) :=
@@ -695,7 +723,7 @@ theorem lpStmt_8293089898 : Kepler.Assembly.lpIneqStatement_099 := by
     have hmem := mem_b829_5d_of hb1 hb2 hb3 hb5 hb6 Shards.box_W5b_8293089898_x4StarLb rfl
     have hlb : 0 < x4StarGtVal (1 / (1 + 833 / 1000)) (5041 / 2500) (vec6 y1 y2 y3 2 y5 y6) := by
       have htok : simTreeTagOk (fun _ _ => true) Shards.tree_W5b_8293089898_x4StarLb = true := by decide +kernel
-      have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_8293089898_x4StarLb
+      have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_8293089898_x4StarLb
         [x4StarGtVal (qrToQ (⟨1000, 1832⟩ : OxI.QR) : ℝ) (qrToQ (⟨5041, 2499⟩ : OxI.QR) : ℝ)]
         (fun _ _ => true) none Shards.box_W5b_8293089898_x4StarLb rfl
         (fun idx mk F hmk hF => by
@@ -715,7 +743,7 @@ theorem lpStmt_8293089898 : Kepler.Assembly.lpIneqStatement_099 := by
         if idx = 0 then true
         else decide (t % 4 = 0 ∨ t % 4 = 2) && decide ((t / 4) % 4 = 0 ∨ (t / 4) % 4 = 1)
       have htok : simTreeTagOk tagFn Shards.tree_W5b_8293089898_main5d = true := by decide +kernel
-      have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_8293089898_main5d
+      have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_8293089898_main5d
         [x4StarGtVal (qrToQ (⟨1000, 1832⟩ : OxI.QR) : ℝ) (qrToQ (⟨3969, 624⟩ : OxI.QR) : ℝ),
          scoutTaumVal (qrToQ (⟨833, 999⟩ : OxI.QR) : ℝ) (qrToQ (⟨-13, 499⟩ : OxI.QR) : ℝ)]
         tagFn none Shards.box_W5b_8293089898_main5d rfl
@@ -768,7 +796,7 @@ theorem lpStmt_2513405547 : Kepler.Assembly.lpIneqStatement_100 := by
     have hmem := mem_b829_5d_of hb1 hb2 hb3 hb5 hb6 Shards.box_W5b_2513405547_x4StarLb rfl
     have hlb : 0 < x4StarGtVal (1 / (1 + 34079 / 5000)) (5041 / 2500) (vec6 y1 y2 y3 2 y5 y6) := by
       have htok : simTreeTagOk (fun _ _ => true) Shards.tree_W5b_2513405547_x4StarLb = true := by decide +kernel
-      have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_2513405547_x4StarLb
+      have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_2513405547_x4StarLb
         [x4StarGtVal (qrToQ (⟨5000, 39078⟩ : OxI.QR) : ℝ) (qrToQ (⟨5041, 2499⟩ : OxI.QR) : ℝ)]
         (fun _ _ => true) none Shards.box_W5b_2513405547_x4StarLb rfl
         (fun idx mk F hmk hF => by
@@ -786,7 +814,7 @@ theorem lpStmt_2513405547 : Kepler.Assembly.lpIneqStatement_100 := by
       let tagFn : Nat → Nat → Bool := fun _ t =>
         decide (t % 4 = 0 ∨ t % 4 = 2) && decide ((t / 4) % 4 = 0 ∨ (t / 4) % 4 = 1)
       have htok : simTreeTagOk tagFn Shards.tree_W5b_2513405547_main5d = true := by decide +kernel
-      have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_2513405547_main5d
+      have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_2513405547_main5d
         [scoutTaumVal (qrToQ (⟨34079, 4999⟩ : OxI.QR) : ℝ) (qrToQ (⟨79, 249⟩ : OxI.QR) : ℝ)]
         tagFn none Shards.box_W5b_2513405547_main5d rfl
         (fun idx mk F hmk hF => by
@@ -828,7 +856,7 @@ theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := by
     have hmem := mem_b829_5d_of hb1 hb2 hb3 hb5 hb6 Shards.box_W5b_6404645741_x4StarLb rfl
     have hlb : 0 < x4StarGtVal (1 / (1 + 957 / 500)) (5041 / 2500) (vec6 y1 y2 y3 2 y5 y6) := by
       have htok : simTreeTagOk (fun _ _ => true) Shards.tree_W5b_6404645741_x4StarLb = true := by decide +kernel
-      have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_6404645741_x4StarLb
+      have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_6404645741_x4StarLb
         [x4StarGtVal (qrToQ (⟨500, 1456⟩ : OxI.QR) : ℝ) (qrToQ (⟨5041, 2499⟩ : OxI.QR) : ℝ)]
         (fun _ _ => true) none Shards.box_W5b_6404645741_x4StarLb rfl
         (fun idx mk F hmk hF => by
@@ -851,7 +879,7 @@ theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := by
         decide (t % 4 ≤ 1) && decide ((t / 4) % 4 = 0) && decide ((t / 16) % 4 ≤ 1)
       else decide (t % 4 = 0 ∨ t % 4 = 2) && decide ((t / 4) % 4 = 0 ∨ (t / 4) % 4 = 1)
     have htok : simTreeTagOk tagFn Shards.tree_W5b_6404645741_main5d = true := by decide +kernel
-    have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_6404645741_main5d
+    have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_6404645741_main5d
       [x4StarGtVal (qrToQ (⟨500, 1456⟩ : OxI.QR) : ℝ) (qrToQ (⟨3969, 624⟩ : OxI.QR) : ℝ),
        F1,
        scoutTaumVal (qrToQ (⟨957, 499⟩ : OxI.QR) : ℝ) (qrToQ (⟨31, 199⟩ : OxI.QR) : ℝ)]
@@ -874,7 +902,7 @@ theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := by
                   (mkEulerTaumNodes ⟨0, 0⟩ ⟨-31, 199⟩ (vec6 ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩) tags s0 s1 s2 s3).drop 51 := by
                 unfold mkEulerTaumNodes; simp [lpPreludeNodes, lpDeltaBlock, List.append_assoc]
               rw [hsplit] at heval
-              exact pEvalRoot_lpDelta_pos hv heval
+              exact pEvalRootFlat56_lpDelta_pos hv heval
             obtain ⟨ff, fs, hf, hff⟩ := fold_mkEulerTaumNodes_pt ⟨0, 0⟩ ⟨-31, 199⟩
               (vec6 ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩) tags s0 s1 s2 s3
             refine ⟨ff, fs, hf, fun x hx => ?_⟩
@@ -993,7 +1021,7 @@ theorem lpStmt_1968758929 : Kepler.Assembly.lpIneqStatement_102 := by
     have hmem := mem_b829_5d_of hb1 hb2 hb3 hb5 hb6 Shards.box_W5b_1968758929_x4StarLb rfl
     have hlb : 0 < x4StarGtVal (1 / (1 + 29 / 10)) (5041 / 2500) (vec6 y1 y2 y3 2 y5 y6) := by
       have htok : simTreeTagOk (fun _ _ => true) Shards.tree_W5b_1968758929_x4StarLb = true := by decide +kernel
-      have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_1968758929_x4StarLb
+      have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_1968758929_x4StarLb
         [x4StarGtVal (qrToQ (⟨10, 38⟩ : OxI.QR) : ℝ) (qrToQ (⟨5041, 2499⟩ : OxI.QR) : ℝ)]
         (fun _ _ => true) none Shards.box_W5b_1968758929_x4StarLb rfl
         (fun idx mk F hmk hF => by
@@ -1013,7 +1041,7 @@ theorem lpStmt_1968758929 : Kepler.Assembly.lpIneqStatement_102 := by
         if idx = 0 then true
         else decide (t % 4 = 0 ∨ t % 4 = 2) && decide ((t / 4) % 4 = 0 ∨ (t / 4) % 4 = 1)
       have htok : simTreeTagOk tagFn Shards.tree_W5b_1968758929_main5d = true := by decide +kernel
-      have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_1968758929_main5d
+      have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_1968758929_main5d
         [x4StarGtVal (qrToQ (⟨10, 38⟩ : OxI.QR) : ℝ) (qrToQ (⟨3969, 624⟩ : OxI.QR) : ℝ),
          scoutTaumVal (qrToQ (⟨29, 9⟩ : OxI.QR) : ℝ) (qrToQ (⟨21, 99⟩ : OxI.QR) : ℝ)]
         tagFn none Shards.box_W5b_1968758929_main5d rfl
@@ -1065,7 +1093,7 @@ theorem lpStmt_6723997360 : Kepler.Assembly.lpIneqStatement_103 := by
     have hmem := mem_b829_5d_of hb1 hb2 hb3 hb5 hb6 Shards.box_W5b_6723997360_x4StarLb rfl
     have hlb : 0 < x4StarGtVal (1 / (1 + 81 / 20)) (5041 / 2500) (vec6 y1 y2 y3 2 y5 y6) := by
       have htok : simTreeTagOk (fun _ _ => true) Shards.tree_W5b_6723997360_x4StarLb = true := by decide +kernel
-      have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_6723997360_x4StarLb
+      have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_6723997360_x4StarLb
         [x4StarGtVal (qrToQ (⟨20, 100⟩ : OxI.QR) : ℝ) (qrToQ (⟨5041, 2499⟩ : OxI.QR) : ℝ)]
         (fun _ _ => true) none Shards.box_W5b_6723997360_x4StarLb rfl
         (fun idx mk F hmk hF => by
@@ -1083,7 +1111,7 @@ theorem lpStmt_6723997360 : Kepler.Assembly.lpIneqStatement_103 := by
       let tagFn : Nat → Nat → Bool := fun _ t =>
         decide (t % 4 = 0 ∨ t % 4 = 2) && decide ((t / 4) % 4 = 0 ∨ (t / 4) % 4 = 1)
       have htok : simTreeTagOk tagFn Shards.tree_W5b_6723997360_main5d = true := by decide +kernel
-      have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_6723997360_main5d
+      have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_6723997360_main5d
         [scoutTaumVal (qrToQ (⟨81, 19⟩ : OxI.QR) : ℝ) (qrToQ (⟨501, 1999⟩ : OxI.QR) : ℝ)]
         tagFn none Shards.box_W5b_6723997360_main5d rfl
         (fun idx mk F hmk hF => by
@@ -1159,7 +1187,7 @@ theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := by
         0 < cleanDerivTarget 0 false (7573 / 10000) (vec6 y1 y2 y3 c y5 y6) := by
       intro c hc1 hc2
       have htok : simTreeTagOk (fun _ _ => true) Shards.tree_W5b_2608321088x_d4Pin = true := by decide +kernel
-      have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_2608321088x_d4Pin
+      have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_2608321088x_d4Pin
         [cleanDerivTarget 0 false (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ)]
         (fun _ _ => true) none Shards.box_W5b_2608321088x_d4Pin rfl
         (fun idx mk F hmk hF => by
@@ -1195,7 +1223,7 @@ theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := by
     let tagFn : Nat → Nat → Bool := fun _ t =>
       decide (t % 4 = 0) && decide ((t / 4) % 4 ≤ 1) && decide ((t / 16) % 4 ≤ 1)
     have htok : simTreeTagOk tagFn Shards.tree_W5b_2608321088x_main5d = true := by decide +kernel
-    have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_2608321088x_main5d
+    have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_2608321088x_main5d
       [eulerTaumTarget (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ) (qrToQ (⟨-18341, 9999⟩ : OxI.QR) : ℝ)
         (fun i => (qrToQ (cy260 i) : ℝ))]
       tagFn none Shards.box_W5b_2608321088x_main5d rfl
@@ -1366,9 +1394,9 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
       fun t ht1 ht2 => le_trans hPge (delta234_anti_y4 hb2 hb3 ht1 ht2 hb4.2)
     have hd234_spec : ∀ (root : CBox6),
         (∀ tags sqrts nd, nd ∈ mkD234LtNodes ⟨98, 0⟩ tags sqrts → nd.op ≤ 7 ∨ nd.op = 11) ∧
-        (∀ (b : CBox6) (_ : boxValidB b.lo b.hi = true) (tags : Nat) (sqrts : List OxI.QR) (r : OxI.PJet 6),
+        (∀ (b : CBox6) (_ : boxValidB b.lo b.hi = true) (tags : Nat) (sqrts : List OxI.QR) (r : FlatJet6),
           (∀ x, (tBox b).mem x → (tBox root).mem x) → true = true →
-          pEvalRoot (wpOfBox b) (mkLpCert b (mkD234LtNodes ⟨98, 0⟩ tags sqrts)) = some r →
+          pEvalRootFlat56 (mkFlatBox56 b) (mkD234LtNodes ⟨98, 0⟩ tags sqrts) = some r →
           mkD234LtNodes ⟨98, 0⟩ tags sqrts ≠ [] →
           ∃ ff fs, FoldI evalLpFunI (mkD234LtNodes ⟨98, 0⟩ tags sqrts) [] = some (ff :: fs) ∧
             (∀ x, (tBox b).mem x → ff x = 98 - deltaX (3969 / 625) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) 4 4)) := by
@@ -1382,7 +1410,7 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
         0 < cleanDerivTarget 0 false (7573 / 10000) (vec6 y1 y2 y3 c y5 y6) := by
       intro c hc1 hc2
       have htok : simTreeTagOk (fun _ _ => true) Shards.tree_W5b_3508342905_d4Pin = true := by decide +kernel
-      have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_3508342905_d4Pin
+      have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_3508342905_d4Pin
         [fun x => 98 - deltaX (3969 / 625) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) 4 4,
          cleanDerivTarget 0 false (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ)]
         (fun _ _ => true) none Shards.box_W5b_3508342905_d4Pin rfl
@@ -1430,7 +1458,7 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
       let tagFn : Nat → Nat → Bool := fun idx t =>
         if idx = 0 then true else decide (t = 0 ∨ t ≥ 2)
       have htok : simTreeTagOk tagFn Shards.tree_W5b_3508342905_d1Pin = true := by decide +kernel
-      have hs := checkSimTreeL2Plus_sound Shards.dags_W5b_3508342905_d1Pin
+      have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_3508342905_d1Pin
         [fun x => 98 - deltaX (3969 / 625) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) 4 4, F1]
         tagFn none Shards.box_W5b_3508342905_d1Pin rfl
         (fun idx mk F hmk hF => by
@@ -1451,7 +1479,7 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
                     (mkDirtyDerivNodes 0 false ⟨7573, 9999⟩ tags s0 s1 s2 s3).drop 51 := by
                   unfold mkDirtyDerivNodes; simp [lpPreludeNodes, lpDeltaBlock, List.append_assoc]
                 rw [hsplit] at heval
-                exact pEvalRoot_lpDelta_pos hv heval
+                exact pEvalRootFlat56_lpDelta_pos hv heval
               obtain ⟨ff, fs, hf, hff⟩ := fold_mkDirtyDeriv0_pt ⟨7573, 9999⟩ tags s0 s1 s2 s3
               refine ⟨ff, fs, hf, fun x hx => ?_⟩
               have hxr := hsub x hx
@@ -1531,7 +1559,7 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
       if idx = 0 then true
       else decide (t % 4 = 0) && decide ((t / 4) % 4 ≤ 1) && decide ((t / 16) % 4 ≤ 1)
     have htok4 : simTreeTagOk tagFn4 Shards.tree_W5b_3508342905_main4d = true := by decide +kernel
-    have hs4 := checkSimTreeL2Plus_sound Shards.dags_W5b_3508342905_main4d
+    have hs4 := checkSimTreeFlat56_sound_v Shards.dags_W5b_3508342905_main4d
       [fun x => 98 - deltaX (3969 / 625) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) 4 4, F4d]
       tagFn4 none Shards.box_W5b_3508342905_main4d rfl
       (fun idx mk F hmk hF => by
@@ -1554,7 +1582,7 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
                     (vec6 ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩) tags s0 s1 s2 s3).drop 51 := by
                 unfold mkEulerTaumNodes; simp [lpPreludeNodes, lpDeltaBlock, List.append_assoc]
               rw [hsplit] at heval
-              exact pEvalRoot_lpDelta_pos hv heval
+              exact pEvalRootFlat56_lpDelta_pos hv heval
             obtain ⟨ff, fs, hf, hff⟩ := fold_mkEulerTaumNodes_pt ⟨7573, 9999⟩ ⟨-1503, 999⟩
               (vec6 ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩) tags s0 s1 s2 s3
             refine ⟨ff, fs, hf, fun x hx => ?_⟩

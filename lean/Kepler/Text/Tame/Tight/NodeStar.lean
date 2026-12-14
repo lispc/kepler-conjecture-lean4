@@ -557,8 +557,8 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
             (y4pFan V (ESTD V) (ds i)) (y5Fan V (ESTD V) (ds i)) (y6Fan (ds i)) :=
         azimDart_eq_dihY_clean hfan hfs (hds_dart1 i)
       rw [y4p_eq_y4 hfan ⟨hds_darts i, h3⟩] at haz
-      have hlp := Kepler.Text.TaylorSecond.NLI6.C3296257235.lpp1_proved
-        _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5) (up02_ns b6)
+      have hst : Kepler.Assembly.lpIneqStatement_088 := lpIneq_get_ns hlpineq "3296257235" (by decide)
+      have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5) (up02_ns b6)
       rw [htau, haz]; norm_num at hlp ⊢; linarith
     htri_p2 := fun i h3 => by
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6_ns hlpfan (hds_dart1 i)
@@ -568,8 +568,8 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
             (y4pFan V (ESTD V) (ds i)) (y5Fan V (ESTD V) (ds i)) (y6Fan (ds i)) :=
         azimDart_eq_dihY_clean hfan hfs (hds_dart1 i)
       rw [y4p_eq_y4 hfan ⟨hds_darts i, h3⟩] at haz
-      have hlp := Kepler.Text.TaylorSecond.NLI6.C8519146937.lpp2_proved
-        _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5) (up02_ns b6)
+      have hst : Kepler.Assembly.lpIneqStatement_087 := lpIneq_get_ns hlpineq "8519146937" (by decide)
+      have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5) (up02_ns b6)
       rw [htau, haz]; norm_num at hlp ⊢; linarith
     htri_112 := fun i h3 => by
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6_ns hlpfan (hds_dart1 i)

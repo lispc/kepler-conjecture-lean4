@@ -101,7 +101,7 @@ def vec6_bool(bs: list[bool]) -> str:
 
 def poly2d_lit(ep: dict) -> str:
     cs = list(ep["poly_coeffs"])
-    while len(cs) < 10:
+    while len(cs) < 21:
         cs.append("0")
     return f"⟨{qr_lit(ep['m1'])}, {qr_lit(ep['m4'])}, " + ", ".join(qr_lit(x) for x in cs) + "⟩"
 
@@ -250,12 +250,14 @@ def emit_all(out_lean_dir: Path, manifest_path: Path, repo_root: Path) -> list[s
             sname = f"Wing_{wname}_S{sk:02d}"
             shard_names.append(sname)
             lines = [
-                f"/- Zero-Mathlib wing shard `{sname}` ({len(batch)} `{kind}` leaves). -/",
+                f"/- Zero-Mathlib `FlatJet56` wing shard `{sname}` ({len(batch)} `{kind}` leaves). -/",
                 "import Kepler.Nli.OxCompact.Masters.Shards.WingCfg",
+                "import Kepler.Nli.Engines.FlatJet56.Core",
                 "",
                 f"namespace Kepler.Nli.OxCompact.Masters.Shards.{sname}",
                 "",
                 "open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters",
+                "open Kepler.Nli.Engines.FlatJet56",
                 "open Kepler.Nli.OxCompact.Masters.Shards.WingCfg",
                 "",
                 "set_option autoImplicit false",
@@ -264,7 +266,7 @@ def emit_all(out_lean_dir: Path, manifest_path: Path, repo_root: Path) -> list[s
                 "",
             ]
             if kind == "d2":
-                sub_sz = 2
+                sub_sz = 4
                 subs = [batch[i : i + sub_sz] for i in range(0, len(batch), sub_sz)]
                 for si, sub in enumerate(subs):
                     lines.append(f"private noncomputable def b{si} : List LeafD2 := [")
@@ -273,11 +275,11 @@ def emit_all(out_lean_dir: Path, manifest_path: Path, repo_root: Path) -> list[s
                         lines.append(f"  ⟨{vec6_qr(lf['lo'])}, {vec6_qr(lf['hi'])}⟩{sep}")
                     lines.append("]")
                     lines.append(
-                        f"private theorem ok{si} : checkD2WingBatch cfg_{wname} root_{wname} b{si} = true := by decide +kernel"
+                        f"private theorem ok{si} : checkD2WingBatchFlat56 cfg_{wname} root_{wname} b{si} = true := by decide +kernel"
                     )
                 if len(subs) == 1:
                     lines.append("noncomputable def leaves : List LeafD2 := b0")
-                    lines.append(f"theorem ok : checkD2WingBatch cfg_{wname} root_{wname} leaves = true := ok0")
+                    lines.append(f"theorem ok : checkD2WingBatchFlat56 cfg_{wname} root_{wname} leaves = true := ok0")
                 else:
                     def fold_app(names: list[str]) -> str:
                         if len(names) == 1:
@@ -286,10 +288,10 @@ def emit_all(out_lean_dir: Path, manifest_path: Path, repo_root: Path) -> list[s
                     def fold_ok(names: list[str]) -> str:
                         if len(names) == 1:
                             return names[0]
-                        return f"checkD2WingBatch_append {names[0]} ({fold_ok(names[1:])})"
+                        return f"checkD2WingBatchFlat56_append {names[0]} ({fold_ok(names[1:])})"
                     lines.append(f"noncomputable def leaves : List LeafD2 := {fold_app([f'b{i}' for i in range(len(subs))])}")
                     lines.append(
-                        f"theorem ok : checkD2WingBatch cfg_{wname} root_{wname} leaves = true := {fold_ok([f'ok{i}' for i in range(len(subs))])}"
+                        f"theorem ok : checkD2WingBatchFlat56 cfg_{wname} root_{wname} leaves = true := {fold_ok([f'ok{i}' for i in range(len(subs))])}"
                     )
             else:
                 mode_tok = ".d4Full" if kind == "y4" else ".d2"
@@ -303,11 +305,11 @@ def emit_all(out_lean_dir: Path, manifest_path: Path, repo_root: Path) -> list[s
                         lines.append(f"  ⟨{vec6_qr(lf['lo'])}, {vec6_qr(lf['hi'])}, 0, {sq}⟩{sep}")
                     lines.append("]")
                     lines.append(
-                        f"private theorem ok{si} : checkDerivBatch {mode_tok} cfg_{wname} root_{wname} b{si} = true := by decide +kernel"
+                        f"private theorem ok{si} : checkDerivBatchFlat56 {mode_tok} cfg_{wname} root_{wname} b{si} = true := by decide +kernel"
                     )
                 if len(subs) == 1:
                     lines.append("noncomputable def leaves : List CompactLeaf := b0")
-                    lines.append(f"theorem ok : checkDerivBatch {mode_tok} cfg_{wname} root_{wname} leaves = true := ok0")
+                    lines.append(f"theorem ok : checkDerivBatchFlat56 {mode_tok} cfg_{wname} root_{wname} leaves = true := ok0")
                 else:
                     def fold_app_d(names: list[str]) -> str:
                         if len(names) == 1:
@@ -316,10 +318,10 @@ def emit_all(out_lean_dir: Path, manifest_path: Path, repo_root: Path) -> list[s
                     def fold_ok_d(names: list[str]) -> str:
                         if len(names) == 1:
                             return names[0]
-                        return f"checkDerivBatch_append {names[0]} ({fold_ok_d(names[1:])})"
+                        return f"checkDerivBatchFlat56_append {names[0]} ({fold_ok_d(names[1:])})"
                     lines.append(f"noncomputable def leaves : List CompactLeaf := {fold_app_d([f'b{i}' for i in range(len(subs))])}")
                     lines.append(
-                        f"theorem ok : checkDerivBatch {mode_tok} cfg_{wname} root_{wname} leaves = true := {fold_ok_d([f'ok{i}' for i in range(len(subs))])}"
+                        f"theorem ok : checkDerivBatchFlat56 {mode_tok} cfg_{wname} root_{wname} leaves = true := {fold_ok_d([f'ok{i}' for i in range(len(subs))])}"
                     )
             lines += ["", f"end Kepler.Nli.OxCompact.Masters.Shards.{sname}", ""]
             write_shard(f"{sname}.lean", "\n".join(lines), f"Wing {wname} shard {sk:02d} ({len(batch)} leaves)")
@@ -335,6 +337,7 @@ def emit_all(out_lean_dir: Path, manifest_path: Path, repo_root: Path) -> list[s
         tlines = [
             f"/- Zero-Mathlib cover tree & root check for wing cert `{wname}` ({len(leaves)} leaves). -/",
             "import Kepler.Nli.OxCompact.Masters.Shards.WingCfg",
+            "import Kepler.Nli.Engines.FlatJet56.Core",
         ]
         for sn in shard_names:
             tlines.append(f"import Kepler.Nli.OxCompact.Masters.Shards.{sn}")
@@ -343,6 +346,7 @@ def emit_all(out_lean_dir: Path, manifest_path: Path, repo_root: Path) -> list[s
             f"namespace Kepler.Nli.OxCompact.Masters.Shards.{tname}",
             "",
             "open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters",
+            "open Kepler.Nli.Engines.FlatJet56",
             "open Kepler.Nli.OxCompact.Masters.Shards.WingCfg",
             "",
             "set_option autoImplicit false",
@@ -358,9 +362,15 @@ def emit_all(out_lean_dir: Path, manifest_path: Path, repo_root: Path) -> list[s
         tlines.append(
             f"theorem htree : checkPlainTree ((batches.flatten.map fun lf => CBox6.mk lf.lo lf.hi).toArray) root_{wname} tree = true := by decide +kernel"
         )
+        hbatch_proof = "fj56ForallMem_nil"
+        for sn in reversed(shard_names):
+            hbatch_proof = f"(fj56ForallMem_cons Kepler.Nli.OxCompact.Masters.Shards.{sn}.ok {hbatch_proof})"
         if kind == "d2":
+            tlines.append(f"theorem hbatches : ∀ b ∈ batches, checkD2WingBatchFlat56 cfg_{wname} root_{wname} b = true := {hbatch_proof}")
             tlines.append(f"theorem hrootB : checkD2WingRootB cfg_{wname} root_{wname} = true := by decide +kernel")
         else:
+            mode_tok = ".d4Full" if kind == "y4" else ".d2"
+            tlines.append(f"theorem hbatches : ∀ b ∈ batches, checkDerivBatchFlat56 {mode_tok} cfg_{wname} root_{wname} b = true := {hbatch_proof}")
             tlines.append(f"theorem hrootB : checkDerivRootCoreB cfg_{wname} root_{wname} = true := by decide +kernel")
             if kind == "d1":
                 tlines.append(f"theorem hd2Extra : checkD2RootExtraB root_{wname} = true := by decide +kernel")
@@ -564,6 +574,13 @@ def emit_all(out_lean_dir: Path, manifest_path: Path, repo_root: Path) -> list[s
                 tlines.append(f"noncomputable def batches_{ep}_{ci} : List (List Leaf2D) := {bexpr}")
                 tlines.append(f"noncomputable def tree_{ep}_{ci} : Tree2D :=")
                 tlines.append("  " + fmt_tree(tr, 2))
+                hb2_proof = "oxForallMem_nil"
+                for sn, bn in reversed(cert_chunks_map[(ep, ci)]):
+                    okn = "ok_" + bn[2:]
+                    hb2_proof = f"(oxForallMem_cons Kepler.Nli.OxCompact.Masters.Shards.{sn}.{okn} {hb2_proof})"
+                tlines.append(
+                    f"theorem hbatches_{ep}_{ci} : ∀ b ∈ batches_{ep}_{ci}, checkLeaf2DBatch cfg{epCap}_{rname}_{ci} root2_{rname} b = true := {hb2_proof}"
+                )
                 tlines.append(
                     f"theorem htree_{ep}_{ci} : checkTree2D ((batches_{ep}_{ci}.flatten.map leaf2DBox).toArray) root2_{rname} tree_{ep}_{ci} = true := by decide +kernel"
                 )

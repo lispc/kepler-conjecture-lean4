@@ -31,7 +31,8 @@ structure CBox2 where
   lo : Fin 2 → QR
   hi : Fin 2 → QR
 
-/-- Exact rational degree <= 3 polynomial in centered coordinates `(u1 = y1 - m1, u4 = y4 - m4)`. -/
+/-- Exact rational degree <= 5 polynomial in centered coordinates `(u1 = y1 - m1, u4 = y4 - m4)`.
+Degree 4 and 5 coefficients default to `dZero` so existing degree-3 literals stay valid. -/
 structure Poly2D where
   m1  : QR
   m4  : QR
@@ -45,6 +46,17 @@ structure Poly2D where
   c21 : QR
   c12 : QR
   c03 : QR
+  c40 : QR := dZero
+  c31 : QR := dZero
+  c22 : QR := dZero
+  c13 : QR := dZero
+  c04 : QR := dZero
+  c50 : QR := dZero
+  c41 : QR := dZero
+  c32 : QR := dZero
+  c23 : QR := dZero
+  c14 : QR := dZero
+  c05 : QR := dZero
 
 /-- Configuration for a single 2D corner master certificate:
 `g*gamma4fgcy(y1, w2, w3, y4, w5, w6) + cB*dihY(...) - P(y1 - m1, y4 - m4) > 0`. -/
@@ -196,36 +208,51 @@ def polyTermNodes (c : QR) (monIdx accIdx curBase : Nat) : List (NNode 2) × Nat
   else
     ([mkc_2 c, mk2_2 4 monIdx curBase, mk2_2 2 accIdx (curBase + 1)], curBase + 2)
 
-/-- Polynomial subtraction tail `accOx - P(y0 - m1, y3 - m4)` (degree <= 3).
-Always evaluates `u1, u4, u1^2, u1*u4, u4^2, u1^3, u1^2*u4, u1*u4^2, u4^3` compactly,
-and skips zero-coefficient terms for speed. -/
+/-- Fold a list of `(coeff, monIdx)` polynomial terms onto `accIdx`, skipping zero coeffs. -/
+def polyTermsNodes : List (QR × Nat) → Nat → Nat → List (NNode 2) × Nat
+  | [], accIdx, _ => ([], accIdx)
+  | (c, m) :: rest, accIdx, curBase =>
+      let (t, a') := polyTermNodes c m accIdx curBase
+      let (tr, aFinal) := polyTermsNodes rest a' (curBase + t.length)
+      (t ++ tr, aFinal)
+
+/-- Append exact degree <= 5 centered polynomial subtraction `accOx - P(y0 - m1, y3 - m4)`.
+Evaluates all degree 1..5 monomials compactly and skips zero-coefficient terms for speed. -/
 def poly2DSubTail (p : Poly2D) (accOx base : Nat) : List (NNode 2) :=
   let setup : List (NNode 2) := [
-    mkc_2 p.m1,              -- base+0: m1
-    mk2_2 3 0 base,          -- base+1: u1 = y0 - m1
-    mkc_2 p.m4,              -- base+2: m4
-    mk2_2 3 3 (base+2),      -- base+3: u4 = y3 - m4
-    mk2_2 4 (base+1) (base+1), -- base+4: u1^2
-    mk2_2 4 (base+1) (base+3), -- base+5: u1*u4
-    mk2_2 4 (base+3) (base+3), -- base+6: u4^2
-    mk2_2 4 (base+4) (base+1), -- base+7: u1^3
-    mk2_2 4 (base+4) (base+3), -- base+8: u1^2*u4
-    mk2_2 4 (base+1) (base+6), -- base+9: u1*u4^2
-    mk2_2 4 (base+6) (base+3), -- base+10: u4^3
-    mkc_2 p.c00              -- base+11: poly_acc0 = c00
+    mkc_2 p.m1,                  -- base+0:  m1
+    mk2_2 3 0 base,              -- base+1:  u1 = y0 - m1
+    mkc_2 p.m4,                  -- base+2:  m4
+    mk2_2 3 3 (base+2),          -- base+3:  u4 = y3 - m4
+    mk2_2 4 (base+1) (base+1),   -- base+4:  u1^2
+    mk2_2 4 (base+1) (base+3),   -- base+5:  u1*u4
+    mk2_2 4 (base+3) (base+3),   -- base+6:  u4^2
+    mk2_2 4 (base+4) (base+1),   -- base+7:  u1^3
+    mk2_2 4 (base+4) (base+3),   -- base+8:  u1^2*u4
+    mk2_2 4 (base+1) (base+6),   -- base+9:  u1*u4^2
+    mk2_2 4 (base+6) (base+3),   -- base+10: u4^3
+    mk2_2 4 (base+7) (base+1),   -- base+11: u1^4
+    mk2_2 4 (base+7) (base+3),   -- base+12: u1^3*u4
+    mk2_2 4 (base+4) (base+6),   -- base+13: u1^2*u4^2
+    mk2_2 4 (base+1) (base+10),  -- base+14: u1*u4^3
+    mk2_2 4 (base+10) (base+3),  -- base+15: u4^4
+    mk2_2 4 (base+11) (base+1),  -- base+16: u1^5
+    mk2_2 4 (base+11) (base+3),  -- base+17: u1^4*u4
+    mk2_2 4 (base+7) (base+6),   -- base+18: u1^3*u4^2
+    mk2_2 4 (base+4) (base+10),  -- base+19: u1^2*u4^3
+    mk2_2 4 (base+1) (base+15),  -- base+20: u1*u4^4
+    mk2_2 4 (base+15) (base+3),  -- base+21: u4^5
+    mkc_2 p.c00                  -- base+22: poly_acc0 = c00
   ]
-  let cur0 := base + 12
-  let a0 := base + 11
-  let (t1, a1) := polyTermNodes p.c10 (base+1)  a0 cur0; let cur1 := cur0 + t1.length
-  let (t2, a2) := polyTermNodes p.c01 (base+3)  a1 cur1; let cur2 := cur1 + t2.length
-  let (t3, a3) := polyTermNodes p.c20 (base+4)  a2 cur2; let cur3 := cur2 + t3.length
-  let (t4, a4) := polyTermNodes p.c11 (base+5)  a3 cur3; let cur4 := cur3 + t4.length
-  let (t5, a5) := polyTermNodes p.c02 (base+6)  a4 cur4; let cur5 := cur4 + t5.length
-  let (t6, a6) := polyTermNodes p.c30 (base+7)  a5 cur5; let cur6 := cur5 + t6.length
-  let (t7, a7) := polyTermNodes p.c21 (base+8)  a6 cur6; let cur7 := cur6 + t7.length
-  let (t8, a8) := polyTermNodes p.c12 (base+9)  a7 cur7; let cur8 := cur7 + t8.length
-  let (t9, a9) := polyTermNodes p.c03 (base+10) a8 cur8
-  setup ++ t1 ++ t2 ++ t3 ++ t4 ++ t5 ++ t6 ++ t7 ++ t8 ++ t9 ++ [mk2_2 3 accOx a9]
+  let terms : List (QR × Nat) := [
+    (p.c10, base+1),  (p.c01, base+3),
+    (p.c20, base+4),  (p.c11, base+5),  (p.c02, base+6),
+    (p.c30, base+7),  (p.c21, base+8),  (p.c12, base+9),  (p.c03, base+10),
+    (p.c40, base+11), (p.c31, base+12), (p.c22, base+13), (p.c13, base+14), (p.c04, base+15),
+    (p.c50, base+16), (p.c41, base+17), (p.c32, base+18), (p.c23, base+19), (p.c14, base+20), (p.c05, base+21)
+  ]
+  let (ts, aFinal) := polyTermsNodes terms (base + 22) (base + 23)
+  setup ++ ts ++ [mk2_2 3 accOx aFinal]
 
 /-- Full 2-variable (`NNode 2`) DAG for `g*gamma4 + cB*dihY - P(y1, y4)` at fixed wing corner. -/
 def mkOxCorner2DNodes (cfg : Poly2DCfg) (sig : Nat) (s0 s1 s2 s3 : QR) : List (NNode 2) :=
@@ -351,5 +378,12 @@ theorem checkLeaf2DBatch_append {cfg : Poly2DCfg} {root : CBox2} {l1 l2 : List L
     (h1 : checkLeaf2DBatch cfg root l1 = true) (h2 : checkLeaf2DBatch cfg root l2 = true) :
     checkLeaf2DBatch cfg root (l1 ++ l2) = true := by
   unfold checkLeaf2DBatch at *; rw [List.all_append, h1, h2]; rfl
+
+theorem oxForallMem_nil {α : Type} {P : α → Prop} : ∀ b ∈ ([] : List α), P b :=
+  fun _ h => nomatch h
+
+theorem oxForallMem_cons {α : Type} {P : α → Prop} {a : α} {l : List α}
+    (ha : P a) (hl : ∀ b ∈ l, P b) : ∀ b ∈ a :: l, P b :=
+  fun _ h => by cases h with | head => exact ha | tail _ h' => exact hl _ h'
 
 end Kepler.Nli.OxCompact.Masters

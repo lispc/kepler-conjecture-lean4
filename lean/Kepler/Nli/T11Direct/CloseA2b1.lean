@@ -14,7 +14,6 @@ import Kepler.Nli.T11Direct.T11MonoKit
 import Kepler.Nli.T11Direct.Cert4010
 import Kepler.Nli.T11Direct.Cert5026
 import Kepler.Nli.T11Direct.Cert5541D4
-import Kepler.Nli.T11Direct.Cert4680
 import Kepler.Nli.T11Direct.Cert9563f
 import Kepler.Nli.T11Direct.Cert3603D4
 import Kepler.Nli.T11Direct.Cert6833
@@ -22,9 +21,6 @@ import Kepler.Nli.T11Direct.Cert6833B
 import Kepler.Nli.T11Direct.Cert9563e
 import Kepler.Nli.T11Direct.Cert2445
 import Kepler.Nli.T11Direct.Cert9096
-import Kepler.Nli.T11Direct.Cert5708
-import Kepler.Nli.T11Direct.Cert1586V2
-import Kepler.Nli.T11Direct.Cert5429
 
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
@@ -36,7 +32,6 @@ open Kepler.Text.TaylorSecond.Wt0Jet (QR.toQ)
 open Kepler.Nli.T11Direct.K2Core
 open Kepler.Nli.T11Direct.K2Align
 open Kepler.Nli.T11Direct.T11MonoKit
-open Kepler.Nli.Slim.BoxBMono (boxB_taum_mono_y5 boxB_taum_sub_lin_anti_y5)
 open Kepler.Nli.Has140 (taum_swap23 taum_swap12 taum_swap13)
 
 /-! ## Local helpers -/
@@ -301,53 +296,6 @@ theorem mainEstimate_5541487347_proved : mainEstimate_5541487347 := by
     rcases le_total y2 y1 with h21 | h12
     · exact hord y3 y2 y1 y6 h3l h3h h2l h2h h1l h1h h6l h6hi h21
     · rw [← taum_swap23]; exact hord y3 y1 y2 y6 h3l h3h h1l h1h h2l h2h h6l h6hi h12
-  linarith
-
-/-- 4/13: `mainEstimate_4680581274_2x` (3D cert `Cert4680`, S4 pins `y4 → 3.01`, `ord12`). -/
-theorem mainEstimate_4680581274_2x_proved : mainEstimate_4680581274_2x := by
-  intro x1 x2 x3 x4 x5 x6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  set y1 := Real.sqrt x1; set y2 := Real.sqrt x2; set y3 := Real.sqrt x3
-  set y4 := Real.sqrt x4; set y5 := Real.sqrt x5; set y6 := Real.sqrt x6
-  have hh0sq : ((2 : ℝ) * h0) ^ 2 = 2.52 ^ 2 := by norm_num [h0]
-  rw [hh0sq] at h1h h2h h3h
-  have hy1l : 2 ≤ y1 := by rw [Real.le_sqrt (by norm_num) (by linarith)]; norm_num; linarith
-  have hy1h : y1 ≤ 2.52 := by rw [Real.sqrt_le_iff]; constructor <;> norm_num; linarith
-  have hy2l : 2 ≤ y2 := by rw [Real.le_sqrt (by norm_num) (by linarith)]; norm_num; linarith
-  have hy2h : y2 ≤ 2.52 := by rw [Real.sqrt_le_iff]; constructor <;> norm_num; linarith
-  have hy3l : 2 ≤ y3 := by rw [Real.le_sqrt (by norm_num) (by linarith)]; norm_num; linarith
-  have hy3h : y3 ≤ 2.52 := by rw [Real.sqrt_le_iff]; constructor <;> norm_num; linarith
-  have hy4l : 3.01 ≤ y4 := by rw [Real.le_sqrt (by norm_num) (by nlinarith)]; linarith
-  have hy4h : y4 ≤ 3.166 := by rw [Real.sqrt_le_iff]; constructor <;> norm_num; linarith
-  have hy5 : y5 = 3.01 := by
-    have : x5 = 3.01 ^ 2 := le_antisymm h5h h5l
-    dsimp [y5]; rw [this, Real.sqrt_sq (by norm_num)]
-  have hy6 : y6 = 2 := by
-    have : x6 = 2 ^ 2 := by linarith
-    dsimp [y6]; rw [this, Real.sqrt_sq (by norm_num)]
-  have heq : taumX_t11 x1 x2 x3 x4 x5 x6 = taum y1 y2 y3 y4 3.01 2 := by
-    rw [taumX_t11_eq_taum, ← hy5, ← hy6]
-  rw [heq]
-  have hp4 : taum y1 y2 y3 3.01 3.01 2 ≤ taum y1 y2 y3 y4 3.01 2 :=
-    taum_pin_y4 (by linarith) (by linarith) (by linarith) (by norm_num) hy4l
-      (fun c hc => ⟨deltaY_pos_4680 ⟨hy1l, hy1h⟩ ⟨hy2l, hy2h⟩ ⟨hy3l, hy3h⟩ ⟨hc.1, by linarith [hc.2]⟩,
-        upsX_pos_of_tri (by linarith) (by linarith) (by linarith [hc.1]) (by linarith [hc.2]) (by linarith [hc.1]) (by linarith [hc.1])⟩)
-      (fun c hc => num1_pos_S4 ⟨hy1l, hy1h⟩ ⟨hy2l, hy2h⟩ ⟨hy3l, hy3h⟩ ⟨hc.1.le, by linarith [hc.2]⟩)
-  have hord : ∀ a b c : ℝ, 2 ≤ a → a ≤ 2.52 → 2 ≤ b → b ≤ 2.52 → 2 ≤ c → c ≤ 2.52 →
-      a ≤ b → 0.541 < taum a b c 3.01 3.01 2 := by
-    intro a b c hal hah hbl hbh hcl hch hab
-    have hcert := taum3d_of_cert Cert4680.cert_ok (y1 := a) (y2 := b) (y3 := c)
-      (by linarith) (by linarith) (by linarith)
-      (fun i => by fin_cases i <;> simp [Cert4680.rootLo, Cert4680.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
-      (fun _ _ => hab)
-      (by
-        have hD := deltaY_pos_4680 (y4 := 3.01) ⟨hal, hah⟩ ⟨hbl, hbh⟩ ⟨hcl, hch⟩ ⟨by norm_num, by norm_num⟩
-        unfold deltaY at hD; simp only [evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hD ⊢; exact hD)
-      trivial trivial trivial
-    simp only [evalAff3, cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert; linarith
-  have hbase : 0.541 < taum y1 y2 y3 3.01 3.01 2 := by
-    rcases le_total y1 y2 with h12 | h21
-    · exact hord y1 y2 y3 hy1l hy1h hy2l hy2h hy3l hy3h h12
-    · rw [← taum_swap12]; exact hord y2 y1 y3 hy2l hy2h hy1l hy1h hy3l hy3h h21
   linarith
 
 /-- 5/13: `mainEstimate_9563139965_f` (3D Möbius cert `Cert9563f`, S1 pins `y5,y6 → 2`, `ord23`). -/
@@ -618,125 +566,6 @@ theorem mainEstimate_9096461391_proved : mainEstimate_9096461391 := by
       unfold deltaY at hD; simp only [evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hD ⊢; exact hD)
     trivial trivial trivial
   simp only [evalAff3, cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert; linarith
-
-/-! ## Group 3: Box B (3 debts) -/
-
-/-- Shared Box B downward `y6 → L126_20` pinning via `num1_pos_S7`. -/
-private theorem boxB_pin_y6_L126 {y1 y2 y3 y5 y6 : ℝ}
-    (h1 : 2 ≤ y1 ∧ y1 ≤ 2.29) (h2 : 2 ≤ y2 ∧ y2 ≤ 2.29) (h3 : 2 ≤ y3 ∧ y3 ≤ 2.52)
-    (h5 : 3.01 ≤ y5 ∧ y5 ≤ 3.237) (h6h : y6 ≤ 3.237)
-    (hL : 1.04 + 0.5 * y1 + 0.5 * y2 ≤ y6) :
-    taum y1 y2 y3 2 y5 (1.04 + 0.5 * y1 + 0.5 * y2) ≤ taum y1 y2 y3 2 y5 y6 :=
-  taum_pin_y6 (by linarith) (by linarith) (by linarith) (by linarith) hL
-    (fun c hc => ⟨deltaY_pos_boxB ⟨h1.1, by linarith⟩ ⟨h2.1, by linarith⟩ h3 h5 ⟨by linarith [hc.1], by linarith [hc.2]⟩,
-      upsX_pos_of_tri (by linarith) (by linarith) (by linarith [hc.1]) (by linarith [hc.2]) (by linarith [hc.1]) (by linarith [hc.1])⟩)
-    (fun c hc => num1_y6_from (num1_pos_S7 ⟨h3.1, h3.2⟩ ⟨h1.1, by linarith⟩ ⟨h2.1, by linarith⟩ ⟨by linarith [hc.1], by linarith [hc.2]⟩ h5))
-
-/-- 11/13: `mainEstimate_5708641738` (Box B 3D cert `Cert5708`, `boxB_d126_hull` + `y5 → 3.01`, `y6 → L126_20`). -/
-theorem mainEstimate_5708641738_proved : mainEstimate_5708641738 := by
-  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  dsimp only
-  have hy4 : y4 = 2 := le_antisymm h4h h4l; subst hy4
-  by_cases hd : yOfX (delta126x_t11 (4 * h0 * h0) 4 4) y1 y2 y3 2 y5 y6 > 20
-  · exact Or.inr hd
-  · left
-    push Not at hd
-    unfold yOfX delta126x_t11 at hd
-    obtain ⟨hy1, hy2, hL, _⟩ := boxB_d126_hull ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h6l, h6h⟩ hd
-    have hp5 := boxB_taum_mono_y5 (y1 := y1) (y2 := y2) (y3 := y3) (y5 := y5) (y6 := y6)
-      h1l (by norm_num; linarith) h2l (by norm_num; linarith) h3l (by norm_num; linarith)
-      (by norm_num; linarith) (by norm_num; linarith) (by norm_num; linarith) (by norm_num; linarith)
-    have h301 : ((301 : ℝ) / 100) = 3.01 := by norm_num
-    rw [h301] at hp5
-    have hp6 := boxB_pin_y6_L126 (y5 := 3.01) ⟨h1l, hy1⟩ ⟨h2l, hy2⟩ ⟨h3l, h3h⟩ ⟨by norm_num, by norm_num⟩ h6h hL
-    have hcert := taum3d_of_cert Cert5708.cert_ok (y1 := y1) (y2 := y2) (y3 := y3)
-      (by linarith) (by linarith) (by linarith)
-      (fun i => by fin_cases i <;> simp [Cert5708.rootLo, Cert5708.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
-      trivial
-      (by
-        have hD := deltaY_pos_boxB (y5 := 3.01) (y6 := 1.04 + 0.5 * y1 + 0.5 * y2) ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨by norm_num, by norm_num⟩ ⟨by linarith, by linarith⟩
-        unfold deltaY at hD
-        simp only [evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hD ⊢
-        simp only [one_div] at hD ⊢; exact hD)
-      trivial trivial trivial
-    simp only [evalAff3, cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert
-    rw [show (301 : ℝ) / 100 = 3.01 by norm_num,
-        show (26 : ℝ) / 25 + 1 / 2 * y1 + 1 / 2 * y2 = 1.04 + 0.5 * y1 + 0.5 * y2 by ring] at hcert
-    linarith
-
-/-- 12/13: `mainEstimate_1586903463` (airtight Box B 3D cert `Cert1586V2`, `boxB_taum_sub_lin_anti_y5` + `boxB_1586_flatTerm2_lb`). -/
-theorem mainEstimate_1586903463_proved : mainEstimate_1586903463 := by
-  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have hy4 : y4 = 2 := le_antisymm h4h h4l; subst hy4
-  by_cases hd135 : yOfX (delta135x_t11 (4 * h0 * h0) 4 4) y1 y2 y3 2 y5 y6 > 20
-  · exact Or.inr (Or.inl hd135)
-  · by_cases hd126 : yOfX (delta126x_t11 (4 * h0 * h0) 4 4) y1 y2 y3 2 y5 y6 > 20
-    · exact Or.inr (Or.inr (Or.inr hd126))
-    · left
-      push Not at hd135 hd126
-      unfold yOfX delta126x_t11 at hd126
-      unfold yOfX delta135x_t11 at hd135
-      have hd135' : deltaX (y1 * y1) (y3 * y3) (4 * h0 * h0) 4 4 (y5 * y5) ≤ 20 := by
-        have hsw : deltaX (y1 * y1) (y3 * y3) (4 * h0 * h0) 4 4 (y5 * y5) =
-            deltaX (y1 * y1) (4 * h0 * h0) (y3 * y3) 4 (y5 * y5) 4 := by unfold deltaX; ring
-        rw [hsw]; exact hd135
-      obtain ⟨hy1, hy2, hL6, _⟩ := boxB_d126_hull ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h6l, h6h⟩ hd126
-      obtain ⟨_, hy3, _, _⟩ := boxB_d126_hull ⟨h1l, h1h⟩ ⟨h3l, h3h⟩ ⟨h5l, h5h⟩ hd135'
-      have hanti := boxB_taum_sub_lin_anti_y5 (s := (5 : ℝ) / 4) (y1 := y1) (y2 := y2) (y3 := y3) (y5 := y5) (y6 := y6) le_rfl
-        h1l (by norm_num; linarith) h2l (by norm_num; linarith) h3l (by norm_num; linarith)
-        (by norm_num; linarith) (by norm_num; linarith) (by norm_num; linarith) (by norm_num; linarith)
-      have h3237 : ((3237 : ℝ) / 1000) = 3.237 := by norm_num
-      rw [h3237] at hanti
-      have hp6 := boxB_pin_y6_L126 (y5 := 3.237) ⟨h1l, hy1⟩ ⟨h2l, hy2⟩ ⟨h3l, h3h⟩ ⟨by norm_num, by norm_num⟩ h6h hL6
-      have hft := boxB_1586_flatTerm2_lb (y2 := y2) (y4 := 2) (y6 := y6) ⟨h1l, hy1⟩ ⟨h3l, hy3⟩ ⟨h5l, h5h⟩
-      have hcert := taum3d_of_cert Cert1586V2.cert_ok (y1 := y1) (y2 := y2) (y3 := y3)
-        (by linarith) (by linarith) (by linarith)
-        (fun i => by fin_cases i <;> simp [Cert1586V2.rootLo, Cert1586V2.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
-        trivial
-        (by
-          have hD := deltaY_pos_boxB (y5 := 3.237) (y6 := 1.04 + 0.5 * y1 + 0.5 * y2) ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨by norm_num, by norm_num⟩ ⟨by linarith, by linarith⟩
-          unfold deltaY at hD
-          simp only [evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hD ⊢
-          simp only [one_div] at hD ⊢; exact hD)
-        trivial trivial trivial
-      simp only [evalAff3, cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert
-      rw [show (3237 : ℝ) / 1000 = 3.237 by norm_num,
-          show (26 : ℝ) / 25 + 1 / 2 * y1 + 1 / 2 * y2 = 1.04 + 0.5 * y1 + 0.5 * y2 by ring] at hcert
-      linarith
-
-/-- 13/13: `mainEstimate_5429238960` (Box B 3D cert `Cert5429`, `box126_taum_lower_y5_229` + `boxB_5429_linear_lb`). -/
-theorem mainEstimate_5429238960_proved : mainEstimate_5429238960 := by
-  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have hy4 : y4 = 2 := le_antisymm h4h h4l; subst hy4
-  by_cases hd : yOfX (delta126x_t11 (4 * h0 * h0) 4 4) y1 y2 y3 2 y5 y6 > 20
-  · exact Or.inl hd
-  · right
-    push Not at hd
-    unfold yOfX delta126x_t11 at hd
-    obtain ⟨hy1, hy2, hL, h305⟩ := boxB_d126_hull ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h6l, h6h⟩ hd
-    have hlow5 := box126_taum_lower_y5_229 h1l hy1 h2l hy2 h3l h3h h5l h5h h305 h6h
-    have hp6 := boxB_pin_y6_L126 (y5 := 3.01) ⟨h1l, hy1⟩ ⟨h2l, hy2⟩ ⟨h3l, h3h⟩ ⟨by norm_num, by norm_num⟩ h6h hL
-    have hlb := boxB_5429_linear_lb ⟨h1l, hy1⟩ ⟨h3l, h3h⟩ ⟨h5l, h5h⟩
-    have hmud : yOfX (mud135xV1_t11 2 2 2) y1 y2 y3 2 y5 y6 =
-        muY_t11 2 y1 y3 * Real.sqrt (deltaX (y1 * y1) 4 (y3 * y3) 4 (y5 * y5) 4) := by
-      unfold yOfX mud135xV1_t11 delta135x_t11
-      rw [Real.sqrt_mul_self (by linarith), Real.sqrt_mul_self (by linarith)]
-      norm_num
-    rw [hmud]
-    have hcert := taum3d_of_cert Cert5429.cert_ok (y1 := y1) (y2 := y2) (y3 := y3)
-      (by linarith) (by linarith) (by linarith)
-      (fun i => by fin_cases i <;> simp [Cert5429.rootLo, Cert5429.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
-      trivial
-      (by
-        have hD := deltaY_pos_boxB (y5 := 3.01) (y6 := 1.04 + 0.5 * y1 + 0.5 * y2) ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨by norm_num, by norm_num⟩ ⟨by linarith, by linarith⟩
-        unfold deltaY at hD
-        simp only [evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hD ⊢
-        simp only [one_div] at hD ⊢; exact hD)
-      trivial trivial trivial
-    simp only [evalAff3, cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert
-    rw [show (301 : ℝ) / 100 = 3.01 by norm_num,
-        show (26 : ℝ) / 25 + 1 / 2 * y1 + 1 / 2 * y2 = 1.04 + 0.5 * y1 + 0.5 * y2 by ring] at hcert
-    linarith
 
 /-! ## Kernel-verified negative control for Batch A2b1 -/
 

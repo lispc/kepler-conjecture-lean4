@@ -12,7 +12,8 @@ of W0 Group A2 (3 active `Rest` debts + 4 L0 algebraic/convex-combo debts):
 Trust: True Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorryAx`.
 -/
 import Kepler.Nli.RestCompact.CloseW0A1
-import Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW9455898160
+import Kepler.Nli.Masters.RM1_RestQ6
+import Kepler.Nli.Masters.RM2_RestHQB0
 import Kepler.Nli.RestCompact.Shards.nliRestQITNPEA2134082733
 import Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW7274157868a
 
@@ -32,290 +33,6 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option maxRecDepth 30000
 set_option maxHeartbeats 400000
-
-/-! ## 5. `nliRestBIXPCGW9455898160` -/
-
-private noncomputable def cfg9455 : RestFormulaCfg :=
-  ⟨⟨1, 0⟩, vec6 true true true true true true, ⟨0, 0⟩, ⟨569, 99999⟩, false⟩
-
-private theorem cfg9455_eq (y1 y2 y3 y4 y5 y6 : ℝ) :
-    restGamma4F cfg9455 (vec6 y1 y2 y3 y4 y5 y6) =
-      gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + 0.00569 := by
-  unfold restGamma4F cfg9455; simp only [vec6, qrToQ_toR, Bool.false_eq_true, ↓reduceIte]; norm_num
-
-theorem nliRestBIXPCGW9455898160 : bank_BIXPCGW9455898160 := by
-  open Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW9455898160 in
-  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  -- Helper for `m1_p234_f56`: direct 1-DAG `V4` no-MC evaluation (no sub-shard dependence!)
-  have hp234_f56 : ∀ a1 a5 a6 : ℝ, 2 * hminus ≤ a1 → a1 ≤ 2 * h0 →
-      2 < a5 → a5 ≤ 2 * hminus → 2 < a6 → a6 ≤ 2 * hminus →
-      ∃ k ∈ ({4, 5} : Finset (Fin 6)), 0 < restDerivTarget k cfg9455 (vec6 a1 2 2 2 a5 a6) := by
-    intro a1 a5 a6 ha1l ha1h ha5l ha5h ha6l ha6h
-    have r := fermat_v4_norad2_face_eval_noMC cfg9455 {4, 5} []
-      [.deriv 4 cfg9455] m1_p234_f56_box m1_p234_f56_tree m1_p234_f56_ok_any
-      (by decide +kernel) (by intro k hk; simp at hk; rcases hk with rfl | rfl <;> simp)
-      (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p234_f56_box, Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW9455898160_S04.m1_p234_f56_p0_b0, vec6, qrToQ_toR] at hni ⊢)
-      ⟨rfl, rfl, rfl, rfl⟩
-      (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨4, by decide, rfl⟩)
-      (by intro _ _ _ ⟨_, h, _⟩; cases h)
-      (fun i => by fin_cases i <;> simp [m1_p234_f56_box, Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW9455898160_S04.m1_p234_f56_p0_b0, vec6, qrToQ_toR] <;> norm_num)
-      (tBox_del_of_wide8001
-        (by simp [m1_p234_f56_box, Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW9455898160_S04.m1_p234_f56_p0_b0, vec6, qrToQ_toR]; norm_num)
-        (by simp [m1_p234_f56_box, Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW9455898160_S04.m1_p234_f56_p0_b0, vec6, qrToQ_toR]; norm_num)
-        (fun i => by fin_cases i <;> simp [m1_p234_f56_box, Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW9455898160_S04.m1_p234_f56_p0_b0, vec6, qrToQ_toR] <;> norm_num)
-        (fun i => by fin_cases i <;> simp [m1_p234_f56_box, Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW9455898160_S04.m1_p234_f56_p0_b0, vec6, qrToQ_toR] <;> norm_num))
-      (fun s hs => by simp at hs; subst hs; trivial)
-      (vec6 a1 2 2 2 a5 a6)
-      (fun i => by fin_cases i <;> simp [tBox, m1_p234_f56_box, Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW9455898160_S04.m1_p234_f56_p0_b0, vec6, qrToQ_toR] <;>
-        constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-      (by intro k hk; simp at hk; rcases hk with rfl | rfl <;> assumption)
-    rcases r with ⟨hmem, _⟩ | hD | ⟨_, ho, _⟩
-    · simp at hmem
-    · exact hD
-    · cases ho
-  -- Compact face evaluator helper for all len≥2 V4 trees of cfg9455
-  have heval_v4 : ∀ (S : Finset (Fin 6)) (specs : List RestDagSpec) (box : CBox6) (tree : RestTree),
-      checkRestTreeAny (specs.map RestDagSpec.mkFn) [] [] .v4 box tree →
-      2 ≤ specs.length →
-      (∀ k ∈ S, k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5) →
-      (∀ i : Fin 6, (i = 1 ∨ i = 2 ∨ i = 4 ∨ i = 5) → i ∉ S → (qrToQ (box.hi i) : ℝ) ≤ 2) →
-      (∀ s ∈ specs, (∃ k ∈ S, s = .deriv k cfg9455) ∨ s = .gamma4 cfg9455) →
-      (2.4635 : ℝ) ≤ (qrToQ (box.lo 0) : ℝ) → (qrToQ (box.hi 0) : ℝ) ≤ 2.6508 →
-      (∀ i : Fin 6, (2 : ℝ) ≤ (qrToQ (box.lo i) : ℝ)) →
-      (∀ i : Fin 6, (qrToQ (box.hi i) : ℝ) ≤ 63 / 25) →
-      ∀ x : Fin 6 → ℝ, (tBox box).mem x → (∀ k ∈ S, 2 < x k) →
-        0 < restGamma4F cfg9455 x ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg9455 x) := by
-    intro S specs box tree hok hlen hS hpin hs h0l' h0h' hlo' hhi' x hx hgt
-    have r := fermat_v4_norad2_face_eval cfg9455 S specs box tree hok hlen hS hpin
-      ⟨rfl, rfl, rfl, rfl⟩ hs h0l' h0h' hlo' (fun i => le_trans (hhi' i) (by norm_num))
-      (fun s hsm => by
-        rcases hs s hsm with ⟨_, _, rfl⟩ | rfl
-        · trivial
-        · intro z hz i
-          have hi : cfg9455.lmMask i = true := by fin_cases i <;> rfl
-          rw [hi, if_pos rfl]
-          exact le_trans (hz i).2 (le_trans (hhi' i) (by linarith [two_h0_eq])))
-      x hx hgt
-    rcases r with ⟨_, hF⟩ | hD
-    · exact Or.inl hF
-    · exact Or.inr hD
-  -- Step 1: m1 band (y1 ∈ [2*hminus, 2*h0]) via y4=2 (v4_fermat_cascade_4) + full 5-wing (v4_fermat_cascade_5)
-  have hm1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → a1 ≤ 2 * h0 →
-      2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a3 → a3 ≤ 2 * hminus →
-      2 ≤ a4 → a4 ≤ 2 * hminus → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
-      0 < restGamma4F cfg9455 (vec6 a1 a2 a3 a4 a5 a6) := by
-    intro a1 a2 a3 a4 a5 a6 ha1l ha1h ha2l ha2h ha3l ha3h ha4l ha4h ha5l ha5h ha6l ha6h
-    have hy4eq2 : ∀ b2 b3 b5 b6 : ℝ, 2 ≤ b2 → b2 ≤ 2 * hminus → 2 ≤ b3 → b3 ≤ 2 * hminus →
-        2 ≤ b5 → b5 ≤ 2 * hminus → 2 ≤ b6 → b6 ≤ 2 * hminus →
-        0 < restGamma4F cfg9455 (vec6 a1 b2 b3 2 b5 b6) := by
-      intro b2 b3 b5 b6 hb2l hb2h hb3l hb3h hb5l hb5h hb6l hb6h
-      have hbase : 0 < restGamma4F cfg9455 (vec6 a1 2 2 2 2 2) + 0 ∨
-          (false = true ∧ yOfX rad2X a1 2 2 2 2 2 > 2) := Or.inl (by
-        rw [add_zero]
-        exact eval_gamma4_sym_norad2 cfg9455 .v4 m1_p23456_fbase_box m1_p23456_fbase_tree m1_p23456_fbase_ok_any
-          (by simp [m1_p23456_fbase_box, vec6, qrToQ_toR]; norm_num)
-          (by simp [m1_p23456_fbase_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p23456_fbase_box, vec6, qrToQ_toR] <;> norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p23456_fbase_box, vec6, qrToQ_toR] <;> norm_num)
-          (fun x hx i => by
-            have hxi := hx i; fin_cases i <;> simp [tBox, m1_p23456_fbase_box, cfg9455, vec6, qrToQ_toR] at hxi ⊢ <;>
-              linarith [two_h0_rat])
-          (vec6 a1 2 2 2 2 2)
-          (fun i => by fin_cases i <;> simp [tBox, m1_p23456_fbase_box, vec6, qrToQ_toR] <;>
-            constructor <;> linarith [two_hminus_lo_rat, two_h0_rat]))
-      have hcas := v4_fermat_cascade_4 cfg9455 false (fun _ _ => 0) a1 2
-        (by linarith [nb17_two_hminus_bounds.1]) (by linarith [two_h0_eq])
-        le_rfl (by linarith [Kepler.Nli.Engines.RestCompact.sqrt8_bounds.1])
-        (by simp [cfg9455, vec6]; exact ha1h) (by simp [cfg9455, vec6]; linarith [two_h0_eq])
-        ⟨rfl, rfl, rfl, rfl⟩ hbase
-        (fun c6 hc6l hc6h => by
-          rcases heval_v4 {5} [.deriv 5 cfg9455, .gamma4 cfg9455] m1_p2345_f6_box m1_p2345_f6_tree m1_p2345_f6_ok_any
-            (by decide) (by intro k hk; simp at hk; simp [hk])
-            (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p2345_f6_box, vec6, qrToQ_toR] at hni ⊢)
-            (by intro s hs; simp at hs; rcases hs with rfl | rfl; exact Or.inl ⟨5, by decide, rfl⟩; exact Or.inr rfl)
-            (by simp [m1_p2345_f6_box, vec6, qrToQ_toR]; norm_num)
-            (by simp [m1_p2345_f6_box, vec6, qrToQ_toR]; norm_num)
-            (fun i => by fin_cases i <;> simp [m1_p2345_f6_box, vec6, qrToQ_toR] <;> norm_num)
-            (fun i => by fin_cases i <;> simp [m1_p2345_f6_box, vec6, qrToQ_toR] <;> norm_num)
-            (vec6 a1 2 2 2 2 c6)
-            (fun i => by fin_cases i <;> simp [tBox, m1_p2345_f6_box, vec6, qrToQ_toR] <;>
-              constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-            (by intro k hk; simp at hk; subst hk; exact hc6l) with hF | ⟨k, hk, hD⟩
-          · exact Or.inl (by linarith)
-          · simp at hk; subst hk; exact Or.inr (Or.inl hD))
-        (fun c5 c6 hc5l hc5h hc6l hc6h =>
-          Or.inr (Or.inl (hp234_f56 a1 c5 c6 ha1l ha1h hc5l hc5h hc6l hc6h)))
-        (fun c3 c6 hc3l hc3h hc6l hc6h => by
-          rcases heval_v4 {2, 5} [.deriv 2 cfg9455, .gamma4 cfg9455] m1_p245_f36_box m1_p245_f36_tree m1_p245_f36_ok_any
-            (by decide) (by intro k hk; simp at hk; rcases hk with rfl | rfl <;> simp)
-            (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p245_f36_box, vec6, qrToQ_toR] at hni ⊢)
-            (by intro s hs; simp at hs; rcases hs with rfl | rfl; exact Or.inl ⟨2, by decide, rfl⟩; exact Or.inr rfl)
-            (by simp [m1_p245_f36_box, vec6, qrToQ_toR]; norm_num)
-            (by simp [m1_p245_f36_box, vec6, qrToQ_toR]; norm_num)
-            (fun i => by fin_cases i <;> simp [m1_p245_f36_box, vec6, qrToQ_toR] <;> norm_num)
-            (fun i => by fin_cases i <;> simp [m1_p245_f36_box, vec6, qrToQ_toR] <;> norm_num)
-            (vec6 a1 2 c3 2 2 c6)
-            (fun i => by fin_cases i <;> simp [tBox, m1_p245_f36_box, vec6, qrToQ_toR] <;>
-              constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-            (by intro k hk; simp at hk; rcases hk with rfl | rfl <;> assumption) with hF | hD
-          · exact Or.inl (by linarith)
-          · exact Or.inr (Or.inl hD))
-        (fun c3 c5 hc3l hc3h hc5l hc5h => by
-          rcases heval_v4 {2, 4} [.deriv 2 cfg9455, .gamma4 cfg9455] m1_p246_f35_box m1_p246_f35_tree m1_p246_f35_ok_any
-            (by decide) (by intro k hk; simp at hk; rcases hk with rfl | rfl <;> simp)
-            (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p246_f35_box, vec6, qrToQ_toR] at hni ⊢)
-            (by intro s hs; simp at hs; rcases hs with rfl | rfl; exact Or.inl ⟨2, by decide, rfl⟩; exact Or.inr rfl)
-            (by simp [m1_p246_f35_box, vec6, qrToQ_toR]; norm_num)
-            (by simp [m1_p246_f35_box, vec6, qrToQ_toR]; norm_num)
-            (fun i => by fin_cases i <;> simp [m1_p246_f35_box, vec6, qrToQ_toR] <;> norm_num)
-            (fun i => by fin_cases i <;> simp [m1_p246_f35_box, vec6, qrToQ_toR] <;> norm_num)
-            (vec6 a1 2 c3 2 c5 2)
-            (fun i => by fin_cases i <;> simp [tBox, m1_p246_f35_box, vec6, qrToQ_toR] <;>
-              constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-            (by intro k hk; simp at hk; rcases hk with rfl | rfl <;> assumption) with hF | hD
-          · exact Or.inl (by linarith)
-          · exact Or.inr (Or.inl hD))
-        (fun c3 c5 c6 hc3l hc3h hc5l hc5h hc6l hc6h => by
-          rcases heval_v4 {2, 4, 5} [.deriv 4 cfg9455, .deriv 5 cfg9455, .deriv 2 cfg9455]
-            m1_p24_f356_box m1_p24_f356_tree m1_p24_f356_ok_any
-            (by decide) (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl <;> simp)
-            (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p24_f356_box, vec6, qrToQ_toR] at hni ⊢)
-            (by intro s hs; simp at hs; rcases hs with rfl | rfl | rfl; exact Or.inl ⟨4, by decide, rfl⟩; exact Or.inl ⟨5, by decide, rfl⟩; exact Or.inl ⟨2, by decide, rfl⟩)
-            (by simp [m1_p24_f356_box, vec6, qrToQ_toR]; norm_num)
-            (by simp [m1_p24_f356_box, vec6, qrToQ_toR]; norm_num)
-            (fun i => by fin_cases i <;> simp [m1_p24_f356_box, vec6, qrToQ_toR] <;> norm_num)
-            (fun i => by fin_cases i <;> simp [m1_p24_f356_box, vec6, qrToQ_toR] <;> norm_num)
-            (vec6 a1 2 c3 2 c5 c6)
-            (fun i => by fin_cases i <;> simp [tBox, m1_p24_f356_box, vec6, qrToQ_toR] <;>
-              constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-            (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl <;> assumption) with hF | hD
-          · exact Or.inl (by linarith)
-          · exact Or.inr (Or.inl hD))
-        (fun c2 c3 c5 c6 hc2l hc2h hc3l hc3h hc5l hc5h hc6l hc6h => by
-          rcases heval_v4 {1, 2, 4, 5} [.deriv 1 cfg9455, .deriv 2 cfg9455, .deriv 4 cfg9455, .deriv 5 cfg9455]
-            m1_p4_f2356_box m1_p4_f2356_tree m1_p4_f2356_ok_any
-            (by decide) (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl | rfl <;> simp)
-            (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp at hni)
-            (by intro s hs; simp at hs; rcases hs with rfl | rfl | rfl | rfl; exact Or.inl ⟨1, by decide, rfl⟩; exact Or.inl ⟨2, by decide, rfl⟩; exact Or.inl ⟨4, by decide, rfl⟩; exact Or.inl ⟨5, by decide, rfl⟩)
-            (by simp [m1_p4_f2356_box, vec6, qrToQ_toR]; norm_num)
-            (by simp [m1_p4_f2356_box, vec6, qrToQ_toR]; norm_num)
-            (fun i => by fin_cases i <;> simp [m1_p4_f2356_box, vec6, qrToQ_toR] <;> norm_num)
-            (fun i => by fin_cases i <;> simp [m1_p4_f2356_box, vec6, qrToQ_toR] <;> norm_num)
-            (vec6 a1 c2 c3 2 c5 c6)
-            (fun i => by fin_cases i <;> simp [tBox, m1_p4_f2356_box, vec6, qrToQ_toR] <;>
-              constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-            (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl | rfl <;> assumption) with hF | hD
-          · exact Or.inl (by linarith)
-          · exact Or.inr (Or.inl hD))
-        b2 b3 b5 b6 hb2l hb2h hb3l hb3h hb5l hb5h hb6l hb6h
-      rcases hcas with hF | ⟨hf, _⟩
-      · simpa only [add_zero] using hF
-      · cases hf
-    exact v4_fermat_cascade_5 cfg9455 a1 (by linarith [nb17_two_hminus_bounds.1]) (by linarith [two_h0_eq])
-      (by simp [cfg9455]; exact ha1h) ⟨rfl, rfl, rfl, rfl, rfl⟩ hy4eq2
-      (fun b4 hb4l hb4h => by
-        rcases heval_v4 {3} [.deriv 3 cfg9455, .gamma4 cfg9455] m1_p2356_f4_box m1_p2356_f4_tree m1_p2356_f4_ok_any
-          (by decide) (by intro k hk; simp at hk; simp [hk])
-          (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p2356_f4_box, vec6, qrToQ_toR])
-          (by intro s hs; simp at hs; rcases hs with rfl | rfl; exact Or.inl ⟨3, by decide, rfl⟩; exact Or.inr rfl)
-          (by simp [m1_p2356_f4_box, vec6, qrToQ_toR]; norm_num)
-          (by simp [m1_p2356_f4_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p2356_f4_box, vec6, qrToQ_toR] <;> norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p2356_f4_box, vec6, qrToQ_toR] <;> norm_num)
-          (vec6 a1 2 2 b4 2 2)
-          (fun i => by fin_cases i <;> simp [tBox, m1_p2356_f4_box, vec6, qrToQ_toR] <;>
-            constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-          (by intro k hk; simp at hk; subst hk; exact hb4l) with hF | ⟨k, hk, hD⟩
-        · exact Or.inl hF
-        · simp at hk; subst hk; exact Or.inr hD)
-      (fun b4 b6 hb4l hb4h hb6l hb6h =>
-        heval_v4 {3, 5} [.deriv 3 cfg9455, .deriv 5 cfg9455] m1_p235_f46_box m1_p235_f46_tree m1_p235_f46_ok_any
-          (by decide) (by intro k hk; simp at hk; rcases hk with rfl | rfl <;> simp)
-          (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p235_f46_box, vec6, qrToQ_toR] at hni ⊢)
-          (by intro s hs; simp at hs; rcases hs with rfl | rfl; exact Or.inl ⟨3, by decide, rfl⟩; exact Or.inl ⟨5, by decide, rfl⟩)
-          (by simp [m1_p235_f46_box, vec6, qrToQ_toR]; norm_num)
-          (by simp [m1_p235_f46_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p235_f46_box, vec6, qrToQ_toR] <;> norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p235_f46_box, vec6, qrToQ_toR] <;> norm_num)
-          (vec6 a1 2 2 b4 2 b6)
-          (fun i => by fin_cases i <;> simp [tBox, m1_p235_f46_box, vec6, qrToQ_toR] <;>
-            constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-          (by intro k hk; simp at hk; rcases hk with rfl | rfl <;> assumption))
-      (fun b4 b5 b6 hb4l hb4h hb5l hb5h hb6l hb6h =>
-        heval_v4 {3, 4, 5} [.deriv 3 cfg9455, .deriv 4 cfg9455, .deriv 5 cfg9455] m1_p23_f456_box m1_p23_f456_tree m1_p23_f456_ok_any
-          (by decide) (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl <;> simp)
-          (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p23_f456_box, vec6, qrToQ_toR] at hni ⊢)
-          (by intro s hs; simp at hs; rcases hs with rfl | rfl | rfl; exact Or.inl ⟨3, by decide, rfl⟩; exact Or.inl ⟨4, by decide, rfl⟩; exact Or.inl ⟨5, by decide, rfl⟩)
-          (by simp [m1_p23_f456_box, vec6, qrToQ_toR]; norm_num)
-          (by simp [m1_p23_f456_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p23_f456_box, vec6, qrToQ_toR] <;> norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p23_f456_box, vec6, qrToQ_toR] <;> norm_num)
-          (vec6 a1 2 2 b4 b5 b6)
-          (fun i => by fin_cases i <;> simp [tBox, m1_p23_f456_box, vec6, qrToQ_toR] <;>
-            constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-          (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl <;> assumption))
-      (fun b3 b4 b6 hb3l hb3h hb4l hb4h hb6l hb6h =>
-        heval_v4 {2, 3, 5} [.deriv 2 cfg9455, .deriv 3 cfg9455] m1_p25_f346_box m1_p25_f346_tree m1_p25_f346_ok_any
-          (by decide) (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl <;> simp)
-          (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p25_f346_box, vec6, qrToQ_toR] at hni ⊢)
-          (by intro s hs; simp at hs; rcases hs with rfl | rfl; exact Or.inl ⟨2, by decide, rfl⟩; exact Or.inl ⟨3, by decide, rfl⟩)
-          (by simp [m1_p25_f346_box, vec6, qrToQ_toR]; norm_num)
-          (by simp [m1_p25_f346_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p25_f346_box, vec6, qrToQ_toR] <;> norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p25_f346_box, vec6, qrToQ_toR] <;> norm_num)
-          (vec6 a1 2 b3 b4 2 b6)
-          (fun i => by fin_cases i <;> simp [tBox, m1_p25_f346_box, vec6, qrToQ_toR] <;>
-            constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-          (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl <;> assumption))
-      (fun b3 b4 b5 hb3l hb3h hb4l hb4h hb5l hb5h =>
-        heval_v4 {2, 3, 4} [.deriv 2 cfg9455, .deriv 3 cfg9455] m1_p26_f345_box m1_p26_f345_tree m1_p26_f345_ok_any
-          (by decide) (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl <;> simp)
-          (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p26_f345_box, vec6, qrToQ_toR] at hni ⊢)
-          (by intro s hs; simp at hs; rcases hs with rfl | rfl; exact Or.inl ⟨2, by decide, rfl⟩; exact Or.inl ⟨3, by decide, rfl⟩)
-          (by simp [m1_p26_f345_box, vec6, qrToQ_toR]; norm_num)
-          (by simp [m1_p26_f345_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p26_f345_box, vec6, qrToQ_toR] <;> norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p26_f345_box, vec6, qrToQ_toR] <;> norm_num)
-          (vec6 a1 2 b3 b4 b5 2)
-          (fun i => by fin_cases i <;> simp [tBox, m1_p26_f345_box, vec6, qrToQ_toR] <;>
-            constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-          (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl <;> assumption))
-      (fun b3 b4 b5 b6 hb3l hb3h hb4l hb4h hb5l hb5h hb6l hb6h =>
-        heval_v4 {2, 3, 4, 5} [.deriv 3 cfg9455, .deriv 2 cfg9455, .deriv 4 cfg9455, .deriv 5 cfg9455]
-          m1_p2_f3456_box m1_p2_f3456_tree m1_p2_f3456_ok_any
-          (by decide) (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl | rfl <;> simp)
-          (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p2_f3456_box, vec6, qrToQ_toR] at hni ⊢)
-          (by intro s hs; simp at hs; rcases hs with rfl | rfl | rfl | rfl; exact Or.inl ⟨3, by decide, rfl⟩; exact Or.inl ⟨2, by decide, rfl⟩; exact Or.inl ⟨4, by decide, rfl⟩; exact Or.inl ⟨5, by decide, rfl⟩)
-          (by simp [m1_p2_f3456_box, vec6, qrToQ_toR]; norm_num)
-          (by simp [m1_p2_f3456_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p2_f3456_box, vec6, qrToQ_toR] <;> norm_num)
-          (fun i => by fin_cases i <;> simp [m1_p2_f3456_box, vec6, qrToQ_toR] <;> norm_num)
-          (vec6 a1 2 b3 b4 b5 b6)
-          (fun i => by fin_cases i <;> simp [tBox, m1_p2_f3456_box, vec6, qrToQ_toR] <;>
-            constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-          (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl | rfl <;> assumption))
-      (fun b2 b3 b4 b5 b6 hb2l hb2h hb3l hb3h hb4l hb4h hb5l hb5h hb6l hb6h =>
-        heval_v4 {1, 2, 3, 4, 5} [.deriv 1 cfg9455, .deriv 2 cfg9455, .deriv 3 cfg9455, .deriv 5 cfg9455]
-          m1_pnone_f23456_box m1_pnone_f23456_tree m1_pnone_f23456_ok_any
-          (by decide) (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl | rfl | rfl <;> simp)
-          (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp at hni)
-          (by intro s hs; simp at hs; rcases hs with rfl | rfl | rfl | rfl; exact Or.inl ⟨1, by decide, rfl⟩; exact Or.inl ⟨2, by decide, rfl⟩; exact Or.inl ⟨3, by decide, rfl⟩; exact Or.inl ⟨5, by decide, rfl⟩)
-          (by simp [m1_pnone_f23456_box, vec6, qrToQ_toR]; norm_num)
-          (by simp [m1_pnone_f23456_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m1_pnone_f23456_box, vec6, qrToQ_toR] <;> norm_num)
-          (fun i => by fin_cases i <;> simp [m1_pnone_f23456_box, vec6, qrToQ_toR] <;> norm_num)
-          (vec6 a1 b2 b3 b4 b5 b6)
-          (fun i => by fin_cases i <;> simp [tBox, m1_pnone_f23456_box, vec6, qrToQ_toR] <;>
-            constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-          (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl | rfl | rfl <;> assumption))
-      a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h ha4l ha4h ha5l ha5h ha6l ha6h
-  -- Step 2: combine m1 with SH_D1_M0_MSSSSS for m0!
-  by_cases hy1 : y1 ≤ 2 * h0
-  · have h := hm1 y1 y2 y3 y4 y5 y6 h1l hy1 h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-    rw [cfg9455_eq] at h; linarith
-  · have hmono := sh_D1_M0_MSSSSS y1 y2 y3 y4 y5 y6 (le_of_not_ge hy1) h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-    have hbase := hm1 (2 * h0) y2 y3 y4 y5 y6 (le_of_lt two_hminus_lt_two_h0) le_rfl h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-    rw [cfg9455_eq] at hbase; linarith
 
 /-! ## 6. `nliRestQITNPEA2134082733` -/
 
@@ -1159,27 +876,10 @@ theorem nliRestBIXPCGW7274157868a : bank_BIXPCGW7274157868a := by
 /-- 8. `nliRestFHBVYXZb`: `BIXPCGW9455898160` (`> -0.00569`) + `SH_GAMMA3F_0090` (`> 0.009`). -/
 theorem nliRestFHBVYXZb : bank_FHBVYXZb := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have hg4 := nliRestBIXPCGW9455898160 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+  have hg4 := Kepler.Nli.Masters.RM1_RestQ6.nliRestBIXPCGW9455898160_proved y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   rcases sh_GAMMA3F_0090 y1 y2 y6 h1l h1h h2l h2h h6l h6h with hg3 | heta
   · exact Or.inl (by linarith)
   · exact Or.inr (Or.inr heta)
-
-/-- 9. `nliRestQITNPEA5814748276`: convex combination of `QITNPEA3848804089` and `BIXPCGW9455898160`. -/
-theorem nliRestQITNPEA5814748276 : bank_QITNPEA5814748276 := by
-  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have hA := nliRestQITNPEA3848804089 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have hB := nliRestBIXPCGW9455898160 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  linarith
-
-/-- 10. `nliRestZTGIJCF4_0_0_0_0`: convex combination of `QITNPEA3848804089` and `BIXPCGW9455898160`. -/
-theorem nliRestZTGIJCF4_0_0_0_0 : bank_ZTGIJCF4_0_0_0_0 := by
-  unfold bank_ZTGIJCF4_0_0_0_0 bank_ZTGIJCF4tmpl
-  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  simp only [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid, ↓reduceIte,
-    show (0 : Nat) ≠ 1 by decide] at h3l h3h h4l h4h h5l h5h h6l h6h ⊢
-  have hA := nliRestQITNPEA3848804089 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have hB := nliRestBIXPCGW9455898160 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  left; unfold aSpine5 bSpine5; norm_num; linarith
 
 /-- 11. `nliRestZTGIJCF4_0_1_0_0`: convex combination of `QITNPEA2134082733` and `gamma4 > 0`
 (where `gamma4 > 0` on `y4 ≤ 2*hplus` comes from averaging `GLFVCVK4a8328676778` at `y` and `s4Swap14 y`,
@@ -1192,8 +892,8 @@ theorem nliRestZTGIJCF4_0_1_0_0 : bank_ZTGIJCF4_0_1_0_0 := by
   rcases nliRestQITNPEA2134082733 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h with hA | hrad
   · have hg4pos : gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun > 0 ∨ yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 := by
       by_cases hy4 : y4 ≤ 2 * hplus
-      · rcases nliRestGLFVCVK4a8328676778 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l hy4 h5l h5h h6l h6h with h1 | hr1
-        · rcases nliRestGLFVCVK4a8328676778 y4 y2 y6 y1 y5 y3 h4l hy4 h2l h2h h6l h6h h1l h1h h5l h5h h3l h3h with h2 | hr2
+      · rcases Kepler.Nli.Masters.RM2_RestHQB0.nliRestGLFVCVK4a8328676778_proved y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l hy4 h5l h5h h6l h6h with h1 | hr1
+        · rcases Kepler.Nli.Masters.RM2_RestHQB0.nliRestGLFVCVK4a8328676778_proved y4 y2 y6 y1 y5 y3 h4l hy4 h2l h2h h6l h6h h1l h1h h5l h5h h3l h3h with h2 | hr2
           · rw [gamma4fgcy_s4Swap14, betaBumpForceY_s4Swap14] at h2
             exact Or.inl (by linarith)
           · rw [rad2X_s4Swap14] at hr2; exact Or.inr hr2

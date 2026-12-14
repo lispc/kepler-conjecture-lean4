@@ -82,10 +82,16 @@ def emit_stage_sharded(
                 tree=sh["tree"],
                 max_batch_evals=max_batch_evals,
             )
+            sec = (
+                sec.replace("checkLpTreeL2Plus_bisect_eq", "checkLpTreeFlat56_bisect_eq")
+                .replace("checkLpTreeL2Plus_monoPin_eq", "checkLpTreeFlat56_monoPin_eq")
+                .replace("checkLpTreeL2Plus_concaveSplit_eq", "checkLpTreeFlat56_concaveSplit_eq")
+                .replace("checkLpTreeL2Plus", "checkLpTreeFlat56")
+            )
             body_lines.append(sec)
             extra_open_block = "".join(f"open {o}\n" for o in (extra_opens or []))
-            hdr = emit.make_header(GENERATOR_ID, in_sha, note=f"Zero-Mathlib L2+ shard {ns_prefix}.{mod_leaf}")
-            imps = [elp.CORE_L2PLUS_IMPORT] + (extra_imports or []) + ([f"{ns_prefix}.{stage_tag}S00"] if sid > 0 else [])
+            hdr = emit.make_header(GENERATOR_ID, in_sha, note=f"Zero-Mathlib FlatJet56 shard {ns_prefix}.{mod_leaf}")
+            imps = ["Kepler.Nli.Engines.FlatJet56.Core"] + (extra_imports or []) + ([f"{ns_prefix}.{stage_tag}S00"] if sid > 0 else [])
             src = (
                 hdr
                 + "\n".join(f"import {m}" for m in imps)
@@ -93,6 +99,7 @@ def emit_stage_sharded(
                 + "open OxI\n"
                 + "open Kepler.Nli.Engines.OxCompact (vec6 CBox6)\n"
                 + "open Kepler.Nli.Engines.LpCompact\n"
+                + "open Kepler.Nli.Engines.FlatJet56\n"
                 + extra_open_block
                 + "\nset_option autoImplicit false\n"
                 + "set_option maxRecDepth 200000\n"
@@ -139,14 +146,14 @@ def emit_stage_sharded(
             agg_decls.append(f"{vis}noncomputable def {xname} : CBox6 := {elp.box_lit(cur_box)}")
             agg_decls.append(f"{vis}noncomputable def {tname} : LpTreeL2Plus := .bisect {dim} {elp.qr_lit(cut)} {tL} {tR}")
             agg_decls.append(
-                f"{vis}theorem {hname} : checkLpTreeL2Plus {dags_name} none {sp_s} {xname} {tname} = true :=\n"
-                f"  checkLpTreeL2Plus_bisect_eq {xL} {xR} (by decide +kernel) {hL} {hR}"
+                f"{vis}theorem {hname} : checkLpTreeFlat56 {dags_name} none {sp_s} {xname} {tname} = true :=\n"
+                f"  checkLpTreeFlat56_bisect_eq {xL} {xR} (by decide +kernel) {hL} {hR}"
             )
             return xname, tname, hname
 
         glue(box, dispatch, True)
-        hdr = emit.make_header(GENERATOR_ID, in_sha, note=f"Zero-Mathlib L2+ aggregator {ns_prefix}.{stage_tag} ({len(shards)} shards)")
-        imps = [elp.CORE_L2PLUS_IMPORT] + (extra_imports or []) + emitted_mods
+        hdr = emit.make_header(GENERATOR_ID, in_sha, note=f"Zero-Mathlib FlatJet56 aggregator {ns_prefix}.{stage_tag} ({len(shards)} shards)")
+        imps = ["Kepler.Nli.Engines.FlatJet56.Core"] + (extra_imports or []) + emitted_mods
         extra_open_block = "".join(f"open {o}\n" for o in (extra_opens or []))
         agg_src = (
             hdr
@@ -155,6 +162,7 @@ def emit_stage_sharded(
             + "open OxI\n"
             + "open Kepler.Nli.Engines.OxCompact (vec6 CBox6)\n"
             + "open Kepler.Nli.Engines.LpCompact\n"
+            + "open Kepler.Nli.Engines.FlatJet56\n"
             + extra_open_block
             + "\nset_option autoImplicit false\n"
             + "set_option maxRecDepth 200000\n"

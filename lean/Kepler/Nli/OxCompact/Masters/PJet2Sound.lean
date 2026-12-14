@@ -658,6 +658,66 @@ private theorem fold_polyTermNodes (c : OxI.QR) (monIdx accIdx : Nat)
       idxGetG_cons_top fadd (fmul :: fc :: acc)
     simpa [List.length_cons, Nat.add_assoc] using htop
 
+private theorem fold_polyTermsNodes :
+    ∀ (terms : List (OxI.QR × Nat)) (accIdx : Nat) (fAcc : (Fin 2 → ℝ) → ℝ)
+      (acc : List ((Fin 2 → ℝ) → ℝ))
+      (mons : List ((Fin 2 → ℝ) → ℝ)),
+      terms.length = mons.length →
+      idxGetG acc accIdx = some fAcc →
+      accIdx < acc.length →
+      (∀ (k : Nat) (h1 : k < terms.length) (h2 : k < mons.length),
+        terms[k].2 < acc.length ∧ idxGetG acc terms[k].2 = some mons[k]) →
+      ∃ (more : List ((Fin 2 → ℝ) → ℝ)) (fOut : (Fin 2 → ℝ) → ℝ),
+        FoldI evalOxFun2I (polyTermsNodes terms accIdx acc.length).1 acc = some (more ++ acc) ∧
+        more.length = (polyTermsNodes terms accIdx acc.length).1.length ∧
+        (polyTermsNodes terms accIdx acc.length).2 < (more ++ acc).length ∧
+        idxGetG (more ++ acc) (polyTermsNodes terms accIdx acc.length).2 = some fOut ∧
+        (∀ x, fOut x = fAcc x + ((terms.zip mons).foldl (fun s p => s + p.2 x * (qrToQ p.1.1 : ℝ)) 0))
+  | [], accIdx, fAcc, acc, [], _, hacc, hacc_lt, _ =>
+      ⟨[], fAcc, rfl, rfl, hacc_lt, hacc, fun x => by simp⟩
+  | (c, m) :: rest, accIdx, fAcc, acc, fm :: mrest, hlen, hacc, hacc_lt, hmons => by
+      have hm0 := hmons 0 (by simp) (by simp)
+      obtain ⟨m1, f1, hft1, hlm1, ha1_lt, ha1_get, hf1_eq⟩ :=
+        fold_polyTermNodes c m accIdx fm fAcc acc hm0.2 hacc hm0.1 hacc_lt
+      set acc1 := m1 ++ acc
+      set a1 := (polyTermNodes c m accIdx acc.length).2
+      have hlen1 : acc1.length = acc.length + (polyTermNodes c m accIdx acc.length).1.length := by
+        simp [acc1, hlm1]; omega
+      have hmons1 : ∀ (k : Nat) (h1 : k < rest.length) (h2 : k < mrest.length),
+          rest[k].2 < acc1.length ∧ idxGetG acc1 rest[k].2 = some mrest[k] := by
+        intro k h1 h2
+        have hk := hmons (k + 1) (by simp; omega) (by simp; omega)
+        simp only [List.getElem_cons_succ] at hk
+        refine ⟨by simp [acc1]; omega, ?_⟩
+        rw [show acc1 = m1 ++ acc from rfl, idxGetG_append m1 acc _ hk.1]
+        exact hk.2
+      obtain ⟨m2, fOut, hft2, hlm2, ha2_lt, ha2_get, hf2_eq⟩ :=
+        fold_polyTermsNodes rest a1 f1 acc1 mrest (by simp at hlen; exact hlen) ha1_get ha1_lt hmons1
+      refine ⟨m2 ++ m1, fOut, ?_, ?_, ?_, ?_, ?_⟩
+      · simp only [polyTermsNodes]
+        rw [← hlen1]
+        have hch := fold_append_chain hft1 hft2
+        simpa [acc1, List.append_assoc] using hch
+      · simp only [polyTermsNodes, List.length_append, hlm2, hlm1, ← hlen1, a1]; omega
+      · simp only [polyTermsNodes, ← hlen1]
+        simpa [acc1, List.append_assoc] using ha2_lt
+      · simp only [polyTermsNodes, ← hlen1]
+        simpa [acc1, List.append_assoc] using ha2_get
+      · intro x
+        rw [hf2_eq x, hf1_eq x]
+        have hfold_shift : ∀ (l : List ((OxI.QR × Nat) × ((Fin 2 → ℝ) → ℝ))) (s0 : ℝ),
+            l.foldl (fun s p => s + p.2 x * (qrToQ p.1.1 : ℝ)) s0 =
+              s0 + l.foldl (fun s p => s + p.2 x * (qrToQ p.1.1 : ℝ)) 0 := by
+          intro l; induction l with
+          | nil => intro s0; simp
+          | cons hd tl ih =>
+            intro s0; simp only [List.foldl_cons, zero_add]
+            rw [ih, ih (hd.2 x * (qrToQ hd.1.1 : ℝ))]; ring
+        simp only [List.zip_cons_cons, List.foldl_cons, zero_add]
+        rw [hfold_shift (rest.zip mrest) (fm x * (qrToQ c : ℝ))]; ring
+  | [], _, _, _, _ :: _, hlen, _, _, _ => by simp at hlen
+  | _ :: _, _, _, _, [], hlen, _, _, _ => by simp at hlen
+
 private theorem fold_poly2DSubTail (p : Poly2D) (accOx : Nat)
     (fOx : (Fin 2 → ℝ) → ℝ) (acc : List ((Fin 2 → ℝ) → ℝ))
     (hlen : 50 ≤ acc.length) (haccOx_lt : accOx < acc.length)
@@ -669,43 +729,59 @@ private theorem fold_poly2DSubTail (p : Poly2D) (accOx : Nat)
       (∀ x, f x = fOx x - evalPoly2D p (x 0) (x 1)) := by
   unfold poly2DSubTail
   set B := acc.length
-  let fm1 : (Fin 2 → ℝ) → ℝ := fun _ => (qrToQ p.m1 : ℝ)
-  let fu1 : (Fin 2 → ℝ) → ℝ := fun x => x 0 - fm1 x
-  let fm4 : (Fin 2 → ℝ) → ℝ := fun _ => (qrToQ p.m4 : ℝ)
-  let fu4 : (Fin 2 → ℝ) → ℝ := fun x => x 1 - fm4 x
-  let fu1_2 : (Fin 2 → ℝ) → ℝ := fun x => fu1 x * fu1 x
-  let fu1u4 : (Fin 2 → ℝ) → ℝ := fun x => fu1 x * fu4 x
-  let fu4_2 : (Fin 2 → ℝ) → ℝ := fun x => fu4 x * fu4 x
-  let fu1_3 : (Fin 2 → ℝ) → ℝ := fun x => fu1_2 x * fu1 x
+  let fm1    : (Fin 2 → ℝ) → ℝ := fun _ => (qrToQ p.m1 : ℝ)
+  let fu1    : (Fin 2 → ℝ) → ℝ := fun x => x 0 - fm1 x
+  let fm4    : (Fin 2 → ℝ) → ℝ := fun _ => (qrToQ p.m4 : ℝ)
+  let fu4    : (Fin 2 → ℝ) → ℝ := fun x => x 1 - fm4 x
+  let fu1_2  : (Fin 2 → ℝ) → ℝ := fun x => fu1 x * fu1 x
+  let fu1u4  : (Fin 2 → ℝ) → ℝ := fun x => fu1 x * fu4 x
+  let fu4_2  : (Fin 2 → ℝ) → ℝ := fun x => fu4 x * fu4 x
+  let fu1_3  : (Fin 2 → ℝ) → ℝ := fun x => fu1_2 x * fu1 x
   let fu12u4 : (Fin 2 → ℝ) → ℝ := fun x => fu1_2 x * fu4 x
   let fu1u42 : (Fin 2 → ℝ) → ℝ := fun x => fu1 x * fu4_2 x
-  let fu4_3 : (Fin 2 → ℝ) → ℝ := fun x => fu4_2 x * fu4 x
-  let fc00 : (Fin 2 → ℝ) → ℝ := fun _ => (qrToQ p.c00 : ℝ)
-  let setupAcc : List ((Fin 2 → ℝ) → ℝ) :=
-    [fc00, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc
+  let fu4_3  : (Fin 2 → ℝ) → ℝ := fun x => fu4_2 x * fu4 x
+  let fu1_4  : (Fin 2 → ℝ) → ℝ := fun x => fu1_3 x * fu1 x
+  let fu13u4 : (Fin 2 → ℝ) → ℝ := fun x => fu1_3 x * fu4 x
+  let fu12u42 : (Fin 2 → ℝ) → ℝ := fun x => fu1_2 x * fu4_2 x
+  let fu1u43 : (Fin 2 → ℝ) → ℝ := fun x => fu1 x * fu4_3 x
+  let fu4_4  : (Fin 2 → ℝ) → ℝ := fun x => fu4_3 x * fu4 x
+  let fu1_5  : (Fin 2 → ℝ) → ℝ := fun x => fu1_4 x * fu1 x
+  let fu14u4 : (Fin 2 → ℝ) → ℝ := fun x => fu1_4 x * fu4 x
+  let fu13u42 : (Fin 2 → ℝ) → ℝ := fun x => fu1_3 x * fu4_2 x
+  let fu12u43 : (Fin 2 → ℝ) → ℝ := fun x => fu1_2 x * fu4_3 x
+  let fu1u44 : (Fin 2 → ℝ) → ℝ := fun x => fu1 x * fu4_4 x
+  let fu4_5  : (Fin 2 → ℝ) → ℝ := fun x => fu4_4 x * fu4 x
+  let fc00   : (Fin 2 → ℝ) → ℝ := fun _ => (qrToQ p.c00 : ℝ)
+  let setupList : List ((Fin 2 → ℝ) → ℝ) :=
+    [fc00, fu4_5, fu1u44, fu12u43, fu13u42, fu14u4, fu1_5,
+     fu4_4, fu1u43, fu12u42, fu13u4, fu1_4,
+     fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1]
+  let setupAcc : List ((Fin 2 → ℝ) → ℝ) := setupList ++ acc
+  have stepAt : ∀ (l : List ((Fin 2 → ℝ) → ℝ)) (k : Nat), k < l.length →
+      idxGetG (l ++ acc) (acc.length + k) = idxGetG l k := by
+    intro l k hk
+    unfold idxGetG
+    have hsub : (l ++ acc).length - 1 - (acc.length + k) = l.length - 1 - k := by simp; omega
+    rw [hsub]; clear hsub
+    have hnth : ∀ (l : List ((Fin 2 → ℝ) → ℝ)) (m : Nat), m < l.length →
+        nthOptG (l ++ acc) m = nthOptG l m := by
+      intro l; induction l with
+      | nil => intro m hm; simp at hm
+      | cons a as ih =>
+        intro m hm; cases m with
+        | zero => rfl
+        | succ m' => exact ih m' (by simp at hm; omega)
+    exact hnth l (l.length - 1 - k) (by omega)
   have hsetup : FoldI evalOxFun2I
       [mkc_2 p.m1, mk2_2 3 0 B, mkc_2 p.m4, mk2_2 3 3 (B + 2),
        mk2_2 4 (B + 1) (B + 1), mk2_2 4 (B + 1) (B + 3), mk2_2 4 (B + 3) (B + 3),
        mk2_2 4 (B + 4) (B + 1), mk2_2 4 (B + 4) (B + 3), mk2_2 4 (B + 1) (B + 6),
-       mk2_2 4 (B + 6) (B + 3), mkc_2 p.c00] acc = some setupAcc := by
-    have stepAt : ∀ (l : List ((Fin 2 → ℝ) → ℝ)) (k : Nat), k < l.length →
-        idxGetG (l ++ acc) (acc.length + k) = idxGetG l k := by
-      intro l k hk
-      unfold idxGetG
-      have hsub : (l ++ acc).length - 1 - (acc.length + k) = l.length - 1 - k := by
-        simp; omega
-      rw [hsub]
-      clear hsub
-      have hnth : ∀ (l : List ((Fin 2 → ℝ) → ℝ)) (m : Nat), m < l.length →
-          nthOptG (l ++ acc) m = nthOptG l m := by
-        intro l; induction l with
-        | nil => intro m hm; simp at hm
-        | cons a as ih =>
-          intro m hm
-          cases m with
-          | zero => rfl
-          | succ m' => exact ih m' (by simp at hm; omega)
-      exact hnth l (l.length - 1 - k) (by omega)
+       mk2_2 4 (B + 6) (B + 3),
+       mk2_2 4 (B + 7) (B + 1), mk2_2 4 (B + 7) (B + 3), mk2_2 4 (B + 4) (B + 6),
+       mk2_2 4 (B + 1) (B + 10), mk2_2 4 (B + 10) (B + 3),
+       mk2_2 4 (B + 11) (B + 1), mk2_2 4 (B + 11) (B + 3), mk2_2 4 (B + 7) (B + 6),
+       mk2_2 4 (B + 4) (B + 10), mk2_2 4 (B + 1) (B + 15), mk2_2 4 (B + 15) (B + 3),
+       mkc_2 p.c00] acc = some setupAcc := by
     have s0 : evalOxFun2I acc (mkc_2 p.m1) = some fm1 := rfl
     have s1 : evalOxFun2I (fm1 :: acc) (mk2_2 3 0 B) = some fu1 := by
       simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]
@@ -717,151 +793,108 @@ private theorem fold_poly2DSubTail (p : Poly2D) (accOx : Nat)
           idxGetG_append [fm4, fu1, fm1] acc 3 (by omega), hy3,
           stepAt [fm4, fu1, fm1] 2 (by simp)]; rfl
     have s4 : evalOxFun2I ([fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 1) (B + 1)) = some fu1_2 := by
-      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]
-      rw [stepAt [fu4, fm4, fu1, fm1] 1 (by simp)]; rfl
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 1 (by simp)]; rfl
     have s5 : evalOxFun2I ([fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 1) (B + 3)) = some fu1u4 := by
-      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]
-      rw [stepAt _ 1 (by simp), stepAt _ 3 (by simp)]; rfl
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 1 (by simp), stepAt _ 3 (by simp)]; rfl
     have s6 : evalOxFun2I ([fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 3) (B + 3)) = some fu4_2 := by
-      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]
-      rw [stepAt _ 3 (by simp)]; rfl
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 3 (by simp)]; rfl
     have s7 : evalOxFun2I ([fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 4) (B + 1)) = some fu1_3 := by
-      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]
-      rw [stepAt _ 4 (by simp), stepAt _ 1 (by simp)]; rfl
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 4 (by simp), stepAt _ 1 (by simp)]; rfl
     have s8 : evalOxFun2I ([fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 4) (B + 3)) = some fu12u4 := by
-      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]
-      rw [stepAt _ 4 (by simp), stepAt _ 3 (by simp)]; rfl
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 4 (by simp), stepAt _ 3 (by simp)]; rfl
     have s9 : evalOxFun2I ([fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 1) (B + 6)) = some fu1u42 := by
-      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]
-      rw [stepAt _ 1 (by simp), stepAt _ 6 (by simp)]; rfl
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 1 (by simp), stepAt _ 6 (by simp)]; rfl
     have s10 : evalOxFun2I ([fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 6) (B + 3)) = some fu4_3 := by
-      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]
-      rw [stepAt _ 6 (by simp), stepAt _ 3 (by simp)]; rfl
-    have s11 : evalOxFun2I ([fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mkc_2 p.c00) = some fc00 := rfl
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 6 (by simp), stepAt _ 3 (by simp)]; rfl
+    have s11 : evalOxFun2I ([fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 7) (B + 1)) = some fu1_4 := by
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 7 (by simp), stepAt _ 1 (by simp)]; rfl
+    have s12 : evalOxFun2I ([fu1_4, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 7) (B + 3)) = some fu13u4 := by
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 7 (by simp), stepAt _ 3 (by simp)]; rfl
+    have s13 : evalOxFun2I ([fu13u4, fu1_4, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 4) (B + 6)) = some fu12u42 := by
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 4 (by simp), stepAt _ 6 (by simp)]; rfl
+    have s14 : evalOxFun2I ([fu12u42, fu13u4, fu1_4, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 1) (B + 10)) = some fu1u43 := by
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 1 (by simp), stepAt _ 10 (by simp)]; rfl
+    have s15 : evalOxFun2I ([fu1u43, fu12u42, fu13u4, fu1_4, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 10) (B + 3)) = some fu4_4 := by
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 10 (by simp), stepAt _ 3 (by simp)]; rfl
+    have s16 : evalOxFun2I ([fu4_4, fu1u43, fu12u42, fu13u4, fu1_4, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 11) (B + 1)) = some fu1_5 := by
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 11 (by simp), stepAt _ 1 (by simp)]; rfl
+    have s17 : evalOxFun2I ([fu1_5, fu4_4, fu1u43, fu12u42, fu13u4, fu1_4, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 11) (B + 3)) = some fu14u4 := by
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 11 (by simp), stepAt _ 3 (by simp)]; rfl
+    have s18 : evalOxFun2I ([fu14u4, fu1_5, fu4_4, fu1u43, fu12u42, fu13u4, fu1_4, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 7) (B + 6)) = some fu13u42 := by
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 7 (by simp), stepAt _ 6 (by simp)]; rfl
+    have s19 : evalOxFun2I ([fu13u42, fu14u4, fu1_5, fu4_4, fu1u43, fu12u42, fu13u4, fu1_4, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 4) (B + 10)) = some fu12u43 := by
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 4 (by simp), stepAt _ 10 (by simp)]; rfl
+    have s20 : evalOxFun2I ([fu12u43, fu13u42, fu14u4, fu1_5, fu4_4, fu1u43, fu12u42, fu13u4, fu1_4, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 1) (B + 15)) = some fu1u44 := by
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 1 (by simp), stepAt _ 15 (by simp)]; rfl
+    have s21 : evalOxFun2I ([fu1u44, fu12u43, fu13u42, fu14u4, fu1_5, fu4_4, fu1u43, fu12u42, fu13u4, fu1_4, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mk2_2 4 (B + 15) (B + 3)) = some fu4_5 := by
+      simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [stepAt _ 15 (by simp), stepAt _ 3 (by simp)]; rfl
+    have s22 : evalOxFun2I ([fu4_5, fu1u44, fu12u43, fu13u42, fu14u4, fu1_5, fu4_4, fu1u43, fu12u42, fu13u4, fu1_4, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc) (mkc_2 p.c00) = some fc00 := rfl
     exact fold_cons_eq s0 (fold_cons_eq s1 (fold_cons_eq s2 (fold_cons_eq s3
       (fold_cons_eq s4 (fold_cons_eq s5 (fold_cons_eq s6 (fold_cons_eq s7
-      (fold_cons_eq s8 (fold_cons_eq s9 (fold_cons_eq s10 (fold_cons_eq s11 rfl)))))))))))
-  -- Index helper on setupAcc
-  have hlenS : setupAcc.length = B + 12 := by simp [setupAcc, B]
-  have getS : ∀ (k : Nat) (hk : k < 12),
-      idxGetG setupAcc (B + k) =
-        idxGetG [fc00, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] k := by
-    intro k hk
-    unfold setupAcc idxGetG
-    have : ([fc00, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc).length - 1 - (B + k) = 11 - k := by
-      simp [B]; omega
-    rw [this]
-    have h12 : ([fc00, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] : List _).length - 1 - k = 11 - k := by
-      simp
-    rw [h12]
-    interval_cases k <;> rfl
-  -- Chain the 9 monomial term blocks cleanly!
-  have h1 : idxGetG setupAcc (B + 1) = some fu1 := getS 1 (by decide)
-  have h3 : idxGetG setupAcc (B + 3) = some fu4 := getS 3 (by decide)
-  have h4 : idxGetG setupAcc (B + 4) = some fu1_2 := getS 4 (by decide)
-  have h5 : idxGetG setupAcc (B + 5) = some fu1u4 := getS 5 (by decide)
-  have h6 : idxGetG setupAcc (B + 6) = some fu4_2 := getS 6 (by decide)
-  have h7 : idxGetG setupAcc (B + 7) = some fu1_3 := getS 7 (by decide)
-  have h8 : idxGetG setupAcc (B + 8) = some fu12u4 := getS 8 (by decide)
-  have h9 : idxGetG setupAcc (B + 9) = some fu1u42 := getS 9 (by decide)
-  have h10 : idxGetG setupAcc (B + 10) = some fu4_3 := getS 10 (by decide)
-  have h11 : idxGetG setupAcc (B + 11) = some fc00 := getS 11 (by decide)
+      (fold_cons_eq s8 (fold_cons_eq s9 (fold_cons_eq s10 (fold_cons_eq s11
+      (fold_cons_eq s12 (fold_cons_eq s13 (fold_cons_eq s14 (fold_cons_eq s15
+      (fold_cons_eq s16 (fold_cons_eq s17 (fold_cons_eq s18 (fold_cons_eq s19
+      (fold_cons_eq s20 (fold_cons_eq s21 (fold_cons_eq s22 rfl))))))))))))))))))))))
+  have hlenS : setupAcc.length = B + 23 := by simp [setupAcc, setupList, B]
+  have getS : ∀ (k : Nat) (hk : k < 23), idxGetG setupAcc (B + k) = idxGetG setupList k := by
+    intro k hk; exact stepAt setupList k (by simpa [setupList] using hk)
   have hoxS : idxGetG setupAcc accOx = some fOx := by
-    rw [show setupAcc = [fc00, fu4_3, fu1u42, fu12u4, fu1_3, fu4_2, fu1u4, fu1_2, fu4, fm4, fu1, fm1] ++ acc from rfl,
-        idxGetG_append _ acc accOx haccOx_lt]; exact hox
-  -- Step t1..t9 (explicit `a1..a9` so zero `_` placeholder ambiguity!)
-  obtain ⟨m1, f1, hft1, hlm1, ha1_lt, ha1_get, hf1_eq⟩ :=
-    fold_polyTermNodes p.c10 (B + 1) (B + 11) fu1 fc00 setupAcc h1 h11 (by omega) (by omega)
-  set A1 := m1 ++ setupAcc
-  set a1 := (polyTermNodes p.c10 (B + 1) (B + 11) (B + 12)).2
-  have hlenA1 : A1.length = B + 12 + (polyTermNodes p.c10 (B + 1) (B + 11) (B + 12)).1.length := by
-    simp only [A1, List.length_append, hlm1, hlenS]; omega
-  have hft1' : FoldI evalOxFun2I (polyTermNodes p.c10 (B + 1) (B + 11) (B + 12)).1 setupAcc = some A1 := by
-    simpa [hlenS] using hft1
-  have ha1_get' : idxGetG A1 a1 = some f1 := by simpa [hlenS, a1] using ha1_get
-  have ha1_lt' : a1 < A1.length := by simpa [hlenS, a1] using ha1_lt
-  obtain ⟨m2, f2, hft2, hlm2, ha2_lt, ha2_get, hf2_eq⟩ :=
-    fold_polyTermNodes p.c01 (B + 3) a1 fu4 f1 A1 (by rw [idxGetG_append m1 setupAcc _ (by omega)]; exact h3) ha1_get' (by simp [A1]; omega) ha1_lt'
-  set A2 := m2 ++ A1
-  set a2 := (polyTermNodes p.c01 (B + 3) a1 A1.length).2
-  have hlenA2 : A2.length = A1.length + (polyTermNodes p.c01 (B + 3) a1 A1.length).1.length := by simp only [A2, List.length_append, hlm2]; omega
-  obtain ⟨m3, f3, hft3, hlm3, ha3_lt, ha3_get, hf3_eq⟩ :=
-    fold_polyTermNodes p.c20 (B + 4) a2 fu1_2 f2 A2 (by rw [idxGetG_append m2 A1 _ (by simp [A1]; omega), idxGetG_append m1 setupAcc _ (by omega)]; exact h4) ha2_get (by simp [A2, A1]; omega) ha2_lt
-  set A3 := m3 ++ A2
-  set a3 := (polyTermNodes p.c20 (B + 4) a2 A2.length).2
-  have hlenA3 : A3.length = A2.length + (polyTermNodes p.c20 (B + 4) a2 A2.length).1.length := by simp only [A3, List.length_append, hlm3]; omega
-  obtain ⟨m4, f4, hft4, hlm4, ha4_lt, ha4_get, hf4_eq⟩ :=
-    fold_polyTermNodes p.c11 (B + 5) a3 fu1u4 f3 A3 (by rw [idxGetG_append m3 A2 _ (by simp [A2, A1]; omega), idxGetG_append m2 A1 _ (by simp [A1]; omega), idxGetG_append m1 setupAcc _ (by omega)]; exact h5) ha3_get (by simp [A3, A2, A1]; omega) ha3_lt
-  set A4 := m4 ++ A3
-  set a4 := (polyTermNodes p.c11 (B + 5) a3 A3.length).2
-  have hlenA4 : A4.length = A3.length + (polyTermNodes p.c11 (B + 5) a3 A3.length).1.length := by simp only [A4, List.length_append, hlm4]; omega
-  obtain ⟨m5, f5, hft5, hlm5, ha5_lt, ha5_get, hf5_eq⟩ :=
-    fold_polyTermNodes p.c02 (B + 6) a4 fu4_2 f4 A4 (by rw [idxGetG_append m4 A3 _ (by simp [A3, A2, A1]; omega), idxGetG_append m3 A2 _ (by simp [A2, A1]; omega), idxGetG_append m2 A1 _ (by simp [A1]; omega), idxGetG_append m1 setupAcc _ (by omega)]; exact h6) ha4_get (by simp [A4, A3, A2, A1]; omega) ha4_lt
-  set A5 := m5 ++ A4
-  set a5 := (polyTermNodes p.c02 (B + 6) a4 A4.length).2
-  have hlenA5 : A5.length = A4.length + (polyTermNodes p.c02 (B + 6) a4 A4.length).1.length := by simp only [A5, List.length_append, hlm5]; omega
-  obtain ⟨m6, f6, hft6, hlm6, ha6_lt, ha6_get, hf6_eq⟩ :=
-    fold_polyTermNodes p.c30 (B + 7) a5 fu1_3 f5 A5 (by rw [idxGetG_append m5 A4 _ (by simp [A4, A3, A2, A1]; omega), idxGetG_append m4 A3 _ (by simp [A3, A2, A1]; omega), idxGetG_append m3 A2 _ (by simp [A2, A1]; omega), idxGetG_append m2 A1 _ (by simp [A1]; omega), idxGetG_append m1 setupAcc _ (by omega)]; exact h7) ha5_get (by simp [A5, A4, A3, A2, A1]; omega) ha5_lt
-  set A6 := m6 ++ A5
-  set a6 := (polyTermNodes p.c30 (B + 7) a5 A5.length).2
-  have hlenA6 : A6.length = A5.length + (polyTermNodes p.c30 (B + 7) a5 A5.length).1.length := by simp only [A6, List.length_append, hlm6]; omega
-  obtain ⟨m7, f7, hft7, hlm7, ha7_lt, ha7_get, hf7_eq⟩ :=
-    fold_polyTermNodes p.c21 (B + 8) a6 fu12u4 f6 A6 (by rw [idxGetG_append m6 A5 _ (by simp [A5, A4, A3, A2, A1]; omega), idxGetG_append m5 A4 _ (by simp [A4, A3, A2, A1]; omega), idxGetG_append m4 A3 _ (by simp [A3, A2, A1]; omega), idxGetG_append m3 A2 _ (by simp [A2, A1]; omega), idxGetG_append m2 A1 _ (by simp [A1]; omega), idxGetG_append m1 setupAcc _ (by omega)]; exact h8) ha6_get (by simp [A6, A5, A4, A3, A2, A1]; omega) ha6_lt
-  set A7 := m7 ++ A6
-  set a7 := (polyTermNodes p.c21 (B + 8) a6 A6.length).2
-  have hlenA7 : A7.length = A6.length + (polyTermNodes p.c21 (B + 8) a6 A6.length).1.length := by simp only [A7, List.length_append, hlm7]; omega
-  obtain ⟨m8, f8, hft8, hlm8, ha8_lt, ha8_get, hf8_eq⟩ :=
-    fold_polyTermNodes p.c12 (B + 9) a7 fu1u42 f7 A7 (by rw [idxGetG_append m7 A6 _ (by simp [A6, A5, A4, A3, A2, A1]; omega), idxGetG_append m6 A5 _ (by simp [A5, A4, A3, A2, A1]; omega), idxGetG_append m5 A4 _ (by simp [A4, A3, A2, A1]; omega), idxGetG_append m4 A3 _ (by simp [A3, A2, A1]; omega), idxGetG_append m3 A2 _ (by simp [A2, A1]; omega), idxGetG_append m2 A1 _ (by simp [A1]; omega), idxGetG_append m1 setupAcc _ (by omega)]; exact h9) ha7_get (by simp [A7, A6, A5, A4, A3, A2, A1]; omega) ha7_lt
-  set A8 := m8 ++ A7
-  set a8 := (polyTermNodes p.c12 (B + 9) a7 A7.length).2
-  have hlenA8 : A8.length = A7.length + (polyTermNodes p.c12 (B + 9) a7 A7.length).1.length := by simp only [A8, List.length_append, hlm8]; omega
-  obtain ⟨m9, f9, hft9, hlm9, ha9_lt, ha9_get, hf9_eq⟩ :=
-    fold_polyTermNodes p.c03 (B + 10) a8 fu4_3 f8 A8 (by rw [idxGetG_append m8 A7 _ (by simp [A7, A6, A5, A4, A3, A2, A1]; omega), idxGetG_append m7 A6 _ (by simp [A6, A5, A4, A3, A2, A1]; omega), idxGetG_append m6 A5 _ (by simp [A5, A4, A3, A2, A1]; omega), idxGetG_append m5 A4 _ (by simp [A4, A3, A2, A1]; omega), idxGetG_append m4 A3 _ (by simp [A3, A2, A1]; omega), idxGetG_append m3 A2 _ (by simp [A2, A1]; omega), idxGetG_append m2 A1 _ (by simp [A1]; omega), idxGetG_append m1 setupAcc _ (by omega)]; exact h10) ha8_get (by simp [A8, A7, A6, A5, A4, A3, A2, A1]; omega) ha8_lt
-  set A9 := m9 ++ A8
-  set a9 := (polyTermNodes p.c03 (B + 10) a8 A8.length).2
-  have hoxA9 : idxGetG A9 accOx = some fOx := by
-    have hs : accOx < setupAcc.length := by omega
-    have h1' : accOx < A1.length := by simp [A1]; omega
-    have h2' : accOx < A2.length := by simp [A2]; omega
-    have h3' : accOx < A3.length := by simp [A3]; omega
-    have h4' : accOx < A4.length := by simp [A4]; omega
-    have h5' : accOx < A5.length := by simp [A5]; omega
-    have h6' : accOx < A6.length := by simp [A6]; omega
-    have h7' : accOx < A7.length := by simp [A7]; omega
-    have h8' : accOx < A8.length := by simp [A8]; omega
-    rw [idxGetG_append m9 A8 _ h8', idxGetG_append m8 A7 _ h7', idxGetG_append m7 A6 _ h6',
-        idxGetG_append m6 A5 _ h5', idxGetG_append m5 A4 _ h4', idxGetG_append m4 A3 _ h3',
-        idxGetG_append m3 A2 _ h2', idxGetG_append m2 A1 _ h1', idxGetG_append m1 setupAcc _ hs]
-    exact hoxS
-  have hsub : evalOxFun2I A9 (mk2_2 3 accOx a9) = some (fun x => fOx x - f9 x) := by
-    simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]
-    rw [hoxA9, ha9_get]
-  -- Stitch the whole append chain
-  have hchain : FoldI evalOxFun2I
-      ([mkc_2 p.m1, mk2_2 3 0 B, mkc_2 p.m4, mk2_2 3 3 (B + 2),
-        mk2_2 4 (B + 1) (B + 1), mk2_2 4 (B + 1) (B + 3), mk2_2 4 (B + 3) (B + 3),
-        mk2_2 4 (B + 4) (B + 1), mk2_2 4 (B + 4) (B + 3), mk2_2 4 (B + 1) (B + 6),
-        mk2_2 4 (B + 6) (B + 3), mkc_2 p.c00] ++
-       (polyTermNodes p.c10 (B + 1) (B + 11) (B + 12)).1 ++
-       (polyTermNodes p.c01 (B + 3) a1 A1.length).1 ++
-       (polyTermNodes p.c20 (B + 4) a2 A2.length).1 ++
-       (polyTermNodes p.c11 (B + 5) a3 A3.length).1 ++
-       (polyTermNodes p.c02 (B + 6) a4 A4.length).1 ++
-       (polyTermNodes p.c30 (B + 7) a5 A5.length).1 ++
-       (polyTermNodes p.c21 (B + 8) a6 A6.length).1 ++
-       (polyTermNodes p.c12 (B + 9) a7 A7.length).1 ++
-       (polyTermNodes p.c03 (B + 10) a8 A8.length).1 ++
-       [mk2_2 3 accOx a9]) acc = some ((fun x => fOx x - f9 x) :: A9) := by
-    exact fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain
-      (fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain
-      (fold_append_chain (fold_append_chain hsetup hft1') hft2) hft3) hft4) hft5)
-      hft6) hft7) hft8) hft9) (fold_cons_eq hsub rfl)
-  refine ⟨fun x => fOx x - f9 x, A9, ?_, ?_⟩
-  · simpa only [B, a1, a2, a3, a4, a5, a6, a7, a8, a9, hlenA1, hlenA2, hlenA3, hlenA4, hlenA5, hlenA6, hlenA7, hlenA8] using hchain
-  · intro x
-    dsimp only
-    rw [hf9_eq, hf8_eq, hf7_eq, hf6_eq, hf5_eq, hf4_eq, hf3_eq, hf2_eq, hf1_eq]
-    dsimp only [fc00, fu1, fu4, fm1, fm4, fu1_2, fu1u4, fu4_2, fu1_3, fu12u4, fu1u42, fu4_3, evalPoly2D]
+    rw [show setupAcc = setupList ++ acc from rfl, idxGetG_append _ acc accOx haccOx_lt]; exact hox
+  let terms : List (OxI.QR × Nat) := [
+    (p.c10, B+1),  (p.c01, B+3),
+    (p.c20, B+4),  (p.c11, B+5),  (p.c02, B+6),
+    (p.c30, B+7),  (p.c21, B+8),  (p.c12, B+9),  (p.c03, B+10),
+    (p.c40, B+11), (p.c31, B+12), (p.c22, B+13), (p.c13, B+14), (p.c04, B+15),
+    (p.c50, B+16), (p.c41, B+17), (p.c32, B+18), (p.c23, B+19), (p.c14, B+20), (p.c05, B+21)
+  ]
+  let mons : List ((Fin 2 → ℝ) → ℝ) := [
+    fu1, fu4,
+    fu1_2, fu1u4, fu4_2,
+    fu1_3, fu12u4, fu1u42, fu4_3,
+    fu1_4, fu13u4, fu12u42, fu1u43, fu4_4,
+    fu1_5, fu14u4, fu13u42, fu12u43, fu1u44, fu4_5
+  ]
+  have hmons : ∀ (k : Nat) (h1 : k < terms.length) (h2 : k < mons.length),
+      terms[k].2 < setupAcc.length ∧ idxGetG setupAcc terms[k].2 = some mons[k] := by
+    intro k h1 _
+    simp only [terms, List.length_cons, List.length_nil] at h1
+    interval_cases k <;> simp only [terms, mons, List.getElem_cons_zero, List.getElem_cons_succ] <;>
+      first | exact ⟨by omega, getS 1 (by decide)⟩ | exact ⟨by omega, getS 3 (by decide)⟩ |
+              exact ⟨by omega, getS 4 (by decide)⟩ | exact ⟨by omega, getS 5 (by decide)⟩ |
+              exact ⟨by omega, getS 6 (by decide)⟩ | exact ⟨by omega, getS 7 (by decide)⟩ |
+              exact ⟨by omega, getS 8 (by decide)⟩ | exact ⟨by omega, getS 9 (by decide)⟩ |
+              exact ⟨by omega, getS 10 (by decide)⟩ | exact ⟨by omega, getS 11 (by decide)⟩ |
+              exact ⟨by omega, getS 12 (by decide)⟩ | exact ⟨by omega, getS 13 (by decide)⟩ |
+              exact ⟨by omega, getS 14 (by decide)⟩ | exact ⟨by omega, getS 15 (by decide)⟩ |
+              exact ⟨by omega, getS 16 (by decide)⟩ | exact ⟨by omega, getS 17 (by decide)⟩ |
+              exact ⟨by omega, getS 18 (by decide)⟩ | exact ⟨by omega, getS 19 (by decide)⟩ |
+              exact ⟨by omega, getS 20 (by decide)⟩ | exact ⟨by omega, getS 21 (by decide)⟩
+  obtain ⟨mAll, fPoly, hftAll, _, haFinal_lt, haFinal_get, hfPoly_eq⟩ :=
+    fold_polyTermsNodes terms (B + 22) fc00 setupAcc mons rfl (getS 22 (by decide)) (by omega) hmons
+  set AFinal := mAll ++ setupAcc
+  set aFinal := (polyTermsNodes terms (B + 22) (B + 23)).2
+  have hftAll' : FoldI evalOxFun2I (polyTermsNodes terms (B + 22) (B + 23)).1 setupAcc = some AFinal := by
+    simpa [hlenS] using hftAll
+  have haFinal_get' : idxGetG AFinal aFinal = some fPoly := by simpa [hlenS, aFinal] using haFinal_get
+  have hoxFinal : idxGetG AFinal accOx = some fOx := by
+    rw [idxGetG_append mAll setupAcc accOx (by omega)]; exact hoxS
+  have hsub : evalOxFun2I AFinal (mk2_2 3 accOx aFinal) = some (fun x => fOx x - fPoly x) := by
+    simp only [evalOxFun2I, evalOxFun2, tNNode, mk2_2]; rw [hoxFinal, haFinal_get']
+  have hsubFold : FoldI evalOxFun2I [mk2_2 3 accOx aFinal] AFinal =
+      some ((fun x => fOx x - fPoly x) :: AFinal) := fold_cons_eq hsub rfl
+  have hchain := fold_append_chain (fold_append_chain hsetup hftAll') hsubFold
+  refine ⟨fun x => fOx x - fPoly x, AFinal, ?_, fun x => ?_⟩
+  · simpa only [B, terms, aFinal] using hchain
+  · dsimp only
+    congr 1
+    rw [hfPoly_eq x]
+    simp only [terms, mons, List.zip_cons_cons, List.zip_nil_left, List.foldl_cons, List.foldl_nil,
+      fc00, fu1_5, fu14u4, fu13u42, fu12u43, fu1u44, fu4_5,
+      fu1_4, fu13u4, fu12u42, fu1u43, fu4_4,
+      fu1_3, fu12u4, fu1u42, fu4_3,
+      fu1_2, fu1u4, fu4_2, fu1, fu4, fm1, fm4, evalPoly2D]
+    generalize x 0 - (qrToQ p.m1 : ℝ) = u1
+    generalize x 1 - (qrToQ p.m4 : ℝ) = u4
     ring
 
 /-- Symbolic evaluation of `mkOxCorner2DNodes`: evaluates to
@@ -1177,18 +1210,21 @@ theorem mkOxCorner2DNodes_vocab (cfg : Poly2DCfg) (sig : Nat) (s0 s1 s2 s3 : OxI
   · exact ha _ _ _ _ _ _ _ _ nd h
   · exact ha _ _ _ _ _ _ _ _ nd h
   · exact ha _ _ _ _ _ _ _ _ nd h
-  · unfold poly2DSubTail at h; simp only [List.mem_append] at h
-    rcases h with ((((((((((h|h)|h)|h)|h)|h)|h)|h)|h)|h)|h)
-    · simp [mkc_2, mk2_2] at h; rcases h with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> (dsimp only; decide)
-    · exact hp _ _ _ _ nd h
-    · exact hp _ _ _ _ nd h
-    · exact hp _ _ _ _ nd h
-    · exact hp _ _ _ _ nd h
-    · exact hp _ _ _ _ nd h
-    · exact hp _ _ _ _ nd h
-    · exact hp _ _ _ _ nd h
-    · exact hp _ _ _ _ nd h
-    · exact hp _ _ _ _ nd h
+  · have hps : ∀ (terms : List (OxI.QR × Nat)) (accIdx curBase : Nat) (nd : OxI.NNode 2),
+        nd ∈ (polyTermsNodes terms accIdx curBase).1 → nd.op ≤ 7 ∨ nd.op = 11 := by
+      intro terms; induction terms with
+      | nil => intro _ _ nd h; simp [polyTermsNodes] at h
+      | cons hd tl ih =>
+        intro accIdx curBase nd h
+        simp only [polyTermsNodes, List.mem_append] at h
+        rcases h with h | h
+        · exact hp hd.1 hd.2 accIdx curBase nd h
+        · exact ih _ _ nd h
+    unfold poly2DSubTail at h; simp only [List.mem_append] at h
+    rcases h with (h | h) | h
+    · simp [mkc_2, mk2_2] at h
+      rcases h with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> (dsimp only; decide)
+    · exact hps _ _ _ nd h
     · simp [mk2_2] at h; subst h; dsimp only; decide
 
 /-! ## 4. 2D leaf, batch, tree, and master corner theorem `oxCorner2D_gt_poly` -/

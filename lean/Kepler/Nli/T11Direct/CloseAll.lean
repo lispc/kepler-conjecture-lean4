@@ -32,16 +32,12 @@ export Kepler.Nli.T11Direct.CloseA2b1 (
   mainEstimate_4010906068_proved
   mainEstimate_5026777310a_proved
   mainEstimate_5541487347_proved
-  mainEstimate_4680581274_2x_proved
   mainEstimate_9563139965_f_proved
   mainEstimate_3603097872_proved
   mainEstimate_6833979866_proved
   mainEstimate_9563139965_e_proved
   mainEstimate_2445657182_proved
   mainEstimate_9096461391_proved
-  mainEstimate_5708641738_proved
-  mainEstimate_1586903463_proved
-  mainEstimate_5429238960_proved
 )
 
 -- Batch A2b2 (3)

@@ -13,6 +13,7 @@ Kepler.Nli.Tier1Diet.LpTaumClose — Wave D4 L2+ replacements for the 6 early LP
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
 import Kepler.Nli.Tier1Diet.LpDisjExtSound
+import Kepler.Nli.Engines.FlatJet56.Sound
 import Kepler.Nli.Tier1Diet.LpPolyClose
 import Kepler.Nli.Tier1Diet.L2Lp_1611.Pin0
 import Kepler.Nli.Tier1Diet.L2Lp_1611.Pin1
@@ -45,6 +46,7 @@ open Kepler.Assembly (delta234X lpIneqStatement_087 lpIneqStatement_088 lpIneqSt
   lpIneqStatement_112 lpIneqStatement_124 lpIneqStatement_125)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
+open Kepler.Nli.Engines.FlatJet56
 open Kepler.Nli.Tier1Diet.LpDisjExtSound
 
 /-! ## 1. `LP1611600345x_proved` (`lpIneqStatement_109`) -/
@@ -150,7 +152,7 @@ theorem LP1611600345x_proved : lpIneqStatement_109 := by
     have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
       unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
     -- Pin y5 -> 2
-    have hp0 := cleanDeriv_pos_of_treeL2Plus 1 false ⟨(0 : Int), 0⟩ none L2Lp_1611.box_Pin0 [] L2Lp_1611.tree_Pin0
+    have hp0 := cleanDeriv_pos_of_treeFlat56 1 false ⟨(0 : Int), 0⟩ none L2Lp_1611.box_Pin0 [] L2Lp_1611.tree_Pin0
       (fun x hx i => by
         have hi := hx i; fin_cases i <;>
           (dsimp [L2Lp_1611.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
@@ -169,7 +171,7 @@ theorem LP1611600345x_proved : lpIneqStatement_109 := by
     have hstep5 : taum y1 y2 y3 y4 2 y6 ≤ taum y1 y2 y3 y4 y5 y6 := by
       simpa using hmono5 ⟨by norm_num, by norm_num⟩ h5 h5.1
     -- Pin y6 -> 2
-    have hp1 := cleanDeriv_pos_of_treeL2Plus 2 false ⟨(0 : Int), 0⟩ none L2Lp_1611.box_Pin1 [] L2Lp_1611.tree_Pin1
+    have hp1 := cleanDeriv_pos_of_treeFlat56 2 false ⟨(0 : Int), 0⟩ none L2Lp_1611.box_Pin1 [] L2Lp_1611.tree_Pin1
       (fun x hx i => by
         have hi := hx i; fin_cases i <;>
           (dsimp [L2Lp_1611.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
@@ -188,7 +190,7 @@ theorem LP1611600345x_proved : lpIneqStatement_109 := by
     have hstep6 : taum y1 y2 y3 y4 2 2 ≤ taum y1 y2 y3 y4 2 y6 := by
       simpa using hmono6 ⟨by norm_num, by norm_num⟩ h6 h6.1
     -- MainCert on y5=y6=2, y3 <= y2
-    have hmain := eulerTaum_pos_of_treeL2Plus_lax ⟨(0 : Int), 0⟩ ⟨(4011 : Int), 9999⟩
+    have hmain := eulerTaum_pos_of_treeFlat56_lax ⟨(0 : Int), 0⟩ ⟨(4011 : Int), 9999⟩
       (vec6 ⟨(0 : Int), 0⟩ ⟨(-27 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)
       none L2Lp_1611.box_MainCert [(2, 1)] L2Lp_1611.tree_MainCert lp1611_cond
       (fun x hx => by obtain ⟨ha, hb, hc, hd, he, hf⟩ := lp1611_main_coords hx; rw [hf]; exact upsX_pos_of_tri (by linarith) (by linarith) (by norm_num) (by linarith) (by linarith) (by linarith))
@@ -246,7 +248,7 @@ theorem LP3296257235_proved : lpIneqStatement_088 := by
   have ha : (qrToQ ⟨(313 : Int), 499⟩ : ℝ) = 313 / 500 := by
     unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
   -- Pin y4 -> 2
-  have hp0 := cleanDeriv_pos_of_treeL2Plus 0 false ⟨(313 : Int), 499⟩ none L2Lp_3296.box_Pin0 [] L2Lp_3296.tree_Pin0
+  have hp0 := cleanDeriv_pos_of_treeFlat56 0 false ⟨(313 : Int), 499⟩ none L2Lp_3296.box_Pin0 [] L2Lp_3296.tree_Pin0
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
         (dsimp [L2Lp_3296.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
@@ -265,7 +267,7 @@ theorem LP3296257235_proved : lpIneqStatement_088 := by
   have hstep4 : taum y1 y2 y3 2 y5 y6 + (313 / 500) * dihY y1 y2 y3 2 y5 y6 ≤
       taum y1 y2 y3 y4 y5 y6 + (313 / 500) * dihY y1 y2 y3 y4 y5 y6 := hmono4 ⟨by norm_num, by norm_num⟩ h4 h4.1
   -- MainCert on y4=2 with wing symmetry (y2,y5) <-> (y3,y6)
-  have hmain := eulerTaum_pos_of_treeL2Plus ⟨(313 : Int), 499⟩ ⟨(-77 : Int), 99⟩
+  have hmain := eulerTaum_pos_of_treeFlat56 ⟨(313 : Int), 499⟩ ⟨(-77 : Int), 99⟩
     (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)
     none L2Lp_3296.box_MainCert [(1, 2)] L2Lp_3296.tree_MainCert (lpDeltaCond_of_sub252 lp3296_main_sub252)
     (fun x hx => by have hb := lp3296_main_sub252 x hx; exact upsX_pos_of_tri (by linarith [(hb 0).1]) (by linarith [(hb 1).1]) (by linarith [(hb 5).1]) (by linarith [(hb 0).1, (hb 1).1, (hb 5).2]) (by linarith [(hb 0).2, (hb 1).1, (hb 5).1]) (by linarith [(hb 0).1, (hb 1).2, (hb 5).1]))
@@ -409,7 +411,7 @@ theorem LP5429228381_proved : lpIneqStatement_112 := by
     have hd234_indep : ∀ s t : ℝ, yOfX (delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) y1 y2 y3 y4 s t =
         yOfX (delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) y1 y2 y3 y4 y5 y6 := fun _ _ => rfl
     -- Pin y5 -> 2
-    have hp0 := cleanDeriv_pos_of_treeL2Plus 1 false ⟨(0 : Int), 0⟩ none L2Lp_5429.box_Pin0 [] L2Lp_5429.tree_Pin0
+    have hp0 := cleanDeriv_pos_of_treeFlat56 1 false ⟨(0 : Int), 0⟩ none L2Lp_5429.box_Pin0 [] L2Lp_5429.tree_Pin0
       (fun x hx i => by
         have hi := hx i; fin_cases i <;>
           (dsimp [L2Lp_5429.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
@@ -428,7 +430,7 @@ theorem LP5429228381_proved : lpIneqStatement_112 := by
     have hstep5 : taum y1 y2 y3 y4 2 y6 ≤ taum y1 y2 y3 y4 y5 y6 := by
       simpa using hmono5 ⟨by norm_num, by norm_num⟩ h5 h5.1
     -- Pin y6 -> 2
-    have hp1 := cleanDeriv_pos_of_treeL2Plus 2 false ⟨(0 : Int), 0⟩ none L2Lp_5429.box_Pin1 [] L2Lp_5429.tree_Pin1
+    have hp1 := cleanDeriv_pos_of_treeFlat56 2 false ⟨(0 : Int), 0⟩ none L2Lp_5429.box_Pin1 [] L2Lp_5429.tree_Pin1
       (fun x hx i => by
         have hi := hx i; fin_cases i <;>
           (dsimp [L2Lp_5429.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
@@ -447,7 +449,7 @@ theorem LP5429228381_proved : lpIneqStatement_112 := by
     have hstep6 : taum y1 y2 y3 y4 2 2 ≤ taum y1 y2 y3 y4 2 y6 := by
       simpa using hmono6 ⟨by norm_num, by norm_num⟩ h6 h6.1
     -- MainCert on y5=y6=2 with wing symmetry (y2 <-> y3)
-    have hmain := disjD234Lt_eulerTaum_of_treeL2Plus_lax ⟨(98 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(7 : Int), 99⟩
+    have hmain := disjD234Lt_eulerTaum_of_treeFlat56_lax ⟨(98 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(7 : Int), 99⟩
       (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)
       none L2Lp_5429.box_MainCert [(1, 2)] L2Lp_5429.tree_MainCert lp5429_cond
       (fun x hx _ => by obtain ⟨ha, hb, hc, hd, he, hf⟩ := lp5429_main_coords hx; rw [hf]; exact upsX_pos_of_tri (by linarith) (by linarith) (by norm_num) (by linarith) (by linarith) (by linarith))
@@ -517,7 +519,7 @@ theorem LP8519146937_proved : lpIneqStatement_087 := by
   have ha : (qrToQ ⟨(-259 : Int), 999⟩ : ℝ) = -(259 / 1000 : ℝ) := by
     unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
   -- Pin y5 -> 2
-  have hp0 := cleanDeriv_pos_of_treeL2Plus 1 false ⟨(-259 : Int), 999⟩ none L2Lp_8519.box_Pin0 [] L2Lp_8519.tree_Pin0
+  have hp0 := cleanDeriv_pos_of_treeFlat56 1 false ⟨(-259 : Int), 999⟩ none L2Lp_8519.box_Pin0 [] L2Lp_8519.tree_Pin0
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
         (dsimp [L2Lp_8519.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
@@ -535,7 +537,7 @@ theorem LP8519146937_proved : lpIneqStatement_087 := by
       simpa [cleanDerivTarget, ha, vec6] using hp0 (vec6 y1 y2 y3 y4 c y6) hmem (by simp) trivial)
   have hstep5 := hmono5 ⟨by norm_num, by norm_num⟩ h5 h5.1
   -- Pin y6 -> 2
-  have hp1 := cleanDeriv_pos_of_treeL2Plus 2 false ⟨(-259 : Int), 999⟩ none L2Lp_8519.box_Pin1 [] L2Lp_8519.tree_Pin1
+  have hp1 := cleanDeriv_pos_of_treeFlat56 2 false ⟨(-259 : Int), 999⟩ none L2Lp_8519.box_Pin1 [] L2Lp_8519.tree_Pin1
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
         (dsimp [L2Lp_8519.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
@@ -553,7 +555,7 @@ theorem LP8519146937_proved : lpIneqStatement_087 := by
       simpa [cleanDerivTarget, ha, vec6] using hp1 (vec6 y1 y2 y3 y4 2 c) hmem (by simp) trivial)
   have hstep6 := hmono6 ⟨by norm_num, by norm_num⟩ h6 h6.1
   -- MainCert on y5=y6=2 with (y2 <= y3) wing symmetry
-  have hmain := eulerTaum_pos_of_treeL2Plus ⟨(-259 : Int), 999⟩ ⟨(8 : Int), 24⟩
+  have hmain := eulerTaum_pos_of_treeFlat56 ⟨(-259 : Int), 999⟩ ⟨(8 : Int), 24⟩
     (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)
     none L2Lp_8519.box_MainCert [(1, 2)] L2Lp_8519.tree_MainCert (lpDeltaCond_of_sub252 lp8519_main_sub252)
     (fun x hx => by have hb := lp8519_main_sub252 x hx; exact upsX_pos_of_tri (by linarith [(hb 0).1]) (by linarith [(hb 1).1]) (by linarith [(hb 5).1]) (by linarith [(hb 0).1, (hb 1).1, (hb 5).2]) (by linarith [(hb 0).2, (hb 1).1, (hb 5).1]) (by linarith [(hb 0).1, (hb 1).2, (hb 5).1]))
@@ -606,7 +608,7 @@ theorem LP4652969746_1_proved : lpIneqStatement_125 := by
   have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
     unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
   -- Pin y4 -> 21771/10000
-  have hp0 := cleanDeriv_pos_of_treeL2Plus 0 false ⟨(0 : Int), 0⟩ none L2Lp_4652_1.box_Pin0 [] L2Lp_4652_1.tree_Pin0
+  have hp0 := cleanDeriv_pos_of_treeFlat56 0 false ⟨(0 : Int), 0⟩ none L2Lp_4652_1.box_Pin0 [] L2Lp_4652_1.tree_Pin0
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
         (dsimp [L2Lp_4652_1.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
@@ -625,7 +627,7 @@ theorem LP4652969746_1_proved : lpIneqStatement_125 := by
   have hstep4 : taum y1 y2 y3 (21771 / 10000) y5 y6 ≤ taum y1 y2 y3 y4 y5 y6 := by
     simpa using hmono4 ⟨by norm_num, by norm_num⟩ h4 h4.1
   -- Pin y5 -> 2
-  have hp1 := cleanDeriv_pos_of_treeL2Plus 1 false ⟨(0 : Int), 0⟩ none L2Lp_4652_1.box_Pin1 [] L2Lp_4652_1.tree_Pin1
+  have hp1 := cleanDeriv_pos_of_treeFlat56 1 false ⟨(0 : Int), 0⟩ none L2Lp_4652_1.box_Pin1 [] L2Lp_4652_1.tree_Pin1
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
         (dsimp [L2Lp_4652_1.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
@@ -644,7 +646,7 @@ theorem LP4652969746_1_proved : lpIneqStatement_125 := by
   have hstep5 : taum y1 y2 y3 (21771 / 10000) 2 y6 ≤ taum y1 y2 y3 (21771 / 10000) y5 y6 := by
     simpa using hmono5 ⟨by norm_num, by norm_num⟩ h5 h5.1
   -- Pin y6 -> 2
-  have hp2 := cleanDeriv_pos_of_treeL2Plus 2 false ⟨(0 : Int), 0⟩ none L2Lp_4652_1.box_Pin2 [] L2Lp_4652_1.tree_Pin2
+  have hp2 := cleanDeriv_pos_of_treeFlat56 2 false ⟨(0 : Int), 0⟩ none L2Lp_4652_1.box_Pin2 [] L2Lp_4652_1.tree_Pin2
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
         (dsimp [L2Lp_4652_1.box_Pin2, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
@@ -663,7 +665,7 @@ theorem LP4652969746_1_proved : lpIneqStatement_125 := by
   have hstep6 : taum y1 y2 y3 (21771 / 10000) 2 2 ≤ taum y1 y2 y3 (21771 / 10000) 2 y6 := by
     simpa using hmono6 ⟨by norm_num, by norm_num⟩ h6 h6.1
   -- MainCert on y4=21771/10000, y5=y6=2 with wing symmetry (y2 <= y3)
-  have hmain := eulerTaum_pos_of_treeL2Plus ⟨(0 : Int), 0⟩ ⟨(-1 : Int), 24⟩
+  have hmain := eulerTaum_pos_of_treeFlat56 ⟨(0 : Int), 0⟩ ⟨(-1 : Int), 24⟩
     (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)
     none L2Lp_4652_1.box_MainCert [(1, 2)] L2Lp_4652_1.tree_MainCert (lpDeltaCond_of_sub252 lp4652_1_main_sub252)
     (fun x hx => by have hb := lp4652_1_main_sub252 x hx; exact upsX_pos_of_tri (by linarith [(hb 0).1]) (by linarith [(hb 1).1]) (by linarith [(hb 5).1]) (by linarith [(hb 0).1, (hb 1).1, (hb 5).2]) (by linarith [(hb 0).2, (hb 1).1, (hb 5).1]) (by linarith [(hb 0).1, (hb 1).2, (hb 5).1]))
@@ -716,7 +718,7 @@ theorem LP4652969746_2_proved : lpIneqStatement_124 := by
   have ha : (qrToQ ⟨(-39 : Int), 124⟩ : ℝ) = -(39 / 125 : ℝ) := by
     unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
   -- Pin y5 -> 2
-  have hp0 := cleanDeriv_pos_of_treeL2Plus 1 false ⟨(-39 : Int), 124⟩ none L2Lp_4652_2.box_Pin0 [] L2Lp_4652_2.tree_Pin0
+  have hp0 := cleanDeriv_pos_of_treeFlat56 1 false ⟨(-39 : Int), 124⟩ none L2Lp_4652_2.box_Pin0 [] L2Lp_4652_2.tree_Pin0
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
         (dsimp [L2Lp_4652_2.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
@@ -734,7 +736,7 @@ theorem LP4652969746_2_proved : lpIneqStatement_124 := by
       simpa [cleanDerivTarget, ha, vec6] using hp0 (vec6 y1 y2 y3 y4 c y6) hmem (by simp) trivial)
   have hstep5 := hmono5 ⟨by norm_num, by norm_num⟩ h5 h5.1
   -- Pin y6 -> 2
-  have hp1 := cleanDeriv_pos_of_treeL2Plus 2 false ⟨(-39 : Int), 124⟩ none L2Lp_4652_2.box_Pin1 [] L2Lp_4652_2.tree_Pin1
+  have hp1 := cleanDeriv_pos_of_treeFlat56 2 false ⟨(-39 : Int), 124⟩ none L2Lp_4652_2.box_Pin1 [] L2Lp_4652_2.tree_Pin1
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
         (dsimp [L2Lp_4652_2.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
@@ -752,7 +754,7 @@ theorem LP4652969746_2_proved : lpIneqStatement_124 := by
       simpa [cleanDerivTarget, ha, vec6] using hp1 (vec6 y1 y2 y3 y4 2 c) hmem (by simp) trivial)
   have hstep6 := hmono6 ⟨by norm_num, by norm_num⟩ h6 h6.1
   -- MainCert on y5=y6=2 with wing symmetry (y2 <= y3)
-  have hmain := eulerTaum_pos_of_treeL2Plus ⟨(-39 : Int), 124⟩ ⟨(38407 : Int), 99999⟩
+  have hmain := eulerTaum_pos_of_treeFlat56 ⟨(-39 : Int), 124⟩ ⟨(38407 : Int), 99999⟩
     (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)
     none L2Lp_4652_2.box_MainCert [(1, 2)] L2Lp_4652_2.tree_MainCert (lpDeltaCond_of_sub252 lp4652_2_main_sub252)
     (fun x hx => by have hb := lp4652_2_main_sub252 x hx; exact upsX_pos_of_tri (by linarith [(hb 0).1]) (by linarith [(hb 1).1]) (by linarith [(hb 5).1]) (by linarith [(hb 0).1, (hb 1).1, (hb 5).2]) (by linarith [(hb 0).2, (hb 1).1, (hb 5).1]) (by linarith [(hb 0).1, (hb 1).2, (hb 5).1]))
