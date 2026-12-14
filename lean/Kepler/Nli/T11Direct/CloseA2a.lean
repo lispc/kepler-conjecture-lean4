@@ -23,7 +23,6 @@ set_option maxHeartbeats 1600000
 namespace Kepler.Nli.T11Direct.CloseA2a
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR.toQ toQ_lt)
 open Kepler.Nli.T11Direct.K2Core
 open Kepler.Nli.T11Direct.K2Align
 open Kepler.Nli.T11Direct.PadeMatan
@@ -50,7 +49,7 @@ theorem checkTree_sound_tags {d : Nat} (mkDag : Nat → SqHint → List CNode) (
     dsimp only [checkTree] at hchk
     rw [Bool.and_eq_true] at hchk
     have hlt : cqrToR (hi j) < cqrToR (lo i) :=
-      (Rat.cast_lt (K := ℝ)).mpr ((toQ_lt (toQR (hi j)) (toQR (lo i))).mp hchk.2)
+      cqr_lt_iff hchk.2
     have hi_le := (hx i).1
     have hj_le := (hx j).2
     have hij : x i ≤ x j := by
@@ -84,12 +83,10 @@ theorem checkTree_sound_tags {d : Nat} (mkDag : Nat → SqHint → List CNode) (
           have h2 : j = ⟨2, h2d⟩ := Fin.ext hj2
           rw [h1, h2]; exact hsym.2 h1d h2d
     linarith
-  | leaf tag cqL wqL sq =>
+  | leaf tag _ _ sq =>
     dsimp only [checkTree] at hchk
     dsimp only [treeTagsOK] at htags
-    rw [Bool.and_eq_true] at hchk
-    exact ⟨tag, sq, htags, fun v vs hpt => coreLeaf_pos lo hi (listToVec cqL) (listToVec wqL)
-      (mkDag tag sq) hchk.1 hchk.2 x hx hpt⟩
+    exact ⟨tag, sq, htags, fun v vs hpt => coreLeaf_pos lo hi (mkDag tag sq) hchk x hx hpt⟩
   | split axis mid l r ihl ihr =>
     dsimp only [checkTree] at hchk
     dsimp only [treeTagsOK] at htags
@@ -205,7 +202,7 @@ private theorem dpade1_pos_at {y1 y2 y3 s : ℝ}
     obtain ⟨tag, sq, htg, hpos⟩ := checkTree_sound_tags mk7796Poly1Dag4D .ord23
       Cert7796Poly1V2.rootLo Cert7796Poly1V2.rootHi Cert7796Poly1V2.tree (fun tg => tg == 0 || tg == 2)
       Cert7796Poly1V2.cert_ok poly1V2_tags ![y1, y2, y3, s]
-      (by intro i; fin_cases i <;> (dsimp [Cert7796Poly1V2.rootLo, Cert7796Poly1V2.rootHi, cqrToR, toQR, QR.toQ]; constructor <;> norm_num <;> linarith))
+      (by intro i; fin_cases i <;> (dsimp [Cert7796Poly1V2.rootLo, Cert7796Poly1V2.rootHi, cqrToR]; constructor <;> norm_num <;> linarith))
       (by intro _ _; exact h23)
     obtain ⟨rs, hev⟩ := eval_mk7796Poly1Dag4D tag sq y1 y2 y3 s
     have hcert := hpos _ rs hev
@@ -230,7 +227,7 @@ private theorem dpade1_pos_at {y1 y2 y3 s : ℝ}
     obtain ⟨tag, sq, htg, hpos⟩ := checkTree_sound_tags mk7796Poly2Dag4D .none
       Cert7796Poly2V2.rootLo Cert7796Poly2V2.rootHi Cert7796Poly2V2.tree (fun tg => tg == 0 || tg == 2)
       Cert7796Poly2V2.cert_ok poly2V2_tags ![y1, u2, u3, s]
-      (by intro i; fin_cases i <;> (dsimp [Cert7796Poly2V2.rootLo, Cert7796Poly2V2.rootHi, cqrToR, toQR, QR.toQ]; constructor <;> norm_num <;> linarith))
+      (by intro i; fin_cases i <;> (dsimp [Cert7796Poly2V2.rootLo, Cert7796Poly2V2.rootHi, cqrToR]; constructor <;> norm_num <;> linarith))
       trivial
     obtain ⟨rs, hev⟩ := eval_mk7796Poly2Dag4D tag sq y1 u2 u3 s
     have hcert := hpos _ rs hev
@@ -388,7 +385,7 @@ private theorem mainEstimate_7796879304_ord {y1 y2 y3 y4 : ℝ}
       (mkPade1Dag3D ⟨⟨56, 24⟩, ⟨-31, 49⟩, ⟨27, 49⟩, ⟨27, 49⟩⟩ ⟨⟨597, 2499⟩, ⟨-7, 99⟩, ⟨-1, 99⟩, ⟨-1, 99⟩⟩)
       .ord23 Cert7796StripB.rootLo Cert7796StripB.rootHi Cert7796StripB.tree (fun tg => tg == 0)
       Cert7796StripB.cert_ok stripB_tags ![y1, y2, y3]
-      (by intro i; fin_cases i <;> (dsimp [Cert7796StripB.rootLo, Cert7796StripB.rootHi, cqrToR, toQR, QR.toQ]; constructor <;> norm_num <;> linarith))
+      (by intro i; fin_cases i <;> (dsimp [Cert7796StripB.rootLo, Cert7796StripB.rootHi, cqrToR]; constructor <;> norm_num <;> linarith))
       (by intro _ _; exact h23)
     simp only [beq_iff_eq] at htg; subst htg
     obtain ⟨rs, hev⟩ := eval_mkPade1Dag3D
@@ -396,9 +393,9 @@ private theorem mainEstimate_7796879304_ord {y1 y2 y3 y4 : ℝ}
       0 sq y1 y2 y3
     have hcert := hpos _ rs hev
     have hL4eq : evalAff3 ⟨⟨56, 24⟩, ⟨-31, 49⟩, ⟨27, 49⟩, ⟨27, 49⟩⟩ y1 y2 y3 = l4 := by
-      dsimp [l4]; unfold evalAff3 l4_7796 cqrToR toQR QR.toQ; norm_num; ring
+      dsimp [l4]; unfold evalAff3 l4_7796 cqrToR; norm_num; ring
     have hMueq : evalAff3 ⟨⟨597, 2499⟩, ⟨-7, 99⟩, ⟨-1, 99⟩, ⟨-1, 99⟩⟩ y1 y2 y3 = muY_t11 y1 y2 y3 := by
-      unfold evalAff3 muY_t11 cqrToR toQR QR.toQ; norm_num; ring
+      unfold evalAff3 muY_t11 cqrToR; norm_num; ring
     have hcert' : 0 < pade1X y1 y2 y3 (evalAff3 ⟨⟨56, 24⟩, ⟨-31, 49⟩, ⟨27, 49⟩, ⟨27, 49⟩⟩ y1 y2 y3 *
         evalAff3 ⟨⟨56, 24⟩, ⟨-31, 49⟩, ⟨27, 49⟩, ⟨27, 49⟩⟩ y1 y2 y3) -
         evalAff3 ⟨⟨597, 2499⟩, ⟨-7, 99⟩, ⟨-1, 99⟩, ⟨-1, 99⟩⟩ y1 y2 y3 := hcert

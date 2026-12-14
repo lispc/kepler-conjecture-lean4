@@ -20,7 +20,6 @@ set_option maxHeartbeats 1200000
 namespace Kepler.Nli.T11Direct.CloseA2b2
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR.toQ)
 open Kepler.Nli.T11Direct.K2Core
 open Kepler.Nli.T11Direct.K2Align
 open Kepler.Nli.T11Direct.T11MonoKit
@@ -86,22 +85,22 @@ theorem mainEstimate_5405130650_proved : mainEstimate_5405130650 := by
   have hD := delta_5405_pos (y5 := 2.52) (y6 := 2) h1 h2 h3 h4 ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
   have hD' : 0 < deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4)
       (cqrToR ⟨63, 24⟩ * cqrToR ⟨63, 24⟩) (cqrToR ⟨2, 0⟩ * cqrToR ⟨2, 0⟩) := by
-    have e5 : cqrToR ⟨63, 24⟩ = (2.52 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have e6 : cqrToR ⟨2, 0⟩ = (2 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+    have e5 : cqrToR ⟨63, 24⟩ = (2.52 : ℝ) := by norm_num [cqrToR]
+    have e6 : cqrToR ⟨2, 0⟩ = (2 : ℝ) := by norm_num [cqrToR]
     rw [e5, e6]; exact hD
   obtain ⟨_, sq, hpos⟩ := checkTree_sound
     (fun _ sq => mk5405Dag4D ⟨63, 24⟩ ⟨2, 0⟩ ⟨-1, 9⟩ ⟨33, 499⟩ .plain .plain .plain sq)
     .none Cert5405.rootLo Cert5405.rootHi Cert5405.tree Cert5405.cert_ok
     ![y1, y2, y3, y4]
-    (by intro i; fin_cases i <;> (dsimp [Cert5405.rootLo, Cert5405.rootHi, cqrToR, toQR, QR.toQ]; constructor <;> norm_num <;> linarith))
+    (by intro i; fin_cases i <;> (dsimp [Cert5405.rootLo, Cert5405.rootHi, cqrToR]; constructor <;> norm_num <;> linarith))
     trivial
   obtain ⟨rs, hev⟩ := eval_mk5405Dag4D ⟨63, 24⟩ ⟨2, 0⟩ ⟨-1, 9⟩ ⟨33, 499⟩ .plain .plain .plain sq
     y1 y2 y3 y4 (by linarith) (by linarith) (by linarith) hD' trivial trivial trivial
   have hcert := hpos _ rs hev
-  have e5 : cqrToR ⟨63, 24⟩ = (2.52 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-  have e6 : cqrToR ⟨2, 0⟩ = (2 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-  have ec4 : cqrToR ⟨-1, 9⟩ = (-0.1 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-  have eth : cqrToR ⟨33, 499⟩ = (0.066 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+  have e5 : cqrToR ⟨63, 24⟩ = (2.52 : ℝ) := by norm_num [cqrToR]
+  have e6 : cqrToR ⟨2, 0⟩ = (2 : ℝ) := by norm_num [cqrToR]
+  have ec4 : cqrToR ⟨-1, 9⟩ = (-0.1 : ℝ) := by norm_num [cqrToR]
+  have eth : cqrToR ⟨33, 499⟩ = (0.066 : ℝ) := by norm_num [cqrToR]
   rw [e5, e6, ec4, eth] at hcert
   linarith
 
@@ -172,7 +171,7 @@ private theorem mainEstimate_2314572187_ord {y1 y2 y3 y4 : ℝ}
   obtain ⟨tag, sq, hpos⟩ := checkTree_sound mk2314Dag4D .ord23
     Cert2314.rootLo Cert2314.rootHi Cert2314.tree Cert2314.cert_ok
     ![y1, y2, y3, t]
-    (by intro i; fin_cases i <;> (dsimp [Cert2314.rootLo, Cert2314.rootHi, cqrToR, toQR, QR.toQ]; constructor <;> norm_num <;> linarith))
+    (by intro i; fin_cases i <;> (dsimp [Cert2314.rootLo, Cert2314.rootHi, cqrToR]; constructor <;> norm_num <;> linarith))
     (by intro _ _; exact h23)
   cases tag with
   | zero =>

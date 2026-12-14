@@ -22,7 +22,6 @@ set_option maxHeartbeats 1200000
 namespace Kepler.Nli.T11Direct.T11MonoKit
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR.toQ)
 open Kepler.Nli.T11Direct.BernBoxCore (Poly unitBox)
 open Kepler.Nli.T11Direct.BernBoxSound
 open Kepler.Nli.T11Direct.MonoPolyCerts
@@ -946,8 +945,8 @@ theorem taum_eq_sqrt_mul_tauResidualX_252 {y2 y3 y4 : ℝ}
   have h1 : (0 : ℝ) < 2.52 := by norm_num
   have h4eq : (4 : ℝ) = 2 * 2 := by norm_num
   have hD' : 0 < deltaX (2.52 * 2.52) (y2 * y2) (y3 * y3) (y4 * y4) (2 * 2) (2 * 2) := by rwa [← h4eq]
-  rw [← Kepler.Text.TaylorSecond.NLI6.Has1Family.taumX4Atn_eq_taum h1 hy2 hy3 hD']
-  unfold Kepler.Text.TaylorSecond.NLI6.Has1Family.taumX4Atn tauResidualX_t11
+  rw [← Kepler.Nli.T11Direct.K2Flat56Sound.taumX4Atn_eq_taum h1 hy2 hy3 hD']
+  unfold Kepler.Nli.T11Direct.K2Flat56Sound.taumX4Atn tauResidualX_t11
     rotate2_t11 rotate3_t11 rhazimXDivSqrtdeltaPosbranch_t11 dihXDivSqrtdeltaPosbranch_t11
   -- Express each `Real.arctan (-d4 / (2*y*√Δ))` via `matan_t11 (4*x*Δ / d4^2)`!
   set D := deltaX (2.52 * 2.52) (y2 * y2) (y3 * y3) (y4 * y4) 4 4

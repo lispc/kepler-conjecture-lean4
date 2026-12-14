@@ -13,7 +13,7 @@ Also proves:
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
 import Kepler.Text.LocalAuto1
-import Kepler.Nli.Has140.Has140MonoKit
+import Kepler.Nli.T11Direct.K2Flat56Arith
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
@@ -150,10 +150,9 @@ theorem rhoICD_eq_cLy (y : ℝ) :
 
 theorem rhoICD_nonneg {y : ℝ} (hy : 2 ≤ y) : 0 ≤ rhoICD_t11 y := by
   rw [rhoICD_eq_cLy]
-  have hc := Kepler.Nli.Has140.cLy_bounds.1
+  have hc : (0 : ℝ) < const1 := Kepler.Nli.T11Direct.K2Flat56Sound.const1_pos
   have h2 : 0 ≤ (const1 * (25 / 13 : ℝ)) * (y - 2) := by
     have : 0 ≤ y - 2 := by linarith
-    have : (0 : ℝ) ≤ const1 * (25 / 13 : ℝ) := by linarith
     positivity
   linarith
 

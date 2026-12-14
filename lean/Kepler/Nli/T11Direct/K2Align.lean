@@ -1,24 +1,22 @@
 /-
-Kepler.Nli.T11Direct.K2Align — lane `t11-direct-20-close-w1` (2026-12-10).
+Kepler.Nli.T11Direct.K2Align — Unified `Flat56` Soundness & Alignment Bridge for `T11Direct`.
 
-Universal `d`-dimensional soundness & DAG alignment bridge connecting the
-strictly zero-Mathlib `K2Core` checker (`d = 3` and `d = 4`) to
-`PackedFuseSymK2` + `checkNLI_of_packedCheckK2` + `PadeMatan`:
-1. Polymorphic `{d : Nat}` homomorphism `K2Core` → `Wt0Jet`/`Packed` (`coreLeaf_pos`).
-2. Formal `QInterval.mem` proofs for all 5 tag-7 literals (including `litPi4 = π/4`).
-3. Universal `checkTree_sound` for top-down guillotine cover trees with symmetry
-   pruning and arbitrary disjunctive DAG tags.
-4. Modular relative-offset `FoldC` alignment lemmas for `pushAff3`, `pushDelta`,
-   `pushD4`, `pushRho`, `pushDih` (plain & Möbius `π/4`), `pushTaumFromSD`,
-   `mkTaum3DDag`, `mk5405Dag4D`, `mk2314Dag4D`, `mkPade1Dag3D`,
-   `mk7796Poly1Dag4D`, and `mk7796Poly2Dag4D`.
+Connects the strictly zero-Mathlib `Flat56`-backed `K2Core` checker (`d = 3, 4, 5`) directly
+to `K2Flat56Sound` (`k2EvalRootFlat56_sound`, `k2SlackOk56_pos`) with ZERO direct OR transitive
+imports of `Kepler.Text.TaylorSecond.*` or `Kepler.Text.TaylorCert.*`!
+
+Exports:
+1. `cqrToR`, `cqr_lt_iff`, `valLit`, `evalPt`, `FoldC`, `coreLeaf_pos`.
+2. Universal `checkTree_sound` for top-down guillotine cover trees with symmetry pruning.
+3. Modular relative-offset `FoldC` alignment lemmas for `pushAff3`, `pushDelta`, `pushD4`,
+   `pushRho`, `pushDih` (plain & Möbius `π/4`), `pushTaumFromSD`, `mkTaum3DDag`,
+   `mk5405Dag4D`, `mk2314Dag4D`, `mkPade1Dag3D`, `mk7796Poly1Dag4D`, `mk7796Poly2Dag4D`.
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
 import Kepler.Nli.T11Direct.K2Core
 import Kepler.Nli.T11Direct.PadeMatan
-import Kepler.Nli.Has140.Has140MonoKit
-import Kepler.Text.TaylorCert.PackedToNLI6TermK2
+import Kepler.Nli.T11Direct.K2Flat56Sound
 
 set_option autoImplicit false
 set_option maxRecDepth 400000
@@ -29,454 +27,29 @@ namespace Kepler.Nli.T11Direct.K2Align
 open Kepler.Text
 open Kepler.Nli.T11Direct.K2Core
 open Kepler.Nli.T11Direct.PadeMatan
-open Kepler.Text.TaylorSecond
-open Kepler.Text.TaylorSecond.Wt0Jet
-  (QR QI dZero dOne dTwo dZeroI dCst QR.toQ toQ_le toQ_lt toQ_mul toQ_add toQ_sub toQ_neg toQ_dZero)
-open Kepler.Text.TaylorSecond.NLI6
-open Kepler.Text.TaylorSecond.NLI6.LP829Family
-open Kepler.Text.TaylorSecond.NLI6.Has1Family
-open Kepler.Text.TaylorCert.Packed
-open Kepler.Text.TaylorCert.S1Trace (coversJet coversJet_refl s1TagOK)
-open Kepler.Text.TaylorCert.NliKit (litSJet mkCtx nliBox)
-
-/-! ## 1. Polymorphic `{d : Nat}` embedding `K2Core` → `Wt0Jet` / `Packed` -/
-
-def toQR (x : CQR) : QR := ⟨x.n, x.d⟩
-def toQI (I : CQI) : QI := ⟨toQR I.lo, toQR I.hi⟩
-def toPInt (x : CPInt) : PInt := ⟨x.n⟩
-def toPQI (I : CPQI) : PQI := ⟨toPInt I.lo, toPInt I.hi⟩
-
-def toPJet {d : Nat} (X : CPJet d) : PJet d :=
-  ⟨toPQI X.v, fun i => toPQI (X.g i), fun i j => toPQI (X.e i j)⟩
-
-noncomputable def cqrToR (x : CQR) : ℝ := ((toQR x).toQ : ℝ)
-
-def litQI : Nat → QI
-  | 0 => (toPQI litPi2).toQI
-  | 1 => (toPQI litSol0).toQI
-  | 2 => (toPQI litCLy).toQI
-  | 3 => (toPQI litOnePlusC1Pi).toQI
-  | 4 => (toPQI litPi4).toQI
-  | _ => dZeroI
-
-def litJet (d k : Nat) : Jet d := NLI6.dCst (litQI k)
-
-def toNNode (d : Nat) (nd : CNode) : NNode d :=
-  ⟨nd.op, nd.a, nd.b, toQR nd.p0, toQR nd.p1, toQR nd.p2, toQR nd.p3, 0, 0,
-    if nd.op = 7 then litJet d nd.a else dZeroJet d⟩
-
-private theorem toQR_add (a b : CQR) : toQR (a.add b) = (toQR a).add (toQR b) := rfl
-private theorem toQR_le (a b : CQR) : a.le b = (toQR a).le (toQR b) := rfl
-private theorem toPInt_le (a b : CPInt) : a.le b = (toPInt a).le (toPInt b) := rfl
-private theorem toPInt_add (a b : CPInt) : toPInt (a.add b) = (toPInt a).add (toPInt b) := rfl
-private theorem toPInt_sub (a b : CPInt) : toPInt (a.sub b) = (toPInt a).sub (toPInt b) := rfl
-private theorem toPInt_neg (a : CPInt) : toPInt a.neg = (toPInt a).neg := rfl
-private theorem toPInt_mulUp (a b : CPInt) : toPInt (a.mulUp b) = (toPInt a).mulUp (toPInt b) := rfl
-private theorem toPQI_add (I J : CPQI) : toPQI (I.add J) = (toPQI I).add (toPQI J) := rfl
-private theorem toPQI_mul (I J : CPQI) : toPQI (I.mul J) = (toPQI I).mul (toPQI J) := rfl
-
-private theorem toQR_inv (a : CQR) : toQR a.inv = (toQR a).inv := by
-  unfold CQR.inv QR.inv toQR; split_ifs <;> rfl
-
-private theorem toQR_max (a b : CQR) : toQR (a.max b) = QR.max (toQR a) (toQR b) := by
-  unfold CQR.max QR.max; rw [toQR_le]; split_ifs <;> rfl
-
-private theorem toQR_min (a b : CQR) : toQR (a.min b) = QR.min (toQR a) (toQR b) := by
-  unfold CQR.min QR.min; rw [toQR_le]; split_ifs <;> rfl
-
-private theorem toQI_mul (I J : CQI) : toQI (I.mul J) = (toQI I).mul (toQI J) := by
-  unfold CQI.mul QI.mul toQI; simp only [toQR_min, toQR_max]; rfl
-
-private theorem toQI_inv (I : CQI) : toQI I.inv = (toQI I).inv := by
-  unfold CQI.inv QI.inv toQI; simp only [toQR_min, toQR_max, toQR_inv]
-
-private theorem toQI_scale (q : CQR) (I : CQI) : toQI (CQI.scale q I) = QI.scale (toQR q) (toQI I) :=
-  toQI_mul ⟨q, q⟩ I
-
-private theorem toQI_atanR (V : CQI) : toQR (CQI.atanR V) = atanR (toQI V) := by
-  unfold CQI.atanR atanR; simp only [toQR_max]; rfl
-
-private theorem toQI_atanSqMax (V : CQI) : toQR (CQI.atanSqMax V) = atanSqMax (toQI V) := by
-  unfold CQI.atanSqMax atanSqMax; rw [← toQI_atanR]; rfl
-
-private theorem toQI_atanSqMin (V : CQI) : toQR (CQI.atanSqMin V) = atanSqMin (toQI V) := by
-  unfold CQI.atanSqMin atanSqMin
-  have hcond : (V.lo.le cZero && cZero.le V.hi) = ((toQI V).lo.le dZero && dZero.le (toQI V).hi) := rfl
-  rw [hcond]; split_ifs
-  · rfl
-  · rw [toQR_min]; rfl
-
-private theorem toQI_atanFirstRaw (V : CQI) : toQI (CQI.atanFirstRaw V) = atanFirstRaw (toQI V) := by
-  unfold CQI.atanFirstRaw atanFirstRaw
-  change ({ lo := toQR (CQR.add cOne (CQI.atanSqMax V)).inv,
-            hi := toQR (CQR.add cOne (CQI.atanSqMin V)).inv } : QI) =
-         ({ lo := (QR.add dOne (atanSqMax (toQI V))).inv,
-            hi := (QR.add dOne (atanSqMin (toQI V))).inv } : QI)
-  rw [toQR_inv, toQR_inv, toQR_add, toQR_add, toQI_atanSqMax, toQI_atanSqMin]; rfl
-
-private theorem toPInt_max (a b : CPInt) : toPInt (a.max b) = PInt.max (toPInt a) (toPInt b) := by
-  unfold CPInt.max PInt.max; rw [toPInt_le]; split_ifs <;> rfl
-
-private theorem toPInt_min (a b : CPInt) : toPInt (a.min b) = PInt.min (toPInt a) (toPInt b) := by
-  unfold CPInt.min PInt.min; rw [toPInt_le]; split_ifs <;> rfl
-
-private theorem toPInt_iabsUp (I : CPQI) : toPInt (CPQI.iabsUp I) = PInt.iabsUp (toPQI I) := by
-  unfold CPQI.iabsUp PInt.iabsUp
-  change toPInt (if I.hi.n ≤ -I.lo.n then ⟨-I.lo.n⟩ else ⟨I.hi.n⟩) =
-    if I.hi.n ≤ -I.lo.n then ⟨-I.lo.n⟩ else ⟨I.hi.n⟩
-  split_ifs <;> rfl
-
-private theorem toPQI_pack (I : CQI) : toPQI (CPQI.pack I) = packQI (toQI I) := rfl
-
-private theorem toPQI_mulS (I J : CPQI) : toPQI (I.mulS J) = (toPQI I).mulS (toPQI J) := by
-  unfold CPQI.mulS PQI.mulS toPQI toPInt cPFloor pFloor cPCeil pCeil cPS pS
-  split_ifs <;> rfl
-
-private theorem toPQI_pInv (I : CPQI) : toPQI (cPInv I) = pInv (toPQI I) := by
-  unfold cPInv pInv; rw [toPQI_pack, toQI_inv]; rfl
-
-private theorem toPQI_pInvFirst (I : CPQI) : toPQI (cPInvFirst I) = pInvFirst (toPQI I) := by
-  unfold cPInvFirst pInvFirst; rw [← toPQI_pInv]; rfl
-
-private theorem toPQI_pInvSecond (I : CPQI) : toPQI (cPInvSecond I) = pInvSecond (toPQI I) := by
-  unfold cPInvSecond pInvSecond; rw [← toPQI_pInv]; rfl
-
-private theorem toPQI_pSqFactor (V : CQI) : toPQI (cPSqFactor V) = pSqFactor (toQI V) := by
-  unfold cPSqFactor pSqFactor; rw [toPQI_pInv, toPQI_pack, toQI_scale]; rfl
-
-private theorem toPQI_pSqFactorP (W : CPQI) : toPQI (cPSqFactorP W) = pSqFactorP (toPQI W) := by
-  unfold cPSqFactorP pSqFactorP; rw [toPQI_pInv, toPQI_pack, toQI_scale]; rfl
-
-private theorem toPQI_pSqSecond (V : CQI) (W : CPQI) :
-    toPQI (cPSqSecond V W) = pSqSecond (toQI V) (toPQI W) := by
-  unfold cPSqSecond pSqSecond; rw [← toPQI_pSqFactor, ← toPQI_pSqFactorP]; rfl
-
-private theorem cPScaleTwoOK_eq (V : CQI) : cPScaleTwoOK V = pScaleTwoOK (toQI V) := by
-  unfold cPScaleTwoOK pScaleTwoOK
-  have hp : toPQI (CPQI.pack (CQI.scale cTwo V)) = packQI (QI.scale dTwo (toQI V)) := by
-    rw [toPQI_pack, toQI_scale]; rfl
-  change Wt0Jet.dInvOK (toPQI (CPQI.pack (CQI.scale cTwo V))).toQI = _
-  rw [hp]
-
-private theorem cPScaleTwoPOK_eq (W : CPQI) : cPScaleTwoPOK W = pScaleTwoPOK (toPQI W) := by
-  unfold cPScaleTwoPOK pScaleTwoPOK
-  have hp : toPQI (CPQI.pack (CQI.scale cTwo W.toCQI)) = packQI (QI.scale dTwo (toPQI W).toQI) := by
-    rw [toPQI_pack, toQI_scale]; rfl
-  change Wt0Jet.dInvOK (toPQI (CPQI.pack (CQI.scale cTwo W.toCQI))).toQI = _
-  rw [hp]
-
-private theorem toPJet_eL {d : Nat} (X : CPJet d) (i j : Fin d) :
-    toPQI (X.eL i j) = (toPJet X).eL i j := by
-  unfold CPJet.eL PJet.eL toPJet; split_ifs <;> rfl
-
-private theorem foldl_toPInt {α : Type} (l : List α) (f : α → CPInt) (g : α → PInt)
-    (hfg : ∀ a, toPInt (f a) = g a) (init : CPInt) :
-    toPInt (l.foldl (fun acc a => acc.add (f a)) init) =
-      l.foldl (fun acc a => acc.add (g a)) (toPInt init) := by
-  induction l generalizing init with
-  | nil => rfl
-  | cons a as ih =>
-    simp only [List.foldl_cons]
-    have h1 : toPInt (init.add (f a)) = (toPInt init).add (g a) := by rw [← hfg a]; rfl
-    rw [ih (init.add (f a)), h1]
-
-private theorem toPInt_cSum2 {d : Nat} (w : Fin d → CPInt) (X : CPJet d) :
-    toPInt (cSum2 w X) = pSum2 (fun i => toPInt (w i)) (toPJet X) := by
-  unfold cSum2 pSum2
-  refine foldl_toPInt (List.finRange d) _ _ (fun i => ?_) ⟨0⟩
-  change toPInt ((w i).mulUp (CPQI.iabsUp (X.g i))) = (toPInt (w i)).mulUp (PInt.iabsUp (toPQI (X.g i)))
-  rw [toPInt_mulUp, toPInt_iabsUp]
-
-private theorem toPInt_cErr {d : Nat} (w : Fin d → CPInt) (X : CPJet d) :
-    toPInt (cErr w X) = pErr (fun i => toPInt (w i)) (toPJet X) := by
-  unfold cErr pErr
-  refine foldl_toPInt (List.finRange d) _ _ (fun i => ?_) ⟨0⟩
-  have hinner : toPInt ((List.finRange d).foldl
-      (fun racc j => racc.add ((w j).mulUp (CPQI.iabsUp (X.eL i j)))) ⟨0⟩) =
-      (List.finRange d).foldl
-      (fun racc j => racc.add ((toPInt (w j)).mulUp (PInt.iabsUp ((toPJet X).eL i j)))) ⟨0⟩ :=
-    foldl_toPInt (List.finRange d) _ _ (fun j => by rw [toPInt_mulUp, toPInt_iabsUp, toPJet_eL]) ⟨0⟩
-  rw [← hinner]; rfl
-
-private theorem toPInt_cInfl {d : Nat} (w : Fin d → CPInt) (X : CPJet d) :
-    toPInt (cInfl w X) = pInfl (fun i => toPInt (w i)) (toPJet X) := by
-  unfold cInfl pInfl; rw [← toPInt_cSum2, ← toPInt_cErr]; rfl
-
-private theorem toPQI_cVB {d : Nat} (w : Fin d → CPInt) (X : CPJet d) :
-    toPQI (cVB w X) = pVB (fun i => toPInt (w i)) (toPJet X) := by
-  unfold cVB pVB; rw [← toPInt_cInfl]; rfl
-
-private theorem toPQI_cPB {d : Nat} (w : Fin d → CPInt) (X : CPJet d) (i : Fin d) :
-    toPQI (cPB w X i) = pPB (fun i => toPInt (w i)) (toPJet X) i := by
-  unfold cPB pPB
-  have hinner : toPInt ((List.finRange d).foldl
-      (fun acc k => acc.add ((w k).mulUp (CPQI.iabsUp (X.eL i k)))) ⟨0⟩) =
-      (List.finRange d).foldl
-      (fun acc k => acc.add ((toPInt (w k)).mulUp (PInt.iabsUp ((toPJet X).eL i k)))) ⟨0⟩ :=
-    foldl_toPInt (List.finRange d) _ _ (fun k => by rw [toPInt_mulUp, toPInt_iabsUp, toPJet_eL]) ⟨0⟩
-  dsimp only; rw [← hinner]; rfl
-
-private theorem toPQI_cAtanPolyP (k m : Nat) (U : CPQI) :
-    toPQI (cAtanPolyP k m U) = atanPolyP k m (toPQI U) := by
-  induction m generalizing k with
-  | zero => rfl
-  | succ m ih => simp only [cAtanPolyP, atanPolyP]; rw [← ih (k + 1)]; rfl
-
-private theorem toPInt_cAtanLoPoly (s : CPInt) : toPInt (cAtanLoPoly s) = pAtanLoPoly (toPInt s) := by
-  unfold cAtanLoPoly pAtanLoPoly
-  change (toPQI (CPQI.mul ⟨s, s⟩ (cAtanPolyP 0 10 (CPQI.mul ⟨s, s⟩ ⟨s, s⟩)))).lo = _
-  rw [toPQI_mul, toPQI_cAtanPolyP, toPQI_mul]; rfl
-
-private theorem toPInt_cAtanHiPoly (s : CPInt) : toPInt (cAtanHiPoly s) = pAtanHiPoly (toPInt s) := by
-  unfold cAtanHiPoly pAtanHiPoly
-  change (toPQI (CPQI.mul ⟨s, s⟩ (cAtanPolyP 0 9 (CPQI.mul ⟨s, s⟩ ⟨s, s⟩)))).hi = _
-  rw [toPQI_mul, toPQI_cAtanPolyP, toPQI_mul]; rfl
-
-private theorem toPInt_cAtanLoPt (q : CPInt) : toPInt (cAtanLoPt q) = pAtanLoPt (toPInt q) := by
-  unfold cAtanLoPt pAtanLoPt cAtanLoB4 pAtanLoB4
-  have hc1 : cOne.le q.toCQR = dOne.le (toPInt q).toQR := rfl
-  have hc2 : cZero.le q.toCQR = dZero.le (toPInt q).toQR := rfl
-  have hc3 : cOne.neg.le q.toCQR = (QR.neg dOne).le (toPInt q).toQR := rfl
-  rw [hc1, hc2, hc3]; split_ifs
-  · rw [toPInt_sub, toPInt_cAtanHiPoly]; rfl
-  · exact toPInt_cAtanLoPoly q
-  · rw [toPInt_neg, toPInt_cAtanHiPoly]; rfl
-  · rw [toPInt_sub, toPInt_cAtanLoPoly]; rfl
-
-private theorem toPInt_cAtanHiPt (q : CPInt) : toPInt (cAtanHiPt q) = pAtanHiPt (toPInt q) := by
-  unfold cAtanHiPt pAtanHiPt cAtanHiB4 pAtanHiB4
-  have hc1 : cOne.le q.toCQR = dOne.le (toPInt q).toQR := rfl
-  have hc2 : cZero.le q.toCQR = dZero.le (toPInt q).toQR := rfl
-  have hc3 : cOne.neg.le q.toCQR = (QR.neg dOne).le (toPInt q).toQR := rfl
-  rw [hc1, hc2, hc3]; split_ifs
-  · rw [toPInt_sub, toPInt_cAtanLoPoly]; rfl
-  · exact toPInt_cAtanHiPoly q
-  · rw [toPInt_neg, toPInt_cAtanLoPoly]; rfl
-  · rw [toPInt_sub, toPInt_cAtanHiPoly]; rfl
-
-private theorem toPQI_cAtanValuePX (V : CPQI) :
-    toPQI (cAtanValuePX V) = pAtanValuePX (toPQI V) := by
-  unfold cAtanValuePX pAtanValuePX toPQI; rw [toPInt_cAtanLoPt, toPInt_cAtanHiPt]
-
-private theorem toPInt_cPR (V : CPQI) : toPInt (cPR V) = pR (toPQI V) := by
-  unfold cPR pR; simp only [toPInt_max]; rfl
-
-private theorem toPInt_cPSqMinLo (V : CPQI) : toPInt (cPSqMinLo V) = pSqMinLo (toPQI V) := by
-  unfold cPSqMinLo pSqMinLo
-  have h1 : (V.lo.le cPZero && cPZero.le V.hi) = ((toPQI V).lo.le pZero && pZero.le (toPQI V).hi) := rfl
-  have h2 : cPZero.le V.lo = pZero.le (toPQI V).lo := rfl
-  rw [h1, h2]; split_ifs <;> rfl
-
-private theorem toPInt_cPWideB (R r2 : CPInt) :
-    toPInt (cPWideB R r2) = pWideB (toPInt R) (toPInt r2) := by
-  unfold cPWideB pWideB
-  have h1 : R.le cPOne = (toPInt R).le pOne := rfl
-  rw [h1]; split_ifs <;> rw [toPInt_min] <;> rfl
-
-private theorem toPQI_cPCapTight (V : CPQI) : toPQI (cPCapTight V) = pCapTight (toPQI V) := by
-  unfold cPCapTight pCapTight
-  change ({ lo := toPInt (cPWideB (cPR V) (cPSqMinLo V)).neg,
-            hi := toPInt (cPWideB (cPR V) (cPSqMinLo V)) } : PQI) = _
-  rw [toPInt_neg, toPInt_cPWideB, toPInt_cPR, toPInt_cPSqMinLo]
-
-private theorem pjet_mk_eq {d : Nat} {v1 v2 : PQI} {g1 g2 : Fin d → PQI}
-    {e1 e2 : Fin d → Fin d → PQI}
-    (hv : v1 = v2) (hg : g1 = g2) (he : e1 = e2) :
-    (⟨v1, g1, e1⟩ : PJet d) = ⟨v2, g2, e2⟩ := by
-  rw [hv, hg, he]
-
-private theorem toPJet_cPMulJetK {d : Nat} (A B : CPJet d) :
-    toPJet (cPMulJetK A B) = pMulJetK (toPJet A) (toPJet B) := by
-  refine pjet_mk_eq (toPQI_mulS A.v B.v) (funext fun i => toPQI_mulS B.v (A.g i)) ?_
-  funext i j
-  change toPQI (if j ≤ i then B.v.mulS (A.e i j) else B.v.mulS (A.e j i)) =
-    if j ≤ i then (toPQI B.v).mulS (toPQI (A.e i j)) else (toPQI B.v).mulS (toPQI (A.e j i))
-  split_ifs <;> exact toPQI_mulS B.v _
-
-private theorem toPJet_cPMulJetS {d : Nat} (w : Fin d → CPInt) (A B : CPJet d) :
-    toPJet (cPMulJetS w A B) = pMulJetS (fun i => toPInt (w i)) (toPJet A) (toPJet B) := by
-  refine pjet_mk_eq (toPQI_mulS A.v B.v) ?_ ?_
-  · funext i; change toPQI ((A.v.mulS (B.g i)).add (B.v.mulS (A.g i))) = _
-    rw [toPQI_add, toPQI_mulS, toPQI_mulS]; rfl
-  · funext i j; dsimp only [toPJet, cPMulJetS, pMulJetS]
-    split_ifs <;> simp only [toPQI_add, toPQI_mulS, toPQI_cVB, toPQI_cPB] <;> rfl
-
-private theorem toPJet_cPInvJetS {d : Nat} (w : Fin d → CPInt) (A : CPJet d) :
-    toPJet (cPInvJetS w A) = pInvJetS (fun i => toPInt (w i)) (toPJet A) := by
-  refine pjet_mk_eq (toPQI_pInv A.v) ?_ ?_
-  · funext i; change toPQI ((cPInvFirst A.v).mulS (A.g i)) = _
-    rw [toPQI_mulS, toPQI_pInvFirst]; rfl
-  · funext i j; dsimp only [toPJet, cPInvJetS, pInvJetS]
-    simp only [toPQI_add, toPQI_mulS, toPQI_pInvFirst, toPQI_pInvSecond, toPQI_cVB, toPQI_cPB]; rfl
-
-private theorem toPJet_cPSqrtJetS {d : Nat} (w : Fin d → CPInt) (V1 V2 : CQI) (A : CPJet d) :
-    toPJet (cPSqrtJetS w V1 V2 A) =
-      pSqrtJetS (fun i => toPInt (w i)) (toQI V1) (toQI V2) (toPJet A) := by
-  refine pjet_mk_eq (toPQI_pack V1) ?_ ?_
-  · funext i; change toPQI ((cPSqFactor V1).mulS (A.g i)) = _
-    rw [toPQI_mulS, toPQI_pSqFactor]; rfl
-  · funext i j; dsimp only [toPJet, cPSqrtJetS, pSqrtJetS]
-    simp only [toPQI_add, toPQI_mulS, toPQI_pSqFactor, toPQI_pSqSecond, toPQI_cVB, toPQI_cPB]; rfl
-
-private theorem toPJet_cPAtanNativeJetSX {d : Nat} (w : Fin d → CPInt) (A : CPJet d) :
-    toPJet (cPAtanNativeJetSX w A) = pAtanNativeJetSX (fun i => toPInt (w i)) (toPJet A) := by
-  refine pjet_mk_eq (toPQI_cAtanValuePX A.v) ?_ ?_
-  · funext i; change toPQI ((CPQI.pack (CQI.atanFirstRaw A.v.toCQI)).mulS (A.g i)) = _
-    rw [toPQI_mulS, toPQI_pack, toQI_atanFirstRaw]; rfl
-  · funext i j; dsimp only [toPJet, cPAtanNativeJetSX, pAtanNativeJetSX, pAtanNativeJetTS]
-    have h1 : toPQI (cVB w A) = pVB (fun i => toPInt (w i)) (toPJet A) := toPQI_cVB w A
-    have h3 : toPQI (CPQI.pack (CQI.atanFirstRaw (cVB w A).toCQI)) =
-        packQI (atanFirstRaw (pVB (fun i => toPInt (w i)) (toPJet A)).toQI) := by
-      rw [toPQI_pack, toQI_atanFirstRaw]; change packQI (atanFirstRaw (toPQI (cVB w A)).toQI) = _; rw [h1]
-    simp only [toPQI_add, toPQI_mulS, toPQI_cPCapTight, toPQI_cPB, h1, h3]; rfl
-
-private theorem nthOptC_map {α β : Type} (f : α → β) :
-    ∀ (l : List α) (k : Nat), nthOptG (l.map f) k = (nthOptC l k).map f
-  | [], _ => rfl
-  | _ :: _, 0 => rfl
-  | _ :: xs, k + 1 => nthOptC_map f xs k
-
-private theorem idxGetC_map {α β : Type} (f : α → β) (l : List α) (i : Nat) :
-    idxGetG (l.map f) i = (idxGetC l i).map f := by
-  unfold idxGetG idxGetC; rw [List.length_map]; exact nthOptC_map f l (l.length - 1 - i)
-
-/-! ## 2. Formal membership for all 5 tag-7 literals (including `π / 4`) -/
-
-theorem mem_litPi2 : (litQI 0).toQI.mem (Real.pi / 2) := by
-  have hp := Kepler.Text.TaylorCert.JetTrace.jpiV_mem
-  simp only [QInterval.mem, QI.toQI] at hp ⊢
-  have hlo : (litQI 0).lo.le (QR.mul ⟨1, 1⟩ Kepler.Text.TaylorCert.JetTrace.jpiV.lo) = true := by decide +kernel
-  have hhi : (QR.mul ⟨1, 1⟩ Kepler.Text.TaylorCert.JetTrace.jpiV.hi).le (litQI 0).hi = true := by decide +kernel
-  constructor
-  · have hq := (toQ_le _ _).mp hlo
-    rw [toQ_mul, show (⟨1, 1⟩ : QR).toQ = 1 / 2 by norm_num [QR.toQ]] at hq
-    have hr := (Rat.cast_le (K := ℝ)).mpr hq; push_cast at hr; linarith [hp.1]
-  · have hq := (toQ_le _ _).mp hhi
-    rw [toQ_mul, show (⟨1, 1⟩ : QR).toQ = 1 / 2 by norm_num [QR.toQ]] at hq
-    have hr := (Rat.cast_le (K := ℝ)).mpr hq; push_cast at hr; linarith [hp.2]
-
-theorem mem_litSol0 : (litQI 1).toQI.mem sol0 := by
-  have hs : FhbSeamKit6.sol0V.toQI.mem sol0 := FhbSeamKit6.sol0VMem
-  simp only [QInterval.mem, QI.toQI] at hs ⊢
-  have hlo : (litQI 1).lo.le FhbSeamKit6.sol0V.lo = true := by decide +kernel
-  have hhi : FhbSeamKit6.sol0V.hi.le (litQI 1).hi = true := by decide +kernel
-  constructor
-  · have hr := (Rat.cast_le (K := ℝ)).mpr ((toQ_le _ _).mp hlo); linarith [hs.1]
-  · have hr := (Rat.cast_le (K := ℝ)).mpr ((toQ_le _ _).mp hhi); linarith [hs.2]
-
-theorem mem_litCLy : (litQI 2).toQI.mem (const1 * (25 / 13 : ℝ)) := mem_cLy
-
-theorem mem_litOnePlusC1Pi : (litQI 3).toQI.mem ((1 + const1) * Real.pi) := by
-  have heq : (1 + const1) * Real.pi = Real.pi + sol0 := by
-    have hcon := T11Pilot.const1_eq_arctan
-    have hsol := HOL26.sol0r_eq
-    have hc : HOL26.const1r = const1 := by
-      have hinv : ((Real.sqrt 8)⁻¹ : ℝ) = 1 / Real.sqrt 8 := (one_div _).symm
-      unfold HOL26.const1r; rw [hsol, hinv, hcon]; field_simp [Real.pi_ne_zero]
-    rw [← hc]; unfold HOL26.const1r
-    have hsol_def : HOL26.sol0r = sol0 := rfl
-    rw [hsol_def]; field_simp [Real.pi_ne_zero]
-  rw [heq]
-  have hp := Kepler.Text.TaylorCert.JetTrace.jpiV_mem
-  have hs : FhbSeamKit6.sol0V.toQI.mem sol0 := FhbSeamKit6.sol0VMem
-  simp only [QInterval.mem, QI.toQI] at hp hs ⊢
-  have hlo : (litQI 3).lo.le (QR.add Kepler.Text.TaylorCert.JetTrace.jpiV.lo FhbSeamKit6.sol0V.lo) = true := by
-    decide +kernel
-  have hhi : (QR.add Kepler.Text.TaylorCert.JetTrace.jpiV.hi FhbSeamKit6.sol0V.hi).le (litQI 3).hi = true := by
-    decide +kernel
-  constructor
-  · have hq := (toQ_le _ _).mp hlo; rw [toQ_add] at hq
-    have hr := (Rat.cast_le (K := ℝ)).mpr hq; push_cast at hr; linarith [hp.1, hs.1]
-  · have hq := (toQ_le _ _).mp hhi; rw [toQ_add] at hq
-    have hr := (Rat.cast_le (K := ℝ)).mpr hq; push_cast at hr; linarith [hp.2, hs.2]
-
-theorem mem_litPi4 : (litQI 4).toQI.mem (Real.pi / 4) := by
-  have hp := Kepler.Text.TaylorCert.JetTrace.jpiV_mem
-  simp only [QInterval.mem, QI.toQI] at hp ⊢
-  have hlo : (litQI 4).lo.le (QR.mul ⟨1, 3⟩ Kepler.Text.TaylorCert.JetTrace.jpiV.lo) = true := by decide +kernel
-  have hhi : (QR.mul ⟨1, 3⟩ Kepler.Text.TaylorCert.JetTrace.jpiV.hi).le (litQI 4).hi = true := by decide +kernel
-  constructor
-  · have hq := (toQ_le _ _).mp hlo
-    rw [toQ_mul, show (⟨1, 3⟩ : QR).toQ = 1 / 4 by norm_num [QR.toQ]] at hq
-    have hr := (Rat.cast_le (K := ℝ)).mpr hq; push_cast at hr; linarith [hp.1]
-  · have hq := (toQ_le _ _).mp hhi
-    rw [toQ_mul, show (⟨1, 3⟩ : QR).toQ = 1 / 4 by norm_num [QR.toQ]] at hq
-    have hr := (Rat.cast_le (K := ℝ)).mpr hq; push_cast at hr; linarith [hp.2]
-
-def litOK {d : Nat} (nd : NNode d) : Bool :=
-  match nd.a with
-  | 0 => jetEqN nd.lit (litJet d 0)
-  | 1 => jetEqN nd.lit (litJet d 1)
-  | 2 => jetEqN nd.lit (litJet d 2)
-  | 3 => jetEqN nd.lit (litJet d 3)
-  | 4 => jetEqN nd.lit (litJet d 4)
-  | _ => false
-
-def preT11 {d : Nat} (nd : NNode d) : Bool :=
-  nodeOK nd &&
-    (decide (nd.op ≤ 6) || decide (nd.op = 11) || (decide (nd.op = 7) && litOK nd))
-
-private theorem preT11_nodeOK {d : Nat} {nd : NNode d} (h : preT11 nd = true) : nodeOK nd = true :=
-  (Bool.and_eq_true_iff.mp h).1
-
-private theorem preT11_vocab {d : Nat} {nd : NNode d} (h : preT11 nd = true) :
-    s1TagOK nd = true ∨ nd.op = 7 ∨ nd.op = 11 ∨ nd.op = 12 := by
-  have h2 := (Bool.and_eq_true_iff.mp h).2
-  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h2
-  rcases h2 with (h6 | h11) | ⟨h7, _⟩
-  · exact Or.inl (by simp [s1TagOK, h6])
-  · exact Or.inr (Or.inr (Or.inl h11))
-  · exact Or.inr (Or.inl h7)
-
-private theorem jetEqN_refl_all {d : Nat} (J : Jet d) : jetEqN J J = true := by
-  unfold jetEqN
-  simp [List.all_eq_true]
-
-private theorem preT11_of_cPreNode (d : Nat) (nd : CNode) (h : cPreNode nd = true)
-    (hvar : nd.op = 1 → nd.a < d) :
-    preT11 (toNNode d nd) = true := by
-  unfold cPreNode at h
-  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
-  unfold preT11 toNNode nodeOK
-  simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq]
-  refine ⟨?_, ?_⟩
-  · by_cases h1 : nd.op = 1
-    · simp [h1, hvar h1]
-    · have hne9 : nd.op ≠ 9 := by rcases h with (h6 | h11) | ⟨h7, _⟩ <;> omega
-      simp [h1, hne9]
-  · rcases h with (h6 | h11) | ⟨h7, ha⟩
-    · exact Or.inl (Or.inl h6)
-    · exact Or.inl (Or.inr h11)
-    · right
-      refine ⟨h7, ?_⟩
-      simp only [litOK, if_pos h7]
-      have ha' : nd.a = 0 ∨ nd.a = 1 ∨ nd.a = 2 ∨ nd.a = 3 ∨ nd.a = 4 := by omega
-      rcases ha' with h' | h' | h' | h' | h' <;> simp [h', jetEqN_refl_all]
-
-private theorem cFuseNodes_var_lt {d : Nat} (wp : Fin d → CPInt) (cq : Fin d → CQR) :
-    ∀ (nodes : List CNode) (pre out : List (CPJet d)),
-      cFuseNodesSymK2 wp cq nodes pre = some out →
-      ∀ nd ∈ nodes, nd.op = 1 → nd.a < d
-  | [], _, _, _, _, hmem, _ => nomatch hmem
-  | nd :: rest, pre, out, h, m, hm, hop => by
-    unfold cFuseNodesSymK2 at h
-    split at h
-    · cases hR : cRuleSymK2 wp cq pre nd with
-      | none => simp [hR] at h
-      | some R =>
-        simp only [hR] at h
-        have hstep : cFuseNodesSymK2 wp cq rest (R :: pre) = some out := by
-          split at h
-          · split at h; exact h; cases h
-          · exact h
-        rcases List.mem_cons.mp hm with rfl | hm'
-        · unfold cRuleSymK2 at hR
-          simp only [hop, Nat.reduceEqDiff, ↓reduceIte] at hR
-          split at hR
-          · assumption
-          · cases hR
-        · exact cFuseNodes_var_lt wp cq rest (R :: pre) out hstep m hm' hop
-    · cases h
+open Kepler.Nli.T11Direct.K2Flat56Sound
+open Kepler.Nli.Engines.OxCompact (CBox6 vec6 boxValidB mk2 mkc mks mk7)
+open Kepler.Nli.Engines.LpCompact (mkFlatBox56 pRuleFlat56 pFuseNodesFlat56
+  pEvalRootFlat56 pSlackOk56 FlatJet6)
+
+/-! ## 1. Real interpretation of `CQR`, `valLit`, `evalPt`, `FoldC` -/
+
+noncomputable def cqrToR (x : CQR) : ℝ :=
+  (x.n : ℝ) / ((x.d : ℝ) + 1)
+
+theorem cqr_lt_iff {a b : CQR} (h : a.lt b = true) : cqrToR a < cqrToR b := by
+  unfold CQR.lt at h
+  simp only [decide_eq_true_eq] at h
+  unfold cqrToR
+  have hda : (0 : ℝ) < (a.d : ℝ) + 1 := by positivity
+  have hdb : (0 : ℝ) < (b.d : ℝ) + 1 := by positivity
+  rw [div_lt_div_iff₀ hda hdb]
+  exact_mod_cast h
+
+private theorem qrToQ_cqrToOxQR (x : CQR) : (qrToQ (cqrToOxQR x) : ℝ) = cqrToR x := by
+  unfold qrToQ cqrToOxQR cqrToR
+  push_cast
+  rfl
 
 noncomputable def valLit : Nat → ℝ
   | 0 => Real.pi / 2
@@ -485,54 +58,6 @@ noncomputable def valLit : Nat → ℝ
   | 3 => (1 + const1) * Real.pi
   | 4 => Real.pi / 4
   | _ => 0
-
-noncomputable def sStepT11 {d : Nat} (cert : NLICert d) (ctx : NLCtx cert)
-    (prev : List (SJet ctx.D ctx.c ctx.wQ)) (nd : NNode d) :
-    Option (SJet ctx.D ctx.c ctx.wQ) :=
-  if nd.op = 7 then
-    match nd.a with
-    | 0 => some (litSJet ctx (Real.pi / 2) (litQI 0) mem_litPi2)
-    | 1 => some (litSJet ctx sol0 (litQI 1) mem_litSol0)
-    | 2 => some (litSJet ctx (const1 * (25 / 13 : ℝ)) (litQI 2) mem_litCLy)
-    | 3 => some (litSJet ctx ((1 + const1) * Real.pi) (litQI 3) mem_litOnePlusC1Pi)
-    | 4 => some (litSJet ctx (Real.pi / 4) (litQI 4) mem_litPi4)
-    | _ => none
-  else stdStep cert ctx prev nd
-
-private theorem sStepT11_sound {d : Nat} (cert : NLICert d) (ctx : NLCtx cert) :
-    ∀ (prev : List (SJet ctx.D ctx.c ctx.wQ)) (nd : NNode d) (X : Jet d),
-      preT11 nd = true → evalStep cert (prev.map (·.X)) nd = some X →
-      ∃ S, sStepT11 cert ctx prev nd = some S ∧ S.X = X := by
-  intro prev nd X hpre hev
-  have hok := preT11_nodeOK hpre
-  have htag := (Bool.and_eq_true_iff.mp hpre).2
-  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at htag
-  by_cases h7 : nd.op = 7
-  · have hlit : litOK nd = true := by
-      rcases htag with (h6 | h11) | ⟨_, hl⟩ <;> first | exact hl | omega
-    have hX : nd.lit = X := by
-      cases nd; simp only at h7; subst h7; simpa only [evalStep, Option.some.injEq] using hev
-    rcases nd with ⟨op, a, b, p0, p1, p2, p3, n0, n1, lit⟩
-    simp only at h7 hlit hX; subst h7
-    match a, hlit with
-    | 0, hl => exact ⟨litSJet ctx (Real.pi / 2) (litQI 0) mem_litPi2, rfl,
-        by simpa [litSJet, litJet] using (jetEqN_sound hl).symm.trans hX⟩
-    | 1, hl => exact ⟨litSJet ctx sol0 (litQI 1) mem_litSol0, rfl,
-        by simpa [litSJet, litJet] using (jetEqN_sound hl).symm.trans hX⟩
-    | 2, hl => exact ⟨litSJet ctx (const1 * (25 / 13 : ℝ)) (litQI 2) mem_litCLy, rfl,
-        by simpa [litSJet, litJet] using (jetEqN_sound hl).symm.trans hX⟩
-    | 3, hl => exact ⟨litSJet ctx ((1 + const1) * Real.pi) (litQI 3) mem_litOnePlusC1Pi, rfl,
-        by simpa [litSJet, litJet] using (jetEqN_sound hl).symm.trans hX⟩
-    | 4, hl => exact ⟨litSJet ctx (Real.pi / 4) (litQI 4) mem_litPi4, rfl,
-        by simpa [litSJet, litJet] using (jetEqN_sound hl).symm.trans hX⟩
-    | _ + 5, hl => cases hl
-  · have hop : nd.op ≤ 6 ∨ nd.op = 10 ∨ nd.op = 11 ∨ nd.op = 12 := by
-      rcases htag with (h6 | h11) | ⟨h7', _⟩
-      · exact Or.inl h6
-      · exact Or.inr (Or.inr (Or.inl h11))
-      · exact absurd h7' h7
-    obtain ⟨S, hS, hSX⟩ := stdStep_sound_atanW12 cert ctx prev nd X hok hop hev
-    exact ⟨S, by simp only [sStepT11, if_neg h7]; exact hS, hSX⟩
 
 /-- Pointwise real evaluation step directly on `CNode`. -/
 noncomputable def evalPt {d : Nat} (x : Fin d → ℝ) (prev : List ℝ) (nd : CNode) : Option ℝ :=
@@ -551,60 +76,6 @@ noncomputable def evalPt {d : Nat} (x : Fin d → ℝ) (prev : List ℝ) (nd : C
   | 11 => match idxGetC prev nd.a with | some A => some (Real.arctan A) | none => none
   | _ => none
 
-private theorem idxGetC_eq_idxGetG {β : Type} (l : List β) (i : Nat) :
-    idxGetC l i = idxGetG l i := by
-  unfold idxGetC idxGetG
-  have h : ∀ (xs : List β) (k : Nat), nthOptC xs k = nthOptG xs k := by
-    intro xs; induction xs with
-    | nil => intro _; rfl
-    | cons _ _ ih => intro k; cases k with | zero => rfl | succ k' => exact ih k'
-  exact h l _
-
-private theorem sStepT11_pt_match {d : Nat} (cert : NLICert d) (ctx : NLCtx cert) (x : Fin d → ℝ)
-    (prev : List (SJet ctx.D ctx.c ctx.wQ)) (nd : CNode) (S : SJet ctx.D ctx.c ctx.wQ)
-    (hpre : preT11 (toNNode d nd) = true) (hS : sStepT11 cert ctx prev (toNNode d nd) = some S) :
-    evalPt x (prev.map (fun s => s.f x)) nd = some (S.f x) := by
-  have htag := (Bool.and_eq_true_iff.mp hpre).2
-  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at htag
-  rcases nd with ⟨op, a, b, p0, p1, p2, p3⟩
-  simp only [toNNode] at htag hS ⊢
-  by_cases h7 : op = 7
-  · subst h7; simp only [sStepT11, if_true] at hS
-    match a, hS with
-    | 0, hS | 1, hS | 2, hS | 3, hS | 4, hS =>
-      injection hS with hS; subst hS; rfl
-    | _ + 5, hS => cases hS
-  · simp only [sStepT11, if_neg h7] at hS
-    have hop : op = 0 ∨ op = 1 ∨ op = 2 ∨ op = 3 ∨ op = 4 ∨ op = 5 ∨ op = 6 ∨ op = 11 := by
-      rcases htag with (h6 | h11) | ⟨h7', _⟩ <;> omega
-    rcases hop with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · simp only [stdStep, Option.some.injEq] at hS; subst hS; simp [evalPt, cqrToR, toQR, QR.toQ]
-    · simp only [stdStep] at hS; split_ifs at hS with ha; injection hS with hS; subst hS; simp [evalPt, ha]
-    · simp only [stdStep] at hS
-      cases hA : idxGetG prev a <;> cases hB : idxGetG prev b <;> simp [hA, hB] at hS
-      subst hS; simp [evalPt, idxGetC_eq_idxGetG, idxGetG_map, hA, hB]
-    · simp only [stdStep] at hS
-      cases hA : idxGetG prev a <;> cases hB : idxGetG prev b <;> simp [hA, hB] at hS
-      subst hS; simp [evalPt, idxGetC_eq_idxGetG, idxGetG_map, hA, hB]
-    · simp only [stdStep] at hS
-      cases hA : idxGetG prev a <;> cases hB : idxGetG prev b <;> simp [hA, hB] at hS
-      subst hS; simp [evalPt, idxGetC_eq_idxGetG, idxGetG_map, hA, hB]
-    · simp only [stdStep] at hS
-      cases hA : idxGetG prev a with
-      | none => simp [hA] at hS
-      | some A => simp only [hA] at hS; split_ifs at hS; injection hS with hS; subst hS
-                  simp [evalPt, idxGetC_eq_idxGetG, idxGetG_map, hA]
-    · simp only [stdStep] at hS
-      cases hA : idxGetG prev a with
-      | none => simp [hA] at hS
-      | some A => simp only [hA] at hS; split_ifs at hS; injection hS with hS; subst hS
-                  simp [evalPt, idxGetC_eq_idxGetG, idxGetG_map, hA]
-    · simp only [stdStep] at hS
-      cases hA : idxGetG prev a with
-      | none => simp [hA] at hS
-      | some A => simp only [hA, Option.some.injEq] at hS; subst hS
-                  simp [evalPt, idxGetC_eq_idxGetG, idxGetG_map, hA]
-
 /-- Polymorphic option fold over `List α`. -/
 def FoldC {α β : Type} (step : List β → α → Option β) : List α → List β → Option (List β)
   | [], acc => some acc
@@ -612,364 +83,270 @@ def FoldC {α β : Type} (step : List β → α → Option β) : List α → Lis
     | none => none
     | some v => FoldC step rest (v :: acc)
 
-private theorem fold_sStepT11_pt {d : Nat} (cert : NLICert d) (ctx : NLCtx cert) (x : Fin d → ℝ) :
-    ∀ (nodes : List CNode) (prev : List (SJet ctx.D ctx.c ctx.wQ))
-      (out : List (SJet ctx.D ctx.c ctx.wQ)),
-      (∀ nd ∈ nodes, preT11 (toNNode d nd) = true) →
-      Fold (sStepT11 cert ctx) (nodes.map (toNNode d)) prev = some out →
-      FoldC (evalPt x) nodes (prev.map (fun s => s.f x)) = some (out.map (fun s => s.f x))
-  | [], _, _, _, h => by simp only [List.map_nil, Fold, Option.some.injEq] at h; subst h; rfl
-  | nd :: rest, prev, out, hpre, h => by
-    simp only [List.map_cons, Fold] at h
-    cases hS : sStepT11 cert ctx prev (toNNode d nd) with
-    | none => simp [hS] at h
-    | some S =>
-      simp only [hS] at h
-      have hf := sStepT11_pt_match cert ctx x prev nd S (hpre nd (by simp)) hS
-      simp only [FoldC, hf]
-      exact fold_sStepT11_pt cert ctx x rest (S :: prev) out
-        (fun m hm => hpre m (by simp [hm])) h
+/-! ## 2. Polymorphic `{d : Nat}` `Flat56` leaf soundness (`coreLeaf_pos`) -/
 
-/-! ## 3. Exact equivalence `cCheckFuseSymK2 = true → pCheckFuseSymK2 = true` for arbitrary `d` -/
+private def pad6d {d : Nat} (x : Fin d → ℝ) : Fin 6 → ℝ :=
+  fun i => if h : i.val < d then x ⟨i.val, h⟩ else 0
 
-private theorem floor_floor_div (x : ℚ) (k : ℕ) (hk : 0 < k) :
-    ⌊((⌊x * (k : ℚ)⌋ : ℤ) : ℚ) / (k : ℚ)⌋ = ⌊x⌋ := by
-  have hkq : (0 : ℚ) < k := Nat.cast_pos.mpr hk
-  apply le_antisymm
-  · exact Int.floor_mono ((div_le_iff₀ hkq).mpr (Int.floor_le _))
-  · rw [Int.le_floor, le_div_iff₀ hkq]
-    have h1 : ((⌊x⌋ * (k : ℤ) : ℤ) : ℚ) ≤ x * (k : ℚ) := by
-      push_cast; exact mul_le_mul_of_nonneg_right (Int.floor_le x) hkq.le
-    exact_mod_cast Int.le_floor.mpr h1
+private theorem mem_finToBox6 {d : Nat} {lo hi : Fin d → CQR} {x : Fin d → ℝ}
+    (hx : ∀ i : Fin d, cqrToR (lo i) ≤ x i ∧ x i ≤ cqrToR (hi i)) :
+    boxMem6 (finToBox6 lo hi) (pad6d x) := by
+  intro i
+  fin_cases i <;>
+    (dsimp only [finToBox6, finToVec6, vec6, pad6d]
+     split_ifs with h
+     · rw [qrToQ_cqrToOxQR, qrToQ_cqrToOxQR]; exact hx ⟨_, h⟩
+     · norm_num [qrToQ, OxI.dZero])
 
-private theorem ceil_ceil_div (x : ℚ) (k : ℕ) (hk : 0 < k) :
-    ⌈((⌈x * (k : ℚ)⌉ : ℤ) : ℚ) / (k : ℚ)⌉ = ⌈x⌉ := by
-  have hkq : (0 : ℚ) < k := Nat.cast_pos.mpr hk
-  apply le_antisymm
-  · rw [Int.ceil_le, div_le_iff₀ hkq]
-    have h1 : x * (k : ℚ) ≤ ((⌈x⌉ * (k : ℤ) : ℤ) : ℚ) := by
-      push_cast; exact mul_le_mul_of_nonneg_right (Int.le_ceil x) hkq.le
-    exact_mod_cast Int.ceil_le.mpr h1
-  · exact Int.ceil_mono ((le_div_iff₀ hkq).mpr (Int.le_ceil _))
+private theorem nthOptF_some_of_lt {α : Type} :
+    ∀ (l : List α) (k : Nat), k < l.length → ∃ v, nthOptF l k = some v
+  | [], _, hk => by simp at hk
+  | x :: _, 0, _ => ⟨x, rfl⟩
+  | _ :: xs, k + 1, hk => nthOptF_some_of_lt xs k (by simp at hk; omega)
 
-private theorem packQI_roundQI (I : QI) : packQI (Wt0Jet.roundQI I) = packQI I := by
-  have hscale : (HOL2.roundB : ℚ) = (pS : ℚ) * ((2 ^ 160 : ℕ) : ℚ) := by
-    norm_num [HOL2.roundB, pS]
-  have hlo : (packQI (Wt0Jet.roundQI I)).lo = (packQI I).lo := by
-    apply congrArg PInt.mk; apply Rat.intCast_injective
-    change ((PQI.pack (Wt0Jet.roundQI I)).lo.n : ℚ) = ((PQI.pack I).lo.n : ℚ)
-    rw [pack_lo_cast, pack_lo_cast]
-    have hr : (Wt0Jet.roundQI I).lo.toQ =
-        ((⌊I.lo.toQ * (HOL2.roundB : ℚ)⌋ : ℤ) : ℚ) / (HOL2.roundB : ℚ) := by
-      simp only [Wt0Jet.roundQI, QR.toQ]; rw [Wt0Jet.roundQI_dsucc, Wt0Jet.ediv_grid_lo]
-    rw [hr, hscale]
-    have hsimp : ((⌊I.lo.toQ * ((pS : ℚ) * ((2 ^ 160 : ℕ) : ℚ))⌋ : ℤ) : ℚ) /
-          ((pS : ℚ) * ((2 ^ 160 : ℕ) : ℚ)) * (pS : ℚ) =
-        ((⌊(I.lo.toQ * (pS : ℚ)) * ((2 ^ 160 : ℕ) : ℚ)⌋ : ℤ) : ℚ) / ((2 ^ 160 : ℕ) : ℚ) := by
-      have hps : (pS : ℚ) ≠ 0 := by norm_num [pS]
-      rw [← mul_assoc]; field_simp [hps]
-    rw [hsimp]
-    exact_mod_cast floor_floor_div (I.lo.toQ * (pS : ℚ)) (2 ^ 160) (by positivity)
-  have hhi : (packQI (Wt0Jet.roundQI I)).hi = (packQI I).hi := by
-    apply congrArg PInt.mk; apply Rat.intCast_injective
-    change ((PQI.pack (Wt0Jet.roundQI I)).hi.n : ℚ) = ((PQI.pack I).hi.n : ℚ)
-    rw [pack_hi_cast, pack_hi_cast]
-    have hr : (Wt0Jet.roundQI I).hi.toQ =
-        ((⌈I.hi.toQ * (HOL2.roundB : ℚ)⌉ : ℤ) : ℚ) / (HOL2.roundB : ℚ) := by
-      simp only [Wt0Jet.roundQI, QR.toQ]; rw [Wt0Jet.roundQI_dsucc, Wt0Jet.ediv_grid_hi]
-    rw [hr, hscale]
-    have hsimp : ((⌈I.hi.toQ * ((pS : ℚ) * ((2 ^ 160 : ℕ) : ℚ))⌉ : ℤ) : ℚ) /
-          ((pS : ℚ) * ((2 ^ 160 : ℕ) : ℚ)) * (pS : ℚ) =
-        ((⌈(I.hi.toQ * (pS : ℚ)) * ((2 ^ 160 : ℕ) : ℚ)⌉ : ℤ) : ℚ) / ((2 ^ 160 : ℕ) : ℚ) := by
-      have hps : (pS : ℚ) ≠ 0 := by norm_num [pS]
-      rw [← mul_assoc]; field_simp [hps]
-    rw [hsimp]
-    exact_mod_cast ceil_ceil_div (I.hi.toQ * (pS : ℚ)) (2 ^ 160) (by positivity)
-  cases h1 : packQI (Wt0Jet.roundQI I); cases h2 : packQI I
-  simp only [h1, h2] at hlo hhi; rw [hlo, hhi]
+private theorem idxGetF_some_of_lt {α : Type} (l : List α) {i : Nat} (hi : i < l.length) :
+    ∃ v, idxGetF l i = some v :=
+  nthOptF_some_of_lt l (l.length - 1 - i) (by omega)
 
-private theorem wfJetB_dCst {d : Nat} {I : QI}
-    (hI : (Wt0Jet.roundQI I).lo.le (Wt0Jet.roundQI I).hi = true) :
-    wfJetB (NLI6.dCst (n := d) I) = true := by
-  unfold wfJetB NLI6.dCst
-  simp only [Bool.and_eq_true, List.all_eq_true]
-  refine ⟨⟨hI, fun _ _ => by decide +kernel⟩, fun _ _ _ _ => by decide +kernel⟩
+private theorem idxGetF_cons_lt {α : Type} (v : α) (l : List α) {k : Nat} (hk : k < l.length) :
+    idxGetF (v :: l) k = idxGetF l k := by
+  unfold idxGetF
+  have hsub : (v :: l).length - 1 - k = (l.length - 1 - k) + 1 := by simp; omega
+  rw [hsub]; rfl
 
-private theorem packJet_lit (d k b : Nat) (p0 p1 p2 p3 : CQR) (V : CPQI) (h : lit7Val k = some V) :
-    lit7P829 (toNNode d ⟨7, k, b, p0, p1, p2, p3⟩) = some (toPJet (cPConstJet V)) := by
-  have hz : packQI dZeroI = toPQI cPZeroI := by decide +kernel
-  match k, h with
-  | 0, h =>
-    injection h with h; subst h
-    have hw : wfJetB (litJet d 0) = true := wfJetB_dCst (by decide +kernel)
-    have hp : packQI (litQI 0) = toPQI litPi2 := by decide +kernel
-    simp only [lit7P829, toNNode, if_true, hw, Option.some.injEq]
-    unfold packJet litJet NLI6.dCst cPConstJet toPJet; simp only [packQI_roundQI, hp, hz]
-  | 1, h =>
-    injection h with h; subst h
-    have hw : wfJetB (litJet d 1) = true := wfJetB_dCst (by decide +kernel)
-    have hp : packQI (litQI 1) = toPQI litSol0 := by decide +kernel
-    simp only [lit7P829, toNNode, if_true, hw, Option.some.injEq]
-    unfold packJet litJet NLI6.dCst cPConstJet toPJet; simp only [packQI_roundQI, hp, hz]
-  | 2, h =>
-    injection h with h; subst h
-    have hw : wfJetB (litJet d 2) = true := wfJetB_dCst (by decide +kernel)
-    have hp : packQI (litQI 2) = toPQI litCLy := by decide +kernel
-    simp only [lit7P829, toNNode, if_true, hw, Option.some.injEq]
-    unfold packJet litJet NLI6.dCst cPConstJet toPJet; simp only [packQI_roundQI, hp, hz]
-  | 3, h =>
-    injection h with h; subst h
-    have hw : wfJetB (litJet d 3) = true := wfJetB_dCst (by decide +kernel)
-    have hp : packQI (litQI 3) = toPQI litOnePlusC1Pi := by decide +kernel
-    simp only [lit7P829, toNNode, if_true, hw, Option.some.injEq]
-    unfold packJet litJet NLI6.dCst cPConstJet toPJet; simp only [packQI_roundQI, hp, hz]
-  | 4, h =>
-    injection h with h; subst h
-    have hw : wfJetB (litJet d 4) = true := wfJetB_dCst (by decide +kernel)
-    have hp : packQI (litQI 4) = toPQI litPi4 := by decide +kernel
-    simp only [lit7P829, toNNode, if_true, hw, Option.some.injEq]
-    unfold packJet litJet NLI6.dCst cPConstJet toPJet; simp only [packQI_roundQI, hp, hz]
-  | _ + 5, h => cases h
+private theorem idxGetF_cons_self {α : Type} (v : α) (l : List α) :
+    idxGetF (v :: l) l.length = some v := by
+  unfold idxGetF; simp [nthOptF]
 
-private theorem cRuleSymK2_sound_eq {d : Nat} (lo hi cq wq : Fin d → CQR) (nodes : List CNode)
-    (wp : Fin d → CPInt) (pre : List (CPJet d)) (nd : CNode) (R : CPJet d)
-    (hR : cRuleSymK2 wp cq pre nd = some R) :
-    pRuleSymK2 lit7P829 (fun i => toPInt (wp i))
-      ⟨fun i => toQR (lo i), fun i => toQR (hi i),
-       fun i => toQR (cq i), fun i => toQR (wq i), nodes.map (toNNode d)⟩
-      (pre.map toPJet) (toNNode d nd) = some (toPJet R) := by
-  have h11 : (toNNode d nd).op = nd.op := rfl
-  unfold cRuleSymK2 at hR; unfold pRuleSymK2
-  by_cases hop11 : nd.op = 11
-  · rw [if_pos hop11] at hR; rw [if_pos (by rwa [h11])]
-    cases hA : idxGetC pre nd.a with
-    | none => rw [hA] at hR; cases hR
-    | some A =>
-      rw [hA] at hR; dsimp only at hR
-      rw [show (toNNode d nd).a = nd.a from rfl, idxGetC_map toPJet pre nd.a, hA]
-      simp only [Option.map_some]
-      have hok : cAtanClassOK A.v = pAtanClassOK (toPJet A).v := rfl
-      rw [hok] at hR; split_ifs at hR with hC; injection hR with hR; subst hR
-      rw [if_pos hC, toPJet_cPAtanNativeJetSX]
-  · rw [if_neg hop11] at hR; rw [if_neg (by rw [h11]; exact hop11)]
-    by_cases hop4 : nd.op = 4
-    · rw [if_pos hop4] at hR; rw [if_pos (by rwa [h11])]
-      cases hA : idxGetC pre nd.a with
-      | none => rw [hA] at hR; cases hR
-      | some A =>
-        cases hB : idxGetC pre nd.b with
-        | none => rw [hA, hB] at hR; cases hR
-        | some B =>
-          rw [hA, hB] at hR; dsimp only at hR; injection hR with hR; subst hR
-          rw [show (toNNode d nd).a = nd.a from rfl, show (toNNode d nd).b = nd.b from rfl,
-            idxGetC_map toPJet pre nd.a, idxGetC_map toPJet pre nd.b, hA, hB]
-          simp only [Option.map_some, Option.some.injEq]
-          have hcB : B.constB = pjConstB (toPJet B) := rfl
-          have hcA : A.constB = pjConstB (toPJet A) := rfl
-          rw [hcB, hcA]; split_ifs
-          · exact (toPJet_cPMulJetK A B).symm
-          · exact (toPJet_cPMulJetK B A).symm
-          · exact (toPJet_cPMulJetS wp A B).symm
-    · rw [if_neg hop4] at hR; rw [if_neg (by rw [h11]; exact hop4)]
-      by_cases hop5 : nd.op = 5
-      · rw [if_pos hop5] at hR; rw [if_pos (by rwa [h11])]
-        cases hA : idxGetC pre nd.a with
-        | none => rw [hA] at hR; cases hR
-        | some A =>
-          rw [hA] at hR; dsimp only at hR
-          rw [show (toNNode d nd).a = nd.a from rfl, idxGetC_map toPJet pre nd.a, hA]
-          simp only [Option.map_some]
-          have hok1 : A.v.toCQI.invOK = Wt0Jet.dInvOK (toPJet A).toJet.v := rfl
-          have hok2 : (cVB wp A).toCQI.invOK = Wt0Jet.dInvOK (pVB (fun i => toPInt (wp i)) (toPJet A)).toQI := by
-            rw [← toPQI_cVB]; rfl
-          rw [hok1, hok2] at hR; split_ifs at hR with hC; injection hR with hR; subst hR
-          rw [if_pos hC, toPJet_cPInvJetS]
-      · rw [if_neg hop5] at hR; rw [if_neg (by rw [h11]; exact hop5)]
-        by_cases hop6 : nd.op = 6
-        · rw [if_pos hop6] at hR; rw [if_pos (by rwa [h11])]
-          cases hA : idxGetC pre nd.a with
-          | none => rw [hA] at hR; cases hR
-          | some A =>
-            rw [hA] at hR; dsimp only at hR
-            rw [show (toNNode d nd).a = nd.a from rfl, idxGetC_map toPJet pre nd.a, hA]
-            simp only [Option.map_some]
-            have hs1 : CQI.sqrtOK A.v.toCQI ⟨nd.p0, nd.p1⟩ =
-                Wt0Jet.dSqrtOK (toPJet A).toJet.v ⟨(toNNode d nd).p0, (toNNode d nd).p1⟩ := rfl
-            have hs2 : CQI.sqrtOK (cVB wp A).toCQI ⟨nd.p2, nd.p3⟩ =
-                Wt0Jet.dSqrtOK (pVB (fun i => toPInt (wp i)) (toPJet A)).toQI
-                  ⟨(toNNode d nd).p2, (toNNode d nd).p3⟩ := by rw [← toPQI_cVB]; rfl
-            have ht1 : cPScaleTwoOK ⟨nd.p0, nd.p1⟩ = pScaleTwoOK ⟨(toNNode d nd).p0, (toNNode d nd).p1⟩ :=
-              cPScaleTwoOK_eq ⟨nd.p0, nd.p1⟩
-            have ht2 : cPScaleTwoOK ⟨nd.p2, nd.p3⟩ = pScaleTwoOK ⟨(toNNode d nd).p2, (toNNode d nd).p3⟩ :=
-              cPScaleTwoOK_eq ⟨nd.p2, nd.p3⟩
-            have ht3 : cPScaleTwoPOK (cVB wp A) = pScaleTwoPOK (pVB (fun i => toPInt (wp i)) (toPJet A)) := by
-              rw [cPScaleTwoPOK_eq, toPQI_cVB]
-            rw [hs1, hs2, ht1, ht2, ht3] at hR; split_ifs at hR with hC1 hC2
-            injection hR with hR; subst hR
-            rw [if_pos hC1, if_pos hC2]
-            exact congrArg some (toPJet_cPSqrtJetS wp ⟨nd.p0, nd.p1⟩ ⟨nd.p2, nd.p3⟩ A).symm
-        · rw [if_neg hop6] at hR; rw [if_neg (by rw [h11]; exact hop6)]
-          rcases nd with ⟨op, a, b, p0, p1, p2, p3⟩
-          have h12 : ¬((toNNode d ⟨op, a, b, p0, p1, p2, p3⟩).op = 12) := by
-            intro h12'; change op = 12 at h12'; subst h12'; cases hR
-          rw [if_neg h12]
-          match op, hR with
-          | 0, hR =>
-            injection hR with hR; subst hR
-            have hz : packQI dZeroI = toPQI cPZeroI := by decide +kernel
-            simp only [pRuleXWith, pRuleWith, toNNode, Option.some.injEq]
-            unfold packJet dRat cPConstJet toPJet
-            refine pjet_mk_eq (packQI_roundQI (QI.const (toQR p0))) ?_ ?_
-            · funext _; dsimp only; rw [packQI_roundQI, hz]
-            · funext _ _; dsimp only; rw [packQI_roundQI, hz]
-          | 1, hR =>
-            simp only [pRuleXWith, pRuleWith, toNNode]
-            split_ifs at hR with ha
-            · rw [dif_pos ha]; injection hR with hR; subst hR
-              have hz : packQI dZeroI = toPQI cPZeroI := by decide +kernel
-              have ho : packQI (QI.const dOne) = toPQI ⟨cPOne, cPOne⟩ := by decide +kernel
-              simp only [Option.some.injEq]; unfold packJet dCoordK toPJet
-              refine pjet_mk_eq (packQI_roundQI (QI.const (toQR (cq ⟨a, ha⟩)))) ?_ ?_
-              · funext m; dsimp only; rw [packQI_roundQI]; split_ifs <;> assumption
-              · funext _ _; dsimp only; rw [packQI_roundQI, hz]
-            · cases hR
-          | 2, hR =>
-            cases hA : idxGetC pre a with
-            | none => rw [hA] at hR; cases hR
-            | some A =>
-              cases hB : idxGetC pre b with
-              | none => rw [hA, hB] at hR; cases hR
-              | some B =>
-                rw [hA, hB] at hR; dsimp only at hR; injection hR with hR; subst hR
-                simp only [pRuleXWith, pRuleWith, toNNode, idxGetC_map toPJet pre a,
-                  idxGetC_map toPJet pre b, hA, hB, Option.map_some, Option.some.injEq]; rfl
-          | 3, hR =>
-            cases hA : idxGetC pre a with
-            | none => rw [hA] at hR; cases hR
-            | some A =>
-              cases hB : idxGetC pre b with
-              | none => rw [hA, hB] at hR; cases hR
-              | some B =>
-                rw [hA, hB] at hR; dsimp only at hR; injection hR with hR; subst hR
-                simp only [pRuleXWith, pRuleWith, toNNode, idxGetC_map toPJet pre a,
-                  idxGetC_map toPJet pre b, hA, hB, Option.map_some, Option.some.injEq]; rfl
-          | 7, hR =>
-            cases hV : lit7Val a with
-            | none => rw [hV] at hR; cases hR
-            | some V =>
-              rw [hV] at hR; dsimp only at hR; injection hR with hR; subst hR
-              simp only [pRuleXWith, pRuleWith]
-              exact packJet_lit d a b p0 p1 p2 p3 V hV
-          | 8, hR | 9, hR | 10, hR | _ + 12, hR => cases hR
+private theorem idxGetC_cons_lt_aux {α : Type} (v : α) (l : List α) {k : Nat} (hk : k < l.length) :
+    idxGetC (v :: l) k = idxGetC l k := by
+  unfold idxGetC
+  have hsub : (v :: l).length - 1 - k = (l.length - 1 - k) + 1 := by simp; omega
+  rw [hsub]; rfl
 
-private theorem cFuseNodesSymK2_sound_eq {d : Nat} (lo hi cq wq : Fin d → CQR) (allNodes : List CNode)
-    (wp : Fin d → CPInt) :
-    ∀ (nodes : List CNode) (pre out : List (CPJet d)),
-      cFuseNodesSymK2 wp cq nodes pre = some out →
-      pFuseNodesSymK2 lit7P829 (fun i => toPInt (wp i))
-        ⟨fun i => toQR (lo i), fun i => toQR (hi i),
-         fun i => toQR (cq i), fun i => toQR (wq i), allNodes.map (toNNode d)⟩
-        (nodes.map (toNNode d)) (pre.map toPJet) = some (out.map toPJet)
-  | [], _, _, h => by simp only [cFuseNodesSymK2, Option.some.injEq] at h; subst h; rfl
-  | nd :: rest, pre, out, h => by
-    simp only [cFuseNodesSymK2] at h
-    split at h
-    · rename_i hkids
-      cases hR : cRuleSymK2 wp cq pre nd with
-      | none => rw [hR] at h; cases h
-      | some R =>
-        rw [hR] at h; dsimp only at h
-        have hkids' : pKidsOK (pre.map toPJet).length (toNNode d nd) = true := by
-          rw [List.length_map]; exact hkids
-        have hR' := cRuleSymK2_sound_eq lo hi cq wq allNodes wp pre nd R hR
-        have hwfNeed : pWfNeed (toNNode d nd) = cWfNeed nd := rfl
-        simp only [List.map_cons, pFuseNodesSymK2, hkids', ite_true, hR', hwfNeed]
-        by_cases hw : cWfNeed nd = true
-        · rw [if_pos hw] at h ⊢
-          split at h
-          · rename_i hwfR
-            have hwfR' : pjWfB (toPJet R) = true := hwfR
-            rw [if_pos hwfR']
-            exact cFuseNodesSymK2_sound_eq lo hi cq wq allNodes wp rest (R :: pre) out h
-          · cases h
-        · rw [if_neg hw] at h ⊢
-          exact cFuseNodesSymK2_sound_eq lo hi cq wq allNodes wp rest (R :: pre) out h
-    · cases h
+private theorem idxGetC_cons_self_aux {α : Type} (v : α) (l : List α) :
+    idxGetC (v :: l) l.length = some v := by
+  unfold idxGetC; simp [nthOptC]
 
-/-- Polymorphic `{d : Nat}` pointwise leaf positivity from `boxOkC` + `cCheckFuseSymK2`. -/
-theorem coreLeaf_pos {d : Nat} (lo hi cq wq : Fin d → CQR) (nodes : List CNode)
-    (hok : boxOkC lo hi cq wq = true)
-    (hpack : cCheckFuseSymK2 cq wq nodes = true)
+private theorem foldF_append {α β : Type} (step : List β → α → Option β)
+    (l₁ l₂ : List α) (acc mid out : List β)
+    (h1 : FoldF step l₁ acc = some mid) (h2 : FoldF step l₂ mid = some out) :
+    FoldF step (l₁ ++ l₂) acc = some out := by
+  induction l₁ generalizing acc with
+  | nil => simp only [List.nil_append, FoldF, Option.some.injEq] at h1 ⊢; subst h1; exact h2
+  | cons a rest ih =>
+    simp only [List.cons_append, FoldF] at h1 ⊢
+    cases h : step acc a with
+    | none => simp [h] at h1
+    | some v => simp only [h] at h1; exact ih (v :: acc) h1
+
+private theorem pFuse_evalPt_align {d : Nat} (hd : d ≤ 6) (box : Kepler.Nli.Engines.LpCompact.FlatBox56)
+    (x : Fin d → ℝ) :
+    ∀ (nodes : List CNode) (pre : List FlatJet6)
+      (acc : List ((Fin 6 → ℝ) → ℝ)) (prev : List ℝ)
+      (out : List FlatJet6) (outP : List ℝ),
+      pre.length = acc.length →
+      acc.length = prev.length + 2 →
+      idxGetF acc 0 = some (fun _ => Real.pi) →
+      idxGetF acc 1 = some (fun _ => sol0) →
+      (∀ k < prev.length, idxGetC prev k = (idxGetF acc (k + 2)).map (fun f => f (pad6d x))) →
+      pFuseNodesFlat56 box (nodes.map (cNodeToOx6D d)) pre.length pre = some out →
+      FoldC (evalPt x) nodes prev = some outP →
+      ∃ outF, FoldF evalFlatFunI (nodes.map (cNodeToOx6D d)) acc = some outF ∧
+        outF.length = outP.length + 2 ∧
+        (∀ k < outP.length, idxGetC outP k = (idxGetF outF (k + 2)).map (fun f => f (pad6d x)))
+  | [], pre, acc, prev, out, outP, _, hl2, _, _, hinv, _, hpt => by
+      simp only [FoldC, Option.some.injEq] at hpt; subst hpt
+      exact ⟨acc, rfl, hl2, hinv⟩
+  | nd :: rest, pre, acc, prev, out, outP, hlen, hl2, h0, h1, hinv, hfuse, hpt => by
+      simp only [List.map_cons, pFuseNodesFlat56] at hfuse
+      split at hfuse
+      · rename_i hkids
+        cases hR : pRuleFlat56 box pre.length pre (cNodeToOx6D d nd) with
+        | none => simp [hR] at hfuse
+        | some R =>
+          simp only [hR] at hfuse
+          simp only [FoldC] at hpt
+          cases hv : evalPt x prev nd with
+          | none => simp [hv] at hpt
+          | some v =>
+            simp only [hv] at hpt
+            have hstep : ∃ fr, evalFlatFunI acc (cNodeToOx6D d nd) = some fr ∧ fr (pad6d x) = v := by
+              rcases nd with ⟨op, a, b, p0, p1, p2, p3⟩
+              match op with
+              | 0 =>
+                simp only [evalPt, Option.some.injEq] at hv; subst hv
+                exact ⟨fun _ => (qrToQ (cqrToOxQR p0) : ℝ), rfl, qrToQ_cqrToOxQR p0⟩
+              | 1 =>
+                unfold cNodeToOx6D at hR ⊢
+                dsimp only at hR ⊢
+                by_cases ha : a < d
+                · simp only [ha, ↓reduceIte] at hR ⊢
+                  simp only [evalPt, ha, ↓reduceDIte, Option.some.injEq] at hv; subst hv
+                  have ha6 : a < 6 := by omega
+                  refine ⟨fun z => z ⟨a, ha6⟩, ?_, ?_⟩
+                  · simp [evalFlatFunI, mk2, ha6]
+                  · simp [pad6d, ha]
+                · simp only [ha, ↓reduceIte] at hR
+                  simp [pRuleFlat56, mk7, Kepler.Nli.Engines.LpCompact.lpLit7Flat56] at hR
+              | 2 =>
+                have hka : a < prev.length := by
+                  simp [cNodeToOx6D, OxI.pKidsOK, mk2, hlen, hl2] at hkids; omega
+                have hkb : b < prev.length := by
+                  simp [cNodeToOx6D, OxI.pKidsOK, mk2, hlen, hl2] at hkids; omega
+                obtain ⟨fa, hfa⟩ := idxGetF_some_of_lt acc (i := a + 2) (by omega)
+                obtain ⟨fb, hfb⟩ := idxGetF_some_of_lt acc (i := b + 2) (by omega)
+                have haP := hinv a hka; rw [hfa] at haP
+                have hbP := hinv b hkb; rw [hfb] at hbP
+                simp only [evalPt, haP, hbP, Option.map_some, Option.some.injEq] at hv; subst hv
+                exact ⟨fun z => fa z + fb z, by simp [cNodeToOx6D, evalFlatFunI, mk2, hfa, hfb], rfl⟩
+              | 3 =>
+                have hka : a < prev.length := by
+                  simp [cNodeToOx6D, OxI.pKidsOK, mk2, hlen, hl2] at hkids; omega
+                have hkb : b < prev.length := by
+                  simp [cNodeToOx6D, OxI.pKidsOK, mk2, hlen, hl2] at hkids; omega
+                obtain ⟨fa, hfa⟩ := idxGetF_some_of_lt acc (i := a + 2) (by omega)
+                obtain ⟨fb, hfb⟩ := idxGetF_some_of_lt acc (i := b + 2) (by omega)
+                have haP := hinv a hka; rw [hfa] at haP
+                have hbP := hinv b hkb; rw [hfb] at hbP
+                simp only [evalPt, haP, hbP, Option.map_some, Option.some.injEq] at hv; subst hv
+                exact ⟨fun z => fa z - fb z, by simp [cNodeToOx6D, evalFlatFunI, mk2, hfa, hfb], rfl⟩
+              | 4 =>
+                have hka : a < prev.length := by
+                  simp [cNodeToOx6D, OxI.pKidsOK, mk2, hlen, hl2] at hkids; omega
+                have hkb : b < prev.length := by
+                  simp [cNodeToOx6D, OxI.pKidsOK, mk2, hlen, hl2] at hkids; omega
+                obtain ⟨fa, hfa⟩ := idxGetF_some_of_lt acc (i := a + 2) (by omega)
+                obtain ⟨fb, hfb⟩ := idxGetF_some_of_lt acc (i := b + 2) (by omega)
+                have haP := hinv a hka; rw [hfa] at haP
+                have hbP := hinv b hkb; rw [hfb] at hbP
+                simp only [evalPt, haP, hbP, Option.map_some, Option.some.injEq] at hv; subst hv
+                exact ⟨fun z => fa z * fb z, by simp [cNodeToOx6D, evalFlatFunI, mk2, hfa, hfb], rfl⟩
+              | 5 =>
+                have hka : a < prev.length := by
+                  simp [cNodeToOx6D, OxI.pKidsOK, mk2, hlen, hl2] at hkids; omega
+                obtain ⟨fa, hfa⟩ := idxGetF_some_of_lt acc (i := a + 2) (by omega)
+                have haP := hinv a hka; rw [hfa] at haP
+                simp only [evalPt, haP, Option.map_some, Option.some.injEq] at hv; subst hv
+                exact ⟨fun z => (fa z)⁻¹, by simp [cNodeToOx6D, evalFlatFunI, mk2, hfa], rfl⟩
+              | 6 =>
+                have hka : a < prev.length := by
+                  simp [cNodeToOx6D, OxI.pKidsOK, mks, hlen, hl2] at hkids; omega
+                obtain ⟨fa, hfa⟩ := idxGetF_some_of_lt acc (i := a + 2) (by omega)
+                have haP := hinv a hka; rw [hfa] at haP
+                simp only [evalPt, haP, Option.map_some, Option.some.injEq] at hv; subst hv
+                exact ⟨fun z => Real.sqrt (fa z), by simp [cNodeToOx6D, evalFlatFunI, mks, hfa], rfl⟩
+              | 7 =>
+                match a with
+                | 0 =>
+                  simp only [evalPt, show (0 : Nat) < 5 by decide, ↓reduceIte, valLit, Option.some.injEq] at hv; subst hv
+                  exact ⟨fun _ => Real.pi / 2, rfl, rfl⟩
+                | 1 =>
+                  simp only [evalPt, show (1 : Nat) < 5 by decide, ↓reduceIte, valLit, Option.some.injEq] at hv; subst hv
+                  exact ⟨fun _ => sol0, rfl, rfl⟩
+                | 2 =>
+                  simp only [evalPt, show (2 : Nat) < 5 by decide, ↓reduceIte, valLit, Option.some.injEq] at hv; subst hv
+                  exact ⟨fun _ => (25 / 13 : ℝ) * const1, rfl, by ring⟩
+                | 3 =>
+                  simp only [evalPt, show (3 : Nat) < 5 by decide, ↓reduceIte, valLit, Option.some.injEq] at hv; subst hv
+                  exact ⟨fun _ => Real.pi + sol0,
+                    by simp [cNodeToOx6D, evalFlatFunI, mk2, h0, h1],
+                    one_add_const1_mul_pi.symm⟩
+                | 4 =>
+                  simp only [evalPt, show (4 : Nat) < 5 by decide, ↓reduceIte, valLit, Option.some.injEq] at hv; subst hv
+                  exact ⟨fun _ => Real.pi / 4, rfl, rfl⟩
+                | _ + 5 =>
+                  simp [cNodeToOx6D, pRuleFlat56, mk7, Kepler.Nli.Engines.LpCompact.lpLit7Flat56] at hR
+              | 11 =>
+                have hka : a < prev.length := by
+                  simp [cNodeToOx6D, OxI.pKidsOK, mk2, hlen, hl2] at hkids; omega
+                obtain ⟨fa, hfa⟩ := idxGetF_some_of_lt acc (i := a + 2) (by omega)
+                have haP := hinv a hka; rw [hfa] at haP
+                simp only [evalPt, haP, Option.map_some, Option.some.injEq] at hv; subst hv
+                exact ⟨fun z => Real.arctan (fa z), by simp [cNodeToOx6D, evalFlatFunI, mk2, hfa], rfl⟩
+              | 8 | 9 | 10 | _ + 12 =>
+                simp [cNodeToOx6D, pRuleFlat56, mk7, Kepler.Nli.Engines.LpCompact.lpLit7Flat56] at hR
+            obtain ⟨fr, hfr, hfrv⟩ := hstep
+            have h0' : idxGetF (fr :: acc) 0 = some (fun _ => Real.pi) := by
+              rw [idxGetF_cons_lt _ _ (by omega)]; exact h0
+            have h1' : idxGetF (fr :: acc) 1 = some (fun _ => sol0) := by
+              rw [idxGetF_cons_lt _ _ (by omega)]; exact h1
+            have hinv' : ∀ k < (v :: prev).length,
+                idxGetC (v :: prev) k = (idxGetF (fr :: acc) (k + 2)).map (fun f => f (pad6d x)) := by
+              intro k hk
+              simp only [List.length_cons] at hk
+              by_cases hkeq : k = prev.length
+              · subst hkeq
+                rw [idxGetC_cons_self_aux, show prev.length + 2 = acc.length from hl2.symm,
+                    idxGetF_cons_self, Option.map_some, hfrv]
+              · have hklt : k < prev.length := by omega
+                rw [idxGetC_cons_lt_aux _ _ hklt, idxGetF_cons_lt _ _ (by omega)]
+                exact hinv k hklt
+            obtain ⟨outF, houtF, hlenF, hinvF⟩ :=
+              pFuse_evalPt_align hd box x rest (R :: pre) (fr :: acc) (v :: prev) out outP
+                (by simp [hlen]) (by simp [hl2]) h0' h1' hinv'
+                (by simpa [List.length_cons] using hfuse) hpt
+            exact ⟨outF, by simp only [List.map_cons, FoldF, hfr]; exact houtF, hlenF, hinvF⟩
+      · cases hfuse
+
+/-- Polymorphic `{d : Nat}` pointwise leaf positivity from `cCheckFlat56`. -/
+theorem coreLeaf_pos {d : Nat} (lo hi : Fin d → CQR) (nodes : List CNode)
+    (hchk : cCheckFlat56 lo hi nodes = true)
     (x : Fin d → ℝ)
     (hx : ∀ i : Fin d, cqrToR (lo i) ≤ x i ∧ x i ≤ cqrToR (hi i))
     {v : ℝ} {vs : List ℝ}
     (hpt : FoldC (evalPt x) nodes [] = some (v :: vs)) :
     0 < v := by
-  dsimp only [cCheckFuseSymK2] at hpack
-  rw [Bool.and_eq_true] at hpack
-  obtain ⟨hpreC, hpackBody⟩ := hpack
-  let cert : NLICert d := ⟨fun i => toQR (lo i), fun i => toQR (hi i),
-    fun i => toQR (cq i), fun i => toQR (wq i), nodes.map (toNNode d)⟩
-  have hok829 : boxOkBN cert.lo cert.hi cert.cq cert.wq = true := hok
-  have hpack829 : pCheckFuseSymK2 lit7P829 (wp829 cert) cert = true := by
-    generalize hfold : cFuseNodesSymK2 (fun i => cPackQRup (wq i)) cq nodes [] = res at hpackBody
-    cases res with
-    | none => cases hpackBody
-    | some l =>
-      cases l with
-      | nil => cases hpackBody
-      | cons root rest =>
-        dsimp only at hpackBody
-        have hfold' := cFuseNodesSymK2_sound_eq lo hi cq wq nodes (fun i => cPackQRup (wq i))
-          nodes [] (root :: rest) hfold
-        have hwp : (fun i => toPInt (cPackQRup (wq i))) = wp829 cert := rfl
-        rw [hwp] at hfold'; simp only [List.map_nil] at hfold'
-        dsimp only [pCheckFuseSymK2]; rw [hfold']; simp only [List.map_cons]
-        unfold pSlackOk; rw [← hwp, ← toPInt_cInfl]; exact hpackBody
-  have hvarAll : ∀ c ∈ nodes, c.op = 1 → c.a < d := by
-    cases hf : cFuseNodesSymK2 (fun i => cPackQRup (wq i)) cq nodes [] with
-    | none => simp [hf] at hpackBody
-    | some out => exact cFuseNodes_var_lt _ _ nodes [] out hf
-  have hpre : ∀ nd ∈ cert.nodes, preT11 nd = true := by
-    intro nd hnd
-    rcases List.mem_map.mp hnd with ⟨c, hc, rfl⟩
-    exact preT11_of_cPreNode d c (List.all_eq_true.mp hpreC c hc) (hvarAll c hc)
-  have hchk : checkNLI preT11 cert = true :=
-    checkNLI_of_packedCheckK2 lit7P829 lit7E829 preT11 cert (wp829 cert)
-      (fun i => Kepler.Text.TaylorCert.PackedT11.packQRup_le _)
-      (fun i => (boxOkBN_all hok829 i).2.2.2.2)
-      lit7E829_cov (fun nd _ => lit7E829_wf nd) lit7E829_alt
-      lit7P829_hLit lit7P829_hwf
-      (fun nd hm => preT11_vocab (hpre nd hm))
-      (fun nd hm => preT11_nodeOK (hpre nd hm))
-      hpre (dBoxOK_of_boxOkBN cert hok829) hpack829
-  let ctx := mkCtxOfN cert hok829
-  have hpos := checkNLI_sound preT11 cert ctx (sStepT11 cert ctx) (sStepT11_sound cert ctx) hchk
-  have hchk' := hchk; unfold checkNLI at hchk'
-  rw [Bool.and_eq_true_iff, Bool.and_eq_true_iff] at hchk'
-  generalize hfoldD : Fold (evalStep cert) cert.nodes [] = resD at hchk'
-  cases resD with
-  | none => simp at hchk'
-  | some accD =>
-    cases accD with
-    | nil => simp at hchk'
-    | cons rootD restD =>
-      obtain ⟨prevS, hprevS, hmapS⟩ :=
-        fold_sound (evalStep cert) (sStepT11 cert ctx) preT11 (sStepT11_sound cert ctx)
-          cert.nodes [] [] hpre rfl (rootD :: restD) hfoldD
-      cases prevS with
-      | nil => simp at hmapS
-      | cons r rs =>
-        have hpre' : ∀ nd ∈ nodes, preT11 (toNNode d nd) = true :=
-          fun nd hnd => hpre (toNNode d nd) (List.mem_map_of_mem hnd)
-        have hff := fold_sStepT11_pt cert ctx x nodes [] (r :: rs) hpre' hprevS
-        simp only [List.map_nil, List.map_cons] at hff
-        rw [hpt, Option.some.injEq, List.cons.injEq] at hff
-        have hrx := hpos x hx
-        simp only [sRoot, hprevS, ← hff.1] at hrx
-        exact hrx
+  unfold cCheckFlat56 at hchk
+  dsimp only at hchk
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
+  obtain ⟨⟨hd, hv⟩, hbody⟩ := hchk
+  set b := finToBox6 lo hi
+  set fb := mkFlatBox56 b
+  cases heval : pEvalRootFlat56 fb (cNodesToOx6 d nodes) with
+  | none => simp [heval] at hbody
+  | some root =>
+    simp only [heval] at hbody
+    have hwalk : ∃ out, pFuseNodesFlat56 fb (cNodesToOx6 d nodes) 0 [] = some (root :: out) := by
+      unfold pEvalRootFlat56 at heval
+      cases hw : pFuseNodesFlat56 fb (cNodesToOx6 d nodes) 0 [] with
+      | none => simp [hw] at heval
+      | some l =>
+        cases l with
+        | nil => simp [hw] at heval
+        | cons r0 rs =>
+          simp only [hw, Option.some.injEq] at heval; subst heval; exact ⟨rs, rfl⟩
+    obtain ⟨out, hwalk⟩ := hwalk
+    -- Unroll the 2-node prefix `[mk7 2, mk7 3]` in `pFuseNodesFlat56`
+    have hpre2 : ∃ jPi jSol,
+        pFuseNodesFlat56 fb (nodes.map (cNodeToOx6D d)) 2 [jSol, jPi] = some (root :: out) := by
+      unfold cNodesToOx6 at hwalk
+      simp only [List.cons_append, List.nil_append, pFuseNodesFlat56, OxI.pKidsOK, mk7,
+        pRuleFlat56, Kepler.Nli.Engines.LpCompact.lpLit7Flat56] at hwalk
+      exact ⟨_, _, hwalk⟩
+    obtain ⟨jPi, jSol, hfuseRest⟩ := hpre2
+    let acc2 : List ((Fin 6 → ℝ) → ℝ) := [fun _ => sol0, fun _ => Real.pi]
+    have hfold2 : FoldF evalFlatFunI [mk7 2, mk7 3] [] = some acc2 := rfl
+    obtain ⟨outF, houtF, hlenF, hinvF⟩ :=
+      pFuse_evalPt_align hd fb x nodes [jSol, jPi] acc2 [] (root :: out) (v :: vs)
+        rfl rfl rfl rfl (fun k hk => by simp at hk) hfuseRest hpt
+    cases outF with
+    | nil => simp at hlenF
+    | cons ff fs =>
+      have hff_eq : ff (pad6d x) = v := by
+        have hk := hinvF vs.length (by simp)
+        rw [idxGetC_cons_self_aux] at hk
+        have hfs : vs.length + 2 = fs.length := by simp at hlenF; omega
+        rw [hfs, idxGetF_cons_self, Option.map_some] at hk
+        exact (Option.some.inj hk).symm
+      have hfoldAll : FoldF evalFlatFunI (cNodesToOx6 d nodes) [] = some (ff :: fs) :=
+        foldF_append evalFlatFunI [mk7 2, mk7 3] (nodes.map (cNodeToOx6D d)) [] acc2 (ff :: fs)
+          hfold2 houtF
+      have hAE := k2EvalRootFlat56_sound hv hfoldAll heval
+      have hpos := k2SlackOk56_pos hv hAE hbody (pad6d x) (mem_finToBox6 hx)
+      rwa [hff_eq] at hpos
 
-/-! ## 4. Universal `checkTree_sound` for top-down guillotine cover trees -/
+/-! ## 3. Universal `checkTree_sound` for top-down guillotine cover trees -/
 
 def symHolds {d : Nat} (sm : SymMode) (x : Fin d → ℝ) : Prop :=
   match sm with
@@ -991,8 +368,7 @@ theorem checkTree_sound {d : Nat} (mkDag : Nat → SqHint → List CNode) (sm : 
   | sym i j =>
     dsimp only [checkTree] at hchk
     rw [Bool.and_eq_true] at hchk
-    have hlt : cqrToR (hi j) < cqrToR (lo i) :=
-      (Rat.cast_lt (K := ℝ)).mpr ((toQ_lt (toQR (hi j)) (toQR (lo i))).mp hchk.2)
+    have hlt : cqrToR (hi j) < cqrToR (lo i) := cqr_lt_iff hchk.2
     have hi_le := (hx i).1
     have hj_le := (hx j).2
     have hij : x i ≤ x j := by
@@ -1026,11 +402,9 @@ theorem checkTree_sound {d : Nat} (mkDag : Nat → SqHint → List CNode) (sm : 
           have h2 : j = ⟨2, h2d⟩ := Fin.ext hj2
           rw [h1, h2]; exact hsym.2 h1d h2d
     linarith
-  | leaf tag cqL wqL sq =>
+  | leaf tag _ _ sq =>
     dsimp only [checkTree] at hchk
-    rw [Bool.and_eq_true] at hchk
-    exact ⟨tag, sq, fun v vs hpt => coreLeaf_pos lo hi (listToVec cqL) (listToVec wqL)
-      (mkDag tag sq) hchk.1 hchk.2 x hx hpt⟩
+    exact ⟨tag, sq, fun v vs hpt => coreLeaf_pos lo hi (mkDag tag sq) hchk x hx hpt⟩
   | split axis mid l r ihl ihr =>
     dsimp only [checkTree] at hchk
     rw [Bool.and_eq_true] at hchk
@@ -1131,7 +505,7 @@ theorem FoldC_pushD4 {d : Nat} (x : Fin d → ℝ) (prev : List ℝ)
       idxGetC out (prev.length + 15) = some (deltaX4 a1 a2 a3 a4 a5 a6) ∧
       (∀ k < prev.length, idxGetC out k = idxGetC prev k) := by
   unfold pushD4
-  have h2R : cqrToR cTwo = (2 : ℝ) := by norm_num [cqrToR, cTwo, toQR, QR.toQ]
+  have h2R : cqrToR cTwo = (2 : ℝ) := by norm_num [cqrToR, cTwo]
   simp (discharger := first | omega | (simp only [List.length_cons]; omega)) only
     [FoldC, evalPt, nCst, nMul, nAdd, nSub, idxGetC_cons_lt, idxGetC_cons_self',
      h1, h2, h3, h4, h5, h6, h2R]
@@ -1147,8 +521,8 @@ theorem FoldC_pushRho {d : Nat} (x : Fin d → ℝ) (prev : List ℝ) (iy : Nat)
       idxGetC out (prev.length + 5) = some (rhoICD_t11 y) ∧
       (∀ k < prev.length, idxGetC out k = idxGetC prev k) := by
   unfold pushRho
-  have h1R : cqrToR cOne = (1 : ℝ) := by norm_num [cqrToR, cOne, toQR, QR.toQ]
-  have h2R : cqrToR cTwo = (2 : ℝ) := by norm_num [cqrToR, cTwo, toQR, QR.toQ]
+  have h1R : cqrToR cOne = (1 : ℝ) := by norm_num [cqrToR, cOne]
+  have h2R : cqrToR cTwo = (2 : ℝ) := by norm_num [cqrToR, cTwo]
   simp (discharger := first | omega | (simp only [List.length_cons]; omega)) only
     [FoldC, evalPt, nCst, nSub, nLit, nMul, nAdd, idxGetC_cons_lt, idxGetC_cons_self',
      hy, h1R, h2R, show (2 : Nat) < 5 by omega, ↓reduceIte, valLit]
@@ -1175,8 +549,8 @@ theorem FoldC_pushDih {d : Nat} (x : Fin d → ℝ) (prev : List ℝ)
       idxGetC out (prev.length + pushDihLen mode - 1) =
         some (Real.pi / 2 + Real.arctan (-d4 / (2 * y * sD))) ∧
       (∀ k < prev.length, idxGetC out k = idxGetC prev k) := by
-  have h0R : cqrToR cZero = (0 : ℝ) := by norm_num [cqrToR, cZero, toQR, QR.toQ]
-  have h2R : cqrToR cTwo = (2 : ℝ) := by norm_num [cqrToR, cTwo, toQR, QR.toQ]
+  have h0R : cqrToR cZero = (0 : ℝ) := by norm_num [cqrToR, cZero]
+  have h2R : cqrToR cTwo = (2 : ℝ) := by norm_num [cqrToR, cTwo]
   cases mode with
   | plain =>
     unfold pushDih pushDihLen
@@ -1586,14 +960,14 @@ theorem eval_push2314Prefix4D (y1 y2 y3 t : ℝ) :
   have hL1 : a1.length = 14 := by simp at hl1; exact hl1
   have hUeq : cqrToR ⟨-59, 99⟩ + cqrToR ⟨-62, 99⟩ * y1 + cqrToR ⟨54, 99⟩ * y2 + cqrToR ⟨54, 99⟩ * y3 =
       u4_2314 y1 y2 y3 - 3.01 := by
-    unfold u4_2314 cqrToR toQR QR.toQ; norm_num; ring
+    unfold u4_2314 cqrToR; norm_num; ring
   have g0 : idxGetC a1 0 = some y1 := by rw [fr1 _ (by simp)]; rfl
   have g1 : idxGetC a1 1 = some y2 := by rw [fr1 _ (by simp)]; rfl
   have g2 : idxGetC a1 2 = some y3 := by rw [fr1 _ (by simp)]; rfl
   have g3 : idxGetC a1 3 = some t := by rw [fr1 _ (by simp)]; rfl
   have g13 : idxGetC a1 13 = some (u4_2314 y1 y2 y3 - 3.01) := by rw [← hUeq]; exact gU
-  have h301 : cqrToR ⟨301, 99⟩ = (3.01 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-  have h4R : cqrToR ⟨4, 0⟩ = (4 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+  have h301 : cqrToR ⟨301, 99⟩ = (3.01 : ℝ) := by norm_num [cqrToR]
+  have h4R : cqrToR ⟨4, 0⟩ = (4 : ℝ) := by norm_num [cqrToR]
   have hmid : ∃ a2 : List ℝ,
       FoldC (evalPt x) [nMul 3 13, nCst ⟨301, 99⟩, nAdd 15 14,
         nMul 0 0, nMul 1 1, nMul 2 2, nMul 16 16, nCst ⟨4, 0⟩] a1 = some a2 ∧
@@ -1640,7 +1014,7 @@ theorem eval_mk2314Dag4D_tag0 (sq : SqHint) (y1 y2 y3 t : ℝ) :
       FoldC (evalPt (![y1, y2, y3, t] : Fin 4 → ℝ)) (mk2314Dag4D 0 sq) [] =
         some ((80 - deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4) 4 4) :: rs) := by
   obtain ⟨a0, hf0, hL0, _, _, _, _, _, _, _, _, gD⟩ := eval_push2314Prefix4D y1 y2 y3 t
-  have h80 : cqrToR ⟨80, 0⟩ = (80 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+  have h80 : cqrToR ⟨80, 0⟩ = (80 : ℝ) := by norm_num [cqrToR]
   simp only [mk2314Dag4D]
   rw [FoldC_append _ _ _ _ _ hf0]
   simp (discharger := first | omega | (simp only [List.length_cons, hL0]; omega)) only
@@ -1707,8 +1081,8 @@ theorem eval_mk2314Dag4D_tag1 (tag : Nat) (htag : tag ≠ 0) (sq : SqHint) (y1 y
     have g172_2 : idxGetC a2 172 = some (taum y1 y2 y3 y4 2 2) := by
       have hlen : pushTaumLen .mobiusPos .mobiusNeg .mobiusNeg = 115 := by decide
       simpa [hL1, hlen] using gTm
-    have h2513 : cqrToR ⟨25, 12⟩ = (25 / 13 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have h252 : cqrToR ⟨252, 99⟩ = (2.52 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+    have h2513 : cqrToR ⟨25, 12⟩ = (25 / 13 : ℝ) := by norm_num [cqrToR]
+    have h252 : cqrToR ⟨252, 99⟩ = (2.52 : ℝ) := by norm_num [cqrToR]
     -- Push ft (6 nodes -> length 179)
     have hft_step : ∃ a3 : List ℝ,
         FoldC (evalPt x) [nLit 1, nCst ⟨25, 12⟩, nMul 173 174, nCst ⟨252, 99⟩, nSub 0 176, nMul 175 177] a2 = some a3 ∧
@@ -1730,7 +1104,7 @@ theorem eval_mk2314Dag4D_tag1 (tag : Nat) (htag : tag ≠ 0) (sq : SqHint) (y1 y
     have hL4 : a4.length = 189 := by omega
     have hMuEq : cqrToR ⟨2388, 9999⟩ + cqrToR ⟨-7, 99⟩ * y1 + cqrToR ⟨-1, 99⟩ * y2 + cqrToR ⟨-1, 99⟩ * y3 =
         muY_t11 y1 y2 y3 := by
-      unfold muY_t11 cqrToR toQR QR.toQ; norm_num; ring
+      unfold muY_t11 cqrToR; norm_num; ring
     have gMu4 : idxGetC a4 188 = some (muY_t11 y1 y2 y3) := by rw [← hMuEq]; simpa [hL3] using gMu
     have g57_4 : idxGetC a4 57 = some sDv := by rw [fr4 _ (by omega), fr3 _ (by omega)]; exact g57_2
     have g178_4 : idxGetC a4 178 = some (sol0 * (25 / 13 : ℝ) * (y1 - 2.52)) := by
@@ -1770,7 +1144,7 @@ theorem eval_mkPade1Dag3D (y4a rhs : Aff3) (tag : Nat) (sq : SqHint) (y1 y2 y3 :
   have g1 : idxGetC a1 1 = some y2 := by rw [fr1 _ (by simp)]; rfl
   have g2 : idxGetC a1 2 = some y3 := by rw [fr1 _ (by simp)]; rfl
   have g12 : idxGetC a1 12 = some y4 := gy4
-  have h4R : cqrToR ⟨4, 0⟩ = (4 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+  have h4R : cqrToR ⟨4, 0⟩ = (4 : ℝ) := by norm_num [cqrToR]
   have hsq : ∃ a2 : List ℝ,
       FoldC (evalPt x) [nMul 0 0, nMul 1 1, nMul 2 2, nMul 12 12, nCst ⟨4, 0⟩] a1 = some a2 ∧
       a2.length = 18 ∧
@@ -1805,13 +1179,13 @@ theorem eval_mkPade1Dag3D (y4a rhs : Aff3) (tag : Nat) (sq : SqHint) (y1 y2 y3 :
   match tag with
   | 1 =>
     simp only [mkPade1Dag3D]; rw [FoldC_append _ _ _ _ _ hpre_fold]
-    have h0R : cqrToR cZero = (0 : ℝ) := by norm_num [cqrToR, cZero, toQR, QR.toQ]
+    have h0R : cqrToR cZero = (0 : ℝ) := by norm_num [cqrToR, cZero]
     simp (discharger := first | omega | (simp only [List.length_cons, hL3]; omega)) only
       [FoldC, evalPt, nCst, nSub, idxGetC_cons_lt, idxGetC_cons_self', gD52, h0R, zero_sub]
     exact ⟨_, rfl⟩
   | tag' + 2 =>
     simp only [mkPade1Dag3D]; rw [FoldC_append _ _ _ _ _ hpre_fold]
-    have h80 : cqrToR ⟨80, 0⟩ = (80 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+    have h80 : cqrToR ⟨80, 0⟩ = (80 : ℝ) := by norm_num [cqrToR]
     simp (discharger := first | omega | (simp only [List.length_cons, hL3]; omega)) only
       [FoldC, evalPt, nCst, nSub, idxGetC_cons_lt, idxGetC_cons_self', gD52, h80]
     exact ⟨_, rfl⟩
@@ -1859,12 +1233,16 @@ theorem eval_mkPade1Dag3D (y4a rhs : Aff3) (tag : Nat) (sq : SqHint) (y1 y2 y3 :
     have m106 : idxGetC b6 106 = some (rhoICD_t11 y1) := by rw [frb6 _ (by omega), frb5 _ (by omega)]; simpa [hlb3, hlb2, hlb1, hL3] using gr1
     have m112 : idxGetC b6 112 = some (rhoICD_t11 y2) := by rw [frb6 _ (by omega)]; simpa [hlb4, hlb3, hlb2, hlb1, hL3] using gr2
     have m118 : idxGetC b6 118 = some (rhoICD_t11 y3) := by simpa [hlb5, hlb4, hlb3, hlb2, hlb1, hL3] using gr3
-    have hc2 : cqrToR cTwo = (2 : ℝ) := by norm_num [cqrToR, cTwo, toQR, QR.toQ]
-    have hc3 : cqrToR ⟨3, 0⟩ = (3 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have hc6 : cqrToR ⟨6, 0⟩ = (6 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have hc15 : cqrToR ⟨15, 0⟩ = (15 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have hc16 : cqrToR ⟨16, 0⟩ = (16 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have hc36 : cqrToR ⟨36, 0⟩ = (36 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+    have hc2 : cqrToR cTwo = (2 : ℝ) := by norm_num [cqrToR, cTwo]
+    have hc3 : cqrToR ⟨3, 0⟩ = (3 : ℝ) := by norm_num [cqrToR]
+    have hc6 : cqrToR ⟨6, 0⟩ = (6 : ℝ) := by norm_num [cqrToR]
+    have hc15 : cqrToR ⟨15, 0⟩ = (15 : ℝ) := by norm_num [cqrToR]
+    have hc16 : cqrToR ⟨16, 0⟩ = (16 : ℝ) := by norm_num [cqrToR]
+    have hc36 : cqrToR ⟨36, 0⟩ = (36 : ℝ) := by norm_num [cqrToR]
+    have hs1 : cqrToR ⟨1, 65535⟩ = (1 / 65536 : ℝ) := by norm_num [cqrToR]
+    have hs2 : cqrToR ⟨1, 4095⟩ = (1 / 4096 : ℝ) := by norm_num [cqrToR]
+    have hscale : ∀ (s N D : ℝ), s ≠ 0 → (s * N) * (s * D)⁻¹ = N * D⁻¹ := by
+      intro s N D hs; rw [mul_inv_rev]; field_simp [hs]
     unfold pushPade1MinusRhs; simp only [List.append_assoc]
     rw [FoldC_append_of _ (congrArg (fun o => pushD4 o 13 14 15 16 17 17) (by omega)) hfb1]
     rw [FoldC_append_of _ (congrArg (fun o => pushD4 o 14 15 13 17 17 16) (by omega)) hfb2]
@@ -1872,25 +1250,32 @@ theorem eval_mkPade1Dag3D (y4a rhs : Aff3) (tag : Nat) (sq : SqHint) (y1 y2 y3 :
     rw [FoldC_append_of _ (congrArg (fun o => pushRho o 0) (by omega)) hfb4]
     rw [FoldC_append_of _ (congrArg (fun o => pushRho o 1) (by omega)) hfb5]
     rw [FoldC_append_of _ (congrArg (fun o => pushRho o 2) (by omega)) hfb6]
-    -- Evaluate 41-node Pade1 body -> b7 (length 160)
+    -- Evaluate 49-node scaled Pade1 body -> b7 (length 168)
     have hbody : ∃ b7 : List ℝ,
         FoldC (evalPt x)
           [ nCst cTwo, nMul 119 0, nMul 106 120, nMul 68 68, nCst ⟨15, 0⟩, nMul 123 122,
             nMul 13 52, nCst ⟨16, 0⟩, nMul 126 125, nAdd 124 127, nCst ⟨36, 0⟩, nMul 129 125,
-            nAdd 124 130, nMul 68 131, nInv 132, nMul 128 133, nMul 121 134,
-            nCst ⟨6, 0⟩, nMul 1 84, nMul 136 137, nMul 112 138, nCst ⟨3, 0⟩, nMul 84 84,
-            nMul 140 141, nMul 14 52, nMul 17 143, nAdd 142 144, nInv 145, nMul 139 146,
-            nMul 2 100, nMul 136 148, nMul 118 149, nMul 100 100, nMul 140 151, nMul 15 52,
-            nMul 17 153, nAdd 152 154, nInv 155, nMul 150 156, nAdd 135 147, nAdd 158 157 ] b6 = some b7 ∧
-        b7.length = 160 ∧ idxGetC b7 159 = some (pade1X y1 y2 y3 (y4 * y4)) ∧
+            nAdd 124 130, nMul 68 131, nCst ⟨1, 65535⟩, nMul 133 132, nInv 134, nMul 133 128,
+            nMul 136 135, nMul 121 137,
+            nCst ⟨6, 0⟩, nMul 1 84, nMul 139 140, nMul 112 141, nCst ⟨3, 0⟩, nMul 84 84,
+            nMul 143 144, nMul 14 52, nMul 17 146, nAdd 145 147, nCst ⟨1, 4095⟩, nMul 149 148,
+            nInv 150, nMul 149 142, nMul 152 151,
+            nMul 2 100, nMul 139 154, nMul 118 155, nMul 100 100, nMul 143 157, nMul 15 52,
+            nMul 17 159, nAdd 158 160, nMul 149 161, nInv 162, nMul 149 156, nMul 164 163,
+            nAdd 138 153, nAdd 166 165 ] b6 = some b7 ∧
+        b7.length = 168 ∧ idxGetC b7 167 = some (pade1X y1 y2 y3 (y4 * y4)) ∧
         (∀ k < 119, idxGetC b7 k = idxGetC b6 k) := by
       simp (discharger := first | omega | (simp only [List.length_cons, hLb6]; omega)) only
         [FoldC, evalPt, nCst, nMul, nAdd, nInv, idxGetC_cons_lt, idxGetC_cons_self',
          m0, m1, m2, m13, m14, m15, m17, m52, m68, m84, m100, m106, m112, m118,
-         hc2, hc3, hc6, hc15, hc16, hc36]
+         hc2, hc3, hc6, hc15, hc16, hc36, hs1, hs2]
       refine ⟨_, rfl, by simp [hLb6], ?_, ?_⟩
       · rw [idxGetC_cons_self' _ _ (by simp only [List.length_cons, hLb6]; omega)]
         congr 1
+        rw [hscale (1 / 65536 : ℝ) _ _ (by norm_num),
+            hscale (1 / 4096 : ℝ) _ _ (by norm_num),
+            hscale (1 / 4096 : ℝ) _ _ (by norm_num)]
+        rfl
       · intro k hk; simp (discharger := first | omega | (simp only [List.length_cons, hLb6]; omega)) only [idxGetC_cons_lt]
     obtain ⟨b7, hfb7, hLb7, gP1, frb7⟩ := hbody
     obtain ⟨b8, hfb8, hlb8, gRhs, frb8⟩ := FoldC_pushAff3 x b7 0 1 2 y1 y2 y3 rhs.c0 rhs.c1 rhs.c2 rhs.c3
@@ -1900,9 +1285,9 @@ theorem eval_mkPade1Dag3D (y4a rhs : Aff3) (tag : Nat) (sq : SqHint) (y1 y2 y3 :
       (by rw [frb7 _ (by omega)]; exact m2)
     rw [FoldC_append _ _ _ _ _ hfb7]
     rw [FoldC_append_of _ (congrArg (fun o => pushAff3 o 0 1 2 rhs.c0 rhs.c1 rhs.c2 rhs.c3) (by omega)) hfb8]
-    have gP1_8 : idxGetC b8 159 = some (pade1X y1 y2 y3 (y4 * y4)) := by
+    have gP1_8 : idxGetC b8 167 = some (pade1X y1 y2 y3 (y4 * y4)) := by
       rw [frb8 _ (by omega)]; exact gP1
-    have gRhs_8 : idxGetC b8 169 = some (evalAff3 rhs y1 y2 y3) := by simpa [hLb7, evalAff3] using gRhs
+    have gRhs_8 : idxGetC b8 177 = some (evalAff3 rhs y1 y2 y3) := by simpa [hLb7, evalAff3] using gRhs
     simp only [FoldC, evalPt, nSub, gP1_8, gRhs_8]
     exact ⟨b8, rfl⟩
 
@@ -1929,13 +1314,13 @@ theorem eval_push7796ShearPrefix4D (y1 y2 y3 s : ℝ) :
     ⟨224, 99⟩ ⟨-62, 99⟩ ⟨54, 99⟩ ⟨54, 99⟩ (by simp) (by simp) (by simp) rfl rfl rfl
   have hL1 : a1.length = 14 := by simp at hl1; exact hl1
   have hL4eq : cqrToR ⟨224, 99⟩ + cqrToR ⟨-62, 99⟩ * y1 + cqrToR ⟨54, 99⟩ * y2 + cqrToR ⟨54, 99⟩ * y3 =
-      l4_7796 y1 y2 y3 := by unfold l4_7796 cqrToR toQR QR.toQ; norm_num; ring
+      l4_7796 y1 y2 y3 := by unfold l4_7796 cqrToR; norm_num; ring
   have g0 : idxGetC a1 0 = some y1 := by rw [fr1 _ (by simp)]; rfl
   have g1 : idxGetC a1 1 = some y2 := by rw [fr1 _ (by simp)]; rfl
   have g2 : idxGetC a1 2 = some y3 := by rw [fr1 _ (by simp)]; rfl
   have g3 : idxGetC a1 3 = some s := by rw [fr1 _ (by simp)]; rfl
   have g13 : idxGetC a1 13 = some (l4_7796 y1 y2 y3) := by rw [← hL4eq]; exact gL4
-  have h4R : cqrToR ⟨4, 0⟩ = (4 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+  have h4R : cqrToR ⟨4, 0⟩ = (4 : ℝ) := by norm_num [cqrToR]
   have hmid : ∃ a2 : List ℝ,
       FoldC (evalPt x) [nAdd 13 3, nMul 0 0, nMul 1 1, nMul 2 2, nMul 14 14, nCst ⟨4, 0⟩] a1 = some a2 ∧
       a2.length = 20 ∧ idxGetC a2 14 = some y4 ∧
@@ -1994,19 +1379,19 @@ theorem eval_mk7796Poly1Dag4D (tag : Nat) (sq : SqHint) (y1 y2 y3 s : ℝ) :
   match tag with
   | 1 =>
     simp only [mk7796Poly1Dag4D]; rw [FoldC_append _ _ _ _ _ hf0]
-    have h301 : cqrToR ⟨301, 99⟩ = (3.01 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+    have h301 : cqrToR ⟨301, 99⟩ = (3.01 : ℝ) := by norm_num [cqrToR]
     simp (discharger := first | omega | (simp only [List.length_cons, hL0]; omega)) only
       [FoldC, evalPt, nCst, nSub, idxGetC_cons_lt, idxGetC_cons_self', gy4, h301]
     exact ⟨_, rfl⟩
   | 2 =>
     simp only [mk7796Poly1Dag4D]; rw [FoldC_append _ _ _ _ _ hf0]
-    have h0R : cqrToR cZero = (0 : ℝ) := by norm_num [cqrToR, cZero, toQR, QR.toQ]
+    have h0R : cqrToR cZero = (0 : ℝ) := by norm_num [cqrToR, cZero]
     simp (discharger := first | omega | (simp only [List.length_cons, hL0]; omega)) only
       [FoldC, evalPt, nCst, nSub, idxGetC_cons_lt, idxGetC_cons_self', gD, h0R, zero_sub]
     exact ⟨_, rfl⟩
   | 3 =>
     simp only [mk7796Poly1Dag4D]; rw [FoldC_append _ _ _ _ _ hf0]
-    have h80 : cqrToR ⟨80, 0⟩ = (80 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+    have h80 : cqrToR ⟨80, 0⟩ = (80 : ℝ) := by norm_num [cqrToR]
     simp (discharger := first | omega | (simp only [List.length_cons, hL0]; omega)) only
       [FoldC, evalPt, nCst, nSub, idxGetC_cons_lt, idxGetC_cons_self', gD, h80]
     exact ⟨_, rfl⟩
@@ -2024,13 +1409,13 @@ theorem eval_mk7796Poly1Dag4D (tag : Nat) (sq : SqHint) (y1 y2 y3 s : ℝ) :
     have m54 : idxGetC b2 54 = some (deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4) 4 4) := by rw [frb2 _ (by omega), frb1 _ (by omega)]; exact gD
     have m70 : idxGetC b2 70 = some (deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) 4 4) := by rw [frb2 _ (by omega)]; simpa [hL0] using gd1
     have m76 : idxGetC b2 76 = some (rhoICD_t11 y1) := by simpa [hlb1, hL0] using gr1
-    have hc2 : cqrToR cTwo = (2 : ℝ) := by norm_num [cqrToR, cTwo, toQR, QR.toQ]
-    have hc15 : cqrToR ⟨15, 0⟩ = (15 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have hc36 : cqrToR ⟨36, 0⟩ = (36 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have hc75 : cqrToR ⟨75, 0⟩ = (75 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have hc180 : cqrToR ⟨180, 0⟩ = (180 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have hc576 : cqrToR ⟨576, 0⟩ = (576 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have hc002 : cqrToR ⟨2, 999⟩ = (0.002 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+    have hc2 : cqrToR cTwo = (2 : ℝ) := by norm_num [cqrToR, cTwo]
+    have hc15 : cqrToR ⟨15, 0⟩ = (15 : ℝ) := by norm_num [cqrToR]
+    have hc36 : cqrToR ⟨36, 0⟩ = (36 : ℝ) := by norm_num [cqrToR]
+    have hc75 : cqrToR ⟨75, 0⟩ = (75 : ℝ) := by norm_num [cqrToR]
+    have hc180 : cqrToR ⟨180, 0⟩ = (180 : ℝ) := by norm_num [cqrToR]
+    have hc576 : cqrToR ⟨576, 0⟩ = (576 : ℝ) := by norm_num [cqrToR]
+    have hc002 : cqrToR ⟨2, 999⟩ = (0.002 : ℝ) := by norm_num [cqrToR]
     rw [FoldC_append_of _ (congrArg (fun o => pushD4 o 15 16 17 18 19 19) (by omega)) hfb1]
     rw [FoldC_append_of _ (congrArg (fun o => pushRho o 0) (by omega)) hfb2]
     simp (discharger := first | omega | (simp only [List.length_cons, hLb2]; omega)) only
@@ -2063,19 +1448,19 @@ theorem eval_mk7796Poly2Dag4D (tag : Nat) (sq : SqHint) (y1 y2 y3 s : ℝ) :
   match tag with
   | 1 =>
     simp only [mk7796Poly2Dag4D]; rw [FoldC_append _ _ _ _ _ hf0]
-    have h301 : cqrToR ⟨301, 99⟩ = (3.01 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+    have h301 : cqrToR ⟨301, 99⟩ = (3.01 : ℝ) := by norm_num [cqrToR]
     simp (discharger := first | omega | (simp only [List.length_cons, hL0]; omega)) only
       [FoldC, evalPt, nCst, nSub, idxGetC_cons_lt, idxGetC_cons_self', gy4, h301]
     exact ⟨_, rfl⟩
   | 2 =>
     simp only [mk7796Poly2Dag4D]; rw [FoldC_append _ _ _ _ _ hf0]
-    have h0R : cqrToR cZero = (0 : ℝ) := by norm_num [cqrToR, cZero, toQR, QR.toQ]
+    have h0R : cqrToR cZero = (0 : ℝ) := by norm_num [cqrToR, cZero]
     simp (discharger := first | omega | (simp only [List.length_cons, hL0]; omega)) only
       [FoldC, evalPt, nCst, nSub, idxGetC_cons_lt, idxGetC_cons_self', gD, h0R, zero_sub]
     exact ⟨_, rfl⟩
   | 3 =>
     simp only [mk7796Poly2Dag4D]; rw [FoldC_append _ _ _ _ _ hf0]
-    have h80 : cqrToR ⟨80, 0⟩ = (80 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+    have h80 : cqrToR ⟨80, 0⟩ = (80 : ℝ) := by norm_num [cqrToR]
     simp (discharger := first | omega | (simp only [List.length_cons, hL0]; omega)) only
       [FoldC, evalPt, nCst, nSub, idxGetC_cons_lt, idxGetC_cons_self', gD, h80]
     exact ⟨_, rfl⟩
@@ -2102,11 +1487,11 @@ theorem eval_mk7796Poly2Dag4D (tag : Nat) (sq : SqHint) (y1 y2 y3 s : ℝ) :
     have m70 : idxGetC b3 70 = some (deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) 4 4) := by rw [frb3 _ (by omega), frb2 _ (by omega)]; simpa [hL0] using gd1
     have m86 : idxGetC b3 86 = some (deltaX4 (y2*y2) (y3*y3) (y1*y1) 4 4 (y4*y4)) := by rw [frb3 _ (by omega)]; simpa [hlb1, hL0] using gd2
     have m92 : idxGetC b3 92 = some (rhoICD_t11 y2) := by simpa [hlb2, hlb1, hL0] using gr2
-    have hc2 : cqrToR cTwo = (2 : ℝ) := by norm_num [cqrToR, cTwo, toQR, QR.toQ]
-    have hc3 : cqrToR ⟨3, 0⟩ = (3 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have hc6 : cqrToR ⟨6, 0⟩ = (6 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have hc001 : cqrToR ⟨1, 999⟩ = (0.001 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-    have hc0005 : cqrToR ⟨5, 9999⟩ = (0.0005 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+    have hc2 : cqrToR cTwo = (2 : ℝ) := by norm_num [cqrToR, cTwo]
+    have hc3 : cqrToR ⟨3, 0⟩ = (3 : ℝ) := by norm_num [cqrToR]
+    have hc6 : cqrToR ⟨6, 0⟩ = (6 : ℝ) := by norm_num [cqrToR]
+    have hc001 : cqrToR ⟨1, 999⟩ = (0.001 : ℝ) := by norm_num [cqrToR]
+    have hc0005 : cqrToR ⟨5, 9999⟩ = (0.0005 : ℝ) := by norm_num [cqrToR]
     rw [FoldC_append_of _ (congrArg (fun o => pushD4 o 15 16 17 18 19 19) (by omega)) hfb1]
     rw [FoldC_append_of _ (congrArg (fun o => pushD4 o 16 17 15 19 19 18) (by omega)) hfb2]
     rw [FoldC_append_of _ (congrArg (fun o => pushRho o 1) (by omega)) hfb3]

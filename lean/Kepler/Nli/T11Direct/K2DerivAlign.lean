@@ -15,7 +15,6 @@ set_option autoImplicit false
 namespace Kepler.Nli.T11Direct.K2DerivAlign
 
 open Kepler.Text (deltaX num1 rho xrr rhoICD_t11 h0 const1 sol0)
-open Kepler.Text.TaylorSecond.Wt0Jet (QR.toQ)
 open Kepler.Nli.T11Direct.K2Core
 open Kepler.Nli.T11Direct.K2Align
 open Kepler.Nli.T11Direct.K2DerivDag
@@ -37,7 +36,7 @@ theorem FoldC_pushXrr {d : Nat} (x : Fin d → ℝ) (prev : List ℝ)
       out.length = prev.length + 8 ∧
       idxGetC out (prev.length + 7) = some (xrr a b c) ∧
       (∀ k < prev.length, idxGetC out k = idxGetC prev k) := by
-  have hc4 : cqrToR ⟨4, 0⟩ = (4 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+  have hc4 : cqrToR ⟨4, 0⟩ = (4 : ℝ) := by norm_num [cqrToR]
   unfold pushXrr
   simp (discharger := first | omega | (simp only [List.length_cons]; omega)) only
     [FoldC, evalPt, nSub, nMul, nCst, nInv, idxGetC_cons_lt, idxGetC_cons_self', ha, hb, hc, hc4]
@@ -70,7 +69,7 @@ theorem eval_mk9563dDerivDag5D (twoM : CQR) (upper : Bool) (sq : SqHint)
       FoldC (evalPt (![y1, y2, y3, y5, y6] : Fin 5 → ℝ)) (mk9563dDerivDag5D twoM upper sq) [] =
         some ((if upper then lhs - rhs else rhs - lhs) :: rs) := by
   let x : Fin 5 → ℝ := ![y1, y2, y3, y5, y6]
-  have h9 : cqrToR ⟨9, 0⟩ = (9 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+  have h9 : cqrToR ⟨9, 0⟩ = (9 : ℝ) := by norm_num [cqrToR]
   let a0 : List ℝ := [y6*y6, y5*y5, 9, y3*y3, y2*y2, y1*y1, y6, y5, y3, y2, y1]
   have hf0 : FoldC (evalPt x)
       [nVar 0, nVar 1, nVar 2, nVar 3, nVar 4,
@@ -133,9 +132,9 @@ theorem eval_mk9563dDerivDag5D (twoM : CQR) (upper : Bool) (sq : SqHint)
     rw [fr8 _ (by omega), ← rhoICD_eq_rho]; simpa [hl6, hl5, hl4, hl3, hL2] using gr2
   have m88 : idxGetC a8 88 = some (rho y3) := by
     rw [← rhoICD_eq_rho]; simpa [hl7, hl6, hl5, hl4, hl3, hL2] using gr3
-  have hc4 : cqrToR ⟨4, 0⟩ = (4 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-  have hc8 : cqrToR ⟨8, 0⟩ = (8 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
-  have hc16 : cqrToR ⟨16, 0⟩ = (16 : ℝ) := by norm_num [cqrToR, toQR, QR.toQ]
+  have hc4 : cqrToR ⟨4, 0⟩ = (4 : ℝ) := by norm_num [cqrToR]
+  have hc8 : cqrToR ⟨8, 0⟩ = (8 : ℝ) := by norm_num [cqrToR]
+  have hc16 : cqrToR ⟨16, 0⟩ = (16 : ℝ) := by norm_num [cqrToR]
   unfold mk9563dDerivDag5D; simp only [List.append_assoc]
   rw [FoldC_append _ _ _ _ _ hf0]
   rw [FoldC_append_of _ (congrArg (fun o => pushDelta o 5 6 7 8 9 10) (show (11 : Nat) = a0.length by rfl)) hf1]

@@ -28,7 +28,6 @@ set_option maxHeartbeats 1200000
 namespace Kepler.Nli.T11Direct.CloseA2b1
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR.toQ)
 open Kepler.Nli.T11Direct.K2Core
 open Kepler.Nli.T11Direct.K2Align
 open Kepler.Nli.T11Direct.T11MonoKit
@@ -198,14 +197,14 @@ theorem mainEstimate_4010906068_proved : mainEstimate_4010906068 := by
     intro a b c hal hah hbl hbh hcl hch hab hbc
     have hcert := taum3d_of_cert Cert4010.cert_ok (y1 := a) (y2 := b) (y3 := c)
       (by linarith) (by linarith) (by linarith)
-      (fun i => by fin_cases i <;> simp [Cert4010.rootLo, Cert4010.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
+      (fun i => by fin_cases i <;> simp [Cert4010.rootLo, Cert4010.rootHi, cqrToR] <;> constructor <;> linarith)
       ⟨fun _ _ => hab, fun _ _ => hbc⟩
       (by
         have hD := deltaY_pos_301 (y4 := 2.52) (y5 := 2.52) (y6 := 2.52) ⟨hal, hah⟩ ⟨hbl, hbh⟩ ⟨hcl, hch⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
         unfold deltaY at hD
-        simp only [evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hD ⊢; exact hD)
+        simp only [evalAff3, cqrToR]; norm_num at hD ⊢; exact hD)
       trivial trivial trivial
-    simp only [evalAff3, cqrToR, toQR, QR.toQ] at hcert
+    simp only [evalAff3, cqrToR] at hcert
     norm_num at hcert; linarith
   -- Reduce any (y1, y2, y3) to sorted order using taum_swap12 & taum_swap23
   have hbase : 0.476 < taum y1 y2 y3 2.52 2.52 2.52 := by
@@ -250,13 +249,13 @@ theorem mainEstimate_5026777310a_proved : mainEstimate_5026777310a := by
     intro a b c hal hah hbl hbh hcl hch hab
     have hcert := taum3d_of_cert Cert5026.cert_ok (y1 := a) (y2 := b) (y3 := c)
       (by linarith) (by linarith) (by linarith)
-      (fun i => by fin_cases i <;> simp [Cert5026.rootLo, Cert5026.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
+      (fun i => by fin_cases i <;> simp [Cert5026.rootLo, Cert5026.rootHi, cqrToR] <;> constructor <;> linarith)
       (fun _ _ => hab)
       (by
         have hD := deltaY_pos_301 (y4 := 2.8284) (y5 := 2.8284) (y6 := 2) ⟨hal, hah⟩ ⟨hbl, hbh⟩ ⟨hcl, hch⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
-        unfold deltaY at hD; simp only [evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hD ⊢; exact hD)
+        unfold deltaY at hD; simp only [evalAff3, cqrToR]; norm_num at hD ⊢; exact hD)
       trivial trivial trivial
-    simp only [evalAff3, cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert; linarith
+    simp only [evalAff3, cqrToR] at hcert; norm_num at hcert; linarith
   have hbase : 0.4348 < taum y1 y2 y3 2.8284 2.8284 2 := by
     rcases le_total y1 y2 with h12 | h21
     · exact hord y1 y2 y3 h1l h1h h2l h2h h3l h3h h12
@@ -284,13 +283,13 @@ theorem mainEstimate_5541487347_proved : mainEstimate_5541487347 := by
     intro a b c d hal hah hbl hbh hcl hch hdl hdh hbc
     have hcert := taum4d_of_cert Cert5541D4.cert_ok (y1 := a) (y2 := b) (y3 := c) (y4 := d)
       (by linarith) (by linarith) (by linarith)
-      (fun i => by fin_cases i <;> simp [Cert5541D4.rootLo, Cert5541D4.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
+      (fun i => by fin_cases i <;> simp [Cert5541D4.rootLo, Cert5541D4.rootHi, cqrToR] <;> constructor <;> linarith)
       (fun _ _ => hbc)
       (by
         have hD := deltaY_pos_301 (y4 := d) (y5 := 2) (y6 := 2) ⟨hal, hah⟩ ⟨hbl, hbh⟩ ⟨hcl, hch⟩ ⟨by linarith, by linarith⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
-        unfold deltaY at hD; simpa [cqrToR, toQR, QR.toQ] using hD)
+        unfold deltaY at hD; simpa [cqrToR] using hD)
       trivial trivial trivial
-    simp only [cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert; linarith
+    simp only [cqrToR] at hcert; norm_num at hcert; linarith
   have hbase : 0.103 < taum y1 y2 y3 2 2 y6 := by
     rw [← taum_swap13]
     rcases le_total y2 y1 with h21 | h12
@@ -340,13 +339,13 @@ theorem mainEstimate_9563139965_f_proved : mainEstimate_9563139965_f := by
       simpa using h
     have hcert := taum3d_of_cert Cert9563f.cert_ok (y1 := a) (y2 := b) (y3 := c)
       (by linarith) (by linarith) (by linarith)
-      (fun i => by fin_cases i <;> simp [Cert9563f.rootLo, Cert9563f.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
+      (fun i => by fin_cases i <;> simp [Cert9563f.rootLo, Cert9563f.rootHi, cqrToR] <;> constructor <;> linarith)
       (fun _ _ => hbc)
-      (by simp only [evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hD ⊢; exact hD)
-      (by simp only [dihModeOK, evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hd1 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
-      (by simp only [dihModeOK, evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hd2 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
-      (by simp only [dihModeOK, evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hd3 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
-    simp only [evalAff3, cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert; linarith
+      (by simp only [evalAff3, cqrToR]; norm_num at hD ⊢; exact hD)
+      (by simp only [dihModeOK, evalAff3, cqrToR]; norm_num at hd1 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
+      (by simp only [dihModeOK, evalAff3, cqrToR]; norm_num at hd2 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
+      (by simp only [dihModeOK, evalAff3, cqrToR]; norm_num at hd3 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
+    simp only [evalAff3, cqrToR] at hcert; norm_num at hcert; linarith
   have hbase : 0.115 < taum y1 y2 y3 3 2 2 := by
     rcases le_total y2 y3 with h23 | h32
     · exact hord y1 y2 y3 h1l h1h h2l h2h h3l h3h h23
@@ -396,13 +395,13 @@ theorem mainEstimate_3603097872_proved : mainEstimate_3603097872 := by
       simpa using h
     have hcert := taum4d_of_cert Cert3603D4.cert_ok (y1 := a) (y2 := b) (y3 := c) (y4 := d)
       (by linarith) (by linarith) (by linarith)
-      (fun i => by fin_cases i <;> simp [Cert3603D4.rootLo, Cert3603D4.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
+      (fun i => by fin_cases i <;> simp [Cert3603D4.rootLo, Cert3603D4.rootHi, cqrToR] <;> constructor <;> linarith)
       (fun _ _ => hbc)
-      (by simp only [cqrToR, toQR, QR.toQ]; norm_num at hD ⊢; exact hD)
-      (by simp only [dihModeOK, cqrToR, toQR, QR.toQ]; norm_num at hd1 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
-      (by simp only [dihModeOK, cqrToR, toQR, QR.toQ]; norm_num at hd2 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
-      (by simp only [dihModeOK, cqrToR, toQR, QR.toQ]; norm_num at hd3 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
-    simp only [cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert; linarith
+      (by simp only [cqrToR]; norm_num at hD ⊢; exact hD)
+      (by simp only [dihModeOK, cqrToR]; norm_num at hd1 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
+      (by simp only [dihModeOK, cqrToR]; norm_num at hd2 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
+      (by simp only [dihModeOK, cqrToR]; norm_num at hd3 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
+    simp only [cqrToR] at hcert; norm_num at hcert; linarith
   have hbase : 0 < taum y1 y2 y3 y4 2 2 + 0.1 * y4 - 0.411 := by
     rcases le_total y2 y3 with h23 | h32
     · exact hord y1 y2 y3 y4 h1l h1h h2l h2h h3l h3h h4lo h4h h23
@@ -438,13 +437,13 @@ theorem mainEstimate_6833979866_proved : mainEstimate_6833979866 := by
         intro p q r hpl hph hql hqh hrl hrh hqr
         have hcert := taum3d_of_cert Cert6833.cert_ok (y1 := p) (y2 := q) (y3 := r)
           (by linarith) (by linarith) (by linarith)
-          (fun i => by fin_cases i <;> simp [Cert6833.rootLo, Cert6833.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
+          (fun i => by fin_cases i <;> simp [Cert6833.rootLo, Cert6833.rootHi, cqrToR] <;> constructor <;> linarith)
           (fun _ _ => hqr)
           (by
             have hD := deltaY_pos_301 (y4 := 2) (y5 := 2.52) (y6 := 2.52) ⟨hpl, hph⟩ ⟨hql, hqh⟩ ⟨hrl, hrh⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
-            unfold deltaY at hD; simp only [evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hD ⊢; exact hD)
+            unfold deltaY at hD; simp only [evalAff3, cqrToR]; norm_num at hD ⊢; exact hD)
           trivial trivial trivial
-        simp only [evalAff3, cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert; linarith
+        simp only [evalAff3, cqrToR] at hcert; norm_num at hcert; linarith
       have hbase : 0.2759 < taum a b c 2 2.52 2.52 := by
         rcases le_total b c with hbc | hcb
         · exact hord a b c hal hah hbl hbh hcl hch hbc
@@ -458,13 +457,13 @@ theorem mainEstimate_6833979866_proved : mainEstimate_6833979866 := by
           (fun q hq => num1_y6_from (num1_pos_S6 ⟨hcl, hch⟩ ⟨hal, hah⟩ ⟨hbl, hbh⟩ ⟨hq.1.le, by linarith [hq.2]⟩ ⟨hu290, huh⟩))
       have hcert := taum4d_of_cert Cert6833B.cert_ok (y1 := b) (y2 := a) (y3 := c) (y4 := u)
         (by linarith) (by linarith) (by linarith)
-        (fun i => by fin_cases i <;> simp [Cert6833B.rootLo, Cert6833B.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
+        (fun i => by fin_cases i <;> simp [Cert6833B.rootLo, Cert6833B.rootHi, cqrToR] <;> constructor <;> linarith)
         trivial
         (by
           have hD := deltaY_pos_301 (y4 := u) (y5 := 2) (y6 := 2.52) ⟨hbl, hbh⟩ ⟨hal, hah⟩ ⟨hcl, hch⟩ ⟨by linarith, huh⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
-          unfold deltaY at hD; simp only [cqrToR, toQR, QR.toQ]; norm_num at hD ⊢; exact hD)
+          unfold deltaY at hD; simp only [cqrToR]; norm_num at hD ⊢; exact hD)
         trivial trivial trivial
-      simp only [cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert
+      simp only [cqrToR] at hcert; norm_num at hcert
       rw [← taum_swap12] at hpv; linarith
   have hres : 0.2759 < taum y1 y2 y3 2 y5 y6 := by
     rcases le_total y6 y5 with h65 | h56
@@ -489,13 +488,13 @@ theorem mainEstimate_9563139965_e_proved : mainEstimate_9563139965_e := by
       (fun c hc => num1_y6_sym_from (num1_pos_S1 ⟨h3l, h3h⟩ ⟨h2l, h2h⟩ ⟨h1l, h1h⟩ ⟨hc.1.le, by linarith [hc.2]⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩))
   have hcert := taum3d_of_cert Cert9563e.cert_ok (y1 := y1) (y2 := y2) (y3 := y3)
     (by linarith) (by linarith) (by linarith)
-    (fun i => by fin_cases i <;> simp [Cert9563e.rootLo, Cert9563e.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
+    (fun i => by fin_cases i <;> simp [Cert9563e.rootLo, Cert9563e.rootHi, cqrToR] <;> constructor <;> linarith)
     trivial
     (by
       have hD := deltaY_pos_301 (y4 := 3) (y5 := 2.467) (y6 := 2) ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
-      unfold deltaY at hD; simp only [evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hD ⊢; exact hD)
+      unfold deltaY at hD; simp only [evalAff3, cqrToR]; norm_num at hD ⊢; exact hD)
     trivial trivial trivial
-  simp only [evalAff3, cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert; linarith
+  simp only [evalAff3, cqrToR] at hcert; norm_num at hcert; linarith
 
 /-- 9/13: `mainEstimate_2445657182` (3D Möbius cert `Cert2445`, S1 pins `y4,y5 → 2`). -/
 theorem mainEstimate_2445657182_proved : mainEstimate_2445657182 := by
@@ -535,13 +534,13 @@ theorem mainEstimate_2445657182_proved : mainEstimate_2445657182 := by
     simpa [show (2 : ℝ)*2 = 4 by norm_num] using this
   have hcert := taum3d_of_cert Cert2445.cert_ok (y1 := y1) (y2 := y2) (y3 := y3)
     (by linarith) (by linarith) (by linarith)
-    (fun i => by fin_cases i <;> simp [Cert2445.rootLo, Cert2445.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
+    (fun i => by fin_cases i <;> simp [Cert2445.rootLo, Cert2445.rootHi, cqrToR] <;> constructor <;> linarith)
     trivial
-    (by simp only [evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hD ⊢; exact hD)
-    (by simp only [dihModeOK, evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hd1 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
-    (by simp only [dihModeOK, evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hd2 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
-    (by simp only [dihModeOK, evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hd3 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
-  simp only [evalAff3, cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert; linarith
+    (by simp only [evalAff3, cqrToR]; norm_num at hD ⊢; exact hD)
+    (by simp only [dihModeOK, evalAff3, cqrToR]; norm_num at hd1 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
+    (by simp only [dihModeOK, evalAff3, cqrToR]; norm_num at hd2 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
+    (by simp only [dihModeOK, evalAff3, cqrToR]; norm_num at hd3 hD ⊢; have := Real.sqrt_pos.mpr hD; nlinarith)
+  simp only [evalAff3, cqrToR] at hcert; norm_num at hcert; linarith
 
 /-- 10/13: `mainEstimate_9096461391` (3D cert `Cert9096`, S1 pins `y4 → 2`, S3 pins `y5 → 2.52`). -/
 theorem mainEstimate_9096461391_proved : mainEstimate_9096461391 := by
@@ -559,13 +558,13 @@ theorem mainEstimate_9096461391_proved : mainEstimate_9096461391 := by
       (fun c hc => num1_y5_from (num1_pos_S3 ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h1l, h1h⟩ ⟨hc.1.le, by linarith [hc.2]⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩))
   have hcert := taum3d_of_cert Cert9096.cert_ok (y1 := y1) (y2 := y2) (y3 := y3)
     (by linarith) (by linarith) (by linarith)
-    (fun i => by fin_cases i <;> simp [Cert9096.rootLo, Cert9096.rootHi, cqrToR, toQR, QR.toQ] <;> constructor <;> linarith)
+    (fun i => by fin_cases i <;> simp [Cert9096.rootLo, Cert9096.rootHi, cqrToR] <;> constructor <;> linarith)
     trivial
     (by
       have hD := deltaY_pos_301 (y4 := 2) (y5 := 2.52) (y6 := 3.01) ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩
-      unfold deltaY at hD; simp only [evalAff3, cqrToR, toQR, QR.toQ]; norm_num at hD ⊢; exact hD)
+      unfold deltaY at hD; simp only [evalAff3, cqrToR]; norm_num at hD ⊢; exact hD)
     trivial trivial trivial
-  simp only [evalAff3, cqrToR, toQR, QR.toQ] at hcert; norm_num at hcert; linarith
+  simp only [evalAff3, cqrToR] at hcert; norm_num at hcert; linarith
 
 /-! ## Kernel-verified negative control for Batch A2b1 -/
 

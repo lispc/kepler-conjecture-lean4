@@ -1,31 +1,32 @@
 /-
-Kepler.Nli.T11Direct.K2Core — lane `t11-direct-20-close-w1` (2026-12-10).
+Kepler.Nli.T11Direct.K2Core — Unified `Flat56` Zero-Mathlib Core for `T11Direct`.
 
-Strictly ZERO-Mathlib (`Init` only) pure-kernel `d`-dimensional packed-K2
-interval/Taylor certificate checker and modular DAG builders for all 18
-remaining `T11-direct` debts (Batch A2a Padé + Batch A2b TAUMCOMBO).
+Strictly ZERO-Mathlib (`Init` + `LpCompact.FlatCore` only; 0 `Mathlib`, 0 `Kepler.Text.*`).
+Upgrades `T11Direct` from legacy `2^-96` `CPJet` (`PackedFuseSymK2`) onto the unified `2^-56`
+`Kepler.Nli.Engines.LpCompact.FlatCore` (`FlatJet6` with active-coordinate skip on coords `d..5`,
+hoisted `fSqr`/`fInv`, pure-`Int` `fSqrtBracket56`, and `pSlackOk56`).
 
-Design:
-- Parameterized by dimension `d : Nat` (supports both 3D and 4D with zero duplication).
-- Mirrors `Kepler.Text.TaylorCert.PackedFuseSymK2.pCheckFuseSymK2` bit-for-bit
-  using pure `Int`/`Nat`/`Bool`/`Fin d`/`List` primitives (ZERO Mathlib).
-- Adds tag-7 literal #4 = `litPi4` (`π/4`, exact half of `litPi2`) for Möbius `π/4`
-  argument reduction (cuts `2445657182` and `9563139965_f` by ~3×).
-- Provides a shardable guillotine cover tree `CTree d` passing `(lo, hi)` top-down,
-  supporting disjunctive DAG tags, symmetry pruning, and reduced `(cq, wq)` hints.
-- Provides composable relative-offset DAG builders (`pushAff3`, `pushDelta`, `pushD4`,
-  `pushDih`, `pushTaum`, `pushPade1`, `pushDPade1Poly1`, `pushDPade1Poly2`).
+Preserves the exact `CQR`, `CNode`, `SqHint`, `SymMode`, `CTree`, `checkTree`, `DihMode`,
+`Aff3`, `Taum3DParams`, and modular DAG builders across all `T11Direct/Cert*` shards with
+ZERO shard re-emission.
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; pure `Init` only.
 -/
+import Kepler.Nli.Engines.LpCompact.FlatCore
 
 set_option autoImplicit false
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000
 
 namespace Kepler.Nli.T11Direct.K2Core
 
-/-! ## 1. Exact offset-denominator rationals `CQR` and intervals `CQI` -/
+open OxI
+open Kepler.Nli.Engines.OxCompact (CBox6 vec6 boxValidB mk2 mkc mks mk7)
+open Kepler.Nli.Engines.LpCompact (mkFlatBox56 pEvalRootFlat56 pSlackOk56)
 
-/-- Exact rational `n / (d + 1)`. Mirrors `Wt0Jet.QR`. -/
+/-! ## 1. Exact offset-denominator rationals `CQR` and conversion to `OxI.QR` -/
+
+/-- Exact rational `n / (d + 1)`. -/
 structure CQR where
   n : Int
   d : Nat
@@ -67,328 +68,9 @@ def negb (x : CQR) : Bool := decide (x.n < 0)
 
 end CQR
 
-/-- Exact rational interval `[lo, hi]`. Mirrors `Wt0Jet.QI`. -/
-structure CQI where
-  lo : CQR
-  hi : CQR
-  deriving DecidableEq, Repr
+@[inline] def cqrToOxQR (q : CQR) : OxI.QR := ⟨q.n, q.d⟩
 
-namespace CQI
-
-def const (q : CQR) : CQI := ⟨q, q⟩
-
-def mul (I J : CQI) : CQI :=
-  ⟨CQR.min (CQR.min (I.lo.mul J.lo) (I.lo.mul J.hi))
-     (CQR.min (I.hi.mul J.lo) (I.hi.mul J.hi)),
-   CQR.max (CQR.max (I.lo.mul J.lo) (I.lo.mul J.hi))
-     (CQR.max (I.hi.mul J.lo) (I.hi.mul J.hi))⟩
-
-def inv (I : CQI) : CQI := ⟨CQR.min I.lo.inv I.hi.inv, CQR.max I.lo.inv I.hi.inv⟩
-
-def scale (q : CQR) (I : CQI) : CQI := (CQI.const q).mul I
-
-def invOK (I : CQI) : Bool := I.lo.pos || I.hi.negb
-
-def sqrtOK (I V : CQI) : Bool :=
-  I.lo.pos && I.lo.le I.hi && V.lo.pos && V.lo.le V.hi
-    && cZero.le V.hi && (V.lo.mul V.lo).le I.lo && I.hi.le (V.hi.mul V.hi)
-
-def atanR (V : CQI) : CQR :=
-  CQR.max (CQR.max V.lo V.lo.neg) (CQR.max V.hi V.hi.neg)
-
-def atanSqMax (V : CQI) : CQR := CQR.mul (atanR V) (atanR V)
-
-def atanSqMin (V : CQI) : CQR :=
-  if (V.lo.le cZero && cZero.le V.hi) = true then cZero
-  else CQR.min (CQR.mul V.lo V.lo) (CQR.mul V.hi V.hi)
-
-def atanFirstRaw (V : CQI) : CQI :=
-  ⟨(CQR.add cOne (atanSqMax V)).inv, (CQR.add cOne (atanSqMin V)).inv⟩
-
-end CQI
-
-/-! ## 2. Packed `2^-96` fixed-point arithmetic -/
-
-def cPS : Nat := 2 ^ 96
-def cPD : Nat := cPS - 1
-
-def cPFloor (n : Int) : Int := Int.ediv n (cPS : Int)
-def cPCeil (n : Int) : Int := -Int.ediv (-n) (cPS : Int)
-def cDiv2 (n : Int) : Int := -Int.ediv (-n) 2
-
-/-- Packed dyadic number `n / 2^96`. Mirrors `Packed.PInt`. -/
-structure CPInt where
-  n : Int
-  deriving DecidableEq, Repr
-
-namespace CPInt
-
-def toCQR (x : CPInt) : CQR := ⟨x.n, cPD⟩
-def add (a b : CPInt) : CPInt := ⟨a.n + b.n⟩
-def neg (a : CPInt) : CPInt := ⟨-a.n⟩
-def sub (a b : CPInt) : CPInt := ⟨a.n - b.n⟩
-def le (a b : CPInt) : Bool := decide (a.n ≤ b.n)
-def lt (a b : CPInt) : Bool := decide (a.n < b.n)
-def max (a b : CPInt) : CPInt := if a.le b then b else a
-def min (a b : CPInt) : CPInt := if a.le b then a else b
-def mulUp (a b : CPInt) : CPInt := ⟨cPCeil (a.n * b.n)⟩
-def halfUp (a : CPInt) : CPInt := ⟨cDiv2 a.n⟩
-
-end CPInt
-
-def cPZero : CPInt := ⟨0⟩
-def cPOne : CPInt := ⟨(cPS : Int)⟩
-def cPNegOne : CPInt := ⟨-(cPS : Int)⟩
-
-/-- Packed dyadic interval `[lo, hi]`. Mirrors `Packed.PQI`. -/
-structure CPQI where
-  lo : CPInt
-  hi : CPInt
-  deriving DecidableEq, Repr
-
-namespace CPQI
-
-def toCQI (I : CPQI) : CQI := ⟨I.lo.toCQR, I.hi.toCQR⟩
-
-def pack (I : CQI) : CPQI :=
-  ⟨⟨Int.ediv (I.lo.n * (cPS : Int)) ((I.lo.d : Int) + 1)⟩,
-   ⟨-Int.ediv (-(I.hi.n * (cPS : Int))) ((I.hi.d : Int) + 1)⟩⟩
-
-def add (I J : CPQI) : CPQI := ⟨I.lo.add J.lo, I.hi.add J.hi⟩
-def neg (I : CPQI) : CPQI := ⟨I.hi.neg, I.lo.neg⟩
-def sub (I J : CPQI) : CPQI := I.add J.neg
-
-def iabsUp (I : CPQI) : CPInt := if I.hi.n ≤ -I.lo.n then ⟨-I.lo.n⟩ else ⟨I.hi.n⟩
-
-def mul (I J : CPQI) : CPQI :=
-  let m := min (min (I.lo.n * J.lo.n) (I.lo.n * J.hi.n))
-    (min (I.hi.n * J.lo.n) (I.hi.n * J.hi.n))
-  let M := max (max (I.lo.n * J.lo.n) (I.lo.n * J.hi.n))
-    (max (I.hi.n * J.lo.n) (I.hi.n * J.hi.n))
-  ⟨⟨cPFloor m⟩, ⟨cPCeil M⟩⟩
-
-def mulS (I J : CPQI) : CPQI :=
-  if 0 ≤ J.lo.n then
-    if 0 ≤ I.lo.n then ⟨⟨cPFloor (I.lo.n * J.lo.n)⟩, ⟨cPCeil (I.hi.n * J.hi.n)⟩⟩
-    else if I.hi.n ≤ 0 then ⟨⟨cPFloor (I.lo.n * J.hi.n)⟩, ⟨cPCeil (I.hi.n * J.lo.n)⟩⟩
-    else ⟨⟨cPFloor (I.lo.n * J.hi.n)⟩, ⟨cPCeil (I.hi.n * J.hi.n)⟩⟩
-  else if J.hi.n ≤ 0 then
-    if 0 ≤ I.lo.n then ⟨⟨cPFloor (I.hi.n * J.lo.n)⟩, ⟨cPCeil (I.lo.n * J.hi.n)⟩⟩
-    else if I.hi.n ≤ 0 then ⟨⟨cPFloor (I.hi.n * J.hi.n)⟩, ⟨cPCeil (I.lo.n * J.lo.n)⟩⟩
-    else ⟨⟨cPFloor (I.hi.n * J.lo.n)⟩, ⟨cPCeil (I.lo.n * J.lo.n)⟩⟩
-  else
-    if 0 ≤ I.lo.n then ⟨⟨cPFloor (I.hi.n * J.lo.n)⟩, ⟨cPCeil (I.hi.n * J.hi.n)⟩⟩
-    else if I.hi.n ≤ 0 then ⟨⟨cPFloor (I.lo.n * J.hi.n)⟩, ⟨cPCeil (I.lo.n * J.lo.n)⟩⟩
-    else ⟨⟨cPFloor (min (I.lo.n * J.hi.n) (I.hi.n * J.lo.n))⟩,
-          ⟨cPCeil (max (I.lo.n * J.lo.n) (I.hi.n * J.hi.n))⟩⟩
-
-def zeroB (I : CPQI) : Bool := (I.lo.n == 0) && (I.hi.n == 0)
-
-end CPQI
-
-def cPTwo : CPQI := CPQI.pack (CQI.const cTwo)
-def cPackQRup (q : CQR) : CPInt := (CPQI.pack (CQI.const q)).hi
-
-/-! ## 3. Packed `d`-dimensional Taylor jets & K2 rules -/
-
-/-- Packed `d`-dimensional jet. Mirrors `Packed.PJet d`. -/
-structure CPJet (d : Nat) where
-  v : CPQI
-  g : Fin d → CPQI
-  e : Fin d → Fin d → CPQI
-
-namespace CPJet
-
-def eL {d : Nat} (X : CPJet d) (i j : Fin d) : CPQI :=
-  if j ≤ i then X.e i j else X.e j i
-
-def wfB {d : Nat} (X : CPJet d) : Bool :=
-  X.v.lo.le X.v.hi &&
-  (List.finRange d).all (fun i => (X.g i).lo.le (X.g i).hi) &&
-  (List.finRange d).all (fun i => (List.finRange d).all (fun j => (X.e i j).lo.le (X.e i j).hi))
-
-def constB {d : Nat} (X : CPJet d) : Bool :=
-  ((List.finRange d).all (fun i => CPQI.zeroB (X.g i))) &&
-  ((List.finRange d).all (fun i => (List.finRange d).all (fun j => CPQI.zeroB (X.e i j))))
-
-end CPJet
-
-def cSum2 {d : Nat} (w : Fin d → CPInt) (X : CPJet d) : CPInt :=
-  (List.finRange d).foldl (fun acc i => acc.add ((w i).mulUp (CPQI.iabsUp (X.g i)))) ⟨0⟩
-
-def cErr {d : Nat} (w : Fin d → CPInt) (X : CPJet d) : CPInt :=
-  (List.finRange d).foldl (fun acc i =>
-    acc.add ((w i).mulUp ((List.finRange d).foldl
-      (fun racc j => racc.add ((w j).mulUp (CPQI.iabsUp (X.eL i j)))) ⟨0⟩))) ⟨0⟩
-
-def cInfl {d : Nat} (w : Fin d → CPInt) (X : CPJet d) : CPInt :=
-  (cSum2 w X).add ((cErr w X).halfUp)
-
-def cVB {d : Nat} (w : Fin d → CPInt) (X : CPJet d) : CPQI :=
-  ⟨X.v.lo.sub (cInfl w X), X.v.hi.add (cInfl w X)⟩
-
-def cPB {d : Nat} (w : Fin d → CPInt) (X : CPJet d) (i : Fin d) : CPQI :=
-  let s : CPInt := (List.finRange d).foldl
-    (fun acc k => acc.add ((w k).mulUp (CPQI.iabsUp (X.eL i k)))) ⟨0⟩
-  ⟨(X.g i).lo.sub s, (X.g i).hi.add s⟩
-
-def cSlackOk {d : Nat} (w : Fin d → CPInt) (X : CPJet d) : Bool :=
-  (cInfl w X).lt X.v.lo
-
-def cPZeroI : CPQI := ⟨⟨0⟩, ⟨0⟩⟩
-
-def cPConstJet {d : Nat} (V : CPQI) : CPJet d :=
-  ⟨V, fun _ => cPZeroI, fun _ _ => cPZeroI⟩
-
-def cPAddJet {d : Nat} (A B : CPJet d) : CPJet d :=
-  ⟨A.v.add B.v, fun i => (A.g i).add (B.g i), fun i j => (A.e i j).add (B.e i j)⟩
-
-def cPSubJet {d : Nat} (A B : CPJet d) : CPJet d :=
-  ⟨A.v.sub B.v, fun i => (A.g i).sub (B.g i), fun i j => (A.e i j).sub (B.e i j)⟩
-
-def cPMulJetK {d : Nat} (A B : CPJet d) : CPJet d :=
-  { v := A.v.mulS B.v
-    g := fun i => B.v.mulS (A.g i)
-    e := fun i j => if j ≤ i then B.v.mulS (A.e i j) else B.v.mulS (A.e j i) }
-
-def cPMulJetS {d : Nat} (w : Fin d → CPInt) (A B : CPJet d) : CPJet d :=
-  let VA := cVB w A
-  let VB := cVB w B
-  let PA : Fin d → CPQI := fun i => cPB w A i
-  let PB : Fin d → CPQI := fun i => cPB w B i
-  { v := A.v.mulS B.v
-    g := fun i => (A.v.mulS (B.g i)).add (B.v.mulS (A.g i))
-    e := fun i j =>
-      if j ≤ i then
-        (((VA.mulS (B.e i j)).add ((PB i).mulS (PA j))).add
-          (((VB.mulS (A.e i j)).add ((PA i).mulS (PB j)))))
-      else
-        (((VA.mulS (B.e j i)).add ((PB j).mulS (PA i))).add
-          (((VB.mulS (A.e j i)).add ((PA j).mulS (PB i))))) }
-
-def cPInv (I : CPQI) : CPQI := CPQI.pack I.toCQI.inv
-def cPInvFirst (I : CPQI) : CPQI := ((cPInv I).mul (cPInv I)).neg
-def cPInvSecond (I : CPQI) : CPQI := cPTwo.mul (((cPInv I).mul (cPInv I)).mul (cPInv I))
-
-def cPInvJetS {d : Nat} (w : Fin d → CPInt) (A : CPJet d) : CPJet d :=
-  let VB := cVB w A
-  let PA : Fin d → CPQI := fun i => cPB w A i
-  { v := cPInv A.v
-    g := fun i => (cPInvFirst A.v).mulS (A.g i)
-    e := fun i j => (((cPInvSecond VB).mulS (PA j)).mulS (PA i)).add
-      ((cPInvFirst VB).mulS (A.e i j)) }
-
-def cPScaleTwoOK (V : CQI) : Bool := (CPQI.pack (CQI.scale cTwo V)).toCQI.invOK
-def cPScaleTwoPOK (W : CPQI) : Bool := (CPQI.pack (CQI.scale cTwo W.toCQI)).toCQI.invOK
-def cPSqFactor (V : CQI) : CPQI := cPInv (CPQI.pack (CQI.scale cTwo V))
-def cPSqFactorP (W : CPQI) : CPQI := cPInv (CPQI.pack (CQI.scale cTwo W.toCQI))
-def cPSqSecond (V : CQI) (W : CPQI) : CPQI := ((cPSqFactor V).mul (cPSqFactorP W)).neg
-
-def cPSqrtJetS {d : Nat} (w : Fin d → CPInt) (V1 V2 : CQI) (A : CPJet d) : CPJet d :=
-  let VB := cVB w A
-  let PA : Fin d → CPQI := fun i => cPB w A i
-  { v := CPQI.pack V1
-    g := fun i => (cPSqFactor V1).mulS (A.g i)
-    e := fun i j => (((cPSqSecond V2 VB).mulS (PA j)).mulS (PA i)).add
-      ((cPSqFactor V2).mulS (A.e i j)) }
-
-/-! ### Wide `atan` (tag 11) -/
-
-def cAtanCoefP (k : Nat) : CPQI := CPQI.pack (CQI.const ⟨(1 : Int), 2 * k⟩)
-
-def cAtanPolyP (k : Nat) : Nat → CPQI → CPQI
-  | 0, _ => ⟨⟨0⟩, ⟨0⟩⟩
-  | m + 1, U => (cAtanCoefP k).add ((U.neg).mul (cAtanPolyP (k + 1) m U))
-
-def cAtanLoPoly (s : CPInt) : CPInt :=
-  let S : CPQI := ⟨s, s⟩
-  (S.mul (cAtanPolyP 0 10 (S.mul S))).lo
-
-def cAtanHiPoly (s : CPInt) : CPInt :=
-  let S : CPQI := ⟨s, s⟩
-  (S.mul (cAtanPolyP 0 9 (S.mul S))).hi
-
-def cHalfPiLoP : CPInt := ⟨124451306656115542615156257110⟩
-def cHalfPiHiP : CPInt := ⟨124451306656115542615552397924⟩
-
-def cRecipPosLo (q : CPInt) : CPInt := ⟨(cPS * cPS / q.n.natAbs : Nat)⟩
-def cRecipPosHi (q : CPInt) : CPInt := ⟨((cPS * cPS + q.n.natAbs - 1) / q.n.natAbs : Nat)⟩
-def cRecipNegLo (q : CPInt) : CPInt := ⟨(cPS * cPS / (-q.n).natAbs : Nat)⟩
-def cRecipNegHi (q : CPInt) : CPInt := ⟨((cPS * cPS + (-q.n).natAbs - 1) / (-q.n).natAbs : Nat)⟩
-
-def cAtanLoB4 (q : CPInt) : CPInt := CPInt.sub (cAtanLoPoly (cRecipNegLo q)) cHalfPiHiP
-def cAtanHiB4 (q : CPInt) : CPInt := CPInt.sub (cAtanHiPoly (cRecipNegHi q)) cHalfPiLoP
-
-def cAtanLoPt (q : CPInt) : CPInt :=
-  if cOne.le q.toCQR = true then CPInt.sub cHalfPiLoP (cAtanHiPoly (cRecipPosHi q))
-  else if cZero.le q.toCQR = true then cAtanLoPoly q
-  else if cOne.neg.le q.toCQR = true then (cAtanHiPoly q.neg).neg
-  else cAtanLoB4 q
-
-def cAtanHiPt (q : CPInt) : CPInt :=
-  if cOne.le q.toCQR = true then CPInt.sub cHalfPiHiP (cAtanLoPoly (cRecipPosLo q))
-  else if cZero.le q.toCQR = true then cAtanHiPoly q
-  else if cOne.neg.le q.toCQR = true then (cAtanLoPoly q.neg).neg
-  else cAtanHiB4 q
-
-def cAtanValuePX (V : CPQI) : CPQI := ⟨cAtanLoPt V.lo, cAtanHiPt V.hi⟩
-
-def cAtanValOK (V : CPQI) : Bool := CPInt.lt cPNegOne V.lo && CPInt.lt V.hi cPOne
-def cAtanClassOK (V : CPQI) : Bool := cAtanValOK V || CPInt.lt V.hi cPNegOne || CPInt.lt cPOne V.lo
-
-def cPMulLo (a b : CPInt) : CPInt := ⟨cPFloor (a.n * b.n)⟩
-def cPQuotUp (a b : CPInt) : CPInt := ⟨-Int.ediv (-(a.n * (cPS : Int))) b.n⟩
-def cPR (V : CPQI) : CPInt := (V.lo.max V.lo.neg).max (V.hi.max V.hi.neg)
-
-def cPSqMinLo (V : CPQI) : CPInt :=
-  if V.lo.le cPZero && cPZero.le V.hi then cPZero
-  else if cPZero.le V.lo then cPMulLo V.lo V.lo
-  else cPMulLo V.hi V.hi
-
-def cPCap2 : CPInt := (CPQI.pack (CQI.const cCap)).hi
-
-def cPWideB (R r2 : CPInt) : CPInt :=
-  if R.le cPOne then
-    CPInt.min (cPQuotUp (R.add R) (cPMulLo (cPOne.add (cPMulLo R R)) (cPOne.add r2))) cPCap2
-  else
-    CPInt.min (cPQuotUp cPOne (cPOne.add r2)) cPCap2
-
-def cPCapTight (V : CPQI) : CPQI :=
-  let B := cPWideB (cPR V) (cPSqMinLo V)
-  ⟨B.neg, B⟩
-
-def cPAtanNativeJetSX {d : Nat} (w : Fin d → CPInt) (A : CPJet d) : CPJet d :=
-  let VB := cVB w A
-  let PA : Fin d → CPQI := fun i => cPB w A i
-  let UFv : CPQI := CPQI.pack (CQI.atanFirstRaw A.v.toCQI)
-  let UFb : CPQI := CPQI.pack (CQI.atanFirstRaw VB.toCQI)
-  let CT : CPQI := cPCapTight VB
-  { v := cAtanValuePX A.v
-    g := fun i => UFv.mulS (A.g i)
-    e := fun i j => (((CT.mulS (PA j)).mulS (PA i)).add (UFb.mulS (A.e i j))) }
-
-/-! ## 4. The 5 formally-enclosed `2^-96` tag-7 transcendental literals -/
-
-/-- `π / 2`. -/
-def litPi2 : CPQI := ⟨⟨124451306656115542615156257110⟩, ⟨124451306656115542615552397924⟩⟩
-/-- `sol0`. -/
-def litSol0 : CPQI := ⟨⟨43677344954778520580263482021⟩, ⟨43677344987731328789693642903⟩⟩
-/-- `const1 * (25/13)`. -/
-def litCLy : CPQI := ⟨⟨26736405194934066541048525517⟩, ⟨26736405215105613907633625110⟩⟩
-/-- `(1 + const1) * π = π + sol0`. -/
-def litOnePlusC1Pi : CPQI := ⟨⟨292579958267009605810575996243⟩, ⟨292579958299962414020798438751⟩⟩
-/-- `π / 4` (exact half of `litPi2`, used for Möbius `π/4` shift). -/
-def litPi4 : CPQI := ⟨⟨62225653328057771307578128555⟩, ⟨62225653328057771307776198962⟩⟩
-
-def lit7Val : Nat → Option CPQI
-  | 0 => some litPi2
-  | 1 => some litSol0
-  | 2 => some litCLy
-  | 3 => some litOnePlusC1Pi
-  | 4 => some litPi4
-  | _ => none
-
-/-! ## 5. Dimension-independent DAG nodes and fused K2 walker -/
+/-! ## 2. Dimension-independent DAG nodes and translation to `OxI.NNode 6` (`Flat56`) -/
 
 /-- Compact DAG node (tags `0,1,2,3,4,5,6,7,11`). -/
 structure CNode where
@@ -412,10 +94,6 @@ def nSqrt (a : Nat) (s0 s1 s2 s3 : CQR) : CNode := ⟨6, a, 0, s0, s1, s2, s3⟩
 def nLit (k : Nat) : CNode := ⟨7, k, 0, cZero, cZero, cZero, cZero⟩
 def nAtan (a : Nat) : CNode := ⟨11, a, 0, cZero, cZero, cZero, cZero⟩
 
-/-- Static admissibility predicate for a single `CNode` (matches `preT11`). -/
-def cPreNode (nd : CNode) : Bool :=
-  (decide (nd.op ≤ 6) || decide (nd.op = 11) || (decide (nd.op = 7) && decide (nd.a < 5)))
-
 def nthOptC {β : Type} : List β → Nat → Option β
   | [], _ => none
   | x :: _, 0 => some x
@@ -424,105 +102,54 @@ def nthOptC {β : Type} : List β → Nat → Option β
 def idxGetC {β : Type} (prev : List β) (i : Nat) : Option β :=
   nthOptC prev (prev.length - 1 - i)
 
-def cKidsOK (bound : Nat) (nd : CNode) : Bool :=
+def finToVec6 {d : Nat} (f : Fin d → CQR) : Fin 6 → OxI.QR :=
+  vec6
+    (if h : 0 < d then cqrToOxQR (f ⟨0, h⟩) else OxI.dZero)
+    (if h : 1 < d then cqrToOxQR (f ⟨1, h⟩) else OxI.dZero)
+    (if h : 2 < d then cqrToOxQR (f ⟨2, h⟩) else OxI.dZero)
+    (if h : 3 < d then cqrToOxQR (f ⟨3, h⟩) else OxI.dZero)
+    (if h : 4 < d then cqrToOxQR (f ⟨4, h⟩) else OxI.dZero)
+    (if h : 5 < d then cqrToOxQR (f ⟨5, h⟩) else OxI.dZero)
+
+def finToBox6 {d : Nat} (lo hi : Fin d → CQR) : CBox6 :=
+  ⟨finToVec6 lo, finToVec6 hi⟩
+
+/-- 1-to-1 translation of a `CNode` into an `OxI.NNode 6` after the 2-node prefix `[mk7 2, mk7 3]`
+(`node 0 = π`, `node 1 = sol0`, so `nLit 3 = (1 + const1)*π = π + sol0` maps to `mk2 2 0 1`!).
+Rejects out-of-bounds variable indices (`nd.a ≥ d`) via `mk7 99`. -/
+def cNodeToOx6D (d : Nat) (nd : CNode) : OxI.NNode 6 :=
   match nd.op with
-  | 0 => true
-  | 1 => true
-  | 7 => true
-  | 5 => decide (nd.a < bound)
-  | 6 => decide (nd.a < bound)
-  | 8 => decide (nd.a < bound)
-  | 10 => decide (nd.a < bound)
-  | _ => decide (nd.a < bound) && decide (nd.b < bound)
+  | 0 => mkc (cqrToOxQR nd.p0)
+  | 1 => if nd.a < d then mk2 1 nd.a 0 else mk7 99
+  | 2 => mk2 2 (nd.a + 2) (nd.b + 2)
+  | 3 => mk2 3 (nd.a + 2) (nd.b + 2)
+  | 4 => mk2 4 (nd.a + 2) (nd.b + 2)
+  | 5 => mk2 5 (nd.a + 2) 0
+  | 6 => mks (nd.a + 2) (cqrToOxQR nd.p0) (cqrToOxQR nd.p1) (cqrToOxQR nd.p2) (cqrToOxQR nd.p3)
+  | 7 =>
+      match nd.a with
+      | 0 => mk7 0
+      | 1 => mk7 3
+      | 2 => mk7 5
+      | 3 => mk2 2 0 1
+      | 4 => mk7 1
+      | _ => mk7 99
+  | 11 => mk2 11 (nd.a + 2) 0
+  | _ => mk7 99
 
-def cWfNeed (nd : CNode) : Bool :=
-  match nd.op with
-  | 0 => false
-  | 1 => false
-  | 2 => false
-  | 3 => false
-  | 4 => false
-  | 5 => false
-  | 6 => false
-  | 7 => false
-  | 10 => false
-  | _ => true
+def cNodesToOx6 (d : Nat) (nodes : List CNode) : List (OxI.NNode 6) :=
+  [mk7 2, mk7 3] ++ nodes.map (cNodeToOx6D d)
 
-def cRuleSymK2 {d : Nat} (wp : Fin d → CPInt) (cq : Fin d → CQR) (pre : List (CPJet d)) (nd : CNode) :
-    Option (CPJet d) :=
-  if nd.op = 11 then
-    match idxGetC pre nd.a with
-    | some A => if cAtanClassOK A.v then some (cPAtanNativeJetSX wp A) else none
-    | none => none
-  else if nd.op = 4 then
-    match idxGetC pre nd.a, idxGetC pre nd.b with
-    | some A, some B =>
-      some (if B.constB then cPMulJetK A B
-            else if A.constB then cPMulJetK B A
-            else cPMulJetS wp A B)
-    | _, _ => none
-  else if nd.op = 5 then
-    match idxGetC pre nd.a with
-    | some A =>
-      if A.v.toCQI.invOK && (cVB wp A).toCQI.invOK
-      then some (cPInvJetS wp A) else none
-    | none => none
-  else if nd.op = 6 then
-    match idxGetC pre nd.a with
-    | some A =>
-      if CQI.sqrtOK A.v.toCQI ⟨nd.p0, nd.p1⟩ && CQI.sqrtOK (cVB wp A).toCQI ⟨nd.p2, nd.p3⟩
-      then
-        (if cPScaleTwoOK ⟨nd.p0, nd.p1⟩ && cPScaleTwoOK ⟨nd.p2, nd.p3⟩ && cPScaleTwoPOK (cVB wp A)
-         then some (cPSqrtJetS wp ⟨nd.p0, nd.p1⟩ ⟨nd.p2, nd.p3⟩ A) else none)
-      else none
-    | none => none
-  else
-    match nd.op with
-    | 0 => some (cPConstJet (CPQI.pack (CQI.const nd.p0)))
-    | 1 =>
-      if h : nd.a < d then
-        some { v := CPQI.pack (CQI.const (cq ⟨nd.a, h⟩))
-               g := fun m => if m.val = nd.a then ⟨cPOne, cPOne⟩ else cPZeroI
-               e := fun _ _ => cPZeroI }
-      else none
-    | 2 => match idxGetC pre nd.a, idxGetC pre nd.b with
-           | some A, some B => some (cPAddJet A B)
-           | _, _ => none
-    | 3 => match idxGetC pre nd.a, idxGetC pre nd.b with
-           | some A, some B => some (cPSubJet A B)
-           | _, _ => none
-    | 7 => match lit7Val nd.a with
-           | some V => some (cPConstJet V)
-           | none => none
-    | _ => none
+def cCheckFlat56 {d : Nat} (lo hi : Fin d → CQR) (nodes : List CNode) : Bool :=
+  let b := finToBox6 lo hi
+  decide (d ≤ 6) &&
+  boxValidB b.lo b.hi &&
+  let fb := mkFlatBox56 b
+  match pEvalRootFlat56 fb (cNodesToOx6 d nodes) with
+  | some r => pSlackOk56 fb r
+  | none => false
 
-def cFuseNodesSymK2 {d : Nat} (wp : Fin d → CPInt) (cq : Fin d → CQR) :
-    List CNode → List (CPJet d) → Option (List (CPJet d))
-  | [], pre => some pre
-  | nd :: rest, pre =>
-      if cKidsOK pre.length nd then
-        match cRuleSymK2 wp cq pre nd with
-        | some R =>
-          if cWfNeed nd then
-            (if R.wfB then cFuseNodesSymK2 wp cq rest (R :: pre) else none)
-          else cFuseNodesSymK2 wp cq rest (R :: pre)
-        | none => none
-      else none
-
-def cCheckFuseSymK2 {d : Nat} (cq wq : Fin d → CQR) (nodes : List CNode) : Bool :=
-  let wp : Fin d → CPInt := fun i => cPackQRup (wq i)
-  nodes.all cPreNode &&
-  match cFuseNodesSymK2 wp cq nodes [] with
-  | some (root :: _) => cSlackOk wp root
-  | _ => false
-
-/-! ## 6. Generic `d`-dimensional top-down guillotine cover tree -/
-
-def boxOkC {d : Nat} (lo hi cq wq : Fin d → CQR) : Bool :=
-  (List.finRange d).all (fun i =>
-    (lo i).le (cq i) && (cq i).le (hi i) &&
-    ((cq i).sub (lo i)).le (wq i) && ((hi i).sub (cq i)).le (wq i) &&
-    cZero.le (wq i))
+/-! ## 3. Generic `d`-dimensional top-down guillotine cover tree -/
 
 /-- Optional sqrt interval enclosure hint `(v1lo, v1hi, v2lo, v2hi)`. -/
 structure SqHint where
@@ -563,10 +190,8 @@ def updFin {d : Nat} (f : Fin d → CQR) (axis : Fin d) (v : CQR) : Fin d → CQ
 def checkTree {d : Nat} (mkDag : Nat → SqHint → List CNode) (sm : SymMode)
     (lo hi : Fin d → CQR) : CTree d → Bool
   | .sym i j => symAllowed sm i.val j.val && (hi j).lt (lo i)
-  | .leaf tag cqL wqL sq =>
-      let cq := listToVec cqL
-      let wq := listToVec wqL
-      boxOkC lo hi cq wq && cCheckFuseSymK2 cq wq (mkDag tag sq)
+  | .leaf tag _ _ sq =>
+      cCheckFlat56 lo hi (mkDag tag sq)
   | .split axis mid l r =>
       checkTree mkDag sm lo (updFin hi axis mid) l &&
       checkTree mkDag sm (updFin lo axis mid) hi r
@@ -867,9 +492,10 @@ def pushPade1MinusRhs (off y1 y2 y3 x1 x2 x3 x4 c4 iDelta : Nat) (rhs : Aff3) : 
   let r3_n := pushRho o5 y3
   let iR3 := o5 + 5
   let o := o5 + 6
-  -- t1 = rho1 * (2*y1) * (15*d4_1^2 + 16*x1*delta) / (d4_1 * (15*d4_1^2 + 36*x1*delta))
-  -- t2 = rho2 * (6*y2*d4_2) / (3*d4_2^2 + 4*x2*delta)
-  -- t3 = rho3 * (6*y3*d4_3) / (3*d4_3^2 + 4*x3*delta)
+  -- t1 = rho1 * (2*y1) * (s1*(15*d4_1^2 + 16*x1*delta)) / (s1*d4_1*(15*d4_1^2 + 36*x1*delta))
+  -- t2 = rho2 * (s2*6*y2*d4_2) / (s2*(3*d4_2^2 + 4*x2*delta))
+  -- t3 = rho3 * (s2*6*y3*d4_3) / (s2*(3*d4_3^2 + 4*x3*delta))
+  -- Scaling denominators by s1 = 2^-16 and s2 = 2^-12 keeps 1/D well-conditioned at 2^-56!
   let body :=
     [ nCst cTwo,                       -- o + 0: 2
       nMul (o + 0) y1,                 -- o + 1: 2*y1
@@ -885,35 +511,43 @@ def pushPade1MinusRhs (off y1 y2 y3 x1 x2 x3 x4 c4 iDelta : Nat) (rhs : Aff3) : 
       nMul (o + 10) (o + 6),           -- o + 11: 36*x1*delta
       nAdd (o + 5) (o + 11),           -- o + 12: Q1 = 15*d4_1^2 + 36*x1*delta
       nMul iD4_1 (o + 12),             -- o + 13: d4_1*Q1
-      nInv (o + 13),                   -- o + 14: 1/(d4_1*Q1)
-      nMul (o + 9) (o + 14),           -- o + 15
-      nMul (o + 2) (o + 15),           -- o + 16: t1
-      nCst ⟨6, 0⟩,                     -- o + 17: 6
-      nMul y2 iD4_2,                   -- o + 18: y2*d4_2
-      nMul (o + 17) (o + 18),          -- o + 19: 6*y2*d4_2
-      nMul iR2 (o + 19),               -- o + 20: rho2*6*y2*d4_2
-      nCst ⟨3, 0⟩,                     -- o + 21: 3
-      nMul iD4_2 iD4_2,                -- o + 22: d4_2^2
-      nMul (o + 21) (o + 22),          -- o + 23: 3*d4_2^2
-      nMul x2 iDelta,                  -- o + 24: x2*delta
-      nMul c4 (o + 24),                -- o + 25: 4*x2*delta
-      nAdd (o + 23) (o + 25),          -- o + 26: D2
-      nInv (o + 26),                   -- o + 27: 1/D2
-      nMul (o + 20) (o + 27),          -- o + 28: t2
-      nMul y3 iD4_3,                   -- o + 29: y3*d4_3
-      nMul (o + 17) (o + 29),          -- o + 30: 6*y3*d4_3
-      nMul iR3 (o + 30),               -- o + 31: rho3*6*y3*d4_3
-      nMul iD4_3 iD4_3,                -- o + 32: d4_3^2
-      nMul (o + 21) (o + 32),          -- o + 33: 3*d4_3^2
-      nMul x3 iDelta,                  -- o + 34: x3*delta
-      nMul c4 (o + 34),                -- o + 35: 4*x3*delta
-      nAdd (o + 33) (o + 35),          -- o + 36: D3
-      nInv (o + 36),                   -- o + 37: 1/D3
-      nMul (o + 31) (o + 37),          -- o + 38: t3
-      nAdd (o + 16) (o + 28),          -- o + 39: t1 + t2
-      nAdd (o + 39) (o + 38) ] ++      -- o + 40: t1 + t2 + t3
-    pushAff3 (o + 41) y1 y2 y3 rhs.c0 rhs.c1 rhs.c2 rhs.c3 ++ -- o + 50: rhs
-    [ nSub (o + 40) (o + 50) ]         -- o + 51: Pade1 - rhs
+      nCst ⟨1, 65535⟩,                 -- o + 14: s1 = 1/65536
+      nMul (o + 14) (o + 13),          -- o + 15: s1*d4_1*Q1
+      nInv (o + 15),                   -- o + 16: 1/(s1*d4_1*Q1)
+      nMul (o + 14) (o + 9),           -- o + 17: s1*N1
+      nMul (o + 17) (o + 16),          -- o + 18: N1/(d4_1*Q1)
+      nMul (o + 2) (o + 18),           -- o + 19: t1
+      nCst ⟨6, 0⟩,                     -- o + 20: 6
+      nMul y2 iD4_2,                   -- o + 21: y2*d4_2
+      nMul (o + 20) (o + 21),          -- o + 22: 6*y2*d4_2
+      nMul iR2 (o + 22),               -- o + 23: rho2*6*y2*d4_2
+      nCst ⟨3, 0⟩,                     -- o + 24: 3
+      nMul iD4_2 iD4_2,                -- o + 25: d4_2^2
+      nMul (o + 24) (o + 25),          -- o + 26: 3*d4_2^2
+      nMul x2 iDelta,                  -- o + 27: x2*delta
+      nMul c4 (o + 27),                -- o + 28: 4*x2*delta
+      nAdd (o + 26) (o + 28),          -- o + 29: D2
+      nCst ⟨1, 4095⟩,                  -- o + 30: s2 = 1/4096
+      nMul (o + 30) (o + 29),          -- o + 31: s2*D2
+      nInv (o + 31),                   -- o + 32: 1/(s2*D2)
+      nMul (o + 30) (o + 23),          -- o + 33: s2*N2
+      nMul (o + 33) (o + 32),          -- o + 34: t2
+      nMul y3 iD4_3,                   -- o + 35: y3*d4_3
+      nMul (o + 20) (o + 35),          -- o + 36: 6*y3*d4_3
+      nMul iR3 (o + 36),               -- o + 37: rho3*6*y3*d4_3
+      nMul iD4_3 iD4_3,                -- o + 38: d4_3^2
+      nMul (o + 24) (o + 38),          -- o + 39: 3*d4_3^2
+      nMul x3 iDelta,                  -- o + 40: x3*delta
+      nMul c4 (o + 40),                -- o + 41: 4*x3*delta
+      nAdd (o + 39) (o + 41),          -- o + 42: D3
+      nMul (o + 30) (o + 42),          -- o + 43: s2*D3
+      nInv (o + 43),                   -- o + 44: 1/(s2*D3)
+      nMul (o + 30) (o + 37),          -- o + 45: s2*N3
+      nMul (o + 45) (o + 44),          -- o + 46: t3
+      nAdd (o + 19) (o + 34),          -- o + 47: t1 + t2
+      nAdd (o + 47) (o + 46) ] ++      -- o + 48: t1 + t2 + t3
+    pushAff3 (o + 49) y1 y2 y3 rhs.c0 rhs.c1 rhs.c2 rhs.c3 ++ -- o + 58: rhs
+    [ nSub (o + 48) (o + 58) ]         -- o + 59: Pade1 - rhs
   d4_1_n ++ d4_2_n ++ d4_3_n ++ r1_n ++ r2_n ++ r3_n ++ body
 
 /-- 3D Pade1 DAG with optional disjunctive delta pruner (`tag=0`: main, `tag=1`: `-delta>0`, `tag=2`: `delta-80>0`). -/
