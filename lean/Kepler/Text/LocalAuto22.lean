@@ -12,7 +12,7 @@ import Kepler.Text.LocalAuto14
 -- (+Fan/AzimBridge/PackingAuto5), none of which reaches LA22; all are
 -- already below LA22 through LA14/LA23.
 import Kepler.Text.LocalAuto15
-import Kepler.Text.LocalAuto7
+import Kepler.Text.Local.PolarFan.OrbitPerimeter
 -- LANE rrcw-weak-p26 (2026-11-06): `RRCWNS_WEAK_p22` is the HOL assembly
 -- `CIZMRRH` + `JKQEWGV2` + `JKQEWGV3` + `INTERIOR_ANGLE1_AZIM` + `SYNQIWN`.
 -- The trichotomy (`CIZMRRH`, LA3), the not-circular theorem (`JKQEWGV2_p23`,

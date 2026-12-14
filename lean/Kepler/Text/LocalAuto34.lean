@@ -9,7 +9,7 @@ import Kepler.Text.LocalAuto21
 -- MOVED-decl consumer (dagcut-w2): `periodic2_mod_p18` /
 -- `periodic_mod_p18` now live in LocalAuto21 (LA34 cut its
 -- LA18 import; LA34 used LA18 for exactly these two).
-import Kepler.Text.LocalAuto7
+import Kepler.Text.Local.AzimDihBridge
 import Kepler.Text.CircularSolKit
 import Kepler.Text.LocalAuto23
 import Kepler.Text.LocalAuto35

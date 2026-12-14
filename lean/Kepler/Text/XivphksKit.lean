@@ -27,7 +27,8 @@ LocalAuto14 and LocalAuto16 may import this module.
 -/
 
 import Kepler.Text.LocalAuto5
-import Kepler.Text.LocalAuto7
+import Kepler.Text.Local.AzimDihBridge
+import Kepler.Text.PackingAuto18
 import Kepler.Text.TopologyFan
 import Kepler.Geom.Aff
 import Kepler.Geom.Azim

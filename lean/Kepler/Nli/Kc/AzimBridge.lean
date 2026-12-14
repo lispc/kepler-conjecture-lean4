@@ -277,7 +277,7 @@ theorem kcAzimTriHi :
 
 private theorem contravening_fan80 (V : Set V3)
     (hfan : FAN 0 V (ESTD V)) (hc : Contravening V) :
-    Kepler.Text.fan80 0 V (ESTD V) := by
+    Kepler.Text.Fan.fan80 0 V (ESTD V) := by
   have hsurr : ∀ v ∈ V, surroundedNode V (ESTD V) v := hc.2.2.2.2.2.1
   have hcard3 : ∀ v ∈ V, 3 ≤ (setOfEdge v V (ESTD V)).ncard := fun v hv =>
     SURROUNDED_IMP_CARD_SET_OF_EDGE_GE_3_TL hfan hv (hsurr v hv)
@@ -341,7 +341,7 @@ theorem contravening_nontri_diag_not_mem_estd
     (properties_of_setOfEdge_fan 0 V E v u hfan).mpr hsig.1
   have huv : {u, v} ∈ E := by rw [Set.pair_comm]; exact hvu
   have hvw : {v, w} ∈ E := hd1
-  have hfan80 : Kepler.Text.fan80 0 V E := contravening_fan80 V hfan hc
+  have hfan80 : Kepler.Text.Fan.fan80 0 V E := contravening_fan80 V hfan hc
   obtain ⟨hσ1, hσ2⟩ :=
     PROPERTIES_TRIANGLE_FAN (x := 0) (v := u) (u := v) (w := w)
       hfan huv hvw hwu rfl hcard1 hfan80

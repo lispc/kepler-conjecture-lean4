@@ -25,7 +25,7 @@ with a self-contained ~800-LOC 3D spherical-geometry proof:
 
 Zero `Hypermap` duality, zero `polarFan`, zero `NKEZBFC`, zero `sorry`.
 -/
-import Kepler.Text.LocalAuto7
+import Kepler.Text.Local.PolarFan.CircularLunar
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

@@ -12,7 +12,6 @@ import Kepler.Text.LocalAuto21
 import Kepler.Text.LocalAuto22
 import Kepler.Text.LocalAuto22Close
 import Kepler.Text.LocalAuto23
-import Kepler.Text.LocalAuto23Jotswix
 import Kepler.Text.LocalAuto26
 import Kepler.Text.LocalAuto27
 import Kepler.Text.LocalAuto28
@@ -23,7 +22,7 @@ import Kepler.Text.LocalAuto28
 import Kepler.Text.LocalAuto33
 import Kepler.Text.SphereKit
 import Kepler.Text.LocalAuto5
-import Kepler.Text.LocalAuto7
+import Kepler.Text.Local.AzimDihBridge
 import Kepler.Text.XivphksKit
 import Kepler.Text.TopologyFan
 -- vasw0-w1 (2026-11-13): `MM_SCS_OPP_fb` for the CQAOQLR opposite-system
@@ -295,13 +294,59 @@ theorem p16h_arrow_congr {S1 S2 S1' S2' : Set ScsV39}
   rw [← h1, ← h2]; exact ha
 
 
-/-- HOL `JEJTVGB_case_breakdown` (JEJTVGB.hl:23): the terminal arrow
-case breakdown — 23 single arrows (annotated in the source by their
-registry names) imply `JEJTVGB_assume_v39`.
-NEEDS: Ocbicby.OCBICBY (terminal systems have no MM), Jotswix
-`s_init_list_alt` / `LFLACKU`, Ocbicby `scs_arrow_sing_empty`
-(EAPGLE reduction of `JEJTVGB_assume_v39` to the empty-MM branch). -/
-theorem JEJTVGB_case_breakdown_p16 (h : main_nonlinear_terminal_v11)
+private theorem p16_rot_shift (n j : ℕ) (vv : ℕ → V3) (hn : 0 < n)
+    (hper : ∀ i, vv (i % n) = vv i) (m : ℕ) :
+    ∃ k : ℕ, vv (k + j) = vv m ∧ vv (k + 1 + j) = vv (m + 1) := by
+  by_cases hmj : j ≤ m
+  · refine ⟨m - j, ?_, ?_⟩
+    · rw [Nat.sub_add_cancel hmj]
+    · rw [show m - j + 1 + j = m + 1 from by omega]
+  · have hmul : j + 1 ≤ n * (j + 1) := Nat.le_mul_of_pos_left (j + 1) hn
+    have hjle : j ≤ m + n * (j + 1) := by omega
+    refine ⟨m + n * (j + 1) - j, ?_, ?_⟩
+    · rw [Nat.sub_add_cancel hjle, ← hper, Nat.add_mul_mod_self_left, hper]
+    · rw [show m + n * (j + 1) - j + 1 + j = m + 1 + n * (j + 1) from by omega, ← hper,
+        Nat.add_mul_mod_self_left, hper]
+
+private theorem p16_rot (n : ℕ) (vv : ℕ → V3) (j : ℕ) (hn : 0 < n)
+    (hper : ∀ i, vv (i % n) = vv i) (hinj : ∀ a b, vv a = vv b → a % n = b % n) :
+    (∀ m, vv ((m % n) + j) = vv (m + j)) ∧
+    (∀ a b, vv (a + j) = vv (b + j) → a % n = b % n) ∧
+    ((Set.range fun m => vv (m + j) : Set V3) = (Set.range vv : Set V3)) ∧
+    ((Set.range (fun m => ({vv (m + j), vv (m + 1 + j)} : Set V3)) : Set (Set V3)) =
+      (Set.range fun m => ({vv m, vv (m + 1)} : Set V3))) ∧
+    ((Set.range (fun m => ((vv (m + j), vv (m + 1 + j)) : V3 × V3)) : Set (V3 × V3)) =
+      (Set.range fun m => ((vv m, vv (m + 1)) : V3 × V3))) := by
+  refine ⟨fun m => ?_, fun a b hab => ?_, ?_, ?_, ?_⟩
+  · have hkey : ((m % n) + j) ≡ (m + j) [MOD n] :=
+      (Nat.ModEq.add_left _ (Nat.mod_modEq j n).symm).trans
+        ((Nat.ModEq.add_right _ (Nat.mod_modEq m n)).trans
+          (Nat.ModEq.add_left _ (Nat.mod_modEq j n)))
+    rw [← hper ((m % n) + j), hkey, ← hper (m + j)]
+  · exact Nat.ModEq.add_right_cancel' j (hinj (a + j) (b + j) hab)
+  · ext y; constructor
+    · rintro ⟨m, rfl⟩; exact ⟨m + j, rfl⟩
+    · rintro ⟨m, rfl⟩; obtain ⟨k, e1, -⟩ := p16_rot_shift n j vv hn hper m; exact ⟨k, e1⟩
+  · ext Z; constructor
+    · rintro ⟨m, hm⟩; refine ⟨m + j, ?_⟩; simp only [] at hm ⊢; rw [← hm, Nat.add_right_comm m j 1]
+    · rintro ⟨m, rfl⟩; obtain ⟨k, e1, e2⟩ := p16_rot_shift n j vv hn hper m
+      exact ⟨k, by show ({vv (k + j), vv (k + 1 + j)} : Set V3) = _; rw [e1, e2]⟩
+  · ext Z; constructor
+    · rintro ⟨m, hm⟩; refine ⟨m + j, ?_⟩; simp only [] at hm ⊢; rw [← hm, Nat.add_right_comm m j 1]
+    · rintro ⟨m, rfl⟩; obtain ⟨k, e1, e2⟩ := p16_rot_shift n j vv hn hper m
+      exact ⟨k, by show ((vv (k + j), vv (k + 1 + j)) : V3 × V3) = _; rw [e1, e2]⟩
+
+private theorem p16_taustar_nonneg_of_empty (s : ScsV39) (hs : s ∈ sInitListV39)
+    (he : MMsV39 s = ∅) (vv : ℕ → V3) (hBB : BBsV39 s vv) : 0 ≤ taustarV39 s vv := by
+  by_contra hcon
+  exact absurd he (AYQJTMD_p27 s vv hs hBB (not_le.mp hcon))
+
+/-- 5-gon and 6-gon `JEJTVGB` breakdown (B4b-Phase1): proves the 5/6-gon
+contracts (`std` for `V.ncard ∈ {5, 6}`, `pent_diag`, `pent_pro`) using ONLY
+the 19 5/6-gon SCS arrows, bypassing `LFLACKU`/`scs3I1` and `scs4I1/2/3`
+(`FYSSVEV`/`ARDBZYE`/`AUEAHEH`/`VQFYMZY`), which are closed directly by
+`Kepler.Text.Local.QuadDirect` without variational calculus. -/
+theorem JEJTVGB_56_breakdown_p16 (h : main_nonlinear_terminal_v11)
     (a01 : scsArrowV39 {scs6I1} {scs6T1, scs5M1, scs4M2, scs3M1})               -- OEHDBEN
     (a02 : scsArrowV39 {scs5I1} {scsStabDiagV39 scs5I1 0 2, scs5M2})            -- OTMTOTJ1
     (a03 : scsArrowV39 {scs5I2} {scsStabDiagV39 scs5I2 0 2, scs5M2})            -- OTMTOTJ2
@@ -317,10 +362,6 @@ theorem JEJTVGB_case_breakdown_p16 (h : main_nonlinear_terminal_v11)
     (a09 : scsArrowV39 {scsStabDiagV39 scs5M1 0 2} {scs3T4, scs4M2})            -- CNICGSF3
     (a10 : scsArrowV39 {scsStabDiagV39 scs5M1 0 3} {scs4M4', scs3M1})           -- CNICGSF4
     (a11 : scsArrowV39 {scsStabDiagV39 scs5M1 2 4} {scs3M1, scs4M5'})           -- CNICGSF5
-    (a12 : scsArrowV39 {scs4I1} {scs4I2, scsStabDiagV39 scs4I1 0 2})            -- FYSSVEV
-    (a13 : scsArrowV39 {scs4I2} {scs4T1, scs4T2})                               -- ARDBZYE
-    (a14 : scsArrowV39 {scsStabDiagV39 scs4I1 0 2} {scs3M1})                    -- AUEAHEH
-    (a15 : scsArrowV39 {scs4I3} {scs4M6', scs4T4})                              -- VQFYMZY
     (a16 : scsArrowV39 {scs4M2} {scs4M6', scs3M1, scs3T4})                      -- BNAWVNH
     (a17 : scsArrowV39 {scs4M3'} {scs4M6', scs3T1, scs3T6'})                    -- RAWZDIB
     (a18 : scsArrowV39 {scs4M4'} {scs4M7, scs3T3, scs3M1, scs3T4})              -- MFKLVDK
@@ -329,72 +370,133 @@ theorem JEJTVGB_case_breakdown_p16 (h : main_nonlinear_terminal_v11)
     (a21 : scsArrowV39 {scs4M7} {scs4M6', scs3T3, scs3M1, scs3T4})              -- YOBIMPP
     (a22 : scsArrowV39 {scs4M8} {scs4M6', scs3T7, scs3T4})                      -- MIQMCSN
     (a23 : scsArrowV39 {scs3M1} {scs3T1, scs3T5}) :                             -- BKOSSGE
-    JEJTVGB_assume_v39 := by
-  -- OCBICBY: the 14 T-row systems arrow to the empty system (HOL JEJTVGB.hl:62).
-  obtain ⟨o61, o51, o41, o42, o43, o44, o45, o31, -, o33, o34, o35, o36, o37⟩ :=
+    (∀ (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)),
+      ConvexLocalFan V E FF → Kepler.Packing V → V ⊆ ballAnnulus →
+      (V.ncard = 5 ∨ V.ncard = 6) →
+      (∀ v w : V3, v ≠ w → v ∈ V → w ∈ V → {v, w} ∉ E → 2 * h0 ≤ dist v w) →
+      (∀ v w : V3, {v, w} ∈ E → 2 ≤ dist v w ∧ dist v w ≤ 2 * h0) →
+      dTame V.ncard ≤ tauFun V E FF) ∧
+    JEJTVGB_pent_diag_concl ∧ JEJTVGB_pent_pro_concl := by
+  obtain ⟨o61, o51, -, -, o43, -, o45, o31, -, o33, o34, o35, o36, o37⟩ :=
     OCBICBY_p22 h
-  -- The SCS_ARROW_TRANS_SING walk (HOL JEJTVGB.hl:64-215), bottoms up.
-  have e3M1 : scsArrowV39 {scs3M1} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a23 o31 o35
-  have e46 : scsArrowV39 {scs4M6'} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a20 o43 o45
-  have e47 : scsArrowV39 {scs4M7} (∅ : Set ScsV39) :=
-    p16h_kill4 _ _ _ _ _ a21 e46 o33 e3M1 o34
-  have e48 : scsArrowV39 {scs4M8} (∅ : Set ScsV39) :=
-    p16h_kill3 _ _ _ _ a22 e46 o37 o34
-  have e45 : scsArrowV39 {scs4M5'} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a19 e48 o34
-  have e44 : scsArrowV39 {scs4M4'} (∅ : Set ScsV39) :=
-    p16h_kill4 _ _ _ _ _ a18 e47 o33 e3M1 o34
-  have e43 : scsArrowV39 {scs4M3'} (∅ : Set ScsV39) :=
-    p16h_kill3 _ _ _ _ a17 e46 o31 o36
-  have e42 : scsArrowV39 {scs4M2} (∅ : Set ScsV39) :=
-    p16h_kill3 _ _ _ _ a16 e46 e3M1 o34
-  have e4I3 : scsArrowV39 {scs4I3} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a15 e46 o44
-  have eSD41 : scsArrowV39 {scsStabDiagV39 scs4I1 0 2} (∅ : Set ScsV39) :=
-    p16h_kill1 _ _ a14 e3M1
-  have e4I2 : scsArrowV39 {scs4I2} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a13 o41 o42
-  have e4I1 : scsArrowV39 {scs4I1} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a12 e4I2 eSD41
-  have eSD52 : scsArrowV39 {scsStabDiagV39 scs5M1 2 4} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a11 e3M1 e45
-  have eSD53 : scsArrowV39 {scsStabDiagV39 scs5M1 0 3} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a10 e44 e3M1
-  have eSD51 : scsArrowV39 {scsStabDiagV39 scs5M1 0 2} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a09 o34 e42
-  have eSDI52 : scsArrowV39 {scsStabDiagV39 scs5I2 0 2} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a08 o31 e43
-  have eSDI51 : scsArrowV39 {scsStabDiagV39 scs5I1 0 2} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a07 e3M1 e42
+  have e3M1 : scsArrowV39 {scs3M1} (∅ : Set ScsV39) := p16h_kill2 _ _ _ a23 o31 o35
+  have e46 : scsArrowV39 {scs4M6'} (∅ : Set ScsV39) := p16h_kill2 _ _ _ a20 o43 o45
+  have e47 : scsArrowV39 {scs4M7} (∅ : Set ScsV39) := p16h_kill4 _ _ _ _ _ a21 e46 o33 e3M1 o34
+  have e48 : scsArrowV39 {scs4M8} (∅ : Set ScsV39) := p16h_kill3 _ _ _ _ a22 e46 o37 o34
+  have e45 : scsArrowV39 {scs4M5'} (∅ : Set ScsV39) := p16h_kill2 _ _ _ a19 e48 o34
+  have e44 : scsArrowV39 {scs4M4'} (∅ : Set ScsV39) := p16h_kill4 _ _ _ _ _ a18 e47 o33 e3M1 o34
+  have e43 : scsArrowV39 {scs4M3'} (∅ : Set ScsV39) := p16h_kill3 _ _ _ _ a17 e46 o31 o36
+  have e42 : scsArrowV39 {scs4M2} (∅ : Set ScsV39) := p16h_kill3 _ _ _ _ a16 e46 e3M1 o34
+  have eSD52 : scsArrowV39 {scsStabDiagV39 scs5M1 2 4} (∅ : Set ScsV39) := p16h_kill2 _ _ _ a11 e3M1 e45
+  have eSD53 : scsArrowV39 {scsStabDiagV39 scs5M1 0 3} (∅ : Set ScsV39) := p16h_kill2 _ _ _ a10 e44 e3M1
+  have eSD51 : scsArrowV39 {scsStabDiagV39 scs5M1 0 2} (∅ : Set ScsV39) := p16h_kill2 _ _ _ a09 o34 e42
+  have eSDI52 : scsArrowV39 {scsStabDiagV39 scs5I2 0 2} (∅ : Set ScsV39) := p16h_kill2 _ _ _ a08 o31 e43
+  have eSDI51 : scsArrowV39 {scsStabDiagV39 scs5I1 0 2} (∅ : Set ScsV39) := p16h_kill2 _ _ _ a07 e3M1 e42
   have e5M2 : scsArrowV39 {scs5M2} (∅ : Set ScsV39) :=
-    p16h_kill10 _ _ _ _ _ _ _ _ _ _ _ a06 o51 eSDI52 eSD51 eSD53 eSD52 e46 e47 e48
-      o31 o34
-  have e5M1 : scsArrowV39 {scs5M1} (∅ : Set ScsV39) :=
-    p16h_kill4 _ _ _ _ _ a05 eSD51 eSD53 eSD52 e5M2
-  have e5I3 : scsArrowV39 {scs5I3} (∅ : Set ScsV39) :=
-    p16h_kill4 _ _ _ _ _ a04 eSD51 eSD53 eSD52 e5M2
-  have e5I2 : scsArrowV39 {scs5I2} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a03 eSDI52 e5M2
-  have e5I1 : scsArrowV39 {scs5I1} (∅ : Set ScsV39) :=
-    p16h_kill2 _ _ _ a02 eSDI51 e5M2
-  have e6I1 : scsArrowV39 {scs6I1} (∅ : Set ScsV39) :=
-    p16h_kill4 _ _ _ _ _ a01 o61 e5M1 e42 e3M1
-  -- Final kill (HOL JEJTVGB.hl:217): EAPGLE + s_init_list_alt + LFLACKU.
-  refine EAPGLE_p27 ?_
-  intro s hs
-  rw [s_init_list_alt_p23] at hs
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
-  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact (scs_arrow_sing_empty_p22 scs6I1).1 e6I1
-  · exact (scs_arrow_sing_empty_p22 scs5I1).1 e5I1
-  · exact (scs_arrow_sing_empty_p22 scs4I1).1 e4I1
-  · exact (scs_arrow_sing_empty_p22 scs3I1).1 (LFLACKU_p23' h)
-  · exact (scs_arrow_sing_empty_p22 scs5I2).1 e5I2
-  · exact (scs_arrow_sing_empty_p22 scs4I2).1 e4I2
-  · exact (scs_arrow_sing_empty_p22 scs5I3).1 e5I3
-  · exact (scs_arrow_sing_empty_p22 scs4I3).1 e4I3
+    p16h_kill10 _ _ _ _ _ _ _ _ _ _ _ a06 o51 eSDI52 eSD51 eSD53 eSD52 e46 e47 e48 o31 o34
+  have e5M1 : scsArrowV39 {scs5M1} (∅ : Set ScsV39) := p16h_kill4 _ _ _ _ _ a05 eSD51 eSD53 eSD52 e5M2
+  have e5I3 : scsArrowV39 {scs5I3} (∅ : Set ScsV39) := p16h_kill4 _ _ _ _ _ a04 eSD51 eSD53 eSD52 e5M2
+  have e5I2 : scsArrowV39 {scs5I2} (∅ : Set ScsV39) := p16h_kill2 _ _ _ a03 eSDI52 e5M2
+  have e5I1 : scsArrowV39 {scs5I1} (∅ : Set ScsV39) := p16h_kill2 _ _ _ a02 eSDI51 e5M2
+  have e6I1 : scsArrowV39 {scs6I1} (∅ : Set ScsV39) := p16h_kill4 _ _ _ _ _ a01 o61 e5M1 e42 e3M1
+  have hm6I1 : scs6I1 ∈ sInitListV39 := by rw [s_init_list_alt_p23]; simp
+  have hm5I1 : scs5I1 ∈ sInitListV39 := by rw [s_init_list_alt_p23]; simp
+  have hm5I2 : scs5I2 ∈ sInitListV39 := by rw [s_init_list_alt_p23]; simp
+  have hm5I3 : scs5I3 ∈ sInitListV39 := by rw [s_init_list_alt_p23]; simp
+  have hts6I1 : ∀ vv, BBsV39 scs6I1 vv → 0 ≤ taustarV39 scs6I1 vv :=
+    p16_taustar_nonneg_of_empty scs6I1 hm6I1 ((scs_arrow_sing_empty_p22 scs6I1).1 e6I1)
+  have hts5I1 : ∀ vv, BBsV39 scs5I1 vv → 0 ≤ taustarV39 scs5I1 vv :=
+    p16_taustar_nonneg_of_empty scs5I1 hm5I1 ((scs_arrow_sing_empty_p22 scs5I1).1 e5I1)
+  have hts5I2 : ∀ vv, BBsV39 scs5I2 vv → 0 ≤ taustarV39 scs5I2 vv :=
+    p16_taustar_nonneg_of_empty scs5I2 hm5I2 ((scs_arrow_sing_empty_p22 scs5I2).1 e5I2)
+  have hts5I3 : ∀ vv, BBsV39 scs5I3 vv → 0 ≤ taustarV39 scs5I3 vv :=
+    p16_taustar_nonneg_of_empty scs5I3 hm5I3 ((scs_arrow_sing_empty_p22 scs5I3).1 e5I3)
+  refine ⟨?_, ?_, ?_⟩
+  · -- JEJTVGB_std_concl for ncard ∈ {5, 6}
+    intro V E FF hlf hp hb hk56 hne hd
+    rcases hk56 with hk | hk
+    · rw [hk]
+      obtain ⟨vv, hper, hinj, hV, hE, hFF⟩ := exists_vv_p25 V E FF hlf hp hb (by omega) (by omega)
+      have hBB := ZITHLQN_CASE_5_p25 V E FF vv scs5I1 hlf hp hb hk hne hd rfl
+        (fun i => (hper i).symm) hinj hV hE hFF
+      have hts := hts5I1 vv hBB
+      rw [taustarV39, if_neg (by decide), hV, hE, hFF, dsv_scs_init_p25 scs5I1 hm5I1 vv] at hts
+      have hdd : scs5I1.d = dTame 5 := rfl
+      rw [hdd] at hts; linarith
+    · rw [hk]
+      obtain ⟨vv, hper, hinj, hV, hE, hFF⟩ := exists_vv_p25 V E FF hlf hp hb (by omega) (by omega)
+      have hBB := ZITHLQN_CASE_6_p25 V E FF vv scs6I1 hlf hp hb hk hne hd rfl
+        (fun i => (hper i).symm) hinj hV hE hFF
+      have hts := hts6I1 vv hBB
+      rw [taustarV39, if_neg (by decide), hV, hE, hFF, dsv_scs_init_p25 scs6I1 hm6I1 vv] at hts
+      have hdd : scs6I1.d = dTame 6 := rfl
+      rw [hdd] at hts; linarith
+  · -- JEJTVGB_pent_diag_concl
+    intro V E FF hlf hp hb hc hne hd
+    obtain ⟨vv, hper, hinj, hV, hE, hFF⟩ := exists_vv_p25 V E FF hlf hp hb (by omega) (by omega)
+    have hBB := ZITHLQN_CASE_5_sqrt8_p25 V E FF vv scs5I2 hlf hp hb hc hne hd rfl
+      (fun i => (hper i).symm) hinj hV hE hFF
+    have hts := hts5I2 vv hBB
+    rw [taustarV39, if_neg (by decide), hV, hE, hFF, dsv_scs_init_p25 scs5I2 hm5I2 vv] at hts
+    have hdd : scs5I2.d = 0.616 := rfl
+    rw [hdd] at hts; linarith
+  · -- JEJTVGB_pent_pro_concl
+    intro V E FF hlf hp hb hc hne ⟨p, q, hband, he, hv0, hw0⟩
+    obtain ⟨vv, hper, hinj, hV, hE, hFF⟩ := exists_vv_p25 V E FF hlf hp hb (by omega) (by omega)
+    have hper' : ∀ i, vv (i % V.ncard) = vv i := fun i => (hper i).symm
+    obtain ⟨i0, hi0⟩ := Set.mem_range.mp
+      (show ({p, q} : Set V3) ∈ Set.range (fun i => ({vv i, vv (i + 1)} : Set V3)) from by
+        rw [hE]; exact he)
+    obtain ⟨rot1, rot2, rotV, rotE, rotP⟩ := p16_rot V.ncard vv i0 (by omega) hper' hinj
+    have hswap : ({q, p} : Set V3) = ({p, q} : Set V3) := by
+      ext z; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+    have hpne : vv i0 ≠ vv (i0 + 1) := by
+      intro hEq
+      rw [hEq] at hi0
+      have hsub : ∀ z : V3, z ∈ ({p, q} : Set V3) → z = vv (i0 + 1) := by
+        intro z hz; rw [← hi0] at hz; simpa using hz
+      rw [(hsub p (by simp)).trans (hsub q (by simp)).symm, dist_self] at hv0
+      have hpos : (0 : ℝ) < 2 * h0 := by norm_num [h0]
+      linarith
+    have hsplit : (vv i0 = p ∧ vv (i0 + 1) = q) ∨ (vv i0 = q ∧ vv (i0 + 1) = p) := by
+      have m1 : vv i0 ∈ ({p, q} : Set V3) := by rw [← hi0]; simp
+      have m2 : vv (i0 + 1) ∈ ({p, q} : Set V3) := by rw [← hi0]; simp
+      rcases Set.mem_insert_iff.mp m1 with r1 | r1 <;>
+        rcases Set.mem_insert_iff.mp m2 with r2 | r2
+      · exact absurd (r1.trans r2.symm) hpne
+      · exact Or.inl ⟨r1, r2⟩
+      · exact Or.inr ⟨r1, r2⟩
+      · exact absurd (r1.trans r2.symm) hpne
+    have core : ∀ a b : V3,
+        (∀ v w : V3, {v, w} ∈ E → {v, w} ≠ ({a, b} : Set V3) → 2 ≤ dist v w ∧ dist v w ≤ 2 * h0) →
+        2 * h0 ≤ dist a b → dist a b ≤ Real.sqrt 8 →
+        vv i0 = a → vv (i0 + 1) = b → (0.616 : ℝ) ≤ tauFun V E FF := by
+      intro a b hband' hva hvb r1 r2
+      have hper5 : ∀ i, vv ((i % 5) + i0) = vv (i + i0) := fun i => by
+        have h1 := rot1 i; rwa [hc] at h1
+      have hinj5 : ∀ i j, vv (i + i0) = vv (j + i0) → i % 5 = j % 5 := fun i j hij => by
+        have h1 := rot2 i j hij; rwa [hc] at h1
+      have h5I3eq : scs5I3 = mkUnadornedV39 5 0.616 (aPro_p25 5 (2 * h0) 2 (2 * h0))
+          (aPro_p25 5 (Real.sqrt 8) (2 * h0) 6) := by
+        have h6 := congrArg (fun l : List ScsV39 => l[6]?) s_init_list_alt_p23
+        exact (Option.some.inj h6).symm
+      have hBB : BBsV39 scs5I3 (fun m => vv (m + i0)) :=
+        bbsV39_aPro_cycle_p25 5 0.616 (2 * h0) scs5I3 (fun m => vv (m + i0)) V E FF h5I3eq
+          (by omega) hper5 hinj5 (rotV.trans hV) (rotE.trans hE) (rotP.trans hFF) hlf hb
+          (fun v w hvw hvne => hband' v w hvw (by
+            rw [Nat.zero_add i0, Nat.add_comm 1 i0, r1, r2] at hvne; exact hvne))
+          (by rw [Nat.zero_add i0, Nat.add_comm 1 i0, r1, r2]; exact hva)
+          (by rw [Nat.zero_add i0, Nat.add_comm 1 i0, r1, r2]; exact hvb)
+          (fun v w hvw hvin hwv hvne => hne v w hvw hvin hwv hvne)
+      have hts := hts5I3 (fun m => vv (m + i0)) hBB
+      rw [taustarV39, if_neg (by decide), rotV, rotE, rotP, hV, hE, hFF,
+        dsv_scs_init_p25 scs5I3 hm5I3 (fun m => vv (m + i0))] at hts
+      have hdd : scs5I3.d = 0.616 := rfl
+      rw [hdd] at hts; linarith
+    rcases hsplit with ⟨r1, r2⟩ | ⟨r1, r2⟩
+    · exact core p q hband hv0 hw0 r1 r2
+    · exact core q p (fun v w hvw hvne => hband v w hvw (by rw [← hswap]; exact hvne))
+        (by rw [dist_comm]; exact hv0) (by rw [dist_comm]; exact hw0) r1 r2
 
 /-- HOL `lp_main_estimate` (JEJTVGB.hl:232, `new_definition` of the
 equation with `Appendix.JEJTVGB_concl`). -/

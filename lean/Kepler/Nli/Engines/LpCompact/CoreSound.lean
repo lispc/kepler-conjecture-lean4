@@ -20,7 +20,6 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 import Kepler.Nli.Engines.LpCompact.Core
 import Kepler.Nli.Engines.OxCompact.CoreSound
 import Kepler.Nli.Engines.OxCompact.ShapeBank
-import Kepler.Nli.Kc.TaumMonoBridge
 
 namespace Kepler.Nli.Engines.LpCompact
 
@@ -123,10 +122,48 @@ theorem mem_qSol0 : qSol0.toQI.mem sol0 := by
   exact ⟨h1, h2⟩
 
 private theorem const1_eq_sol0_div_pi : const1 = sol0 / Real.pi := by
-  have h := Kepler.Nli.Kc.pi_mul_const1
-  have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
-  field_simp [hpi]
-  linarith
+  have hdx : (deltaX 4 4 4 4 4 4 : ℝ) = 128 := by norm_num [deltaX]
+  have hdx4 : (deltaX4 4 4 4 4 4 4 : ℝ) = 16 := by norm_num [deltaX4]
+  have hd : dihY 2 2 2 2 2 2 = Real.pi / 2 + atn2 (Real.sqrt 2048) (-16) := by
+    simp only [dihY, dihXf]
+    norm_num [hdx, hdx4]
+  have hsqrt2 : Real.sqrt (2048 : ℝ) = 32 * Real.sqrt 2 := by
+    rw [show (2048 : ℝ) = 1024 * 2 by norm_num, Real.sqrt_mul (by norm_num)]
+    norm_num
+  have hsq2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hs : Real.sin (Real.arctan (1 / (2 * Real.sqrt 2))) = 1 / 3 := by
+    rw [Real.sin_arctan]
+    have hden : (1 : ℝ) + (1 / (2 * Real.sqrt 2)) ^ 2 = 9 / 8 := by
+      have e1 : (1 / (2 * Real.sqrt 2)) ^ 2 = 1 / (2 * Real.sqrt 2) ^ 2 := by rw [one_div_pow]
+      have e2 : (2 * Real.sqrt 2) ^ 2 = 8 := by rw [mul_pow, hsq2]; norm_num
+      rw [e1, e2]; norm_num
+    have hr8 : Real.sqrt (9 / 8) = 3 / (2 * Real.sqrt 2) := by
+      have hval : (9 / 8 : ℝ) = (3 / (2 * Real.sqrt 2)) ^ 2 := by
+        rw [div_pow, mul_pow, hsq2]; norm_num
+      rw [hval, Real.sqrt_sq (by positivity)]
+    rw [hden, hr8]; field_simp
+  have hθ : Real.arcsin (1 / 3) = Real.arctan (1 / (2 * Real.sqrt 2)) := by
+    rw [← hs]
+    obtain ⟨hm1, hm2⟩ := Real.arctan_mem_Ioo (1 / (2 * Real.sqrt 2))
+    exact Real.arcsin_sin' ⟨le_of_lt hm1, le_of_lt hm2⟩
+  have hv : atn2 (32 * Real.sqrt 2) (-16) = -(Real.arcsin (1 / 3)) := by
+    have h1s : (1 : ℝ) < Real.sqrt 2 :=
+      (Real.lt_sqrt (x := (1 : ℝ)) (by norm_num)).mpr (by norm_num)
+    have hbr : |(-16 : ℝ)| < 32 * Real.sqrt 2 := by
+      rw [abs_of_neg (by norm_num : (-16 : ℝ) < 0), neg_neg]
+      calc (16 : ℝ) = 16 * 1 := by ring
+        _ < 16 * (2 * Real.sqrt 2) := mul_lt_mul_of_pos_left (by linarith) (by positivity)
+        _ = 32 * Real.sqrt 2 := by ring
+    have hconv : (-16 : ℝ) / (32 * Real.sqrt 2) = -(1 / (2 * Real.sqrt 2)) := by
+      field_simp; ring
+    simp only [atn2, hbr, if_true, hconv, Real.arctan_neg, ← hθ]
+  have hd222 : dihY 2 2 2 2 2 2 = Real.arccos (1 / 3) := by
+    rw [hd, hsqrt2, hv, Real.arccos_eq_pi_div_two_sub_arcsin (1 / 3)]; ring
+  have hsol : solY 2 2 2 2 2 2 = 3 * Real.arccos (1 / 3) - Real.pi := by
+    show dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 + dihY 2 2 2 2 2 2 - Real.pi = _
+    rw [hd222]; ring
+  show solY 2 2 2 2 2 2 / Real.pi = sol0 / Real.pi
+  rw [hsol]; rfl
 
 theorem mem_qConst1 : qConst1.toQI.mem const1 := by
   obtain ⟨hp1, hp2⟩ := pi_bounds_lp

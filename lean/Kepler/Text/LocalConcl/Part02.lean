@@ -37,6 +37,7 @@ import Kepler.Text.LocalAuto38
 import Kepler.Text.Local.Vasyyau.VasMasterKit
 import Kepler.Text.Local.Vasyyau.VasTuaKit
 import Kepler.Text.Local.Vasyyau.YebwjngKit
+import Kepler.Text.Local.QuadDirect
 import Mathlib
 
 import Kepler.Text.LocalConcl.Part01
@@ -413,7 +414,7 @@ After `Kepler.Assembly` re-points its two consumption sites at
 `JEJTVGB_p16` chain stays outside the e2e cone (registry fidelity only). -/
 theorem JEJTVGB_p16_discharged (h : main_nonlinear_terminal_v11) :
     JEJTVGB_assume_v39 := by
-  exact JEJTVGB_case_breakdown_p16 h (OEHDBEN h) OTMTOTJ1_discharged
+  have h56 := JEJTVGB_56_breakdown_p16 h (OEHDBEN h) OTMTOTJ1_discharged
     OTMTOTJ2_discharged OTMTOTJ3_discharged OTMTOTJ4_discharged
     (p16h_arrow_congr (HIJQAHA_discharged h) rfl
       (by ext s; simp [Set.mem_insert_iff]; tauto))
@@ -425,9 +426,6 @@ theorem JEJTVGB_p16_discharged (h : main_nonlinear_terminal_v11) :
       (by ext s; simp [Set.mem_insert_iff]; tauto))
     CNICGSF4_discharged
     (p16h_arrow_congr CNICGSF5_discharged rfl
-      (by ext s; simp [Set.mem_insert_iff]; tauto))
-    (FYSSVEV_discharged h) (ARDBZYE_discharged h) AUEAHEH_discharged
-    (p16h_arrow_congr VQFYMZY_discharged rfl
       (by ext s; simp [Set.mem_insert_iff]; tauto))
     (p16h_arrow_congr BNAWVNH_discharged rfl
       (by ext s; simp [Set.mem_insert_iff]; tauto))
@@ -441,6 +439,15 @@ theorem JEJTVGB_p16_discharged (h : main_nonlinear_terminal_v11) :
     (p16h_arrow_congr (YOBIMPP_discharged h) rfl
       (by ext s; simp [Set.mem_insert_iff]; tauto))
     (MIQMCSN_discharged h) BKOSSGE_p16
+  refine ⟨?_, Kepler.Text.Local.QuadDirect.JEJTVGB_std3_concl_proved,
+    h56.2.1, h56.2.2,
+    Kepler.Text.Local.QuadDirect.JEJTVGB_quad_pro_concl_proved,
+    Kepler.Text.Local.QuadDirect.JEJTVGB_quad_diag_concl_proved⟩
+  intro V E FF hlf hp hb h4 h6 hne hd
+  rcases (by omega : V.ncard = 4 ∨ V.ncard = 5 ∨ V.ncard = 6) with hk | hk | hk
+  · exact Kepler.Text.Local.QuadDirect.JEJTVGB_std4_concl_proved V E FF hlf hp hb hk hne hd
+  · exact h56.1 V E FF hlf hp hb (Or.inl hk) hne hd
+  · exact h56.1 V E FF hlf hp hb (Or.inr hk) hne hd
 /-- Assembly-side switch wrapper, mirrors `LocalAuto16.
 nonlinear_imp_lp_main_estimate_p16`; `Kepler.Assembly`'s two consumption
 sites (`linearProgrammingResults`, `textCapstone`) re-point to this name. -/
