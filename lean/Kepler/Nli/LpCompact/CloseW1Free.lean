@@ -1,6 +1,6 @@
 /-
 Kepler.Nli.LpCompact.CloseW1Free — Six 0-Leaf Cross-Family & Pilot Closures for Wave W1:
-  1. `lpW1_2390583444` (`lpIneqStatement_021`) ← `NegCtlL2Plus.pilot_nliLp_2390583444`
+  1. `lpW1_2390583444` (`lpIneqStatement_021`) ← `NegCtlFlat56.pilot_flat56_nliLp_2390583444`
   2. `lpW1_6988401556` (`lpIneqStatement_076`) ← `T11Direct.CloseAll.mainEstimate_5541487347_proved` (S3 cyclic perm)
   3. `lpW1_9563139965_f` (`lpIneqStatement_091`) ← `T11Direct.CloseAll.mainEstimate_9563139965_f_proved`
   4. `lpW1_9563139965_e` (`lpIneqStatement_092`) ← `T11Direct.CloseAll.mainEstimate_9563139965_e_proved`
@@ -10,7 +10,7 @@ Kepler.Nli.LpCompact.CloseW1Free — Six 0-Leaf Cross-Family & Pilot Closures fo
 Trust: zero `sorry` / `admit` / `axiom` / `native_decide`.
 -/
 import Kepler.Assembly.LpIneqProps
-import Kepler.Nli.Engines.LpCompact.NegCtlL2Plus
+import Kepler.Nli.Engines.LpCompact.NegCtlFlat56
 import Kepler.Nli.T11Direct.CloseAll
 import Kepler.Nli.LpCompact.CloseW1Helpers
 
@@ -23,9 +23,9 @@ open Kepler.Assembly (lpIneqStatement_021 lpIneqStatement_076 lpIneqStatement_09
 set_option autoImplicit false
 set_option maxHeartbeats 400000
 
-/-- 1. `nliLp_2390583444` (`lpIneqStatement_021`): verbatim from landed L2+ pilot. -/
+/-- 1. `nliLp_2390583444` (`lpIneqStatement_021`): verbatim from landed `Flat56` pilot. -/
 theorem lpW1_2390583444 : lpIneqStatement_021 :=
-  Kepler.Nli.Engines.LpCompact.NegCtlL2Plus.pilot_nliLp_2390583444
+  Kepler.Nli.Engines.LpCompact.NegCtlFlat56.pilot_flat56_nliLp_2390583444
 
 /-- 2. `nliLp_6988401556` (`lpIneqStatement_076`): S3 cyclic twin of closed `mainEstimate_5541487347`. -/
 theorem lpW1_6988401556 : lpIneqStatement_076 := by

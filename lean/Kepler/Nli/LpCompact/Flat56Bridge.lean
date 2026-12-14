@@ -1,8 +1,8 @@
 /-
-Kepler.Nli.LpCompact.Flat56Bridge — Unified Engine-Agnostic Bridge (`CheckLpTreeOK`) for
-`CoreL2Plus` (reused `.olean` shards) and `FlatCore` (`flat56` shards).
+Kepler.Nli.LpCompact.Flat56Bridge — Pure `FlatCore` (`flat56`) Bridge (`CheckLpTreeOK`) for
+ALL Wave W1, W2, and W3 LP Compact Shards (373 / 373 pure `flat56`, 0 `CoreL2Plus` shards).
 
-Zero modifications to landed engine files (`CoreL2Plus`, `FlatCore`, `FlatCoreSound`, `BridgesL2Plus*`).
+Zero modifications to landed engine files (`FlatCore`, `FlatCoreSound`, `BridgesL2Plus*`).
 Trust: True Standard Three `[propext, Classical.choice, Quot.sound]`,
 zero `sorry` / `admit` / `axiom` / `native_decide`.
 -/
@@ -20,23 +20,14 @@ set_option autoImplicit false
 set_option maxRecDepth 200000
 set_option maxHeartbeats 800000
 
-/-- Engine-agnostic certificate witness: satisfied by either a `CoreL2Plus` (`2^-96`) or
-`FlatCore` (`2^-56`) kernel `decide +kernel` theorem. -/
+/-- Pure `FlatCore` (`2^-56`) certificate witness satisfied by `decide +kernel` shards. -/
 def CheckLpTreeOK (dags : List (Nat → List QR → List (NNode 6)))
     (guard : Option LpGuard) (sp : List (Fin 6 × Fin 6)) (b : CBox6) (t : LpTreeL2Plus) : Prop :=
-  checkLpTreeL2Plus dags guard sp b t = true ∨ checkLpTreeFlat56 dags guard sp b t = true
+  checkLpTreeFlat56 dags guard sp b t = true
 
-/-- Engine-agnostic wrapper elaborator: inspects the syntactic type of `e` without unfolding
-`checkLpTreeL2Plus`/`checkLpTreeFlat56`, lifting either a `CoreL2Plus` or `FlatCore`
-`decide +kernel` certificate theorem into `CheckLpTreeOK` in O(1). -/
+/-- O(1) certificate wrapper elaborator (preserves downstream `lpCert` call sites). -/
 elab "lpCert " e:term : term <= expectedType => do
-  let eExpr ← Lean.Elab.Term.elabTerm e none
-  let ty ← Lean.Meta.inferType eExpr
-  let isFlat := (ty.find? fun sub => sub.isConstOf ``Kepler.Nli.Engines.LpCompact.checkLpTreeFlat56).isSome
-  if isFlat then
-    Lean.Elab.Term.elabTerm (← `(Or.inr $e)) (some expectedType)
-  else
-    Lean.Elab.Term.elabTerm (← `(Or.inl $e)) (some expectedType)
+  Lean.Elab.Term.elabTerm e (some expectedType)
 
 theorem checkLpTreeOK_sound
     (mkDags : List (Nat → List QR → List (NNode 6)))
@@ -53,10 +44,8 @@ theorem checkLpTreeOK_sound
     (hsub : ∀ x, (tBox cur).mem x → (tBox root).mem x)
     (hchk : CheckLpTreeOK mkDags guard symPairs cur tree) :
     ∀ x, (tBox cur).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) → guardActive guard x →
-      ∃ F ∈ Fs, 0 < F x := by
-  rcases hchk with h | h
-  · exact checkLpTreeL2Plus_sound mkDags Fs guard root hlen hspec tree symPairs cur hsub h
-  · exact checkLpTreeFlat56_sound mkDags Fs guard root hlen hspec tree symPairs cur hsub h
+      ∃ F ∈ Fs, 0 < F x :=
+  checkLpTreeFlat56_sound mkDags Fs guard root hlen hspec tree symPairs cur hsub hchk
 
 theorem checkLpTreeOK_single_sound
     (mkNodes : Nat → List QR → List (NNode 6))
@@ -67,10 +56,8 @@ theorem checkLpTreeOK_single_sound
         (∀ x, (tBox root).mem x → ff x = F x))
     (symPairs : List (Fin 6 × Fin 6)) (tree : LpTreeL2Plus)
     (hchk : CheckLpTreeOK [mkNodes] guard symPairs root tree) :
-    ∀ x, (tBox root).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) → guardActive guard x → 0 < F x := by
-  rcases hchk with h | h
-  · exact checkLpTreeL2Plus_single_sound mkNodes F guard root hvocab heval symPairs tree h
-  · exact checkLpTreeFlat56_single_sound mkNodes F guard root hvocab heval symPairs tree h
+    ∀ x, (tBox root).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) → guardActive guard x → 0 < F x :=
+  checkLpTreeFlat56_single_sound mkNodes F guard root hvocab heval symPairs tree hchk
 
 /-! ## Single-DAG Engine-Agnostic Soundness Wrappers (All 12 LP Builders) -/
 

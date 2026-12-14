@@ -26,10 +26,14 @@ import hashlib
 import json
 import re
 import sys
+import tarfile
+import tempfile
 from fractions import Fraction as F
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parent.parent
+DEFAULT_SEEDS_TAR = SCRIPT_DIR / "seeds" / "lp_certs_json_all80.tar.gz"
 sys.path.insert(0, str(REPO_ROOT))
 
 from codegen.lib import emit  # noqa: E402
@@ -590,18 +594,89 @@ def emit_combined_pilot_file(
     }
 
 
+def emit_wave_from_seeds(
+    wave: str,
+    seeds_tar: Path,
+    out_root: Path,
+    *,
+    engine: str = "flat56",
+    manifest_dir: Path | None = None,
+) -> dict:
+    """Materialize an entire wave (W1/W2/W3) directly from the bundled seed tarball."""
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        with tarfile.open(seeds_tar, "r:gz") as tf:
+            tf.extractall(td_path)
+        idx = json.loads((td_path / "seed_index.json").read_text(encoding="utf-8"))
+        cfg = idx["waves"][wave]
+        out_dir = out_root / wave
+        out_dir.mkdir(parents=True, exist_ok=True)
+        skip = set(cfg.get("skip_files", []))
+        rel_paths: list[str] = []
+        total_lines = 0
+        summaries = []
+        for cert_name in cfg["certs"]:
+            jp = td_path / "certs_json" / cert_name
+            s = emit_cert_json_sharded(
+                jp, out_dir, cfg["namespace"],
+                max_evals=cfg["max_evals"],
+                max_batch_evals=cfg.get("max_batch_evals", 8),
+                engine=engine,
+            )
+            kept = []
+            for f in s["files"]:
+                fp = Path(f["file"])
+                if fp.name in skip:
+                    fp.unlink(missing_ok=True)
+                    continue
+                kept.append(f)
+                total_lines += f["lines"]
+                rel_paths.append(str(fp.relative_to(out_dir)))
+            s["files"] = kept
+            summaries.append(s)
+        rel_paths.sort()
+        if manifest_dir is not None:
+            mpath = manifest_dir / f"manifest_lp_{wave.lower()}.sha256"
+            lines = []
+            for rp in rel_paths:
+                fp = out_dir / rp
+                digest = emit.sha256_file(fp)
+                lines.append(f"{digest}  lean/Kepler/Nli/LpCompact/{wave}/{rp}")
+            mpath.parent.mkdir(parents=True, exist_ok=True)
+            mpath.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            print(f"[{wave}] Wrote manifest {mpath} ({len(rel_paths)} entries)")
+        print(f"[{wave}] Emitted {len(rel_paths)} shards ({total_lines} lines) -> {out_dir}")
+        return {"wave": wave, "files": len(rel_paths), "lines": total_lines, "debts": summaries}
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Emit zero-Mathlib LpCompact L2+ Lean 4 shards from JSON certs.")
-    ap.add_argument("--cert-json", type=Path, action="append", required=True, help="Path to L2+ JSON cert file (repeatable).")
-    ap.add_argument("--out-dir", type=Path, default=None, help="Output directory for sharded Lean files.")
+    ap = argparse.ArgumentParser(description="Emit zero-Mathlib LpCompact Flat56/L2+ Lean 4 shards from JSON certs.")
+    ap.add_argument("--cert-json", type=Path, action="append", default=None, help="Path to L2+ JSON cert file (repeatable).")
+    ap.add_argument("--wave", choices=("W1", "W2", "W3", "all"), default=None, help="Emit full wave(s) directly from bundled --seeds-tar archive.")
+    ap.add_argument("--seeds-tar", type=Path, default=DEFAULT_SEEDS_TAR, help="Path to bundled lp_certs_json_all80.tar.gz seed archive.")
+    ap.add_argument("--out-dir", type=Path, default=None, help="Output directory for sharded Lean files (or parent dir of W1/W2/W3 when --wave is used).")
     ap.add_argument("--single-file", type=Path, default=None, help="Emit all inputs into one combined zero-Mathlib Lean file.")
     ap.add_argument("--namespace", type=str, default="Kepler.Nli.LpCompact.L2Plus", help="Target Lean namespace.")
     ap.add_argument("--max-evals", type=int, default=350, help="Max evaluations per shard (default: 350).")
     ap.add_argument("--max-batch-evals", type=int, default=8, help="Max evaluations per `by decide` micro-batch (default: 8).")
-    ap.add_argument("--engine", choices=("l2plus", "flat56"), default="l2plus", help="Target LP engine: l2plus (2^-96 PJet, default) or flat56 (2^-56 FlatCore).")
-    ap.add_argument("--manifest", type=Path, default=None, help="Optional output path for sha256 manifest.")
+    ap.add_argument("--engine", choices=("l2plus", "flat56"), default="flat56", help="Target LP engine: flat56 (2^-56 FlatCore, default) or l2plus (legacy 2^-96 PJet).")
+    ap.add_argument("--manifest", type=Path, default=None, help="Optional output path for sha256 manifest (or manifest dir when --wave is used).")
     ap.add_argument("--summary-json", type=Path, default=None, help="Optional summary JSON output path.")
     args = ap.parse_args()
+
+    if args.wave is not None:
+        out_root = args.out_dir or (REPO_ROOT / "lean" / "Kepler" / "Nli" / "LpCompact")
+        waves = ("W1", "W2", "W3") if args.wave == "all" else (args.wave,)
+        res_list = [
+            emit_wave_from_seeds(w, args.seeds_tar, out_root, engine=args.engine, manifest_dir=args.manifest)
+            for w in waves
+        ]
+        if args.summary_json is not None:
+            args.summary_json.write_text(json.dumps({"waves": res_list}, indent=2), encoding="utf-8")
+        return 0
+
+    if not args.cert_json:
+        ap.error("Specify either --wave or at least one --cert-json")
 
     if args.single_file is not None:
         res = emit_combined_pilot_file(

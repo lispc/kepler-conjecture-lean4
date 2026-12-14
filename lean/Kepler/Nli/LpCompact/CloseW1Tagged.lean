@@ -28,7 +28,7 @@ set_option autoImplicit false
 set_option maxRecDepth 300000
 set_option maxHeartbeats 800000
 
-/-! ## 1. Tag-Gating Adapter & `checkLpTreeL2Plus_gate_eq` -/
+/-! ## 1. Tag-Gating Adapter & `checkLpTreeFlat56_gate_eq` -/
 
 noncomputable def gatedAdapter (ok : Nat → Bool) (mk : Nat → List QR → List (NNode 6)) :
     Nat → List QR → List (NNode 6) :=
@@ -44,56 +44,6 @@ def treeTagsOk (ok : Nat → Bool) : LpTreeL2Plus → Bool
   | .monoPin _ _ t _ ch => ok t && treeTagsOk ok ch
   | .concaveSplit _ t _ lo hi => ok t && treeTagsOk ok lo && treeTagsOk ok hi
   | .bisect _ _ l r => treeTagsOk ok l && treeTagsOk ok r
-
-private theorem checkLpLeafL2Plus_gate_eq (ok : Nat → Bool)
-    (mk : Nat → List QR → List (NNode 6)) (cur : CBox6) (leaf : LpTreeL2Plus)
-    (ht : treeTagsOk ok leaf = true) :
-    checkLpLeafL2Plus (gatedAdapter ok mk) cur leaf = checkLpLeafL2Plus mk cur leaf := by
-  cases leaf with
-  | k2t t s => simp [treeTagsOk] at ht; simp [checkLpLeafL2Plus, gatedAdapter, ht]
-  | quad t s => simp [treeTagsOk] at ht; simp [checkLpLeafL2Plus, gatedAdapter, ht]
-  | dualChol t s lam => simp [treeTagsOk] at ht; simp [checkLpLeafL2Plus, gatedAdapter, ht]
-  | disj _ _ | bisect _ _ _ _ | monoPin _ _ _ _ _ | concaveSplit _ _ _ _ _ | symPrune _ _ | guardPrune =>
-    simp [checkLpLeafL2Plus]
-
-theorem checkLpTreeL2Plus_gate_eq (ok : Nat → Bool)
-    (mk : Nat → List QR → List (NNode 6)) (guard : Option LpGuard) :
-    ∀ (tree : LpTreeL2Plus) (symPairs : List (Fin 6 × Fin 6)) (cur : CBox6),
-      treeTagsOk ok tree = true →
-      checkLpTreeL2Plus [gatedAdapter ok mk] guard symPairs cur tree =
-        checkLpTreeL2Plus [mk] guard symPairs cur tree := by
-  intro tree
-  induction tree with
-  | k2t t s =>
-    intro sp cur ht
-    simpa [checkLpTreeL2Plus] using checkLpLeafL2Plus_gate_eq ok mk cur (.k2t t s) ht
-  | quad t s =>
-    intro sp cur ht
-    simpa [checkLpTreeL2Plus] using checkLpLeafL2Plus_gate_eq ok mk cur (.quad t s) ht
-  | dualChol t s lam =>
-    intro sp cur ht
-    simpa [checkLpTreeL2Plus] using checkLpLeafL2Plus_gate_eq ok mk cur (.dualChol t s lam) ht
-  | disj d c ih =>
-    intro sp cur ht
-    simp only [treeTagsOk] at ht
-    cases d with
-    | zero => simpa [checkLpTreeL2Plus] using checkLpLeafL2Plus_gate_eq ok mk cur c ht
-    | succ _ => simp [checkLpTreeL2Plus]
-  | symPrune a b => intro sp cur _; rfl
-  | guardPrune => intro sp cur _; rfl
-  | bisect dim cut l r ihl ihr =>
-    intro sp cur ht
-    simp only [treeTagsOk, Bool.and_eq_true] at ht
-    simp only [checkLpTreeL2Plus, ihl _ _ ht.1, ihr _ _ ht.2]
-  | monoPin dim toHi t s ch ih =>
-    intro sp cur ht
-    simp only [treeTagsOk, Bool.and_eq_true] at ht
-    simp only [checkLpTreeL2Plus, checkMonoStep, gatedAdapter, ht.1, ↓reduceIte, ih _ _ ht.2]
-  | concaveSplit dim t s lo hi ihlo ihhi =>
-    intro sp cur ht
-    simp only [treeTagsOk, Bool.and_eq_true] at ht
-    simp only [checkLpTreeL2Plus, checkConcaveStep, gatedAdapter, ht.1.1, ↓reduceIte,
-      ihlo _ _ ht.1.2, ihhi _ _ ht.2]
 
 private theorem checkLpLeafFlat56_gate_eq (ok : Nat → Bool)
     (mk : Nat → List QR → List (NNode 6)) (cur : CBox6) (leaf : LpTreeL2Plus)
@@ -151,9 +101,9 @@ theorem checkLpTreeOK_gate_of (ok : Nat → Bool)
     (ht : treeTagsOk ok tree = true)
     (hchk : CheckLpTreeOK [mk] guard symPairs cur tree) :
     CheckLpTreeOK [gatedAdapter ok mk] guard symPairs cur tree := by
-  rcases hchk with h | h
-  · left; rw [checkLpTreeL2Plus_gate_eq ok mk guard tree symPairs cur ht]; exact h
-  · right; rw [checkLpTreeFlat56_gate_eq ok mk guard tree symPairs cur ht]; exact h
+  unfold CheckLpTreeOK at hchk ⊢
+  rw [checkLpTreeFlat56_gate_eq ok mk guard tree symPairs cur ht]
+  exact hchk
 
 /-! ## 2. Tag-Aware `LpDeltaTagCond` and `fold_lpDihBlock_tagged` -/
 

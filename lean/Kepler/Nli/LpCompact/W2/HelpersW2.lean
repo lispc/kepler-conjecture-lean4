@@ -642,129 +642,6 @@ def treeTagsOkAt (targetDag : Nat) (ok : Nat → Bool) : LpTreeL2Plus → Bool
   | .concaveSplit _ t _ lo hi => (if targetDag = 0 then ok t else true) && treeTagsOkAt targetDag ok lo && treeTagsOkAt targetDag ok hi
   | .bisect _ _ l r => treeTagsOkAt targetDag ok l && treeTagsOkAt targetDag ok r
 
-private theorem checkLpLeafL2Plus_gate_eq (ok : Nat → Bool)
-    (mk : Nat → List QR → List (NNode 6)) (cur : CBox6) (leaf : LpTreeL2Plus)
-    (ht : match leaf with | .k2t t _ | .quad t _ | .dualChol t _ _ => ok t = true | _ => True) :
-    checkLpLeafL2Plus (gatedAdapter ok mk) cur leaf = checkLpLeafL2Plus mk cur leaf := by
-  cases leaf with
-  | k2t t s => simp only at ht; simp [checkLpLeafL2Plus, gatedAdapter, ht]
-  | quad t s => simp only at ht; simp [checkLpLeafL2Plus, gatedAdapter, ht]
-  | dualChol t s lam => simp only at ht; simp [checkLpLeafL2Plus, gatedAdapter, ht]
-  | disj _ _ | bisect _ _ _ _ | monoPin _ _ _ _ _ | concaveSplit _ _ _ _ _ | symPrune _ _ | guardPrune =>
-    simp [checkLpLeafL2Plus]
-
-theorem checkLpTreeL2Plus_gate_list_eq (targetDag : Nat) (ok : Nat → Bool)
-    (mkDags : List (Nat → List QR → List (NNode 6))) (guard : Option LpGuard) :
-    ∀ (tree : LpTreeL2Plus) (symPairs : List (Fin 6 × Fin 6)) (cur : CBox6),
-      treeTagsOkAt targetDag ok tree = true →
-      checkLpTreeL2Plus (mkDags.mapIdx fun i mk => if i = targetDag then gatedAdapter ok mk else mk) guard symPairs cur tree =
-        checkLpTreeL2Plus mkDags guard symPairs cur tree := by
-  set mkG := mkDags.mapIdx fun i mk => if i = targetDag then gatedAdapter ok mk else mk
-  have hget : ∀ i, mkG[i]? = (mkDags[i]?).map (fun mk => if i = targetDag then gatedAdapter ok mk else mk) := by
-    intro i; simp [mkG]
-  intro tree
-  induction tree with
-  | k2t t s =>
-    intro sp cur ht
-    simp only [checkLpTreeL2Plus, hget 0]
-    cases h0 : mkDags[0]? with
-    | none => rfl
-    | some mk =>
-      simp only [Option.map_some]
-      by_cases hz : 0 = targetDag
-      · subst hz; simp only [↓reduceIte]; simp only [treeTagsOkAt, ↓reduceIte] at ht
-        exact checkLpLeafL2Plus_gate_eq ok mk cur (.k2t t s) ht
-      · simp [hz]
-  | quad t s =>
-    intro sp cur ht
-    simp only [checkLpTreeL2Plus, hget 0]
-    cases h0 : mkDags[0]? with
-    | none => rfl
-    | some mk =>
-      simp only [Option.map_some]
-      by_cases hz : 0 = targetDag
-      · subst hz; simp only [↓reduceIte]; simp only [treeTagsOkAt, ↓reduceIte] at ht
-        exact checkLpLeafL2Plus_gate_eq ok mk cur (.quad t s) ht
-      · simp [hz]
-  | dualChol t s lam =>
-    intro sp cur ht
-    simp only [checkLpTreeL2Plus, hget 0]
-    cases h0 : mkDags[0]? with
-    | none => rfl
-    | some mk =>
-      simp only [Option.map_some]
-      by_cases hz : 0 = targetDag
-      · subst hz; simp only [↓reduceIte]; simp only [treeTagsOkAt, ↓reduceIte] at ht
-        exact checkLpLeafL2Plus_gate_eq ok mk cur (.dualChol t s lam) ht
-      · simp [hz]
-  | disj d c _ =>
-    intro sp cur ht
-    simp only [checkLpTreeL2Plus, hget d]
-    cases hd : mkDags[d]? with
-    | none => rfl
-    | some mk =>
-      simp only [Option.map_some]
-      by_cases heq : d = targetDag
-      · subst heq; simp only [↓reduceIte]; simp only [treeTagsOkAt, ↓reduceIte] at ht
-        refine checkLpLeafL2Plus_gate_eq ok mk cur c ?_
-        cases c <;> simp_all
-      · simp [heq]
-  | symPrune a b => intro sp cur _; rfl
-  | guardPrune => intro sp cur _; rfl
-  | bisect dim cut l r ihl ihr =>
-    intro sp cur ht
-    simp only [treeTagsOkAt, Bool.and_eq_true] at ht
-    simp only [checkLpTreeL2Plus, ihl _ _ ht.1, ihr _ _ ht.2]
-  | monoPin dim toHi t s ch ih =>
-    intro sp cur ht
-    simp only [treeTagsOkAt, Bool.and_eq_true] at ht
-    cases mkDags with
-    | nil => rfl
-    | cons mk rest =>
-      cases rest with
-      | nil =>
-        have hmg : mkG = [if 0 = targetDag then gatedAdapter ok mk else mk] := rfl
-        simp only [checkLpTreeL2Plus, hmg]
-        by_cases hz : 0 = targetDag
-        · subst hz; simp only [↓reduceIte] at ht ⊢
-          have hch := ih (sp.filter fun p => if toHi then p.1 != dim else p.2 != dim) (boxPinFace cur dim toHi) ht.2
-          rw [hmg] at hch; simp only [↓reduceIte] at hch
-          simp [checkMonoStep, gatedAdapter, ht.1, hch]
-        · simp only [hz, ↓reduceIte]
-      | cons mk2 rest2 =>
-        have hmg : mkG.length = (mk :: mk2 :: rest2).length := by simp [mkG]
-        cases hmk : mkG with
-        | nil => simp [hmk] at hmg
-        | cons a tl =>
-          cases tl with
-          | nil => simp [hmk] at hmg
-          | cons b tl2 => rfl
-  | concaveSplit dim t s lo hi ihlo ihhi =>
-    intro sp cur ht
-    simp only [treeTagsOkAt, Bool.and_eq_true] at ht
-    cases mkDags with
-    | nil => rfl
-    | cons mk rest =>
-      cases rest with
-      | nil =>
-        have hmg : mkG = [if 0 = targetDag then gatedAdapter ok mk else mk] := rfl
-        simp only [checkLpTreeL2Plus, hmg]
-        by_cases hz : 0 = targetDag
-        · subst hz; simp only [↓reduceIte] at ht ⊢
-          have hlo := ihlo (sp.filter fun p => p.2 != dim) (boxPinFace cur dim false) ht.1.2
-          have hhi := ihhi (sp.filter fun p => p.1 != dim) (boxPinFace cur dim true) ht.2
-          rw [hmg] at hlo hhi; simp only [↓reduceIte] at hlo hhi
-          simp [checkConcaveStep, gatedAdapter, ht.1.1, hlo, hhi]
-        · simp only [hz, ↓reduceIte]
-      | cons mk2 rest2 =>
-        have hmg : mkG.length = (mk :: mk2 :: rest2).length := by simp [mkG]
-        cases hmk : mkG with
-        | nil => simp [hmk] at hmg
-        | cons a tl =>
-          cases tl with
-          | nil => simp [hmk] at hmg
-          | cons b tl2 => rfl
-
 private theorem checkLpLeafFlat56_gate_eq (ok : Nat → Bool)
     (mk : Nat → List QR → List (NNode 6)) (cur : CBox6) (leaf : LpTreeL2Plus)
     (ht : match leaf with
@@ -897,10 +774,8 @@ theorem checkLpTreeOK_gate_list_of (targetDag : Nat) (ok : Nat → Bool)
     (tree : LpTreeL2Plus) (symPairs : List (Fin 6 × Fin 6)) (cur : CBox6)
     (ht : treeTagsOkAt targetDag ok tree = true)
     (hchk : CheckLpTreeOK mkDags guard symPairs cur tree) :
-    CheckLpTreeOK (mkDags.mapIdx fun i mk => if i = targetDag then gatedAdapter ok mk else mk) guard symPairs cur tree := by
-  rcases hchk with h | h
-  · left; exact (checkLpTreeL2Plus_gate_list_eq targetDag ok mkDags guard tree symPairs cur ht).trans h
-  · right; exact (checkLpTreeFlat56_gate_list_eq targetDag ok mkDags guard tree symPairs cur ht).trans h
+    CheckLpTreeOK (mkDags.mapIdx fun i mk => if i = targetDag then gatedAdapter ok mk else mk) guard symPairs cur tree :=
+  (checkLpTreeFlat56_gate_list_eq targetDag ok mkDags guard tree symPairs cur ht).trans hchk
 
 structure LpDeltaTagCond (root : CBox6) (allowLo allowHi : Fin 3 → Prop) : Prop where
   coord_pos : ∀ x, (tBox root).mem x → ∀ i : Fin 6, 0 < x i

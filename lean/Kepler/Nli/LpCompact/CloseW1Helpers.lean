@@ -597,106 +597,6 @@ def checkTreeMuDmPos (muSlotOfDag : Nat → Option (Fin 3)) : CBox6 → LpTreeL2
   | _, .guardPrune => true
   | _, _ => false
 
-theorem checkLpTreeL2Plus_sound_muDm
-    (mkDags : List (Nat → List QR → List (NNode 6)))
-    (Fs : List ((Fin 6 → ℝ) → ℝ))
-    (muSlotOfDag : Nat → Option (Fin 3))
-    (root : CBox6)
-    (hlen : mkDags.length = Fs.length)
-    (hspec : ∀ (idx : Nat) (mk : Nat → List QR → List (NNode 6)) (F : (Fin 6 → ℝ) → ℝ),
-      mkDags[idx]? = some mk → Fs[idx]? = some F →
-      (∀ tags sqrts nd, nd ∈ mk tags sqrts → nd.op ≤ 7 ∨ nd.op = 11) ∧
-      (∀ tags sqrts, mk tags sqrts ≠ [] →
-        ∃ ff fs, FoldI evalLpFunI (mk tags sqrts) [] = some (ff :: fs) ∧
-          (∀ x, (tBox root).mem x → ff x = F x))) :
-    ∀ (tree : LpTreeL2Plus) (symPairs : List (Fin 6 × Fin 6)) (cur : CBox6),
-      (∀ x, (tBox cur).mem x → (tBox root).mem x) →
-      checkLpTreeL2Plus mkDags none symPairs cur tree = true →
-      checkTreeMuDmPos muSlotOfDag cur tree = true →
-      ∀ x, (tBox cur).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) →
-        ∃ d F, Fs[d]? = some F ∧ 0 < F x ∧ (∀ s, muSlotOfDag d = some s → 0 < dmPolySlot s x) := by
-  intro tree
-  induction tree with
-  | disj d leaf =>
-    intro sp cur hsub hchk hdm x hx hsp
-    have hres := checkLpTreeL2Plus_sound mkDags Fs none root hlen hspec (.disj d leaf) sp cur hsub hchk x hx hsp trivial
-    -- Extract the exact dag index `d`!
-    unfold checkLpTreeL2Plus at hchk
-    cases hmk : mkDags[d]? with
-    | none => rw [hmk] at hchk; cases hchk
-    | some mk =>
-      have hdlt : d < mkDags.length := by
-        by_contra hge; rw [List.getElem?_eq_none (Nat.le_of_not_lt hge)] at hmk; cases hmk
-      have hdF : d < Fs.length := by omega
-      have hF : Fs[d]? = some Fs[d] := List.getElem?_eq_getElem hdF
-      have hchk1 : checkLpTreeL2Plus [mk] none sp cur leaf = true := by
-        rw [hmk] at hchk
-        cases leaf with
-        | k2t t s => simpa [checkLpTreeL2Plus] using hchk
-        | quad t s => simpa [checkLpTreeL2Plus] using hchk
-        | dualChol t s lam => simpa [checkLpTreeL2Plus] using hchk
-        | disj _ _ | bisect _ _ _ _ | monoPin _ _ _ _ _ | concaveSplit _ _ _ _ _ | symPrune _ _ | guardPrune =>
-          simp [checkLpLeafL2Plus] at hchk
-      obtain ⟨hvoc, hev⟩ := hspec d mk Fs[d] hmk hF
-      have hpos : 0 < Fs[d] x := by
-        have h1 := checkLpTreeL2Plus_sound [mk] [Fs[d]] none root rfl
-          (fun i m G hm hG => by
-            cases i with
-            | zero => simp at hm hG; subst hm; subst hG; exact ⟨hvoc, hev⟩
-            | succ _ => simp at hm)
-          leaf sp cur hsub hchk1 x hx hsp trivial
-        rcases h1 with ⟨G, hGmem, hGpos⟩; simp at hGmem; subst hGmem; exact hGpos
-      refine ⟨d, Fs[d], hF, hpos, fun s hs => ?_⟩
-      simp only [checkTreeMuDmPos, hs] at hdm
-      exact dmSlotCornersOkB_sound s cur hdm x hx
-  | bisect dim cut l r ihl ihr =>
-    intro sp cur hsub hchk hdm x hx hsp
-    simp only [checkLpTreeL2Plus, Bool.and_eq_true] at hchk
-    simp only [checkTreeMuDmPos, Bool.and_eq_true] at hdm
-    have hcl : (qrToQ (cur.lo dim) : ℝ) ≤ (qrToQ cut : ℝ) := by
-      exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hchk.1.1.1)
-    have hcr : (qrToQ cut : ℝ) ≤ (qrToQ (cur.hi dim) : ℝ) := by
-      exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hchk.1.1.2)
-    have hsubL : ∀ z, (tBox (boxSplitLeft cur dim cut)).mem z → (tBox root).mem z := fun z hz =>
-      hsub z fun i => by
-        have hi := hz i
-        by_cases h : i = dim
-        · subst h; simp only [tBox, boxSplitLeft, if_pos rfl] at hi ⊢; exact ⟨hi.1, le_trans hi.2 hcr⟩
-        · simp only [tBox, boxSplitLeft, if_neg h] at hi ⊢; exact hi
-    have hsubR : ∀ z, (tBox (boxSplitRight cur dim cut)).mem z → (tBox root).mem z := fun z hz =>
-      hsub z fun i => by
-        have hi := hz i
-        by_cases h : i = dim
-        · subst h; simp only [tBox, boxSplitRight, if_pos rfl] at hi ⊢; exact ⟨le_trans hcl hi.1, hi.2⟩
-        · simp only [tBox, boxSplitRight, if_neg h] at hi ⊢; exact hi
-    by_cases hxc : x dim ≤ (qrToQ cut : ℝ)
-    · refine ihl sp (boxSplitLeft cur dim cut) hsubL hchk.1.2 hdm.1 x (fun i => ?_) hsp
-      by_cases h : i = dim
-      · subst h; simp only [tBox, boxSplitLeft, if_pos rfl]; exact ⟨(hx i).1, hxc⟩
-      · simp only [tBox, boxSplitLeft, if_neg h]; exact hx i
-    · refine ihr sp (boxSplitRight cur dim cut) hsubR hchk.2 hdm.2 x (fun i => ?_) hsp
-      by_cases h : i = dim
-      · subst h; simp only [tBox, boxSplitRight, if_pos rfl]; exact ⟨le_of_not_ge hxc, (hx i).2⟩
-      · simp only [tBox, boxSplitRight, if_neg h]; exact hx i
-  | symPrune a b =>
-    intro sp cur _ hchk _ x hx hsp
-    simp only [checkLpTreeL2Plus, Bool.and_eq_true] at hchk
-    have hlt : (qrToQ (cur.hi b) : ℝ) < (qrToQ (cur.lo a) : ℝ) := by
-      exact_mod_cast (toQ_lt _ _).mp (by simpa only [c_QR_lt] using hchk.2)
-    obtain ⟨p, hp_mem, hp_eq⟩ := List.any_eq_true.mp hchk.1
-    rw [Bool.and_eq_true] at hp_eq
-    have ha : p.1 = a := by simpa using hp_eq.1
-    have hb : p.2 = b := by simpa using hp_eq.2
-    have hab := hsp p hp_mem
-    rw [ha, hb] at hab
-    have hxa : (qrToQ (cur.lo a) : ℝ) ≤ x a := (hx a).1
-    have hxb : x b ≤ (qrToQ (cur.hi b) : ℝ) := (hx b).2
-    linarith
-  | guardPrune =>
-    intro _ _ _ hchk; simp [checkLpTreeL2Plus] at hchk
-  | k2t _ _ | quad _ _ | dualChol _ _ _ | monoPin _ _ _ _ _ | concaveSplit _ _ _ _ _ =>
-    intro _ _ _ _ hdm; simp [checkTreeMuDmPos] at hdm
-
 theorem checkLpTreeFlat56_sound_muDm
     (mkDags : List (Nat → List QR → List (NNode 6)))
     (Fs : List ((Fin 6 → ℝ) → ℝ))
@@ -812,12 +712,10 @@ theorem checkLpTreeOK_sound_muDm
     (hchk : CheckLpTreeOK mkDags none symPairs cur tree)
     (hdm : checkTreeMuDmPos muSlotOfDag cur tree = true) :
     ∀ x, (tBox cur).mem x → (∀ p ∈ symPairs, x p.1 ≤ x p.2) →
-      ∃ d F, Fs[d]? = some F ∧ 0 < F x ∧ (∀ s, muSlotOfDag d = some s → 0 < dmPolySlot s x) := by
-  rcases hchk with h | h
-  · exact checkLpTreeL2Plus_sound_muDm mkDags Fs muSlotOfDag root hlen hspec tree symPairs cur hsub h hdm
-  · exact checkLpTreeFlat56_sound_muDm mkDags Fs muSlotOfDag root hlen hspec tree symPairs cur hsub h hdm
+      ∃ d F, Fs[d]? = some F ∧ 0 < F x ∧ (∀ s, muSlotOfDag d = some s → 0 < dmPolySlot s x) :=
+  checkLpTreeFlat56_sound_muDm mkDags Fs muSlotOfDag root hlen hspec tree symPairs cur hsub hchk hdm
 
-/-! ## 5. Reusable Single-DAG Adapter Specs (for Multi-DAG `checkLpTreeL2Plus_sound`) -/
+/-! ## 5. Reusable Single-DAG Adapter Specs (for Multi-DAG `checkLpTreeFlat56_sound`) -/
 
 theorem spec_cleanDerivLin (slot : Fin 3) (negate : Bool) (cLin aDih : QR) (hcne : cLin.n ≠ 0) (root : CBox6) :
     (∀ tags sqrts nd, nd ∈ mkCleanDerivLinAdapter slot negate cLin aDih tags sqrts → nd.op ≤ 7 ∨ nd.op = 11) ∧
