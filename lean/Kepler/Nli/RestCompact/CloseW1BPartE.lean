@@ -3,14 +3,12 @@ Kepler.Nli.RestCompact.CloseW1BPartE — Part E1 (Inner Ball) & Part E2 (Outer 5
 
 Trust: True Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorryAx`.
 -/
-import Kepler.Text.TaylorSecond.HminusTight18
 import Kepler.Nli.RestCompact.CloseW0B
 import Kepler.Nli.RestCompact.Shards.nliRestGLFVCVK4
 
 namespace Kepler.Nli.RestCompact.CloseW1BPartE
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond (two_hminus_bounds_tight18)
 open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
 open Kepler.OxIslandBridge
 open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
@@ -37,9 +35,55 @@ private theorem two_hplus_le_sqrt8 : 2 * hplus ≤ Real.sqrt 8 := by
 private theorem two_h0_le_sqrt8 : 2 * h0 ≤ Real.sqrt 8 := by
   linarith [two_h0_eq, Kepler.Nli.Engines.RestCompact.sqrt8_bounds.1]
 
-private theorem two_hminus_ge_t18 : (246350884418000923 : ℝ) / 100000000000000000 ≤ 2 * hminus := by
-  have h := two_hminus_bounds_tight18.1
-  linarith
+theorem two_hminus_ge_t18 : (246350884418000923 : ℝ) / 100000000000000000 ≤ 2 * hminus := by
+  have hs_lo : (1.4142135623730950 : ℝ) < Real.sqrt 2 := by
+    rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have hs_hi : Real.sqrt 2 < 1.4142135623730952 := by
+    rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  obtain ⟨h12, _, hspec⟩ := mi_hminus_prop
+  by_contra hlt
+  push_neg at hlt
+  have h2 : hminus ≤ 1.231754422090004615 := by linarith
+  have hD : (0 : ℝ) < (Real.sqrt 2 - 1) * 5 * (hplus - 1) := by
+    have a : (0 : ℝ) < Real.sqrt 2 - 1 := by linarith
+    have b : (0 : ℝ) < hplus - 1 := by rw [hplus]; norm_num
+    positivity
+  have hDge : (1.4142135623730950 - 1) * 5 * (hplus - 1)
+      ≤ (Real.sqrt 2 - 1) * 5 * (hplus - 1) := by
+    have b : (0 : ℝ) < 5 * (hplus - 1) := by rw [hplus]; norm_num
+    nlinarith [hs_lo]
+  have hB : (0 : ℝ) < hplus - hminus := by rw [hplus]; linarith
+  have hC : (0 : ℝ) < 17 * hminus - 9 * hminus ^ 2 - 3 := by
+    have hprod : (0 : ℝ) ≤ (hminus - 1.2) * (1.231754422090004615 - hminus) :=
+      mul_nonneg (by linarith) (by linarith)
+    nlinarith [hprod]
+  have hE : (0 : ℝ) < h0 - hminus := by rw [h0]; linarith
+  have hE1 : (0 : ℝ) < h0 - 1 := by rw [h0]; norm_num
+  have hmq : marchalQuartic hminus =
+      (Real.sqrt 2 - hminus) * (hplus - hminus) * (17 * hminus - 9 * hminus ^ 2 - 3) /
+        ((Real.sqrt 2 - 1) * 5 * (hplus - 1)) := by
+    unfold marchalQuartic; ring
+  have hlm : lmfun hminus = (h0 - hminus) / (h0 - 1) := by
+    unfold lmfun; rw [if_pos (by rw [h0]; linarith)]
+  have hkey : (0 : ℝ) < (h0 - hminus) * ((1.4142135623730950 - 1) * 5 * (hplus - 1)) -
+      (1.4142135623730952 - hminus) * (hplus - hminus) * (17 * hminus - 9 * hminus ^ 2 - 3) * (h0 - 1) := by
+    rw [show h0 = (1.26 : ℝ) from rfl, show hplus = (1.3254 : ℝ) from rfl]
+    have ht0 : (0 : ℝ) ≤ 1.231754422090004615 - hminus := by linarith
+    have htT : 1.231754422090004615 - hminus ≤ 0.031754422090004615 := by linarith
+    have h2t : (1.231754422090004615 - hminus) ^ 2
+        ≤ 0.031754422090004615 * (1.231754422090004615 - hminus) := by nlinarith
+    have h3t : (1.231754422090004615 - hminus) ^ 3
+        ≤ 0.031754422090004615 ^ 2 * (1.231754422090004615 - hminus) := by nlinarith
+    have h4t : (0 : ℝ) ≤ (1.231754422090004615 - hminus) ^ 4 := by positivity
+    nlinarith [ht0, htT, h2t, h3t, h4t]
+  have hmq_lt : marchalQuartic hminus < lmfun hminus := by
+    rw [hmq, hlm, div_lt_div_iff₀ hD hE1]
+    have hBCE : (0 : ℝ) < (hplus - hminus) * (17 * hminus - 9 * hminus ^ 2 - 3) * (h0 - 1) :=
+      mul_pos (mul_pos hB hC) hE1
+    have hp := mul_lt_mul_of_pos_right (show Real.sqrt 2 - hminus < 1.4142135623730952 - hminus by linarith) hBCE
+    have hDge' := mul_le_mul_of_nonneg_left hDge hE.le
+    linarith
+  linarith [hspec, hmq_lt]
 
 private noncomputable def cfgG (b0 b1 b2 b3 b4 b5 : Bool) : RestFormulaCfg :=
   ⟨⟨1, 0⟩, vec6 b0 b1 b2 b3 b4 b5, ⟨0, 0⟩, ⟨0, 0⟩, false⟩

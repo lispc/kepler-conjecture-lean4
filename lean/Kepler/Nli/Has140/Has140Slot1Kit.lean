@@ -30,7 +30,6 @@ set_option maxHeartbeats 8000000
 namespace Kepler.Nli.Has140.Slot1Kit
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR toQ_lt)
 open Kepler.Text.TaylorSecond.NLI6.BernPoly
 open Kepler.Text.TaylorSecond.NLI6.LP829Family
 open Kepler.Text.TaylorSecond.NLI6.Has1Family
@@ -406,16 +405,16 @@ def slot_0a1 : StripSlot := ⟨⟨39, 24⟩, ⟨23, 49⟩, ⟨-1, 0⟩, ⟨0, 0�
 def slot_0a2 : StripSlot := ⟨⟨147, 99⟩, ⟨47, 99⟩, ⟨-11, 12⟩, ⟨0, 0⟩, ⟨0, 0⟩⟩
 
 theorem slotY_1lo (a b : ℝ) : slotY slot_1lo a b = (3.01 : ℝ) := by
-  unfold slotY slot_1lo cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  unfold slotY slot_1lo cqrToR; norm_num
 
 theorem slotD_1lo (a b : ℝ) : slotD slot_1lo a b = (0 : ℝ) := by
-  unfold slotD slot_1lo cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  unfold slotD slot_1lo cqrToR; norm_num
 
 theorem slotY_1hi (a b : ℝ) : slotY slot_1hi a b = (3.915 : ℝ) := by
-  unfold slotY slot_1hi cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  unfold slotY slot_1hi cqrToR; norm_num
 
 theorem slotD_1hi (a b : ℝ) : slotD slot_1hi a b = (0 : ℝ) := by
-  unfold slotD slot_1hi cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  unfold slotD slot_1hi cqrToR; norm_num
 
 theorem r755D234_eq_1 (y1 y2 y3 y4 y5 y6 : ℝ) : r755D234_t11 1 y1 y2 y3 y4 y5 y6 = 0 := rfl
 theorem r755D126_eq_1 (y1 y2 y3 y4 y5 y6 : ℝ) : r755D126_t11 1 y1 y2 y3 y4 y5 y6 = 0 := rfl
@@ -437,9 +436,9 @@ theorem earLower_slot0_m4 {a b y : ℝ}
   rcases le_total (deltaX ((2.08 : ℝ) ^ 2) (a * a) (b * b) (y * y) 4 4) 0 with hd0 | hd0
   · left
     have hY : slotY slot_0a1 a b = (156 / 100 : ℝ) + (46 / 100) * (a + b) := by
-      unfold slotY slot_0a1 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_0a1 cqrToR; norm_num
     have hSD : slotD slot_0a1 a b = (-1 : ℝ) * sol0 := by
-      unfold slotD slot_0a1 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_0a1 cqrToR; norm_num
     have hL1 : (3.01 : ℝ) ≤ (156 / 100 : ℝ) + (46 / 100) * (a + b) := by linarith
     have hL2 : (156 / 100 : ℝ) + (46 / 100) * (a + b) ≤ (3.915 : ℝ) := by linarith
     have hLy := ear_ge_of_delta_le (fun t ht1 ht2 => neg_deltaX4_ear_pos_208 ha1 ha2 hb1 hb2 ht1 ht2)
@@ -453,7 +452,7 @@ theorem earLower_slot0_m4 {a b y : ℝ}
       have hY : slotY slot_0a2 a b = slotY slot_0a a b := by
         unfold slotY slot_0a2 slot_0a; rfl
       have hSD : slotD slot_0a2 a b = (-11 / 13 : ℝ) * sol0 := by
-        unfold slotD slot_0a2 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+        unfold slotD slot_0a2 cqrToR; norm_num
       have hft := flatTermX_edge2_ge (s0 := 2.08) (x4 := y * y) (by norm_num) (by nlinarith) hd0
       exact ⟨by rw [hY]; exact h3a.1, by rw [hY]; exact h3a.2.1,
         by rw [hSD]; linarith [flatTerm_t11_208, hft]⟩
@@ -935,35 +934,7 @@ theorem push_slot1_y4_C4_negP {y1 y2 y3 y4 : ℝ}
 def cornerBox4C : CBox3 :=
   ⟨⟨117, 49⟩, ⟨2, 0⟩, ⟨2, 0⟩, ⟨63, 24⟩, ⟨113, 49⟩, ⟨113, 49⟩⟩
 
-private theorem symGuard_contradict' {sm : SymMode} {g : SymGuard} {b : CBox3}
-    {y1 y2 y3 : ℝ}
-    (hall : symGuardAllowed sm g = true)
-    (hdisj : symGuardBoxOK b g = true)
-    (hsym : symModeHolds sm y1 y2 y3)
-    (hmem : boxMemR b y1 y2 y3) : False := by
-  have h0 := hmem 0; have h1 := hmem 1; have h2 := hmem 2
-  simp only [CBox3.loFn, CBox3.hiFn, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val] at h0 h1 h2
-  cases g with
-  | y2_lt_y1 =>
-    have hlt : cqrToR b.hi1 < cqrToR b.lo0 :=
-      (Rat.cast_lt (K := ℝ)).mpr ((toQ_lt (toQR b.hi1) (toQR b.lo0)).mp hdisj)
-    cases sm <;> simp [symGuardAllowed, symModeHolds] at hall hsym
-    · linarith [hsym.1, h0.1, h1.2, hlt]
-    · linarith [hsym, h0.1, h1.2, hlt]
-  | y3_lt_y2 =>
-    have hlt : cqrToR b.hi2 < cqrToR b.lo1 :=
-      (Rat.cast_lt (K := ℝ)).mpr ((toQ_lt (toQR b.hi2) (toQR b.lo1)).mp hdisj)
-    cases sm <;> simp [symGuardAllowed, symModeHolds] at hall hsym
-    · linarith [hsym.2, h1.1, h2.2, hlt]
-    · linarith [hsym, h1.1, h2.2, hlt]
-  | y3_lt_y1 =>
-    have hlt : cqrToR b.hi2 < cqrToR b.lo0 :=
-      (Rat.cast_lt (K := ℝ)).mpr ((toQ_lt (toQR b.hi2) (toQR b.lo0)).mp hdisj)
-    cases sm <;> simp [symGuardAllowed, symModeHolds] at hall hsym
-    linarith [hsym, h0.1, h2.2, hlt]
-
-/-- Public general-box soundness of `Has140Core.checkTreeRec` (zero edits to `Has140Align`). -/
+/-- Public general-box soundness of `Has140Core.checkTreeRec` (delegates directly to `Has140Align.checkTreeRec_sound`). -/
 theorem checkTreeRec_sound_box (p : StripParams) (sm : SymMode) (t : CoverTree3D)
     (hcert : checkTreeRec p sm t = true)
     {y1 y2 y3 : ℝ} (hy1 : 0 < y1) (hy2 : 0 < y2) (hy3 : 0 < y3)
@@ -977,44 +948,8 @@ theorem checkTreeRec_sound_box (p : StripParams) (sm : SymMode) (t : CoverTree3D
         (slotY p.st135 y1 y3 * slotY p.st135 y1 y3)
         (slotY p.st126 y1 y2 * slotY p.st126 y1 y2)) :
     taum y1 y2 y3 (slotY p.st234 y2 y3) (slotY p.st135 y1 y3) (slotY p.st126 y1 y2) +
-      slotD p.st234 y2 y3 + slotD p.st126 y1 y2 + slotD p.st135 y1 y3 > cqrToR p.thresh := by
-  induction t with
-  | leaf b cert =>
-    dsimp only [checkTreeRec, checkLeaf3D] at hcert
-    cases cert with
-    | sym g =>
-      rw [Bool.and_eq_true] at hcert
-      exact False.elim (symGuard_contradict' hcert.1 hcert.2 hsym hmem)
-    | euler cq0 cq1 cq2 wq0 wq1 wq2 =>
-      rw [Bool.and_eq_true] at hcert
-      obtain ⟨rs, hrs⟩ := eval_mkEuler p hy1.le hy2.le hy3.le
-      have hneg := coreLeaf_pos b.loFn b.hiFn (mkVec3 cq0 cq1 cq2) (mkVec3 wq0 wq1 wq2)
-        (mkEulerDag3D p) (pre140_mkEuler p) hcert.1 hcert.2 ![y1, y2, y3] hmem hrs
-      linarith
-    | main cq0 cq1 cq2 wq0 wq1 wq2 sq0 sq1 sq2 sq3 =>
-      rw [Bool.and_eq_true] at hcert
-      obtain ⟨rs, hrs⟩ := eval_mkMain p sq0 sq1 sq2 sq3 hy1 hy2 hy3 hD
-      have hpos := coreLeaf_pos b.loFn b.hiFn (mkVec3 cq0 cq1 cq2) (mkVec3 wq0 wq1 wq2)
-        (mkMainDag3D p sq0 sq1 sq2 sq3) (pre140_mkMain p sq0 sq1 sq2 sq3)
-        hcert.1 hcert.2 ![y1, y2, y3] hmem hrs
-      linarith
-  | node b d c l r ihl ihr =>
-    dsimp only [checkTreeRec] at hcert
-    simp only [Bool.and_eq_true] at hcert
-    obtain ⟨⟨hsp, hl⟩, hr⟩ := hcert
-    simp only [splitOK3C, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at hsp
-    obtain ⟨hother, haxis⟩ := hsp
-    rcases le_total ((![y1, y2, y3] : Fin 3 → ℝ) d) (cqrToR c) with hle | hge
-    · refine ihl hl (fun i => ?_)
-      by_cases hid : i = d
-      · subst hid; rw [haxis.1, haxis.2.1]; exact ⟨(hmem i).1, hle⟩
-      · have hi := hother i (List.mem_finRange i) hid
-        rw [hi.1, hi.2.1]; exact hmem i
-    · refine ihr hr (fun i => ?_)
-      by_cases hid : i = d
-      · subst hid; rw [haxis.2.2.1, haxis.2.2.2]; exact ⟨hge, (hmem i).2⟩
-      · have hi := hother i (List.mem_finRange i) hid
-        rw [hi.2.2.1, hi.2.2.2]; exact hmem i
+      slotD p.st234 y2 y3 + slotD p.st126 y1 y2 + slotD p.st135 y1 y3 > cqrToR p.thresh :=
+  checkTreeRec_sound p sm t hcert hy1 hy2 hy3 hsym hmem heul hD
 
 /-- Corner-box strip goal over `C4 = [2.34, 2.52] × [2, 2.26] × [2, 2.26]` with threshold `0.712`. -/
 def StripHoldsC4 (s234 s126 s135 : StripSlot) (y1 y2 y3 : ℝ) : Prop :=
@@ -1057,9 +992,9 @@ private theorem stripHoldsC4_of_cert_sym (p : StripParams) (sm : SymMode) (t : C
   have hmem : boxMemR t.box y1 y2 y3 := by
     rw [hbox]
     intro i; fin_cases i
-    · constructor <;> { norm_num [cornerBox4C, CBox3.loFn, CBox3.hiFn, cqrToR, toQR, QR.toQ]; linarith }
-    · constructor <;> { norm_num [cornerBox4C, CBox3.loFn, CBox3.hiFn, cqrToR, toQR, QR.toQ]; linarith }
-    · constructor <;> { norm_num [cornerBox4C, CBox3.loFn, CBox3.hiFn, cqrToR, toQR, QR.toQ]; linarith }
+    · constructor <;> { norm_num [cornerBox4C, CBox3.loFn, CBox3.hiFn, cqrToR]; linarith }
+    · constructor <;> { norm_num [cornerBox4C, CBox3.loFn, CBox3.hiFn, cqrToR]; linarith }
+    · constructor <;> { norm_num [cornerBox4C, CBox3.loFn, CBox3.hiFn, cqrToR]; linarith }
   have hcov := checkTreeRec_sound_box p sm t hcert (by linarith) (by linarith) (by linarith) hsym hmem heul hD
   rw [hthr, cqrToR_thresh712] at hcov
   exact hcov

@@ -538,7 +538,7 @@ def emit_debt_cert(
             lines.append(fmt_tree_compact(bs["tree"], indent=2))
             lines.append("")
             lines.append(f"theorem cert{tag}{suf} : checkStripTree params{tag}{suf} .{sm} tree{tag}{suf} = true := by")
-            lines.append("  decide")
+            lines.append("  decide +kernel")
             lines.append("")
         else:
             for c_idx, c_node, c_nm in chunks:
@@ -549,7 +549,7 @@ def emit_debt_cert(
                     f"private theorem chunk{tag}{suf}_c{c_idx} : "
                     f"checkTreeRec params{tag}{suf} .{sm} tree{tag}{suf}_c{c_idx} = true := by"
                 )
-                lines.append("  decide")
+                lines.append("  decide +kernel")
                 lines.append("")
             lines.append(f"noncomputable def tree{tag}{suf} : CoverTree3D :=")
             lines.append(fmt_skel_expr(skel, f"tree{tag}{suf}", indent=2))
@@ -566,7 +566,7 @@ def emit_debt_cert(
             lines.append(f"  {{ params{tag}{suf} with thresh := {fmt_cqr(F(3212, 1000))} }}")
             lines.append("")
             lines.append(f"theorem nc_bad_thresh_{tag} : checkStripTree params{tag}BadThresh .{sm} tree{tag}{suf} = false := by")
-            lines.append("  decide")
+            lines.append("  decide +kernel")
             lines.append("")
             sq_root = compute_unsplit_root_sqrt(st_i, st_j, st_k)
             cq_r = [F(226, 100)] * 3
@@ -577,7 +577,7 @@ def emit_debt_cert(
             lines.append(f"  .leaf rootBox3C (.main {rargs})")
             lines.append("")
             lines.append(f"theorem nc_unsplit_root_{tag} : checkStripTree params{tag}{suf} .{sm} unsplitRoot{tag} = false := by")
-            lines.append("  decide")
+            lines.append("  decide +kernel")
             lines.append("")
 
         meta_strips.append({

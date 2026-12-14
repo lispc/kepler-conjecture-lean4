@@ -6,7 +6,6 @@ of the final 2 W1 `Rest` debts:
 
 Trust: True Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorryAx`.
 -/
-import Kepler.Text.TaylorSecond.HminusTight18
 import Kepler.Nli.Banks.Rest.NliBanks3
 import Kepler.Nli.Banks.Rest.NliBanks8
 import Kepler.Nli.Tier1Diet.W64b5b.W6Close
@@ -21,7 +20,6 @@ import Kepler.Nli.RestCompact.Shards.nliRestGLFVCVK4
 namespace Kepler.Nli.RestCompact.CloseW1B
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond (two_hminus_bounds_tight18)
 open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
 open Kepler.OxIslandBridge
 open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
@@ -50,9 +48,8 @@ private theorem two_hplus_le_sqrt8 : 2 * hplus ≤ Real.sqrt 8 := by
 private theorem two_h0_le_sqrt8 : 2 * h0 ≤ Real.sqrt 8 := by
   linarith [two_h0_eq, Kepler.Nli.Engines.RestCompact.sqrt8_bounds.1]
 
-private theorem two_hminus_ge_t18 : (246350884418000923 : ℝ) / 100000000000000000 ≤ 2 * hminus := by
-  have h := two_hminus_bounds_tight18.1
-  linarith
+private theorem two_hminus_ge_t18 : (246350884418000923 : ℝ) / 100000000000000000 ≤ 2 * hminus :=
+  Kepler.Nli.RestCompact.CloseW1BPartE.two_hminus_ge_t18
 
 private theorem deltaX_p426153 (x1 x2 x3 x4 x5 x6 : ℝ) :
     deltaX x4 x2 x6 x1 x5 x3 = deltaX x1 x2 x3 x4 x5 x6 := by

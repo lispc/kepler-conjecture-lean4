@@ -16,7 +16,6 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
 import Kepler.Nli.Has140.Has140Align
 import Kepler.Nli.Has140.Cert444
-import Kepler.Text.TaylorSecond.NLI6.T11Branch755
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
@@ -33,13 +32,13 @@ private noncomputable def L4 (a b : ℝ) : ℝ := (161 / 100 : ℝ) + (45 / 100)
 
 private theorem slotY_444_eq (a b : ℝ) :
     slotY params444.st234 a b = L4 a b := by
-  unfold slotY params444 L4 cqrToR toQR
-  norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  unfold slotY params444 L4 cqrToR
+  norm_num
 
 private theorem slotD_444_eq (a b : ℝ) :
     slotD params444.st234 a b = -sol0 := by
-  unfold slotD params444 cqrToR toQR
-  norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  unfold slotD params444 cqrToR
+  norm_num
 
 private theorem flat_444_ordered {y1 y2 y3 : ℝ}
     (h1 : 2 ≤ y1) (h1h : y1 ≤ 2.52)
@@ -59,8 +58,8 @@ private theorem flat_444_ordered {y1 y2 y3 : ℝ}
   have hd2 : slotD params444.st126 y1 y2 = -sol0 := slotD_444_eq y1 y2
   have hd3 : slotD params444.st135 y1 y3 = -sol0 := slotD_444_eq y1 y3
   have hth : cqrToR params444.thresh = (0.712 : ℝ) := by
-    unfold params444 cqrToR toQR
-    norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    unfold params444 cqrToR
+    norm_num
   have hcov := stripCover_sound params444 .ord123 tree444 cert444
     h1 h1h h2 h2h h3 h3h ⟨h12, h23⟩
     (by rwa [hs1, hs2, hs3])
@@ -124,9 +123,40 @@ private theorem flat_444_all {y1 y2 y3 : ℝ}
           (by rw [L4_comm y2 y1, eulerAX_swap23, L4_comm y3 y1, eulerAX_swap12]; exact he23)
           (by rw [L4_comm y2 y1, deltaX_swap23, L4_comm y3 y1, deltaX_swap12]; exact hd23))))
 
+private theorem mainEstimate_7550003505_4_4_4_of_flat_inline
+    (h : ∀ y1 y2 y3 y4 y5 y6 : ℝ,
+      2 ≤ y1 → y1 ≤ 2.52 → 2 ≤ y2 → y2 ≤ 2.52 → 2 ≤ y3 → y3 ≤ 2.52 →
+      3.01 ≤ y4 → y4 ≤ 3.915 → 3.01 ≤ y5 → y5 ≤ 3.915 →
+      3.01 ≤ y6 → y6 ≤ 3.915 →
+      (taum y1 y2 y3 y4 y5 y6 + (0 - sol0) + (0 - sol0) + (0 - sol0) > 0.712 ∨
+        yOfX eulerAX_t11 y1 y2 y3 y4 y5 y6 < 0 ∨
+        yOfX (delta234x_t11 4 4 4) y1 y2 y3 y4 y5 y6 < 0 ∨
+        yOfX (delta234x_t11 4 4 4) y1 y2 y3 y4 y5 y6 > 16 ∨
+        yOfX (delta126x_t11 4 4 4) y1 y2 y3 y4 y5 y6 < 0 ∨
+        yOfX (delta126x_t11 4 4 4) y1 y2 y3 y4 y5 y6 > 16 ∨
+        yOfX (delta135x_t11 4 4 4) y1 y2 y3 y4 y5 y6 < 0 ∨
+        yOfX (delta135x_t11 4 4 4) y1 y2 y3 y4 y5 y6 > 16 ∨
+        y6 < y4 ∨ y5 < y6)) :
+    mainEstimate_7550003505_4_4_4 := by
+  intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
+  have hiff : r755Body_t11 4 4 4 y1 y2 y3 y4 y5 y6 ↔
+      (taum y1 y2 y3 y4 y5 y6 + (0 - sol0) + (0 - sol0) + (0 - sol0) > 0.712 ∨
+        yOfX eulerAX_t11 y1 y2 y3 y4 y5 y6 < 0 ∨
+        yOfX (delta234x_t11 4 4 4) y1 y2 y3 y4 y5 y6 < 0 ∨
+        yOfX (delta234x_t11 4 4 4) y1 y2 y3 y4 y5 y6 > 16 ∨
+        yOfX (delta126x_t11 4 4 4) y1 y2 y3 y4 y5 y6 < 0 ∨
+        yOfX (delta126x_t11 4 4 4) y1 y2 y3 y4 y5 y6 > 16 ∨
+        yOfX (delta135x_t11 4 4 4) y1 y2 y3 y4 y5 y6 < 0 ∨
+        yOfX (delta135x_t11 4 4 4) y1 y2 y3 y4 y5 y6 > 16 ∨
+        y6 < y4 ∨ y5 < y6) := by
+    simp only [r755Body_t11, r755D234_t11, r755D126_t11, r755D135_t11,
+      r755C234_t11, r755C126_t11, r755C135_t11, Nat.reduceEqDiff, reduceIte,
+      add_zero, or_assoc, or_false, false_or]
+  exact hiff.mpr (h y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12)
+
 /-- **Closure theorem for T11 debt `nliT11_7550003505_4_4_4`**. -/
 theorem mainEstimate_7550003505_4_4_4_proved : mainEstimate_7550003505_4_4_4 := by
-  apply Kepler.Text.T11Branch755.mainEstimate_7550003505_4_4_4_of_flat
+  apply mainEstimate_7550003505_4_4_4_of_flat_inline
   intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
   by_cases he : yOfX eulerAX_t11 y1 y2 y3 y4 y5 y6 < 0
   · exact Or.inr (Or.inl he)

@@ -152,3 +152,8 @@ lean/Kepler/Nli/LpCompact/W3/Cert_*.lean
 # 生成器、202 KiB 紧凑种子与 sha256 清单在 codegen/nli_rest_compact/；12 个引擎 + 16 个装配模块保留 tracked。
 lean/Kepler/Nli/RestCompact/Shards/
 
+# TskCell3 7 Legacy Extinction 零-Mathlib 生成分片（25 文件 / 2.2k 行 > 20 文件门槛，ADR-10）：
+# 生成器、紧凑 JSON 种子与 sha256 清单在 codegen/nli_tsk_cell3/；6 个 Core/Sound/Close 模块保留 tracked。
+lean/Kepler/Nli/TskCell3/Shards/
+
+

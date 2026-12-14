@@ -10,7 +10,6 @@ import Kepler.Nli.Banks.Rest.NliBanks3
 import Kepler.Nli.Banks.Rest.NliBanks4
 import Kepler.Nli.Banks.Rest.NliBanks5
 import Kepler.Nli.Banks.Rest.NliBanks8
-import Kepler.Nli.Banks.Rest.FhbHybridBridge
 import Kepler.Nli.Banks.Rest.Nli5691615370
 import Kepler.Nli.Banks.Rest.Nli8673686234
 import Kepler.Nli.Rqwuddu.Close
@@ -541,8 +540,20 @@ theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a :=
 `nliRestFHBVYXZv2a` 推导，无独立债叶（合取位次于下方
 `nliPackNonlinearRest` 保持 22→23 不变）；待 `nliRestFHBVYXZv2a`
 经 `fhb-hybrid-pilot-w1` 闭合后两件同时全标准三。 -/
-theorem nliRestFHBVYXZa : bank_FHBVYXZa :=
-  Kepler.Text.fhb_a_of_v2a nliRestFHBVYXZv2a
+theorem nliRestFHBVYXZa : bank_FHBVYXZa := by
+  intro y1 y2 y3 y4 y5 y6 h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
+  have hv := nliRestFHBVYXZv2a y1 y3 y2 y4 y6 y5 h1 h1' h3 h3' h2 h2' h4 h4' h6 h6' h5 h5'
+  have hinv := Kepler.Nli.Engines.RestCompact.v4_perm_invariants
+    Kepler.Nli.Engines.OxCompact.cOxIdx1 (Or.inl rfl)
+    (Kepler.Nli.Engines.OxCompact.vec6 y1 y3 y2 y4 y6 y5)
+  have hgsym := hinv.2.2.2.1
+  have hrsym := hinv.2.1
+  simp only [Kepler.Nli.Engines.RestCompact.permAct, Kepler.Nli.Engines.OxCompact.cOxIdx1,
+    Kepler.Nli.Engines.OxCompact.vec6] at hgsym hrsym
+  rcases hv with hg | hr | he
+  · exact Or.inl (by rw [hgsym]; linarith)
+  · exact Or.inr (Or.inl (by rw [hrsym]; exact hr))
+  · exact Or.inr (Or.inr he)
 
 /-- rest 24/62：HOL ineq entry `QITNPEA 2134082733`（ineq.hl:864，盒
 [2hmin,2hplus]×[2,2hmin]³×[2hmin,√8]×[2,2hmin]²；PA21

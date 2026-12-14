@@ -402,20 +402,20 @@ noncomputable def tree444 : CoverTree3D :=
     )
 
 theorem cert444 : checkStripTree params444 .ord123 tree444 = true := by
-  decide
+  decide +kernel
 
 /-- Negative control NC1: corrupted threshold (`712/1000 + 25/10 = 3212/1000`) rejected by kernel. -/
 def params444BadThresh : StripParams :=
   { params444 with thresh := ⟨803, 249⟩ }
 
 theorem nc_bad_thresh_444 : checkStripTree params444BadThresh .ord123 tree444 = false := by
-  decide
+  decide +kernel
 
 /-- Negative control NC2: unsplit root box `[2, 2.52]^3` rejected by kernel. -/
 noncomputable def unsplitRoot444 : CoverTree3D :=
   .leaf rootBox3C (.main ⟨113, 49⟩ ⟨113, 49⟩ ⟨113, 49⟩ ⟨13, 49⟩ ⟨13, 49⟩ ⟨13, 49⟩ ⟨1, 0⟩ ⟨100, 0⟩ ⟨1, 0⟩ ⟨100, 0⟩)
 
 theorem nc_unsplit_root_444 : checkStripTree params444 .ord123 unsplitRoot444 = false := by
-  decide
+  decide +kernel
 
 end Kepler.Nli.Has140.Cert444

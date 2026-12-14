@@ -323,7 +323,7 @@ def emit_debt_cert(
             lines.append(base.fmt_tree_compact(bs["tree"], indent=2))
             lines.append("")
             lines.append(f"theorem cert{tag}{suf} : {chk_fn} params{tag}{suf} .{sm} tree{tag}{suf} = true := by")
-            lines.append("  decide")
+            lines.append("  decide +kernel")
             lines.append("")
         else:
             for c_idx, c_node, _ in chunks:
@@ -334,7 +334,7 @@ def emit_debt_cert(
                     f"private theorem chunk{tag}{suf}_c{c_idx} : "
                     f"checkTreeRec params{tag}{suf} .{sm} tree{tag}{suf}_c{c_idx} = true := by"
                 )
-                lines.append("  decide")
+                lines.append("  decide +kernel")
                 lines.append("")
             lines.append(f"noncomputable def tree{tag}{suf} : CoverTree3D :=")
             lines.append(base.fmt_skel_expr(skel, f"tree{tag}{suf}", indent=2))
@@ -359,7 +359,7 @@ def emit_debt_cert(
                 f"theorem nc_bad_thresh_{tag}{nc_suf} : "
                 f"{chk_fn} params{tag}BadThresh{nc_suf} .{sm} tree{tag}{suf} = false := by"
             )
-            lines.append("  decide")
+            lines.append("  decide +kernel")
             lines.append("")
             sq_root = compute_unsplit_box_sqrt(st_i, st_j, st_k, bs["rbox"])
             cq_r = [(lo + hi) / 2 for lo, hi in bs["rbox"]]
@@ -373,7 +373,7 @@ def emit_debt_cert(
                 f"theorem nc_unsplit_root_{tag}{nc_suf} : "
                 f"{chk_fn} params{tag}{suf} .{sm} unsplitRoot{tag}{nc_suf} = false := by"
             )
-            lines.append("  decide")
+            lines.append("  decide +kernel")
             lines.append("")
 
         meta_strips.append({

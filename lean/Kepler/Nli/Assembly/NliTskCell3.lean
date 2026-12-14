@@ -3,15 +3,11 @@
   Preserves exact `Kepler.Assembly` theorem names & types with True Standard Three.
 -/
 import Kepler.Text.PackingAuto21
-import Kepler.Nli.Banks.Tsk.NliBanks16
-import Kepler.Nli.Banks.Cell3.NliBanks18
-import Kepler.Nli.Banks.Cell3.NliBanks27
-import Kepler.Nli.Banks.Cell3.Wt2A
-import Kepler.Nli.Banks.Cell3.NliSqrt8
-import Kepler.Nli.Banks.Rest.NliBanks5
-import Kepler.Nli.Kernels.Gamma4.Gamma4Feed
-import Kepler.Nli.Banks.Tsk.PackIneqTskXLLIPLSClose
-import Kepler.Text.TaylorSecond.NLI6.Wkg2D.WkgBridge
+import Kepler.Nli.TskCell3.TskGxsa
+import Kepler.Nli.TskCell3.TskRibSharp
+import Kepler.Nli.TskCell3.Cell3Sound
+import Kepler.Nli.TskCell3.Cell3Close
+import Kepler.Nli.TskCell3.WkgXllClose
 import Kepler.Nli.Tier1Diet.W64b5b.W6Close
 import Kepler.Nli.Backport3.IyouSharpV2Close
 import Kepler.Nli.Backport3.Backport3PolyClose
@@ -54,16 +50,14 @@ theorem nliCell3QZECFICwt0 : bank_QZECFICwt0 :=
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
 theorem nliCell3QZECFICwt0corner : bank_QZECFICwt0corner :=
-  Kepler.NliBanks18.nb18_bank
+  Kepler.Nli.TskCell3.nliCell3QZECFICwt0corner
 
 /-- 1a 3/7：HOL ineq entry `QZECFIC wt0 sqrt8`（ineq.hl:1406；PA21
 `bank_QZECFICwt0sqrt8`，盒 [1,1]³×[2hplus,√8]×[2,2hmin]²，析取第二支
-`eta_y y4 y5 y6 ^ 2 > 2`）。资产状态：真证（cell3-sqrt8-build-w1，2026-11-19）：
-右支 = δ<0 ⇒ eta²>2（NliBanks18 §12 复证）；左支 = `NliSqrt8.s8_bank` 的
-26-cell antitone-角点证书电池（perSlot+prodMin，`w2a_cell` 孪生；全盒精确
-有理 margin 最小 +2.6398e-4）。 -/
+`eta_y y4 y5 y6 ^ 2 > 2`）。资产状态：真证（10-leaf `MatanCore` 证书，
+`Kepler.Nli.TskCell3.nliCell3QZECFICwt0sqrt8`）。 -/
 theorem nliCell3QZECFICwt0sqrt8 : bank_QZECFICwt0sqrt8 :=
-  Kepler.Text.NliSqrt8.s8_bank
+  Kepler.Nli.TskCell3.nliCell3QZECFICwt0sqrt8
 
 /-- 1a 4/7：HOL ineq entry `QZECFIC wt1`（ineq.hl:1425；PA21
 `bank_QZECFICwt1`，盒 [√2,√2]³×[2hmin,2hplus]×[2,2hmin]²，`h0cut y4`
@@ -74,13 +68,12 @@ theorem nliCell3QZECFICwt0sqrt8 : bank_QZECFICwt0sqrt8 :=
 theorem nliCell3QZECFICwt1 : bank_QZECFICwt1 :=
   Kepler.Nli.Tier1Diet.W64b5b.nliCell3QZECFICwt1
 
--- 1a 5/7：HOL ineq entry `QZECFIC wt2 A`（ineq.hl:1443；PA21
--- `bank_QZECFICwt2A`，盒 [√2,√2]³×[2hmin,√8]²×[2,2hmin]，`h0cut y4/y5`
--- 参数化双支）。证明已下沉至 `Kepler.Targets.Wt2A`（同一 `Kepler.Assembly`
--- 名字空间、同一陈述/证明项），使目标验收闭包从完整 Assembly 容器降到 90 件；
--- 此处不再重复声明。（ERRATA 2026-11-23：`1ec06b28` 下沉时遗留孤儿 docstring
--- 使 Assembly 自 11-20 起语法不可编译，被池内旧 olean 掩盖三日；改普通注释修复，
--- 零陈述/证明变更。）
+/-- 1a 5/7：HOL ineq entry `QZECFIC wt2 A`（ineq.hl:1443；PA21
+`bank_QZECFICwt2A`，盒 [√2,√2]³×[2hmin,√8]²×[2,2hmin]，`h0cut y4/y5`
+参数化双支）。资产状态：真证（27-leaf `MatanCore` 证书 + 精确有理 `eta_y² > 2`
+角点裁剪，`Kepler.Nli.TskCell3.nliCell3QZECFICwt2A`）。 -/
+theorem nliCell3QZECFICwt2A : bank_QZECFICwt2A :=
+  Kepler.Nli.TskCell3.nliCell3QZECFICwt2A
 
 
 /-! ## W2b 服务块（nli-w2b-hminus 车道 2026-10-28）：`hminus` 下界与
@@ -589,7 +582,8 @@ theorem nliCell3Bank : cell3_bank :=
 solEuler/ldih 四项和折减 `1/12`，析取第二支 `deltaX < 0`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliTskGXSA : bank_TSKAJXYGXSA := Kepler.NliBanks16.bank_TSKAJXYGXSA_proved
+theorem nliTskGXSA : bank_TSKAJXYGXSA :=
+  Kepler.Nli.TskCell3.nliTskGXSA
 
 /-- 1b 2/10：HOL ineq entry `TSKAJXY-IYOUOBF sharp v2`（ineq.hl:242；PA21
 `bank_TSKAJXYIYOUOBFsharpv2`，盒 [2hplus,√8]×[2,2.001]²×[2,2hmin]×
@@ -614,7 +608,7 @@ theorem nliTskIYOUOBFsym : bank_TSKAJXYIYOUOBFsym :=
 `bank_TSKAJXYRIBCYXUsharp_of_mono` 装配；`#print axioms` = 标准三。
 支撑层 8 模块 2,228 行（`Gamma4EnvAtoms/Env/EnvNum/Mono0/Mono/Mono2/VolY/Feed`）。 -/
 theorem nliTskRIBCYXUsharp : bank_TSKAJXYRIBCYXUsharp :=
-  Kepler.Text.g4d_bank_RIBCYXUsharp
+  Kepler.Nli.TskCell3.nliTskRIBCYXUsharp
 
 /-- 1b 5/10：HOL ineq entry `TSKAJXY-RIBCYXU sym`（ineq.hl:183；PA21
 `bank_TSKAJXYRIBCYXUsym`，盒 [2.001,2hmin]×[2,2hmin]⁵，析取八排序支）。
@@ -635,13 +629,14 @@ theorem nliTskTADIAMB : bank_TSKAJXYTADIAMB :=
 [2hplus,√8]×[2,2hmin]²，析取四排序支）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
 theorem nliTskWKGUESBsym : bank_TSKAJXYWKGUESBsym :=
-  Kepler.Text.TaylorSecond.NLI6.Wkg2D.bank_TSKAJXYWKGUESBsym_proved
+  Kepler.Nli.TskCell3.nliTskWKGUESBsym
 
 /-- 1b 8/10：HOL ineq entry `TSKAJXY-XLLIPLS`（ineq.hl:304；PA21
 `bank_TSKAJXYXLLIPLS`，盒 [2hplus,√8]×[2,2.01]²×[2hplus,2.8]×[2,2.01]²）。
-资产状态：closed——6,612 叶证书树 + PosTree 覆盖树全标准三
-（tskasm-land-w1，2026-11-18；`Kepler.Text.packIneqTskXLLIPLS`）。 -/
-theorem nliTskXLLIPLS : bank_TSKAJXYXLLIPLS := Kepler.Text.packIneqTskXLLIPLS
+资产状态：真证（0-`sqrt`/0-`atan` Padé `[3,2]` + 143 叶 2D `Flat56` 证书，
+`Kepler.Nli.TskCell3.nliTskXLLIPLS`）。 -/
+theorem nliTskXLLIPLS : bank_TSKAJXYXLLIPLS :=
+  Kepler.Nli.TskCell3.nliTskXLLIPLS
 
 /-- 1b 9/10：HOL ineq entry `TSKAJXY-delta_x4`（ineq.hl:341；PA21
 `bank_TSKAJXYdx4`，x-空间盒 [4,2.01²]²×[2.8²,8]×[4,2.01²]²×[2.8²,8]）。

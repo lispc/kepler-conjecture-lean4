@@ -35,8 +35,8 @@ theorem slotD_comm (s : StripSlot) (a b : ℝ) : slotD s a b = slotD s b a := by
   unfold slotD muY_t11; ring
 
 theorem cqrToR_thresh712 : cqrToR ⟨89, 124⟩ = (0.712 : ℝ) := by
-  unfold cqrToR toQR
-  norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  unfold cqrToR
+  norm_num
 
 /-- Universal flattened-strip goal over `[2, 2.52]^3` with threshold `0.712`. -/
 def StripHolds (s234 s126 s135 : StripSlot) (y1 y2 y3 : ℝ) : Prop :=
@@ -280,7 +280,7 @@ private theorem slotD_eval (s : StripSlot) (dSol s0 s1 a b : ℝ)
     slotD s a b = dSol * sol0 + muY_t11 2 a b * (s0 + s1 * (a + b)) := by
   unfold slotD; rw [hd, h0, h1]
 
-private theorem cqr_eq {q : CQR} {r : ℝ} (h : ((toQR q).toQ : ℝ) = r) : cqrToR q = r := h
+private theorem cqr_eq {q : CQR} {r : ℝ} (h : (q.n : ℝ) / ((q.d : ℝ) + 1) = r) : cqrToR q = r := h
 
 theorem earLower_slot4 {a b y : ℝ}
     (ha1 : 2 ≤ a) (ha2 : a ≤ 2.52) (hb1 : 2 ≤ b) (hb2 : b ≤ 2.52)
@@ -290,9 +290,9 @@ theorem earLower_slot4 {a b y : ℝ}
     EarLower slot_4 a b y (0 - sol0) := by
   obtain ⟨hL1, hL2⟩ := route_slot4 ha1 ha2 hb1 hb2 hy1 hy2 hlo hhi
   have hY : slotY slot_4 a b = (161 / 100 : ℝ) + (45 / 100) * (a + b) := by
-    unfold slotY slot_4 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    unfold slotY slot_4 cqrToR; norm_num
   have hD : slotD slot_4 a b = 0 - sol0 := by
-    unfold slotD slot_4 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    unfold slotD slot_4 cqrToR; norm_num
   exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hD]⟩
 
 theorem earLower_slot3_m1 {a b y : ℝ}
@@ -304,9 +304,9 @@ theorem earLower_slot3_m1 {a b y : ℝ}
       (muY_t11 2 a b * ((1 / (4 + 10 : ℝ)) * (deltaX 4 (a * a) (b * b) (y * y) 4 4 - 4 * 4) + 4) - sol0) := by
   obtain ⟨hL1, hL2, hD⟩ := route_slot3_m1 ha1 ha2 hb1 hb2 hy1 hy2 hlo hhi
   have hY : slotY slot_3 a b = (69 / 100 : ℝ) + (59 / 100) * (a + b) := by
-    unfold slotY slot_3 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    unfold slotY slot_3 cqrToR; norm_num
   have hSD : slotD slot_3 a b = (-1 : ℝ) * sol0 + muY_t11 2 a b * 4 := by
-    unfold slotD slot_3 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    unfold slotD slot_3 cqrToR; norm_num
   exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
 
 theorem earLower_slot3_m2 {a b y : ℝ}
@@ -319,15 +319,15 @@ theorem earLower_slot3_m2 {a b y : ℝ}
   rcases route_slot3_m2 ha1 ha2 hb1 hb2 hy1 hy2 hlo hhi with ⟨hL1, hL2, hD⟩ | ⟨hL1, hL2, hD⟩
   · left
     have hY : slotY slot_3a a b = (126 / 100 : ℝ) + (50 / 100) * (a + b) := by
-      unfold slotY slot_3a cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_3a cqrToR; norm_num
     have hSD : slotD slot_3a a b = (-1 : ℝ) * sol0 + muY_t11 2 a b * 4 := by
-      unfold slotD slot_3a cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_3a cqrToR; norm_num
     exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
   · right
     have hY : slotY slot_3b a b = (69 / 100 : ℝ) + (59 / 100) * (a + b) := by
-      unfold slotY slot_3b cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_3b cqrToR; norm_num
     have hSD : slotD slot_3b a b = (-1 : ℝ) * sol0 + muY_t11 2 a b * 7 := by
-      unfold slotD slot_3b cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_3b cqrToR; norm_num
     exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
 
 theorem earLower_slot2_m1 {a b y : ℝ}
@@ -337,9 +337,9 @@ theorem earLower_slot2_m1 {a b y : ℝ}
       (muY_t11 2 a b * Real.sqrt (deltaX 4 (a * a) (b * b) (y * y) 4 4) - sol0) := by
   have hD := route_slot2_m1 ha2 hb2 hy1 hlo
   have hY : slotY slot_2 a b = (3.01 : ℝ) := by
-    unfold slotY slot_2 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    unfold slotY slot_2 cqrToR; norm_num
   have hSD : slotD slot_2 a b = (-1 : ℝ) * sol0 + muY_t11 2 a b * 10 := by
-    unfold slotD slot_2 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    unfold slotD slot_2 cqrToR; norm_num
   exact ⟨by rw [hY], by rw [hY]; exact hy1, by rw [hSD]; exact hD⟩
 
 theorem earLower_slot2_m2 {a b y : ℝ}
@@ -351,15 +351,15 @@ theorem earLower_slot2_m2 {a b y : ℝ}
   rcases route_slot2_m2 ha1 ha2 hb1 hb2 hy1 hy2 hlo with ⟨hL1, hL2, hD⟩ | ⟨hL2, hD⟩
   · left
     have hY : slotY slot_2hi a b = (165 / 100 : ℝ) + (34 / 100) * (a + b) := by
-      unfold slotY slot_2hi cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_2hi cqrToR; norm_num
     have hSD : slotD slot_2hi a b = (-1 : ℝ) * sol0 + muY_t11 2 a b * 10 := by
-      unfold slotD slot_2hi cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_2hi cqrToR; norm_num
     exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
   · right
     have hY : slotY slot_2lo a b = (3.01 : ℝ) := by
-      unfold slotY slot_2lo cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_2lo cqrToR; norm_num
     have hSD : slotD slot_2lo a b = (-1 : ℝ) * sol0 + muY_t11 2 a b * ((-180 / 100 : ℝ) + (300 / 100) * (a + b)) := by
-      unfold slotD slot_2lo cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_2lo cqrToR; norm_num
     exact ⟨by rw [hY], by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
 
 theorem earLower_slot2_m3 {a b y : ℝ}
@@ -371,21 +371,21 @@ theorem earLower_slot2_m3 {a b y : ℝ}
   rcases route_slot2_m3 ha1 ha2 hb1 hb2 hy1 hy2 hlo with ⟨hL1, hL2, hD⟩ | ⟨hL1, hL2, hD⟩ | ⟨hL2, hD⟩
   · left
     have hY : slotY slot_2hi3 a b = (125 / 100 : ℝ) + (44 / 100) * (a + b) := by
-      unfold slotY slot_2hi3 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_2hi3 cqrToR; norm_num
     have hSD : slotD slot_2hi3 a b = (-1 : ℝ) * sol0 + muY_t11 2 a b * 10 := by
-      unfold slotD slot_2hi3 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_2hi3 cqrToR; norm_num
     exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
   · right; left
     have hY : slotY slot_2mid a b = (205 / 100 : ℝ) + (24 / 100) * (a + b) := by
-      unfold slotY slot_2mid cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_2mid cqrToR; norm_num
     have hSD : slotD slot_2mid a b = (-1 : ℝ) * sol0 + muY_t11 2 a b * ((155 / 100 : ℝ) + (218 / 100) * (a + b)) := by
-      unfold slotD slot_2mid cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_2mid cqrToR; norm_num
     exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
   · right; right
     have hY : slotY slot_2lo3 a b = (3.01 : ℝ) := by
-      unfold slotY slot_2lo3 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_2lo3 cqrToR; norm_num
     have hSD : slotD slot_2lo3 a b = (-1 : ℝ) * sol0 + muY_t11 2 a b * ((-440 / 100 : ℝ) + (366 / 100) * (a + b)) := by
-      unfold slotD slot_2lo3 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_2lo3 cqrToR; norm_num
     exact ⟨by rw [hY], by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
 
 theorem earLower_slot0_m1 {a b y : ℝ}
@@ -396,9 +396,9 @@ theorem earLower_slot0_m1 {a b y : ℝ}
     EarLower slot_0 a b y (flatTermX_t11 (edge2FlatDX1_t11 0 (a * a) (b * b) (y * y) 4 4)) := by
   obtain ⟨hL1, hL2, hD⟩ := route_slot0_m1 ha1 ha2 hb1 hb2 hy1 hy2 hde4 hde6
   have hY : slotY slot_0 a b = (94 / 100 : ℝ) + (54 / 100) * (a + b) := by
-    unfold slotY slot_0 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    unfold slotY slot_0 cqrToR; norm_num
   have hSD : slotD slot_0 a b = (-1 : ℝ) * sol0 := by
-    unfold slotD slot_0 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    unfold slotD slot_0 cqrToR; norm_num
   exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
 
 theorem earLower_slot0_m2 {a b y : ℝ}
@@ -411,15 +411,15 @@ theorem earLower_slot0_m2 {a b y : ℝ}
   rcases route_slot0_m2 ha1 ha2 hb1 hb2 hy1 hy2 hde4 hde6 with ⟨hL1, hL2, hD⟩ | ⟨hL1, hL2, hD⟩
   · left
     have hY : slotY slot_0lo a b = (133 / 100 : ℝ) + (49 / 100) * (a + b) := by
-      unfold slotY slot_0lo cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_0lo cqrToR; norm_num
     have hSD : slotD slot_0lo a b = (-1 : ℝ) * sol0 := by
-      unfold slotD slot_0lo cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_0lo cqrToR; norm_num
     exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
   · right
     have hY : slotY slot_0hi a b = (94 / 100 : ℝ) + (54 / 100) * (a + b) := by
-      unfold slotY slot_0hi cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_0hi cqrToR; norm_num
     have hSD : slotD slot_0hi a b = (-1 / 2 : ℝ) * sol0 := by
-      unfold slotD slot_0hi cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_0hi cqrToR; norm_num
     exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
 
 theorem earLower_slot0_m3 {a b y : ℝ}
@@ -432,21 +432,21 @@ theorem earLower_slot0_m3 {a b y : ℝ}
   rcases route_slot0_m3 ha1 ha2 hb1 hb2 hy1 hy2 hde4 hde6 with ⟨hL1, hL2, hD⟩ | ⟨hL1, hL2, hD⟩ | ⟨hL1, hL2, hD⟩
   · left
     have hY : slotY slot_0a a b = (147 / 100 : ℝ) + (47 / 100) * (a + b) := by
-      unfold slotY slot_0a cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_0a cqrToR; norm_num
     have hSD : slotD slot_0a a b = (-1 : ℝ) * sol0 := by
-      unfold slotD slot_0a cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_0a cqrToR; norm_num
     exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
   · right; left
     have hY : slotY slot_0b a b = (119 / 100 : ℝ) + (51 / 100) * (a + b) := by
-      unfold slotY slot_0b cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_0b cqrToR; norm_num
     have hSD : slotD slot_0b a b = (-35 / 52 : ℝ) * sol0 := by
-      unfold slotD slot_0b cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_0b cqrToR; norm_num
     exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
   · right; right
     have hY : slotY slot_0c a b = (94 / 100 : ℝ) + (54 / 100) * (a + b) := by
-      unfold slotY slot_0c cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotY slot_0c cqrToR; norm_num
     have hSD : slotD slot_0c a b = (-17 / 52 : ℝ) * sol0 := by
-      unfold slotD slot_0c cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      unfold slotD slot_0c cqrToR; norm_num
     exact ⟨by rw [hY]; exact hL1, by rw [hY]; exact hL2, by rw [hSD]; exact hD⟩
 
 /-! ## 5. Direct `r755C*`/`r755D*` algebraic normalizers for positions `234`, `126`, `135` -/

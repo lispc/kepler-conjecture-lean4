@@ -127,7 +127,7 @@ theorem mainEstimate_7550003505_1_1_2_proved : mainEstimate_7550003505_1_1_2 := 
   have hde5 : 0 ≤ deltaX 4 (y1 * y1) (y3 * y3) (y5 * y5) 4 4 := by linarith [hde5_100]
   have hr5 := earLower_slot2_m1 h2 h6 h9 hde5_100
   rw [← r755D135_eq_2 (y1 := y1) (y2 := y2) (y3 := y3) (y4 := y4) (y5 := y5) (y6 := y6) (by linarith : (0 : ℝ) ≤ y1) (by linarith : (0 : ℝ) ≤ y3)] at hr5
-  have hY2_5 : slotY slot_2 y1 y3 = (3.01 : ℝ) := by unfold slotY slot_2 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  have hY2_5 : slotY slot_2 y1 y3 = (3.01 : ℝ) := by unfold slotY slot_2 cqrToR; norm_num
   have hf5 := flatten_ear_y5 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 hr5.1 hr5.2.1 he0 hde5
   rw [hY2_5] at hf5
   have close_both_lo : taum y1 y2 y3 3.01 3.01 3.01 ≤ taum y1 y2 y3 y4 3.01 y6 →
@@ -347,8 +347,8 @@ theorem mainEstimate_7550003505_1_2_2_proved : mainEstimate_7550003505_1_2_2 := 
       rw [← r755D135_eq_2 (y1 := y1) (y2 := y2) (y3 := y3) (y4 := y4) (y5 := y5) (y6 := y6) (by linarith : (0 : ℝ) ≤ y1) (by linarith : (0 : ℝ) ≤ y3)] at hr5
       have hf5 := flatten_ear_y5 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 hr5.1 hr5.2.1 he0 hde5
       have hf6 := flatten_ear_y6 h1 h2 h3 h4 h5 h6 h7 h8 hr5.1 (le_trans hr5.2.1 h10) h11 h12 hr6.1 hr6.2.1 hf5.2 hde6
-      have hY2_5 : slotY slot_2 y1 y3 = (3.01 : ℝ) := by unfold slotY slot_2 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-      have hY2_6 : slotY slot_2 y1 y2 = (3.01 : ℝ) := by unfold slotY slot_2 cqrToR toQR; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+      have hY2_5 : slotY slot_2 y1 y3 = (3.01 : ℝ) := by unfold slotY slot_2 cqrToR; norm_num
+      have hY2_6 : slotY slot_2 y1 y2 = (3.01 : ℝ) := by unfold slotY slot_2 cqrToR; norm_num
       have htaum_301 : taum y1 y2 y3 y4 3.01 3.01 ≤ taum y1 y2 y3 y4 y5 y6 := by
         have hcomb := le_trans hf6.1 hf5.1; rw [hY2_5, hY2_6] at hcomb; exact hcomb
       obtain ⟨hpush, he3915, hD3915⟩ := push_slot1_y4_C4_negP hC4.1 h2 h3 hC4.2.1 h5 hC4.2.2 h7 h8 hP4

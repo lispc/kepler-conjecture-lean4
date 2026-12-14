@@ -65,7 +65,7 @@ def main() -> None:
         base.fmt_tree_compact(t0, 2),
         "",
         "theorem cert111_0 : checkStripTree params111_0 .ord123 tree111_0 = true := by",
-        "  decide",
+        "  decide +kernel",
         "",
         f"/-- Strip 1 (`1hi_1lo_1lo`, box=`c4`, sym=`.ord23`, {chi['main'] + chi['sym']} leaves: "
         f"{chi['main']} main / {chi['euler']} euler / {chi['sym']} sym). -/",
@@ -79,7 +79,7 @@ def main() -> None:
         base.fmt_tree_compact(thi, 2),
         "",
         "theorem cert111_hi : checkTreeRec params111_hi .ord23 tree111_hi = true := by",
-        "  decide",
+        "  decide +kernel",
         "",
         "end Kepler.Nli.Backport3.Cert111",
         "",
