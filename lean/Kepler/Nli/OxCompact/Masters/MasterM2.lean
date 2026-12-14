@@ -30,25 +30,25 @@ noncomputable def cfgH_HL_d2_hi : OxDebtCfg :=
 theorem d2_H_LL_lo : ∀ x, (tBox root_QH_L_merged_d2_lo).mem x → 0 < oxD2WingTarget cfgH_LL_d2_lo x := by
   intro x hx
   rw [oxD2WingTarget_scale_half (cfgQ := cfg_QH_L_merged_d2_lo) (cfgH := cfgH_LL_d2_lo) rfl rfl rfl
-    (by dsimp [cfg_QH_L_merged_d2_lo, cfgH_LL_d2_lo]; simp only [qrToQ_eq_div]; norm_num)]
+    (by dsimp [cfg_QH_L_merged_d2_lo, cfgH_LL_d2_lo]; simp only [qrVal_eq_div]; norm_num)]
   linarith [d2_QH_L_lo x hx]
 
 theorem d2_H_LL_hi : ∀ x, (tBox root_QH_L_merged_d2_lo).mem x → 0 < oxD2WingTarget cfgH_LL_d2_hi x := by
   intro x hx
   rw [oxD2WingTarget_scale_half (cfgQ := cfg_QH_L_merged_d2_hi) (cfgH := cfgH_LL_d2_hi) rfl rfl rfl
-    (by dsimp [cfg_QH_L_merged_d2_hi, cfgH_LL_d2_hi]; simp only [qrToQ_eq_div]; norm_num)]
+    (by dsimp [cfg_QH_L_merged_d2_hi, cfgH_LL_d2_hi]; simp only [qrVal_eq_div]; norm_num)]
   linarith [d2_QH_L_hi x hx]
 
 theorem d2_H_HL_lo : ∀ x, (tBox root_QH_H_merged_d2_lo).mem x → 0 < oxD2WingTarget cfgH_HL_d2_lo x := by
   intro x hx
   rw [oxD2WingTarget_scale_half (cfgQ := cfg_QH_H_merged_d2_lo) (cfgH := cfgH_HL_d2_lo) rfl rfl rfl
-    (by dsimp [cfg_QH_H_merged_d2_lo, cfgH_HL_d2_lo]; simp only [qrToQ_eq_div]; norm_num)]
+    (by dsimp [cfg_QH_H_merged_d2_lo, cfgH_HL_d2_lo]; simp only [qrVal_eq_div]; norm_num)]
   linarith [d2_QH_H_lo x hx]
 
 theorem d2_H_HL_hi : ∀ x, (tBox root_QH_H_merged_d2_lo).mem x → 0 < oxD2WingTarget cfgH_HL_d2_hi x := by
   intro x hx
   rw [oxD2WingTarget_scale_half (cfgQ := cfg_QH_H_merged_d2_hi) (cfgH := cfgH_HL_d2_hi) rfl rfl rfl
-    (by dsimp [cfg_QH_H_merged_d2_hi, cfgH_HL_d2_hi]; simp only [qrToQ_eq_div]; norm_num)]
+    (by dsimp [cfg_QH_H_merged_d2_hi, cfgH_HL_d2_hi]; simp only [qrVal_eq_div]; norm_num)]
   linarith [d2_QH_H_hi x hx]
 
 private theorem m2d_H_LL_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),

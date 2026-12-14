@@ -7,19 +7,16 @@ Kernel-reflected Bernstein closure of the 2 fast Group-A T11 `POLY-ONLY` debts:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+import Kepler.Nli.Engines.BernPoly.Subbox
 import Kepler.Text.LocalAuto1
 
 set_option autoImplicit false
 
-namespace Kepler.Text.TaylorSecond
-namespace NLI6
-namespace BernP1
-namespace GroupAT11
+namespace Kepler.Nli.Engines.BernPoly.GroupAT11
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
-open Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+open Kepler.Nli.Engines.BernPoly
+open Kepler.Nli.Engines.BernPoly.Subbox
 
 /-! ## 1. `mainEstimate_7439076204` (1 leaf conic combo!) -/
 
@@ -178,7 +175,4 @@ theorem mainEstimate_7175074394_proved : mainEstimate_7175074394 := by
 #print axioms mainEstimate_7439076204_proved
 #print axioms mainEstimate_7175074394_proved
 
-end GroupAT11
-end BernP1
-end NLI6
-end Kepler.Text.TaylorSecond
+end Kepler.Nli.Engines.BernPoly.GroupAT11

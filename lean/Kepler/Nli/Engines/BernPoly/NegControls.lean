@@ -9,17 +9,14 @@ Bernstein verifier rejects:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+import Kepler.Nli.Engines.BernPoly.Subbox
 
 set_option autoImplicit false
 
-namespace Kepler.Text.TaylorSecond
-namespace NLI6
-namespace BernP1
-namespace NegControls
+namespace Kepler.Nli.Engines.BernPoly.NegControls
 
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
-open Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+open Kepler.Nli.Engines.BernPoly
+open Kepler.Nli.Engines.BernPoly.Subbox
 
 /-- Negative control 1: `lp_4092227918` (`deltaX4` alone, unsplit root) MUST fail (`= false`). -/
 private def neg1_d4 : Poly 6 :=
@@ -67,7 +64,4 @@ theorem neg_control_3_wrong_weight_743 :
 #print axioms neg_control_2_corrupt_box_094
 #print axioms neg_control_3_wrong_weight_743
 
-end NegControls
-end BernP1
-end NLI6
-end Kepler.Text.TaylorSecond
+end Kepler.Nli.Engines.BernPoly.NegControls

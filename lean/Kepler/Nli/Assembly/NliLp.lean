@@ -9,8 +9,8 @@ import Kepler.TextCapstone
 import Kepler.Text.TameLp
 import Kepler.Nli.Banks.Rest.Nli5691615370
 import Kepler.Nli.Banks.Rest.Nli8673686234
-import Kepler.Text.TaylorSecond.NLI6.C549G5.Close
-import Kepler.Text.TaylorSecond.NLI6.BernP1.GroupALP
+import Kepler.Nli.Slim.C549Close
+import Kepler.Nli.Engines.BernPoly.GroupALP
 import Kepler.Nli.Tier1Diet.IntervalClose
 import Kepler.Nli.Tier1Diet.T11PolyClose
 import Kepler.Nli.Tier1Diet.T11TaumClose
@@ -309,8 +309,8 @@ theorem nliLp_3296257235 : CertifiedIneqHolds "3296257235" := by
 theorem nliLp_5490182221 : CertifiedIneqHolds "5490182221" := by
   unfold CertifiedIneqHolds lpIneqProp
   rw [if_pos (by decide : "5490182221" ∈ lpIneqIds)]
-  exact Kepler.Text.TaylorSecond.NLI6.C549StmtBridge.c549_bank_bridge_089
-    Kepler.Text.TaylorSecond.NLI6.C549G5.Close.hleaf549
+  exact Kepler.Nli.Slim.C549Bridge.c549_bank_bridge_089
+    Kepler.Nli.Slim.C549Close.hleaf549
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[90]）。 -/
 theorem nliLp_5735387903 : CertifiedIneqHolds "5735387903" := by
@@ -419,7 +419,7 @@ theorem nliLp_6078657299 : CertifiedIneqHolds "6078657299" := by
 theorem nliLp_6170936724 : CertifiedIneqHolds "6170936724" := by
   unfold CertifiedIneqHolds lpIneqProp
   rw [if_pos (by decide : "6170936724" ∈ lpIneqIds)]
-  exact Kepler.Text.TaylorSecond.NLI6.BernP1.GroupALP.lpIneqStatement_118_proved
+  exact Kepler.Nli.Engines.BernPoly.GroupALP.lpIneqStatement_118_proved
 
 set_option maxRecDepth 8000 in
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[119]）。纯代数 5 项恒等式 + 全有理常数链（g23sweep-close-w1）。 -/
@@ -439,7 +439,7 @@ theorem nliLp_8673686234_b : CertifiedIneqHolds "8673686234 b" := by
 theorem nliLp_8673686234_a : CertifiedIneqHolds "8673686234 a" := by
   unfold CertifiedIneqHolds lpIneqProp
   rw [if_pos (by decide : "8673686234 a" ∈ lpIneqIds)]
-  exact Kepler.Text.TaylorSecond.NLI6.BernP1.GroupALP.lpIneqStatement_121_proved
+  exact Kepler.Nli.Engines.BernPoly.GroupALP.lpIneqStatement_121_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[122]）。 -/
 theorem nliLp_3287695934 : CertifiedIneqHolds "3287695934" := by

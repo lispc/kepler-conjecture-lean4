@@ -16,8 +16,7 @@ import Kepler.Nli.Engines.OxCompact.CoreSound
 namespace Kepler.Nli.TskCell3
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR.toQ)
-open Kepler.Nli.Engines.OxCompact (q4Mm1Pi qGchi1 gchi1R mem_q4Mm1Pi mem_qGchi1)
+open Kepler.Nli.Engines.OxCompact (gchi1R p4Mm1Pi pGchi1 pqiMem pqiMem_p4Mm1Pi pqiMem_pGchi1)
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -75,11 +74,11 @@ private theorem gx_matan_ge {t : ℝ} (ht : 0 ≤ t) : 1 - t / 3 ≤ matan t := 
 private theorem gx_AB_bounds :
     (0.6443106 : ℝ) ≤ 2 * mm1 / Real.pi ∧ 2 * mm1 / Real.pi ≤ 0.64431072 ∧
     (0.06471749 : ℝ) ≤ 8 * mm2 / Real.pi := by
-  have hm1 := mem_q4Mm1Pi
-  have hm2 := mem_qGchi1
-  simp only [Kepler.Text.TaylorSecond.QInterval.mem, Kepler.Text.TaylorSecond.Wt0Jet.QI.toQI,
-    q4Mm1Pi, qGchi1, QR.toQ] at hm1 hm2
-  push_cast at hm1 hm2
+  have hm1 := pqiMem_p4Mm1Pi
+  have hm2 := pqiMem_pGchi1
+  unfold pqiMem p4Mm1Pi OxI.pS at hm1
+  unfold pqiMem pGchi1 OxI.pS at hm2
+  dsimp only at hm1 hm2
   norm_num at hm1 hm2
   have hrel : 8 * mm2 / Real.pi = (13 / 25 : ℝ) * gchi1R := by unfold gchi1R; ring
   have hhalf : 2 * mm1 / Real.pi = (4 * mm1 / Real.pi) / 2 := by ring

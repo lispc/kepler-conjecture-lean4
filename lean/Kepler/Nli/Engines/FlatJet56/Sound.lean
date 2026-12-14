@@ -48,6 +48,34 @@ set_option maxHeartbeats 2000000
 
 /-! ## 1. `Ox4M` Wing Concavity (`d2`) & Derivative (`d4Full`/`d2`) `Flat56` Soundness -/
 
+private theorem evalOxFun6I_eq_evalOxFunI :
+    OxCompact.evalOxFun6I = OxCompact.evalOxFunI := by
+  funext prev nd
+  have hnth : ∀ (l : List ((Fin 6 → ℝ) → ℝ)) (k : Nat),
+      OxI.nthOptG l k = Kepler.Text.TaylorSecond.NLI6.nthOptG l k := by
+    intro l; induction l with
+    | nil => intro k; rfl
+    | cons a t ih => intro k; cases k with | zero => rfl | succ k' => exact ih k'
+  have hidx : ∀ (k : Nat), OxI.idxGetG prev k = Kepler.Text.TaylorSecond.NLI6.idxGetG prev k := fun k => by
+    unfold OxI.idxGetG Kepler.Text.TaylorSecond.NLI6.idxGetG
+    exact hnth prev _
+  rcases nd with ⟨op, a, b, p0, p1, p2, p3, n0, n1, lit⟩
+  match op with
+  | 0 | 1 => rfl
+  | 2 | 3 | 4 =>
+    simp only [OxCompact.evalOxFun6I, OxCompact.evalNodeFunI, OxCompact.evalOxFunI,
+      OxCompact.evalOxFun, Kepler.OxIslandBridge.tNNode, hidx]
+    cases Kepler.Text.TaylorSecond.NLI6.idxGetG prev a <;>
+      cases Kepler.Text.TaylorSecond.NLI6.idxGetG prev b <;> rfl
+  | 5 | 6 | 11 =>
+    simp only [OxCompact.evalOxFun6I, OxCompact.evalNodeFunI, OxCompact.evalOxFunI,
+      OxCompact.evalOxFun, Kepler.OxIslandBridge.tNNode, hidx]
+    cases Kepler.Text.TaylorSecond.NLI6.idxGetG prev a <;> rfl
+  | 7 =>
+    match a with
+    | 0 | 1 | 2 | 3 | 4 | 5 | _ + 6 => rfl
+  | 8 | 9 | 10 | _ + 12 => rfl
+
 theorem checkD2WingLeafFlat56_sound {cfg : OxDebtCfg} {root : CBox6} {lf : LeafD2}
     (hchk : checkD2WingLeafFlat56 cfg root lf = true) :
     ∀ x, (tBox (CBox6.mk lf.lo lf.hi)).mem x → 0 < oxD2WingTarget cfg x := by
@@ -59,6 +87,7 @@ theorem checkD2WingLeafFlat56_sound {cfg : OxDebtCfg} {root : CBox6} {lf : LeafD
   | some r =>
     simp only [hr] at hok
     obtain ⟨ff, fs, hfoldF, heqF⟩ := mkOxD2WingNodes_eval cfg
+    rw [evalOxFun6I_eq_evalOxFunI] at hfoldF
     have hAE := (pEvalOxRootFlat56_sound hval hfoldF hr).1
     intro x hx
     rw [← heqF x]
@@ -93,6 +122,7 @@ theorem checkDerivLeafFlat56_sound {mode : OxDerivMode} {cfg : OxDebtCfg} {root 
   | some r =>
     simp only [hr] at hok
     obtain ⟨ff, fs, hfoldF, heqF⟩ := mkOxDerivNodes_eval hroot mode hd2 lf.s0 lf.s1 lf.s2 lf.s3
+    rw [evalOxFun6I_eq_evalOxFunI] at hfoldF
     have hAE := (pEvalOxRootFlat56_sound hval hfoldF hr).1
     intro x hx
     have hxr : (tBox root).mem x := boxSubB_mem hsub hx

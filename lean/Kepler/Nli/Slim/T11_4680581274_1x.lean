@@ -18,7 +18,7 @@ Key mathematical reductions:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Text.TaylorSecond.NLI6.BernPoly
+import Kepler.Nli.Engines.BernPoly.Core
 import Kepler.Text.Gamma4Val
 import Kepler.Text.SphereKit
 import Kepler.Text.LocalAuto1
@@ -30,7 +30,7 @@ set_option maxHeartbeats 4000000
 namespace Kepler.Nli.Slim.T11_4680581274_1x
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
+open Kepler.Nli.Engines.BernPoly
 
 /-! ## 1. Rational constants and `sol0` / `√10` bounds -/
 

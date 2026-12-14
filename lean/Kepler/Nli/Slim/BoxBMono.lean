@@ -18,7 +18,7 @@ T11Pilot whales (`3665919985`, `8875146520`, `5546286427`, `1948775510`):
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Text.TaylorSecond.NLI6.BernPoly
+import Kepler.Nli.Engines.BernPoly.Core
 import Kepler.Text.Gamma4Val
 import Kepler.Text.SphereKit
 import Kepler.Text.LocalAuto1
@@ -32,7 +32,7 @@ namespace Kepler.Nli.Slim.BoxBMono
 
 open Kepler.Text
 open Kepler.Nli.Kc
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
+open Kepler.Nli.Engines.BernPoly
 
 /-! ## 1. Constants, wing symmetry, `upsX`, and `atn2` -/
 

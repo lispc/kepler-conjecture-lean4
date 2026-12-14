@@ -31,19 +31,34 @@ import Kepler.Text.Gamma4Val
 import Kepler.Text.LocalAuto19
 import Kepler.Text.LocalAuto22
 import Kepler.Text.PackingAuto2
-import Kepler.Text.TaylorSecond.NLI6.C549StmtBridge
-import Kepler.Text.TaylorSecond.NLI6.T11Pilot.Common
-import Kepler.Text.TaylorSecond.NLI6.T11Pilot.StmtBridge
+import Kepler.Nli.Slim.C549Bridge
 
 namespace Kepler.Nli.Kc
 
 open Kepler.Text
 open Filter
 open scoped Topology
-open Kepler.Text.TaylorSecond.NLI6.T11Pilot
-  (atn2_eq_arctan dihAtn1 dihAtn2 dihAtn3 solAtn taumAtn lyAtn taumAtn_sq_eq_taum)
 
 set_option autoImplicit false
+
+/-- `atn2` right-half-plane reduction: for `0 < A`, `atn2 A B = Real.arctan (B / A)`. -/
+private theorem atn2_eq_arctan {A B : ℝ} (hA : 0 < A) :
+    atn2 A B = Real.arctan (B / A) := by
+  unfold atn2
+  split_ifs with hb hb2 hb3
+  · rfl
+  · have hBA : 0 < B / A := div_pos hb2 hA
+    have hrec : A / B = (B / A)⁻¹ := by field_simp
+    rw [hrec, Real.arctan_inv_of_pos hBA]
+    ring
+  · have hBA : B / A < 0 := div_neg_of_neg_of_pos hb3 hA
+    have hrec : A / B = (B / A)⁻¹ := by field_simp
+    rw [hrec, Real.arctan_inv_of_neg hBA]
+    ring
+  · have hB : B = 0 := le_antisymm (not_lt.mp hb2) (not_lt.mp hb3)
+    have hle : A ≤ |B| := le_of_not_gt hb
+    rw [hB, abs_zero] at hle
+    linarith
 
 /-! ## 0. Small public twins -/
 
@@ -197,71 +212,59 @@ theorem taumComboTarget_eq_add (a b cpi y1 y2 y3 y4 y5 y6 : ℝ)
     unfold comboTArg3
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     rw [hsq3, sqrt4mul_sq2 hy3 hd]
-  -- dihAtn1 at squared lengths = dihY
+  -- dihY at squared lengths in terms of comboTArg1/2/3
   have hD1 : (0:ℝ) < Real.sqrt ((4:ℝ) * y1 ^ 2 *
       deltaX (y1 ^ 2) (y2 ^ 2) (y3 ^ 2) (y4 ^ 2) (y5 ^ 2) (y6 ^ 2)) :=
     Real.sqrt_pos.mpr (by positivity)
-  have hd1 : dihAtn1
-      ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2] = dihY y1 y2 y3 y4 y5 y6 := by
-    have hdy : dihY y1 y2 y3 y4 y5 y6 =
-        dihXf (y1 ^ 2) (y2 ^ 2) (y3 ^ 2) (y4 ^ 2) (y5 ^ 2) (y6 ^ 2) := by
-      unfold dihY
-      rw [show y1 * y1 = y1 ^ 2 from (pow_two y1).symm,
-        show y2 * y2 = y2 ^ 2 from (pow_two y2).symm,
-        show y3 * y3 = y3 ^ 2 from (pow_two y3).symm,
-        show y4 * y4 = y4 ^ 2 from (pow_two y4).symm,
-        show y5 * y5 = y5 ^ 2 from (pow_two y5).symm,
-        show y6 * y6 = y6 ^ 2 from (pow_two y6).symm]
-    rw [hdy]
-    unfold dihAtn1 dihXf
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    rw [atn2_eq_arctan hD1]
-  have htaum : taumAtn
-      ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2] = taum y1 y2 y3 y4 y5 y6 := by
-    rw [show y1 ^ 2 = y1 * y1 from pow_two y1, show y2 ^ 2 = y2 * y2 from pow_two y2,
-      show y3 ^ 2 = y3 * y3 from pow_two y3, show y4 ^ 2 = y4 * y4 from pow_two y4,
-      show y5 ^ 2 = y5 * y5 from pow_two y5, show y6 ^ 2 = y6 * y6 from pow_two y6]
-    exact taumAtn_sq_eq_taum hy1 hy2 hy3 (by simpa only [pow_two] using hd)
+  have hD2 : (0:ℝ) < Real.sqrt ((4:ℝ) * y2 ^ 2 *
+      deltaX (y2 ^ 2) (y3 ^ 2) (y1 ^ 2) (y5 ^ 2) (y6 ^ 2) (y4 ^ 2)) :=
+    Real.sqrt_pos.mpr (by positivity)
+  have hD3 : (0:ℝ) < Real.sqrt ((4:ℝ) * y3 ^ 2 *
+      deltaX (y3 ^ 2) (y1 ^ 2) (y2 ^ 2) (y6 ^ 2) (y4 ^ 2) (y5 ^ 2)) :=
+    Real.sqrt_pos.mpr (by positivity)
+  have hd1 : dihY y1 y2 y3 y4 y5 y6 =
+      Real.pi / 2 + Real.arctan (comboTArg1 ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2]) := by
+    rw [harg1]
+    unfold dihY dihXf
+    rw [show y1 * y1 = y1 ^ 2 from (pow_two y1).symm,
+      show y2 * y2 = y2 ^ 2 from (pow_two y2).symm,
+      show y3 * y3 = y3 ^ 2 from (pow_two y3).symm,
+      show y4 * y4 = y4 ^ 2 from (pow_two y4).symm,
+      show y5 * y5 = y5 ^ 2 from (pow_two y5).symm,
+      show y6 * y6 = y6 ^ 2 from (pow_two y6).symm,
+      atn2_eq_arctan hD1]
+    simp only [div_eq_mul_inv]
+  have hd2 : dihY y2 y3 y1 y5 y6 y4 =
+      Real.pi / 2 + Real.arctan (comboTArg2 ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2]) := by
+    rw [harg2]
+    unfold dihY dihXf
+    rw [show y1 * y1 = y1 ^ 2 from (pow_two y1).symm,
+      show y2 * y2 = y2 ^ 2 from (pow_two y2).symm,
+      show y3 * y3 = y3 ^ 2 from (pow_two y3).symm,
+      show y4 * y4 = y4 ^ 2 from (pow_two y4).symm,
+      show y5 * y5 = y5 ^ 2 from (pow_two y5).symm,
+      show y6 * y6 = y6 ^ 2 from (pow_two y6).symm,
+      atn2_eq_arctan hD2, hrot2]
+    simp only [div_eq_mul_inv]
+  have hd3 : dihY y3 y1 y2 y6 y4 y5 =
+      Real.pi / 2 + Real.arctan (comboTArg3 ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2]) := by
+    rw [harg3]
+    unfold dihY dihXf
+    rw [show y1 * y1 = y1 ^ 2 from (pow_two y1).symm,
+      show y2 * y2 = y2 ^ 2 from (pow_two y2).symm,
+      show y3 * y3 = y3 ^ 2 from (pow_two y3).symm,
+      show y4 * y4 = y4 ^ 2 from (pow_two y4).symm,
+      show y5 * y5 = y5 ^ 2 from (pow_two y5).symm,
+      show y6 * y6 = y6 ^ 2 from (pow_two y6).symm,
+      atn2_eq_arctan hD3, hrot3]
+    simp only [div_eq_mul_inv]
+  have hly : ∀ y : ℝ, ly y = ((63 : ℝ) / 25 - y) * ((25 : ℝ) / 13) := by
+    intro y; unfold ly; ring
   have hsol0 : sol0 = Real.pi * const1 := pi_mul_const1.symm
-  -- step 1: taumAtn + a·dihAtn1 = rho-weighted dihAtn sum − (1+c1)·π
-  have key2 : taumAtn
-      ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2] +
-        a * (dihAtn1
-          ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2]) =
-      (1 + a) * (dihAtn1
-          ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2]) +
-        dihAtn2 ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2] +
-        dihAtn3 ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2] +
-        (25 / 13) * const1 * ((y1 - 2) * dihAtn1
-          ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2] +
-          (y2 - 2) * dihAtn2
-            ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2] +
-          (y3 - 2) * dihAtn3
-            ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2]) -
-        (1 + const1) * Real.pi := by
-    unfold taumAtn solAtn lyAtn
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, hsq1,
-      hsq2, hsq3]
-    ring
-  -- step 2: rho-weighted form unfolds to the reorganized target
-  have key1 : (1 + a) * (dihAtn1
-        ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2]) +
-      dihAtn2 ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2] +
-      dihAtn3 ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2] +
-      (25 / 13) * const1 * ((y1 - 2) * dihAtn1
-        ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2] +
-        (y2 - 2) * dihAtn2
-          ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2] +
-        (y3 - 2) * dihAtn3
-          ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2]) -
-      (1 + const1) * Real.pi + b + cpi * Real.pi =
-    taumComboTarget a b cpi ![y1 ^ 2, y2 ^ 2, y3 ^ 2, y4 ^ 2, y5 ^ 2, y6 ^ 2] := by
-    unfold taumComboTarget dihAtn1 dihAtn2 dihAtn3
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-      hsq1, hsq2, hsq3, div_eq_mul_inv]
-    rw [← harg1, ← harg2, ← harg3, hsol0]
-    ring
-  rw [← key1, ← key2, htaum, hd1]
+  unfold taumComboTarget taum solY lnazim
+  rw [hd1, hd2, hd3, hly y1, hly y2, hly y3, hsol0]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, hsq1, hsq2, hsq3]
+  ring
 
 /-! ## 2. rho-composition in `xrr` form -/
 
@@ -629,7 +632,7 @@ theorem deltaY_pos_box {y1 y2 y3 y4 y5 y6 : ℝ}
   have q4 : (4:ℝ) ≤ y4 * y4 ∧ y4 * y4 ≤ 6.3504 := ⟨by nlinarith, by nlinarith⟩
   have q5 : (4:ℝ) ≤ y5 * y5 ∧ y5 * y5 ≤ 6.3504 := ⟨by nlinarith, by nlinarith⟩
   have q6 : (4:ℝ) ≤ y6 * y6 ∧ y6 * y6 ≤ 6.3504 := ⟨by nlinarith, by nlinarith⟩
-  have hx := Kepler.Text.TaylorSecond.NLI6.C549StmtBridge.deltaX_ge_128
+  have hx := Kepler.Nli.Slim.C549Bridge.deltaX_ge_128
     (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
     q1.1 q1.2 q2.1 q2.2 q3.1 q3.2 q4.1 q4.2 q5.1 q5.2 q6.1 q6.2
   unfold deltaY

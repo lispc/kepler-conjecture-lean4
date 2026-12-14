@@ -34,9 +34,7 @@ import Kepler.Text.SphereKit
 
 set_option autoImplicit false
 
-namespace Kepler.Text.TaylorSecond
-namespace NLI6
-namespace C549StmtBridge
+namespace Kepler.Nli.Slim.C549Bridge
 
 open Kepler.Text
 
@@ -442,6 +440,4 @@ theorem c549_bank_bridge_089 (hleaf : ∀ x, xBoxMem x → 0 < F549 x) :
 #print axioms c549_bank_bridge
 #print axioms c549_bank_bridge_089
 
-end C549StmtBridge
-end NLI6
-end Kepler.Text.TaylorSecond
+end Kepler.Nli.Slim.C549Bridge

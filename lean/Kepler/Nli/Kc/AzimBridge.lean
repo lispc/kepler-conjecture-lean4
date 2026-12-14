@@ -1,5 +1,5 @@
 import Kepler.Text.TameLp
-import Kepler.Text.TaylorSecond.NLI6.C549G5.Close
+import Kepler.Nli.Slim.C549Close
 import Kepler.Nli.Tier1Diet.LpWhalesClose
 
 /-!
@@ -270,8 +270,8 @@ theorem kcAzimTriHi :
   intro V hfan y hc hy h3
   exact contravening_azim_tri_of_dihY_bound V hfan hc hy h3
     (P := fun t => t < (1.893 : ℝ))
-    (Kepler.Text.TaylorSecond.NLI6.C549StmtBridge.c549_bank_bridge_089
-      Kepler.Text.TaylorSecond.NLI6.C549G5.Close.hleaf549)
+    (Kepler.Nli.Slim.C549Bridge.c549_bank_bridge_089
+      Kepler.Nli.Slim.C549Close.hleaf549)
 
 /-! ### Section 5. Non-triangular diagonal exclusion and `y4`-lifting (`2570626711`) -/
 
@@ -432,7 +432,7 @@ theorem kcAzimNontri :
   have hdx : (128 : ℝ) ≤
       deltaX (‖v‖ * ‖v‖) (‖w‖ * ‖w‖) (‖u‖ * ‖u‖)
         ((2 * h0) * (2 * h0)) (dist v u * dist v u) (dist v w * dist v w) :=
-    Kepler.Text.TaylorSecond.NLI6.C549StmtBridge.deltaX_ge_128
+    Kepler.Nli.Slim.C549Bridge.deltaX_ge_128
       _ _ _ _ _ _ hx1.1 hx1.2 hx2.1 hx2.2 hx3.1 hx3.2 hx4.1 hx4.2 hx5.1 hx5.2 hx6.1 hx6.2
   have hdy_pos : 0 < deltaY ‖v‖ ‖w‖ ‖u‖ (2 * h0) (dist v u) (dist v w) := by
     show 0 < deltaX (‖v‖ * ‖v‖) (‖w‖ * ‖w‖) (‖u‖ * ‖u‖)

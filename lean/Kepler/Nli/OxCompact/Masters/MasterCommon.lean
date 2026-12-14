@@ -18,14 +18,18 @@ import Kepler.Nli.Engines.FlatJet56.Sound
 
 namespace Kepler.Nli.OxCompact.Masters
 
-open OxI Kepler.Geom Kepler.Text Kepler.Text.Fan
-open Kepler.Text.TaylorSecond.NLI6
-open Kepler.OxIslandBridge (tQR)
+open OxI
+open Kepler.Text
 open Kepler.Nli.Engines.OxCompact
 
 set_option autoImplicit false
 set_option maxRecDepth 200000
 set_option maxHeartbeats 2000000
+
+/-- Compatibility alias: `(qrToQ q : ℝ) = (q.n : ℝ) / ((q.d : ℝ) + 1)`. -/
+theorem qrToQ_eq_div (q : OxI.QR) :
+    (qrToQ q : ℝ) = (q.n : ℝ) / ((q.d : ℝ) + 1) :=
+  qrVal_eq_div q
 
 /-- `qrToQ dZero = 0` in `ℝ`. -/
 theorem qrToQ_dZero : (qrToQ dZero : ℝ) = 0 := by
@@ -68,7 +72,8 @@ theorem oxDerivTarget_d4Full_mono_B {cfg0 cfg : OxDebtCfg} {x : Fin 6 → ℝ}
   have hc_other : ∀ k : Fin 6, k ≠ 0 → oxDerivCoef cfg k x = oxDerivCoef cfg0 k x := by
     intro k hk; unfold oxDerivCoef; simp [hg, hlm, hk]
   have hc0 : oxDerivCoef cfg 0 x = oxDerivCoef cfg0 0 x + ((qrToQ cfg.cB : ℝ) - (qrToQ cfg0.cB : ℝ)) := by
-    unfold oxDerivCoef; simp only [hg, hlm, ↓reduceIte]; ring
+    have hqr : ∀ q : QR, (qrVal q : ℝ) = (qrToQ q : ℝ) := fun _ => rfl
+    unfold oxDerivCoef; simp only [hg, hlm, ↓reduceIte, hqr]; ring
   have hdiff : oxDerivTarget .d4Full cfg x - oxDerivTarget .d4Full cfg0 x =
       2 * x 0 * x 3 * ((qrToQ cfg.cB : ℝ) - (qrToQ cfg0.cB : ℝ)) := by
     unfold oxDerivTarget oxDerivAlg4
@@ -95,15 +100,18 @@ theorem oxDerivTarget_d2_mono_B_Bb {cfg0 cfg : OxDebtCfg} {x : Fin 6 → ℝ}
   have hc_other : ∀ k : Fin 6, k ≠ 0 → oxDerivCoef cfg k x = oxDerivCoef cfg0 k x := by
     intro k hk; unfold oxDerivCoef; simp [hg, hlm, hk]
   have hc0 : oxDerivCoef cfg 0 x = oxDerivCoef cfg0 0 x - ((qrToQ cfg0.cB : ℝ) - (qrToQ cfg.cB : ℝ)) := by
-    unfold oxDerivCoef; simp only [hg, hlm, ↓reduceIte]; ring
+    have hqr : ∀ q : QR, (qrVal q : ℝ) = (qrToQ q : ℝ) := fun _ => rfl
+    unfold oxDerivCoef; simp only [hg, hlm, ↓reduceIte, hqr]; ring
   have hdiff : oxDerivTarget .d2 cfg x - oxDerivTarget .d2 cfg0 x =
       2 * x 0 * x 1 * dXPartY 2 x * (upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5))⁻¹ *
         ((qrToQ cfg0.cB : ℝ) - (qrToQ cfg.cB : ℝ)) +
       ((qrToQ cfg.cBb : ℝ) - (qrToQ cfg0.cBb : ℝ)) * Real.sqrt (deltaXY x) := by
+    have hqr : ∀ q : QR, (qrVal q : ℝ) = (qrToQ q : ℝ) := fun _ => rfl
     unfold oxDerivTarget oxDerivAlg2
     rw [hg, hc0,
         hc_other 1 (by decide), hc_other 2 (by decide), hc_other 3 (by decide),
         hc_other 4 (by decide), hc_other 5 (by decide)]
+    simp only [hqr]
     ring
   have h1 : 0 ≤ 2 * x 0 * x 1 * dXPartY 2 x * (upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5))⁻¹ *
       ((qrToQ cfg0.cB : ℝ) - (qrToQ cfg.cB : ℝ)) := by
@@ -204,8 +212,9 @@ theorem oxGenFCfg_corner_pos_of_bern
       + (qrToQ cA : ℝ) * y1
       + (qrToQ cBb : ℝ) * ((qrToQ w.1 : ℝ) + (qrToQ w.2.1 : ℝ) + (qrToQ w.2.2.1 : ℝ) + (qrToQ w.2.2.2 : ℝ))
       + (qrToQ cC : ℝ) := by
+    have hqr : ∀ q : QR, (qrToQ q : ℝ) = (qrVal q : ℝ) := fun _ => rfl
     unfold oxGenFCfg cornerOxCfg oxGenF cornerVec6
-    simp only [vec6, w, qrToQ_dZero]
+    simp only [vec6, w, hqr, qrVal, dZero, Int.cast_zero, Nat.cast_zero, zero_add, zero_div] at hB_eq ⊢
     rw [hB_eq]
     cases gHalf <;> cases hasBump <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> ring
   rw [hlin]
@@ -214,6 +223,8 @@ theorem oxGenFCfg_corner_pos_of_bern
       (1 - t) * oxGenFCfg (cornerOxCfg ⟨gHalf, lm1, lm4, cdLo, w.1, w.2.1, w.2.2.1, w.2.2.2, pLo k⟩) (cornerVec6 k y1 y4)
       + t * oxGenFCfg (cornerOxCfg ⟨gHalf, lm1, lm4, cdHi, w.1, w.2.1, w.2.2.1, w.2.2.2, pHi k⟩) (cornerVec6 k y1 y4) :=
     add_le_add (mul_le_mul_of_nonneg_left (le_of_lt h1) h1t) (mul_le_mul_of_nonneg_left (le_of_lt h2) ht0)
+  have hqr' : ∀ q : QR, (qrVal q : ℝ) = (qrToQ q : ℝ) := fun _ => rfl
+  simp only [hqr'] at hb
   linarith
 
 /-- Universal 1-call closure for ALL 6 pure-`d2` smooth regimes (`Q_L, Q_H, H_LL, H_HL, H_LH_neg, H_HH_neg`). -/

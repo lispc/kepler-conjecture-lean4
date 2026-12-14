@@ -30,9 +30,7 @@ set_option maxHeartbeats 8000000
 namespace Kepler.Nli.Has140.Slot1Kit
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
-open Kepler.Text.TaylorSecond.NLI6.LP829Family
-open Kepler.Text.TaylorSecond.NLI6.Has1Family
+open Kepler.Nli.Engines.BernPoly
 open Kepler.Nli.Has140
 open Kepler.Nli.Has140.Core
 open Kepler.Nli.Has140.CloseKit

@@ -7,19 +7,16 @@ via a **1-LEAF** conic combination (`cayleyR + 3027232 * (deltaX - 10) > 0`)!
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+import Kepler.Nli.Engines.BernPoly.Subbox
 import Kepler.Text.LocalAuto1
 
 set_option autoImplicit false
 
-namespace Kepler.Text.TaylorSecond
-namespace NLI6
-namespace BernP1
-namespace CayleyR468
+namespace Kepler.Nli.Engines.BernPoly.CayleyR468
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
-open Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+open Kepler.Nli.Engines.BernPoly
+open Kepler.Nli.Engines.BernPoly.Subbox
 
 /-! ## Compact 6×6 Cayley-Menger determinant builder in `Poly n` -/
 
@@ -169,7 +166,4 @@ theorem mainEstimate_4680581274_delta_issue_cayleyR_proved :
 
 #print axioms mainEstimate_4680581274_delta_issue_cayleyR_proved
 
-end CayleyR468
-end BernP1
-end NLI6
-end Kepler.Text.TaylorSecond
+end Kepler.Nli.Engines.BernPoly.CayleyR468

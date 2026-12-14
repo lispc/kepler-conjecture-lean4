@@ -18,6 +18,7 @@ Proves:
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Nli.Engines.LpCompact.Core
+import Kepler.Nli.Engines.LpCompact.LegacyOxBridge
 import Kepler.Nli.Engines.OxCompact.CoreSound
 import Kepler.Nli.Engines.OxCompact.ShapeBank
 

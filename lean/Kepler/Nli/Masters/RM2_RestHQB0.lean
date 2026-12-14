@@ -76,13 +76,13 @@ private theorem d2_H_HH_B0 : ∀ x, (tBox root_H_HH_B0).mem x → 0 < oxD2WingTa
 private theorem evalPoly2D_poly_8328 (y1 y4 : ℝ) :
     evalPoly2D poly_8328 y1 y4 = -betaBumpForceY y1 0 0 y4 0 0 := by
   unfold evalPoly2D poly_8328 betaBumpForceY bump
-  simp only [qrToQ_eq_div, h0, hplus]
+  simp only [qrVal_eq_div, h0, hplus]
   norm_num; ring
 
 private theorem evalPoly2D_poly_5400b (y1 y4 : ℝ) :
     evalPoly2D poly_5400b y1 y4 = (17 / 10000 : ℝ) := by
   unfold evalPoly2D poly_5400b
-  simp only [qrToQ_eq_div]
+  simp only [qrVal_eq_div]
   norm_num
 
 /-! ## 2. RM2 #1: Verbatim `nliRestGLFVCVK4a8328676778 : bank_GLFVCVK4a8328676778` -/
@@ -107,7 +107,8 @@ theorem nliRestGLFVCVK4a8328676778_proved : bank_GLFVCVK4a8328676778 := by
         (by dsimp [vec6]; rw [qrToQ_eq_div, qrToQ_eq_div]; constructor <;> linarith [hmn.1])
         (hwing h5l h5h) (hwing h6l h6h)
       unfold oxGenFCfg oxGenF at h
-      simp only [vec6, ↓reduceIte, one_mul, zero_mul, add_zero, qrToQ_dZero] at h
+      simp only [vec6, ↓reduceIte, one_mul, zero_mul, add_zero, dZero,
+        Int.cast_zero, Nat.cast_zero, zero_add, zero_div, Rat.cast_zero] at h
       unfold betaBumpForceY; linarith
     · -- H_HL: 1-line Pilot 1 `master_H_HL` + `bern_8328_H_HL`!
       have h := master_H_HL bern_8328_H_HL
@@ -119,7 +120,8 @@ theorem nliRestGLFVCVK4a8328676778_proved : bank_GLFVCVK4a8328676778 := by
         (by dsimp [vec6]; rw [qrToQ_eq_div, qrToQ_eq_div]; constructor <;> linarith [hmn.1])
         (hwing h5l h5h) (hwing h6l h6h)
       unfold oxGenFCfg oxGenF at h
-      simp only [vec6, ↓reduceIte, one_mul, zero_mul, add_zero, qrToQ_dZero] at h
+      simp only [vec6, ↓reduceIte, one_mul, zero_mul, add_zero, dZero,
+        Int.cast_zero, Nat.cast_zero, zero_add, zero_div, Rat.cast_zero] at h
       unfold betaBumpForceY; linarith
   · by_cases hy1 : y1 ≤ (2.52 : ℝ)
     · -- H_LH with `B = 0`!
@@ -148,7 +150,10 @@ theorem nliRestGLFVCVK4a8328676778_proved : bank_GLFVCVK4a8328676778 := by
           rw [h9, evalPoly2D_poly_8328, h5, h6, h7, h8] at hlt
           unfold cornerOxCfg oxGenFCfg oxGenF at hlt
           unfold oxGenFCfg oxGenF cfg cornerVec6
-          simp only [h1, h4, Bool.false_eq_true, ↓reduceIte, vec6, qrToQ_dZero, one_mul, zero_mul, add_zero] at hlt ⊢
+          have hqr : ∀ q : QR, (qrVal q : ℝ) = (qrToQ q : ℝ) := fun _ => rfl
+          simp only [h1, h4, Bool.false_eq_true, ↓reduceIte, vec6, dZero,
+            Int.cast_zero, Nat.cast_zero, zero_add, zero_div, Rat.cast_zero,
+            one_mul, zero_mul, add_zero, hqr] at hlt ⊢
           unfold betaBumpForceY at hlt; linarith
         intro k; fin_cases k
         · exact hpost 0 cfg_8328_H_LH_0 rfl rfl rfl rfl rfl rfl rfl rfl rfl <|
@@ -195,7 +200,8 @@ theorem nliRestGLFVCVK4a8328676778_proved : bank_GLFVCVK4a8328676778 := by
               Kepler.Nli.Masters.Shards.RM2_M2D_Tree.htree_8328_H_LH_6 y1 y4 h1l' h1h' h4l' h4h'
       have h := ox_wing_collapse_7corners_pt_d2 cfg root_H_LH_B0 hrootB rfl ⟨rfl, rfl, rfl, rfl⟩ ⟨rfl, rfl, rfl, rfl⟩ hd2 hmem hcor
       unfold oxGenFCfg oxGenF cfg at h
-      simp only [vec6, ↓reduceIte, one_mul, zero_mul, add_zero, qrToQ_dZero] at h
+      simp only [vec6, ↓reduceIte, one_mul, zero_mul, add_zero, dZero,
+        Int.cast_zero, Nat.cast_zero, zero_add, zero_div, Rat.cast_zero] at h
       unfold betaBumpForceY; linarith
     · -- H_HH with `B = 0`!
       let cfg : OxDebtCfg := ⟨true, true, vec6 false true true false true true, dZero, dZero, dZero, dZero⟩
@@ -223,7 +229,10 @@ theorem nliRestGLFVCVK4a8328676778_proved : bank_GLFVCVK4a8328676778 := by
           rw [h9, evalPoly2D_poly_8328, h5, h6, h7, h8] at hlt
           unfold cornerOxCfg oxGenFCfg oxGenF at hlt
           unfold oxGenFCfg oxGenF cfg cornerVec6
-          simp only [h1, h4, Bool.false_eq_true, ↓reduceIte, vec6, qrToQ_dZero, one_mul, zero_mul, add_zero] at hlt ⊢
+          have hqr : ∀ q : QR, (qrVal q : ℝ) = (qrToQ q : ℝ) := fun _ => rfl
+          simp only [h1, h4, Bool.false_eq_true, ↓reduceIte, vec6, dZero,
+            Int.cast_zero, Nat.cast_zero, zero_add, zero_div, Rat.cast_zero,
+            one_mul, zero_mul, add_zero, hqr] at hlt ⊢
           unfold betaBumpForceY at hlt; linarith
         intro k; fin_cases k
         · exact hpost 0 cfg_8328_H_HH_0 rfl rfl rfl rfl rfl rfl rfl rfl rfl <|
@@ -270,7 +279,8 @@ theorem nliRestGLFVCVK4a8328676778_proved : bank_GLFVCVK4a8328676778 := by
               Kepler.Nli.Masters.Shards.RM2_M2D_Tree.htree_8328_H_HH_6 y1 y4 h1l' h1h' h4l' h4h'
       have h := ox_wing_collapse_7corners_pt_d2 cfg root_H_HH_B0 hrootB rfl ⟨rfl, rfl, rfl, rfl⟩ ⟨rfl, rfl, rfl, rfl⟩ hd2 hmem hcor
       unfold oxGenFCfg oxGenF cfg at h
-      simp only [vec6, ↓reduceIte, one_mul, zero_mul, add_zero, qrToQ_dZero] at h
+      simp only [vec6, ↓reduceIte, one_mul, zero_mul, add_zero, dZero,
+        Int.cast_zero, Nat.cast_zero, zero_add, zero_div, Rat.cast_zero] at h
       unfold betaBumpForceY; linarith
 
 /-! ## 3. RM2 #2: `5400b` `y4 ∈ [2h⁻, 2h⁺]` (`gamma4/2 > 0.0017`) + 3D `gamma3f > 0.009 ∨ eta_y^2 > 1.34^2` -/
@@ -292,8 +302,10 @@ private theorem rm2_5400b_crit_gamma4 (y1 y2 y3 y4 y5 y6 : ℝ)
       0 < oxGenFCfg ⟨true, false, vec6 lm1 true true lm4 true true, dZero, dZero, dZero, cC54⟩ (vec6 y1 y2 y3 y4 y5 y6) →
       (0.0017 : ℝ) < gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 := by
     intro lm1 lm4 h
+    have hC54' : ((((cC54.n : ℚ) / ((cC54.d : ℚ) + 1) : ℚ) : ℝ)) = -(17 / 10000 : ℝ) := hC54
     unfold oxGenFCfg oxGenF at h
-    simp only [vec6, Bool.false_eq_true, ↓reduceIte, zero_mul, add_zero, qrToQ_dZero, hC54] at h
+    simp only [vec6, Bool.false_eq_true, ↓reduceIte, zero_mul, add_zero, dZero,
+      Int.cast_zero, Nat.cast_zero, zero_add, zero_div, Rat.cast_zero, hC54'] at h
     linarith
   have hpost : ∀ (lm1 lm4 : Bool) (k : Fin 7) (c : Poly2DCfg),
       c.gHalf = true → c.lm0 = lm1 → c.lm3 = lm4 → c.cB = dZero →
@@ -302,10 +314,14 @@ private theorem rm2_5400b_crit_gamma4 (y1 y2 y3 y4 y5 y6 : ℝ)
       evalPoly2D c.poly y1 y4 < oxGenFCfg (cornerOxCfg c) (vec6 y1 (qrToQ c.w2 : ℝ) (qrToQ c.w3 : ℝ) y4 (qrToQ c.w5 : ℝ) (qrToQ c.w6 : ℝ)) →
       0 < oxGenFCfg ⟨true, false, vec6 lm1 true true lm4 true true, dZero, dZero, dZero, cC54⟩ (cornerVec6 k y1 y4) := by
     intro lm1 lm4 k c h1 h2 h3 h4 h5 h6 h7 h8 h9 hlt
+    have hC54' : ((((cC54.n : ℚ) / ((cC54.d : ℚ) + 1) : ℚ) : ℝ)) = -(17 / 10000 : ℝ) := hC54
+    have hqr : ∀ q : QR, (qrVal q : ℝ) = (qrToQ q : ℝ) := fun _ => rfl
     rw [h9, evalPoly2D_poly_5400b, h5, h6, h7, h8] at hlt
     unfold cornerOxCfg oxGenFCfg oxGenF at hlt
     unfold oxGenFCfg oxGenF cornerVec6
-    simp only [h1, h4, Bool.false_eq_true, ↓reduceIte, vec6, qrToQ_dZero, zero_mul, add_zero, hC54] at hlt ⊢
+    simp only [h1, h4, Bool.false_eq_true, ↓reduceIte, vec6, dZero,
+      Int.cast_zero, Nat.cast_zero, zero_add, zero_div, Rat.cast_zero,
+      zero_mul, add_zero, hC54', hqr] at hlt ⊢
     linarith
   by_cases hy4 : y4 ≤ (2.52 : ℝ)
   · by_cases hy1 : y1 ≤ (2.52 : ℝ)
@@ -316,8 +332,8 @@ private theorem rm2_5400b_crit_gamma4 (y1 y2 y3 y4 y5 y6 : ℝ)
         exact Kepler.Nli.OxCompact.Masters.Shards.Wing_QH_L_merged_d2_lo_Tree.hrootB
       have hd2 : ∀ x, (tBox root_QH_L_merged_d2_lo).mem x → 0 < oxD2WingTarget cfg x := fun x hx =>
         oxD2WingTarget_pos_of_endpoints (cfgLo := cfgH_LL_d2_lo) (cfgHi := cfgH_LL_d2_hi) rfl rfl rfl rfl
-          (by dsimp [cfgH_LL_d2_lo, cfg, dZero]; simp only [qrToQ_eq_div]; norm_num)
-          (by dsimp [cfgH_LL_d2_hi, cfg, dZero]; simp only [qrToQ_eq_div]; norm_num)
+          (by dsimp [cfgH_LL_d2_lo, cfg, dZero]; simp only [qrVal_eq_div]; norm_num)
+          (by dsimp [cfgH_LL_d2_hi, cfg, dZero]; simp only [qrVal_eq_div]; norm_num)
           (d2_H_LL_lo x hx) (d2_H_LL_hi x hx)
       have hmem : (tBox root_QH_L_merged_d2_lo).mem (vec6 y1 y2 y3 y4 y5 y6) := by
         intro i; fin_cases i <;>
@@ -379,8 +395,8 @@ private theorem rm2_5400b_crit_gamma4 (y1 y2 y3 y4 y5 y6 : ℝ)
         exact Kepler.Nli.OxCompact.Masters.Shards.Wing_QH_H_merged_d2_lo_Tree.hrootB
       have hd2 : ∀ x, (tBox root_QH_H_merged_d2_lo).mem x → 0 < oxD2WingTarget cfg x := fun x hx =>
         oxD2WingTarget_pos_of_endpoints (cfgLo := cfgH_HL_d2_lo) (cfgHi := cfgH_HL_d2_hi) rfl rfl rfl rfl
-          (by dsimp [cfgH_HL_d2_lo, cfg, dZero]; simp only [qrToQ_eq_div]; norm_num)
-          (by dsimp [cfgH_HL_d2_hi, cfg, dZero]; simp only [qrToQ_eq_div]; norm_num)
+          (by dsimp [cfgH_HL_d2_lo, cfg, dZero]; simp only [qrVal_eq_div]; norm_num)
+          (by dsimp [cfgH_HL_d2_hi, cfg, dZero]; simp only [qrVal_eq_div]; norm_num)
           (d2_H_HL_lo x hx) (d2_H_HL_hi x hx)
       have hmem : (tBox root_QH_H_merged_d2_lo).mem (vec6 y1 y2 y3 y4 y5 y6) := by
         intro i; fin_cases i <;>

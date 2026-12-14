@@ -14,9 +14,7 @@ namespace Kepler.Nli.OxCompact.Masters
 
 open OxI
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR.toQ)
 open Kepler.Nli.Engines.OxCompact
-open Kepler.OxIslandBridge (tQR)
 
 set_option autoImplicit false
 set_option maxRecDepth 200000
@@ -27,9 +25,9 @@ set_option maxHeartbeats 4000000
 noncomputable def RatQ.toR (q : RatQ) : ℝ :=
   (q.n : ℝ) / ((q.d : ℝ) + 1)
 
-theorem qrToQ_eq_div (q : OxI.QR) :
-    (qrToQ q : ℝ) = (q.n : ℝ) / ((q.d : ℝ) + 1) := by
-  simp only [qrToQ, tQR, QR.toQ]
+theorem qrVal_eq_div (q : OxI.QR) :
+    (qrVal q : ℝ) = (q.n : ℝ) / ((q.d : ℝ) + 1) := by
+  simp only [qrVal]
   push_cast
   ring
 
@@ -73,8 +71,8 @@ theorem RatQ.norm_toR (n : Int) (den : Nat) (hden : 0 < den) :
       _ = (((n / (g : Int) : Int) : ℝ) * (g : ℝ)) * ((den / g : Nat) : ℝ) := by ring
       _ = (n : ℝ) * ((den / g : Nat) : ℝ) := by rw [hmul_num]
 
-@[simp] theorem RatQ.ofQR_toR (q : OxI.QR) : (RatQ.ofQR q).toR = (qrToQ q : ℝ) := by
-  rw [RatQ.ofQR, RatQ.norm_toR q.n (q.d + 1) (Nat.succ_pos _), qrToQ_eq_div]
+@[simp] theorem RatQ.ofQR_toR (q : OxI.QR) : (RatQ.ofQR q).toR = (qrVal q : ℝ) := by
+  rw [RatQ.ofQR, RatQ.norm_toR q.n (q.d + 1) (Nat.succ_pos _), qrVal_eq_div]
   push_cast; rfl
 
 @[simp] theorem RatQ.zero_toR : RatQ.zero.toR = 0 := by unfold RatQ.zero RatQ.toR; norm_num
@@ -175,18 +173,18 @@ theorem RatQ.ne_of_eqB_false {a b : RatQ} (h : a.eqB b = false) : a.toR ≠ b.to
 /-! ## 2. Real semantics of `Poly2D` and `RPoly2D` -/
 
 noncomputable def evalPoly2D (p : Poly2D) (y1 y4 : ℝ) : ℝ :=
-  let u1 := y1 - (qrToQ p.m1 : ℝ)
-  let u4 := y4 - (qrToQ p.m4 : ℝ)
-  (qrToQ p.c00 : ℝ)
-    + (qrToQ p.c10 : ℝ) * u1 + (qrToQ p.c01 : ℝ) * u4
-    + (qrToQ p.c20 : ℝ) * u1 ^ 2 + (qrToQ p.c11 : ℝ) * (u1 * u4) + (qrToQ p.c02 : ℝ) * u4 ^ 2
-    + (qrToQ p.c30 : ℝ) * u1 ^ 3 + (qrToQ p.c21 : ℝ) * (u1 ^ 2 * u4)
-    + (qrToQ p.c12 : ℝ) * (u1 * u4 ^ 2) + (qrToQ p.c03 : ℝ) * u4 ^ 3
-    + (qrToQ p.c40 : ℝ) * u1 ^ 4 + (qrToQ p.c31 : ℝ) * (u1 ^ 3 * u4)
-    + (qrToQ p.c22 : ℝ) * (u1 ^ 2 * u4 ^ 2) + (qrToQ p.c13 : ℝ) * (u1 * u4 ^ 3) + (qrToQ p.c04 : ℝ) * u4 ^ 4
-    + (qrToQ p.c50 : ℝ) * u1 ^ 5 + (qrToQ p.c41 : ℝ) * (u1 ^ 4 * u4)
-    + (qrToQ p.c32 : ℝ) * (u1 ^ 3 * u4 ^ 2) + (qrToQ p.c23 : ℝ) * (u1 ^ 2 * u4 ^ 3)
-    + (qrToQ p.c14 : ℝ) * (u1 * u4 ^ 4) + (qrToQ p.c05 : ℝ) * u4 ^ 5
+  let u1 := y1 - (qrVal p.m1 : ℝ)
+  let u4 := y4 - (qrVal p.m4 : ℝ)
+  (qrVal p.c00 : ℝ)
+    + (qrVal p.c10 : ℝ) * u1 + (qrVal p.c01 : ℝ) * u4
+    + (qrVal p.c20 : ℝ) * u1 ^ 2 + (qrVal p.c11 : ℝ) * (u1 * u4) + (qrVal p.c02 : ℝ) * u4 ^ 2
+    + (qrVal p.c30 : ℝ) * u1 ^ 3 + (qrVal p.c21 : ℝ) * (u1 ^ 2 * u4)
+    + (qrVal p.c12 : ℝ) * (u1 * u4 ^ 2) + (qrVal p.c03 : ℝ) * u4 ^ 3
+    + (qrVal p.c40 : ℝ) * u1 ^ 4 + (qrVal p.c31 : ℝ) * (u1 ^ 3 * u4)
+    + (qrVal p.c22 : ℝ) * (u1 ^ 2 * u4 ^ 2) + (qrVal p.c13 : ℝ) * (u1 * u4 ^ 3) + (qrVal p.c04 : ℝ) * u4 ^ 4
+    + (qrVal p.c50 : ℝ) * u1 ^ 5 + (qrVal p.c41 : ℝ) * (u1 ^ 4 * u4)
+    + (qrVal p.c32 : ℝ) * (u1 ^ 3 * u4 ^ 2) + (qrVal p.c23 : ℝ) * (u1 ^ 2 * u4 ^ 3)
+    + (qrVal p.c14 : ℝ) * (u1 * u4 ^ 4) + (qrVal p.c05 : ℝ) * u4 ^ 5
 
 noncomputable def evalRPoly2D (p : RPoly2D) (y1 y4 : ℝ) : ℝ :=
   let u1 := y1 - p.m1.toR
@@ -655,7 +653,7 @@ def cornerWingsQR (k : Fin 7) : QR × QR × QR × QR :=
 theorem cornerWSum_toR (k : Fin 7) :
     (cornerWSum k).toR =
       let w := cornerWingsQR k
-      (qrToQ w.1 : ℝ) + (qrToQ w.2.1 : ℝ) + (qrToQ w.2.2.1 : ℝ) + (qrToQ w.2.2.2 : ℝ) := by
+      (qrVal w.1 : ℝ) + (qrVal w.2.1 : ℝ) + (qrVal w.2.2.1 : ℝ) + (qrVal w.2.2.2 : ℝ) := by
   fin_cases k <;>
     (simp only [cornerWSum, cornerWingsQR, RatQ.add_toR, RatQ.ofQR_toR]; ring)
 
@@ -666,24 +664,24 @@ theorem checkSlice7Corners_sound {cdLo cdHi : QR}
     {pLo pHi : Fin 7 → Poly2D}
     {hasBump : Bool} {cB cA cBb cC a1 b1 a4 b4 : QR}
     (h : checkSlice7Corners cdLo cdHi pLo pHi hasBump cB cA cBb cC a1 b1 a4 b4 = true) :
-    (qrToQ cdLo : ℝ) ≤ (qrToQ cB : ℝ) ∧ (qrToQ cB : ℝ) ≤ (qrToQ cdHi : ℝ) ∧
+    (qrVal cdLo : ℝ) ≤ (qrVal cB : ℝ) ∧ (qrVal cB : ℝ) ≤ (qrVal cdHi : ℝ) ∧
     ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧
-      (qrToQ cB : ℝ) = (1 - t) * (qrToQ cdLo : ℝ) + t * (qrToQ cdHi : ℝ) ∧
+      (qrVal cB : ℝ) = (1 - t) * (qrVal cdLo : ℝ) + t * (qrVal cdHi : ℝ) ∧
       ∀ (k : Fin 7) (y1 y4 : ℝ),
-        (qrToQ a1 : ℝ) ≤ y1 → y1 ≤ (qrToQ b1 : ℝ) →
-        (qrToQ a4 : ℝ) ≤ y4 → y4 ≤ (qrToQ b4 : ℝ) →
+        (qrVal a1 : ℝ) ≤ y1 → y1 ≤ (qrVal b1 : ℝ) →
+        (qrVal a4 : ℝ) ≤ y4 → y4 ≤ (qrVal b4 : ℝ) →
         let w := cornerWingsQR k
         0 < (1 - t) * evalPoly2D (pLo k) y1 y4 + t * evalPoly2D (pHi k) y1 y4
             + (if hasBump then bump (y1 / 2) - bump (y4 / 2) else 0)
-            + (qrToQ cA : ℝ) * y1
-            + (qrToQ cBb : ℝ) * ((qrToQ w.1 : ℝ) + (qrToQ w.2.1 : ℝ) + (qrToQ w.2.2.1 : ℝ) + (qrToQ w.2.2.2 : ℝ))
-            + (qrToQ cC : ℝ) := by
+            + (qrVal cA : ℝ) * y1
+            + (qrVal cBb : ℝ) * ((qrVal w.1 : ℝ) + (qrVal w.2.1 : ℝ) + (qrVal w.2.2.1 : ℝ) + (qrVal w.2.2.2 : ℝ))
+            + (qrVal cC : ℝ) := by
   unfold checkSlice7Corners at h
   simp only [Bool.and_eq_true, List.all_eq_true, List.mem_finRange, true_implies] at h
   obtain ⟨⟨hLo, hHi⟩, hall⟩ := h
-  have hLoR : (qrToQ cdLo : ℝ) ≤ (qrToQ cB : ℝ) := by
+  have hLoR : (qrVal cdLo : ℝ) ≤ (qrVal cB : ℝ) := by
     simpa [RatQ.ofQR_toR] using RatQ.leB_sound hLo
-  have hHiR : (qrToQ cB : ℝ) ≤ (qrToQ cdHi : ℝ) := by
+  have hHiR : (qrVal cB : ℝ) ≤ (qrVal cdHi : ℝ) := by
     simpa [RatQ.ofQR_toR] using RatQ.leB_sound hHi
   refine ⟨hLoR, hHiR, ?_⟩
   set tQ : RatQ :=
@@ -691,7 +689,7 @@ theorem checkSlice7Corners_sound {cdLo cdHi : QR}
     else RatQ.div (RatQ.sub (RatQ.ofQR cB) (RatQ.ofQR cdLo))
                   (RatQ.sub (RatQ.ofQR cdHi) (RatQ.ofQR cdLo))
   have ht_props : 0 ≤ tQ.toR ∧ tQ.toR ≤ 1 ∧
-      (qrToQ cB : ℝ) = (1 - tQ.toR) * (qrToQ cdLo : ℝ) + tQ.toR * (qrToQ cdHi : ℝ) := by
+      (qrVal cB : ℝ) = (1 - tQ.toR) * (qrVal cdLo : ℝ) + tQ.toR * (qrVal cdHi : ℝ) := by
     dsimp only [tQ]
     cases heq : (RatQ.ofQR cdLo).eqB (RatQ.ofQR cdHi)
     · simp only [Bool.false_eq_true, ↓reduceIte]
@@ -700,16 +698,16 @@ theorem checkSlice7Corners_sound {cdLo cdHi : QR}
         rw [RatQ.sub_toR]; exact sub_ne_zero.mpr (Ne.symm hne)
       rw [RatQ.div_toR _ _ hsub_ne, RatQ.sub_toR, RatQ.sub_toR,
           RatQ.ofQR_toR, RatQ.ofQR_toR, RatQ.ofQR_toR]
-      have hpos : 0 < (qrToQ cdHi : ℝ) - (qrToQ cdLo : ℝ) := by
-        have hlt : (qrToQ cdLo : ℝ) < (qrToQ cdHi : ℝ) :=
+      have hpos : 0 < (qrVal cdHi : ℝ) - (qrVal cdLo : ℝ) := by
+        have hlt : (qrVal cdLo : ℝ) < (qrVal cdHi : ℝ) :=
           lt_of_le_of_ne (le_trans hLoR hHiR) (by simpa [RatQ.ofQR_toR] using hne)
         linarith
       refine ⟨div_nonneg (by linarith) (le_of_lt hpos),
               (div_le_one hpos).mpr (by linarith), ?_⟩
-      have hne' : (qrToQ cdHi : ℝ) - (qrToQ cdLo : ℝ) ≠ 0 := ne_of_gt hpos
+      have hne' : (qrVal cdHi : ℝ) - (qrVal cdLo : ℝ) ≠ 0 := ne_of_gt hpos
       field_simp [hne']; ring
     · simp only [↓reduceIte, RatQ.zero_toR]
-      have heqR : (qrToQ cdLo : ℝ) = (qrToQ cdHi : ℝ) := by
+      have heqR : (qrVal cdLo : ℝ) = (qrVal cdHi : ℝ) := by
         simpa [RatQ.ofQR_toR] using RatQ.eqB_sound heq
       refine ⟨le_rfl, by norm_num, ?_⟩
       linarith

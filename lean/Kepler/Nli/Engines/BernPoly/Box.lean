@@ -9,17 +9,14 @@ and `checkBoxTree` only evaluates the 1-2 disjuncts actually used at each leaf!
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+import Kepler.Nli.Engines.BernPoly.Subbox
 
 set_option autoImplicit false
 
-namespace Kepler.Text.TaylorSecond
-namespace NLI6
-namespace BernP1
-namespace BernBox
+namespace Kepler.Nli.Engines.BernPoly.Box
 
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
-open Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+open Kepler.Nli.Engines.BernPoly
+open Kepler.Nli.Engines.BernPoly.Subbox
 
 /-! ## Single-pass 1D affine multiplication `(a + s) * evalListUB u s` -/
 
@@ -550,7 +547,4 @@ theorem checkBoxTree_sound {n : â„•} (ps : List (Poly n)) (degs : List (Fin n â†
 
 #print axioms checkBoxTree_sound
 
-end BernBox
-end BernP1
-end NLI6
-end Kepler.Text.TaylorSecond
+end Kepler.Nli.Engines.BernPoly.Box

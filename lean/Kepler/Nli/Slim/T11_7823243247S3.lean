@@ -25,7 +25,7 @@ Key mathematical reductions:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Text.TaylorSecond.NLI6.BernPoly
+import Kepler.Nli.Engines.BernPoly.Core
 import Kepler.Text.SphereKit
 import Kepler.Text.LocalAuto1
 
@@ -33,10 +33,10 @@ set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 8000000
 
-namespace Kepler.Text.TaylorSecond.NLI6.Has1Family
+namespace Kepler.Nli.Slim.T11_7823243247S3
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
+open Kepler.Nli.Engines.BernPoly
 
 /-! ## 1. Positive linear combination `comboF` and disjunction bridge -/
 
@@ -474,4 +474,4 @@ theorem mainEstimate_7823243247S3 : mainEstimate_7823243247 := by
 #print axioms nc_root_c15
 #print axioms nc_corrupted_leaf
 
-end Kepler.Text.TaylorSecond.NLI6.Has1Family
+end Kepler.Nli.Slim.T11_7823243247S3

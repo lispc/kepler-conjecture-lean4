@@ -17,7 +17,7 @@ Families:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Text.TaylorSecond.NLI6.BernPoly
+import Kepler.Nli.Engines.BernPoly.Core
 import Kepler.Text.SphereKit
 
 set_option autoImplicit false
@@ -27,7 +27,7 @@ set_option maxHeartbeats 8000000
 namespace Kepler.Nli.Has140
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
+open Kepler.Nli.Engines.BernPoly
 
 /-! ## 0. Scaled polynomial primitives (`Poly n`) -/
 

@@ -31,7 +31,7 @@ open Kepler.OxIslandBridge (tQR tNNode)
 open Kepler.Nli.Engines.LpCompact (mkFlatBox56 pEvalRootFlat56 pSlackOk56 pCheckQuadCert56
   pCheckDualChol56 vec6Nat evalLpFun evalLpFunI pEvalRootFlat56_sound pSlackOk56_pos
   pCheckQuadCert56_pos pCheckDualChol56_pos)
-open Kepler.Text.TaylorSecond.NLI6.Has1Family (taumX4Atn taumX4Atn_eq_taum)
+open Kepler.Nli.Has140 (taumX4Atn taumX4Atn_eq_taum)
 
 /-! ## 1. Real interpretation of `CQR` and 3D-to-6D box embedding -/
 

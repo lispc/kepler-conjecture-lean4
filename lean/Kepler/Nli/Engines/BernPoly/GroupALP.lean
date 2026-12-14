@@ -9,20 +9,17 @@ Kernel-reflected Bernstein closure of all 4 open `POLY-ONLY` LP NLI debts:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+import Kepler.Nli.Engines.BernPoly.Subbox
 import Kepler.Assembly.LpIneqProps
 
 set_option autoImplicit false
 
-namespace Kepler.Text.TaylorSecond
-namespace NLI6
-namespace BernP1
-namespace GroupALP
+namespace Kepler.Nli.Engines.BernPoly.GroupALP
 
 open Kepler.Text
 open Kepler.Assembly
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
-open Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+open Kepler.Nli.Engines.BernPoly
+open Kepler.Nli.Engines.BernPoly.Subbox
 
 private theorem deltaX_scale (c x1 x2 x3 x4 x5 x6 : ℝ) :
     deltaX (c * x1) (c * x2) (c * x3) (c * x4) (c * x5) (c * x6) =
@@ -314,7 +311,4 @@ theorem lpIneqStatement_106_proved : lpIneqStatement_106 := by
 #print axioms lpIneqStatement_121_proved
 #print axioms lpIneqStatement_106_proved
 
-end GroupALP
-end BernP1
-end NLI6
-end Kepler.Text.TaylorSecond
+end Kepler.Nli.Engines.BernPoly.GroupALP

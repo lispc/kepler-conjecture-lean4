@@ -30,7 +30,7 @@ set_option maxHeartbeats 2000000
 private theorem dXPartY4_pos_252_H_d1 : DerivD2Cond .d2 root_H_pos_252_H_d1 := by
   intro _ x hx
   have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-  simp only [tBox, root_H_pos_252_H_d1, vec6, qrToQ_eq_div] at h0 h1 h2 h3 h4 h5
+  simp only [root_H_pos_252_H_d1, vec6, qrVal_eq_div] at h0 h1 h2 h3 h4 h5
   exact dXPartY4_pos (by linarith) (by linarith) (by linarith) (by linarith)
     (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
     (by linarith) (by linarith)
@@ -38,7 +38,7 @@ private theorem dXPartY4_pos_252_H_d1 : DerivD2Cond .d2 root_H_pos_252_H_d1 := b
 private theorem dXPartY4_pos_258_H_d1 : DerivD2Cond .d2 root_H_pos_258_H_d1 := by
   intro _ x hx
   have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-  simp only [tBox, root_H_pos_258_H_d1, vec6, qrToQ_eq_div] at h0 h1 h2 h3 h4 h5
+  simp only [root_H_pos_258_H_d1, vec6, qrVal_eq_div] at h0 h1 h2 h3 h4 h5
   exact dXPartY4_pos (by linarith) (by linarith) (by linarith) (by linarith)
     (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
     (by linarith) (by linarith)
@@ -208,7 +208,8 @@ theorem master_H_pos_252_L {cB cA cBb cC a1 b1 : QR}
     refine oxDerivTarget_d4Full_mono_B (cfg0 := cfg_H_pos_y4pin_L) rfl rfl rfl ?_ (hroot_pin.coord_pos y hy 0) (hroot_pin.coord_pos y hy 3) (d4_H_pos_L y hy)
     have h0 : (qrToQ cfg_H_pos_y4pin_L.cB : ℝ) ≤ (qrToQ cdLo_H_pos_252_L : ℝ) := by
       dsimp [cfg_H_pos_y4pin_L, cdLo_H_pos_252_L]; simp only [qrToQ_eq_div]; norm_num
-    linarith [hB_bounds.1]
+    have h1 : (qrToQ cdLo_H_pos_252_L : ℝ) ≤ (qrToQ cB : ℝ) := hB_bounds.1
+    linarith
   refine oxDebt_pin_y4_sub cfgHi root_H_pos_y4pin_L hroot_pin rfl hd4_slice
     a1 b1 ⟨(63 : Int), 24⟩ hsub1.1 hsub1.2 le_rfl
     (by dsimp [root_H_pos_y4pin_L, vec6]; simp only [qrToQ_eq_div]; norm_num) ?_ hx_pin hx0 hx3.1
@@ -316,8 +317,8 @@ theorem master_H_pos_252_H {cB cA cBb cC a1 b1 : QR}
       | 4 => exact hz 4
       | 5 => exact hz 5
     refine le_of_lt (oxD2WingTarget_pos_of_endpoints (cfgLo := cfgH_HL_d2_lo) (cfgHi := cfg_H_pos_252_H_d2) rfl rfl rfl rfl ?_ hB_bounds.2.1 (d2_H_HL_lo z hz_qh) (d2_H_pos_252_H z hz_d2))
-    have h0 : (qrToQ cfgH_HL_d2_lo.cB : ℝ) ≤ (qrToQ cdLo_H_pos_252_H : ℝ) := by
-      dsimp [cfgH_HL_d2_lo, cdLo_H_pos_252_H]; simp only [qrToQ_eq_div]; norm_num
+    have h0 : (qrVal cfgH_HL_d2_lo.cB : ℝ) ≤ (qrVal cdLo_H_pos_252_H : ℝ) := by
+      dsimp [cfgH_HL_d2_lo, cdLo_H_pos_252_H]; simp only [qrVal_eq_div]; norm_num
     linarith [hB_bounds.1]
   have hcorners : ∀ k : Fin 7, 0 < oxGenFCfg cfgF (cornerVec6 k (y 0) (y 3)) := by
     rw [hy3eq]
@@ -330,8 +331,8 @@ theorem master_H_pos_252_H {cB cA cBb cC a1 b1 : QR}
   exact ox_wing_collapse_7corners_pt cfgF root_H_pos_252_H_face hrootF_B rfl
     ⟨rfl, rfl, rfl, rfl⟩ ⟨rfl, rfl, rfl, rfl⟩
     (qrToQ (⟨(43 : Int), 19⟩ : QR) : ℝ)
-    (by dsimp [wLoQR]; simp only [qrToQ_eq_div]; norm_num)
-    (by dsimp [wHiQR]; simp only [qrToQ_eq_div]; norm_num)
+    (by dsimp [wLoQR]; simp only [qrVal_eq_div, qrToQ_eq_div]; norm_num)
+    (by dsimp [wHiQR]; simp only [qrVal_eq_div, qrToQ_eq_div]; norm_num)
     hd1_face hd2_face hy_face hcorners
 
 /-- **Master Theorem M4c (`H_pos_258_H`)**: covers `nliOx3q1h_n1_i14` (`y4`-pin to `2.5854` + 2-piece `d1+d2` wing collapse). -/
@@ -418,8 +419,8 @@ theorem master_H_pos_258_H {cA cC : QR}
   exact ox_wing_collapse_7corners_pt cfgS root_H_pos_258_H_face hrootF_B rfl
     ⟨rfl, rfl, rfl, rfl⟩ ⟨rfl, rfl, rfl, rfl⟩
     (qrToQ (⟨(43 : Int), 19⟩ : QR) : ℝ)
-    (by dsimp [wLoQR]; simp only [qrToQ_eq_div]; norm_num)
-    (by dsimp [wHiQR]; simp only [qrToQ_eq_div]; norm_num)
+    (by dsimp [wLoQR]; simp only [qrVal_eq_div, qrToQ_eq_div]; norm_num)
+    (by dsimp [wHiQR]; simp only [qrVal_eq_div, qrToQ_eq_div]; norm_num)
     hd1_face hd2_face hy_face hcorners
 
 end Kepler.Nli.OxCompact.Masters

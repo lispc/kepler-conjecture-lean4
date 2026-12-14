@@ -21,11 +21,11 @@ import Kepler.Nli.Has140.CloseW2
 import Kepler.Nli.Has140.CloseW3
 import Kepler.Nli.Has140.CloseHas1
 import Kepler.Nli.Backport3.Close111
-import Kepler.Text.TaylorSecond.NLI6.Has1Family.Has1Bridge782S3
-import Kepler.Text.TaylorSecond.NLI6.BernP1.GroupAT11
-import Kepler.Text.TaylorSecond.NLI6.BernP1.CayleyR468
-import Kepler.Text.TaylorSecond.NLI6.BernP1.Taud660
-import Kepler.Text.TaylorSecond.NLI6.BernP1.Taud969
+import Kepler.Nli.Slim.T11_7823243247S3
+import Kepler.Nli.Engines.BernPoly.GroupAT11
+import Kepler.Nli.Engines.BernPoly.CayleyR468
+import Kepler.Nli.Engines.BernPoly.Taud660
+import Kepler.Nli.Engines.BernPoly.Taud969
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan
@@ -110,7 +110,7 @@ theorem nliT11_4680581274_delta_top_issue : mainEstimate_4680581274_delta_top_is
 
 /-- mainEstimate 支 16/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_4680581274_delta_issue_cayleyR : mainEstimate_4680581274_delta_issue_cayleyR :=
-  Kepler.Text.TaylorSecond.NLI6.BernP1.CayleyR468.mainEstimate_4680581274_delta_issue_cayleyR_proved
+  Kepler.Nli.Engines.BernPoly.CayleyR468.mainEstimate_4680581274_delta_issue_cayleyR_proved
 
 /-- mainEstimate 支 17/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_4680581274_delta_issue_cayleytr : mainEstimate_4680581274_delta_issue_cayleytr :=
@@ -398,11 +398,11 @@ theorem nliT11_5744538693 : mainEstimate_5744538693 := by
 
 /-- mainEstimate 支 72/109（terminal.hl 清单序）；真证接线（`t11-782-close-bern-w1`，7 叶 Bernstein + S3，标准三）. -/
 theorem nliT11_7823243247 : mainEstimate_7823243247 :=
-  Kepler.Text.TaylorSecond.NLI6.Has1Family.mainEstimate_7823243247S3
+  Kepler.Nli.Slim.T11_7823243247S3.mainEstimate_7823243247S3
 
 /-- mainEstimate 支 73/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_9692636487 : mainEstimate_9692636487 :=
-  Kepler.Text.TaylorSecond.NLI6.BernP1.Taud969.mainEstimate_9692636487_proved
+  Kepler.Nli.Engines.BernPoly.Taud969.mainEstimate_9692636487_proved
 
 /-- mainEstimate 支 74/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_6877738680 : mainEstimate_6877738680 :=
@@ -410,7 +410,7 @@ theorem nliT11_6877738680 : mainEstimate_6877738680 :=
 
 /-- mainEstimate 支 75/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7439076204 : mainEstimate_7439076204 :=
-  Kepler.Text.TaylorSecond.NLI6.BernP1.GroupAT11.mainEstimate_7439076204_proved
+  Kepler.Nli.Engines.BernPoly.GroupAT11.mainEstimate_7439076204_proved
 
 set_option maxHeartbeats 1000000 in
 /-- mainEstimate 支 76/109（terminal.hl 清单序）；接口预留 MATH-REDUCE：645 slab deltaY（64 顶点枚举，campaign §1.9 MATH-REDUCE）. -/
@@ -524,7 +524,7 @@ theorem nliT11_3665919985 : mainEstimate_3665919985 :=
 
 /-- mainEstimate 支 89/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_6601228004 : mainEstimate_6601228004 :=
-  Kepler.Text.TaylorSecond.NLI6.BernP1.Taud660.mainEstimate_6601228004_proved
+  Kepler.Nli.Engines.BernPoly.Taud660.mainEstimate_6601228004_proved
 
 
 
@@ -557,7 +557,7 @@ theorem nliT11_4887115291 : mainEstimate_4887115291 :=
 
 /-- mainEstimate 支 96/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_7175074394 : mainEstimate_7175074394 :=
-  Kepler.Text.TaylorSecond.NLI6.BernP1.GroupAT11.mainEstimate_7175074394_proved
+  Kepler.Nli.Engines.BernPoly.GroupAT11.mainEstimate_7175074394_proved
 
 
 

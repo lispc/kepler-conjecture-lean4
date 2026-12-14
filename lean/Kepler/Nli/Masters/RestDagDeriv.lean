@@ -50,7 +50,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
         -(1 / 2 : ℝ) * (if lm k then gchi0R + y k * gchi1R else 4 * mm1 / Real.pi) := by
     intro lm y k
     unfold oxDerivCoef pureHalfCfg
-    cases hlk : lm k <;> simp [hlk, qrZero, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] <;> ring
+    cases hlk : lm k <;> simp [hlk, qrZero, qrToQ, Kepler.Nli.Engines.OxCompact.qrVal, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] <;> ring
   have hdih_sw : ∀ a b c d e f : ℝ, dihY a b c d e f = dihY a c b d f e := by
     intro a b c d e f; unfold dihY dihXf
     have ha : deltaX (a*a) (b*b) (c*c) (d*d) (e*e) (f*f) = deltaX (a*a) (c*c) (b*b) (d*d) (f*f) (e*e) := by unfold deltaX; ring
@@ -160,7 +160,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       unfold schlafliTarget oxDerivTarget oxDerivAlg1
       simp only [hcoef, hdx_c0, hdx_c1, hdx_c2, hdx_c3, hdx_c4, hdx_c5]
       simp only [pureHalfCfg, hlma, Bool.false_eq_true, ↓reduceIte, qrZero, qrToQ,
-        Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+        Kepler.Nli.Engines.OxCompact.qrVal, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
         Int.cast_zero, Nat.cast_zero, zero_add, zero_div, zero_mul, add_zero, restDihPerm, vec6, Fin.isValue,
         hf0, hf1, hf2, hf3, hf4, hf5,
         show ((0 : Fin 6) : Nat) = 0 from rfl, show ((1 : Fin 6) : Nat) = 1 from rfl,
@@ -191,7 +191,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       unfold schlafliTarget oxDerivTarget oxDerivAlg2
       rw [hdih_c 2, hD']
       simp only [hcoef, hdx_c0, hdx_c1, hdx_c2, hdx_c3, hdx_c4, hdx_c5]
-      simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, qrToQ, Kepler.OxIslandBridge.tQR,
+      simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, qrToQ, Kepler.Nli.Engines.OxCompact.qrVal, Kepler.OxIslandBridge.tQR,
         Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Int.cast_zero, Nat.cast_zero, zero_add, zero_div, zero_mul, add_zero,
         restDihPerm, vec6, Fin.isValue, hf0, hf1, hf2, hf3, hf4, hf5,
         show ((0 : Fin 6) : Nat) = 0 from rfl, show ((1 : Fin 6) : Nat) = 1 from rfl,
@@ -206,7 +206,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       unfold schlafliTarget oxDerivTarget oxDerivAlg2
       rw [hdih_c 0, hD']
       simp only [hcoef, hdx_c0, hdx_c1, hdx_c2, hdx_c3, hdx_c4, hdx_c5]
-      simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, qrToQ, Kepler.OxIslandBridge.tQR,
+      simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, qrToQ, Kepler.Nli.Engines.OxCompact.qrVal, Kepler.OxIslandBridge.tQR,
         Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Int.cast_zero, Nat.cast_zero, zero_add, zero_div, zero_mul, add_zero,
         restDihPerm, vec6, Fin.isValue, hf0, hf1, hf2, hf3, hf4, hf5,
         show ((0 : Fin 6) : Nat) = 0 from rfl, show ((1 : Fin 6) : Nat) = 1 from rfl,
@@ -221,7 +221,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       unfold schlafliTarget oxDerivTarget oxDerivAlg2
       rw [hdih_c 1, hD']
       simp only [hcoef, hdx_c0, hdx_c1, hdx_c2, hdx_c3, hdx_c4, hdx_c5]
-      simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, qrToQ, Kepler.OxIslandBridge.tQR,
+      simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, qrToQ, Kepler.Nli.Engines.OxCompact.qrVal, Kepler.OxIslandBridge.tQR,
         Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Int.cast_zero, Nat.cast_zero, zero_add, zero_div, zero_mul, add_zero,
         restDihPerm, vec6, Fin.isValue, hf0, hf1, hf2, hf3, hf4, hf5,
         show ((0 : Fin 6) : Nat) = 0 from rfl, show ((1 : Fin 6) : Nat) = 1 from rfl,
@@ -237,7 +237,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       unfold schlafliTarget oxDerivTarget oxDerivAlg2
       rw [hD']; dsimp only [p]; rw [hdih_comp2 3 2]
       simp only [hcoef, hdx2_0, hdx2_1, hdx2_2, hdx2_3, hdx2_4, hdx2_5]
-      simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, qrToQ, Kepler.OxIslandBridge.tQR,
+      simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, qrToQ, Kepler.Nli.Engines.OxCompact.qrVal, Kepler.OxIslandBridge.tQR,
         Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Int.cast_zero, Nat.cast_zero, zero_add, zero_div, zero_mul, add_zero,
         restDihPerm, vec6, Fin.isValue, hf0, hf1, hf2, hf3, hf4, hf5,
         show ((0 : Fin 6) : Nat) = 0 from rfl, show ((1 : Fin 6) : Nat) = 1 from rfl,
@@ -253,7 +253,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       unfold schlafliTarget oxDerivTarget oxDerivAlg2
       rw [hD']; dsimp only [p]; rw [hdih_comp2 4 2]
       simp only [hcoef, hdx2_0, hdx2_1, hdx2_2, hdx2_3, hdx2_4, hdx2_5]
-      simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, qrToQ, Kepler.OxIslandBridge.tQR,
+      simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, qrToQ, Kepler.Nli.Engines.OxCompact.qrVal, Kepler.OxIslandBridge.tQR,
         Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Int.cast_zero, Nat.cast_zero, zero_add, zero_div, zero_mul, add_zero,
         restDihPerm, vec6, Fin.isValue, hf0, hf1, hf2, hf3, hf4, hf5,
         show ((0 : Fin 6) : Nat) = 0 from rfl, show ((1 : Fin 6) : Nat) = 1 from rfl,
@@ -269,7 +269,7 @@ theorem gamma4Div2_hasDerivAt (axis : Fin 6) (lmMask : Fin 6 → Bool) (cC : ℝ
       unfold schlafliTarget oxDerivTarget oxDerivAlg2
       rw [hD']; dsimp only [p]; rw [hdih_comp2 5 2]
       simp only [hcoef, hdx2_0, hdx2_1, hdx2_2, hdx2_3, hdx2_4, hdx2_5]
-      simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, qrToQ, Kepler.OxIslandBridge.tQR,
+      simp only [pureHalfCfg, hlma, ↓reduceIte, qrZero, qrToQ, Kepler.Nli.Engines.OxCompact.qrVal, Kepler.OxIslandBridge.tQR,
         Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Int.cast_zero, Nat.cast_zero, zero_add, zero_div, zero_mul, add_zero,
         restDihPerm, vec6, Fin.isValue, hf0, hf1, hf2, hf3, hf4, hf5,
         show ((0 : Fin 6) : Nat) = 0 from rfl, show ((1 : Fin 6) : Nat) = 1 from rfl,

@@ -7,20 +7,17 @@ and shared staged `S = 200` `taud` polynomials reused by `Taud687`.
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Text.TaylorSecond.NLI6.BernP1.BernBox
+import Kepler.Nli.Engines.BernPoly.Box
 import Kepler.Text.LocalAuto1
 
 set_option autoImplicit false
 
-namespace Kepler.Text.TaylorSecond
-namespace NLI6
-namespace BernP1
-namespace Taud969
+namespace Kepler.Nli.Engines.BernPoly.Taud969
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
-open Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
-open Kepler.Text.TaylorSecond.NLI6.BernP1.BernBox
+open Kepler.Nli.Engines.BernPoly
+open Kepler.Nli.Engines.BernPoly.Subbox
+open Kepler.Nli.Engines.BernPoly.Box
 
 def pY1 : Poly 4 := pLin 400 104 0
 def pY2 : Poly 4 := pLin 400 104 1
@@ -402,10 +399,51 @@ private def tree969 : BernTree 4 :=
 
 private theorem p969_degs_ok : allDegsOK [pNegTD2_lit, pDGt15_lit] degs969 = true := by decide
 
-set_option maxHeartbeats 8000000 in
+private def ps969 : List (Poly 4) := [pNegTD2_lit, pDGt15_lit]
+
+set_option maxHeartbeats 2000000 in
+private theorem p969_leaf1 :
+    allPos (ubBoxComb ps969 degs969 (Function.update (Function.update (unitBox 4) 3 (0, 2)) 3 (0, 4))
+      [(0, 1), (1, 26725959461124540)]) = true := by decide
+set_option maxHeartbeats 2000000 in
+private theorem p969_leaf2 :
+    allPos (ubBoxComb ps969 degs969 (Function.update (Function.update (unitBox 4) 3 (0, 2)) 3 (1, 4))
+      [(0, 1), (1, 36007055923828378)]) = true := by decide
+set_option maxHeartbeats 2000000 in
+private theorem p969_leaf3 :
+    allPos (ubBoxComb ps969 degs969 (Function.update (Function.update (unitBox 4) 3 (1, 2)) 0 (0, 2))
+      [(0, 1), (1, 20491040374820788)]) = true := by decide
+set_option maxHeartbeats 2000000 in
+private theorem p969_leaf4 :
+    allPos (ubBoxComb ps969 degs969
+      (Function.update (Function.update (Function.update (unitBox 4) 3 (1, 2)) 0 (1, 2)) 1 (0, 2))
+      [(0, 1), (1, 333935222943348582)]) = true := by decide
+set_option maxHeartbeats 2000000 in
+private theorem p969_leaf5 :
+    allPos (ubBoxComb ps969 degs969
+      (Function.update (Function.update (Function.update (Function.update (unitBox 4) 3 (1, 2)) 0 (1, 2)) 1 (1, 2)) 2 (0, 2))
+      [(0, 1), (1, 2671481783546788651)]) = true := by decide
+set_option maxHeartbeats 2000000 in
+private theorem p969_leaf6 :
+    allPos (ubBoxComb ps969 degs969
+      (Function.update (Function.update (Function.update (Function.update (Function.update (Function.update (unitBox 4) 3 (1, 2)) 0 (1, 2)) 1 (1, 2)) 2 (1, 2)) 3 (2, 4)) 3 (4, 8))
+      [(0, 1), (1, 70405586697111506569)]) = true := by decide
+set_option maxHeartbeats 2000000 in
+private theorem p969_leaf7 :
+    allPos (ubBoxComb ps969 degs969
+      (Function.update (Function.update (Function.update (Function.update (Function.update (Function.update (unitBox 4) 3 (1, 2)) 0 (1, 2)) 1 (1, 2)) 2 (1, 2)) 3 (2, 4)) 3 (5, 8))
+      [(0, 1), (1, 68279889745213710147)]) = true := by decide
+set_option maxHeartbeats 2000000 in
+private theorem p969_leaf8 :
+    allPos (ubBoxComb ps969 degs969
+      (Function.update (Function.update (Function.update (Function.update (Function.update (unitBox 4) 3 (1, 2)) 0 (1, 2)) 1 (1, 2)) 2 (1, 2)) 3 (3, 4))
+      [(0, 1)]) = true := by decide
+
 private theorem p969_box_ok :
     checkBoxTree [pNegTD2_lit, pDGt15_lit] degs969 (unitBox 4) tree969 = true := by
-  decide
+  change checkBoxTree ps969 degs969 (unitBox 4) tree969 = true
+  simp only [tree969, checkBoxTree, Bool.and_eq_true]
+  exact ⟨⟨p969_leaf1, p969_leaf2⟩, ⟨p969_leaf3, ⟨p969_leaf4, ⟨p969_leaf5, ⟨⟨p969_leaf6, p969_leaf7⟩, p969_leaf8⟩⟩⟩⟩⟩
 
 theorem mainEstimate_9692636487_proved : mainEstimate_9692636487 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
@@ -434,7 +472,4 @@ theorem mainEstimate_9692636487_proved : mainEstimate_9692636487 := by
 
 #print axioms mainEstimate_9692636487_proved
 
-end Taud969
-end BernP1
-end NLI6
-end Kepler.Text.TaylorSecond
+end Kepler.Nli.Engines.BernPoly.Taud969

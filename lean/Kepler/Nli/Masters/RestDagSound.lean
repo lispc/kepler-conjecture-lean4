@@ -41,7 +41,7 @@ theorem oxGenFCfg_eq_sum (cfg : OxDebtCfg) (x : Fin 6 → ℝ) :
       + (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 5 / 2))) * dihYPerm 5 x
       + (if cfg.hasBump then bump (x 0 / 2) - bump (x 3 / 2) else 0)
       + ((qrToQ cfg.cA : ℝ) * x 0 + (qrToQ cfg.cBb : ℝ) * (x 1 + x 2 + x 4 + x 5) + (qrToQ cfg.cC : ℝ)) := by
-  unfold oxGenFCfg oxGenF gamma4fgcy dihYPerm vol4f solY
+  unfold oxGenFCfg oxGenF gamma4fgcy dihYPerm vol4f solY qrToQ Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ Kepler.OxIslandBridge.tQR
   have hdih_sym : ∀ a b c d e f : ℝ, dihY a b c d e f = dihY a c b d f e := by
     intro a b c d e f; unfold dihY dihXf
     have ha : deltaX (a*a) (b*b) (c*c) (d*d) (e*e) (f*f) = deltaX (a*a) (c*c) (b*b) (d*d) (f*f) (e*e) := by unfold deltaX; ring

@@ -20,9 +20,7 @@ import Kepler.Nli.Banks.Rest.NliBanks17
 namespace Kepler.Nli.Engines.RestCompact
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ toQ_le toQ_lt)
-open Kepler.Nli.Engines.OxCompact (CBox6 boxValidB tBox qrToQ)
-open Kepler.OxIslandBridge (tQR c_QR_lt)
+open Kepler.Nli.Engines.OxCompact (CBox6 boxValidB qrVal qrVal_le qrVal_lt)
 open Kepler.NliBanks5 (HW_1 HW_2 HW_3 HW_4 HW_5 HW_6)
 
 set_option autoImplicit false
@@ -62,10 +60,10 @@ theorem QNorm.mkRed_toR (num : Int) (den : Nat) (hd : 0 < den) :
     rw [hnumR, hdenR]
     field_simp [hgR_ne, hqg_ne]
 
-theorem QNorm.ofQR_toR (q : OxI.QR) : (QNorm.ofQR q).toR = (qrToQ q : ℝ) := by
+theorem QNorm.ofQR_toR (q : OxI.QR) : (QNorm.ofQR q).toR = (qrVal q : ℝ) := by
   unfold QNorm.ofQR
   rw [QNorm.mkRed_toR q.n (q.d + 1) (Nat.succ_pos q.d)]
-  unfold qrToQ QR.toQ tQR
+  unfold qrVal
   push_cast; rfl
 
 theorem QNorm.ofInt_toR (k : Int) : (QNorm.ofInt k).toR = (k : ℝ) := by
@@ -264,7 +262,7 @@ def RestCornerDom (x : Fin 6 → ℝ) : Prop :=
 
 /-- Root-box lower-bound invariant ensuring `lo` corners lie inside `HW_1..HW_6` / `eta` domain. -/
 def RestBoxDom (b : CBox6) : Prop :=
-  (2.4635 : ℝ) ≤ (qrToQ (b.lo 0) : ℝ) ∧ (∀ i : Fin 6, (2 : ℝ) ≤ (qrToQ (b.lo i) : ℝ))
+  (2.4635 : ℝ) ≤ (qrVal (b.lo 0) : ℝ) ∧ (∀ i : Fin 6, (2 : ℝ) ≤ (qrVal (b.lo i) : ℝ))
 
 private theorem sq_le_8_of_le_sqrt8 {y : ℝ} (h0 : 0 ≤ y) (h : y ≤ Real.sqrt 8) : y * y ≤ 8 := by
   have hs8 : Real.sqrt 8 * Real.sqrt 8 = 8 := Real.mul_self_sqrt (by norm_num)
@@ -272,7 +270,7 @@ private theorem sq_le_8_of_le_sqrt8 {y : ℝ} (h0 : 0 ≤ y) (h : y ≤ Real.sqr
 
 /-- Master soundness of `checkCornerGuardB` for ALL 6 `CornerGuardKind` variants. -/
 theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 → ℝ)
-    (hdom : RestCornerDom x) (hbdom : RestBoxDom cur) (hx : (tBox cur).mem x)
+    (hdom : RestCornerDom x) (hbdom : RestBoxDom cur) (hx : cur.mem x)
     (hchk : checkCornerGuardB cg cur = true) :
     cornerGuardProp cg x := by
   rcases hdom with ⟨hx0l, hx0h, hx_rng, hdel_pos⟩
@@ -280,14 +278,14 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
     ⟨by nlinarith [(hx_rng i).1], sq_le_8_of_le_sqrt8 (by linarith [(hx_rng i).1]) (hx_rng i).2⟩
   have hsq_x0 : (6.0650528 : ℝ) ≤ x 0 * x 0 ∧ x 0 * x 0 ≤ 7.02674064 :=
     ⟨by nlinarith, by nlinarith⟩
-  have hlo_le : ∀ i : Fin 6, (qrToQ (cur.lo i) : ℝ) * (qrToQ (cur.lo i) : ℝ) ≤ x i * x i := fun i => by
-    have h1 : (qrToQ (cur.lo i) : ℝ) ≤ x i := (hx i).1
+  have hlo_le : ∀ i : Fin 6, (qrVal (cur.lo i) : ℝ) * (qrVal (cur.lo i) : ℝ) ≤ x i * x i := fun i => by
+    have h1 : (qrVal (cur.lo i) : ℝ) ≤ x i := (hx i).1
     have h2 := hbdom.2 i; nlinarith
-  have hlo_ge4 : ∀ i : Fin 6, (4 : ℝ) ≤ (qrToQ (cur.lo i) : ℝ) * (qrToQ (cur.lo i) : ℝ) := fun i => by
+  have hlo_ge4 : ∀ i : Fin 6, (4 : ℝ) ≤ (qrVal (cur.lo i) : ℝ) * (qrVal (cur.lo i) : ℝ) := fun i => by
     have h2 := hbdom.2 i; nlinarith
-  have hhi_ge : ∀ i : Fin 6, x i * x i ≤ min 8 ((qrToQ (cur.hi i) : ℝ) * (qrToQ (cur.hi i) : ℝ)) := fun i => by
+  have hhi_ge : ∀ i : Fin 6, x i * x i ≤ min 8 ((qrVal (cur.hi i) : ℝ) * (qrVal (cur.hi i) : ℝ)) := fun i => by
     refine le_min (hsq_x i).2 ?_
-    have h1 : x i ≤ (qrToQ (cur.hi i) : ℝ) := (hx i).2
+    have h1 : x i ≤ (qrVal (cur.hi i) : ℝ) := (hx i).2
     have h2 := (hx_rng i).1; nlinarith
   cases cg with
   | rad2Gt2 =>
@@ -296,7 +294,7 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
     rw [evalRhoSub8DeltaQ_toR] at hpos
     simp only [QNorm.sq_toR, QNorm.ofQR_toR] at hpos
     have hmono := H_mono_all
-      (a := fun i => (qrToQ (cur.lo i) : ℝ) * (qrToQ (cur.lo i) : ℝ))
+      (a := fun i => (qrVal (cur.lo i) : ℝ) * (qrVal (cur.lo i) : ℝ))
       (b := fun i => x i * x i)
       (by have := hbdom.1; nlinarith) hsq_x0.2
       (fun i _ => hlo_ge4 i) (fun i _ => (hsq_x i).2) hlo_le
@@ -311,13 +309,13 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
     have hneg := QNorm.isNeg_sound hchk
     rw [evalRhoSub8DeltaQ_toR] at hneg
     simp only [QNorm.sqMin8_toR, QNorm.ofQR_toR] at hneg
-    have hhi0_ub : min 8 ((qrToQ (cur.hi 0) : ℝ) * (qrToQ (cur.hi 0) : ℝ)) ≤ 7.02674064 ∨
-        7.02674064 < min 8 ((qrToQ (cur.hi 0) : ℝ) * (qrToQ (cur.hi 0) : ℝ)) := le_or_gt _ _
+    have hhi0_ub : min 8 ((qrVal (cur.hi 0) : ℝ) * (qrVal (cur.hi 0) : ℝ)) ≤ 7.02674064 ∨
+        7.02674064 < min 8 ((qrVal (cur.hi 0) : ℝ) * (qrVal (cur.hi 0) : ℝ)) := le_or_gt _ _
     -- Note: for `rad2Lt2`, `HW_1` accepts `b ≤ 8` while `HW_2..6` need `x1 ≤ 7.02674064`,
     -- so apply `HW_2..6` first at `x 0 * x 0 ≤ 7.02674064` and `HW_1` LAST!
     have ha0 := hsq_x0.1; have ha0h := hsq_x0.2
     set a := fun i : Fin 6 => x i * x i
-    set b := fun i : Fin 6 => min 8 ((qrToQ (cur.hi i) : ℝ) * (qrToQ (cur.hi i) : ℝ))
+    set b := fun i : Fin 6 => min 8 ((qrVal (cur.hi i) : ℝ) * (qrVal (cur.hi i) : ℝ))
     have h2 := HW_2 (a 1) (b 1) (a 0) (a 2) (a 3) (a 4) (a 5)
       (hsq_x 1).1 (hhi_ge 1) (min_le_left _ _) ha0 ha0h (hsq_x 2).1 (hsq_x 2).2
       (hsq_x 3).1 (hsq_x 3).2 (hsq_x 4).1 (hsq_x 4).2 (hsq_x 5).1 (hsq_x 5).2
@@ -359,12 +357,12 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
       (hlo_ge4 1) (by linarith [hlo_le 1, (hsq_x 1).2])
       (hlo_ge4 5) (by linarith [hlo_le 5, (hsq_x 5).2])
     have hgt : (1.34 : ℝ) ^ 2 <
-        ((qrToQ (cur.lo 0) : ℝ) * (qrToQ (cur.lo 0) : ℝ)) *
-        ((qrToQ (cur.lo 1) : ℝ) * (qrToQ (cur.lo 1) : ℝ)) *
-        ((qrToQ (cur.lo 5) : ℝ) * (qrToQ (cur.lo 5) : ℝ)) /
-        upsX ((qrToQ (cur.lo 0) : ℝ) * (qrToQ (cur.lo 0) : ℝ))
-             ((qrToQ (cur.lo 1) : ℝ) * (qrToQ (cur.lo 1) : ℝ))
-             ((qrToQ (cur.lo 5) : ℝ) * (qrToQ (cur.lo 5) : ℝ)) :=
+        ((qrVal (cur.lo 0) : ℝ) * (qrVal (cur.lo 0) : ℝ)) *
+        ((qrVal (cur.lo 1) : ℝ) * (qrVal (cur.lo 1) : ℝ)) *
+        ((qrVal (cur.lo 5) : ℝ) * (qrVal (cur.lo 5) : ℝ)) /
+        upsX ((qrVal (cur.lo 0) : ℝ) * (qrVal (cur.lo 0) : ℝ))
+             ((qrVal (cur.lo 1) : ℝ) * (qrVal (cur.lo 1) : ℝ))
+             ((qrVal (cur.lo 5) : ℝ) * (qrVal (cur.lo 5) : ℝ)) :=
       (lt_div_iff₀ hu).mpr (by linarith)
     have hmono := etaX_sq_mono_all (hlo_ge4 0) (hlo_le 0) (hsq_x 0).2
       (hlo_ge4 1) (hlo_le 1) (hsq_x 1).2 (hlo_ge4 5) (hlo_le 5) (hsq_x 5).2
@@ -379,19 +377,19 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
     have hq : qEta134Sq.toR = (1.34 : ℝ) ^ 2 := by unfold qEta134Sq QNorm.toR; norm_num
     rw [hq] at hneg
     have hu := upsX_pos_4_8
-      (x := min 8 ((qrToQ (cur.hi 0) : ℝ) * (qrToQ (cur.hi 0) : ℝ)))
-      (y := min 8 ((qrToQ (cur.hi 1) : ℝ) * (qrToQ (cur.hi 1) : ℝ)))
-      (z := min 8 ((qrToQ (cur.hi 5) : ℝ) * (qrToQ (cur.hi 5) : ℝ)))
+      (x := min 8 ((qrVal (cur.hi 0) : ℝ) * (qrVal (cur.hi 0) : ℝ)))
+      (y := min 8 ((qrVal (cur.hi 1) : ℝ) * (qrVal (cur.hi 1) : ℝ)))
+      (z := min 8 ((qrVal (cur.hi 5) : ℝ) * (qrVal (cur.hi 5) : ℝ)))
       (by linarith [hhi_ge 0, (hsq_x 0).1]) (min_le_left _ _)
       (by linarith [hhi_ge 1, (hsq_x 1).1]) (min_le_left _ _)
       (by linarith [hhi_ge 5, (hsq_x 5).1]) (min_le_left _ _)
     have hlt :
-        min 8 ((qrToQ (cur.hi 0) : ℝ) * (qrToQ (cur.hi 0) : ℝ)) *
-        min 8 ((qrToQ (cur.hi 1) : ℝ) * (qrToQ (cur.hi 1) : ℝ)) *
-        min 8 ((qrToQ (cur.hi 5) : ℝ) * (qrToQ (cur.hi 5) : ℝ)) /
-        upsX (min 8 ((qrToQ (cur.hi 0) : ℝ) * (qrToQ (cur.hi 0) : ℝ)))
-             (min 8 ((qrToQ (cur.hi 1) : ℝ) * (qrToQ (cur.hi 1) : ℝ)))
-             (min 8 ((qrToQ (cur.hi 5) : ℝ) * (qrToQ (cur.hi 5) : ℝ))) < (1.34 : ℝ) ^ 2 :=
+        min 8 ((qrVal (cur.hi 0) : ℝ) * (qrVal (cur.hi 0) : ℝ)) *
+        min 8 ((qrVal (cur.hi 1) : ℝ) * (qrVal (cur.hi 1) : ℝ)) *
+        min 8 ((qrVal (cur.hi 5) : ℝ) * (qrVal (cur.hi 5) : ℝ)) /
+        upsX (min 8 ((qrVal (cur.hi 0) : ℝ) * (qrVal (cur.hi 0) : ℝ)))
+             (min 8 ((qrVal (cur.hi 1) : ℝ) * (qrVal (cur.hi 1) : ℝ)))
+             (min 8 ((qrVal (cur.hi 5) : ℝ) * (qrVal (cur.hi 5) : ℝ))) < (1.34 : ℝ) ^ 2 :=
       (div_lt_iff₀ hu).mpr (by linarith)
     have hmono := etaX_sq_mono_all (hsq_x 0).1 (hhi_ge 0) (min_le_left _ _)
       (hsq_x 1).1 (hhi_ge 1) (min_le_left _ _) (hsq_x 5).1 (hhi_ge 5) (min_le_left _ _)
@@ -409,12 +407,12 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
       (hlo_ge4 1) (by linarith [hlo_le 1, (hsq_x 1).2])
       (hlo_ge4 5) (by linarith [hlo_le 5, (hsq_x 5).2])
     have hgt : (2 : ℝ) <
-        ((qrToQ (cur.lo 0) : ℝ) * (qrToQ (cur.lo 0) : ℝ)) *
-        ((qrToQ (cur.lo 1) : ℝ) * (qrToQ (cur.lo 1) : ℝ)) *
-        ((qrToQ (cur.lo 5) : ℝ) * (qrToQ (cur.lo 5) : ℝ)) /
-        upsX ((qrToQ (cur.lo 0) : ℝ) * (qrToQ (cur.lo 0) : ℝ))
-             ((qrToQ (cur.lo 1) : ℝ) * (qrToQ (cur.lo 1) : ℝ))
-             ((qrToQ (cur.lo 5) : ℝ) * (qrToQ (cur.lo 5) : ℝ)) :=
+        ((qrVal (cur.lo 0) : ℝ) * (qrVal (cur.lo 0) : ℝ)) *
+        ((qrVal (cur.lo 1) : ℝ) * (qrVal (cur.lo 1) : ℝ)) *
+        ((qrVal (cur.lo 5) : ℝ) * (qrVal (cur.lo 5) : ℝ)) /
+        upsX ((qrVal (cur.lo 0) : ℝ) * (qrVal (cur.lo 0) : ℝ))
+             ((qrVal (cur.lo 1) : ℝ) * (qrVal (cur.lo 1) : ℝ))
+             ((qrVal (cur.lo 5) : ℝ) * (qrVal (cur.lo 5) : ℝ)) :=
       (lt_div_iff₀ hu).mpr (by linarith)
     have hmono := etaX_sq_mono_all (hlo_ge4 0) (hlo_le 0) (hsq_x 0).2
       (hlo_ge4 1) (hlo_le 1) (hsq_x 1).2 (hlo_ge4 5) (hlo_le 5) (hsq_x 5).2
@@ -432,12 +430,12 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
       (hlo_ge4 2) (by linarith [hlo_le 2, (hsq_x 2).2])
       (hlo_ge4 4) (by linarith [hlo_le 4, (hsq_x 4).2])
     have hgt : (1.34 : ℝ) ^ 2 <
-        ((qrToQ (cur.lo 0) : ℝ) * (qrToQ (cur.lo 0) : ℝ)) *
-        ((qrToQ (cur.lo 2) : ℝ) * (qrToQ (cur.lo 2) : ℝ)) *
-        ((qrToQ (cur.lo 4) : ℝ) * (qrToQ (cur.lo 4) : ℝ)) /
-        upsX ((qrToQ (cur.lo 0) : ℝ) * (qrToQ (cur.lo 0) : ℝ))
-             ((qrToQ (cur.lo 2) : ℝ) * (qrToQ (cur.lo 2) : ℝ))
-             ((qrToQ (cur.lo 4) : ℝ) * (qrToQ (cur.lo 4) : ℝ)) :=
+        ((qrVal (cur.lo 0) : ℝ) * (qrVal (cur.lo 0) : ℝ)) *
+        ((qrVal (cur.lo 2) : ℝ) * (qrVal (cur.lo 2) : ℝ)) *
+        ((qrVal (cur.lo 4) : ℝ) * (qrVal (cur.lo 4) : ℝ)) /
+        upsX ((qrVal (cur.lo 0) : ℝ) * (qrVal (cur.lo 0) : ℝ))
+             ((qrVal (cur.lo 2) : ℝ) * (qrVal (cur.lo 2) : ℝ))
+             ((qrVal (cur.lo 4) : ℝ) * (qrVal (cur.lo 4) : ℝ)) :=
       (lt_div_iff₀ hu).mpr (by linarith)
     have hmono := etaX_sq_mono_all (hlo_ge4 0) (hlo_le 0) (hsq_x 0).2
       (hlo_ge4 2) (hlo_le 2) (hsq_x 2).2 (hlo_ge4 4) (hlo_le 4) (hsq_x 4).2
@@ -447,12 +445,12 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
 
 /-- Soundness of `checkOrdGuardB a b cur`: `cur.hi a < cur.lo b` proves `x a < x b`. -/
 theorem checkOrdGuardB_sound (a b : Fin 6) (cur : CBox6) (x : Fin 6 → ℝ)
-    (hx : (tBox cur).mem x) (hchk : checkOrdGuardB a b cur = true) :
+    (hx : cur.mem x) (hchk : checkOrdGuardB a b cur = true) :
     x a < x b := by
-  have hlt : (qrToQ (cur.hi a) : ℝ) < (qrToQ (cur.lo b) : ℝ) := by
-    exact_mod_cast (toQ_lt _ _).mp (by simpa only [c_QR_lt, checkOrdGuardB] using hchk)
-  have h1 : x a ≤ (qrToQ (cur.hi a) : ℝ) := (hx a).2
-  have h2 : (qrToQ (cur.lo b) : ℝ) ≤ x b := (hx b).1
+  have hlt : (qrVal (cur.hi a) : ℝ) < (qrVal (cur.lo b) : ℝ) := by
+    exact_mod_cast (qrVal_lt _ _).mp (by simpa only [checkOrdGuardB] using hchk)
+  have h1 : x a ≤ (qrVal (cur.hi a) : ℝ) := (hx a).2
+  have h2 : (qrVal (cur.lo b) : ℝ) ≤ x b := (hx b).1
   linarith
 
 /-! ## 4. Multi-Variable Guarded Downward-Fermat Positivity (`pos_of_downward_fermat`) -/

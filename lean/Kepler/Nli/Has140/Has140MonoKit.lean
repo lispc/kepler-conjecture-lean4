@@ -20,8 +20,9 @@ Key components:
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
 import Kepler.Nli.Has140.Has140BernPrereqs
-import Kepler.Text.TaylorSecond.NLI6.Has1Family.Has1MonoKit
-import Kepler.Text.TaylorSecond.NLI6.Has1Family.Has1Bridge782S3
+import Kepler.Nli.Has140.Has1MonoBase
+import Kepler.Text.TaylorSecond.NLI6.Has1Family.Has1MonoKit -- thin compat bridge for DO-NOT-TOUCH T11Direct.K2Align (drop when Taylor-W5Tail lands)
+import Kepler.Nli.Slim.T11_7823243247S3
 
 set_option autoImplicit false
 set_option maxRecDepth 40000
@@ -30,40 +31,7 @@ set_option maxHeartbeats 8000000
 namespace Kepler.Nli.Has140
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR dZero QR.toQ toQ_le)
-open Kepler.Text.TaylorSecond.NLI6.LP829Family
-open Kepler.Text.TaylorSecond.NLI6.Has1Family
-
-/-! ## 1. `cLy` and `sol0` numerical bounds -/
-
-theorem cLy_bounds :
-    (3374 / 10000 : ℝ) ≤ const1 * (25 / 13 : ℝ) ∧
-    const1 * (25 / 13 : ℝ) ≤ (3375 / 10000 : ℝ) := by
-  have hm := mem_cLy
-  simp only [Kepler.Text.TaylorSecond.QInterval.mem, Kepler.Text.TaylorSecond.Wt0Jet.QI.toQI] at hm
-  constructor
-  · have hb : (⟨3374, 9999⟩ : QR).le qCLy.lo = true := by decide +kernel
-    have hq := (toQ_le _ _).mp hb
-    have hcast : (((⟨3374, 9999⟩ : QR).toQ : ℚ) : ℝ) = (3374 / 10000 : ℝ) := by
-      norm_num [QR.toQ]
-    have hr : (((⟨3374, 9999⟩ : QR).toQ : ℚ) : ℝ) ≤ (qCLy.lo.toQ : ℝ) := by exact_mod_cast hq
-    linarith [hm.1, hcast]
-  · have hb : qCLy.hi.le (⟨3375, 9999⟩ : QR) = true := by decide +kernel
-    have hq := (toQ_le _ _).mp hb
-    have hcast : (((⟨3375, 9999⟩ : QR).toQ : ℚ) : ℝ) = (3375 / 10000 : ℝ) := by
-      norm_num [QR.toQ]
-    have hr : (qCLy.hi.toQ : ℝ) ≤ (((⟨3375, 9999⟩ : QR).toQ : ℚ) : ℝ) := by exact_mod_cast hq
-    linarith [hm.2, hcast]
-
-theorem sol0_pos_140 : (0 : ℝ) < sol0 := by
-  have hs : Kepler.Text.TaylorSecond.NLI6.FhbSeamKit6.sol0V.toQI.mem sol0 :=
-    Kepler.Text.TaylorSecond.NLI6.FhbSeamKit6.sol0VMem
-  simp only [Kepler.Text.TaylorSecond.QInterval.mem, Kepler.Text.TaylorSecond.Wt0Jet.QI.toQI] at hs
-  have hb : dZero.lt Kepler.Text.TaylorSecond.NLI6.FhbSeamKit6.sol0V.lo = true := by decide +kernel
-  have hq := (Kepler.Text.TaylorSecond.Wt0Jet.toQ_lt _ _).mp hb
-  rw [Kepler.Text.TaylorSecond.Wt0Jet.toQ_dZero] at hq
-  have hr : (0 : ℝ) < (Kepler.Text.TaylorSecond.NLI6.FhbSeamKit6.sol0V.lo.toQ : ℝ) := by exact_mod_cast hq
-  linarith [hs.1]
+open Kepler.Nli.Slim.T11_7823243247S3 (mainEstimate_7823243247S3)
 
 /-! ## 2. Calculus-free strict anti-monotonicity of ear `deltaX` in `t` -/
 

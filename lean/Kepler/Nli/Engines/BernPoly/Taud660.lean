@@ -12,19 +12,16 @@ to eliminate redundant symbolic `pMul` inside `checkTree`.
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+import Kepler.Nli.Engines.BernPoly.Subbox
 import Kepler.Text.LocalAuto1
 
 set_option autoImplicit false
 
-namespace Kepler.Text.TaylorSecond
-namespace NLI6
-namespace BernP1
-namespace Taud660
+namespace Kepler.Nli.Engines.BernPoly.Taud660
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
-open Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+open Kepler.Nli.Engines.BernPoly
+open Kepler.Nli.Engines.BernPoly.Subbox
 
 /-! ## Shared scaled 4-var polynomials (`S = 1000`, `y1,y2,y3 ∈ [2, 2.52]`, `x4 ∈ [3.01², 3.237²]`) -/
 
@@ -358,7 +355,4 @@ theorem mainEstimate_6601228004_proved : mainEstimate_6601228004 := by
 
 #print axioms mainEstimate_6601228004_proved
 
-end Taud660
-end BernP1
-end NLI6
-end Kepler.Text.TaylorSecond
+end Kepler.Nli.Engines.BernPoly.Taud660

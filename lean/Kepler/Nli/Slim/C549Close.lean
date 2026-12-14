@@ -20,22 +20,19 @@ Proof (pure calculus + single kernel-decided 5D Bernstein polynomial):
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Text.TaylorSecond.NLI6.C549StmtBridge
-import Kepler.Text.TaylorSecond.NLI6.BernPoly
+import Kepler.Nli.Slim.C549Bridge
+import Kepler.Nli.Engines.BernPoly.Core
 
-namespace Kepler.Text.TaylorSecond
-namespace NLI6
-namespace C549G5
-namespace Close
+namespace Kepler.Nli.Slim.C549Close
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6.BernPoly
+open Kepler.Nli.Engines.BernPoly
 
 set_option autoImplicit false
 
 /-! ## Reduced arctan argument and 1D calculus helpers -/
 
-/-- The argument inside `Real.arctan` in `C549StmtBridge.dihAtn`. -/
+/-- The argument inside `Real.arctan` in `C549Bridge.dihAtn`. -/
 private noncomputable def qArg (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   -(deltaX4 x1 x2 x3 x4 x5 x6) / Real.sqrt (4 * x1 * deltaX x1 x2 x3 x4 x5 x6)
 
@@ -135,7 +132,7 @@ private theorem qArg_pin_x4 {x1 x2 x3 x4 x5 x6 : ℝ}
           Real.sqrt (4 * x1 * deltaX x1 x2 x3 t x5 x6))) ?_ ?_
   · intro t ht
     have hd : (128 : ℝ) ≤ deltaX x1 x2 x3 t x5 x6 :=
-      C549StmtBridge.deltaX_ge_128 x1 x2 x3 t x5 x6
+      C549Bridge.deltaX_ge_128 x1 x2 x3 t x5 x6
         h1.1 h1.2 h2.1 h2.2 h3.1 h3.2 ht.1 ht.2 h5.1 h5.2 h6.1 h6.2
     have h4pos : 0 < 4 * x1 * deltaX x1 x2 x3 t x5 x6 := by
       have hx1 : 0 < x1 := by linarith [h1.1]
@@ -168,7 +165,7 @@ private theorem qArg_pin_x4 {x1 x2 x3 x4 x5 x6 : ℝ}
     ring
   · intro t ht
     have hd : (128 : ℝ) ≤ deltaX x1 x2 x3 t x5 x6 :=
-      C549StmtBridge.deltaX_ge_128 x1 x2 x3 t x5 x6
+      C549Bridge.deltaX_ge_128 x1 x2 x3 t x5 x6
         h1.1 h1.2 h2.1 h2.2 h3.1 h3.2 ht.1 ht.2 h5.1 h5.2 h6.1 h6.2
     have hx1 : 0 < x1 := by linarith [h1.1]
     have hdp : 0 < deltaX x1 x2 x3 t x5 x6 := by linarith
@@ -310,7 +307,7 @@ private theorem qArg_pin_x1 {x1 x2 x3 x5 x6 : ℝ}
           Real.sqrt (4 * t * deltaX t x2 x3 6.3504 x5 x6))) ?_ ?_
   · intro t ht
     have hd : (128 : ℝ) ≤ deltaX t x2 x3 6.3504 x5 x6 :=
-      C549StmtBridge.deltaX_ge_128 t x2 x3 6.3504 x5 x6
+      C549Bridge.deltaX_ge_128 t x2 x3 6.3504 x5 x6
         ht.1 ht.2 h2.1 h2.2 h3.1 h3.2 (by norm_num) le_rfl h5.1 h5.2 h6.1 h6.2
     have h4pos : 0 < 4 * t * deltaX t x2 x3 6.3504 x5 x6 := by
       have htpos : 0 < t := by linarith [ht.1]
@@ -351,7 +348,7 @@ private theorem qArg_pin_x1 {x1 x2 x3 x5 x6 : ℝ}
     ring
   · intro t ht
     have hd : (128 : ℝ) ≤ deltaX t x2 x3 6.3504 x5 x6 :=
-      C549StmtBridge.deltaX_ge_128 t x2 x3 6.3504 x5 x6
+      C549Bridge.deltaX_ge_128 t x2 x3 6.3504 x5 x6
         ht.1 ht.2 h2.1 h2.2 h3.1 h3.2 (by norm_num) le_rfl h5.1 h5.2 h6.1 h6.2
     have hnum := num_x1_pos ht h2 h3 h5 h6
     have htpos : 0 < t := by linarith [ht.1]
@@ -388,7 +385,7 @@ private theorem qArg_pin_x2 {x2 x3 x5 x6 : ℝ}
           Real.sqrt (4 * 6.3504 * deltaX 6.3504 t x3 6.3504 x5 x6))) ?_ ?_
   · intro t ht
     have hd : (128 : ℝ) ≤ deltaX 6.3504 t x3 6.3504 x5 x6 :=
-      C549StmtBridge.deltaX_ge_128 6.3504 t x3 6.3504 x5 x6
+      C549Bridge.deltaX_ge_128 6.3504 t x3 6.3504 x5 x6
         (by norm_num) le_rfl ht.1 ht.2 h3.1 h3.2 (by norm_num) le_rfl h5.1 h5.2 h6.1 h6.2
     have h4pos : 0 < 4 * 6.3504 * deltaX 6.3504 t x3 6.3504 x5 x6 := by linarith
     have hf : HasDerivAt (fun s => 4 * 6.3504 * deltaX 6.3504 s x3 6.3504 x5 x6)
@@ -425,7 +422,7 @@ private theorem qArg_pin_x2 {x2 x3 x5 x6 : ℝ}
     rw [hnum]
   · intro t ht
     have hd : (128 : ℝ) ≤ deltaX 6.3504 t x3 6.3504 x5 x6 :=
-      C549StmtBridge.deltaX_ge_128 6.3504 t x3 6.3504 x5 x6
+      C549Bridge.deltaX_ge_128 6.3504 t x3 6.3504 x5 x6
         (by norm_num) le_rfl ht.1 ht.2 h3.1 h3.2 (by norm_num) le_rfl h5.1 h5.2 h6.1 h6.2
     have hu : 0 < upsX 6.3504 x3 x5 := upsX_pos_box h3 h5
     have hdx3 : 0 < dx3 6.3504 t x3 6.3504 x5 x6 := by
@@ -451,7 +448,7 @@ private theorem qArg_pin_x3 {x3 x5 x6 : ℝ}
           Real.sqrt (4 * 6.3504 * deltaX 6.3504 4 t 6.3504 x5 x6))) ?_ ?_
   · intro t ht
     have hd : (128 : ℝ) ≤ deltaX 6.3504 4 t 6.3504 x5 x6 :=
-      C549StmtBridge.deltaX_ge_128 6.3504 4 t 6.3504 x5 x6
+      C549Bridge.deltaX_ge_128 6.3504 4 t 6.3504 x5 x6
         (by norm_num) le_rfl h2.1 h2.2 ht.1 ht.2 (by norm_num) le_rfl h5.1 h5.2 h6.1 h6.2
     have h4pos : 0 < 4 * 6.3504 * deltaX 6.3504 4 t 6.3504 x5 x6 := by linarith
     have hf : HasDerivAt (fun s => 4 * 6.3504 * deltaX 6.3504 4 s 6.3504 x5 x6)
@@ -488,7 +485,7 @@ private theorem qArg_pin_x3 {x3 x5 x6 : ℝ}
     rw [hnum]
   · intro t ht
     have hd : (128 : ℝ) ≤ deltaX 6.3504 4 t 6.3504 x5 x6 :=
-      C549StmtBridge.deltaX_ge_128 6.3504 4 t 6.3504 x5 x6
+      C549Bridge.deltaX_ge_128 6.3504 4 t 6.3504 x5 x6
         (by norm_num) le_rfl h2.1 h2.2 ht.1 ht.2 (by norm_num) le_rfl h5.1 h5.2 h6.1 h6.2
     have hu : 0 < upsX 6.3504 4 x6 := upsX_pos_box h2 h6
     have hdx2 : 0 < dx2 6.3504 4 t 6.3504 x5 x6 := by
@@ -514,7 +511,7 @@ private theorem qArg_pin_x5 {x5 x6 : ℝ}
           Real.sqrt (4 * 6.3504 * deltaX 6.3504 4 4 6.3504 t x6))) ?_ ?_
   · intro t ht
     have hd : (128 : ℝ) ≤ deltaX 6.3504 4 4 6.3504 t x6 :=
-      C549StmtBridge.deltaX_ge_128 6.3504 4 4 6.3504 t x6
+      C549Bridge.deltaX_ge_128 6.3504 4 4 6.3504 t x6
         (by norm_num) le_rfl h4b.1 h4b.2 h4b.1 h4b.2 (by norm_num) le_rfl ht.1 ht.2 h6.1 h6.2
     have h4pos : 0 < 4 * 6.3504 * deltaX 6.3504 4 4 6.3504 t x6 := by linarith
     have hf : HasDerivAt (fun s => 4 * 6.3504 * deltaX 6.3504 4 4 6.3504 s x6)
@@ -551,7 +548,7 @@ private theorem qArg_pin_x5 {x5 x6 : ℝ}
     rw [hnum]
   · intro t ht
     have hd : (128 : ℝ) ≤ deltaX 6.3504 4 4 6.3504 t x6 :=
-      C549StmtBridge.deltaX_ge_128 6.3504 4 4 6.3504 t x6
+      C549Bridge.deltaX_ge_128 6.3504 4 4 6.3504 t x6
         (by norm_num) le_rfl h4b.1 h4b.2 h4b.1 h4b.2 (by norm_num) le_rfl ht.1 ht.2 h6.1 h6.2
     have hu : 0 < upsX 6.3504 4 x6 := upsX_pos_box h4b h6
     have hdx6 : 0 < dx6 6.3504 4 4 6.3504 t x6 := by
@@ -576,7 +573,7 @@ private theorem qArg_pin_x6 {x6 : ℝ} (h6 : 4 ≤ x6 ∧ x6 ≤ 6.3504) :
           Real.sqrt (4 * 6.3504 * deltaX 6.3504 4 4 6.3504 4 t))) ?_ ?_
   · intro t ht
     have hd : (128 : ℝ) ≤ deltaX 6.3504 4 4 6.3504 4 t :=
-      C549StmtBridge.deltaX_ge_128 6.3504 4 4 6.3504 4 t
+      C549Bridge.deltaX_ge_128 6.3504 4 4 6.3504 4 t
         (by norm_num) le_rfl h4b.1 h4b.2 h4b.1 h4b.2 (by norm_num) le_rfl h4b.1 h4b.2 ht.1 ht.2
     have h4pos : 0 < 4 * 6.3504 * deltaX 6.3504 4 4 6.3504 4 t := by linarith
     have hf : HasDerivAt (fun s => 4 * 6.3504 * deltaX 6.3504 4 4 6.3504 4 s)
@@ -613,7 +610,7 @@ private theorem qArg_pin_x6 {x6 : ℝ} (h6 : 4 ≤ x6 ∧ x6 ≤ 6.3504) :
     rw [hnum]
   · intro t ht
     have hd : (128 : ℝ) ≤ deltaX 6.3504 4 4 6.3504 4 t :=
-      C549StmtBridge.deltaX_ge_128 6.3504 4 4 6.3504 4 t
+      C549Bridge.deltaX_ge_128 6.3504 4 4 6.3504 4 t
         (by norm_num) le_rfl h4b.1 h4b.2 h4b.1 h4b.2 (by norm_num) le_rfl h4b.1 h4b.2 ht.1 ht.2
     have hu : 0 < upsX 6.3504 4 4 := upsX_pos_box h4b h4b
     have hdx5 : 0 < deltaX5 6.3504 4 4 6.3504 4 t := by
@@ -656,8 +653,8 @@ private theorem corner_dih_lt :
       by norm_num]
 
 /-- **C549 G5 full-box leaf positivity**: the `hleaf` input of
-`C549StmtBridge.c549_bank_bridge` / `c549_bank_bridge_089`. -/
-theorem hleaf549 : ∀ x, C549StmtBridge.xBoxMem x → 0 < C549StmtBridge.F549 x := by
+`C549Bridge.c549_bank_bridge` / `c549_bank_bridge_089`. -/
+theorem hleaf549 : ∀ x, C549Bridge.xBoxMem x → 0 < C549Bridge.F549 x := by
   intro x hx
   have h0 := hx 0; have h1 := hx 1; have h2 := hx 2
   have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
@@ -673,14 +670,11 @@ theorem hleaf549 : ∀ x, C549StmtBridge.xBoxMem x → 0 < C549StmtBridge.F549 x
   have hatan : Real.arctan (qArg (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)) <
       Real.arctan ((667 : ℝ) / 2000) :=
     Real.arctan_strictMono hq
-  unfold C549StmtBridge.F549 C549StmtBridge.dihAtn
+  unfold C549Bridge.F549 C549Bridge.dihAtn
   change 0 < (1893 : ℝ) / 1000 -
     (Real.pi / 2 + Real.arctan (qArg (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)))
   linarith [corner_dih_lt]
 
 #print axioms hleaf549
 
-end Close
-end C549G5
-end NLI6
-end Kepler.Text.TaylorSecond
+end Kepler.Nli.Slim.C549Close

@@ -28,8 +28,12 @@ private theorem ox_eq_Q (lm1 lm4 : Bool) (cB cA cBb cC : QR) (rB rA rBb rC y1 y2
     (hBb : (qrToQ cBb : ℝ) = rBb) (hC : (qrToQ cC : ℝ) = rC)
     (hpos : 0 < oxGenFCfg ⟨false, false, vec6 lm1 true true lm4 true true, cB, cA, cBb, cC⟩ (vec6 y1 y2 y3 y4 y5 y6)) :
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + rB * dihY y1 y2 y3 y4 y5 y6 + rA * y1 + rBb * (y2 + y3 + y5 + y6) + rC > 0 := by
+  have hB' : ((((cB.n : ℚ) / ((cB.d : ℚ) + 1) : ℚ) : ℝ)) = rB := hB
+  have hA' : ((((cA.n : ℚ) / ((cA.d : ℚ) + 1) : ℚ) : ℝ)) = rA := hA
+  have hBb' : ((((cBb.n : ℚ) / ((cBb.d : ℚ) + 1) : ℚ) : ℝ)) = rBb := hBb
+  have hC' : ((((cC.n : ℚ) / ((cC.d : ℚ) + 1) : ℚ) : ℝ)) = rC := hC
   unfold oxGenFCfg oxGenF at hpos
-  simp only [vec6, Bool.false_eq_true, ↓reduceIte, one_mul, zero_mul, add_zero, hB, hA, hBb, hC] at hpos
+  simp only [vec6, Bool.false_eq_true, ↓reduceIte, one_mul, zero_mul, add_zero, hB', hA', hBb', hC'] at hpos
   exact hpos
 
 private theorem ox_eq_H (lm1 lm4 : Bool) (cB cA cBb cC : QR) (rB rA rBb rC y1 y2 y3 y4 y5 y6 : ℝ)
@@ -37,8 +41,12 @@ private theorem ox_eq_H (lm1 lm4 : Bool) (cB cA cBb cC : QR) (rB rA rBb rC y1 y2
     (hBb : (qrToQ cBb : ℝ) = rBb) (hC : (qrToQ cC : ℝ) = rC)
     (hpos : 0 < oxGenFCfg ⟨true, true, vec6 lm1 true true lm4 true true, cB, cA, cBb, cC⟩ (vec6 y1 y2 y3 y4 y5 y6)) :
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + (bump (y1 / 2) - bump (y4 / 2)) + rB * dihY y1 y2 y3 y4 y5 y6 + rA * y1 + rBb * (y2 + y3 + y5 + y6) + rC > 0 := by
+  have hB' : ((((cB.n : ℚ) / ((cB.d : ℚ) + 1) : ℚ) : ℝ)) = rB := hB
+  have hA' : ((((cA.n : ℚ) / ((cA.d : ℚ) + 1) : ℚ) : ℝ)) = rA := hA
+  have hBb' : ((((cBb.n : ℚ) / ((cBb.d : ℚ) + 1) : ℚ) : ℝ)) = rBb := hBb
+  have hC' : ((((cC.n : ℚ) / ((cC.d : ℚ) + 1) : ℚ) : ℝ)) = rC := hC
   unfold oxGenFCfg oxGenF at hpos
-  simp only [vec6, ↓reduceIte, one_mul, hB, hA, hBb, hC] at hpos
+  simp only [vec6, ↓reduceIte, one_mul, hB', hA', hBb', hC'] at hpos
   linarith
 
 private theorem ox_wing_mem {y : ℝ} (hl : (2 : ℝ) ≤ y) (hh : y ≤ 2 * hminus) :

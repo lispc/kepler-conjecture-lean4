@@ -140,7 +140,7 @@ theorem mainEstimate_7550003505_1_1_2_proved : mainEstimate_7550003505_1_1_2 := 
   by_cases hC4 : 2.34 ≤ y1 ∧ y2 ≤ 2.26 ∧ y3 ≤ 2.26
   · have hout6 : y3 ≤ 2.34 ∨ 2.26 ≤ y1 ∨ 2.26 ≤ y2 := Or.inl (by linarith [hC4.2.2])
     obtain ⟨ht6, he6⟩ := flatten_slot1_y6_outside_C6 h1 h2 h3 h4 h5 h6 h7 h8 (le_rfl : (3.01 : ℝ) ≤ 3.01) (by norm_num) h11 h12 hf5.2 hout6
-    rcases le_or_gt (0 : ℝ) (Kepler.Text.TaylorSecond.NLI6.LP829Family.targetP3d (y4 * y4) ((3.01 : ℝ) * 3.01) ((3.01 : ℝ) * 3.01) ![y1, y2, y3]) with hP4 | hP4
+    rcases le_or_gt (0 : ℝ) (Kepler.Nli.Has140.targetP3d (y4 * y4) ((3.01 : ℝ) * 3.01) ((3.01 : ℝ) * 3.01) ![y1, y2, y3]) with hP4 | hP4
     · obtain ⟨ht4, he4⟩ := flatten_slot1_y4_of_nonnegP h1 h2 h3 h4 h5 h6 h7 h8 (le_rfl : (3.01 : ℝ) ≤ 3.01) (by norm_num) (le_rfl : (3.01 : ℝ) ≤ 3.01) (by norm_num) he6 hP4
       exact close_both_lo (le_trans ht4 ht6) he4
     · obtain ⟨hpush, he3915, hD3915⟩ := push_slot1_y4_C4_negP hC4.1 h2 h3 hC4.2.1 h5 hC4.2.2 h7 h8 hP4
@@ -156,7 +156,7 @@ theorem mainEstimate_7550003505_1_1_2_proved : mainEstimate_7550003505_1_1_2 := 
     · -- Swap y1 <-> y3, y4 <-> y6 to map C6 onto C4!
       have he4' : 0 ≤ eulerAX_t11 (y3 * y3) (y2 * y2) (y1 * y1) (y6 * y6) ((3.01 : ℝ) * 3.01) ((3.01 : ℝ) * 3.01) := by
         rw [eulerAX_swap13]; exact he4
-      rcases le_or_gt (0 : ℝ) (Kepler.Text.TaylorSecond.NLI6.LP829Family.targetP3d (y6 * y6) ((3.01 : ℝ) * 3.01) ((3.01 : ℝ) * 3.01) ![y3, y2, y1]) with hP6 | hP6
+      rcases le_or_gt (0 : ℝ) (Kepler.Nli.Has140.targetP3d (y6 * y6) ((3.01 : ℝ) * 3.01) ((3.01 : ℝ) * 3.01) ![y3, y2, y1]) with hP6 | hP6
       · obtain ⟨ht6', he6'⟩ := flatten_slot1_y4_of_nonnegP h5 h6 h3 h4 h1 h2 h11 h12 (le_rfl : (3.01 : ℝ) ≤ 3.01) (by norm_num) (le_rfl : (3.01 : ℝ) ≤ 3.01) (by norm_num) he4' hP6
         rw [taum_swap13 y1 y2 y3 3.01 3.01 3.01, taum_swap13 y1 y2 y3 3.01 3.01 y6] at ht6'
         rw [eulerAX_swap13] at he6'
@@ -338,7 +338,7 @@ theorem mainEstimate_7550003505_1_2_2_proved : mainEstimate_7550003505_1_2_2 := 
       rw [← slotY_1lo y2 y3] at ht2 he2
       exact close_from_flat3 h1 h2 h3 h4 h5 h6 (by rw [slotY_1lo]) (by rw [slotY_1lo]; norm_num) e2.1 (le_trans e2.2.1 h10) e1.1 (le_trans e1.2.1 h12) ht2 he2 (by rw [slotD_1lo, r755D234_eq_1]) e1.2.2 e2.2.2 (strip_122_2)
   by_cases hC4 : 2.34 ≤ y1 ∧ y2 ≤ 2.26 ∧ y3 ≤ 2.26
-  · rcases le_or_gt (0 : ℝ) (Kepler.Text.TaylorSecond.NLI6.LP829Family.targetP3d (y4 * y4) ((3.01 : ℝ) * 3.01) ((3.01 : ℝ) * 3.01) ![y1, y2, y3]) with hP4 | hP4
+  · rcases le_or_gt (0 : ℝ) (Kepler.Nli.Has140.targetP3d (y4 * y4) ((3.01 : ℝ) * 3.01) ((3.01 : ℝ) * 3.01) ![y1, y2, y3]) with hP4 | hP4
     · obtain ⟨ht_s1, he_s1⟩ := flatten_slot1_y4_of_nonnegP h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 he0 hP4
       exact close_1lo ht_s1 he_s1
     · have hr6 := earLower_slot2_m1 h2 h4 h11 hde6_100
