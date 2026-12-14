@@ -1,21 +1,6 @@
 /-
-  PackingAuto25: port of `scripts/packing/OXLZLEZ3.hl` (Flyspeck chapter
-  HOL provenance: Merge_ineq.hl, Oxl_def.hl, scripts/packing/OXLZLEZ3.hl, sphere.hl
+Kepler.Text.PackingAuto25 — Thin re-export shim for the `OXLZLEZ` / 3q1h
+cell-cluster proof (`Kepler.Text.Packing.Ox3q1h.*`), replacing the legacy
+15,838-line `PackingAuto25/Part01..03` monoliths.
 -/
-
-import Kepler.Text.Polytope
-import Kepler.Text.PackingAuto2
-import Kepler.Text.PackingAuto3
-import Kepler.Text.PackingAuto4
-import Kepler.Text.PackingAuto18
-import Kepler.Text.PackingAuto21
-import Kepler.Text.PackingAuto24
-import Kepler.Text.SphereKit
-import Kepler.Statement
-import Mathlib
-import Kepler.Text.PackingAuto25.Part01
-import Kepler.Text.PackingAuto25.Part02
-import Kepler.Text.PackingAuto25.Part03
-
-set_option maxHeartbeats 5000000
-
+import Kepler.Text.Packing.Ox3q1h.RealModel

@@ -51,8 +51,6 @@ import Kepler.Text.Fan.GaussBonnet.SplitFanDiag
 -- Phase 5: planarity.hl:11439 起 yfan 连通/边界段（harness 批次 5）
 -- Phase 5: Conforming.hl 顶层定义层（conforming_* / N_FAN / f1_fan）
 import Kepler.Text.PolyAuto1
-import Kepler.Text.PolyAuto3
-import Kepler.Text.PolyAuto5
 import Kepler.Text.PolyAuto7
 -- Phase 4: 分支定界证书树（二分盒树 + covers/bb_sound，叶为内核 decide 的 checkPos）
 import Kepler.Interval.Cert
