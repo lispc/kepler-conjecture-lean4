@@ -11,7 +11,6 @@ Consolidates 19 worker-fragmented localization files (`JcajyduAqLeafW22c3a`,
 import Kepler.Text.AzimBridge
 import Kepler.Text.Fan.GaussBonnet.ConformingBridge
 import Kepler.Text.LocalAuto10
-import Kepler.Text.LocalAuto36
 import Kepler.Text.LocalAuto5
 import Kepler.Text.PackingAuto2
 import Kepler.Text.TameLp
@@ -467,6 +466,38 @@ theorem p22c2_vPrime_subset_sUnion {V : Set V3} {E : Set (Set V3)}
   exact Set.mem_sUnion.mpr
     ⟨{y, w}, ⟨y, w, rfl, hyE, hyw⟩, Set.mem_insert_iff.mpr (Or.inl rfl)⟩
 
+/-- Standalone no-isolated helper (inlined from retired `LocalAuto36.noIsolated_of_hsub_p36`). -/
+private theorem noIsolated_of_hsub_slice {V : Set V3} {E : Set (Set V3)}
+    (hfan : Fan.FAN 0 V E) (hsub : V ⊆ ⋃₀ E) : ∀ v ∈ V, ∃ w, {v, w} ∈ E := by
+  intro v hv
+  obtain ⟨e, heE, hev⟩ := Set.mem_sUnion.mp (hsub hv)
+  obtain ⟨hfin, h2⟩ := hfan.2.1 e heE
+  have hw : ∃ w ∈ hfin.toFinset, w ≠ v := by
+    by_contra hcon
+    push_neg at hcon
+    have hle : hfin.toFinset.card ≤ 1 :=
+      (Finset.card_le_card (fun x hx => Finset.mem_singleton.mpr (hcon x hx))).trans
+        (Finset.card_singleton v).le
+    omega
+  obtain ⟨w, hws, hwv⟩ := hw
+  have hwe : w ∈ e := hfin.mem_toFinset.mp hws
+  have hsubVW : ({v, w} : Set V3) ⊆ e := by
+    intro x hx
+    rcases Set.mem_insert_iff.mp hx with rfl | hx
+    · exact hev
+    · rw [Set.mem_singleton_iff.mp hx]; exact hwe
+  have hncVW : ({v, w} : Set V3).ncard = 2 := by
+    rw [Set.ncard_insert_of_notMem (a := v) (s := {w})
+      (fun hm => hwv (Set.mem_singleton_iff.mp hm).symm), Set.ncard_singleton]
+  have hncE : e.ncard = 2 := by
+    rw [← hfin.coe_toFinset, Set.ncard_coe_finset]
+    omega
+  have hEq : ({v, w} : Set V3) = e :=
+    Set.eq_of_subset_of_ncard_le hsubVW (by omega) hfin
+  refine ⟨w, ?_⟩
+  rw [hEq]
+  exact heE
+
 /-- **消 `hno` 槽**：切片扇的 `dartsOfHyp_p3 (ePrime) (vPrime) = dart1OfFan`。 -/
 theorem p22c2_noSlot_slice {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) {H1 : Hypermap (V3 × V3)} (h1 : IsHypOn_p10 0 V E H1)
@@ -479,7 +510,7 @@ theorem p22c2_noSlot_slice {V : Set V3} {E : Set (Set V3)}
     IMP_FAN_V_PRIME_E_PRIME hfan
       ⟨H1, h1.1, h1.2.1, h1.2.2.1, h1.2.2.2, x, hxH1, hFF⟩
   exact hno_of_no_isolated
-    (noIsolated_of_hsub_p36 hfan' (p22c2_vPrime_subset_sUnion h1 hx hFF hfs))
+    (noIsolated_of_hsub_slice hfan' (p22c2_vPrime_subset_sUnion h1 hx hFF hfs))
 
 /-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22ciino

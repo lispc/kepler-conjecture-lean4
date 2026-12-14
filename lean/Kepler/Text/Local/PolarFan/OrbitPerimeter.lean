@@ -16,9 +16,6 @@ import Kepler.Text.LocalAuto1
 import Kepler.Text.PackingAuto5
 import Kepler.Text.AzimBridge
 import Kepler.Text.LocalAuto5
-import Kepler.Text.LocalAuto9
-import Kepler.Text.LocalAuto35
-import Kepler.Text.LocalAuto37
 import Kepler.Text.Local.AzimDihBridge
 import Mathlib
 
@@ -602,6 +599,38 @@ private theorem p12a_ne_zero_of_ncol {x y : V3} (h : ¬ Collinear3 (0:V3) x y) :
     rw [hset]
     exact collinear_pair ℝ (0:V3) x
 
+private theorem affGe_1_2_0_mem {v w y : V3} (hv : v ≠ (0:V3)) (hw : w ≠ (0:V3))
+    {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hy : y = a • v + b • w) :
+    y ∈ affGe ({0} : Set V3) {v, w} := by
+  by_cases hvw : v = w
+  · have hset_eq : ({v, w} : Set V3) = {v} := by rw [hvw]; simp
+    rw [hset_eq]
+    have hnotv : (0:V3) ∉ ({v} : Finset V3) := by simp [Ne.symm hv]
+    have hfin0 : (({0} : Set V3) ∪ {v} : Set V3).Finite := Set.Finite.union (by simp) (by simp)
+    have htf : hfin0.toFinset = ({0, v} : Finset V3) := by
+      ext u; simp [Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+    refine ⟨fun u => if u = v then a + b else 1 - (a + b), hfin0, ?_, ?_, ?_⟩
+    · rw [htf, Finset.sum_insert hnotv, Finset.sum_singleton]
+      simp [Ne.symm hv, hy, hvw, add_smul]
+    · intro u hu; simp only [Set.mem_singleton_iff] at hu; subst hu; simp; linarith
+    · rw [htf, Finset.sum_insert hnotv, Finset.sum_singleton]
+      simp [Ne.symm hv]
+  · have hnot0 : (0:V3) ∉ insert v ({w} : Finset V3) := by simp [Ne.symm hv, Ne.symm hw]
+    have hnotv : v ∉ ({w} : Finset V3) := by simp [hvw]
+    have hfin0 : (({0} : Set V3) ∪ {v, w} : Set V3).Finite := Set.Finite.union (by simp) (by simp)
+    have htf : hfin0.toFinset = ({0, v, w} : Finset V3) := by
+      ext u; simp [Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+    refine ⟨fun u => if u = v then a else if u = w then b else 1 - a - b, hfin0, ?_, ?_, ?_⟩
+    · rw [htf, Finset.sum_insert hnot0, Finset.sum_insert hnotv, Finset.sum_singleton]
+      simp [Ne.symm hv, Ne.symm hw, Ne.symm hvw, hy]
+    · intro u hu
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hu
+      rcases hu with rfl | rfl
+      · simp [ha]
+      · simp [Ne.symm hvw, hb]
+    · rw [htf, Finset.sum_insert hnot0, Finset.sum_insert hnotv, Finset.sum_singleton]
+      simp [Ne.symm hv, Ne.symm hw, Ne.symm hvw]
+
 theorem GENERIC_LOCAL_FAN_STRAIGHT_AFF_GE (u v w : V3)
     (h1 : ¬ Collinear3 (0 : V3) v u) (h2 : ¬ Collinear3 (0 : V3) v w)
     (hπ : azim (0 : V3) v w u = Real.pi)
@@ -629,11 +658,9 @@ theorem GENERIC_LOCAL_FAN_STRAIGHT_AFF_GE (u v w : V3)
     have h := hrep
     rw [h]
     simp only [smul_zero, zero_add]
-  rw [AFF_GE_1_2_0_p17 u w hu0 hw0]
-  simp only [Set.mem_setOf_eq]
   by_cases ht2 : 0 < t2
   · -- 好支：`v = (1/t2) • u + (−t3/t2) • w`，两系数为正
-    refine ⟨1 / t2, -(t3 / t2), by positivity, ?_, ?_⟩
+    refine affGe_1_2_0_mem hu0 hw0 (a := 1 / t2) (b := -(t3 / t2)) (by positivity) ?_ ?_
     · have : t3 / t2 < 0 := div_neg_of_neg_of_pos ht3 ht2
       linarith
     · rw [hrep', smul_add, smul_smul, smul_smul, add_assoc, ← add_smul,
@@ -646,9 +673,7 @@ theorem GENERIC_LOCAL_FAN_STRAIGHT_AFF_GE (u v w : V3)
     have hy_lt : t3 • u ∈ affLt ({0} : Set V3) ({u} : Set V3) :=
       p12a_smul_mem_affLt hu0 ht3
     have hy_ge : t3 • u ∈ affGe ({0} : Set V3) ({v, w} : Set V3) := by
-      rw [AFF_GE_1_2_0_p17 v w hv0 hw0]
-      simp only [Set.mem_setOf_eq]
-      refine ⟨t3 * t2, t3 * t3, ?_, ?_, ?_⟩
+      refine affGe_1_2_0_mem hv0 hw0 (a := t3 * t2) (b := t3 * t3) ?_ ?_ ?_
       · exact mul_nonneg_of_nonpos_of_nonpos ht3.le ht2le
       · exact mul_self_nonneg t3
       · rw [hrep', smul_add, smul_smul, smul_smul]

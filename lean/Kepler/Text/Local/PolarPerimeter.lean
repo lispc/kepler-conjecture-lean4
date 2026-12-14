@@ -1534,7 +1534,32 @@ theorem FAN_PERIMETER_LE_2PI {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3
             rw [show wedgeInFanGe_p2 d E = wedgeInFanGe_p3 d E from rfl,
               ← wedgeInFanGe_eq_wedgeInFanGe_p3 hfan (hsubFF hd)]
             exact (hcl.2 d hd).2
-        rw [CONVEX_LOFA_IMP_INANGLE_EQ_AZIM_p9 hcl2 x hx]
+        have h_inangle : interiorAngle1_p2 0 FF x = azimInFan_p2 (x, rhoNode1_p2 FF x) E := by
+          have hpro := LOCAL_FAN_RHO_NODE_PROS2 h2
+          have hdart : (x, rhoNode1_p2 FF x) ∈ FF := hpro.2 x hx
+          obtain ⟨vv, hvv, hrv⟩ := EXISTS_INVERSE_OF_V h2 hx
+          have hEE : EE_p2 x E = {rhoNode1_p2 FF x, vv} := LOFA_IMP_EE_TWO_ELMS h2 hvv hrv
+          have hcyc : azimCycle_p2 (EE_p2 x E) 0 x (rhoNode1_p2 FF x) = vv := by
+            rw [hEE]
+            exact AZIM_CYCLE_TWO_POINT_SET (rhoNode1_p2 FF x) vv 0 x
+          have hinj : Set.InjOn (rhoNode1_p2 FF) V :=
+            (SELF_CYCLIC_IMP_BIJ (rhoNode1_p2 FF) V
+              (fun y hy => (LOCAL_FAN_ORBIT_MAP_V h2 hy).symm)).2.1
+          have hpre : (vv, x) ∈ FF := by rw [← hrv]; exact hpro.2 vv hvv
+          have hivs : ivsRhoNode1_p2 FF x = vv := by
+            refine RHO_NODE_INVERSE_POINT hpre fun ww hw => ?_
+            have hx' : x = rhoNode1_p2 FF ww :=
+              congrArg Prod.snd (hpro.1 (ww, x) hw)
+            exact hinj (LOCAL_FAN_IMP_IN_V2 h2 hw).1 hvv (hx'.symm.trans hrv.symm)
+          show azim 0 x (rhoNode1_p2 FF x) (ivsRhoNode1_p2 FF x)
+              = azimInFan_p2 (x, rhoNode1_p2 FF x) E
+          rw [hivs]
+          have h2a : azimInFan_p2 (x, rhoNode1_p2 FF x) E
+              = azim 0 x (rhoNode1_p2 FF x) vv := by
+            rw [LOFA_DETERMINE_AZIM_IN_FA h2 hdart]
+            exact congrArg (azim 0 (x, rhoNode1_p2 FF x).1 (x, rhoNode1_p2 FF x).2) hcyc
+          rw [h2a]
+        rw [h_inangle]
         exact (hcl2.2 (x, rhoNode1_p2 FF x) ((LOCAL_FAN_RHO_NODE_PROS h2).1 x hx)).1
       have hivsV : ivsRhoNode1_p2 FF x ∈ V := IVS_RHO_NODE1_IN_V hcl.1 hedge x hx
       have hcop : Coplanar ({(0 : V3), x, rhoNode1_p2 FF x, ivsRhoNode1_p2 FF x} : Set V3) := by

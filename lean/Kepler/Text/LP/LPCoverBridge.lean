@@ -59,7 +59,7 @@
 import Kepler.Text.LP.LPRecipeG5Bridge
 import Kepler.Text.LP.LPSchema
 import Kepler.TextCapstone
-import Kepler.Text.LocalAuto16
+import Kepler.Text.Local.LpMainEstimate
 import Kepler.Assembly.GoodListDefs
 
 set_option maxHeartbeats 1000000

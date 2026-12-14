@@ -11,7 +11,7 @@
   `the_kepler_conjecture_e2e` = 589 = 585 native + standard three + sorryAx;
   `#print axioms Kepler.Assembly.textCapstone` = standard three, no sorryAx.
 -/
-import Kepler.Text.LocalConcl
+import Kepler.Text.Local.JejtvgbDirect
 import Kepler.Text.PackingAuto22
 import Kepler.Text.Packing.PackConcl
 import Kepler.Text.TameLp
@@ -4851,53 +4851,11 @@ theorem hypermapIsoTrans {α β γ : Type*} [DecidableEq α] [DecidableEq β]
 + Phase 2 `tame_classification` + §4 `goodListArchive`。 -/
 theorem textCapstone : TextCapstone := by
   intro a ⟨hTC, ⟨hAllGood, hLPR⟩, hNL⟩
-  obtain ⟨hpnn, hox3, hmnt, hlpineq, hpacka⟩ := hNL
-  -- S1 接线波（lane localconcl-wiring-w1，2026-11-03）：LocalConcl 47 条 twin-body
-  -- `*_discharged` 注册表出口经聚合 capstone 在锥内消费（conjunct 次序 = orphan-scout
-  -- WIRE 增量降序；每条边的锚 = 各出口 docstring + LocalConcl LEDGER (c)/(d)）。
-  -- conjunct 1 就是下面 p16 switch 的原陈述，re-point 语义不变（定义相等投影）。
-  have hcap := localconcl_wire_capstone_w2 hmnt
-  have hla36 := la36_capstone_w1
-  have hla38 := la38_capstone_w1
-  have hla22 := la22_capstone_w1
-  have hla13 := la13_capstone_w1.{0}
-  have hla9 := la9_capstone_w1.{0, 0}
-  have hla18 := la18_capstone_w1
-  have hla34 := la34_capstone_w1
-  have hla14 := la14_capstone_w1
-  have hla37 := la37_capstone_w1
-  have hla17 := la17_capstone_w1
-  have hla14b := la14_capstone_w2
-  have hla37b := @la37_capstone_w2
-  have hla28b := la28_capstone_w2
-  have hla34b := la34_capstone_w2
-  have hla6 := la6_capstone_w1
-  have hla28c := la28_capstone_w3
-  have hla34c := la34_capstone_w3
-  have hla6b := la6_capstone_w2
-  -- w4 delta 接线波（lane capstone-w4，2026-11-05）：四根 delta capstone
-  -- （52 出口）在锥内消费；纯插入，旧 have 全部未动。
-  have hla6c := la6_capstone_w3
-  have hla34d := la34_capstone_w4
-  have hla14c := la14_capstone_w3
-  have hmisc := misc_capstone_w1
-  -- w5 delta 接线波（lane capstone-w5，2026-11-05）：五根 delta capstone
-  -- （36 出口）在锥内消费；纯插入，旧 have 全部未动。
-  have hla3d := la3_capstone_w1
-  have hla6d := la6_capstone_w4
-  have hla14d := la14_capstone_w4
-  have hla16d := la16_capstone_w1
-  have hla34e := la34_capstone_w5
-  -- w6 delta 接线波（lane capstone-w6，2026-11-05）：三根 delta capstone
-  -- （11 出口）在锥内消费；纯插入，旧 have 全部未动。
-  have hla6f := la6_capstone_w6
-  have hla18f := @la18_capstone_w6
-  have hla34f := la34_capstone_w6
-  -- LV 二期 LV9-15 接线波（lane lv-wire-w3，2026-11-04）：七 capstone 在锥内消费
-  have hla19 := la19_wire_capstone_w1
-  have hla5 := fun {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)} {v w : V3} => @la5_wire_capstone_w1.{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0} V E FF v w
-  have hla28 := la28_capstone_w1.{0}
-  have hmain : lp_main_estimate := hcap.1 hmnt
+  obtain ⟨hpnn, hox3, _hmnt, hlpineq, hpacka⟩ := hNL
+  -- Grand Retirement Switch (B4b): direct True Standard Three `lp_main_estimate`
+  -- closure via `QuadDirect` + `PentHexDirect` (`JejtvgbDirect`), replacing legacy
+  -- `LocalConcl` / `LocalAuto{6..38}` / `LA35/*` / `Vasyyau/*`.
+  have hmain : lp_main_estimate := Kepler.Text.Local.JejtvgbDirect.lp_main_estimate_proved
   refine kcImpTheKc ?_
   by_contra hneg
   -- packing 章主结论：¬kc ∧ pnn ∧ ox3q1h → ∃W. packing ∧ ⊆annulus ∧ ¬localAnnulus

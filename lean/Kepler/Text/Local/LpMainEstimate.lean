@@ -1,0 +1,20 @@
+/-
+Kepler.Text.Local.LpMainEstimate — Standalone definition of `lp_main_estimate`.
+
+Extracted verbatim from legacy `LocalAuto16.lean:503` so `TameLp`, `LPCoverBridge`,
+and `JejtvgbDirect` share the exact `Kepler.Text.lp_main_estimate` definition
+without importing legacy `LocalAuto{6..38}` or loading `QuadDirect`/`PentHexDirect`
+shards into `TameLp`.
+-/
+import Kepler.Text.LocalAuto1
+
+namespace Kepler.Text
+
+/-- HOL `lp_main_estimate` (`JEJTVGB.hl:232`, `new_definition` of the
+`JEJTVGB_concl` conjunction). -/
+def lp_main_estimate : Prop := JEJTVGB_concl
+
+theorem JEJTVGB_assume_v39_iff_lp_main_estimate :
+    JEJTVGB_assume_v39 ↔ lp_main_estimate := Iff.rfl
+
+end Kepler.Text

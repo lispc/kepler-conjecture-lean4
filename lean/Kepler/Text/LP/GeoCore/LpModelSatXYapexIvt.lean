@@ -42,7 +42,7 @@
 
   Trust: no axiom / sorry / admit / native_decide.
 -/
-import Kepler.Text.LocalAuto11
+import Kepler.Text.Local.LegacyUtilsCompat
 
 set_option maxHeartbeats 2000000
 

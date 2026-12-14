@@ -9,7 +9,8 @@ import Kepler.Assembly.GoodListDefs
 import Kepler.Text.TopologyFan
 import Kepler.Text.PackingAuto2
 import Kepler.Text.LocalAuto2
-import Kepler.Text.LocalAuto16
+import Kepler.Text.AzimBridge
+import Kepler.Text.Local.LpMainEstimate
 import Kepler.Geom.AzimLemmas
 import Kepler.Text.Fan.GaussBonnet.ConformingBridge
 import Kepler.Text.ContraFan

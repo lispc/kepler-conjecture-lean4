@@ -28,8 +28,7 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 import Kepler.Text.SphereKit
 import Kepler.Text.Gamma4Deriv2
 import Kepler.Text.Gamma4Val
-import Kepler.Text.LocalAuto19
-import Kepler.Text.LocalAuto22
+import Kepler.Text.Local.LegacyUtilsCompat
 import Kepler.Text.PackingAuto2
 import Kepler.Nli.Slim.C549Bridge
 
@@ -577,7 +576,7 @@ theorem taum_rot2 (y1 y2 y3 y4 y5 y6 : ℝ) :
 theorem taumCombo_wing (a y1 y2 y3 y4 y5 y6 : ℝ) :
     taum y1 y2 y3 y4 y5 y6 + a * dihY y1 y2 y3 y4 y5 y6
       = taum y1 y3 y2 y4 y6 y5 + a * dihY y1 y3 y2 y4 y6 y5 := by
-  rw [dihY_swap23, (taum_sym2 y1 y2 y3 y4 y5 y6).2]
+  rw [dihY_swap23, (taum_sym_cases2_p19 y1 y2 y3 y4 y5 y6).2.1]
 
 /-! ## 5. Box helpers and MVT -/
 

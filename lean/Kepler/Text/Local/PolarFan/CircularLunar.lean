@@ -134,6 +134,166 @@ private theorem p9w_azim_zero_render {ax a x : V3} (ha0 : a ≠ (0:V3))
     ((azim_eq_zero_iff_alt (v0 := (0:V3)) (v1 := ax) (w := a) (x := x) hnc hncx).mp h)
   exact ⟨e, c, hc, by rw [he]; exact add_comm _ _⟩
 
+/-- Exact `ℝ³` vector identity:
+`(a · a)((b × c) · d) - ((b × c) · a)(a · d) = (a · b)((a × c) · d) - (a · c)((a × b) · d)`. -/
+private theorem dot_cross_ortho_id (a b c d : Fin 3 → ℝ) :
+    (a ⬝ᵥ a) * (crossProduct b c ⬝ᵥ d) - (crossProduct b c ⬝ᵥ a) * (a ⬝ᵥ d) =
+      (a ⬝ᵥ b) * (crossProduct a c ⬝ᵥ d) - (a ⬝ᵥ c) * (crossProduct a b ⬝ᵥ d) := by
+  simp [dotProduct, cross_apply, Fin.sum_univ_three]
+  ring
+
+/-- Standalone planar KCHMAMG core (decoupled from retired `LA35/KchmamgAsm`):
+given a `localFan_p2` whose vertices lie in a plane `P` through `0`, produces
+a normal axis `e ⊥ P` with `cyclicSet_p3 V 0 e` and `azim 0 e v (ρ v) = arcV 0 v (ρ v) < π`. -/
+private theorem kchmamg_of_planar {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
+    (h2 : localFan_p2 V E FF)
+    (hplane : ∃ P : Set V3,
+      (∃ u v w : V3, ¬ Collinear ℝ ({u, v, w} : Set V3) ∧
+        P = affineSpan ℝ ({u, v, w} : Set V3)) ∧ (0:V3) ∈ P ∧ V ⊆ P) :
+    ∃ A : Set V3,
+      (∃ u v w : V3, ¬ Collinear ℝ ({u, v, w} : Set V3) ∧
+        A = affineSpan ℝ ({u, v, w} : Set V3)) ∧
+      (0 : V3) ∈ A ∧ V ⊆ A ∧
+      ∃ e : V3,
+        (∀ x ∈ A, ((e : V3) : Fin 3 → ℝ) ⬝ᵥ ((x : V3) : Fin 3 → ℝ) = 0) ∧
+        cyclicSet_p3 V 0 e ∧
+        ∀ v ∈ V,
+          azimCycle_p2 V 0 e v = rhoNode1_p2 FF v ∧
+            azim 0 e v (rhoNode1_p2 FF v) = dihV 0 e v (rhoNode1_p2 FF v) ∧
+            azim 0 e v (rhoNode1_p2 FF v) = arcV 0 v (rhoNode1_p2 FF v) ∧
+            azim 0 e v (rhoNode1_p2 FF v) < Real.pi := by
+  obtain ⟨P, ⟨uP, vP, wP, hncP, hdefP⟩, h0P, hVP⟩ := hplane
+  have hP2 : plane_p2 P := ⟨uP, vP, wP, hncP, hdefP⟩
+  have ⟨H, _, _, _, _, _, ⟨z0, _, hFFz⟩, _⟩ := h2
+  have hd0 : z0 ∈ FF := by rw [hFFz]; exact ⟨0, rfl⟩
+  set p : V3 := z0.1
+  have hp : p ∈ V := (WRGCVDR_BIJ h2).1 hd0
+  set q : V3 := rhoNode1_p2 FF p
+  have hq : q ∈ V := LOFA_IN_V_SO_DO_RHO_NODE_V h2 hp
+  have hnc : ¬ Collinear ℝ ({(0:V3), p, q} : Set V3) := LOCAL_FAN_CHARACTER_OF_RHO_NODE2 h2 hp
+  set e : V3 := WithLp.toLp 2 (crossProduct ((p : V3) : Fin 3 → ℝ) ((q : V3) : Fin 3 → ℝ))
+  have hecoe : ((e : V3) : Fin 3 → ℝ) = crossProduct ((p : V3) : Fin 3 → ℝ) ((q : V3) : Fin 3 → ℝ) := rfl
+  have hne0 : e ≠ 0 := by
+    intro hcon
+    exact hnc (COLLINEAR_CROSS_0.mpr (by simpa [sub_zero, e] using hcon))
+  have h2e : (0:ℝ) < ((e : V3) : Fin 3 → ℝ) ⬝ᵥ ((e : V3) : Fin 3 → ℝ) := by
+    have hn : (0:ℝ) < ‖e‖ := norm_pos_iff.mpr hne0
+    have h2' : (0:ℝ) < ‖e‖ ^ 2 := by positivity
+    rwa [norm_sq_eq_dot, p7w_dot_coe] at h2'
+  -- Normal vector to plane P = affineSpan ℝ {uP, vP, wP}
+  set n : Fin 3 → ℝ := crossProduct ((vP - uP : V3) : Fin 3 → ℝ) ((wP - uP : V3) : Fin 3 → ℝ)
+  have hn0 : n ≠ 0 := by
+    intro hcon
+    have h0 : (WithLp.toLp 2 n : V3) = 0 := by rw [hcon]; rfl
+    exact hncP (COLLINEAR_CROSS_0.mpr h0)
+  have hnn : (0:ℝ) < n ⬝ᵥ n := by
+    have hne_lp : (WithLp.toLp 2 n : V3) ≠ 0 := fun h => hn0 (congrArg (fun x : V3 => (x : Fin 3 → ℝ)) h)
+    have hn' : (0:ℝ) < ‖(WithLp.toLp 2 n : V3)‖ ^ 2 := by
+      have := norm_pos_iff.mpr hne_lp; positivity
+    rwa [norm_sq_eq_dot, p7w_dot_coe] at hn'
+  -- Every point x ∈ P satisfies n ⬝ᵥ (x - uP) = 0, hence (since 0 ∈ P) n ⬝ᵥ x = 0
+  have hn_sub : ∀ x ∈ P, n ⬝ᵥ ((x - uP : V3) : Fin 3 → ℝ) = 0 := by
+    let f : V3 →ₗ[ℝ] ℝ :=
+      { toFun := fun y => n ⬝ᵥ ((y : V3) : Fin 3 → ℝ)
+        map_add' := fun a b => dotProduct_add _ _ _
+        map_smul' := fun c a => by simp [dotProduct_smul] }
+    let S : AffineSubspace ℝ V3 := AffineSubspace.mk' uP (LinearMap.ker f)
+    have hsubS : affineSpan ℝ ({uP, vP, wP} : Set V3) ≤ S := by
+      rw [affineSpan_le]
+      intro y hy
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+      change f (y -ᵥ uP) = 0
+      rcases hy with hy | hy | hy
+      · rw [hy]; simp [f, n]
+      · rw [hy]; show n ⬝ᵥ ((vP - uP : V3) : Fin 3 → ℝ) = 0
+        exact (dotProduct_comm _ _).trans (dot_self_cross _ _)
+      · rw [hy]; show n ⬝ᵥ ((wP - uP : V3) : Fin 3 → ℝ) = 0
+        exact (dotProduct_comm _ _).trans (dot_cross_self _ _)
+    intro x hx
+    rw [hdefP] at hx
+    exact hsubS hx
+  have hn_zero : ∀ x ∈ P, n ⬝ᵥ ((x : V3) : Fin 3 → ℝ) = 0 := by
+    intro x hx
+    have h1 := hn_sub x hx
+    have h0 := hn_sub 0 h0P
+    have h1' : n ⬝ᵥ ((x : V3) : Fin 3 → ℝ) - n ⬝ᵥ ((uP : V3) : Fin 3 → ℝ) = 0 := by
+      simpa [coe_subP, dotProduct_sub] using h1
+    have h0' : -(n ⬝ᵥ ((uP : V3) : Fin 3 → ℝ)) = 0 := by
+      simpa [coe_subP, coe_zeroV, dotProduct_sub] using h0
+    linarith
+  have hdotA : ∀ x ∈ P, ((e : V3) : Fin 3 → ℝ) ⬝ᵥ ((x : V3) : Fin 3 → ℝ) = 0 := by
+    intro x hx
+    have hnp := hn_zero p (hVP hp)
+    have hnq := hn_zero q (hVP hq)
+    have hnx := hn_zero x hx
+    have hid := dot_cross_ortho_id n ((p : V3) : Fin 3 → ℝ) ((q : V3) : Fin 3 → ℝ) ((x : V3) : Fin 3 → ℝ)
+    rw [hnp, hnq, hnx] at hid
+    simp only [zero_mul, mul_zero, sub_zero] at hid
+    exact (mul_eq_zero.mp hid).resolve_left (ne_of_gt hnn)
+  have hVset : {(rhoNode1_p2 FF)^[n0] p | n0 < V.ncard} = V :=
+    LOOP_SET_DETER_FIRTS_ELMS (f := rhoNode1_p2 FF) (V := V)
+      (fun y hy => LOCAL_FAN_ORBIT_MAP_V h2 hy) p hp
+  have hiterC : (rhoNode1_p2 FF)^[V.ncard] p ∈ V :=
+    LOCAL_FAN_ORBIT_MAP_VITER h2 hp _
+  have hUinsert : {(rhoNode1_p2 FF)^[n0] p | n0 ≤ V.ncard}
+      = insert ((rhoNode1_p2 FF)^[V.ncard] p)
+        {(rhoNode1_p2 FF)^[n0] p | n0 < V.ncard} := by
+    ext z
+    simp only [Set.mem_setOf_eq, Set.mem_insert_iff]
+    constructor
+    · rintro ⟨m, hm, rfl⟩
+      rcases Nat.lt_or_ge m V.ncard with h | h
+      · exact Or.inr ⟨m, h, rfl⟩
+      · exact Or.inl (by rw [show m = V.ncard by omega])
+    · rintro (hz | ⟨m, hm, hzn⟩)
+      · exact ⟨V.ncard, by omega, hz.symm⟩
+      · exact ⟨m, by omega, hzn⟩
+  have hU : {(rhoNode1_p2 FF)^[n0] p | n0 ≤ V.ncard} = V := by
+    rw [hUinsert, hVset, Set.insert_eq_of_mem hiterC]
+  obtain ⟨hcyc, hpos, hcycaz, -⟩ := KOMWBWC (v := p) (l := V.ncard) (U := V)
+    (P := P) (e := e) (ls := q) h2 hp hU hP2 h0P hVP rfl
+  refine ⟨P, ⟨uP, vP, wP, hncP, hdefP⟩, h0P, hVP, e, hdotA, hcyc, ?_⟩
+  intro z hzV
+  have hncE : ∀ y ∈ V, ¬ Collinear3 0 e y := by
+    intro y hy hc2
+    refine CYCLIC_SET_IMP_NOT_COLLINEAR hcyc y hy ?_
+    have hset : ({y, (0:V3), e} : Set V3) = {(0:V3), e, y} := by ext a; simp; tauto
+    show Collinear ℝ ({y, (0:V3), e} : Set V3)
+    rw [hset]; exact hc2
+  have hzV' : z ∈ {(rhoNode1_p2 FF)^[n0] p | n0 < V.ncard} := hVset.symm ▸ hzV
+  obtain ⟨m, hm, hzm⟩ := hzV'
+  have hrz : rhoNode1_p2 FF z = (rhoNode1_p2 FF)^[m + 1] p := by
+    rw [Function.iterate_succ_apply', ← hzm]
+  have hmix : 0 < (WithLp.toLp 2 (crossProduct ((e : V3) : Fin 3 → ℝ)
+      ((z : V3) : Fin 3 → ℝ)) : V3) ⬝ᵥ (rhoNode1_p2 FF z : V3) := by
+    show crossProduct ((e : V3) : Fin 3 → ℝ) ((z : V3) : Fin 3 → ℝ) ⬝ᵥ
+      ((rhoNode1_p2 FF z : V3) : Fin 3 → ℝ) > 0
+    have hcyc_dot : crossProduct ((e : V3) : Fin 3 → ℝ) ((z : V3) : Fin 3 → ℝ) ⬝ᵥ
+        ((rhoNode1_p2 FF z : V3) : Fin 3 → ℝ) =
+        crossProduct ((z : V3) : Fin 3 → ℝ) ((rhoNode1_p2 FF z : V3) : Fin 3 → ℝ) ⬝ᵥ
+        ((e : V3) : Fin 3 → ℝ) := by
+      simp [dotProduct, cross_apply, Fin.sum_univ_three]
+      ring
+    rw [hcyc_dot, hrz, ← hzm]
+    exact hpos m hm
+  have hpair := MIXED_PROD_POS_IMP_RANGE_AZIM (u := e) (v := z)
+    (w := rhoNode1_p2 FF z) (hncE z hzV)
+    (hncE _ (LOFA_IN_V_SO_DO_RHO_NODE_V h2 hzV)) hmix
+  refine ⟨hcycaz z m hzm.symm hm, ?_, ?_, hpair.2⟩
+  · exact azim_dihv_same (hncE z hzV)
+      (hncE _ (LOFA_IN_V_SO_DO_RHO_NODE_V h2 hzV)) hpair.2
+  · have hve' : ((z : V3) : Fin 3 → ℝ) ⬝ᵥ ((e : V3) : Fin 3 → ℝ) = 0 := by
+      rw [dotProduct_comm]; exact hdotA z (hVP hzV)
+    have hrve' : ((rhoNode1_p2 FF z : V3) : Fin 3 → ℝ) ⬝ᵥ ((e : V3) : Fin 3 → ℝ) = 0 := by
+      rw [dotProduct_comm]; exact hdotA _ (hVP (LOFA_IN_V_SO_DO_RHO_NODE_V h2 hzV))
+    rw [azim_dihv_same (hncE z hzV)
+        (hncE _ (LOFA_IN_V_SO_DO_RHO_NODE_V h2 hzV)) hpair.2]
+    unfold dihV
+    simp only [sub_zero, hve', hrve', zero_smul, sub_zero]
+    exact (WHEN_A_B_POS_ARCV_STABLE
+      (a := ((e : V3) : Fin 3 → ℝ) ⬝ᵥ ((e : V3) : Fin 3 → ℝ))
+      (b := ((e : V3) : Fin 3 → ℝ) ⬝ᵥ ((e : V3) : Fin 3 → ℝ)) h2e h2e).symm
+
 theorem FAN_PERIMETER_LE_2PI_OF_CIRCULAR_STRUCT {V : Set V3} {E : Set (Set V3)}
     {FF : Set (V3 × V3)} (hcl : ConvexLocalFan V E FF)
     (hed : ∀ v ∈ V, ∃ w, {v, w} ∈ E)
@@ -146,8 +306,7 @@ theorem FAN_PERIMETER_LE_2PI_OF_CIRCULAR_STRUCT {V : Set V3} {E : Set (Set V3)}
   have hcl' : LocalFan V E FF := ⟨hfanL, x0, hxd0, hFF0, hD, hee⟩
   have h2 : localFan_p2 V E FF := w6a_to_p2 hcl' hed
   have hEE2 : ∀ u ∈ V, (EE_p3 u E).ncard = 2 := fun u hu => hee u hu
-  obtain ⟨hint', A, hplaneA, h0A, hVA, e, heA, hcyc, hvc⟩ :=
-    KCHMAMG_thm_p35 ⟨hfanL, x0, hxd0, hFF0, hD, hee⟩ hEE2 hplane hint
+  obtain ⟨A, hplaneA, h0A, hVA, e, heA, hcyc, hvc⟩ := kchmamg_of_planar h2 hplane
   obtain ⟨uP, vP, wP, hncP, hdefP⟩ := hplaneA
   have hP2 : plane_p2 A := ⟨uP, vP, wP, hncP, hdefP⟩
   -- base vertex from a dart
