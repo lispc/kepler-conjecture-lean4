@@ -159,3 +159,7 @@ lean/Kepler/Nli/TskCell3/Shards/
 # B4b-Phase1 QuadDirect 3/4-gon JEJTVGB 零-Mathlib 生成分片（90 文件 / 14.9k 行 > 20 文件门槛，ADR-10）：
 # 生成器、425 KiB 紧凑种子与 sha256 清单在 codegen/quad_direct/；手写 8 模块保留 tracked。
 lean/Kepler/Text/Local/QuadDirect/Shards/
+
+# B4b-Phase2 PentHexDirect 5/6-gon JEJTVGB 零-Mathlib 生成分片（315 文件 / 61.1k 行 > 20 文件门槛，ADR-10）：
+# 生成器、C 求解器与 sha256 清单在 codegen/penthex_direct/；手写 22 模块保留 tracked。
+lean/Kepler/Text/Local/PentHexDirect/Shards/
