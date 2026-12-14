@@ -1,7 +1,7 @@
 import Kepler.Text.TameLp
 import Kepler.Nli.KcblrqcT0.T0Atoms  -- kc-t0-atoms-w1（2026-12-01）：切片② r=0 行 (0,3)/(1,3)/(2,2) 三原子真证接线
 import Kepler.Nli.Kc.AzimBridge  -- kc-geom-bridge-w1（2026-12-01）：切片①b/c azim 几何桥真证接线
-import Kepler.Text.TaylorSecond.NLI6.C5735387903.Root573  -- lp-5735-packed-close-w1（2026-12-08）：切片①a 5735387903 packed K2T 接线
+import Kepler.Nli.Backport3.Backport3PolyClose  -- backport3: 1-leaf 6D BernPoly replacing C5735387903
 import Kepler.Nli.Kc.BatchAPBridge  -- lp-batchA-close-w2（2026-12-09）：切片②③④ Batch A 8 条原子真证接线
 import Kepler.Nli.Kc.Q3Q4RowWiring  -- kc-16-q3-wiring-w1（2026-12-10）：10 条 Q3 r=0 行接线
 import Kepler.Nli.Kc.Q3Q4RowWiring2  -- kc-16-q3-wiring-w1（2026-12-10）：3 条 Q3 False 行接线
@@ -52,7 +52,7 @@ theorem nliKcblrqcAzimTriLo :
     y ∈ dartOfFan V (ESTD V) →
     (((hypermapOfFanTl V (ESTD V) hfan).face y).ncard = 3 →
         (0.852:ℝ) < azimDart V (ESTD V) y) :=
-  Kepler.Nli.Kc.kcAzimTriLo_of_lp573 Kepler.Text.TaylorSecond.NLI6.C5735387903.lp573_proved
+  Kepler.Nli.Kc.kcAzimTriLo_of_lp573 Kepler.Nli.Backport3.Backport3PolyClose.lpStmt_5735387903
 
 /-- 切片①b：三角面 azim 上界 ↔ 机器 ineq `5490182221`（ineq.hl:2722-2729；C549 族）。 -/
 theorem nliKcblrqcAzimTriHi :

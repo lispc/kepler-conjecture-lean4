@@ -9,7 +9,7 @@ Trust: True Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry
 import Kepler.Text.TaylorSecond.HminusTight18
 import Kepler.Nli.Banks.Rest.NliBanks3
 import Kepler.Nli.Banks.Rest.NliBanks8
-import Kepler.Text.TaylorCert.QitnpeaTermMergeTree
+import Kepler.Nli.Tier1Diet.W64b5b.W6Close
 import Kepler.Nli.RestCompact.CloseW0A1
 import Kepler.Nli.RestCompact.CloseW0B
 import Kepler.Nli.RestCompact.CloseW3
@@ -500,7 +500,7 @@ private theorem glfv_i4_1_wt1 (y1 y2 y3 y4 y5 y6 : ℝ)
         (by simp [bank_QITNPEA1lo]; exact h4l) (by simp [bank_QITNPEA1hi]; exact h4m) h5l h5h h6l h6h
       simp only [bankGenMid, show (1 : ℕ) = 1 from rfl, ↓reduceIte] at hq
       rcases hq with hF | hR; exact Or.inl (by linarith); exact Or.inr hR
-    · have hq := Kepler.Text.QitnpeaTermMerge.merge_bank_QITNPEA1_1_2 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h
+    · have hq := Kepler.Nli.Tier1Diet.W64b5b.nliRestQITNPEA1_1_2 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h
         (by simp [bank_QITNPEA1lo]; exact h3l) (by simp [bank_QITNPEA1hi]; exact h3m)
         (by simp [bank_QITNPEA1lo]; exact le_of_not_ge h4m) (by simp [bank_QITNPEA1hi]; exact h4h) h5l h5h h6l h6h
       simp only [bankGenMid, show (1 : ℕ) = 1 from rfl, show (2 : ℕ) ≠ 1 from by decide, ↓reduceIte] at hq

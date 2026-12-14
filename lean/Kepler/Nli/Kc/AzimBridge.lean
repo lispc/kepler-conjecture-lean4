@@ -1,7 +1,6 @@
 import Kepler.Text.TameLp
 import Kepler.Text.TaylorSecond.NLI6.C549G5.Close
-import Kepler.Text.TaylorSecond.NLI6.C2570626711.Root257
-import Kepler.Text.TaylorSecond.NLI6.C2570626711.StmtBridge257
+import Kepler.Nli.Tier1Diet.LpWhalesClose
 
 /-!
   Kepler/Nli/Kc/AzimBridge — lane `kc-geom-bridge-w1` (2026-12-01).
@@ -418,8 +417,7 @@ theorem kcAzimNontri :
   obtain ⟨h1, h2, h3, h4ge, h5, h6⟩ := contravening_nontri_box6 V hfan hc hy hgt3
   -- Step 1: pinned y4 = 2 * h0 bound from certified 2570626711
   have hbase : (1.15 : ℝ) < dihY ‖v‖ ‖w‖ ‖u‖ (2 * h0) (dist v u) (dist v w) :=
-    Kepler.Text.TaylorSecond.NLI6.C2570626711.bank_bridge_123
-      Kepler.Text.TaylorSecond.NLI6.C2570626711.hleaf257
+    Kepler.Nli.Tier1Diet.LpWhalesClose.LP2570626711_proved
       ‖v‖ ‖w‖ ‖u‖ (2 * h0) (dist v u) (dist v w)
       h1 h2 h3 ⟨le_refl _, le_refl _⟩ h5 h6
   -- Step 2: 0 < deltaY at pinned y4 = 2 * h0 (via deltaX_ge_128 on [4, 6.3504]^6)

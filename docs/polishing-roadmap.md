@@ -137,3 +137,22 @@
 | **5** | **B6a** | **`Packing` `OXLZLEZ` 4-Master Direct Wiring + `PackConcl`/`PA2` Shim Elimination + `PackingAuto21` Split** *(Marchal cells kept)* | **`−28k–36k`** | `−0.10 GiB` | `−0.15 h` | **GO** *(2–3w)* |
 
 Executing Tier 1 (`B3`+`B1`+`B2`+`B4a`+`B6a`) on top of Stage 1 + `StaticPeel` projects a **`~14–19 CPU·h` / `~1.8–2.5 GiB` `.olean` / `≤ 5–6 GB` peak RSS** end-state (`−170k–225k` additional LOC).
+
+---
+
+## 5. Post-Polish NLI Leaf-Count Leaderboard & Reduction Plan (`kepler2-nli-leaf-leaderboard-scout-w1`, 2026-12-14)
+
+> Full report & 229-row CSV: `~/c17_backup/lane_snapshots/kepler2-nli-leaf-leaderboard-scout-w1/{REPORT.md,leaderboard.csv}` (strict 0-Lean audit of the exact post-Stage-1 `Kepler.Final` graph).
+
+- **Active Post-Polish NLI Baseline**: **`83,062` certified eval leaves** (`+ 6,014` prune leaves, `1,488` algebraic `BernPoly`/`Bern2D` boxes) across **`1,136` shards**, **`40.84 CPU·h`** shard cold-build (`~43.5 CPU·h` incl. engines/closers), **`359.7 MiB`** shard `.olean`s.
+- **Pareto Concentration**: Top 10 = **`37.9%`** leaves (`37.8%` CPU) | Top 20 = **`53.0%`** leaves (`54.6%` CPU) | Top 50 = **`76.5%`** leaves (`79.1%` CPU).
+
+| Priority | ID | Optimization | Est. Leaf Reduction | Est. CPU·h Saved | Risk / Math |
+|---:|---|---|---:|---:|---|
+| **1** | **R1** | **Unified `flat56` Sweep + 18 Superseded-Import Trim**: prune 18 superseded umbrella imports (`−3,902` dead L / `−1.78 h`) + migrate remaining `L2+`/`K2`/`OxI` whales (`W5b` 7,022 L, `D3/D4` 4,388 L, `Ox4M Wing` 3,307 L, `T11Direct` 9,139 L) onto `FlatCore flat56` + `DualChol` | `−4,500` active *(+`3,902` dead)* | **`−12.5 h`** *(−30.6%)* | **Zero new math** |
+| **2** | **R2** | **Axis-B `S7` Tier-3 Pruning (+ `9251360200` check)**: drop 16 `DEAD_GLOBAL` + `TOP10_RARE` cuts (`5451229371` `3,079 L` 0-split free kill, `7761782916` `900 L`, `7043724150` `727 L`, etc.) at `+30 s` hLP cost | **`−8,476 to −9,487`** | **`−2.80 to −3.47 h`** | **Zero new math** *(pairs w/ B1!)* |
+| **3** | **R3** | **`0-sqrt` Polynomial / Monotone-Pin Fermat Engine (`#1, #2, #4, #5`)**: global 6D→3D/4D mono-pin (`7931` `2,677→~150 L`, `C1_std6` `3,413→~450 L`) + `0-sqrt` S-lemma `F_pc + α·G_poly` (`8248508703` `4,196→~800 L`) | **`−10,500 to −12,500`** | **`−4.2 h`** | Low *(live Python proto verified)* |
+| **4** | **R4** | **`Ox4M` `deg=5` `c0_0000` Upgrade (`#3` & `#9`)**: bump `Bern2DCore` `(3,3)→(5,5)` on `c0_0000` (`10.1×` tighter $L_\infty$, `2,355→~250 L`; paired w/ R1 `flat56` Wing cuts all 230 Ox `5.14 → ~1.0 h`) | **`−2,100`** | **`−0.85 h`** *(incr. to R1)* | Low *(live proto verified)* |
+| **5** | **R5** | **Parametric Masters Wave 2 (`LM1_LP829` + `RM6_Gamma4` + `Tsk`)**: unify 5 `LP829` siblings (`4,548→~1,200 L` w/ corner quad-form) + merge `5400790175a`/`FHBVYXZv2a` + `RIBCYXU`/`IYOUOBF` | **`−6,300`** | **`−2.1 h`** *(post-R1)* | Low–Med |
+
+**Combined R1–R5 Target**: Active NLI leaves **`83,062 → ~50,200` (`−39.6%`)**, shards **`1,136 → ~620` (`−45%`)**, cold NLI shard CPU **`40.84 → ~17.7 CPU·h` (`−56.7%`, `2.3×` faster)**! Combined with Tier 1 `B3+B1+B2`, the entire end-to-end Kepler cold build approaches **`~10–15 CPU·h`** (~2–3 hours wall on a laptop!).

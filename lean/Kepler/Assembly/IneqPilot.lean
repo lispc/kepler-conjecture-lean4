@@ -18,14 +18,13 @@
   量产评估见 DECISIONS/报告：本文件只含 1 条目的查表；993 条时
   if 链/Lookup 表的编译成本与清单不变量见试点报告。
 -/
-import Kepler.Interval.Cases.C3397113841
-import Kepler.Interval.Cases.C3397113841Glue
+import Kepler.Nli.Tier1Diet.IntervalPolyClose
 import Kepler.Text.PackingAuto2
 import Kepler.Text.SphereKit
 
 namespace Kepler.Assembly
 
-open Kepler.Text Kepler.Interval Kepler.Interval.Cases
+open Kepler.Text
 
 /-! ## 1. 语义命题（HOL 字面镜像）与闭合 -/
 
@@ -44,28 +43,8 @@ def ineqProp_3397113841 : Prop :=
 /-- **端点嵌入**（十进制原盒 ⊆ dyadic 外扩证书盒）+ 证书定理 + 粘合引理，
 闭合语义命题。端点验证全是 `norm_num` 量级：
 `2·h0 = 2.52 ≤ 2705829397·2⁻³⁰`、`225485783·2⁻²⁶ ≤ 3.36 ≤ 3607772529·2⁻³⁰`。 -/
-theorem ineq_3397113841 : ineqProp_3397113841 := by
-  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have h252 : (2 : ℝ) * h0 ≤ Dyadic.toReal ⟨2705829397, -30⟩ := by
-    rw [Dyadic.toReal_def]; norm_num [h0]
-  have h336l : Dyadic.toReal ⟨225485783, -26⟩ ≤ (3.36 : ℝ) := by
-    rw [Dyadic.toReal_def]; norm_num
-  have h336h : (3.36 : ℝ) ≤ Dyadic.toReal ⟨3607772529, -30⟩ := by
-    rw [Dyadic.toReal_def]; norm_num
-  have hlo : ∀ y : ℝ, 2 ≤ y → Dyadic.toReal ⟨2, 0⟩ ≤ y := fun y h => by
-    rw [Dyadic.toReal_int]; exact_mod_cast h
-  have hmem : boxMem C3397113841Box ![y1, y2, y3, y4, y5, y6] := by
-    intro i
-    fin_cases i
-    · exact ⟨hlo y1 h1l, le_trans h1h h252⟩
-    · exact ⟨hlo y2 h2l, le_trans h2h h252⟩
-    · exact ⟨hlo y3 h3l, le_trans h3h h252⟩
-    · exact ⟨le_trans h336l h4l, le_trans h4h h336h⟩
-    · exact ⟨hlo y5 h5l, le_trans h5h h252⟩
-    · exact ⟨hlo y6 h6l, le_trans h6h h252⟩
-  have hpos := C3397113841_pos ![y1, y2, y3, y4, y5, y6] hmem
-  rw [C3397113841_evalReal] at hpos
-  simpa using hpos
+theorem ineq_3397113841 : ineqProp_3397113841 :=
+  Kepler.Nli.Tier1Diet.IntervalPolyClose.ineq_3397113841_proved
 
 /-! ## 2. `CertifiedIneqHolds` 目标形态：按 id 查表展开 -/
 

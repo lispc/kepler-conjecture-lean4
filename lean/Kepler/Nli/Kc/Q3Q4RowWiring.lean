@@ -3,7 +3,7 @@ import Kepler.Nli.Kc.BatchAPBridge
 import Kepler.Nli.Kc.Tame9aSupply
 import Kepler.Nli.Kc.QuadIneqBridge
 import Kepler.Nli.Kc.Q3Q4PerDart
-import Kepler.Text.TaylorSecond.NLI6.C5735387903.Root573
+import Kepler.Nli.Backport3.Backport3PolyClose
 
 /-!
   Kepler/Nli/Kc/Q3Q4RowWiring — lane `kc-q3q4-bridge-w1` 阶段 K2（2026-12-10）。
@@ -121,7 +121,7 @@ theorem kcAtomAzPlo (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
   have hyd : y ∈ dartOfFan V (ESTD V) :=
     Set.mem_union_right _ (dartsTl_mem (node_mem_darts (kcH V hfan) hHd hy.1))
   exact le_of_lt (Kepler.Nli.Kc.kcAzimTriLo_of_lp573
-    Kepler.Text.TaylorSecond.NLI6.C5735387903.lp573_proved V hfan y hc hyd hy.2)
+    Kepler.Nli.Backport3.Backport3PolyClose.lpStmt_5735387903 V hfan y hc hyd hy.2)
 
 /-! ## §3 13 条 r=0 行的接线（冻结陈述形） -/
 

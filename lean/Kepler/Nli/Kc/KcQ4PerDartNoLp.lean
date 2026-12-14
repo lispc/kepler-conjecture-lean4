@@ -23,15 +23,10 @@
 import Kepler.Text.LP.GeoCore.LpGeoQuadSupply
 import Kepler.Text.LP.GeoCore.LpGeoD1Assembly
 import Kepler.Nli.Kc.Q3Q4PerDart
-import Kepler.Nli.WaveA.CJNTEFVP1Close
-import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root829
-import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root251
-import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root640
-import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root196
-import Kepler.Text.TaylorSecond.NLI6.LP829Family.Root672
-import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root325res
-import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root842res
-import Kepler.Nli.Engines.LpCompact.CloseW0
+import Kepler.Nli.Tier1Diet.IntervalClose
+import Kepler.Nli.Tier1Diet.LpWhalesClose
+import Kepler.Nli.Tier1Diet.W64b5b.W5bClose
+import Kepler.Nli.Backport3.W0Flat56Close
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -51,47 +46,47 @@ noncomputable section
 
 /-! ## §1 Proved LP facts needed by Q4 (`ineq119`) and `p3` (`4667071578`) -/
 
-/-- LP #126 `JNTEFVP 1`, proved in `WaveA.CJNT`. -/
+/-- LP #126 `JNTEFVP 1`, proved in `Tier1Diet.IntervalClose`. -/
 theorem kcFact126 : Kepler.Assembly.lpIneqStatement_126 :=
-  Kepler.Nli.WaveA.CJNT.cjnt_bridge_126 Kepler.Nli.WaveA.CJNT.cPos
+  Kepler.Nli.Tier1Diet.IntervalClose.nliLp_JNTEFVP_1_proved
 
-/-- LP #105 `8425800388`, proved in `LP829Res.Root842res`. -/
+/-- LP #105 `8425800388`, proved in `Tier1Diet.LpWhalesClose`. -/
 theorem kcFact105 : Kepler.Assembly.lpIneqStatement_105 :=
-  Kepler.Text.TaylorSecond.NLI6.LP829Res.lp842_proved
+  Kepler.Nli.Tier1Diet.LpWhalesClose.LP8425800388_proved
 
-/-- LP #104 `3253650737`, proved in `LP829Res.Root325res`. -/
+/-- LP #104 `3253650737`, proved in `Tier1Diet.LpWhalesClose`. -/
 theorem kcFact104 : Kepler.Assembly.lpIneqStatement_104 :=
-  Kepler.Text.TaylorSecond.NLI6.LP829Res.lp325_proved
+  Kepler.Nli.Tier1Diet.LpWhalesClose.LP3253650737_proved
 
-/-- LP #103 `6723997360`, proved in `LP829Family.Root672`. -/
+/-- LP #103 `6723997360`, proved in `Tier1Diet.W64b5b.W5bClose`. -/
 theorem kcFact103 : Kepler.Assembly.lpIneqStatement_103 :=
-  Kepler.Text.TaylorSecond.NLI6.LP829Family.lp672_proved
+  Kepler.Nli.Tier1Diet.W64b5b.lpStmt_6723997360
 
-/-- LP #102 `1968758929`, proved in `LP829Family.Root196`. -/
+/-- LP #102 `1968758929`, proved in `Tier1Diet.W64b5b.W5bClose`. -/
 theorem kcFact102 : Kepler.Assembly.lpIneqStatement_102 :=
-  Kepler.Text.TaylorSecond.NLI6.LP829Family.lp196_proved
+  Kepler.Nli.Tier1Diet.W64b5b.lpStmt_1968758929
 
-/-- LP #101 `6404645741`, proved in `LP829Family.Root640`. -/
+/-- LP #101 `6404645741`, proved in `Tier1Diet.W64b5b.W5bClose`. -/
 theorem kcFact101 : Kepler.Assembly.lpIneqStatement_101 :=
-  Kepler.Text.TaylorSecond.NLI6.LP829Family.lp640_proved
+  Kepler.Nli.Tier1Diet.W64b5b.lpStmt_6404645741
 
-/-- LP #100 `2513405547`, proved in `LP829Family.Root251`. -/
+/-- LP #100 `2513405547`, proved in `Tier1Diet.W64b5b.W5bClose`. -/
 theorem kcFact100 : Kepler.Assembly.lpIneqStatement_100 :=
-  Kepler.Text.TaylorSecond.NLI6.LP829Family.lp251_proved
+  Kepler.Nli.Tier1Diet.W64b5b.lpStmt_2513405547
 
-/-- LP #099 `8293089898`, proved in `LP829Family.Root829`. -/
+/-- LP #099 `8293089898`, proved in `Tier1Diet.W64b5b.W5bClose`. -/
 theorem kcFact099 : Kepler.Assembly.lpIneqStatement_099 :=
-  Kepler.Text.TaylorSecond.NLI6.LP829Family.lp829_proved
+  Kepler.Nli.Tier1Diet.W64b5b.lpStmt_8293089898
 
-/-- LP #098 `3862621143 side`, proved in `LpCompact.CloseW0`. -/
+/-- LP #098 `3862621143 side`, proved in `Backport3.W0Flat56Close`. -/
 theorem kcFact098 : Kepler.Assembly.lpIneqStatement_098 :=
-  Kepler.Nli.Engines.LpCompact.lpW0_3862621143_side
+  Kepler.Nli.Backport3.lpW0Flat56_3862621143_side
 
 /-- LP #086 `4667071578` (`p3`), wrapped as `CertifiedIneqHolds "4667071578"`. -/
 theorem kcP3Certified : Kepler.Assembly.CertifiedIneqHolds "4667071578" := by
   unfold Kepler.Assembly.CertifiedIneqHolds Kepler.Assembly.lpIneqProp
   rw [if_pos (by decide : "4667071578" ∈ Kepler.Assembly.lpIneqIds)]
-  exact Kepler.Nli.Engines.LpCompact.lpW0_4667071578
+  exact Kepler.Nli.Backport3.lpW0Flat56_4667071578
 
 /-! ## §2 `quad3862621143Revised` without `hlpineq` -/
 

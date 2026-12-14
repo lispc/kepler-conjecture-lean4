@@ -42,15 +42,9 @@
 -/
 import Kepler.Text.LP.GeoCore.LpGeoQuadSupply
 import Kepler.Text.LP.GeoCore.LpGeoD1Assembly
-import Kepler.Text.TaylorSecond.NLI6.LP829Res.RootGateres
-import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root607res
-import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root838res
-import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root989res
-import Kepler.Text.TaylorSecond.NLI6.LP542Res.StmtBridge
-import Kepler.Text.TaylorSecond.NLI6.Taum350B.StmtBridge
-import Kepler.Text.TaylorSecond.NLI6.Taum161.StmtBridge
-import Kepler.Text.TaylorSecond.NLI6.Taum260.StmtBridge
-import Kepler.Interval.Cases.C6184614449
+import Kepler.Nli.Tier1Diet.IntervalClose
+import Kepler.Nli.Tier1Diet.LpWhalesClose
+import Kepler.Nli.Tier1Diet.W64b5b.W5bClose
 
 set_option maxHeartbeats 2000000
 
@@ -64,91 +58,42 @@ open Kepler.Text.LP.GeoCore.Ineq106
 
 /-! ## §1 The 9 LP facts, bound from their proved modules -/
 
-/-- LP #122 `3287695934` (the y4' gate), proved in `RootGateres`. -/
+/-- LP #122 `3287695934` (the y4' gate), proved in `Tier1Diet.LpWhalesClose`. -/
 theorem kcFact122 : Kepler.Assembly.lpIneqStatement_122 :=
-  Kepler.Text.TaylorSecond.NLI6.LP829Res.lpGate_proved
+  Kepler.Nli.Tier1Diet.LpWhalesClose.LP3287695934_proved
 
-/-- LP #115 `6078657299`, proved in `Root607res`. -/
+/-- LP #115 `6078657299`, proved in `Tier1Diet.LpWhalesClose`. -/
 theorem kcFact115 : Kepler.Assembly.lpIneqStatement_115 :=
-  Kepler.Text.TaylorSecond.NLI6.LP829Res.lp607_proved
+  Kepler.Nli.Tier1Diet.LpWhalesClose.LP6078657299_proved
 
-/-- LP #114 `8384429938`, proved in `Root838res`. -/
+/-- LP #114 `8384429938`, proved in `Tier1Diet.LpWhalesClose`. -/
 theorem kcFact114 : Kepler.Assembly.lpIneqStatement_114 :=
-  Kepler.Text.TaylorSecond.NLI6.LP829Res.lp838_proved
+  Kepler.Nli.Tier1Diet.LpWhalesClose.LP8384429938_proved
 
-/-- LP #113 `9893763499`, proved in `Root989res`. -/
+/-- LP #113 `9893763499`, proved in `Tier1Diet.LpWhalesClose`. -/
 theorem kcFact113 : Kepler.Assembly.lpIneqStatement_113 :=
-  Kepler.Text.TaylorSecond.NLI6.LP829Res.lp989_proved
+  Kepler.Nli.Tier1Diet.LpWhalesClose.LP9893763499_proved
 
-/-- LP #112 `5429228381`, proved in `LP542Res`. -/
+/-- LP #112 `5429228381`, proved in `Tier1Diet.LpWhalesClose`. -/
 theorem kcFact112 : Kepler.Assembly.lpIneqStatement_112 :=
-  Kepler.Text.TaylorSecond.NLI6.LP542Res.lp542_proved
+  Kepler.Nli.Tier1Diet.LpWhalesClose.LP5429228381_proved
 
-/-- LP #111 `3508342905`, proved in `Taum350B`. -/
+/-- LP #111 `3508342905`, proved in `Tier1Diet.W64b5b.W5bClose`. -/
 theorem kcFact111 : Kepler.Assembly.lpIneqStatement_111 :=
-  Kepler.Text.TaylorSecond.NLI6.Taum350B.lpIneqStatement_111_proved
+  Kepler.Nli.Tier1Diet.W64b5b.lpStmt_3508342905
 
-/-- LP #109 `1611600345x`, proved in `Taum161`. -/
+/-- LP #109 `1611600345x`, proved in `Tier1Diet.LpWhalesClose`. -/
 theorem kcFact109 : Kepler.Assembly.lpIneqStatement_109 :=
-  Kepler.Text.TaylorSecond.NLI6.Taum161.lp161_proved
+  Kepler.Nli.Tier1Diet.LpWhalesClose.LP1611600345x_proved
 
-/-- LP #108 `2608321088x`, proved in `Taum260`. -/
+/-- LP #108 `2608321088x`, proved in `Tier1Diet.W64b5b.W5bClose`. -/
 theorem kcFact108 : Kepler.Assembly.lpIneqStatement_108 :=
-  Kepler.Text.TaylorSecond.NLI6.Taum260.lp260_proved
+  Kepler.Nli.Tier1Diet.W64b5b.lpStmt_2608321088x
 
-/-- `main_estimate_ineq.hl:1067` (`6184614449`) in curried form (same body as
-`Kepler.Assembly.nliT11_6184614449`, `Nli.lean:3877`, which cannot be
-imported here because `Nli.lean` imports `NliKcblrqcSplit`). -/
-private theorem kcMainEst000 :
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ,
-      (2 : ℝ) ≤ y1 → y1 ≤ (2 : ℝ) * h0 →
-      (2 : ℝ) ≤ y2 → y2 ≤ (2 : ℝ) * h0 →
-      (2 : ℝ) ≤ y3 → y3 ≤ (2 : ℝ) * h0 →
-      (3.3 : ℝ) ≤ y4 → y4 ≤ (4 : ℝ) * h0 →
-      (2 : ℝ) ≤ y5 → y5 ≤ (2 : ℝ) * h0 →
-      (2 : ℝ) ≤ y6 → y6 ≤ (2 : ℝ) * h0 →
-      (delta4Y y1 y2 y3 y4 y5 y6 < (0 : ℝ)) := by
-  intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have heval : ∀ ρ : Fin 6 → ℝ,
-      (Kepler.Interval.Cases.C6184614449Expr).evalReal ρ
-        = -(Kepler.Text.deltaX4 (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5)) := by
-    intro ρ
-    dsimp only [Kepler.Interval.Cases.C6184614449Expr, Kepler.Interval.IExpr.evalReal,
-      Kepler.Text.deltaX4]
-    simp only [Kepler.Interval.Dyadic.toReal_int]
-    ring
-  have h0v : (2 : ℝ) * Kepler.Text.h0 = (2.52 : ℝ) := by norm_num [Kepler.Text.h0]
-  have h0w : (4 : ℝ) * Kepler.Text.h0 = (5.04 : ℝ) := by norm_num [Kepler.Text.h0]
-  simp only [h0v] at h1l h1h h2l h2h h3l h3h h5l h5h h6l h6h
-  simp only [h0w] at h4l h4h
-  have hmem : Kepler.Interval.boxMem Kepler.Interval.Cases.C6184614449Box
-      ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] := by
-    intro i
-    fin_cases i
-    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y1 * y1)
-      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h1l, h1h]
-    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y2 * y2)
-      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h2l, h2h]
-    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y3 * y3)
-      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h3l, h3h]
-    · show (⟨⟨11693048463, -30⟩, ⟨27274760317, -30⟩⟩ : Kepler.Interval.DInterval).mem (y4 * y4)
-      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h4l, h4h]
-    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y5 * y5)
-      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h5l, h5h]
-    · show (⟨⟨4, 0⟩, ⟨213084065, -25⟩⟩ : Kepler.Interval.DInterval).mem (y6 * y6)
-      constructor <;> rw [Kepler.Interval.Dyadic.toReal_def] <;> norm_num <;> nlinarith [h6l, h6h]
-  have hpos := Kepler.Interval.Cases.C6184614449_pos
-    ![y1 * y1, y2 * y2, y3 * y3, y4 * y4, y5 * y5, y6 * y6] hmem
-  rw [heval] at hpos
-  have hc : (0 : ℝ) < -Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4)
-      (y5 * y5) (y6 * y6) := hpos
-  show Kepler.Text.deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) < (0 : ℝ)
-  linarith
-
-/-- LP #0 `6184614449`, proved via the interval case `C6184614449_pos`. -/
+/-- LP #0 `6184614449`, proved via `Tier1Diet.IntervalClose` (1-leaf `BernPoly`). -/
 theorem kcFact000 : Kepler.Assembly.lpIneqStatement_000 := by
   intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6
-  exact kcMainEst000 y1 y2 y3 y4 y5 y6
+  exact Kepler.Nli.Tier1Diet.IntervalClose.mainEstimate_6184614449_proved y1 y2 y3 y4 y5 y6
     h1.1 h1.2 h2.1 h2.2 h3.1 h3.2 h4.1 h4.2 h5.1 h5.2 h6.1 h6.2
 
 /-! ## §2 `y4pFan_hi` without `hlpineq` -/

@@ -6,7 +6,6 @@
 
   `tsk_atan1_eval` is re-exported via `PackIneqTskXLLIPLSAtan1Eval`.
 -/
-import Kepler.Nli.Banks.Tsk.PackIneqTskXLLIPLSAtan1Eval
 import Kepler.Nli.Banks.Tsk.SlimXLL.Bridge
 
 set_option maxHeartbeats 0

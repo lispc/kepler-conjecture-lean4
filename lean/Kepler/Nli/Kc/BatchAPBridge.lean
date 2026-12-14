@@ -22,10 +22,7 @@ import Kepler.Nli.Kc.Tame9aSupply
 import Kepler.Text.LP.GeoCore.LpGeoYBridge
 import Kepler.Text.LP.GeoCore.LpGeoPoint
 import Kepler.Text.LP.GeoCore.LpGeoOrbitSums
-import Kepler.Text.TaylorSecond.NLI6.C3296257235.StmtBridge
-import Kepler.Text.TaylorSecond.NLI6.C8519146937.StmtBridge
-import Kepler.Text.TaylorSecond.NLI6.C4652969746.C1.StmtBridge
-import Kepler.Text.TaylorSecond.NLI6.C4652969746.C2.StmtBridge
+import Kepler.Nli.Tier1Diet.LpWhalesClose
 
 namespace Kepler.Nli.Kc.BatchAPBridge
 
@@ -132,7 +129,7 @@ theorem kcAtomP1 (hmain : lp_main_estimate) (V : Set V3) (hfan : FAN 0 V (ESTD V
     have htau := dart_tau_eq_taum hmain V hfan hc hyk
     have haz := dart_azim_eq_dihY V hfan hc hyd1 hyk
     obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6 hmain V hfan hc hyd1
-    have hlp := Kepler.Text.TaylorSecond.NLI6.C3296257235.lpp1_proved
+    have hlp := Kepler.Nli.Tier1Diet.LpWhalesClose.LP3296257235_proved
       (y1Fan y) (y2Fan y) (y3Fan V (ESTD V) y) (y4Fan V (ESTD V) y)
       (y5Fan V (ESTD V) y) (y6Fan y) (up02 b1) (up02 b2) (up02 b3) (up02 b4) (up02 b5) (up02 b6)
     rw [htau, haz]
@@ -164,7 +161,7 @@ theorem kcAtomP2 (hmain : lp_main_estimate) (V : Set V3) (hfan : FAN 0 V (ESTD V
     have htau := dart_tau_eq_taum hmain V hfan hc hyk
     have haz := dart_azim_eq_dihY V hfan hc hyd1 hyk
     obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6 hmain V hfan hc hyd1
-    have hlp := Kepler.Text.TaylorSecond.NLI6.C8519146937.lpp2_proved
+    have hlp := Kepler.Nli.Tier1Diet.LpWhalesClose.LP8519146937_proved
       (y1Fan y) (y2Fan y) (y3Fan V (ESTD V) y) (y4Fan V (ESTD V) y)
       (y5Fan V (ESTD V) y) (y6Fan y) (up02 b1) (up02 b2) (up02 b3) (up02 b4) (up02 b5) (up02 b6)
     rw [htau, haz]
@@ -199,7 +196,7 @@ theorem kcAtomCase50 (hmain : lp_main_estimate) (V : Set V3) (hfan : FAN 0 V (ES
     have hy0d1 : y0 ∈ dart1OfFan V (ESTD V) := dartsTl_mem hy0k.1
     obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6 hmain V hfan hc hy0d1
     have hb4 : (2.1771 : ℝ) ≤ y4Fan V (ESTD V) y0 := le_of_lt hy0gt
-    have hlp := Kepler.Text.TaylorSecond.NLI6.C4652969746.C1.lpc501_proved
+    have hlp := Kepler.Nli.Tier1Diet.LpWhalesClose.LP4652969746_1_proved
       (y1Fan y0) (y2Fan y0) (y3Fan V (ESTD V) y0) (y4Fan V (ESTD V) y0)
       (y5Fan V (ESTD V) y0) (y6Fan y0) b1 b2 b3 ⟨hb4, b4.2⟩ b5 b6
     have htau0 := dart_tau_eq_taum hmain V hfan hc hy0k
@@ -241,7 +238,7 @@ theorem kcAtomCase50 (hmain : lp_main_estimate) (V : Set V3) (hfan : FAN 0 V (ES
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6 hmain V hfan hc hyd1
       have hb4 : (2 : ℝ) ≤ y4Fan V (ESTD V) y ∧ y4Fan V (ESTD V) y ≤ (2.1771 : ℝ) :=
         ⟨b4.1, hex y hy⟩
-      have hlp := Kepler.Text.TaylorSecond.NLI6.C4652969746.C2.lpc502_proved
+      have hlp := Kepler.Nli.Tier1Diet.LpWhalesClose.LP4652969746_2_proved
         (y1Fan y) (y2Fan y) (y3Fan V (ESTD V) y) (y4Fan V (ESTD V) y)
         (y5Fan V (ESTD V) y) (y6Fan y) b1 b2 b3 hb4 b5 b6
       rw [htau, haz]
