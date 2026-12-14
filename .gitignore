@@ -138,3 +138,10 @@ lean/Kepler/Nli/Backport3/W0/
 
 
 
+
+# Wave W1-W3 LpCompact (flat56 / l2plus) 零-Mathlib 生成分片（373 文件 > 20 文件门槛，ADR-10）：
+# 生成器在 codegen/nli_lp_compact/emit_lp_l2plus.py，sha256 清单在 codegen/nli_lp_compact/manifest_lp_w{1,2,3}.sha256；
+# Flat56Bridge / CloseW1* / W2/{HelpersW2,CloseW2*} / W3/CloseW3* 保留 tracked。
+lean/Kepler/Nli/LpCompact/W1/Cert_*.lean
+lean/Kepler/Nli/LpCompact/W2/Cert_*.lean
+lean/Kepler/Nli/LpCompact/W3/Cert_*.lean

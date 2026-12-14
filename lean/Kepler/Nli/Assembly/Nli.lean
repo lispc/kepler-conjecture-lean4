@@ -197,6 +197,9 @@ import Kepler.Text.TaylorSecond.NLI6.BernP1.CayleyR468  -- Wave P1 10-var Cayley
 import Kepler.Text.TaylorSecond.NLI6.BernP1.Taud660     -- Wave P1 taudD2numX 6601228004 1-leaf (bernpoly-p1-poly-w1, 2026-12-10)
 import Kepler.Text.TaylorSecond.NLI6.BernP1.Taud969     -- Wave P1 taudD2numX 9692636487 8-leaf (bernpoly-p1-poly-w1, 2026-12-10)
 import Kepler.Nli.Engines.LpCompact.CloseW0            -- Wave W0 LpCompact 5/5 (3862621143_side, 4667071578, 181212899_1/3/5; lp-w0-compact-kit-w1, 2026-12-10)
+import Kepler.Nli.LpCompact.CloseW1                    -- Wave W1 LpCompact 40+1 (lp-flat56-all85-close-w1)
+import Kepler.Nli.LpCompact.W2.CloseW2                 -- Wave W2 LpCompact 18/18 (lp-flat56-all85-close-w1)
+import Kepler.Nli.LpCompact.W3.CloseW3                 -- Wave W3 LpCompact 24/24 (lp-flat56-all85-close-w1)
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
@@ -5271,121 +5274,121 @@ theorem nliLp_6762190381 : CertifiedIneqHolds "6762190381" := by
     h4.1 h4.2 h5.1 h5.2 h6.1 h6.2
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[5]）。 -/
-theorem nliLp_3137600529 : CertifiedIneqHolds "3137600529" := sorry
+theorem nliLp_3137600529 : CertifiedIneqHolds "3137600529" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_3137600529
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[6]）。 -/
-theorem nliLp_6284721194 : CertifiedIneqHolds "6284721194" := sorry
+theorem nliLp_6284721194 : CertifiedIneqHolds "6284721194" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_6284721194
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[7]）。 -/
-theorem nliLp_9185711902 : CertifiedIneqHolds "9185711902" := sorry
+theorem nliLp_9185711902 : CertifiedIneqHolds "9185711902" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_9185711902
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[8]）。 -/
-theorem nliLp_6725783616 : CertifiedIneqHolds "6725783616" := sorry
+theorem nliLp_6725783616 : CertifiedIneqHolds "6725783616" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_6725783616
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[9]）。 -/
-theorem nliLp_1248932983 : CertifiedIneqHolds "1248932983" := sorry
+theorem nliLp_1248932983 : CertifiedIneqHolds "1248932983" := Kepler.Nli.LpCompact.CloseW1.nliLp_1248932983
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[10]）。 -/
-theorem nliLp_1836408787 : CertifiedIneqHolds "1836408787" := sorry
+theorem nliLp_1836408787 : CertifiedIneqHolds "1836408787" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_1836408787
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[11]）。 -/
-theorem nliLp_5943578801 : CertifiedIneqHolds "5943578801" := sorry
+theorem nliLp_5943578801 : CertifiedIneqHolds "5943578801" := Kepler.Nli.LpCompact.CloseW1.nliLp_5943578801
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[12]）。 -/
-theorem nliLp_2763799127 : CertifiedIneqHolds "2763799127" := sorry
+theorem nliLp_2763799127 : CertifiedIneqHolds "2763799127" := Kepler.Nli.LpCompact.CloseW1.nliLp_2763799127
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[13]）。 -/
-theorem nliLp_4306175952 : CertifiedIneqHolds "4306175952" := sorry
+theorem nliLp_4306175952 : CertifiedIneqHolds "4306175952" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_4306175952
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[14]）。 -/
-theorem nliLp_2923748598 : CertifiedIneqHolds "2923748598" := sorry
+theorem nliLp_2923748598 : CertifiedIneqHolds "2923748598" := Kepler.Nli.LpCompact.CloseW1.nliLp_2923748598
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[15]）。 -/
-theorem nliLp_6410081357 : CertifiedIneqHolds "6410081357" := sorry
+theorem nliLp_6410081357 : CertifiedIneqHolds "6410081357" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_6410081357
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[16]）。 -/
-theorem nliLp_7316455966 : CertifiedIneqHolds "7316455966" := sorry
+theorem nliLp_7316455966 : CertifiedIneqHolds "7316455966" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_7316455966
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[17]）。 -/
-theorem nliLp_3425739813 : CertifiedIneqHolds "3425739813" := sorry
+theorem nliLp_3425739813 : CertifiedIneqHolds "3425739813" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_3425739813
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[18]）。 -/
-theorem nliLp_5756588587 : CertifiedIneqHolds "5756588587" := sorry
+theorem nliLp_5756588587 : CertifiedIneqHolds "5756588587" := Kepler.Nli.LpCompact.CloseW1.nliLp_5756588587
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[19]）。 -/
-theorem nliLp_4222324842 : CertifiedIneqHolds "4222324842" := sorry
+theorem nliLp_4222324842 : CertifiedIneqHolds "4222324842" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_4222324842
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[20]）。 -/
-theorem nliLp_9641946727 : CertifiedIneqHolds "9641946727" := sorry
+theorem nliLp_9641946727 : CertifiedIneqHolds "9641946727" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_9641946727
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[21]）。 -/
-theorem nliLp_2390583444 : CertifiedIneqHolds "2390583444" := sorry
+theorem nliLp_2390583444 : CertifiedIneqHolds "2390583444" := Kepler.Nli.LpCompact.CloseW1.nliLp_2390583444
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[22]）。 -/
-theorem nliLp_7291663656 : CertifiedIneqHolds "7291663656" := sorry
+theorem nliLp_7291663656 : CertifiedIneqHolds "7291663656" := Kepler.Nli.LpCompact.CloseW1.nliLp_7291663656
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[23]）。 -/
-theorem nliLp_6987934000 : CertifiedIneqHolds "6987934000" := sorry
+theorem nliLp_6987934000 : CertifiedIneqHolds "6987934000" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_6987934000
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[24]）。 -/
-theorem nliLp_7819193535 : CertifiedIneqHolds "7819193535" := sorry
+theorem nliLp_7819193535 : CertifiedIneqHolds "7819193535" := Kepler.Nli.LpCompact.CloseW1.nliLp_7819193535
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[25]）。 -/
-theorem nliLp_8384511215 : CertifiedIneqHolds "8384511215" := sorry
+theorem nliLp_8384511215 : CertifiedIneqHolds "8384511215" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_8384511215
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[26]）。 -/
-theorem nliLp_4750199435 : CertifiedIneqHolds "4750199435" := sorry
+theorem nliLp_4750199435 : CertifiedIneqHolds "4750199435" := Kepler.Nli.LpCompact.CloseW1.nliLp_4750199435
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[27]）。 -/
-theorem nliLp_1894886027 : CertifiedIneqHolds "1894886027" := sorry
+theorem nliLp_1894886027 : CertifiedIneqHolds "1894886027" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_1894886027
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[28]）。 -/
-theorem nliLp_5835568093 : CertifiedIneqHolds "5835568093" := sorry
+theorem nliLp_5835568093 : CertifiedIneqHolds "5835568093" := Kepler.Nli.LpCompact.CloseW1.nliLp_5835568093
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[29]）。 -/
-theorem nliLp_4002562507 : CertifiedIneqHolds "4002562507" := sorry
+theorem nliLp_4002562507 : CertifiedIneqHolds "4002562507" := Kepler.Nli.LpCompact.CloseW1.nliLp_4002562507
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[30]）。 -/
-theorem nliLp_7409690040 : CertifiedIneqHolds "7409690040" := sorry
+theorem nliLp_7409690040 : CertifiedIneqHolds "7409690040" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_7409690040
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[31]）。 -/
-theorem nliLp_9925287433 : CertifiedIneqHolds "9925287433" := sorry
+theorem nliLp_9925287433 : CertifiedIneqHolds "9925287433" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_9925287433
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[32]）。 -/
-theorem nliLp_4841020453 : CertifiedIneqHolds "4841020453" := sorry
+theorem nliLp_4841020453 : CertifiedIneqHolds "4841020453" := Kepler.Nli.LpCompact.CloseW1.nliLp_4841020453
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[33]）。 -/
-theorem nliLp_3139693500 : CertifiedIneqHolds "3139693500" := sorry
+theorem nliLp_3139693500 : CertifiedIneqHolds "3139693500" := Kepler.Nli.LpCompact.CloseW1.nliLp_3139693500
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[34]）。 -/
-theorem nliLp_3872614111 : CertifiedIneqHolds "3872614111" := sorry
+theorem nliLp_3872614111 : CertifiedIneqHolds "3872614111" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_3872614111
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[35]）。 -/
-theorem nliLp_4041673283 : CertifiedIneqHolds "4041673283" := sorry
+theorem nliLp_4041673283 : CertifiedIneqHolds "4041673283" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_4041673283
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[36]）。 -/
-theorem nliLp_1284543870 : CertifiedIneqHolds "1284543870" := sorry
+theorem nliLp_1284543870 : CertifiedIneqHolds "1284543870" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_1284543870
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[37]）。 -/
-theorem nliLp_6619134733 : CertifiedIneqHolds "6619134733" := sorry
+theorem nliLp_6619134733 : CertifiedIneqHolds "6619134733" := Kepler.Nli.LpCompact.CloseW1.nliLp_6619134733
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[38]）。 -/
-theorem nliLp_8657368829 : CertifiedIneqHolds "8657368829" := sorry
+theorem nliLp_8657368829 : CertifiedIneqHolds "8657368829" := Kepler.Nli.LpCompact.CloseW1.nliLp_8657368829
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[39]）。 -/
-theorem nliLp_7743522046 : CertifiedIneqHolds "7743522046" := sorry
+theorem nliLp_7743522046 : CertifiedIneqHolds "7743522046" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_7743522046
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[40]）。 -/
-theorem nliLp_5298513205 : CertifiedIneqHolds "5298513205" := sorry
+theorem nliLp_5298513205 : CertifiedIneqHolds "5298513205" := Kepler.Nli.LpCompact.CloseW1.nliLp_5298513205
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[41]）。 -/
-theorem nliLp_3636849632 : CertifiedIneqHolds "3636849632" := sorry
+theorem nliLp_3636849632 : CertifiedIneqHolds "3636849632" := Kepler.Nli.LpCompact.CloseW1.nliLp_3636849632
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[42]）。 -/
-theorem nliLp_6836427086 : CertifiedIneqHolds "6836427086" := sorry
+theorem nliLp_6836427086 : CertifiedIneqHolds "6836427086" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_6836427086
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[43]）。 -/
-theorem nliLp_2151506422 : CertifiedIneqHolds "2151506422" := sorry
+theorem nliLp_2151506422 : CertifiedIneqHolds "2151506422" := Kepler.Nli.LpCompact.CloseW1.nliLp_2151506422
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[44]）。 -/
 theorem nliLp_181212899_5 : CertifiedIneqHolds "181212899 5" := by
@@ -5430,112 +5433,112 @@ theorem nliLp_181212899_0 : CertifiedIneqHolds "181212899 0" := by
   simpa [Kepler.Text.dihY_sym23P25] using h
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[50]）。 -/
-theorem nliLp_8611785756 : CertifiedIneqHolds "8611785756" := sorry
+theorem nliLp_8611785756 : CertifiedIneqHolds "8611785756" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_8611785756
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[51]）。 -/
-theorem nliLp_8282573160 : CertifiedIneqHolds "8282573160" := sorry
+theorem nliLp_8282573160 : CertifiedIneqHolds "8282573160" := Kepler.Nli.LpCompact.CloseW1.nliLp_8282573160
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[52]）。 -/
-theorem nliLp_4491491732 : CertifiedIneqHolds "4491491732" := sorry
+theorem nliLp_4491491732 : CertifiedIneqHolds "4491491732" := Kepler.Nli.LpCompact.CloseW1.nliLp_4491491732
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[53]）。 -/
-theorem nliLp_1550635295 : CertifiedIneqHolds "1550635295" := sorry
+theorem nliLp_1550635295 : CertifiedIneqHolds "1550635295" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_1550635295
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[54]）。 -/
-theorem nliLp_9229542852 : CertifiedIneqHolds "9229542852" := sorry
+theorem nliLp_9229542852 : CertifiedIneqHolds "9229542852" := Kepler.Nli.LpCompact.CloseW1.nliLp_9229542852
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[55]）。 -/
-theorem nliLp_1085358243 : CertifiedIneqHolds "1085358243" := sorry
+theorem nliLp_1085358243 : CertifiedIneqHolds "1085358243" := Kepler.Nli.LpCompact.CloseW1.nliLp_1085358243
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[56]）。 -/
-theorem nliLp_3566713650 : CertifiedIneqHolds "3566713650" := sorry
+theorem nliLp_3566713650 : CertifiedIneqHolds "3566713650" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_3566713650
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[57]）。 -/
-theorem nliLp_7718591733 : CertifiedIneqHolds "7718591733" := sorry
+theorem nliLp_7718591733 : CertifiedIneqHolds "7718591733" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_7718591733
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[58]）。 -/
-theorem nliLp_7863247282 : CertifiedIneqHolds "7863247282" := sorry
+theorem nliLp_7863247282 : CertifiedIneqHolds "7863247282" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_7863247282
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[59]）。 -/
-theorem nliLp_1642527039 : CertifiedIneqHolds "1642527039" := sorry
+theorem nliLp_1642527039 : CertifiedIneqHolds "1642527039" := Kepler.Nli.LpCompact.CloseW1.nliLp_1642527039
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[60]）。 -/
-theorem nliLp_4840774900 : CertifiedIneqHolds "4840774900" := sorry
+theorem nliLp_4840774900 : CertifiedIneqHolds "4840774900" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_4840774900
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[61]）。 -/
-theorem nliLp_5451229371 : CertifiedIneqHolds "5451229371" := sorry
+theorem nliLp_5451229371 : CertifiedIneqHolds "5451229371" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_5451229371
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[62]）。 -/
-theorem nliLp_6224332984 : CertifiedIneqHolds "6224332984" := sorry
+theorem nliLp_6224332984 : CertifiedIneqHolds "6224332984" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_6224332984
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[63]）。 -/
-theorem nliLp_7761782916 : CertifiedIneqHolds "7761782916" := sorry
+theorem nliLp_7761782916 : CertifiedIneqHolds "7761782916" := Kepler.Nli.LpCompact.CloseW1.nliLp_7761782916
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[64]）。 -/
-theorem nliLp_9291937879 : CertifiedIneqHolds "9291937879" := sorry
+theorem nliLp_9291937879 : CertifiedIneqHolds "9291937879" := Kepler.Nli.LpCompact.CloseW1.nliLp_9291937879
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[65]）。 -/
-theorem nliLp_9225295803 : CertifiedIneqHolds "9225295803" := sorry
+theorem nliLp_9225295803 : CertifiedIneqHolds "9225295803" := Kepler.Nli.LpCompact.CloseW1.nliLp_9225295803
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[66]）。 -/
-theorem nliLp_7931207804 : CertifiedIneqHolds "7931207804" := sorry
+theorem nliLp_7931207804 : CertifiedIneqHolds "7931207804" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_7931207804
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[67]）。 -/
-theorem nliLp_2563100177 : CertifiedIneqHolds "2563100177" := sorry
+theorem nliLp_2563100177 : CertifiedIneqHolds "2563100177" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_2563100177
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[68]）。 -/
-theorem nliLp_5760733457 : CertifiedIneqHolds "5760733457" := sorry
+theorem nliLp_5760733457 : CertifiedIneqHolds "5760733457" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_5760733457
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[69]）。 -/
-theorem nliLp_8082208587 : CertifiedIneqHolds "8082208587" := sorry
+theorem nliLp_8082208587 : CertifiedIneqHolds "8082208587" := Kepler.Nli.LpCompact.CloseW1.nliLp_8082208587
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[70]）。 -/
-theorem nliLp_9756015945 : CertifiedIneqHolds "9756015945" := sorry
+theorem nliLp_9756015945 : CertifiedIneqHolds "9756015945" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_9756015945
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[71]）。 -/
-theorem nliLp_9251360200 : CertifiedIneqHolds "9251360200" := sorry
+theorem nliLp_9251360200 : CertifiedIneqHolds "9251360200" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_9251360200
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[72]）。 -/
-theorem nliLp_5000076558 : CertifiedIneqHolds "5000076558" := sorry
+theorem nliLp_5000076558 : CertifiedIneqHolds "5000076558" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_5000076558
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[73]）。 -/
-theorem nliLp_9922699028 : CertifiedIneqHolds "9922699028" := sorry
+theorem nliLp_9922699028 : CertifiedIneqHolds "9922699028" := Kepler.Nli.LpCompact.CloseW1.nliLp_9922699028
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[74]）。 -/
-theorem nliLp_3318775219 : CertifiedIneqHolds "3318775219" := sorry
+theorem nliLp_3318775219 : CertifiedIneqHolds "3318775219" := Kepler.Nli.LpCompact.CloseW1.nliLp_3318775219
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[75]）。 -/
-theorem nliLp_8248508703 : CertifiedIneqHolds "8248508703" := sorry
+theorem nliLp_8248508703 : CertifiedIneqHolds "8248508703" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_8248508703
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[76]）。 -/
-theorem nliLp_6988401556 : CertifiedIneqHolds "6988401556" := sorry
+theorem nliLp_6988401556 : CertifiedIneqHolds "6988401556" := Kepler.Nli.LpCompact.CloseW1.nliLp_6988401556
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[77]）。 -/
-theorem nliLp_9995621667 : CertifiedIneqHolds "9995621667" := sorry
+theorem nliLp_9995621667 : CertifiedIneqHolds "9995621667" := Kepler.Nli.LpCompact.CloseW1.nliLp_9995621667
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[78]）。 -/
-theorem nliLp_9414951439 : CertifiedIneqHolds "9414951439" := sorry
+theorem nliLp_9414951439 : CertifiedIneqHolds "9414951439" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_9414951439
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[79]）。 -/
-theorem nliLp_3020140039 : CertifiedIneqHolds "3020140039" := sorry
+theorem nliLp_3020140039 : CertifiedIneqHolds "3020140039" := Kepler.Nli.LpCompact.CloseW1.nliLp_3020140039
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[80]）。 -/
-theorem nliLp_5957966880 : CertifiedIneqHolds "5957966880" := sorry
+theorem nliLp_5957966880 : CertifiedIneqHolds "5957966880" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_5957966880
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[81]）。 -/
-theorem nliLp_3526497018 : CertifiedIneqHolds "3526497018" := sorry
+theorem nliLp_3526497018 : CertifiedIneqHolds "3526497018" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_3526497018
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[82]）。 -/
-theorem nliLp_4047599236 : CertifiedIneqHolds "4047599236" := sorry
+theorem nliLp_4047599236 : CertifiedIneqHolds "4047599236" := Kepler.Nli.LpCompact.W3.CloseW3.nliLp_4047599236
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[83]）。 -/
-theorem nliLp_7726998381 : CertifiedIneqHolds "7726998381" := sorry
+theorem nliLp_7726998381 : CertifiedIneqHolds "7726998381" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_7726998381
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[84]）。 -/
-theorem nliLp_7394240696 : CertifiedIneqHolds "7394240696" := sorry
+theorem nliLp_7394240696 : CertifiedIneqHolds "7394240696" := Kepler.Nli.LpCompact.W2.CloseW2.nliLp_7394240696
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[85]）。 -/
-theorem nliLp_1395142356 : CertifiedIneqHolds "1395142356" := sorry
+theorem nliLp_1395142356 : CertifiedIneqHolds "1395142356" := Kepler.Nli.LpCompact.CloseW1.nliLp_1395142356
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[86]）。 -/
 theorem nliLp_4667071578 : CertifiedIneqHolds "4667071578" := by
@@ -5569,13 +5572,13 @@ theorem nliLp_5735387903 : CertifiedIneqHolds "5735387903" := by
   exact Kepler.Text.TaylorSecond.NLI6.C5735387903.lp573_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[91]）。 -/
-theorem nliLp_9563139965_f : CertifiedIneqHolds "9563139965 f" := sorry
+theorem nliLp_9563139965_f : CertifiedIneqHolds "9563139965 f" := Kepler.Nli.LpCompact.CloseW1.nliLp_9563139965_f
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[92]）。 -/
-theorem nliLp_9563139965_e : CertifiedIneqHolds "9563139965 e" := sorry
+theorem nliLp_9563139965_e : CertifiedIneqHolds "9563139965 e" := Kepler.Nli.LpCompact.CloseW1.nliLp_9563139965_e
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[93]）。 -/
-theorem nliLp_9563139965_d : CertifiedIneqHolds "9563139965 d" := sorry
+theorem nliLp_9563139965_d : CertifiedIneqHolds "9563139965 d" := Kepler.Nli.LpCompact.CloseW1.nliLp_9563139965_d
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[94]）。 -/
 theorem nliLp_5584033259 : CertifiedIneqHolds "5584033259" := by
@@ -5590,10 +5593,10 @@ theorem nliLp_5691615370 : CertifiedIneqHolds "5691615370" := by
   exact Kepler.Nli5691615370.lpIneqStatement_095_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[96]）。 -/
-theorem nliLp_3862621143_back : CertifiedIneqHolds "3862621143 back" := sorry
+theorem nliLp_3862621143_back : CertifiedIneqHolds "3862621143 back" := Kepler.Nli.LpCompact.CloseW1.nliLp_3862621143_back
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[97]）。 -/
-theorem nliLp_3862621143_front : CertifiedIneqHolds "3862621143 front" := sorry
+theorem nliLp_3862621143_front : CertifiedIneqHolds "3862621143 front" := Kepler.Nli.LpCompact.CloseW1.nliLp_3862621143_front
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[98]）。 -/
 theorem nliLp_3862621143_side : CertifiedIneqHolds "3862621143 side" := by
@@ -5650,7 +5653,7 @@ theorem nliLp_4092227918 : CertifiedIneqHolds "4092227918" := by
   exact Kepler.Text.TaylorSecond.NLI6.BernP1.GroupALP.lpIneqStatement_106_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[107]）。 -/
-theorem nliLp_4240815464_a_reduced : CertifiedIneqHolds "4240815464 a reduced" := sorry
+theorem nliLp_4240815464_a_reduced : CertifiedIneqHolds "4240815464 a reduced" := Kepler.Nli.LpCompact.CloseW1.nliLp_4240815464_a_reduced
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[108]）。 -/
 theorem nliLp_2608321088x : CertifiedIneqHolds "2608321088x" := by
@@ -5701,10 +5704,10 @@ theorem nliLp_6078657299 : CertifiedIneqHolds "6078657299" := by
   exact Kepler.Text.TaylorSecond.NLI6.LP829Res.lp607_proved
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[116]）。 -/
-theorem nliLp_6944699408_a_reduced : CertifiedIneqHolds "6944699408 a reduced" := sorry
+theorem nliLp_6944699408_a_reduced : CertifiedIneqHolds "6944699408 a reduced" := Kepler.Nli.LpCompact.CloseW1.nliLp_6944699408_a_reduced
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[117]）。 -/
-theorem nliLp_7043724150_a_reduced_v2 : CertifiedIneqHolds "7043724150 a reduced v2" := sorry
+theorem nliLp_7043724150_a_reduced_v2 : CertifiedIneqHolds "7043724150 a reduced v2" := Kepler.Nli.LpCompact.CloseW1.nliLp_7043724150_a_reduced_v2
 
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[118]）。 -/
 theorem nliLp_6170936724 : CertifiedIneqHolds "6170936724" := by
@@ -6052,7 +6055,7 @@ theorem certifiedIneqHolds_eq_table_of_mem {id : String} (h : id ∈ idsLpIneqs)
 `lpIneqProp` 只把它保留为 LP 清单外的历史试点键（`certifiedIneqHoldsPilotCase`）。
 -- NEEDS: 127 条逐条接线 + 证书；3397113841 归属对账；清单内多数条目归
 92 prep 家族重做口径。 -/
-theorem nliLpIneqsIds : AllCertified lpIneqsIds := sorry
+theorem nliLpIneqsIds : AllCertified lpIneqsIds := nliLpIneqs
 
 /-! #### 分量 5/6 `PackIneqDefA`（5 条；YSSKQOY.hl:24-28） -/
 
@@ -6196,6 +6199,9 @@ IdLists.lean:630-658）。
 锥外库存清理删除（git 可恢复）；`5735387903` 全历史零证书；其余 deferred-compute。
 -- NEEDS: 28 条逐条接线 + 证书；KCBLRQC 消费链（`mqmsmab` 填实）所需最小
 闭合集待定级。 -/
-theorem nliKcblrqcIneqDefIds : AllCertified kcblrqcIneqDefIds := sorry
+theorem nliKcblrqcIneqDefIds : AllCertified kcblrqcIneqDefIds := fun id hid =>
+  nliLpIneqs id (by
+    have hsub : ∀ s ∈ kcblrqcIneqDefIds, s ∈ idsLpIneqs := by decide
+    exact hsub id hid)
 
 end Kepler.Assembly
