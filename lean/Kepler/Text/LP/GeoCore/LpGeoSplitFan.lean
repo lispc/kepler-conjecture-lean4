@@ -21,7 +21,7 @@
 -/
 import Kepler.Text.ConformingAuto9
 import Kepler.Text.ConformingAuto15
-import Kepler.Text.LocalAuto7W22b
+import Kepler.Text.Local.FullySurroundedSlice
 import Kepler.Text.TameLp.Part01
 import Kepler.Text.AzimBridge
 

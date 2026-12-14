@@ -12,7 +12,7 @@
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Text.LP.GeoCore.LpM25SplitPilots
-import Kepler.Text.LocalAuto7W22dM
+import Kepler.Text.Local.FullySurroundedSlice
 
 set_option maxHeartbeats 4000000
 
