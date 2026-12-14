@@ -14,12 +14,18 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
 import Kepler.Nli.Tier1Diet.LpDisjExtSound
 import Kepler.Nli.Engines.FlatJet56.Sound
+import Kepler.Nli.Engines.FermatPoly.Sound
 import Kepler.Nli.Tier1Diet.LpPolyClose
 import Kepler.Nli.Tier1Diet.L2Lp_1611.Pin0
 import Kepler.Nli.Tier1Diet.L2Lp_1611.Pin1
-import Kepler.Nli.Tier1Diet.L2Lp_1611.MainCert
+import Kepler.Nli.Tier1Diet.L2Lp_1611.FermatUy2Y4
+import Kepler.Nli.Tier1Diet.L2Lp_1611.FaceLo
+import Kepler.Nli.Tier1Diet.L2Lp_1611.FaceHi
 import Kepler.Nli.Tier1Diet.L2Lp_3296.Pin0
-import Kepler.Nli.Tier1Diet.L2Lp_3296.MainCert
+import Kepler.Nli.Tier1Diet.L2Lp_3296.FermatUy2Y5
+import Kepler.Nli.Tier1Diet.L2Lp_3296.CornerLL
+import Kepler.Nli.Tier1Diet.L2Lp_3296.CornerLH
+import Kepler.Nli.Tier1Diet.L2Lp_3296.CornerHH
 import Kepler.Nli.Tier1Diet.L2Lp_5429.Pin0
 import Kepler.Nli.Tier1Diet.L2Lp_5429.Pin1
 import Kepler.Nli.Tier1Diet.L2Lp_5429.MainCert
@@ -47,12 +53,18 @@ open Kepler.Assembly (delta234X lpIneqStatement_087 lpIneqStatement_088 lpIneqSt
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Engines.FlatJet56
+open Kepler.Nli.Engines.FermatPoly
 open Kepler.Nli.Tier1Diet.LpDisjExtSound
+open Filter
+open scoped Topology
 
-/-! ## 1. `LP1611600345x_proved` (`lpIneqStatement_109`) -/
+/-! ## 1. `LP1611600345x_proved` (`lpIneqStatement_109`, `FermatPoly` y4 + 3D `FaceLo`/`FaceHi`) -/
 
-private theorem lp1611_sigs_ok :
-    treeSigsOk false sigLaxOk L2Lp_1611.tree_MainCert = true := by decide +kernel
+private theorem lp1611_faceLo_sigs_ok :
+    treeSigsOk false sigLaxOk L2Lp_1611.tree_FaceLo = true := by decide +kernel
+
+private theorem lp1611_faceHi_sigs_ok :
+    treeSigsOk false sigLaxOk L2Lp_1611.tree_FaceHi = true := by decide +kernel
 
 private theorem lp1611_delta_gt33 {y1 y2 y3 y4 y5 y6 : ℝ}
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
@@ -70,23 +82,36 @@ private theorem lp1611_delta_gt33 {y1 y2 y3 y4 y5 y6 : ℝ}
     ⟨by norm_num; nlinarith, by norm_num; nlinarith⟩
     ⟨by norm_num; nlinarith, by norm_num; nlinarith⟩
 
-private theorem lp1611_main_coords {x : Fin 6 → ℝ} (hx : (tBox L2Lp_1611.box_MainCert).mem x) :
+private theorem lp1611_faceLo_coords {x : Fin 6 → ℝ} (hx : (tBox L2Lp_1611.box_FaceLo).mem x) :
     (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
     (63 / 25 ≤ x 3 ∧ x 3 ≤ 301 / 100) ∧ (x 4 = 2) ∧ (x 5 = 2) := by
   have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-  dsimp [L2Lp_1611.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+  dsimp [L2Lp_1611.box_FaceLo, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
     Kepler.OxIslandBridge.tQR] at h0 h1 h2 h3 h4 h5
   norm_num at h0 h1 h2 h3 h4 h5
-  exact ⟨h0, h1, h2, h3, by linarith, by linarith⟩
+  exact ⟨h0, h1, h2, ⟨h3.1, by linarith⟩, by linarith, by linarith⟩
 
-private theorem lp1611_cond : LpDeltaCondLax L2Lp_1611.box_MainCert (fun _ => True) := by
+private theorem lp1611_faceHi_coords {x : Fin 6 → ℝ} (hx : (tBox L2Lp_1611.box_FaceHi).mem x) :
+    (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
+    (63 / 25 ≤ x 3 ∧ x 3 ≤ 301 / 100) ∧ (x 4 = 2) ∧ (x 5 = 2) := by
+  have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
+  dsimp [L2Lp_1611.box_FaceHi, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+    Kepler.OxIslandBridge.tQR] at h0 h1 h2 h3 h4 h5
+  norm_num at h0 h1 h2 h3 h4 h5
+  exact ⟨h0, h1, h2, ⟨by linarith, h3.2⟩, by linarith, by linarith⟩
+
+private theorem lp1611_cond_box (box : CBox6)
+    (hcoords : ∀ {x : Fin 6 → ℝ}, (tBox box).mem x →
+      (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
+      (63 / 25 ≤ x 3 ∧ x 3 ≤ 301 / 100) ∧ (x 4 = 2) ∧ (x 5 = 2)) :
+    LpDeltaCondLax box (fun _ => True) := by
   refine ⟨fun x hx _ i => ?_, fun x hx _ => ?_, fun x hx _ => ?_, fun x hx _ => ?_, fun x hx _ => ?_⟩
-  · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := lp1611_main_coords hx
+  · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hcoords hx
     match i with | 0 => linarith | 1 => linarith | 2 => linarith | 3 => linarith | 4 => linarith | 5 => linarith
-  · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := lp1611_main_coords hx
+  · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hcoords hx
     have h33 := lp1611_delta_gt33 (y5 := x 4) (y6 := x 5) h0 h1 h2 h3 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
     unfold deltaXY; unfold deltaY at h33; linarith
-  · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := lp1611_main_coords hx
+  · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hcoords hx
     have hd33 : 33 < deltaXY x := lp1611_delta_gt33 h0 h1 h2 h3 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
     have hsd : (57 / 10 : ℝ) < Real.sqrt (deltaXY x) := by rw [Real.lt_sqrt (by norm_num)]; linarith
     have hden : (228 / 10 : ℝ) < x 0 * (Real.sqrt (deltaXY x) * 2) := by nlinarith
@@ -102,7 +127,7 @@ private theorem lp1611_cond : LpDeltaCondLax L2Lp_1611.box_MainCert (fun _ => Tr
           (4 - c) * (b - 4) + a * (b + c + 8 - a - 2 * d) := by ring
       rw [heq]; nlinarith
     exact neg_one_lt_t_of_d4_lt (by linarith) (by linarith) (by linarith)
-  · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := lp1611_main_coords hx
+  · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hcoords hx
     have hd33 : 33 < deltaXY x := lp1611_delta_gt33 h0 h1 h2 h3 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
     have hd4 : 0 < deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3) := by
       rw [h4, h5]; unfold deltaX4
@@ -118,7 +143,7 @@ private theorem lp1611_cond : LpDeltaCondLax L2Lp_1611.box_MainCert (fun _ => Tr
     have hden : 0 < x 1 * (Real.sqrt (deltaXY x) * 2) := by
       have : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith); exact mul_pos (by linarith) (mul_pos this (by norm_num))
     exact t_lt_one_of_d4_gt_neg (by linarith) (by linarith) (by linarith)
-  · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := lp1611_main_coords hx
+  · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hcoords hx
     have hd33 : 33 < deltaXY x := lp1611_delta_gt33 h0 h1 h2 h3 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
     have hd4 : 0 < deltaX4 (x 2 * x 2) (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) (x 3 * x 3) (x 4 * x 4) := by
       rw [h4, h5]; unfold deltaX4
@@ -134,6 +159,52 @@ private theorem lp1611_cond : LpDeltaCondLax L2Lp_1611.box_MainCert (fun _ => Tr
     have hden : 0 < x 2 * (Real.sqrt (deltaXY x) * 2) := by
       have : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith); exact mul_pos (by linarith) (mul_pos this (by norm_num))
     exact t_lt_one_of_d4_gt_neg (by linarith) (by linarith) (by linarith)
+
+private theorem lp1611_face_eval (box : CBox6) (tree : LpTreeL2Plus)
+    (hcoords : ∀ {x : Fin 6 → ℝ}, (tBox box).mem x →
+      (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
+      (63 / 25 ≤ x 3 ∧ x 3 ≤ 301 / 100) ∧ (x 4 = 2) ∧ (x 5 = 2))
+    (hsigs : treeSigsOk false sigLaxOk tree = true)
+    (hcert : checkLpTreeFlat56 [mkEulerTaumAdapter ⟨(0 : Int), 0⟩ ⟨(4011 : Int), 9999⟩
+      (vec6 ⟨(0 : Int), 0⟩ ⟨(-27 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)]
+      none [(2, 1)] box tree = true)
+    {y1 y2 y3 y4 : ℝ} (hmem : (tBox box).mem (vec6 y1 y2 y3 y4 2 2)) (h32 : y3 ≤ y2) :
+    0 < taum y1 y2 y3 y4 2 2 + 4011 / 10000 - 27 / 200 * y2 - 23 / 200 * y3 := by
+  have hmain := eulerTaum_pos_of_treeFlat56_lax ⟨(0 : Int), 0⟩ ⟨(4011 : Int), 9999⟩
+    (vec6 ⟨(0 : Int), 0⟩ ⟨(-27 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)
+    none box [(2, 1)] tree (lp1611_cond_box box hcoords)
+    (fun x hx => by obtain ⟨ha, hb, hc, hd, he, hf⟩ := hcoords hx; rw [hf]; exact upsX_pos_of_tri (by linarith) (by linarith) (by norm_num) (by linarith) (by linarith) (by linarith))
+    (fun x hx => by obtain ⟨ha, hb, hc, hd, he, hf⟩ := hcoords hx; exact upsX_pos_of_tri (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith))
+    (fun x hx => by obtain ⟨ha, hb, hc, hd, he, hf⟩ := hcoords hx; rw [he]; exact upsX_pos_of_tri (by linarith) (by linarith) (by norm_num) (by linarith) (by linarith) (by linarith))
+    (fun x hx => by
+      obtain ⟨ha, hb, hc, hd, he, hf⟩ := hcoords hx
+      rw [he, hf]; unfold twoEulerAY
+      have h12 : 4 ≤ x 0 * x 1 := by nlinarith
+      have h123 : 8 ≤ x 0 * (x 1 * x 2) := by nlinarith
+      have ha1 : -(63 / 25 : ℝ) * (301 / 100 * (301 / 100) - 8) ≤ x 0 * (x 1 * x 1 + x 2 * x 2 - x 3 * x 3) := by
+        have : -(301 / 100 * (301 / 100) - 8 : ℝ) ≤ x 1 * x 1 + x 2 * x 2 - x 3 * x 3 := by nlinarith
+        nlinarith
+      have ha2 : 4 ≤ x 1 * (x 0 * x 0 + x 2 * x 2 - 2 * 2) := by nlinarith
+      have ha3 : 4 ≤ x 2 * (x 0 * x 0 + x 1 * x 1 - 2 * 2) := by nlinarith
+      nlinarith)
+    hsigs hcert
+  have hsym : ∀ p ∈ ([(2, 1)] : List (Fin 6 × Fin 6)), vec6 y1 y2 y3 y4 2 2 p.1 ≤ vec6 y1 y2 y3 y4 2 2 p.2 := by
+    intro p hp; simp at hp; subst hp; simpa [vec6] using h32
+  have hpos := hmain (vec6 y1 y2 y3 y4 2 2) hmem hsym trivial
+  have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
+    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+  have hqc : (qrToQ ⟨(4011 : Int), 9999⟩ : ℝ) = 4011 / 10000 := by
+    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+  have hqy1 : (qrToQ ⟨(-27 : Int), 199⟩ : ℝ) = -(27 / 200 : ℝ) := by
+    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+  have hqy2 : (qrToQ ⟨(-23 : Int), 199⟩ : ℝ) = -(23 / 200 : ℝ) := by
+    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+  have hsum : (∑ i : Fin 6, vec6 y1 y2 y3 y4 2 2 i *
+      (qrToQ (vec6 (⟨(0 : Int), 0⟩ : OxI.QR) ⟨(-27 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ)) =
+      y2 * (-(27 / 200 : ℝ)) + y3 * (-(23 / 200 : ℝ)) := by
+    rw [Fin.sum_univ_six]; simp [vec6, hq0, hqy1, hqy2]
+  simp only [eulerTaumTarget, hsum] at hpos; simp only [vec6, hq0, hqc, zero_mul, add_zero] at hpos
+  linarith
 
 theorem LP1611600345x_proved : lpIneqStatement_109 := by
   intro y1 y2 y3 y4 y5 y6 ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h4l, h4h⟩ ⟨h5l, h5h⟩ ⟨h6l, h6h⟩
@@ -189,53 +260,229 @@ theorem LP1611600345x_proved : lpIneqStatement_109 := by
         simpa [cleanDerivTarget, hq0, vec6] using hp1 (vec6 y1 y2 y3 y4 2 c) hmem (by simp) trivial)
     have hstep6 : taum y1 y2 y3 y4 2 2 ≤ taum y1 y2 y3 y4 2 y6 := by
       simpa using hmono6 ⟨by norm_num, by norm_num⟩ h6 h6.1
-    -- MainCert on y5=y6=2, y3 <= y2
-    have hmain := eulerTaum_pos_of_treeFlat56_lax ⟨(0 : Int), 0⟩ ⟨(4011 : Int), 9999⟩
-      (vec6 ⟨(0 : Int), 0⟩ ⟨(-27 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)
-      none L2Lp_1611.box_MainCert [(2, 1)] L2Lp_1611.tree_MainCert lp1611_cond
-      (fun x hx => by obtain ⟨ha, hb, hc, hd, he, hf⟩ := lp1611_main_coords hx; rw [hf]; exact upsX_pos_of_tri (by linarith) (by linarith) (by norm_num) (by linarith) (by linarith) (by linarith))
-      (fun x hx => by obtain ⟨ha, hb, hc, hd, he, hf⟩ := lp1611_main_coords hx; exact upsX_pos_of_tri (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith))
-      (fun x hx => by obtain ⟨ha, hb, hc, hd, he, hf⟩ := lp1611_main_coords hx; rw [he]; exact upsX_pos_of_tri (by linarith) (by linarith) (by norm_num) (by linarith) (by linarith) (by linarith))
-      (fun x hx => by
-        obtain ⟨ha, hb, hc, hd, he, hf⟩ := lp1611_main_coords hx
-        rw [he, hf]; unfold twoEulerAY
-        have h12 : 4 ≤ x 0 * x 1 := by nlinarith
-        have h123 : 8 ≤ x 0 * (x 1 * x 2) := by nlinarith
-        have ha1 : -(63 / 25 : ℝ) * (301 / 100 * (301 / 100) - 8) ≤ x 0 * (x 1 * x 1 + x 2 * x 2 - x 3 * x 3) := by
-          have : -(301 / 100 * (301 / 100) - 8 : ℝ) ≤ x 1 * x 1 + x 2 * x 2 - x 3 * x 3 := by nlinarith
-          nlinarith
-        have ha2 : 4 ≤ x 1 * (x 0 * x 0 + x 2 * x 2 - 2 * 2) := by nlinarith
-        have ha3 : 4 ≤ x 2 * (x 0 * x 0 + x 1 * x 1 - 2 * 2) := by nlinarith
-        nlinarith)
-      lp1611_sigs_ok L2Lp_1611.cert_MainCert
-    have hmem : (tBox L2Lp_1611.box_MainCert).mem (vec6 y1 y2 y3 y4 2 2) := fun i => by
-      fin_cases i <;>
-        (dsimp [L2Lp_1611.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))
-    have hsym : ∀ p ∈ ([(2, 1)] : List (Fin 6 × Fin 6)), vec6 y1 y2 y3 y4 2 2 p.1 ≤ vec6 y1 y2 y3 y4 2 2 p.2 := by
-      intro p hp; simp at hp; subst hp; simpa [vec6] using h32
-    have hpos := hmain (vec6 y1 y2 y3 y4 2 2) hmem hsym trivial
-    have hqc : (qrToQ ⟨(4011 : Int), 9999⟩ : ℝ) = 4011 / 10000 := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
-    have hqy1 : (qrToQ ⟨(-27 : Int), 199⟩ : ℝ) = -(27 / 200 : ℝ) := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
-    have hqy2 : (qrToQ ⟨(-23 : Int), 199⟩ : ℝ) = -(23 / 200 : ℝ) := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
-    have hsum : (∑ i : Fin 6, vec6 y1 y2 y3 y4 2 2 i *
-        (qrToQ (vec6 (⟨(0 : Int), 0⟩ : OxI.QR) ⟨(-27 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ)) =
-        y2 * (-(27 / 200 : ℝ)) + y3 * (-(23 / 200 : ℝ)) := by
-      rw [Fin.sum_univ_six]; simp [vec6, hq0, hqy1, hqy2]
-    simp only [eulerTaumTarget, hsum] at hpos; simp only [vec6, hq0, hqc, zero_mul, add_zero] at hpos
+    -- FermatPoly elimination of interior y4 ∈ (63/25, 301/100) on y5=y6=2, y3 ≤ y2
+    set g : ℝ → ℝ := fun q => taum y1 y2 y3 q 2 2
+    set g' : ℝ → ℝ := fun q => q * mPolyCore (rho y1 + 0) (rho y2) (rho y3) y1 y2 y3 q 2 2 /
+        (y2 * y3 * upsX (y2 * y2) (y3 * y3) (q * q) * Real.sqrt (deltaY y1 y2 y3 q 2 2)) + 0
+    have hderiv : ∀ q ∈ Set.Icc (63 / 25 : ℝ) (301 / 100), HasDerivAt g (g' q) q := fun q hq => by
+      have hDq : 0 < deltaY y1 y2 y3 q 2 2 :=
+        lt_trans (by norm_num) (lp1611_delta_gt33 h1 h2 h3 hq ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩)
+      have hUq : 0 < upsX (y2 * y2) (y3 * y3) (q * q) :=
+        upsX_pos_of_tri (by linarith) (by linarith) (by linarith [hq.1])
+          (by linarith [hq.2]) (by linarith [hq.1]) (by linarith [hq.1])
+      have ht := taumCombo_hasDerivAt_y4_M 0 y1 y2 y3 q 2 2 (by linarith) (by linarith) (by linarith)
+        (by linarith [hq.1]) hDq hUq
+      simpa [g, g'] using ht
+    have hcont : ContinuousOn g (Set.Icc (63 / 25) (301 / 100)) := fun q hq =>
+      (hderiv q hq).continuousAt.continuousWithinAt
+    obtain ⟨t, ht, hmin⟩ := isCompact_Icc.exists_isMinOn ⟨(63 / 25 : ℝ), le_rfl, by norm_num⟩ hcont
+    have hmin_le : g t ≤ g y4 := isMinOn_iff.mp hmin y4 h4
+    have hbd : t = 63 / 25 ∨ t = 301 / 100 := by
+      by_contra hnb; push Not at hnb
+      have hto : 63 / 25 < t ∧ t < 301 / 100 := ⟨lt_of_le_of_ne ht.1 (Ne.symm hnb.1), lt_of_le_of_ne ht.2 hnb.2⟩
+      have hloc : IsLocalMin g t := hmin.isLocalMin (Icc_mem_nhds hto.1 hto.2)
+      have hd0 : g' t = 0 := hloc.hasDerivAt_eq_zero (hderiv t ht)
+      have hg_ev : ∀ᶠ s in 𝓝 t, HasDerivAt g (g' s) s := by
+        filter_upwards [Icc_mem_nhds hto.1 hto.2] with s hs; exact hderiv s hs
+      have hDt : 0 < deltaY y1 y2 y3 t 2 2 :=
+        lt_trans (by norm_num) (lp1611_delta_gt33 h1 h2 h3 ht ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩)
+      have hUt : 0 < upsX (y2 * y2) (y3 * y3) (t * t) :=
+        upsX_pos_of_tri (by linarith) (by linarith) (by linarith [ht.1])
+          (by linarith [ht.2]) (by linarith [ht.1]) (by linarith [ht.1])
+      set W : ℝ → ℝ := fun q => y2 * y3 * upsX (y2 * y2) (y3 * y3) (q * q) / (q * q)
+      have hW_deriv : HasDerivAt (fun q => W q * g' q)
+          (-(1 / (t * t * Real.sqrt (deltaY y1 y2 y3 t 2 2))) *
+            uy2CoreE (rho y1 + 0) (rho y2) (rho y3) 0 y1 y2 y3 t 2 2) t :=
+        weighted_deriv_uy2E (by linarith) (by linarith) (by linarith) (by linarith [ht.1]) hDt hUt
+      have hW_ev : ∀ᶠ s in 𝓝 t, 0 < W s := by
+        filter_upwards [Icc_mem_nhds hto.1 hto.2] with s hs
+        have hUs : 0 < upsX (y2 * y2) (y3 * y3) (s * s) :=
+          upsX_pos_of_tri (by linarith) (by linarith) (by linarith [hs.1])
+            (by linarith [hs.2]) (by linarith [hs.1]) (by linarith [hs.1])
+        have hy2p : 0 < y2 := by linarith
+        have hy3p : 0 < y3 := by linarith
+        have hs0 : 0 < s := by linarith [hs.1]
+        dsimp only [W]; positivity
+      have hmem_uy : (tBox L2Lp_1611.box_R3_1611_uy2_y4).mem (vec6 y1 y2 y3 t 2 2) := fun i => by
+        fin_cases i <;>
+          (dsimp [L2Lp_1611.box_R3_1611_uy2_y4, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))
+      have hsym_uy : ∀ p ∈ L2Lp_1611.sym_R3_1611_uy2_y4,
+          vec6 y1 y2 y3 t 2 2 p.1 ≤ vec6 y1 y2 y3 t 2 2 p.2 := by
+        intro p hp; simp only [L2Lp_1611.sym_R3_1611_uy2_y4, List.mem_cons, List.not_mem_nil, or_false] at hp
+        subst hp; simpa [vec6] using h32
+      have huy_raw := checkFermatTreeADih_sound 0 L2Lp_1611.aDih_R3_1611_uy2_y4 L2Lp_1611.cLin_R3_1611_uy2_y4
+        L2Lp_1611.sym_R3_1611_uy2_y4 L2Lp_1611.box_R3_1611_uy2_y4 L2Lp_1611.tree_R3_1611_uy2_y4
+        L2Lp_1611.cert_R3_1611_uy2_y4 (vec6 y1 y2 y3 t 2 2) hmem_uy hsym_uy (by simpa [vec6] using hDt)
+      have ha0 : (qrToQ L2Lp_1611.aDih_R3_1611_uy2_y4 : ℝ) = 0 := by
+        dsimp [L2Lp_1611.aDih_R3_1611_uy2_y4, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+      have hc0 : (qrToQ L2Lp_1611.cLin_R3_1611_uy2_y4 : ℝ) = 0 := by
+        dsimp [L2Lp_1611.cLin_R3_1611_uy2_y4, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+      have huy : 0 < uy2CoreE (rho y1 + 0) (rho y2) (rho y3) 0 y1 y2 y3 t 2 2 := by
+        simpa [uy2TargetADih, vec6, ha0, hc0] using huy_raw
+      have hneg : -(1 / (t * t * Real.sqrt (deltaY y1 y2 y3 t 2 2))) *
+          uy2CoreE (rho y1 + 0) (rho y2) (rho y3) 0 y1 y2 y3 t 2 2 < 0 := by
+        have hsd : 0 < Real.sqrt (deltaY y1 y2 y3 t 2 2) := Real.sqrt_pos.mpr hDt
+        have ht0 : 0 < t := by linarith [ht.1]
+        have hfac : 0 < 1 / (t * t * Real.sqrt (deltaY y1 y2 y3 t 2 2)) := by positivity
+        nlinarith
+      exact not_isLocalMin_of_weighted_deriv_neg (hderiv t ht) hd0 hW_ev hg_ev hW_deriv hneg hloc
+    have hface : 0 < taum y1 y2 y3 t 2 2 + 4011 / 10000 - 27 / 200 * y2 - 23 / 200 * y3 := by
+      rcases hbd with rfl | rfl
+      · exact lp1611_face_eval L2Lp_1611.box_FaceLo L2Lp_1611.tree_FaceLo lp1611_faceLo_coords
+          lp1611_faceLo_sigs_ok L2Lp_1611.cert_FaceLo (fun i => by
+            fin_cases i <;> (dsimp [L2Lp_1611.box_FaceLo, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+              Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))) h32
+      · exact lp1611_face_eval L2Lp_1611.box_FaceHi L2Lp_1611.tree_FaceHi lp1611_faceHi_coords
+          lp1611_faceHi_sigs_ok L2Lp_1611.cert_FaceHi (fun i => by
+            fin_cases i <;> (dsimp [L2Lp_1611.box_FaceHi, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+              Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))) h32
+    dsimp only [g] at hmin_le
     norm_num; linarith
 
-/-! ## 2. `LP3296257235_proved` (`lpIneqStatement_088`) -/
+/-! ## 2. `LP3296257235_proved` (`lpIneqStatement_088`, `FermatPoly` y5/y6 + 3D Corners) -/
 
-private theorem lp3296_main_sub252 :
-    ∀ x, (tBox L2Lp_3296.box_MainCert).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63 / 25 := by
-  intro x hx i; have hi := hx i
-  fin_cases i <;>
-    (dsimp [L2Lp_3296.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-      Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; try (constructor <;> linarith))
+private theorem taumCombo_hasDerivAt_y5_M (a y1 y2 y3 y4 y5 y6 : ℝ)
+    (hy1 : 0 < y1) (hy2 : 0 < y2) (hy3 : 0 < y3) (hy5 : 0 < y5)
+    (hd : 0 < deltaY y1 y2 y3 y4 y5 y6)
+    (hu5 : 0 < upsX (y1 * y1) (y3 * y3) (y5 * y5)) :
+    HasDerivAt (fun q => taum y1 y2 y3 y4 q y6 + a * dihY y1 y2 y3 y4 q y6)
+      (y5 * mPolyCore (rho y2) (rho y3) (rho y1 + a) y2 y3 y1 y5 y6 y4 /
+        (y3 * y1 * upsX (y3 * y3) (y1 * y1) (y5 * y5) * Real.sqrt (deltaY y2 y3 y1 y5 y6 y4))) y5 := by
+  have hbase := taumCombo_hasDerivAt_y5 a y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy5 hd hu5
+  refine hbase.congr_deriv ?_
+  have hnum := num1_eq_32_mPolyCore (rho y2) (rho y3) (rho y1 + a) y2 y3 y1 y5 y6 y4
+    (ne_of_gt hy2) (ne_of_gt hy3) (ne_of_gt hy1)
+  have hxrr13 : xrr y3 y1 y5 = xrr y1 y3 y5 := by unfold xrr; ring
+  have hxrr12 : xrr y2 y1 y6 = xrr y1 y2 y6 := by unfold xrr; ring
+  have hxrr23 : xrr y2 y3 y4 = xrr y2 y3 y4 := rfl
+  rw [hxrr13, hxrr12] at hnum
+  have hxrr_u : xrr y1 y3 y5 * (16 - xrr y1 y3 y5) =
+      16 * upsX (y3 * y3) (y1 * y1) (y5 * y5) / ((y3 * y3) * (y1 * y1)) := by
+    unfold xrr upsX; field_simp [ne_of_gt hy1, ne_of_gt hy3]; ring
+  have hdx : deltaX 4 4 4 (xrr y1 y3 y5) (xrr y1 y2 y6) (xrr y2 y3 y4) =
+      (8 / (y1 * y2 * y3)) ^ 2 * deltaY y2 y3 y1 y5 y6 y4 := by
+    have hcyc : deltaX 4 4 4 (xrr y1 y3 y5) (xrr y1 y2 y6) (xrr y2 y3 y4) =
+        deltaX 4 4 4 (xrr y2 y3 y4) (xrr y1 y3 y5) (xrr y1 y2 y6) := by unfold deltaX; ring
+    have hd_cyc : deltaY y2 y3 y1 y5 y6 y4 = deltaY y1 y2 y3 y4 y5 y6 := by unfold deltaY deltaX; ring
+    rw [hcyc, hd_cyc, delta_x_xrr_p22 y1 y2 y3 y4 y5 y6 (ne_of_gt hy1) (ne_of_gt hy2) (ne_of_gt hy3)]
+    ring
+  have hsdx : Real.sqrt (deltaX 4 4 4 (xrr y1 y3 y5) (xrr y1 y2 y6) (xrr y2 y3 y4)) =
+      (8 / (y1 * y2 * y3)) * Real.sqrt (deltaY y2 y3 y1 y5 y6 y4) := by
+    rw [hdx, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity)]
+  have hups_ne : upsX (y3 * y3) (y1 * y1) (y5 * y5) ≠ 0 := by
+    have : upsX (y3 * y3) (y1 * y1) (y5 * y5) = upsX (y1 * y1) (y3 * y3) (y5 * y5) := by unfold upsX; ring
+    rw [this]; exact ne_of_gt hu5
+  have hd_cyc : deltaY y2 y3 y1 y5 y6 y4 = deltaY y1 y2 y3 y4 y5 y6 := by unfold deltaY deltaX; ring
+  have hsd_ne : Real.sqrt (deltaY y2 y3 y1 y5 y6 y4) ≠ 0 :=
+    ne_of_gt (Real.sqrt_pos.mpr (by rwa [hd_cyc]))
+  rw [hnum, mul_assoc 2 (xrr y1 y3 y5) (16 - xrr y1 y3 y5), hxrr_u, hsdx]
+  field_simp [ne_of_gt hy1, ne_of_gt hy2, ne_of_gt hy3, hups_ne, hsd_ne]
+  ring
+
+private theorem lp3296_y5_min_endpoints {y1 a b e f : ℝ}
+    (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (ha' : 2 ≤ a ∧ a ≤ 63 / 25) (hb' : 2 ≤ b ∧ b ≤ 63 / 25)
+    (he' : 2 ≤ e ∧ e ≤ 63 / 25) (hf' : 2 ≤ f ∧ f ≤ 63 / 25) :
+    min (taum y1 a b 2 2 f + (313 / 500) * dihY y1 a b 2 2 f)
+        (taum y1 a b 2 (63 / 25) f + (313 / 500) * dihY y1 a b 2 (63 / 25) f) ≤
+      taum y1 a b 2 e f + (313 / 500) * dihY y1 a b 2 e f := by
+  set g : ℝ → ℝ := fun q => taum y1 a b 2 q f + (313 / 500) * dihY y1 a b 2 q f
+  set g' : ℝ → ℝ := fun q => q * mPolyCore (rho a) (rho b) (rho y1 + 313 / 500) a b y1 q f 2 /
+      (b * y1 * upsX (b * b) (y1 * y1) (q * q) * Real.sqrt (deltaY a b y1 q f 2)) + 0
+  have hderiv : ∀ q ∈ Set.Icc (2 : ℝ) (63 / 25), HasDerivAt g (g' q) q := fun q hq => by
+    have hDq : 0 < deltaY y1 a b 2 q f :=
+      lt_trans (by norm_num) (deltaY_pos_of_252 h1 ha' hb' ⟨by norm_num, by norm_num⟩ hq hf')
+    have hUq : 0 < upsX (y1 * y1) (b * b) (q * q) :=
+      upsX_pos_of_tri (by linarith) (by linarith) (by linarith [hq.1])
+        (by linarith [hq.2]) (by linarith [hq.1]) (by linarith [hq.1])
+    have ht := taumCombo_hasDerivAt_y5_M (313 / 500) y1 a b 2 q f
+      (by linarith) (by linarith) (by linarith) (by linarith [hq.1]) hDq hUq
+    simpa [g, g'] using ht
+  have hcont : ContinuousOn g (Set.Icc 2 (63 / 25)) := fun q hq =>
+    (hderiv q hq).continuousAt.continuousWithinAt
+  obtain ⟨t, ht, hmin⟩ := isCompact_Icc.exists_isMinOn ⟨(2 : ℝ), le_rfl, by norm_num⟩ hcont
+  have hmin_le : g t ≤ g e := isMinOn_iff.mp hmin e he'
+  have hbd : t = 2 ∨ t = 63 / 25 := by
+    by_contra hnb; push Not at hnb
+    have hto : 2 < t ∧ t < 63 / 25 := ⟨lt_of_le_of_ne ht.1 (Ne.symm hnb.1), lt_of_le_of_ne ht.2 hnb.2⟩
+    have hloc : IsLocalMin g t := hmin.isLocalMin (Icc_mem_nhds hto.1 hto.2)
+    have hd0 : g' t = 0 := hloc.hasDerivAt_eq_zero (hderiv t ht)
+    have hg_ev : ∀ᶠ s in 𝓝 t, HasDerivAt g (g' s) s := by
+      filter_upwards [Icc_mem_nhds hto.1 hto.2] with s hs; exact hderiv s hs
+    have hDt : 0 < deltaY y1 a b 2 t f :=
+      lt_trans (by norm_num) (deltaY_pos_of_252 h1 ha' hb' ⟨by norm_num, by norm_num⟩ ht hf')
+    have hDt_cyc : 0 < deltaY a b y1 t f 2 := by
+      have : deltaY a b y1 t f 2 = deltaY y1 a b 2 t f := by unfold deltaY deltaX; ring
+      rwa [this]
+    have hUt : 0 < upsX (b * b) (y1 * y1) (t * t) :=
+      upsX_pos_of_tri (by linarith) (by linarith) (by linarith [ht.1])
+        (by linarith [ht.2]) (by linarith [ht.1]) (by linarith [ht.1])
+    set W : ℝ → ℝ := fun q => b * y1 * upsX (b * b) (y1 * y1) (q * q) / (q * q)
+    have hW_deriv : HasDerivAt (fun q => W q * g' q)
+        (-(1 / (t * t * Real.sqrt (deltaY a b y1 t f 2))) *
+          uy2CoreE (rho a) (rho b) (rho y1 + 313 / 500) 0 a b y1 t f 2) t :=
+      weighted_deriv_uy2E (by linarith) (by linarith) (by linarith) (by linarith [ht.1]) hDt_cyc hUt
+    have hW_ev : ∀ᶠ s in 𝓝 t, 0 < W s := by
+      filter_upwards [Icc_mem_nhds hto.1 hto.2] with s hs
+      have hUs : 0 < upsX (b * b) (y1 * y1) (s * s) :=
+        upsX_pos_of_tri (by linarith) (by linarith) (by linarith [hs.1])
+          (by linarith [hs.2]) (by linarith [hs.1]) (by linarith [hs.1])
+      have hbp : 0 < b := by linarith
+      have hy1p : 0 < y1 := by linarith
+      have hs0 : 0 < s := by linarith [hs.1]
+      dsimp only [W]; positivity
+    have hmem_uy : (tBox L2Lp_3296.box_R3_3296_uy2_y5).mem (vec6 y1 a b 2 t f) := fun i => by
+      fin_cases i <;>
+        (dsimp [L2Lp_3296.box_R3_3296_uy2_y5, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+          Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))
+    have huy_raw := checkFermatTreeADih_sound 1 L2Lp_3296.aDih_R3_3296_uy2_y5 L2Lp_3296.cLin_R3_3296_uy2_y5
+      L2Lp_3296.sym_R3_3296_uy2_y5 L2Lp_3296.box_R3_3296_uy2_y5 L2Lp_3296.tree_R3_3296_uy2_y5
+      L2Lp_3296.cert_R3_3296_uy2_y5 (vec6 y1 a b 2 t f) hmem_uy (by simp [L2Lp_3296.sym_R3_3296_uy2_y5])
+      (by simpa [vec6] using hDt)
+    have ha313 : (qrToQ L2Lp_3296.aDih_R3_3296_uy2_y5 : ℝ) = 313 / 500 := by
+      dsimp [L2Lp_3296.aDih_R3_3296_uy2_y5, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    have hc0 : (qrToQ L2Lp_3296.cLin_R3_3296_uy2_y5 : ℝ) = 0 := by
+      dsimp [L2Lp_3296.cLin_R3_3296_uy2_y5, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    have huy : 0 < uy2CoreE (rho a) (rho b) (rho y1 + 313 / 500) 0 a b y1 t f 2 := by
+      simpa [uy2TargetADih, vec6, ha313, hc0] using huy_raw
+    have hneg : -(1 / (t * t * Real.sqrt (deltaY a b y1 t f 2))) *
+        uy2CoreE (rho a) (rho b) (rho y1 + 313 / 500) 0 a b y1 t f 2 < 0 := by
+      have hsd : 0 < Real.sqrt (deltaY a b y1 t f 2) := Real.sqrt_pos.mpr hDt_cyc
+      have ht0 : 0 < t := by linarith [ht.1]
+      have hfac : 0 < 1 / (t * t * Real.sqrt (deltaY a b y1 t f 2)) := by positivity
+      nlinarith
+    exact not_isLocalMin_of_weighted_deriv_neg (hderiv t ht) hd0 hW_ev hg_ev hW_deriv hneg hloc
+  rcases hbd with rfl | rfl
+  · exact le_trans (min_le_left _ _) hmin_le
+  · exact le_trans (min_le_right _ _) hmin_le
+
+private theorem lp3296_corner_eval (box : CBox6) (sp : List (Fin 6 × Fin 6)) (tree : LpTreeL2Plus)
+    (hsub : ∀ x, (tBox box).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63 / 25)
+    (hcert : checkLpTreeFlat56 [mkEulerTaumAdapter ⟨(313 : Int), 499⟩ ⟨(-77 : Int), 99⟩
+      (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)]
+      none sp box tree = true)
+    {y1 a b e f : ℝ} (hmem : (tBox box).mem (vec6 y1 a b 2 e f))
+    (hsym : ∀ p ∈ sp, vec6 y1 a b 2 e f p.1 ≤ vec6 y1 a b 2 e f p.2) :
+    77 / 100 < taum y1 a b 2 e f + (313 / 500) * dihY y1 a b 2 e f := by
+  have ha : (qrToQ ⟨(313 : Int), 499⟩ : ℝ) = 313 / 500 := by
+    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+  have hmain := eulerTaum_pos_of_treeFlat56 ⟨(313 : Int), 499⟩ ⟨(-77 : Int), 99⟩
+    (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)
+    none box sp tree (lpDeltaCond_of_sub252 hsub)
+    (fun x hx => by have hb := hsub x hx; exact upsX_pos_of_tri (by linarith [(hb 0).1]) (by linarith [(hb 1).1]) (by linarith [(hb 5).1]) (by linarith [(hb 0).1, (hb 1).1, (hb 5).2]) (by linarith [(hb 0).2, (hb 1).1, (hb 5).1]) (by linarith [(hb 0).1, (hb 1).2, (hb 5).1]))
+    (fun x hx => by have hb := hsub x hx; exact upsX_pos_of_tri (by linarith [(hb 1).1]) (by linarith [(hb 2).1]) (by linarith [(hb 3).1]) (by linarith [(hb 1).1, (hb 2).1, (hb 3).2]) (by linarith [(hb 1).2, (hb 2).1, (hb 3).1]) (by linarith [(hb 1).1, (hb 2).2, (hb 3).1]))
+    (fun x hx => by have hb := hsub x hx; exact upsX_pos_of_tri (by linarith [(hb 0).1]) (by linarith [(hb 2).1]) (by linarith [(hb 4).1]) (by linarith [(hb 0).1, (hb 2).1, (hb 4).2]) (by linarith [(hb 0).2, (hb 2).1, (hb 4).1]) (by linarith [(hb 0).1, (hb 2).2, (hb 4).1]))
+    (fun x hx => by have hb := hsub x hx; exact twoEulerAY_pos_of_252 (hb 0) (hb 1) (hb 2) (hb 3) (hb 4) (hb 5))
+    hcert
+  have hpos := hmain (vec6 y1 a b 2 e f) hmem hsym trivial
+  have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
+    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+  have hqc : (qrToQ ⟨(-77 : Int), 99⟩ : ℝ) = -(77 / 100 : ℝ) := by
+    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+  have hsum : (∑ i : Fin 6, vec6 y1 a b 2 e f i * (qrToQ (vec6 (⟨(0 : Int), 0⟩ : OxI.QR) ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ)) = 0 := by
+    rw [Fin.sum_univ_six]; simp [vec6, hq0]
+  simp only [eulerTaumTarget, hsum] at hpos; simp only [vec6, ha, hqc, add_zero] at hpos
+  linarith
 
 theorem LP3296257235_proved : lpIneqStatement_088 := by
   intro y1 y2 y3 y4 y5 y6 ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h4l, h4h⟩ ⟨h5l, h5h⟩ ⟨h6l, h6h⟩
@@ -266,39 +513,73 @@ theorem LP3296257235_proved : lpIneqStatement_088 := by
       simpa [cleanDerivTarget, ha, vec6] using hp0 (vec6 y1 y2 y3 c y5 y6) hmem (by simp) trivial)
   have hstep4 : taum y1 y2 y3 2 y5 y6 + (313 / 500) * dihY y1 y2 y3 2 y5 y6 ≤
       taum y1 y2 y3 y4 y5 y6 + (313 / 500) * dihY y1 y2 y3 y4 y5 y6 := hmono4 ⟨by norm_num, by norm_num⟩ h4 h4.1
-  -- MainCert on y4=2 with wing symmetry (y2,y5) <-> (y3,y6)
-  have hmain := eulerTaum_pos_of_treeFlat56 ⟨(313 : Int), 499⟩ ⟨(-77 : Int), 99⟩
-    (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)
-    none L2Lp_3296.box_MainCert [(1, 2)] L2Lp_3296.tree_MainCert (lpDeltaCond_of_sub252 lp3296_main_sub252)
-    (fun x hx => by have hb := lp3296_main_sub252 x hx; exact upsX_pos_of_tri (by linarith [(hb 0).1]) (by linarith [(hb 1).1]) (by linarith [(hb 5).1]) (by linarith [(hb 0).1, (hb 1).1, (hb 5).2]) (by linarith [(hb 0).2, (hb 1).1, (hb 5).1]) (by linarith [(hb 0).1, (hb 1).2, (hb 5).1]))
-    (fun x hx => by have hb := lp3296_main_sub252 x hx; exact upsX_pos_of_tri (by linarith [(hb 1).1]) (by linarith [(hb 2).1]) (by linarith [(hb 3).1]) (by linarith [(hb 1).1, (hb 2).1, (hb 3).2]) (by linarith [(hb 1).2, (hb 2).1, (hb 3).1]) (by linarith [(hb 1).1, (hb 2).2, (hb 3).1]))
-    (fun x hx => by have hb := lp3296_main_sub252 x hx; exact upsX_pos_of_tri (by linarith [(hb 0).1]) (by linarith [(hb 2).1]) (by linarith [(hb 4).1]) (by linarith [(hb 0).1, (hb 2).1, (hb 4).2]) (by linarith [(hb 0).2, (hb 2).1, (hb 4).1]) (by linarith [(hb 0).1, (hb 2).2, (hb 4).1]))
-    (fun x hx => by have hb := lp3296_main_sub252 x hx; exact twoEulerAY_pos_of_252 (hb 0) (hb 1) (hb 2) (hb 3) (hb 4) (hb 5))
-    L2Lp_3296.cert_MainCert
-  have hrun : ∀ {a b e f : ℝ}, (2 ≤ a ∧ a ≤ 63 / 25) → (2 ≤ b ∧ b ≤ 63 / 25) →
-      (2 ≤ e ∧ e ≤ 63 / 25) → (2 ≤ f ∧ f ≤ 63 / 25) → a ≤ b →
-      77 / 100 < taum y1 a b 2 e f + (313 / 500) * dihY y1 a b 2 e f := by
-    intro a b e f ha' hb' he' hf' hab
-    have hmem : (tBox L2Lp_3296.box_MainCert).mem (vec6 y1 a b 2 e f) := fun i => by
-      fin_cases i <;>
-        (dsimp [L2Lp_3296.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))
-    have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), vec6 y1 a b 2 e f p.1 ≤ vec6 y1 a b 2 e f p.2 := by
-      intro p hp; simp at hp; subst hp; simpa [vec6] using hab
-    have hpos := hmain (vec6 y1 a b 2 e f) hmem hsym trivial
-    have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
-    have hqc : (qrToQ ⟨(-77 : Int), 99⟩ : ℝ) = -(77 / 100 : ℝ) := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
-    have hsum : (∑ i : Fin 6, vec6 y1 a b 2 e f i * (qrToQ (vec6 (⟨(0 : Int), 0⟩ : OxI.QR) ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ)) = 0 := by
-      rw [Fin.sum_univ_six]; simp [vec6, hq0]
-    simp only [eulerTaumTarget, hsum] at hpos; simp only [vec6, ha, hqc, add_zero] at hpos
-    linarith
-  have hbase : 77 / 100 < taum y1 y2 y3 2 y5 y6 + (313 / 500) * dihY y1 y2 y3 2 y5 y6 := by
+  -- Corner evaluations on y4 = 2, (y5, y6) ∈ {2, 63/25}^2
+  have hLL : 77 / 100 < taum y1 y2 y3 2 2 2 + (313 / 500) * dihY y1 y2 y3 2 2 2 := by
+    have hrun : ∀ a b, (2 ≤ a ∧ a ≤ 63 / 25) → (2 ≤ b ∧ b ≤ 63 / 25) → a ≤ b →
+        77 / 100 < taum y1 a b 2 2 2 + (313 / 500) * dihY y1 a b 2 2 2 := fun a b ha' hb' hab =>
+      lp3296_corner_eval L2Lp_3296.box_CornerLL [(1, 2)] L2Lp_3296.tree_CornerLL
+        (fun x hx i => by
+          have hi := hx i; fin_cases i <;>
+            (dsimp [L2Lp_3296.box_CornerLL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+              Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; try (constructor <;> linarith)))
+        L2Lp_3296.cert_CornerLL
+        (fun i => by
+          fin_cases i <;> (dsimp [L2Lp_3296.box_CornerLL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith)))
+        (fun p hp => by simp at hp; subst hp; simpa [vec6] using hab)
     by_cases h23 : y2 ≤ y3
-    · exact hrun h2 h3 h5 h6 h23
-    · rw [taumCombo_wing (313 / 500) y1 y2 y3 2 y5 y6]
-      exact hrun h3 h2 h6 h5 (le_of_lt (not_le.mp h23))
+    · exact hrun y2 y3 h2 h3 h23
+    · rw [taumCombo_wing (313 / 500) y1 y2 y3 2 2 2]; exact hrun y3 y2 h3 h2 (le_of_not_ge h23)
+  have hLH : ∀ a b, (2 ≤ a ∧ a ≤ 63 / 25) → (2 ≤ b ∧ b ≤ 63 / 25) →
+      77 / 100 < taum y1 a b 2 2 (63 / 25) + (313 / 500) * dihY y1 a b 2 2 (63 / 25) := fun a b ha' hb' =>
+    lp3296_corner_eval L2Lp_3296.box_CornerLH [] L2Lp_3296.tree_CornerLH
+      (fun x hx i => by
+        have hi := hx i; fin_cases i <;>
+          (dsimp [L2Lp_3296.box_CornerLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+            Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; try (constructor <;> linarith)))
+      L2Lp_3296.cert_CornerLH
+      (fun i => by
+        fin_cases i <;> (dsimp [L2Lp_3296.box_CornerLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+          Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith)))
+      (by simp)
+  have hHL : 77 / 100 < taum y1 y2 y3 2 (63 / 25) 2 + (313 / 500) * dihY y1 y2 y3 2 (63 / 25) 2 := by
+    rw [taumCombo_wing (313 / 500) y1 y2 y3 2 (63 / 25) 2]; exact hLH y3 y2 h3 h2
+  have hHH : 77 / 100 < taum y1 y2 y3 2 (63 / 25) (63 / 25) + (313 / 500) * dihY y1 y2 y3 2 (63 / 25) (63 / 25) := by
+    have hrun : ∀ a b, (2 ≤ a ∧ a ≤ 63 / 25) → (2 ≤ b ∧ b ≤ 63 / 25) → a ≤ b →
+        77 / 100 < taum y1 a b 2 (63 / 25) (63 / 25) + (313 / 500) * dihY y1 a b 2 (63 / 25) (63 / 25) := fun a b ha' hb' hab =>
+      lp3296_corner_eval L2Lp_3296.box_CornerHH [(1, 2)] L2Lp_3296.tree_CornerHH
+        (fun x hx i => by
+          have hi := hx i; fin_cases i <;>
+            (dsimp [L2Lp_3296.box_CornerHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+              Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; try (constructor <;> linarith)))
+        L2Lp_3296.cert_CornerHH
+        (fun i => by
+          fin_cases i <;> (dsimp [L2Lp_3296.box_CornerHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith)))
+        (fun p hp => by simp at hp; subst hp; simpa [vec6] using hab)
+    by_cases h23 : y2 ≤ y3
+    · exact hrun y2 y3 h2 h3 h23
+    · rw [taumCombo_wing (313 / 500) y1 y2 y3 2 (63 / 25) (63 / 25)]; exact hrun y3 y2 h3 h2 (le_of_not_ge h23)
+  -- Reduce y6 -> {2, 63/25} at y5 = 2 and y5 = 63/25 via FermatPoly + wing symmetry
+  have h5_lo : 77 / 100 < taum y1 y2 y3 2 2 y6 + (313 / 500) * dihY y1 y2 y3 2 2 y6 := by
+    rw [taumCombo_wing (313 / 500) y1 y2 y3 2 2 y6]
+    have hm := lp3296_y5_min_endpoints (f := 2) h1 h3 h2 h6 ⟨by norm_num, by norm_num⟩
+    have h0' : 77 / 100 < taum y1 y3 y2 2 2 2 + (313 / 500) * dihY y1 y3 y2 2 2 2 := by
+      rw [← taumCombo_wing (313 / 500) y1 y2 y3 2 2 2]; exact hLL
+    have h1' : 77 / 100 < taum y1 y3 y2 2 (63 / 25) 2 + (313 / 500) * dihY y1 y3 y2 2 (63 / 25) 2 := by
+      rw [← taumCombo_wing (313 / 500) y1 y2 y3 2 2 (63 / 25)]; exact hLH y2 y3 h2 h3
+    linarith [lt_min_iff.mpr ⟨h0', h1'⟩]
+  have h5_hi : 77 / 100 < taum y1 y2 y3 2 (63 / 25) y6 + (313 / 500) * dihY y1 y2 y3 2 (63 / 25) y6 := by
+    rw [taumCombo_wing (313 / 500) y1 y2 y3 2 (63 / 25) y6]
+    have hm := lp3296_y5_min_endpoints (f := 63 / 25) h1 h3 h2 h6 ⟨by norm_num, by norm_num⟩
+    have h0' : 77 / 100 < taum y1 y3 y2 2 2 (63 / 25) + (313 / 500) * dihY y1 y3 y2 2 2 (63 / 25) := hLH y3 y2 h3 h2
+    have h1' : 77 / 100 < taum y1 y3 y2 2 (63 / 25) (63 / 25) + (313 / 500) * dihY y1 y3 y2 2 (63 / 25) (63 / 25) := by
+      rw [← taumCombo_wing (313 / 500) y1 y2 y3 2 (63 / 25) (63 / 25)]; exact hHH
+    linarith [lt_min_iff.mpr ⟨h0', h1'⟩]
+  -- Reduce y5 -> {2, 63/25} via FermatPoly
+  have hm5 := lp3296_y5_min_endpoints h1 h2 h3 h5 h6
+  have hbase : 77 / 100 < taum y1 y2 y3 2 y5 y6 + (313 / 500) * dihY y1 y2 y3 2 y5 y6 := by
+    linarith [lt_min_iff.mpr ⟨h5_lo, h5_hi⟩]
   norm_num; linarith
 
 /-! ## 3. `LP5429228381_proved` (`lpIneqStatement_112`) -/

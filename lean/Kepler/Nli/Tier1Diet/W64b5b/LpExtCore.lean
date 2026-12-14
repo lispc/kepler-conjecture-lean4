@@ -399,6 +399,12 @@ def mkX4StarGtNodes (inv1pCtan lbSq : QR) (_tags : Nat) (sqrts : List QR) : List
       ]
   | _ => []
 
+/-- `x4* < ubSq` 0-`atan` DAG (negation of `mkX4StarGtNodes`, 51 nodes). -/
+def mkX4StarLtNodes (inv1pCtan ubSq : QR) (tags : Nat) (sqrts : List QR) : List (NNode 6) :=
+  match mkX4StarGtNodes inv1pCtan ubSq tags sqrts with
+  | [] => []
+  | xs => xs ++ [mk2 3 12 49]
+
 /-- Shifted `pi/2 - atan(num / den)` block at `base` matching `_mk_atan_shifted`. -/
 def atanShiftedBlock (num den tag base : Nat) : List (NNode 6) :=
   match tag with

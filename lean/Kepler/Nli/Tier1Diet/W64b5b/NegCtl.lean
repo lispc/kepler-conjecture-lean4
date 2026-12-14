@@ -71,4 +71,21 @@ theorem negctl_w5b_scout_reject :
     checkSimTreeL2Plus [mkScoutTaumNodes ⟨833, 999⟩ ⟨474, 999⟩ 1] none [] negBoxW5b (.k2t 0 []) = false := by
   decide +kernel
 
+/-- Negative control 7: `mkX4StarLtNodes` rejects false `x4* < 2` where `x4* > 2.3` with full valid sqrt hints! -/
+private noncomputable def negSqrtsX4Lt : List QR :=
+  [⟨(985209971513 : Int), 124999999999⟩, ⟨(1576335954421 : Int), 199999999999⟩,
+   ⟨(7804778884119 : Int), 999999999999⟩, ⟨(1989459389979 : Int), 249999999999⟩,
+   ⟨(2504049520277 : Int), 249999999999⟩, ⟨(10016198081109 : Int), 999999999999⟩,
+   ⟨(9927363939133 : Int), 999999999999⟩, ⟨(10104251244897 : Int), 999999999999⟩,
+   ⟨(369308047923 : Int), 499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩,
+   ⟨(369308047923 : Int), 499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩]
+
+theorem negctl_w5b_x4star_lt_reject :
+    checkSimTreeL2Plus [mkX4StarLtNodes ⟨1000, 1832⟩ ⟨2, 0⟩] none [] negBoxW5b (.k2t 0 negSqrtsX4Lt) = false := by
+  decide +kernel
+
+theorem negctl_w5b_x4star_lt_quad_reject :
+    checkSimTreeL2Plus [mkX4StarLtNodes ⟨1000, 1832⟩ ⟨2, 0⟩] none [] negBoxW5b (.quad 0 negSqrtsX4Lt) = false := by
+  decide +kernel
+
 end Kepler.Nli.Tier1Diet.W64b5b.NegCtl

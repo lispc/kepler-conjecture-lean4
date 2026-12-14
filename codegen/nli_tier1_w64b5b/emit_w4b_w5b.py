@@ -111,6 +111,8 @@ def dag_expr(d: dict) -> str:
         return "mkW4b1008Nodes"
     if k == "x4StarGt":
         return f"mkX4StarGtNodes {qr_lit(parse_q(d['inv1pCtan']))} {qr_lit(parse_q(d['lbSq']))}"
+    if k == "x4StarLt":
+        return f"mkX4StarLtNodes {qr_lit(parse_q(d['inv1pCtan']))} {qr_lit(parse_q(d['ubSq']))}"
     if k == "scoutTaum":
         return f"mkScoutTaumNodes {qr_lit(parse_q(d['cTan']))} {qr_lit(parse_q(d['cTau']))} {d['dih1Mode']}"
     if k == "d234Lt":
@@ -405,7 +407,7 @@ def emit_target(seed_path: Path, out_dir: Path, max_shard_evals: int, max_batch_
 
         if ev <= max_shard_evals:
             # Emit this smaller companion tree (e.g. x4StarLb, d4Pin) in a dedicated sub-shard or directly in root!
-            if ev <= 100:
+            if ev <= 30:
                 root_parts.append(f"abbrev {dname} : List (Nat → List OxI.QR → List (OxI.NNode 6)) :=\n  {dags_expr_s}\n\n")
                 decls = emit_batched_sim_section(t_prefix, dname, box, sp, t["tree"], max_batch_evals=max_batch_evals, use_flat56=use_flat56)
                 root_parts.append("\n\n".join(decls) + "\n\n")

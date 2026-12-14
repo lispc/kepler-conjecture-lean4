@@ -665,4 +665,102 @@ theorem checkFermatTree_bisect_eq
   simp only [checkFermatTree, Bool.and_eq_true] at hc ⊢
   exact ⟨⟨hc, hl⟩, hr⟩
 
+/-! ## 6. 1-Parameter `aDih ≥ 0` Extension (`taum + aDih * dih1`) -/
+
+/-- Exact linear enclosure `(eyA, eyB)` of `(rho(y) + aAdd) * y` for `y ∈ [a, b]` (`0 < a ≤ b`, `0 ≤ aAdd`). -/
+def boxEYAdd (aAdd a b : QR) : IQ × IQ :=
+  let da := qrDen a; let db := qrDen b
+  let sumN := a.n * db + b.n * da
+  let abLo := iFlDiv (a.n * b.n * pS32) sumN
+  let abHi := iClDiv (sumN * pS32) (4 * da * db)
+  let abIv : IQ := ⟨abLo, abHi⟩
+  let invSum := iqRat (da * db) sumN
+  let r0Add := iqAdd iqR0 (iqQR aAdd)
+  let eyA := iqMulNN r0Add abIv
+  let eyB := iqAdd (iqMulNN r0Add invSum) iqRhoSlope
+  (eyA, eyB)
+
+/-- Verify `0 < uy2TargetADih slot aDih cLin` (`0 ≤ aDih`, `cLin ≤ 0`) on box `b`.
+When `cLin = 0`, skips `zQ0`/`zQ1` entirely (pure degree-5 polynomial, zero `diffSq` check needed). -/
+def checkUy2LeafADih (slot : Fin 3) (aDih cLin s0 : QR) (useQuad : Bool) (b : CBox6) : Bool :=
+  if !(decide (0 ≤ aDih.n) && decide (cLin.n ≤ 0) && decide (0 < s0.n)) then false
+  else
+    let (i1, i2, i3, i4, i5, i6) := fCycPerm slot
+    let a1 := b.lo i1; let b1 := b.hi i1
+    let a2 := b.lo i2; let b2 := b.hi i2
+    let a3 := b.lo i3; let b3 := b.hi i3
+    let a4 := b.lo i4; let b4 := b.hi i4
+    let a5 := b.lo i5; let b5 := b.hi i5
+    let a6 := b.lo i6; let b6 := b.hi i6
+    let z0 : QR := ⟨0, 0⟩
+    let (add1, add2, add3) :=
+      match slot.val with
+      | 0 => (aDih, z0, z0)
+      | 1 => (z0, z0, aDih)
+      | _ => (z0, aDih, z0)
+    if !(qrPosIccB a1 b1 && qrPosIccB a2 b2 && qrPosIccB a3 b3 &&
+         qrPosIccB a4 b4 && qrPosIccB a5 b5 && qrPosIccB a6 b6 &&
+         (decide (cLin.n == 0) || diffSqNonnegB a2 b2 a3 b3 a4)) then false
+    else
+      let (ey1A, ey1B) := boxEYAdd add1 a1 b1
+      let (ey2A, ey2B) := boxEYAdd add2 a2 b2
+      let (ey3A, ey3B) := boxEYAdd add3 a3 b3
+      let m1A := iqMid ey1A; let r1A := iqRad ey1A; let m1B := iqMid ey1B; let r1B := iqRad ey1B
+      let m2A := iqMid ey2A; let r2A := iqRad ey2A; let m2B := iqMid ey2B; let r2B := iqRad ey2B
+      let m3A := iqMid ey3A; let r3A := iqRad ey3A; let m3B := iqMid ey3B; let r3B := iqRad ey3B
+      let (l4A, l4B) := boxL4 a4 b4
+      let pin := add6 (add6 (mulLinZ0 ⟨m1A, m1A⟩ ⟨m1B, m1B⟩ zC1)
+                            (mulLinZ1 ⟨m2A, m2A⟩ ⟨m2B, m2B⟩ zC2))
+                      (mulLinZ2 ⟨m3A, m3A⟩ ⟨m3B, m3B⟩ zC3)
+      let p := mulLinP3NN l4A l4B pin
+      let tot :=
+        if cLin.n == 0 then p
+        else
+          let dc := qrDen cLin; let ds := qrDen s0
+          let q0s := iqRat (cLin.n * s0.n) (2 * dc * ds)
+          let q1s := iqRat (cLin.n * ds) (2 * dc * s0.n)
+          add6 p (add6 (scZ6 q0s zQ0) (scZ6 q1s zQ1))
+      let (c1, w1) := boxCW a1 b1
+      let (c2, w2) := boxCW a2 b2
+      let (c3, w3) := boxCW a3 b3
+      let (c4, w4) := boxCW a4 b4
+      let (c5, w5) := boxCW a5 b5
+      let (c6, w6) := boxCW a6 b6
+      let sh := shift6 c1 w1 c2 w2 c3 w3 c4 w4 c5 w5 c6 w6 tot
+      let x1 := boxXIQ a1 b1; let x2 := boxXIQ a2 b2; let x3 := boxXIQ a3 b3
+      let x4 := boxXIQ a4 b4; let x5 := boxXIQ a5 b5; let x6 := boxXIQ a6 b6
+      let (ac1, ac2, ac3) := coarseAbsC123 x1 x2 x3 x4 x5 x6
+      let d1 := r1A + pCl32 (r1B * x1.hi)
+      let d2 := r2A + pCl32 (r2B * x2.hi)
+      let d3 := r3A + pCl32 (r3B * x3.hi)
+      let l4Hi := (iqQR b4).hi
+      let epsErr := pCl32 (l4Hi * (pCl32 (d1 * ac1) + pCl32 (d2 * ac2) + pCl32 (d3 * ac3)))
+      if useQuad then checkQuadP6 epsErr sh else checkBound0P6 epsErr sh
+
+/-- Top-down pure-kernel `FermatPoly` cover tree verifier with `aDih ≥ 0`. -/
+def checkFermatTreeADih (slot : Fin 3) (aDih cLin : QR) (symPairs : List (Fin 6 × Fin 6)) :
+    CBox6 → FermatTree → Bool
+  | cur, .leaf s0 useQuad => checkUy2LeafADih slot aDih cLin s0 useQuad cur
+  | cur, .bisect dim cut l r =>
+      (cur.lo dim).le cut && cut.le (cur.hi dim) &&
+      checkFermatTreeADih slot aDih cLin symPairs (boxSplitLeft cur dim cut) l &&
+      checkFermatTreeADih slot aDih cLin symPairs (boxSplitRight cur dim cut) r
+  | cur, .symPrune a b =>
+      memSymPair symPairs a b && (cur.hi b).lt (cur.lo a)
+
+/-- Micro-batching composition lemma for `checkFermatTreeADih`. -/
+theorem checkFermatTreeADih_bisect_eq
+    {slot : Fin 3} {aDih cLin : QR} {symPairs : List (Fin 6 × Fin 6)}
+    {cur : CBox6} {dim : Fin 6} {cut : QR} {l r : FermatTree}
+    (bL bR : CBox6)
+    (hc : ((cur.lo dim).le cut && cut.le (cur.hi dim)) = true)
+    (hl : checkFermatTreeADih slot aDih cLin symPairs bL l = true)
+    (hr : checkFermatTreeADih slot aDih cLin symPairs bR r = true)
+    (hbL : bL = boxSplitLeft cur dim cut := by exact fbox_ext rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl)
+    (hbR : bR = boxSplitRight cur dim cut := by exact fbox_ext rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl) :
+    checkFermatTreeADih slot aDih cLin symPairs cur (.bisect dim cut l r) = true := by
+  subst hbL; subst hbR
+  simp only [checkFermatTreeADih, Bool.and_eq_true] at hc ⊢
+  exact ⟨⟨hc, hl⟩, hr⟩
+
 end Kepler.Nli.Engines.FermatPoly

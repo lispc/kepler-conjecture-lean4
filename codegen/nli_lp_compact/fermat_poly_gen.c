@@ -292,15 +292,16 @@ static void boxCW(QR a, QR b, IQ *c, IQ *w) {
     *w = iqRat(xhiN - xloN, den);
 }
 
-static void boxEY(QR a, QR b, IQ *eyA, IQ *eyB) {
+static void boxEYAdd(QR aAdd, QR a, QR b, IQ *eyA, IQ *eyB) {
     i128 da = qrDen(a), db = qrDen(b);
     i128 sumN = (i128)a.n * db + (i128)b.n * da;
     i128 abLo = iFlDiv((i128)a.n * b.n * PS32, sumN);
     i128 abHi = iClDiv(sumN * PS32, 4 * da * db);
     IQ abIv = { abLo, abHi };
     IQ invSum = iqRat(da * db, sumN);
-    *eyA = iqMulNN(IQ_R0, abIv);
-    *eyB = iqAdd(iqMulNN(IQ_R0, invSum), IQ_RHO_SLOPE);
+    IQ r0Add = iqAdd(IQ_R0, iqQR(aAdd));
+    *eyA = iqMulNN(r0Add, abIv);
+    *eyB = iqAdd(iqMulNN(r0Add, invSum), IQ_RHO_SLOPE);
 }
 
 static void boxL4(QR a, QR b, IQ *l4A, IQ *l4B) {
@@ -504,10 +505,10 @@ static QR pick_s0(int slot, const QR lo[6], const QR hi[6]) {
     return s0;
 }
 
-static LeafEval eval_leaf_exact(int slot, QR cLin, QR s0, const QR lo[6], const QR hi[6]) {
+static LeafEval eval_leaf_exact_adih(int slot, QR aDih, QR cLin, QR s0, const QR lo[6], const QR hi[6]) {
     LeafEval res;
     memset(&res, 0, sizeof(res));
-    if (!(cLin.n <= 0 && s0.n > 0)) return res;
+    if (!(aDih.n >= 0 && cLin.n <= 0 && s0.n > 0)) return res;
 
     QR a[6], b[6];
     for (int k = 0; k < 6; k++) {
@@ -515,21 +516,21 @@ static LeafEval eval_leaf_exact(int slot, QR cLin, QR s0, const QR lo[6], const 
         a[k] = lo[id]; b[k] = hi[id];
         if (!qrPosIccB(a[k], b[k])) return res;
     }
-    if (!diffSqNonnegB(a[1], b[1], a[2], b[2], a[3])) return res;
+    if (cLin.n != 0 && !diffSqNonnegB(a[1], b[1], a[2], b[2], a[3])) return res;
+
+    QR z0 = { 0, 0 };
+    QR aAdd[3] = { z0, z0, z0 };
+    aAdd[(3 - slot) % 3] = aDih;
 
     IQ eyA[3], eyB[3];
     i128 mA[3], rA[3], mB[3], rB[3];
     for (int k = 0; k < 3; k++) {
-        boxEY(a[k], b[k], &eyA[k], &eyB[k]);
+        boxEYAdd(aAdd[k], a[k], b[k], &eyA[k], &eyB[k]);
         mA[k] = iqMid(eyA[k]); rA[k] = iqRad(eyA[k]);
         mB[k] = iqMid(eyB[k]); rB[k] = iqRad(eyB[k]);
     }
     IQ l4A, l4B;
     boxL4(a[3], b[3], &l4A, &l4B);
-
-    i128 dc = qrDen(cLin), ds = qrDen(s0);
-    IQ q0s = iqRat((i128)cLin.n * s0.n, 2 * dc * ds);
-    IQ q1s = iqRat((i128)cLin.n * ds, 2 * dc * s0.n);
 
     IQ ma0 = { mA[0], mA[0] }, mb0 = { mB[0], mB[0] };
     IQ ma1 = { mA[1], mA[1] }, mb1 = { mB[1], mB[1] };
@@ -540,10 +541,17 @@ static LeafEval eval_leaf_exact(int slot, QR cLin, QR s0, const QR lo[6], const 
     iq_grid_add(g_tmp, g_p1, g_p2);
     iq_grid_add(g_pin, g_tmp, g_p3);
     iq_grid_mulLinP3NN(g_p, l4A, l4B, g_pin);
-    iq_grid_scZ(g_q0, q0s, &zQ0);
-    iq_grid_scZ(g_q1, q1s, &zQ1);
-    iq_grid_add(g_tmp, g_q0, g_q1);
-    iq_grid_add(g_tot, g_p, g_tmp);
+    if (cLin.n == 0) {
+        memcpy(g_tot, g_p, sizeof(IQ) * NGRID);
+    } else {
+        i128 dc = qrDen(cLin), ds = qrDen(s0);
+        IQ q0s = iqRat((i128)cLin.n * s0.n, 2 * dc * ds);
+        IQ q1s = iqRat((i128)cLin.n * ds, 2 * dc * s0.n);
+        iq_grid_scZ(g_q0, q0s, &zQ0);
+        iq_grid_scZ(g_q1, q1s, &zQ1);
+        iq_grid_add(g_tmp, g_q0, g_q1);
+        iq_grid_add(g_tot, g_p, g_tmp);
+    }
 
     IQ cc[6], ww[6];
     for (int k = 0; k < 6; k++) boxCW(a[k], b[k], &cc[k], &ww[k]);
@@ -664,22 +672,29 @@ typedef struct Node {
 
 typedef struct {
     int slot;
+    QR aDih;
     QR cLin;
-    int sym12; /* 1 if symPairs = [(1, 2)] */
+    int symMode; /* 0 = none, 1 = [(1, 2)], 2 = [(2, 1)] */
     int max_leaves;
     int leaves, ord0, quad, syms, max_depth, failed;
 } SolverCtx;
 
 static Node *solve_rec(SolverCtx *ctx, const QR lo[6], const QR hi[6], int depth) {
     if (ctx->failed) return NULL;
-    if (ctx->sym12 && qrLt(hi[2], lo[1])) {
+    if (ctx->symMode == 1 && qrLt(hi[2], lo[1])) {
         ctx->syms++;
         Node *n = calloc(1, sizeof(Node));
         n->kind = 2; n->symA = 1; n->symB = 2;
         return n;
     }
-    QR s0 = pick_s0(ctx->slot, lo, hi);
-    LeafEval ev = eval_leaf_exact(ctx->slot, ctx->cLin, s0, lo, hi);
+    if (ctx->symMode == 2 && qrLt(hi[1], lo[2])) {
+        ctx->syms++;
+        Node *n = calloc(1, sizeof(Node));
+        n->kind = 2; n->symA = 2; n->symB = 1;
+        return n;
+    }
+    QR s0 = (ctx->cLin.n == 0) ? make_qr(16, 1) : pick_s0(ctx->slot, lo, hi);
+    LeafEval ev = eval_leaf_exact_adih(ctx->slot, ctx->aDih, ctx->cLin, s0, lo, hi);
     if (ev.ok0 || ev.okq) {
         ctx->leaves++;
         if (ev.ok0) ctx->ord0++; else ctx->quad++;
@@ -740,13 +755,22 @@ typedef struct {
     const char *name;
     const char *wave;
     int slot;
+    QR aDih;
     QR cLin;
     QR lo[6], hi[6];
-    int sym12;
+    int symMode; /* 0 = none, 1 = [(1,2)], 2 = [(2,1)] */
+    int useADihApi; /* 0 = checkFermatTree, 1 = checkFermatTreeADih */
+    const char *outRelDir; /* NULL => default LpCompact/<wave> */
+    const char *outNs;     /* NULL => default Kepler.Nli.LpCompact.<wave> */
+    const char *modName;   /* NULL => default Cert_R3_<name> */
 } TargetSpec;
 
 int main(int argc, char **argv) {
-    int json_mode = (argc > 1 && strcmp(argv[1], "--json") == 0);
+    int json_mode = 0, nextwave_mode = 0;
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--json") == 0) json_mode = 1;
+        if (strcmp(argv[i], "--nextwave") == 0) nextwave_mode = 1;
+    }
     init_base_polys();
     g_p1  = malloc(sizeof(IQ) * NGRID);
     g_p2  = malloc(sizeof(IQ) * NGRID);
@@ -758,63 +782,78 @@ int main(int argc, char **argv) {
     g_tot = malloc(sizeof(IQ) * NGRID);
     g_tmp = malloc(sizeof(IQ) * NGRID);
 
-    /* Exact low-denominator rationals bracketing 2, 2.26, 2.52, sqrt(8):
-       113137/40000 = 2.828425 < sqrt(8) < 56569/20000 = 2.82845! */
+    /* Exact low-denominator rationals bracketing 2, 2.25, 2.26, 2.52, sqrt(8), 3.01 */
+    const QR q0    = make_qr(0, 1);
     const QR q2    = make_qr(2, 1);
+    const QR q225  = make_qr(9, 4);
     const QR q226  = make_qr(113, 50);
     const QR q252  = make_qr(63, 25);
+    const QR q301  = make_qr(301, 100);
     const QR qS8Lo = make_qr(113137, 40000);
     const QR qS8Hi = make_qr(56569, 20000);
 
-    /* Quick self-test against `NegCtl.lean`'s `bPos79`! */
+    /* Quick self-test against `NegCtl.lean`'s `bPos79` and `bPos3296`! */
     {
         QR loT[6] = { make_qr(2,1), make_qr(2,1), make_qr(2,1), make_qr(2,1), make_qr(63,25), make_qr(63,25) };
         QR hiT[6] = { make_qr(113,50), make_qr(113,50), make_qr(113,50), make_qr(113,50), make_qr(267,100), make_qr(267,100) };
-        LeafEval ev = eval_leaf_exact(1, make_qr(-27, 100), make_qr(16, 1), loT, hiT);
-        if (!ev.ok0) {
-            fprintf(stderr, "bPos79 DEBUG: ok0=%d okq=%d m0=%.2f mq=%.2f\n", ev.ok0, ev.okq, ev.margin0, ev.marginq);
-        }
+        LeafEval ev = eval_leaf_exact_adih(1, q0, make_qr(-27, 100), make_qr(16, 1), loT, hiT);
         assert(ev.ok0 == 1);
-        LeafEval evBad = eval_leaf_exact(1, make_qr(-1, 1), make_qr(16, 1), loT, hiT);
+        LeafEval evBad = eval_leaf_exact_adih(1, q0, make_qr(-1, 1), make_qr(16, 1), loT, hiT);
         assert(evBad.ok0 == 0 && evBad.okq == 0);
+        QR q213 = make_qr(213, 100);
+        QR lo32[6] = { q2, q2, q2, q2, q2, q2 };
+        QR hi32[6] = { q213, q213, q213, q2, q213, q213 };
+        LeafEval ev32 = eval_leaf_exact_adih(1, make_qr(313, 500), q0, make_qr(16, 1), lo32, hi32);
+        assert(ev32.ok0 == 1);
+        LeafEval ev32Bad = eval_leaf_exact_adih(1, make_qr(313, 500), make_qr(-1, 1), make_qr(16, 1), lo32, hi32);
+        assert(ev32Bad.ok0 == 0 && ev32Bad.okq == 0);
     }
 
-    const TargetSpec targets[] = {
-        /* Target #5: LP_SHARED_C1_std6 (replaces ALL 6 stages / 17 shards / 3,413 L!) */
-        { "C1_std6_uy2_6d", "W1", 0, make_qr(-171, 1000),
-          { q2, q2, q2, q2, q2, q2 }, { q252, q252, q252, q252, q252, q252 }, 1 },
-
-        /* Target #1: nliLp_7931207804 — uy2_6d_y5 (replaces 24 shards / 2,677 L!) */
-        { "7931_uy2_6d_y5", "W2", 1, make_qr(-27, 100),
-          { q2, q2, q2, q2, q252, q252 }, { q252, q252, q252, q252, qS8Hi, qS8Hi }, 0 },
-
-        /* Target #1: nliLp_7931207804 — exact dyadic y1>=113/50 halves (replaces S3 / 118 L and S5+S6 / 254 L!) */
-        { "7931_4d_252_252_y1ge226", "W2", 0, make_qr(-37, 100),
-          { q226, q2, q2, q2, q252, q252 }, { q252, q252, q252, q252, q252, q252 }, 1 },
-        { "7931_4d_252_s8_y1ge226", "W2", 0, make_qr(-37, 100),
-          { q226, q2, q2, q2, q252, qS8Lo }, { q252, q252, q252, q252, q252, qS8Hi }, 0 },
-
-        /* Target #2: nliLp_8248508703 — ALL 3 Fermat families (replaces ALL 38 shards / 3,570 L!) */
-        { "8248_uy2_6d_y4", "W2", 0, make_qr(-6, 100),
-          { q2, q2, q2, q252, q2, q2 }, { q252, q252, q252, qS8Hi, q252, q252 }, 1 },
-        { "8248_uy2_5d_252", "W2", 1, make_qr(-265, 1000),
-          { q2, q2, q2, q252, q2, q2 }, { q252, q252, q252, q252, q252, q252 }, 0 },
-        { "8248_uy2_5d_s8", "W2", 1, make_qr(-265, 1000),
-          { q2, q2, q2, qS8Lo, q2, q2 }, { q252, q252, q252, qS8Hi, q252, q252 }, 0 },
-
-        /* Target #4: nliLp_7863247282 — exact dyadic y6<=113/50 + y2,y6>=113/50 (replaces 12/14 5d_y56 + 2/2 4d_y5lo = 14 shards / 2,072 L!) */
-        { "7863_5d_y6le226", "W3", 1, make_qr(-381, 1000),
-          { q2, q2, q2, qS8Lo, q2, q2 }, { q252, q252, q252, qS8Hi, q252, q226 }, 0 },
-        { "7863_5d_y2ge226_y6ge226", "W3", 1, make_qr(-381, 1000),
-          { q2, q226, q2, qS8Lo, q2, q226 }, { q252, q252, q252, qS8Hi, q252, q252 }, 0 }
+    const TargetSpec r3_targets[] = {
+        { "C1_std6_uy2_6d", "W1", 0, q0, make_qr(-171, 1000),
+          { q2, q2, q2, q2, q2, q2 }, { q252, q252, q252, q252, q252, q252 }, 1, 0, NULL, NULL, NULL },
+        { "7931_uy2_6d_y5", "W2", 1, q0, make_qr(-27, 100),
+          { q2, q2, q2, q2, q252, q252 }, { q252, q252, q252, q252, qS8Hi, qS8Hi }, 0, 0, NULL, NULL, NULL },
+        { "7931_4d_252_252_y1ge226", "W2", 0, q0, make_qr(-37, 100),
+          { q226, q2, q2, q2, q252, q252 }, { q252, q252, q252, q252, q252, q252 }, 1, 0, NULL, NULL, NULL },
+        { "7931_4d_252_s8_y1ge226", "W2", 0, q0, make_qr(-37, 100),
+          { q226, q2, q2, q2, q252, qS8Lo }, { q252, q252, q252, q252, q252, qS8Hi }, 0, 0, NULL, NULL, NULL },
+        { "8248_uy2_6d_y4", "W2", 0, q0, make_qr(-6, 100),
+          { q2, q2, q2, q252, q2, q2 }, { q252, q252, q252, qS8Hi, q252, q252 }, 1, 0, NULL, NULL, NULL },
+        { "8248_uy2_5d_252", "W2", 1, q0, make_qr(-265, 1000),
+          { q2, q2, q2, q252, q2, q2 }, { q252, q252, q252, q252, q252, q252 }, 0, 0, NULL, NULL, NULL },
+        { "8248_uy2_5d_s8", "W2", 1, q0, make_qr(-265, 1000),
+          { q2, q2, q2, qS8Lo, q2, q2 }, { q252, q252, q252, qS8Hi, q252, q252 }, 0, 0, NULL, NULL, NULL },
+        { "7863_5d_y6le226", "W3", 1, q0, make_qr(-381, 1000),
+          { q2, q2, q2, qS8Lo, q2, q2 }, { q252, q252, q252, qS8Hi, q252, q226 }, 0, 0, NULL, NULL, NULL },
+        { "7863_5d_y2ge226_y6ge226", "W3", 1, q0, make_qr(-381, 1000),
+          { q2, q226, q2, qS8Lo, q2, q226 }, { q252, q252, q252, qS8Hi, q252, q252 }, 0, 0, NULL, NULL, NULL }
     };
-    const int ntargets = (int)(sizeof(targets) / sizeof(targets[0]));
+
+    const TargetSpec nextwave_targets[] = {
+        /* #35 LP_SHARED_C1_225 (621 L -> 23 L, existing checkFermatTree!) */
+        { "C1_225_uy2_6d", "W1", 0, q0, make_qr(-11, 50),
+          { q2, q2, q2, q2, q2, q2 }, { q252, q252, q252, q225, q225, q225 }, 1, 0, NULL, NULL, NULL },
+        /* #10 nliLp_3296257235 — 5D uy2_y5 on y4=2 with aDih=313/500, cLin=0 (51 L!) */
+        { "3296_uy2_y5", "Tier1Diet", 1, make_qr(313, 500), q0,
+          { q2, q2, q2, q2, q2, q2 }, { q252, q252, q252, q2, q252, q252 }, 0, 1,
+          "lean/Kepler/Nli/Tier1Diet/L2Lp_3296", "Kepler.Nli.Tier1Diet.L2Lp_3296", "FermatUy2Y5" },
+        /* #31 nliLp_1611600345x — 4D uy2_y4 on y5=y6=2 with aDih=0, cLin=0, symPairs=[(2,1)] (~10 L!) */
+        { "1611_uy2_y4", "Tier1Diet", 0, q0, q0,
+          { q2, q2, q2, q252, q2, q2 }, { q252, q252, q252, q301, q2, q2 }, 2, 1,
+          "lean/Kepler/Nli/Tier1Diet/L2Lp_1611", "Kepler.Nli.Tier1Diet.L2Lp_1611", "FermatUy2Y4" }
+    };
+
+    const TargetSpec *targets = nextwave_mode ? nextwave_targets : r3_targets;
+    const int ntargets = nextwave_mode
+        ? (int)(sizeof(nextwave_targets) / sizeof(nextwave_targets[0]))
+        : (int)(sizeof(r3_targets) / sizeof(r3_targets[0]));
 
     if (json_mode) printf("{\n  \"targets\": [\n");
     int total_leaves = 0;
     for (int i = 0; i < ntargets; i++) {
         clock_t t0 = clock();
-        SolverCtx ctx = { targets[i].slot, targets[i].cLin, targets[i].sym12, 1200, 0, 0, 0, 0, 0, 0 };
+        SolverCtx ctx = { targets[i].slot, targets[i].aDih, targets[i].cLin, targets[i].symMode, 1200, 0, 0, 0, 0, 0, 0 };
         Node *root = solve_rec(&ctx, targets[i].lo, targets[i].hi, 0);
         double dt = (double)(clock() - t0) / CLOCKS_PER_SEC;
         if (ctx.failed || !root) {
@@ -825,11 +864,20 @@ int main(int argc, char **argv) {
         fprintf(stderr, "%-30s [%s] L=%4d (ord0=%3d quad=%3d) sym=%2d d=%2d (%.3fs)\n",
                 targets[i].name, targets[i].wave, ctx.leaves, ctx.ord0, ctx.quad, ctx.syms, ctx.max_depth, dt);
         if (json_mode) {
-            printf("    {\"name\":\"%s\",\"wave\":\"%s\",\"slot\":%d,\"cLin\":",
+            const char *sym_s = (targets[i].symMode == 1) ? "[[1,2]]"
+                              : (targets[i].symMode == 2) ? "[[2,1]]" : "[]";
+            printf("    {\"name\":\"%s\",\"wave\":\"%s\",\"slot\":%d",
                    targets[i].name, targets[i].wave, targets[i].slot);
+            if (targets[i].useADihApi) {
+                printf(",\"useADih\":true,\"aDih\":"); print_qr_json(targets[i].aDih);
+            }
+            if (targets[i].outRelDir) printf(",\"outRelDir\":\"%s\"", targets[i].outRelDir);
+            if (targets[i].outNs) printf(",\"outNs\":\"%s\"", targets[i].outNs);
+            if (targets[i].modName) printf(",\"modName\":\"%s\"", targets[i].modName);
+            printf(",\"cLin\":");
             print_qr_json(targets[i].cLin);
             printf(",\"symPairs\":%s,\"leaves\":%d,\"ord0\":%d,\"quad\":%d,\"lo\":[",
-                   targets[i].sym12 ? "[[1,2]]" : "[]", ctx.leaves, ctx.ord0, ctx.quad);
+                   sym_s, ctx.leaves, ctx.ord0, ctx.quad);
             for (int d = 0; d < 6; d++) { if (d) printf(","); print_qr_json(targets[i].lo[d]); }
             printf("],\"hi\":[");
             for (int d = 0; d < 6; d++) { if (d) printf(","); print_qr_json(targets[i].hi[d]); }

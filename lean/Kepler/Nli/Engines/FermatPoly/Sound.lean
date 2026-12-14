@@ -3079,5 +3079,542 @@ theorem uy2Core_swap2356 (cLin y1 y2 y3 y4 y5 y6 : ℝ) :
       mpPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 y5 y6 := by unfold mpPolyCore deltaX4; ring
   unfold uy2Core; dsimp only; rw [hd, hdp, hm, hmp]; split_ifs <;> ring
 
+/-! ## 6. 1-Parameter `aDih ≥ 0` Extension Soundness (`checkFermatTreeADih_sound`) -/
+
+/-- General weighted `u/y4^2` derivative target with arbitrary vertex weights `(e1, e2, e3)`. -/
+noncomputable def uy2CoreE (e1 e2 e3 cLin y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
+  let x1 := y1 * y1; let x2 := y2 * y2; let x3 := y3 * y3
+  let x4 := y4 * y4; let x5 := y5 * y5; let x6 := y6 * y6
+  let D := deltaY y1 y2 y3 y4 y5 y6
+  let Dp := deltaX4 x1 x2 x3 x4 x5 x6
+  let M := mPolyCore e1 e2 e3 y1 y2 y3 y4 y5 y6
+  let Mp := mpPolyCore e1 e2 e3 y1 y2 y3 y4 y5 y6
+  let base := M * (1 + x4 * (Dp * D⁻¹)) - (2 * x4) * Mp
+  if cLin = 0 then base
+  else base + (2 * cLin) * ((y2 * y3 * ((x4 * x4 - (x2 - x3) * (x2 - x3)) * y4⁻¹)) * Real.sqrt D)
+
+/-- Slot-dispatched `uy2CoreE` target for `taum + aDih * dih1` along cyclic slot `slot`. -/
+noncomputable def uy2TargetADih (slot : Fin 3) (aDih cLin : ℝ) (x : Fin 6 → ℝ) : ℝ :=
+  match slot.val with
+  | 0 => uy2CoreE (rho (x 0) + aDih) (rho (x 1)) (rho (x 2)) cLin (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)
+  | 1 => uy2CoreE (rho (x 1)) (rho (x 2)) (rho (x 0) + aDih) cLin (x 1) (x 2) (x 0) (x 4) (x 5) (x 3)
+  | _ => uy2CoreE (rho (x 2)) (rho (x 0) + aDih) (rho (x 1)) cLin (x 2) (x 0) (x 1) (x 5) (x 3) (x 4)
+
+private theorem boxEYAdd_sound {aAdd a b : QR} (hab : qrPosIccB a b = true) {y : ℝ}
+    (hyl : (qrToQ a : ℝ) ≤ y) (hyh : y ≤ (qrToQ b : ℝ)) :
+    let ey := boxEYAdd aAdd a b
+    let mA := (iqMid ey.1 : ℝ) / (pS32 : ℝ)
+    let mB := (iqMid ey.2 : ℝ) / (pS32 : ℝ)
+    let d := iqRad ey.1 + pCl32 (iqRad ey.2 * (boxXIQ a b).hi)
+    |(rho y + (qrToQ aAdd : ℝ)) * y - (mA + mB * (y * y))| ≤ (d : ℝ) / (pS32 : ℝ) := by
+  obtain ⟨han, ha_pos, hab_le⟩ := qrPosIccB_sound hab
+  have hda : (0 : Int) < qrDen a := qrDen_pos a
+  have hdb : (0 : Int) < qrDen b := qrDen_pos b
+  have hda_r : (0 : ℝ) < (qrDen a : ℝ) := Int.cast_pos.mpr hda
+  have hdb_r : (0 : ℝ) < (qrDen b : ℝ) := Int.cast_pos.mpr hdb
+  have hb_pos : (0 : ℝ) < (qrToQ b : ℝ) := lt_of_lt_of_le ha_pos hab_le
+  have hbn : (0 : Int) < b.n := by
+    have hpos : (0 : ℝ) < (b.n : ℝ) / (qrDen b : ℝ) := by rwa [← qrToQ_eq_div]
+    have : (0 : ℝ) < (b.n : ℝ) := (div_pos_iff.mp hpos).elim (fun h => h.1) (fun h => by linarith)
+    exact_mod_cast this
+  set sumN := a.n * qrDen b + b.n * qrDen a
+  have hsum_pos : (0 : Int) < sumN := by dsimp [sumN]; nlinarith
+  have hsum_r : (0 : ℝ) < (qrToQ a : ℝ) + (qrToQ b : ℝ) := by linarith
+  have hp := pS32_pos
+  set cy : ℝ := y - (y * y) / ((qrToQ a : ℝ) + (qrToQ b : ℝ))
+  have hcy_lo : (qrToQ a : ℝ) * (qrToQ b : ℝ) / ((qrToQ a : ℝ) + (qrToQ b : ℝ)) ≤ cy := by
+    have hdiff : cy - (qrToQ a : ℝ) * (qrToQ b : ℝ) / ((qrToQ a : ℝ) + (qrToQ b : ℝ)) =
+        ((qrToQ b : ℝ) - y) * (y - (qrToQ a : ℝ)) / ((qrToQ a : ℝ) + (qrToQ b : ℝ)) := by
+      dsimp [cy]; field_simp [ne_of_gt hsum_r]; ring
+    have hnn : 0 ≤ ((qrToQ b : ℝ) - y) * (y - (qrToQ a : ℝ)) / ((qrToQ a : ℝ) + (qrToQ b : ℝ)) :=
+      div_nonneg (by nlinarith) (le_of_lt hsum_r)
+    linarith
+  have hcy_hi : cy ≤ ((qrToQ a : ℝ) + (qrToQ b : ℝ)) / 4 := by
+    have hdiff : ((qrToQ a : ℝ) + (qrToQ b : ℝ)) / 4 - cy =
+        (2 * y - ((qrToQ a : ℝ) + (qrToQ b : ℝ))) ^ 2 / (4 * ((qrToQ a : ℝ) + (qrToQ b : ℝ))) := by
+      dsimp [cy]; field_simp [ne_of_gt hsum_r]; ring
+    have hnn : 0 ≤ (2 * y - ((qrToQ a : ℝ) + (qrToQ b : ℝ))) ^ 2 / (4 * ((qrToQ a : ℝ) + (qrToQ b : ℝ))) :=
+      div_nonneg (sq_nonneg _) (by linarith)
+    linarith
+  let abIv : IQ := ⟨iFlDiv (a.n * b.n * pS32) sumN, iClDiv (sumN * pS32) (4 * qrDen a * qrDen b)⟩
+  let invSum : IQ := iqRat (qrDen a * qrDen b) sumN
+  have habIv_mem : iqMem abIv cy := by
+    unfold iqMem; dsimp only [abIv]
+    have hfl := iFlDiv_le (a.n * b.n * pS32) sumN hsum_pos
+    have hcl := le_iClDiv (sumN * pS32) (4 * qrDen a * qrDen b) (by positivity)
+    push_cast at hfl hcl
+    constructor
+    · refine le_trans ?_ hcy_lo
+      rw [div_le_iff₀ hp, qrToQ_eq_div, qrToQ_eq_div]
+      calc (iFlDiv (a.n * b.n * pS32) sumN : ℝ) ≤ (a.n : ℝ) * (b.n : ℝ) * (pS32 : ℝ) / (sumN : ℝ) := hfl
+        _ = (a.n : ℝ) / (qrDen a : ℝ) * ((b.n : ℝ) / (qrDen b : ℝ)) /
+            ((a.n : ℝ) / (qrDen a : ℝ) + (b.n : ℝ) / (qrDen b : ℝ)) * (pS32 : ℝ) := by
+          dsimp [sumN]; push_cast; field_simp
+    · refine le_trans hcy_hi ?_
+      rw [le_div_iff₀ hp, qrToQ_eq_div, qrToQ_eq_div]
+      calc ((a.n : ℝ) / (qrDen a : ℝ) + (b.n : ℝ) / (qrDen b : ℝ)) / 4 * (pS32 : ℝ)
+          = (sumN : ℝ) * (pS32 : ℝ) / (4 * (qrDen a : ℝ) * (qrDen b : ℝ)) := by
+            dsimp [sumN]; push_cast; field_simp
+        _ ≤ (iClDiv (sumN * pS32) (4 * qrDen a * qrDen b) : ℝ) := hcl
+  have hinv_mem : iqMem invSum (1 / ((qrToQ a : ℝ) + (qrToQ b : ℝ))) := by
+    have h := iqMem_rat (qrDen a * qrDen b) sumN hsum_pos
+    have heq : ((qrDen a * qrDen b : Int) : ℝ) / (sumN : ℝ) = 1 / ((qrToQ a : ℝ) + (qrToQ b : ℝ)) := by
+      rw [qrToQ_eq_div, qrToQ_eq_div]; dsimp [sumN]; push_cast; field_simp
+    rwa [heq] at h
+  have habIv_nn : 0 ≤ abIv.lo := by
+    dsimp only [abIv, iFlDiv]
+    exact Int.ediv_nonneg (mul_nonneg (mul_nonneg (le_of_lt han) (le_of_lt hbn)) (by decide)) (le_of_lt hsum_pos)
+  have hinv_nn : 0 ≤ invSum.lo := by
+    dsimp only [invSum, iqRat, iFlDiv]
+    exact Int.ediv_nonneg (mul_nonneg (mul_nonneg (le_of_lt hda) (le_of_lt hdb)) (by decide)) (le_of_lt hsum_pos)
+  set rs : ℝ := (25 / 13 : ℝ) * const1
+  have hr0Add_mem : iqMem (iqAdd iqR0 (iqQR aAdd)) ((1 - 2 * rs) + (qrToQ aAdd : ℝ)) :=
+    iqAdd_mem iqR0_mem (iqMem_qr aAdd)
+  have heyA_mem : iqMem (boxEYAdd aAdd a b).1 (((1 - 2 * rs) + (qrToQ aAdd : ℝ)) * cy) := by
+    simpa [boxEYAdd, abIv] using iqMulNN_mem hr0Add_mem habIv_mem habIv_nn
+  have heyB_mem : iqMem (boxEYAdd aAdd a b).2 (((1 - 2 * rs) + (qrToQ aAdd : ℝ)) * (1 / ((qrToQ a : ℝ) + (qrToQ b : ℝ))) + rs) := by
+    simpa [boxEYAdd, invSum] using iqAdd_mem (iqMulNN_mem hr0Add_mem hinv_mem hinv_nn) iqRhoSlope_mem
+  have hrho_eq : (rho y + (qrToQ aAdd : ℝ)) * y =
+      (((1 - 2 * rs) + (qrToQ aAdd : ℝ)) * cy) +
+      (((1 - 2 * rs) + (qrToQ aAdd : ℝ)) * (1 / ((qrToQ a : ℝ) + (qrToQ b : ℝ))) + rs) * (y * y) := by
+    rw [rho_eq]; dsimp [cy, rs]; field_simp [ne_of_gt hsum_r]; ring
+  have hradA := iqMid_rad_mem heyA_mem
+  have hradB := iqMid_rad_mem heyB_mem
+  obtain ⟨hx_mem, _⟩ := boxXIQ_sound hab hyl hyh
+  have hclB := le_pCl32 (iqRad (boxEYAdd aAdd a b).2 * (boxXIQ a b).hi)
+  push_cast at hclB
+  have hradB_nn : 0 ≤ (iqRad (boxEYAdd aAdd a b).2 : ℝ) / (pS32 : ℝ) := le_trans (abs_nonneg _) hradB
+  have hxy_bound : |((((1 - 2 * rs) + (qrToQ aAdd : ℝ)) * (1 / ((qrToQ a : ℝ) + (qrToQ b : ℝ))) + rs) -
+        (iqMid (boxEYAdd aAdd a b).2 : ℝ) / (pS32 : ℝ)) * (y * y)| ≤
+      (pCl32 (iqRad (boxEYAdd aAdd a b).2 * (boxXIQ a b).hi) : ℝ) / (pS32 : ℝ) := by
+    rw [abs_mul, abs_of_nonneg (mul_self_nonneg y)]
+    have h1 := mul_le_mul hradB hx_mem.2 (mul_self_nonneg y) hradB_nn
+    have h2 : (iqRad (boxEYAdd aAdd a b).2 : ℝ) / (pS32 : ℝ) * (((boxXIQ a b).hi : ℝ) / (pS32 : ℝ)) =
+        (iqRad (boxEYAdd aAdd a b).2 : ℝ) * ((boxXIQ a b).hi : ℝ) / ((pS32 : ℝ) * (pS32 : ℝ)) := by ring
+    linarith
+  have hdiff_eq : (rho y + (qrToQ aAdd : ℝ)) * y - ((iqMid (boxEYAdd aAdd a b).1 : ℝ) / (pS32 : ℝ) +
+        (iqMid (boxEYAdd aAdd a b).2 : ℝ) / (pS32 : ℝ) * (y * y)) =
+      ((((1 - 2 * rs) + (qrToQ aAdd : ℝ)) * cy) - (iqMid (boxEYAdd aAdd a b).1 : ℝ) / (pS32 : ℝ)) +
+      ((((1 - 2 * rs) + (qrToQ aAdd : ℝ)) * (1 / ((qrToQ a : ℝ) + (qrToQ b : ℝ))) + rs) -
+        (iqMid (boxEYAdd aAdd a b).2 : ℝ) / (pS32 : ℝ)) * (y * y) := by
+    rw [hrho_eq]; ring
+  dsimp only
+  rw [hdiff_eq]
+  have htri := abs_add_le
+    ((((1 - 2 * rs) + (qrToQ aAdd : ℝ)) * cy) - (iqMid (boxEYAdd aAdd a b).1 : ℝ) / (pS32 : ℝ))
+    (((((1 - 2 * rs) + (qrToQ aAdd : ℝ)) * (1 / ((qrToQ a : ℝ) + (qrToQ b : ℝ))) + rs) -
+      (iqMid (boxEYAdd aAdd a b).2 : ℝ) / (pS32 : ℝ)) * (y * y))
+  push_cast; rw [add_div]
+  linarith
+
+private theorem uy2CoreE_algebra (e1 e2 e3 cLin y1 y2 y3 y4 y5 y6 : ℝ)
+    (hy4 : y4 ≠ 0) (hd : deltaY y1 y2 y3 y4 y5 y6 ≠ 0) :
+    let x1 := y1 * y1; let x2 := y2 * y2; let x3 := y3 * y3
+    let x4 := y4 * y4; let x5 := y5 * y5; let x6 := y6 * y6
+    y4 * deltaY y1 y2 y3 y4 y5 y6 * uy2CoreE e1 e2 e3 cLin y1 y2 y3 y4 y5 y6 =
+      2 * y2 * y3 *
+        (y4 * (e1 * y1 * rC1 x1 x2 x3 x4 x5 x6 +
+               e2 * y2 * rC2 x1 x2 x3 x4 x5 x6 +
+               e3 * y3 * rC3 x1 x2 x3 x4 x5 x6) +
+         cLin * (x4 * x4 - (x2 - x3) * (x2 - x3)) * deltaY y1 y2 y3 y4 y5 y6 *
+           Real.sqrt (deltaY y1 y2 y3 y4 y5 y6)) := by
+  dsimp only
+  have hD_eq : deltaY y1 y2 y3 y4 y5 y6 = deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := rfl
+  have hM : mPolyCore e1 e2 e3 y1 y2 y3 y4 y5 y6 *
+        (deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) +
+         (y4*y4) * deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)) -
+      2 * (y4*y4) * deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) *
+        mpPolyCore e1 e2 e3 y1 y2 y3 y4 y5 y6 =
+      2 * y2 * y3 *
+        (e1 * y1 * rC1 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) +
+         e2 * y2 * rC2 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6) +
+         e3 * y3 * rC3 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)) := by
+    unfold mPolyCore mpPolyCore rC1 rC2 rC3 deltaX deltaX4; ring
+  unfold uy2CoreE
+  by_cases hc : cLin = 0
+  · subst hc; simp only [↓reduceIte, zero_mul, add_zero, hD_eq] at hd ⊢
+    set DX := deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)
+    set DP := deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)
+    set MM := mPolyCore e1 e2 e3 y1 y2 y3 y4 y5 y6
+    set MP := mpPolyCore e1 e2 e3 y1 y2 y3 y4 y5 y6
+    calc y4 * DX * (MM * (1 + y4 * y4 * (DP * DX⁻¹)) - 2 * (y4 * y4) * MP)
+        = y4 * (MM * (DX + y4 * y4 * DP) - 2 * (y4 * y4) * DX * MP) := by field_simp [hd]
+      _ = _ := by rw [hM]; ring
+  · simp only [hc, ↓reduceIte, hD_eq] at hd ⊢
+    set DX := deltaX (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)
+    set DP := deltaX4 (y1*y1) (y2*y2) (y3*y3) (y4*y4) (y5*y5) (y6*y6)
+    set MM := mPolyCore e1 e2 e3 y1 y2 y3 y4 y5 y6
+    set MP := mpPolyCore e1 e2 e3 y1 y2 y3 y4 y5 y6
+    calc y4 * DX * (MM * (1 + y4 * y4 * (DP * DX⁻¹)) - 2 * (y4 * y4) * MP +
+          2 * cLin * (y2 * y3 * ((y4 * y4 * (y4 * y4) - (y2 * y2 - y3 * y3) * (y2 * y2 - y3 * y3)) * y4⁻¹) *
+            Real.sqrt DX))
+        = y4 * (MM * (DX + y4 * y4 * DP) - 2 * (y4 * y4) * DX * MP) +
+          2 * y2 * y3 * (cLin * (y4 * y4 * (y4 * y4) - (y2 * y2 - y3 * y3) * (y2 * y2 - y3 * y3)) *
+            DX * Real.sqrt DX) := by field_simp [hy4, hd]
+      _ = _ := by rw [hM]; ring
+
+private theorem qrToQ_zero_eq : (qrToQ (⟨0, 0⟩ : QR) : ℝ) = 0 := by
+  rw [qrToQ_eq_div]; simp [qrDen]
+
+private theorem uy2TargetADih_eq_perm (slot : Fin 3) (aDih cLin : QR) (x : Fin 6 → ℝ) :
+    let p := fCycPerm slot
+    let z0 : QR := ⟨0, 0⟩
+    let aT := match slot.val with | 0 => (aDih, z0, z0) | 1 => (z0, z0, aDih) | _ => (z0, aDih, z0)
+    uy2TargetADih slot (qrToQ aDih : ℝ) (qrToQ cLin : ℝ) x =
+      uy2CoreE (rho (x p.1) + (qrToQ aT.1 : ℝ)) (rho (x p.2.1) + (qrToQ aT.2.1 : ℝ))
+        (rho (x p.2.2.1) + (qrToQ aT.2.2 : ℝ)) (qrToQ cLin : ℝ)
+        (x p.1) (x p.2.1) (x p.2.2.1) (x p.2.2.2.1) (x p.2.2.2.2.1) (x p.2.2.2.2.2) := by
+  fin_cases slot <;> simp [uy2TargetADih, fCycPerm, qrToQ_zero_eq]
+
+set_option maxHeartbeats 2000000 in
+/-- **1-Parameter `aDih` leaf soundness**: `checkUy2LeafADih = true` implies
+`0 < uy2TargetADih slot aDih cLin x` on `tBox b` whenever `0 < deltaY`. -/
+theorem checkUy2LeafADih_sound (slot : Fin 3) (aDih cLin s0 : QR) (useQuad : Bool) (b : CBox6)
+    (hchk : checkUy2LeafADih slot aDih cLin s0 useQuad b = true)
+    (x : Fin 6 → ℝ) (hx : (tBox b).mem x)
+    (hd : 0 < deltaY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)) :
+    0 < uy2TargetADih slot (qrToQ aDih : ℝ) (qrToQ cLin : ℝ) x := by
+  rw [uy2TargetADih_eq_perm]
+  have hd_perm : 0 < deltaY (x (fCycPerm slot).1) (x (fCycPerm slot).2.1) (x (fCycPerm slot).2.2.1)
+      (x (fCycPerm slot).2.2.2.1) (x (fCycPerm slot).2.2.2.2.1) (x (fCycPerm slot).2.2.2.2.2) := by
+    rwa [deltaY_perm_eq slot x]
+  unfold checkUy2LeafADih at hchk
+  have hcs : (decide (0 ≤ aDih.n) && decide (cLin.n ≤ 0) && decide (0 < s0.n)) = true := by
+    by_contra hc; simp only [Bool.not_eq_true] at hc; simp [hc] at hchk
+  simp only [hcs, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at hchk
+  set i1 := (fCycPerm slot).1
+  set i2 := (fCycPerm slot).2.1
+  set i3 := (fCycPerm slot).2.2.1
+  set i4 := (fCycPerm slot).2.2.2.1
+  set i5 := (fCycPerm slot).2.2.2.2.1
+  set i6 := (fCycPerm slot).2.2.2.2.2
+  set a1 := b.lo i1; set b1 := b.hi i1
+  set a2 := b.lo i2; set b2 := b.hi i2
+  set a3 := b.lo i3; set b3 := b.hi i3
+  set a4 := b.lo i4; set b4 := b.hi i4
+  set a5 := b.lo i5; set b5 := b.hi i5
+  set a6 := b.lo i6; set b6 := b.hi i6
+  let z0 : QR := ⟨0, 0⟩
+  set addT := match slot.val with | 0 => (aDih, z0, z0) | 1 => (z0, z0, aDih) | _ => (z0, aDih, z0)
+  set add1 := addT.1; set add2 := addT.2.1; set add3 := addT.2.2
+  have hbox : (qrPosIccB a1 b1 && qrPosIccB a2 b2 && qrPosIccB a3 b3 &&
+      qrPosIccB a4 b4 && qrPosIccB a5 b5 && qrPosIccB a6 b6 &&
+      (decide (cLin.n == 0) || diffSqNonnegB a2 b2 a3 b3 a4)) = true := by
+    by_contra hb; simp only [Bool.not_eq_true] at hb
+    simp only [hb, Bool.not_false, ↓reduceIte, Bool.false_eq_true] at hchk
+  simp only [hbox, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at hchk
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hcs
+  simp only [Bool.and_eq_true] at hbox
+  obtain ⟨⟨_ha_nn, hc_le0⟩, hs0_pos⟩ := hcs
+  obtain ⟨⟨⟨⟨⟨⟨h1p, h2p⟩, h3p⟩, h4p⟩, h5p⟩, h6p⟩, hdsqOr0⟩ := hbox
+  set y1 := x i1; set y2 := x i2; set y3 := x i3
+  set y4 := x i4; set y5 := x i5; set y6 := x i6
+  have hy1m := hx i1; have hy2m := hx i2; have hy3m := hx i3
+  have hy4m := hx i4; have hy5m := hx i5; have hy6m := hx i6
+  dsimp only [tBox] at hy1m hy2m hy3m hy4m hy5m hy6m
+  obtain ⟨_, ha1_pos, _⟩ := qrPosIccB_sound h1p
+  obtain ⟨_, ha2_pos, _⟩ := qrPosIccB_sound h2p
+  obtain ⟨_, ha3_pos, _⟩ := qrPosIccB_sound h3p
+  obtain ⟨_, ha4_pos, _⟩ := qrPosIccB_sound h4p
+  obtain ⟨_, ha5_pos, _⟩ := qrPosIccB_sound h5p
+  obtain ⟨_, ha6_pos, _⟩ := qrPosIccB_sound h6p
+  have hy2_pos : 0 < y2 := lt_of_lt_of_le ha2_pos hy2m.1
+  have hy3_pos : 0 < y3 := lt_of_lt_of_le ha3_pos hy3m.1
+  have hy4_pos : 0 < y4 := lt_of_lt_of_le ha4_pos hy4m.1
+  have hc_r : (qrToQ cLin : ℝ) ≤ 0 := by
+    rw [qrToQ_eq_div]
+    exact div_nonpos_of_nonpos_of_nonneg (Int.cast_nonpos.mpr hc_le0) (le_of_lt (Int.cast_pos.mpr (qrDen_pos cLin)))
+  have hs0_r : 0 < (qrToQ s0 : ℝ) := by
+    rw [qrToQ_eq_div]
+    exact div_pos (Int.cast_pos.mpr hs0_pos) (Int.cast_pos.mpr (qrDen_pos s0))
+  set ey1 := boxEYAdd add1 a1 b1; set ey2 := boxEYAdd add2 a2 b2; set ey3 := boxEYAdd add3 a3 b3
+  set m1A := iqMid ey1.1; set m1B := iqMid ey1.2
+  set m2A := iqMid ey2.1; set m2B := iqMid ey2.2
+  set m3A := iqMid ey3.1; set m3B := iqMid ey3.2
+  have hm_self : ∀ k : Int, iqMem ⟨k, k⟩ ((k : ℝ) / (pS32 : ℝ)) := fun k => ⟨le_refl _, le_refl _⟩
+  obtain ⟨R1, hR1, hev1⟩ := encl6_mulLinZ0 (hm_self m1A) (hm_self m1B) zC1
+  obtain ⟨R2, hR2, hev2⟩ := encl6_mulLinZ1 (hm_self m2A) (hm_self m2B) zC2
+  obtain ⟨R3, hR3, hev3⟩ := encl6_mulLinZ2 (hm_self m3A) (hm_self m3B) zC3
+  obtain ⟨hl4A_mem, hl4B_mem, hl4A_nn, hl4B_nn, hl4_prop⟩ := boxL4_sound h4p
+  obtain ⟨R_p, hRp, hevp⟩ := encl6_mulLinP3NN hl4A_mem hl4B_mem hl4A_nn hl4B_nn
+    (encl6_add (encl6_add hR1 hR2) hR3)
+  set x1 := y1 * y1; set x2 := y2 * y2; set x3 := y3 * y3
+  set x4 := y4 * y4; set x5 := y5 * y5; set x6 := y6 * y6
+  set D : ℝ := deltaX x1 x2 x3 x4 x5 x6
+  set L4 : ℝ := (qrToQ a4 : ℝ) * (qrToQ b4 : ℝ) / ((qrToQ a4 : ℝ) + (qrToQ b4 : ℝ)) +
+    1 / ((qrToQ a4 : ℝ) + (qrToQ b4 : ℝ)) * x4
+  set Pmid : ℝ := ((m1A : ℝ) / (pS32 : ℝ) + (m1B : ℝ) / (pS32 : ℝ) * x1) * rC1 x1 x2 x3 x4 x5 x6 +
+                  ((m2A : ℝ) / (pS32 : ℝ) + (m2B : ℝ) / (pS32 : ℝ) * x2) * rC2 x1 x2 x3 x4 x5 x6 +
+                  ((m3A : ℝ) / (pS32 : ℝ) + (m3B : ℝ) / (pS32 : ℝ) * x3) * rC3 x1 x2 x3 x4 x5 x6
+  set Qamgm : ℝ := ((qrToQ cLin : ℝ) * (qrToQ s0 : ℝ) / 2) * ((x4 * x4 - (x2 - x3) * (x2 - x3)) * D) +
+                   ((qrToQ cLin : ℝ) / (2 * (qrToQ s0 : ℝ))) * ((x4 * x4 - (x2 - x3) * (x2 - x3)) * D * D)
+  set Ptrue : ℝ := (rho y1 + (qrToQ add1 : ℝ)) * y1 * rC1 x1 x2 x3 x4 x5 x6 +
+                   (rho y2 + (qrToQ add2 : ℝ)) * y2 * rC2 x1 x2 x3 x4 x5 x6 +
+                   (rho y3 + (qrToQ add3 : ℝ)) * y3 * rC3 x1 x2 x3 x4 x5 x6
+  obtain ⟨hc1, hw1, hc1n, hw1n, z1, hz1, hx1_eq⟩ := boxCW_sound h1p hy1m.1 hy1m.2
+  obtain ⟨hc2, hw2, hc2n, hw2n, z2, hz2, hx2_eq⟩ := boxCW_sound h2p hy2m.1 hy2m.2
+  obtain ⟨hc3, hw3, hc3n, hw3n, z3, hz3, hx3_eq⟩ := boxCW_sound h3p hy3m.1 hy3m.2
+  obtain ⟨hc4, hw4, hc4n, hw4n, z4, hz4, hx4_eq⟩ := boxCW_sound h4p hy4m.1 hy4m.2
+  obtain ⟨hc5, hw5, hc5n, hw5n, z5, hz5, hx5_eq⟩ := boxCW_sound h5p hy5m.1 hy5m.2
+  obtain ⟨hc6, hw6, hc6n, hw6n, z6, hz6, hx6_eq⟩ := boxCW_sound h6p hy6m.1 hy6m.2
+  set xi1 := boxXIQ a1 b1; set xi2 := boxXIQ a2 b2; set xi3 := boxXIQ a3 b3
+  set xi4 := boxXIQ a4 b4; set xi5 := boxXIQ a5 b5; set xi6 := boxXIQ a6 b6
+  set ac := coarseAbsC123 xi1 xi2 xi3 xi4 xi5 xi6
+  set d1 := iqRad ey1.1 + pCl32 (iqRad ey1.2 * xi1.hi)
+  set d2 := iqRad ey2.1 + pCl32 (iqRad ey2.2 * xi2.hi)
+  set d3 := iqRad ey3.1 + pCl32 (iqRad ey3.2 * xi3.hi)
+  set l4Hi := (iqQR b4).hi
+  set epsErr := pCl32 (l4Hi * (pCl32 (d1 * ac.1) + pCl32 (d2 * ac.2.1) + pCl32 (d3 * ac.2.2)))
+  obtain ⟨hL4_pos, hL4_le_y4⟩ := hl4_prop y4 hy4m.1 hy4m.2
+  have hL4_hi : L4 ≤ (l4Hi : ℝ) / (pS32 : ℝ) :=
+    le_trans hL4_le_y4 (le_trans hy4m.2 (iqMem_qr b4).2)
+  have hl4Hi_nn : (0 : ℝ) ≤ (l4Hi : ℝ) / (pS32 : ℝ) := le_trans (le_of_lt hL4_pos) hL4_hi
+  have hey1_err := boxEYAdd_sound (aAdd := add1) h1p hy1m.1 hy1m.2
+  have hey2_err := boxEYAdd_sound (aAdd := add2) h2p hy2m.1 hy2m.2
+  have hey3_err := boxEYAdd_sound (aAdd := add3) h3p hy3m.1 hy3m.2
+  obtain ⟨hx1m, _⟩ := boxXIQ_sound h1p hy1m.1 hy1m.2
+  obtain ⟨hx2m, _⟩ := boxXIQ_sound h2p hy2m.1 hy2m.2
+  obtain ⟨hx3m, _⟩ := boxXIQ_sound h3p hy3m.1 hy3m.2
+  obtain ⟨hx4m, _⟩ := boxXIQ_sound h4p hy4m.1 hy4m.2
+  obtain ⟨hx5m, _⟩ := boxXIQ_sound h5p hy5m.1 hy5m.2
+  obtain ⟨hx6m, _⟩ := boxXIQ_sound h6p hy6m.1 hy6m.2
+  obtain ⟨hac1, hac2, hac3⟩ := coarseAbsC123_sound hx1m hx2m hx3m hx4m hx5m hx6m
+  have hterm_err : ∀ (err c : ℝ) (dI acI : Int),
+      |err| ≤ (dI : ℝ) / (pS32 : ℝ) → |c| ≤ (acI : ℝ) / (pS32 : ℝ) →
+      |err * c| ≤ (pCl32 (dI * acI) : ℝ) / (pS32 : ℝ) := by
+    intro err c dI acI hdI hacI
+    have h1 := mul_le_mul hdI hacI (abs_nonneg c) (le_trans (abs_nonneg err) hdI)
+    have h2 := le_pCl32 (dI * acI); push_cast at h2
+    rw [abs_mul]
+    have h3 : (dI : ℝ) / (pS32 : ℝ) * ((acI : ℝ) / (pS32 : ℝ)) =
+        (dI : ℝ) * (acI : ℝ) / ((pS32 : ℝ) * (pS32 : ℝ)) := by ring
+    linarith
+  have he1 := hterm_err _ _ d1 ac.1 hey1_err hac1
+  have he2 := hterm_err _ _ d2 ac.2.1 hey2_err hac2
+  have he3 := hterm_err _ _ d3 ac.2.2 hey3_err hac3
+  have hPdiff : |Ptrue - Pmid| ≤
+      ((pCl32 (d1 * ac.1) : ℝ) + (pCl32 (d2 * ac.2.1) : ℝ) + (pCl32 (d3 * ac.2.2) : ℝ)) / (pS32 : ℝ) := by
+    have hsub : Ptrue - Pmid =
+        ((rho y1 + (qrToQ add1 : ℝ)) * y1 - ((m1A : ℝ) / (pS32 : ℝ) + (m1B : ℝ) / (pS32 : ℝ) * x1)) * rC1 x1 x2 x3 x4 x5 x6 +
+        ((rho y2 + (qrToQ add2 : ℝ)) * y2 - ((m2A : ℝ) / (pS32 : ℝ) + (m2B : ℝ) / (pS32 : ℝ) * x2)) * rC2 x1 x2 x3 x4 x5 x6 +
+        ((rho y3 + (qrToQ add3 : ℝ)) * y3 - ((m3A : ℝ) / (pS32 : ℝ) + (m3B : ℝ) / (pS32 : ℝ) * x3)) * rC3 x1 x2 x3 x4 x5 x6 := by
+      dsimp [Ptrue, Pmid]; ring
+    rw [hsub]
+    have htri1 := abs_add_le
+      (((rho y1 + (qrToQ add1 : ℝ)) * y1 - ((m1A : ℝ) / (pS32 : ℝ) + (m1B : ℝ) / (pS32 : ℝ) * x1)) * rC1 x1 x2 x3 x4 x5 x6 +
+       ((rho y2 + (qrToQ add2 : ℝ)) * y2 - ((m2A : ℝ) / (pS32 : ℝ) + (m2B : ℝ) / (pS32 : ℝ) * x2)) * rC2 x1 x2 x3 x4 x5 x6)
+      (((rho y3 + (qrToQ add3 : ℝ)) * y3 - ((m3A : ℝ) / (pS32 : ℝ) + (m3B : ℝ) / (pS32 : ℝ) * x3)) * rC3 x1 x2 x3 x4 x5 x6)
+    have htri2 := abs_add_le
+      (((rho y1 + (qrToQ add1 : ℝ)) * y1 - ((m1A : ℝ) / (pS32 : ℝ) + (m1B : ℝ) / (pS32 : ℝ) * x1)) * rC1 x1 x2 x3 x4 x5 x6)
+      (((rho y2 + (qrToQ add2 : ℝ)) * y2 - ((m2A : ℝ) / (pS32 : ℝ) + (m2B : ℝ) / (pS32 : ℝ) * x2)) * rC2 x1 x2 x3 x4 x5 x6)
+    have hadd_div : ((pCl32 (d1 * ac.1) : ℝ) + (pCl32 (d2 * ac.2.1) : ℝ) + (pCl32 (d3 * ac.2.2) : ℝ)) / (pS32 : ℝ) =
+        (pCl32 (d1 * ac.1) : ℝ) / (pS32 : ℝ) + (pCl32 (d2 * ac.2.1) : ℝ) / (pS32 : ℝ) +
+        (pCl32 (d3 * ac.2.2) : ℝ) / (pS32 : ℝ) := by ring
+    linarith
+  have hLPdiff : |L4 * (Ptrue - Pmid)| ≤ (epsErr : ℝ) / (pS32 : ℝ) := by
+    rw [abs_mul, abs_of_pos hL4_pos]
+    have hmul := mul_le_mul hL4_hi hPdiff (abs_nonneg _) hl4Hi_nn
+    have hcl_e := le_pCl32 (l4Hi * (pCl32 (d1 * ac.1) + pCl32 (d2 * ac.2.1) + pCl32 (d3 * ac.2.2)))
+    push_cast at hcl_e
+    have hrew : (l4Hi : ℝ) / (pS32 : ℝ) *
+        (((pCl32 (d1 * ac.1) : ℝ) + (pCl32 (d2 * ac.2.1) : ℝ) + (pCl32 (d3 * ac.2.2) : ℝ)) / (pS32 : ℝ)) =
+        (l4Hi : ℝ) * ((pCl32 (d1 * ac.1) : ℝ) + (pCl32 (d2 * ac.2.1) : ℝ) + (pCl32 (d3 * ac.2.2) : ℝ)) /
+        ((pS32 : ℝ) * (pS32 : ℝ)) := by ring
+    dsimp only [epsErr]; linarith
+  set Qtrue : ℝ := (qrToQ cLin : ℝ) * (x4 * x4 - (x2 - x3) * (x2 - x3)) * D * Real.sqrt D
+  have hnum_pos : 0 < y4 * Ptrue + Qtrue := by
+    by_cases hc0 : cLin.n == 0
+    · simp only [hc0, ↓reduceIte] at hchk
+      have hcn0 : cLin.n = 0 := beq_iff_eq.mp hc0
+      have hcr0 : (qrToQ cLin : ℝ) = 0 := by rw [qrToQ_eq_div, hcn0]; simp
+      obtain ⟨Rsh, hRsh, hevsh⟩ := shift6_sound
+        hc1 hw1 hc2 hw2 hc3 hw3 hc4 hw4 hc5 hw5 hc6 hw6
+        hc1n hw1n hc2n hw2n hc3n hw3n hc4n hw4n hc5n hw5n hc6n hw6n _ _ hRp
+      have hgt : (epsErr : ℝ) / (pS32 : ℝ) < evalR6 z1 z2 z3 z4 z5 z6 Rsh := by
+        cases useQuad with
+        | false =>
+            simp only [Bool.false_eq_true, ↓reduceIte] at hchk
+            exact checkBound0P6_sound hRsh hchk hz1 hz2 hz3 hz4 hz5 hz6
+        | true =>
+            simp only [↓reduceIte] at hchk
+            exact checkQuadP6_sound hRsh hchk hz1 hz2 hz3 hz4 hz5 hz6
+      have hRsh_val : evalR6 z1 z2 z3 z4 z5 z6 Rsh = L4 * Pmid := by
+        rw [hevsh, ← hx1_eq, ← hx2_eq, ← hx3_eq, ← hx4_eq, ← hx5_eq, ← hx6_eq,
+            hevp, evalR6_add, evalR6_add, hev1, hev2, hev3,
+            evalZ6_zC1, evalZ6_zC2, evalZ6_zC3]
+      rw [hRsh_val] at hgt
+      have hL4P_pos : 0 < L4 * Ptrue := by
+        have hlow := (abs_le.mp hLPdiff).1
+        linarith
+      have hPtrue_pos : 0 < Ptrue := by nlinarith
+      have hQ0 : Qtrue = 0 := by dsimp [Qtrue]; rw [hcr0]; ring
+      rw [hQ0, add_zero]; exact mul_pos hy4_pos hPtrue_pos
+    · simp only [hc0, Bool.false_eq_true, ↓reduceIte] at hchk
+      have hdsq : diffSqNonnegB a2 b2 a3 b3 a4 = true := by
+        simp only [Bool.or_eq_true, decide_eq_true_eq] at hdsqOr0
+        exact hdsqOr0.resolve_left hc0
+      have hdiff_nn := diffSqNonnegB_sound hdsq hy2m.1 hy2m.2 hy3m.1 hy3m.2 hy4m.1 ha2_pos ha3_pos ha4_pos
+      have hq0s_mem : iqMem (iqRat (cLin.n * s0.n) (2 * qrDen cLin * qrDen s0))
+          ((qrToQ cLin : ℝ) * (qrToQ s0 : ℝ) / 2) := by
+        have hden : (0 : Int) < 2 * qrDen cLin * qrDen s0 := by
+          have := qrDen_pos cLin; have := qrDen_pos s0; positivity
+        have h := iqMem_rat (cLin.n * s0.n) (2 * qrDen cLin * qrDen s0) hden
+        have heq : ((cLin.n * s0.n : Int) : ℝ) / ((2 * qrDen cLin * qrDen s0 : Int) : ℝ) =
+            (qrToQ cLin : ℝ) * (qrToQ s0 : ℝ) / 2 := by
+          rw [qrToQ_eq_div, qrToQ_eq_div]; push_cast; ring
+        rwa [heq] at h
+      have hq1s_mem : iqMem (iqRat (cLin.n * qrDen s0) (2 * qrDen cLin * s0.n))
+          ((qrToQ cLin : ℝ) / (2 * (qrToQ s0 : ℝ))) := by
+        have hden : (0 : Int) < 2 * qrDen cLin * s0.n := by
+          have := qrDen_pos cLin; positivity
+        have h := iqMem_rat (cLin.n * qrDen s0) (2 * qrDen cLin * s0.n) hden
+        have hds_ne : (qrDen s0 : ℝ) ≠ 0 := ne_of_gt (Int.cast_pos.mpr (qrDen_pos s0))
+        have hs0n_ne : (s0.n : ℝ) ≠ 0 := ne_of_gt (Int.cast_pos.mpr hs0_pos)
+        have heq : ((cLin.n * qrDen s0 : Int) : ℝ) / ((2 * qrDen cLin * s0.n : Int) : ℝ) =
+            (qrToQ cLin : ℝ) / (2 * (qrToQ s0 : ℝ)) := by
+          rw [qrToQ_eq_div, qrToQ_eq_div]; push_cast; field_simp [hds_ne, hs0n_ne]
+        rwa [heq] at h
+      have hRq := encl6_add (encl6_scZ6 hq0s_mem zQ0) (encl6_scZ6 hq1s_mem zQ1)
+      have hRtot := encl6_add hRp hRq
+      obtain ⟨Rsh, hRsh, hevsh⟩ := shift6_sound
+        hc1 hw1 hc2 hw2 hc3 hw3 hc4 hw4 hc5 hw5 hc6 hw6
+        hc1n hw1n hc2n hw2n hc3n hw3n hc4n hw4n hc5n hw5n hc6n hw6n _ _ hRtot
+      have hgt : (epsErr : ℝ) / (pS32 : ℝ) < evalR6 z1 z2 z3 z4 z5 z6 Rsh := by
+        cases useQuad with
+        | false =>
+            simp only [Bool.false_eq_true, ↓reduceIte] at hchk
+            exact checkBound0P6_sound hRsh hchk hz1 hz2 hz3 hz4 hz5 hz6
+        | true =>
+            simp only [↓reduceIte] at hchk
+            exact checkQuadP6_sound hRsh hchk hz1 hz2 hz3 hz4 hz5 hz6
+      have hRsh_val : evalR6 z1 z2 z3 z4 z5 z6 Rsh = L4 * Pmid + Qamgm := by
+        rw [hevsh, ← hx1_eq, ← hx2_eq, ← hx3_eq, ← hx4_eq, ← hx5_eq, ← hx6_eq,
+            evalR6_add, hevp, evalR6_add, evalR6_add, hev1, hev2, hev3,
+            evalR6_add, evalR6_liftZ6, evalR6_liftZ6,
+            evalZ6_zC1, evalZ6_zC2, evalZ6_zC3, evalZ6_zQ0, evalZ6_zQ1]
+      rw [hRsh_val] at hgt
+      have hL4P_pos : 0 < L4 * Ptrue + Qamgm := by
+        have hlow := (abs_le.mp hLPdiff).1
+        linarith
+      have hD_pos : 0 < D := hd_perm
+      have hamgm : Real.sqrt D ≤ ((qrToQ s0 : ℝ) + D / (qrToQ s0 : ℝ)) / 2 :=
+        sqrt_le_amgm hD_pos hs0_r
+      have hQfac : Qamgm = (qrToQ cLin : ℝ) * (x4 * x4 - (x2 - x3) * (x2 - x3)) * D *
+          (((qrToQ s0 : ℝ) + D / (qrToQ s0 : ℝ)) / 2) := by
+        dsimp only [Qamgm]; field_simp [ne_of_gt hs0_r]
+      have hcoef : (qrToQ cLin : ℝ) * (x4 * x4 - (x2 - x3) * (x2 - x3)) * D ≤ 0 :=
+        mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hc_r hdiff_nn) (le_of_lt hD_pos)
+      have hQamgm_le_Qtrue : Qamgm ≤ Qtrue := by
+        rw [hQfac]; exact mul_le_mul_of_nonpos_left hamgm hcoef
+      have hQamgm_nonpos : Qamgm ≤ 0 := by
+        rw [hQfac]
+        exact mul_nonpos_of_nonpos_of_nonneg hcoef (div_nonneg (add_nonneg (le_of_lt hs0_r) (div_nonneg (le_of_lt hD_pos) (le_of_lt hs0_r))) (by norm_num))
+      exact pos_of_L4_and_amgm hL4_pos hL4_le_y4 hL4P_pos hQamgm_le_Qtrue hQamgm_nonpos
+  have halg := uy2CoreE_algebra (rho y1 + (qrToQ add1 : ℝ)) (rho y2 + (qrToQ add2 : ℝ))
+    (rho y3 + (qrToQ add3 : ℝ)) (qrToQ cLin : ℝ) y1 y2 y3 y4 y5 y6 (ne_of_gt hy4_pos) (ne_of_gt hd_perm)
+  have hprod_pos : 0 < y4 * deltaY y1 y2 y3 y4 y5 y6 *
+      uy2CoreE (rho y1 + (qrToQ add1 : ℝ)) (rho y2 + (qrToQ add2 : ℝ)) (rho y3 + (qrToQ add3 : ℝ))
+        (qrToQ cLin : ℝ) y1 y2 y3 y4 y5 y6 := by
+    rw [halg]; exact mul_pos (mul_pos (mul_pos (by norm_num) hy2_pos) hy3_pos) hnum_pos
+  have hden_pos : 0 < y4 * deltaY y1 y2 y3 y4 y5 y6 := mul_pos hy4_pos hd_perm
+  exact (mul_pos_iff_of_pos_left hden_pos).mp hprod_pos
+
+/-- **Full recursive tree soundness for `checkFermatTreeADih`**:
+`checkFermatTreeADih slot aDih cLin symPairs root tree = true` implies
+`0 < uy2TargetADih slot (qrToQ aDih : ℝ) (qrToQ cLin : ℝ) x` on `tBox root` for every
+symmetry-ordered point with `0 < deltaY`! -/
+theorem checkFermatTreeADih_sound (slot : Fin 3) (aDih cLin : QR) (symPairs : List (Fin 6 × Fin 6))
+    (root : CBox6) (tree : FermatTree)
+    (hchk : checkFermatTreeADih slot aDih cLin symPairs root tree = true) :
+    ∀ x : Fin 6 → ℝ, (tBox root).mem x →
+      (∀ p ∈ symPairs, x p.1 ≤ x p.2) →
+      0 < deltaY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) →
+      0 < uy2TargetADih slot (qrToQ aDih : ℝ) (qrToQ cLin : ℝ) x := by
+  induction tree generalizing root with
+  | leaf s0 useQuad =>
+      intro x hx _ hd
+      exact checkUy2LeafADih_sound slot aDih cLin s0 useQuad root hchk x hx hd
+  | bisect dim cut l r ihl ihr =>
+      intro x hx hsym hd
+      simp only [checkFermatTreeADih, Bool.and_eq_true] at hchk
+      obtain ⟨⟨⟨_, _⟩, hL⟩, hR⟩ := hchk
+      by_cases hle : x dim ≤ (qrToQ cut : ℝ)
+      · refine ihl (boxSplitLeft root dim cut) hL x (fun i => ?_) hsym hd
+        unfold tBox boxSplitLeft
+        by_cases hi : i = dim
+        · subst hi; simp; exact ⟨(hx i).1, hle⟩
+        · simp [hi]; exact hx i
+      · refine ihr (boxSplitRight root dim cut) hR x (fun i => ?_) hsym hd
+        unfold tBox boxSplitRight
+        by_cases hi : i = dim
+        · subst hi; simp; exact ⟨le_of_not_ge hle, (hx i).2⟩
+        · simp [hi]; exact hx i
+  | symPrune a b =>
+      intro x hx hsym _
+      simp only [checkFermatTreeADih, Bool.and_eq_true] at hchk
+      have hmem : (a, b) ∈ symPairs := by
+        unfold memSymPair at hchk
+        obtain ⟨p, hp, heq⟩ := List.any_eq_true.mp hchk.1
+        simp only [Bool.and_eq_true, beq_iff_eq] at heq
+        rcases p with ⟨p1, p2⟩; dsimp only at heq; obtain ⟨he1, he2⟩ := heq; subst he1; subst he2; exact hp
+      have hle : x a ≤ x b := hsym (a, b) hmem
+      have hlt : (qrToQ (root.hi b) : ℝ) < (qrToQ (root.lo a) : ℝ) := qr_lt_real hchk.2
+      have hxa := (hx a).1
+      have hxb := (hx b).2
+      dsimp only [tBox] at hxa hxb
+      linarith
+
+/-- General weighted `u/y4^2` derivative identity for arbitrary constant weights `(e1, e2, e3)`. -/
+theorem weighted_deriv_uy2E {e1 e2 e3 cLin y1 y2 y3 y4 y5 y6 : ℝ}
+    (_hy1 : 0 < y1) (hy2 : 0 < y2) (hy3 : 0 < y3) (hy4 : 0 < y4)
+    (hd : 0 < deltaY y1 y2 y3 y4 y5 y6)
+    (hu4 : 0 < upsX (y2 * y2) (y3 * y3) (y4 * y4)) :
+    let g' : ℝ → ℝ := fun q => q * mPolyCore e1 e2 e3 y1 y2 y3 q y5 y6 /
+        (y2 * y3 * upsX (y2 * y2) (y3 * y3) (q * q) * Real.sqrt (deltaY y1 y2 y3 q y5 y6)) + cLin
+    let W : ℝ → ℝ := fun q => y2 * y3 * upsX (y2 * y2) (y3 * y3) (q * q) / (q * q)
+    HasDerivAt (fun q => W q * g' q)
+      (-(1 / (y4 * y4 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))) * uy2CoreE e1 e2 e3 cLin y1 y2 y3 y4 y5 y6) y4 := by
+  intro g' W
+  have hev : (fun s => W s * g' s) =ᶠ[nhds y4]
+      (fun s => mPolyCore e1 e2 e3 y1 y2 y3 s y5 y6 / (s * Real.sqrt (deltaY y1 y2 y3 s y5 y6)) +
+        cLin * (y2 * y3 * upsX (y2 * y2) (y3 * y3) (s * s) / (s * s))) := by
+    have h1 : ∀ᶠ s in nhds y4, (0 : ℝ) < s := continuousAt_id.eventually (Ioi_mem_nhds hy4)
+    have h2 : ∀ᶠ s in nhds y4, (0 : ℝ) < upsX (y2 * y2) (y3 * y3) (s * s) :=
+      (Kepler.Nli.Engines.LpCompact.hasDerivAt_upsX_y4 y2 y3 y4).continuousAt.eventually (Ioi_mem_nhds hu4)
+    have h3 : ∀ᶠ s in nhds y4, (0 : ℝ) < deltaY y1 y2 y3 s y5 y6 :=
+      (Kepler.Nli.Engines.LpCompact.hasDerivAt_deltaY_y4 y1 y2 y3 y4 y5 y6).continuousAt.eventually (Ioi_mem_nhds hd)
+    filter_upwards [h1, h2, h3] with s hs1 hs2 hs3
+    dsimp only [W, g']
+    set Us := upsX (y2 * y2) (y3 * y3) (s * s)
+    have hUs : Us ≠ 0 := ne_of_gt hs2
+    have hsd : Real.sqrt (deltaY y1 y2 y3 s y5 y6) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hs3)
+    field_simp [ne_of_gt hs1, ne_of_gt hy2, ne_of_gt hy3, hUs, hsd]
+  have hM := Kepler.Nli.Engines.LpCompact.hasDerivAt_mPolyCore_y4 e1 e2 e3 y1 y2 y3 y4 y5 y6
+  have hU := Kepler.Nli.Engines.LpCompact.hasDerivAt_upsX_y4 y2 y3 y4
+  have hD := Kepler.Nli.Engines.LpCompact.hasDerivAt_deltaY_y4 y1 y2 y3 y4 y5 y6
+  have hsD : HasDerivAt (fun s => Real.sqrt (deltaY y1 y2 y3 s y5 y6))
+      (2 * y4 * deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) /
+        (2 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))) y4 :=
+    hD.sqrt (ne_of_gt hd)
+  have hsd_ne : Real.sqrt (deltaY y1 y2 y3 y4 y5 y6) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hd)
+  have h1 := hM.div ((hasDerivAt_id y4).mul hsD) (mul_ne_zero (ne_of_gt hy4) hsd_ne)
+  have hq2 : HasDerivAt (fun s : ℝ => s * s) (2 * y4) y4 :=
+    ((hasDerivAt_id y4).mul (hasDerivAt_id y4)).congr_deriv (by dsimp only [id_eq]; ring)
+  have h2 := ((hU.const_mul (y2 * y3)).div hq2 (mul_ne_zero (ne_of_gt hy4) (ne_of_gt hy4))).const_mul cLin
+  have hsum := (h1.add h2).congr_of_eventuallyEq hev
+  refine hsum.congr_deriv ?_
+  have hsd_sq : Real.sqrt (deltaY y1 y2 y3 y4 y5 y6) ^ 2 = deltaY y1 y2 y3 y4 y5 y6 :=
+    Real.sq_sqrt (le_of_lt hd)
+  dsimp only [Pi.mul_apply, Pi.div_apply, id_eq]
+  by_cases hc : cLin = 0
+  · subst hc; simp only [↓reduceIte, uy2CoreE]
+    set SD := Real.sqrt (deltaY y1 y2 y3 y4 y5 y6)
+    rw [show deltaY y1 y2 y3 y4 y5 y6 = SD ^ 2 from hsd_sq.symm]
+    field_simp [ne_of_gt hy4, hsd_ne]; ring
+  · simp only [hc, ↓reduceIte, uy2CoreE]
+    set SD := Real.sqrt (deltaY y1 y2 y3 y4 y5 y6)
+    rw [show deltaY y1 y2 y3 y4 y5 y6 = SD ^ 2 from hsd_sq.symm]; unfold upsX
+    field_simp [ne_of_gt hy4, hsd_ne]; ring
+
 end Kepler.Nli.Engines.FermatPoly
 

@@ -105,14 +105,25 @@ def emit_leaf_module(
     max_batch: int,
     is_subshard: bool,
     extra_comment: str = "",
+    use_adih: bool = False,
+    aDih: list[int] | None = None,
+    out_rel_dir: str | None = None,
+    out_ns: str | None = None,
 ) -> tuple[Path, str]:
     n_leaves = tree_leaves(tree)
-    out_path = REPO_ROOT / "lean" / "Kepler" / "Nli" / "LpCompact" / wave / f"{mod_name}.lean"
+    if out_rel_dir is not None:
+        out_path = REPO_ROOT / out_rel_dir / f"{mod_name}.lean"
+    else:
+        out_path = REPO_ROOT / "lean" / "Kepler" / "Nli" / "LpCompact" / wave / f"{mod_name}.lean"
+    ns = out_ns if out_ns is not None else f"Kepler.Nli.LpCompact.{wave}"
+    chk_fn = "checkFermatTreeADih" if use_adih else "checkFermatTree"
+    chk_bisect = "checkFermatTreeADih_bisect_eq" if use_adih else "checkFermatTree_bisect_eq"
+    adih_q = aDih if aDih is not None else [0, 0]
 
     lines: list[str] = []
     lines.append(f"import {CORE_IMPORT}")
     lines.append("")
-    lines.append(f"namespace Kepler.Nli.LpCompact.{wave}")
+    lines.append(f"namespace {ns}")
     lines.append("")
     lines.append("open OxI")
     lines.append("open Kepler.Nli.Engines.OxCompact (CBox6 vec6)")
@@ -123,17 +134,25 @@ def emit_leaf_module(
     lines.append("set_option maxHeartbeats 8000000")
     lines.append("")
     if is_subshard:
+        aDih_ref = f"aDih_R3_{name}{suffix}"
         cLin_ref = f"cLin_R3_{name}{suffix}"
         sym_ref = f"sym_R3_{name}{suffix}"
+        if use_adih:
+            lines.append(f"private noncomputable def {aDih_ref} : QR := {qr_lit(adih_q)}")
         lines.append(f"private noncomputable def {cLin_ref} : QR := {qr_lit(cLin)}")
         lines.append(f"private noncomputable def {sym_ref} : List (Fin 6 × Fin 6) := {sym_lit(symPairs)}")
     else:
+        aDih_ref = f"aDih_R3_{name}"
         cLin_ref = f"cLin_R3_{name}"
         sym_ref = f"sym_R3_{name}"
+        if use_adih:
+            lines.append(f"noncomputable def {aDih_ref} : QR := {qr_lit(adih_q)}")
         lines.append(f"noncomputable def {cLin_ref} : QR := {qr_lit(cLin)}")
         lines.append(f"noncomputable def {sym_ref} : List (Fin 6 × Fin 6) := {sym_lit(symPairs)}")
     lines.append(f"noncomputable def box_R3_{name}{suffix} : CBox6 := {box_lit(lo, hi)}")
     lines.append("")
+    adih_arg = f" {aDih_ref}" if use_adih else ""
+    adih_lit_arg = f" ({qr_lit(adih_q)})" if use_adih else ""
 
     counter = [0]
     decls: list[str] = []
@@ -150,7 +169,7 @@ def emit_leaf_module(
             decls.append(f"private noncomputable def {b_nm} : CBox6 := {box_lit(cur_lo, cur_hi)}")
             decls.append(f"private noncomputable def {t_nm} : FermatTree := {tree_lit(node)}")
             decls.append(
-                f"private theorem {c_nm} : checkFermatTree {slot} {cLin_ref} {sym_ref} {b_nm} {t_nm} = true := by decide +kernel"
+                f"private theorem {c_nm} : {chk_fn} {slot}{adih_arg} {cLin_ref} {sym_ref} {b_nm} {t_nm} = true := by decide +kernel"
             )
             return b_nm, t_nm, c_nm
         dim, cut, l, r = node[1], node[2], node[3], node[4]
@@ -164,8 +183,8 @@ def emit_leaf_module(
         decls.append(f"private noncomputable def {b_nm} : CBox6 := {box_lit(cur_lo, cur_hi)}")
         decls.append(f"private noncomputable def {t_nm} : FermatTree := .bisect {dim} {qr_lit(cut)} {tL} {tR}")
         decls.append(
-            f"private theorem {c_nm} : checkFermatTree {slot} {cLin_ref} {sym_ref} {b_nm} {t_nm} = true :=\n"
-            f"  checkFermatTree_bisect_eq {bL} {bR} (by decide +kernel) {cL} {cR}"
+            f"private theorem {c_nm} : {chk_fn} {slot}{adih_arg} {cLin_ref} {sym_ref} {b_nm} {t_nm} = true :=\n"
+            f"  {chk_bisect} {bL} {bR} (by decide +kernel) {cL} {cR}"
         )
         return b_nm, t_nm, c_nm
 
@@ -176,16 +195,16 @@ def emit_leaf_module(
     lines.append(f"-- Verified {n_leaves} leaves{extra_comment}, pure kernel `decide +kernel`.")
     if is_subshard:
         lines.append(
-            f"theorem cert_R3_{name}{suffix} : checkFermatTree {slot} ({qr_lit(cLin)}) ({sym_lit(symPairs)}) box_R3_{name}{suffix} tree_R3_{name}{suffix} = true :=\n"
+            f"theorem cert_R3_{name}{suffix} : {chk_fn} {slot}{adih_lit_arg} ({qr_lit(cLin)}) ({sym_lit(symPairs)}) box_R3_{name}{suffix} tree_R3_{name}{suffix} = true :=\n"
             f"  {root_c}"
         )
     else:
         lines.append(
-            f"theorem cert_R3_{name} : checkFermatTree {slot} cLin_R3_{name} sym_R3_{name} box_R3_{name} tree_R3_{name} = true :=\n"
+            f"theorem cert_R3_{name} : {chk_fn} {slot}{adih_arg} {cLin_ref} {sym_ref} box_R3_{name} tree_R3_{name} = true :=\n"
             f"  {root_c}"
         )
     lines.append("")
-    lines.append(f"end Kepler.Nli.LpCompact.{wave}")
+    lines.append(f"end {ns}")
     lines.append("")
 
     hdr = emit.make_header(GENERATOR_ID, seed_sha)
@@ -205,12 +224,17 @@ def emit_target_files(
     lo = target["lo"]
     hi = target["hi"]
     tree = target["tree"]
+    use_adih = bool(target.get("useADih", False))
+    aDih = target.get("aDih", [0, 0])
+    out_rel_dir = target.get("outRelDir")
+    out_ns = target.get("outNs")
+    base_mod = target.get("modName", f"Cert_R3_{name}")
     n_leaves = tree_leaves(tree)
 
     if n_leaves <= max_file_leaves or tree[0] != "B":
         out_path, body = emit_leaf_module(
             name=name,
-            mod_name=f"Cert_R3_{name}",
+            mod_name=base_mod,
             suffix="",
             wave=wave,
             slot=slot,
@@ -223,6 +247,10 @@ def emit_target_files(
             max_batch=max_batch,
             is_subshard=False,
             extra_comment=f" (`ord0={target['ord0']}`, `quad={target['quad']}`)",
+            use_adih=use_adih,
+            aDih=aDih,
+            out_rel_dir=out_rel_dir,
+            out_ns=out_ns,
         )
         return [(out_path, body, n_leaves)]
 
@@ -350,7 +378,7 @@ def main() -> int:
 
     if not args.only:
         args.manifest.write_text("\n".join(manifest_rows) + "\n", encoding="utf-8")
-        print(f"Wrote manifest {args.manifest.relative_to(REPO_ROOT)} ({len(manifest_rows)} entries)")
+        print(f"Wrote manifest {args.manifest.resolve().relative_to(REPO_ROOT)} ({len(manifest_rows)} entries)")
     return 0
 
 

@@ -1,4 +1,3 @@
-import os
 #!/usr/bin/env python3
 """Zero-Mathlib L2+ Compact LP Certificate Emitter for Phase 2 Tier 1 Diet:
   - Wave D2: `IV_OMKYNLT_3336871894` (28 L dirty_deriv)
@@ -13,6 +12,7 @@ Every emitted shard passes `forbid_heavy_imports=True` and uses `by decide +kern
 from __future__ import annotations
 
 import json
+import os
 import sys
 from fractions import Fraction as F
 from pathlib import Path

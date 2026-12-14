@@ -80,4 +80,34 @@ theorem neg_ctl_bad_cut :
 theorem neg_ctl_bad_sym :
     checkFermatTree 1 ⟨(-27 : Int), 99⟩ [] bPos79 (.symPrune 1 2) = false := by decide +kernel
 
+/-! ### `aDih` Extension Positive & Negative Controls (`checkUy2LeafADih` / `checkFermatTreeADih`) -/
+
+private def bPos3296 : CBox6 :=
+  ⟨vec6 ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩,
+   vec6 ⟨213, 99⟩ ⟨213, 99⟩ ⟨213, 99⟩ ⟨2, 0⟩ ⟨213, 99⟩ ⟨213, 99⟩⟩
+
+/-- Positive control 11 (`aDih = 313/500`, `cLin = 0`, `slot = 1`): valid `3296257235` sub-box passes. -/
+theorem pos_ctl_3296_aDih_ord0 :
+    checkUy2LeafADih 1 ⟨313, 499⟩ ⟨0, 0⟩ ⟨16, 0⟩ false bPos3296 = true := by decide +kernel
+
+/-- Negative control 11: negative `aDih = -1/10` violates `0 ≤ aDih` precondition -> rejected. -/
+theorem neg_ctl_aDih_neg :
+    checkUy2LeafADih 1 ⟨(-1 : Int), 9⟩ ⟨0, 0⟩ ⟨16, 0⟩ false bPos3296 = false := by decide +kernel
+
+/-- Negative control 12: falsified `cLin = -1` under `aDih = 313/500` MUST fail (`ord0`). -/
+theorem neg_ctl_aDih_false_cLin_ord0 :
+    checkUy2LeafADih 1 ⟨313, 499⟩ ⟨(-1 : Int), 0⟩ ⟨16, 0⟩ false bPos3296 = false := by decide +kernel
+
+/-- Negative control 13: falsified `cLin = -1` under `aDih = 313/500` MUST fail (`quad`). -/
+theorem neg_ctl_aDih_false_cLin_quad :
+    checkUy2LeafADih 1 ⟨313, 499⟩ ⟨(-1 : Int), 0⟩ ⟨16, 0⟩ true bPos3296 = false := by decide +kernel
+
+/-- Negative control 14: positive `cLin = +1/10` under `aDih` -> rejected. -/
+theorem neg_ctl_aDih_pos_cLin :
+    checkUy2LeafADih 1 ⟨313, 499⟩ ⟨1, 9⟩ ⟨16, 0⟩ false bPos3296 = false := by decide +kernel
+
+/-- Negative control 15: `symPrune` not in `symPairs` under `checkFermatTreeADih` -> rejected. -/
+theorem neg_ctl_aDih_bad_sym :
+    checkFermatTreeADih 1 ⟨313, 499⟩ ⟨0, 0⟩ [] bPos3296 (.symPrune 1 2) = false := by decide +kernel
+
 end Kepler.Nli.Engines.FermatPoly.NegCtl

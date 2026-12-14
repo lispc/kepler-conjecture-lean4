@@ -1382,9 +1382,22 @@ noncomputable def x4StarGtVal (inv1pCtan lbSq : ℝ) (x : Fin 6 → ℝ) : ℝ :
   2 * x1 * (x2 + x3 - lbSq) - p126 * p135 -
     Real.sqrt (4 * x1 * x2 - p126 * p126) * Real.sqrt (4 * x1 * x3 - p135 * p135) * Real.sqrt inv1pCtan
 
-theorem fold_mkX4StarGtNodes (inv1pCtan lbSq : QR) (tags : Nat) (sqrts : List QR)
+theorem vocab_mkX4StarLtNodes (inv1pCtan ubSq : QR) (tags : Nat) (sqrts : List QR) :
+    ∀ nd ∈ mkX4StarLtNodes inv1pCtan ubSq tags sqrts, nd.op ≤ 7 ∨ nd.op = 11 := by
+  intro nd hnd; unfold mkX4StarLtNodes at hnd
+  cases h : mkX4StarGtNodes inv1pCtan ubSq tags sqrts with
+  | nil => rw [h] at hnd; simp at hnd
+  | cons a as =>
+    rw [h] at hnd
+    rcases List.mem_append.mp hnd with h1 | h2
+    · exact vocab_mkX4StarGtNodes inv1pCtan ubSq tags sqrts nd (by rw [h]; exact h1)
+    · simp only [List.mem_cons, List.not_mem_nil, or_false] at h2
+      subst h2; simp [mk2]
+
+theorem fold_mkX4StarGtNodes_aux (inv1pCtan lbSq : QR) (tags : Nat) (sqrts : List QR)
     (hne : mkX4StarGtNodes inv1pCtan lbSq tags sqrts ≠ []) :
     ∃ ff fs, FoldI evalLpFunI (mkX4StarGtNodes inv1pCtan lbSq tags sqrts) [] = some (ff :: fs) ∧
+      fs.length = 49 ∧ idxGetG (ff :: fs) 12 = some (fun _ => 0) ∧
       (∀ x, ff x = x4StarGtVal (qrToQ inv1pCtan : ℝ) (qrToQ lbSq : ℝ) x) := by
   revert hne; unfold mkX4StarGtNodes
   split
@@ -1462,10 +1475,43 @@ theorem fold_mkX4StarGtNodes (inv1pCtan lbSq : QR) (tags : Nat) (sqrts : List QR
         (fold_cons_eq s25 rfl)))))))))))))))))))))))))
     refine ⟨n49, [n48, n47, n46, n45, n44, n43, n42, n41, n40, n39, n38, n37, n36,
                   n35, n34, n33, n32, n31, n30, n29, n28, n27, n26, n25, n24] ++ acc0,
-      fold_append_chain hfold0 hf, fun x => by
+      fold_append_chain hfold0 hf,
+      by simp [hlen0],
+      by rw [show n49 :: ([n48, n47, n46, n45, n44, n43, n42, n41, n40, n39, n38, n37, n36,
+                  n35, n34, n33, n32, n31, n30, n29, n28, n27, n26, n25, n24] ++ acc0) = m ++ acc0 from rfl,
+             go0 m 12 (by omega), hinv0.hc0],
+      fun x => by
         simp only [h49, h48, h47, h46, h45, h44, h43, h42, h41, h40, h39, h38, h37, h36,
             h35, h34, h33, h32, h31, h30, h29, h28, h27, h26, h25, h24]; rfl⟩
   · intro hne; exact absurd rfl hne
+
+theorem fold_mkX4StarGtNodes (inv1pCtan lbSq : QR) (tags : Nat) (sqrts : List QR)
+    (hne : mkX4StarGtNodes inv1pCtan lbSq tags sqrts ≠ []) :
+    ∃ ff fs, FoldI evalLpFunI (mkX4StarGtNodes inv1pCtan lbSq tags sqrts) [] = some (ff :: fs) ∧
+      (∀ x, ff x = x4StarGtVal (qrToQ inv1pCtan : ℝ) (qrToQ lbSq : ℝ) x) := by
+  obtain ⟨ff, fs, hf, _, _, hval⟩ := fold_mkX4StarGtNodes_aux inv1pCtan lbSq tags sqrts hne
+  exact ⟨ff, fs, hf, hval⟩
+
+theorem fold_mkX4StarLtNodes (inv1pCtan ubSq : QR) (tags : Nat) (sqrts : List QR)
+    (hne : mkX4StarLtNodes inv1pCtan ubSq tags sqrts ≠ []) :
+    ∃ ff fs, FoldI evalLpFunI (mkX4StarLtNodes inv1pCtan ubSq tags sqrts) [] = some (ff :: fs) ∧
+      (∀ x, ff x = -x4StarGtVal (qrToQ inv1pCtan : ℝ) (qrToQ ubSq : ℝ) x) := by
+  have hgt_ne : mkX4StarGtNodes inv1pCtan ubSq tags sqrts ≠ [] := by
+    intro h0; unfold mkX4StarLtNodes at hne; rw [h0] at hne; exact hne rfl
+  have hlt_eq : mkX4StarLtNodes inv1pCtan ubSq tags sqrts =
+      mkX4StarGtNodes inv1pCtan ubSq tags sqrts ++ [mk2 3 12 49] := by
+    unfold mkX4StarLtNodes
+    cases h : mkX4StarGtNodes inv1pCtan ubSq tags sqrts with
+    | nil => exact absurd h hgt_ne
+    | cons _ _ => rfl
+  rw [hlt_eq]
+  obtain ⟨f0, fs, hf, hlen, h12, hval⟩ := fold_mkX4StarGtNodes_aux inv1pCtan ubSq tags sqrts hgt_ne
+  have h49 : idxGetG (f0 :: fs) 49 = some f0 := by
+    unfold idxGetG; rw [List.length_cons, hlen]; simp [Kepler.Text.TaylorSecond.NLI6.nthOptG]
+  have hs : evalLpFunI (f0 :: fs) (mk2 3 12 49) = some (fun x => (0 : ℝ) - f0 x) := by
+    simp only [evalLpFunI, evalLpFun, tNNode, mk2, h12, h49]
+  refine ⟨fun x => (0 : ℝ) - f0 x, f0 :: fs,
+    fold_append_chain hf (fold_cons_eq hs rfl), fun x => by dsimp only; rw [hval x]; ring⟩
 
 /-- Compositional fold of `atanShiftedBlock` for `tag ∈ {0, 1, 2}`: returns `pi/2 - atan(num / den)`. -/
 theorem fold_atanShiftedBlock {root : CBox6} (num den tag : Nat)
