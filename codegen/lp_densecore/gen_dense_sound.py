@@ -85,7 +85,7 @@ def unpack_and_chain(n: int, var: str = "hc") -> list[str]:
 
 def emit_mxd3(repo: Path, out_dir: Path) -> None:
     d3_mx = sorted(nm for nm in G.MX_KEPT if nm.startswith("ineq"))
-    assert len(d3_mx) == 64
+    assert len(d3_mx) == 52
     src_path = repo / "lean/Kepler/Text/LP/GeoCore/LpModelSatXM2d3.lean"
     raw = src_path.read_text()
     sha_in = hashlib.sha256(raw.encode()).hexdigest()
@@ -109,7 +109,7 @@ def emit_mxd3(repo: Path, out_dir: Path) -> None:
             )
             assert "(hE : ctx.E = ESTD ctx.V)" not in blk, nm
             blocks[nm] = blk
-    assert len(blocks) == 64
+    assert len(blocks) == 52
 
     preamble = """import Kepler.Text.LP.GeoCore.LpModelSatXd3
 
@@ -133,7 +133,7 @@ private theorem lpIneq_of_id (hlpineq : Kepler.Assembly.LpIneqs) (id : String)
   hlpineq id hid
 
 """
-    for part, seg in [("A", d3_mx[:32]), ("B", d3_mx[32:])]:
+    for part, seg in [("A", d3_mx[:26]), ("B", d3_mx[26:])]:
         body = preamble + "\n\n".join(blocks[nm] for nm in seg) + "\n\nend Kepler.Text.LP.DenseCore.MxD3Gen\n"
         out = out_dir / f"MxD3{part}.lean"
         hdr = E.make_header(
@@ -426,9 +426,9 @@ open Kepler.Text.LP.DenseCore.Sound
 """ + helpers
 
     parts = ["A", "B", "C", "D", "E", "F"]
-    assert len(G.ALL_FAMS) == 156
+    assert len(G.ALL_FAMS) == 142
     for idx, part in enumerate(parts):
-        seg = G.ALL_FAMS[idx * 26 : (idx + 1) * 26]
+        seg = G.ALL_FAMS[idx * 24 : (idx + 1) * 24]
         arms = "\n".join(emit_align_arm(nm, lits, d3_boxes_mx) for nm in seg)
         body = preamble + arms + "\nend Kepler.Text.LP.DenseCore\n"
         out = out_dir / f"SoundAlign{part}.lean"

@@ -63,9 +63,24 @@ MX_KEPT: list[str] = [
     "ineq8", "ineq80", "ineq81", "ineq89", "ineq9", "ineq90", "ineq91", "ineq92",
     "yy1", "yy2",
 ]
+# Preserve original 0..155 family code indices so untouched M3B* & M25B* shards stay byte-identical
+ORIG_ALL_FAMS: list[str] = M3_KEPT + M2_KEPT + MX_KEPT
+assert len(M3_KEPT) == 43 and len(M2_KEPT) == 45 and len(MX_KEPT) == 68 and len(ORIG_ALL_FAMS) == 156
+ORIG_FAM_TO_CODE: dict[str, int] = {nm: i for i, nm in enumerate(ORIG_ALL_FAMS)}
+
+# R2 S7 127 -> 104 cut pruning: drop 2 M2 families (ineq88, ineq94) + 12 MX families
+PRUNED_M2_FAMS: set[str] = {"ineq88", "ineq94"}
+PRUNED_MX_FAMS: set[str] = {
+    "ineq19", "ineq51", "ineq58", "ineq59", "ineq65", "ineq70",
+    "ineq77", "ineq78", "ineq89", "ineq90", "ineq91", "ineq92",
+}
+PRUNED_ALL_FAMS: set[str] = PRUNED_M2_FAMS | PRUNED_MX_FAMS
+
+M2_KEPT = [nm for nm in M2_KEPT if nm not in PRUNED_M2_FAMS]
+MX_KEPT = [nm for nm in MX_KEPT if nm not in PRUNED_MX_FAMS]
 ALL_FAMS: list[str] = M3_KEPT + M2_KEPT + MX_KEPT
-assert len(M3_KEPT) == 43 and len(M2_KEPT) == 45 and len(MX_KEPT) == 68 and len(ALL_FAMS) == 156
-FAM_TO_CODE: dict[str, int] = {nm: i for i, nm in enumerate(ALL_FAMS)}
+assert len(M3_KEPT) == 43 and len(M2_KEPT) == 43 and len(MX_KEPT) == 56 and len(ALL_FAMS) == 142
+FAM_TO_CODE: dict[str, int] = {nm: ORIG_FAM_TO_CODE[nm] for nm in ALL_FAMS}
 
 STD_ONLY_M3 = {
     "tau4", "tau5", "tau6", "ineq106",
@@ -83,6 +98,8 @@ for _f in ["ineq93","ineq94","ineq95","ineq96"]:
     BOX_D3_M2[_f] = (0, 1, 1)
 BOX_D3_M2["ineq75"] = (1, 1, 0)
 BOX_D3_M2["ineq76"] = (1, 0, 1)
+for _pf in PRUNED_M2_FAMS:
+    BOX_D3_M2.pop(_pf, None)
 
 NODE_FAMS = {"azim_sum", "azim_sum_neg", "rhazim_sum", "rhazim_sum_neg", "ln_def", "ln_def_neg", "rho_def", "rho_def_neg"}
 FACEK_FAMS = {
@@ -116,7 +133,7 @@ def load_d3_boxes_mx(repo: Path) -> dict[str, str]:
             bm = re.search(r"Dart3BoxSat[^\n]+(Box\w+)", m.group(1))
             assert bm, f"Missing Box for {nm}"
             out[nm] = bm.group(1)
-    assert len(out) == 64
+    assert len(out) == 52
     return out
 
 
@@ -365,7 +382,7 @@ def emit_ltree8_fam() -> str:
         if nm in m3_set: return f"(DenseFam.m3 DenseFamM3.{nm})"
         if nm in m2_set: return f"(DenseFam.m2 DenseFamM2.{nm})"
         return f"(DenseFam.mx DenseFamMX.{nm})"
-    tbl = {i: fam_ctor(nm) for i, nm in enumerate(ALL_FAMS)}
+    tbl = {FAM_TO_CODE[nm]: fam_ctor(nm) for nm in ALL_FAMS}
 
     def rec(d: int, prefix: int, step: int) -> str:
         if d == 0:

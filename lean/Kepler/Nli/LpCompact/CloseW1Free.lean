@@ -54,27 +54,4 @@ theorem lpW1_9563139965_d : lpIneqStatement_093 := by
   exact Kepler.Nli.T11Direct.CloseAll.mainEstimate_9563139965_d_proved
     y1 y2 y3 y4 y5 y6 hy1.1 hy1.2 hy2.1 hy2.2 hy3.1 hy3.2 hy4.1 hy4.2 hy5.1 hy5.2 hy6.1 hy6.2
 
-/-- 6. `nliLp_3862621143_back` (`lpIneqStatement_096`): 0-leaf from closed `mainEstimate_3603097872` + `deltaY > 0`. -/
-theorem lpW1_3862621143_back : lpIneqStatement_096 := by
-  intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
-  have hh0 : (2 : ℝ) * h0 = (2.52 : ℝ) := by unfold h0; norm_num
-  have h252 : (2.52 : ℝ) = 63 / 25 := by norm_num
-  have h301 : (3.01 : ℝ) = 301 / 100 := by norm_num
-  have h20 : (2.0 : ℝ) = 2 := by norm_num
-  rw [hh0] at hy1 hy2 hy3 hy5 hy6
-  have hd : 0 < deltaY y1 y2 y3 y4 y5 y6 :=
-    deltaY_pos_252_301_4
-      ⟨hy1.1, by linarith [hy1.2, h252]⟩ ⟨hy2.1, by linarith [hy2.2, h252]⟩
-      ⟨hy3.1, by linarith [hy3.2, h252]⟩ ⟨hy4.1, by linarith [hy4.2, h301]⟩
-      ⟨hy5.1, by linarith [hy5.2, h252]⟩ ⟨hy6.1, by linarith [hy6.2, h252]⟩
-  have h360 := Kepler.Nli.T11Direct.CloseAll.mainEstimate_3603097872_proved
-    y1 y2 y3 y4 y5 y6 hy1.1 hy1.2 (by linarith [hy2.1, h20]) hy2.2 hy3.1 hy3.2 hy4.1 hy4.2 hy5.1 hy5.2 hy6.1 hy6.2
-  rcases h360 with htaum | hneg
-  · have htame : tameTableD 2 1 = 103 / 1000 := by unfold tameTableD; norm_num
-    have hl1 : (0.1 : ℝ) = 1 / 10 := by norm_num
-    have hl2 : (0.11 : ℝ) = 11 / 100 := by norm_num
-    rw [htame]; rw [hl1, hl2, h301] at htaum
-    linarith [hy4.2, h301]
-  · linarith
-
 end Kepler.Nli.LpCompact.CloseW1

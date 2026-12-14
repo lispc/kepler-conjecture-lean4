@@ -11,7 +11,7 @@
 
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Text.LP.GeoCore.LpM25SplitPilots
+import Kepler.Text.LP.GeoCore.LpTreeOKR2F
 import Kepler.Text.Local.FullySurroundedSlice
 
 set_option maxHeartbeats 4000000
@@ -30,7 +30,6 @@ open Kepler.Text.LP.GeoCore.SplitListComb
 open Kepler.Text.LP.GeoCore.SplitTransport
 open Kepler.Text.LP.GeoCore.SplitTau
 open Kepler.Text.LP.GeoCore.TreeOKR2F
-open Kepler.Text.LP.GeoCore.M25SplitPilots
 
 /-! ## §1 General-`E` local-fan `vPrime` / `ePrime` / `tauFun` bridges -/
 
@@ -849,77 +848,5 @@ theorem TreeOKGeo.splitPentUncond (hlpineq : LpIneqs) (hmain : lp_main_estimate)
         (hL ▸ hp01) (hL ▸ hp40) (hL ▸ hp34) (hL ▸ hp23) (hL ▸ hp12)
         (hL ▸ hd41) (hL ▸ h4_41) (hL ▸ hp41_a) (hL ▸ hp41_b) (hL ▸ hp41_c)
         e40 e01 e12 e23 e34 ha4 ha1
-
-/-! ## §5 Unconditional Re-Verification of Pilot 3 (`211486284142`, ZERO face-tau hypotheses!) -/
-
-/-- **Pilot 3 (`211486284142`) with ZERO `PentTau1OK`/`PentTau2OK` hypotheses!** -/
-theorem pilot211486284142_treeOKGeo_uncond (hlpineq : LpIneqs) (hmain : lp_main_estimate)
-    (hs0  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0000.pin (cgU2 n211_p 0 g211486284142) (acc211 0))
-    (hs1  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0001.pin (cgU2 n211_p 1 g211486284142) (acc211 1))
-    (hs2  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0002.pin (cgU2 n211_p 2 g211486284142) (acc211 2))
-    (hs3  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0003.pin (cgU2 n211_p 3 g211486284142) (acc211 3))
-    (hs4  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0004.pin (cgU2 n211_p 4 g211486284142) (acc211 4))
-    (hs5  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0005.pin (cgU2 n211_p 5 g211486284142) (acc211 5))
-    (hs6  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0006.pin (cgU2 n211_p 6 g211486284142) (acc211 6))
-    (hs7  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0007.pin (cgU2 n211_p 7 g211486284142) (acc211 7))
-    (hs8  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0008.pin (cgU2 n211_p 8 g211486284142) (acc211 8))
-    (hs9  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0009.pin (cgU2 n211_p 9 g211486284142) (acc211 9))
-    (hs10 : M05LeafSupply _ Kepler.LP.M05.T211486284142t0010.pin (cgU2 n211_p 10 g211486284142) (acc211 10)) :
-    TreeOKGeo faceSplitStep cgU2 g211486284142 (fun st => st.std = true)
-      Kepler.Text.LP.M25.Trees.t211486284142 := by
-  refine TreeOKGeo.splitPentUncond hlpineq hmain
-    (v0 := 0) (v1 := 1) (v2 := 2) (v3 := 3) (v4 := 4)
-    (by decide)
-    (by decide) (by decide) (by decide) (by decide) (by decide)
-    (by decide) (by decide) (by decide) (by decide) (by decide)
-    (by decide) (by decide) (by decide) (by decide) (by decide)
-    (by decide) (by decide) (by decide) (by decide) (by decide)
-    (by decide) (by decide) (by decide) (by decide) (by decide)
-    (by decide) (by decide) (by decide) (by decide) (by decide)
-    (by decide) (by decide) (by decide) (by decide) (by decide)
-    (by decide) (by decide) (by decide) (by decide) (by decide)
-    (fun st hgd hstd => by
-      have hL : st.ctx.L = L211486284142 := congrArg GraphData.faces hgd
-      exact ⟨root_dart_mem_estd hstd (hL ▸ by decide),
-             root_dart_mem_estd hstd (hL ▸ by decide),
-             root_dart_mem_estd hstd (hL ▸ by decide),
-             root_dart_mem_estd hstd (hL ▸ by decide),
-             root_dart_mem_estd hstd (hL ▸ by decide)⟩)
-    ?_
-  intro i hi
-  match i with
-  | 0 => exact treeOKGeo_of_m05Leaf hs0
-  | 1 => exact treeOKGeo_of_m05Leaf hs1
-  | 2 => exact treeOKGeo_of_m05Leaf hs2
-  | 3 => exact treeOKGeo_of_m05Leaf hs3
-  | 4 => exact treeOKGeo_of_m05Leaf hs4
-  | 5 => exact treeOKGeo_of_m05Leaf hs5
-  | 6 => exact treeOKGeo_of_m05Leaf hs6
-  | 7 => exact treeOKGeo_of_m05Leaf hs7
-  | 8 => exact treeOKGeo_of_m05Leaf hs8
-  | 9 => exact treeOKGeo_of_m05Leaf hs9
-  | 10 => exact treeOKGeo_of_m05Leaf hs10
-  | _ + 11 => simp at hi
-
-/-- **Pilot 3 (`211486284142`) refutation (`¬Contravening V`) with ZERO face-tau hypotheses!** -/
-theorem pilot211486284142_refutation_uncond (hlpineq : LpIneqs) (hmain : lp_main_estimate)
-    (hL : L211486284142 ∈ Kepler.Assembly.tameArchiveLists)
-    (hs0  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0000.pin (cgU2 n211_p 0 g211486284142) (acc211 0))
-    (hs1  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0001.pin (cgU2 n211_p 1 g211486284142) (acc211 1))
-    (hs2  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0002.pin (cgU2 n211_p 2 g211486284142) (acc211 2))
-    (hs3  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0003.pin (cgU2 n211_p 3 g211486284142) (acc211 3))
-    (hs4  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0004.pin (cgU2 n211_p 4 g211486284142) (acc211 4))
-    (hs5  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0005.pin (cgU2 n211_p 5 g211486284142) (acc211 5))
-    (hs6  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0006.pin (cgU2 n211_p 6 g211486284142) (acc211 6))
-    (hs7  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0007.pin (cgU2 n211_p 7 g211486284142) (acc211 7))
-    (hs8  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0008.pin (cgU2 n211_p 8 g211486284142) (acc211 8))
-    (hs9  : M05LeafSupply _ Kepler.LP.M05.T211486284142t0009.pin (cgU2 n211_p 9 g211486284142) (acc211 9))
-    (hs10 : M05LeafSupply _ Kepler.LP.M05.T211486284142t0010.pin (cgU2 n211_p 10 g211486284142) (acc211 10)) :
-    ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
-      Kepler.Assembly.FanHypermapIsoList V hfan L211486284142 →
-      ¬Kepler.Assembly.Contravening V :=
-  not_contravening_of_treeOKGeo hmain hL
-    (pilot211486284142_treeOKGeo_uncond hlpineq hmain
-      hs0 hs1 hs2 hs3 hs4 hs5 hs6 hs7 hs8 hs9 hs10)
 
 end Kepler.Text.LP.GeoCore.SplitTauPent

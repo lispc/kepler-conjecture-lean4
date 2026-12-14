@@ -395,7 +395,7 @@ class StaticFaceState:
                 all(self.upair(f[i], f[(i + 2) % 5]) in self.geS8_pairs for i in range(5)))
 
 
-def build_mixed_row_table(st: StaticFaceState, H, m2_fams: list[str], d3_box: dict[str, str]) -> list[tuple[str, int]]:
+def build_mixed_row_table(st: StaticFaceState, H, m2_fams: list[str], d3_box: dict[str, str], pruned_fams: set[str] | None = None) -> list[tuple[str, int]]:
     """Exact mirror of the row-ordering table in `trees_2a_all16.tar.gz` (returns `[(fam, idx), ...]`)."""
     rows: list[tuple[str, int]] = []
 
@@ -520,6 +520,8 @@ def build_mixed_row_table(st: StaticFaceState, H, m2_fams: list[str], d3_box: di
             for ki, di in enumerate(H.darts_k[3]):
                 if check_box_static(box, di):
                     rows.append((nm, ki))
+    if pruned_fams:
+        rows = [(nm, ki) for nm, ki in rows if nm not in pruned_fams]
     return rows
 
 
@@ -682,7 +684,11 @@ def load_m3_s7(repo: Path, surv_set: set[int], m3_fams: list[str], fam_to_code: 
 
 
 def load_m25_s7(repo: Path, arch: list, arch_map: dict, surv_set: set[int],
-                m3_fams: list[str], m2_fams: list[str], fam_to_code: dict[str, int]):
+                m3_fams: list[str], m2_fams: list[str], fam_to_code: dict[str, int],
+                overlay_path: Path | None = None):
+    overlay: dict[str, dict] = {}
+    if overlay_path is not None and overlay_path.exists():
+        overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
     sys.path.insert(0, str(repo / "codegen/lp_m25"))
     import gen_m25_fleet as M25  # noqa: E402
     recs = M25.load_graphs_from_seed(
@@ -702,10 +708,15 @@ def load_m25_s7(repo: Path, arch: list, arch_map: dict, surv_set: set[int],
                 out.append((fc, ix, ml))
         return out
 
-    def convert_ast(node: dict) -> dict:
+    def convert_ast(hid: int, node: dict) -> dict:
         kind = node["kind"]
         if kind == "leaf":
             lf = node["leaf"]
+            okey = f"{hid}:{lf['ti']}"
+            if okey in overlay:
+                ov = overlay[okey]
+                words = [pack_row_word(fam_to_code, nm, int(ix), int(ml)) for nm, ix, ml in ov["rows"]]
+                return {"kind": "leaf", "infeas": bool(ov["infeas"]), "p": int(ov["p"]), "words": words}
             mw = lf["mw"]
             words = []
             for fc, ix, ml in unpack_chunks(lf["m3_chunks"], 7, mw):
@@ -720,7 +731,7 @@ def load_m25_s7(repo: Path, arch: list, arch_map: dict, surv_set: set[int],
                         words.append(pack_row_word(fam_to_code, nm, ix, ml))
             return {"kind": "leaf", "infeas": bool(lf["infeas"]), "p": int(lf["p"]), "words": words}
         elif kind in ("quad", "pent"):
-            return {"kind": kind, "sf": list(node["sface"]), "kids": [convert_ast(k) for k in node["kids"]]}
+            return {"kind": kind, "sf": list(node["sface"]), "kids": [convert_ast(hid, k) for k in node["kids"]]}
         raise ValueError(kind)
 
     out = []
@@ -728,14 +739,14 @@ def load_m25_s7(repo: Path, arch: list, arch_map: dict, surv_set: set[int],
         aidx = arch_map[tuple(tuple(f) for f in rec["faces0"])]
         if aidx not in surv_set:
             continue
-        out.append((aidx, int(rec["hid"]), rec["faces0"], convert_ast(rec["ast"])))
+        out.append((aidx, int(rec["hid"]), rec["faces0"], convert_ast(int(rec["hid"]), rec["ast"])))
     out.sort(key=lambda x: x[0])
     return out
 
 
 def load_mixed16_s7(repo: Path, tri, quad, pent, hex_, arch_map: dict, surv_set: set[int],
                     m2_fams: list[str], d3_box: dict[str, str], fam_to_code: dict[str, int],
-                    seeds_tar: Path, GF):
+                    seeds_tar: Path, GF, pruned_fams: set[str] | None = None):
     parts = {"Tri": tri, "Quad": quad, "Pent": pent, "Hex": hex_}
     members: dict[str, dict] = {}
     with tarfile.open(seeds_tar, "r:gz") as tf:
@@ -761,7 +772,7 @@ def load_mixed16_s7(repo: Path, tri, quad, pent, hex_, arch_map: dict, surv_set:
             if k_chk in members or k_tree in members:
                 tr = members[k_chk] if k_chk in members else members[k_tree]
                 H = GF.Hyp(st.faces)
-                row_table = build_mixed_row_table(st, H, m2_fams, d3_box)
+                row_table = build_mixed_row_table(st, H, m2_fams, d3_box, pruned_fams)
 
                 def walk_dyn(nd: dict, dyn: dict[str, set]) -> dict:
                     kind = nd["kind"]
@@ -917,26 +928,91 @@ def emit_tree_expr(ast: dict, leaf_defs: list[str], prefix: str) -> str:
     raise ValueError(k)
 
 
-def collect_face_subtrees(ast: dict, fs_expr: str, max_leaves: int) -> list[tuple[str, dict, str]]:
-    """Split a large tree (> max_leaves) at `.quad`/`.pent` face boundaries into chunks <= max_leaves."""
+def collect_subtrees(
+    ast: dict,
+    fs_expr: str,
+    dps_expr: str,
+    max_leaves: int,
+    allow_dyn_split: bool = False,
+) -> list[tuple[str, str, dict, str]]:
+    """Split a large tree (> max_leaves) at face boundaries (and dynamic boundaries if enabled) into chunks <= max_leaves."""
     n = count_leaves(ast)
-    if n <= max_leaves or ast["kind"] not in ("quad", "pent"):
-        return [(fs_expr, ast, "")]
-    out = []
-    sf = ast["sf"]
-    if ast["kind"] == "quad":
-        v0, v1, v2, v3 = sf
-        for ki, k in enumerate(ast["kids"]):
+    k = ast["kind"]
+    if n <= max_leaves:
+        return [(fs_expr, dps_expr, ast, "")]
+    if k not in ("quad", "pent") and not allow_dyn_split:
+        return [(fs_expr, dps_expr, ast, "")]
+    out: list[tuple[str, str, dict, str]] = []
+    if k == "quad":
+        v0, v1, v2, v3 = ast["sf"]
+        for ki, kid in enumerate(ast["kids"]):
             sub_fs = f"({fs_expr}.stepQuad {v0} {v1} {v2} {v3} {ki})"
-            for fse, sub_ast, tag in collect_face_subtrees(k, sub_fs, max_leaves):
-                out.append((fse, sub_ast, f"q{ki}_{tag}" if tag else f"q{ki}"))
-    else:
-        v0, v1, v2, v3, v4 = sf
-        for ki, k in enumerate(ast["kids"]):
+            for fse, dpse, sub_ast, tag in collect_subtrees(kid, sub_fs, "", max_leaves, allow_dyn_split):
+                out.append((fse, dpse, sub_ast, f"q{ki}_{tag}" if tag else f"q{ki}"))
+        return out
+    if k == "pent":
+        v0, v1, v2, v3, v4 = ast["sf"]
+        for ki, kid in enumerate(ast["kids"]):
             sub_fs = f"({fs_expr}.stepPent {v0} {v1} {v2} {v3} {v4} {ki})"
-            for fse, sub_ast, tag in collect_face_subtrees(k, sub_fs, max_leaves):
-                out.append((fse, sub_ast, f"p{ki}_{tag}" if tag else f"p{ki}"))
-    return out
+            for fse, dpse, sub_ast, tag in collect_subtrees(kid, sub_fs, "", max_leaves, allow_dyn_split):
+                out.append((fse, dpse, sub_ast, f"p{ki}_{tag}" if tag else f"p{ki}"))
+        return out
+    base = dps_expr if dps_expr else "DenseDynState.empty"
+    if k == "tri":
+        v0, v1, v2 = ast["sf"]
+        d0 = f"({base}.addTriBig ((findTriFace d {v0} {v1} {v2}).getD 0))"
+        d1 = (
+            f"({base}.addTriSmall ((findTriFace d {v0} {v1} {v2}).getD 0) "
+            f"((findEdgeIdx d {v0} {v1}).getD 0) ((findEdgeIdx d {v1} {v2}).getD 0) "
+            f"((findEdgeIdx d {v2} {v0}).getD 0))"
+        )
+        for bi, (kid, dk) in enumerate([(ast["k0"], d0), (ast["k1"], d1)]):
+            for fse, dpse, sub_ast, tag in collect_subtrees(kid, fs_expr, dk, max_leaves, allow_dyn_split):
+                out.append((fse, dpse, sub_ast, f"t{bi}_{tag}" if tag else f"t{bi}"))
+        return out
+    if k == "s218":
+        v = ast["v"]
+        d0 = f"({base}.addYnGe218 {v})"
+        d1 = f"({base}.addYnLe218 {v})"
+        for bi, (kid, dk) in enumerate([(ast["k0"], d0), (ast["k1"], d1)]):
+            for fse, dpse, sub_ast, tag in collect_subtrees(kid, fs_expr, dk, max_leaves, allow_dyn_split):
+                out.append((fse, dpse, sub_ast, f"a{bi}_{tag}" if tag else f"a{bi}"))
+        return out
+    if k == "s236":
+        v = ast["v"]
+        d0 = f"({base}.addYnLe236 {v})"
+        d1 = f"({base}.addYnGe236 {v})"
+        for bi, (kid, dk) in enumerate([(ast["k0"], d0), (ast["k1"], d1)]):
+            for fse, dpse, sub_ast, tag in collect_subtrees(kid, fs_expr, dk, max_leaves, allow_dyn_split):
+                out.append((fse, dpse, sub_ast, f"b{bi}_{tag}" if tag else f"b{bi}"))
+        return out
+    if k == "edge":
+        v0, v1, _v2 = ast["sf"]
+        d0 = f"({base}.addYeGe225 ((findEdgeIdx d {v0} {v1}).getD 0))"
+        d1 = f"({base}.addYeLe225 ((findEdgeIdx d {v0} {v1}).getD 0))"
+        for bi, (kid, dk) in enumerate([(ast["k0"], d0), (ast["k1"], d1)]):
+            for fse, dpse, sub_ast, tag in collect_subtrees(kid, fs_expr, dk, max_leaves, allow_dyn_split):
+                out.append((fse, dpse, sub_ast, f"e{bi}_{tag}" if tag else f"e{bi}"))
+        return out
+    if k == "addBig":
+        v0, v1, v2 = ast["sf"]
+        d0 = f"({base}.addTriBig ((findTriFace d {v0} {v1} {v2}).getD 0))"
+        for fse, dpse, sub_ast, tag in collect_subtrees(ast["k0"], fs_expr, d0, max_leaves, allow_dyn_split):
+            out.append((fse, dpse, sub_ast, f"g0_{tag}" if tag else "g0"))
+        return out
+    if k == "mid":
+        vi, vj = ast["vi"], ast["vj"]
+        d0 = f"({base}.addMid d.elemMask {vi} {vj})"
+        for fse, dpse, sub_ast, tag in collect_subtrees(ast["k0"], fs_expr, d0, max_leaves, allow_dyn_split):
+            out.append((fse, dpse, sub_ast, f"m0_{tag}" if tag else "m0"))
+        return out
+    if k == "high":
+        vi = ast["vi"]
+        d0 = f"({base}.addHigh d.elemMask {vi})"
+        for fse, dpse, sub_ast, tag in collect_subtrees(ast["k0"], fs_expr, d0, max_leaves, allow_dyn_split):
+            out.append((fse, dpse, sub_ast, f"h0_{tag}" if tag else "h0"))
+        return out
+    return [(fs_expr, dps_expr, ast, "")]
 
 
 # ---------------------------------------------------------------------------
@@ -1002,10 +1078,12 @@ def main() -> None:
 
     print("2. Decoding M3 S7, M2.5 S7, and Mixed16 Track 2A S7 seeds...")
     m3_items = load_m3_s7(repo, surv_set, m3_fams, fam_to_code)
-    m25_items = load_m25_s7(repo, arch, arch_map, surv_set, m3_fams, m2_fams, fam_to_code)
+    m25_overlay = args.seeds_dir / "m25_s7_r2_overlay_104.json"
+    m25_items = load_m25_s7(repo, arch, arch_map, surv_set, m3_fams, m2_fams, fam_to_code, overlay_path=m25_overlay)
     mx_items = load_mixed16_s7(
         repo, tri, quad, pent, hex_, arch_map, surv_set,
         m2_fams, d3_box, fam_to_code, args.seeds_dir / "trees_2a_all16.tar.gz", GF,
+        pruned_fams=DC.PRUNED_ALL_FAMS,
     )
     m3_set = {x[0] for x in m3_items}
     m25_set = {x[0] for x in m25_items}
@@ -1026,6 +1104,7 @@ def main() -> None:
         repo / "codegen/lp_m3/seeds/m3_fleet_19237.bin.xz",
         repo / "codegen/lp_m25/seeds/m25_fleet_462.bin.xz",
         args.seeds_dir / "trees_2a_all16.tar.gz",
+        args.seeds_dir / "m25_s7_r2_overlay_104.json",
     ):
         in_h.update(p.read_bytes())
     in_sha = in_h.hexdigest()
@@ -1079,7 +1158,7 @@ def main() -> None:
     # 4. Emit M2.5 S7 & Mixed16 S7 Core batches (grouped <= 60 leaves/batch;
     #    any single graph > 65 leaves split cleanly into child files + glue!)
     # ------------------------------------------------------------------
-    def emit_tree_fleet(prefix_tag: str, items: list[tuple[int, str, list, dict]], max_batch_leaves: int, max_single_leaves: int):
+    def emit_tree_fleet(prefix_tag: str, items: list[tuple[int, str, list, dict]], max_batch_leaves: int, max_single_leaves: int, allow_dyn_split: bool = False):
         """Emit Core batch files for a tree fleet. Returns list of `(mod_nm, [(gname, aidx), ...])`
         where every `mod_nm` exports `L_<gname>`, `cert_<gname>`, and `ok_<gname> : checkDenseTree L_<gname> cert_<gname> = true`.
         """
@@ -1138,15 +1217,18 @@ def main() -> None:
                 small_leaves += nl
             else:
                 flush_small()
-                # Split this large graph into <= max_single_leaves face-subtree Core files + 1 glue Core file!
+                # Split this large graph into <= max_single_leaves subtree Core files + 1 glue Core file!
                 mod_root = f"{prefix_tag}G{gname}"
-                subtrees = collect_face_subtrees(ast, f"(DenseFaceState.root {fmt_faces(faces0)})", max_single_leaves)
+                subtrees = collect_subtrees(
+                    ast, f"(DenseFaceState.root {fmt_faces(faces0)})", "", max_single_leaves, allow_dyn_split
+                )
+                has_dyn = any(dpse != "" for _, dpse, _, _ in subtrees)
                 # Group subtrees into child Core files of <= max_batch_leaves leaves
-                child_groups: list[list[tuple[str, dict, str]]] = []
-                cur_g: list[tuple[str, dict, str]] = []
+                child_groups: list[list[tuple[str, str, dict, str]]] = []
+                cur_g: list[tuple[str, str, dict, str]] = []
                 cur_l = 0
                 for item_st in subtrees:
-                    sl = count_leaves(item_st[1])
+                    sl = count_leaves(item_st[2])
                     if cur_g and cur_l + sl > max_batch_leaves:
                         child_groups.append(cur_g)
                         cur_g = []
@@ -1176,7 +1258,7 @@ def main() -> None:
                         "",
                     ]
                     grp_leaves = 0
-                    for fse, sub_ast, tag in grp:
+                    for fse, dpse, sub_ast, tag in grp:
                         grp_leaves += count_leaves(sub_ast)
                         tag_to_mod[tag] = cmod
                         leaf_defs = []
@@ -1184,9 +1266,25 @@ def main() -> None:
                         fse_ref = fse.replace(fmt_faces(faces0), "L0")
                         clines.extend(leaf_defs)
                         clines.append(f"noncomputable def cert_{tag} : DenseTreeCert := {texpr}")
-                        clines.append(
-                            f"theorem ok_{tag} : checkDenseFace {fse_ref} cert_{tag} = true := by decide +kernel"
-                        )
+                        if not dpse:
+                            clines.append(
+                                f"theorem ok_{tag} : checkDenseFace {fse_ref} cert_{tag} = true := by decide +kernel"
+                            )
+                        else:
+                            clines.append(
+                                f"theorem ok_{tag} : ∀ d : DenseGraphCache, buildDenseCache {fse_ref} = some d →"
+                            )
+                            clines.append(
+                                f"    checkDenseTreeAux {fse_ref} d {dpse} cert_{tag} = true := by"
+                            )
+                            clines.append("  intro d hd")
+                            clines.append(
+                                f"  have hchk : (match buildDenseCache {fse_ref} with"
+                            )
+                            clines.append(
+                                f"    | none => false | some d => checkDenseTreeAux {fse_ref} d {dpse} cert_{tag}) = true := by decide +kernel"
+                            )
+                            clines.append("  rw [hd] at hchk; exact hchk")
                         clines.append("")
                     clines.append(f"end Kepler.Text.LP.DenseCore.Fleet.{cmod}")
                     hdr = E.make_header(
@@ -1196,7 +1294,7 @@ def main() -> None:
                     )
                     write_fleet_file(fleet_dir / f"{cmod}.lean", hdr + "\n".join(clines) + "\n", forbid_heavy=True)
 
-                # Emit glue Core file combining child shards via `checkDenseFace_quad` / `checkDenseFace_pent`!
+                # Emit glue Core file combining child shards via face & dynamic combinators!
                 glines = [f"import Kepler.Text.LP.DenseCore.Fleet.{cm}" for cm in child_mods] + [
                     "",
                     "set_option Elab.async false",
@@ -1211,53 +1309,6 @@ def main() -> None:
                     "",
                 ]
 
-                def build_glue_cert_and_proof(nd: dict, fs_e: str, tag_prefix: str) -> tuple[str, str]:
-                    if tag_prefix in tag_to_mod:
-                        cm = tag_to_mod[tag_prefix]
-                        return (
-                            f"Kepler.Text.LP.DenseCore.Fleet.{cm}.cert_{tag_prefix}",
-                            f"Kepler.Text.LP.DenseCore.Fleet.{cm}.ok_{tag_prefix}",
-                        )
-                    sf = nd["sf"]
-                    if nd["kind"] == "quad":
-                        v0, v1, v2, v3 = sf
-                        kid_res = []
-                        for ki, kn in enumerate(nd["kids"]):
-                            t_sub = f"{tag_prefix}_q{ki}" if tag_prefix else f"q{ki}"
-                            fs_sub = f"({fs_e}.stepQuad {v0} {v1} {v2} {v3} {ki})"
-                            kid_res.append(build_glue_cert_and_proof(kn, fs_sub, t_sub))
-                        c_expr = f"(.quad {v0} {v1} {v2} {v3} " + " ".join(x[0] for x in kid_res) + ")"
-                        p_expr = (
-                            f"(face_quad_ok {fs_e} {v0} {v1} {v2} {v3} "
-                            + " ".join(x[0] for x in kid_res)
-                            + " (by decide +kernel) (by decide +kernel) "
-                            + " ".join(x[1] for x in kid_res)
-                            + ")"
-                        )
-                        return c_expr, p_expr
-                    else:
-                        v0, v1, v2, v3, v4 = sf
-                        kid_res = []
-                        for ki, kn in enumerate(nd["kids"]):
-                            t_sub = f"{tag_prefix}_p{ki}" if tag_prefix else f"p{ki}"
-                            fs_sub = f"({fs_e}.stepPent {v0} {v1} {v2} {v3} {v4} {ki})"
-                            kid_res.append(build_glue_cert_and_proof(kn, fs_sub, t_sub))
-                        c_expr = f"(.pent {v0} {v1} {v2} {v3} {v4} " + " ".join(x[0] for x in kid_res) + ")"
-                        p_expr = (
-                            f"(face_pent_ok {fs_e} {v0} {v1} {v2} {v3} {v4} "
-                            + " ".join(x[0] for x in kid_res)
-                            + " (by decide +kernel) (by decide +kernel) "
-                            + " ".join(x[1] for x in kid_res)
-                            + ")"
-                        )
-                        return c_expr, p_expr
-
-                # Helper: `buildDenseCache fs` returns `some dgc` — pass `((buildDenseCache fs).getD ...)`?
-                # Better: emit `checkDenseFace_quad_ex` or `let dgc := ...` — wait! Let's prove
-                # `theorem ok_<gname> : checkDenseTree L_<gname> cert_<gname> = true` cleanly using
-                # `checkDenseFace_quad` with explicit `match h : buildDenseCache fs` OR a 1-line helper!
-                # Even simpler: `checkDenseFace_quad_ok` doesn't need `dgc` argument at all if we check
-                # `(buildDenseCache fs).isSome = true`! Let's emit a tiny private 4-line helper right in the glue file!
                 glines.extend([
                     "private theorem face_quad_ok (fs : DenseFaceState) (v0 v1 v2 v3 : Nat)",
                     "    (k0 k1 k2 k3 k4 : DenseTreeCert)",
@@ -1294,7 +1345,299 @@ def main() -> None:
                     "  | some dgc => exact checkDenseFace_pent fs dgc v0 v1 v2 v3 v4 k0 k1 k2 k3 k4 k5 k6 k7 k8 k9 k10 hc hn h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10",
                     "",
                 ])
+                if has_dyn:
+                    glines.extend([
+                        "private theorem face_from_dyn_ok (fs : DenseFaceState) (cert : DenseTreeCert)",
+                        "    (hgc : (buildDenseCache fs).isSome = true)",
+                        "    (haux : ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d DenseDynState.empty cert = true) :",
+                        "    checkDenseFace fs cert = true := by",
+                        "  cases hc : buildDenseCache fs with",
+                        "  | none => rw [hc] at hgc; cases hgc",
+                        "  | some d => exact checkDenseFace_of_dgc fs d cert hc (haux d hc)",
+                        "",
+                        "private theorem dyn_tri_ok (fs : DenseFaceState) (v0 v1 v2 : Nat)",
+                        "    (dpsFn : DenseGraphCache → DenseDynState) (k0 k1 : DenseTreeCert)",
+                        "    (hg : (match buildDenseCache fs with",
+                        "      | none => false",
+                        "      | some d => (findTriFace d v0 v1 v2).isSome && (findEdgeIdx d v0 v1).isSome &&",
+                        "                  (findEdgeIdx d v1 v2).isSome && (findEdgeIdx d v2 v0).isSome) = true)",
+                        "    (h0 : ∀ d, buildDenseCache fs = some d →",
+                        "      checkDenseTreeAux fs d ((dpsFn d).addTriBig ((findTriFace d v0 v1 v2).getD 0)) k0 = true)",
+                        "    (h1 : ∀ d, buildDenseCache fs = some d →",
+                        "      checkDenseTreeAux fs d ((dpsFn d).addTriSmall ((findTriFace d v0 v1 v2).getD 0)",
+                        "        ((findEdgeIdx d v0 v1).getD 0) ((findEdgeIdx d v1 v2).getD 0) ((findEdgeIdx d v2 v0).getD 0)) k1 = true) :",
+                        "    ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d (dpsFn d) (.tri v0 v1 v2 k0 k1) = true := by",
+                        "  intro d hd; rw [hd] at hg",
+                        "  cases hf : findTriFace d v0 v1 v2 with",
+                        "  | none => simp [hf] at hg",
+                        "  | some fi =>",
+                        "    cases h01 : findEdgeIdx d v0 v1 with",
+                        "    | none => simp [hf, h01] at hg",
+                        "    | some e01 =>",
+                        "      cases h12 : findEdgeIdx d v1 v2 with",
+                        "      | none => simp [hf, h01, h12] at hg",
+                        "      | some e12 =>",
+                        "        cases h20 : findEdgeIdx d v2 v0 with",
+                        "        | none => simp [hf, h01, h12, h20] at hg",
+                        "        | some e20 =>",
+                        "          have hk0 := h0 d hd; have hk1 := h1 d hd",
+                        "          rw [hf] at hk0; rw [hf, h01, h12, h20] at hk1",
+                        "          simp only [Option.getD] at hk0 hk1",
+                        "          simp only [checkDenseTreeAux, hf, h01, h12, h20, hk0, hk1, Bool.and_self]",
+                        "",
+                        "private theorem dyn_s218_ok (fs : DenseFaceState) (v : Nat)",
+                        "    (dpsFn : DenseGraphCache → DenseDynState) (k0 k1 : DenseTreeCert)",
+                        "    (hv : Nat.blt v 32 = true)",
+                        "    (h0 : ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d ((dpsFn d).addYnGe218 v) k0 = true)",
+                        "    (h1 : ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d ((dpsFn d).addYnLe218 v) k1 = true) :",
+                        "    ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d (dpsFn d) (.s218 v k0 k1) = true := by",
+                        "  intro d hd; have hk0 := h0 d hd; have hk1 := h1 d hd",
+                        "  simp only [checkDenseTreeAux, hv, hk0, hk1, Bool.and_self]",
+                        "",
+                        "private theorem dyn_s236_ok (fs : DenseFaceState) (v : Nat)",
+                        "    (dpsFn : DenseGraphCache → DenseDynState) (k0 k1 : DenseTreeCert)",
+                        "    (hv : Nat.blt v 32 = true)",
+                        "    (h0 : ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d ((dpsFn d).addYnLe236 v) k0 = true)",
+                        "    (h1 : ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d ((dpsFn d).addYnGe236 v) k1 = true) :",
+                        "    ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d (dpsFn d) (.s236 v k0 k1) = true := by",
+                        "  intro d hd; have hk0 := h0 d hd; have hk1 := h1 d hd",
+                        "  simp only [checkDenseTreeAux, hv, hk0, hk1, Bool.and_self]",
+                        "",
+                        "private theorem dyn_edge_ok (fs : DenseFaceState) (v0 v1 v2 : Nat)",
+                        "    (dpsFn : DenseGraphCache → DenseDynState) (k0 k1 : DenseTreeCert)",
+                        "    (hg : (match buildDenseCache fs with | none => false | some d => (findEdgeIdx d v0 v1).isSome) = true)",
+                        "    (h0 : ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d ((dpsFn d).addYeGe225 ((findEdgeIdx d v0 v1).getD 0)) k0 = true)",
+                        "    (h1 : ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d ((dpsFn d).addYeLe225 ((findEdgeIdx d v0 v1).getD 0)) k1 = true) :",
+                        "    ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d (dpsFn d) (.edge v0 v1 v2 k0 k1) = true := by",
+                        "  intro d hd; rw [hd] at hg",
+                        "  cases h01 : findEdgeIdx d v0 v1 with",
+                        "  | none => simp [h01] at hg",
+                        "  | some e01 =>",
+                        "    have hk0 := h0 d hd; have hk1 := h1 d hd",
+                        "    rw [h01] at hk0 hk1; simp only [Option.getD] at hk0 hk1",
+                        "    simp only [checkDenseTreeAux, h01, hk0, hk1, Bool.and_self]",
+                        "",
+                        "private theorem dyn_addBig_ok (fs : DenseFaceState) (v0 v1 v2 : Nat)",
+                        "    (dpsFn : DenseGraphCache → DenseDynState) (k0 : DenseTreeCert)",
+                        "    (hg : (match buildDenseCache fs with",
+                        "      | none => false",
+                        "      | some d => match findTriFace d v0 v1 v2, findEdgeIdx d v0 v1 with",
+                        "        | some _, some e01 => bitTest (dpsFn d).yeGe225 e01 | _, _ => false) = true)",
+                        "    (h0 : ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d ((dpsFn d).addTriBig ((findTriFace d v0 v1 v2).getD 0)) k0 = true) :",
+                        "    ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d (dpsFn d) (.addBig v0 v1 v2 k0) = true := by",
+                        "  intro d hd; rw [hd] at hg",
+                        "  cases hf : findTriFace d v0 v1 v2 with",
+                        "  | none => simp [hf] at hg",
+                        "  | some fi =>",
+                        "    cases h01 : findEdgeIdx d v0 v1 with",
+                        "    | none => simp [hf, h01] at hg",
+                        "    | some e01 =>",
+                        "      simp only [hf, h01] at hg",
+                        "      have hk0 := h0 d hd; rw [hf] at hk0; simp only [Option.getD] at hk0",
+                        "      simp only [checkDenseTreeAux, hf, h01, hg, hk0, Bool.and_self]",
+                        "",
+                        "private theorem dyn_mid_ok (fs : DenseFaceState) (vi vj : Nat)",
+                        "    (dpsFn : DenseGraphCache → DenseDynState) (k0 : DenseTreeCert)",
+                        "    (hg : (match buildDenseCache fs with",
+                        "      | none => false",
+                        "      | some d => Nat.beq d.nE 13 && !Nat.beq vi vj && bitTest d.elemMask vi && bitTest d.elemMask vj &&",
+                        "        bitTest (dpsFn d).ynGe218 vi && bitTest (dpsFn d).ynGe218 vj) = true)",
+                        "    (h0 : ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d ((dpsFn d).addMid d.elemMask vi vj) k0 = true) :",
+                        "    ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d (dpsFn d) (.mid vi vj k0) = true := by",
+                        "  intro d hd; rw [hd] at hg; have hk0 := h0 d hd",
+                        "  simp only [checkDenseTreeAux, hk0, Bool.and_true]; exact hg",
+                        "",
+                        "private theorem dyn_high_ok (fs : DenseFaceState) (vi : Nat)",
+                        "    (dpsFn : DenseGraphCache → DenseDynState) (k0 : DenseTreeCert)",
+                        "    (hg : (match buildDenseCache fs with",
+                        "      | none => false",
+                        "      | some d => Nat.beq d.nE 13 && bitTest d.elemMask vi && bitTest (dpsFn d).ynGe236 vi) = true)",
+                        "    (h0 : ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d ((dpsFn d).addHigh d.elemMask vi) k0 = true) :",
+                        "    ∀ d, buildDenseCache fs = some d → checkDenseTreeAux fs d (dpsFn d) (.high vi k0) = true := by",
+                        "  intro d hd; rw [hd] at hg; have hk0 := h0 d hd",
+                        "  simp only [checkDenseTreeAux, hk0, Bool.and_true]; exact hg",
+                        "",
+                    ])
+
+                hoist_lines: list[str] = []
+                node_ctr = [0]
+
+                def build_dyn_glue(nd: dict, fs_ref: str, dps_ref: str, tag_prefix: str) -> tuple[str, str]:
+                    if tag_prefix in tag_to_mod:
+                        cm = tag_to_mod[tag_prefix]
+                        return (
+                            f"Kepler.Text.LP.DenseCore.Fleet.{cm}.cert_{tag_prefix}",
+                            f"Kepler.Text.LP.DenseCore.Fleet.{cm}.ok_{tag_prefix}",
+                        )
+                    k = nd["kind"]
+                    idx = node_ctr[0]
+                    node_ctr[0] += 1
+                    if k == "tri":
+                        v0, v1, v2 = nd["sf"]
+                        d0n, d1n = f"dps_{idx}_0", f"dps_{idx}_1"
+                        hoist_lines.append(
+                            f"private noncomputable def {d0n} (d : DenseGraphCache) : DenseDynState := ({dps_ref} d).addTriBig ((findTriFace d {v0} {v1} {v2}).getD 0)"
+                        )
+                        hoist_lines.append(
+                            f"private noncomputable def {d1n} (d : DenseGraphCache) : DenseDynState := ({dps_ref} d).addTriSmall ((findTriFace d {v0} {v1} {v2}).getD 0) ((findEdgeIdx d {v0} {v1}).getD 0) ((findEdgeIdx d {v1} {v2}).getD 0) ((findEdgeIdx d {v2} {v0}).getD 0)"
+                        )
+                        c0, p0 = build_dyn_glue(nd["k0"], fs_ref, d0n, f"{tag_prefix}_t0" if tag_prefix else "t0")
+                        c1, p1 = build_dyn_glue(nd["k1"], fs_ref, d1n, f"{tag_prefix}_t1" if tag_prefix else "t1")
+                        cn, pn = f"nd_c_{idx}", f"nd_p_{idx}"
+                        hoist_lines.append(f"private noncomputable def {cn} : DenseTreeCert := .tri {v0} {v1} {v2} {c0} {c1}")
+                        hoist_lines.append(
+                            f"private theorem {pn} : ∀ d, buildDenseCache {fs_ref} = some d → checkDenseTreeAux {fs_ref} d ({dps_ref} d) {cn} = true := "
+                            f"dyn_tri_ok {fs_ref} {v0} {v1} {v2} {dps_ref} {c0} {c1} (by decide +kernel) {p0} {p1}"
+                        )
+                        return cn, pn
+                    if k == "s218":
+                        v = nd["v"]
+                        d0n, d1n = f"dps_{idx}_0", f"dps_{idx}_1"
+                        hoist_lines.append(f"private noncomputable def {d0n} (d : DenseGraphCache) : DenseDynState := ({dps_ref} d).addYnGe218 {v}")
+                        hoist_lines.append(f"private noncomputable def {d1n} (d : DenseGraphCache) : DenseDynState := ({dps_ref} d).addYnLe218 {v}")
+                        c0, p0 = build_dyn_glue(nd["k0"], fs_ref, d0n, f"{tag_prefix}_a0" if tag_prefix else "a0")
+                        c1, p1 = build_dyn_glue(nd["k1"], fs_ref, d1n, f"{tag_prefix}_a1" if tag_prefix else "a1")
+                        cn, pn = f"nd_c_{idx}", f"nd_p_{idx}"
+                        hoist_lines.append(f"private noncomputable def {cn} : DenseTreeCert := .s218 {v} {c0} {c1}")
+                        hoist_lines.append(
+                            f"private theorem {pn} : ∀ d, buildDenseCache {fs_ref} = some d → checkDenseTreeAux {fs_ref} d ({dps_ref} d) {cn} = true := "
+                            f"dyn_s218_ok {fs_ref} {v} {dps_ref} {c0} {c1} rfl {p0} {p1}"
+                        )
+                        return cn, pn
+                    if k == "s236":
+                        v = nd["v"]
+                        d0n, d1n = f"dps_{idx}_0", f"dps_{idx}_1"
+                        hoist_lines.append(f"private noncomputable def {d0n} (d : DenseGraphCache) : DenseDynState := ({dps_ref} d).addYnLe236 {v}")
+                        hoist_lines.append(f"private noncomputable def {d1n} (d : DenseGraphCache) : DenseDynState := ({dps_ref} d).addYnGe236 {v}")
+                        c0, p0 = build_dyn_glue(nd["k0"], fs_ref, d0n, f"{tag_prefix}_b0" if tag_prefix else "b0")
+                        c1, p1 = build_dyn_glue(nd["k1"], fs_ref, d1n, f"{tag_prefix}_b1" if tag_prefix else "b1")
+                        cn, pn = f"nd_c_{idx}", f"nd_p_{idx}"
+                        hoist_lines.append(f"private noncomputable def {cn} : DenseTreeCert := .s236 {v} {c0} {c1}")
+                        hoist_lines.append(
+                            f"private theorem {pn} : ∀ d, buildDenseCache {fs_ref} = some d → checkDenseTreeAux {fs_ref} d ({dps_ref} d) {cn} = true := "
+                            f"dyn_s236_ok {fs_ref} {v} {dps_ref} {c0} {c1} rfl {p0} {p1}"
+                        )
+                        return cn, pn
+                    if k == "edge":
+                        v0, v1, v2 = nd["sf"]
+                        d0n, d1n = f"dps_{idx}_0", f"dps_{idx}_1"
+                        hoist_lines.append(f"private noncomputable def {d0n} (d : DenseGraphCache) : DenseDynState := ({dps_ref} d).addYeGe225 ((findEdgeIdx d {v0} {v1}).getD 0)")
+                        hoist_lines.append(f"private noncomputable def {d1n} (d : DenseGraphCache) : DenseDynState := ({dps_ref} d).addYeLe225 ((findEdgeIdx d {v0} {v1}).getD 0)")
+                        c0, p0 = build_dyn_glue(nd["k0"], fs_ref, d0n, f"{tag_prefix}_e0" if tag_prefix else "e0")
+                        c1, p1 = build_dyn_glue(nd["k1"], fs_ref, d1n, f"{tag_prefix}_e1" if tag_prefix else "e1")
+                        cn, pn = f"nd_c_{idx}", f"nd_p_{idx}"
+                        hoist_lines.append(f"private noncomputable def {cn} : DenseTreeCert := .edge {v0} {v1} {v2} {c0} {c1}")
+                        hoist_lines.append(
+                            f"private theorem {pn} : ∀ d, buildDenseCache {fs_ref} = some d → checkDenseTreeAux {fs_ref} d ({dps_ref} d) {cn} = true := "
+                            f"dyn_edge_ok {fs_ref} {v0} {v1} {v2} {dps_ref} {c0} {c1} (by decide +kernel) {p0} {p1}"
+                        )
+                        return cn, pn
+                    if k == "addBig":
+                        v0, v1, v2 = nd["sf"]
+                        d0n = f"dps_{idx}_0"
+                        hoist_lines.append(f"private noncomputable def {d0n} (d : DenseGraphCache) : DenseDynState := ({dps_ref} d).addTriBig ((findTriFace d {v0} {v1} {v2}).getD 0)")
+                        c0, p0 = build_dyn_glue(nd["k0"], fs_ref, d0n, f"{tag_prefix}_g0" if tag_prefix else "g0")
+                        cn, pn = f"nd_c_{idx}", f"nd_p_{idx}"
+                        hoist_lines.append(f"private noncomputable def {cn} : DenseTreeCert := .addBig {v0} {v1} {v2} {c0}")
+                        hoist_lines.append(
+                            f"private theorem {pn} : ∀ d, buildDenseCache {fs_ref} = some d → checkDenseTreeAux {fs_ref} d ({dps_ref} d) {cn} = true := "
+                            f"dyn_addBig_ok {fs_ref} {v0} {v1} {v2} {dps_ref} {c0} (by decide +kernel) {p0}"
+                        )
+                        return cn, pn
+                    if k == "mid":
+                        vi, vj = nd["vi"], nd["vj"]
+                        d0n = f"dps_{idx}_0"
+                        hoist_lines.append(f"private noncomputable def {d0n} (d : DenseGraphCache) : DenseDynState := ({dps_ref} d).addMid d.elemMask {vi} {vj}")
+                        c0, p0 = build_dyn_glue(nd["k0"], fs_ref, d0n, f"{tag_prefix}_m0" if tag_prefix else "m0")
+                        cn, pn = f"nd_c_{idx}", f"nd_p_{idx}"
+                        hoist_lines.append(f"private noncomputable def {cn} : DenseTreeCert := .mid {vi} {vj} {c0}")
+                        hoist_lines.append(
+                            f"private theorem {pn} : ∀ d, buildDenseCache {fs_ref} = some d → checkDenseTreeAux {fs_ref} d ({dps_ref} d) {cn} = true := "
+                            f"dyn_mid_ok {fs_ref} {vi} {vj} {dps_ref} {c0} (by decide +kernel) {p0}"
+                        )
+                        return cn, pn
+                    if k == "high":
+                        vi = nd["vi"]
+                        d0n = f"dps_{idx}_0"
+                        hoist_lines.append(f"private noncomputable def {d0n} (d : DenseGraphCache) : DenseDynState := ({dps_ref} d).addHigh d.elemMask {vi}")
+                        c0, p0 = build_dyn_glue(nd["k0"], fs_ref, d0n, f"{tag_prefix}_h0" if tag_prefix else "h0")
+                        cn, pn = f"nd_c_{idx}", f"nd_p_{idx}"
+                        hoist_lines.append(f"private noncomputable def {cn} : DenseTreeCert := .high {vi} {c0}")
+                        hoist_lines.append(
+                            f"private theorem {pn} : ∀ d, buildDenseCache {fs_ref} = some d → checkDenseTreeAux {fs_ref} d ({dps_ref} d) {cn} = true := "
+                            f"dyn_high_ok {fs_ref} {vi} {dps_ref} {c0} (by decide +kernel) {p0}"
+                        )
+                        return cn, pn
+                    raise ValueError(f"Unexpected dynamic glue node kind: {k}")
+
+                def build_glue_cert_and_proof(nd: dict, fs_e: str, tag_prefix: str) -> tuple[str, str]:
+                    if tag_prefix in tag_to_mod:
+                        cm = tag_to_mod[tag_prefix]
+                        return (
+                            f"Kepler.Text.LP.DenseCore.Fleet.{cm}.cert_{tag_prefix}",
+                            f"Kepler.Text.LP.DenseCore.Fleet.{cm}.ok_{tag_prefix}",
+                        )
+                    if nd["kind"] == "quad":
+                        v0, v1, v2, v3 = nd["sf"]
+                        kid_res = []
+                        for ki, kn in enumerate(nd["kids"]):
+                            t_sub = f"{tag_prefix}_q{ki}" if tag_prefix else f"q{ki}"
+                            fs_sub = f"({fs_e}.stepQuad {v0} {v1} {v2} {v3} {ki})"
+                            kid_res.append(build_glue_cert_and_proof(kn, fs_sub, t_sub))
+                        c_expr = f"(.quad {v0} {v1} {v2} {v3} " + " ".join(x[0] for x in kid_res) + ")"
+                        p_expr = (
+                            f"(face_quad_ok {fs_e} {v0} {v1} {v2} {v3} "
+                            + " ".join(x[0] for x in kid_res)
+                            + " (by decide +kernel) (by decide +kernel) "
+                            + " ".join(x[1] for x in kid_res)
+                            + ")"
+                        )
+                        if has_dyn:
+                            idx = node_ctr[0]; node_ctr[0] += 1
+                            cn, pn = f"nd_c_{idx}", f"nd_p_{idx}"
+                            hoist_lines.append(f"private noncomputable def {cn} : DenseTreeCert := {c_expr}")
+                            hoist_lines.append(f"private theorem {pn} : checkDenseFace {fs_e} {cn} = true := {p_expr}")
+                            return cn, pn
+                        return c_expr, p_expr
+                    if nd["kind"] == "pent":
+                        v0, v1, v2, v3, v4 = nd["sf"]
+                        kid_res = []
+                        for ki, kn in enumerate(nd["kids"]):
+                            t_sub = f"{tag_prefix}_p{ki}" if tag_prefix else f"p{ki}"
+                            fs_sub = f"({fs_e}.stepPent {v0} {v1} {v2} {v3} {v4} {ki})"
+                            kid_res.append(build_glue_cert_and_proof(kn, fs_sub, t_sub))
+                        c_expr = f"(.pent {v0} {v1} {v2} {v3} {v4} " + " ".join(x[0] for x in kid_res) + ")"
+                        p_expr = (
+                            f"(face_pent_ok {fs_e} {v0} {v1} {v2} {v3} {v4} "
+                            + " ".join(x[0] for x in kid_res)
+                            + " (by decide +kernel) (by decide +kernel) "
+                            + " ".join(x[1] for x in kid_res)
+                            + ")"
+                        )
+                        if has_dyn:
+                            idx = node_ctr[0]; node_ctr[0] += 1
+                            cn, pn = f"nd_c_{idx}", f"nd_p_{idx}"
+                            hoist_lines.append(f"private noncomputable def {cn} : DenseTreeCert := {c_expr}")
+                            hoist_lines.append(f"private theorem {pn} : checkDenseFace {fs_e} {cn} = true := {p_expr}")
+                            return cn, pn
+                        return c_expr, p_expr
+                    # Transition from face mode to dynamic mode!
+                    idx = node_ctr[0]; node_ctr[0] += 1
+                    fsn = f"fs_{idx}"
+                    dps0 = f"dps_{idx}_init"
+                    hoist_lines.append(f"private noncomputable def {fsn} : DenseFaceState := {fs_e}")
+                    hoist_lines.append(f"private noncomputable def {dps0} (_ : DenseGraphCache) : DenseDynState := DenseDynState.empty")
+                    cn, pn = build_dyn_glue(nd, fsn, dps0, tag_prefix)
+                    fpn = f"nd_fp_{idx}"
+                    hoist_lines.append(
+                        f"private theorem {fpn} : checkDenseFace {fsn} {cn} = true := face_from_dyn_ok {fsn} {cn} (by decide +kernel) {pn}"
+                    )
+                    return cn, fpn
+
                 c_root, p_root = build_glue_cert_and_proof(ast, f"(DenseFaceState.root L_{gname})", "")
+                glines.extend(hoist_lines)
+                if hoist_lines:
+                    glines.append("")
                 glines.append(f"noncomputable def cert_{gname} : DenseTreeCert := {c_root}")
                 glines.append(f"theorem ok_{gname} : checkDenseTree L_{gname} cert_{gname} = true := {p_root}")
                 glines.append(f"noncomputable def graphs : List (List (List Nat)) := [L_{gname}]")
@@ -1312,11 +1655,11 @@ def main() -> None:
         return batch_mods
 
     m25_formatted = [(aidx, f"M25_{hid}", faces0, ast) for aidx, hid, faces0, ast in m25_items]
-    m25_batch_mods = emit_tree_fleet("M25", m25_formatted, max_batch_leaves=65, max_single_leaves=65)
+    m25_batch_mods = emit_tree_fleet("M25", m25_formatted, max_batch_leaves=65, max_single_leaves=65, allow_dyn_split=False)
     print(f"4. Emitted {len(m25_batch_mods)} M2.5 S7 top Core modules")
 
     mx_formatted = [(aidx, f"{gi_str}_{hid_str}", faces0, ast) for aidx, gi_str, hid_str, faces0, ast in mx_items]
-    mx_batch_mods = emit_tree_fleet("Mx", mx_formatted, max_batch_leaves=90, max_single_leaves=90)
+    mx_batch_mods = emit_tree_fleet("Mx", mx_formatted, max_batch_leaves=35, max_single_leaves=28, allow_dyn_split=True)
     print(f"5. Emitted {len(mx_batch_mods)} Mixed16 S7 top Core modules")
 
     # ------------------------------------------------------------------
@@ -1327,7 +1670,7 @@ def main() -> None:
     # Partition M3, M2.5, Mixed16 into their Sound Wave lists (18 Core batches/wave)
     WAVE_M3 = 18
     WAVE_M25 = 18
-    WAVE_MX = 18
+    WAVE_MX = 64
 
     m3_wave_segs = [m3_batch_mods[wi : wi + WAVE_M3] for wi in range(0, len(m3_batch_mods), WAVE_M3)]
     m25_wave_segs = [m25_batch_mods[wi : wi + WAVE_M25] for wi in range(0, len(m25_batch_mods), WAVE_M25)]
@@ -2229,8 +2572,8 @@ end Kepler.Text.LP.DenseCore
         input_sha256=in_sha,
         note="Master unified DenseCore hLP S7 theorem closing all 3,129 tameArchiveListsS7 graphs (True Standard Three)",
     )
-    E.write_lean_file(dc_dir / "AllHlpS7.lean", hdr + all_hlp_body, max_lines=2000)
-    print(f"8. Emitted tracked {dc_dir / 'AllHlpS7.lean'}")
+    # AllHlpS7.lean retired by B1 (replaced by Kepler/LP/StaticBridge/AllHlpS7Static.lean)
+    print("8. Skipped retired AllHlpS7.lean (superseded by AllHlpS7Static.lean)")
 
     # ------------------------------------------------------------------
     # 8. Emit Tracked Zero-Mathlib `NegCtl.lean` (6 genuine negative controls!)

@@ -44,11 +44,6 @@ theorem nliLp_7394240696 : lpIneqProp "7394240696" := by
   rw [if_pos (by decide : "7394240696" ∈ lpIneqIds)]
   exact Kepler.Nli.LpCompact.W2.lpW2_7394240696
 
-theorem nliLp_6224332984 : lpIneqProp "6224332984" := by
-  unfold lpIneqProp
-  rw [if_pos (by decide : "6224332984" ∈ lpIneqIds)]
-  exact Kepler.Nli.LpCompact.W2.lpW2_6224332984
-
 theorem nliLp_5957966880 : lpIneqProp "5957966880" := by
   unfold lpIneqProp
   rw [if_pos (by decide : "5957966880" ∈ lpIneqIds)]
@@ -58,16 +53,6 @@ theorem nliLp_9756015945 : lpIneqProp "9756015945" := by
   unfold lpIneqProp
   rw [if_pos (by decide : "9756015945" ∈ lpIneqIds)]
   exact Kepler.Nli.LpCompact.W2.lpW2_9756015945
-
-theorem nliLp_8611785756 : lpIneqProp "8611785756" := by
-  unfold lpIneqProp
-  rw [if_pos (by decide : "8611785756" ∈ lpIneqIds)]
-  exact Kepler.Nli.LpCompact.W2.lpW2_8611785756
-
-theorem nliLp_2563100177 : lpIneqProp "2563100177" := by
-  unfold lpIneqProp
-  rw [if_pos (by decide : "2563100177" ∈ lpIneqIds)]
-  exact Kepler.Nli.LpCompact.W2.lpW2_2563100177
 
 theorem nliLp_8384511215 : lpIneqProp "8384511215" := by
   unfold lpIneqProp

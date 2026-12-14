@@ -772,9 +772,5 @@ theorem lpW0Flat56_181212899_5 : lpIneqStatement_044 := by
     have := lo_le_sqrt8; norm_num at this ⊢; linarith
   exact lpW0Flat56_181212899_1 y1 y2 y3 (2.52 : ℝ) y5 y6 hy1 hy2 hy3 ⟨le_refl _, h252_le_s8⟩ hy5 hy6
 
-theorem nliLp_181212899_5 : lpIneqProp "181212899 5" := by
-  unfold lpIneqProp
-  rw [if_pos (by decide : "181212899 5" ∈ lpIneqIds)]
-  exact lpW0Flat56_181212899_5
 
 end Kepler.Nli.Backport3
