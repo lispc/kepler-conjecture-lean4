@@ -7,7 +7,7 @@ import Kepler.Text.PackingAuto3
 import Kepler.Text.PackingAuto4
 import Kepler.Text.PackingAuto18
 import Kepler.Text.PackingAuto21
-import Kepler.Text.PackingAuto24
+import Kepler.Text.Packing.Reuhady
 import Kepler.Text.SphereKit
 import Kepler.Statement
 import Mathlib
