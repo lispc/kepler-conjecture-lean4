@@ -8,6 +8,8 @@
 
 - **[`priority-queue.md`](priority-queue.md)** — **★ CANONICAL 唯一实时运营账本**：
   文件头实时指标、里程碑表（§0）、在飞车道（§1）、排队与工单（§2–§6）、近期日志（§8）。
+- **[`polishing-roadmap.md`](polishing-roadmap.md)** — **★ 后标准三打磨与长期发布路线图（Stages 1–5）**。
+- **[`submission-readiness.md`](submission-readiness.md)** — **★ 公开 Lean 评测/提交平台调研与就绪度清单**（SAIR Mathathon P15 / `lean-eval` / `Prove2Me` / `Left to Solve` / `Sphere-Packing-Lean`）。
 - [`trust-base.md`](trust-base.md) / [`trust-base.tsv`](trust-base.tsv) — 过渡态 585 `native_decide` 信任基座清单与校验（现正通过 `ProdCert` 逐族清零）。
 - [`statement-fidelity.md`](statement-fidelity.md) — 与 Flyspeck `the_kepler_conjecture` 逐条陈述对照（顶层外部桥见 `lean/Kepler/DensityBridge.lean`）。
 - [`statement-fix-proposals.md`](statement-fix-proposals.md) — SF 通道提案账本（**不可移动**，`auto_gate.sh` 按路径读取）；章程在 [`def-fix-charters/`](def-fix-charters/)。

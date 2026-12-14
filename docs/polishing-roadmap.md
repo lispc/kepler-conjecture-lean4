@@ -3,6 +3,7 @@
 > **Status**: Updated & aligned with user decisions on **2026-12-11** (reflecting the 7-lane parallel sprint that pulls Phase 2 Tier 1 Diet, `FlatCore (flat56)`, `Pilot 1`, `Pilot 2 S7`, and unified `DenseCore` hLP directly into the `v1.0-std3` window).
 > **Evidence Base**: Read-only codebase audit + ecosystem literature survey in `~/c17_backup/lane_snapshots/post-std3-roadmap-scout-w1/REPORT.md`, plus live benchmarks from `lp-flatcore-kit-w1`, `pilot2-s7-tametight-bridge-w1`, `mixed16-v2-speedup-scout-w1`, `kepler2-pilot1-ox-quad-w1`, and `tier1-diet-prep-w1`.
 > **Guiding Principle**: Proving Kepler once on the author's machine is only Milestone 1. To meet top academic and Lean community standards, this repository must be **cleanly reproducible from a fresh `git clone` by third parties on commodity hardware**, **independently auditable**, **fast & compact to rebuild (`~30–38 CPU·h`)**, and **sustainable to maintain long-term**.
+> **Public Submission Readiness**: Platform-by-platform audit and checklist for SAIR Mathathon P15, `leanprover/lean-eval`, `Prove2Me`, `Left to Solve`, and `Sphere-Packing-Lean` live in [`docs/submission-readiness.md`](submission-readiness.md).
 
 ---
 
@@ -120,3 +121,19 @@
 2. **Documentation & Blueprint**: Deploy **`leanblueprint`** (bridging Hales's *Dense Sphere Packings* via `docs/text-hol-index.tsv`) + **`doc-gen4`** API docs on GitHub Pages.
 3. **Ecosystem & Upstreaming**: Connect the unconditional $d=3$ proof with `SAIR/Sphere-Packing-Lean` ($d=8, 24$), `lean-eval`, and Google DeepMind `Formal Conjectures` (**PR U05**); submit Mathlib 4 PRs **U02–U04** (Cayley-Menger, Dihedral/Girard solid angle, Schläfli differential formula) & **U06–U07** (Polytope facets, Hypermaps); publish standalone zero-Mathlib Reservoir libraries **`lean-bernpoly` (L01)**, **`lean-flatjet` (L02)**, **`lean-farkas-lp` (L03)**, **`lean-isodag` (L04)** (plus optional Mathlib incubators `lean-hypermap` / `lean-sphere-geom-3d`).
 4. **Archival & Publication**: Add `LICENSE`, `CITATION.cff`, companion paper (venue TBD), and permanent **Zenodo DOI** artifact bundle (git repo + in-git seeds + Dockerfile + `verify.py` + multi-kernel verification logs), and tag **`v2.0`**.
+
+---
+
+## 4. End-to-End Boundary Redesign Opportunities Beyond `JCAJYDU` (`kepler2-e2e-boundary-redesign-scout-w1`, 2026-12-14)
+
+> Full quantitative report: `~/c17_backup/lane_snapshots/kepler2-e2e-boundary-redesign-scout-w1/REPORT.md` (strict 0-Lean audit; all savings non-overlapping with Stage 1 purge & `StaticPeel`).
+
+| Rank | ID | Boundary Redesign | Est. LOC Saved | Est. `.olean` Saved | Est. CPU·h Saved | Verdict |
+|---:|---|---|---|---:|---:|---|
+| **1** | **B3** | **`noncomputable def` Certificate Data Boundary** (`DenseCore/Fleet` `M3B*`/`M25B*`/`S7Lists*` + `StaticCert` shards + `ArchiveData` — eliminates 118×–165× IR `.olean` inflation) | `~0` *(3-line codegen)* | **`−3.0–3.4 GiB`** *(−5+ GiB w/ Pent+Hex)* | **`−1.5–3.0 h`** | **STRONG GO** *(0.5–1d, 0 risk)* |
+| **2** | **B1** | **Direct `StaticFgraph → DenseCore` (101 Axis-B cuts)**: bypasses 6-hop legacy stack (`ArchiveData(19,715)` `20.6 GB` bomb + `GoodListAll` + `199 NodesShard` + `M25` + `SoundAlignA..F` + `GeoCore` stack) | **`−78k–100k`** | **`−0.65–1.85 GiB`** | **`−3.5–5.5 h`** | **STRONG GO** *(2–3w)* |
+| **3** | **B2** | **Unified `NLI ↔ Text` Contract**: zero-Text `Kepler/Nli/Spec.lean` (breaks `PackingAuto21` `16.5 GB` coupling) + 1 unified `FlatJet56` engine replacing 3× copies + direct Pilot-1 4-Master wiring | **`−48k–72k`** | **`−0.28–0.42 GiB`** | **`−5.0–8.5 h`** | **STRONG GO** *(2–4w)* |
+| **4** | **B4a** | **Direct $S^2$ `PolarFan` (`49` files `15.5k → 0.8k` L)** + prune zero-consumer `JEJTVGB_pent_pro_concl` + `FlatCore` `std3` | **`−15k–18k`** | `−0.02 GiB` | `−0.05 h` | **STRONG GO** *(1w)* |
+| **5** | **B6a** | **`Packing` `OXLZLEZ` 4-Master Direct Wiring + `PackConcl`/`PA2` Shim Elimination + `PackingAuto21` Split** *(Marchal cells kept)* | **`−28k–36k`** | `−0.10 GiB` | `−0.15 h` | **GO** *(2–3w)* |
+
+Executing Tier 1 (`B3`+`B1`+`B2`+`B4a`+`B6a`) on top of Stage 1 + `StaticPeel` projects a **`~14–19 CPU·h` / `~1.8–2.5 GiB` `.olean` / `≤ 5–6 GB` peak RSS** end-state (`−170k–225k` additional LOC).

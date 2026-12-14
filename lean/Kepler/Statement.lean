@@ -16,9 +16,11 @@
       packing V <=> (!u v. u IN V /\ v IN V /\ dist(u,v) < &2 ==> u = v)
 
   The item-by-item correspondence is documented in
-  `docs/statement-fidelity.md`. The proof body is a deliberate `sorry`
-  placeholder (allowed by PLAN.md §4 Phase 1); the *statement* itself
-  is complete and sorry-free.
+  `docs/statement-fidelity.md`. This file defines the core statement
+  types (`Space3`, `Packing`, `TheKeplerConjectureStmt`) and is 100%
+  sorry-free; the complete end-to-end proof (plus unconditional bridges
+  to `SAIR/Sphere-Packing-Lean` and `lean-eval`) is exported in
+  `Kepler.Final`.
 -/
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -111,18 +113,17 @@ theorem Packing.finite_inter_ball {V : Set Space3} (hV : Packing V) (r : ℝ) :
     Nat.lt_floor_add_one _
   linarith
 
-/-- **The Kepler conjecture** (Flyspeck `the_kepler_conjecture`):
+/-- **The Kepler conjecture statement** (Flyspeck `the_kepler_conjecture`):
     for every packing `V` of unit balls in ℝ³ there is a constant `c` such
     that for all radii `r ≥ 1`, the number of centers inside `ball 0 r`
     is at most `π r³ / √18 + c r²`.
 
-    The proof body is a Phase-1 `sorry` placeholder (PLAN.md §4); the
-    statement itself is complete and sorry-free. -/
-theorem the_kepler_conjecture :
-    ∀ V : Set Space3, Packing V →
-      ∃ c : ℝ, ∀ r : ℝ, 1 ≤ r →
-        ((V ∩ Metric.ball 0 r).ncard : ℝ) ≤
-          Real.pi * r ^ 3 / Real.sqrt 18 + c * r ^ 2 := by
-  sorry
+    Proved unconditionally in `Kepler.Final` (`Kepler.the_kepler_conjecture_e2e`
+    and `Kepler.the_kepler_conjecture`). -/
+def TheKeplerConjectureStmt : Prop :=
+  ∀ V : Set Space3, Packing V →
+    ∃ c : ℝ, ∀ r : ℝ, 1 ≤ r →
+      ((V ∩ Metric.ball 0 r).ncard : ℝ) ≤
+        Real.pi * r ^ 3 / Real.sqrt 18 + c * r ^ 2
 
 end Kepler

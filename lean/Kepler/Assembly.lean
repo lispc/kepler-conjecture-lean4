@@ -334,7 +334,6 @@ theorem the_kepler_conjecture_from_interfaces : TheKeplerConjecture :=
 #print axioms assembly
 #print axioms contraveningFan
 #print axioms the_kepler_conjecture_from_interfaces
-#print axioms Kepler.the_kepler_conjecture
 
 end Kepler.Assembly
 
