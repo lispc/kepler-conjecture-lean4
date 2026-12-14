@@ -163,3 +163,31 @@ Executing Tier 1 (`B3`+`B1`+`B2`+`B4a`+`B6a`) on top of Stage 1 + `StaticPeel` p
 | **5** | **R5** | **Parametric Masters Wave 2 (`LM1_LP829` + `RM6_Gamma4` + `Tsk`)**: unify 5 `LP829` siblings (`4,548→~1,200 L` w/ corner quad-form) + merge `5400790175a`/`FHBVYXZv2a` + `RIBCYXU`/`IYOUOBF` | **`−6,300`** | **`−2.1 h`** *(post-R1)* | Low–Med |
 
 **Combined R1–R5 Target**: Active NLI leaves **`83,062 → ~50,200` (`−39.6%`)**, shards **`1,136 → ~620` (`−45%`)**, cold NLI shard CPU **`40.84 → ~17.7 CPU·h` (`−56.7%`, `2.3×` faster)**! Combined with Tier 1 `B3+B1+B2`, the entire end-to-end Kepler cold build approaches **`~10–15 CPU·h`** (~2–3 hours wall on a laptop!).
+
+---
+
+## 6. Pure-Text Cleanup Execution Log & Deferred Queue (Updated 2026-12-14)
+
+### Completed & In-Flight Pure-Text Knockouts (Post-Std3)
+- **`B6a` (`eb984aab4` + `a6ecf36eb`) — LANDED**: Killed `PackingAuto21` `16.5 GiB` RAM bomb (`→ 5.52 GiB`, `160.0 → 22.3 MiB` `.olean`), shrunk `PackConcl` `2,819 → 194` L, net `−3,548` LOC.
+- **`B4a` (`bacdd8e83`) — LANDED**: Direct $S^2$ `PolarPerimeter` + `FullySurroundedSlice`, `git rm` `89` files (`LocalAuto7*`, `LocalFan*`), net `−11,082` LOC.
+- **`B1` (`b746dee85` + `5869e8a33`) — LANDED**: Wired `StaticPeel` all-4-families directly into `Assembly`/`TextCapstone` (`784 → 235` modules), purged `1,231` retired files (`~1.091M` LOC / `0.81 GiB`, 0 `JCAJYDU`/`Hypermap.Part02`/`TameSpine` imports!).
+- **`LocalAuto35` Split (`dca997d51`) — LANDED**: Killed last single-file RAM bomb (`10.0 → 5.72 GiB` RSS, `1,093 s → 37.3 s` max single file), net `−4,593` LOC.
+- **`M1` (`04e5e74b0`) — LANDED**: Purged `20` dead files, `84` stale diaries, `1,295` dead decls, `TextCapstone` imports `173 → 5`, net `−37,445` LOC, and **0 literal code `sorry`/`admit`/`native_decide`/`axiom` across all `4,514` files in `lean/Kepler/`**.
+- **`B5` Pilot (`kepler2-b5-s2-gauss-bonnet-pilot-w1`) — `STRONG GO` (Orchestrator-Verified Std3)**: Proved all 5 `Planarity*` + `Conforming*` contracts (`42,046` LOC) directly in `5,997` lines / `140 s` via spherical Tietze–Nakajima convexity + Frankel $S^2$ 2nd-variation (`C = 1`) + Girard + Discrete Gauss–Bonnet (`0` `Planarity*`/`Conforming*`/`TopologyFan` imports).
+- **`B5` Full Replacement (`kepler2-b5-planarity-conforming-replace-w1`) — IN FLIGHT**: Splitting into 5 `≤ 2,000`-LOC modules under `Kepler/Text/Fan/GaussBonnet/`, rewiring 18 consumers, deleting all 41 `Planarity*` + `Conforming*` files (`−42,046` gross / `~−36k` net LOC).
+- **Candidate A (`B4b` `Local` 4-gon Pilot, `kepler2-b4b-local-4gon-pilot-w1`) — IN FLIGHT (2026-12-14)**: Pure-additive pilot targeting the `#1` remaining Text subsystem (`Local*` `197,653` LOC = 1/3 of Text): test direct `Fin 4 → V3` + diagonal-split / `FlatCore` / variational minimization proof of `JEJTVGB` 4-gon contracts (`quad_std`, `quad_pro`, `quad_diag`) + audit `LocalAuto7.lean` (`7,674` L) residual retirement path to determine whether full `B4b` (`−100k–150k` LOC) is `GO`.
+
+### Deferred Text Cleanup Backlog (Recorded 2026-12-14 — Execute After Current Wave / In Stage 4)
+1. **Candidate B — `Packing` Internal Diet `B6b-Lite` (`−15k–25k` LOC, Low Risk, `T1/T2`)**:
+   - Wire `PackingAuto25/Part01..03` (`15,859` L) cleanly onto Pilot-1 4-Masters, split/slim `PackingAuto18.lean` (`10,860` L — largest single file in Text) and `PackingAuto24` (`11,630` L), remove cross-worker `Space3 ↔ V3` shims.
+2. **Candidate C — `Text/LP/M25` + `LP/M3` Legacy Tree Purge (`22.6k` LOC pool → `−10k–18k` LOC)**:
+   - After `B3` lands, prune dead legacy `LP/M25/Trees.lean` (`8,238` L, only 2 callers) and redundant `M25`/`M3` bridge plumbing not needed by `DenseCore`.
+3. **Post-In-Flight Queue (Zero Merge Conflicts Once Current 4 Lanes Land)**:
+   - **`B7` (`TameLp` + `Nli/Kc` + `Tame/Tight` Merge, `−12k–15k` LOC)**: Eliminate `KcblrqcIneqDef` circularity from `Assembly.lean` (after `B5` finishes `TameLp` and `B2+R1+R4` finishes `Nli/Assembly`).
+   - **`Text/TaylorSecond` (`37.9k` L) + `Text/TaylorCert` (`23.0k` L) = `60.9k` LOC Legacy Engine Purge**: Sweep and `git rm` all 0-importer legacy NLI engines after `B2+R1+R4` and `R3` land.
+   - **`R2` (`S7` 101-Cut Pruning) + `B3-HexPent` (`1,364` Hex/Pent `noncomputable` Shards, `−2–3 GiB` `.olean`)**: Launch immediately after `B3` lands.
+4. **Stage 4 Window (Zero Extra Rebuild Cost During Lean 4.37+ Full Rebuild)**:
+   - **`M1b/M1c` Remaining 58 Zero-Sorry `T3` Foundation Files** (`~3k` L diaries + `~22k` L dead decls).
+   - **`Hypermap/Part01.lean` Dead Tail (`~2.6k` L)** + optional `Equiv.Perm` modernization.
+   - **`B8` Global Unification** (`V3`/`distSq`, `dartDecEq2/3` removal, `lake shake` across 109 `import Mathlib` files, Lean 4.37 `module` system, `−30k–50k` LOC) + **one-shot 5-pillar `git mv`** (`Geom / Text / Graphs / LP / Nli`).
