@@ -9,9 +9,7 @@ Consolidates 19 worker-fragmented localization files (`JcajyduAqLeafW22c3a`,
 * `p22a_*`, `p22b_*`, `p22c_*`, `p22c2_*`, `p22dK_*` helpers consumed by `LpGeoSplitFan` and `LpSplitTauPent`.
 -/
 import Kepler.Text.AzimBridge
-import Kepler.Text.ConformingAuto1
-import Kepler.Text.ConformingAuto21
-import Kepler.Text.ConformingDefs
+import Kepler.Text.Fan.GaussBonnet.ConformingBridge
 import Kepler.Text.LocalAuto10
 import Kepler.Text.LocalAuto36
 import Kepler.Text.LocalAuto5

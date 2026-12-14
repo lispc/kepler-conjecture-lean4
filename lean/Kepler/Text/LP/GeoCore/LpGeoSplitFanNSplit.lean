@@ -13,8 +13,6 @@
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Text.LP.GeoCore.LpGeoSplitFan
-import Kepler.Text.ConformingAuto10
-import Kepler.Text.ConformingAuto11
 
 set_option maxHeartbeats 2000000
 
@@ -101,33 +99,12 @@ theorem n_split_fan_face {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     intro hmem
     exact fs_diag_not_in_dart hfan hfs hd0 h3 (by
       rw [p22b_fs_dartOfFan_eq hfan hfs]; exact hmem)
-  have hE1 : E ∪ {({w1, w} : Set V3)} = splitFanEdge V E v w := by
-    unfold splitFanEdge
-    rw [show ({w1, w} : Set V3) = {w, w1} from Set.pair_comm w1 w]
-    exact Set.union_comm E _
-  have hsplit := fan_split_fan_face hfan hfs hd0
-  have hFAN2 : FAN 0 V (splitFanEdge V E v w) := hsplit.1
-  have hDART2 : dartOfFan V (splitFanEdge V E v w) =
-      dart1OfFan V E ∪ ({(w1, w), (w, w1)} : Set (V3 × V3)) := hsplit.2.1
-  -- base bundle for the AT_POINT lemmas (roles: v := w1, u := v, w := w)
-  have hbase : FAN 0 V E ∧ FAN 0 V (splitFanEdge V E v w) ∧
-      ({w1, v} : Set V3) ∈ E ∧ ({v, w} : Set V3) ∈ E ∧
-      ({w, w1} : Set V3) ∉ E ∧ sigmaFan 0 V E v w = w1 ∧
-      fan80 0 V E ∧ (∀ z : V3, z ∈ V → 1 < (setOfEdge z V E).ncard) ∧
-      E ∪ {({w1, w} : Set V3)} = splitFanEdge V E v w :=
-    ⟨hfan, hFAN2, hvuE, hd1, hwv_notin, rfl, h80, hcard1, hE1⟩
-  have hσ1 : sigmaFan 0 V (splitFanEdge V E v w) w1 w = sigmaFan 0 V E w1 v :=
-    SIGMA_FAN_OF_FANADD_AT_POINT1 0 V E (splitFanEdge V E v w) w1 v w hbase
-  have hσ2 : sigmaFan 0 V (splitFanEdge V E v w) w1 v = w :=
-    SIGMA_FAN_OF_FANADD_AT_POINT2 0 V E (splitFanEdge V E v w) w1 v w hbase
-  have hσ3 : sigmaFan 0 V (splitFanEdge V E v w) w w1 = v :=
-    SIGMA_FAN_OF_FANADD_AT_POINT3 0 V E (splitFanEdge V E v w) w1 v w hbase
+  obtain ⟨hFAN2, -, hDART2, -, hσ1, hσ2, hσ3, hσ4, hσ_w1_rest, hσ_w_rest⟩ :=
+    Kepler.Text.Fan.GaussBonnet.splitFanDiag_suite hfan hcard1 h80 hd1 hwv_notin
+  have hEsplit : insert {(v, w).2, sigmaFan 0 V E (v, w).1 (v, w).2} E = splitFanEdge V E v w := rfl
+  rw [hEsplit] at hFAN2 hDART2 hσ1 hσ2 hσ3 hσ4 hσ_w1_rest hσ_w_rest
   -- p = inverse1SigmaFan w v; d2 = (w, p)
   set p : V3 := inverse1SigmaFan 0 V E w v with hp
-  have hpE : ({w, p} : Set V3) ∈ E := (INVERSE1_SIGMA_FAN (v := w) hfan).1 v hwvE
-  have hσ4 : sigmaFan 0 V (splitFanEdge V E v w) w p = w1 := by
-    refine SIGMA_FAN_OF_FANADD_AT_POINT6 0 V E (splitFanEdge V E v w) w1 v w p ?_
-    refine ⟨hfan, hFAN2, h80, hvuE, hd1, hwv_notin, rfl, hpE, rfl, hcard1, hE1⟩
   have hd2p : d2 = (w, p) := by
     show fFanPair 0 V E (v, w) = (w, p)
     unfold fFanPair
@@ -175,12 +152,7 @@ theorem n_split_fan_face {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     by_cases hyp : d.2 = p
     · have hd_eq : d = d2 := by rw [hd2', hyp, hd2p]
       exact absurd hd_eq hne3
-    · have hσ5 : sigmaFan 0 V (splitFanEdge V E v w) w d.2 = sigmaFan 0 V E w d.2 := by
-        refine SIGMA_FAN_OF_FANADD_AT_POINT5 0 V E (splitFanEdge V E v w) w1 v w d.2
-          ⟨hfan, hFAN2, h80, hvuE, hd1, hwv_notin, ?_, hd2E, rfl, hcard1, hE1⟩
-        intro hmem
-        exact hyp hmem
-      rw [show d.1 = w from hxw, hσ5]
+    · rw [show d.1 = w from hxw, hσ_w_rest d.2 hd2E hyp]
   by_cases hxw1 : d.1 = w1
   · have hd2' : d = (w1, d.2) := by
       conv => lhs; rw [show d = (d.1, d.2) from rfl, hxw1]
@@ -188,13 +160,7 @@ theorem n_split_fan_face {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
       rw [hd2'] at hdE; exact hdE
     by_cases hyv : d.2 = v
     · exact absurd (hd2'.trans (by rw [hyv])) hne2
-    · have hσ4' : sigmaFan 0 V (splitFanEdge V E v w) w1 d.2 =
-          sigmaFan 0 V E w1 d.2 := by
-        refine SIGMA_FAN_OF_FANADD_AT_POINT4 0 V E (splitFanEdge V E v w) w1 v w d.2
-          ⟨hfan, hFAN2, h80, hvuE, hd1, hwv_notin, ?_, hd2E, rfl, hcard1, hE1⟩
-        intro hmem
-        exact hyv hmem.symm
-      rw [show d.1 = w1 from hxw1, hσ4']
+    · rw [show d.1 = w1 from hxw1, hσ_w1_rest d.2 hd2E hyv]
   · have hsoe := soe_splitFanEdge_eq (v := v) (w := w) (x := d.1) hxw hxw1
     unfold sigmaFan
     rw [hsoe]

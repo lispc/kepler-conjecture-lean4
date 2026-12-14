@@ -58,7 +58,7 @@ import Kepler.Text.PackingAuto17
 import Kepler.Text.LocalAuto38Bridge
 import Kepler.Text.SphereKit
 import Kepler.Text.Polytope
-import Kepler.Text.PlanarityAuto12
+import Kepler.Text.Fan.GaussBonnet.PolyCutHelpers
 import Kepler.Geom.SimplexVolume
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Analysis.Normed.Module.Basic

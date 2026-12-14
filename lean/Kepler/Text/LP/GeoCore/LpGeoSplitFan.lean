@@ -19,8 +19,7 @@
 
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Text.ConformingAuto9
-import Kepler.Text.ConformingAuto15
+import Kepler.Text.Fan.GaussBonnet.SplitFanDiag
 import Kepler.Text.Local.FullySurroundedSlice
 import Kepler.Text.TameLp.Part01
 import Kepler.Text.AzimBridge
@@ -256,111 +255,17 @@ theorem fan_split_fan_face {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     have hFS : FullySurrounded V (splitFanFace V E v w).2 := by rw [hE2]; exact hfs
     exact ⟨hFAN, hdart, hFS⟩
   · -- ---- face with > 3 darts ----
-    set u : V3 := inverseSigmaFan 0 V E w v with hu
-    have hwu : (w, u) ∈ dart1OfFan V E := by
-      have h := fFanPair_mem_dart1 hfan hd1
-      rwa [show fFanPair 0 V E (v, w) = (w, u) from by
-        unfold fFanPair; rw [← hu]] at h
-    have hσwu : sigmaFan 0 V E w u = v := by
-      have h := (INVERSE1_SIGMA_FAN (v := w) hfan).2.1 v hwvE
-      rw [hu, ← inverse_sigma_fan_eq_inverse1 (v := w) (w := v) hfan hwvE]
-      exact h
-    have hf1 : f1Fan 0 V E (w1, v) = (v, w) := by
-      unfold f1Fan
-      show (v, inverse1SigmaFan 0 V E v w1) = (v, w)
-      rw [show inverse1SigmaFan 0 V E v w1 = w from
-        (INVERSE1_SIGMA_FAN (v := v) hfan).2.2 w hd1]
-    have hf2 : f1Fan 0 V E (v, w) = (w, u) := by
-      unfold f1Fan
-      show (w, inverse1SigmaFan 0 V E w v) = (w, u)
-      rw [inverse_sigma_fan_eq_inverse1 (v := w) (w := v) hfan hwvE]
     have hwv_notin : ({w, w1} : Set V3) ∉ E := by
       intro hmem
       apply fs_diag_not_in_dart hfan hfs hd0 h3gt
       rw [p22b_fs_dartOfFan_eq hfan hfs]
       exact hmem
-    have hf3 : ¬ (f1Fan 0 V E (w, u) = (w1, v)) := by
-      intro heq
-      have hfirst : (f1Fan 0 V E (w, u)).1 = w1 := congrArg Prod.fst heq
-      have hu_eq : u = w1 := by
-        have h2 : (f1Fan 0 V E (w, u)).1 = u := by
-          unfold f1Fan
-          rfl
-        rw [h2] at hfirst
-        exact hfirst
-      have hmem : (w, w1) ∈ dart1OfFan V E := by
-        rw [← hu_eq]
-        exact hwu
-      exact hwv_notin (show ({w, w1} : Set V3) ∈ E from hmem)
-    have hfaceSetEq : (hypermapOfFanTl V E hfan).faceSet =
-        @Hypermap.faceSet (V3 × V3) (fun a b => instDecidableEqProd a b)
-          (hypermapOfFan 0 V E hfan) := by
-      unfold Hypermap.faceSet
-      rw [dartsTl_eq, faceMapTl_eq]
-    have hfm3 : (hypermapOfFanTl V E hfan).faceMap (v, w) = (w, u) := by
-      rw [faceMapTl_apply hd1]
-      unfold fFanPair
-      rw [← hu]
-    have hfm1 : (hypermapOfFanTl V E hfan).faceMap (w1, v) = (v, w) := by
-      have hv_w1E : ({v, w1} : Set V3) ∈ E := by
-        rw [show ({v, w1} : Set V3) = {w1, v} from Set.pair_comm v w1]
-        exact hvuE
-      have hinv1 : inverseSigmaFan 0 V E v w1 = w := by
-        have h := (INVERSE1_SIGMA_FAN (v := v) hfan).2.2 w hd1
-        rwa [← inverse_sigma_fan_eq_inverse1 (v := v) (w := w1) hfan hv_w1E]
-      rw [faceMapTl_apply hvuE]
-      unfold fFanPair
-      rw [hinv1]
-    have hsymm : (hypermapOfFanTl V E hfan).faceMap.symm (v, w) = (w1, v) :=
-      (Equiv.symm_apply_eq (hypermapOfFanTl V E hfan).faceMap).mpr hfm1.symm
-    have hmem_f2 : (v, w) ∈ (hypermapOfFanTl V E hfan).face (v, w) :=
-      Kepler.Text.Hypermap.mem_face_self _ _
-    have hmem_f3 : (w, u) ∈ (hypermapOfFanTl V E hfan).face (v, w) := by
-      have h := apply_mem_orbitMap (hypermapOfFanTl V E hfan).faceMap (v, w)
-      rwa [hfm3] at h
-    have hmem_f1 : (w1, v) ∈ (hypermapOfFanTl V E hfan).face (v, w) := by
-      have h := Kepler.Text.Hypermap.faceMap_symm_mem_face (hypermapOfFanTl V E hfan) hmem_f2
-      rwa [hsymm] at h
-    have hdmemTl : (hypermapOfFanTl V E hfan).face (v, w)
-        ∈ (hypermapOfFanTl V E hfan).faceSet :=
-      ((hypermapOfFanTl V E hfan).mem_darts_iff_face_mem (v, w)).mp
-        (mem_dartsTl hd1)
-    have hdmem2 : (hypermapOfFanTl V E hfan).face (v, w)
-        ∈ @Hypermap.faceSet (V3 × V3) (fun a b => instDecidableEqProd a b)
-            (hypermapOfFan 0 V E hfan) :=
-      hfaceSetEq ▸ hdmemTl
-    have hfsub : ({(w1, v), (v, w), (w, u)} : Set (V3 × V3)) ⊆
-        (hypermapOfFanTl V E hfan).face (v, w) := by
-      intro z hz
-      rcases Set.mem_insert_iff.mp hz with rfl | hz
-      · exact hmem_f1
-      rcases Set.mem_insert_iff.mp hz with rfl | hz
-      · exact hmem_f2
-      rw [Set.mem_singleton_iff] at hz
-      simpa only [hz] using hmem_f3
-    have hFAN2 : FAN 0 V (splitFanEdge V E v w) :=
-      STEP3_REDUCE_FAN (x := (0 : V3)) hfan hcard1 h80 hdmem2 h3gt hfsub hf1 hf2 hf3
-        rfl rfl rfl hvuE hd1 hwv_notin rfl hE1
-    have hdart := DART_FANADD_EQ_DART_FAN_ADD_2DART (x := (0 : V3)) hfan hcard1 h80
-      hdmem2 h3gt hfsub hf1 hf2 hf3 rfl rfl rfl hvuE hd1 hwv_notin rfl hw1_ne hE1
-    have hdart' : dartOfFan V (splitFanEdge V E v w) =
-        dart1OfFan V E ∪ ({(w1, w), (w, w1)} : Set (V3 × V3)) := by
-      have h := hdart
-      rw [show (fun p : V3 × V3 => (p.1, p.2)) = id from by funext p; rfl,
-        Set.image_id, Set.image_id] at h
-      rw [p22b_fs_dartOfFan_eq hfan hfs] at h
-      exact h
-    have h80E2 : fan80 0 V (splitFanEdge V E v w) :=
-      FAN80_FANADD 0 V E (splitFanEdge V E v w)
-        ((hypermapOfFanTl V E hfan).face (v, w)) (w1, v) (v, w) (w, u) w1 v w
-        (@Hypermap.face (V3 × V3) (fun a b => instDecidableEqProd a b)
-          (hypermapOfFan 0 V (splitFanEdge V E v w) hFAN2) (w1, w))
-        (@Hypermap.face (V3 × V3) (fun a b => instDecidableEqProd a b)
-          (hypermapOfFan 0 V (splitFanEdge V E v w) hFAN2) (w, w1))
-        (w, w1) (w1, v) (v, w) hfan hFAN2
-        ⟨hfan, hcard1, h80, hdmem2, h3gt, hfsub, hf1, hf2, hf3,
-          rfl, rfl, rfl, hvuE, hd1, hwv_notin, rfl, rfl, rfl,
-          rfl, rfl, rfl, rfl, rfl, hE1⟩
+    obtain ⟨hFAN2, hcard2, hdart', h80E2, -⟩ :=
+      Kepler.Text.Fan.GaussBonnet.splitFanDiag_suite hfan hcard1 h80 hd1 hwv_notin
+    have hEsplit : insert {(v, w).2, sigmaFan 0 V E (v, w).1 (v, w).2} E = splitFanEdge V E v w := rfl
+    rw [hEsplit] at hFAN2 hcard2 hdart' h80E2
+    change dartOfFan V (splitFanEdge V E v w) =
+      dart1OfFan V E ∪ ({(w1, w), (w, w1)} : Set (V3 × V3)) at hdart'
     have hFS2 : FullySurrounded V (splitFanEdge V E v w) := by
       intro d hdmem
       rw [hdart'] at hdmem
@@ -380,9 +285,7 @@ theorem fan_split_fan_face {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
             exact Set.mem_insert _ _
       have hdV : d.1 ∈ V := (FAN_in_setOfEdge 0 V (splitFanEdge V E v w) d.1 d.2
         hFAN2 hd1E2).1
-      have h1lt : 1 < (setOfEdge d.1 V (splitFanEdge V E v w)).ncard :=
-        add_edge_imp_card_set_edge_ge1_fan (x := (0 : V3)) hfan hcard1
-          (hE1.symm) d.1 hdV
+      have h1lt : 1 < (setOfEdge d.1 V (splitFanEdge V E v w)).ncard := hcard2 d.1 hdV
       rw [p22b_azimDart_dart1 hFAN2 hd1E2 h1lt]
       exact (h80E2 d.1 d.2 hd1E2).2
     exact ⟨by simpa only [splitFanFace_snd] using hFAN2,
@@ -398,10 +301,7 @@ theorem fan_split_fan_face {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
 #print axioms splitFanFace_eq_of_three
 #print axioms fs_face_card_alt
 #print axioms fan_split_fan_face
--- reused upstream pieces (PARITY CARD §9-U6 axiom audit)
-#print axioms Kepler.Text.STEP3_REDUCE_FAN
-#print axioms Kepler.Text.DART_FANADD_EQ_DART_FAN_ADD_2DART
-#print axioms Kepler.Text.FAN80_FANADD
+#print axioms Kepler.Text.Fan.GaussBonnet.splitFanDiag_suite
 #print axioms Kepler.Text.TameLp.wk_fan3
 #print axioms Kepler.Text.TameLp.CARD_FACE_GE_3_TL
 #print axioms Kepler.Text.TameLp.SURROUNDED_IMP_CARD_SET_OF_EDGE_GE_3_TL

@@ -35,55 +35,21 @@ import Kepler.Geom.SolidAngle
 import Kepler.Text.Fan
 import Kepler.Text.TopologyFan
 -- Phase 5: 文字证明移植 —— planarity.hl（Fan 章的平面性部分）
-import Kepler.Text.Planarity
+import Kepler.Text.Fan.GaussBonnet.VectorBridge
+import Kepler.Text.Fan.GaussBonnet.ConvexComponent
+import Kepler.Text.Fan.GaussBonnet.FaceBijectionA
+import Kepler.Text.Fan.GaussBonnet.FaceBijectionB
+import Kepler.Text.Fan.GaussBonnet.DiscreteGaussBonnet
+import Kepler.Text.Fan.GaussBonnet.PolyCutHelpers
+import Kepler.Text.Fan.GaussBonnet.ConformingBridge
+import Kepler.Text.Fan.GaussBonnet.SplitFanDiag
 -- Phase 5: planarity.hl:3667 not_cut_inside_fan（1,515 行单证明巨块，切片移植）
-import Kepler.Text.PlanarityNotCut
 -- Phase 5: planarity.hl:7788 AFF_GT_CUT_XFAN_IMP_EDGE_FAN（1,211 行单证明巨块，9 片切片移植）
-import Kepler.Text.AffGtCut
 -- Phase 5: planarity.hl:9297 起 angle/rcone 段（自动化移植 harness：骨架定稿 + big-pickle 填空）
-import Kepler.Text.PlanarityAngle
 -- Phase 5: planarity.hl:10812 起 dartset/连通分量段（同 harness）
-import Kepler.Text.PlanarityComponent
 -- Phase 5: planarity.hl:11111 起加边/DWWUTKW 段（harness 批次 4）
-import Kepler.Text.PlanarityDarts
 -- Phase 5: planarity.hl:11439 起 yfan 连通/边界段（harness 批次 5）
-import Kepler.Text.PlanarityConnect
-import Kepler.Text.PlanarityAuto6
-import Kepler.Text.PlanarityAuto7
-import Kepler.Text.PlanarityAuto8
-import Kepler.Text.PlanarityAuto9
-import Kepler.Text.PlanarityAuto10
-import Kepler.Text.PlanarityAuto11
-import Kepler.Text.PlanarityAuto12
-import Kepler.Text.PlanarityAuto13
-import Kepler.Text.PlanarityAuto14
-import Kepler.Text.PlanarityAuto15
-import Kepler.Text.PlanarityAuto16
 -- Phase 5: Conforming.hl 顶层定义层（conforming_* / N_FAN / f1_fan）
-import Kepler.Text.ConformingDefs
-import Kepler.Text.ConformingAuto1
-import Kepler.Text.ConformingAuto2
-import Kepler.Text.ConformingAuto3
-import Kepler.Text.ConformingAuto4
-import Kepler.Text.ConformingAuto5
-import Kepler.Text.ConformingAuto6
-import Kepler.Text.ConformingAuto7
-import Kepler.Text.ConformingAuto8
-import Kepler.Text.ConformingAuto9
-import Kepler.Text.ConformingAuto10
-import Kepler.Text.ConformingAuto11
-import Kepler.Text.ConformingAuto12
-import Kepler.Text.ConformingAuto13
-import Kepler.Text.ConformingAuto14
-import Kepler.Text.ConformingAuto15
-import Kepler.Text.ConformingAuto16
-import Kepler.Text.ConformingAuto17
-import Kepler.Text.ConformingAuto18
-import Kepler.Text.ConformingAuto19
-import Kepler.Text.ConformingAuto20
-import Kepler.Text.ConformingAuto21
-import Kepler.Text.ConformingAuto22
-import Kepler.Text.ConformingAuto23
 import Kepler.Text.PolyAuto1
 import Kepler.Text.PolyAuto3
 import Kepler.Text.PolyAuto5

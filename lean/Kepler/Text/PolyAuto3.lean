@@ -73,8 +73,7 @@ Encoding notes (gaps / closest existing encodings):
 -/
 
 import Kepler.Text.Polytope
-import Kepler.Text.PlanarityAuto16
-import Kepler.Text.ConformingDefs
+import Kepler.Text.Fan.GaussBonnet.PolyCutHelpers
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Analysis.Normed.Module.Basic

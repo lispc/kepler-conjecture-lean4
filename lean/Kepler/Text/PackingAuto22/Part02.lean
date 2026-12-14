@@ -18,7 +18,7 @@ import Kepler.Text.Polytope
 import Kepler.Text.P22EdgeCount
 import Kepler.Text.IneqClosureDefs
 import Kepler.Text.PolyAuto7
-import Kepler.Text.ConformingAuto23
+import Kepler.Text.Fan.GaussBonnet.ConformingBridge
 import Mathlib
 set_option maxHeartbeats 5000000
 set_option linter.unusedVariables false
@@ -5237,7 +5237,7 @@ theorem WBLARHH_BIJ (p : Set V3) (hb : Bornology.IsBounded p) (hp : polyhedron p
     intro v hv
     have h := CARD_SET_OF_EDGE_INEQ_1_POLYHEDRON hb hp hi v hv
     rwa [← edgesP22_eq_edgesP7 p] at h
-  have h80 : fan80 0 (verticesP22 p) (edgesP22 p) := by
+  have h80 : Fan.fan80 0 (verticesP22 p) (edgesP22 p) := by
     have h := POLYTOPE_FAN80 hb hp hi
     rwa [← edgesP22_eq_edgesP7 p] at h
   have hbij := (conformingFanOfPolyhedronP22 p hb hp hi).2.2.1

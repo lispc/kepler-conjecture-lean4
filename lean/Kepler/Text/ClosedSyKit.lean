@@ -30,7 +30,7 @@ import Kepler.Text.LocalAuto1
 import Kepler.Text.SphereKit
 import Kepler.Text.LocalAuto4
 import Mathlib
-import Kepler.Text.Planarity
+import Kepler.Text.Fan.GaussBonnet.PolyCutHelpers
 
 namespace Kepler.Text
 

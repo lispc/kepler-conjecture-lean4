@@ -11,12 +11,8 @@ import Kepler.Text.PackingAuto2
 import Kepler.Text.LocalAuto2
 import Kepler.Text.LocalAuto16
 import Kepler.Geom.AzimLemmas
-import Kepler.Text.ConformingDefs
-import Kepler.Text.ConformingAuto1
-import Kepler.Text.ConformingAuto21
-import Kepler.Text.ConformingAuto23
+import Kepler.Text.Fan.GaussBonnet.ConformingBridge
 import Kepler.Text.ContraFan
-import Kepler.Text.ConformingAuto6
 import Kepler.Geom.LuneVolume
 
 import Kepler.Text.TameLp.Part01

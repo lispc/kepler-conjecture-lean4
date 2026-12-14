@@ -17,8 +17,7 @@ Encoding: HOL `real^3` ↔ `V3` (Kepler.Geom); `relative_interior` ↔
 definition; `edges` below uses the CLOSED `closed_segment[a,b]`).
 -/
 
-import Kepler.Text.PlanarityAuto16
-import Kepler.Text.ConformingDefs
+import Kepler.Text.Fan.GaussBonnet.ConformingBridge
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.Ring.Hom.Defs

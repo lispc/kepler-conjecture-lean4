@@ -110,7 +110,7 @@ import Kepler.Text.AzimBridge
 import Kepler.Text.LocalAuto5
 import Kepler.Text.LocalAuto17
 import Kepler.Text.LocalAuto6
-import Kepler.Text.PlanarityAngle
+import Kepler.Text.Fan.GaussBonnet.PolyCutHelpers
 import Mathlib
 
 set_option maxHeartbeats 5000000

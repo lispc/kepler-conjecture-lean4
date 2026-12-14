@@ -167,7 +167,7 @@ def main() -> int:
     final_mod = "Kepler.Final"
     check("import 图中存在模块 Kepler.Final", final_mod in mods)
     cone = closure(final_mod)
-    check("Kepler.Final import 闭包规模 ≥ 1000 模块", len(cone) >= 1000,
+    check("Kepler.Final import 闭包规模 ≥ 700 模块（2026-12-14 B1+B5 瘦身后 tracked=981 / total=4,375）", len(cone) >= 700,
           f"closure = {len(cone)}")
     default_cone = closure("Kepler.TextCapstone") if "Kepler.TextCapstone" in mods else set()
     check("Kepler.Final 不在 defaultTargets（KeplerText/TextCapstone）闭包内 —— default build ≠ 验收",

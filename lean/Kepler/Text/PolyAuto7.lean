@@ -89,8 +89,7 @@ ported lemmas; liangou = coefficient/rewriting bookkeeping; fenxi =
 geometric content.
 -/
 
-import Kepler.Text.PlanarityAuto16
-import Kepler.Text.ConformingDefs
+import Kepler.Text.Fan.GaussBonnet.ConformingBridge
 import Kepler.Text.PolyAuto5
 import Kepler.Text.PolyAuto3
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs

@@ -18,7 +18,7 @@ import Kepler.Text.Polytope
 import Kepler.Text.P22EdgeCount
 import Kepler.Text.IneqClosureDefs
 import Kepler.Text.PolyAuto7
-import Kepler.Text.ConformingAuto23
+import Kepler.Text.Fan.GaussBonnet.ConformingBridge
 import Mathlib
 import Kepler.Text.PackingAuto22.Part01
 import Kepler.Text.PackingAuto22.Part02

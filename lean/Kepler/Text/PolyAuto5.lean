@@ -69,8 +69,7 @@ geometric content.
 -/
 
 import Kepler.Text.Polytope
-import Kepler.Text.PlanarityAuto16
-import Kepler.Text.ConformingDefs
+import Kepler.Text.Fan.GaussBonnet.PolyCutHelpers
 import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Analysis.Normed.Lp.PiLp
