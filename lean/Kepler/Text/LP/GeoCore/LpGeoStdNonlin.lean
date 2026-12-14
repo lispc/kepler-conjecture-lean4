@@ -20,7 +20,6 @@
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Text.LP.GeoCore.LpGeoYBridge
-import Kepler.Text.LP.GeoCore.LpGeoCoreMain
 import Kepler.TextCapstone
 
 set_option maxHeartbeats 2000000
@@ -228,41 +227,9 @@ theorem rowSatXR_rootCore97 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
     exact mSatRX_tauSums ctx hlptau h4 hi
   · exact mSatRX_stdNonlin14 ctx hE hlpineq hmain h5 hi
 
-/-- **Archive-Level 97-Family Endpoint**: Directly extends
-`LpGeoCoreX_mainHalf_closed` (`1da80d8cf`) — ALL U1 archive hypotheses
-discharged via `LpNodesAll.goodListNodesArchiveAll` — yielding a single
-unperturbed geometric witness `P : LpPointX` satisfying `NonnegX P`,
-`MainSatX ⟨L⟩ P`, AND `rowSatXR P (rowOfDatX ⟨L⟩ p f i)` for ALL 97 closed
-root families, ALL valid indices, and ALL archived precisions `3 ≤ p ≤ 7`. -/
-theorem LpGeoCoreX_rootCore97_closed :
-    Kepler.Assembly.LpIneqs → Kepler.Text.lp_main_estimate →
-    ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
-      L ∈ Kepler.Assembly.tameArchiveLists →
-      Kepler.Assembly.FanHypermapIsoList V hfan L →
-      Kepler.Assembly.Contravening V →
-      ∃ P : LpPointX,
-        NonnegX P ∧
-        MainSatX ⟨L⟩ P ∧
-        (∀ p : Nat, 3 ≤ p ∧ p ≤ 7 →
-          ∀ f : FamX, isClosedRootFam97 f = true →
-            ∀ i ∈ famIndicesX ⟨L⟩ f, rowSatXR P (rowOfDatX ⟨L⟩ p f i)) := by
-  intro hlpineq hmain V hfan L hL hiso hc
-  obtain ⟨hL', hnodes⟩ := Kepler.Text.LP.GeoCore.Nodes.goodListNodesArchiveAll L hL
-  obtain ⟨_, g, h, hlpfan, _, hnodes', hgBij, hcomm, hbijH, hgdec, hiff, _, _, _⟩ :=
-    Kepler.Text.LP.GeoCore.Iso.contraveningLpCondOfFanIso hc hnodes hiso
-  let ctx : LpGeoCtx :=
-    { V := V, E := ESTD V, hfan := hfan, L := L, hL := hL', hnodes := hnodes',
-      g := g, h := h, hlpfan := hlpfan, hgBij := hgBij, hcomm := hcomm,
-      hbijH := hbijH, hgdec := hgdec, hiff := hiff }
-  have hVfin : V.Finite := hlpfan.1.2.2.1.1
-  refine ⟨ctx.P, ctx.nonnegP, mainSatX_of_contravening g h hbijH hVfin hc, ?_⟩
-  intro p hp f hf i hi
-  exact rowSatXR_rootCore97 ctx rfl hc hlpineq hmain hp hf hi
-
 /-! ## §3 Axiom probes -/
 
 #print axioms mSatRX_stdNonlin14
 #print axioms rowSatXR_rootCore97
-#print axioms LpGeoCoreX_rootCore97_closed
 
 end Kepler.Text.LP.GeoCore.StdNonlin

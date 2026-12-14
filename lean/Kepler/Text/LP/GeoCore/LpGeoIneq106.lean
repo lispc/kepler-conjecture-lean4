@@ -20,7 +20,6 @@
 import Kepler.Text.LP.GeoCore.LpGeoStdNonlin
 import Kepler.Text.LocalAuto22
 import Kepler.Text.LocalAuto38
-import Kepler.Text.TameCorrNode
 
 set_option maxHeartbeats 4000000
 

@@ -20,41 +20,16 @@ import Kepler.Geom.SimplexVolume
 import Kepler.Geom.SolidAngle
 import Kepler.Geom.Volume
 import Kepler.Geom.WedgeVolume
-import Kepler.Graphs.Enumerator
-import Kepler.Graphs.EnumeratorProps
-import Kepler.Graphs.FaceDivision
-import Kepler.Graphs.FaceDivisionProps1
-import Kepler.Graphs.FaceDivisionProps2
-import Kepler.Graphs.FaceDivisionProps3
-import Kepler.Graphs.FaceDivisionProps4
-import Kepler.Graphs.Graph
-import Kepler.Graphs.GraphProps
-import Kepler.Graphs.InvariantsA
-import Kepler.Graphs.InvariantsB
-import Kepler.Graphs.InvariantsC
 import Kepler.Graphs.ListAux
 import Kepler.Graphs.ListAuxLemmas
-import Kepler.Graphs.Plane
-import Kepler.Graphs.Plane1
-import Kepler.Graphs.Plane1Props
 import Kepler.Graphs.PlaneGraphIso
-import Kepler.Graphs.PlaneProps
 import Kepler.Graphs.QuasiOrder
-import Kepler.Graphs.RelativeCompleteness
 import Kepler.Graphs.Rotation
 import Kepler.Graphs.RotationLemmas
-import Kepler.Graphs.Tame
 import Kepler.Statement
+import Kepler.Assembly.GoodListDefs
 import Kepler.Text.AffGtCut
 import Kepler.Text.AzimBridge
-import Kepler.Text.Tame.Chain.ChainBridgeParts
-import Kepler.Text.Tame.Chain.ChainCardAtoms
-import Kepler.Text.Tame.Chain.ChainListsL1
-import Kepler.Text.Tame.Chain.ChainListsL2
-import Kepler.Text.Tame.Chain.ChainMarkedQ
-import Kepler.Text.Tame.Chain.ChainMarkedTranslate
-import Kepler.Text.Tame.Chain.ChainQRDYXYJ
-import Kepler.Text.Tame.Chain.ChainSpineBridge
 import Kepler.Text.CircularSolKit
 import Kepler.Text.ClosedSyKit
 import Kepler.Text.ConformingAuto1
@@ -94,7 +69,7 @@ import Kepler.Text.Gamma4Deriv
 import Kepler.Text.Gamma4Deriv2
 import Kepler.Text.Gamma4EnvNum
 import Kepler.Text.Gamma4Sharp
-import Kepler.Text.Hypermap
+import Kepler.Graphs.StaticPeel.HypermapExt
 import Kepler.Text.IneqClosureDefs
 import Kepler.Text.LkgrquiKernel
 import Kepler.Text.LocalAuto1
@@ -144,15 +119,6 @@ import Kepler.Text.Local.PolarPerimeter
 import Kepler.Text.Local.FullySurroundedSlice
 import Kepler.Text.LocalAuto9
 import Kepler.Text.LocalConcl
-import Kepler.Text.Tame.MoreLemma2.MoreLemma2Aux
-import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island1
-import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island2
-import Kepler.Text.Tame.MoreLemma2.MoreLemma2Island3
-import Kepler.Text.Tame.MoreLemma2.MoreLemma2Naming
-import Kepler.Text.Tame.MoreLemma2.MoreLemma2PartsFst
-import Kepler.Text.Tame.MoreLemma2.MoreLemma2QuotientAlt
-import Kepler.Text.Tame.MoreLemma2.MoreLemma2QuotientAlt2
-import Kepler.Text.Tame.MoreLemma2.MoreLemma2a23
 import Kepler.Text.OdxlstcBridge
 import Kepler.Text.P22EdgeCount
 import Kepler.Text.P22EdgeFacets
@@ -204,481 +170,10 @@ import Kepler.Text.PolyAuto3
 import Kepler.Text.PolyAuto5
 import Kepler.Text.PolyAuto7
 import Kepler.Text.Polytope
-import Kepler.Text.Tame.Pwssrat.PwssratCase
-import Kepler.Text.Tame.Pwssrat.PwssratEngine
-import Kepler.Text.Tame.Pwssrat.PwssratFace
-import Kepler.Text.Tame.Pwssrat.PwssratMemberBase
-import Kepler.Text.Tame.Pwssrat.PwssratTail
-import Kepler.Text.Tame.Reduction.Reduction1Aqt1
-import Kepler.Text.Tame.Reduction.Reduction1Aqt2
-import Kepler.Text.Tame.Reduction.Reduction1Aqt3
-import Kepler.Text.Tame.Reduction.Reduction1Aqt4
-import Kepler.Text.Tame.Reduction.Reduction1Aqt5
-import Kepler.Text.Tame.Reduction.Reduction1Aqt6
-import Kepler.Text.Tame.Reduction.Reduction1Aqt7
-import Kepler.Text.Tame.Reduction.Reduction1Aqt8
-import Kepler.Text.Tame.Reduction.Reduction1Aqt9
-import Kepler.Text.Tame.Reduction.Reduction1AqtA
-import Kepler.Text.Tame.Reduction.Reduction1AqtB
-import Kepler.Text.Tame.Reduction.Reduction1AqtD
-import Kepler.Text.Tame.Reduction.Reduction1AqtE
-import Kepler.Text.Tame.Reduction.Reduction1Mee
-import Kepler.Text.Tame.Reduction.Reduction1Mee2
-import Kepler.Text.Tame.Reduction.Reduction1W1a
-import Kepler.Text.Tame.Reduction.Reduction1W1b
-import Kepler.Text.Tame.Reduction.Reduction1W1d
-import Kepler.Text.Tame.Reduction.Reduction1W1e
-import Kepler.Text.Tame.Reduction.Reduction1W1f
-import Kepler.Text.Tame.Reduction.Reduction1W1g
-import Kepler.Text.Tame.Reduction.Reduction1W1h
-import Kepler.Text.Tame.Reduction.Reduction1W1j
-import Kepler.Text.Tame.Reduction.Reduction1W1k
-import Kepler.Text.Tame.Reduction.Reduction1W1l
-import Kepler.Text.Tame.Reduction.Reduction1W1m
-import Kepler.Text.Tame.Reduction.Reduction1W1n
-import Kepler.Text.Tame.Reduction.Reduction1W1o
-import Kepler.Text.Tame.Reduction.Reduction1W1p
-import Kepler.Text.Tame.Reduction.Reduction1W2a
-import Kepler.Text.Tame.Reduction.Reduction1W2b
-import Kepler.Text.Tame.Reduction.Reduction1W2c
-import Kepler.Text.Tame.Reduction.Reduction1W2d
-import Kepler.Text.Tame.Reduction.Reduction1W2e
-import Kepler.Text.Tame.Reduction.Reduction1W2f
-import Kepler.Text.Tame.Reduction.Reduction1W2g
-import Kepler.Text.Tame.Reduction.Reduction1W2h
-import Kepler.Text.Tame.Reduction.Reduction1W2j
-import Kepler.Text.Tame.Reduction.Reduction1W2l
-import Kepler.Text.Tame.Reduction.Reduction1W2n
-import Kepler.Text.Tame.Reduction.Reduction1W2x
-import Kepler.Text.Tame.Reduction.Reduction1W3a
-import Kepler.Text.Tame.Reduction.Reduction1W3b
-import Kepler.Text.Tame.Reduction.Reduction1W3c
-import Kepler.Text.Tame.Reduction.Reduction1W3d
-import Kepler.Text.Tame.Reduction.Reduction1W3e
-import Kepler.Text.Tame.Reduction.Reduction1W3f
-import Kepler.Text.Tame.Reduction.Reduction1W3g
-import Kepler.Text.Tame.Reduction.Reduction1W4a
-import Kepler.Text.Tame.Reduction.Reduction1W4b
-import Kepler.Text.Tame.Reduction.Reduction1W4c
-import Kepler.Text.Tame.Reduction.Reduction1W4d
-import Kepler.Text.Tame.Reduction.Reduction1W4e
-import Kepler.Text.Tame.Reduction.Reduction1W4f
-import Kepler.Text.Tame.Reduction.Reduction1W4g
-import Kepler.Text.Tame.Reduction.Reduction3Defs
-import Kepler.Text.Tame.Reduction.Reduction3DefsAssumption
-import Kepler.Text.Tame.Reduction.Reduction3DefsAssumptionInst
-import Kepler.Text.Tame.Reduction.Reduction3DefsLayer
-import Kepler.Text.Tame.Reduction.Reduction3DefsNewVertex
-import Kepler.Text.Tame.Reduction.Reduction3DefsSubdivAlt
-import Kepler.Text.Tame.Reduction.Reduction3Thm1
-import Kepler.Text.Tame.Reduction.Reduction3Thm10
-import Kepler.Text.Tame.Reduction.Reduction3Thm10B
-import Kepler.Text.Tame.Reduction.Reduction3Thm11
-import Kepler.Text.Tame.Reduction.Reduction3Thm12
-import Kepler.Text.Tame.Reduction.Reduction3Thm12C
-import Kepler.Text.Tame.Reduction.Reduction3Thm13
-import Kepler.Text.Tame.Reduction.Reduction3Thm13B
-import Kepler.Text.Tame.Reduction.Reduction3Thm14a
-import Kepler.Text.Tame.Reduction.Reduction3Thm14b
-import Kepler.Text.Tame.Reduction.Reduction3Thm14c
-import Kepler.Text.Tame.Reduction.Reduction3Thm14d
-import Kepler.Text.Tame.Reduction.Reduction3Thm14e
-import Kepler.Text.Tame.Reduction.Reduction3Thm14f
-import Kepler.Text.Tame.Reduction.Reduction3Thm14g
-import Kepler.Text.Tame.Reduction.Reduction3Thm14h
-import Kepler.Text.Tame.Reduction.Reduction3Thm14i
-import Kepler.Text.Tame.Reduction.Reduction3Thm14j
-import Kepler.Text.Tame.Reduction.Reduction3Thm15
-import Kepler.Text.Tame.Reduction.Reduction3Thm16
-import Kepler.Text.Tame.Reduction.Reduction3Thm17
-import Kepler.Text.Tame.Reduction.Reduction3Thm18
-import Kepler.Text.Tame.Reduction.Reduction3Thm19
-import Kepler.Text.Tame.Reduction.Reduction3Thm2
-import Kepler.Text.Tame.Reduction.Reduction3Thm3
-import Kepler.Text.Tame.Reduction.Reduction3Thm4
-import Kepler.Text.Tame.Reduction.Reduction3Thm5B
-import Kepler.Text.Tame.Reduction.Reduction3Thm5C
-import Kepler.Text.Tame.Reduction.Reduction3Thm5D
-import Kepler.Text.Tame.Reduction.Reduction3Thm6
-import Kepler.Text.Tame.Reduction.Reduction3Thm6B
-import Kepler.Text.Tame.Reduction.Reduction3Thm6C
-import Kepler.Text.Tame.Reduction.Reduction3Thm6D
-import Kepler.Text.Tame.Reduction.Reduction3Thm6D2
-import Kepler.Text.Tame.Reduction.Reduction3Thm7C
-import Kepler.Text.Tame.Reduction.Reduction3Thm7D
-import Kepler.Text.Tame.Reduction.Reduction3Thm7E
-import Kepler.Text.Tame.Reduction.Reduction3Thm7F
-import Kepler.Text.Tame.Reduction.Reduction3Thm8
-import Kepler.Text.Tame.Reduction.Reduction3Thm8B
-import Kepler.Text.Tame.Reduction.Reduction3Thm9
-import Kepler.Text.Tame.Reduction.Reduction3Thm9B
-import Kepler.Text.Tame.Reduction.Reduction3Thm9C
-import Kepler.Text.Tame.Reduction.Reduction3Thm9C2
-import Kepler.Text.Tame.Reduction.Reduction3Thm9D
-import Kepler.Text.Tame.Reduction.Reduction3Thm9D2
-import Kepler.Text.Tame.Reduction.Reduction4
-import Kepler.Text.Tame.Reduction.Reduction4Idx
-import Kepler.Text.Tame.Reduction.Reduction4IdxRot
-import Kepler.Text.Tame.Reduction.Reduction4K4C0
-import Kepler.Text.Tame.Reduction.Reduction4K4C0R2a
-import Kepler.Text.Tame.Reduction.Reduction4K4C0R2b1
-import Kepler.Text.Tame.Reduction.Reduction4K4C0R2b2
-import Kepler.Text.Tame.Reduction.Reduction4K4C0R2d
-import Kepler.Text.Tame.Reduction.Reduction4K4C1
-import Kepler.Text.Tame.Reduction.Reduction4Subseg4
-import Kepler.Text.Tame.Reduction.Reduction4Subseg5
-import Kepler.Text.Tame.Reduction.Reduction4Subseg7
-import Kepler.Text.Tame.Reduction.Reduction4Subseg8
-import Kepler.Text.Tame.Reduction.Reduction4Subseg9
-import Kepler.Text.Tame.Reduction.Reduction5
-import Kepler.Text.Tame.Reduction.Reduction5Base
-import Kepler.Text.Tame.Reduction.Reduction5BetwnBase
-import Kepler.Text.Tame.Reduction.Reduction5J5BetweenInst
-import Kepler.Text.Tame.Reduction.Reduction5J5BetwnNil
-import Kepler.Text.Tame.Reduction.Reduction5J5CoreLast
-import Kepler.Text.Tame.Reduction.Reduction5J5CoreNextF
-import Kepler.Text.Tame.Reduction.Reduction5J5FaceDiffR
-import Kepler.Text.Tame.Reduction.Reduction5J5FinalShape
-import Kepler.Text.Tame.Reduction.Reduction5J5FstNe
-import Kepler.Text.Tame.Reduction.Reduction5J5HfSupply
-import Kepler.Text.Tame.Reduction.Reduction5J5IdxSplit
-import Kepler.Text.Tame.Reduction.Reduction5J5IndexfUnlock
-import Kepler.Text.Tame.Reduction.Reduction5J5InstBridges
-import Kepler.Text.Tame.Reduction.Reduction5J5JcajyduFinal
-import Kepler.Text.Tame.Reduction.Reduction5J5K1
-import Kepler.Text.Tame.Reduction.Reduction5J5K1Statement
-import Kepler.Text.Tame.Reduction.Reduction5J5K2
-import Kepler.Text.Tame.Reduction.Reduction5J5K2A2
-import Kepler.Text.Tame.Reduction.Reduction5J5K2A2Final
-import Kepler.Text.Tame.Reduction.Reduction5J5K2A2Split
-import Kepler.Text.Tame.Reduction.Reduction5J5K2A2Up
-import Kepler.Text.Tame.Reduction.Reduction5J5K2A3
-import Kepler.Text.Tame.Reduction.Reduction5J5K2Prefix
-import Kepler.Text.Tame.Reduction.Reduction5J5K3
-import Kepler.Text.Tame.Reduction.Reduction5J5K3Indexf2
-import Kepler.Text.Tame.Reduction.Reduction5J5K3Indexf45
-import Kepler.Text.Tame.Reduction.Reduction5J5K3Indexf678
-import Kepler.Text.Tame.Reduction.Reduction5J5K4
-import Kepler.Text.Tame.Reduction.Reduction5J5K4IndexSndX
-import Kepler.Text.Tame.Reduction.Reduction5J5K4Lemma
-import Kepler.Text.Tame.Reduction.Reduction5J5K4N1
-import Kepler.Text.Tame.Reduction.Reduction5J5M2Core
-import Kepler.Text.Tame.Reduction.Reduction5J5NewvertexPrepped
-import Kepler.Text.Tame.Reduction.Reduction5J5NotNextCore
-import Kepler.Text.Tame.Reduction.Reduction5J5NotNextCore0I
-import Kepler.Text.Tame.Reduction.Reduction5J5Pnxvwfs
-import Kepler.Text.Tame.Reduction.Reduction5J5Red2Pieces
-import Kepler.Text.Tame.Reduction.Reduction5J5Red2Sub
-import Kepler.Text.Tame.Reduction.Reduction5J5RotBridges
-import Kepler.Text.Tame.Reduction.Reduction5J5Shallow
-import Kepler.Text.Tame.Reduction.Reduction5J5SplitNorm
-import Kepler.Text.Tame.Reduction.Reduction5J5SxC
-import Kepler.Text.Tame.Reduction.Reduction5J5Tav2Bridge
-import Kepler.Text.Tame.Reduction.Reduction5J5Termination
-import Kepler.Text.Tame.Reduction.Reduction5J5UvnsChainCl
-import Kepler.Text.Tame.Reduction.Reduction5J5UvnsFinal
-import Kepler.Text.Tame.Reduction.Reduction5J5UvnsGetD
-import Kepler.Text.Tame.Reduction.Reduction5J5UvnsMainWiring
-import Kepler.Text.Tame.Reduction.Reduction5J5UvnsMemHalf
-import Kepler.Text.Tame.Reduction.Reduction5J5UvnsSlot
-import Kepler.Text.Tame.Reduction.Reduction5J5UvnsU2
-import Kepler.Text.Tame.Reduction.Reduction5J5UvnsU3
-import Kepler.Text.Tame.Reduction.Reduction5J7W1
-import Kepler.Text.Tame.Reduction.Reduction5J7W1b
-import Kepler.Text.Tame.Reduction.Reduction5J7W1d
-import Kepler.Text.Tame.Reduction.Reduction5J7W2c
-import Kepler.Text.Tame.Reduction.Reduction5J7W2e
-import Kepler.Text.Tame.Reduction.Reduction5J7W3a
-import Kepler.Text.Tame.Reduction.Reduction5J7W4
-import Kepler.Text.Tame.Reduction.Reduction5K5
-import Kepler.Text.Tame.Reduction.Reduction5Kbwpbhq
-import Kepler.Text.Tame.Reduction.Reduction5McCore
-import Kepler.Text.Tame.Reduction.Reduction5Ml1Leaves
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W2
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W2b
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W2bP
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W2bQ
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W2bTiny
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W2bU
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W3a
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W3b
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W4
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W5Spine
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W5a
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W5bBwd
-import Kepler.Text.Tame.Reduction.Reduction5Ml1W5bFwd
-import Kepler.Text.Tame.Reduction.Reduction5Qcdvkea
-import Kepler.Text.Tame.Reduction.Reduction5Tav2
-import Kepler.Text.Tame.Reduction.Reduction5TwelveT
 import Kepler.Text.SgtrnafKernel
 import Kepler.Text.SphereKit
-import Kepler.Text.Tame.Reduction.T4TheoryA
-import Kepler.Text.Tame.Reduction.T4TheoryB
-import Kepler.Text.Tame.Corr.TameCorrBase
-import Kepler.Text.TameCorrCard
-import Kepler.Text.Tame.Corr.TameCorrFaceSet
-import Kepler.Text.TameCorrFloor
-import Kepler.Text.Tame.Corr.TameCorrG3
-import Kepler.Text.Tame.Corr.TameCorrG4
-import Kepler.Text.Tame.Corr.TameCorrG4b
-import Kepler.Text.Tame.Corr.TameCorrG5
-import Kepler.Text.Tame.Corr.TameCorrG8
-import Kepler.Text.Tame.Corr.TameCorrG9
-import Kepler.Text.Tame.Corr.TameCorrIso
-import Kepler.Text.Tame.Corr.TameCorrIso2
-import Kepler.Text.TameCorrList
-import Kepler.Text.Tame.Corr.TameCorrMain
-import Kepler.Text.TameCorrNode
-import Kepler.Text.Tame.Corr.TameCorrNodeCard
 import Kepler.Text.TameLp
 import Kepler.Text.TameLpPerimeter
-import Kepler.Text.TameSpine.ChainTav2Interface
-import Kepler.Text.TameSpine.GoodGraph
-import Kepler.Text.TameSpine.JcajyduAqLeaf1
-import Kepler.Text.TameSpine.JcajyduAqLeaf10
-import Kepler.Text.TameSpine.JcajyduAqLeaf10C
-import Kepler.Text.TameSpine.JcajyduAqLeaf10D
-import Kepler.Text.TameSpine.JcajyduAqLeaf10F
-import Kepler.Text.TameSpine.JcajyduAqLeaf10G
-import Kepler.Text.TameSpine.JcajyduAqLeaf11
-import Kepler.Text.TameSpine.JcajyduAqLeaf12A
-import Kepler.Text.TameSpine.JcajyduAqLeaf12AA
-import Kepler.Text.TameSpine.JcajyduAqLeaf12AB
-import Kepler.Text.TameSpine.JcajyduAqLeaf12AC
-import Kepler.Text.TameSpine.JcajyduAqLeaf12B
-import Kepler.Text.TameSpine.JcajyduAqLeaf12C
-import Kepler.Text.TameSpine.JcajyduAqLeaf12D
-import Kepler.Text.TameSpine.JcajyduAqLeaf12E
-import Kepler.Text.TameSpine.JcajyduAqLeaf12G
-import Kepler.Text.TameSpine.JcajyduAqLeaf12I
-import Kepler.Text.TameSpine.JcajyduAqLeaf12J
-import Kepler.Text.TameSpine.JcajyduAqLeaf12K
-import Kepler.Text.TameSpine.JcajyduAqLeaf12L
-import Kepler.Text.TameSpine.JcajyduAqLeaf12M
-import Kepler.Text.TameSpine.JcajyduAqLeaf12N
-import Kepler.Text.TameSpine.JcajyduAqLeaf12O
-import Kepler.Text.TameSpine.JcajyduAqLeaf12P
-import Kepler.Text.TameSpine.JcajyduAqLeaf12Q
-import Kepler.Text.TameSpine.JcajyduAqLeaf12R
-import Kepler.Text.TameSpine.JcajyduAqLeaf12S
-import Kepler.Text.TameSpine.JcajyduAqLeaf12T
-import Kepler.Text.TameSpine.JcajyduAqLeaf12U
-import Kepler.Text.TameSpine.JcajyduAqLeaf12V
-import Kepler.Text.TameSpine.JcajyduAqLeaf12W
-import Kepler.Text.TameSpine.JcajyduAqLeaf12X
-import Kepler.Text.TameSpine.JcajyduAqLeaf12Y
-import Kepler.Text.TameSpine.JcajyduAqLeaf12Z
-import Kepler.Text.TameSpine.JcajyduAqLeaf13W1
-import Kepler.Text.TameSpine.JcajyduAqLeaf13W1b
-import Kepler.Text.TameSpine.JcajyduAqLeaf13W2
-import Kepler.Text.TameSpine.JcajyduAqLeaf13W3
-import Kepler.Text.TameSpine.JcajyduAqLeaf13W4a1
-import Kepler.Text.TameSpine.JcajyduAqLeaf13W4a2
-import Kepler.Text.TameSpine.JcajyduAqLeaf13W4a2b
-import Kepler.Text.TameSpine.JcajyduAqLeaf13W4a2c
-import Kepler.Text.TameSpine.JcajyduAqLeaf13W4a2c3
-import Kepler.Text.TameSpine.JcajyduAqLeaf13W4b
-import Kepler.Text.TameSpine.JcajyduAqLeaf1B
-import Kepler.Text.TameSpine.JcajyduAqLeaf1C
-import Kepler.Text.TameSpine.JcajyduAqLeaf1D
-import Kepler.Text.TameSpine.JcajyduAqLeaf1E
-import Kepler.Text.TameSpine.JcajyduAqLeaf1F
-import Kepler.Text.TameSpine.JcajyduAqLeaf4W1
-import Kepler.Text.TameSpine.JcajyduAqLeaf4W2
-import Kepler.Text.TameSpine.JcajyduAqLeaf4W3
-import Kepler.Text.TameSpine.JcajyduAqLeaf4W3aI
-import Kepler.Text.TameSpine.JcajyduAqLeaf4W3aII
-import Kepler.Text.TameSpine.JcajyduAqLeaf4W3aIII
-import Kepler.Text.TameSpine.JcajyduAqLeaf4W3b
-import Kepler.Text.TameSpine.JcajyduAqLeaf5
-import Kepler.Text.TameSpine.JcajyduAqLeaf7
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W0
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W05
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W1a
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W1b
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W2a
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W2aB
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W2b
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W2bB
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W2bC
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W3
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W3ab
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W3ad
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W3ae
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W3b
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W3e
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W3u
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W3v
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W3w
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W3yI
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W3yII
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W3z
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W4a
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W4b
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W4c
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W4d
-import Kepler.Text.TameSpine.JcajyduAqLeaf8W5
-import Kepler.Text.TameSpine.JcajyduAqLeaf9W1
-import Kepler.Text.TameSpine.JcajyduAqLeaf9W1b
-import Kepler.Text.TameSpine.JcajyduAqLeaf9W2
-import Kepler.Text.TameSpine.JcajyduAqSnd
-import Kepler.Text.TameSpine.JcajyduAqSplit1
-import Kepler.Text.TameSpine.JcajyduAqSplit1B
-import Kepler.Text.TameSpine.JcajyduAqSplit1C
-import Kepler.Text.TameSpine.JcajyduAqSplit1D
-import Kepler.Text.TameSpine.JcajyduAqSplit1E
-import Kepler.Text.TameSpine.JcajyduAqSplit1F
-import Kepler.Text.TameSpine.JcajyduAqSplit1G
-import Kepler.Text.TameSpine.JcajyduAqSplit1H
-import Kepler.Text.TameSpine.JcajyduAqTowerBase
-import Kepler.Text.TameSpine.JcajyduAqTowerE2
-import Kepler.Text.TameSpine.JcajyduAqTowerTop
-import Kepler.Text.TameSpine.JcajyduAqZIndexf
-import Kepler.Text.TameSpine.JcajyduAqZUnlock
-import Kepler.Text.TameSpine.JcajyduAssembly
-import Kepler.Text.TameSpine.JcajyduBetwnBase
-import Kepler.Text.TameSpine.JcajyduBetwnMap
-import Kepler.Text.TameSpine.JcajyduBetwnRot
-import Kepler.Text.TameSpine.JcajyduOfNum
-import Kepler.Text.TameSpine.JcajyduRed2Tav2
-import Kepler.Text.TameSpine.JcajyduRed2Trans
-import Kepler.Text.TameSpine.JcajyduRxBridge
-import Kepler.Text.TameSpine.JcajyduShell
-import Kepler.Text.TameSpine.JcajyduTowerConsumers
-import Kepler.Text.TameSpine.Reduction3BetwnIdxAux
-import Kepler.Text.TameSpine.Reduction3ChainFinalBridge
-import Kepler.Text.TameSpine.Reduction3ChainTower
-import Kepler.Text.TameSpine.Reduction3CoreSplitNormal
-import Kepler.Text.TameSpine.Reduction3ElementsOfListNtrans
-import Kepler.Text.TameSpine.Reduction3HbridgeElim
-import Kepler.Text.TameSpine.Reduction3J5BetwnCoreFinalSide
-import Kepler.Text.TameSpine.Reduction3J5BetwnCoreInitOfLastHead
-import Kepler.Text.TameSpine.Reduction3J5BetwnCorekZX
-import Kepler.Text.TameSpine.Reduction3J5BetwnFinalList
-import Kepler.Text.TameSpine.Reduction3J5BetwnPreFace
-import Kepler.Text.TameSpine.Reduction3J5CoreFinal
-import Kepler.Text.TameSpine.Reduction3J5CorePartsWiring
-import Kepler.Text.TameSpine.Reduction3J5IndexfPrevPartial
-import Kepler.Text.TameSpine.Reduction3J5IndexfPrevSucc
-import Kepler.Text.TameSpine.Reduction3J5IndexfSizeZTranPre
-import Kepler.Text.TameSpine.Reduction3J5IndexfWLeParts
-import Kepler.Text.TameSpine.Reduction3J5IndexfYltSizel
-import Kepler.Text.TameSpine.Reduction3J5IndexfYltSizelAtom
-import Kepler.Text.TameSpine.Reduction3J5IndexfYltSizelBase
-import Kepler.Text.TameSpine.Reduction3J5IndexfYltSizelPreCount
-import Kepler.Text.TameSpine.Reduction3J5IndexfYltSizelPreSetup
-import Kepler.Text.TameSpine.Reduction3J5LastBetwnPreFace
-import Kepler.Text.TameSpine.Reduction3J5M2Cores
-import Kepler.Text.TameSpine.Reduction3J5MemBetwnPreFace
-import Kepler.Text.TameSpine.Reduction3J5PartOfXHead
-import Kepler.Text.TameSpine.Reduction3J5PartOfZkLast
-import Kepler.Text.TameSpine.Reduction3J5PartsBetwnFinal
-import Kepler.Text.TameSpine.Reduction3J5PowerCore
-import Kepler.Text.TameSpine.Reduction3J5PowerCoreFace
-import Kepler.Text.TameSpine.Reduction3J5PowerCorePublic
-import Kepler.Text.TameSpine.Reduction3J5PrevCoreX
-import Kepler.Text.TameSpine.Reduction3J5SingletonAtomSubset
-import Kepler.Text.TameSpine.Reduction3J5ZTranMeF
-import Kepler.Text.TameSpine.Reduction3Kbwpbhq1
-import Kepler.Text.TameSpine.Reduction3Kbwpbhq1Chain
-import Kepler.Text.TameSpine.Reduction3Kbwpbhq2
-import Kepler.Text.TameSpine.Reduction3KbwpbhqBetwn
-import Kepler.Text.TameSpine.Reduction3KbwpbhqCases2
-import Kepler.Text.TameSpine.Reduction3KbwpbhqNtrans
-import Kepler.Text.TameSpine.Reduction3KbwpbhqNtrans2
-import Kepler.Text.TameSpine.Reduction3KbwpbhqPrev
-import Kepler.Text.TameSpine.Reduction3KbwpbhqPrev2
-import Kepler.Text.TameSpine.Reduction3KbwpbhqPrev3
-import Kepler.Text.TameSpine.Reduction3KbwpbhqYtransConst
-import Kepler.Text.TameSpine.Reduction3LnrxInductionSpine
-import Kepler.Text.TameSpine.Reduction3NcvibwuGateFirst
-import Kepler.Text.TameSpine.Reduction3NcvibwuIndexFirst
-import Kepler.Text.TameSpine.Reduction3NcvibwuIndexMain
-import Kepler.Text.TameSpine.Reduction3NcvibwuSpineB1
-import Kepler.Text.TameSpine.Reduction3NcvibwuSpineB2
-import Kepler.Text.TameSpine.Reduction3NcvibwuSpineB2b
-import Kepler.Text.TameSpine.Reduction3NcvibwuSpineB2d
-import Kepler.Text.TameSpine.Reduction3NcvibwuSpineB2e
-import Kepler.Text.TameSpine.Reduction3NcvibwuTower
-import Kepler.Text.TameSpine.Reduction3NewvertexPrepTransform
-import Kepler.Text.TameSpine.Reduction3NewvertexPreppedTransformSpine
-import Kepler.Text.TameSpine.Reduction3Obdatyb
-import Kepler.Text.TameSpine.Reduction3ObdatybChain
-import Kepler.Text.TameSpine.Reduction3Pbflhet1
-import Kepler.Text.TameSpine.Reduction3Pbflhet2
-import Kepler.Text.TameSpine.Reduction3Pbflhet3
-import Kepler.Text.TameSpine.Reduction3Pbflhet4
-import Kepler.Text.TameSpine.Reduction3Pnxvwfs
-import Kepler.Text.TameSpine.Reduction3PnxvwfsChain
-import Kepler.Text.TameSpine.Reduction3Pwssrat
-import Kepler.Text.TameSpine.Reduction3QcdvkeaTower
-import Kepler.Text.TameSpine.Reduction3QcdvkeaV0
-import Kepler.Text.TameSpine.TameList1
-import Kepler.Text.TameSpine.TameList10
-import Kepler.Text.TameSpine.TameList11
-import Kepler.Text.TameSpine.TameList12
-import Kepler.Text.TameSpine.TameList13
-import Kepler.Text.TameSpine.TameList14
-import Kepler.Text.TameSpine.TameList15
-import Kepler.Text.TameSpine.TameList16
-import Kepler.Text.TameSpine.TameList17
-import Kepler.Text.TameSpine.TameList18
-import Kepler.Text.TameSpine.TameList19
-import Kepler.Text.TameSpine.TameList2
-import Kepler.Text.TameSpine.TameList20
-import Kepler.Text.TameSpine.TameList21
-import Kepler.Text.TameSpine.TameList23
-import Kepler.Text.TameSpine.TameList24
-import Kepler.Text.TameSpine.TameList25
-import Kepler.Text.TameSpine.TameList26
-import Kepler.Text.TameSpine.TameList27
-import Kepler.Text.TameSpine.TameList28
-import Kepler.Text.TameSpine.TameList29
-import Kepler.Text.TameSpine.TameList3
-import Kepler.Text.TameSpine.TameList30
-import Kepler.Text.TameSpine.TameList31
-import Kepler.Text.TameSpine.TameList32
-import Kepler.Text.TameSpine.TameList33
-import Kepler.Text.TameSpine.TameList34
-import Kepler.Text.TameSpine.TameList35
-import Kepler.Text.TameSpine.TameList36
-import Kepler.Text.TameSpine.TameList37
-import Kepler.Text.TameSpine.TameList38
-import Kepler.Text.TameSpine.TameList39
-import Kepler.Text.TameSpine.TameList4
-import Kepler.Text.TameSpine.TameList40
-import Kepler.Text.TameSpine.TameList41
-import Kepler.Text.TameSpine.TameList42
-import Kepler.Text.TameSpine.TameList43
-import Kepler.Text.TameSpine.TameList44
-import Kepler.Text.TameSpine.TameList46
-import Kepler.Text.TameSpine.TameList47
-import Kepler.Text.TameSpine.TameList48
-import Kepler.Text.TameSpine.TameList49
-import Kepler.Text.TameSpine.TameList5
-import Kepler.Text.TameSpine.TameList50
-import Kepler.Text.TameSpine.TameList51
-import Kepler.Text.TameSpine.TameList52
-import Kepler.Text.TameSpine.TameList53
-import Kepler.Text.TameSpine.TameList54
-import Kepler.Text.TameSpine.TameList56
-import Kepler.Text.TameSpine.TameList57
-import Kepler.Text.TameSpine.TameList58
-import Kepler.Text.TameSpine.TameList59
-import Kepler.Text.TameSpine.TameList6
-import Kepler.Text.TameSpine.TameList60
-import Kepler.Text.TameSpine.TameList61
-import Kepler.Text.TameSpine.TameList63
-import Kepler.Text.TameSpine.TameList65
-import Kepler.Text.TameSpine.TameList66
-import Kepler.Text.TameSpine.TameList67
-import Kepler.Text.TameSpine.TameList68
-import Kepler.Text.TameSpine.TameList69
-import Kepler.Text.TameSpine.TameList7
-import Kepler.Text.TameSpine.TameList71
-import Kepler.Text.TameSpine.TameList72
-import Kepler.Text.TameSpine.TameList8
-import Kepler.Text.TameSpine.TameList9
 import Kepler.Text.TopologyFan
 import Kepler.Text.V3Coe
 import Kepler.Text.Local.Vasyyau.VasArcKit
@@ -689,7 +184,6 @@ import Kepler.Text.XwitccnKernel
 import Kepler.Text.Local.Vasyyau.YebwjngKit
 import Kepler.Assembly.LpIneqProps
 import Kepler.Assembly.IdLists
-import Kepler.Graphs.RelativeCompleteness
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
@@ -798,16 +292,7 @@ the_kepler_conjecture.hl:40）的 Lean 侧数据形态 `tameArchiveLists`
 已随 §1a 下沉至 `Kepler/Assembly/GoodListDefs.lean`（Phase 2 archive 的底层
 清单，`Archive` 的数据部分，RelativeCompleteness.lean:110），经 import 可见。 -/
 
-/-- HOL `tame_classification`（the_main_statement.hl:61-64）逐句镜像：
-`!a. tame_classification a =
-  (!g. PlaneGraphs g /\ tame g ==> (?y. y IN set_of_list a /\ iso_fgraph (fgraph g) y))`。
-折算：`(?y. y IN set_of_list a /\ iso_fgraph x y)` = Phase 2 的
-`inIso x {y | y ∈ a}`（PlaneGraphIso.lean:312 `inQle` 展开即此二合取）；
-Lean 的 `iso_fgraph` 移植自 AFP `PlaneGraphIso.thy`，允许镜像
-（improper iso，`is_Iso` 的 reverse 析取），与 HOL `iso_fgraph` 语义一致
-（保真审 P6-B 复核点）。 -/
-def TameClassification (a : List (fgraph ℕ)) : Prop :=
-  ∀ g : Graph, PlaneGraphs g → tame g → inIso g.fgraph {y | y ∈ a}
+-- `StaticTameClassification` and `TextCapstone` are declared after `TamePlanarHypermap` below.
 
 /-! ## 2. 三个接口 Prop -/
 
@@ -909,19 +394,7 @@ def TheKeplerConjecture : Prop :=
       ((V ∩ Metric.ball 0 r).ncard : ℝ) ≤
         Real.pi * r ^ 3 / Real.sqrt 18 + c * r ^ 2
 
-/-- **接口 3**：HOL `kepler_conjecture_with_assumptions`
-（the_main_statement.hl:170-175）的陈述形态——注意它本身是三前提蕴含式：
-`!a. tame_classification a /\ good_linear_programming_results a /\
-      the_nonlinear_inequalities ==> the_kepler_conjecture`。
-（HOL 侧 80 行 tactic 脚本消费的引理链：Oxlzlez.PACKING_CHAPTER_MAIN_CONCLUSION、
-Fnjlbxs.local_annulus_inequality_scriptL/FCDJDOT、Jejtvgb.nonlinear_imp_lp_main_estimate、
-MQMSMAB、tame_planar_hypermap_restricted、Jcajydu.JCAJYDU、Wmlnymd.tame_correspondence_iso、
-Reduction5.restricted_hypermaps_are_planegraphs_thm、Asfutbf.hypermap_of_fan_neg/
-contravening_negative——Phase 5 的 PackingConcl/LocalConcl 流水线逐条闭合。） -/
-def TextCapstone : Prop :=
-  ∀ a : List (fgraph ℕ),
-    TameClassification a ∧ GoodLinearProgrammingResults a ∧ TheNonlinearInequalities →
-      TheKeplerConjecture
+-- `TextCapstone` moved below `TamePlanarHypermap`.
 
 /-! ## 2b. TameSpine —— tame 文字章 capstone 骨架（方向 A，2026-09-21）
 
@@ -1106,91 +579,32 @@ def oppositeHypermap (H : Hypermap α) : Hypermap α where
     have hff : H.faceMap * H.faceMap.symm = 1 := mul_inv_cancel H.faceMap
     rw [mul_assoc H.faceMap H.nodeMap H.nodeMap.symm, hnn, mul_one, hff]
 
-/-- HOL `finalGraph`（tame_defs.hl:419；SF-59 真化）：
-`finalGraph g = (nonFinals g = [])`。折算：AFP `Graph.final g =
-(nonFinals g).isEmpty`（Graph.lean:125；`nonFinals` =
-`g.faces.filter (fun f => !f.final)`，Graph.lean:119）；`bool` 判空等式
-`nonFinals g = []` ↦ `.isEmpty = true` 同判据。全函数陈述（`nonFinals`
-/`isEmpty` 对任意 `g` 有定义），无 junk 分歧。HOL 消费面：`good_graph_v4`
-第三合取支（tame_defs2.hl:57）、`planeGraphsP`（tame_defs2.hl:420；Lean
-镜像 Plane1.lean:28 已同款用 `g.final`）、`generatePolygon_reduction_v7`
-前提（tame_defs2.hl:741）。flip 源：`Kepler.Text.TameSpine.FinalGraphSpine`
-（GoodGraph.lean:71，体逐字同体）。 -/
-def FinalGraph (g : Graph) : Prop := g.final = true
-/-- HOL `all uniq (fgraph g)`（tame_defs2.hl:58 合取项；SF-60 真化）：
-`!l. MEM l (fgraph g) ==> uniq l`。折算：`fgraph g = MAP FST (faces g)`
-（tame_defs.hl:433）↦ `Graph.fgraph g = g.faces.map Face.vertices`
-（RelativeCompleteness.lean:40）；math-comp `uniq` ↦ Mathlib `List.Nodup`
-（逐元素不重复）。全函数陈述（任意 `g`/`l` 有定义），无 junk 分歧。HOL
-消费面：全库唯一出现即 `good_graph_v4` 第四合取支（grep `all uniq` 实证
-tame_defs2.hl:58 一处；WMLNYMD 经 `REWRITE_TAC[good_graph]` 拆支）。flip
-源：`Kepler.Text.TameSpine.AllUniqSpine`（GoodGraph.lean:74，体逐字
-同体）。 -/
-def AllUniq (g : Graph) : Prop := ∀ l ∈ g.fgraph, l.Nodup
-/-- HOL `vertices_set2`（tame_defs.hl:392-394 `set_of_list (vertices_graph g)`；
-SF-61 同车支撑 def）。`vertices_graph g = upt 0 (countVertices g)`（:389）↦
-AFP `Graph.vertices g = List.range g.countVertices`（Graph.lean:98，
-`Vertex = ℕ`，Graph.lean:24）。 -/
-def verticesSet2 (g : Graph) : Set Vertex := {v | v ∈ g.vertices}
-
-/-- HOL `facesAt_v2`（tame_defs2.hl:45-46
-`facesAt_v2 g v = FILTER (λf. MEM v (FST f)) (faces g)`；SF-61 同车支撑 def）。
-`FST f` ↦ `Face.vertices`；`faces g` ↦ `g.faces`。 -/
-def facesAtV2 (g : Graph) (v : Vertex) : List Face :=
-  g.faces.filter (fun f => v ∈ f.vertices)
-
-/-- HOL `good_faces_v3`（tame_defs2.hl:48-51；SF-61 真化）：
-`!v. v IN vertices_set2 g ==> perm_eq (facesAt_v2 g v) (facesAt g v)`。
-`perm_eq` 折算：math-comp `perm_eq s t`（逐元素 count 相等，seq2-compiled.hl
-`perm_eq_cat`/`perm_eq0r` 定理族同源）↦ Mathlib `List.Perm`
-（`List.perm_iff_count`；逆向 count 相等 ⟹ Perm 亦真）。
-`facesAt g v = EL v (faceListAt g)`（tame_defs.hl:399）↦ `g.facesAt v`
-（越界约定：Isabelle `undefined` ↦ `getD []`，Graph.lean:103，生成器内
-`v < countVertices g` 恒不触发）。全函数陈述（任意 `g`/`v` 有定义），无
-junk 分歧。HOL 消费面：`good_graph_v4` 第五合取支（tame_defs2.hl:59）、
-`generatePolygon_reduction_v7` 前提双处（:743/:757 归纳步保持语境）、
-reduction1.hl 匹配/商机器 def 前提族、WMLNYMD:257/:341
-`REWRITE_TAC[good_graph;good_faces]` 拆支。flip 源：
-`Kepler.Text.TameSpine.GoodFacesV3Spine`（GoodGraph.lean:83-84，体逐字同体；
-支撑件 verticesSet2/facesAtV2 逐字随迁——GoodGraph 反向 import Assembly，
-复用不可达，双份镜像异 namespace 不冲突）。 -/
-def GoodFacesV3 (g : Graph) : Prop :=
-  ∀ v ∈ verticesSet2 g, (facesAtV2 g v).Perm (g.facesAt v)
-/-- HOL `vertices_set2 g = elements_of_list (fgraph g)`（tame_defs2.hl:60
-合取项；SF-62 真化）。`elements_of_list`（list_hypermap-compiled.hl:29）↦
-`Kepler.Text.TameLp.elementsOfList`（`listOfElements L = L.flatten.eraseDups`
-的集合形，TameLp.lean:5179-5182 逐字镜像）。左支 `verticesSet2` 为 SF-61
-同车支撑件（GoodGraph.lean:59 同体镜像）。全函数陈述（集合等式，任意
-`g` 有定义），无 junk 分歧。HOL 消费面：`good_graph_v4` 第六合取支
-（tame_defs2.hl:60）、`generatePolygon_reduction_v7` 前提（:744/:758，
-与 `good_faces_v3` 成对）；`lp_cond` 的 `BIJ h (elements_of_list L) V`
-消费的是 elements_of_list 函数本身，非本槽等式。flip 源：
-`Kepler.Text.TameSpine.VerticesSet2EqSpine`（GoodGraph.lean:89-90，同体）。 -/
-def VerticesSet2Eq (g : Graph) : Prop :=
-  verticesSet2 g = Kepler.Text.TameLp.elementsOfList g.fgraph
-
-/-- HOL `good_list_nodes`（tame_defs2.hl:33-36；SF-57 真化）：
-`node_set (hypermap_of_list L) = set_of_list (nodes_of_list L)`。
-arity 折算：占位形无 `GoodList` 前提，而 Lean 构造 `hypermapOfList` 是
-依赖式的（proof 参数），以 `∀ hL : GoodList L` 内量化保持 arity 不变，
-下游合取项 `GoodListNodes g.fgraph` 文本零改动。junk 语义差异：非 good
-`L` 时 HOL 计算 junk 超映射的 node_set（可假），此形空洞为真；全部消费
-语境（`GoodGraphV4` 首合取 `GoodList g.fgraph`、`lp_cond` 槽）都携带
-`GoodList L`，分歧不可达（GoodGraph.lean:100-102 同款论证）。
-flip 源：`Kepler.Text.TameSpine.GoodListNodesSpine`（同体）；实例形孪生
-`Kepler.Text.TameLp.GoodListNodesTl`（`goodListNodesSpine_iff_tameLp`
-桥衔接）。 -/
+/-- HOL `good_list_nodes`（tame_defs2.hl:33-36）。 -/
 def GoodListNodes (L : fgraph ℕ) : Prop :=
   ∀ hL : GoodList L,
     (Kepler.Text.TameLp.hypermapOfList L hL).nodeSet =
       Kepler.Text.TameLp.nodesOfListSet L
 
-/-- HOL `good_graph_v4`（tame_defs2.hl）。后四合取项为骨架占位（见上）。 -/
-def GoodGraphV4 (g : Graph) : Prop :=
-  GoodList g.fgraph ∧ GoodListNodes g.fgraph ∧ FinalGraph g ∧ AllUniq g ∧
-    GoodFacesV3 g ∧ VerticesSet2Eq g
-
 end TameSpine
+
+/-- Route B2 `StaticPeel` tame-classification interface: every contravening fan
+hypermap is isomorphic to a `GoodList` static `fgraph ℕ` `L` that is graph-isomorphic
+to an entry of `a` (ZERO `PlaneGraphs`, ZERO `GoodGraphV4`, ZERO `JCAJYDU`). -/
+def StaticTameClassification (a : List (fgraph ℕ)) : Prop :=
+  ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
+    Contravening V →
+    TamePlanarHypermap (hypermapOfFan 0 V (ESTD V) hfan) →
+    LpIneqs → lp_main_estimate → KcblrqcIneqDef →
+    ∃ (L : fgraph ℕ) (_ : GoodList L) (H' : Hypermap (ℕ × ℕ)),
+      IsHypermapOfList L H' ∧
+      HypermapIso (hypermapOfFan 0 V (ESTD V) hfan) H' ∧
+      inIso L {y | y ∈ a}
+
+/-- Route B2 `StaticPeel` Text Capstone interface (`TextCapstone`). -/
+def TextCapstone : Prop :=
+  ∀ a : List (fgraph ℕ),
+    StaticTameClassification a ∧ GoodLinearProgrammingResults a ∧ TheNonlinearInequalities →
+      TheKeplerConjecture
 
 /-! ### 2c. TameSpine 接口占位（capstone 消费链；`contraveningFan` 已真化
 2026-09-24，其余为骨架 sorry） -/
@@ -1357,67 +771,8 @@ theorem mqmsmab (V : Set V3) (hkcblrqc : KcblrqcIneqDef) (hmain : lp_main_estima
     TamePlanarHypermap (hypermapOfFan 0 V (ESTD V) hfan) := by
   exact mqmsmabWired V hkcblrqc hmain hfan hc
 
-/-- **接口 → 真证明（2026-09-21 填证波）**：HOL `tame_planar_hypermap_restricted`
-（the_main_statement.hl:143-170；ssreflect/tms.hl 同名引理）。HOL 脚本四步：
-① 定义展开；② `Hypermap.lemma_node_nondegenerate`（tame_11a ⟹ node 非退化）；
-③ tame_9a ⟹ face 基数 ≥ 3；④ tame_8 ⟹ dart 非空（`face_collection H = ∅`
-与 `3 ≤ number_of_faces` 矛盾）。Lean 镜像逐条同构：§2b 幂轨道
-（`nodeOrbit`/`faceOrbit` = `orbitSet`）与 `Hypermap.orbitMap` 依
-`Set.range`/`setOf` 定义可相互 defeq 折算；单点轨道用
-`Hypermap.orbitMap_singleton_iff`；face 集空用 `setOfOrbits` 对空 dart 集
-的坍缩。其余合取项（planar/plain/connected/simple/no-double-joins/edge-
-nondegenerate）与 §2b 对应原语逐项 defeq 传递。 -/
-theorem tamePlanarHypermapRestricted {α : Type*} [DecidableEq α] (H : Hypermap α)
-    (ht : TamePlanarHypermap H) : H.IsRestricted := by
-  obtain ⟨⟨hplain, hplanar⟩, ⟨hconn, hsimple⟩, h3, -, h5a, h8, h9a, -, h11a, -, -, -⟩ := ht
-  refine ⟨?_, hplanar, hplain, hconn, hsimple, h5a, h3, ?_, ?_⟩
-  · -- ④ tame_8 ⟹ dart 非空（HOL：face_collection = ∅ 与 3 ≤ number_of_faces 矛盾）
-    intro hempty
-    have hnf : H.numberOfFaces = (setOfOrbits H.darts H.faceMap).ncard := rfl
-    have hfs : setOfOrbits H.darts H.faceMap = ∅ := by
-      ext t
-      simp [setOfOrbits, hempty]
-    have h8' : 3 ≤ H.numberOfFaces := h8
-    rw [hnf, hfs, Set.ncard_empty] at h8'
-    omega
-  · -- ② tame_11a ⟹ node 非退化（HOL lemma_node_nondegenerate）
-    intro x hx hfix
-    have hmem : 3 ≤ (orbitMap H.nodeMap x).ncard := h11a x hx
-    have hnc : (orbitMap H.nodeMap x).ncard = 1 := by
-      rw [(orbitMap_singleton_iff H.nodeMap x).mpr hfix, Set.ncard_singleton]
-    rw [hnc] at hmem
-    linarith
-  · -- ③ tame_9a ⟹ face 基数 ≥ 3
-    exact fun x hx => (h9a x hx).1
-
-/-- HOL `Jcajydu.JCAJYDU` 一般形（premise 版由 Reduction5 供应 list
-版的前提折入——填证时按 HOL 原形拆回，phase6-spine.md §5）。
-
-2026-11-11（J5-9 会师）：接口占位已由真证替换——
-`Kepler.Text.Reduction5.jcajyduReduction5`（U 段 UVNS + SX-c + K 链 K2/K3
-+ D1 打包全链，标准三零未证公理）；四字段匿名构造器把
-`TameLp.IsHypermapOfListTl` 折到本文件 `IsHypermapOfList`。 -/
-theorem jcajydu {α : Type*} [DecidableEq α] (H : Hypermap α) (hres : H.IsRestricted) :
-    ∃ g : Graph, PlaneGraphs g ∧ GoodGraphV4 g ∧
-      ∃ H' : Hypermap (ℕ × ℕ), IsHypermapOfList g.fgraph H' ∧ HypermapIso H H' := by
-  obtain ⟨g, hpg, hgg, H', hH', hiso⟩ :=
-    Kepler.Text.Reduction5.jcajyduReduction5 H hres
-  exact ⟨g, hpg, hgg, H',
-    ⟨hH'.darts_eq, hH'.edgeMap_eq, hH'.nodeMap_eq, hH'.faceMap_eq⟩, hiso⟩
-
-/-- HOL `Wmlnymd.tame_correspondence_iso`（WMLNYMD.hl:1498）。
-
-2026-11-06 填证（`tamecorr-w3` 车道 W3-W11b）：真证明在 Assembly-free 模块
-`Kepler.Text.TameCorrMain.tameCorrespondenceIso`（70 行，标准三）。三个桥的实测判决：
-`HypermapIso ↔ Hypermap.Iso` 与 `GoodGraphV4`（Assembly ↔ `TameCorrList` 镜像）、
-`TamePlanarHypermap`（Assembly ↔ TameLp）**全部 defeq**；`IsHypermapOfList ↔
-IsHypermapOfListTl` 是不同 structure 常量，四字段匿名构造器各一行折算。 -/
-theorem tameCorrespondenceIso {α : Type*} [DecidableEq α] (g : Graph) (H : Hypermap α)
-    (H' : Hypermap (ℕ × ℕ)) (hgg : GoodGraphV4 g) (ht : TamePlanarHypermap H)
-    (hiso : HypermapIso H H') (hIs : IsHypermapOfList g.fgraph H') : tame g := by
-  have hIs' : Kepler.Text.TameLp.IsHypermapOfListTl g.fgraph H' :=
-    ⟨hIs.darts_eq, hIs.edgeMap_eq, hIs.nodeMap_eq, hIs.faceMap_eq⟩
-  exact Kepler.Text.TameCorrMain.tameCorrespondenceIso g H H' hgg ht hiso hIs'
+-- Legacy `tamePlanarHypermapRestricted`, `jcajydu`, `tameCorrespondenceIso` retired
+-- by Route B2 `StaticPeel` (`Kepler.Graphs.StaticPeel.StaticCapstoneBridge`).
 
 /-! 收获记录（elllnyz，2026-10-12 A7 填证 lane；原 2026-09-28 接口占位注记转此归档）：
 HOL `Elllnyz.ELLLNYZ`（ELLLNYZ.hl:548-587）已收口，定理块依依赖序移至 §2c.4'
@@ -6031,16 +5386,12 @@ theorem textCapstone : TextCapstone := by
   have hfanV : FAN 0 V (ESTD V) := contraveningFan V hcV
   have htpH : TamePlanarHypermap (hypermapOfFan 0 V (ESTD V) hfanV) :=
     mqmsmab V hkcblrqc hmain hfanV hcV
-  have hresH : (hypermapOfFan 0 V (ESTD V) hfanV).IsRestricted :=
-    tamePlanarHypermapRestricted _ htpH
-  -- JCAJYDU：restricted → 图对应 gH
-  obtain ⟨g, hgPlane, hgg4, Hg, hHgIs, hIsoFanHg⟩ := jcajydu _ hresH
-  have htameg : tame g := tameCorrespondenceIso g _ _ hgg4 htpH hIsoFanHg hHgIs
-  -- tame_classification：tame g → ∃y ∈ a, iso_fgraph (fgraph g) y
-  obtain ⟨y, hyA, hyG⟩ := hTC g hgPlane htameg
-  -- ELLLNYZ 镜像析取
+  -- Route B2 StaticPeel classification: directly yields `L` (`GoodList L`) + `Hg` + `y ∈ a`
+  obtain ⟨L, hL, Hg, hHgIs, hIsoFanHg, y, hyA, hyL⟩ :=
+    hTC V hfanV hcV htpH hlpineq hmain hkcblrqc
+  -- ELLLNYZ mirror disjunction directly on `L` and `y`
   obtain ⟨Hy, hHyIs, hbr1 | hbr2⟩ :=
-    elllnyz g.fgraph y hgg4.1 (hAllGood y hyA) hyG Hg hHgIs
+    elllnyz L y hL (hAllGood y hyA) hyL Hg hHgIs
   · -- 正向分支：iso (fan-H) (hol y) 经 iso_trans，LP 结果给 ¬contravening V
     exact hLPR V hfanV ⟨hlpineq, hmain, ⟨y, hyA, ⟨Hy, hHyIs,
       hypermapIsoTrans hIsoFanHg hbr1⟩⟩⟩ hcV

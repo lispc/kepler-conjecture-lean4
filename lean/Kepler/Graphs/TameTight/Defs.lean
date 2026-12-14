@@ -10,6 +10,7 @@ Pure-additive definition layer on top of `Kepler.Graphs.Tame`:
 Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`.
 -/
 import Kepler.Graphs.Tame
+import Kepler.Graphs.StaticPeel.SquanderConsts
 
 namespace Kepler.Graphs.TameTight
 open Kepler.Graphs
@@ -25,34 +26,7 @@ def pent (g : Graph) (v : Vertex) : Nat :=
 def hex (g : Graph) (v : Vertex) : Nat :=
   ((g.facesAt v).filter (fun f => f.final && f.vertices.length == 6)).length
 
-/-- Exact `S7` total vertex-squander lower bound table for `(t, q, r5, r6)`.
-All values are floor-safe integers derived with zero new NLI (exact rational duals). -/
-def squanderVertexS7 (t q r5 r6 : Nat) : Nat :=
-  let r := r5 + r6
-  let deg := t + q + r
-  if r = 0 then squanderVertex t q
-  else if deg < 3 ∨ 6 < deg then squanderTarget
-  else if deg = 6 ∧ ¬(t = 5 ∧ q = 0 ∧ r = 1) then squanderTarget
-  else if t = 5 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 0 then 12160
-  else if t = 5 ∧ q = 0 ∧ r5 = 0 ∧ r6 = 1 then 13415
-  else if t = 2 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 0 then 6553
-  else if t = 2 ∧ q = 0 ∧ r5 = 0 ∧ r6 = 1 then 8854
-  else if t = 3 ∧ q = 1 ∧ r5 = 1 ∧ r6 = 0 then 8963
-  else if t = 3 ∧ q = 1 ∧ r5 = 0 ∧ r6 = 1 then 10284
-  else if t = 2 ∧ q = 2 ∧ r5 = 1 ∧ r6 = 0 then 13466
-  else if t = 2 ∧ q = 2 ∧ r5 = 0 ∧ r6 = 1 then 14787
-  else if t = 2 ∧ q = 1 ∧ r5 = 2 ∧ r6 = 0 then 14392
-  else if t = 2 ∧ q = 1 ∧ r5 = 1 ∧ r6 = 1 then squanderTarget
-  else if t = 2 ∧ q = 1 ∧ r5 = 0 ∧ r6 = 2 then squanderTarget
-  else if t = 1 ∧ q = 3 ∧ r = 1 then squanderTarget
-  else if t = 4 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 0 then 5915
-  else if t = 4 ∧ q = 0 ∧ r5 = 0 ∧ r6 = 1 then 7655
-  else if t = 3 ∧ q = 0 ∧ r5 = 2 ∧ r6 = 0 then 11819
-  else if t = 2 ∧ q = 0 ∧ r5 = 2 ∧ r6 = 0 then 9916
-  else if t = 2 ∧ q = 0 ∧ r5 = 3 ∧ r6 = 0 then squanderTarget
-  else if t = 3 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 1 then 12714
-  else if t = 0 ∧ q = 3 ∧ r5 = 1 ∧ r6 = 0 then 11555
-  else 2058 * q + 4819 * r5 + 7120 * r6
+-- `squanderVertexS7` moved to `Kepler.Graphs.StaticPeel.SquanderConsts`.
 
 /-- Additional `S7` triangle-only (`mode = 2`) vertex bounds for `r = 1`. -/
 def admissibleTriS7 (w : Face → Nat) (g : Graph) : Prop :=

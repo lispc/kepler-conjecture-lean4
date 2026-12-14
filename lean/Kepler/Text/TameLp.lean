@@ -33,7 +33,7 @@
   纪律：本模块不 import `Kepler.Assembly`（会环）；全部 sorry 为骨架占位，
   无新增 axiom、无 native_decide。
 -/
-import Kepler.Text.Hypermap
+import Kepler.Graphs.StaticPeel.HypermapExt
 import Kepler.Text.Fan
 import Kepler.Assembly.GoodListDefs
 import Kepler.Text.TopologyFan

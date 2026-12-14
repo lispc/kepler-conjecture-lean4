@@ -11,6 +11,7 @@ import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Data.Set.Card.Arithmetic
 
 import Kepler.Text.Hypermap.Part01
+import Kepler.Graphs.StaticPeel.HypermapExt
 
 namespace Kepler.Text
 
@@ -771,22 +772,7 @@ theorem perm_pow_symm_pow_apply_ge {s t : ℕ} (hst : s ≤ t) (w : α) :
     conv_lhs => rw [ht, pow_add, Equiv.Perm.mul_apply]
   rw [hsplit, perm_pow_inv_pow_apply]
 
-/-- 轨道窗口内的幂单射：`a < b < |orbit|` 且 `(p^a) x = (p^b) x` 时矛盾。
-（`lemma_segment_orbit` 的消耗端。） -/
-theorem orbitMap_pow_inj {s : Finset α} (hp : PermutesOn p s)
-    {x : α} {a b : ℕ} (hab : a < b) (hb : b < (orbitMap p x).ncard)
-    (h : (p ^ a) x = (p ^ b) x) : False := by
-  obtain ⟨m, rfl⟩ : ∃ m, b = a + m := ⟨b - a, by omega⟩
-  have hfix : (p ^ m) x = x := by
-    have h2 : (p ^ (a + m)) x = (p ^ a) x := h.symm
-    exact Perm.pow_apply_eq_pow_apply_cancel p h2
-  rcases Nat.lt_or_ge m (orbitMap p x).ncard with hlt | hge
-  · have hinj := (injOrbit_iff_pairwise p x m).mp (hp.injOrbit_of_lt_ncard hlt)
-    have h0m : (0:ℕ) = m :=
-      hinj 0 m (by omega) (by omega)
-        (by show (p ^ 0) x = (p ^ m) x; simpa using hfix.symm)
-    omega
-  · omega
+-- `orbitMap_pow_inj` moved to `Kepler.Graphs.StaticPeel.HypermapExt`.
 
 end PermWindow
 
@@ -796,10 +782,7 @@ namespace Hypermap
 
 variable {α : Type*} [DecidableEq α] {x y z w : α}
 
-/-- `hypermap.hl`:10647 `is_no_double_joins`。restricted hypermap 的合取项；
-其性质在后续块（restricted/tame 理论）中使用。 -/
-def IsNoDoubleJoins (H : Hypermap α) : Prop :=
-  ∀ u v : α, u ∈ H.darts → v ∈ H.node u → H.edgeMap v ∈ H.node (H.edgeMap u) → u = v
+-- `IsNoDoubleJoins` moved to `Kepler.Graphs.StaticPeel.HypermapExt`.
 
 /-- 逆 face 幂保持 dart。 -/
 theorem faceMap_symm_pow_mem_darts (H : Hypermap α) (hx : x ∈ H.darts) (k : ℕ) :

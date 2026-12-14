@@ -19,7 +19,7 @@ aff_ge 词汇，见 `Kepler/Geom/Azim.lean` 与 `Kepler/Geom/Aff.lean`）。
 
 import Kepler.Geom.AzimLemmas
 import Kepler.Geom.Aff
-import Kepler.Text.Hypermap
+import Kepler.Text.Hypermap.Part01
 import Mathlib.Topology.Connected.Basic
 
 open Classical

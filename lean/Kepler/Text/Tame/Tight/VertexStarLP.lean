@@ -7,7 +7,7 @@ by pure-kernel `by decide +kernel` — ZERO `sorry`, ZERO `admit`, ZERO `axiom`,
 ZERO `native_decide`).
 -/
 import Kepler.Text.Tame.Tight.VertexStarCert
-import Kepler.Graphs.TameTight.Defs
+import Kepler.Graphs.StaticPeel.SquanderConsts
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

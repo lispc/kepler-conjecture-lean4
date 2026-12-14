@@ -39,7 +39,7 @@
 -/
 
 import Kepler.Text.TameLp
-import Kepler.Graphs.Tame
+import Kepler.Graphs.StaticPeel.SquanderConsts
 import Kepler.Text.ListKit
 
 set_option autoImplicit false

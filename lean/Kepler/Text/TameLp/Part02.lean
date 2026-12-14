@@ -3,7 +3,7 @@
   `Kepler/Text/TameLp.lean` @ HEAD 004237b6 (module refactor lane refactor-c1b).
   No statement, definition or proof body was edited; only file layout.  Imports Part01.
 -/
-import Kepler.Text.Hypermap
+import Kepler.Graphs.StaticPeel.HypermapExt
 import Kepler.Text.Fan
 import Kepler.Assembly.GoodListDefs
 import Kepler.Text.TopologyFan

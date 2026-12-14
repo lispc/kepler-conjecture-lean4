@@ -12,43 +12,14 @@ witness as a list parallel to `faces g` — this is the intended certificate
 format for the future "certificate + checker" pipeline.
 -/
 import Kepler.Graphs.Plane1
+import Kepler.Graphs.StaticPeel.SquanderConsts
 
 namespace Kepler.Graphs
 
 /-! ## Constants (`Tame.thy`, §Constants) -/
 
-/-- `Tame.thy: squanderTarget`. -/
-def squanderTarget : Nat := 15410
-
-/-- `Tame.thy: excessTCount` (a). -/
-def excessTCount : Nat := 6295
-
-/-- `Tame.thy: squanderVertex` (b). Constant table, values copied verbatim. -/
-def squanderVertex (p q : Nat) : Nat :=
-  if p = 0 ∧ q = 3 then 6177
-  else if p = 0 ∧ q = 4 then 9696
-  else if p = 1 ∧ q = 2 then 6557
-  else if p = 1 ∧ q = 3 then 6176
-  else if p = 2 ∧ q = 1 then 7967
-  else if p = 2 ∧ q = 2 then 4116
-  else if p = 2 ∧ q = 3 then 12846
-  else if p = 3 ∧ q = 1 then 3106
-  else if p = 3 ∧ q = 2 then 8165
-  else if p = 4 ∧ q = 0 then 3466
-  else if p = 4 ∧ q = 1 then 3655
-  else if p = 5 ∧ q = 0 then 395
-  else if p = 5 ∧ q = 1 then 11354
-  else if p = 6 ∧ q = 0 then 6854
-  else if p = 7 ∧ q = 0 then 14493
-  else squanderTarget
-
-/-- `Tame.thy: squanderFace` (d). -/
-def squanderFace (n : Nat) : Nat :=
-  if n = 3 then 0
-  else if n = 4 then 2058
-  else if n = 5 then 4819
-  else if n = 6 then 7120
-  else squanderTarget
+-- `squanderTarget`, `excessTCount`, `squanderVertex`, `squanderFace` moved to
+-- `Kepler.Graphs.StaticPeel.SquanderConsts`.
 
 /-! ## Separated sets of vertices (`Tame.thy`, §Separated) -/
 
