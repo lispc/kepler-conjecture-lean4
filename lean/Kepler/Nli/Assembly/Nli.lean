@@ -200,6 +200,7 @@ import Kepler.Nli.Engines.LpCompact.CloseW0            -- Wave W0 LpCompact 5/5 
 import Kepler.Nli.LpCompact.CloseW1                    -- Wave W1 LpCompact 40+1 (lp-flat56-all85-close-w1)
 import Kepler.Nli.LpCompact.W2.CloseW2                 -- Wave W2 LpCompact 18/18 (lp-flat56-all85-close-w1)
 import Kepler.Nli.LpCompact.W3.CloseW3                 -- Wave W3 LpCompact 24/24 (lp-flat56-all85-close-w1)
+import Kepler.Nli.RestCompact.CloseAll36               -- All 36/36 Rest (34) + Tsk (2) flat56 closure (rest-flat56-all36-close-w1, Standard Three)
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
@@ -815,7 +816,7 @@ theorem nliTskIYOUOBFsharpv2 : bank_TSKAJXYIYOUOBFsharpv2 :=
 `bank_TSKAJXYIYOUOBFsym`，盒 [2hplus,√8]×[2.001,2hmin]×[2,2hmin]⁴，析取
 三排序支 `y2 < y3/y5/y6`）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliTskIYOUOBFsym : bank_TSKAJXYIYOUOBFsym := sorry
+theorem nliTskIYOUOBFsym : bank_TSKAJXYIYOUOBFsym := Kepler.Nli.RestCompact.CloseAll36.nliTskIYOUOBFsym
 
 /-- 1b 4/10：HOL ineq entry `TSKAJXY-RIBCYXU sharp`（ineq.hl:165；PA21
 `bank_TSKAJXYRIBCYXUsharp`，盒 [2,2.001]⁶）。
@@ -832,7 +833,7 @@ theorem nliTskRIBCYXUsharp : bank_TSKAJXYRIBCYXUsharp :=
 `bank_TSKAJXYRIBCYXUsym`，盒 [2.001,2hmin]×[2,2hmin]⁵，析取八排序支）。
 资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliTskRIBCYXUsym : bank_TSKAJXYRIBCYXUsym := sorry
+theorem nliTskRIBCYXUsym : bank_TSKAJXYRIBCYXUsym := Kepler.Nli.RestCompact.CloseAll36.nliTskRIBCYXUsym
 
 /-- 1b 6/10：HOL ineq entry `TSKAJXY-TADIAMB`（ineq.hl:127；PA21
 `bank_TSKAJXYTADIAMB`，盒 [2hplus,√8]²×[2,√8]⁴，结论
@@ -1280,7 +1281,7 @@ theorem nliRestIXPOTPA : bank_IXPOTPA :=
 `proj_bank_TXQTPVC`——PA25 `TXQTPVC_MERGED` 已消费）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestTXQTPVC : bank_TXQTPVC := sorry
+theorem nliRestTXQTPVC : bank_TXQTPVC := Kepler.Nli.RestCompact.CloseAll36.nliRestTXQTPVC
 
 /-- rest 9/62：HOL ineq entry `QITNPEA 3725403817`（ineq.hl:1221，盒
 [2hmin,2hplus]×[2,2hmin]³×[2,2.1]×[2,2hmin]²；PA21
@@ -1298,64 +1299,64 @@ theorem nliRestQITNPEA3725403817 : bank_QITNPEA3725403817 :=
 `bank_QITNPEAv24003532128` / `proj_bank_QITNPEAv24003532128`）。
 资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEAv24003532128 : bank_QITNPEAv24003532128 := sorry
+theorem nliRestQITNPEAv24003532128 : bank_QITNPEAv24003532128 := Kepler.Nli.RestCompact.CloseAll36.nliRestQITNPEAv24003532128
 
 /-- rest 11/62：HOL ineq entry `PEMKWKU`（ineq.hl:1169，盒
 [2hmin,2hplus]×[2,√8]×[2,2hmin]×[2,√8]×[2,2hmin]×[2,√8]；PA21
 `bank_PEMKWU` / `proj_bank_PEMKWU`）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestPEMKWU : bank_PEMKWU := sorry
+theorem nliRestPEMKWU : bank_PEMKWU := Kepler.Nli.RestCompact.CloseAll36.nliRestPEMKWU
 
 /-- rest 12/62：HOL ineq entry `TEWNSCJ`（ineq.hl:1146，盒
 [2hmin,2hplus]×[2,2hmin]³×[2,√8]×[2,2hmin]²；PA21 `bank_TEWNSCJ` /
 `proj_bank_TEWNSCJ`——PA25 `TEWNSCJ_MERGED` 已消费，hrad/he1/he2 桥
 `p25_gamma23Full8X_yOfX_eq` 就位）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestTEWNSCJ : bank_TEWNSCJ := sorry
+theorem nliRestTEWNSCJ : bank_TEWNSCJ := Kepler.Nli.RestCompact.CloseAll36.nliRestTEWNSCJ
 
 /-- rest 13/62：HOL ineq entry `QITNPEA 5400790175 b`（ineq.hl:1121，盒
 [2hmin,2hplus]×[2,2hmin]³×[2hmin,√8]×[2,2hmin]²；PA21
 `bank_QITNPEA5400790175b` / `proj_bank_QITNPEA5400790175b`）。
 资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEA5400790175b : bank_QITNPEA5400790175b := sorry
+theorem nliRestQITNPEA5400790175b : bank_QITNPEA5400790175b := Kepler.Nli.RestCompact.CloseAll36.nliRestQITNPEA5400790175b
 
 /-- rest 14/62：HOL ineq entry `QITNPEA 5400790175 a`（ineq.hl:1103，
 盒同 rest 13；PA21 `bank_QITNPEA5400790175a` /
 `proj_bank_QITNPEA5400790175a`）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEA5400790175a : bank_QITNPEA5400790175a := sorry
+theorem nliRestQITNPEA5400790175a : bank_QITNPEA5400790175a := Kepler.Nli.RestCompact.CloseAll36.nliRestQITNPEA5400790175a
 
 /-- rest 15/62：HOL ineq entry `QITNPEA 3848804089`（ineq.hl:1059，盒
 [2hmin,2hplus]×[2,2hmin]⁵；PA21 `bank_QITNPEA3848804089` /
 `proj_bank_QITNPEA3848804089`）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEA3848804089 : bank_QITNPEA3848804089 := sorry
+theorem nliRestQITNPEA3848804089 : bank_QITNPEA3848804089 := Kepler.Nli.RestCompact.CloseAll36.nliRestQITNPEA3848804089
 
 /-- rest 16/62：HOL ineq entry `QITNPEA 5814748276`（ineq.hl:1041，盒同
 rest 15；PA21 `bank_QITNPEA5814748276` / `proj_bank_QITNPEA5814748276`）。
 资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEA5814748276 : bank_QITNPEA5814748276 := sorry
+theorem nliRestQITNPEA5814748276 : bank_QITNPEA5814748276 := Kepler.Nli.RestCompact.CloseAll36.nliRestQITNPEA5814748276
 
 /-- rest 17/62：HOL ineq entry `QITNPEA 6206775865`（ineq.hl:1023，盒同
 rest 15；PA21 `bank_QITNPEA6206775865` / `proj_bank_QITNPEA6206775865`）。
 资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEA6206775865 : bank_QITNPEA6206775865 := sorry
+theorem nliRestQITNPEA6206775865 : bank_QITNPEA6206775865 := Kepler.Nli.RestCompact.CloseAll36.nliRestQITNPEA6206775865
 
 /-- rest 18/62：HOL ineq entry `QITNPEA 5653753305`（ineq.hl:1004，盒
 [2hmin,2hplus]×[2,2hmin]⁵；PA21 `bank_QITNPEA5653753305` /
 `proj_bank_QITNPEA5653753305`）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEA5653753305 : bank_QITNPEA5653753305 := sorry
+theorem nliRestQITNPEA5653753305 : bank_QITNPEA5653753305 := Kepler.Nli.RestCompact.CloseAll36.nliRestQITNPEA5653753305
 
 /-- rest 19/62：HOL ineq entry `BIXPCGW 9455898160`（ineq.hl:985，盒
 [2hmin,2hplus]×[2,2hmin]⁵，HOL 字面 `-- #0.00569` 双重负号；PA21
 `bank_BIXPCGW9455898160` / `proj_bank_BIXPCGW9455898160`）。
 资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestBIXPCGW9455898160 : bank_BIXPCGW9455898160 := sorry
+theorem nliRestBIXPCGW9455898160 : bank_BIXPCGW9455898160 := Kepler.Nli.RestCompact.CloseAll36.nliRestBIXPCGW9455898160
 
 /-- rest 20/62：HOL ineq entry `FWGKMBZ`（ineq.hl:967，盒
 [2hmin,2hplus]×[2,√8]⁵；PA21 `bank_FWGKMBZ` / `proj_bank_FWGKMBZ`）。
@@ -1429,13 +1430,13 @@ theorem nliRestFWGKMBZ : bank_FWGKMBZ := by
 /-- rest 21/62：HOL ineq entry `FHBVYXZ b`（ineq.hl:942；PA21
 `bank_FHBVYXZb` / `proj_bank_FHBVYXZb`）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestFHBVYXZb : bank_FHBVYXZb := sorry
+theorem nliRestFHBVYXZb : bank_FHBVYXZb := Kepler.Nli.RestCompact.CloseAll36.nliRestFHBVYXZb
 
 /-- rest 23/62：HOL ineq entry `FHBVYXZv2 a`（ineq.hl:888；PA21
 `bank_FHBVYXZv2a` / `proj_bank_FHBVYXZv2a`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a := sorry
+theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a := Kepler.Nli.RestCompact.CloseAll36.nliRestFHBVYXZv2a
 
 /-- rest 22/62：HOL ineq entry `FHBVYXZ a`（ineq.hl:914；PA21
 `bank_FHBVYXZa` / `proj_bank_FHBVYXZa`）。资产状态：**派生态真证**
@@ -1452,7 +1453,7 @@ theorem nliRestFHBVYXZa : bank_FHBVYXZa :=
 `bank_QITNPEA2134082733` / `proj_bank_QITNPEA2134082733`）。
 资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEA2134082733 : bank_QITNPEA2134082733 := sorry
+theorem nliRestQITNPEA2134082733 : bank_QITNPEA2134082733 := Kepler.Nli.RestCompact.CloseAll36.nliRestQITNPEA2134082733
 
 /-- rest 25/62：HOL idv `QITNPEA1 2 2 9063653052 A`（ineq.hl:845-862
 make_F4/add_QITNPEA1 循环；PA21 `bank_QITNPEA1_2_2 = bank_QITNPEA1tmpl
@@ -1472,7 +1473,7 @@ theorem nliRestQITNPEA1_2_1 : bank_QITNPEA1_2_1 :=
 `bank_QITNPEA1_2_0` / `proj_bank_QITNPEA1_2_0`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEA1_2_0 : bank_QITNPEA1_2_0 := sorry
+theorem nliRestQITNPEA1_2_0 : bank_QITNPEA1_2_0 := Kepler.Nli.RestCompact.CloseAll36.nliRestQITNPEA1_2_0
 
 /-- rest 28/62：HOL idv `QITNPEA1 1 2 9063653052 A`（同循环；PA21
 `bank_QITNPEA1_1_2` / `proj_bank_QITNPEA1_1_2`）。资产状态：
@@ -1485,26 +1486,26 @@ theorem nliRestQITNPEA1_1_2 : bank_QITNPEA1_1_2 :=
 `bank_QITNPEA1_1_1` / `proj_bank_QITNPEA1_1_1`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := sorry
+theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := Kepler.Nli.RestCompact.CloseAll36.nliRestQITNPEA1_1_1
 
 /-- rest 30/62：HOL idv `QITNPEA1 1 0 9063653052 A`（同循环；PA21
 `bank_QITNPEA1_1_0` / `proj_bank_QITNPEA1_1_0`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEA1_1_0 : bank_QITNPEA1_1_0 := sorry
+theorem nliRestQITNPEA1_1_0 : bank_QITNPEA1_1_0 := Kepler.Nli.RestCompact.CloseAll36.nliRestQITNPEA1_1_0
 
 /-- rest 31/62：HOL ineq entry `QITNPEA 9939613598`（ineq.hl:798，盒
 [2hmin,2hplus]×[2,2hmin]³×[2hplus,√8]×[2,2hmin]²；PA21
 `bank_QITNPEA9939613598` / `proj_bank_QITNPEA9939613598`）。
 资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestQITNPEA9939613598 : bank_QITNPEA9939613598 := sorry
+theorem nliRestQITNPEA9939613598 : bank_QITNPEA9939613598 := Kepler.Nli.RestCompact.CloseAll36.nliRestQITNPEA9939613598
 
 /-- rest 32/62：HOL ineq entry `BIXPCGW 7274157868 a`（ineq.hl:776，盒同
 rest 31；PA21 `bank_BIXPCGW7274157868a` /
 `proj_bank_BIXPCGW7274157868a`）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestBIXPCGW7274157868a : bank_BIXPCGW7274157868a := sorry
+theorem nliRestBIXPCGW7274157868a : bank_BIXPCGW7274157868a := Kepler.Nli.RestCompact.CloseAll36.nliRestBIXPCGW7274157868a
 
 /-- rest 33/62：HOL ineq entry `BIXPCGW b`（ineq.hl:758，盒
 [2hmin,2hplus]×[2,√8]²×[2,2hplus]×[2,√8]²；PA21 `bank_BIXPCGWb` /
@@ -1540,34 +1541,34 @@ theorem nliRestBIXPCGW6652007036a2 : bank_BIXPCGW6652007036a2 :=
 `bank_GLFVCVK4y4subcrit` / `proj_bank_GLFVCVK4y4subcrit`）。
 资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestGLFVCVK4y4subcrit : bank_GLFVCVK4y4subcrit := sorry
+theorem nliRestGLFVCVK4y4subcrit : bank_GLFVCVK4y4subcrit := Kepler.Nli.RestCompact.CloseAll36.nliRestGLFVCVK4y4subcrit
 
 /-- rest 38/62：HOL ineq entry `GLFVCVK4 2477216213 y4supercrit`
 （ineq.hl:649，盒 [2hmin,2hplus]×[2,2h0]×[2,2hmin]×[2hplus,√8]×
 [2,2hmin]²；PA21 `bank_GLFVCVK4y4supercrit` /
 `proj_bank_GLFVCVK4y4supercrit`）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestGLFVCVK4y4supercrit : bank_GLFVCVK4y4supercrit := sorry
+theorem nliRestGLFVCVK4y4supercrit : bank_GLFVCVK4y4supercrit := Kepler.Nli.RestCompact.CloseAll36.nliRestGLFVCVK4y4supercrit
 
 /-- rest 39/62：HOL ineq entry `GLFVCVK4 2477216213 y4crit`
 （ineq.hl:623，盒 [2hmin,2hplus]×[2hmin,2hplus]×[2,2hmin]×
 [2hmin,2hplus]×[2,2hmin]²；PA21 `bank_GLFVCVK4y4crit` /
 `proj_bank_GLFVCVK4y4crit`）。资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestGLFVCVK4y4crit : bank_GLFVCVK4y4crit := sorry
+theorem nliRestGLFVCVK4y4crit : bank_GLFVCVK4y4crit := Kepler.Nli.RestCompact.CloseAll36.nliRestGLFVCVK4y4crit
 
 /-- rest 40/62：HOL ineq entry `GLFVCVK4a 8328676778`（ineq.hl:586，盒
 [2hmin,2hplus]×[2,2hmin]²×[2hmin,2hplus]×[2,2hmin]²；PA21
 `bank_GLFVCVK4a8328676778` / `proj_bank_GLFVCVK4a8328676778`）。
 资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestGLFVCVK4a8328676778 : bank_GLFVCVK4a8328676778 := sorry
+theorem nliRestGLFVCVK4a8328676778 : bank_GLFVCVK4a8328676778 := Kepler.Nli.RestCompact.CloseAll36.nliRestGLFVCVK4a8328676778
 
 /-- rest 41/62：HOL ineq entry `GLFVCVK4 2477216213`（ineq.hl:559，盒
 [2hmin,2hplus]×[2,√8]⁵；PA21 `bank_GLFVCVK4` / `proj_bank_GLFVCVK4`）。
 资产状态：deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestGLFVCVK4 : bank_GLFVCVK4 := sorry
+theorem nliRestGLFVCVK4 : bank_GLFVCVK4 := Kepler.Nli.RestCompact.CloseAll36.nliRestGLFVCVK4
 
 /-- rest 42/62：HOL ineq entry `MKFKQWU halfwt`（ineq.hl:523，盒
 [2hmin,2hplus]×[2hplus,√8]×[2,√8]×[2hmin,√8]×[2,√8]²；PA21
@@ -1609,7 +1610,7 @@ theorem nliRestZTGIJCF4_1_1_0_1 : bank_ZTGIJCF4_1_1_0_1 :=
 `bank_ZTGIJCF4_1_1_0_0` / `proj_bank_ZTGIJCF4_1_1_0_0`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 := sorry
+theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 := Kepler.Nli.RestCompact.CloseAll36.nliRestZTGIJCF4_1_1_0_0
 
 /-- rest 48/62：HOL idv `ZTGIJCF4 1 0 1 1 1821661595`（同循环；PA21
 `bank_ZTGIJCF4_1_0_1_1` / `proj_bank_ZTGIJCF4_1_0_1_1`）。资产状态：
@@ -1629,13 +1630,13 @@ theorem nliRestZTGIJCF4_1_0_1_0 : bank_ZTGIJCF4_1_0_1_0 :=
 `bank_ZTGIJCF4_1_0_0_1` / `proj_bank_ZTGIJCF4_1_0_0_1`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestZTGIJCF4_1_0_0_1 : bank_ZTGIJCF4_1_0_0_1 := sorry
+theorem nliRestZTGIJCF4_1_0_0_1 : bank_ZTGIJCF4_1_0_0_1 := Kepler.Nli.RestCompact.CloseAll36.nliRestZTGIJCF4_1_0_0_1
 
 /-- rest 51/62：HOL idv `ZTGIJCF4 1 0 0 0 1821661595`（同循环；PA21
 `bank_ZTGIJCF4_1_0_0_0` / `proj_bank_ZTGIJCF4_1_0_0_0`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestZTGIJCF4_1_0_0_0 : bank_ZTGIJCF4_1_0_0_0 := sorry
+theorem nliRestZTGIJCF4_1_0_0_0 : bank_ZTGIJCF4_1_0_0_0 := Kepler.Nli.RestCompact.CloseAll36.nliRestZTGIJCF4_1_0_0_0
 
 /-- rest 52/62：HOL idv `ZTGIJCF4 0 1 1 1 1821661595`（同循环；PA21
 `bank_ZTGIJCF4_0_1_1_1` / `proj_bank_ZTGIJCF4_0_1_1_1`）。资产状态：
@@ -1648,43 +1649,43 @@ theorem nliRestZTGIJCF4_0_1_1_1 : bank_ZTGIJCF4_0_1_1_1 :=
 `bank_ZTGIJCF4_0_1_1_0` / `proj_bank_ZTGIJCF4_0_1_1_0`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestZTGIJCF4_0_1_1_0 : bank_ZTGIJCF4_0_1_1_0 := sorry
+theorem nliRestZTGIJCF4_0_1_1_0 : bank_ZTGIJCF4_0_1_1_0 := Kepler.Nli.RestCompact.CloseAll36.nliRestZTGIJCF4_0_1_1_0
 
 /-- rest 54/62：HOL idv `ZTGIJCF4 0 1 0 1 1821661595`（同循环；PA21
 `bank_ZTGIJCF4_0_1_0_1` / `proj_bank_ZTGIJCF4_0_1_0_1`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestZTGIJCF4_0_1_0_1 : bank_ZTGIJCF4_0_1_0_1 := sorry
+theorem nliRestZTGIJCF4_0_1_0_1 : bank_ZTGIJCF4_0_1_0_1 := Kepler.Nli.RestCompact.CloseAll36.nliRestZTGIJCF4_0_1_0_1
 
 /-- rest 55/62：HOL idv `ZTGIJCF4 0 1 0 0 1821661595`（同循环；PA21
 `bank_ZTGIJCF4_0_1_0_0` / `proj_bank_ZTGIJCF4_0_1_0_0`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestZTGIJCF4_0_1_0_0 : bank_ZTGIJCF4_0_1_0_0 := sorry
+theorem nliRestZTGIJCF4_0_1_0_0 : bank_ZTGIJCF4_0_1_0_0 := Kepler.Nli.RestCompact.CloseAll36.nliRestZTGIJCF4_0_1_0_0
 
 /-- rest 56/62：HOL idv `ZTGIJCF4 0 0 1 1 1821661595`（同循环；PA21
 `bank_ZTGIJCF4_0_0_1_1` / `proj_bank_ZTGIJCF4_0_0_1_1`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestZTGIJCF4_0_0_1_1 : bank_ZTGIJCF4_0_0_1_1 := sorry
+theorem nliRestZTGIJCF4_0_0_1_1 : bank_ZTGIJCF4_0_0_1_1 := Kepler.Nli.RestCompact.CloseAll36.nliRestZTGIJCF4_0_0_1_1
 
 /-- rest 57/62：HOL idv `ZTGIJCF4 0 0 1 0 1821661595`（同循环；PA21
 `bank_ZTGIJCF4_0_0_1_0` / `proj_bank_ZTGIJCF4_0_0_1_0`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestZTGIJCF4_0_0_1_0 : bank_ZTGIJCF4_0_0_1_0 := sorry
+theorem nliRestZTGIJCF4_0_0_1_0 : bank_ZTGIJCF4_0_0_1_0 := Kepler.Nli.RestCompact.CloseAll36.nliRestZTGIJCF4_0_0_1_0
 
 /-- rest 58/62：HOL idv `ZTGIJCF4 0 0 0 1 1821661595`（同循环；PA21
 `bank_ZTGIJCF4_0_0_0_1` / `proj_bank_ZTGIJCF4_0_0_0_1`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestZTGIJCF4_0_0_0_1 : bank_ZTGIJCF4_0_0_0_1 := sorry
+theorem nliRestZTGIJCF4_0_0_0_1 : bank_ZTGIJCF4_0_0_0_1 := Kepler.Nli.RestCompact.CloseAll36.nliRestZTGIJCF4_0_0_0_1
 
 /-- rest 59/62：HOL idv `ZTGIJCF4 0 0 0 0 1821661595`（同循环；PA21
 `bank_ZTGIJCF4_0_0_0_0` / `proj_bank_ZTGIJCF4_0_0_0_0`）。资产状态：
 deferred-compute。
 -- NEEDS: G4 证书发射 + 粘合入 §2a 查表（nli 28+127 接线主波）。 -/
-theorem nliRestZTGIJCF4_0_0_0_0 : bank_ZTGIJCF4_0_0_0_0 := sorry
+theorem nliRestZTGIJCF4_0_0_0_0 : bank_ZTGIJCF4_0_0_0_0 := Kepler.Nli.RestCompact.CloseAll36.nliRestZTGIJCF4_0_0_0_0
 
 /-- rest 60/62：HOL ineq entry `ZTGIJCF0`（ineq.hl:446，1 变量盒 [1,1]，
 5-叶以上聚簇常数核算 `5a + b·2π > 0`；PA21 `bank_ZTGIJCF0` /

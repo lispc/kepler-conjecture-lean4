@@ -145,3 +145,8 @@ lean/Kepler/Nli/Backport3/W0/
 lean/Kepler/Nli/LpCompact/W1/Cert_*.lean
 lean/Kepler/Nli/LpCompact/W2/Cert_*.lean
 lean/Kepler/Nli/LpCompact/W3/Cert_*.lean
+
+# RestCompact Flat56 All-36 (34 Rest + 2 Tsk) 零-Mathlib 生成分片（291 文件 / 65.8k 行 > 20 文件门槛，ADR-10）：
+# 生成器、202 KiB 紧凑种子与 sha256 清单在 codegen/nli_rest_compact/；12 个引擎 + 16 个装配模块保留 tracked。
+lean/Kepler/Nli/RestCompact/Shards/
+
