@@ -18,6 +18,7 @@
 | **Toolchain & Entry-Point Consistency** | **MUST FIX in Stage 2** (`lakefile.toml` aligned to `v4.32.2`, committed `lake-manifest.json`, `Statement.lean:126` stale `sorry` removed, unconditional 3-in-1 exports for Flyspeck + `SAIR/Sphere-Packing-Lean` + `lean-eval`). |
 | **Text Refactoring Depth (Stage 4)** | **Part 1 first** (structural T3 `Defs`/`Proofs` split + HOL-chapter reorganization + `module` + `lake shake`), then **pilot Part 2** (deeper Mathlib-idiomatic rewrite on 2–3 sample modules) before deciding whether to scale Part 2. |
 | **Public Release Cadence** | **Two-stage release**: **`v1.0-std3`** immediately after Stage 2 (locks priority with an already-slimmed `~30–38 CPU·h` reproducible snapshot), followed by **`v2.0`** after Stages 3–5 (Lean 4.37+, modernized Text, triple-kernel verified). |
+| **Top-Level 5-Pillar Layout (Confirmed 2026-12-14)** | **Delete-first, move-at-Stage-4** (zero extra rebuild cost during Lean 4.37+ rebuild): new modules in `B1`/`B2`/`B4a`/`B6a` land directly in final target homes; after `B1`+`B2/R1` delete legacy dirs, Stage 4 consolidates into **4 entry files** (`Statement`, `DensityBridge`, `Assembly`, `Final`) + **5 pillars**: `Kepler/Geom/`, `Kepler/Text/` (`Hypermap/`, `Fan/`, `Trig/`, `Packing/`, `Local/` — 0 LP/NLI/JCAJYDU), `Kepler/Graphs/` (`StaticPeel/` + `StaticCert/`), `Kepler/LP/` (`DenseCore/` + `StaticBridge/`), and `Kepler/Nli/` (`Spec.lean`, `Engines/`, `Masters/`, `Certs/`, `Assembly/`). |
 | **Deferred Decisions** (revisit at Stage 5) | Triple-kernel verification details (`nanoda` + `lean4lean`), `LICENSE` choice, `leanblueprint` granularity, and paper publication strategy. |
 
 ---
@@ -110,8 +111,14 @@
      - Run **Mini-Pilot M2 (`1d`)**: Offload heavy manual Text geometry inequalities (`real_model_ox3q1h_merge` `786→45 L`, `Gamma4Env+Atoms` `678→55 L`, `pm12w4cb2JointX_p35` `323→55 L`) to Pilot 1 / `BernPoly` / `FlatCore` + $D_k/S_4$ symmetry factoring (`−63k L` across Tier 2), plus `TameSpine`/`Reduction` collapse (`−40k L`) and `Fin k → V3`/`Convex`/`Affine` unification (`−56k L`).
    - **Part 3 — Tier 3 Moonshot (`→ ~90.2k` Floor, `−85.3%` / `6.8×`)**:
      - Powered by **Route B2 `StaticPeel` (`kepler2-staticpeel-b2-proto-w1` in flight)**: bypassing `PlaneGraphs` (`~150k–160k` LOC total across `JCAJYDU` + `Hypermap.Part02` + `Kepler/Graphs/` → `~5.0k–7.5k` LOC) + Gonthier `Equiv.Perm` `Hypermap` (`~1.8k L`) + modernized $S^2$ `LocalFan` (`~38k L`) + streamlined `Marchal/Rogers` (`~28k L`).
-3. **NLI Engine Consolidation & CI**:
-   - Consolidate all active NLI engines cleanly under `lean/Kepler/Nli/Engines/` (ensuring zero legacy engines remain).
+3. **5-Pillar Directory Consolidation (`Geom / Text / Graphs / LP / Nli`) & CI**:
+   - During the Lean 4.37+ full-rebuild window (zero extra rebuild cost, after `B1` + `B2/R1` have already purged ~1,500+ legacy files), perform the one-shot `git mv` into the confirmed 5-pillar layout:
+     - `Kepler/{Statement,DensityBridge,Assembly,Final}.lean` (4 top-level entry files)
+     - `Kepler/Geom/` (3D geometry/volume/solid-angle foundation)
+     - `Kepler/Text/{Hypermap,Fan,Trig,Packing,Local}/` (pure text proof only — zero LP, NLI, or JCAJYDU)
+     - `Kepler/Graphs/{StaticPeel,StaticCert}/` (Phase 2 planar graph classification + certificates unified; absorbs `Text/Tame/Static/`)
+     - `Kepler/LP/{DenseCore,StaticBridge}/` (Phase 3 unified hLP; absorbs `Text/LP/DenseCore/`)
+     - `Kepler/Nli/{Spec.lean,Engines/,Masters/,Certs/,Assembly/}` (Phase 4 unified NLI; absorbs `NliKit/`, `OxIsland/`, `Interval/`, residual `Text/Taylor*`)
    - Enable GitHub Actions CI (`check_codegen`, `materialize_certs --verify`, lint, incremental checks) and GitHub Releases prebuilt `.olean` cache.
 
 ---
