@@ -6,26 +6,11 @@ Trust: zero `sorry` / `admit` / `axiom` / `native_decide`.
 -/
 import Kepler.Assembly.LpIneqProps
 import Kepler.Nli.LpCompact.CloseW1Helpers
+import Kepler.Nli.Engines.FermatPoly.Sound
 import Kepler.Nli.LpCompact.W1.Cert_C1_225_y456_c1_225_mu22_S0
 import Kepler.Nli.LpCompact.W1.Cert_C1_225_y456_c1_225_mu22_S1
 import Kepler.Nli.LpCompact.W1.Cert_C1_225_y456_c1_225_mu22_S2
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_6d_s3_S0
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_6d_s3_S1
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_6d_s3_S2
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_6d_s3_S3
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_6d_s3_S4
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_6d_s3_S5
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_6d_s3_S6
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_6d_s3_S7
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_6d_s3_S8
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_6d_s3_S9
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_5d_lo_S0
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_5d_lo_S1
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_5d_lo_S2
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_5d_hi
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_4d_ll
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_4d_lh
-import Kepler.Nli.LpCompact.W1.Cert_C1_std6_c171_c1_4d_hh
+import Kepler.Nli.LpCompact.W1.Cert_R3_C1_std6_uy2_6d
 import Kepler.Nli.LpCompact.W1.Cert_nliLp_9225295803_face_3d_LLL
 import Kepler.Nli.LpCompact.W1.Cert_nliLp_9225295803_face_3d_LLH
 import Kepler.Nli.LpCompact.W1.Cert_nliLp_9225295803_face_3d_LHH
@@ -49,6 +34,7 @@ open Kepler.Nli.Kc
 open Kepler.Assembly (lpIneqStatement_041 lpIneqStatement_052 lpIneqStatement_065)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6)
 open Kepler.Nli.Engines.LpCompact
+open Kepler.Nli.Engines.FermatPoly
 open Kepler.Nli.LpCompact
 open Kepler.Nli.LpCompact.W1
 open Filter
@@ -351,25 +337,69 @@ theorem lpW1_4491491732 : lpIneqStatement_052 := by
     hy1 hy2 hy3 hy4 hy5 hy6
   linarith
 
-/-! ## 4. Shared Lemma `C1_std6_c171` (S3 3-var / Z2 2-var / 1-var Fermat Disjunction + `Dm > 0`) -/
+/-! ## 4. Shared Lemma `C1_std6_c171` via 121-leaf Pure-Kernel `FermatPoly` (`uy2Core (-171/1000) > 0` on `[2, 63/25]^6`) -/
 
-private def c171Q : QR := ⟨(-171 : Int), 999⟩
-
-private theorem c171Q_toR : (qrToQ c171Q : ℝ) = -(171 / 1000 : ℝ) := by
-  dsimp [c171Q, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
-
-private def c1SlotCond (slot : Fin 3) (x : Fin 6 → ℝ) : Prop :=
-  0 < cleanDerivLinTarget slot false (-(171 / 1000 : ℝ)) 0 x ∨
-  0 < pureConcTarget slot x ∨
-  (0 < muTarget slot (-(171 / 1000 : ℝ)) x ∧ 0 < dmPolySlot slot x)
-
-/-- Core contradiction: if `c1SlotCond 0 (vec6 y1 y2 y3 y4 y5 y6)` holds and `-(171/1000) ≤ c`,
-then `q ↦ taum y1 y2 y3 q y5 y6 + c * q + K` CANNOT have a local minimum at `y4`! -/
-theorem not_localMin_of_c1SlotCond_0 {c K y1 y2 y3 y4 y5 y6 : ℝ}
-    (hc : -(171 / 1000 : ℝ) ≤ c) (hcne : c ≠ 0)
+private theorem uy2_c171_pos_on_std6 {y1 y2 y3 y4 y5 y6 : ℝ}
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
-    (h4 : 2 < y4 ∧ y4 < 63 / 25) (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25)
-    (hcond : c1SlotCond 0 (vec6 y1 y2 y3 y4 y5 y6)) :
+    (h4 : 2 ≤ y4 ∧ y4 ≤ 63 / 25) (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
+    0 < uy2Core (-(171 / 1000 : ℝ)) y1 y2 y3 y4 y5 y6 := by
+  have hcl : (qrToQ cLin_R3_C1_std6_uy2_6d : ℝ) = -(171 / 1000 : ℝ) := by
+    dsimp [cLin_R3_C1_std6_uy2_6d, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+  have hord : ∀ a2 a3 a5 a6 : ℝ,
+      (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
+      (2 ≤ a5 ∧ a5 ≤ 63 / 25) → (2 ≤ a6 ∧ a6 ≤ 63 / 25) → a2 ≤ a3 →
+      0 < uy2Core (-(171 / 1000 : ℝ)) y1 a2 a3 y4 a5 a6 := by
+    intro a2 a3 a5 a6 ha2 ha3 ha5 ha6 h23
+    have hmem : (tBox box_R3_C1_std6_uy2_6d).mem (vec6 y1 a2 a3 y4 a5 a6) := fun i => by
+      fin_cases i <;> (dsimp [box_R3_C1_std6_uy2_6d, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
+      · exact h1
+      · exact ha2
+      · exact ha3
+      · exact h4
+      · exact ha5
+      · exact ha6
+    have hsym : ∀ p ∈ sym_R3_C1_std6_uy2_6d, vec6 y1 a2 a3 y4 a5 a6 p.1 ≤ vec6 y1 a2 a3 y4 a5 a6 p.2 := by
+      intro p hp; simp only [sym_R3_C1_std6_uy2_6d, List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst hp; exact h23
+    have hD : 0 < deltaY y1 a2 a3 y4 a5 a6 :=
+      deltaY_pos_252_30_4 h1 ha2 ha3 ⟨h4.1, by linarith [h4.2]⟩ ha5 ha6
+    have hp := checkFermatTree_sound 0 cLin_R3_C1_std6_uy2_6d sym_R3_C1_std6_uy2_6d
+      box_R3_C1_std6_uy2_6d tree_R3_C1_std6_uy2_6d cert_R3_C1_std6_uy2_6d
+      (vec6 y1 a2 a3 y4 a5 a6) hmem hsym (by simpa [vec6] using hD)
+    simpa [uy2Target, vec6, hcl] using hp
+  by_cases h23 : y2 ≤ y3
+  · exact hord y2 y3 y5 y6 h2 h3 h5 h6 h23
+  · rw [← uy2Core_swap2356]
+    exact hord y3 y2 y6 y5 h3 h2 h6 h5 (le_of_not_ge h23)
+
+private theorem uy2_pos_of_ge_c171 {c y1 y2 y3 y4 y5 y6 : ℝ}
+    (hc : -(171 / 1000 : ℝ) ≤ c)
+    (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
+    (h4 : 2 ≤ y4 ∧ y4 ≤ 63 / 25) (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
+    0 < uy2Core c y1 y2 y3 y4 y5 y6 := by
+  have hbase := uy2_c171_pos_on_std6 h1 h2 h3 h4 h5 h6
+  have hdiff : 0 ≤ (y4 * y4) * (y4 * y4) - (y2 * y2 - y3 * y3) * (y2 * y2 - y3 * y3) := by
+    have hx2 : 4 ≤ y2 * y2 ∧ y2 * y2 ≤ 3969 / 625 := ⟨by nlinarith, by nlinarith⟩
+    have hx3 : 4 ≤ y3 * y3 ∧ y3 * y3 ≤ 3969 / 625 := ⟨by nlinarith, by nlinarith⟩
+    have hx4 : 4 ≤ y4 * y4 := by nlinarith
+    nlinarith
+  have hfac : 0 ≤ (y2 * y3 * (((y4 * y4) * (y4 * y4) - (y2 * y2 - y3 * y3) * (y2 * y2 - y3 * y3)) * y4⁻¹)) *
+      Real.sqrt (deltaY y1 y2 y3 y4 y5 y6) := by
+    have hy2p : 0 < y2 := by linarith [h2.1]
+    have hy3p : 0 < y3 := by linarith [h3.1]
+    have hy4p : 0 < y4 := by linarith [h4.1]
+    have hsd : 0 ≤ Real.sqrt (deltaY y1 y2 y3 y4 y5 y6) := Real.sqrt_nonneg _
+    positivity
+  unfold uy2Core at hbase ⊢
+  rw [if_neg (by norm_num)] at hbase
+  split_ifs with hc0
+  · subst hc0; nlinarith
+  · nlinarith
+
+private theorem not_localMin_y4_of_uy2 {c K y1 y2 y3 y4 y5 y6 : ℝ}
+    (hc : -(171 / 1000 : ℝ) ≤ c)
+    (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
+    (h4 : 2 < y4 ∧ y4 < 63 / 25) (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
     ¬ IsLocalMin (fun q => taum y1 y2 y3 q y5 y6 + c * q + K) y4 := by
   intro hloc
   have hy1 : 0 < y1 := by linarith
@@ -399,420 +429,22 @@ theorem not_localMin_of_c1SlotCond_0 {c K y1 y2 y3 y4 y5 y6 : ℝ}
   have hd0 : g' y4 = 0 := hloc.hasDerivAt_eq_zero (hderiv y4 h4I)
   have hg_ev : ∀ᶠ s in 𝓝 y4, HasDerivAt g (g' s) s := by
     filter_upwards [Icc_mem_nhds h4.1 h4.2] with s hs; exact hderiv s hs
-  rcases hcond with hlin | hpc | ⟨hmu, hdm⟩
-  · -- Disjunct 1: `cleanDerivLinTarget 0 false (-171/1000) 0 > 0` ⇒ `g' y4 > 0`, contradiction!
-    simp only [cleanDerivLinTarget, cleanDerivLinCore, Bool.false_eq_true, ↓reduceIte, Fin.val_zero, vec6, add_zero] at hlin
-    rw [if_neg (by norm_num)] at hlin
-    have hden : 0 < y2 * y3 * upsX (y2 * y2) (y3 * y3) (y4 * y4) * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6) := by
-      have := Real.sqrt_pos.mpr hD; positivity
-    have hgp : 0 < g' y4 := by
-      dsimp only [g']
-      rw [div_add' _ _ _ (ne_of_gt hden)]
-      exact div_pos (by nlinarith) hden
-    linarith
-  · -- Disjunct 2: `pureConcTarget 0 > 0` ⇒ `g'' y4 < 0` (with weight `W ≡ 1`), contradiction!
-    simp only [pureConcTarget, Fin.val_zero, vec6] at hpc
-    have h2d := (taum_second_deriv_y4_eq_pureConc hy1 hy2 hy3 hy4 hD hU).add_const c
-    have h2d' : HasDerivAt (fun s => 1 * g' s)
-        (-pureConcCore y1 y2 y3 y4 y5 y6 /
-          (y2 * y3 * upsX (y2 * y2) (y3 * y3) (y4 * y4) * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))) y4 := by
-      simpa [g', one_mul] using h2d
-    have hden : 0 < y2 * y3 * upsX (y2 * y2) (y3 * y3) (y4 * y4) * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6) := by
-      have := Real.sqrt_pos.mpr hD; positivity
-    exact not_isLocalMin_of_weighted_deriv_neg (hderiv y4 h4I) hd0
-      (Filter.Eventually.of_forall fun _ => by norm_num) hg_ev h2d' (div_neg_of_neg_of_pos (by linarith) hden) hloc
-  · -- Disjunct 3: `muTarget 0 (-171/1000) > 0 ∧ dmPoly > 0` ⇒ `muCore c > 0` ⇒ `(W * g')' < 0`, contradiction!
-    simp only [muTarget, dmPolySlot, Fin.val_zero, vec6] at hmu hdm
-    have hmu_c := muCore_pos_of_le (by norm_num) hcne hc hy2 hy3 hy4 hD hU hdm hmu
-    have hW_deriv := taum_weighted_deriv_mu (cLin := c) hy1 hy2 hy3 hy4 hD hU
-    simp only [hcne, ↓reduceIte] at hW_deriv
-    have hW_ev : ∀ᶠ s in 𝓝 y4, 0 < y2 * y3 * Real.sqrt (deltaY y1 y2 y3 s y5 y6) / s := by
-      filter_upwards [Icc_mem_nhds h4.1 h4.2] with s hs
-      have hDs := deltaY_pos_252_30_4 h1 h2 h3 ⟨hs.1, by linarith [hs.2]⟩ h5 h6
-      have hsd := Real.sqrt_pos.mpr hDs
-      have hs0 : 0 < s := by linarith [hs.1]
-      positivity
-    have hneg : -(y4 / upsX (y2 * y2) (y3 * y3) (y4 * y4)) * muCore c y1 y2 y3 y4 y5 y6 < 0 := by
-      have hfac : 0 < y4 / upsX (y2 * y2) (y3 * y3) (y4 * y4) := by positivity
-      nlinarith
-    exact not_isLocalMin_of_weighted_deriv_neg (hderiv y4 h4I) hd0 hW_ev hg_ev hW_deriv hneg hloc
-
--- Verified `Dm > 0` on every `mkMuNodes` leaf of all 16 `C1_std6_c171` shards!
-private def muSlot9 : Nat → Option (Fin 3)
-  | 2 => some 0 | 5 => some 1 | 8 => some 2 | _ => none
-private def muSlot6 : Nat → Option (Fin 3)
-  | 2 => some 1 | 5 => some 2 | _ => none
-private def muSlot3 : Nat → Option (Fin 3)
-  | 2 => some 2 | _ => none
-
-private theorem dm_6d_s0 : checkTreeMuDmPos muSlot9 box_C1_std6_c171_c1_6d_s3_s0 tree_C1_std6_c171_c1_6d_s3_s0 = true := by decide +kernel
-private theorem dm_6d_s1 : checkTreeMuDmPos muSlot9 box_C1_std6_c171_c1_6d_s3_s1 tree_C1_std6_c171_c1_6d_s3_s1 = true := by decide +kernel
-private theorem dm_6d_s2 : checkTreeMuDmPos muSlot9 box_C1_std6_c171_c1_6d_s3_s2 tree_C1_std6_c171_c1_6d_s3_s2 = true := by decide +kernel
-private theorem dm_6d_s3 : checkTreeMuDmPos muSlot9 box_C1_std6_c171_c1_6d_s3_s3 tree_C1_std6_c171_c1_6d_s3_s3 = true := by decide +kernel
-private theorem dm_6d_s4 : checkTreeMuDmPos muSlot9 box_C1_std6_c171_c1_6d_s3_s4 tree_C1_std6_c171_c1_6d_s3_s4 = true := by decide +kernel
-private theorem dm_6d_s5 : checkTreeMuDmPos muSlot9 box_C1_std6_c171_c1_6d_s3_s5 tree_C1_std6_c171_c1_6d_s3_s5 = true := by decide +kernel
-private theorem dm_6d_s6 : checkTreeMuDmPos muSlot9 box_C1_std6_c171_c1_6d_s3_s6 tree_C1_std6_c171_c1_6d_s3_s6 = true := by decide +kernel
-private theorem dm_6d_s7 : checkTreeMuDmPos muSlot9 box_C1_std6_c171_c1_6d_s3_s7 tree_C1_std6_c171_c1_6d_s3_s7 = true := by decide +kernel
-private theorem dm_6d_s8 : checkTreeMuDmPos muSlot9 box_C1_std6_c171_c1_6d_s3_s8 tree_C1_std6_c171_c1_6d_s3_s8 = true := by decide +kernel
-private theorem dm_6d_s9 : checkTreeMuDmPos muSlot9 box_C1_std6_c171_c1_6d_s3_s9 tree_C1_std6_c171_c1_6d_s3_s9 = true := by decide +kernel
-private theorem dm_5d_lo0 : checkTreeMuDmPos muSlot6 box_C1_std6_c171_c1_5d_lo_s0 tree_C1_std6_c171_c1_5d_lo_s0 = true := by decide +kernel
-private theorem dm_5d_lo1 : checkTreeMuDmPos muSlot6 box_C1_std6_c171_c1_5d_lo_s1 tree_C1_std6_c171_c1_5d_lo_s1 = true := by decide +kernel
-private theorem dm_5d_lo2 : checkTreeMuDmPos muSlot6 box_C1_std6_c171_c1_5d_lo_s2 tree_C1_std6_c171_c1_5d_lo_s2 = true := by decide +kernel
-private theorem dm_5d_hi : checkTreeMuDmPos muSlot6 box_C1_std6_c171_c1_5d_hi tree_C1_std6_c171_c1_5d_hi = true := by decide +kernel
-private theorem dm_4d_ll : checkTreeMuDmPos muSlot3 box_C1_std6_c171_c1_4d_ll tree_C1_std6_c171_c1_4d_ll = true := by decide +kernel
-private theorem dm_4d_lh : checkTreeMuDmPos muSlot3 box_C1_std6_c171_c1_4d_lh tree_C1_std6_c171_c1_4d_lh = true := by decide +kernel
-private theorem dm_4d_hh : checkTreeMuDmPos muSlot3 box_C1_std6_c171_c1_4d_hh tree_C1_std6_c171_c1_4d_hh = true := by decide +kernel
-
-private theorem c1_run9 {b : CBox6} {t : LpTreeL2Plus} {x : Fin 6 → ℝ}
-    (hchk : CheckLpTreeOK [mkCleanDerivLinAdapter 0 false c171Q ⟨0, 0⟩, mkPureConcAdapter 0, mkMuAdapter 0 c171Q,
-      mkCleanDerivLinAdapter 1 false c171Q ⟨0, 0⟩, mkPureConcAdapter 1, mkMuAdapter 1 c171Q,
-      mkCleanDerivLinAdapter 2 false c171Q ⟨0, 0⟩, mkPureConcAdapter 2, mkMuAdapter 2 c171Q] none [(0, 1), (1, 2)] b t)
-    (hdm : checkTreeMuDmPos muSlot9 b t = true)
-    (hx : (tBox b).mem x) (h12 : x 0 ≤ x 1) (h23 : x 1 ≤ x 2) :
-    c1SlotCond 0 x ∨ c1SlotCond 1 x ∨ c1SlotCond 2 x := by
-  have h0 : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by
-    dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
-  have hres := checkLpTreeOK_sound_muDm
-    [mkCleanDerivLinAdapter 0 false c171Q ⟨0, 0⟩, mkPureConcAdapter 0, mkMuAdapter 0 c171Q,
-     mkCleanDerivLinAdapter 1 false c171Q ⟨0, 0⟩, mkPureConcAdapter 1, mkMuAdapter 1 c171Q,
-     mkCleanDerivLinAdapter 2 false c171Q ⟨0, 0⟩, mkPureConcAdapter 2, mkMuAdapter 2 c171Q]
-    [cleanDerivLinTarget 0 false (qrToQ c171Q : ℝ) (qrToQ ⟨0, 0⟩ : ℝ), pureConcTarget 0, muTarget 0 (qrToQ c171Q : ℝ),
-     cleanDerivLinTarget 1 false (qrToQ c171Q : ℝ) (qrToQ ⟨0, 0⟩ : ℝ), pureConcTarget 1, muTarget 1 (qrToQ c171Q : ℝ),
-     cleanDerivLinTarget 2 false (qrToQ c171Q : ℝ) (qrToQ ⟨0, 0⟩ : ℝ), pureConcTarget 2, muTarget 2 (qrToQ c171Q : ℝ)]
-    muSlot9 b rfl
-    (fun idx mk F hmk hF => by
-      match idx with
-      | 0 => simp at hmk hF; subst hmk hF; exact spec_cleanDerivLin 0 false c171Q ⟨0, 0⟩ (by decide) b
-      | 1 => simp at hmk hF; subst hmk hF; exact spec_pureConc 0 b
-      | 2 => simp at hmk hF; subst hmk hF; exact spec_mu 0 c171Q (by decide) b
-      | 3 => simp at hmk hF; subst hmk hF; exact spec_cleanDerivLin 1 false c171Q ⟨0, 0⟩ (by decide) b
-      | 4 => simp at hmk hF; subst hmk hF; exact spec_pureConc 1 b
-      | 5 => simp at hmk hF; subst hmk hF; exact spec_mu 1 c171Q (by decide) b
-      | 6 => simp at hmk hF; subst hmk hF; exact spec_cleanDerivLin 2 false c171Q ⟨0, 0⟩ (by decide) b
-      | 7 => simp at hmk hF; subst hmk hF; exact spec_pureConc 2 b
-      | 8 => simp at hmk hF; subst hmk hF; exact spec_mu 2 c171Q (by decide) b
-      | _ + 9 => simp at hmk)
-    t [(0, 1), (1, 2)] b (fun _ h => h) hchk hdm x hx fun p hp => by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; rcases hp with rfl | rfl; exact h12; exact h23
-  rcases hres with ⟨d, F, hF, hFpos, hdm_d⟩
-  rw [c171Q_toR, h0] at hF
-  match d with
-  | 0 => simp at hF; subst hF; exact Or.inl (Or.inl hFpos)
-  | 1 => simp at hF; subst hF; exact Or.inl (Or.inr (Or.inl hFpos))
-  | 2 => simp at hF; subst hF; exact Or.inl (Or.inr (Or.inr ⟨hFpos, hdm_d 0 rfl⟩))
-  | 3 => simp at hF; subst hF; exact Or.inr (Or.inl (Or.inl hFpos))
-  | 4 => simp at hF; subst hF; exact Or.inr (Or.inl (Or.inr (Or.inl hFpos)))
-  | 5 => simp at hF; subst hF; exact Or.inr (Or.inl (Or.inr (Or.inr ⟨hFpos, hdm_d 1 rfl⟩)))
-  | 6 => simp at hF; subst hF; exact Or.inr (Or.inr (Or.inl hFpos))
-  | 7 => simp at hF; subst hF; exact Or.inr (Or.inr (Or.inr (Or.inl hFpos)))
-  | 8 => simp at hF; subst hF; exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hFpos, hdm_d 2 rfl⟩)))
-  | _ + 9 => simp at hF
-
-private theorem c1_run6 {b : CBox6} {t : LpTreeL2Plus} {x : Fin 6 → ℝ}
-    (hchk : CheckLpTreeOK [mkCleanDerivLinAdapter 1 false c171Q ⟨0, 0⟩, mkPureConcAdapter 1, mkMuAdapter 1 c171Q,
-      mkCleanDerivLinAdapter 2 false c171Q ⟨0, 0⟩, mkPureConcAdapter 2, mkMuAdapter 2 c171Q] none [(1, 2)] b t)
-    (hdm : checkTreeMuDmPos muSlot6 b t = true)
-    (hx : (tBox b).mem x) (h23 : x 1 ≤ x 2) :
-    c1SlotCond 1 x ∨ c1SlotCond 2 x := by
-  have h0 : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by
-    dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
-  have hres := checkLpTreeOK_sound_muDm
-    [mkCleanDerivLinAdapter 1 false c171Q ⟨0, 0⟩, mkPureConcAdapter 1, mkMuAdapter 1 c171Q,
-     mkCleanDerivLinAdapter 2 false c171Q ⟨0, 0⟩, mkPureConcAdapter 2, mkMuAdapter 2 c171Q]
-    [cleanDerivLinTarget 1 false (qrToQ c171Q : ℝ) (qrToQ ⟨0, 0⟩ : ℝ), pureConcTarget 1, muTarget 1 (qrToQ c171Q : ℝ),
-     cleanDerivLinTarget 2 false (qrToQ c171Q : ℝ) (qrToQ ⟨0, 0⟩ : ℝ), pureConcTarget 2, muTarget 2 (qrToQ c171Q : ℝ)]
-    muSlot6 b rfl
-    (fun idx mk F hmk hF => by
-      match idx with
-      | 0 => simp at hmk hF; subst hmk hF; exact spec_cleanDerivLin 1 false c171Q ⟨0, 0⟩ (by decide) b
-      | 1 => simp at hmk hF; subst hmk hF; exact spec_pureConc 1 b
-      | 2 => simp at hmk hF; subst hmk hF; exact spec_mu 1 c171Q (by decide) b
-      | 3 => simp at hmk hF; subst hmk hF; exact spec_cleanDerivLin 2 false c171Q ⟨0, 0⟩ (by decide) b
-      | 4 => simp at hmk hF; subst hmk hF; exact spec_pureConc 2 b
-      | 5 => simp at hmk hF; subst hmk hF; exact spec_mu 2 c171Q (by decide) b
-      | _ + 6 => simp at hmk)
-    t [(1, 2)] b (fun _ h => h) hchk hdm x hx fun p hp => by simp at hp; subst hp; exact h23
-  rcases hres with ⟨d, F, hF, hFpos, hdm_d⟩
-  rw [c171Q_toR, h0] at hF
-  match d with
-  | 0 => simp at hF; subst hF; exact Or.inl (Or.inl hFpos)
-  | 1 => simp at hF; subst hF; exact Or.inl (Or.inr (Or.inl hFpos))
-  | 2 => simp at hF; subst hF; exact Or.inl (Or.inr (Or.inr ⟨hFpos, hdm_d 1 rfl⟩))
-  | 3 => simp at hF; subst hF; exact Or.inr (Or.inl hFpos)
-  | 4 => simp at hF; subst hF; exact Or.inr (Or.inr (Or.inl hFpos))
-  | 5 => simp at hF; subst hF; exact Or.inr (Or.inr (Or.inr ⟨hFpos, hdm_d 2 rfl⟩))
-  | _ + 6 => simp at hF
-
-private theorem c1_run3 {b : CBox6} {t : LpTreeL2Plus} {x : Fin 6 → ℝ}
-    (hchk : CheckLpTreeOK [mkCleanDerivLinAdapter 2 false c171Q ⟨0, 0⟩, mkPureConcAdapter 2, mkMuAdapter 2 c171Q] none [] b t)
-    (hdm : checkTreeMuDmPos muSlot3 b t = true)
-    (hx : (tBox b).mem x) :
-    c1SlotCond 2 x := by
-  have h0 : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by
-    dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
-  have hres := checkLpTreeOK_sound_muDm
-    [mkCleanDerivLinAdapter 2 false c171Q ⟨0, 0⟩, mkPureConcAdapter 2, mkMuAdapter 2 c171Q]
-    [cleanDerivLinTarget 2 false (qrToQ c171Q : ℝ) (qrToQ ⟨0, 0⟩ : ℝ), pureConcTarget 2, muTarget 2 (qrToQ c171Q : ℝ)]
-    muSlot3 b rfl
-    (fun idx mk F hmk hF => by
-      match idx with
-      | 0 => simp at hmk hF; subst hmk hF; exact spec_cleanDerivLin 2 false c171Q ⟨0, 0⟩ (by decide) b
-      | 1 => simp at hmk hF; subst hmk hF; exact spec_pureConc 2 b
-      | 2 => simp at hmk hF; subst hmk hF; exact spec_mu 2 c171Q (by decide) b
-      | _ + 3 => simp at hmk)
-    t [] b (fun _ h => h) hchk hdm x hx (fun _ h => by cases h)
-  rcases hres with ⟨d, F, hF, hFpos, hdm_d⟩
-  rw [c171Q_toR, h0] at hF
-  match d with
-  | 0 => simp at hF; subst hF; exact Or.inl hFpos
-  | 1 => simp at hF; subst hF; exact Or.inr (Or.inl hFpos)
-  | 2 => simp at hF; subst hF; exact Or.inr (Or.inr ⟨hFpos, hdm_d 2 rfl⟩)
-  | _ + 3 => simp at hF
-
-private theorem c1SlotCond_0_wing (a1 a2 a3 a4 a5 a6 : ℝ) :
-    c1SlotCond 0 (vec6 a1 a2 a3 a4 a5 a6) → c1SlotCond 0 (vec6 a1 a3 a2 a4 a6 a5) := by
-  have hd : deltaY a1 a2 a3 a4 a5 a6 = deltaY a1 a3 a2 a4 a6 a5 := by unfold deltaY deltaX; ring
-  have hu : upsX (a2 * a2) (a3 * a3) (a4 * a4) = upsX (a3 * a3) (a2 * a2) (a4 * a4) := by unfold upsX; ring
-  have hm : mPolyCore (rho a1) (rho a2) (rho a3) a1 a2 a3 a4 a5 a6 =
-      mPolyCore (rho a1) (rho a3) (rho a2) a1 a3 a2 a4 a6 a5 := by unfold mPolyCore deltaX4; ring
-  have hmp : mpPolyCore (rho a1) (rho a2) (rho a3) a1 a2 a3 a4 a5 a6 =
-      mpPolyCore (rho a1) (rho a3) (rho a2) a1 a3 a2 a4 a6 a5 := by unfold mpPolyCore deltaX4; ring
-  have hdm : dmPoly (a1 * a1) (a2 * a2) (a3 * a3) (a4 * a4) (a5 * a5) (a6 * a6) =
-      dmPoly (a1 * a1) (a3 * a3) (a2 * a2) (a4 * a4) (a6 * a6) (a5 * a5) := by unfold dmPoly; ring
-  have hd4 : deltaX4 (a1 * a1) (a2 * a2) (a3 * a3) (a4 * a4) (a5 * a5) (a6 * a6) =
-      deltaX4 (a1 * a1) (a3 * a3) (a2 * a2) (a4 * a4) (a6 * a6) (a5 * a5) := by unfold deltaX4; ring
-  have ha1 : a2 * a2 + a3 * a3 - a4 * a4 = a3 * a3 + a2 * a2 - a4 * a4 := by ring
-  have hmul : a2 * a3 = a3 * a2 := mul_comm a2 a3
-  have hmul2 : a2 * a2 * (a3 * a3) = a3 * a3 * (a2 * a2) := by ring
-  have hdm_poly :
-      a1 * a1 * (a4 * a4 * (a4 * a4) - (a2 * a2 - a3 * a3) * (a2 * a2 - a3 * a3)) -
-        a2 * a2 * ((a1 * a1 + a3 * a3 - a5 * a5) * (a1 * a1 + a3 * a3 - a5 * a5)) -
-        a3 * a3 * ((a1 * a1 + a2 * a2 - a6 * a6) * (a1 * a1 + a2 * a2 - a6 * a6)) +
-        (a2 * a2 + a3 * a3) * ((a1 * a1 + a3 * a3 - a5 * a5) * (a1 * a1 + a2 * a2 - a6 * a6)) =
-      a1 * a1 * (a4 * a4 * (a4 * a4) - (a3 * a3 - a2 * a2) * (a3 * a3 - a2 * a2)) -
-        a3 * a3 * ((a1 * a1 + a2 * a2 - a6 * a6) * (a1 * a1 + a2 * a2 - a6 * a6)) -
-        a2 * a2 * ((a1 * a1 + a3 * a3 - a5 * a5) * (a1 * a1 + a3 * a3 - a5 * a5)) +
-        (a3 * a3 + a2 * a2) * ((a1 * a1 + a2 * a2 - a6 * a6) * (a1 * a1 + a3 * a3 - a5 * a5)) := by ring
-  intro h
-  simp only [c1SlotCond, cleanDerivLinTarget, pureConcTarget, muTarget, dmPolySlot, Fin.val_zero, vec6] at h ⊢
-  rcases h with h | h | ⟨h1, h2⟩
-  · left
-    simp only [cleanDerivLinCore, Bool.false_eq_true, ↓reduceIte, add_zero] at h ⊢
-    rwa [hm, hmul, hu, hd] at h
-  · right; left
-    simp only [pureConcCore] at h ⊢
-    rwa [hm, hmp, ha1, hmul2, hd, hd4] at h
-  · right; right
-    constructor
-    · simp only [muCore] at h1 ⊢
-      rwa [hm, hmp, ha1, hmul, hmul2, hdm_poly, hd] at h1
-    · rwa [hdm] at h2
-
-private theorem c1SlotCond_1_iff (a1 a2 a3 a4 a5 a6 : ℝ) :
-    c1SlotCond 1 (vec6 a1 a2 a3 a4 a5 a6) ↔ c1SlotCond 0 (vec6 a2 a3 a1 a5 a6 a4) := by
-  simp only [c1SlotCond, cleanDerivLinTarget, pureConcTarget, muTarget, dmPolySlot, Fin.val_zero, Fin.val_one, vec6, add_zero]
-
-private theorem c1SlotCond_2_iff (a1 a2 a3 a4 a5 a6 : ℝ) :
-    c1SlotCond 2 (vec6 a1 a2 a3 a4 a5 a6) ↔ c1SlotCond 0 (vec6 a3 a1 a2 a6 a4 a5) := by
-  simp only [c1SlotCond, cleanDerivLinTarget, pureConcTarget, muTarget, dmPolySlot, Fin.val_zero, Fin.val_two, vec6, add_zero]
-
-private theorem c1SlotCond_swap12 (y1 y2 y3 y4 y5 y6 : ℝ) :
-    (c1SlotCond 0 (vec6 y2 y1 y3 y5 y4 y6) → c1SlotCond 1 (vec6 y1 y2 y3 y4 y5 y6)) ∧
-    (c1SlotCond 1 (vec6 y2 y1 y3 y5 y4 y6) → c1SlotCond 0 (vec6 y1 y2 y3 y4 y5 y6)) ∧
-    (c1SlotCond 2 (vec6 y2 y1 y3 y5 y4 y6) → c1SlotCond 2 (vec6 y1 y2 y3 y4 y5 y6)) := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro h; exact (c1SlotCond_1_iff y1 y2 y3 y4 y5 y6).mpr (c1SlotCond_0_wing y2 y1 y3 y5 y4 y6 h)
-  · intro h; exact c1SlotCond_0_wing y1 y3 y2 y4 y6 y5 ((c1SlotCond_1_iff y2 y1 y3 y5 y4 y6).mp h)
-  · intro h; exact (c1SlotCond_2_iff y1 y2 y3 y4 y5 y6).mpr (c1SlotCond_0_wing y3 y2 y1 y6 y5 y4 ((c1SlotCond_2_iff y2 y1 y3 y5 y4 y6).mp h))
-
-private theorem c1SlotCond_swap23 (y1 y2 y3 y4 y5 y6 : ℝ) :
-    (c1SlotCond 0 (vec6 y1 y3 y2 y4 y6 y5) → c1SlotCond 0 (vec6 y1 y2 y3 y4 y5 y6)) ∧
-    (c1SlotCond 1 (vec6 y1 y3 y2 y4 y6 y5) → c1SlotCond 2 (vec6 y1 y2 y3 y4 y5 y6)) ∧
-    (c1SlotCond 2 (vec6 y1 y3 y2 y4 y6 y5) → c1SlotCond 1 (vec6 y1 y2 y3 y4 y5 y6)) := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro h; exact c1SlotCond_0_wing y1 y3 y2 y4 y6 y5 h
-  · intro h; exact (c1SlotCond_2_iff y1 y2 y3 y4 y5 y6).mpr (c1SlotCond_0_wing y3 y2 y1 y6 y5 y4 ((c1SlotCond_1_iff y1 y3 y2 y4 y6 y5).mp h))
-  · intro h; exact (c1SlotCond_1_iff y1 y2 y3 y4 y5 y6).mpr (c1SlotCond_0_wing y2 y1 y3 y5 y4 y6 ((c1SlotCond_2_iff y1 y3 y2 y4 y6 y5).mp h))
-
-/-- **Master 6D `C1_std6_c171` Theorem**: on ALL of `[2, 63/25]^6` (no ordering required!),
-at least one of slots `0, 1, 2` satisfies `c1SlotCond`! -/
-theorem c1_std6_6d {y1 y2 y3 y4 y5 y6 : ℝ}
-    (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
-    (h4 : 2 ≤ y4 ∧ y4 ≤ 63 / 25) (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
-    c1SlotCond 0 (vec6 y1 y2 y3 y4 y5 y6) ∨ c1SlotCond 1 (vec6 y1 y2 y3 y4 y5 y6) ∨ c1SlotCond 2 (vec6 y1 y2 y3 y4 y5 y6) := by
-  have hs := s3_sort_taum
-    (P := fun a1 a2 a3 a4 a5 a6 => (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
-      (2 ≤ a4 ∧ a4 ≤ 63 / 25) → (2 ≤ a5 ∧ a5 ≤ 63 / 25) → (2 ≤ a6 ∧ a6 ≤ 63 / 25) →
-      c1SlotCond 0 (vec6 a1 a2 a3 a4 a5 a6) ∨ c1SlotCond 1 (vec6 a1 a2 a3 a4 a5 a6) ∨ c1SlotCond 2 (vec6 a1 a2 a3 a4 a5 a6))
-    (fun a1 a2 a3 a4 a5 a6 h ha1 ha2 ha3 ha4 ha5 ha6 => by
-      have s := c1SlotCond_swap12 a1 a2 a3 a4 a5 a6
-      rcases h ha2 ha1 ha3 ha5 ha4 ha6 with h0 | h1' | h2'
-      · exact Or.inr (Or.inl (s.1 h0))
-      · exact Or.inl (s.2.1 h1')
-      · exact Or.inr (Or.inr (s.2.2 h2')))
-    (fun a1 a2 a3 a4 a5 a6 h ha1 ha2 ha3 ha4 ha5 ha6 => by
-      have s := c1SlotCond_swap23 a1 a2 a3 a4 a5 a6
-      rcases h ha1 ha3 ha2 ha4 ha6 ha5 with h0 | h1' | h2'
-      · exact Or.inl (s.1 h0)
-      · exact Or.inr (Or.inr (s.2.1 h1'))
-      · exact Or.inr (Or.inl (s.2.2 h2')))
-    (fun a1 a2 a3 a4 a5 a6 h12 h23 ha1 ha2 ha3 ha4 ha5 ha6 => by
-      set x := vec6 a1 a2 a3 a4 a5 a6
-      by_cases c0 : a1 ≤ 113 / 50
-      · by_cases c1 : a2 ≤ 113 / 50
-        · by_cases c2 : a3 ≤ 113 / 50
-          · exact c1_run9 (lpCert cert_C1_std6_c171_c1_6d_s3_s0) dm_6d_s0 (fun i => by fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_6d_s3_s0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨ha1.1, c0⟩; exact ⟨ha2.1, c1⟩; exact ⟨ha3.1, c2⟩; exact ha4; exact ha5; exact ha6) h12 h23
-          · by_cases c3 : a4 ≤ 113 / 50
-            · exact c1_run9 (lpCert cert_C1_std6_c171_c1_6d_s3_s1) dm_6d_s1 (fun i => by fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_6d_s3_s1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨ha1.1, c0⟩; exact ⟨ha2.1, c1⟩; exact ⟨le_of_not_ge c2, ha3.2⟩; exact ⟨ha4.1, c3⟩; exact ha5; exact ha6) h12 h23
-            · exact c1_run9 (lpCert cert_C1_std6_c171_c1_6d_s3_s2) dm_6d_s2 (fun i => by fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_6d_s3_s2, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨ha1.1, c0⟩; exact ⟨ha2.1, c1⟩; exact ⟨le_of_not_ge c2, ha3.2⟩; exact ⟨le_of_not_ge c3, ha4.2⟩; exact ha5; exact ha6) h12 h23
-        · by_cases c2 : a3 ≤ 113 / 50
-          · exact c1_run9 (lpCert cert_C1_std6_c171_c1_6d_s3_s3) dm_6d_s3 (fun i => by fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_6d_s3_s3, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨ha1.1, c0⟩; exact ⟨le_of_not_ge c1, ha2.2⟩; exact ⟨ha3.1, c2⟩; exact ha4; exact ha5; exact ha6) h12 h23
-          · by_cases c3 : a4 ≤ 113 / 50
-            · exact c1_run9 (lpCert cert_C1_std6_c171_c1_6d_s3_s4) dm_6d_s4 (fun i => by fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_6d_s3_s4, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨ha1.1, c0⟩; exact ⟨le_of_not_ge c1, ha2.2⟩; exact ⟨le_of_not_ge c2, ha3.2⟩; exact ⟨ha4.1, c3⟩; exact ha5; exact ha6) h12 h23
-            · exact c1_run9 (lpCert cert_C1_std6_c171_c1_6d_s3_s5) dm_6d_s5 (fun i => by fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_6d_s3_s5, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨ha1.1, c0⟩; exact ⟨le_of_not_ge c1, ha2.2⟩; exact ⟨le_of_not_ge c2, ha3.2⟩; exact ⟨le_of_not_ge c3, ha4.2⟩; exact ha5; exact ha6) h12 h23
-      · by_cases c1 : a2 ≤ 113 / 50
-        · exact c1_run9 (lpCert cert_C1_std6_c171_c1_6d_s3_s6) dm_6d_s6 (fun i => by fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_6d_s3_s6, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨le_of_not_ge c0, ha1.2⟩; exact ⟨ha2.1, c1⟩; exact ha3; exact ha4; exact ha5; exact ha6) h12 h23
-        · by_cases c2 : a3 ≤ 113 / 50
-          · exact c1_run9 (lpCert cert_C1_std6_c171_c1_6d_s3_s7) dm_6d_s7 (fun i => by fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_6d_s3_s7, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨le_of_not_ge c0, ha1.2⟩; exact ⟨le_of_not_ge c1, ha2.2⟩; exact ⟨ha3.1, c2⟩; exact ha4; exact ha5; exact ha6) h12 h23
-          · by_cases c3 : a4 ≤ 113 / 50
-            · exact c1_run9 (lpCert cert_C1_std6_c171_c1_6d_s3_s8) dm_6d_s8 (fun i => by fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_6d_s3_s8, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨le_of_not_ge c0, ha1.2⟩; exact ⟨le_of_not_ge c1, ha2.2⟩; exact ⟨le_of_not_ge c2, ha3.2⟩; exact ⟨ha4.1, c3⟩; exact ha5; exact ha6) h12 h23
-            · exact c1_run9 (lpCert cert_C1_std6_c171_c1_6d_s3_s9) dm_6d_s9 (fun i => by fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_6d_s3_s9, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨le_of_not_ge c0, ha1.2⟩; exact ⟨le_of_not_ge c1, ha2.2⟩; exact ⟨le_of_not_ge c2, ha3.2⟩; exact ⟨le_of_not_ge c3, ha4.2⟩; exact ha5; exact ha6) h12 h23)
-  exact hs y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6
-
-theorem c1_std6_5d_lo {y1 y2 y3 y5 y6 : ℝ}
-    (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
-    (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
-    c1SlotCond 1 (vec6 y1 y2 y3 2 y5 y6) ∨ c1SlotCond 2 (vec6 y1 y2 y3 2 y5 y6) := by
-  have hord : ∀ a1 a2 a3 a5 a6 : ℝ,
-      (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
-      (2 ≤ a5 ∧ a5 ≤ 63 / 25) → (2 ≤ a6 ∧ a6 ≤ 63 / 25) → a2 ≤ a3 →
-      c1SlotCond 1 (vec6 a1 a2 a3 2 a5 a6) ∨ c1SlotCond 2 (vec6 a1 a2 a3 2 a5 a6) := by
-    intro a1 a2 a3 a5 a6 ha1 ha2 ha3 ha5 ha6 h23
-    set x := vec6 a1 a2 a3 2 a5 a6
-    by_cases c0 : a1 ≤ 113 / 50
-    · by_cases c1 : a2 ≤ 113 / 50
-      · exact c1_run6 (lpCert cert_C1_std6_c171_c1_5d_lo_s0) dm_5d_lo0 (fun i => by
-          fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_5d_lo_s0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
-          · exact ⟨ha1.1, c0⟩
-          · exact ⟨ha2.1, c1⟩
-          · exact ha3
-          · exact ha5
-          · exact ha6) h23
-      · exact c1_run6 (lpCert cert_C1_std6_c171_c1_5d_lo_s1) dm_5d_lo1 (fun i => by
-          fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_5d_lo_s1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
-          · exact ⟨ha1.1, c0⟩
-          · exact ⟨le_of_not_ge c1, ha2.2⟩
-          · exact ha3
-          · exact ha5
-          · exact ha6) h23
-    · exact c1_run6 (lpCert cert_C1_std6_c171_c1_5d_lo_s2) dm_5d_lo2 (fun i => by
-        fin_cases i <;> (dsimp [x, box_C1_std6_c171_c1_5d_lo_s2, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
-        · exact ⟨le_of_not_ge c0, ha1.2⟩
-        · exact ha2
-        · exact ha3
-        · exact ha5
-        · exact ha6) h23
-  by_cases h23 : y2 ≤ y3
-  · exact hord y1 y2 y3 y5 y6 h1 h2 h3 h5 h6 h23
-  · have s := c1SlotCond_swap23 y1 y2 y3 2 y5 y6
-    rcases hord y1 y3 y2 y6 y5 h1 h3 h2 h6 h5 (le_of_not_ge h23) with h' | h'
-    · exact Or.inr (s.2.1 h')
-    · exact Or.inl (s.2.2 h')
-
-theorem c1_std6_5d_hi {y1 y2 y3 y5 y6 : ℝ}
-    (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
-    (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
-    c1SlotCond 1 (vec6 y1 y2 y3 (63 / 25) y5 y6) ∨ c1SlotCond 2 (vec6 y1 y2 y3 (63 / 25) y5 y6) := by
-  have hord : ∀ a1 a2 a3 a5 a6 : ℝ,
-      (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
-      (2 ≤ a5 ∧ a5 ≤ 63 / 25) → (2 ≤ a6 ∧ a6 ≤ 63 / 25) → a2 ≤ a3 →
-      c1SlotCond 1 (vec6 a1 a2 a3 (63 / 25) a5 a6) ∨ c1SlotCond 2 (vec6 a1 a2 a3 (63 / 25) a5 a6) := by
-    intro a1 a2 a3 a5 a6 ha1 ha2 ha3 ha5 ha6 h23
-    exact c1_run6 (lpCert cert_C1_std6_c171_c1_5d_hi) dm_5d_hi (fun i => by
-      fin_cases i <;> (dsimp [box_C1_std6_c171_c1_5d_hi, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
-      · exact ha1
-      · exact ha2
-      · exact ha3
-      · exact ha5
-      · exact ha6) h23
-  by_cases h23 : y2 ≤ y3
-  · exact hord y1 y2 y3 y5 y6 h1 h2 h3 h5 h6 h23
-  · have s := c1SlotCond_swap23 y1 y2 y3 (63 / 25) y5 y6
-    rcases hord y1 y3 y2 y6 y5 h1 h3 h2 h6 h5 (le_of_not_ge h23) with h' | h'
-    · exact Or.inr (s.2.1 h')
-    · exact Or.inl (s.2.2 h')
-
-theorem c1_std6_4d_edge {y1 y2 y3 a4 a5 y6 : ℝ}
-    (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
-    (ha4 : a4 = 2 ∨ a4 = 63 / 25) (ha5 : a5 = 2 ∨ a5 = 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
-    c1SlotCond 2 (vec6 y1 y2 y3 a4 a5 y6) := by
-  rcases ha4 with rfl | rfl <;> rcases ha5 with rfl | rfl
-  · exact c1_run3 (lpCert cert_C1_std6_c171_c1_4d_ll) dm_4d_ll fun i => by
-      fin_cases i <;> (dsimp [box_C1_std6_c171_c1_4d_ll, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
-      · exact h1
-      · exact h2
-      · exact h3
-      · exact h6
-  · exact c1_run3 (lpCert cert_C1_std6_c171_c1_4d_lh) dm_4d_lh fun i => by
-      fin_cases i <;> (dsimp [box_C1_std6_c171_c1_4d_lh, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
-      · exact h1
-      · exact h2
-      · exact h3
-      · exact h6
-  · have s := c1SlotCond_swap12 y1 y2 y3 (63 / 25) 2 y6
-    exact s.2.2 (c1_run3 (lpCert cert_C1_std6_c171_c1_4d_lh) dm_4d_lh fun i => by
-      fin_cases i <;> (dsimp [box_C1_std6_c171_c1_4d_lh, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
-      · exact h2
-      · exact h1
-      · exact h3
-      · exact h6)
-  · exact c1_run3 (lpCert cert_C1_std6_c171_c1_4d_hh) dm_4d_hh fun i => by
-      fin_cases i <;> (dsimp [box_C1_std6_c171_c1_4d_hh, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
-      · exact h1
-      · exact h2
-      · exact h3
-      · exact h6
-
-/-- Helper: `c1SlotCond s` forbids a local minimum in variable `y_{4+s}`! -/
-theorem not_localMin_slot {s : Fin 3} {c4 c5 c6 K y1 y2 y3 y4 y5 y6 : ℝ}
-    (hc4 : -(171 / 1000 : ℝ) ≤ c4) (hc4n : c4 ≠ 0)
-    (hc5 : -(171 / 1000 : ℝ) ≤ c5) (hc5n : c5 ≠ 0)
-    (hc6 : -(171 / 1000 : ℝ) ≤ c6) (hc6n : c6 ≠ 0)
-    (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
-    (h4 : 2 ≤ y4 ∧ y4 ≤ 63 / 25) (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25)
-    (hcond : c1SlotCond s (vec6 y1 y2 y3 y4 y5 y6)) :
-    match s.val with
-    | 0 => (2 < y4 ∧ y4 < 63 / 25) → ¬ IsLocalMin (fun q => taum y1 y2 y3 q y5 y6 + c4 * q + c5 * y5 + c6 * y6 + K) y4
-    | 1 => (2 < y5 ∧ y5 < 63 / 25) → ¬ IsLocalMin (fun q => taum y1 y2 y3 y4 q y6 + c4 * y4 + c5 * q + c6 * y6 + K) y5
-    | _ => (2 < y6 ∧ y6 < 63 / 25) → ¬ IsLocalMin (fun q => taum y1 y2 y3 y4 y5 q + c4 * y4 + c5 * y5 + c6 * q + K) y6 := by
-  fin_cases s
-  · intro h4o hloc
-    refine not_localMin_of_c1SlotCond_0 (c := c4) (K := c5 * y5 + c6 * y6 + K) hc4 hc4n h1 h2 h3 h4o h5 h6 hcond ?_
-    have heq : (fun q => taum y1 y2 y3 q y5 y6 + c4 * q + (c5 * y5 + c6 * y6 + K)) =
-        (fun q => taum y1 y2 y3 q y5 y6 + c4 * q + c5 * y5 + c6 * y6 + K) := by funext q; ring
-    rwa [heq]
-  · intro h5o hloc
-    have hc' : c1SlotCond 0 (vec6 y2 y3 y1 y5 y6 y4) := by
-      rcases hcond with h | h | ⟨ha, hb⟩
-      · exact Or.inl (by simpa [cleanDerivLinTarget, vec6] using h)
-      · exact Or.inr (Or.inl (by simpa [pureConcTarget, vec6] using h))
-      · exact Or.inr (Or.inr ⟨by simpa [muTarget, vec6] using ha, by simpa [dmPolySlot, vec6] using hb⟩)
-    refine not_localMin_of_c1SlotCond_0 (c := c5) (K := c4 * y4 + c6 * y6 + K) hc5 hc5n h2 h3 h1 h5o h6 h4 hc' ?_
-    have heq : (fun q => taum y2 y3 y1 q y6 y4 + c5 * q + (c4 * y4 + c6 * y6 + K)) =
-        (fun q => taum y1 y2 y3 y4 q y6 + c4 * y4 + c5 * q + c6 * y6 + K) := by
-      funext q; rw [← taum_cyc]; ring
-    rwa [heq]
-  · intro h6o hloc
-    have hc' : c1SlotCond 0 (vec6 y3 y1 y2 y6 y4 y5) := by
-      rcases hcond with h | h | ⟨ha, hb⟩
-      · exact Or.inl (by simpa [cleanDerivLinTarget, vec6] using h)
-      · exact Or.inr (Or.inl (by simpa [pureConcTarget, vec6] using h))
-      · exact Or.inr (Or.inr ⟨by simpa [muTarget, vec6] using ha, by simpa [dmPolySlot, vec6] using hb⟩)
-    refine not_localMin_of_c1SlotCond_0 (c := c6) (K := c4 * y4 + c5 * y5 + K) hc6 hc6n h3 h1 h2 h6o h4 h5 hc' ?_
-    have heq : (fun q => taum y3 y1 y2 q y4 y5 + c6 * q + (c4 * y4 + c5 * y5 + K)) =
-        (fun q => taum y1 y2 y3 y4 y5 q + c4 * y4 + c5 * y5 + c6 * q + K) := by
-      funext q; rw [← taum_cyc2]; ring
-    rwa [heq]
+  set W : ℝ → ℝ := fun q => y2 * y3 * upsX (y2 * y2) (y3 * y3) (q * q) / (q * q)
+  have hW_deriv : HasDerivAt (fun q => W q * g' q)
+      (-(1 / (y4 * y4 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))) * uy2Core c y1 y2 y3 y4 y5 y6) y4 :=
+    taum_weighted_deriv_uy2 hy1 hy2 hy3 hy4 hD hU
+  have hW_ev : ∀ᶠ s in 𝓝 y4, 0 < W s := by
+    filter_upwards [Icc_mem_nhds h4.1 h4.2] with s hs
+    have hUs : 0 < upsX (y2 * y2) (y3 * y3) (s * s) :=
+      upsX_pos_tri (by linarith) (by linarith) (by linarith [hs.1]) (by linarith [hs.2]) (by linarith [hs.1]) (by linarith [hs.1])
+    have hs0 : 0 < s := by linarith [hs.1]
+    dsimp only [W]; positivity
+  have huy : 0 < uy2Core c y1 y2 y3 y4 y5 y6 := uy2_pos_of_ge_c171 hc h1 h2 h3 h4I h5 h6
+  have hneg : -(1 / (y4 * y4 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))) * uy2Core c y1 y2 y3 y4 y5 y6 < 0 := by
+    have hsd : 0 < Real.sqrt (deltaY y1 y2 y3 y4 y5 y6) := Real.sqrt_pos.mpr hD
+    have hfac : 0 < 1 / (y4 * y4 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6)) := by positivity
+    nlinarith
+  exact not_isLocalMin_of_weighted_deriv_neg (hderiv y4 h4I) hd0 hW_ev hg_ev hW_deriv hneg hloc
 
 /-- Continuity of `(y4, y5, y6) ↦ taum y1 y2 y3 y4 y5 y6 + c4*y4 + c5*y5 + c6*y6 + K` on `[2, 63/25]^3`. -/
 theorem continuousOn_taum_y456 {c4 c5 c6 K y1 y2 y3 : ℝ}
@@ -858,74 +490,36 @@ theorem continuousOn_taum_y456 {c4 c5 c6 K y1 y2 y3 : ℝ}
 /-- **Reusable `C1_std6_c171` Boundary Elimination**: any `(t4, t5, t6) ∈ [2, 63/25]^3`
 where interior coordinates are local minima MUST lie at a corner `{2, 63/25}^3`! -/
 theorem c1_std6_all_bd_of_locMin {c4 c5 c6 K y1 y2 y3 t4 t5 t6 : ℝ}
-    (hc4 : -(171 / 1000 : ℝ) ≤ c4) (hc4n : c4 ≠ 0)
-    (hc5 : -(171 / 1000 : ℝ) ≤ c5) (hc5n : c5 ≠ 0)
-    (hc6 : -(171 / 1000 : ℝ) ≤ c6) (hc6n : c6 ≠ 0)
+    (hc4 : -(171 / 1000 : ℝ) ≤ c4) (_hc4n : c4 ≠ 0)
+    (hc5 : -(171 / 1000 : ℝ) ≤ c5) (_hc5n : c5 ≠ 0)
+    (hc6 : -(171 / 1000 : ℝ) ≤ c6) (_hc6n : c6 ≠ 0)
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
     (ht4 : 2 ≤ t4 ∧ t4 ≤ 63 / 25) (ht5 : 2 ≤ t5 ∧ t5 ≤ 63 / 25) (ht6 : 2 ≤ t6 ∧ t6 ≤ 63 / 25)
     (hloc4 : 2 < t4 → t4 < 63 / 25 → IsLocalMin (fun q => taum y1 y2 y3 q t5 t6 + c4 * q + c5 * t5 + c6 * t6 + K) t4)
     (hloc5 : 2 < t5 → t5 < 63 / 25 → IsLocalMin (fun q => taum y1 y2 y3 t4 q t6 + c4 * t4 + c5 * q + c6 * t6 + K) t5)
     (hloc6 : 2 < t6 → t6 < 63 / 25 → IsLocalMin (fun q => taum y1 y2 y3 t4 t5 q + c4 * t4 + c5 * t5 + c6 * q + K) t6) :
     (t4 = 2 ∨ t4 = 63 / 25) ∧ (t5 = 2 ∨ t5 = 63 / 25) ∧ (t6 = 2 ∨ t6 = 63 / 25) := by
-  have h1d : ∀ (a1 a2 a3 a4 a5 a6 c_4 c_5 c_6 : ℝ),
-      (-(171 / 1000 : ℝ) ≤ c_4) → c_4 ≠ 0 → (-(171 / 1000 : ℝ) ≤ c_5) → c_5 ≠ 0 → (-(171 / 1000 : ℝ) ≤ c_6) → c_6 ≠ 0 →
-      (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
-      (a4 = 2 ∨ a4 = 63 / 25) → (a5 = 2 ∨ a5 = 63 / 25) → (2 < a6 ∧ a6 < 63 / 25) →
-      ¬ IsLocalMin (fun q => taum a1 a2 a3 a4 a5 q + c_4 * a4 + c_5 * a5 + c_6 * q + K) a6 := by
-    intro a1 a2 a3 a4 a5 a6 c_4 c_5 c_6 hc4' hc4n' hc5' hc5n' hc6' hc6n' ha1 ha2 ha3 ha4 ha5 ha6o
-    have ha4b : 2 ≤ a4 ∧ a4 ≤ 63 / 25 := by rcases ha4 with rfl | rfl <;> constructor <;> norm_num
-    have ha5b : 2 ≤ a5 ∧ a5 ≤ 63 / 25 := by rcases ha5 with rfl | rfl <;> constructor <;> norm_num
-    exact not_localMin_slot (s := 2) hc4' hc4n' hc5' hc5n' hc6' hc6n' ha1 ha2 ha3 ha4b ha5b ⟨le_of_lt ha6o.1, le_of_lt ha6o.2⟩
-      (c1_std6_4d_edge ha1 ha2 ha3 ha4 ha5 ⟨le_of_lt ha6o.1, le_of_lt ha6o.2⟩) ha6o
-  have h2d : ∀ (a1 a2 a3 a4 a5 a6 c_4 c_5 c_6 : ℝ),
-      (-(171 / 1000 : ℝ) ≤ c_4) → c_4 ≠ 0 → (-(171 / 1000 : ℝ) ≤ c_5) → c_5 ≠ 0 → (-(171 / 1000 : ℝ) ≤ c_6) → c_6 ≠ 0 →
-      (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
-      (a4 = 2 ∨ a4 = 63 / 25) → (2 < a5 ∧ a5 < 63 / 25) → (2 < a6 ∧ a6 < 63 / 25) →
-      ¬ (IsLocalMin (fun q => taum a1 a2 a3 a4 q a6 + c_4 * a4 + c_5 * q + c_6 * a6 + K) a5 ∧
-         IsLocalMin (fun q => taum a1 a2 a3 a4 a5 q + c_4 * a4 + c_5 * a5 + c_6 * q + K) a6) := by
-    intro a1 a2 a3 a4 a5 a6 c_4 c_5 c_6 hc4' hc4n' hc5' hc5n' hc6' hc6n' ha1 ha2 ha3 ha4 ha5o ha6o ⟨hl5, hl6⟩
-    have ha5b : 2 ≤ a5 ∧ a5 ≤ 63 / 25 := ⟨le_of_lt ha5o.1, le_of_lt ha5o.2⟩
-    have ha6b : 2 ≤ a6 ∧ a6 ≤ 63 / 25 := ⟨le_of_lt ha6o.1, le_of_lt ha6o.2⟩
-    rcases ha4 with rfl | rfl
-    · rcases c1_std6_5d_lo ha1 ha2 ha3 ha5b ha6b with h5c | h6c
-      · exact not_localMin_slot (s := 1) hc4' hc4n' hc5' hc5n' hc6' hc6n' ha1 ha2 ha3 ⟨le_rfl, by norm_num⟩ ha5b ha6b h5c ha5o hl5
-      · exact not_localMin_slot (s := 2) hc4' hc4n' hc5' hc5n' hc6' hc6n' ha1 ha2 ha3 ⟨le_rfl, by norm_num⟩ ha5b ha6b h6c ha6o hl6
-    · rcases c1_std6_5d_hi ha1 ha2 ha3 ha5b ha6b with h5c | h6c
-      · exact not_localMin_slot (s := 1) hc4' hc4n' hc5' hc5n' hc6' hc6n' ha1 ha2 ha3 ⟨by norm_num, le_rfl⟩ ha5b ha6b h5c ha5o hl5
-      · exact not_localMin_slot (s := 2) hc4' hc4n' hc5' hc5n' hc6' hc6n' ha1 ha2 ha3 ⟨by norm_num, le_rfl⟩ ha5b ha6b h6c ha6o hl6
-  by_cases hb4 : t4 = 2 ∨ t4 = 63 / 25
-  · by_cases hb5 : t5 = 2 ∨ t5 = 63 / 25
-    · by_cases hb6 : t6 = 2 ∨ t6 = 63 / 25
-      · exact ⟨hb4, hb5, hb6⟩
-      · push Not at hb6; have h6o : 2 < t6 ∧ t6 < 63 / 25 := ⟨lt_of_le_of_ne ht6.1 (Ne.symm hb6.1), lt_of_le_of_ne ht6.2 hb6.2⟩
-        exact absurd (hloc6 h6o.1 h6o.2) (h1d y1 y2 y3 t4 t5 t6 c4 c5 c6 hc4 hc4n hc5 hc5n hc6 hc6n h1 h2 h3 hb4 hb5 h6o)
-    · push Not at hb5; have h5o : 2 < t5 ∧ t5 < 63 / 25 := ⟨lt_of_le_of_ne ht5.1 (Ne.symm hb5.1), lt_of_le_of_ne ht5.2 hb5.2⟩
-      by_cases hb6 : t6 = 2 ∨ t6 = 63 / 25
-      · refine absurd (hloc5 h5o.1 h5o.2) fun hl5 => h1d y1 y3 y2 t4 t6 t5 c4 c6 c5 hc4 hc4n hc6 hc6n hc5 hc5n h1 h3 h2 hb4 hb6 h5o ?_
-        rwa [show (fun q => taum y1 y3 y2 t4 t6 q + c4 * t4 + c6 * t6 + c5 * q + K) = fun q => taum y1 y2 y3 t4 q t6 + c4 * t4 + c5 * q + c6 * t6 + K by funext q; rw [← taum_swap23]; ring]
-      · push Not at hb6; have h6o : 2 < t6 ∧ t6 < 63 / 25 := ⟨lt_of_le_of_ne ht6.1 (Ne.symm hb6.1), lt_of_le_of_ne ht6.2 hb6.2⟩
-        exact absurd ⟨hloc5 h5o.1 h5o.2, hloc6 h6o.1 h6o.2⟩ (h2d y1 y2 y3 t4 t5 t6 c4 c5 c6 hc4 hc4n hc5 hc5n hc6 hc6n h1 h2 h3 hb4 h5o h6o)
-  · push Not at hb4; have h4o : 2 < t4 ∧ t4 < 63 / 25 := ⟨lt_of_le_of_ne ht4.1 (Ne.symm hb4.1), lt_of_le_of_ne ht4.2 hb4.2⟩
-    by_cases hb5 : t5 = 2 ∨ t5 = 63 / 25
-    · by_cases hb6 : t6 = 2 ∨ t6 = 63 / 25
-      · refine absurd (hloc4 h4o.1 h4o.2) fun hl4 => h1d y2 y3 y1 t5 t6 t4 c5 c6 c4 hc5 hc5n hc6 hc6n hc4 hc4n h2 h3 h1 hb5 hb6 h4o ?_
-        rwa [show (fun q => taum y2 y3 y1 t5 t6 q + c5 * t5 + c6 * t6 + c4 * q + K) = fun q => taum y1 y2 y3 q t5 t6 + c4 * q + c5 * t5 + c6 * t6 + K by funext q; rw [← taum_cyc]; ring]
-      · push Not at hb6; have h6o : 2 < t6 ∧ t6 < 63 / 25 := ⟨lt_of_le_of_ne ht6.1 (Ne.symm hb6.1), lt_of_le_of_ne ht6.2 hb6.2⟩
-        refine absurd (⟨hloc6 h6o.1 h6o.2, hloc4 h4o.1 h4o.2⟩ : _ ∧ _) fun ⟨hl6, hl4⟩ =>
-          h2d y2 y3 y1 t5 t6 t4 c5 c6 c4 hc5 hc5n hc6 hc6n hc4 hc4n h2 h3 h1 hb5 h6o h4o ⟨?_, ?_⟩
-        · rwa [show (fun q => taum y2 y3 y1 t5 q t4 + c5 * t5 + c6 * q + c4 * t4 + K) = fun q => taum y1 y2 y3 t4 t5 q + c4 * t4 + c5 * t5 + c6 * q + K by funext q; rw [← taum_cyc]; ring]
-        · rwa [show (fun q => taum y2 y3 y1 t5 t6 q + c5 * t5 + c6 * t6 + c4 * q + K) = fun q => taum y1 y2 y3 q t5 t6 + c4 * q + c5 * t5 + c6 * t6 + K by funext q; rw [← taum_cyc]; ring]
-    · push Not at hb5; have h5o : 2 < t5 ∧ t5 < 63 / 25 := ⟨lt_of_le_of_ne ht5.1 (Ne.symm hb5.1), lt_of_le_of_ne ht5.2 hb5.2⟩
-      by_cases hb6 : t6 = 2 ∨ t6 = 63 / 25
-      · refine absurd (⟨hloc4 h4o.1 h4o.2, hloc5 h5o.1 h5o.2⟩ : _ ∧ _) fun ⟨hl4, hl5⟩ =>
-          h2d y3 y1 y2 t6 t4 t5 c6 c4 c5 hc6 hc6n hc4 hc4n hc5 hc5n h3 h1 h2 hb6 h4o h5o ⟨?_, ?_⟩
-        · rwa [show (fun q => taum y3 y1 y2 t6 q t5 + c6 * t6 + c4 * q + c5 * t5 + K) = fun q => taum y1 y2 y3 q t5 t6 + c4 * q + c5 * t5 + c6 * t6 + K by funext q; rw [← taum_cyc2]; ring]
-        · rwa [show (fun q => taum y3 y1 y2 t6 t4 q + c6 * t6 + c4 * t4 + c5 * q + K) = fun q => taum y1 y2 y3 t4 q t6 + c4 * t4 + c5 * q + c6 * t6 + K by funext q; rw [← taum_cyc2]; ring]
-      · push Not at hb6; have h6o : 2 < t6 ∧ t6 < 63 / 25 := ⟨lt_of_le_of_ne ht6.1 (Ne.symm hb6.1), lt_of_le_of_ne ht6.2 hb6.2⟩
-        rcases c1_std6_6d h1 h2 h3 ht4 ht5 ht6 with hc0 | hc1 | hc2
-        · exact absurd (hloc4 h4o.1 h4o.2) (not_localMin_slot (s := 0) hc4 hc4n hc5 hc5n hc6 hc6n h1 h2 h3 ht4 ht5 ht6 hc0 h4o)
-        · exact absurd (hloc5 h5o.1 h5o.2) (not_localMin_slot (s := 1) hc4 hc4n hc5 hc5n hc6 hc6n h1 h2 h3 ht4 ht5 ht6 hc1 h5o)
-        · exact absurd (hloc6 h6o.1 h6o.2) (not_localMin_slot (s := 2) hc4 hc4n hc5 hc5n hc6 hc6n h1 h2 h3 ht4 ht5 ht6 hc2 h6o)
+  refine ⟨?_, ?_, ?_⟩
+  · by_contra hb4; push Not at hb4
+    have h4o : 2 < t4 ∧ t4 < 63 / 25 := ⟨lt_of_le_of_ne ht4.1 (Ne.symm hb4.1), lt_of_le_of_ne ht4.2 hb4.2⟩
+    refine not_localMin_y4_of_uy2 (c := c4) (K := c5 * t5 + c6 * t6 + K) hc4 h1 h2 h3 h4o ht5 ht6 ?_
+    have heq : (fun q => taum y1 y2 y3 q t5 t6 + c4 * q + (c5 * t5 + c6 * t6 + K)) =
+        (fun q => taum y1 y2 y3 q t5 t6 + c4 * q + c5 * t5 + c6 * t6 + K) := by funext q; ring
+    rw [heq]; exact hloc4 h4o.1 h4o.2
+  · by_contra hb5; push Not at hb5
+    have h5o : 2 < t5 ∧ t5 < 63 / 25 := ⟨lt_of_le_of_ne ht5.1 (Ne.symm hb5.1), lt_of_le_of_ne ht5.2 hb5.2⟩
+    refine not_localMin_y4_of_uy2 (c := c5) (K := c4 * t4 + c6 * t6 + K) hc5 h2 h3 h1 h5o ht6 ht4 ?_
+    have heq : (fun q => taum y2 y3 y1 q t6 t4 + c5 * q + (c4 * t4 + c6 * t6 + K)) =
+        (fun q => taum y1 y2 y3 t4 q t6 + c4 * t4 + c5 * q + c6 * t6 + K) := by
+      funext q; rw [← taum_cyc]; ring
+    rw [heq]; exact hloc5 h5o.1 h5o.2
+  · by_contra hb6; push Not at hb6
+    have h6o : 2 < t6 ∧ t6 < 63 / 25 := ⟨lt_of_le_of_ne ht6.1 (Ne.symm hb6.1), lt_of_le_of_ne ht6.2 hb6.2⟩
+    refine not_localMin_y4_of_uy2 (c := c6) (K := c4 * t4 + c5 * t5 + K) hc6 h3 h1 h2 h6o ht4 ht5 ?_
+    have heq : (fun q => taum y3 y1 y2 q t4 t5 + c6 * q + (c4 * t4 + c5 * t5 + K)) =
+        (fun q => taum y1 y2 y3 t4 t5 q + c4 * t4 + c5 * t5 + c6 * q + K) := by
+      funext q; rw [← taum_cyc2]; ring
+    rw [heq]; exact hloc6 h6o.1 h6o.2
 
 /-- **Master `C1_std6_c171` Full-Cube Corner Positivity** on `[2, 63/25]^3`. -/
 theorem c1_std6_pos_of_corners {c4 c5 c6 K y1 y2 y3 y4 y5 y6 : ℝ}
