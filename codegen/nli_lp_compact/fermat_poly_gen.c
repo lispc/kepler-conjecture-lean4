@@ -766,10 +766,11 @@ typedef struct {
 } TargetSpec;
 
 int main(int argc, char **argv) {
-    int json_mode = 0, nextwave_mode = 0;
+    int json_mode = 0, nextwave_mode = 0, w3_y4_3_mode = 0;
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--json") == 0) json_mode = 1;
         if (strcmp(argv[i], "--nextwave") == 0) nextwave_mode = 1;
+        if (strcmp(argv[i], "--w3-y4-3") == 0) w3_y4_3_mode = 1;
     }
     init_base_polys();
     g_p1  = malloc(sizeof(IQ) * NGRID);
@@ -844,10 +845,20 @@ int main(int argc, char **argv) {
           "lean/Kepler/Nli/Tier1Diet/L2Lp_1611", "Kepler.Nli.Tier1Diet.L2Lp_1611", "FermatUy2Y4" }
     };
 
-    const TargetSpec *targets = nextwave_mode ? nextwave_targets : r3_targets;
-    const int ntargets = nextwave_mode
-        ? (int)(sizeof(nextwave_targets) / sizeof(nextwave_targets[0]))
-        : (int)(sizeof(r3_targets) / sizeof(r3_targets[0]));
+    const TargetSpec w3_y4_3_targets[] = {
+        /* R2 Follow-up: 7863247282@y4=3 (`F54_pos_at_3`) retiring all 21 heavy 5451229371 shards */
+        { "7863_y4_3_5d_y6le235", "W3", 1, q0, make_qr(-19, 50),
+          { q2, q2, q2, make_qr(3, 1), q2, q2 }, { q252, q252, q252, make_qr(3, 1), q252, make_qr(47, 20) }, 0, 0, NULL, NULL, NULL },
+        { "7863_y4_3_5d_y2ge222_y6ge235", "W3", 1, q0, make_qr(-19, 50),
+          { q2, make_qr(111, 50), q2, make_qr(3, 1), q2, make_qr(47, 20) }, { q252, q252, q252, make_qr(3, 1), q252, q252 }, 0, 0, NULL, NULL, NULL }
+    };
+
+    const TargetSpec *targets = w3_y4_3_mode ? w3_y4_3_targets : (nextwave_mode ? nextwave_targets : r3_targets);
+    const int ntargets = w3_y4_3_mode
+        ? (int)(sizeof(w3_y4_3_targets) / sizeof(w3_y4_3_targets[0]))
+        : (nextwave_mode
+            ? (int)(sizeof(nextwave_targets) / sizeof(nextwave_targets[0]))
+            : (int)(sizeof(r3_targets) / sizeof(r3_targets[0])));
 
     if (json_mode) printf("{\n  \"targets\": [\n");
     int total_leaves = 0;

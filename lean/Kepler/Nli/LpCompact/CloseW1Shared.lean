@@ -1,6 +1,6 @@
 /-
 Kepler.Nli.LpCompact.CloseW1Shared — Shared `C1_225_y456` & `C1_std6_c171` Endpoint-Minimum
-Theorems + Closures of `nliLp_9225295803`, `nliLp_4491491732`, `nliLp_3636849632`.
+Theorems + Closures of `nliLp_4491491732`, `nliLp_3636849632`.
 
 Trust: zero `sorry` / `admit` / `axiom` / `native_decide`.
 -/
@@ -9,10 +9,6 @@ import Kepler.Nli.LpCompact.CloseW1Helpers
 import Kepler.Nli.Engines.FermatPoly.Sound
 import Kepler.Nli.LpCompact.W1.Cert_R3_C1_225_uy2_6d
 import Kepler.Nli.LpCompact.W1.Cert_R3_C1_std6_uy2_6d
-import Kepler.Nli.LpCompact.W1.Cert_nliLp_9225295803_face_3d_LLL
-import Kepler.Nli.LpCompact.W1.Cert_nliLp_9225295803_face_3d_LLH
-import Kepler.Nli.LpCompact.W1.Cert_nliLp_9225295803_face_3d_LHH
-import Kepler.Nli.LpCompact.W1.Cert_nliLp_9225295803_face_3d_HHH
 import Kepler.Nli.LpCompact.W1.Cert_nliLp_4491491732_face_3d_LLL
 import Kepler.Nli.LpCompact.W1.Cert_nliLp_4491491732_face_3d_LLH
 import Kepler.Nli.LpCompact.W1.Cert_nliLp_4491491732_face_3d_LHH
@@ -29,7 +25,7 @@ namespace Kepler.Nli.LpCompact.CloseW1
 open OxI
 open Kepler.Text
 open Kepler.Nli.Kc
-open Kepler.Assembly (lpIneqStatement_041 lpIneqStatement_052 lpIneqStatement_065)
+open Kepler.Assembly (lpIneqStatement_041 lpIneqStatement_052)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Engines.FermatPoly
@@ -231,7 +227,7 @@ theorem eulerTaum_pos_on_sub252 {c0 : QR} {cy : Fin 6 → QR} {root : CBox6}
     hchk x hx hsp trivial
   simpa [eulerTaumTarget, h0] using hp
 
-/-! ## 3. Closures of `nliLp_9225295803` (`lpIneqStatement_065`) and `nliLp_4491491732` (`lpIneqStatement_052`) -/
+/-! ## 3. Closure of `nliLp_4491491732` (`lpIneqStatement_052`) -/
 
 private theorem close_s3_225_family {bhi c0_r ca_r cb_r : ℝ} {c0_q : QR} {cy_q : Fin 6 → QR}
     (hbhi : 2 ≤ bhi ∧ bhi ≤ 63 / 25)
@@ -313,34 +309,6 @@ private theorem close_s3_225_family {bhi c0_r ca_r cb_r : ℝ} {c0_q : QR} {cy_q
     · rw [taum_cyc]; have := fLHH y2 y3 y1 h2 h3 h1; linarith
     · rw [taum_cyc2]; have := fLHH y3 y1 y2 h3 h1 h2; linarith
     · have := fHHH y1 y2 y3 h1 h2 h3; linarith
-
-theorem lpW1_9225295803 : lpIneqStatement_065 := by
-  intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
-  have h20 : (2.0 : ℝ) = 2 := by norm_num
-  have h252 : (2.52 : ℝ) = 63 / 25 := by norm_num
-  have h225 : (2.25 : ℝ) = 9 / 4 := by norm_num
-  have hf1 : (0.0034 : ℝ) = 17 / 5000 := by norm_num
-  have hf2 : (0.166 : ℝ) = 83 / 500 := by norm_num
-  have hf3 : (6.0 : ℝ) = 6 := by norm_num
-  have hf4 : (0.22 : ℝ) = 11 / 50 := by norm_num
-  have hf0 : (0.0 : ℝ) = 0 := by norm_num
-  simp only [h20, h252, h225, hf1, hf2, hf3, hf4, hf0] at hy1 hy2 hy3 hy4 hy5 hy6 ⊢
-  have hres := close_s3_225_family (bhi := 63 / 25) (c0_r := 11597 / 5000) (ca_r := -(83 / 500)) (cb_r := -(11 / 50))
-    (c0_q := ⟨11597, 4999⟩) (cy_q := vec6 ⟨-83, 499⟩ ⟨-83, 499⟩ ⟨-83, 499⟩ ⟨-11, 49⟩ ⟨-11, 49⟩ ⟨-11, 49⟩)
-    ⟨by norm_num, le_rfl⟩ (le_rfl) (by norm_num)
-    (by dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
-    (fun i => by fin_cases i <;> (dsimp [vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num))
-    (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_9225295803_face_3d_LLL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
-    (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_9225295803_face_3d_LLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
-    (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_9225295803_face_3d_LHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
-    (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_9225295803_face_3d_HHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
-    (lpCert cert_nliLp_9225295803_face_3d_LLL) (lpCert cert_nliLp_9225295803_face_3d_LLH) (lpCert cert_nliLp_9225295803_face_3d_LHH) (lpCert cert_nliLp_9225295803_face_3d_HHH)
-    (fun a1 a2 a3 h1 h2 h3 i => by fin_cases i <;> (dsimp [box_nliLp_9225295803_face_3d_LLL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact h1 | exact h2 | exact h3))
-    (fun a1 a2 a3 h1 h2 h3 i => by fin_cases i <;> (dsimp [box_nliLp_9225295803_face_3d_LLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact h1 | exact h2 | exact h3))
-    (fun a1 a2 a3 h1 h2 h3 i => by fin_cases i <;> (dsimp [box_nliLp_9225295803_face_3d_LHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact h1 | exact h2 | exact h3))
-    (fun a1 a2 a3 h1 h2 h3 i => by fin_cases i <;> (dsimp [box_nliLp_9225295803_face_3d_HHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact h1 | exact h2 | exact h3))
-    hy1 hy2 hy3 hy4 hy5 hy6
-  linarith
 
 theorem lpW1_4491491732 : lpIneqStatement_052 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6

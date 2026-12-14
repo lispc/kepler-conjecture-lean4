@@ -10,6 +10,7 @@ of ALL 3 W3 Debts (+ reusable `rad2 > 2 ∨ eta126^2 < 1.34^2` sequential
 Trust: True Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorryAx`.
 -/
 import Kepler.Nli.RestCompact.CloseW0B
+import Kepler.Nli.RestCompact.FhbM0Close
 import Kepler.Nli.RestCompact.Shards.nliRestFHBVYXZv2a
 import Kepler.Nli.RestCompact.Shards.nliRestQITNPEA5400790175a
 
@@ -439,30 +440,8 @@ theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a := by
         (fun c2 c5 c6 h2l h2h h5l h5h h6l h6h i => by fin_cases i <;> simp [tBox, m1_s2_d5F_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
         (fun c2 c4 c6 h2l h2h h4l h4h h6l h6h i => by fin_cases i <;> simp [tBox, m1_s3_z2_d4F_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
         (fun c2 c6 h2l h2h h6l h6h i => by fin_cases i <;> simp [tBox, m1_s4_3D_F_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat])
-    · let cfg := cfgFhb false
-      exact hband false [.deriv 2 cfg, .deriv 4 cfg, .gamma4 cfg] [.deriv 4 cfg, .gamma4 cfg] [.deriv 3 cfg, .gamma4 cfg]
-        m0_s1_z2_d35F_box m0_s2_d5F_box m0_s3_z2_d4F_box m0_s4_3D_F_box
-        m0_s1_z2_d35F_tree m0_s2_d5F_tree m0_s3_z2_d4F_tree m0_s4_3D_F_tree ⟨le_of_not_ge ha1, ha1h⟩
-        m0_s1_z2_d35F_ok_any m0_s2_d5F_ok_any m0_s3_z2_d4F_ok_any m0_s4_3D_F_ok_any
-        (by intro s hs; simp at hs; rcases hs with rfl | rfl | rfl; exact Or.inl ⟨2, by decide, rfl⟩; exact Or.inl ⟨4, by decide, rfl⟩; exact Or.inr rfl)
-        (by intro s hs; simp at hs; rcases hs with rfl | rfl; exact Or.inl ⟨4, by decide, rfl⟩; exact Or.inr rfl)
-        (by intro s hs; simp at hs; rcases hs with rfl | rfl; exact Or.inl ⟨3, by decide, rfl⟩; exact Or.inr rfl)
-        (boxOK_of_decide _ (by simp [m0_s1_z2_d35F_box, vec6, qrToQ_toR]; norm_num) (by simp [m0_s1_z2_d35F_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m0_s1_z2_d35F_box, vec6, qrToQ_toR] <;> norm_num) (fun i => by fin_cases i <;> simp [m0_s1_z2_d35F_box, vec6, qrToQ_toR] <;> norm_num))
-        (fun x hx i => by have hxi := hx i; fin_cases i <;> simp [tBox, m0_s1_z2_d35F_box, cfg, cfgFhb, vec6, qrToQ_toR] at hxi ⊢ <;> linarith [two_h0_rat])
-        (boxOK_of_decide _ (by simp [m0_s2_d5F_box, vec6, qrToQ_toR]; norm_num) (by simp [m0_s2_d5F_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m0_s2_d5F_box, vec6, qrToQ_toR] <;> norm_num) (fun i => by fin_cases i <;> simp [m0_s2_d5F_box, vec6, qrToQ_toR] <;> norm_num))
-        (fun x hx i => by have hxi := hx i; fin_cases i <;> simp [tBox, m0_s2_d5F_box, cfg, cfgFhb, vec6, qrToQ_toR] at hxi ⊢ <;> linarith [two_h0_rat])
-        (boxOK_of_decide _ (by simp [m0_s3_z2_d4F_box, vec6, qrToQ_toR]; norm_num) (by simp [m0_s3_z2_d4F_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m0_s3_z2_d4F_box, vec6, qrToQ_toR] <;> norm_num) (fun i => by fin_cases i <;> simp [m0_s3_z2_d4F_box, vec6, qrToQ_toR] <;> norm_num))
-        (fun x hx i => by have hxi := hx i; fin_cases i <;> simp [tBox, m0_s3_z2_d4F_box, cfg, cfgFhb, vec6, qrToQ_toR] at hxi ⊢ <;> linarith [two_h0_rat])
-        (boxOK_of_decide _ (by simp [m0_s4_3D_F_box, vec6, qrToQ_toR]; norm_num) (by simp [m0_s4_3D_F_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m0_s4_3D_F_box, vec6, qrToQ_toR] <;> norm_num) (fun i => by fin_cases i <;> simp [m0_s4_3D_F_box, vec6, qrToQ_toR] <;> norm_num))
-        (fun x hx i => by have hxi := hx i; fin_cases i <;> simp [tBox, m0_s4_3D_F_box, cfg, cfgFhb, vec6, qrToQ_toR] at hxi ⊢ <;> linarith [two_h0_rat])
-        (fun c3 c5 h3l h3h h5l h5h i => by fin_cases i <;> simp [tBox, m0_s1_z2_d35F_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_hi_rat, two_h0_rat, two_hplus_rat])
-        (fun c2 c5 c6 h2l h2h h5l h5h h6l h6h i => by fin_cases i <;> simp [tBox, m0_s2_d5F_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_hi_rat, two_h0_rat, two_hplus_rat])
-        (fun c2 c4 c6 h2l h2h h4l h4h h6l h6h i => by fin_cases i <;> simp [tBox, m0_s3_z2_d4F_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_hi_rat, two_h0_rat, two_hplus_rat])
-        (fun c2 c6 h2l h2h h6l h6h i => by fin_cases i <;> simp [tBox, m0_s4_3D_F_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_hi_rat, two_h0_rat, two_hplus_rat])
+    · exact Kepler.Nli.RestCompact.FhbM0.fhb_m0_close a1 a2 a3 a4 a5 a6
+        (le_of_not_ge ha1) ha1h ha2l ha2h ha3l ha3h ha4l ha4h ha5l ha5h ha6l ha6h
   -- Invoke `hperm_core` at `cOxIdx1 (y1, y2, y3, y4, y5, y6) = (y1, y3, y2, y4, y6, y5)`!
   have hinv := v4_perm_invariants cOxIdx1 (Or.inl rfl) (vec6 y1 y2 y3 y4 y5 y6)
   rcases hperm_core y1 y3 y2 y4 y6 y5 h1l h1h h3l h3h h2l h2h h4l h4h h6l h6h h5l h5h with hF | hR | hE
@@ -673,44 +652,7 @@ theorem nliRestQITNPEA5400790175a : bank_QITNPEA5400790175a := by
         (fun c3 c5 h3l' h3h' h5l' h5h' i => by fin_cases i <;> simp [tBox, m1_L_s1_z2_d35_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat, sqrt8_le_rat])
         (fun a2 c5 a6 h2l' h2h' h5l' h5h' h6l' h6h' i => by fin_cases i <;> simp [tBox, m1_L_s2_d5_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat, sqrt8_le_rat])
         (fun a2 c4 a6 h2l' h2h' h4l' h4h' h6l' h6h' i => by fin_cases i <;> simp [tBox, m1_L_s3_z2_d4F_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat, sqrt8_le_rat])
-  · let cfgM := cfg54a false true
-    have hM := hband_M false m0_M_s1_z2_d35_box m0_M_s2_d5_box m0_M_s3_z2_d4F_box m0_M_s4_3D_F_box
-      m0_M_s1_z2_d35_tree m0_M_s2_d5_tree m0_M_s3_z2_d4F_tree m0_M_s4_3D_F_tree ⟨le_of_not_ge hy1, h1h⟩
-      m0_M_s1_z2_d35_ok_any m0_M_s2_d5_ok_any m0_M_s3_z2_d4F_ok_any m0_M_s4_3D_F_ok_any
-      (boxOK_of_decide _ (by simp [m0_M_s1_z2_d35_box, vec6, qrToQ_toR]; norm_num) (by simp [m0_M_s1_z2_d35_box, vec6, qrToQ_toR]; norm_num)
-        (fun i => by fin_cases i <;> simp [m0_M_s1_z2_d35_box, vec6, qrToQ_toR] <;> norm_num) (fun i => by fin_cases i <;> simp [m0_M_s1_z2_d35_box, vec6, qrToQ_toR] <;> norm_num))
-      (fun x hx i => by have hxi := hx i; fin_cases i <;> simp [tBox, m0_M_s1_z2_d35_box, cfgM, cfg54a, vec6, qrToQ_toR] at hxi ⊢ <;> linarith [two_h0_rat])
-      (boxOK_of_decide _ (by simp [m0_M_s2_d5_box, vec6, qrToQ_toR]; norm_num) (by simp [m0_M_s2_d5_box, vec6, qrToQ_toR]; norm_num)
-        (fun i => by fin_cases i <;> simp [m0_M_s2_d5_box, vec6, qrToQ_toR] <;> norm_num) (fun i => by fin_cases i <;> simp [m0_M_s2_d5_box, vec6, qrToQ_toR] <;> norm_num))
-      (fun x hx i => by have hxi := hx i; fin_cases i <;> simp [tBox, m0_M_s2_d5_box, cfgM, cfg54a, vec6, qrToQ_toR] at hxi ⊢ <;> linarith [two_h0_rat])
-      (boxOK_of_decide _ (by simp [m0_M_s3_z2_d4F_box, vec6, qrToQ_toR]; norm_num) (by simp [m0_M_s3_z2_d4F_box, vec6, qrToQ_toR]; norm_num)
-        (fun i => by fin_cases i <;> simp [m0_M_s3_z2_d4F_box, vec6, qrToQ_toR] <;> norm_num) (fun i => by fin_cases i <;> simp [m0_M_s3_z2_d4F_box, vec6, qrToQ_toR] <;> norm_num))
-      (fun x hx i => by have hxi := hx i; fin_cases i <;> simp [tBox, m0_M_s3_z2_d4F_box, cfgM, cfg54a, vec6, qrToQ_toR] at hxi ⊢ <;> linarith [two_h0_rat])
-      (boxOK_of_decide _ (by simp [m0_M_s4_3D_F_box, vec6, qrToQ_toR]; norm_num) (by simp [m0_M_s4_3D_F_box, vec6, qrToQ_toR]; norm_num)
-        (fun i => by fin_cases i <;> simp [m0_M_s4_3D_F_box, vec6, qrToQ_toR] <;> norm_num) (fun i => by fin_cases i <;> simp [m0_M_s4_3D_F_box, vec6, qrToQ_toR] <;> norm_num))
-      (fun x hx i => by have hxi := hx i; fin_cases i <;> simp [tBox, m0_M_s4_3D_F_box, cfgM, cfg54a, vec6, qrToQ_toR] at hxi ⊢ <;> linarith [two_h0_rat])
-      (fun a2 a3 a4 a5 a6 h2l' h2h' h3l' h3h' h4l' h4h' h5l' h5h' h6l' h6h' i => by fin_cases i <;> simp [tBox, m0_M_s1_z2_d35_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_hi_rat, two_h0_rat, two_hplus_rat])
-      (fun a2 a4 a5 a6 h2l' h2h' h4l' h4h' h5l' h5h' h6l' h6h' i => by fin_cases i <;> simp [tBox, m0_M_s2_d5_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_hi_rat, two_h0_rat, two_hplus_rat])
-      (fun a2 a4 a6 h2l' h2h' h4l' h4h' h6l' h6h' i => by fin_cases i <;> simp [tBox, m0_M_s3_z2_d4F_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_hi_rat, two_h0_rat, two_hplus_rat])
-      (fun a2 a6 h2l' h2h' h6l' h6h' i => by fin_cases i <;> simp [tBox, m0_M_s4_3D_F_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_hi_rat, two_h0_rat, two_hplus_rat])
-    by_cases hy4 : y4 ≤ 2 * h0
-    · exact hM y2 y3 y4 y5 y6 h2l h2h h3l h3h h4l hy4 h5l h5h h6l h6h
-    · let cfgL := cfg54a false false
-      exact hband_L false m0_L_s1_z2_d35_box m0_L_s2_d5_box m0_L_s3_z2_d4F_box
-        m0_L_s1_z2_d35_tree m0_L_s2_d5_tree m0_L_s3_z2_d4F_tree ⟨le_of_not_ge hy1, h1h⟩ (le_of_not_ge hy4)
-        (fun a2 a6 h2l' h2h' h6l' h6h' => hM a2 2 (2 * h0) 2 a6 h2l' h2h' le_rfl (by linarith [nb17_two_hminus_bounds.1]) (le_of_lt two_hminus_lt_two_h0) le_rfl le_rfl (by linarith [nb17_two_hminus_bounds.1]) h6l' h6h')
-        m0_L_s1_z2_d35_ok_any m0_L_s2_d5_ok_any m0_L_s3_z2_d4F_ok_any
-        (boxOK_of_decide _ (by simp [m0_L_s1_z2_d35_box, vec6, qrToQ_toR]; norm_num) (by simp [m0_L_s1_z2_d35_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m0_L_s1_z2_d35_box, vec6, qrToQ_toR] <;> norm_num) (fun i => by fin_cases i <;> simp [m0_L_s1_z2_d35_box, vec6, qrToQ_toR] <;> norm_num))
-        (fun x hx i => by have hxi := hx i; fin_cases i <;> simp [tBox, m0_L_s1_z2_d35_box, cfgL, cfg54a, vec6, qrToQ_toR] at hxi ⊢ <;> linarith [two_h0_rat])
-        (boxOK_of_decide _ (by simp [m0_L_s2_d5_box, vec6, qrToQ_toR]; norm_num) (by simp [m0_L_s2_d5_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m0_L_s2_d5_box, vec6, qrToQ_toR] <;> norm_num) (fun i => by fin_cases i <;> simp [m0_L_s2_d5_box, vec6, qrToQ_toR] <;> norm_num))
-        (fun x hx i => by have hxi := hx i; fin_cases i <;> simp [tBox, m0_L_s2_d5_box, cfgL, cfg54a, vec6, qrToQ_toR] at hxi ⊢ <;> linarith [two_h0_rat])
-        (boxOK_of_decide _ (by simp [m0_L_s3_z2_d4F_box, vec6, qrToQ_toR]; norm_num) (by simp [m0_L_s3_z2_d4F_box, vec6, qrToQ_toR]; norm_num)
-          (fun i => by fin_cases i <;> simp [m0_L_s3_z2_d4F_box, vec6, qrToQ_toR] <;> norm_num) (fun i => by fin_cases i <;> simp [m0_L_s3_z2_d4F_box, vec6, qrToQ_toR] <;> norm_num))
-        (fun x hx i => by have hxi := hx i; fin_cases i <;> simp [tBox, m0_L_s3_z2_d4F_box, cfgL, cfg54a, vec6, qrToQ_toR] at hxi ⊢ <;> linarith [two_h0_rat])
-        (fun c3 c5 h3l' h3h' h5l' h5h' i => by fin_cases i <;> simp [tBox, m0_L_s1_z2_d35_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_hi_rat, two_h0_rat, two_hplus_rat, sqrt8_le_rat])
-        (fun a2 c5 a6 h2l' h2h' h5l' h5h' h6l' h6h' i => by fin_cases i <;> simp [tBox, m0_L_s2_d5_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_hi_rat, two_h0_rat, two_hplus_rat, sqrt8_le_rat])
-        (fun a2 c4 a6 h2l' h2h' h4l' h4h' h6l' h6h' i => by fin_cases i <;> simp [tBox, m0_L_s3_z2_d4F_box, vec6, qrToQ_toR] <;> constructor <;> linarith [two_hminus_hi_rat, two_h0_rat, two_hplus_rat, sqrt8_le_rat])
+  · exact Kepler.Nli.RestCompact.FhbM0.q5400_m0_close y1 y2 y3 y4 y5 y6
+      (le_of_not_ge hy1) h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
 
 end Kepler.Nli.RestCompact.CloseW3
