@@ -117,7 +117,70 @@ def dag_expr(d: dict) -> str:
         return f"mkScoutTaumNodes {qr_lit(parse_q(d['cTan']))} {qr_lit(parse_q(d['cTau']))} {d['dih1Mode']}"
     if k == "d234Lt":
         return f"mkD234LtNodes {qr_lit(parse_q(d['thresh']))}"
+    if k == "d1AlgQuad":
+        return (
+            f"mkD1AlgQuadAdapter {qr_lit(parse_q(d['aDih']))} {qr_lit(parse_q(d['c0']))} "
+            f"{qr_lit(parse_q(d['c1']))} {qr_lit(parse_q(d['c2']))} {qr_lit(parse_q(d['cSlope']))}"
+        )
     raise ValueError(f"Unknown DAG kind: {k}")
+
+
+def d1_alg_quad_dag_body() -> str:
+    return (
+        "import Kepler.Nli.Tier1Diet.W64b5b.LpExtCore\n\n"
+        "namespace Kepler.Nli.Tier1Diet.W64b5b.Shards\n\n"
+        "open Kepler.Nli.Engines.OxCompact (mk2 mkc)\n"
+        "open Kepler.Nli.Engines.LpCompact (lpPreludeNodes deltaFromABlock upsBlock d4Block rhoBlock)\n\n"
+        "set_option autoImplicit false\n"
+        "set_option maxRecDepth 200000\n\n"
+        "def mkD1AlgQuadNodes (aDih c0 c1 c2 cSlope : OxI.QR) : List (OxI.NNode 6) :=\n"
+        "  let bHead : List (OxI.NNode 6) := [\n"
+        "    mk2 2 7 8, mk2 3 24 9,\n"
+        "    mk2 2 6 8, mk2 3 26 10,\n"
+        "    mk2 2 6 7, mk2 3 28 11,\n"
+        "    mk2 2 6 7, mk2 2 30 8,\n"
+        "    mk2 2 9 10, mk2 2 32 11,\n"
+        "    mk2 2 31 33\n"
+        "  ]\n"
+        "  let bDel := deltaFromABlock 6 7 8 25 27 29 35\n"
+        "  let bu1 := upsBlock 6 7 11 50\n"
+        "  let bu2 := upsBlock 6 8 10 56\n"
+        "  let bInvU : List (OxI.NNode 6) := [mk2 5 55 0, mk2 5 61 0]\n"
+        "  let bd41 := d4Block 6 7 8 9 10 11 34 64\n"
+        "  let bd42 := d4Block 7 8 6 10 11 9 34 73\n"
+        "  let bd43 := d4Block 8 6 7 11 9 10 34 82\n"
+        "  let bG : List (OxI.NNode 6) := [\n"
+        "    mk2 4 6 15, mk2 4 9 15, mk2 3 34 91, mk2 3 93 92, mk2 3 12 94,\n"
+        "    mk2 2 7 11, mk2 3 96 6, mk2 4 97 62,\n"
+        "    mk2 2 8 10, mk2 3 99 6, mk2 4 100 63,\n"
+        "    mk2 2 98 101, mk2 4 72 102, mk2 2 95 103,\n"
+        "    mk2 5 1 0, mk2 4 0 105, mk2 3 7 8, mk2 2 107 9, mk2 3 12 108,\n"
+        "    mk2 4 81 98, mk2 2 109 110, mk2 4 106 111,\n"
+        "    mk2 5 2 0, mk2 4 0 113, mk2 3 8 7, mk2 2 115 9, mk2 3 12 116,\n"
+        "    mk2 4 90 101, mk2 2 117 118, mk2 4 114 119\n"
+        "  ]\n"
+        "  let br1 := rhoBlock 0 121\n"
+        "  let br2 := rhoBlock 1 124\n"
+        "  let br3 := rhoBlock 2 127\n"
+        "  let ba : List (OxI.NNode 6) := [mkc aDih, mk2 2 123 130]\n"
+        "  let bFin : List (OxI.NNode 6) := [\n"
+        "    mk2 4 131 104, mk2 4 126 112, mk2 2 132 133,\n"
+        "    mk2 4 129 120, mk2 2 134 135,\n"
+        "    mkc c0, mkc c1, mkc c2,\n"
+        "    mk2 4 49 139, mk2 3 138 140,\n"
+        "    mk2 4 49 141, mk2 2 137 142,\n"
+        "    mk2 2 136 143,\n"
+        "    mk2 4 0 14, mk2 5 145 0,\n"
+        "    mkc cSlope, mk2 4 22 147,\n"
+        "    mk2 3 12 72,\n"
+        "    mk2 4 149 148, mk2 4 150 146,\n"
+        "    mk2 2 144 151\n"
+        "  ]\n"
+        "  lpPreludeNodes ++ bHead ++ bDel ++ bu1 ++ bu2 ++ bInvU ++ bd41 ++ bd42 ++ bd43 ++ bG ++ br1 ++ br2 ++ br3 ++ ba ++ bFin\n\n"
+        "def mkD1AlgQuadAdapter (aDih c0 c1 c2 cSlope : OxI.QR) : Nat → List OxI.QR → List (OxI.NNode 6) :=\n"
+        "  fun _ _ => mkD1AlgQuadNodes aDih c0 c1 c2 cSlope\n\n"
+        "end Kepler.Nli.Tier1Diet.W64b5b.Shards\n"
+    )
 
 
 def dags_list_expr(dags: list[dict]) -> str:
@@ -371,6 +434,14 @@ def emit_target(seed_path: Path, out_dir: Path, max_shard_evals: int, max_batch_
     written_modules: list[str] = []
 
     trees = data["trees"]
+    has_d1_alg_quad = any(d["kind"] == "d1AlgQuad" for t in trees for d in t["dags"])
+    if has_d1_alg_quad:
+        dag_mod = f"{tid}_D1Dag"
+        dag_path = out_dir / f"{dag_mod}.lean"
+        sha = write_checked(dag_path, d1_alg_quad_dag_body(), seed_sha, max_lines=2000)
+        print(f"  wrote {dag_path.name}: {len(dag_path.read_text().splitlines())} lines (sha256={sha[:12]})")
+        written_modules.append(dag_mod)
+        base_imps = base_imps + [f"Kepler.Nli.Tier1Diet.W64b5b.Shards.{dag_mod}"]
     total_ev = sum(eval_count(t["tree"]) for t in trees)
 
     if total_ev <= max_shard_evals:

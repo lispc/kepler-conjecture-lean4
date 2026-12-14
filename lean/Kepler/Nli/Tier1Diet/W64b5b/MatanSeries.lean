@@ -18,11 +18,13 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Nli.Tier1Diet.W64b5b.MatanCore
 import Kepler.Nli.Engines.LpCompact.CoreSoundL2Plus
-import Kepler.Text.TaylorSecond.MatanDDNegTransport
-import Kepler.Text.TaylorSecond.MatanC1
-import Kepler.Text.TaylorSecond.MatanDMonoNegKit
+import Kepler.Nli.Core.MatanCalc
 
 namespace Kepler.Nli.Tier1Diet.W64b5b
+
+export Kepler.Nli.Core
+  (lkB_hasDerivAt_artanh lkB_matan_neg_eq lkB_matan_zero
+   lkB_matanD_monotoneOn lkB_matanDD_antitoneOn lkB_matanDD_continuousAt_zero)
 
 open Kepler.Text
 open Kepler.Text.TaylorSecond

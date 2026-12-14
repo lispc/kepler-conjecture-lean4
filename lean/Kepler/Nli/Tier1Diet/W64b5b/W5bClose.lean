@@ -26,12 +26,12 @@ import Kepler.Nli.Tier1Diet.W64b5b.Shards.W5b_2608321088x
 import Kepler.Nli.Tier1Diet.W64b5b.Shards.W5b_3508342905
 import Kepler.Assembly.LpIneqProps
 import Kepler.Nli.Slim.DeltaXCorners
-import Kepler.Text.TaylorSecond.NLI6.LP829Res.Root232res
+import Kepler.Nli.Tier1Diet.W64b5b.Lp232Concave
+import Kepler.Nli.Tier1Diet.W64b5b.W5b2608Mono
 
 namespace Kepler.Nli.Tier1Diet.W64b5b
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond
 open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
 open Kepler.Nli.Kc
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 FoldI deltaXY boxValidB)
@@ -1223,6 +1223,7 @@ private theorem deltaY_pos_260 {y1 y2 y3 y4 y5 y6 : ℝ}
     ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
     ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
 
+
 theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := by
   intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6
   have h2h0 : (2 : ℝ) * h0 = 63 / 25 := by norm_num [h0]
@@ -1272,18 +1273,26 @@ theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := by
       (fun c hc => by
         simpa [cleanDerivTarget, vec6] using hd4Pin c (le_of_lt hc.1) (le_trans (le_of_lt hc.2) hb4.2))
     have hstep1 := hmono ⟨le_rfl, hb4.1⟩ ⟨hb4.1, le_rfl⟩ hb4.1
-    -- Step 2: 5D closure at y4 = 63/25 via cert_W5b_2608321088x_main5d
+    -- Step 2: Pin y1 ↓ 2 on y4 = 63/25 via 0-sqrt 0-atan d1Pin + taumCombo_monoOn_y1_alg
+    have hmono1 := taumCombo_monoOn_y1_alg (7573 / 10000) 2 (63 / 25) y2 y3 (63 / 25) y5 y6
+      (by linarith [hb2.1]) (by linarith [hb3.1]) (by norm_num)
+      (fun c hc => ⟨deltaY_pos_260 hc hb2 hb3 (by norm_num) hb5 hb6,
+        upsX_pos_tri hc hb2 ⟨by linarith [hb6.1], by linarith [hb6.2]⟩,
+        upsX_pos_tri hc hb3 ⟨by linarith [hb5.1], by linarith [hb5.2]⟩⟩)
+      (fun c hc => d1_pos_260 hc hb2 hb3 hb5 hb6 h32)
+    have hstep2 := hmono1 ⟨le_rfl, by norm_num⟩ hb1 hb1.1
+    -- Step 3: 4D closure at y1 = 2, y4 = 63/25 via cert_W5b_2608321088x_main4d
     let cy260 : Fin 6 → OxI.QR := vec6 ⟨0, 0⟩ ⟨27, 199⟩ ⟨23, 199⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩
     let tagFn : Nat → Nat → Bool := fun _ t =>
       decide (t % 4 = 0) && decide ((t / 4) % 4 ≤ 1) && decide ((t / 16) % 4 ≤ 1)
-    have htok : simTreeTagOk tagFn Shards.tree_W5b_2608321088x_main5d = true := by decide +kernel
-    have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_2608321088x_main5d
+    have htok : simTreeTagOk tagFn Shards.tree_W5b_2608321088x_main4d = true := by decide +kernel
+    have hs := checkSimTreeFlat56_sound_v Shards.dags_W5b_2608321088x_main4d
       [eulerTaumTarget (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ) (qrToQ (⟨-18341, 9999⟩ : OxI.QR) : ℝ)
         (fun i => (qrToQ (cy260 i) : ℝ))]
-      tagFn none Shards.box_W5b_2608321088x_main5d rfl
+      tagFn none Shards.box_W5b_2608321088x_main4d rfl
       (fun idx mk F hmk hF => by
         rcases idx with _ | idx
-        · simp only [Shards.dags_W5b_2608321088x_main5d, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
+        · simp only [Shards.dags_W5b_2608321088x_main4d, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
           subst hmk; subst hF
           refine ⟨vocab_mkEulerTaumAdapter _ _ _, fun b _ tags sqrts _ hsub htok1 _ hne => ?_⟩
           simp only [tagFn, Bool.and_eq_true, decide_eq_true_eq] at htok1
@@ -1294,17 +1303,18 @@ theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := by
             refine ⟨ff, fs, hf, fun x hx => ?_⟩
             have hxr := hsub x hx
             have h0 := hxr 0; have h1' := hxr 1; have h2' := hxr 2; have h3' := hxr 3; have h4' := hxr 4; have h5' := hxr 5
-            simp only [tBox, Shards.box_W5b_2608321088x_main5d, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] at h0 h1' h2' h3' h4' h5'
+            simp only [tBox, Shards.box_W5b_2608321088x_main4d, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] at h0 h1' h2' h3' h4' h5'
             norm_num at h0 h1' h2' h3' h4' h5'
+            have h0b : 2 ≤ x 0 ∧ x 0 ≤ 63 / 25 := ⟨h0.1, by linarith⟩
             have hx3eq : x 3 = 63 / 25 := le_antisymm h3'.2 h3'.1
             have hd : 0 < deltaXY x := by
               unfold deltaXY; rw [hx3eq]
-              exact deltaY_pos_260 h0 h1' h2' (by norm_num) h4' h5'
+              exact deltaY_pos_260 h0b h1' h2' (by norm_num) h4' h5'
             have hpos : ∀ i : Fin 6, 0 < x i := fun i => by
               match i with | 0 => linarith [h0.1] | 1 => linarith [h1'.1] | 2 => linarith [h2'.1] | 3 => linarith [h3'.1] | 4 => linarith [h4'.1] | 5 => linarith [h5'.1]
             have hea : 0 < twoEulerAY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) := by
               unfold twoEulerAY
-              have s0 := sq_mem_252 h0; have s1 := sq_mem_252 h1'; have s2 := sq_mem_252 h2'
+              have s0 := sq_mem_252 h0b; have s1 := sq_mem_252 h1'; have s2 := sq_mem_252 h2'
               have s3 := sq_mem_252 ⟨by linarith [h3'.1], h3'.2⟩; have s4 := sq_mem_252 h4'; have s5 := sq_mem_252 h5'
               have h12 : (4 : ℝ) ≤ x 1 * x 2 := by nlinarith [h1'.1, h2'.1]
               have h012 : (8 : ℝ) ≤ x 0 * (x 1 * x 2) := by nlinarith [h0.1, h12]
@@ -1347,15 +1357,15 @@ theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := by
                   nlinarith
                 nlinarith
             exact hff x hpos hd
-              (upsX_pos_tri h0 h1' ⟨by linarith [h5'.1], by linarith [h5'.2]⟩)
+              (upsX_pos_tri h0b h1' ⟨by linarith [h5'.1], by linarith [h5'.2]⟩)
               (upsX_pos_tri h1' h2' ⟨by linarith [h3'.1], by linarith [h3'.2]⟩)
-              (upsX_pos_tri h0 h2' ⟨by linarith [h4'.1], by linarith [h4'.2]⟩)
+              (upsX_pos_tri h0b h2' ⟨by linarith [h4'.1], by linarith [h4'.2]⟩)
               hea (fun h => by omega) (fun h _ => by omega)
               (fun _ => by
                 have hcyc : cycDihTan 1 x = -(deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3)) *
                     (x 1 * (Real.sqrt (deltaXY x) * 2))⁻¹ := rfl
                 rw [hcyc, hx3eq]
-                exact htan_lt1 _ _ _ _ _ h1' h2' h0 h4' h5' (by unfold deltaXY deltaX; rw [hx3eq]; ring))
+                exact htan_lt1 _ _ _ _ _ h1' h2' h0b h4' h5' (by unfold deltaXY deltaX; rw [hx3eq]; ring))
               (fun h0' h1'' => by omega)
               (fun _ => by
                 have hcyc : cycDihTan 2 x = -(deltaX4 (x 2 * x 2) (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) (x 3 * x 3) (x 4 * x 4)) *
@@ -1364,21 +1374,21 @@ theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := by
                     deltaX4 (x 2 * x 2) (x 1 * x 1) (x 0 * x 0) (x 5 * x 5) (x 4 * x 4) ((63 / 25) * (63 / 25)) := by
                   rw [hx3eq]; unfold deltaX4; ring
                 rw [hcyc, hsym]
-                exact htan_lt1 _ _ _ _ _ h2' h1' h0 h5' h4' (by unfold deltaXY deltaX; rw [hx3eq]; ring))
+                exact htan_lt1 _ _ _ _ _ h2' h1' h0b h5' h4' (by unfold deltaXY deltaX; rw [hx3eq]; ring))
               (fun h0' h1'' => by omega)
           | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ => exact absurd rfl hne
-        · simp [Shards.dags_W5b_2608321088x_main5d] at hmk)
-      Shards.tree_W5b_2608321088x_main5d [(2, 1)] Shards.box_W5b_2608321088x_main5d
-      (fun _ h => h) htok Shards.cert_W5b_2608321088x_main5d (vec6 y1 y2 y3 (63 / 25) y5 y6)
-      (by intro i; fin_cases i <;> simp only [tBox, Shards.box_W5b_2608321088x_main5d, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] <;>
-          norm_num <;> first | exact hb1 | exact hb2 | exact hb3 | exact hb5 | exact hb6)
+        · simp [Shards.dags_W5b_2608321088x_main4d] at hmk)
+      Shards.tree_W5b_2608321088x_main4d [(2, 1)] Shards.box_W5b_2608321088x_main4d
+      (fun _ h => h) htok Shards.cert_W5b_2608321088x_main4d (vec6 2 y2 y3 (63 / 25) y5 y6)
+      (by intro i; fin_cases i <;> simp only [tBox, Shards.box_W5b_2608321088x_main4d, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] <;>
+          norm_num <;> first | exact hb2 | exact hb3 | exact hb5 | exact hb6)
       (by intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h32) trivial
     obtain ⟨F, hF, hpos⟩ := hs; simp only [List.mem_singleton] at hF; subst hF
     unfold eulerTaumTarget at hpos
     rw [Fin.sum_univ_six] at hpos
     simp only [vec6, cy260, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] at hpos
     norm_num at hpos ⊢
-    linarith [hstep1]
+    linarith [hstep1, hstep2]
 
 theorem nliLp_2608321088x : Kepler.Assembly.lpIneqProp "2608321088x" := by
   unfold Kepler.Assembly.lpIneqProp
@@ -1412,15 +1422,7 @@ private theorem deltaY_pos_350 {y1 y2 y3 y4 y5 y6 : ℝ}
     (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25)
     (hP : 98 ≤ deltaX (3969 / 625) (y2 * y2) (y3 * y3) (y4 * y4) 4 4) :
     0 < deltaY y1 y2 y3 y4 y5 y6 := by
-  have h2h0 : (2 : ℝ) * h0 = 63 / 25 := by norm_num [h0]
-  have hres := Kepler.Text.TaylorSecond.NLI6.LP829Res.lp232_proved y1 y2 y3 y4 y5 y6
-    ⟨h1.1, by linarith [h1.2, h2h0]⟩ ⟨h2.1, by linarith [h2.2, h2h0]⟩
-    ⟨h3.1, by linarith [h3.2, h2h0]⟩ ⟨by norm_num; linarith [h4.1], by norm_num; linarith [h4.2]⟩
-    ⟨h5.1, by linarith [h5.2, h2h0]⟩ ⟨h6.1, by linarith [h6.2, h2h0]⟩
-  rcases hres with hd | hlt
-  · exact hd
-  · unfold yOfX Kepler.Text.TaylorSecond.NLI6.LP829Res.res232D234 at hlt
-    rw [h2h0] at hlt; norm_num at hlt; linarith
+  linarith [lp232_deltaY_ge_98 h1 h2 h3 h4 h5 h6 hP]
 
 private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
     (h1 : 2 ≤ y1 ∧ y1 ≤ 2 * h0) (h2 : 2 ≤ y2 ∧ y2 ≤ 2 * h0)
