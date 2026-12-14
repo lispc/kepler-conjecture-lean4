@@ -11,14 +11,9 @@
      families from `(ctx, hE, hlpineq, hmain)` with ZERO side conditions by
      combining `LpGeoG8Box.dartStd4Box_of_ctx` (G8) with
      `LpGeoD1Assembly.ineq119TauVEF_uncond` / `dart4_tauVEF_eq_tauq` (D1).
-  2. **100% UNCONDITIONAL closure of `LpGeoCoreR2`**:
-     `modelSatR2_of_ctx` + `LpGeoCoreR2_closed : LpGeoCoreR2` close the
-     entire R2 geometric core (previously UNRESOLVED at `LpGeoCoreR2.lean:50`)
-     for all 19,715 tame archive graphs from ONLY `(hlpineq, hmain)`.
-     Direct 1-line M4 wiring corollaries:
-     * `lpArchiveCertificates_of_coverR2_closed`
-     * `lpArchiveCertificates_of_coverR2G_closed`
-     * `lpArchiveCertificates_of_coverR2G_of_R2_closed`
+  2. **100% UNCONDITIONAL closure of `ModelSatR2`**:
+     `modelSatR2_of_ctx` closes the entire R2 geometric core at `ctx.P` from
+     ONLY `(hlpineq, hmain)`.
   3. **222 / 226 UNCONDITIONAL closure of `ModelSatX` + exact 4-family
      DEF-FIX diagnosis**:
      `modelSatX_222_of_ctx` unconditionally closes ALL 222 non-buggy `FamX`
@@ -30,7 +25,7 @@
      because `shapeOf` omitted their non-`LpVarX` diagonal guard `y4'_fan ≥ √8`
      / `≥ 3` (contradicting `LpModelSatX.lean`'s own header `:25-35` and
      `shapeOf` docstring `:310-312`, and HOL `lp_ineqs_proofs2.vhl:837,882,927,983`).
-     `modelSatX_of_ctx_of_split4` + `LpGeoCoreX_of_split4` pin those exact 4
+     `modelSatX_of_ctx_of_split4` pins those exact 4
      residual hypotheses via `LpModelSatXM2split`.
 
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
@@ -151,52 +146,6 @@ theorem modelSatR2_of_ctx (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
         | true => exact absurd hb harm
       rw [famGuard2_of_not_arm hfalse] at hg
       exact hg
-
-/-- **100% UNCONDITIONAL ARCHIVE CLOSURE OF `LpGeoCoreR2`**:
-Closes `Kepler.Text.LP.GeoCore.GeoCoreR2.LpGeoCoreR2` (previously UNRESOLVED at
-`LpGeoCoreR2.lean:50`) across all 19,715 tame archive graphs from ONLY
-`(hlpineq : LpIneqs)` and `(hmain : lp_main_estimate)`. -/
-theorem LpGeoCoreR2_closed : LpGeoCoreR2 := by
-  intro hlpineq hmain V hfan L hL hiso hc
-  obtain ⟨hL', hnodes⟩ := Kepler.Text.LP.GeoCore.Nodes.goodListNodesArchiveAll L hL
-  obtain ⟨_, g, h, hlpfan, _, hnodes', hgBij, hcomm, hbijH, hgdec, hiff, _, _, _⟩ :=
-    Kepler.Text.LP.GeoCore.Iso.contraveningLpCondOfFanIso hc hnodes hiso
-  let ctx : LpGeoCtx :=
-    { V := V, E := ESTD V, hfan := hfan, L := L, hL := hL', hnodes := hnodes',
-      g := g, h := h, hlpfan := hlpfan, hgBij := hgBij, hcomm := hcomm,
-      hbijH := hbijH, hgdec := hgdec, hiff := hiff }
-  have hVfin : V.Finite := hlpfan.1.2.2.1.1
-  exact ⟨ctx.P, ctx.nonnegP, modelSatR2_of_ctx ctx rfl hc hlpineq hmain,
-    mainSatX_of_contravening g h hbijH hVfin hc⟩
-
-/-- Direct M4 wiring (R2 path): consumes `LpArchiveCertifiedR2` alone. -/
-theorem lpArchiveCertificates_of_coverR2_closed (hcert : LpArchiveCertifiedR2)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
-    ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
-      L ∈ Kepler.Assembly.tameArchiveLists →
-      Kepler.Assembly.FanHypermapIsoList V hfan L →
-      ¬Kepler.Assembly.Contravening V :=
-  lpArchiveCertificates_of_coverR2 LpGeoCoreR2_closed hcert hlpineq hmain
-
-/-- Direct M4 wiring (R2G path): consumes `∀ hlpineq hmain, LpArchiveCertifiedR2G` alone. -/
-theorem lpArchiveCertificates_of_coverR2G_closed
-    (hcert : ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate),
-      LpArchiveCertifiedR2G hlpineq hmain)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
-    ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
-      L ∈ Kepler.Assembly.tameArchiveLists →
-      Kepler.Assembly.FanHypermapIsoList V hfan L →
-      ¬Kepler.Assembly.Contravening V :=
-  lpArchiveCertificates_of_coverR2G LpGeoCoreR2_closed hcert hlpineq hmain
-
-/-- Direct M4 wiring (M3-compatible R2G path): consumes plain `LpArchiveCertifiedR2` alone. -/
-theorem lpArchiveCertificates_of_coverR2G_of_R2_closed (hcert : LpArchiveCertifiedR2)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
-    ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
-      L ∈ Kepler.Assembly.tameArchiveLists →
-      Kepler.Assembly.FanHypermapIsoList V hfan L →
-      ¬Kepler.Assembly.Contravening V :=
-  lpArchiveCertificates_of_coverR2G_of_R2 LpGeoCoreR2_closed hcert hlpineq hmain
 
 /-- G8 (`dartStd4Box`) from `ModelSatX` (1-line corollary via `ModelSatX.toModelSatR2`). -/
 theorem dartStd4Box_of_modelSatX {g : GraphData} {P : LpPointX}
@@ -418,34 +367,11 @@ theorem modelSatX_of_ctx_of_split4 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
           · exact absurd rfl h105
           · rfl
 
-/-- Full `LpGeoCoreX` conditional ONLY on the 4-family residual `Split4DiagHyp`. -/
-theorem LpGeoCoreX_of_split4
-    (hsplit4 : ∀ ctx : LpGeoCtx, ctx.E = ESTD ctx.V →
-      Kepler.Assembly.Contravening ctx.V → Split4DiagHyp ctx) :
-    GeoCoreR2G.LpGeoCoreX := by
-  intro hlpineq hmain V hfan L hL hiso hc
-  obtain ⟨hL', hnodes⟩ := Kepler.Text.LP.GeoCore.Nodes.goodListNodesArchiveAll L hL
-  obtain ⟨_, g, h, hlpfan, _, hnodes', hgBij, hcomm, hbijH, hgdec, hiff, _, _, _⟩ :=
-    Kepler.Text.LP.GeoCore.Iso.contraveningLpCondOfFanIso hc hnodes hiso
-  let ctx : LpGeoCtx :=
-    { V := V, E := ESTD V, hfan := hfan, L := L, hL := hL', hnodes := hnodes',
-      g := g, h := h, hlpfan := hlpfan, hgBij := hgBij, hcomm := hcomm,
-      hbijH := hbijH, hgdec := hgdec, hiff := hiff }
-  have hVfin : V.Finite := hlpfan.1.2.2.1.1
-  exact ⟨ctx.P, ctx.nonnegP,
-    modelSatX_of_ctx_of_split4 ctx rfl hc hlpineq hmain (hsplit4 ctx rfl hc),
-    mainSatX_of_contravening g h hbijH hVfin hc⟩
-
 #print axioms mSatRX_ineq119_uncond
 #print axioms mSatRX_ineq120_uncond
 #print axioms modelSatR2_of_ctx
-#print axioms LpGeoCoreR2_closed
-#print axioms lpArchiveCertificates_of_coverR2_closed
-#print axioms lpArchiveCertificates_of_coverR2G_closed
-#print axioms lpArchiveCertificates_of_coverR2G_of_R2_closed
 #print axioms dartStd4Box_of_modelSatX
 #print axioms modelSatX_222_of_ctx
 #print axioms modelSatX_of_ctx_of_split4
-#print axioms LpGeoCoreX_of_split4
 
 end Kepler.Text.LP.GeoCore.GeoCoreXBody

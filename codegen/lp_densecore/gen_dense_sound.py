@@ -2036,12 +2036,12 @@ theorem checkDenseTreeAux_false (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
 /-! ## §5 Master Root Theorem: `not_contravening_of_checkDenseTree` -/
 
 theorem not_contravening_of_checkDenseTree (hlpineq : LpIneqs) (hmain : lp_main_estimate)
-    {{L : fgraph ℕ}} (hL : L ∈ Kepler.Assembly.tameArchiveLists)
+    {{L : fgraph ℕ}} (hL' : GoodList L) (hnodes : GoodListNodesTl L hL')
     (cert : DenseTreeCert) (hchk : checkDenseTree L cert = true) :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
       Kepler.Assembly.FanHypermapIsoList V hfan L → ¬Kepler.Assembly.Contravening V := by
   intro V hfan hiso hc
-  obtain ⟨st, hgd, hstd⟩ := LpGeoState.exists_of_root hmain hL hiso hc
+  obtain ⟨st, hgd, hstd⟩ := LpGeoState.exists_of_root hmain hL' hnodes hiso hc
   have hL_eq : st.ctx.L = L := congrArg GraphData.faces hgd
   have hpv : PathStateValid st (toM25PS (DenseFaceState.root L)) st := by
     rw [toM25PS_root]; exact hL_eq ▸ pathStateValid_root st hstd
@@ -2057,12 +2057,12 @@ theorem not_contravening_of_checkDenseTree (hlpineq : LpIneqs) (hmain : lp_main_
 theorem not_contravening_of_checkDenseM3Batch (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     (xs : List (List (List Nat) × Nat × List Nat))
     (hchk : checkDenseM3Batch xs = true) :
-    ∀ L ∈ xs.map Prod.fst, L ∈ Kepler.Assembly.tameArchiveLists →
+    ∀ L ∈ xs.map Prod.fst, ∀ (hL' : GoodList L), GoodListNodesTl L hL' →
       ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
         Kepler.Assembly.FanHypermapIsoList V hfan L → ¬Kepler.Assembly.Contravening V := by
-  intro L hLm hArch
+  intro L hLm hL' hnodes
   obtain ⟨⟨faces, p, rows⟩, hmem, rfl⟩ := List.mem_map.mp hLm
-  exact not_contravening_of_checkDenseTree hlpineq hmain hArch (.leaf false p rows)
+  exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes (.leaf false p rows)
     (checkDenseM3Batch_mem xs hchk (faces, p, rows) hmem)
 
 end Kepler.Text.LP.DenseCore

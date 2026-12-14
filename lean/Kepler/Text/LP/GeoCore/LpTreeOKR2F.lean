@@ -235,14 +235,14 @@ structure LpGeoState where
 namespace LpGeoState
 
 /-- Construct the root `LpGeoState` from `Contravening V` + `FanHypermapIsoList`
-for any archive graph `L ∈ tameArchiveLists`. -/
+for any `GoodList` graph `L` with `GoodListNodesTl L hL'`. -/
 theorem exists_of_root (hmain : lp_main_estimate)
     {V : Set V3} {hfan : FAN 0 V (ESTD V)} {L : fgraph ℕ}
-    (hL : L ∈ Kepler.Assembly.tameArchiveLists)
+    (hL' : Kepler.Assembly.GoodList L)
+    (hnodes : GoodListNodesTl L hL')
     (hiso : Kepler.Assembly.FanHypermapIsoList V hfan L)
     (hc : Kepler.Assembly.Contravening V) :
     ∃ st : LpGeoState, st.ctx.gdata = ⟨L⟩ ∧ st.std = true := by
-  obtain ⟨hL', hnodes⟩ := Kepler.Text.LP.GeoCore.Nodes.goodListNodesArchiveAll L hL
   obtain ⟨_, g, h, hlpfan, _, hnodes', hgBij, hcomm, hbijH, hgdec, hiff, _, _, _⟩ :=
     Kepler.Text.LP.GeoCore.Iso.contraveningLpCondOfFanIso hc hnodes hiso
   let ctx : LpGeoCtx :=
@@ -714,20 +714,22 @@ def LpArchiveCertifiedGeo (_hlpineq : LpIneqs) (_hmain : lp_main_estimate) : Pro
       TreeOKGeo step cg ⟨L⟩ (fun st => st.std = true) t
 
 /-- **Per-graph refutation from `TreeOKGeo`**: proves `¬Contravening V` for a
-single archive graph `L ∈ tameArchiveLists` directly from its `TreeOKGeo` tree! -/
+single `GoodList` graph `L` with `GoodListNodesTl L hL'` directly from its `TreeOKGeo` tree! -/
 theorem not_contravening_of_treeOKGeo (hmain : lp_main_estimate)
-    {L : fgraph ℕ} (hL : L ∈ Kepler.Assembly.tameArchiveLists)
+    {L : fgraph ℕ} (hL' : Kepler.Assembly.GoodList L) (hnodes : GoodListNodesTl L hL')
     {step cg t} (htree : TreeOKGeo step cg ⟨L⟩ (fun st => st.std = true) t) :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
       Kepler.Assembly.FanHypermapIsoList V hfan L → ¬Kepler.Assembly.Contravening V := by
   intro V hfan hiso hc
-  obtain ⟨st, hgd, hstd⟩ := LpGeoState.exists_of_root hmain hL hiso hc
+  obtain ⟨st, hgd, hstd⟩ := LpGeoState.exists_of_root hmain hL' hnodes hiso hc
   exact treeWalkGeo step cg htree st hgd hstd
 
 /-- **Unified M4 Global Cover Bridge (`lpCoverBridgeGeo`)**:
 closes the EXACT frozen `Kepler.Assembly.lpArchiveCertificatesDebt` statement
-byte-for-byte with ZERO DEF-FIX, consuming ONLY `LpArchiveCertifiedGeo`! -/
+byte-for-byte with ZERO DEF-FIX, consuming `LpArchiveCertifiedGeo` + `hnodesAll`! -/
 theorem lpCoverBridgeGeo
+    (hnodesAll : ∀ L ∈ Kepler.Assembly.tameArchiveLists,
+      ∃ hL : Kepler.Assembly.GoodList L, GoodListNodesTl L hL)
     (hcert : ∀ (hlpineq : LpIneqs) (hmain : lp_main_estimate),
       LpArchiveCertifiedGeo hlpineq hmain)
     (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
@@ -736,11 +738,14 @@ theorem lpCoverBridgeGeo
       Kepler.Assembly.FanHypermapIsoList V hfan L →
       ¬Kepler.Assembly.Contravening V := by
   intro V hfan L hL hiso hc
+  obtain ⟨hL', hnodes⟩ := hnodesAll L hL
   obtain ⟨t, step, cg, htree⟩ := hcert hlpineq hmain L hL
-  exact not_contravening_of_treeOKGeo hmain hL htree V hfan hiso hc
+  exact not_contravening_of_treeOKGeo hmain hL' hnodes htree V hfan hiso hc
 
 /-- Direct 1-line M4 wiring alias matching `lpArchiveCertificates_of_coverR2G`. -/
 theorem lpArchiveCertificates_of_coverGeo
+    (hnodesAll : ∀ L ∈ Kepler.Assembly.tameArchiveLists,
+      ∃ hL : Kepler.Assembly.GoodList L, GoodListNodesTl L hL)
     (hcert : ∀ (hlpineq : LpIneqs) (hmain : lp_main_estimate),
       LpArchiveCertifiedGeo hlpineq hmain)
     (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
@@ -748,7 +753,7 @@ theorem lpArchiveCertificates_of_coverGeo
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
       ¬Kepler.Assembly.Contravening V :=
-  lpCoverBridgeGeo hcert hlpineq hmain
+  lpCoverBridgeGeo hnodesAll hcert hlpineq hmain
 
 /-- Upward compatibility: any M3 `LpArchiveCertifiedR2` feeds `LpArchiveCertifiedGeo`! -/
 theorem lpArchiveCertifiedGeo_of_R2 (h : LpArchiveCertifiedR2)

@@ -19,12 +19,9 @@
 
   Main results:
   * `ModelSatR.toRowSatXR` — via `RealEmit.rowValidOfReal` for all `3 ≤ p ≤ 7`.
-  * `LpGeoCoreR_closed : LpGeoCoreR` — **unconditional** archive-level closure
-    at the single unperturbed geometric point `lpGeoPoint` for all 19,715 tame
-    archive graphs!
-  * `lpCoverBridgeR` / `lpArchiveCertificates_of_coverR` — fills the frozen
+  * `lpCoverBridgeR` — fills the frozen
     `Kepler.Assembly.lpArchiveCertificatesDebt` signature byte-for-byte once
-    `LpArchiveCertifiedR` (WO-3) is supplied.
+    `LpGeoCoreR` and `LpArchiveCertifiedR` are supplied.
 
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
@@ -172,22 +169,6 @@ def LpGeoCoreR : Prop :=
       Kepler.Assembly.Contravening V →
       ∃ P : LpPointX, NonnegX P ∧ ModelSatR ⟨L⟩ true P ∧ MainSatX ⟨L⟩ P
 
-/-- **UNCONDITIONAL ARCHIVE CLOSURE OF `LpGeoCoreR`**:
-Proved for ALL 19,715 tame archive graphs at the single unperturbed geometric
-point `lpGeoPoint`, consuming ONLY `Kepler.Assembly.LpIneqs` and `lp_main_estimate`! -/
-theorem LpGeoCoreR_closed : LpGeoCoreR := by
-  intro hlpineq hmain V hfan L hL hiso hc
-  obtain ⟨hL', hnodes⟩ := Kepler.Text.LP.GeoCore.Nodes.goodListNodesArchiveAll L hL
-  obtain ⟨_, g, h, hlpfan, _, hnodes', hgBij, hcomm, hbijH, hgdec, hiff, _, _, _⟩ :=
-    Kepler.Text.LP.GeoCore.Iso.contraveningLpCondOfFanIso hc hnodes hiso
-  let ctx : LpGeoCtx :=
-    { V := V, E := ESTD V, hfan := hfan, L := L, hL := hL', hnodes := hnodes',
-      g := g, h := h, hlpfan := hlpfan, hgBij := hgBij, hcomm := hcomm,
-      hbijH := hbijH, hgdec := hgdec, hiff := hiff }
-  have hVfin : V.Finite := hlpfan.1.2.2.1.1
-  exact ⟨ctx.P, ctx.nonnegP, modelSatR_of_ctx ctx rfl hc hlpineq hmain,
-    mainSatX_of_contravening g h hbijH hVfin hc⟩
-
 /-- **R-version Archive Certificate (`LpArchiveCertifiedR`)** (WO-3 target). -/
 def LpArchiveCertifiedR : Prop :=
   ∀ L ∈ Kepler.Assembly.tameArchiveLists,
@@ -209,23 +190,10 @@ theorem lpCoverBridgeR (hgeo : LpGeoCoreR) (hcert : LpArchiveCertifiedR)
   obtain ⟨t, bc, cg, htree⟩ := hcert L hL
   exact treeWalkR bc cg htree P hP0 hMs hMn
 
-/-- **Direct wiring shape**: once WO-3 supplies `hcert : LpArchiveCertifiedR`,
-`lpArchiveCertificates_of_coverR hcert hlpineq hmain` closes
-`Kepler.Assembly.lpArchiveCertificatesDebt` (`Assembly.lean:222`) in 1 line! -/
-theorem lpArchiveCertificates_of_coverR (hcert : LpArchiveCertifiedR)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
-    ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
-      L ∈ Kepler.Assembly.tameArchiveLists →
-      Kepler.Assembly.FanHypermapIsoList V hfan L →
-      ¬Kepler.Assembly.Contravening V :=
-  lpCoverBridgeR LpGeoCoreR_closed hcert hlpineq hmain
-
 #print axioms ModelSatR.toRowSatXR
 #print axioms ModelSatR.hpre
 #print axioms modelSatR_of_ctx
 #print axioms treeWalkR
-#print axioms LpGeoCoreR_closed
 #print axioms lpCoverBridgeR
-#print axioms lpArchiveCertificates_of_coverR
 
 end Kepler.Text.LP.GeoCore.ModelR

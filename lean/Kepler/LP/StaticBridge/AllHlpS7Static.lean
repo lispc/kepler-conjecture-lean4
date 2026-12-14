@@ -10,6 +10,7 @@
   ZERO `admit`, ZERO `axiom`, ZERO `native_decide`.
 -/
 import Kepler.LP.StaticBridge.S7FilterFgraph
+import Kepler.LP.StaticBridge.LpNodesS7
 import Kepler.Text.LP.DenseCore.SoundGeo
 import Kepler.Text.LP.DenseCore.Fleet.S7CoverCheck
 import Kepler.Text.LP.DenseCore.Fleet.Waves.WM3_00Sound
@@ -38,21 +39,21 @@ theorem lpArchiveCertificatesTightS7Static (hlpineq : LpIneqs) (hmain : lp_main_
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)) (L : fgraph ℕ),
       L ∈ tameArchiveListsS7 → FanHypermapIsoList V hfan L → ¬Kepler.Assembly.Contravening V := by
   intro V hfan L hL hiso
-  have hArch : L ∈ Kepler.Assembly.tameArchiveLists := (List.mem_filter.mp hL).1
+  obtain ⟨hL', hnodes⟩ := goodListNodesArchiveS7 L hL
   rcases tameArchiveListsS7_mem_fleets L hL with h | h | h
   · exact by
       simp only [Kepler.Text.LP.DenseCore.Fleet.S7ListsA.m3All, List.mem_append, or_assoc] at h
       rcases h with hw0 | hw1 | hw2
-      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM3_00Sound.sound hlpineq hmain L hw0 hArch V hfan hiso
-      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM3_01Sound.sound hlpineq hmain L hw1 hArch V hfan hiso
-      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM3_02Sound.sound hlpineq hmain L hw2 hArch V hfan hiso
+      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM3_00Sound.sound hlpineq hmain L hw0 hL' hnodes V hfan hiso
+      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM3_01Sound.sound hlpineq hmain L hw1 hL' hnodes V hfan hiso
+      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM3_02Sound.sound hlpineq hmain L hw2 hL' hnodes V hfan hiso
   · exact by
       simp only [Kepler.Text.LP.DenseCore.Fleet.S7ListsB.m25All, List.mem_append, or_assoc] at h
       rcases h with hw0 | hw1 | hw2 | hw3
-      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_00Sound.sound hlpineq hmain L hw0 hArch V hfan hiso
-      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_01Sound.sound hlpineq hmain L hw1 hArch V hfan hiso
-      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_02Sound.sound hlpineq hmain L hw2 hArch V hfan hiso
-      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_03Sound.sound hlpineq hmain L hw3 hArch V hfan hiso
-  · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WMx_00Sound.sound hlpineq hmain L h hArch V hfan hiso
+      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_00Sound.sound hlpineq hmain L hw0 hL' hnodes V hfan hiso
+      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_01Sound.sound hlpineq hmain L hw1 hL' hnodes V hfan hiso
+      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_02Sound.sound hlpineq hmain L hw2 hL' hnodes V hfan hiso
+      · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_03Sound.sound hlpineq hmain L hw3 hL' hnodes V hfan hiso
+  · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WMx_00Sound.sound hlpineq hmain L h hL' hnodes V hfan hiso
 
 end Kepler.LP.StaticBridge

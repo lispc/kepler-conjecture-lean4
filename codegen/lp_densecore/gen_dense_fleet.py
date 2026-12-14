@@ -2403,7 +2403,7 @@ end Kepler.Text.LP.DenseCore.Fleet.S7CoverCheck
         rcases_vars = " | ".join(f"h{k}" for k in range(len(seg)))
         rcases_arms = "\n".join(
             f"  · exact not_contravening_of_checkDenseM3Batch hlpineq hmain "
-            f"Kepler.Text.LP.DenseCore.Fleet.{nm}.batch Kepler.Text.LP.DenseCore.Fleet.{nm}.ok L h{k} hArch"
+            f"Kepler.Text.LP.DenseCore.Fleet.{nm}.batch Kepler.Text.LP.DenseCore.Fleet.{nm}.ok L h{k} hL' hnodes"
             for k, (nm, _) in enumerate(seg)
         )
         wbody = "\n".join(imps) + f"""
@@ -2413,13 +2413,13 @@ set_option maxHeartbeats 2000000
 namespace Kepler.Text.LP.DenseCore.Fleet.Waves.{wnm}
 
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Text.TameLp
-open Kepler.Assembly (LpIneqs)
+open Kepler.Assembly (LpIneqs GoodList)
 open Kepler.Graphs (fgraph)
 open Kepler.Text.LP.DenseCore
 
 theorem sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     (L : fgraph ℕ) (hL : L ∈ Kepler.Text.LP.DenseCore.Fleet.S7ListsA.wM3_{wi:02d})
-    (hArch : L ∈ Kepler.Assembly.tameArchiveLists) :
+    (hL' : GoodList L) (hnodes : GoodListNodesTl L hL') :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
       Kepler.Assembly.FanHypermapIsoList V hfan L → ¬Kepler.Assembly.Contravening V := by
   rw [← Kepler.Text.LP.DenseCore.Fleet.{eq_mod}.graphs_eq] at hL
@@ -2454,13 +2454,13 @@ end Kepler.Text.LP.DenseCore.Fleet.Waves.{wnm}
                     gn, _ = glist[0]
                     arms.append(
                         f"  · simp only [Kepler.Text.LP.DenseCore.Fleet.{nm}.graphs, List.mem_singleton] at h{k}; subst h{k}\n"
-                        f"    exact not_contravening_of_checkDenseTree hlpineq hmain hArch "
+                        f"    exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes "
                         f"Kepler.Text.LP.DenseCore.Fleet.{nm}.cert_{gn} Kepler.Text.LP.DenseCore.Fleet.{nm}.ok_{gn}"
                     )
                 else:
                     sub_vars = " | ".join("rfl" for _ in glist)
                     sub_arms = "\n".join(
-                        f"    · exact not_contravening_of_checkDenseTree hlpineq hmain hArch "
+                        f"    · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes "
                         f"Kepler.Text.LP.DenseCore.Fleet.{nm}.cert_{gn} Kepler.Text.LP.DenseCore.Fleet.{nm}.ok_{gn}"
                         for gn, _ in glist
                     )
@@ -2484,13 +2484,13 @@ set_option maxHeartbeats 2000000
 namespace Kepler.Text.LP.DenseCore.Fleet.Waves.{wnm}
 
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Text.TameLp
-open Kepler.Assembly (LpIneqs)
+open Kepler.Assembly (LpIneqs GoodList)
 open Kepler.Graphs (fgraph)
 open Kepler.Text.LP.DenseCore
 
 theorem sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     (L : fgraph ℕ) (hL : L ∈ Kepler.Text.LP.DenseCore.Fleet.{list_mod}.{list_nm})
-    (hArch : L ∈ Kepler.Assembly.tameArchiveLists) :
+    (hL' : GoodList L) (hnodes : GoodListNodesTl L hL') :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
       Kepler.Assembly.FanHypermapIsoList V hfan L → ¬Kepler.Assembly.Contravening V := by
 {rc_block}
