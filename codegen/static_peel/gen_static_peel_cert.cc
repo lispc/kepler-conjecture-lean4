@@ -109,25 +109,25 @@ static int s7V(int t, int q, int r5, int r6) {
     return 2058 * q + 4819 * r5 + 7120 * r6;
 }
 
-// Exact mirror of `Checker.lean`'s `minVertexWeight`!
-static int min_vertex_weight(int maxFace, int t, int q, int r5, int r6, int hOcc, bool noMoreQuads) {
+// Exact mirror of `CheckerS7.lean`'s `minVertexWeightS7` (and `Checker.lean` for tri/quad)!
+static int eff_split_max_face_s7(int maxFace, int fsq) {
+    if (maxFace >= 4 && fsq + 2058 >= TGT) return 3;
+    if (maxFace >= 5 && fsq + 4819 >= TGT) return 4;
+    if (maxFace >= 6 && fsq + 7120 >= TGT) return 5;
+    return maxFace;
+}
+
+static int min_vertex_weight(int effMaxFace, int t, int q, int r5, int r6, int hOcc) {
     int deg0 = t + q + r5 + r6;
     if (deg0 + hOcc > 7) return TGT;
+    if (r5 + r6 > 0 && deg0 + hOcc > 6) return TGT;
     if (hOcc == 0) return s7V(t, q, r5, r6);
     int minDeg = deg0 + hOcc;
     int best = TGT;
-    if (noMoreQuads) {
-        for (int t2 = t; t2 + q + r5 + r6 <= 7; ++t2) {
-            int d = t2 + q + r5 + r6;
-            if (d >= 3 && d <= 7 && d >= minDeg)
-                best = min(best, s7V(t2, q, r5, r6));
-        }
-        return best;
-    }
-    int qMax = (maxFace >= 4) ? 7 : q;
-    int r5Max = (maxFace >= 5) ? 3 : r5;
-    int r6Max = (maxFace >= 6) ? 2 : r6;
-    if (r6 > r6Max) return TGT;
+    int qMax = (effMaxFace >= 4) ? 7 : q;
+    int r5Max = (effMaxFace >= 5) ? 3 : r5;
+    int r6Max = (effMaxFace >= 6) ? 2 : r6;
+    if (r6 > r6Max || r5 > r5Max) return TGT;
     for (int r62 = r6; r62 <= r6Max && t + q + r5 + r62 <= 7; ++r62)
         for (int r52 = r5; r52 <= r5Max && t + q + r52 + r62 <= 7; ++r52)
             for (int q2 = q; q2 <= qMax && t + q2 + r52 + r62 <= 7; ++q2)
@@ -186,31 +186,68 @@ static VStats compute_stats(const PeelState& P, int maxFace) {
     }
     for (const auto& h : P.holes)
         for (int v : h) st.hOcc[v]++;
+    int effMaxF = eff_split_max_face_s7(maxFace, st.fsq);
     for (int v = 0; v < P.nv; ++v) {
         st.placedFS[v] = 2058 * st.q[v] + 4819 * st.r5[v] + 7120 * st.r6[v];
-        st.minW[v] = min_vertex_weight(maxFace, st.t[v], st.q[v], st.r5[v], st.r6[v], st.hOcc[v], st.noMoreQuads);
+        st.minW[v] = min_vertex_weight(effMaxF, st.t[v], st.q[v], st.r5[v], st.r6[v], st.hOcc[v]);
     }
     return st;
 }
 
-static bool verify_farkas(const PeelState& P, const VStats& st, int D, const vector<pair<int, uint64_t>>& duals) {
+struct DualEntry {
+    int kind; // 0 = all faces + holes, 1 = tri only (closed v), 2 = tq only (closed v)
+    int v;
+    uint64_t y;
+};
+
+static int tri_excess_s7(int t, int q, int r5, int r6) {
+    int r = r5 + r6;
+    if (t == 5 && q == 0 && r == 1) return 6295;
+    if (t == 2 && q == 0 && r == 1) return 1734;
+    if (t == 4 && q == 0 && r == 1) return 535;
+    return 0;
+}
+
+static int tq_excess_s7(int t, int q, int r5, int r6) {
+    int r = r5 + r6;
+    if (t == 3 && q == 1 && r == 1) return 3164;
+    if (t == 2 && q == 2 && r == 1) return 7667;
+    if (t == 2 && q == 1 && r == 2) return 2664;
+    return 0;
+}
+
+static bool verify_farkas(const PeelState& P, const VStats& st, int D, const vector<DualEntry>& duals) {
     if (D <= 0) return false;
     uint64_t rhs = 0;
-    for (auto [v, y] : duals) {
-        if (v < 0 || v >= P.nv) return false;
-        rhs += y * (uint64_t)st.minW[v];
+    for (const auto& de : duals) {
+        if (de.v < 0 || de.v >= P.nv) return false;
+        if (de.kind == 0) {
+            rhs += de.y * (uint64_t)st.minW[de.v];
+        } else if (de.kind == 1) {
+            if (st.hOcc[de.v] != 0) return false;
+            rhs += de.y * (uint64_t)tri_excess_s7(st.t[de.v], st.q[de.v], st.r5[de.v], st.r6[de.v]);
+        } else if (de.kind == 2) {
+            if (st.hOcc[de.v] != 0) return false;
+            rhs += de.y * (uint64_t)tq_excess_s7(st.t[de.v], st.q[de.v], st.r5[de.v], st.r6[de.v]);
+        } else return false;
     }
     for (const auto& f : P.finals) {
+        int flen = (int)f.size();
         uint64_t cs = 0;
-        for (auto [v, y] : duals)
-            if (find(f.begin(), f.end(), v) != f.end()) cs += y;
+        for (const auto& de : duals) {
+            if (de.kind == 1 && flen != 3) continue;
+            if (de.kind == 2 && flen > 4) continue;
+            if (find(f.begin(), f.end(), de.v) != f.end()) cs += de.y;
+        }
         if (cs > (uint64_t)D) return false;
-        rhs += ((uint64_t)D - cs) * (uint64_t)faceW((int)f.size());
+        rhs += ((uint64_t)D - cs) * (uint64_t)faceW(flen);
     }
     for (const auto& h : P.holes) {
         uint64_t cs = 0;
-        for (auto [v, y] : duals)
-            if (find(h.begin(), h.end(), v) != h.end()) cs += y;
+        for (const auto& de : duals) {
+            if (de.kind != 0) continue;
+            if (find(h.begin(), h.end(), de.v) != h.end()) cs += de.y;
+        }
         if (cs > (uint64_t)D) return false;
     }
     return rhs >= (uint64_t)TGT * (uint64_t)D;
@@ -261,7 +298,7 @@ static string try_prune_word(const PeelState& P, int maxFace, bool is_complete) 
     });
     uint32_t uf = 0, uh = 0, mask = 0;
     int is_sum = st.fsq;
-    vector<pair<int, uint64_t>> is_duals;
+    vector<DualEntry> is_duals;
     for (int i = 0; i < P.nv; ++i) {
         int v = order[i];
         int add = st.minW[v] - st.placedFS[v];
@@ -270,7 +307,7 @@ static string try_prune_word(const PeelState& P, int maxFace, bool is_complete) 
             uf |= fmask[v]; uh |= hmask[v];
             is_sum += add;
             mask |= (1u << v);
-            is_duals.push_back({v, 1});
+            is_duals.push_back({0, v, 1});
             if (is_sum >= TGT) {
                 assert(verify_farkas(P, st, 1, is_duals));
                 return to_string(3 + 8 * (uint64_t)mask);
@@ -281,28 +318,63 @@ static string try_prune_word(const PeelState& P, int maxFace, bool is_complete) 
     int nclosed = 0;
     long long sum_add = 0;
     for (int v = 0; v < P.nv; ++v) {
-        if (st.hOcc[v] == 0) nclosed++;
+        if (st.hOcc[v] == 0) {
+            nclosed++;
+            int te = tri_excess_s7(st.t[v], st.q[v], st.r5[v], st.r6[v]);
+            if (te > 0) sum_add += te;
+            int tqe = tq_excess_s7(st.t[v], st.q[v], st.r5[v], st.r6[v]);
+            if (tqe > 2058 * st.q[v]) sum_add += (tqe - 2058 * st.q[v]);
+        }
         if (st.minW[v] > st.placedFS[v]) sum_add += (st.minW[v] - st.placedFS[v]);
     }
     if (!is_complete && (nclosed == 0 || st.fsq + sum_add < TGT)) return "";
 
-    // 6. Full Unified Open-Hole + Closed-Vertex Farkas LP via GLPK!
+    // 6. Full Unified Open-Hole + Closed-Vertex (All + Tri + TQ) Farkas LP via GLPK!
     int nf = (int)P.finals.size(), nh = (int)P.holes.size();
+    vector<int> row_kind;
     vector<int> row_v;
     vector<vector<int>> row_cols;
     vector<int> row_rhs;
     for (int v = 0; v < P.nv; ++v) {
-        if (st.minW[v] <= st.placedFS[v]) continue;
-        vector<int> cols;
-        for (int fi = 0; fi < nf; ++fi)
-            if (find(P.finals[fi].begin(), P.finals[fi].end(), v) != P.finals[fi].end())
-                cols.push_back(fi);
-        for (int hi = 0; hi < nh; ++hi)
-            if (find(P.holes[hi].begin(), P.holes[hi].end(), v) != P.holes[hi].end())
-                cols.push_back(nf + hi);
-        row_v.push_back(v);
-        row_cols.push_back(std::move(cols));
-        row_rhs.push_back(st.minW[v]);
+        if (st.minW[v] > st.placedFS[v]) {
+            vector<int> cols;
+            for (int fi = 0; fi < nf; ++fi)
+                if (find(P.finals[fi].begin(), P.finals[fi].end(), v) != P.finals[fi].end())
+                    cols.push_back(fi);
+            for (int hi = 0; hi < nh; ++hi)
+                if (find(P.holes[hi].begin(), P.holes[hi].end(), v) != P.holes[hi].end())
+                    cols.push_back(nf + hi);
+            row_kind.push_back(0);
+            row_v.push_back(v);
+            row_cols.push_back(std::move(cols));
+            row_rhs.push_back(st.minW[v]);
+        }
+        if (maxFace >= 5 && st.hOcc[v] == 0 && (st.r5[v] + st.r6[v] > 0)) {
+            int te = tri_excess_s7(st.t[v], st.q[v], st.r5[v], st.r6[v]);
+            if (te > 0) {
+                vector<int> cols;
+                for (int fi = 0; fi < nf; ++fi)
+                    if (P.finals[fi].size() == 3 &&
+                        find(P.finals[fi].begin(), P.finals[fi].end(), v) != P.finals[fi].end())
+                        cols.push_back(fi);
+                row_kind.push_back(1);
+                row_v.push_back(v);
+                row_cols.push_back(std::move(cols));
+                row_rhs.push_back(te);
+            }
+            int tqe = tq_excess_s7(st.t[v], st.q[v], st.r5[v], st.r6[v]);
+            if (tqe > 0) {
+                vector<int> cols;
+                for (int fi = 0; fi < nf; ++fi)
+                    if (P.finals[fi].size() <= 4 &&
+                        find(P.finals[fi].begin(), P.finals[fi].end(), v) != P.finals[fi].end())
+                        cols.push_back(fi);
+                row_kind.push_back(2);
+                row_v.push_back(v);
+                row_cols.push_back(std::move(cols));
+                row_rhs.push_back(tqe);
+            }
+        }
     }
     if (row_v.empty()) return "";
 
@@ -352,42 +424,54 @@ static string try_prune_word(const PeelState& P, int maxFace, bool is_complete) 
     // Try exact rational scaling `D` from smallest to largest!
     static const int cand_D[] = {1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60, 120, 360, 1000, 10000, 100000, 1000000};
     for (int D : cand_D) {
-        vector<pair<int, uint64_t>> duals;
+        vector<DualEntry> duals;
         for (size_t ri = 0; ri < row_v.size(); ++ri) {
             uint64_t y = (uint64_t)llround(rdual[ri] * D);
-            if (y > 0) duals.push_back({row_v[ri], y});
+            if (y > 0) duals.push_back({row_kind[ri], row_v[ri], y});
         }
         // If column overflow due to rounding, floor instead of round:
         if (!verify_farkas(P, st, D, duals)) {
             duals.clear();
             for (size_t ri = 0; ri < row_v.size(); ++ri) {
                 uint64_t y = (uint64_t)floor(rdual[ri] * D + 1e-12);
-                if (y > 0) duals.push_back({row_v[ri], y});
+                if (y > 0) duals.push_back({row_kind[ri], row_v[ri], y});
             }
         }
         if (verify_farkas(P, st, D, duals)) {
-            // Pack as tag 3 (D=1 unit), tag 4 (D<64, all y<256), or tag 5 (large)!
+            // Pack as tag 3 (D=1 unit, all kind=0), tag 4 (D<64, all y<256), or tag 5 (large)!
             bool all_unit = (D == 1);
             bool all_small = (D < 64);
-            for (auto [v, y] : duals) {
-                if (y != 1) all_unit = false;
-                if (y >= 256) all_small = false;
+            for (const auto& de : duals) {
+                if (de.y != 1 || de.kind != 0) all_unit = false;
+                if (de.y >= 256) all_small = false;
             }
             if (all_unit) {
                 uint64_t m = 0;
-                for (auto [v, y] : duals) m |= (1ULL << v);
+                for (const auto& de : duals) m |= (1ULL << de.v);
                 return to_string(3 + 8 * m);
             } else if (all_small) {
                 vector<pair<uint64_t, uint64_t>> flds;
                 flds.push_back({4, 8});
                 flds.push_back({(uint64_t)D, 64});
-                for (auto [v, y] : duals) flds.push_back({(uint64_t)v + 16ULL * y, 4096});
+                if (maxFace >= 5) {
+                    for (const auto& de : duals)
+                        flds.push_back({(uint64_t)de.v + 16ULL * (uint64_t)de.kind + 64ULL * de.y, 16384ULL});
+                } else {
+                    for (const auto& de : duals)
+                        flds.push_back({(uint64_t)de.v + 16ULL * de.y, 4096ULL});
+                }
                 return pack_fields(flds).to_dec();
             } else {
                 vector<pair<uint64_t, uint64_t>> flds;
                 flds.push_back({5, 8});
                 flds.push_back({(uint64_t)D, 4294967296ULL});
-                for (auto [v, y] : duals) flds.push_back({(uint64_t)v + 16ULL * y, 68719476736ULL});
+                if (maxFace >= 5) {
+                    for (const auto& de : duals)
+                        flds.push_back({(uint64_t)de.v + 16ULL * (uint64_t)de.kind + 64ULL * de.y, 274877906944ULL});
+                } else {
+                    for (const auto& de : duals)
+                        flds.push_back({(uint64_t)de.v + 16ULL * de.y, 68719476736ULL});
+                }
                 return pack_fields(flds).to_dec();
             }
         }
@@ -681,10 +765,33 @@ static vector<vector<vector<int>>> parse_archive_lean(const string& path) {
     return arch;
 }
 
-// ---- Heuristic Dart Selector (matches `bench_routeB2_v2.cc`) ----
-static pair<int, int> choose_hole_rot(const PeelState& P) {
-    int deg[16] = {0};
-    for (const auto& f : P.finals) for (int v : f) deg[v]++;
+// ---- Heuristic Dart Selector ----
+// For `maxFace <= 4` (`Tri`/`Quad`), uses the exact `minH -> maxDeg -> minHoleLen` heuristic.
+// For `maxFace >= 5` (`Pent`/`Hex`), uses `H2` (`minHoleLen -> maxExc -> maxDeg -> minH`),
+// which cuts `Hex S7` words 2.23x (3.16M -> 1.42M) and `Pent S7` words 1.69x (6.34M -> 3.75M)
+// with ZERO extra proof obligation (since `staticPeel_step` holds for ANY `(holeIdx, rot)`).
+static pair<int, int> choose_hole_rot(const PeelState& P, int maxFace = 4) {
+    int deg[16] = {0}, exc[16] = {0};
+    for (const auto& f : P.finals) {
+        int k = (int)f.size();
+        for (int v : f) { deg[v]++; if (k >= 5) exc[v]++; }
+    }
+    if (maxFace >= 5) {
+        int best_hi = 0, best_rot = 0, best_score = 1e9;
+        for (int hi = 0; hi < (int)P.holes.size(); ++hi) {
+            const auto& h = P.holes[hi];
+            int hm = (int)h.size();
+            for (int pos = 0; pos < hm; ++pos) {
+                int v0 = h[pos], v1 = h[(pos + 1) % hm];
+                int dmax = max(deg[v0], deg[v1]);
+                int dsum = deg[v0] + deg[v1];
+                int hsum = P.height[v0] + P.height[v1];
+                int sc = hm * 10000 - (exc[v0] + exc[v1]) * 1000 - dmax * 200 - dsum * 30 + hsum * 10;
+                if (sc < best_score) { best_score = sc; best_hi = hi; best_rot = pos; }
+            }
+        }
+        return {best_hi, best_rot};
+    }
     int best_hi = 0, best_rot = 0;
     int best_h = 999, best_deg = -1, best_hlen = 999;
     for (int hi = 0; hi < (int)P.holes.size(); ++hi) {
@@ -739,7 +846,7 @@ struct ArchEntry {
 };
 
 static inline int eff_split_max_face(int maxFace, const PeelState& P) {
-    return (maxFace >= 4 && P.face_sq_sum() + 2058 >= TGT) ? 3 : maxFace;
+    return eff_split_max_face_s7(maxFace, P.face_sq_sum());
 }
 
 // ---- 2-Pass Topological Sub-DAG Cutter (Strict Per-Theorem Word Cap -> Peak RSS <= 2.2 GiB!) ----
@@ -797,7 +904,7 @@ struct Pass1Graph {
         }
         dag_nodes++;
         nodes[id].is_split = true;
-        auto [hi, rot] = choose_hole_rot(P);
+        auto [hi, rot] = choose_hole_rot(P, maxFace);
         nodes[id].hi = hi;
         nodes[id].rot = rot;
         int effMaxF = eff_split_max_face(maxFace, P);
@@ -953,7 +1060,7 @@ struct SubDagEmitter {
                 vector<pair<uint64_t, uint64_t>> flds;
                 flds.push_back({7, 8});
                 flds.push_back({mir ? 1ULL : 0ULL, 2});
-                flds.push_back({(uint64_t)ae.idx, 4096});
+                flds.push_back({(uint64_t)ae.idx, (maxFace >= 5) ? 16384ULL : 4096ULL});
                 for (int v : perm) flds.push_back({(uint64_t)v, 16});
                 for (int f : fmF) flds.push_back({(uint64_t)f, 32});
                 pwords.push_back({0, pack_fields(flds).to_dec()});
@@ -997,7 +1104,7 @@ struct SubDagEmitter {
                 }
             }
             d_nodes++;
-            auto [hi, rot] = choose_hole_rot(P);
+            auto [hi, rot] = choose_hole_rot(P, maxFace);
             assert(hi < 16 && rot < 16);
             int lslot = next_local_slot++;
             PendingWord sw;
@@ -1115,7 +1222,8 @@ static void write_subdag_lean_files(const string& out_dir, const string& family,
     int nShards = (int)shardRanges.size();
     auto shardModName = [&](int si) {
         char buf[64];
-        if (nShards >= 100) snprintf(buf, sizeof(buf), "%sCertShard%03d", famCap.c_str(), si);
+        if (nShards >= 1000) snprintf(buf, sizeof(buf), "%sCertShard%04d", famCap.c_str(), si);
+        else if (nShards >= 100) snprintf(buf, sizeof(buf), "%sCertShard%03d", famCap.c_str(), si);
         else snprintf(buf, sizeof(buf), "%sCertShard%02d", famCap.c_str(), si);
         return string(buf);
     };
@@ -1132,15 +1240,24 @@ static void write_subdag_lean_files(const string& out_dir, const string& family,
         ofstream out(spath);
         out << "/-\n  Auto-generated zero-Mathlib StaticPeel certificate shard (`" << modStr << "`).\n";
         out << "  Generated by `codegen/static_peel/gen_static_peel_cert.cc`.\n-/\n";
-        out << "import Kepler.Graphs.StaticCert.Checker\n";
+        if (maxFace >= 5) {
+            out << "import Kepler.Graphs.StaticCert.CheckerS7\n";
+            out << "import Kepler.Graphs.StaticCert." << famCap << "CertArchTree\n";
+        } else {
+            out << "import Kepler.Graphs.StaticCert.Checker\n";
+        }
         for (int rf : neededRootFiles) {
             char rbuf[64];
             snprintf(rbuf, sizeof(rbuf), "%sCertRoots%02d", famCap.c_str(), rf);
             out << "import Kepler.Graphs.StaticCert." << rbuf << "\n";
         }
         out << "\nnamespace Kepler.Graphs.StaticCert." << famCap << "Cert\n";
-        out << "open Kepler.Graphs.StaticCert." << famCap << "Roots\n\n";
-        out << "set_option maxRecDepth 2000000\n\n";
+        out << "open Kepler.Graphs.StaticCert." << famCap << "Roots\n";
+        if (maxFace >= 5) {
+            out << "open Kepler.Graphs.StaticCert." << famCap << "ArchTree\n";
+        }
+        out << "\nset_option maxRecDepth 2000000\n\n";
+        string checkFn = (maxFace >= 5) ? "checkPackedStaticDagS7" : "checkPackedStaticDag";
         for (int i = lo; i < hi; ++i) {
             const auto& t = thms[i];
             out << "def seeds_" << i << " : List (Nat × PeelState) := [";
@@ -1158,7 +1275,7 @@ static void write_subdag_lean_files(const string& out_dir, const string& family,
             }
             out << "]\n";
             out << "set_option maxHeartbeats 0 in\n";
-            out << "theorem ok_" << i << " : checkPackedStaticDag " << maxFace << " "
+            out << "theorem ok_" << i << " : " << checkFn << " " << maxFace << " "
                 << archName << " " << archDepthName << " seeds_" << i << " r" << i
                 << " words_" << i << " = true := by decide +kernel\n\n";
         }
@@ -1182,7 +1299,12 @@ static void write_subdag_lean_files(const string& out_dir, const string& family,
         ofstream out(cpath);
         out << "/-\n  Auto-generated StaticPeel Soundness Chain (`" << modName << "`).\n";
         out << "  Generated by `codegen/static_peel/gen_static_peel_cert.cc`.\n-/\n";
-        out << "import Kepler.Graphs.StaticCert.Sound\n";
+        if (maxFace >= 5) {
+            out << "import Kepler.Graphs.StaticCert.SoundS7\n";
+            out << "import Kepler.Graphs.StaticCert." << famCap << "CertArchToList\n";
+        } else {
+            out << "import Kepler.Graphs.StaticCert.Sound\n";
+        }
         if (cb > 0) {
             string prevMod = famCap + "CertChain" + ((cb - 1) < 10 ? "0" : "") + to_string(cb - 1);
             out << "import Kepler.Graphs.StaticCert." << prevMod << "\n";
@@ -1191,26 +1313,40 @@ static void write_subdag_lean_files(const string& out_dir, const string& family,
             out << "import Kepler.Graphs.StaticCert." << shardModName(si) << "\n";
         }
         out << "\nnamespace Kepler.Graphs.StaticCert." << famCap << "Cert\n";
-        out << "open Kepler.Graphs.StaticCert." << famCap << "Roots\n\n";
-        string archList = (family == "tri") ? "Kepler.Graphs.TriData" : "Kepler.Graphs.QuadData";
-        string archThm = (family == "tri") ? "triArchTree_toList" : "quadArchTree_toList";
+        out << "open Kepler.Graphs.StaticCert." << famCap << "Roots\n";
+        if (maxFace >= 5) {
+            out << "open Kepler.Graphs.StaticCert." << famCap << "ArchTree\n";
+        }
+        out << "set_option maxRecDepth 8192\n\n";
+        string archList = (family == "tri") ? "Kepler.Graphs.TriData"
+                        : (family == "quad") ? "Kepler.Graphs.QuadData"
+                        : (family == "pent") ? "Kepler.Graphs.PentData"
+                        : "Kepler.Graphs.HexData";
+        string archThm = (family == "tri") ? "triArchTree_toList"
+                       : (family == "quad") ? "quadArchTree_toList"
+                       : (family == "pent") ? "pentArchTree_toList"
+                       : "hexArchTree_toList";
+        string certPred = (maxFace >= 5) ? "CertifiedS7" : "Certified";
+        string soundFn = (maxFace >= 5) ? "checkPackedStaticDagS7_sound_arch" : "checkPackedStaticDag_sound_arch";
+        string nilFn = (maxFace >= 5) ? "forall_seedsS7_nil" : "forall_seeds_nil";
+        string consFn = (maxFace >= 5) ? "forall_seedsS7_cons" : "forall_seeds_cons";
         for (int i = lo; i < hi; ++i) {
             const auto& t = thms[i];
-            out << "theorem cert_" << i << " : Certified " << maxFace << " " << archList << " r" << i
-                << " := checkPackedStaticDag_sound_arch " << archThm << " ";
+            out << "theorem cert_" << i << " : " << certPred << " " << maxFace << " " << archList << " r" << i
+                << " := " << soundFn << " " << archThm << " ";
             if (t.seeds.empty()) {
-                out << "forall_seeds_nil";
+                out << nilFn;
             } else {
                 for (size_t k = 0; k < t.seeds.size(); ++k) {
-                    out << "(forall_seeds_cons cert_" << t.seeds[k].second << " ";
+                    out << "(" << consFn << " cert_" << t.seeds[k].second << " ";
                 }
-                out << "forall_seeds_nil";
+                out << nilFn;
                 for (size_t k = 0; k < t.seeds.size(); ++k) out << ")";
             }
             out << " ok_" << i << "\n";
         }
         if (isLast) {
-            out << "\ntheorem certified_" << family << "_seed : Certified " << maxFace << " "
+            out << "\ntheorem certified_" << family << "_seed : " << certPred << " " << maxFace << " "
                 << archList << " (seedState " << maxFace << ") := cert_" << (M - 1) << "\n";
         }
         out << "\nend Kepler.Graphs.StaticCert." << famCap << "Cert\n";
@@ -1236,14 +1372,20 @@ int main(int argc, char** argv) {
         else if (a == "--min-hub-words" && i + 1 < argc) min_hub_words = atoi(argv[++i]);
         else if (a == "--dry-run") dry_run = true;
     }
-    if ((family != "tri" && family != "quad") || archive_path.empty() || (!dry_run && out_dir.empty())) {
-        fprintf(stderr, "Usage: %s --family tri|quad --archive <Tri|Quad.lean> --out-dir <dir> [--max-thm-words N] [--max-shard-words N] [--dry-run]\n", argv[0]);
+    if ((family != "tri" && family != "quad" && family != "pent" && family != "hex") || archive_path.empty() || (!dry_run && out_dir.empty())) {
+        fprintf(stderr, "Usage: %s --family tri|quad|pent|hex --archive <Tri|Quad|Pent|Hex.lean> --out-dir <dir> [--max-thm-words N] [--max-shard-words N] [--dry-run]\n", argv[0]);
         return 1;
     }
-    int maxFace = (family == "tri") ? 3 : 4;
-    string famCap = (family == "tri") ? "Tri" : "Quad";
-    string archName = (family == "tri") ? "triArchTree" : "quadArchTree";
-    string archDepthName = (family == "tri") ? "triArchDepth" : "quadArchDepth";
+    int maxFace = (family == "tri") ? 3 : (family == "quad") ? 4 : (family == "pent") ? 5 : 6;
+    string famCap = (family == "tri") ? "Tri" : (family == "quad") ? "Quad" : (family == "pent") ? "Pent" : "Hex";
+    string archName = (family == "tri") ? "triArchTree"
+                    : (family == "quad") ? "quadArchTree"
+                    : (family == "pent") ? "pentArchTree"
+                    : "hexArchTree";
+    string archDepthName = (family == "tri") ? "triArchDepth"
+                         : (family == "quad") ? "quadArchDepth"
+                         : (family == "pent") ? "pentArchDepth"
+                         : "hexArchDepth";
 
     auto t0 = chrono::steady_clock::now();
     auto rawArch = parse_archive_lean(archive_path);
