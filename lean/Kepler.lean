@@ -98,26 +98,7 @@ import Kepler.Interval.Cert
 import Kepler.Interval.CertDisj
 import Kepler.Graphs.ListAux
 import Kepler.Graphs.Rotation
-import Kepler.Graphs.Graph
-import Kepler.Graphs.Enumerator
-import Kepler.Graphs.FaceDivision
-import Kepler.Graphs.Plane
-import Kepler.Graphs.Plane1
-import Kepler.Graphs.Tame
-import Kepler.Graphs.Generator
-import Kepler.Graphs.TameEnum
-import Kepler.Graphs.Sanity
--- The full Phase 2 cert chain (Cert*/CertShards/TameClassification) lives under
--- `Kepler.Graphs`; import it so the default target covers G2 end to end
--- (otherwise `lake build` / `make reprove` silently skips the shard files).
-import Kepler.Graphs
--- Phase 5: 文字证明移植 —— hypermap 核心定义层
-import Kepler.Text.Hypermap
-import Kepler.Text.HypermapConcl
-
--- TameSpine island (wave 1): 最小根集入宇宙（T72 近线性链 + T57 悬空支 +
--- TameOpposite1），传递带入全部 75 岛文件/899 公开声明。
--- 车道 tamespine-wire-w1；与 w6align 的 LP.W6Align import（头部区）零 hunk 冲突。
-import Kepler.Text.TameSpine.TameList72
-import Kepler.Text.TameSpine.TameList57
-import Kepler.Text.TameSpine.TameOpposite1
+-- Phase 2 (Route B2 StaticPeel): pure-kernel static planar graph classification
+-- replacing legacy Bauer-Nipkow PlaneGraphs, ProdCert/*IsoCert, Hypermap.Part02, and TameSpine.
+import Kepler.Text.Hypermap.Part01
+import Kepler.Graphs.StaticPeel.StaticCapstoneBridge
