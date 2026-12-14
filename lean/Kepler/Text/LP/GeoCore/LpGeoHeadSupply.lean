@@ -15,7 +15,8 @@
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Text.LP.GeoCore.LpGraphIsoBridge
-import Kepler.Text.TameLpPerimeter
+import Kepler.Text.Local.PolarPerimeter
+import Kepler.Text.Local.FullySurroundedSlice
 
 set_option maxHeartbeats 2000000
 
@@ -263,6 +264,30 @@ theorem lpFanFace_mem_faceSet (ctx : LpGeoCtx) {i : Nat} (hi : i ∈ faceIdx ctx
     exact ⟨Kepler.Assembly.listPairs ctx.L[i], List.mem_map_of_mem hl_mem, hrep_in_lp⟩
   exact ⟨ctx.g (repDart ctx.gdata i), ctx.g_mem_dartsTl hrep_L, rfl⟩
 
+/-- Direct standard-three `PerimeterBound` from `FAN_PERIMETER_LE_2PI` + `p21_hL_of_fullySurrounded`
+(replaces obsolete `Kepler.Text.TameLpPerimeter.fully_surrounded_perimeter_bound'`). -/
+theorem fully_surrounded_perimeter_bound_direct (V : Set V3) (E : Set (Set V3))
+    (hfan : FAN 0 V E) (hsurr : FullySurrounded V E) :
+    PerimeterBound V E hfan := by
+  intro f hf
+  obtain ⟨d, hd, rfl⟩ := p20_face_representation (hypermapOfFanTl V E hfan) hf
+  have hcl := p21_hL_of_fullySurrounded hfan hsurr d hd
+  have hhedge : ∀ v ∈ vPrime_p2 V ((hypermapOfFanTl V E hfan).face d),
+      ∃ w, {v, w} ∈ ePrime_p2 E ((hypermapOfFanTl V E hfan).face d) :=
+    LOCAL_FAN_IMP_HEDGE hcl.1
+  have hfin : ((hypermapOfFanTl V E hfan).face d).Finite :=
+    orbitMap_finite (hypermapOfFanTl V E hfan).faceMap_permutes d
+  rw [perimSumFaceArc V E _ hcl.1 hhedge hfin]
+  rw [← FAN_PERIMETER hcl.1 hhedge]
+  exact Kepler.Text.Local.FAN_PERIMETER_LE_2PI hcl hhedge
+
+/-- Unconditional `Tame9a` on `hypermapOfFanTl V (ESTD V) hfan` for any contravening fan. -/
+theorem contravening_tame9a (V : Set V3) (hfan : FAN 0 V (ESTD V))
+    (hc : Contravening V) : Tame9a (hypermapOfFanTl V (ESTD V) hfan) :=
+  CRTTXAT (fun V' hfan' hc' => JGTDEBU4 V' hc' hfan') V hc hfan
+    (fully_surrounded_perimeter_bound_direct V (ESTD V) hfan
+      (contravening_lp_fan_of_fan V hfan hc).2.1)
+
 /-- Helper for `tau_hi` at `E = ESTD V`. -/
 private theorem tau_hi_estd {V : Set V3} {hfan : FAN 0 V (ESTD V)}
     (hlpfan : LpFan V (ESTD V)) (hc : Kepler.Assembly.Contravening V)
@@ -270,8 +295,7 @@ private theorem tau_hi_estd {V : Set V3} {hfan : FAN 0 V (ESTD V)}
     (hf : f ∈ (hypermapOfFanTl V (ESTD V) hfan).faceSet) :
     |tauVEF_p2 V (ESTD V) f| ≤ ((tgtM : ℚ) : ℝ) := by
   have h9a : Tame9a (hypermapOfFanTl V (ESTD V) hlpfan.1) :=
-    CRTTXAT (fun V' hfan' hc' => JGTDEBU4 V' hc' hfan') V hc hlpfan.1
-      (fully_surrounded_perimeter_bound' V (ESTD V) hlpfan.1 hlpfan.2.1)
+    contravening_tame9a V hlpfan.1 hc
   have hadm1 := MQMSMAB_adm1 V hlpfan hmain h9a
   have hnonneg : ∀ f' ∈ (hypermapOfFanTl V (ESTD V) hlpfan.1).faceSet,
       0 ≤ tauVEF_p2 V (ESTD V) f' := by

@@ -70,10 +70,7 @@ theorem proj_nli_MainNonlinearTerminalV11 (h : TheNonlinearInequalities) :
 theorem proj_nli_LpIneqs (h : TheNonlinearInequalities) : LpIneqs := h.2.2.2.1
 
 theorem proj_nli_PackIneqDefA (h : TheNonlinearInequalities) : PackIneqDefA :=
-  h.2.2.2.2.1
-
-theorem proj_nli_KcblrqcIneqDef (h : TheNonlinearInequalities) :
-    KcblrqcIneqDef := h.2.2.2.2.2
+  h.2.2.2.2
 
 theorem certifiedIneqHoldsPilotCase : CertifiedIneqHolds "3397113841" := by
   unfold CertifiedIneqHolds lpIneqProp
@@ -89,10 +86,10 @@ theorem linearProgrammingResultsOf (_hnl : TheNonlinearInequalities)
 
 /-! ## 2. Interface Assembly Layer -/
 
-/-- **Interface 1 (NLI)**: All 6 components proved in True Standard Three. -/
+/-- **Interface 1 (NLI)**: All 5 components proved in True Standard Three. -/
 theorem nonlinearInequalities : TheNonlinearInequalities :=
   ⟨nliPackNonlinearNonOx3q1h, nliOx3q1h, nliMainNonlinearTerminalV11, nliLpIneqs,
-    nliPackIneqDefA, nliKcblrqcIneqDef⟩
+    nliPackIneqDefA⟩
 
 /-- Full archive `AllGoodList` (pure kernel True Standard Three). -/
 theorem goodListArchive : AllGoodList tameArchiveLists := goodListArchiveAll

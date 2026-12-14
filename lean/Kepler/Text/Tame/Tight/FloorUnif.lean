@@ -1,25 +1,19 @@
 /-
-Kepler 2.0 `S7` Text-Side Uniform Floor Layer (`Kepler.Text.Tame.Tight.FloorUnif`).
+Kepler 2.0 `S7` Text-Side Uniform Floor Layer & Face-Partition Helpers
+(`Kepler.Text.Tame.Tight.FloorUnif`).
 
 Defines the uniform floor weight `wtFloorUnif w f := nfloor 10000 (w f)` (eliminating
-the `4 < f.ncard` truncation in legacy `TameCorrFloor.wtFloor` so pentagons & hexagons
-carry their full `tauVEF` surplus into `admissibleTotS7`!).
-
-Key properties proved here (100% True Standard Three):
-1. `wtFloorUnif_le_wt`: `(wtFloorUnif w f : ℝ) ≤ w f * 10000` for `0 ≤ w f`.
-2. `wtFloorUnif_eq_wtFloor_of_le4`: agrees identically with `TameCorrFloor.wtFloor` when `f.ncard ≤ 4`.
-3. `adm1FloorUnif_of_adm1`: `Adm1 H w → Tame9a H → Adm1Floor H (wtFloorUnif w)`.
-4. `adm2FloorUnif_of_adm2`: `Adm2Floor H (wtFloorUnif w)` (1-line reuse of `adm2FloorAdm2`!).
-5. `adm3FloorUnif_of_adm3`: `Adm3Floor H (wtFloorUnif w)` (1-line reuse of `adm3FloorAdm3`!).
-6. `totalWeightFloorUnif`: `nsum H.faceSet (wtFloorUnif w) < squanderTarget`.
-7. `floor_sum_transfer`: generic floor-safe transfer:
-   `(B_int : ℝ) + (S.ncard : ℝ) ≤ setSum S w * 10000 → B_int ≤ nsum S (wtFloorUnif w)`.
-8. `floor_sum_transfer_exact_exc`: when `S` splits into `S_le4` (floor loss ≤ `S_le4.ncard`)
-   plus `S_gt4` (exact integer `squanderFace` lower bounds), ZERO floor loss is incurred on `S_gt4`!
+legacy `TameCorrFloor.lean` and `L1Bounds.lean` glue!), plus:
+1. `nsum`, `nfloor`, `Adm1Floor`, `finiteSetOfFaceMeetingNode`, `finiteSetOfNMeetingNode`
+2. `setOfTQMeetingNode`, `setOfPentMeetingNode`, `setOfHexMeetingNode` and filter bridges
+3. `floor_sum_transfer` (generic floor-safe real-to-integer sum transfer)
+4. `adm1FloorUnif_of_adm1`, `totalWeightFloorUnif`, and zero-floor-loss combiners
+   `nsum_faceMeeting_ge_tq_add_pent_hex` / `nsum_faceMeeting_ge_tri_add_pent_hex`.
 
 Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`.
 -/
-import Kepler.Text.TameCorrFloor
+import Kepler.Text.TameLp
+import Kepler.Graphs.StaticPeel.SquanderConsts
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
@@ -29,19 +23,126 @@ namespace Kepler.Text.Tame.Tight
 open Classical
 open Kepler.Text (Hypermap setSum dTame tgt)
 open Kepler.Text.TameLp
-open Kepler.Text.TameCorrFloor (nsum nfloor wtFloor Adm1Floor Adm2Floor Adm3Floor
-  wtFloorNN adm2FloorAdm2 adm3FloorAdm3 noExceptWfloor)
 open Kepler.Graphs (squanderFace squanderVertex squanderTarget excessTCount)
 
-/-- Uniform `10000`-scaled floor weight: keeps full `tauVEF` surplus on ALL faces (including
-pentagons and hexagons!). -/
+/-! ## §1 Basic Integer Sum, Floor, and Meeting-Node Finiteness -/
+
+/-- Finite-support natural set sum (matches `StaticPeel.staticNsum` verbatim). -/
+noncomputable def nsum {α : Type*} (s : Set α) (f : α → ℕ) : ℕ :=
+  if h : s.Finite then ∑ x ∈ h.toFinset, f x else 0
+
+/-- Scaled natural floor `⌊x * d⌋₊`. -/
+noncomputable def nfloor (d : ℕ) (x : ℝ) : ℕ := ⌊x * (d : ℝ)⌋₊
+
+/-- Uniform `10000`-scaled floor weight: keeps full `tauVEF` surplus on ALL faces. -/
 noncomputable def wtFloorUnif {α : Type*} (w : Set α → ℝ) (f : Set α) : ℕ :=
   nfloor 10000 (w f)
 
-theorem wtFloorUnif_eq_wtFloor_of_le4 {α : Type*} (w : Set α → ℝ) {f : Set α}
-    (h : f.ncard ≤ 4) : wtFloorUnif w f = wtFloor w f := by
-  unfold wtFloorUnif wtFloor
-  rw [if_neg (by omega)]
+/-- Integer face-weight lower bound (`Adm1Floor`). -/
+def Adm1Floor {α : Type*} [DecidableEq α] (H : Hypermap α) (w : Set α → ℕ) : Prop :=
+  ∀ x ∈ H.darts, squanderFace (H.face x).ncard ≤ w (H.face x)
+
+theorem wtFloorNN {α : Type*} [DecidableEq α] {H : Hypermap α} {w : Set α → ℝ} {x : α}
+    (hx : x ∈ H.darts) (hw : Adm1 H w) : 0 ≤ w (H.face x) := by
+  have hd : 0 ≤ dTame (H.face x).ncard := by
+    unfold dTame
+    split_ifs <;> norm_num [tgt]
+  linarith [hw x hx]
+
+theorem finiteSetOfFaceMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) :
+    (setOfFaceMeetingNode H x).Finite :=
+  (Kepler.Text.Hypermap.faceSet_finite H).subset fun _ ⟨y, hy, hF, _⟩ =>
+    hF ▸ (Kepler.Text.Hypermap.mem_darts_iff_face_mem H y).mp hy
+
+theorem finiteSetOfNMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) :
+    (setOfTrianglesMeetingNode H x).Finite ∧
+      (setOfQuadrilateralsMeetingNode H x).Finite ∧
+        (setOfExceptionalMeetingNode H x).Finite := by
+  have hF := finiteSetOfFaceMeetingNode H x
+  refine ⟨hF.subset ?_, hF.subset ?_, hF.subset ?_⟩
+  · rintro F ⟨y, hy, rfl, _, hyx⟩; exact ⟨y, hy, rfl, hyx⟩
+  · rintro F ⟨y, hy, rfl, _, hyx⟩; exact ⟨y, hy, rfl, hyx⟩
+  · rintro F ⟨y, hy, rfl, _, hyx⟩; exact ⟨y, hy, rfl, hyx⟩
+
+/-! ## §2 Face-Class Sets & Filter Bridges -/
+
+/-- Faces of length ≤ 4 (triangles and quadrilaterals) meeting node `d`. -/
+def setOfTQMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (d : α) : Set (Set α) :=
+  {f | f ∈ setOfFaceMeetingNode H d ∧ f.ncard ≤ 4}
+
+/-- Pentagons (length = 5) meeting node `d`. -/
+def setOfPentMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (d : α) : Set (Set α) :=
+  {f | f ∈ setOfFaceMeetingNode H d ∧ f.ncard = 5}
+
+/-- Hexagons (length = 6) meeting node `d`. -/
+def setOfHexMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (d : α) : Set (Set α) :=
+  {f | f ∈ setOfFaceMeetingNode H d ∧ f.ncard = 6}
+
+theorem setOfTriangles_eq_filter {α : Type*} [DecidableEq α] (H : Hypermap α) (d : α) :
+    setOfTrianglesMeetingNode H d = {f | f ∈ setOfFaceMeetingNode H d ∧ f.ncard = 3} := by
+  ext f
+  simp only [setOfTrianglesMeetingNode, setOfFaceMeetingNode, Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨y, hy, rfl, h3, hny⟩; exact ⟨⟨y, hy, rfl, hny⟩, h3⟩
+  · rintro ⟨⟨y, hy, rfl, hny⟩, h3⟩; exact ⟨y, hy, rfl, h3, hny⟩
+
+theorem setOfQuads_eq_filter {α : Type*} [DecidableEq α] (H : Hypermap α) (d : α) :
+    setOfQuadrilateralsMeetingNode H d = {f | f ∈ setOfFaceMeetingNode H d ∧ f.ncard = 4} := by
+  ext f
+  simp only [setOfQuadrilateralsMeetingNode, setOfFaceMeetingNode, Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨y, hy, rfl, h4, hny⟩; exact ⟨⟨y, hy, rfl, hny⟩, h4⟩
+  · rintro ⟨⟨y, hy, rfl, hny⟩, h4⟩; exact ⟨y, hy, rfl, h4, hny⟩
+
+theorem setOfExcept_eq_filter {α : Type*} [DecidableEq α] (H : Hypermap α) (d : α) :
+    setOfExceptionalMeetingNode H d = {f | f ∈ setOfFaceMeetingNode H d ∧ 5 ≤ f.ncard} := by
+  ext f
+  simp only [setOfExceptionalMeetingNode, setOfFaceMeetingNode, Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨y, hy, rfl, h4, hny⟩; exact ⟨⟨y, hy, rfl, hny⟩, by omega⟩
+  · rintro ⟨⟨y, hy, rfl, hny⟩, h5⟩; exact ⟨y, hy, rfl, by omega, hny⟩
+
+theorem finite_setOfTQMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (d : α) :
+    (setOfTQMeetingNode H d).Finite :=
+  (finiteSetOfFaceMeetingNode H d).subset fun _ hf => hf.1
+
+theorem finite_setOfPentMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (d : α) :
+    (setOfPentMeetingNode H d).Finite :=
+  (finiteSetOfFaceMeetingNode H d).subset fun _ hf => hf.1
+
+theorem finite_setOfHexMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (d : α) :
+    (setOfHexMeetingNode H d).Finite :=
+  (finiteSetOfFaceMeetingNode H d).subset fun _ hf => hf.1
+
+theorem setOfTQ_eq_union {α : Type*} [DecidableEq α] (H : Hypermap α) (h9 : Tame9a H) (d : α) :
+    setOfTQMeetingNode H d =
+      setOfTrianglesMeetingNode H d ∪ setOfQuadrilateralsMeetingNode H d := by
+  ext f
+  rw [setOfTriangles_eq_filter, setOfQuads_eq_filter]
+  simp only [setOfTQMeetingNode, Set.mem_union, Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨hf, hle4⟩
+    obtain ⟨y, hy, rfl, hny⟩ := hf
+    have hge3 : 3 ≤ (H.face y).ncard := (h9 y hy).1
+    have hcases : (H.face y).ncard = 3 ∨ (H.face y).ncard = 4 := by omega
+    rcases hcases with h3 | h4
+    · exact Or.inl ⟨⟨y, hy, rfl, hny⟩, h3⟩
+    · exact Or.inr ⟨⟨y, hy, rfl, hny⟩, h4⟩
+  · rintro (⟨hf, h3⟩ | ⟨hf, h4⟩)
+    · exact ⟨hf, by omega⟩
+    · exact ⟨hf, by omega⟩
+
+theorem setOfTQ_ncard_eq {α : Type*} [DecidableEq α] (H : Hypermap α) (h9 : Tame9a H) (d : α) :
+    (setOfTQMeetingNode H d).ncard =
+      (setOfTrianglesMeetingNode H d).ncard + (setOfQuadrilateralsMeetingNode H d).ncard := by
+  rw [setOfTQ_eq_union H h9 d]
+  have hdisj : Disjoint (setOfTrianglesMeetingNode H d) (setOfQuadrilateralsMeetingNode H d) := by
+    rw [Set.disjoint_left, setOfTriangles_eq_filter, setOfQuads_eq_filter]
+    intro f h3 h4; simp only [Set.mem_setOf_eq] at h3 h4; omega
+  have hfin := finiteSetOfNMeetingNode H d
+  exact Set.ncard_union_eq hdisj hfin.1 hfin.2.1
+
+/-! ## §3 Floor Transfer & Zero-Floor-Loss Combiners -/
 
 theorem wtFloorUnif_le_wt {α : Type*} {w : Set α → ℝ} {f : Set α} (hnn : 0 ≤ w f) :
     (wtFloorUnif w f : ℝ) ≤ w f * 10000 := by
@@ -82,9 +183,7 @@ private theorem setSum_add_one' {α : Type*} {s : Set α} (hs : s.Finite) (g : �
   rw [h1, ← nsum_cast_real', hc]
 
 /-- Generic floor-safe transfer from real `setSum S w` to integer `nsum S (wtFloorUnif w)`:
-if `(B : ℝ) + S.ncard ≤ setSum S w * 10000`, then `B ≤ nsum S (wtFloorUnif w)`.
-(In fact strict `<` on `B + S.ncard` isn't even needed when `S` is nonempty; when `S = ∅`
-`B ≤ 0` gives `B = 0 ≤ 0`.) -/
+if `(B : ℝ) + S.ncard ≤ setSum S w * 10000`, then `B ≤ nsum S (wtFloorUnif w)`. -/
 theorem floor_sum_transfer {α : Type*} {S : Set (Set α)} (hS : S.Finite) (w : Set α → ℝ) {B : ℕ}
     (hB : (B : ℝ) + (S.ncard : ℝ) ≤ setSum S w * 10000) :
     B ≤ nsum S (wtFloorUnif w) := by
@@ -109,8 +208,7 @@ theorem floor_sum_transfer {α : Type*} {S : Set (Set α)} (hS : S.Finite) (w : 
       omega
     rw [hB0]; exact Nat.zero_le _
 
-/-- `Adm1Floor` holds for `wtFloorUnif w` (every face length `n ≥ 3` satisfies
-`squanderFace n ≤ dTame n * 10000 ≤ w f * 10000`). -/
+/-- `Adm1Floor` holds for `wtFloorUnif w`. -/
 theorem adm1FloorUnif_of_adm1 {α : Type*} [DecidableEq α] (H : Hypermap α) (w : Set α → ℝ)
     (h1 : Adm1 H w) (h9 : Tame9a H) : Adm1Floor H (wtFloorUnif w) := by
   intro x hx
@@ -136,53 +234,9 @@ theorem adm1FloorUnif_of_adm1 {α : Type*} [DecidableEq α] (H : Hypermap α) (w
   unfold wtFloorUnif nfloor
   exact Nat.le_floor (by push_cast; linarith)
 
-/-- `Adm2Floor` for `wtFloorUnif w` transfers verbatim from `adm2FloorAdm2` because
-when `except = 0`, every face meeting `x` has `ncard ≤ 4`, so `wtFloorUnif = wtFloor`! -/
-theorem adm2FloorUnif_of_adm2 {α : Type*} [DecidableEq α] (H : Hypermap α) (w : Set α → ℝ)
-    (h9 : Tame9a H) (h1 : Adm1 H w) (h2 : Adm2 H w) (htw : totalWeight H w < tgt) :
-    Adm2Floor H (wtFloorUnif w) := by
-  have h2f := adm2FloorAdm2 H w h9 h1 h2 htw
-  intro x hx he0
-  have hle := h2f x hx he0
-  have heq : nsum (setOfFaceMeetingNode H x) (wtFloorUnif w) =
-      nsum (setOfFaceMeetingNode H x) (wtFloor w) := by
-    have hfin := Kepler.Text.TameCorrFloor.finiteSetOfFaceMeetingNode H x
-    rw [nsum, dif_pos hfin, nsum, dif_pos hfin]
-    refine Finset.sum_congr rfl fun F hF => ?_
-    have hFm : F ∈ setOfFaceMeetingNode H x := hfin.mem_toFinset.mp hF
-    obtain ⟨y, hy, rfl, hyx⟩ := hFm
-    have hle4 : (H.face y).ncard ≤ 4 := by
-      by_contra hgt
-      have hgt4 : 4 < (H.face y).ncard := by omega
-      have hmem : H.face y ∈ setOfExceptionalMeetingNode H x := ⟨y, hy, rfl, hgt4, hyx⟩
-      have hfinE := (Kepler.Text.TameCorrFloor.finiteSetOfNMeetingNode H x).2.2
-      have hpos : 0 < (setOfExceptionalMeetingNode H x).ncard :=
-        (Set.ncard_pos hfinE).mpr ⟨H.face y, hmem⟩
-      omega
-    exact wtFloorUnif_eq_wtFloor_of_le4 w hle4
-  rw [heq]; exact hle
-
-/-- `Adm3Floor` for `wtFloorUnif w` transfers verbatim from `adm3FloorAdm3` because
-it sums only over triangles (`ncard = 3 ≤ 4`), where `wtFloorUnif = wtFloor`! -/
-theorem adm3FloorUnif_of_adm3 {α : Type*} [DecidableEq α] (H : Hypermap α) (w : Set α → ℝ)
-    (h9 : Tame9a H) (h1 : Adm1 H w) (h3 : Adm3 H w) :
-    Adm3Floor H (wtFloorUnif w) := by
-  have h3f := adm3FloorAdm3 H w h9 h1 h3
-  intro x hx hvt
-  have hle := h3f x hx hvt
-  have heq : nsum (setOfTrianglesMeetingNode H x) (wtFloorUnif w) =
-      nsum (setOfTrianglesMeetingNode H x) (wtFloor w) := by
-    have hfin := (Kepler.Text.TameCorrFloor.finiteSetOfNMeetingNode H x).1
-    rw [nsum, dif_pos hfin, nsum, dif_pos hfin]
-    refine Finset.sum_congr rfl fun F hF => ?_
-    have hFm : F ∈ setOfTrianglesMeetingNode H x := hfin.mem_toFinset.mp hF
-    obtain ⟨y, _, rfl, h3c, _⟩ := hFm
-    exact wtFloorUnif_eq_wtFloor_of_le4 w (by omega)
-  rw [heq]; exact hle
-
 /-- Total weight bound: `nsum H.faceSet (wtFloorUnif w) < squanderTarget`. -/
 theorem totalWeightFloorUnif {α : Type*} [DecidableEq α] (H : Hypermap α) (w : Set α → ℝ)
-    (h1 : Adm1 H w) (htw : totalWeight H w < tgt) :
+    (h1 : Adm1 H w) (htw : setSum H.faceSet w < tgt) :
     nsum H.faceSet (wtFloorUnif w) < squanderTarget := by
   have hfin := Kepler.Text.Hypermap.faceSet_finite H
   have hpoint : ∀ f ∈ H.faceSet, (wtFloorUnif w f : ℝ) ≤ w f * 10000 := by
@@ -196,9 +250,85 @@ theorem totalWeightFloorUnif {α : Type*} [DecidableEq α] (H : Hypermap α) (w 
         ≤ setSum H.faceSet (fun f => w f * 10000) := setSum_le' hfin hpoint
       _ = setSum H.faceSet w * 10000 := setSum_mul_const' hfin w 10000
   have hlt : (nsum H.faceSet (wtFloorUnif w) : ℝ) < (squanderTarget : ℝ) := by
-    have htw' : setSum H.faceSet w < tgt := htw
     have h2' : tgt * 10000 = (squanderTarget : ℝ) := by unfold squanderTarget tgt; norm_num
     linarith
   exact Nat.cast_lt.mp hlt
+
+/-- Zero-floor-loss combiner: if `B_tq ≤ nsum (setOfTQMeetingNode H d) w`
+and `Adm1Floor H w`, then adding `r5` pentagons and `r6` hexagons gives
+`B_tq + 4819 * r5 + 7120 * r6 ≤ nsum (setOfFaceMeetingNode H d) w`. -/
+theorem nsum_faceMeeting_ge_tq_add_pent_hex {α : Type*} [DecidableEq α] (H : Hypermap α)
+    (w : Set α → ℕ) (hadm1 : Adm1Floor H w) (d : α) {B_tq : ℕ}
+    (hB : B_tq ≤ nsum (setOfTQMeetingNode H d) w) :
+    B_tq + 4819 * (setOfPentMeetingNode H d).ncard + 7120 * (setOfHexMeetingNode H d).ncard ≤
+      nsum (setOfFaceMeetingNode H d) w := by
+  have hfinF := finiteSetOfFaceMeetingNode H d
+  have hfinTQ := finite_setOfTQMeetingNode H d
+  have hfinP := finite_setOfPentMeetingNode H d
+  have hfinH := finite_setOfHexMeetingNode H d
+  have hdisj_TQ_P : Disjoint hfinTQ.toFinset hfinP.toFinset := by
+    rw [Finset.disjoint_left]; intro f h1 h2
+    have a := (hfinTQ.mem_toFinset.mp h1).2
+    have b := (hfinP.mem_toFinset.mp h2).2
+    omega
+  have hdisj_TQP_H : Disjoint (hfinTQ.toFinset ∪ hfinP.toFinset) hfinH.toFinset := by
+    rw [Finset.disjoint_left]; intro f h1 h2
+    have c := (hfinH.mem_toFinset.mp h2).2
+    rcases Finset.mem_union.mp h1 with h1 | h1
+    · have a := (hfinTQ.mem_toFinset.mp h1).2; omega
+    · have b := (hfinP.mem_toFinset.mp h1).2; omega
+  have hsub : (hfinTQ.toFinset ∪ hfinP.toFinset) ∪ hfinH.toFinset ⊆ hfinF.toFinset := by
+    intro f hf
+    rw [hfinF.mem_toFinset]
+    rcases Finset.mem_union.mp hf with hf | hf
+    · rcases Finset.mem_union.mp hf with hf | hf
+      · exact (hfinTQ.mem_toFinset.mp hf).1
+      · exact (hfinP.mem_toFinset.mp hf).1
+    · exact (hfinH.mem_toFinset.mp hf).1
+  have hsum_le := Finset.sum_le_sum_of_subset (f := w) hsub
+  rw [Finset.sum_union hdisj_TQP_H, Finset.sum_union hdisj_TQ_P] at hsum_le
+  have hP_ge : 4819 * (setOfPentMeetingNode H d).ncard ≤ ∑ f ∈ hfinP.toFinset, w f := by
+    have hcard : hfinP.toFinset.card = (setOfPentMeetingNode H d).ncard :=
+      (Set.ncard_eq_toFinset_card _ hfinP).symm
+    calc 4819 * (setOfPentMeetingNode H d).ncard
+        = ∑ _f ∈ hfinP.toFinset, 4819 := by rw [Finset.sum_const, smul_eq_mul, hcard, Nat.mul_comm]
+      _ ≤ ∑ f ∈ hfinP.toFinset, w f := by
+        refine Finset.sum_le_sum fun f hf => ?_
+        obtain ⟨⟨y, hy, rfl, _⟩, h5⟩ := hfinP.mem_toFinset.mp hf
+        have h1 := hadm1 y hy
+        rw [h5, show squanderFace 5 = 4819 by decide] at h1
+        exact h1
+  have hH_ge : 7120 * (setOfHexMeetingNode H d).ncard ≤ ∑ f ∈ hfinH.toFinset, w f := by
+    have hcard : hfinH.toFinset.card = (setOfHexMeetingNode H d).ncard :=
+      (Set.ncard_eq_toFinset_card _ hfinH).symm
+    calc 7120 * (setOfHexMeetingNode H d).ncard
+        = ∑ _f ∈ hfinH.toFinset, 7120 := by rw [Finset.sum_const, smul_eq_mul, hcard, Nat.mul_comm]
+      _ ≤ ∑ f ∈ hfinH.toFinset, w f := by
+        refine Finset.sum_le_sum fun f hf => ?_
+        obtain ⟨⟨y, hy, rfl, _⟩, h6⟩ := hfinH.mem_toFinset.mp hf
+        have h1 := hadm1 y hy
+        rw [h6, show squanderFace 6 = 7120 by decide] at h1
+        exact h1
+  rw [nsum, dif_pos hfinTQ] at hB
+  rw [nsum, dif_pos hfinF]
+  omega
+
+/-- Zero-floor-loss combiner starting from triangles only. -/
+theorem nsum_faceMeeting_ge_tri_add_pent_hex {α : Type*} [DecidableEq α] (H : Hypermap α)
+    (w : Set α → ℕ) (hadm1 : Adm1Floor H w) (d : α) {B_tri : ℕ}
+    (hB : B_tri ≤ nsum (setOfTrianglesMeetingNode H d) w) :
+    B_tri + 4819 * (setOfPentMeetingNode H d).ncard + 7120 * (setOfHexMeetingNode H d).ncard ≤
+      nsum (setOfFaceMeetingNode H d) w := by
+  have hle_tq : nsum (setOfTrianglesMeetingNode H d) w ≤ nsum (setOfTQMeetingNode H d) w := by
+    have hfinT := (finiteSetOfNMeetingNode H d).1
+    have hfinTQ := finite_setOfTQMeetingNode H d
+    rw [nsum, dif_pos hfinT, nsum, dif_pos hfinTQ]
+    refine Finset.sum_le_sum_of_subset fun f hf => ?_
+    rw [hfinTQ.mem_toFinset]
+    have hmem := hfinT.mem_toFinset.mp hf
+    rw [setOfTriangles_eq_filter] at hmem
+    have h3 : f.ncard = 3 := hmem.2
+    exact ⟨hmem.1, by omega⟩
+  exact nsum_faceMeeting_ge_tq_add_pent_hex H w hadm1 d (le_trans hB hle_tq)
 
 end Kepler.Text.Tame.Tight

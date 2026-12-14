@@ -7,7 +7,9 @@ by pure-kernel `by decide +kernel` — ZERO `sorry`, ZERO `admit`, ZERO `axiom`,
 ZERO `native_decide`).
 -/
 import Kepler.Text.Tame.Tight.VertexStarCert
+import Kepler.Text.Tame.Tight.StarAgg
 import Kepler.Graphs.StaticPeel.SquanderConsts
+import Kepler.Text.Tame.Static.TameFgraphBridge
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -17,10 +19,8 @@ namespace Kepler.Text.Tame.Tight
 open Classical
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Text.TameLp
 open Kepler.Assembly (LpIneqs)
-open Kepler.Nli.KcArithKit
-open Kepler.Text.TameCorrFloor (nsum Adm1Floor Adm2Floor Adm3Floor
-  finiteSetOfFaceMeetingNode finiteSetOfNMeetingNode)
-open Kepler.Graphs (squanderFace squanderTarget)
+open Kepler.Graphs (squanderFace squanderVertex squanderTarget excessTCount)
+open Kepler.Text.Tame.Static
 
 /-! ## §1 Pure-Kernel Verified Farkas Certificate Bundles (13 `S7` Cases, 235 Branches) -/
 
@@ -624,7 +624,7 @@ private theorem faceMeeting_ncard_eq_node {V : Set V3} (hfan : FAN 0 V (ESTD V))
   exact ⟨hbij_node, by omega, hE_card⟩
 
 private theorem tri_4_0_1_floor (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hkcblrqc : KcblrqcIneqDef) (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     {d : V3 × V3} (hd : d ∈ dartOfFan V (ESTD V))
     (htype : typeOfNode (kcH V hfan) d = (4, 0, 1)) :
     535 ≤ nsum (setOfTrianglesMeetingNode (kcH V hfan) d)
@@ -636,8 +636,8 @@ private theorem tri_4_0_1_floor (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Con
   have hq4 : (setOfQuadrilateralsMeetingNode (kcH V hfan) d).ncard = 0 := (Prod.mk.inj (Prod.mk.inj htype).2).1
   have hrE : (setOfExceptionalMeetingNode (kcH V hfan) d).ncard = 1 := (Prod.mk.inj (Prod.mk.inj htype).2).2
   have hk5 : ((kcH V hfan).node d).ncard = 5 := by omega
-  obtain ⟨S0, hsum0, hsum3, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hkcblrqc hlpineq hmain d hd
-  clear hsum0
+  obtain ⟨S0, hsum0, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd
+  clear hsum0 hsumTQ
   have hreal : (0.0539 : ℝ) ≤ setSum (setOfTrianglesMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f) := by
     rw [← hsum3]
     clear hsum3
@@ -664,320 +664,690 @@ private theorem star_tot_floor (V : Set V3) (hfan : FAN 0 V (ESTD V))
   exact floor_sum_transfer (finiteSetOfFaceMeetingNode (kcH V hfan) d) _
     (by rw [hk]; push_cast at hreal ⊢; linarith)
 
-/-- **Master Hypermap-Level `S7` Admissibility Theorem**:
-On `H = kcH V hfan = hypermapOfFanTl V (ESTD V) hfan` for a contravening fan `(V, ESTD V)`,
-the SINGLE uniform-floor weight `w := wtFloorUnif (fun f => tauVEF_p2 V (ESTD V) f)` satisfies:
-1. Legacy `Adm1Floor`, `Adm2Floor`, `Adm3Floor`, `nsum H.faceSet w < squanderTarget`,
-2. ALL `S7` triangle-only bounds (`(2,0,1) ≥ 1734`, `(4,0,1) ≥ 535`),
-3. ALL `S7` tri+quad bounds (`(3,1,1) ≥ 3164`, `(2,2,1) ≥ 7667`, `(2,1,2) ≥ 2664`),
-4. ALL `S7` total-star bounds `squanderVertexS7 t q r5 r6 ≤ nsum (setOfFaceMeetingNode H d) w`! -/
-theorem admissibleS7_hypermap (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hkcblrqc : KcblrqcIneqDef) (hlpineq : LpIneqs) (hmain : lp_main_estimate)
-    (htp : TamePlanarHypermap (kcH V hfan)) :
-    let H := kcH V hfan
-    let w := wtFloorUnif (fun f => tauVEF_p2 V (ESTD V) f)
-    Adm1Floor H w ∧
-    Adm2Floor H w ∧
-    Adm3Floor H w ∧
-    nsum H.faceSet w < squanderTarget ∧
-    (∀ d ∈ H.darts, typeOfNode H d = (2, 0, 1) → 1734 ≤ nsum (setOfTrianglesMeetingNode H d) w) ∧
-    (∀ d ∈ H.darts, typeOfNode H d = (4, 0, 1) → 535 ≤ nsum (setOfTrianglesMeetingNode H d) w) ∧
-    (∀ d ∈ H.darts, typeOfNode H d = (3, 1, 1) → 3164 ≤ nsum (setOfTQMeetingNode H d) w) ∧
-    (∀ d ∈ H.darts, typeOfNode H d = (2, 2, 1) → 7667 ≤ nsum (setOfTQMeetingNode H d) w) ∧
-    (∀ d ∈ H.darts, typeOfNode H d = (2, 1, 2) → 2664 ≤ nsum (setOfTQMeetingNode H d) w) ∧
-    (∀ d ∈ H.darts,
+/-- Count of `5 ≤ S.flen i` equals `(setOfExceptionalMeetingNode H d).ncard`. -/
+private theorem star_exc_card_eq {k : ℕ} (S : StarData k) {r5 r6 rE : ℕ}
+    (hc5 : (Finset.univ.filter (fun i : Fin k => S.flen i = 5)).card = r5)
+    (hc6 : (Finset.univ.filter (fun i : Fin k => S.flen i = 6)).card = r6)
+    (hE : rE = r5 + r6) :
+    (Finset.univ.filter (fun i : Fin k => 5 ≤ S.flen i)).card = rE := by
+  have hun : Finset.univ.filter (fun i : Fin k => 5 ≤ S.flen i) =
+      Finset.univ.filter (fun i : Fin k => S.flen i = 5) ∪
+      Finset.univ.filter (fun i : Fin k => S.flen i = 6) := by
+    ext i; simp only [Finset.mem_filter, Finset.mem_union, Finset.mem_univ, true_and]
+    have := S.hflen i; omega
+  have hdisj : Disjoint (Finset.univ.filter (fun i : Fin k => S.flen i = 5))
+      (Finset.univ.filter (fun i : Fin k => S.flen i = 6)) := by
+    rw [Finset.disjoint_left]; intro i h5 h6
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h5 h6; omega
+  rw [hun, Finset.card_union_of_disjoint hdisj, hc5, hc6, hE]
+
+/-- Table arithmetic for the 15 admissible `(p, q)` pairs:
+if `starBTame p q < 1.541`, then `squanderVertex p q + p + q ≤ starBTame p q * 10000`. -/
+private theorem sv_add_le_starBTame_mul {p q : ℕ} (hlt : starBTame p q < (1.541 : ℝ)) :
+    (squanderVertex p q : ℝ) + (p : ℝ) + (q : ℝ) ≤ starBTame p q * 10000 := by
+  have hcases : (p = 0 ∧ q = 3) ∨ (p = 0 ∧ q = 4) ∨ (p = 1 ∧ q = 2) ∨ (p = 1 ∧ q = 3) ∨
+      (p = 2 ∧ q = 1) ∨ (p = 2 ∧ q = 2) ∨ (p = 2 ∧ q = 3) ∨ (p = 3 ∧ q = 1) ∨
+      (p = 3 ∧ q = 2) ∨ (p = 4 ∧ q = 0) ∨ (p = 4 ∧ q = 1) ∨ (p = 5 ∧ q = 0) ∨
+      (p = 5 ∧ q = 1) ∨ (p = 6 ∧ q = 0) ∨ (p = 7 ∧ q = 0) := by
+    by_contra hnone
+    push Not at hnone
+    have heq : starBTame p q = (1.541 : ℝ) := by
+      unfold starBTame
+      by_cases h03 : p = 0 ∧ q = 3; · exact absurd h03.2 (hnone.1 h03.1)
+      rw [if_neg h03]
+      by_cases h04 : p = 0 ∧ q = 4; · exact absurd h04.2 (hnone.2.1 h04.1)
+      rw [if_neg h04]
+      by_cases h12 : p = 1 ∧ q = 2; · exact absurd h12.2 (hnone.2.2.1 h12.1)
+      rw [if_neg h12]
+      by_cases h13 : p = 1 ∧ q = 3; · exact absurd h13.2 (hnone.2.2.2.1 h13.1)
+      rw [if_neg h13]
+      by_cases h21 : p = 2 ∧ q = 1; · exact absurd h21.2 (hnone.2.2.2.2.1 h21.1)
+      rw [if_neg h21]
+      by_cases h22 : p = 2 ∧ q = 2; · exact absurd h22.2 (hnone.2.2.2.2.2.1 h22.1)
+      rw [if_neg h22]
+      by_cases h23 : p = 2 ∧ q = 3; · exact absurd h23.2 (hnone.2.2.2.2.2.2.1 h23.1)
+      rw [if_neg h23]
+      by_cases h31 : p = 3 ∧ q = 1; · exact absurd h31.2 (hnone.2.2.2.2.2.2.2.1 h31.1)
+      rw [if_neg h31]
+      by_cases h32 : p = 3 ∧ q = 2; · exact absurd h32.2 (hnone.2.2.2.2.2.2.2.2.1 h32.1)
+      rw [if_neg h32]
+      by_cases h40 : p = 4 ∧ q = 0; · exact absurd h40.2 (hnone.2.2.2.2.2.2.2.2.2.1 h40.1)
+      rw [if_neg h40]
+      by_cases h41 : p = 4 ∧ q = 1; · exact absurd h41.2 (hnone.2.2.2.2.2.2.2.2.2.2.1 h41.1)
+      rw [if_neg h41]
+      by_cases h50 : p = 5 ∧ q = 0; · exact absurd h50.2 (hnone.2.2.2.2.2.2.2.2.2.2.2.1 h50.1)
+      rw [if_neg h50]
+      by_cases h51 : p = 5 ∧ q = 1; · exact absurd h51.2 (hnone.2.2.2.2.2.2.2.2.2.2.2.2.1 h51.1)
+      rw [if_neg h51]
+      by_cases h60 : p = 6 ∧ q = 0; · exact absurd h60.2 (hnone.2.2.2.2.2.2.2.2.2.2.2.2.2.1 h60.1)
+      rw [if_neg h60]
+      by_cases h70 : p = 7 ∧ q = 0; · exact absurd h70.2 (hnone.2.2.2.2.2.2.2.2.2.2.2.2.2.2 h70.1)
+      rw [if_neg h70]
+    linarith
+  rcases hcases with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+  norm_num [squanderVertex, starBTame]
+
+/-! ## §4 Bridge Lemmas from `Tame.Tight` Sets & Constants to `Tame.Static` -/
+
+private theorem staticFaceMeeting_eq' {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) :
+    StaticFaceMeetingNode H x = setOfFaceMeetingNode H x := by
+  ext F
+  simp only [StaticFaceMeetingNode, StaticMeetingNodeSet, setOfFaceMeetingNode, Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨y, hy, rfl, _, hyn⟩; exact ⟨y, hy, rfl, hyn⟩
+  · rintro ⟨y, hy, rfl, hyn⟩; exact ⟨y, hy, rfl, trivial, hyn⟩
+
+private theorem staticTriMeeting_eq' {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) :
+    StaticTriMeetingNode H x = setOfTrianglesMeetingNode H x := by
+  ext F
+  simp only [StaticTriMeetingNode, StaticMeetingNodeSet, setOfTrianglesMeetingNode, Set.mem_setOf_eq]
+
+private theorem staticQuadMeeting_eq' {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) :
+    StaticQuadMeetingNode H x = setOfQuadrilateralsMeetingNode H x := by
+  ext F
+  simp only [StaticQuadMeetingNode, StaticMeetingNodeSet, setOfQuadrilateralsMeetingNode, Set.mem_setOf_eq]
+
+private theorem staticExceptMeeting_eq' {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) :
+    StaticExceptMeetingNode H x = setOfExceptionalMeetingNode H x := by
+  ext F
+  simp only [StaticExceptMeetingNode, StaticMeetingNodeSet, setOfExceptionalMeetingNode, Set.mem_setOf_eq]
+
+private theorem staticPentMeeting_eq' {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) :
+    StaticPentMeetingNode H x = setOfPentMeetingNode H x := by
+  ext F
+  simp only [StaticPentMeetingNode, StaticMeetingNodeSet, setOfPentMeetingNode,
+    setOfFaceMeetingNode, Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨y, hy, rfl, h5, hyn⟩; exact ⟨⟨y, hy, rfl, hyn⟩, h5⟩
+  · rintro ⟨⟨y, hy, rfl, hyn⟩, h5⟩; exact ⟨y, hy, rfl, h5, hyn⟩
+
+private theorem staticHexMeeting_eq' {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) :
+    StaticHexMeetingNode H x = setOfHexMeetingNode H x := by
+  ext F
+  simp only [StaticHexMeetingNode, StaticMeetingNodeSet, setOfHexMeetingNode,
+    setOfFaceMeetingNode, Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨y, hy, rfl, h6, hyn⟩; exact ⟨⟨y, hy, rfl, hyn⟩, h6⟩
+  · rintro ⟨⟨y, hy, rfl, hyn⟩, h6⟩; exact ⟨y, hy, rfl, h6, hyn⟩
+
+private theorem staticTQMeeting_eq' {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) :
+    StaticTQMeetingNode H x = setOfTQMeetingNode H x := by
+  ext F
+  simp only [StaticTQMeetingNode, StaticMeetingNodeSet, setOfTQMeetingNode,
+    setOfFaceMeetingNode, Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨y, hy, rfl, h4, hyn⟩; exact ⟨⟨y, hy, rfl, hyn⟩, h4⟩
+  · rintro ⟨⟨y, hy, rfl, hyn⟩, h4⟩; exact ⟨y, hy, rfl, h4, hyn⟩
+
+private theorem staticTypeOfNode_eq' {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) :
+    staticTypeOfNode H x = typeOfNode H x := by
+  simp only [staticTypeOfNode, typeOfNode, staticTriMeeting_eq', staticQuadMeeting_eq',
+    staticExceptMeeting_eq']
+
+private theorem sc_squanderFace_eq (n : Nat) :
+    Kepler.Graphs.StaticCert.squanderFace n = Kepler.Graphs.squanderFace n := by
+  unfold Kepler.Graphs.StaticCert.squanderFace Kepler.Graphs.squanderFace
+  simp [Kepler.Graphs.StaticCert.squanderTarget, Kepler.Graphs.squanderTarget]
+
+private theorem sc_squanderVertex_eq (p q : Nat) :
+    Kepler.Graphs.StaticCert.squanderVertex p q = Kepler.Graphs.squanderVertex p q := by
+  unfold Kepler.Graphs.StaticCert.squanderVertex Kepler.Graphs.squanderVertex
+  simp [Kepler.Graphs.StaticCert.squanderTarget, Kepler.Graphs.squanderTarget]
+
+private theorem sc_squanderVertexS7_eq (t q r5 r6 : Nat) :
+    Kepler.Graphs.StaticCert.squanderVertexS7 t q r5 r6 =
+      Kepler.Graphs.TameTight.squanderVertexS7 t q r5 r6 := by
+  unfold Kepler.Graphs.StaticCert.squanderVertexS7 Kepler.Graphs.TameTight.squanderVertexS7
+  dsimp only
+  simp only [Bool.or_eq_true, Bool.and_eq_true, Bool.not_eq_true', Bool.and_eq_false_iff,
+    Nat.beq_eq, Nat.blt_eq, sc_squanderVertex_eq,
+    Kepler.Graphs.StaticCert.squanderTarget, Kepler.Graphs.squanderTarget]
+  by_cases h1 : r5 + r6 = 0
+  · simp [h1]
+  · simp only [if_neg h1]
+    by_cases h2 : t + q + (r5 + r6) < 3 ∨ 6 < t + q + (r5 + r6)
+    · simp [h2]
+    · simp only [if_neg h2]
+      have h3iff' : ∀ a b c : Prop, ((a ∧ b) ∧ c) ↔ (a ∧ b ∧ c) := fun _ _ _ => by tauto
+      have hbool : ∀ a b c : Nat, ((Nat.beq a 5 = false ∨ Nat.beq b 0 = false) ∨ Nat.beq c 1 = false) ↔
+          ¬(a = 5 ∧ b = 0 ∧ c = 1) := by
+        intro a b c
+        have hne : ∀ x y : Nat, (Nat.beq x y = false) ↔ x ≠ y := by
+          intro x y; cases h : Nat.beq x y with
+          | true => simp [Nat.beq_eq.mp h]
+          | false => exact ⟨fun _ he => by subst he; simp at h, fun _ => rfl⟩
+        rw [hne, hne, hne]; tauto
+      simp only [h3iff', hbool]
+
+/-- **Unified B7 Tame + S7 Tightness Capstone (`contravening_staticTame_and_s7`)**:
+Directly produces BOTH `StaticTamePlanarHypermap (kcH V hfan)` AND the S7 integer-weight
+witness `∃ wH, AdmissibleS7Hypermap (kcH V hfan) wH`, with ZERO `KcblrqcIneqDef`,
+ZERO `TameLp.TamePlanarHypermap`, and ZERO `TameLp.MQMSMAB'`! -/
+theorem contravening_staticTame_and_s7
+    (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
+    (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+    @StaticTamePlanarHypermap (V3 × V3) Kepler.Text.dartDecEq3 (kcH V hfan) ∧
+    ∃ wH : Set (V3 × V3) → ℕ,
+      @AdmissibleS7Hypermap (V3 × V3) Kepler.Text.dartDecEq3 (kcH V hfan) wH := by
+  letI : DecidableEq (V3 × V3) := Kepler.Text.dartDecEq3
+  set H := kcH V hfan
+  set wR : Set (V3 × V3) → ℝ := fun f => tauVEF_p2 V (ESTD V) f
+  set w := wtFloorUnif wR
+  have hlpfan : LpFan V (ESTD V) := contravening_lp_fan_of_fan V hfan hc
+  have h9 : Tame9a H := kcTame9a V hfan hc
+  have h11a : ∀ x ∈ H.darts, 3 ≤ (H.node x).ncard := JGTDEBU11 V hc hfan
+  have hmem_dof : ∀ {d : V3 × V3}, d ∈ H.darts → d ∈ dartOfFan V (ESTD V) := fun hd =>
+    Or.inr (dartsTl_mem hd)
+  -- `Tame11b`: node degree ≤ 7
+  have h11b : ∀ x ∈ H.darts, (H.node x).ncard ≤ 7 := by
+    intro d hd
+    obtain ⟨S, _⟩ := starData_of_node V hfan hc hlpineq hmain d (hmem_dof hd)
+    exact star_deg_le_7 S
+  -- `Tame12o`: exceptional face implies node degree ≤ 6 and deg = 6 → (5, 0, 1)
+  have h12o : ∀ x ∈ H.darts,
+      (5 ≤ (H.face x).ncard ∧ (H.node x).ncard = 6 → staticTypeOfNode H x = (5, 0, 1)) ∧
+      (5 ≤ (H.face x).ncard → (H.node x).ncard ≤ 6) := by
+    intro d hd
+    have hd_dof := hmem_dof hd
+    obtain ⟨_, _, hE⟩ := faceMeeting_ncard_eq_node hfan hc hd_dof h9
+    obtain ⟨S, _, _, _, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+    have hrc := star_exc_card_eq S hc5 hc6 hE
+    have hpos_of_5 : 5 ≤ (H.face d).ncard → 1 ≤ (Finset.univ.filter (fun i => 5 ≤ S.flen i)).card := by
+      intro h5
+      rw [hrc]
+      have hmem : H.face d ∈ setOfExceptionalMeetingNode H d :=
+        ⟨d, hd, rfl, by omega, Hypermap.mem_node_self H d⟩
+      exact Nat.succ_le_of_lt ((Set.ncard_pos (finiteSetOfNMeetingNode H d).2.2).mpr ⟨_, hmem⟩)
+    refine ⟨fun ⟨h5, h6⟩ => ?_, fun h5 => star_tame12o_deg_le_6 S (hpos_of_5 h5)⟩
+    obtain ⟨hp, hq, hr⟩ := star_tame12o_deg6_501 S (hpos_of_5 h5) h6
+    rw [staticTypeOfNode_eq']
+    unfold typeOfNode
+    have h1 : (setOfTrianglesMeetingNode H d).ncard = 5 := hc3.symm.trans hp
+    have h2 : (setOfQuadrilateralsMeetingNode H d).ncard = 0 := hc4.symm.trans hq
+    have h3 : (setOfExceptionalMeetingNode H d).ncard = 1 := hrc.symm.trans hr
+    rw [h1, h2, h3]
+  -- Real admissibility (`StaticAdm1`, `StaticAdm2`, `StaticAdm3`, `totalWeight < tgt`)
+  have hadm1R : Adm1 H wR := MQMSMAB_adm1 V hlpfan hmain h9
+  have htotR : setSum H.faceSet wR < tgt :=
+    lt_of_le_of_lt (sum_tauVEF_upper_bound V (ESTD V) hlpfan.1 hlpfan.2.1 (le_of_lt hc.2.2.1))
+      four_pi_sub_20_sol0_lt_tgt
+  have hadm2R : ∀ d ∈ H.darts, (setOfExceptionalMeetingNode H d).ncard = 0 →
+      starBTame (setOfTrianglesMeetingNode H d).ncard (setOfQuadrilateralsMeetingNode H d).ncard ≤
+        setSum (setOfFaceMeetingNode H d) wR := by
+    intro d hd he0
+    have hd_dof := hmem_dof hd
+    obtain ⟨_, hdeg0, hE0⟩ := faceMeeting_ncard_eq_node hfan hc hd_dof h9
+    have hdeg : (H.node d).ncard =
+        (setOfTrianglesMeetingNode H d).ncard + (setOfQuadrilateralsMeetingNode H d).ncard +
+        (setOfPentMeetingNode H d).ncard + (setOfHexMeetingNode H d).ncard := hdeg0
+    have hE : (setOfExceptionalMeetingNode H d).ncard =
+        (setOfPentMeetingNode H d).ncard + (setOfHexMeetingNode H d).ncard := hE0
+    by_cases h50 : (setOfTrianglesMeetingNode H d).ncard = 5 ∧ (setOfQuadrilateralsMeetingNode H d).ncard = 0
+    · rw [h50.1, h50.2]
+      have hbt : starBTame 5 0 = (0.04 : ℝ) := by norm_num [starBTame]
+      rw [hbt]
+      have hnode5 : (H.node d).ncard = 5 := by omega
+      have hall3 : ∀ y ∈ H.node d, (H.face y).ncard = 3 := by
+        intro y hyn
+        have hy_d : y ∈ H.darts := node_mem_darts H hd hyn
+        have h36 := h9 y hy_d
+        have hne4 : (H.face y).ncard ≠ 4 := by
+          intro h4
+          have hmem : H.face y ∈ setOfQuadrilateralsMeetingNode H d := ⟨y, hy_d, rfl, h4, hyn⟩
+          have hpos := (Set.ncard_pos (finiteSetOfNMeetingNode H d).2.1).mpr ⟨_, hmem⟩
+          omega
+        have hlt5 : (H.face y).ncard < 5 := by
+          by_contra hge5
+          have hmem : H.face y ∈ setOfExceptionalMeetingNode H d := ⟨y, hy_d, rfl, by omega, hyn⟩
+          have hpos := (Set.ncard_pos (finiteSetOfNMeetingNode H d).2.2).mpr ⟨_, hmem⟩
+          omega
+        omega
+      exact kcCase50_sum V hfan hc hlpineq hmain hd hnode5 hall3
+    · obtain ⟨S, hsum, _, _, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      have hrc := star_exc_card_eq S hc5 hc6 hE
+      have hr0S : (Finset.univ.filter (fun i => 5 ≤ S.flen i)).card = 0 := hrc.trans he0
+      have hne50S : ¬((Finset.univ.filter (fun i => S.flen i = 3)).card = 5 ∧
+          (Finset.univ.filter (fun i => S.flen i = 4)).card = 0) := by
+        rintro ⟨h3, h4⟩; exact h50 ⟨hc3.symm.trans h3, hc4.symm.trans h4⟩
+      have hb := star_adm2_r0 S (h11a d hd) hr0S hne50S
+      rw [hc3, hc4, hsum] at hb; exact hb
+  have hadm3R_6366 : ∀ d ∈ H.darts, typeOfNode H d = (5, 0, 1) →
+      (0.6366 : ℝ) ≤ setSum (setOfTrianglesMeetingNode H d) wR := by
+    intro d hd htype
+    have hd_dof := hmem_dof hd
+    obtain ⟨_, _, hE⟩ := faceMeeting_ncard_eq_node hfan hc hd_dof h9
+    obtain ⟨S, _, hsum3, _, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+    have hrc := star_exc_card_eq S hc5 hc6 hE
+    unfold typeOfNode at htype
+    have hp5 : (setOfTrianglesMeetingNode H d).ncard = 5 := (Prod.mk.inj htype).1
+    have hq0 : (setOfQuadrilateralsMeetingNode H d).ncard = 0 := (Prod.mk.inj (Prod.mk.inj htype).2).1
+    have hr1 : (setOfExceptionalMeetingNode H d).ncard = 1 := (Prod.mk.inj (Prod.mk.inj htype).2).2
+    have hb := star_tri_5_0_1 S (hc3.trans hp5) (hc4.trans hq0) (hrc.trans hr1)
+    rwa [hsum3] at hb
+  -- Integer floor admissibility (`Adm1Floor`, `Adm2Floor`, `Adm3Floor`, `tot < 15410`)
+  have hadm1 : Adm1Floor H w := adm1FloorUnif_of_adm1 H wR hadm1R h9
+  have hadm2 : ∀ d ∈ H.darts, (setOfExceptionalMeetingNode H d).ncard = 0 →
+      squanderVertex (setOfTrianglesMeetingNode H d).ncard (setOfQuadrilateralsMeetingNode H d).ncard ≤
+        nsum (setOfFaceMeetingNode H d) w := by
+    intro d hd he0
+    have hd_dof := hmem_dof hd
+    obtain ⟨hFnode0, hdeg0, hE0⟩ := faceMeeting_ncard_eq_node hfan hc hd_dof h9
+    have hFnode : (setOfFaceMeetingNode H d).ncard = (H.node d).ncard := hFnode0
+    have hdeg : (H.node d).ncard =
+        (setOfTrianglesMeetingNode H d).ncard + (setOfQuadrilateralsMeetingNode H d).ncard +
+        (setOfPentMeetingNode H d).ncard + (setOfHexMeetingNode H d).ncard := hdeg0
+    have hE : (setOfExceptionalMeetingNode H d).ncard =
+        (setOfPentMeetingNode H d).ncard + (setOfHexMeetingNode H d).ncard := hE0
+    have h2r := hadm2R d hd he0
+    have htot_d : setSum (setOfFaceMeetingNode H d) wR < (1.541 : ℝ) := by
+      have hfinF : H.faceSet.Finite := H.faceSet_finite
+      have hfinN := finiteSetOfFaceMeetingNode H d
+      have hsub : setOfFaceMeetingNode H d ⊆ H.faceSet := by
+        rintro f ⟨y, hy, rfl, _⟩; exact (H.mem_darts_iff_face_mem y).mp hy
+      have hnn : ∀ f ∈ H.faceSet, 0 ≤ wR f := fun f hf => by
+        obtain ⟨y, hy, rfl⟩ := (show ∃ y ∈ H.darts, H.face y = f from by
+          simpa [Hypermap.faceSet, setOfOrbits, Hypermap.face] using hf)
+        exact wtFloorNN hy hadm1R
+      have hle : setSum (setOfFaceMeetingNode H d) wR ≤ setSum H.faceSet wR := by
+        rw [setSum, dif_pos hfinN, setSum, dif_pos hfinF]
+        exact Finset.sum_le_sum_of_subset_of_nonneg
+          (fun x hx => hfinF.mem_toFinset.mpr (hsub (hfinN.mem_toFinset.mp hx)))
+          (fun x hx _ => hnn x (hfinF.mem_toFinset.mp hx))
+      have htgt_val : tgt = (1.541 : ℝ) := rfl
+      linarith
+    have hlt : starBTame (setOfTrianglesMeetingNode H d).ncard
+        (setOfQuadrilateralsMeetingNode H d).ncard < (1.541 : ℝ) := by linarith
+    have htab := sv_add_le_starBTame_mul hlt
+    have hcard : (setOfFaceMeetingNode H d).ncard =
+        (setOfTrianglesMeetingNode H d).ncard + (setOfQuadrilateralsMeetingNode H d).ncard := by omega
+    exact floor_sum_transfer (finiteSetOfFaceMeetingNode H d) wR (by rw [hcard]; push_cast; linarith)
+  have hadm3 : ∀ d ∈ H.darts, typeOfNode H d = (5, 0, 1) →
+      excessTCount ≤ nsum (setOfTrianglesMeetingNode H d) w := by
+    intro d hd htype
+    have h3r := hadm3R_6366 d hd htype
+    have hp5 : (setOfTrianglesMeetingNode H d).ncard = 5 := by
+      unfold typeOfNode at htype; exact (Prod.mk.inj htype).1
+    exact floor_sum_transfer (finiteSetOfNMeetingNode H d).1 wR
+      (by rw [hp5]; unfold excessTCount; norm_num; linarith)
+  have htot : nsum H.faceSet w < squanderTarget :=
+    totalWeightFloorUnif H wR hadm1R htotR
+  -- L1 & S7 triangle / TQ rules directly from `StarAgg` + `VertexStarCert`
+  have htri_201 : ∀ d ∈ H.darts, typeOfNode H d = (2, 0, 1) →
+      1734 ≤ nsum (setOfTrianglesMeetingNode H d) w := by
+    intro d hd htype
+    have hd_dof := hmem_dof hd
+    obtain ⟨_, _, hE⟩ := faceMeeting_ncard_eq_node hfan hc hd_dof h9
+    obtain ⟨S, _, hsum3, _, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+    have hrc := star_exc_card_eq S hc5 hc6 hE
+    unfold typeOfNode at htype
+    have hp : (setOfTrianglesMeetingNode H d).ncard = 2 := (Prod.mk.inj htype).1
+    have hq : (setOfQuadrilateralsMeetingNode H d).ncard = 0 := (Prod.mk.inj (Prod.mk.inj htype).2).1
+    have hr : (setOfExceptionalMeetingNode H d).ncard = 1 := (Prod.mk.inj (Prod.mk.inj htype).2).2
+    have hb := star_l1_tri_2_0_1 S (hc3.trans hp) (hc4.trans hq) (hrc.trans hr)
+    rw [hsum3] at hb
+    exact floor_sum_transfer (finiteSetOfNMeetingNode H d).1 wR (by rw [hp]; norm_num; linarith)
+  have htri_401 : ∀ d ∈ H.darts, typeOfNode H d = (4, 0, 1) →
+      535 ≤ nsum (setOfTrianglesMeetingNode H d) w := fun d hd htype =>
+    tri_4_0_1_floor V hfan hc hlpineq hmain (hmem_dof hd) htype
+  have htq_311 : ∀ d ∈ H.darts, typeOfNode H d = (3, 1, 1) →
+      3164 ≤ nsum (setOfTQMeetingNode H d) w := by
+    intro d hd htype
+    have hd_dof := hmem_dof hd
+    obtain ⟨_, _, hE⟩ := faceMeeting_ncard_eq_node hfan hc hd_dof h9
+    obtain ⟨S, _, _, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+    have hrc := star_exc_card_eq S hc5 hc6 hE
+    unfold typeOfNode at htype
+    have hp : (setOfTrianglesMeetingNode H d).ncard = 3 := (Prod.mk.inj htype).1
+    have hq : (setOfQuadrilateralsMeetingNode H d).ncard = 1 := (Prod.mk.inj (Prod.mk.inj htype).2).1
+    have hr : (setOfExceptionalMeetingNode H d).ncard = 1 := (Prod.mk.inj (Prod.mk.inj htype).2).2
+    have hb := star_l1_tq_3_1_1 S (hc3.trans hp) (hc4.trans hq) (hrc.trans hr)
+    rw [hsumTQ] at hb
+    have hcard := setOfTQ_ncard_eq H h9 d
+    exact floor_sum_transfer (finite_setOfTQMeetingNode H d) wR (by rw [hcard, hp, hq]; norm_num; linarith)
+  have htq_221 : ∀ d ∈ H.darts, typeOfNode H d = (2, 2, 1) →
+      7667 ≤ nsum (setOfTQMeetingNode H d) w := by
+    intro d hd htype
+    have hd_dof := hmem_dof hd
+    obtain ⟨_, _, hE⟩ := faceMeeting_ncard_eq_node hfan hc hd_dof h9
+    obtain ⟨S, _, _, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+    have hrc := star_exc_card_eq S hc5 hc6 hE
+    unfold typeOfNode at htype
+    have hp : (setOfTrianglesMeetingNode H d).ncard = 2 := (Prod.mk.inj htype).1
+    have hq : (setOfQuadrilateralsMeetingNode H d).ncard = 2 := (Prod.mk.inj (Prod.mk.inj htype).2).1
+    have hr : (setOfExceptionalMeetingNode H d).ncard = 1 := (Prod.mk.inj (Prod.mk.inj htype).2).2
+    have hb := star_l1_tq_2_2_1 S (hc3.trans hp) (hc4.trans hq) (hrc.trans hr)
+    rw [hsumTQ] at hb
+    have hcard := setOfTQ_ncard_eq H h9 d
+    exact floor_sum_transfer (finite_setOfTQMeetingNode H d) wR (by rw [hcard, hp, hq]; norm_num; linarith)
+  have htq_212 : ∀ d ∈ H.darts, typeOfNode H d = (2, 1, 2) →
+      2664 ≤ nsum (setOfTQMeetingNode H d) w := by
+    intro d hd htype
+    have hd_dof := hmem_dof hd
+    obtain ⟨_, _, hE⟩ := faceMeeting_ncard_eq_node hfan hc hd_dof h9
+    obtain ⟨S, _, _, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+    have hrc := star_exc_card_eq S hc5 hc6 hE
+    unfold typeOfNode at htype
+    have hp : (setOfTrianglesMeetingNode H d).ncard = 2 := (Prod.mk.inj htype).1
+    have hq : (setOfQuadrilateralsMeetingNode H d).ncard = 1 := (Prod.mk.inj (Prod.mk.inj htype).2).1
+    have hr : (setOfExceptionalMeetingNode H d).ncard = 2 := (Prod.mk.inj (Prod.mk.inj htype).2).2
+    have hb := star_l1_tq_2_1_2 S (hc3.trans hp) (hc4.trans hq) (hrc.trans hr)
+    rw [hsumTQ] at hb
+    have hcard := setOfTQ_ncard_eq H h9 d
+    exact floor_sum_transfer (finite_setOfTQMeetingNode H d) wR (by rw [hcard, hp, hq]; norm_num; linarith)
+  -- Master S7 total-star vertex bound
+  have htotS7 : ∀ d ∈ H.darts,
       Kepler.Graphs.TameTight.squanderVertexS7
         (setOfTrianglesMeetingNode H d).ncard
         (setOfQuadrilateralsMeetingNode H d).ncard
         (setOfPentMeetingNode H d).ncard
         (setOfHexMeetingNode H d).ncard ≤
-      nsum (setOfFaceMeetingNode H d) w) := by
-  set H := kcH V hfan
-  set wR : Set (V3 × V3) → ℝ := fun f => tauVEF_p2 V (ESTD V) f
-  set w := wtFloorUnif wR
-  have hlpfan : LpFan V (ESTD V) := contravening_lp_fan_of_fan V hfan hc
-  have h9 : Tame9a H := htp.2.2.2.2.2.2.1
-  have h11a : Tame11a H := htp.2.2.2.2.2.2.2.2.1
-  have h11b : Tame11b H := htp.2.2.2.2.2.2.2.2.2.1
-  have h12o : Tame12o H := htp.2.2.2.2.2.2.2.2.2.2.1
-  have hadm1R : Adm1 H wR := MQMSMAB_adm1 V hlpfan hmain h9
-  have hadm2R : Adm2 H wR := MQMSMAB_adm2 V hc hlpfan hmain hkcblrqc
-  have hadm3R : Adm3 H wR := MQMSMAB_adm3 V hc hlpfan hmain hkcblrqc
-  have htotR : totalWeight H wR < tgt :=
-    lt_of_le_of_lt (sum_tauVEF_upper_bound V (ESTD V) hlpfan.1 hlpfan.2.1 (le_of_lt hc.2.2.1))
-      four_pi_sub_20_sol0_lt_tgt
-  have hadm1 : Adm1Floor H w := adm1FloorUnif_of_adm1 H wR hadm1R h9
-  have hadm2 : Adm2Floor H w := adm2FloorUnif_of_adm2 H wR h9 hadm1R hadm2R htotR
-  have hadm3 : Adm3Floor H w := adm3FloorUnif_of_adm3 H wR h9 hadm1R hadm3R
-  have htot : nsum H.faceSet w < squanderTarget :=
-    totalWeightFloorUnif H wR hadm1R htotR
-  have hmem_dof : ∀ {d : V3 × V3}, d ∈ H.darts → d ∈ dartOfFan V (ESTD V) := fun hd =>
-    Or.inr (dartsTl_mem hd)
-  have htri_201 : ∀ d ∈ H.darts, typeOfNode H d = (2, 0, 1) →
-      1734 ≤ nsum (setOfTrianglesMeetingNode H d) w := fun d hd htype =>
-    l1_tri_2_0_1 hmain V hfan hc (hmem_dof hd) htype
-  have htri_401 : ∀ d ∈ H.darts, typeOfNode H d = (4, 0, 1) →
-      535 ≤ nsum (setOfTrianglesMeetingNode H d) w := fun d hd htype =>
-    tri_4_0_1_floor V hfan hc hkcblrqc hlpineq hmain (hmem_dof hd) htype
-  have htq_311 : ∀ d ∈ H.darts, typeOfNode H d = (3, 1, 1) →
-      3164 ≤ nsum (setOfTQMeetingNode H d) w := fun d hd htype =>
-    l1_tq_3_1_1 hmain V hfan hc h9 (hmem_dof hd) htype
-  have htq_221 : ∀ d ∈ H.darts, typeOfNode H d = (2, 2, 1) →
-      7667 ≤ nsum (setOfTQMeetingNode H d) w := fun d hd htype =>
-    l1_tq_2_2_1 hmain V hfan hc h9 (hmem_dof hd) htype
-  have htq_212 : ∀ d ∈ H.darts, typeOfNode H d = (2, 1, 2) →
-      2664 ≤ nsum (setOfTQMeetingNode H d) w := fun d hd htype =>
-    l1_tq_2_1_2 hmain V hfan hc h9 (hmem_dof hd) htype
-  refine ⟨hadm1, hadm2, hadm3, htot, htri_201, htri_401, htq_311, htq_221, htq_212, ?_⟩
-  intro d hd
-  have hd_dof : d ∈ dartOfFan V (ESTD V) := hmem_dof hd
-  obtain ⟨hFnode0, hdeg0, hE0⟩ := faceMeeting_ncard_eq_node hfan hc hd_dof h9
-  have hFnode : (setOfFaceMeetingNode H d).ncard = (H.node d).ncard := hFnode0
-  have hdeg : (H.node d).ncard =
-      (setOfTrianglesMeetingNode H d).ncard + (setOfQuadrilateralsMeetingNode H d).ncard +
-      (setOfPentMeetingNode H d).ncard + (setOfHexMeetingNode H d).ncard := hdeg0
-  have hE : (setOfExceptionalMeetingNode H d).ncard =
-      (setOfPentMeetingNode H d).ncard + (setOfHexMeetingNode H d).ncard := hE0
-  set t := (setOfTrianglesMeetingNode H d).ncard
-  set q := (setOfQuadrilateralsMeetingNode H d).ncard
-  set r5 := (setOfPentMeetingNode H d).ncard
-  set r6 := (setOfHexMeetingNode H d).ncard
-  have hdeg_lo : 3 ≤ t + q + (r5 + r6) := by have := h11a d hd; omega
-  have htype_eq : typeOfNode H d = (t, q, r5 + r6) := by
-    unfold typeOfNode; rw [hE]
-  unfold Kepler.Graphs.TameTight.squanderVertexS7
-  dsimp only
-  -- Branch 1: `r5 + r6 = 0` → legacy `Adm2Floor`
-  by_cases hr0 : r5 + r6 = 0
-  · rw [if_pos hr0]; exact hadm2 d hd (by omega)
-  rw [if_neg hr0]
-  -- Extract an exceptional dart `y ∈ H.node d` with `H.node y = H.node d`
-  have hex : ∃ y ∈ H.darts, y ∈ H.node d ∧ ExceptionalFace H y := by
-    have hpos : 0 < (setOfExceptionalMeetingNode H d).ncard := by omega
-    obtain ⟨f, hf⟩ := (Set.ncard_pos (finiteSetOfNMeetingNode H d).2.2).mp hpos
-    obtain ⟨y, hy, rfl, h5, hyn⟩ := hf
-    exact ⟨y, hy, hyn, h5⟩
-  obtain ⟨ye, hye_d, hye_n, hye_ex⟩ := hex
-  have hnode_ye : H.node ye = H.node d :=
-    orbit_eq_of_mem H.nodeMap (orbitMap_finite H.nodeMap_permutes d) hye_n
-  have hdeg_hi : t + q + (r5 + r6) ≤ 6 := by
-    have hle6 : (H.node ye).ncard ≤ 6 := (h12o ye hye_d).2 hye_ex
-    rw [hnode_ye] at hle6; omega
-  -- Branch 2: `deg < 3 ∨ 6 < deg` (impossible)
-  have hdeg_in : ¬(t + q + (r5 + r6) < 3 ∨ 6 < t + q + (r5 + r6)) := by omega
-  rw [if_neg hdeg_in]
-  -- Branch 3: `deg = 6 ∧ ¬(t = 5 ∧ q = 0 ∧ r5 + r6 = 1)` (impossible by Tame12o)
-  have hdeg6_neg : ¬(t + q + (r5 + r6) = 6 ∧ ¬(t = 5 ∧ q = 0 ∧ r5 + r6 = 1)) := by
-    rintro ⟨h6, hne⟩
-    have h6ye : (H.node ye).ncard = 6 := by rw [hnode_ye]; omega
-    have h12 := (h12o ye hye_d).1 ⟨hye_ex, h6ye⟩
-    have htype_ye : typeOfNode H ye = typeOfNode H d := by
-      simp only [typeOfNode, setOfTrianglesMeetingNode, setOfQuadrilateralsMeetingNode,
-        setOfExceptionalMeetingNode, hnode_ye]
-    rw [htype_ye, htype_eq] at h12
-    have h1 := Prod.mk.inj h12
-    have h2 := Prod.mk.inj h1.2
-    exact hne ⟨h1.1, h2.1, h2.2⟩
-  rw [if_neg hdeg6_neg]
-  -- Helper: branch on each `(t, q, r5, r6)` case linearly (no exponential `split_ifs` blowup)
-  by_cases h5010 : t = 5 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 0
-  · rw [if_pos h5010]
-    obtain ⟨S0, hsum, hsum3, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hkcblrqc hlpineq hmain d hd_dof
-    clear hsum3
-    have hk6 : ((kcH V hfan).node d).ncard = 6 := by change (H.node d).ncard = 6; omega
-    have hreal : (1.2166 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
-      rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk6]
+      nsum (setOfFaceMeetingNode H d) w := by
+    intro d hd
+    have hd_dof : d ∈ dartOfFan V (ESTD V) := hmem_dof hd
+    obtain ⟨hFnode0, hdeg0, hE0⟩ := faceMeeting_ncard_eq_node hfan hc hd_dof h9
+    have hFnode : (setOfFaceMeetingNode H d).ncard = (H.node d).ncard := hFnode0
+    have hdeg : (H.node d).ncard =
+        (setOfTrianglesMeetingNode H d).ncard + (setOfQuadrilateralsMeetingNode H d).ncard +
+        (setOfPentMeetingNode H d).ncard + (setOfHexMeetingNode H d).ncard := hdeg0
+    have hE : (setOfExceptionalMeetingNode H d).ncard =
+        (setOfPentMeetingNode H d).ncard + (setOfHexMeetingNode H d).ncard := hE0
+    set t := (setOfTrianglesMeetingNode H d).ncard
+    set q := (setOfQuadrilateralsMeetingNode H d).ncard
+    set r5 := (setOfPentMeetingNode H d).ncard
+    set r6 := (setOfHexMeetingNode H d).ncard
+    have hdeg_lo : 3 ≤ t + q + (r5 + r6) := by have := h11a d hd; omega
+    have htype_eq : typeOfNode H d = (t, q, r5 + r6) := by
+      unfold typeOfNode; rw [hE]
+    unfold Kepler.Graphs.TameTight.squanderVertexS7
+    dsimp only
+    -- Branch 1: `r5 + r6 = 0` → `Adm2Floor`
+    by_cases hr0 : r5 + r6 = 0
+    · rw [if_pos hr0]; exact hadm2 d hd (by omega)
+    rw [if_neg hr0]
+    -- Extract an exceptional dart `ye ∈ H.node d` with `H.node ye = H.node d`
+    have hex : ∃ y ∈ H.darts, y ∈ H.node d ∧ 5 ≤ (H.face y).ncard := by
+      have hpos : 0 < (setOfExceptionalMeetingNode H d).ncard := by omega
+      obtain ⟨f, hf⟩ := (Set.ncard_pos (finiteSetOfNMeetingNode H d).2.2).mp hpos
+      obtain ⟨y, hy, rfl, h5, hyn⟩ := hf
+      exact ⟨y, hy, hyn, by omega⟩
+    obtain ⟨ye, hye_d, hye_n, hye_ex⟩ := hex
+    have hnode_ye : H.node ye = H.node d :=
+      orbit_eq_of_mem H.nodeMap (orbitMap_finite H.nodeMap_permutes d) hye_n
+    have hdeg_hi : t + q + (r5 + r6) ≤ 6 := by
+      have hle6 : (H.node ye).ncard ≤ 6 := (h12o ye hye_d).2 hye_ex
+      rw [hnode_ye] at hle6; omega
+    -- Branch 2: `deg < 3 ∨ 6 < deg` (impossible)
+    have hdeg_in : ¬(t + q + (r5 + r6) < 3 ∨ 6 < t + q + (r5 + r6)) := by omega
+    rw [if_neg hdeg_in]
+    -- Branch 3: `deg = 6 ∧ ¬(t = 5 ∧ q = 0 ∧ r5 + r6 = 1)` (impossible by Tame12o)
+    have hdeg6_neg : ¬(t + q + (r5 + r6) = 6 ∧ ¬(t = 5 ∧ q = 0 ∧ r5 + r6 = 1)) := by
+      rintro ⟨h6, hne⟩
+      have h6ye : (H.node ye).ncard = 6 := by rw [hnode_ye]; omega
+      have h12 := (h12o ye hye_d).1 ⟨hye_ex, h6ye⟩
+      rw [staticTypeOfNode_eq'] at h12
+      have htype_ye : typeOfNode H ye = typeOfNode H d := by
+        simp only [typeOfNode, setOfTrianglesMeetingNode, setOfQuadrilateralsMeetingNode,
+          setOfExceptionalMeetingNode, hnode_ye]
+      rw [htype_ye, htype_eq] at h12
+      have h1 := Prod.mk.inj h12
+      have h2 := Prod.mk.inj h1.2
+      exact hne ⟨h1.1, h2.1, h2.2⟩
+    rw [if_neg hdeg6_neg]
+    -- Linear branch dispatch on each `(t, q, r5, r6)` case
+    by_cases h5010 : t = 5 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 0
+    · rw [if_pos h5010]
+      obtain ⟨S0, hsum, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      clear hsum3 hsumTQ
+      have hk6 : ((kcH V hfan).node d).ncard = 6 := by change (H.node d).ncard = 6; omega
+      have hreal : (1.2166 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
+        rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk6]
+        intro S hc3 hc4 hc5 hc6
+        exact star_tot_5_0_1_0 S (hc3.trans h5010.1) (hc4.trans h5010.2.1)
+          (hc5.trans h5010.2.2.1) (hc6.trans h5010.2.2.2)
+      exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 6; omega) (by norm_num; linarith)
+    rw [if_neg h5010]
+    by_cases h5001 : t = 5 ∧ q = 0 ∧ r5 = 0 ∧ r6 = 1
+    · rw [if_pos h5001]
+      have htri := hadm3 d hd (by rw [htype_eq, h5001.1, h5001.2.1, h5001.2.2.1, h5001.2.2.2])
+      have hcomb := nsum_faceMeeting_ge_tri_add_pent_hex H w hadm1 d htri
+      unfold Kepler.Graphs.excessTCount at htri hcomb; omega
+    rw [if_neg h5001]
+    by_cases h2010 : t = 2 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 0
+    · rw [if_pos h2010]
+      have htri := htri_201 d hd (by rw [htype_eq, h2010.1, h2010.2.1, h2010.2.2.1, h2010.2.2.2])
+      have hcomb := nsum_faceMeeting_ge_tri_add_pent_hex H w hadm1 d htri
+      omega
+    rw [if_neg h2010]
+    by_cases h2001 : t = 2 ∧ q = 0 ∧ r5 = 0 ∧ r6 = 1
+    · rw [if_pos h2001]
+      have htri := htri_201 d hd (by rw [htype_eq, h2001.1, h2001.2.1, h2001.2.2.1, h2001.2.2.2])
+      have hcomb := nsum_faceMeeting_ge_tri_add_pent_hex H w hadm1 d htri
+      omega
+    rw [if_neg h2001]
+    by_cases h3110 : t = 3 ∧ q = 1 ∧ r5 = 1 ∧ r6 = 0
+    · rw [if_pos h3110]
+      obtain ⟨S0, hsum, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      clear hsum3 hsumTQ
+      have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
+      have hreal : (0.8968 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
+        rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk5]
+        intro S hc3 hc4 hc5 hc6
+        exact star_tot_3_1_1_0 S (hc3.trans h3110.1) (hc4.trans h3110.2.1)
+          (hc5.trans h3110.2.2.1) (hc6.trans h3110.2.2.2)
+      exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 5; omega) (by norm_num; linarith)
+    rw [if_neg h3110]
+    by_cases h3101 : t = 3 ∧ q = 1 ∧ r5 = 0 ∧ r6 = 1
+    · rw [if_pos h3101]
+      have htq := htq_311 d hd (by rw [htype_eq, h3101.1, h3101.2.1, h3101.2.2.1, h3101.2.2.2])
+      have hcomb := nsum_faceMeeting_ge_tq_add_pent_hex H w hadm1 d htq
+      omega
+    rw [if_neg h3101]
+    by_cases h2210 : t = 2 ∧ q = 2 ∧ r5 = 1 ∧ r6 = 0
+    · rw [if_pos h2210]
+      obtain ⟨S0, hsum, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      clear hsum3 hsumTQ
+      have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
+      have hreal : (1.3471 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
+        rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk5]
+        intro S hc3 hc4 hc5 hc6
+        exact star_tot_2_2_1_0 S (hc3.trans h2210.1) (hc4.trans h2210.2.1)
+          (hc5.trans h2210.2.2.1) (hc6.trans h2210.2.2.2)
+      exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 5; omega) (by norm_num; linarith)
+    rw [if_neg h2210]
+    by_cases h2201 : t = 2 ∧ q = 2 ∧ r5 = 0 ∧ r6 = 1
+    · rw [if_pos h2201]
+      have htq := htq_221 d hd (by rw [htype_eq, h2201.1, h2201.2.1, h2201.2.2.1, h2201.2.2.2])
+      have hcomb := nsum_faceMeeting_ge_tq_add_pent_hex H w hadm1 d htq
+      omega
+    rw [if_neg h2201]
+    by_cases h2120 : t = 2 ∧ q = 1 ∧ r5 = 2 ∧ r6 = 0
+    · rw [if_pos h2120]
+      obtain ⟨S0, hsum, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      clear hsum3 hsumTQ
+      have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
+      have hreal : (1.4397 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
+        rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk5]
+        intro S hc3 hc4 hc5 hc6
+        exact star_tot_2_1_2_0 S (hc3.trans h2120.1) (hc4.trans h2120.2.1)
+          (hc5.trans h2120.2.2.1) (hc6.trans h2120.2.2.2)
+      exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 5; omega) (by norm_num; linarith)
+    rw [if_neg h2120]
+    by_cases h2111 : t = 2 ∧ q = 1 ∧ r5 = 1 ∧ r6 = 1
+    · rw [if_pos h2111]
+      exfalso
+      obtain ⟨S0, hsum0, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      clear hsum0 hsum3 hsumTQ
+      have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
+      revert S0 hc3 hc4 hc5 hc6; rw [hk5]
       intro S hc3 hc4 hc5 hc6
-      exact star_tot_5_0_1_0 S (hc3.trans h5010.1) (hc4.trans h5010.2.1)
-        (hc5.trans h5010.2.2.1) (hc6.trans h5010.2.2.2)
-    exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 6; omega) (by norm_num; linarith)
-  rw [if_neg h5010]
-  by_cases h5001 : t = 5 ∧ q = 0 ∧ r5 = 0 ∧ r6 = 1
-  · rw [if_pos h5001]
-    have htri := hadm3 d hd (by rw [htype_eq, h5001.1, h5001.2.1, h5001.2.2.1, h5001.2.2.2])
-    have hcomb := nsum_faceMeeting_ge_tri_add_pent_hex H w hadm1 d htri
-    unfold Kepler.Graphs.excessTCount at htri hcomb; omega
-  rw [if_neg h5001]
-  by_cases h2010 : t = 2 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 0
-  · rw [if_pos h2010]
-    have htri := htri_201 d hd (by rw [htype_eq, h2010.1, h2010.2.1, h2010.2.2.1, h2010.2.2.2])
-    have hcomb := nsum_faceMeeting_ge_tri_add_pent_hex H w hadm1 d htri
-    omega
-  rw [if_neg h2010]
-  by_cases h2001 : t = 2 ∧ q = 0 ∧ r5 = 0 ∧ r6 = 1
-  · rw [if_pos h2001]
-    have htri := htri_201 d hd (by rw [htype_eq, h2001.1, h2001.2.1, h2001.2.2.1, h2001.2.2.2])
-    have hcomb := nsum_faceMeeting_ge_tri_add_pent_hex H w hadm1 d htri
-    omega
-  rw [if_neg h2001]
-  by_cases h3110 : t = 3 ∧ q = 1 ∧ r5 = 1 ∧ r6 = 0
-  · rw [if_pos h3110]
-    obtain ⟨S0, hsum, hsum3, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hkcblrqc hlpineq hmain d hd_dof
-    clear hsum3
-    have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
-    have hreal : (0.8968 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
-      rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk5]
+      exact star_false_2_1_1_1 S (hc3.trans h2111.1) (hc4.trans h2111.2.1)
+        (hc5.trans h2111.2.2.1) (hc6.trans h2111.2.2.2)
+    rw [if_neg h2111]
+    by_cases h2102 : t = 2 ∧ q = 1 ∧ r5 = 0 ∧ r6 = 2
+    · rw [if_pos h2102]
+      have htq := htq_212 d hd (by rw [htype_eq, h2102.1, h2102.2.1, h2102.2.2.1, h2102.2.2.2])
+      have hcomb := nsum_faceMeeting_ge_tq_add_pent_hex H w hadm1 d htq
+      unfold squanderTarget; omega
+    rw [if_neg h2102]
+    by_cases h131 : t = 1 ∧ q = 3 ∧ r5 + r6 = 1
+    · rw [if_pos h131]
+      exfalso
+      obtain ⟨S0, hsum0, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      clear hsum0 hsum3 hsumTQ
+      have hrc := star_exc_card_eq S0 hc5 hc6 hE
+      exact star_l1_false_1_3_1 S0 (hc3.trans h131.1) (hc4.trans h131.2.1) (hrc.trans (by omega))
+    rw [if_neg h131]
+    by_cases h4010 : t = 4 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 0
+    · rw [if_pos h4010]
+      obtain ⟨S0, hsum, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      clear hsum3 hsumTQ
+      have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
+      have hreal : (0.5920 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
+        rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk5]
+        intro S hc3 hc4 hc5 hc6
+        exact star_tot_4_0_1_0 S (hc3.trans h4010.1) (hc4.trans h4010.2.1)
+          (hc5.trans h4010.2.2.1) (hc6.trans h4010.2.2.2)
+      exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 5; omega) (by norm_num; linarith)
+    rw [if_neg h4010]
+    by_cases h4001 : t = 4 ∧ q = 0 ∧ r5 = 0 ∧ r6 = 1
+    · rw [if_pos h4001]
+      have htri := htri_401 d hd (by rw [htype_eq, h4001.1, h4001.2.1, h4001.2.2.1, h4001.2.2.2])
+      have hcomb := nsum_faceMeeting_ge_tri_add_pent_hex H w hadm1 d htri
+      omega
+    rw [if_neg h4001]
+    by_cases h3020 : t = 3 ∧ q = 0 ∧ r5 = 2 ∧ r6 = 0
+    · rw [if_pos h3020]
+      obtain ⟨S0, hsum, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      clear hsum3 hsumTQ
+      have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
+      have hreal : (1.1824 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
+        rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk5]
+        intro S hc3 hc4 hc5 hc6
+        exact star_tot_3_0_2_0 S (hc3.trans h3020.1) (hc4.trans h3020.2.1)
+          (hc5.trans h3020.2.2.1) (hc6.trans h3020.2.2.2)
+      exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 5; omega) (by norm_num; linarith)
+    rw [if_neg h3020]
+    by_cases h2020 : t = 2 ∧ q = 0 ∧ r5 = 2 ∧ r6 = 0
+    · rw [if_pos h2020]
+      obtain ⟨S0, hsum, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      clear hsum3 hsumTQ
+      have hk4 : ((kcH V hfan).node d).ncard = 4 := by change (H.node d).ncard = 4; omega
+      have hreal : (0.9920 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
+        rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk4]
+        intro S hc3 hc4 hc5 hc6
+        exact star_tot_2_0_2_0 S (hc3.trans h2020.1) (hc4.trans h2020.2.1)
+          (hc5.trans h2020.2.2.1) (hc6.trans h2020.2.2.2)
+      exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 4; omega) (by norm_num; linarith)
+    rw [if_neg h2020]
+    by_cases h2030 : t = 2 ∧ q = 0 ∧ r5 = 3 ∧ r6 = 0
+    · rw [if_pos h2030]
+      exfalso
+      obtain ⟨S0, hsum0, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      clear hsum0 hsum3 hsumTQ
+      have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
+      revert S0 hc3 hc4 hc5 hc6; rw [hk5]
       intro S hc3 hc4 hc5 hc6
-      exact star_tot_3_1_1_0 S (hc3.trans h3110.1) (hc4.trans h3110.2.1)
-        (hc5.trans h3110.2.2.1) (hc6.trans h3110.2.2.2)
-    exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 5; omega) (by norm_num; linarith)
-  rw [if_neg h3110]
-  by_cases h3101 : t = 3 ∧ q = 1 ∧ r5 = 0 ∧ r6 = 1
-  · rw [if_pos h3101]
-    have htq := htq_311 d hd (by rw [htype_eq, h3101.1, h3101.2.1, h3101.2.2.1, h3101.2.2.2])
-    have hcomb := nsum_faceMeeting_ge_tq_add_pent_hex H w hadm1 d htq
-    omega
-  rw [if_neg h3101]
-  by_cases h2210 : t = 2 ∧ q = 2 ∧ r5 = 1 ∧ r6 = 0
-  · rw [if_pos h2210]
-    obtain ⟨S0, hsum, hsum3, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hkcblrqc hlpineq hmain d hd_dof
-    clear hsum3
-    have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
-    have hreal : (1.3471 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
-      rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk5]
-      intro S hc3 hc4 hc5 hc6
-      exact star_tot_2_2_1_0 S (hc3.trans h2210.1) (hc4.trans h2210.2.1)
-        (hc5.trans h2210.2.2.1) (hc6.trans h2210.2.2.2)
-    exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 5; omega) (by norm_num; linarith)
-  rw [if_neg h2210]
-  by_cases h2201 : t = 2 ∧ q = 2 ∧ r5 = 0 ∧ r6 = 1
-  · rw [if_pos h2201]
-    have htq := htq_221 d hd (by rw [htype_eq, h2201.1, h2201.2.1, h2201.2.2.1, h2201.2.2.2])
-    have hcomb := nsum_faceMeeting_ge_tq_add_pent_hex H w hadm1 d htq
-    omega
-  rw [if_neg h2201]
-  by_cases h2120 : t = 2 ∧ q = 1 ∧ r5 = 2 ∧ r6 = 0
-  · rw [if_pos h2120]
-    obtain ⟨S0, hsum, hsum3, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hkcblrqc hlpineq hmain d hd_dof
-    clear hsum3
-    have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
-    have hreal : (1.4397 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
-      rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk5]
-      intro S hc3 hc4 hc5 hc6
-      exact star_tot_2_1_2_0 S (hc3.trans h2120.1) (hc4.trans h2120.2.1)
-        (hc5.trans h2120.2.2.1) (hc6.trans h2120.2.2.2)
-    exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 5; omega) (by norm_num; linarith)
-  rw [if_neg h2120]
-  by_cases h2111 : t = 2 ∧ q = 1 ∧ r5 = 1 ∧ r6 = 1
-  · rw [if_pos h2111]
-    exfalso
-    obtain ⟨S0, hsum0, hsum3, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hkcblrqc hlpineq hmain d hd_dof
-    clear hsum0 hsum3
-    have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
-    revert S0 hc3 hc4 hc5 hc6; rw [hk5]
-    intro S hc3 hc4 hc5 hc6
-    exact star_false_2_1_1_1 S (hc3.trans h2111.1) (hc4.trans h2111.2.1)
-      (hc5.trans h2111.2.2.1) (hc6.trans h2111.2.2.2)
-  rw [if_neg h2111]
-  by_cases h2102 : t = 2 ∧ q = 1 ∧ r5 = 0 ∧ r6 = 2
-  · rw [if_pos h2102]
-    have htq := htq_212 d hd (by rw [htype_eq, h2102.1, h2102.2.1, h2102.2.2.1, h2102.2.2.2])
-    have hcomb := nsum_faceMeeting_ge_tq_add_pent_hex H w hadm1 d htq
-    unfold squanderTarget; omega
-  rw [if_neg h2102]
-  by_cases h131 : t = 1 ∧ q = 3 ∧ r5 + r6 = 1
-  · rw [if_pos h131]
-    exfalso
-    exact l1_false_1_3_1 hmain V hfan hc h9 hd_dof (by rw [htype_eq, h131.1, h131.2.1, h131.2.2])
-  rw [if_neg h131]
-  by_cases h4010 : t = 4 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 0
-  · rw [if_pos h4010]
-    obtain ⟨S0, hsum, hsum3, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hkcblrqc hlpineq hmain d hd_dof
-    clear hsum3
-    have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
-    have hreal : (0.5920 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
-      rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk5]
-      intro S hc3 hc4 hc5 hc6
-      exact star_tot_4_0_1_0 S (hc3.trans h4010.1) (hc4.trans h4010.2.1)
-        (hc5.trans h4010.2.2.1) (hc6.trans h4010.2.2.2)
-    exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 5; omega) (by norm_num; linarith)
-  rw [if_neg h4010]
-  by_cases h4001 : t = 4 ∧ q = 0 ∧ r5 = 0 ∧ r6 = 1
-  · rw [if_pos h4001]
-    have htri := htri_401 d hd (by rw [htype_eq, h4001.1, h4001.2.1, h4001.2.2.1, h4001.2.2.2])
-    have hcomb := nsum_faceMeeting_ge_tri_add_pent_hex H w hadm1 d htri
-    omega
-  rw [if_neg h4001]
-  by_cases h3020 : t = 3 ∧ q = 0 ∧ r5 = 2 ∧ r6 = 0
-  · rw [if_pos h3020]
-    obtain ⟨S0, hsum, hsum3, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hkcblrqc hlpineq hmain d hd_dof
-    clear hsum3
-    have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
-    have hreal : (1.1824 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
-      rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk5]
-      intro S hc3 hc4 hc5 hc6
-      exact star_tot_3_0_2_0 S (hc3.trans h3020.1) (hc4.trans h3020.2.1)
-        (hc5.trans h3020.2.2.1) (hc6.trans h3020.2.2.2)
-    exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 5; omega) (by norm_num; linarith)
-  rw [if_neg h3020]
-  by_cases h2020 : t = 2 ∧ q = 0 ∧ r5 = 2 ∧ r6 = 0
-  · rw [if_pos h2020]
-    obtain ⟨S0, hsum, hsum3, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hkcblrqc hlpineq hmain d hd_dof
-    clear hsum3
-    have hk4 : ((kcH V hfan).node d).ncard = 4 := by change (H.node d).ncard = 4; omega
-    have hreal : (0.9920 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
-      rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk4]
-      intro S hc3 hc4 hc5 hc6
-      exact star_tot_2_0_2_0 S (hc3.trans h2020.1) (hc4.trans h2020.2.1)
-        (hc5.trans h2020.2.2.1) (hc6.trans h2020.2.2.2)
-    exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 4; omega) (by norm_num; linarith)
-  rw [if_neg h2020]
-  by_cases h2030 : t = 2 ∧ q = 0 ∧ r5 = 3 ∧ r6 = 0
-  · rw [if_pos h2030]
-    exfalso
-    obtain ⟨S0, hsum0, hsum3, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hkcblrqc hlpineq hmain d hd_dof
-    clear hsum0 hsum3
-    have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
-    revert S0 hc3 hc4 hc5 hc6; rw [hk5]
-    intro S hc3 hc4 hc5 hc6
-    exact star_false_2_0_3_0 S (hc3.trans h2030.1) (hc4.trans h2030.2.1)
-      (hc5.trans h2030.2.2.1) (hc6.trans h2030.2.2.2)
-  rw [if_neg h2030]
-  by_cases h3011 : t = 3 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 1
-  · rw [if_pos h3011]
-    obtain ⟨S0, hsum, hsum3, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hkcblrqc hlpineq hmain d hd_dof
-    clear hsum3
-    have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
-    have hreal : (1.2719 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
-      rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk5]
-      intro S hc3 hc4 hc5 hc6
-      exact star_tot_3_0_1_1 S (hc3.trans h3011.1) (hc4.trans h3011.2.1)
-        (hc5.trans h3011.2.2.1) (hc6.trans h3011.2.2.2)
-    exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 5; omega) (by norm_num; linarith)
-  rw [if_neg h3011]
-  by_cases h0310 : t = 0 ∧ q = 3 ∧ r5 = 1 ∧ r6 = 0
-  · rw [if_pos h0310]
-    obtain ⟨S0, hsum, hsum3, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hkcblrqc hlpineq hmain d hd_dof
-    clear hsum3
-    have hk4 : ((kcH V hfan).node d).ncard = 4 := by change (H.node d).ncard = 4; omega
-    have hreal : (1.1559 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
-      rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk4]
-      intro S hc3 hc4 hc5 hc6
-      exact star_tot_0_3_1_0 S (hc3.trans h0310.1) (hc4.trans h0310.2.1)
-        (hc5.trans h0310.2.2.1) (hc6.trans h0310.2.2.2)
-    exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 4; omega) (by norm_num; linarith)
-  rw [if_neg h0310]
-  -- Fallback `2058 * q + 4819 * r5 + 7120 * r6` from `Adm1Floor`!
-  have hq_ge : 2058 * q ≤ nsum (setOfTQMeetingNode H d) w := by
-    have hfinTQ := finite_setOfTQMeetingNode H d
-    have hfinQ := (finiteSetOfNMeetingNode H d).2.1
-    have hsub : hfinQ.toFinset ⊆ hfinTQ.toFinset := by
-      intro f hf
-      rw [hfinTQ.mem_toFinset]
-      have hfQ := hfinQ.mem_toFinset.mp hf
-      rw [setOfQuads_eq_filter] at hfQ
-      exact ⟨hfQ.1, by have := hfQ.2; omega⟩
-    have h1 := Finset.sum_le_sum_of_subset (f := w) hsub
-    have hcard : hfinQ.toFinset.card = q := (Set.ncard_eq_toFinset_card _ hfinQ).symm
-    have h2 : 2058 * q ≤ ∑ f ∈ hfinQ.toFinset, w f := by
-      calc 2058 * q = ∑ _f ∈ hfinQ.toFinset, 2058 := by rw [Finset.sum_const, smul_eq_mul, hcard, Nat.mul_comm]
-        _ ≤ ∑ f ∈ hfinQ.toFinset, w f := Finset.sum_le_sum fun f hf => by
-          have hfQ := hfinQ.mem_toFinset.mp hf
-          rw [setOfQuads_eq_filter] at hfQ
-          obtain ⟨⟨y, hy, rfl, _⟩, h4⟩ := hfQ
-          have := hadm1 y hy; rw [h4] at this
-          simpa [squanderFace] using this
-    rw [nsum, dif_pos hfinTQ]; omega
-  exact nsum_faceMeeting_ge_tq_add_pent_hex H w hadm1 d hq_ge
+      exact star_false_2_0_3_0 S (hc3.trans h2030.1) (hc4.trans h2030.2.1)
+        (hc5.trans h2030.2.2.1) (hc6.trans h2030.2.2.2)
+    rw [if_neg h2030]
+    by_cases h3011 : t = 3 ∧ q = 0 ∧ r5 = 1 ∧ r6 = 1
+    · rw [if_pos h3011]
+      obtain ⟨S0, hsum, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      clear hsum3 hsumTQ
+      have hk5 : ((kcH V hfan).node d).ncard = 5 := by change (H.node d).ncard = 5; omega
+      have hreal : (1.2719 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
+        rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk5]
+        intro S hc3 hc4 hc5 hc6
+        exact star_tot_3_0_1_1 S (hc3.trans h3011.1) (hc4.trans h3011.2.1)
+          (hc5.trans h3011.2.2.1) (hc6.trans h3011.2.2.2)
+      exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 5; omega) (by norm_num; linarith)
+    rw [if_neg h3011]
+    by_cases h0310 : t = 0 ∧ q = 3 ∧ r5 = 1 ∧ r6 = 0
+    · rw [if_pos h0310]
+      obtain ⟨S0, hsum, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d hd_dof
+      clear hsum3 hsumTQ
+      have hk4 : ((kcH V hfan).node d).ncard = 4 := by change (H.node d).ncard = 4; omega
+      have hreal : (1.1559 : ℝ) ≤ setSum (setOfFaceMeetingNode H d) wR := by
+        rw [← hsum]; clear hsum; revert S0 hc3 hc4 hc5 hc6; rw [hk4]
+        intro S hc3 hc4 hc5 hc6
+        exact star_tot_0_3_1_0 S (hc3.trans h0310.1) (hc4.trans h0310.2.1)
+          (hc5.trans h0310.2.2.1) (hc6.trans h0310.2.2.2)
+      exact star_tot_floor V hfan (by change (setOfFaceMeetingNode H d).ncard = 4; omega) (by norm_num; linarith)
+    rw [if_neg h0310]
+    -- Fallback `2058 * q + 4819 * r5 + 7120 * r6` from `Adm1Floor`
+    have hq_ge : 2058 * q ≤ nsum (setOfTQMeetingNode H d) w := by
+      have hfinTQ := finite_setOfTQMeetingNode H d
+      have hfinQ := (finiteSetOfNMeetingNode H d).2.1
+      have hsub : hfinQ.toFinset ⊆ hfinTQ.toFinset := by
+        intro f hf
+        rw [hfinTQ.mem_toFinset]
+        have hfQ := hfinQ.mem_toFinset.mp hf
+        rw [setOfQuads_eq_filter] at hfQ
+        exact ⟨hfQ.1, by have := hfQ.2; omega⟩
+      have h1 := Finset.sum_le_sum_of_subset (f := w) hsub
+      have hcard : hfinQ.toFinset.card = q := (Set.ncard_eq_toFinset_card _ hfinQ).symm
+      have h2 : 2058 * q ≤ ∑ f ∈ hfinQ.toFinset, w f := by
+        calc 2058 * q = ∑ _f ∈ hfinQ.toFinset, 2058 := by rw [Finset.sum_const, smul_eq_mul, hcard, Nat.mul_comm]
+          _ ≤ ∑ f ∈ hfinQ.toFinset, w f := Finset.sum_le_sum fun f hf => by
+            have hfQ := hfinQ.mem_toFinset.mp hf
+            rw [setOfQuads_eq_filter] at hfQ
+            obtain ⟨⟨y, hy, rfl, _⟩, h4⟩ := hfQ
+            have := hadm1 y hy; rw [h4] at this
+            simpa [squanderFace] using this
+      rw [nsum, dif_pos hfinTQ]; omega
+    exact nsum_faceMeeting_ge_tq_add_pent_hex H w hadm1 d hq_ge
+  -- Assemble BOTH `StaticTamePlanarHypermap H` and `∃ wH, AdmissibleS7Hypermap H wH`!
+  refine ⟨⟨⟨JGTDEBU2 V hc hfan, JGTDEBU1 V hc hfan⟩,
+      ⟨JGTDEBU3 V hc hfan, JGTDEBU4 V hc hfan⟩,
+      JGTDEBU5 V hc hfan, JGTDEBU6 V hc hfan, JGTDEBU7 V hc hfan,
+      JGTDEBU8 V hc hfan, h9, JGTDEBU10 V hc hfan, h11a, h11b, h12o,
+      wR, ⟨?_, ?_, ?_⟩, htotR⟩,
+    ⟨w, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, htot⟩⟩
+  · intro x hx; exact hadm1R x hx
+  · intro x hx he0
+    rw [staticExceptMeeting_eq'] at he0
+    rw [staticTriMeeting_eq', staticQuadMeeting_eq', staticFaceMeeting_eq']
+    exact hadm2R x hx he0
+  · intro x hx hvt
+    rw [staticTypeOfNode_eq'] at hvt
+    rw [staticTriMeeting_eq']
+    have h := hadm3R_6366 x hx hvt
+    show (0.63 : ℝ) ≤ setSum (setOfTrianglesMeetingNode H x) wR
+    linarith
+  · intro x hx; rw [sc_squanderFace_eq]; exact hadm1 x hx
+  · intro x hx he0
+    rw [staticExceptMeeting_eq'] at he0
+    rw [sc_squanderVertex_eq, staticTriMeeting_eq', staticQuadMeeting_eq', staticFaceMeeting_eq']
+    exact hadm2 x hx he0
+  · intro x hx hvt
+    rw [staticTypeOfNode_eq'] at hvt
+    rw [staticTriMeeting_eq']
+    exact hadm3 x hx hvt
+  · intro x hx hvt
+    rw [staticTypeOfNode_eq'] at hvt
+    rw [staticTriMeeting_eq']
+    exact htri_201 x hx hvt
+  · intro x hx hvt
+    rw [staticTypeOfNode_eq'] at hvt
+    rw [staticTriMeeting_eq']
+    exact htri_401 x hx hvt
+  · intro x hx hvt
+    rw [staticTypeOfNode_eq'] at hvt
+    rw [staticTQMeeting_eq']
+    exact htq_311 x hx hvt
+  · intro x hx hvt
+    rw [staticTypeOfNode_eq'] at hvt
+    rw [staticTQMeeting_eq']
+    exact htq_221 x hx hvt
+  · intro x hx hvt
+    rw [staticTypeOfNode_eq'] at hvt
+    rw [staticTQMeeting_eq']
+    exact htq_212 x hx hvt
+  · intro x hx
+    rw [sc_squanderVertexS7_eq, staticTriMeeting_eq', staticQuadMeeting_eq',
+      staticPentMeeting_eq', staticHexMeeting_eq', staticFaceMeeting_eq']
+    exact htotS7 x hx
 
 end Kepler.Text.Tame.Tight

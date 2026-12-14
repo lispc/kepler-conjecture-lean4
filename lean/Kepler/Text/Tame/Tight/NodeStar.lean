@@ -13,9 +13,8 @@ of a contravening fan `kcH V hfan = hypermapOfFanTl V (ESTD V) hfan`, exposing:
 
 Zero new NLI. Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`.
 -/
-import Kepler.Text.Tame.Tight.L1Bounds
+import Kepler.Text.Tame.Tight.StarAtoms
 import Kepler.Text.Tame.Tight.PentCut3Way
-import Kepler.Nli.Kc.Tame9aSupply
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -25,8 +24,6 @@ namespace Kepler.Text.Tame.Tight
 open Classical
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Text.TameLp
 open Kepler.Assembly (LpIneqs idsLpIneqs lpIneqProp)
-open Kepler.Nli.KcArithKit
-open Kepler.Nli.Kc.Q3Q4NoLp (kcQ3PerDart_uncond)
 open Kepler.Text.LP.GeoCore.Point (lprhazimFan lprhoFan lplnFan lpynFan lptauFan lpConst1 azimDart_nonneg)
 open Kepler.Text.LP.GeoCore.HeadSupply (lprhoFan_eq_exact lplnFan_eq_linear lprhoFan_bounds)
 open Kepler.Text.LP.GeoCore.RealConst (pi_bounds_d20 sol0_bounds_d18 piLoQ piHiQ sol0LoQ sol0HiQ)
@@ -51,6 +48,7 @@ structure StarData (k : ℕ) where
   he : ∀ i, 2 ≤ e i ∧ e i ≤ 2.52
   hflen : ∀ i, 3 ≤ flen i ∧ flen i ≤ 6
   ha_nn : ∀ i, 0 ≤ a i
+  ha_hi : ∀ i, a i ≤ (3.141593 : ℝ)
   ht_nn : ∀ i, 0 ≤ t i
   hr_ge_a : ∀ i, a i ≤ r i
   hsum_a_lo : (6.283185 : ℝ) ≤ ∑ i : Fin k, a i
@@ -60,6 +58,7 @@ structure StarData (k : ℕ) where
   hsum_t_hi : ∑ i : Fin k, t i ≤ (1.541 : ℝ)
   htri_p1 : ∀ i, flen i = 3 → (0.77 : ℝ) ≤ t i + 0.626 * a i
   htri_p2 : ∀ i, flen i = 3 → (-0.32 : ℝ) ≤ t i - 0.259 * a i
+  htri_p3 : ∀ i, flen i = 3 → (-0.724 : ℝ) ≤ t i - 0.507 * a i
   htri_112 : ∀ i, flen i = 3 →
     (-1.581 : ℝ) ≤ t i - 0.18 * (y1 + u i + u ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩)
       - 0.125 * (e i + e ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩)
@@ -67,7 +66,9 @@ structure StarData (k : ℕ) where
     (2.942 : ℝ) ≤ r i + 0.3639 * (u i + u ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩
       + e i + e ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩) - 0.6 * y1
   htri_az_lo : ∀ i, flen i = 3 → (0.852 : ℝ) ≤ a i
+  htri_az_hi : ∀ i, flen i = 3 → a i ≤ (1.893 : ℝ)
   hquad_q3 : ∀ i, flen i = 4 → (1.433 : ℝ) ≤ t i + 0.7573 * a i
+  hquad_q4 : ∀ i, flen i = 4 → (-0.777 : ℝ) ≤ t i - 0.453 * a i
   hquad_tau : ∀ i, flen i = 4 → (0.206 : ℝ) ≤ t i
   hpent_tau : ∀ i, flen i = 5 → (0.4819 : ℝ) ≤ t i
   hpent_cut : ∀ i, flen i = 5 →
@@ -134,6 +135,7 @@ def StarData.rotate {k : ℕ} (S : StarData k) (s : ℕ) : StarData k where
   he i := S.he _
   hflen i := S.hflen _
   ha_nn i := S.ha_nn _
+  ha_hi i := S.ha_hi _
   ht_nn i := S.ht_nn _
   hr_ge_a i := S.hr_ge_a _
   hsum_a_lo := by rw [Equiv.sum_comp (finShift S.hk s) S.a]; exact S.hsum_a_lo
@@ -143,10 +145,13 @@ def StarData.rotate {k : ℕ} (S : StarData k) (s : ℕ) : StarData k where
   hsum_t_hi := by rw [Equiv.sum_comp (finShift S.hk s) S.t]; exact S.hsum_t_hi
   htri_p1 i hi := S.htri_p1 _ hi
   htri_p2 i hi := S.htri_p2 _ hi
+  htri_p3 i hi := S.htri_p3 _ hi
   htri_112 i hi := by rw [finShift_next S.hk s i]; exact S.htri_112 _ hi
   htri_107 i hi := by rw [finShift_next S.hk s i]; exact S.htri_107 _ hi
   htri_az_lo i hi := S.htri_az_lo _ hi
+  htri_az_hi i hi := S.htri_az_hi _ hi
   hquad_q3 i hi := S.hquad_q3 _ hi
+  hquad_q4 i hi := S.hquad_q4 _ hi
   hquad_tau i hi := S.hquad_tau _ hi
   hpent_tau i hi := S.hpent_tau _ hi
   hpent_cut i hi := by rw [finShift_next S.hk s i]; exact S.hpent_cut _ hi
@@ -350,12 +355,14 @@ private theorem two_pi_rho_bounds {v : V3} (hv : 2 ≤ ‖v‖ ∧ ‖v‖ ≤ 2
 of a contravening fan `(V, ESTD V)`, linked identically to `setSum` and face-class
 cardinalities on `kcH V hfan`. -/
 theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hkcblrqc : KcblrqcIneqDef) (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     (d : V3 × V3) (hd : d ∈ dartOfFan V (ESTD V)) :
     ∃ S : StarData ((kcH V hfan).node d).ncard,
       (∑ i, S.t i = setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f)) ∧
       (∑ i ∈ Finset.univ.filter (fun i => S.flen i = 3), S.t i =
         setSum (setOfTrianglesMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f)) ∧
+      (∑ i ∈ Finset.univ.filter (fun i => S.flen i ≤ 4), S.t i =
+        setSum (setOfTQMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f)) ∧
       ((Finset.univ.filter (fun i => S.flen i = 3)).card =
         (setOfTrianglesMeetingNode (kcH V hfan) d).ncard) ∧
       ((Finset.univ.filter (fun i => S.flen i = 4)).card =
@@ -475,7 +482,7 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
         setSum {f | f ∈ setOfFaceMeetingNode H d ∧ P f.ncard} (fun f => tauVEF_p2 V (ESTD V) f) := by
     intro P
     set Sset : Set (Set (V3 × V3)) := {f | f ∈ setOfFaceMeetingNode H d ∧ P f.ncard}
-    have hfinS : Sset.Finite := (Kepler.Text.TameCorrFloor.finiteSetOfFaceMeetingNode H d).subset fun _ hf => hf.1
+    have hfinS : Sset.Finite := (finiteSetOfFaceMeetingNode H d).subset fun _ hf => hf.1
     have hcard_eq : (Finset.univ.filter (fun i : Fin k => P (H.face (ds i)).ncard)).card =
         hfinS.toFinset.card := by
       refine Finset.card_bij (fun i _ => H.face (ds i)) ?_ ?_ ?_
@@ -513,7 +520,6 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
     have h1 := hall.2
     simp only [Finset.filter_true, and_true] at h1
     exact h1
-  have hq3_all := kcQ3PerDart_uncond V hfan hmain hc hd
   refine ⟨{
     hk := hk1
     y1 := ‖d.1‖
@@ -528,6 +534,10 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
     he := fun i => by simpa [hy6_eq i] using (ybox6_ns hlpfan (hds_dart1 i)).2.2.2.2.2
     hflen := fun i => h9 (ds i) (hds_darts i)
     ha_nn := fun i => azimDart_nonneg V (ESTD V) (ds i)
+    ha_hi := fun i => by
+      have hlt : azimDart V (ESTD V) (ds i) < Real.pi := hfs (ds i) (hds_dartOf i)
+      have hpi : Real.pi < (3.141593 : ℝ) := Real.pi_lt_d6
+      linarith
     ht_nn := fun i => by
       have hcard := h9 (ds i) (hds_darts i)
       have h3456 : (H.face (ds i)).ncard = 3 ∨ (H.face (ds i)).ncard = 4 ∨
@@ -548,7 +558,7 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
     hsum_a_hi := hsum_a_hi
     hsum_r_lo := by rw [hsum_r_eq]; exact hsum_r_lo'
     hsum_r_hi := by rw [hsum_r_eq]; exact hsum_r_hi'
-    hsum_t_hi := by rw [hsum_t_all]; exact kcTausumHi_std V hfan hc hmain d hd
+    hsum_t_hi := by rw [hsum_t_all]; exact kcTausumHi V hfan hc hmain d
     htri_p1 := fun i h3 => by
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6_ns hlpfan (hds_dart1 i)
       have htau := dart3_tau_eq_taum_ns hlpfan hmain ⟨hds_darts i, h3⟩
@@ -571,6 +581,17 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
       have hst : Kepler.Assembly.lpIneqStatement_087 := lpIneq_get_ns hlpineq "8519146937" (by decide)
       have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5) (up02_ns b6)
       rw [htau, haz]; norm_num at hlp ⊢; linarith
+    htri_p3 := fun i h3 => by
+      obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6_ns hlpfan (hds_dart1 i)
+      have htau := dart3_tau_eq_taum_ns hlpfan hmain ⟨hds_darts i, h3⟩
+      have haz : azimDart V (ESTD V) (ds i) =
+          dihY (y1Fan (ds i)) (y2Fan (ds i)) (y3Fan V (ESTD V) (ds i))
+            (y4pFan V (ESTD V) (ds i)) (y5Fan V (ESTD V) (ds i)) (y6Fan (ds i)) :=
+        azimDart_eq_dihY_clean hfan hfs (hds_dart1 i)
+      rw [y4p_eq_y4 hfan ⟨hds_darts i, h3⟩] at haz
+      have hst : Kepler.Assembly.lpIneqStatement_086 := lpIneq_get_ns hlpineq "4667071578" (by decide)
+      have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5) (up02_ns b6)
+      rw [htau, haz]; norm_num at hlp ⊢; linarith
     htri_112 := fun i h3 => by
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6_ns hlpfan (hds_dart1 i)
       have htau := dart3_tau_eq_taum_ns hlpfan hmain ⟨hds_darts i, h3⟩
@@ -590,9 +611,13 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
       rw [hrh, ← hy1_eq i, ← hy2_eq i, ← hy3_eq i, ← hy6_eq i, ← hy5_eq i]
       norm_num at hgt ⊢; linarith [b4.1]
     htri_az_lo := fun i h3 =>
-      le_of_lt (TRIANGULAR_FACE_AZIM_DART_BOUNDS_TL hkcblrqc V hfan hc (hds_dartOf i) h3).1
-    hquad_q3 := fun i h4 => by
-      have h := hq3_all (ds i) ⟨hds_node i, h4⟩; linarith
+      le_of_lt (kcAzimTriLo V hfan hc hlpineq (hds_dartOf i) h3)
+    htri_az_hi := fun i h3 =>
+      le_of_lt (kcAzimTriHi V hfan hc (hds_dartOf i) h3)
+    hquad_q3 := fun i h4 =>
+      kcQ3_per_dart V hfan hc hlpineq hmain (hds_dart1 i) h4
+    hquad_q4 := fun i h4 =>
+      kcQ4_per_dart V hfan hc hlpineq hmain (hds_dart1 i) h4
     hquad_tau := fun i h4 => ineq_tau4_tauVEF_std V hlpfan hmain.1 (ds i) ⟨hds_darts i, h4⟩
     hpent_tau := fun i h5 => ineq_tau5_tauVEF_std V hlpfan hmain.1 (ds i) ⟨hds_darts i, h5⟩
     hpent_cut := fun i h5 => by
@@ -603,10 +628,13 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
       have h := per_dart_ineq106 hlpfan hlpineq (hds_dart1 i) hgt
       rw [hy1_eq i, hy2_eq i, hy3_eq i, hy6_eq i, hy5_eq i] at h; linarith
     hnontri_az_lo := fun i hgt =>
-      le_of_lt (nonTriangularFaceAzimDartBound hkcblrqc V hfan hc (hds_dartOf i) hgt)
-  }, hsum_t_all, ?_, ?_, ?_, ?_, ?_⟩
+      le_of_lt (kcAzimNontri V hfan hc (hds_dartOf i) hgt)
+  }, hsum_t_all, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [setOfTriangles_eq_filter]
     have h := (hclass_bij (fun n => n = 3)).2
+    convert h using 2; ext i; simp
+  · rw [setOfTQMeetingNode]
+    have h := (hclass_bij (fun n => n ≤ 4)).2
     convert h using 2; ext i; simp
   · rw [setOfTriangles_eq_filter]
     have h := (hclass_bij (fun n => n = 3)).1

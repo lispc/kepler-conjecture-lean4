@@ -14,7 +14,7 @@
 import Kepler.Text.LocalConcl
 import Kepler.Text.PackingAuto22
 import Kepler.Text.Packing.PackConcl
-import Kepler.Text.TameLpPerimeter
+import Kepler.Text.TameLp
 import Kepler.Assembly.LpIneqProps
 
 open Classical Metric Set
@@ -182,19 +182,12 @@ BIEFJHU_bank`，三族 = `ineq.hl:1587-1662` 的 5 条逐字盒式），本处�
 不再持独立 `True` 副本（DEF-FIX charter `docs/def-fix-charters/packineq-797/`）。 -/
 def PackIneqDefA : Prop := Kepler.Text.packIneqDefAP22
 
-/-- PLACEHOLDER(P6-E)：HOL `kcblrqc_ineq_def` 分量（无既有 Lean 对应物；
-新造占位，语义由 G4/P6-E 填实）。 -/
-def KcblrqcIneqDef : Prop := Kepler.Text.TameLp.KcblrqcIneqDef
-
 /-- **接口 1**：HOL `the_nonlinear_inequalities`（the_main_statement.hl:55-59）
-的六件合取。前三分量已用 Lean 侧真 Prop 真化（2026-09-21 骨架化精化，取代
-原 ID 清单占位）：`pack_nonlinear_non_ox3q1h`（PA21:147）、`ox3q1hP25`（PA25:87）、
-`main_nonlinear_terminal_v11`（LocalAuto1:793，Phase 4/G4 的主叶子）；
-后三分量 `LpIneqs` 为注册表折算，`PackIneqDefA`/`KcblrqcIneqDef` 为标明的
-占位。 -/
+的五件合取（`kcblrqc_ineq_def` 29-row 环路已由 Wave 3B `B7` 直接在
+`Kepler.Text.Tame.Tight.{StarAtoms,StarAgg,VertexStarLP}` 消费 `LpIneqs` 消去）。 -/
 def TheNonlinearInequalities : Prop :=
   pack_nonlinear_non_ox3q1h ∧ ox3q1hP25 ∧ main_nonlinear_terminal_v11 ∧ LpIneqs ∧
-    PackIneqDefA ∧ KcblrqcIneqDef
+    PackIneqDefA
 
 /-! **六分接口具名投影族（2026-10-13 nli 接线波前置；纯 addition）**：
 `TheNonlinearInequalities` 六分量逐一具名化（对照 PA21 `proj_bank_*` 家族，
@@ -240,161 +233,6 @@ section TameSpine
 
 variable {α : Type*} [DecidableEq α]
 
-/-- 幂轨道集（hypermap.hl:57,63,69 的 `edge/node/face H x`）。 -/
-def orbitSet (p : Equiv.Perm α) (x : α) : Set α :=
-  Set.range fun n : ℕ => (p ^ n) x
-
-def edgeOrbit (H : Hypermap α) (x : α) : Set α := orbitSet H.edgeMap x
-def nodeOrbit (H : Hypermap α) (x : α) : Set α := orbitSet H.nodeMap x
-def faceOrbit (H : Hypermap α) (x : α) : Set α := orbitSet H.faceMap x
-
-/-- `number_of_edges`（hypermap.hl）。 -/
-noncomputable def numberOfEdges (H : Hypermap α) : ℕ := H.edgeSet.ncard
-
-/-- `plain_hypermap`（hypermap.hl；tame_defs.hl:136 tame_1 前半）。 -/
-def PlainHypermap (H : Hypermap α) : Prop := H.edgeMap * H.edgeMap = 1
-
-/-- `planar_hypermap`（hypermap.hl；tame_1 后半）。 -/
-def PlanarHypermap (H : Hypermap α) : Prop :=
-  H.numberOfNodes + numberOfEdges H + H.numberOfFaces =
-    H.darts.card + 2 * H.numberOfComponents
-
-/-- `connected_hypermap`。 -/
-def ConnectedHypermap (H : Hypermap α) : Prop := H.numberOfComponents = 1
-
-/-- `simple_hypermap`。 -/
-def SimpleHypermap (H : Hypermap α) : Prop :=
-  ∀ x ∈ H.darts, nodeOrbit H x ∩ faceOrbit H x = {x}
-
-/-- `is_edge_nondegenerate`（tame_defs.hl:147 tame_3）。 -/
-def IsEdgeNondegenerate (H : Hypermap α) : Prop := ∀ x ∈ H.darts, H.edgeMap x ≠ x
-
-/-- `no_loops`（tame_4）。 -/
-def NoLoops (H : Hypermap α) : Prop :=
-  ∀ x y, x ∈ edgeOrbit H y → x ∈ nodeOrbit H y → x = y
-
-/-- `is_no_double_joins`（tame_5a）。 -/
-def IsNoDoubleJoins (H : Hypermap α) : Prop :=
-  ∀ x y, x ∈ H.darts → y ∈ nodeOrbit H x → H.edgeMap y ∈ nodeOrbit H (H.edgeMap x) →
-    x = y
-
-/-- `exceptional_face`。 -/
-def ExceptionalFace (H : Hypermap α) (x : α) : Prop := 5 ≤ (faceOrbit H x).ncard
-
-/-- `set_of_triangles_meeting_node`。 -/
-def setOfTrianglesMeetingNode (H : Hypermap α) (x : α) : Set (Set α) :=
-  {F | ∃ y ∈ H.darts, F = faceOrbit H y ∧ (faceOrbit H y).ncard = 3 ∧ y ∈ nodeOrbit H x}
-
-/-- `set_of_quadrilaterals_meeting_node`。 -/
-def setOfQuadrilateralsMeetingNode (H : Hypermap α) (x : α) : Set (Set α) :=
-  {F | ∃ y ∈ H.darts, F = faceOrbit H y ∧ (faceOrbit H y).ncard = 4 ∧ y ∈ nodeOrbit H x}
-
-/-- `set_of_exceptional_meeting_node`。 -/
-def setOfExceptionalMeetingNode (H : Hypermap α) (x : α) : Set (Set α) :=
-  {F | ∃ y ∈ H.darts, F = faceOrbit H y ∧ 5 ≤ (faceOrbit H y).ncard ∧ y ∈ nodeOrbit H x}
-
-/-- `set_of_face_meeting_node`。 -/
-def setOfFaceMeetingNode (H : Hypermap α) (x : α) : Set (Set α) :=
-  {F | ∃ y ∈ H.darts, F = faceOrbit H y ∧ y ∈ nodeOrbit H x}
-
-/-- `type_of_node`。 -/
-noncomputable def typeOfNode (H : Hypermap α) (x : α) : ℕ × ℕ × ℕ :=
-  ((setOfTrianglesMeetingNode H x).ncard,
-    (setOfQuadrilateralsMeetingNode H x).ncard,
-    (setOfExceptionalMeetingNode H x).ncard)
-
-/-- `node_type_exceptional_face`。 -/
-def NodeTypeExceptionalFace (H : Hypermap α) (x : α) : Prop :=
-  ExceptionalFace H x ∧ (nodeOrbit H x).ncard = 6 → typeOfNode H x = (5, 0, 1)
-
-/-- `node_exceptional_face`。 -/
-def NodeExceptionalFace (H : Hypermap α) (x : α) : Prop :=
-  ExceptionalFace H x → (nodeOrbit H x).ncard ≤ 6
-
-/-- `tgt`（tame_defs 表格常数）。 -/
-noncomputable def tgt : ℝ := 1.541
-
-/-- `d_tame`。 -/
-noncomputable def dTame : ℕ → ℝ := fun n =>
-  if n = 3 then 0 else if n = 4 then 0.206 else if n = 5 then 0.4819 else
-    if n = 6 then 0.712 else tgt
-
-/-- `b_tame`。 -/
-noncomputable def bTame : ℕ → ℕ → ℝ := fun p q =>
-  if p = 0 ∧ q = 3 then 0.618 else if p = 0 ∧ q = 4 then 0.97 else
-    if p = 1 ∧ q = 2 then 0.656 else if p = 1 ∧ q = 3 then 0.618 else
-      if p = 2 ∧ q = 1 then 0.797 else if p = 2 ∧ q = 2 then 0.412 else
-        if p = 2 ∧ q = 3 then 1.2851 else if p = 3 ∧ q = 1 then 0.311 else
-          if p = 3 ∧ q = 2 then 0.817 else if p = 4 ∧ q = 0 then 0.347 else
-            if p = 4 ∧ q = 1 then 0.366 else if p = 5 ∧ q = 0 then 0.04 else
-              if p = 5 ∧ q = 1 then 1.136 else if p = 6 ∧ q = 0 then 0.686 else
-                if p = 7 ∧ q = 0 then 1.450 else tgt
-
-/-- 有限集和（支撑约定同 §1 `scriptL`）。 -/
-noncomputable def setSumSpec (s : Set (Set α)) (w : Set α → ℝ) : ℝ :=
-  if h : s.Finite then h.toFinset.sum w else 0
-
-/-- `total_weight`。 -/
-noncomputable def totalWeight (H : Hypermap α) (w : Set α → ℝ) : ℝ :=
-  setSumSpec H.faceSet w
-
-/-- `adm_1`。 -/
-def Adm1 (H : Hypermap α) (w : Set α → ℝ) : Prop :=
-  ∀ x ∈ H.darts, dTame (faceOrbit H x).ncard ≤ w (faceOrbit H x)
-
-/-- `adm_2`。 -/
-def Adm2 (H : Hypermap α) (w : Set α → ℝ) : Prop :=
-  ∀ x ∈ H.darts, (setOfExceptionalMeetingNode H x).ncard = 0 →
-    bTame (setOfTrianglesMeetingNode H x).ncard
-        (setOfQuadrilateralsMeetingNode H x).ncard ≤
-      setSumSpec (setOfFaceMeetingNode H x) w
-
-/-- `adm_3`（HOL `tame_defs.hl:124-127`；`a_tame = 0.63` 内联为 `aTame`）。
-DEF-FIX `adm3-realify`（2026-11-06）：原为形状占位（`True` 尾，严格弱于 HOL 的
-`adm_3`），现抄回真结论。抄回后本文件 `TamePlanarHypermap` 与
-`Kepler.Text.TameLp.TamePlanarHypermap` 的 12 个槽全 defeq（其余 11 槽已 defeq）。 -/
-def Adm3 (H : Hypermap α) (w : Set α → ℝ) : Prop :=
-  ∀ x ∈ H.darts, typeOfNode H x = (5, 0, 1) →
-    Kepler.Text.TameLp.aTame ≤ setSum (setOfTrianglesMeetingNode H x) w
-
-/-- `admissible_weight`。 -/
-def AdmissibleWeight (H : Hypermap α) (w : Set α → ℝ) : Prop :=
-  Adm1 H w ∧ Adm2 H w ∧ Adm3 H w
-
-/-- tame_1（tame_defs.hl:136）。 -/
-def Tame1 (H : Hypermap α) : Prop := PlainHypermap H ∧ PlanarHypermap H
-/-- tame_2。 -/
-def Tame2 (H : Hypermap α) : Prop := ConnectedHypermap H ∧ SimpleHypermap H
-/-- tame_3。 -/
-def Tame3 (H : Hypermap α) : Prop := IsEdgeNondegenerate H
-/-- tame_4。 -/
-def Tame4 (H : Hypermap α) : Prop := NoLoops H
-/-- tame_5a。 -/
-def Tame5a (H : Hypermap α) : Prop := IsNoDoubleJoins H
-/-- tame_8。 -/
-def Tame8 (H : Hypermap α) : Prop := 3 ≤ H.numberOfFaces
-/-- tame_9a。 -/
-def Tame9a (H : Hypermap α) : Prop :=
-  ∀ x ∈ H.darts, 3 ≤ (faceOrbit H x).ncard ∧ (faceOrbit H x).ncard ≤ 6
-/-- tame_10。 -/
-def Tame10 (H : Hypermap α) : Prop :=
-  H.numberOfNodes = 13 ∨ H.numberOfNodes = 14 ∨ H.numberOfNodes = 15
-/-- tame_11a。 -/
-def Tame11a (H : Hypermap α) : Prop := ∀ x ∈ H.darts, 3 ≤ (nodeOrbit H x).ncard
-/-- tame_11b。 -/
-def Tame11b (H : Hypermap α) : Prop := ∀ x ∈ H.darts, (nodeOrbit H x).ncard ≤ 7
-/-- tame_12o。 -/
-def Tame12o (H : Hypermap α) : Prop :=
-  ∀ x ∈ H.darts, NodeTypeExceptionalFace H x ∧ NodeExceptionalFace H x
-/-- tame_13a。 -/
-def Tame13a (H : Hypermap α) : Prop :=
-  ∃ w, AdmissibleWeight H w ∧ totalWeight H w < tgt
-
-/-- HOL `tame_planar_hypermap`（tame_defs.hl:180）。 -/
-def TamePlanarHypermap (H : Hypermap α) : Prop :=
-  Tame1 H ∧ Tame2 H ∧ Tame3 H ∧ Tame4 H ∧ Tame5a H ∧ Tame8 H ∧ Tame9a H ∧
-    Tame10 H ∧ Tame11a H ∧ Tame11b H ∧ Tame12o H ∧ Tame13a H
-
 /-- HOL `opposite_hypermap`（tame_defs.hl:185）。四个 proof 字段为置换代数
 （**已闭合 2026-09-21 填证波**）：复合仍 permutes（`PermutesOn.mul`）、symm 仍
 permutes（`PermutesOn.symm`）、结合律 + 逆元消去（`mul_assoc`/`mul_inv_cancel`）。 -/
@@ -421,12 +259,12 @@ end TameSpine
 
 /-- Route B2 `StaticPeel` tame-classification interface: every contravening fan
 hypermap is isomorphic to a `GoodList` static `fgraph ℕ` `L` that is graph-isomorphic
-to an entry of `a` (ZERO `PlaneGraphs`, ZERO `GoodGraphV4`, ZERO `JCAJYDU`). -/
+to an entry of `a` (ZERO `PlaneGraphs`, ZERO `GoodGraphV4`, ZERO `JCAJYDU`,
+ZERO `KcblrqcIneqDef`, ZERO `TamePlanarHypermap`). -/
 def StaticTameClassification (a : List (fgraph ℕ)) : Prop :=
   ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
     Contravening V →
-    TamePlanarHypermap (hypermapOfFan 0 V (ESTD V) hfan) →
-    LpIneqs → lp_main_estimate → KcblrqcIneqDef →
+    LpIneqs → lp_main_estimate →
     ∃ (L : fgraph ℕ) (_ : GoodList L) (H' : Hypermap (ℕ × ℕ)),
       IsHypermapOfList L H' ∧
       HypermapIso (hypermapOfFan 0 V (ESTD V) hfan) H' ∧
@@ -456,155 +294,9 @@ theorem contraveningFan (V : Set V3) (hc : Contravening V) : FAN 0 V (ESTD V) :=
     simp at hcard
   exact ContraFan.contraveningFanTl V hc.1 hc.2.1 hne
 
-/-! #### 2c' MQMSMAB 终接线桥层（2026-10-13 A10 第四波；scout §4 B3/B4 规格）
-
-消费 `Kepler.Text.TameLp.MQMSMAB`（hypermapOfFanTl 版帽石，commit 67f65438），
-经 B4 十二短引理换实例（`dartDecEq2` → 裸 `instDecidableEqProd`，§0b congr
-家族 + 字段函数相等搬运）+ B3 语义桥（TameLp 十二合取 → §2b orbitSet 版十二
-合取；轨道 `orbitSet` ≡ `Hypermap.orbitMap` 定义等价、`setSumSpec` ≡
-`setSum`、`dTame`/`bTame`/`tgt` 表值同体，唯一非等价项 `Adm3` 尾以 `True`
-占位支承接）。装配体 `mqmsmabWired` 即 `mqmsmab` 证明体的备件；`mqmsmab`
-当前唯一前提缺口 = `KcblrqcIneqDef` 占位统一（STATEMENT-FIX 提案 SF-39，
-`docs/statement-fix-proposals.md` 待批）。 -/
-
-/-- B4-1a plain 换实例（§0b 字段函数相等搬运；TameLp §0b `edgeMapTl_eq`
-rfl 桥为同型先证）。 -/
-private theorem b4_plain (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @Hypermap.Plain (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @Hypermap.Plain (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := by
-  show (@Hypermap.edgeMap (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan)) *
-    (@Hypermap.edgeMap (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan)) = 1
-  rw [← TameLp.edgeMapTl_eq]
-  exact h
-
-/-- B4-1 tame_1 换实例（plain 走字段搬运，planar 走 §0b `Planar_congr_inst`）；
-其余合取项对 `DecidableEq` 实例不敏感（字段投影不用实例），定义等价直传。 -/
-private theorem b4_tame1 (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @TameLp.Tame1 (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @TameLp.Tame1 (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) :=
-  ⟨b4_plain V E hfan h.1,
-    (TameLp.Planar_congr_inst TameLp.dartsTl_eq TameLp.edgeMapTl_eq
-      TameLp.nodeMapTl_eq TameLp.faceMapTl_eq).mp h.2⟩
-
-/-- B4-2 tame_2 换实例（§0b `Connected_congr_inst`/`Simple_congr_inst`）。 -/
-private theorem b4_tame2 (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @TameLp.Tame2 (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @TameLp.Tame2 (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) :=
-  ⟨(TameLp.Connected_congr_inst TameLp.dartsTl_eq TameLp.edgeMapTl_eq
-      TameLp.nodeMapTl_eq TameLp.faceMapTl_eq).mp h.1,
-    (TameLp.Simple_congr_inst TameLp.dartsTl_eq TameLp.edgeMapTl_eq
-      TameLp.nodeMapTl_eq TameLp.faceMapTl_eq).mp h.2⟩
-
-/-- B4-3 tame_3 换实例（定义等价直传）。 -/
-private theorem b4_tame3 (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @TameLp.Tame3 (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @TameLp.Tame3 (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := h
-
-/-- B4-4 tame_4 换实例（定义等价直传）。 -/
-private theorem b4_tame4 (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @TameLp.Tame4 (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @TameLp.Tame4 (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := h
-
-/-- B4-5 tame_5a 换实例（定义等价直传）。 -/
-private theorem b4_tame5a (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @TameLp.Tame5a (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @TameLp.Tame5a (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := h
-
-/-- B4-6 tame_8 换实例（定义等价直传）。 -/
-private theorem b4_tame8 (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @TameLp.Tame8 (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @TameLp.Tame8 (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := h
-
-/-- B4-7 tame_9a 换实例（定义等价直传）。 -/
-private theorem b4_tame9a (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @TameLp.Tame9a (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @TameLp.Tame9a (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := h
-
-/-- B4-8 tame_10 换实例（定义等价直传）。 -/
-private theorem b4_tame10 (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @TameLp.Tame10 (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @TameLp.Tame10 (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := h
-
-/-- B4-9 tame_11a 换实例（定义等价直传）。 -/
-private theorem b4_tame11a (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @TameLp.Tame11a (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @TameLp.Tame11a (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := h
-
-/-- B4-10 tame_11b 换实例（定义等价直传）。 -/
-private theorem b4_tame11b (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @TameLp.Tame11b (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @TameLp.Tame11b (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := h
-
-/-- B4-11 tame_12o 换实例（定义等价直传）。 -/
-private theorem b4_tame12o (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @TameLp.Tame12o (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @TameLp.Tame12o (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := h
-
-/-- B4-12 tame_13a 换实例（定义等价直传）。 -/
-private theorem b4_tame13a (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (h : @TameLp.Tame13a (V3 × V3) dartDecEq2 (TameLp.hypermapOfFanTl V E hfan)) :
-    @TameLp.Tame13a (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := h
-
-/-- B3：语义桥——TameLp 十二合取（`Hypermap.node/face` 轨道版）→ §2b 十二
-合取（`orbitSet` 轨道版）。同一 H 同一实例，逐槽定义等价；`Adm3` 尾
-（§2b `True` 占位较 TameLp 忠实原形弱）以平凡支承接，下游 A9 真化时同步。 -/
-private theorem b3_tamePlanarHypermap {α : Type*} [DecidableEq α] {H : Hypermap α}
-    (h : TameLp.TamePlanarHypermap H) : TamePlanarHypermap H := by
-  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩ := h
-  refine ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, ?_⟩
-  obtain ⟨w, ha, hlt⟩ := h12
-  obtain ⟨ha1, ha2, ha3⟩ := ha
-  exact ⟨w, ⟨ha1, ha2, ha3⟩, hlt⟩
-
-/-- MQMSMAB 终接线本体：消费 TameLp `hypermapOfFanTl` 版帽石 `MQMSMAB`
-（commit 67f65438），经 B4 十二短引理换实例 + B3 语义桥收 §2b 裸版结论。
-前提 `hkcblrqc` 取 TameLp 真切片——`KcblrqcIneqDef` 占位统一（SF-39）
-批准后，`mqmsmab` 证明体即 `mqmsmabWired V hkcblrqc hmain hfan hc` 一行。 -/
-theorem mqmsmabWired (V : Set V3) (hkcblrqc : TameLp.KcblrqcIneqDef)
-    (hmain : lp_main_estimate) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V) :
-    TamePlanarHypermap (hypermapOfFan 0 V (ESTD V) hfan) := by
-  have htl := TameLp.MQMSMAB' V hc hfan hmain hkcblrqc
-  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩ := htl
-  have htc : TameLp.TamePlanarHypermap (hypermapOfFan 0 V (ESTD V) hfan) :=
-    ⟨b4_tame1 V (ESTD V) hfan h1, b4_tame2 V (ESTD V) hfan h2,
-      b4_tame3 V (ESTD V) hfan h3, b4_tame4 V (ESTD V) hfan h4,
-      b4_tame5a V (ESTD V) hfan h5, b4_tame8 V (ESTD V) hfan h6,
-      b4_tame9a V (ESTD V) hfan h7, b4_tame10 V (ESTD V) hfan h8,
-      b4_tame11a V (ESTD V) hfan h9, b4_tame11b V (ESTD V) hfan h10,
-      b4_tame12o V (ESTD V) hfan h11, b4_tame13a V (ESTD V) hfan h12⟩
-  exact b3_tamePlanarHypermap htc
-
-/-- 接口占位：HOL `Mqmsmab.MQMSMAB`（tame_concl / MQMSMAB-compiled.hl；section
-前提 `kcblrqc_ineq_def` ∧ `lp_main_estimate` 显式化）。
--- NEEDS（A10 第四波接线记账 2026-10-13）：证明体已备于本文件 §2c'
-`mqmsmabWired`（B4 十二短引理换实例 + B3 语义桥全绿，探针/构建零错）。
-唯一前提缺口 = `KcblrqcIneqDef`（本文件 `:= True` 占位 → `TameLp.KcblrqcIneqDef`
-真切片）的统一裁决 = **SF-39**（`docs/statement-fix-proposals.md`，待批）。
-SF-39 批准后本定理证明体一行替换为 `mqmsmabWired V hkcblrqc hmain hfan hc`，
-textCapstone 消费链（:5263 调用点）随之转真（上游 TameLp 六枚占位件按
-「消费含占位前提定理」惯例合法流动）。 -/
-theorem mqmsmab (V : Set V3) (hkcblrqc : KcblrqcIneqDef) (hmain : lp_main_estimate)
-    (hfan : FAN 0 V (ESTD V)) (hc : Contravening V) :
-    TamePlanarHypermap (hypermapOfFan 0 V (ESTD V) hfan) := by
-  exact mqmsmabWired V hkcblrqc hmain hfan hc
-
--- Legacy `tamePlanarHypermapRestricted`, `jcajydu`, `tameCorrespondenceIso` retired
--- by Route B2 `StaticPeel` (`Kepler.Graphs.StaticPeel.StaticCapstoneBridge`).
+-- Legacy `mqmsmabWired`, `mqmsmab`, `tamePlanarHypermapRestricted`, `jcajydu`,
+-- `tameCorrespondenceIso` retired by Route B2 `StaticPeel` + Wave 3B `B7`
+-- (`Kepler.Text.Tame.Tight.VertexStarLP` + `Kepler.Graphs.StaticPeel.StaticCapstoneBridge`).
 
 /-! 收获记录（elllnyz，2026-10-12 A7 填证 lane；原 2026-09-28 接口占位注记转此归档）：
 HOL `Elllnyz.ELLLNYZ`（ELLLNYZ.hl:548-587）已收口，定理块依依赖序移至 §2c.4'
@@ -5159,7 +4851,7 @@ theorem hypermapIsoTrans {α β γ : Type*} [DecidableEq α] [DecidableEq β]
 + Phase 2 `tame_classification` + §4 `goodListArchive`。 -/
 theorem textCapstone : TextCapstone := by
   intro a ⟨hTC, ⟨hAllGood, hLPR⟩, hNL⟩
-  obtain ⟨hpnn, hox3, hmnt, hlpineq, hpacka, hkcblrqc⟩ := hNL
+  obtain ⟨hpnn, hox3, hmnt, hlpineq, hpacka⟩ := hNL
   -- S1 接线波（lane localconcl-wiring-w1，2026-11-03）：LocalConcl 47 条 twin-body
   -- `*_discharged` 注册表出口经聚合 capstone 在锥内消费（conjunct 次序 = orphan-scout
   -- WIRE 增量降序；每条边的锚 = 各出口 docstring + LocalConcl LEDGER (c)/(d)）。
@@ -5214,13 +4906,10 @@ theorem textCapstone : TextCapstone := by
     by_contra hle
     exact hWlai ((localAnnulusInequalityScriptL W).mpr (not_lt.1 hle))
   obtain ⟨V, hcV⟩ := fcdjdot hpacka ⟨W, hWp, hWsub, hW12⟩
-  -- contravening V → tame_planar_hypermap (fan-H V)（MQMSMAB）
+  -- Route B2 StaticPeel + Wave 3B B7: directly yields `L` (`GoodList L`) + `Hg` + `y ∈ a`
   have hfanV : FAN 0 V (ESTD V) := contraveningFan V hcV
-  have htpH : TamePlanarHypermap (hypermapOfFan 0 V (ESTD V) hfanV) :=
-    mqmsmab V hkcblrqc hmain hfanV hcV
-  -- Route B2 StaticPeel classification: directly yields `L` (`GoodList L`) + `Hg` + `y ∈ a`
   obtain ⟨L, hL, Hg, hHgIs, hIsoFanHg, y, hyA, hyL⟩ :=
-    hTC V hfanV hcV htpH hlpineq hmain hkcblrqc
+    hTC V hfanV hcV hlpineq hmain
   -- ELLLNYZ mirror disjunction directly on `L` and `y`
   obtain ⟨Hy, hHyIs, hbr1 | hbr2⟩ :=
     elllnyz L y hL (hAllGood y hyA) hyL Hg hHgIs

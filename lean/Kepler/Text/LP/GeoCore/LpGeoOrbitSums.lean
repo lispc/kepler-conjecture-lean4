@@ -418,8 +418,7 @@ theorem lp_tau_estd {V : Set V3} {hfan : FAN 0 V (ESTD V)}
     (hmain : lp_main_estimate) :
     ∀ f ∈ (hypermapOfFanTl V (ESTD V) hfan).faceSet, 0 ≤ tauVEF_p2 V (ESTD V) f := by
   have h9a : Tame9a (hypermapOfFanTl V (ESTD V) hlpfan.1) :=
-    CRTTXAT (fun V' hfan' hc' => JGTDEBU4 V' hc' hfan') V hc hlpfan.1
-      (fully_surrounded_perimeter_bound' V (ESTD V) hlpfan.1 hlpfan.2.1)
+    Kepler.Text.LP.GeoCore.HeadSupply.contravening_tame9a V hlpfan.1 hc
   have hadm1 := MQMSMAB_adm1 V hlpfan hmain h9a
   rintro f ⟨d, hd, rfl⟩
   have hdt := hadm1 d hd

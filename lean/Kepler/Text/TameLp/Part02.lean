@@ -93,60 +93,8 @@ theorem four_pi_sub_20_sol0_lt_tgt : 4 * Real.pi - 20 * sol0 < tgt := by
   have h3 : tgt = 1.541 := rfl
   linarith
 
-/-! ### 9b. adm_1 / adm_2 / adm_3 三分量（步 21-55）. -/
-
-/-- MQMSMAB 步 53-55（EXTENSION 集合等换元）：限定子集
-`{f ∈ set_of_face_meeting_node H d | card f = 3}` 与
-`set_of_triangles_meeting_node H d` 是同一个集合，setSum 相等。
-（本引理对任意 `Hypermap α` 成立，供 `MQMSMAB_adm3` 与 Assembly 侧复用。） -/
-theorem setSum_setOfTrianglesMeetingNode_eq {α : Type*} [DecidableEq α]
-    (H : Hypermap α) (d : α) (w : Set α → ℝ) :
-    setSum {f | f ∈ setOfFaceMeetingNode H d ∧ f.ncard = 3} w
-      = setSum (setOfTrianglesMeetingNode H d) w := by
-  have hset : {f : Set α | f ∈ setOfFaceMeetingNode H d ∧ f.ncard = 3}
-      = setOfTrianglesMeetingNode H d := by
-    ext F
-    simp only [setOfFaceMeetingNode, setOfTrianglesMeetingNode, Set.mem_setOf_eq]
-    constructor
-    · rintro ⟨⟨y, hy, rfl, hyn⟩, hcard⟩
-      exact ⟨y, hy, rfl, hcard, hyn⟩
-    · rintro ⟨y, hy, rfl, hcard, hyn⟩
-      exact ⟨⟨y, hy, rfl, hyn⟩, hcard⟩
-  rw [hset]
-
-
-/-- MQMSMAB 步 42-47（adm_2 的 r=0 分支）：`set_of_exceptional_meeting_node`
-基数为零时引 `KCBLRQC`（let-形以 defeq 断言展开消费），`0 < r` 支与 r=0
-矛盾，取 `bTame` 支即得。 -/
-theorem MQMSMAB_adm2 (V : Set V3) (hc : Contravening V) (hlpfan : LpFan V (ESTD V))
-    (hmain : lp_main_estimate) (hineq : KcblrqcIneqDef) :
-    Adm2 (hypermapOfFanTl V (ESTD V) hlpfan.1) (fun f => tauVEF_p2 V (ESTD V) f) := by
-  intro d hd hr0
-  have hdc : d ∈ dartOfFan V (ESTD V) := Set.mem_union_right _ (dartsTl_mem hd)
-  have hk : (0 : ℕ) < (typeOfNode (hypermapOfFanTl V (ESTD V) hlpfan.1) d).2.2 ∨
-      bTame (typeOfNode (hypermapOfFanTl V (ESTD V) hlpfan.1) d).1
-          (typeOfNode (hypermapOfFanTl V (ESTD V) hlpfan.1) d).2.1 ≤
-        setSum (setOfFaceMeetingNode (hypermapOfFanTl V (ESTD V) hlpfan.1) d)
-          (fun f => tauVEF_p2 V (ESTD V) f) :=
-    KCBLRQC V hc hmain hineq hlpfan.1 d hdc
-  rcases hk with h0 | hge
-  · exfalso
-    have hproj : (typeOfNode (hypermapOfFanTl V (ESTD V) hlpfan.1) d).2.2
-        = (setOfExceptionalMeetingNode
-            (hypermapOfFanTl V (ESTD V) hlpfan.1) d).ncard := rfl
-    omega
-  · exact hge
-
-/-- MQMSMAB 步 48-55（adm_3）：type = (5,0,1) 时引 `BDJYFFB2`（严格版
-`aTame < …`），经 `setSum_setOfTrianglesMeetingNode_eq` 换元收 `≤`。 -/
-theorem MQMSMAB_adm3 (V : Set V3) (hc : Contravening V) (hlpfan : LpFan V (ESTD V))
-    (hmain : lp_main_estimate) (hineq : KcblrqcIneqDef) :
-    Adm3 (hypermapOfFanTl V (ESTD V) hlpfan.1) (fun f => tauVEF_p2 V (ESTD V) f) := by
-  intro d hd htype
-  have hdc : d ∈ dartOfFan V (ESTD V) := Set.mem_union_right _ (dartsTl_mem hd)
-  have h := BDJYFFB2 V hc hmain hineq hlpfan.1 d hdc htype
-  rw [← setSum_setOfTrianglesMeetingNode_eq]
-  exact le_of_lt h
+-- Legacy `setSum_setOfTrianglesMeetingNode_eq`, `MQMSMAB_adm2`, `MQMSMAB_adm3`
+-- retired by Wave 3B `B7` (`Kepler.Text.Tame.Tight.{StarAtoms,StarAgg,VertexStarLP}`).
 
 
 /-! ## 9. y-kit 定义层（lp_ineqs_proofs Fan 节 Dart/DartMore/StdDart/Nonlinear-Y
@@ -4507,21 +4455,7 @@ theorem MQMSMAB_adm1 (V : Set V3) (hlpfan : LpFan V (ESTD V))
     omega
 
 
-/-! ### 9l.6d —— MQMSMAB_tame13a + MQMSMAB（原 :6403-6436，消费 adm1）（原行位搬迁至此，陈述逐字节未改，占位行已收口删除） -/
-/-- MQMSMAB 步 15-20（tame_13a）：见证 `w f = tauVEF`，adm_1/2/3 三分量
-+ `sum_tauVEF_upper_bound`（≤ 4π−20sol0）+ Flyspeck 常数算术收
-`total_weight < tgt`（步 18-19：12 ≤ scriptL V 由 contravening 第三合取项）。 -/
-theorem MQMSMAB_tame13a (V : Set V3) (hc : Contravening V) (hlpfan : LpFan V (ESTD V))
-    (hmain : lp_main_estimate) (hineq : KcblrqcIneqDef)
-    (h9a : Tame9a (hypermapOfFanTl V (ESTD V) hlpfan.1)) :
-    Tame13a (hypermapOfFanTl V (ESTD V) hlpfan.1) := by
-  refine ⟨fun f => tauVEF_p2 V (ESTD V) f, ⟨MQMSMAB_adm1 V hlpfan hmain h9a,
-    MQMSMAB_adm2 V hc hlpfan hmain hineq, MQMSMAB_adm3 V hc hlpfan hmain hineq⟩, ?_⟩
-  have hscript : (12 : ℝ) ≤ scriptL V := le_of_lt hc.2.2.1
-  have hsum := sum_tauVEF_upper_bound V (ESTD V) hlpfan.1 hlpfan.2.1 hscript
-  show setSum (hypermapOfFanTl V (ESTD V) hlpfan.1).faceSet
-      (fun f => tauVEF_p2 V (ESTD V) f) < tgt
-  exact lt_of_le_of_lt hsum four_pi_sub_20_sol0_lt_tgt
+-- Legacy `MQMSMAB_tame13a` retired by Wave 3B `B7` (`VertexStarLP.contravening_staticTame_and_s7`).
 
 /-! ### 9l.6d —— hLP M2.5 三族 diag3/pent-diag public wrappers
 （lane `hlp-m25-faceonly-w1` 上游补件，2026-12-10；纯新增，既有声明零改动）
