@@ -1,116 +1,6 @@
 /-
-LocalAuto27 — the eighth micro-file bundle of the appendix-to-Local-Fan
-wave (skeleton-first pass). Eight files, 27 theorems:
-
-  - `scripts/local/TFITSKC.hl` (673 ln, 5 thms) — the `MMs` diag bounds
-    (`SCS_DIAG_A_LE_DIST`), the a-edge pin `DIST_EQ_2_IMP_A_EQ_2`, the
-    step-2 mod-diag `SCS_DIAG_2`, and the `TFITSKCv1`/`TFITSKC` diag
-    collapse.
-  - `scripts/local/JCYFMRP.hl` (625 ln, 5 thms) — `J_EMPY_CASES_A_EQ_2*`
-    (non-adjacent J-emptyness from a-edges = 2), `DIST_EDGE_LE_CSTAB_CASE_LE3`,
-    `SCS_M_LE_1`, and the `JCYFMRP` conclusion.
-  - `scripts/local/JLXFDMJ.hl` (825 ln, 6 thms) — the `scs_M` cardinality
-    kit (`SCS_M_EQ_0`, `FINITE_SCS_M`, `SCS_A_2`, `SCS_M_EQ_1`,
-    `SCS_M_LE_K`) and the main `JLXFDMJ`.
-  - `scripts/local/SGTRNAF.hl` (191 ln, 2 thms) — `UXCKFPE2`, `SGTRNAF`
-    (lower-bound scs telescoping; the packing chapter consumes `SGTRNAF`
-    through the regime-ANCHOR `sgtrnaf_p12` in `Kepler.Text.LocalAuto12`).
-  - `scripts/local/HXHYTIJ.hl` (131 ln, 1 thm) — the index-dominated
-    taustar comparison `HXHYTIJ`.
-  - `scripts/local/AYQJTMD.hl` (237 ln, 5 thms) — `XWITCCN2`,
-    `unadorned_MMs`, `S_INIT_IS_UNADORNED`, `AYQJTMD`, `EAPGLE` (the
-    s_init_list branch of the JEJTVGB registry).
-  - `scripts/local/FEKTYIY.hl` (212 ln, 1 thm) — non-coplanarity of an `MMs`
-    realisation.
-  - `scripts/local/LKGRQUI.hl` (269 ln, 2 thms) — `SLICE_IS_UNADORNED`,
-    `LKGRQUI` (arrow to the half-slice pair).
-
-Encoding:
-- HOL `real^3` <-> `V3` (Kepler.Geom); `dist(v i, v j)` <->
-  `dist (v i) (v j)`.
-- All toolkit defs (`is_scs_v39`, `scs_M`, `MMs_v39`, `BBs_v39`,
-  `BBprime*_v39`, `scs_basic_v39`, `scs_generic`, `scs_diag`,
-  `scs_arrow_v39`, `scs_half_slice_v39`, `is_scs_slice_v39`,
-  `unadorned_v39`, `s_init_list_v39`, `JEJTVGB_assume_v39`,
-  `main_nonlinear_terminal_v11`) are already ported in
-  `Kepler.Text.LocalAuto1` (camelCase); this file only adds the `_p27`
-  substrate (mod-periodicity folding, mod step/pred arithmetic,
-  `sqrt8 ≠ 2`) and the 27 statements.
-- `sqrt8` <-> `Real.sqrt 8`; `#1.26` <-> `h0`; `#3.01` <-> `cstab`.
-- HOL `CARD` <-> `Set.ncard` (via `scsM`/`scs_M`); `{i | P}` <-> setOf;
-  `SUC n` <-> `n + 1`; HOL `={}` <-> `= ∅`.
-- Registry twins already carried as axioms in `LocalAuto1` (the `*_concl`
-  theorems `HXHYTIJ_concl`..`TFITSKC_concl`) are NOT used to discharge;
-  the faithful local statements here are kept independent (`_p27`-suffixed).
-- No `native_decide`; the proved items are mechanical (mod/order arithmetic,
-  definitional folding of `scsHalfSliceV39`, choice/`min_num` arguments).
-  The giants are `sorry`.
-- Fill-wave 2026-10-28 (lane la27-eapgle-w2): `EAPGLE_p27` discharged
-    (6 sorries remain) via the reified registry-arrow twin `ZITHLQN_p25`
-    (new import LocalAuto25, acyclic: it imports LA1/LA23 only) + the
-    `AYQJTMD_p27` contrapositive; the axiom face inherits `sorryAx` only
-    (see the EAPGLE docstring for the two root families).
-- Fill-wave 2026-09-19: `SCS_M_LE_1_p27` and `HXHYTIJ_p27` discharged
-    (10 sorries remain). Fill-wave 2026-09-21: `XWITCCN2_p27` and
-    `AYQJTMD_p27` discharged (8 sorries remain) via the new Section F1
-    `sInitListV39` `isScs` substrate (`s_init_scs_p27` and its `init*` tables,
-    including a direct `isScsV39 scs4I3` built off `periodic2_funlist_p20`;
-    upstream `XWITCCN` in LocalAuto36 is NOT used). Blocker re-scan:
-    `LKGRQUI_concl`/`YXIONXL3_concl`/`CUXVZOZ_concl` still `sorry` in
-    LocalAuto1; `XWITCCN` still `sorry` in LocalAuto36; `SCS_M_EQ_1` content
-    still missing corpus-wide.
-
-FILE MAP
-  Section 0 (`_p27` substrate; see ENCODING): `periodic_mod_p27`,
-    `periodic2_mod_p27`, `mod_add_c_p27`, `ne_step_mod_p27`,
-    `succ_mod_ne_p27`, `pred_mod_eq_p27`, `sqrt8_ne_2_p27`, plus
-    `SCS_A_2_p27` (HOL `SCS_A_2`, JLXFDMJ.hl:148; shared by Sections
-    A/B/C).
-  Section A (TFITSKC): `SCS_DIAG_A_LE_DIST_p27` (proved),
-    `DIST_EQ_2_IMP_A_EQ_2_p27` (proved), `SCS_DIAG_2_p27` (proved),
-    `TFITSKCv1_p27` (proved), `TFITSKC_p27` (proved).
-  Section B (JCYFMRP): `J_EMPY_CASES_A_EQ_2_p27` (proved),
-    `DIST_EDGE_LE_CSTAB_CASE_LE3_p27` (proved),
-    `J_EMPY_CASES_A_EQ_2_V1_p27` (proved), `SCS_M_LE_1_p27` (proved
-    2026-09-19: direct residue pin off the card ≤ 1 split; needs no
-    SCS_M_EQ_1), `JCYFMRP_p27` (**PROVED 2026-11-12**, lane jcyfmrp-w2:
-    HOL JCYFMRP.hl:256-608 via the DAG-unlocked `CUXVZOZ_p21` (LA21) +
-    `SCS_M_LE_1_p27`; J-empty branch through `ODXLSTCv2_p28` (LA28);
-    all-flat/lunar forks killed by the private geo kit + `FEKTYIY_p27`;
-    axioms = standard three).
-  Section C (JLXFDMJ): `SCS_M_EQ_0_p27` (proved), `FINITE_SCS_M_p27`
-    (proved), `SCS_M_EQ_1_p27` (proved; singleton instance of `SCS_M_LE_1_p27`),
-    `SCS_M_LE_K_p27` (proved), `JLXFDMJ_p27` (sorry; NEEDS the
-    `CHANGE_B/A_SCS_MOD` folds plus `SCS_M_EQ_1_p27`, now proved);
-    `SCS_A_2_p27` lives in Section 0.
-  Section D (SGTRNAF): `UXCKFPE2_p27` (proved 2026-09-18 via
-    `UXCKFPE_p24`), `SGTRNAF_p27` (proved 2026-09-18).
-  Section E (HXHYTIJ): `HXHYTIJ_p27` (proved 2026-09-19: the
-    `min_num`/choice argument done directly over the `BBprime`/`BBindexMin`
-    definitions).
-  Section F (AYQJTMD): Section F1 = the `sInitListV39` `isScs` substrate
-    (`init_pair_01_p27`, `init7a/b_p27`, `init8a/b_p27`,
-    `init8_isScs_p27` — `isScsV39 scs4I3` - `s_init_scs_p27`, proved
-    2026-09-21; entries 1-6 via `is_scs_*_p22`, entry 7 via
-    `SCS_5I3_IS_SCS`); Section F2 = `XWITCCN2_p27` (proved 2026-09-21 via
-    `s_init_scs_p27` + `UXCKFPE2_p27` — the earlier NEEDS note about the
-    sorried `XWITCCN` in LocalAuto36:1511/LocalAuto1:671 is obsolete),
-    `unadorned_MMs_p27` (proved 2026-09-18), `S_INIT_IS_UNADORNED_p27`
-    (proved 2026-09-18), `AYQJTMD_p27` (proved 2026-09-21 via
-    `SGTRNAF_p27` + `s_init_scs_p27` + `S_INIT_IS_UNADORNED_p27`),
-    `EAPGLE_p27` (discharged 2026-10-28, lane la27-eapgle-w2: the HOL
-    `ZITHLQN` route — the reified LA25 twin `ZITHLQN_p25` (LocalAuto25,
-    supersedes the la27-eapgle-w1 draft's `ZITHLQN_concl` re-route, whose
-    LocalAuto1 body is still a blanket `sorry`) + the `AYQJTMD_p27`
-    contrapositive; zero new sorries, sorry-inherited axiom face — see the
-    EAPGLE docstring).
-  Section G (FEKTYIY): `FEKTYIY_p27` (proved 2026-11-05, lane m1a-root-w6).
-
-  Section H (LKGRQUI): `SLICE_IS_UNADORNED_p27` (proved),
-    `LKGRQUI_p27` (sorry).
-
-  DISCHARGES: every `sorry` carries a NEEDS note naming the blocking
-  HOL input; the proved items use mod/order arithmetic only.
+  LocalAuto27 — the eighth micro-file bundle of the appendix-to-Local-Fan
+  HOL provenance: JCYFMRP.hl, JLXFDMJ.hl, scripts/local/AYQJTMD.hl, scripts/local/FEKTYIY.hl, scripts/local/HXHYTIJ.hl, scripts/local/JCYFMRP.hl (+4 more)
 -/
 
 import Kepler.Text.LocalAuto1
@@ -1758,21 +1648,6 @@ theorem FINITE_SCS_M_p27 (s : ScsV39) : (scsM s).Finite := by
     rw [scsM] at hi
     exact hi.1)
 
-/-- HOL `SCS_M_EQ_0` (JLXFDMJ.hl:92). -/
-theorem SCS_M_EQ_0_p27 (s : ScsV39) :
-    isScsV39 s → (∀ i, s.a i (i + 1) = 2) → (scsM s).ncard = 0 → scsM s = ∅ := by
-  intro hs hA hcard0
-  rw [Set.ncard_eq_zero (FINITE_SCS_M_p27 s)] at hcard0
-  exact hcard0
-
-/-- HOL `SCS_M_LE_K` (JLXFDMJ.hl:207): with empty `scs_M` no residue lies in
-it (stated in the `< k` form used by the archive). -/
-theorem SCS_M_LE_K_p27 (s : ScsV39) :
-    scsM s = ∅ → ∀ i, i % s.k ∈ scsM s → i % s.k < s.k := by
-  intro h i hi
-  rw [h] at hi
-  exact False.elim hi
-
 /-- HOL `SCS_M_EQ_1` (JLXFDMJ.hl:159).  SF-97 (2026-11-03): the first
 rendering (`3 ≤ k → (∀ i, a < b) → isScs → i ∈ scsM s → (scsM s).ncard = 1`)
 inverted the HOL direction and is FALSE (scsgeneric-recon witness: k = 4,
@@ -2306,19 +2181,6 @@ private theorem jlx_generic_opp (s : ScsV39) (v : ℕ → V3) (h1 : BBsV39 s v)
 
 -- ——— small opp facts (LA16 `SUC_OPP_ID_p16` / `A_B_J_SCS_OPP_p16`) ———
 
-/-- HOL `SUC_OPP_ID` (LA16:1281). -/
-theorem jlx_suc_opp_id {k i : ℕ} (hk : 1 < k) :
-    (k - (i % k + 1) + 1) % k = (k - i % k) % k := by
-  have hq : i % k < k := Nat.mod_lt _ (by omega)
-  rw [show k - (i % k + 1) + 1 = k - i % k by omega]
-
-/-- HOL `A_B_J_SCS_OPP` (LA16:1289): the `a`/`b`/`J` slots of `scsOppV39`. -/
-theorem jlx_a_b_j_opp (s : ScsV39) :
-    (∀ i j, (scsOppV39 s).a i j = s.a (s.k - (i % s.k + 1)) (s.k - (j % s.k + 1))) ∧
-    (∀ i j, (scsOppV39 s).b i j = s.b (s.k - (i % s.k + 1)) (s.k - (j % s.k + 1))) ∧
-    (∀ i j, (scsOppV39 s).J i j ↔ s.J (s.k - (i % s.k + 1)) (s.k - (j % s.k + 1))) :=
-  ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ _ => Iff.rfl⟩
-
 /-- HOL `DIAG_OPP` (LA16:1547, verbatim body). -/
 theorem jlx_diag_opp (k i j : ℕ) (hk : 3 < k) (h : scsDiag k i j) :
     scsDiag k (k - (i % k + 1)) (k - (j % k + 1)) := by
@@ -2391,7 +2253,6 @@ theorem jlx_basic_opp (s : ScsV39) (h1 : isScsV39 s) (h2 : scsBasicV39 s) :
   · intro i j
     show s.J (s.k - (i % s.k + 1)) (s.k - (j % s.k + 1)) = False
     exact hJ (s.k - (i % s.k + 1)) (s.k - (j % s.k + 1))
-
 
 
 /-- Residue fold A: the `(i'+1)`-slot of the opposite re-indexing lands on
@@ -2750,10 +2611,6 @@ private theorem jlx_bwd_dist_unique {k a b m : ℕ} (hk : 1 ≤ k) (ha : a < k) 
   exact h4.symm
 
 
-
-
-
-
 /-- Main lemma, `3 < s.k` case: HOL `JLXFDMJ` (JLXFDMJ.hl:227-818) — the seed
 edge propagates to every edge whose residue is not the unique `scs_M` index. -/
 private theorem jlxfdmj_ge4 (hmnl : main_nonlinear_terminal_v11) :
@@ -3052,19 +2909,6 @@ theorem JLXFDMJ_ge4_p27 :
                     ∀ j, j % s.k ∉ scsM s → dist (v j) (v (j + 1)) = 2 := by
   exact jlxfdmj_ge4
 
-/-- HOL `JLXFDMJ_concl` (JLXFDMJ.hl:214). The `∀ j` premise uses the faithful
-`j % s.k ∉ scsM s` (HOL `~(j MOD k IN scs_M_v39 s)`). -/
-theorem JLXFDMJ_p27 :
-    main_nonlinear_terminal_v11 →
-      ∀ (s : ScsV39) (v : ℕ → V3) (i : ℕ),
-        isScsV39 s → v ∈ MMsV39 s → scsGeneric v → scsBasicV39 s →
-          dist (v i) (v (i + 1)) = 2 →
-            (∀ i j, scsDiag s.k i j → 4 * h0 < s.b i j) → (scsM s).ncard ≤ 1 →
-              (∀ i j, scsDiag s.k i j → s.a i j ≤ cstab ∧ cstab < dist (v i) (v j)) →
-                (∀ i, s.a i (i + 1) < s.b i (i + 1)) →
-                  s.a i (i + 1) = 2 → s.b i (i + 1) ≤ 2 * h0 →
-                    ∀ j, j % s.k ∉ scsM s → dist (v j) (v (j + 1)) = 2 := by
-  sorry
     -- DISCHARGES: NEEDS `SCS_M_EQ_1` and the `CHANGE_B/A_SCS_MOD` folds
     -- matching `j % k` against the single `scs_M` index; then a `P_BBQUESTION`
     -- a=2, b≤2h0 edge-variation step over `main_nonlinear_terminal_v11`.

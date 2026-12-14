@@ -1,107 +1,6 @@
 /-
-LocalAuto18 — Local Fan chapter, four-file bundle (skeleton-first pass):
-
-  - `scripts/local/WJSCPRO.hl` (3216 ln, 4 thms; H. L. Truong 2012) — the
-    `POWER_MOD_FUN` cycle-iteration identity and the closed/bounded/compact
-    kit `CLOSED_SY` / `BOUNDED_SY` / `WJSCPRO` for the stable-system space
-    `{matvec v | rows in ball_annulus ∧ CONDITION1_SY ∧ CONDITION2_SY}`.
-  - `scripts/local/IUNBUIG.hl` (1888 ln, 22 thms; T. Hales 2013) — the
-    main-estimate toolkit: quadratic-root finiteness, `arcV`/`aff_ge` angle
-    addition, ε-merge lemmas, the `re_eqvl` positivity/sign kit, the
-    coplanarity ↔ `delta_y` criterion, finite-range constancy, the planar
-    deformation rigidity lemma, the `EGHNAVX` azimuth-ordering over scs
-    realisations, the cross/aff_gt reductions, the a5/b5 assumption
-    reductions, `azim_dih_y`, `azim5_reduction`, `L13_LEMMA`, `IUNBUIG`.
-  - `scripts/local/AURSIPD.hl` (1850 ln, 4 thms) — numseg/periodic-image
-    bookkeeping, the azim/interior-angle sum identity, and the stratum
-    count bound `AURSIPD`.
-  - `scripts/local/CNICGSF.hl` (908 ln, 15 thms) — the marching arrows of
-    the 5-cycle registries: `scs_diag` facts for `scs_5I1`/`scs_5I2`/
-    `scs_5M1`, the slice arrows `SCS_*_SLICE_*`, and `CNICGSF1..5`.
-
-FILE MAP
-  Section 0 (verbatim `_p18` copies; see ENCODING): `EE_p18`,
-    `azimCycle_p18`, `rhoNode1_p18`, `azimInFan_p18`, `torsor_p18`,
-    `constraintSystem_p18`, `stableSystem_p18`, `rowV3_p18`,
-    `CONDITION2_SY_p18`, `BSY1body_p18`.  DEDUP 2026-09-17: the
-    sphere-kit copies `deltaX4`/`deltaY`/`dihY` were
-    deleted against `Kepler.Text.SphereKit` (bodies verified
-    identical; the inlined `dihY` twin included).
-  Section A (WJSCPRO): `POWER_MOD_FUN_p18` (proved), the space
-    `SYset_p18` (= `BSY1body_p18` ∩ `CONDITION2_SY_p18`), `CLOSED_SY_p18`
-    (sorry; the HOL proof spans WJSCPRO.hl:63-3174), `BOUNDED_SY_p18`
-    (proved from `COMPACT_BALL_ANNULUS_MATVEC`), `WJSCPRO_p18` (proved =
-    closed + bounded).
-  Section B (IUNBUIG): `re_eqvl_imp_le_p18`, `re_eqvl_real_sgn_p18`,
-    `quadratic_at_most_2_roots_p18`, `SUM_NUMSEG4_p18`,
-    `epsilon_pent/hex/hept_p18`,
-    `real_continuous_finite_range_constant_p18`,
-    `a5_assumption_reduction_p18`, `b5_assumption_reduction_p18`
-    (proved); `ARCV_ADD_AFF_GE_p18`,
-    `planar_deform_dist_p18`, `azim_dih_y_p18`,
-    `coplanar_aff_gt_simple_p18`-adjacent kit (all discharged
-    2026-11-13: `ARCV_ADD_AFF_GE_p18` / `planar_deform_dist_p18` /
-    `azim_dih_y_p18` by lane k4c5m2-w1, `23c16896`, in-file 7→4;
-    `coplanar_cross_reduction_p18` by lane n3cross-w1, in-file 4→3;
-    `deform_pent_exists_p18` / `azim5_reduction_p18` by lane
-    pent2iunb-w1, in-file 3→1); remaining sorry giant:
-    `IUNBUIG_p18` (`Deformation` from LocalAuto1).  Discharged
-    2026-11-13 (lane k4cprep-w2) via the
-    unconditional `EGHNAVX` (LA14:6965): `EGHNAVX_COLL_SCS_p18`,
-    `EGHNAVX_SCS_p18`, `L13_LEMMA_p18`, `coplanar_aff_gt_simple_p18`.
-  Section C (AURSIPD): `REP_NUMSEG_p18`, `PERIODIC_IMAGE2_p18` (proved);
-    `SUM_AZIM_EQ_ANGLE_LE4_FUN_p18` (proved 2026-11-05, la18-sumazim kit),
-    `AURSIPD_p18` (proved 2026-11-05, la18-aursipd kit).
-  Section D (CNICGSF): the five `SCS_DIAG_*_p18` (proved, decidable);
-    the five slice arrows `SCS_*_SLICE_*_p18` (discharged 2026-11-01 as `LKGRQUI_p27` instances; see the la18slice kit);
-    the in-file rotation kit `funlistV39_add_period_p18` /
-    `funlistV39_add_mul_period_p18` / `propEqu_propEqu_mkUnadorned_p18` /
-    `scsArrowV39_pair_union_p18` / `scsArrowV39_lift_p18`; `CNICGSF1..5_p18`
-    (proved 2026-09-21 from the slice arrows + the importable
-    `LocalAuto1.YXIONXL3_concl`; no `PRO_EQU_ID1`/`FZIOTEF_UNION` import
-    needed — the rotation identity is re-derived in-file).
-
-ENCODING NOTES
-  - Import discipline: this file sits on the LocalAuto1/`PackingAuto18`
-    side of the fatal `atn2` duplication — LocalAuto2/`PackingAuto20`
-    (also LocalAuto9/LocalAuto11, which import LocalAuto2) must NOT be
-    imported next to LocalAuto1. DEDUP 2026-09-17: the sphere-kit trio
-    (the `deltaX4`/`deltaY`/`dihY` twins of PackingAuto20:80-92 /
-    LocalAuto11:129-151) is deleted against `Kepler.Text.SphereKit`;
-    everything else needed from the other lanes is still carried as a
-    verbatim `_p18` copy with a NEEDS merge marker:
-    `EE_p18`/`azimCycle_p18`/`rhoNode1_p18`/
-    `azimInFan_p18` (LocalAuto2:82-203), `torsor_p18`/
-    `constraintSystem_p18`/`stableSystem_p18`/`rowV3_p18`/
-    `CONDITION2_SY_p18`/`BSY1body_p18` (LocalAuto9:145-160,396,1044-1058).
-  - HOL `real^3` ↔ `V3` (Kepler.Geom); `vec 0` ↔ `0`; `real^N^M` /
-    `(M,3)finite_product` ↔ `FinVec`/`FinMat` (LocalAuto4); HOL 1-based
-    `row i (vecmats l)` ↔ `rowV3_p18 l i`; `IMAGE v (:num)` ↔
-    `Set.range v`; `num->bool` ↔ `Finset ℕ` where relevant.
-  - Importable kit (no new copies): `reEqvl`, `cross3`, `upsX`, `deltaX`,
-    `atn2`, `arcV`, `azim`, `affGt`/`affGe`, `projection`, `Collinear3`,
-    `Coplanar`, `ballAnnulus`, `h0`, `cstab`, `cstab_p4`, `setSum`,
-    `Periodic`/`Periodic2`, `ScsV39` + `isScsV39`/`BBsV39`/`MMsV39`/
-    `scsGeneric`/`scsIsStr`/`scsDiag`/`scsStabDiagV39`/`scsPropEquV39`/
-    `scsArrowV39` and the registry objects `scs5I1`,…,`scs4M5'`
-    (LocalAuto1), `interiorAngle1`, `Deformation`, `Generic`,
-    `ConvexLocalFan` (LocalAuto1), `vecmatsV3_p4`/`V_SY_p4`/`E_SY_p4`/
-    `F_SY_p4`/`convexLocalFan_p4`/`COMPACT_BALL_ANNULUS_MATVEC`/
-    `ballAnnulus_norm_bounds` (LocalAuto4), `MainNonlinearTerminalV11`
-    (LocalAnchors). Same-wave lanes LocalAuto12-17 are NOT imported
-    (bundle rules).
-  - HOL `real_interval (a,b)` ↔ `Set.Ioo a b`; `f real_continuous_on` ↔
-    `ContinuousOn f`; `ITER i (rho_node1 FF) u` ↔ `(rhoNode1_p18 FF)^[i] u`.
-  - `ff` in `SUM_AZIM_EQ_ANGLE_LE4_FUN` has no locatable port in the
-    corpus (absent from QKNVMLB/localization/hypermap.hl); it is carried
-    as an explicit `V3 → ℝ` parameter of the statement. NEEDS: locate the
-    HOL def at merge.
-  - `main_nonlinear_terminal_v11` (terminal.hl:37, bare Prop) ↔
-    `mainNonlinearTerminalV11_p18 := main_nonlinear_terminal_v11` (alias of the
-    `LocalAuto1` 109-entry registry conjunction; DEF-FIX charter
-    `docs/def-fix-charters/p21-anchor/`).
-  - No `native_decide` anywhere; `sorry` bodies carry `-- DISCHARGES:`
-    markers naming the missing HOL inputs.
+  LocalAuto18 — Local Fan chapter, four-file bundle (skeleton-first pass):
+  HOL provenance: QKNVMLB/localization/hypermap.hl, WJSCPRO.hl, scripts/local/AURSIPD.hl, scripts/local/CNICGSF.hl, scripts/local/IUNBUIG.hl, scripts/local/WJSCPRO.hl (+1 more)
 -/
 
 import Kepler.Text.LocalAuto1
@@ -193,17 +92,6 @@ def BSY1body_p18 (k : ℕ) (a b : ℕ → ℕ → ℝ) : Set (FinVec k 3) :=
     ∀ i j : ℕ, 1 ≤ i → i ≤ k → 1 ≤ j → j ≤ k →
       a i j ≤ ‖rowV3_p18 l i - rowV3_p18 l j‖ ∧
         ‖rowV3_p18 l i - rowV3_p18 l j‖ ≤ b i j}
-
-/-- EXTERNAL-ANCHOR twin of `LocalAnchors.MainNonlinearTerminalV11`
-(terminal.hl:24-44): the box-constraint shape of the opaque
-`main_nonlinear_terminal_v11` hypothesis (LocalAnchors itself is not
-importable next to LocalAuto1: duplicate `scsBasicV39`). NEEDS: merge. -/
-def MainNonlinearTerminalV11_p18 (y : Fin 6 → ℝ) : Prop :=
-  2 ≤ y 0 ∧ y 0 ≤ 2 * h0 ∧
-    2 ≤ y 1 ∧ y 1 ≤ 2 * h0 ∧
-    2 ≤ y 2 ∧ y 2 ≤ 2 * h0 ∧
-    3.01 ≤ y 3 ∧ y 3 ≤ 3.915 ∧
-    y 4 = 2 ∧ y 5 = 2
 
 /-- HOL `main_nonlinear_terminal_v11` (terminal.hl:37) as a bare Prop:
 **alias of `LocalAuto1.main_nonlinear_terminal_v11`** (the closed conjunction of
@@ -2996,22 +2884,6 @@ private theorem la18sz_vvNeStep {vv : ℕ → V3} {k : ℕ} (hk3 : 3 ≤ k) (hpe
   have h := la18sz_modEqAddCancel hk0 (i := i) (t := 1) (la18sz_vvModEq hk0 hper hinj hh)
   exact absurd hk3 (by have := la18sz_modOneZero_le h; omega)
 
-/-- The vertex and its cyclic predecessor differ once `3 ≤ k`. -/
-private theorem la18sz_vvNePred {vv : ℕ → V3} {k : ℕ} (hk3 : 3 ≤ k) (hper : Periodic vv k)
-    (hinj : ∀ i j, i < k → j < k → i ≠ j → vv i ≠ vv j) (i : ℕ) :
-    vv i ≠ vv (i + k - 1) := by
-  intro hh
-  have hk0 : 0 < k := lt_of_le_of_lt (by norm_num) hk3
-  have hh2 : vv i = vv (i + (k - 1)) := by
-    have hsub : (i + k) - 1 = i + (k - 1) := by omega
-    calc vv i = vv (i + k - 1) := hh
-      _ = vv ((i + k) - 1) := rfl
-      _ = vv (i + (k - 1)) := by rw [hsub]
-  have h := la18sz_modEqAddCancel hk0 (i := i) (t := k - 1)
-    (la18sz_vvModEq hk0 hper hinj hh2)
-  have hmod : (k - 1) % k = k - 1 := Nat.mod_eq_of_lt (by omega)
-  omega
-
 /-- Edge membership in the cyclic edge set: the two neighbours. -/
 private theorem la18sz_vvMemEdge {vv : ℕ → V3} {E : Set (Set V3)} {k : ℕ} (hk3 : 3 ≤ k)
     (hper : Periodic vv k) (hinj : ∀ i j, i < k → j < k → i ≠ j → vv i ≠ vv j)
@@ -3299,17 +3171,6 @@ theorem SUM_AZIM_EQ_ANGLE_LE4_FUN_p18 (ff : V3 → ℝ) (s : ScsV39)
     rw [← hFF, la18sz_setSum_FF vv (fun e => ff e.1 * azimInFan_p18 e E) s.k hk0 hper hinj]
   rw [hL, hR]
   exact la18sz_sum_shift _ s.k (p % s.k) hk0 hGper
-
-/-- HOL `PERIODIC_IMAGE2` (AURSIPD.hl:202). -/
-theorem PERIODIC_IMAGE2_p18 {α : Type*} {f : ℕ → α} {n : ℕ} (hn : n ≠ 0)
-    (hper : Periodic f n) : (f '' {i | i < n}) = Set.range f := by
-  refine Set.ext fun y => ?_
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    exact ⟨x, rfl⟩
-  · rintro ⟨x, rfl⟩
-    have hx : x % n < n := Nat.mod_lt x (by omega)
-    exact ⟨x % n, hx, by rw [periodic_mod_p18 hper x]⟩
 
 /-! ## Section C aux: AURSIPD assembly kit (lane la18-aursipd-w1) -/
 
@@ -4697,162 +4558,17 @@ rotation by `i` then `m` with `i + m ≡ 0 (mod k)` returns the original system.
 This is the in-file `PRO_EQU_ID1` instance used by the HOL `CNICGSF*` proofs
 (the general LocalAuto12 `PRO_EQU_ID1` is not importable next to LocalAuto1). -/
 
-private theorem funlistV39_add_period_p18 (data : List ((ℕ × ℕ) × ℝ)) (d : ℝ)
-    (k j j' : ℕ) :
-    funlistV39 data d k (k + j) (k + j') = funlistV39 data d k j j' := by
-  unfold funlistV39 psort
-  have h1 : (k + j) % k = j % k := by
-    rw [Nat.add_comm k j]
-    simpa using (Nat.add_mul_mod_self_left j 1 k)
-  have h2 : (k + j') % k = j' % k := by
-    rw [Nat.add_comm k j']
-    simpa using (Nat.add_mul_mod_self_left j' 1 k)
-  rw [h1, h2]
-
-private theorem funlistV39_add_mul_period_p18 (data : List ((ℕ × ℕ) × ℝ)) (d : ℝ)
-    (k c j j' : ℕ) :
-    funlistV39 data d k (k * c + j) (k * c + j') = funlistV39 data d k j j' := by
-  induction c with
-  | zero => simp
-  | succ c ih =>
-    rw [show k * (c + 1) + j = k + (k * c + j) from by ring,
-        show k * (c + 1) + j' = k + (k * c + j') from by ring,
-        funlistV39_add_period_p18, ih]
-
-private theorem propEqu_propEqu_mkUnadorned_p18 (k : ℕ) (d : ℝ)
-    (data1 : List ((ℕ × ℕ) × ℝ)) (d1 : ℝ) (data2 : List ((ℕ × ℕ) × ℝ)) (d2 : ℝ)
-    (i m c : ℕ) (h : i + m = k * c) :
-    scsPropEquV39 (scsPropEquV39
-        (mkUnadornedV39 k d (funlistV39 data1 d1 k) (funlistV39 data2 d2 k)) i) m
-      = mkUnadornedV39 k d (funlistV39 data1 d1 k) (funlistV39 data2 d2 k) := by
-  rw [ScsV39.mk.injEq]
-  refine ⟨rfl, rfl, ?_, ?_, ?_, ?_, rfl, rfl, rfl, rfl⟩
-  all_goals
-    ext j j'
-    simp only [scsPropEquV39, mkUnadornedV39]
-    rw [show i + (m + j) = k * c + j from by omega,
-        show i + (m + j') = k * c + j' from by omega]
-    exact funlistV39_add_mul_period_p18 _ _ k c j j'
-
-/-- Two-element union of arrows (`FZIOTEF_UNION` at singletons; the LocalAuto20
-copy is not importable next to LocalAuto1). -/
-private theorem scsArrowV39_pair_union_p18 {a b c d : ScsV39}
-    (h1 : scsArrowV39 {a} {b}) (h2 : scsArrowV39 {c} {d}) :
-    scsArrowV39 {a, c} {b, d} := by
-  refine ⟨?_, ?_⟩
-  · intro s hs
-    rcases hs with h | h
-    · rw [h]; exact h1.1 b (by simp)
-    · rw [h]; exact h2.1 d (by simp)
-  · rcases h1.2 with h1e | ⟨s, hs, hne⟩
-    · rcases h2.2 with h2e | ⟨t, ht, hne'⟩
-      · left
-        intro u hu
-        rcases hu with h | h
-        · rw [h]; exact h1e a (by simp)
-        · rw [h]; exact h2e c (by simp)
-      · exact Or.inr ⟨t, Or.inr (Set.mem_singleton_iff.mp ht), hne'⟩
-    · exact Or.inr ⟨s, Or.inl (Set.mem_singleton_iff.mp hs), hne⟩
-
-/-- Rewrite the target of a singleton arrow along an equality of systems. -/
-private theorem scsArrowV39_lift_p18 {a b b' : ScsV39} (h : scsArrowV39 {a} {b'})
-    (heq : b' = b) : scsArrowV39 {a} {b} := by rw [← heq]; exact h
-
-/-- HOL `CNICGSF1` (CNICGSF.hl:207). Composes the `(0,2)`-slice arrow with the
-`scsPropEquV39`-rotations of the `scs3M1`/`scs4M2` terminals back to their
-unrotated forms (HOL `PRO_EQU_ID1`/`YXIONXL3` route). -/
-theorem CNICGSF1_p18 :
-    scsArrowV39 {scsStabDiagV39 scs5I1 0 2} {scs3M1, scs4M2} := by
-  have his1 : isScsV39 (scsPropEquV39 scs3M1 1) := SCS_5I1_SLICE_02_p18.1 _ (by simp)
-  have his2 : isScsV39 (scsPropEquV39 scs4M2 1) := SCS_5I1_SLICE_02_p18.1 _ (by simp)
-  have heq1 : scsPropEquV39 (scsPropEquV39 scs3M1 1) 2 = scs3M1 :=
-    propEqu_propEqu_mkUnadorned_p18 3 0.103
-      [((0, 1), 2 * h0)] 2 [((0, 1), cstab)] (2 * h0) 1 2 1 (by norm_num)
-  have heq2 : scsPropEquV39 (scsPropEquV39 scs4M2 1) 3 = scs4M2 :=
-    propEqu_propEqu_mkUnadorned_p18 4 0.3789
-      [((0, 1), 2 * h0), ((0, 2), 2 * h0), ((1, 3), 2 * h0)] 2
-      [((0, 1), cstab), ((0, 2), 6), ((1, 3), 6)] (2 * h0) 1 3 1 (by norm_num)
-  exact FZIOTEF_TRANS _ _ _ SCS_5I1_SLICE_02_p18
-    (scsArrowV39_pair_union_p18 (scsArrowV39_lift_p18 (YXIONXL3_concl _ 2 his1) heq1)
-      (scsArrowV39_lift_p18 (YXIONXL3_concl _ 3 his2) heq2))
   -- NEEDS: SCS_5I1_SLICE_02_p18 (above, still sorried: LKGRQUI lane) +
   -- LocalAuto1.YXIONXL3_concl (importable, discharged at assembly by
   -- LocalAuto12.YXIONXL3); the rotation identity is the in-file
   -- `propEqu_propEqu_mkUnadorned_p18` (PRO_EQU_ID1 twin).
 
-/-- HOL `CNICGSF2` (CNICGSF.hl:361). Same route as `CNICGSF1_p18` with the
-`(0,2)`-slice of `scs5I2`. -/
-theorem CNICGSF2_p18 :
-    scsArrowV39 {scsStabDiagV39 scs5I2 0 2} {scs3T1, scs4M3'} := by
-  have his1 : isScsV39 (scsPropEquV39 scs3T1 1) := SCS_5I2_SLICE_02_p18.1 _ (by simp)
-  have his2 : isScsV39 (scsPropEquV39 scs4M3' 1) := SCS_5I2_SLICE_02_p18.1 _ (by simp)
-  have heq1 : scsPropEquV39 (scsPropEquV39 scs3T1 1) 2 = scs3T1 := by
-    have h := propEqu_propEqu_mkUnadorned_p18 3 0.11
-      [((0, 1), Real.sqrt 8)] 2 [((0, 1), cstab)] (2 * h0) 1 2 1 (by norm_num)
-    rwa [← scs_3T1] at h
-  have heq2 : scsPropEquV39 (scsPropEquV39 scs4M3' 1) 3 = scs4M3' :=
-    propEqu_propEqu_mkUnadorned_p18 4 0.513
-      [((0, 1), Real.sqrt 8), ((0, 2), Real.sqrt 8), ((1, 3), Real.sqrt 8)] 2
-      [((0, 1), cstab), ((0, 2), 6), ((1, 3), 6)] (2 * h0) 1 3 1 (by norm_num)
-  exact FZIOTEF_TRANS _ _ _ SCS_5I2_SLICE_02_p18
-    (scsArrowV39_pair_union_p18 (scsArrowV39_lift_p18 (YXIONXL3_concl _ 2 his1) heq1)
-      (scsArrowV39_lift_p18 (YXIONXL3_concl _ 3 his2) heq2))
   -- NEEDS: SCS_5I2_SLICE_02_p18 (still sorried) + LocalAuto1.YXIONXL3_concl.
 
-/-- HOL `CNICGSF3` (CNICGSF.hl:527). Same route with the `(0,2)`-slice of
-`scs5M1`; note the `scs3T4` terminal is reached by a `2`-rotation. -/
-theorem CNICGSF3_p18 :
-    scsArrowV39 {scsStabDiagV39 scs5M1 0 2} {scs3T4, scs4M2} := by
-  have his1 : isScsV39 (scsPropEquV39 scs3T4 2) := SCS_5M1_SLICE_02_p18.1 _ (by simp)
-  have his2 : isScsV39 (scsPropEquV39 scs4M2 1) := SCS_5M1_SLICE_02_p18.1 _ (by simp)
-  have heq1 : scsPropEquV39 (scsPropEquV39 scs3T4 2) 1 = scs3T4 :=
-    propEqu_propEqu_mkUnadorned_p18 3 0.2759
-      [((0, 1), 2)] (2 * h0) [((0, 1), 2 * h0)] cstab 2 1 1 (by norm_num)
-  have heq2 : scsPropEquV39 (scsPropEquV39 scs4M2 1) 3 = scs4M2 :=
-    propEqu_propEqu_mkUnadorned_p18 4 0.3789
-      [((0, 1), 2 * h0), ((0, 2), 2 * h0), ((1, 3), 2 * h0)] 2
-      [((0, 1), cstab), ((0, 2), 6), ((1, 3), 6)] (2 * h0) 1 3 1 (by norm_num)
-  exact FZIOTEF_TRANS _ _ _ SCS_5M1_SLICE_02_p18
-    (scsArrowV39_pair_union_p18 (scsArrowV39_lift_p18 (YXIONXL3_concl _ 1 his1) heq1)
-      (scsArrowV39_lift_p18 (YXIONXL3_concl _ 3 his2) heq2))
   -- NEEDS: SCS_5M1_SLICE_02_p18 (still sorried) + LocalAuto1.YXIONXL3_concl.
 
-/-- HOL `CNICGSF4` (CNICGSF.hl:696). Same route with the `(0,3)`-slice of
-`scs5M1`. -/
-theorem CNICGSF4_p18 :
-    scsArrowV39 {scsStabDiagV39 scs5M1 0 3} {scs4M4', scs3M1} := by
-  have his1 : isScsV39 (scsPropEquV39 scs4M4' 1) := SCS_5M1_SLICE_03_p18.1 _ (by simp)
-  have his2 : isScsV39 (scsPropEquV39 scs3M1 1) := SCS_5M1_SLICE_03_p18.1 _ (by simp)
-  have heq1 : scsPropEquV39 (scsPropEquV39 scs4M4' 1) 3 = scs4M4' :=
-    propEqu_propEqu_mkUnadorned_p18 4 0.513
-      [((0, 1), 2 * h0), ((1, 2), 2 * h0), ((0, 2), 2 * h0), ((1, 3), 2 * h0)] 2
-      [((0, 1), cstab), ((1, 2), cstab), ((0, 2), 6), ((1, 3), 6)] (2 * h0) 1 3 1
-      (by norm_num)
-  have heq2 : scsPropEquV39 (scsPropEquV39 scs3M1 1) 2 = scs3M1 :=
-    propEqu_propEqu_mkUnadorned_p18 3 0.103
-      [((0, 1), 2 * h0)] 2 [((0, 1), cstab)] (2 * h0) 1 2 1 (by norm_num)
-  exact FZIOTEF_TRANS _ _ _ SCS_5M1_SLICE_03_p18
-    (scsArrowV39_pair_union_p18 (scsArrowV39_lift_p18 (YXIONXL3_concl _ 3 his1) heq1)
-      (scsArrowV39_lift_p18 (YXIONXL3_concl _ 2 his2) heq2))
   -- NEEDS: SCS_5M1_SLICE_03_p18 (still sorried) + LocalAuto1.YXIONXL3_concl.
 
-/-- HOL `CNICGSF5` (CNICGSF.hl:876). Same route with the `(2,4)`-slice of
-`scs5M1`. -/
-theorem CNICGSF5_p18 :
-    scsArrowV39 {scsStabDiagV39 scs5M1 2 4} {scs3M1, scs4M5'} := by
-  have his1 : isScsV39 (scsPropEquV39 scs3M1 1) := SCS_5M1_SLICE_24_p18.1 _ (by simp)
-  have his2 : isScsV39 (scsPropEquV39 scs4M5' 1) := SCS_5M1_SLICE_24_p18.1 _ (by simp)
-  have heq1 : scsPropEquV39 (scsPropEquV39 scs3M1 1) 2 = scs3M1 :=
-    propEqu_propEqu_mkUnadorned_p18 3 0.103
-      [((0, 1), 2 * h0)] 2 [((0, 1), cstab)] (2 * h0) 1 2 1 (by norm_num)
-  have heq2 : scsPropEquV39 (scsPropEquV39 scs4M5' 1) 3 = scs4M5' :=
-    propEqu_propEqu_mkUnadorned_p18 4 0.513
-      [((0, 1), 2 * h0), ((2, 3), 2 * h0), ((0, 2), 2 * h0), ((1, 3), 2 * h0)] 2
-      [((0, 1), cstab), ((2, 3), cstab), ((0, 2), 6), ((1, 3), 6)] (2 * h0) 1 3 1
-      (by norm_num)
-  exact FZIOTEF_TRANS _ _ _ SCS_5M1_SLICE_24_p18
-    (scsArrowV39_pair_union_p18 (scsArrowV39_lift_p18 (YXIONXL3_concl _ 2 his1) heq1)
-      (scsArrowV39_lift_p18 (YXIONXL3_concl _ 3 his2) heq2))
   -- NEEDS: SCS_5M1_SLICE_24_p18 (still sorried) + LocalAuto1.YXIONXL3_concl.
 
 end Kepler.Text

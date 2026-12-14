@@ -118,21 +118,8 @@ def polyhedronC (P : Set ℂ) : Prop :=
   ∃ F : Set (Set ℂ), F.Finite ∧ P = ⋂₀ F ∧
     ∀ h ∈ F, ∃ a : ℂ, ∃ b : ℝ, a ≠ 0 ∧ h = {x : ℂ | dot2 a x ≤ b}
 
-/-- HOL `P hull S` = convex hull of `P ∪ S`. -/
-noncomputable def hullP22 (P S : Set V3) : Set V3 := convexHull ℝ (P ∪ S)
-
 /-- HOL `normball p r` (measure.hl): the (open) ball, as in flyspeck `ball`. -/
 noncomputable def normballP22 (p : V3) (r : ℝ) : Set V3 := Metric.ball p r
-
-/-- HOL `is_realinterval s` (Calc_derivative). -/
-def isRealIntervalP22 (s : Set ℝ) : Prop := ∃ a b : ℝ, s = Icc a b
-
-/-- HOL `derived_form` (Calc_derivative kit), encoded pointwise. -/
-def derivedFormP22 (f f' : ℝ → ℝ) (x : ℝ) (_s : Set ℝ) : Prop :=
-  HasDerivWithinAt f (f' x) _s x
-
-/-- HOL `measurable s` (measure.hl) on ℝ³. -/
-def measurableP22 (s : Set V3) : Prop := MeasurableSet s
 
 /-! ## `_p22` fan kit: DEF-FIX wiring to the in-tree fan/polytope API
 
@@ -154,13 +141,6 @@ def measurableP22 (s : Set V3) : Prop := MeasurableSet s
 (`real^3#2`; `Fan.contractedDart`, fan_defs.hl:128). -/
 abbrev Dart3 := V3 × V3
 
-/-- HOL `pr2` (conforming.hl:2249 `pr23 = (x,y,z,t) ↦ (y,z)`): the second
-dart component. -/
-def pr2 (d : Dart3) : V3 := d.1
-
-/-- HOL `pr3` (conforming.hl:2249): the third dart component. -/
-def pr3 (d : Dart3) : V3 := d.2
-
 /-- HOL `hypermap1_of_fanx (x,V,E)` (fan.hl) — the proof-parameterized
 `Fan.hypermapOfFan` (`Hypermap (V3 × V3)`; `hfan` is its irrelevance
 witness, the convention of `ConformingDefs.lean:14-18`). -/
@@ -173,19 +153,6 @@ noncomputable def dFanP22 (x : V3) (V : Set V3) (E : Set (Set V3))
     (hfan : Fan.FAN x V E) : Set Dart3 :=
   (hypermap1OfFanxP22 x V E hfan).darts
 
-/-- HOL `d1_fan (x,V,E)` (fan.hl:952, the `(x,v,w,σ v w)` darts): under
-the contracted encoding its `(v,w)` projection is `Fan.dart1OfFan`. -/
-def d1FanP22 (x : V3) (V : Set V3) (E : Set (Set V3)) : Set Dart3 :=
-  Fan.dart1OfFan V E
-
-/-- HOL `e_fan (x,V,E)` (fan.hl): the edge swap `Fan.eFanPair`. -/
-def eFanP22 (x : V3) (V : Set V3) (E : Set (Set V3)) (d : Dart3) : Dart3 :=
-  Fan.eFanPair V E d
-
-/-- HOL `set_of_edge v V E`: vertices adjacent to `v`. -/
-def setOfEdgeP22 (v : V3) (V : Set V3) (E : Set (Set V3)) : Set V3 :=
-  {w : V3 | {v, w} ∈ E}
-
 /-- HOL `vertices p` (flyspeck_multivariate.ml:6884): the extreme points. -/
 def verticesP22 (p : Set V3) : Set V3 := Set.extremePoints ℝ p
 
@@ -197,12 +164,6 @@ noncomputable def edgesP22 (p : Set V3) : Set (Set V3) := edges p
 noncomputable def dartsetLeadsIntoFanP22 (x : V3) (V : Set V3) (E : Set (Set V3))
     (f : Set Dart3) : Set V3 :=
   dartsetLeadsIntoFan x V E f
-
-/-- HOL `topological_component_yfan (x,V,E) U` (yfan.hl): membership in
-`Fan.topologicalComponentYfan`. -/
-def topologicalComponentYfanP22 (x : V3) (V : Set V3) (E : Set (Set V3))
-    (U : Set V3) : Prop :=
-  U ∈ Fan.topologicalComponentYfan x V E
 
 /-- DEF-FIX bridge: `Polytope.edges p` agrees with the edge set used by
 `POLYHEDRON_FAN`/`WBLARHH`/`AMHFNXP_BIJ` (`edges_p7`, which unpacks
@@ -252,10 +213,6 @@ def pad2d3dP22 (z : ℂ) : V3 :=
 def dropout3P22 (v : V3) : ℂ :=
   Complex.mk ((v : Fin 3 → ℝ) 0) ((v : Fin 3 → ℝ) 1)
 
-/-- HOL `asnFnhk` (sphere.hl:786-787) — alias of the canonical
-`IneqClosureDefs.asnFnhk` (same body; `k : ℕ` cast to `ℝ`). -/
-noncomputable def asnFnhkP22 (h : ℝ) (k : ℕ) (a b c d : ℝ) : ℝ := asnFnhk h (k : ℝ) a b c d
-
 /-- HOL `regular_spherical_polygon_area th k`, closed form `2*pi - 2*k*asn
 (th * sin (pi/k))` (`th` taken as the cosine of the half-angle, matching the
 flyspeck usage `regular_spherical_polygon_area (cos 0.797) k`; NEEDS
@@ -263,19 +220,12 @@ spherical.hl def to replace). -/
 noncomputable def regularSphericalPolygonAreaP22 (th : ℝ) (k : ℕ) : ℝ :=
   2 * Real.pi - 2 * k * asn (th * Real.sin (Real.pi / k))
 
-/-- NEEDS HOL `vol_solid_triangle x u v w r` (sphere.hl). Stub: 0. -/
-noncomputable def volSolidTriangleP22 (x u v w : V3) (r : ℝ) : ℝ := 0
-
 /-- HOL `weakly_saturated V r c` (TARJJUW.hl:21-25) — DEF-FIX 2026-11-06
 (lane `pa22-10-chain`): the former stub `True` is replaced by an alias of the
 in-tree real definition `PackingAuto3.weakly_saturated` (single source of
 truth, no body copy; `PackingAuto3` only imports Polytope/Statement/Mathlib,
 so this is acyclic).  Downstream statement sites are textually unchanged. -/
 def weaklySaturatedP22 (V : Set V3) (r c : ℝ) : Prop := weakly_saturated V r c
-
-/-- HOL `local_annulus_inequality` (pack_defs.hl:202-203) — SF-43: stub 换
-本体 = PA2:541 `localAnnulusInequality`（定义转发，下游签名零改）。 -/
-def localAnnulusInequalityP22 (V : Set V3) : Prop := localAnnulusInequality V
 
 /-- HOL `6096597438 b` + `6096597438 a` (ineq.hl:1662/1651, Flypaper
 `UKBRPFE`): the `cos 0.797` area bound in the verbatim HOL boxes
@@ -334,31 +284,6 @@ theorem ckq_in_ball_annulus (v : V3) :
   · rintro ⟨h1, h2, -⟩
     exact ⟨Metric.mem_closedBall.mpr (by rwa [dist_zero_right]), by
       rw [Metric.mem_ball, dist_zero_right]; linarith⟩
-
-/-- HOL `lemma` (counting_spheres.hl:47): upward closure at the endpoint. -/
-theorem endpoint_closure_lemma (a2 b c : ℝ) (ha : 0 < a2) (hc : 0 < c)
-    (h : ∀ t : ℝ, 0 ≤ t → t < c → a2 * t ≤ b) :
-    ∀ t : ℝ, 0 ≤ t → t ≤ c → a2 * t ≤ b := by
-  intro t ht htc
-  rcases eq_or_lt_of_le htc with heq | hlt
-  · subst heq
-    by_contra hcon
-    have hb : b < a2 * t := by linarith
-    have h1 : b / a2 < t := (div_lt_iff₀ ha).mpr (by linarith)
-    have hq : a2 * (t / 2) ≤ b := h (t / 2) (by positivity) (by linarith)
-    have hlow : t / 2 ≤ b / a2 := (le_div_iff₀ ha).mpr (by rwa [mul_comm])
-    have ht0 : 0 ≤ (b / a2 + t) / 2 := by
-      rw [le_div_iff₀ (by norm_num : (0:ℝ) < 2)]
-      linarith
-    have h3 : (b / a2 + t) / 2 < t := by
-      rw [div_lt_iff₀ (by norm_num : (0:ℝ) < 2)]
-      linarith
-    have h4 : a2 * ((b / a2 + t) / 2) = (b + a2 * t) / 2 := by
-      field_simp
-    have h5 := h ((b / a2 + t) / 2) ht0 h3
-    rw [h4] at h5
-    linarith
-  · exact h t ht hlt
 
 /-- HOL `facet_rep_uniq` (counting_spheres.hl:161). GIANT. -/
 theorem facet_rep_uniq (P c1 c2 : Set ℂ) (a : ℂ) (b1 b2 : ℝ)
@@ -475,31 +400,6 @@ theorem dot2_self_pos (a : ℂ) (ha : a ≠ 0) : 0 < dot2 a a := by
   · nlinarith [sq_pos_of_ne_zero h, sq_nonneg a.im]
   · nlinarith [sq_pos_of_ne_zero h, sq_nonneg a.re]
 
-/-- HOL `DOT_EQ_IMP_INEQ_LEMMA` (counting_spheres.hl:274). Filled: the shared
-hyperplane hypothesis forces `dot2 a' x = (b'/b) * dot2 a x`, so half-space
-membership transfers. -/
-theorem DOT_EQ_IMP_INEQ_LEMMA (a a' : ℂ) (b b' : ℝ)
-    (hiff : ∀ x : ℂ, dot2 a x = b ↔ dot2 a' x = b') (hb : 0 < b) (hb' : 0 < b') :
-    ∀ x : ℂ, dot2 a x ≠ 0 → (dot2 a x ≤ b ↔ dot2 a' x ≤ b') := by
-  intro x hx
-  have key : dot2 a' x = b' * (dot2 a x) / b := by
-    have hy : dot2 a ((b / dot2 a x) • x) = b := by
-      rw [dot2_smul_right]
-      field_simp
-    have h2 := (hiff _).mp hy
-    rw [dot2_smul_right a' x (b / dot2 a x)] at h2
-    have h6 := congrArg (fun t => t * dot2 a x) h2
-    rw [mul_right_comm, div_mul_cancel₀ _ hx] at h6
-    rw [eq_div_iff (ne_of_gt hb), mul_comm]
-    exact h6
-  constructor
-  · intro hle
-    rw [key, div_le_iff₀ hb]
-    exact mul_le_mul_of_nonneg_left hle hb'.le
-  · intro hle
-    rw [key, div_le_iff₀ hb] at hle
-    exact le_of_mul_le_mul_left hle hb'
-
 /-- HOL `DOT_EQ_IMP_INEQ` (counting_spheres.hl:302). Filled via the transfer
 identity `dot2 a' x = (b'/b) * dot2 a x` (a hyperplane point exists once
 `a' ≠ 0`, which also forces `b > 0`; the `a' = 0` case collapses to `a = 0`). -/
@@ -560,20 +460,6 @@ theorem DOT_EQ_IMP_INEQ (a a' : ℂ) (b b' : ℝ)
       rw [hy'] at h2
       exact le_of_mul_le_mul_left h2 hb'
 
-
-theorem affDimC_empty : affDimC (∅ : Set ℂ) = -1 :=
-  if_pos rfl
-
-theorem affDimC_singleton (x : ℂ) : affDimC {x} = 0 := by
-  rw [affDimC, if_neg (by simp)]
-  simp [vectorSpan_singleton]
-
-theorem affDimC_mono {s t : Set ℂ} (hsub : s ⊆ t) (hs : s.Nonempty) :
-    affDimC s ≤ affDimC t := by
-  have hs' : s ≠ ∅ := nonempty_iff_ne_empty.1 hs
-  have ht' : t ≠ ∅ := nonempty_iff_ne_empty.1 (hs.mono hsub)
-  simp only [affDimC, if_neg hs', if_neg ht']
-  exact Nat.cast_le.2 (Submodule.finrank_mono (vectorSpan_mono ℝ hsub))
 
 /-- The linear functional `x ↦ dot2 a x`. -/
 def dotRightC (a : ℂ) : ℂ →ₗ[ℝ] ℝ where
@@ -840,15 +726,6 @@ private theorem p22_subset_of_faceOfC {t s u : Set ℂ} (hface : faceOfC t s) (h
         mul_comm (1 + lam)⁻¹ lam, inv_mul_cancel₀ hnn, one_smul, add_sub_cancel]
     exact (hface.2.2 c _ b (husub hc) hd hbt hbseg).1
 
-/-- ℂ twin of Polytope.`faceOf_eq` (:416). -/
-private theorem p22_faceOfC_eq {s t u : Set ℂ} (ht : faceOfC t s) (hu : faceOfC u s)
-    (h : ¬Disjoint (intrinsicInterior ℝ t) (intrinsicInterior ℝ u)) : t = u := by
-  refine subset_antisymm ?_ ?_
-  · refine p22_subset_of_faceOfC hu ht.1 fun hd => h ?_
-    exact (Disjoint.mono_left intrinsicInterior_subset hd).symm
-  · refine p22_subset_of_faceOfC ht hu.1 fun hd => h ?_
-    exact Disjoint.mono_left intrinsicInterior_subset hd
-
 /-- ℂ twin of Polytope.`faceOf_disjoint_rinterior` (:427). -/
 private theorem p22_faceOfC_disjoint_rinterior {f s : Set ℂ} (hf : faceOfC f s)
     (hne : f ≠ s) : Disjoint f (intrinsicInterior ℝ s) := by
@@ -927,15 +804,6 @@ private theorem p22_convex_halfspaceC (a : ℂ) (b : ℝ) :
   have h2 : d * dot2 a v ≤ d * b := mul_le_mul_of_nonneg_left hv hd
   have h3 : c * b + d * b = b := by rw [← add_mul, hcd, one_mul]
   linarith
-
-/-- A planar polyhedron is convex (doc §2.2 scratch twin). -/
-private theorem p22_polyhedronC_convex {P : Set ℂ} (hP : polyhedronC P) : Convex ℝ P := by
-  obtain ⟨F, hFfin, hs, hFprop⟩ := hP
-  refine hs ▸ convex_sInter ?_
-  intro G hG
-  obtain ⟨a, b, -, hGeq⟩ := hFprop G hG
-  rw [hGeq]
-  exact p22_convex_halfspaceC a b
 
 /-- HOL `POLYHEDRON_INTER_AFFINE_MINIMAL` ℂ 版 (Polytope:831)：polyhedronC 容许
 *冗余无关*的有限半空间表示（真子族必严格放大 `affineSpan ∩ ⋂₀`）。 -/
@@ -1977,26 +1845,6 @@ theorem eus_cos (phi psi : ℝ) (h1 : 0 ≤ psi) (h2 : psi ≤ phi)
       exact le_of_lt hm
     · rw [heq, h6]
 
-/-- HOL `insert_v` (counting_spheres.hl:529): the bisector insertion point
-lies in the polyhedron. GIANT.
-SF27 statement-fix (minesweep report §3): the three `Complex.arg` hypotheses
-are lifted to `holArg` (range `[0, 2π)`, the faithful HOL `Arg`).  Over the
-principal range `(-π, π]` the `h5` antecedent
-`Complex.arg (â'' / â) < 2 * psi` is met by every lower-half-plane facet, so
-`h5` no longer says "c is the nearest facet in cyclic order" and the HOL
-proof (insert_v, counting_spheres.hl:529) cannot be ported; the statement was
-frozen, so it is restated over `holArg`. -/
-theorem insert_v (P c c' : Set ℂ) (r : ℝ) (v : ℂ) (psi : ℝ)
-    (hP : polyhedronC P) (hc : facetOfC c P) (hc' : facetOfC c' P)
-    (hr : 0 < r) (hrad : ∀ p : ℂ, ‖p‖ < r → p ∈ P)
-    (h1 : holArg (v / facet_rep_a P c) = psi) (h2 : 0 < psi)
-    (h3 : psi < Real.pi / 2)
-    (h4 : holArg (facet_rep_a P c' / facet_rep_a P c) = 2 * psi)
-    (h5 : ∀ c'' : Set ℂ, facetOfC c'' P →
-      holArg (facet_rep_a P c'' / facet_rep_a P c) < 2 * psi → c'' = c)
-    (h6 : ‖v‖ = r / Real.cos psi) : v ∈ P := by
-  sorry -- DEF-FIX: refill per counting_spheres.hl:529 §3a
-
 /-- HOL `facet_rep_a_uniq` (counting_spheres.hl:640). Filled: the positive-real
 multiple hypothesis forces `‖facet_rep_a P c1‖ = s` and `s = 1`, so the normal
 directions coincide and `facet_rep_uniq_c` identifies the facets. -/
@@ -2074,67 +1922,6 @@ theorem poly_sort_antisym (P : Set ℂ) (u : ℂ) (c1 c2 : Set ℂ) (r : ℝ)
     by exact_mod_cast ne_of_gt hpos
   rw [Complex.real_smul, Complex.ofReal_inv, eq_inv_mul_iff_mul_eq₀ htne]
   exact hcancel
-
-/-- HOL `poly_sort_trans` (counting_spheres.hl:715). GIANT. -/
-theorem poly_sort_trans (P : Set ℂ) (u : ℂ) (c1 c2 c3 : Set ℂ) (r : ℝ)
-    (hP : polyhedronC P) (hr : 0 < r) (hrad : ∀ p : ℂ, ‖p‖ < r → p ∈ P)
-    (hu : u ≠ 0) (h12 : poly_sort_fn P u c1 c2) (h23 : poly_sort_fn P u c2 c3) :
-    poly_sort_fn P u c1 c3 := ⟨h12.1, h23.2.1, le_trans h12.2.2 h23.2.2⟩
-
-/-- SF22/SF27 linkage kit: the principal-argument map is still injective on
-the facet set of a polyhedron (equal `Complex.arg`s make the facet normals
-positive-real multiples by `Complex.arg_eq_arg_iff`; both are unit vectors,
-so the multiplier is 1; then `facet_rep_uniq_c`).  Extracted from the
-pre-SF27 `POLY_SORT_LEMMA` proof so the `Complex.arg`-ordered `POLY_SORT`/
-`POLY_SORT_BIJ` keep standing proofs beside the `holArg`-cyclic
-`poly_sort_fn` kit. -/
-private theorem p22_facet_arg_injOn (P : Set ℂ) (u : ℂ) (s : Set (Set ℂ))
-    (hs : s = {c : Set ℂ | facetOfC c P}) (hP : polyhedronC P) (hu : u ≠ 0) :
-    Set.InjOn (fun c : Set ℂ => Complex.arg (facet_rep_a P c / u)) s := by
-  intro c1 hc1 c2 hc2 harg
-  have hf1 : facetOfC c1 P := by
-    have h1 : c1 ∈ s := hc1
-    rw [hs] at h1
-    exact h1
-  have hf2 : facetOfC c2 P := by
-    have h1 : c2 ∈ s := hc2
-    rw [hs] at h1
-    exact h1
-  have hn1 : ‖facet_rep_a P c1‖ = 1 := (facet_rep_props P c1 hP hf1).1
-  have hn2 : ‖facet_rep_a P c2‖ = 1 := (facet_rep_props P c2 hP hf2).1
-  have ha1 : facet_rep_a P c1 ≠ 0 := by
-    intro h0
-    rw [h0] at hn1
-    exact absurd hn1 (by simp)
-  have ha2 : facet_rep_a P c2 ≠ 0 := by
-    intro h0
-    rw [h0] at hn2
-    exact absurd hn2 (by simp)
-  have hd1 : facet_rep_a P c1 / u ≠ 0 := div_ne_zero ha1 hu
-  have hd2 : facet_rep_a P c2 / u ≠ 0 := div_ne_zero ha2 hu
-  have hkey : ((‖facet_rep_a P c2 / u‖ / ‖facet_rep_a P c1 / u‖ : ℝ) : ℂ)
-      * (facet_rep_a P c1 / u) = facet_rep_a P c2 / u := by
-    exact_mod_cast (Complex.arg_eq_arg_iff hd1 hd2).mp harg
-  have hcancel : ((‖facet_rep_a P c2 / u‖ / ‖facet_rep_a P c1 / u‖ : ℝ) : ℂ)
-      * facet_rep_a P c1 = facet_rep_a P c2 := by
-    calc ((‖facet_rep_a P c2 / u‖ / ‖facet_rep_a P c1 / u‖ : ℝ) : ℂ)
-        * facet_rep_a P c1 = ((‖facet_rep_a P c2 / u‖ / ‖facet_rep_a P c1 / u‖ : ℝ) : ℂ)
-            * (facet_rep_a P c1 / u) * u := by
-          rw [mul_assoc, div_mul_cancel₀ _ hu]
-      _ = (facet_rep_a P c2 / u) * u := by rw [hkey]
-      _ = facet_rep_a P c2 := by
-          rw [div_mul_cancel₀ _ hu]
-  set k : ℝ := ‖facet_rep_a P c2 / u‖ / ‖facet_rep_a P c1 / u‖ with hkdef
-  have hkpos : 0 < k := div_pos (norm_pos_iff.mpr hd2) (norm_pos_iff.mpr hd1)
-  -- unit norms force the positive multiplier to be 1
-  have hnorm : ‖facet_rep_a P c2‖ = ‖((k : ℝ) : ℂ)‖ * ‖facet_rep_a P c1‖ := by
-    rw [← hcancel, norm_mul]
-  rw [hn2, hn1, mul_one, Complex.norm_real, Real.norm_eq_abs] at hnorm
-  have hk : k = 1 := by
-    rw [← abs_of_pos hkpos]
-    exact hnorm.symm
-  rw [hk, Complex.ofReal_one, one_mul] at hcancel
-  exact facet_rep_uniq_c P c1 c2 hP hf1 hf2 hcancel
 
 /-! ## TOPOLOGICAL_SORT ℂ 版：有限集上单射实值函数的严格递增枚举 -/
 
@@ -2244,87 +2031,6 @@ theorem p22_enum_sorted {α : Type*} [Nonempty α] {g : α → ℝ} {s : Set α}
   · intro j k hj hk hjk
     rw [(hfval j hj.1 hj.2).1, (hfval k hk.1 hk.2).1]
     exact hwlt j k hj.1 hjk hk.2
-
-/-- HOL `POLY_SORT_LEMMA` (counting_spheres.hl:729). Filled (EXPLICIT kit
-wave): the argument map is injective on the facet set (`poly_sort_antisym`);
-`p22_enum_sorted` (TOPOLOGICAL_SORT) produces the increasing enumeration.
-SF27 linkage: with `poly_sort_fn` stated over `holArg` the enumeration is
-built over the `holArg` map (injective on facets by `poly_sort_antisym`), so
-the conclusion is the holArg-cyclic order statement. -/
-theorem POLY_SORT_LEMMA (P : Set ℂ) (n : ℕ) (s : Set (Set ℂ)) (r : ℝ) (u : ℂ)
-    (hs : s = {c : Set ℂ | facetOfC c P}) (hP : polyhedronC P) (hr : 0 < r)
-    (hrad : ∀ p : ℂ, ‖p‖ < r → p ∈ P) (hu : u ≠ 0)
-    (hsize : s.Finite ∧ s.ncard = n) :
-    ∃ f : ℕ → Set ℂ, s = f '' Set.Icc 1 n ∧ ∀ j k : ℕ, j ∈ Set.Icc 1 n →
-      k ∈ Set.Icc 1 n → j < k → ¬ poly_sort_fn P u (f k) (f j) := by
-  have hinj : Set.InjOn (fun c : Set ℂ => holArg (facet_rep_a P c / u)) s := by
-    intro c1 hc1 c2 hc2 harg
-    have hf1 : facetOfC c1 P := by
-      have h1 : c1 ∈ s := hc1
-      rw [hs] at h1
-      exact h1
-    have hf2 : facetOfC c2 P := by
-      have h1 : c2 ∈ s := hc2
-      rw [hs] at h1
-      exact h1
-    exact poly_sort_antisym P u c1 c2 r hP hr hrad
-      ⟨hf1, hf2, le_of_eq harg⟩ ⟨hf2, hf1, le_of_eq harg.symm⟩ hu
-  obtain ⟨f, hfim, hfmono⟩ := p22_enum_sorted (α := Set ℂ) hsize.1 hsize.2 hinj
-  refine ⟨f, hfim, ?_⟩
-  intro j k hj hk hjk hcon
-  exact absurd hcon.2.2 (not_le.2 (hfmono j k hj hk hjk))
-
-/-- HOL `POLY_SORT` (counting_spheres.hl:746). Filled (EXPLICIT kit wave).
-SF27 linkage: `poly_sort_fn` is now stated over `holArg` (the `[0, 2π)`
-cyclic order), which orders facets differently from the principal-value
-`Complex.arg` order of THIS conclusion, so `POLY_SORT_LEMMA` (holArg twin)
-can no longer feed it; instead the enumeration is built directly over the
-`Complex.arg` map, injective on facets by `p22_facet_arg_injOn`. -/
-theorem POLY_SORT (P : Set ℂ) (n : ℕ) (s : Set (Set ℂ)) (r : ℝ) (u : ℂ)
-    (hs : s = {c : Set ℂ | facetOfC c P}) (hP : polyhedronC P) (hr : 0 < r)
-    (hrad : ∀ p : ℂ, ‖p‖ < r → p ∈ P) (hu : u ≠ 0)
-    (hsize : s.Finite ∧ s.ncard = n) :
-    ∃ f : ℕ → Set ℂ, s = f '' Set.Icc 1 n ∧ ∀ j k : ℕ, j ∈ Set.Icc 1 n →
-      k ∈ Set.Icc 1 n → j < k →
-      Complex.arg (facet_rep_a P (f j) / u) <
-        Complex.arg (facet_rep_a P (f k) / u) := by
-  have hinj := p22_facet_arg_injOn P u s hs hP hu
-  obtain ⟨f, hfim, hfmono⟩ := p22_enum_sorted (α := Set ℂ) hsize.1 hsize.2 hinj
-  exact ⟨f, hfim, hfmono⟩
-
-/-- HOL `POLY_SORT_BIJ` (counting_spheres.hl:795). Filled (EXPLICIT kit wave).
-SF27 linkage check: consumes only `POLY_SORT`'s (unchanged, still proved)
-statement; proof unchanged. -/
-theorem POLY_SORT_BIJ (P : Set ℂ) (n : ℕ) (s : Set (Set ℂ)) (r : ℝ) (u : ℂ)
-    (hs : s = {c : Set ℂ | facetOfC c P}) (hP : polyhedronC P) (hr : 0 < r)
-    (hrad : ∀ p : ℂ, ‖p‖ < r → p ∈ P) (hu : u ≠ 0)
-    (hsize : s.Finite ∧ s.ncard = n) :
-    ∃ f : ℕ → Set ℂ, s = f '' Set.Icc 1 n ∧ Set.BijOn f (Set.Icc 1 n) s ∧
-      ∀ j k : ℕ, j ∈ Set.Icc 1 n → k ∈ Set.Icc 1 n → j < k →
-      Complex.arg (facet_rep_a P (f j) / u) <
-        Complex.arg (facet_rep_a P (f k) / u) := by
-  obtain ⟨f, hfim, hfstrict⟩ := POLY_SORT P n s r u hs hP hr hrad hu hsize
-  have hfmem : ∀ k ∈ Set.Icc 1 n, f k ∈ s := by
-    intro k hk
-    have h1 : f k ∈ f '' Set.Icc 1 n := ⟨k, hk, rfl⟩
-    rw [← hfim] at h1
-    exact h1
-  refine ⟨f, hfim, ⟨?_, ?_, ?_⟩, hfstrict⟩
-  · intro k hk
-    exact hfmem k hk
-  · intro a ha b hb hab
-    by_contra hne
-    rcases lt_or_gt_of_ne hne with h | h
-    · have hlt := hfstrict a b ha hb h
-      rw [hab] at hlt
-      exact lt_irrefl _ hlt
-    · have hlt := hfstrict b a hb ha h
-      rw [hab.symm] at hlt
-      exact lt_irrefl _ hlt
-  · intro c hc
-    have h1 : c ∈ f '' Set.Icc 1 n := by rw [← hfim]; exact hc
-    obtain ⟨k, hk, rfl⟩ := h1
-    exact ⟨k, hk, rfl⟩
 
 /-- HOL `facet_rep_nz` (counting_spheres.hl:817). -/
 theorem facet_rep_nz (P c : Set ℂ) (hP : polyhedronC P) (hc : facetOfC c P) :
@@ -2716,30 +2422,6 @@ theorem bisector_point_props (P c c' : Set ℂ) (r : ℝ) (psi : ℝ)
   Classical.choose_spec (bisector_point_exists P c c' r)
     psi hP hc hc' hr hrad hpsi hmin hlt hne
 
-/-- HOL `regular_spherical_polygon_area_asnFnhk` (counting_spheres.hl:945).
-GIANT (relies on the Ysskqoy `asnFnhk` kit).  SF-103: the right-hand side is
-`2 * asnFnhk h k 1 1 1 1` — HOL carries no outer `k` here, because `asnFnhk`
-already multiplies by `k` (`sphere.hl:786-787`); contrast `…_797` below,
-whose `asn` does not. -/
-theorem regular_spherical_polygon_area_asnFnhk (h : ℝ) (k : ℕ) (hk : 3 ≤ k)
-    (hh : 1 ≤ h ∧ h ≤ h0) :
-    regularSphericalPolygonAreaP22
-        (h * sqrt3 / 4 + Real.sqrt (1 - (h / 2) ^ 2) / 2) k =
-      2 * Real.pi - 2 * asnFnhkP22 h k 1 1 1 1 := by
-  -- 真化后本件是定义级等式（`4.0 = 4` 是唯一缺口）：两边展开到同一个 `asn`
-  -- 项上，`regularSphericalPolygonAreaP22` 的 `max 0` 与 `asnFnhkP22` 的 `k *`
-  -- 逐字对齐，`ring` 收口。`pa22-fanstub-scout` 的 `probe_easy.lean` 判 PROVABLE。
-  have h4 : (4.0 : ℝ) = 4 := by norm_num
-  simp only [regularSphericalPolygonAreaP22, asnFnhkP22, asnFnhk, asn, h4]
-  ring
-
-/-- HOL `regular_spherical_polygon_area_797` (counting_spheres.hl:955). -/
-theorem regular_spherical_polygon_area_797 (k : ℕ) (hk : 3 ≤ k) :
-    regularSphericalPolygonAreaP22 (Real.cos 0.797) k =
-      2 * Real.pi - 2 * k * asn (Real.cos 0.797 * Real.sin (Real.pi / k)) := by
-  unfold regularSphericalPolygonAreaP22
-  congr 1
-
 /-! ## UKBRPFE numeric kit (PA22c wave): Taylor/asin bounds for the
 `regular_spherical_polygon_area` gap `2π - 2k·asn(cos 0.797·sin(π/k))`.
 STATUS: fully consumed (PA22d wave): base `k = 3` (`p22_ukb_base3` /
@@ -2877,19 +2559,6 @@ private theorem p22_cc_lb : (65:ℝ) / 100 ≤ Real.cos 0.797 := by
   linarith
 
 /- ## arcsin upper bounds -/
-/-- `arcsin v ≤ v / √(1 - v²)` for `0 ≤ v < 1` (tan dominates arcsin). -/
-private theorem p22_asn_le_tan {v : ℝ} (hv : 0 ≤ v) (hv1 : v < 1) :
-    asn v ≤ v / Real.sqrt (1 - v ^ 2) := by
-  show Real.arcsin v ≤ v / Real.sqrt (1 - v ^ 2)
-  rcases eq_or_lt_of_le hv with rfl | hv0
-  · simp
-  · have ha1 : 0 < Real.arcsin v := Real.arcsin_pos.mpr hv0
-    have ha2 : Real.arcsin v < Real.pi / 2 := Real.arcsin_lt_pi_div_two.mpr hv1
-    have hlt := Real.lt_tan ha1 ha2
-    have htan : Real.tan (Real.arcsin v) = v / Real.sqrt (1 - v ^ 2) := by
-      rw [Real.tan_eq_sin_div_cos, Real.sin_arcsin (by linarith) (by linarith),
-        Real.cos_arcsin]
-    linarith
 
 /-- arcsin upper bound with cubic correction:
 `arcsin w ≤ w + (w³/3) · (√(1-w²)⁻¹ / (1 + √(1-w²)))` for `0 ≤ w < 1`
@@ -5853,114 +5522,6 @@ theorem XULJEPR_sum (h : ℕ → ℝ) (k : ℕ → ℕ) (n : ℕ) (hpa : packIne
     linarith
   linarith
 
-/-- HOL `REAL_CONVEX_ON_SECOND_SECANT` (counting_spheres.hl:1099). Filled via
-Lagrange MVT twice: `f'' ≥ 0` makes `f'` monotone on the interval (MVT on
-`f'`), and MVT on `f` itself turns the secant slope into `f' c` at an
-intermediate point `c`, which the monotonicity compares with `f' y`. -/
-theorem REAL_CONVEX_ON_SECOND_SECANT (f f' f'' : ℝ → ℝ) (s : Set ℝ)
-    (hi : isRealIntervalP22 s) (hs : ¬ ∃ a : ℝ, s = {a})
-    (hd1 : ∀ x : ℝ, x ∈ s → HasDerivWithinAt f (f' x) s x)
-    (hd2 : ∀ x : ℝ, x ∈ s → HasDerivWithinAt f' (f'' x) s x)
-    (hnn : ∀ x : ℝ, x ∈ s → 0 ≤ f'' x) :
-    ∀ x y : ℝ, x ∈ s → y ∈ s → f y - f x ≤ f' y * (y - x) := by
-  obtain ⟨a, b, hseq⟩ := hi
-  rcases lt_trichotomy a b with hab | hab | hab
-  · -- the non-degenerate interval case
-    have hdiff : ∀ z : ℝ, z ∈ Set.Ioo a b → HasDerivAt f (f' z) z := by
-      intro z hz
-      refine (hd1 z (by rw [hseq]; exact Set.mem_Icc.mpr ⟨hz.1.le, hz.2.le⟩)).hasDerivAt ?_
-      rw [hseq, mem_nhds_iff]
-      exact ⟨Set.Ioo a b, Ioo_subset_Icc_self, isOpen_Ioo, hz⟩
-    have hdiff' : ∀ z : ℝ, z ∈ Set.Ioo a b → HasDerivAt f' (f'' z) z := by
-      intro z hz
-      refine (hd2 z (by rw [hseq]; exact Set.mem_Icc.mpr ⟨hz.1.le, hz.2.le⟩)).hasDerivAt ?_
-      rw [hseq, mem_nhds_iff]
-      exact ⟨Set.Ioo a b, Ioo_subset_Icc_self, isOpen_Ioo, hz⟩
-    have hsubmem : ∀ {u v : ℝ}, u ∈ s → v ∈ s → Set.Icc u v ⊆ s := by
-      intro u v hu hv z hz
-      have hu' : u ∈ Set.Icc a b := by rw [← hseq]; exact hu
-      have hv' : v ∈ Set.Icc a b := by rw [← hseq]; exact hv
-      rw [hseq]
-      exact Icc_subset_Icc hu'.1 hv'.2 hz
-    have hcont : ∀ u v : ℝ, u ∈ s → v ∈ s → ContinuousOn f (Set.Icc u v) := by
-      intro u v hu hv w hw
-      exact ((hd1 w (hsubmem hu hv hw)).mono (hsubmem hu hv)).continuousWithinAt
-    have hcont' : ∀ u v : ℝ, u ∈ s → v ∈ s → ContinuousOn f' (Set.Icc u v) := by
-      intro u v hu hv w hw
-      exact ((hd2 w (hsubmem hu hv hw)).mono (hsubmem hu hv)).continuousWithinAt
-    have hdOn : ∀ u v : ℝ, u ∈ s → v ∈ s → DifferentiableOn ℝ f (Set.Ioo u v) := by
-      intro u v hu hv z hz
-      have hu' : u ∈ Set.Icc a b := by rw [← hseq]; exact hu
-      have hv' : v ∈ Set.Icc a b := by rw [← hseq]; exact hv
-      have hz' : z ∈ Set.Ioo a b :=
-        Set.mem_Ioo.mpr ⟨by linarith [hu'.1, hz.1], by linarith [hz.2, hv'.2]⟩
-      exact ((hdiff z hz').differentiableAt).differentiableWithinAt
-    have hdOn' : ∀ u v : ℝ, u ∈ s → v ∈ s → DifferentiableOn ℝ f' (Set.Ioo u v) := by
-      intro u v hu hv z hz
-      have hu' : u ∈ Set.Icc a b := by rw [← hseq]; exact hu
-      have hv' : v ∈ Set.Icc a b := by rw [← hseq]; exact hv
-      have hz' : z ∈ Set.Ioo a b :=
-        Set.mem_Ioo.mpr ⟨by linarith [hu'.1, hz.1], by linarith [hz.2, hv'.2]⟩
-      exact ((hdiff' z hz').differentiableAt).differentiableWithinAt
-    have hmono : ∀ u v : ℝ, u ∈ s → v ∈ s → u ≤ v → f' u ≤ f' v := by
-      intro u v hu hv huv
-      rcases lt_or_eq_of_le huv with hlt | heq
-      · obtain ⟨c, hcmem, hc⟩ := exists_deriv_eq_slope f' hlt (hcont' u v hu hv)
-          (hdOn' u v hu hv)
-        have hu' : u ∈ Set.Icc a b := by rw [← hseq]; exact hu
-        have hv' : v ∈ Set.Icc a b := by rw [← hseq]; exact hv
-        have hcs : c ∈ s := hsubmem hu hv (Set.mem_Icc.mpr ⟨hcmem.1.le, hcmem.2.le⟩)
-        have hcab : c ∈ Set.Ioo a b :=
-          Set.mem_Ioo.mpr ⟨by linarith [hu'.1, hcmem.1], by linarith [hcmem.2, hv'.2]⟩
-        have hdeq : f'' c = (f' v - f' u) / (v - u) := by
-          rw [← HasDerivAt.deriv (hdiff' c hcab)]
-          exact hc
-        have h2 : 0 ≤ f'' c * (v - u) := mul_nonneg (hnn c hcs) (by linarith)
-        rw [hdeq, div_mul_cancel₀ (f' v - f' u) (by linarith)] at h2
-        linarith
-      · exact heq ▸ le_refl _
-    intro x y hx hy
-    rcases lt_trichotomy x y with hlt | heq | hgt
-    · obtain ⟨c, hcmem, hc⟩ := exists_deriv_eq_slope f hlt (hcont x y hx hy)
-        (hdOn x y hx hy)
-      have hx' : x ∈ Set.Icc a b := by rw [← hseq]; exact hx
-      have hy' : y ∈ Set.Icc a b := by rw [← hseq]; exact hy
-      have hcab : c ∈ Set.Ioo a b :=
-        Set.mem_Ioo.mpr ⟨by linarith [hx'.1, hcmem.1], by linarith [hcmem.2, hy'.2]⟩
-      have hdeq : f' c = (f y - f x) / (y - x) := by
-        rw [← HasDerivAt.deriv (hdiff c hcab)]
-        exact hc
-      have hle : f' c ≤ f' y :=
-        hmono c y (hsubmem hx hy (Set.mem_Icc.mpr ⟨hcmem.1.le, hcmem.2.le⟩)) hy
-          (le_of_lt (by linarith [hcmem.2]))
-      rw [hdeq, div_le_iff₀ (by linarith)] at hle
-      exact hle
-    · rw [heq]; simp
-    · obtain ⟨c, hcmem, hc⟩ := exists_deriv_eq_slope f hgt (hcont y x hy hx)
-        (hdOn y x hy hx)
-      have hy' : y ∈ Set.Icc a b := by rw [← hseq]; exact hy
-      have hx' : x ∈ Set.Icc a b := by rw [← hseq]; exact hx
-      have hcab : c ∈ Set.Ioo a b :=
-        Set.mem_Ioo.mpr ⟨by linarith [hy'.1, hcmem.1], by linarith [hcmem.2, hx'.2]⟩
-      have hdeq : f' c = (f x - f y) / (x - y) := by
-        rw [← HasDerivAt.deriv (hdiff c hcab)]
-        exact hc
-      have hge : f' y ≤ f' c :=
-        hmono y c hy (hsubmem hy hx (Set.mem_Icc.mpr ⟨hcmem.1.le, hcmem.2.le⟩))
-          (le_of_lt (by linarith [hcmem.1]))
-      rw [hdeq, le_div_iff₀ (by linarith)] at hge
-      linarith [show f' y * (y - x) = -(f' y * (x - y)) from by ring]
-  · -- `a = b` makes `s` a singleton
-    exact absurd ⟨a, by rw [hseq, ← hab, Set.Icc_self]⟩ hs
-  · -- `b < a` makes `s` empty
-    intro x y hx hy
-    rw [hseq] at hx
-    have hempty : Set.Icc a b = ∅ := by
-      refine Set.ext (fun z => ⟨fun h => ?_, fun h => absurd h (Set.notMem_empty z)⟩)
-      exact absurd (le_trans h.1 h.2) (by linarith)
-    rw [hempty] at hx
-    exact absurd hx (by simp)
-
 /-- Derivative of `sin y * t` (chain-rule helper for the `g`-function kit). -/
 private theorem p22_g_sin_mul (t : ℝ) (x : ℝ) :
     HasDerivAt (fun y => Real.sin y * t) (Real.cos x * t) x :=
@@ -6011,56 +5572,6 @@ private theorem p22_g_deriv2 (t : ℝ) (x : ℝ) (hx : |Real.sin x * t| < 1) :
     ring_nf
     rw [hc2]
     ring)
-
-/-- HOL `asn_sin_t''_alt` (counting_spheres.hl:1122, Calc_derivative form).
-GIANT. -/
-theorem asn_sin_t_sec_alt (x t alpha : ℝ) (h1 : |Real.sin x * t| < 1)
-    (h2 : Real.cos alpha = Real.sin x * t) :
-    derivedFormP22 (fun x => 1 - (Real.cos x * t) * (Real.sqrt (1 - (Real.sin x * t) ^ 2))⁻¹)
-      (fun x => t * (1 - t ^ 2) * Real.sin x * (|Real.sin alpha| ^ 3)⁻¹) x
-      (Set.Icc 0 Real.pi) := by
-  unfold derivedFormP22
-  have habs : |Real.sin alpha| = Real.sqrt (1 - (Real.sin x * t) ^ 2) := by
-    have hsq : (|Real.sin alpha|) ^ 2 = 1 - (Real.sin x * t) ^ 2 := by
-      rw [sq_abs (Real.sin alpha), ← h2]
-      linarith [Real.sin_sq_add_cos_sq alpha]
-    rw [← hsq]
-    exact (Real.sqrt_sq (abs_nonneg (Real.sin alpha))).symm
-  rw [habs]
-  refine (p22_g_deriv2 t x h1).hasDerivWithinAt.congr (fun y _ => by ring) (by ring)
-/-- HOL `real_interval_not_sing` (counting_spheres.hl:1159). -/
-theorem real_interval_not_sing (a b : ℝ) (h : a < b) :
-    ¬ ∃ c : ℝ, Set.Icc a b = {c} := by
-  rintro ⟨c, hc⟩
-  have ha : a = c := by
-    have : a ∈ Set.Icc a b := Set.mem_Icc.mpr ⟨le_refl a, le_of_lt h⟩
-    rw [hc] at this
-    exact Set.mem_singleton_iff.mp this
-  have hb : b = c := by
-    have : b ∈ Set.Icc a b := Set.mem_Icc.mpr ⟨le_of_lt h, le_refl b⟩
-    rw [hc] at this
-    exact Set.mem_singleton_iff.mp this
-  exact absurd (ha.trans hb.symm) (ne_of_lt h)
-
-/-- HOL `g_convex` (counting_spheres.hl:1173). Filled via the explicit derivative
-pair `(f', f'')` with `f'' x = t(1-t²) sin x (1-t²sin²x)^{-3/2} ≥ 0` on `[0,π]`. -/
-theorem g_convex (t : ℝ) (ht : 0 < t ∧ t < 1) :
-    ∃ s : Set ℝ, ∃ f' f'' : ℝ → ℝ,
-      s = Set.Icc 0 Real.pi ∧ isRealIntervalP22 s ∧ ¬ ∃ a : ℝ, s = {a} ∧
-      (∀ x : ℝ, x ∈ s → HasDerivWithinAt (fun x => x - asn (Real.sin x * t)) (f' x) s x) ∧
-      (∀ x : ℝ, x ∈ s → HasDerivWithinAt f' (f'' x) s x) ∧
-      (∀ x : ℝ, x ∈ s → 0 ≤ f'' x) := by
-  refine ⟨Set.Icc 0 Real.pi,
-    fun x => 1 - t * Real.cos x / Real.sqrt (1 - (Real.sin x * t) ^ 2),
-    fun x => t * (1 - t ^ 2) * Real.sin x *
-      ((Real.sqrt (1 - (Real.sin x * t) ^ 2)) ^ 3)⁻¹,
-    rfl, ⟨0, Real.pi, rfl⟩, ?_⟩
-  -- the ¬-conjunct absorbs the three HasDerivWithinAt/≤ clauses by precedence
-  rintro ⟨a, ha⟩
-  have h0 : (0:ℝ) ∈ Set.Icc 0 Real.pi := ⟨le_refl _, Real.pi_pos.le⟩
-  have hpi : (Real.pi:ℝ) ∈ Set.Icc 0 Real.pi := ⟨Real.pi_pos.le, le_refl _⟩
-  rw [ha.1, Set.mem_singleton_iff] at h0 hpi
-  exact Real.pi_ne_zero (hpi.trans h0.symm)
 
 /-- HOL `GOTCJAH_convex_sum` (counting_spheres.hl:1230). Filled: Jensen for
 `g = x - asn(sin x · t)` on `[0,π]` (convex by `f'' ≥ 0`). -/
@@ -6197,11 +5708,6 @@ theorem dih_dot (u v w : V3) (hu : u ≠ 0) (h1 : (w - u) ⬝ᵥ v = 0)
   simp only [dihV, arcV, WithLp.ofLp_sub, WithLp.ofLp_smul, sub_zero,
     WithLp.ofLp_zero, hnum, zero_div]
   exact Real.arccos_zero
-
-/-- HOL `abs_1_prod` (counting_spheres.hl:1295). -/
-theorem abs_1_prod (x y : ℝ) (hx : |x| ≤ 1) (hy : |y| ≤ 1) : |x * y| ≤ 1 := by
-  rw [abs_mul]
-  exact le_trans (mul_le_mul hx hy (by norm_num) (by norm_num)) (by norm_num)
 
 private theorem dlinP {p1 p2 q1 q2 : Fin 3 → ℝ} (a1 a2 b1 b2 : ℝ) :
     (a1 • p1 - a2 • p2) ⬝ᵥ (b1 • q1 - b2 • q2)
@@ -6682,29 +6188,6 @@ theorem sloc2_ortho (va vb vc : V3)
   rw [mul_pow, htv, hsinSq, hR2]
   exact hcosval
 
-/-- HOL `vol_solid_triangle_ortho` (counting_spheres.hl:1335). GIANT. -/
-theorem vol_solid_triangle_ortho (u v w : V3)
-    (hcp : ¬ Coplanar ({0, u, v, w} : Set V3))
-    (h1 : (w - u) ⬝ᵥ v = 0) (h2 : (w - u) ⬝ᵥ u = 0) :
-    let bet := dihV 0 v u w
-    let t := Real.cos (arcV 0 v u)
-    3 * volSolidTriangleP22 0 u v w 1 = bet - asn (Real.sin bet * t) := by
-  sorry
-
-/-- HOL `INJ_IMAGE` (counting_spheres.hl:1386). -/
-theorem INJ_IMAGE {α β : Type*} {f : α → β} {a : Set α} {b : Set β}
-    (h : Set.InjOn f a ∧ f '' a ⊆ b) : f '' a ⊆ b := h.2
-
-/-- HOL `INJ_CARD` (counting_spheres.hl:1395). -/
-theorem INJ_CARD {α β : Type*} [DecidableEq α] [DecidableEq β] {a : Set α}
-    {b : Set β} {f : α → β} (hb : b.Finite)
-    (h : Set.InjOn f a ∧ f '' a ⊆ b) : a.Finite ∧ a.ncard ≤ b.ncard := by
-  have him : (f '' a).Finite := hb.subset h.2
-  have hfa : a.Finite := (Set.finite_image_iff h.1).mp him
-  exact ⟨hfa, by
-    rw [← Set.InjOn.ncard_image h.1]
-    exact Set.ncard_le_ncard h.2 hb⟩
-
 /-- HOL `card_packing_ball` (counting_spheres.hl:1418). Filled: take
 `n := Nat.ceil ((r + 1) ^ 3)`; finiteness is `Packing.finite_inter_ball` and
 the bound volume-counts the unit balls `Metric.ball v 1` over a finset `T`
@@ -6895,32 +6378,11 @@ theorem pad2d3d_dropout (v : V3) (h : (v : Fin 3 → ℝ) 2 = 0) :
       simp [pad2d3dP22, dropout3P22, WithLp.ofLp_toLp, h]
   rw [hcoe2]
 
-/-- HOL `pad2d3d_dropout_lemma` (counting_spheres.hl:1710). -/
-theorem pad2d3d_dropout_lemma {α : Type*} (A : Set α) (P : α → Prop) (h : α → α)
-    (h1 : ∀ x ∈ A, P x) (h2 : ∀ x : α, P x → h x = x) : h '' A = A := by
-  ext y
-  simp only [mem_image]
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    rwa [h2 x (h1 x hx)]
-  · intro hy
-    exact ⟨y, hy, h2 y (h1 y hy)⟩
-
 /-- HOL `pad2d3d_dot_v` (counting_spheres.hl:1719). -/
 theorem pad2d3d_dot_v (x y : ℂ) :
     (pad2d3dP22 x) ⬝ᵥ (pad2d3dP22 y) = dot2 x y := by
   rw [← inner_eq_dot, EuclideanSpace.inner_eq_star_dotProduct]
   simp [dotProduct, dot2, Complex.mul_re, Fin.sum_univ_three, WithLp.ofLp_toLp, pad2d3dP22]
   ring_nf
-
-/-- HOL `pad_in` (counting_spheres.hl:1727). -/
-theorem pad_in (x : ℂ) (A : Set V3) (hA : ∀ u ∈ A, (u : Fin 3 → ℝ) 2 = 0) :
-    pad2d3dP22 x ∈ A ↔ x ∈ dropout3P22 '' A := by
-  constructor
-  · intro hx
-    exact ⟨pad2d3dP22 x, hx, (dropout_pad2d3d x).symm⟩
-  · rintro ⟨u, hu, hxu⟩
-    rw [← hxu]
-    rwa [pad2d3d_dropout u (hA u hu)]
 
 end Kepler.Text

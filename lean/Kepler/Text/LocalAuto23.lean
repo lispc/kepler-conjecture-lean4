@@ -1,108 +1,6 @@
 /-
-LocalAuto23 — Local Fan chapter appendix leftovers, two-file bundle
-(skeleton-first pass):
-
-  - `scripts/local/JOTSWIX.hl` (3922 ln, 20 thms; H. L. Truong / T. Hales
-    main-work leftovers) — the `taum` attain-inf / extremal / std-pos kit,
-    the `scs_3I1` arrow `LFLACKU`, the `s_init_list_v39` explicit-list
-    identity, the `JEJTVGB` arrow-case breakdown (the full registry
-    conjunction ending in `JEJTVGB_assume_v39`), the mod-4 / periodic
-    injectivity arithmetic kit, the three `ab4_assumption_reduction`
-    deform variants, `deform_azim_sum`, the quad endpoint lemmas
-    `NEHXMWH` / `BZQNDMN` / `JOTSWIX`, the pentagon `LEMMA_PWE1..4`
-    and the dihedral registry bound `LINDIH_11`.
-  - `scripts/local/JKQEWGV.hl` (3307 ln, 26 thms; H. L. Truong 2012) — the
-    `stable_system` / `tri_stable` realisability of an scs (`IS_SCS_STABLE_SYSTEM`,
-    `IS_SCS_TRI_STABLE_SYSTEM`), the `V_SY`/`E_SY`/`F_SY` image identifications
-    and `B_SY1` membership for k = 3,4,5,6 (`V_E_FF_IS_SCS_CASES_*`,
-    `IN_IS_SCS_CASES_*`), the `taustar_v39 = tau_star` bridge at the matvec
-    (`TAUSTAR_EQ_TAU_STAR_IS_SCS_CASE_*`), `IS_EAR_V25_EQ_EAR_SY`, and the
-    main local-fan conclusions `JKQEWGV1*` (`sol_local < pi`),
-    `JKQEWGV2*` (`~circular`), `JKQEWGV3` (lunar interior angle < pi/2),
-    plus the `IS_SCS_POINT_IN_BBS_IS_NOT_0*` / `IS_SCS_NOT_COLLINEAR_*` kit.
-
-FILE MAP
-  Section 0 (`_p23` substrate; see ENCODING): `torsor_p23`,
-    (DEDUP 2026-09-19: the former `deltaX4_p23`, `deltaY_p23`, `dihY_p23`,
-    `taum_p23` registry-twin block is deleted — verbatim-equal to the
-    canonical `deltaX4`/`deltaY`/`dihY`/`taum` of
-    `Kepler.Text.SphereKit`, now imported; use sites renamed),
-    `constraintSystem_p23`, `stableSystem_p23`, `StableSyP23`,
-    `aEar0_p23`, `bEar0_p23`, `earSy_p23`, `rowSy_p23`, `J1_SY_p23`,
-    `dFun_p23`, `tauStar_p23`, `cycRow_p23` (the HOL row vector
-    `vector[vv 1;..;vv k;vv 0]` read 0-based), `scsJSet_p23`
-    (`change_type_v2 (scs_J_v39 s) k`), `scsToStableSy_p23` (the
-    `stable_sy (...) = s1` record; SF-81 案①: moved to Section B — it cites
-    `IS_SCS_STABLE_SYSTEM_p23` as its `stable` field evidence, so it postdates
-    that theorem; SF-C3: the `d` slot carries `s.d` (FIDELITY-FIX, see the
-    def docstring)), `ballAnnulus_ne_0_p23`,
-    `periodic_mod_eq_p23`, `range_periodic_image_p23`.
-  Section A (JOTSWIX): `taum_attains_inf_p23`, `TAUM_EXTREMAL_p23`,
-    `TAUM_STD_POS_p23`, `LFLACKU_p23` (sorry; need the
-    `taustar_taum_dfun` bridge), `s_init_list_alt_p23` (proved),
-    `JEJTVGB_case_breakdown_p23` (sorry; twin of LocalAuto16's).
-    `MOD_4_CASES_p23` (proved), `PERIODIC_INJ_MOD_p23` (proved),
-    `ab4_assumption_reduction_p23`, `ab4_assumption_reduction2_p23`,
-    `ab4_assumption_reduction_sym_p23`, `deform_azim_sum_p23`,
-    `NEHXMWH_p23`, `BZQNDMN_p23`, `JOTSWIX_p23`, `LEMMA_PWE1_p23`,
-    `LEMMA_PWE2_p23`, `LINDIH_11_p23`, `LEMMA_PWE3_p23`,
-    `LEMMA_PWE4_p23`: moved to `LocalAuto23Vas` (DEF-FIX vas-cluster-move,
-    2026-11-13, user-approved).
-  Section B (JKQEWGV): `IS_SCS_STABLE_SYSTEM_p23`,
-    `IS_SCS_TRI_STABLE_SYSTEM_p23` (sorry; torsor unpacking), the row
-    bookkeeping tactic-lemmas `IS_SCS_IN_V_SY_*_p23`,
-    `IS_SCS_IN_BALL_ANNULUS_*_p23`, `IS_SCS_IN_E_SY_*_p23` (proved; the
-    HOL `fun (so:term)->` tactics), `V_E_FF_IS_SCS_CASES_3_p23` (proved)
-    and `_4/_5/_6` (proved), `IN_IS_SCS_CASE_*_p23`,
-    `TAUSTAR_EQ_TAU_STAR_IS_SCS_CASE_*_p23`, `IS_EAR_V25_EQ_EAR_SY_p23`,
-    `JKQEWGV1_CASE_*_p23`, `JKQEWGV1_p23` (proved), `JKQEWGV2_CASE_*_p23`,
-    `JKQEWGV2_p23` (proved), `JKQEWGV3_p23` (proved),
-    `IS_SCS_POINT_IN_BBS_IS_NOT_0_3_p23` (proved),
-    `IS_SCS_POINT_IN_BBS_IS_NOT_0_LE_3_p23` (proved),
-    `IS_SCS_NOT_COLLINEAR_BBs_CASE_3_p23` / `_LE_3_p23` (proved; `w5cF2_*` kit).
-  The HOL `INJ_H_FUN_TAC` / `EXISTS_SCS_J_TAC` / `IN_IMAGE_VV_EQ_3`
-  proof-tactics are absorbed into the statements above (their content is
-  `periodic_mod_eq_p23` + the `IS_SCS_IN_*_p23` row lemmas);
-  `check_completeness_claimA_concl` is commented out in the source.
-
-ENCODING NOTES
-   - Import discipline: this file sits entirely on the LocalAuto1 side of
-     the fatal `atn2` duplication (LocalAuto2/9/11 and PackingAuto20 are
-     NOT imported; LocalAuto19-27 same-wave lanes are NOT imported). The
-     sphere-kit half of the split is resolved by importing
-     `Kepler.Text.SphereKit` (DEDUP 2026-09-19: the `_p23`
-     `delta_x4`/`delta_y`/`dih_y`/`taum` twins below were verbatim-equal
-     to its canonical `deltaX4`/`deltaY`/`dihY`/`taum` and are deleted;
-     `taum` upgrades the opaque stub to the real body — every consumer
-     here is `sorry`, so no proof exploited the stub's opacity). The
-     scs record (`ScsV39`, `isScsV39`, `BBsV39`, `taustarV39`, `MMsV39`,
-     `scsArrowV39`, the `scs_*I*/T*/M*` registry, `scsStabDiagV39`) and
-     `main_nonlinear_terminal_v11` come from LocalAuto1; the dih2k matrix
-     substrate (`FinVec`, `vecmats_p4`, `vecmatsV3_p4`, `matvec_p4`,
-     `V_SY_p4`/`E_SY_p4`/`F_SY_p4`, `CONDITION*_SY_p4`) from LocalAuto4
-     (via its import). The LocalAuto8 stable-system kit (`torsor`,
-     `constraint_system`, `stable_system`, `stable_sy`, `a_ear0`, `b_ear0`,
-     `ear_sy`, `J1_SY`, `d_fun`, `tau_star`) is still carried as verbatim
-     `_p23` twins with NEEDS merge markers (the dih2k fan kit is shape-C,
-     not a verbatim twin of the canonical shape-A systems — deferred).
-  - HOL `real^3^M` / `dimindex(:M)=k` / `vector[...]` bookkeeping is
-    replaced by the 0-based row function `cycRow_p23 vv k = fun i =>
-    vv ((i+1) % k)`; HOL `matvec v = a` hypotheses are absorbed (the
-    flattening `vecmats_p4 (cycRow_p23 vv k)` plays the role of `a`).
-  - HOL `change_type_v3` is the identity on `ℕ → ℕ → ℝ` functions and is
-    dropped; HOL `change_type_v2 (scs_J_v39 s) k` is `scsJSet_p23 s`.
-  - HOL `stable_sy`/`stable_system` dummy field `d` (unused in dih2k.hl):
-    `stableSystem_p23` keeps the `0` dummy (LocalAuto8 typed it `ℕ`);
-    `scsToStableSy_p23` carries `s.d` since SF-C3 (FIDELITY-FIX 2026-10-28,
-    the record's `d` slot is `scs_d_v39 s` — see the def docstring).
-  - HOL `dist(x,y)` ↦ `dist x y`; `norm x` ↦ `norm x`; `vec 0` ↦ `0`;
-    `collinear` ↦ `Collinear ℝ`; `interior_angle1` ↦ `interiorAngle1`;
-    `sol_local` ↦ `solLocal`; `circular` ↦ `Circular`; `lunar` ↦ `Lunar`;
-    `taustar_v39 s vv < &0` ↦ `taustarV39 s vv < 0`; `xrr`/`cstab`/`h0`
-    are LocalAuto1/`PackingAuto2` ports.
-  - DISCHARGES: every `sorry` carries a NEEDS note naming the blocking
-    kit; proved items are mechanical (mod arithmetic, image bookkeeping,
-    ball-annulus nontriviality, Mathlib compactness).
+  LocalAuto23 — Local Fan chapter appendix leftovers, two-file bundle
+  HOL provenance: dih2k.hl, scripts/local/JKQEWGV.hl, scripts/local/JOTSWIX.hl
 -/
 
 import Kepler.Text.CircularSolKit
@@ -264,24 +162,6 @@ theorem range_periodic_image_p23 {α : Type u} (vv : ℕ → α) (k : ℕ) (hk0 
     exact ⟨i, rfl⟩
 
 /-! ## Section A: JOTSWIX.hl -/
-
-/-- HOL `TAUM_STD_POS` (JOTSWIX.hl:108): `taum ≥ 0` on the box. NEEDS:
-`TAUM_EXTREMAL_p23`, the terminal registry entries `5541487347` /
-`OMKYNLT 3336871894` and `taum_sym2`. -/
-theorem TAUM_STD_POS_p23 (h : main_nonlinear_terminal_v11)
-    (y1 y2 y3 y4 y5 y6 : ℝ) (hy1 : 2 ≤ y1) (hy1' : y1 ≤ 2 * h0)
-    (hy2 : 2 ≤ y2) (hy2' : y2 ≤ 2 * h0) (hy3 : 2 ≤ y3) (hy3' : y3 ≤ 2 * h0)
-    (hy4 : 2 ≤ y4) (hy4' : y4 ≤ 2 * h0) (hy5 : 2 ≤ y5) (hy5' : y5 ≤ 2 * h0)
-    (hy6 : 2 ≤ y6) (hy6' : y6 ≤ 2 * h0) :
-    0 ≤ taum y1 y2 y3 y4 y5 y6 := by
-  sorry
-
-/-- HOL `LFLACKU` (JOTSWIX.hl:191): `scs_arrow_v39 {scs_3I1} {}`. NEEDS:
-the `taustar_taum_dfun` / `FUNLIST_EXPLICIT` bridge (Terminal lane) to
-reduce `MMsV39 scs3I1 = ∅` to `TAUM_STD_POS_p23`. -/
-theorem LFLACKU_p23 (h : main_nonlinear_terminal_v11) :
-    scsArrowV39 {scs3I1} ∅ := by
-  sorry
 
 /-- The `{0, 1}` residue-pair test of `a_pro` (JOTSWIX.hl:216-257): the
 two-element set `{a, b}` is `{0, 1}` iff the pair is `{0, 1}` or `{1, 0}`. -/
@@ -585,111 +465,6 @@ theorem IS_SCS_STABLE_SYSTEM_p23 (s : ScsV39) (hs : isScsV39 s) (hk : 3 < s.k) :
       · rw [(hsymm i j).2.2.2.1]; exact (hJsqrt j i hJ').2
 
 
-/-- HOL `IS_SCS_TRI_STABLE_SYSTEM` (JKQEWGV.hl:409): the `k = 3` twin.
-FILLED (sf80-case3-w1): the same torsor unpacking at k = 3, mirroring the
-`IS_SCS_STABLE_SYSTEM_p23` body above (`hb3` supplies the `b i (f i) < 4`
-diagonal bound the `stableSystem` variant replaced by `≤ cstab`). -/
-theorem IS_SCS_TRI_STABLE_SYSTEM_p23 (s : ScsV39) (hs : isScsV39 s)
-    (hk : s.k = 3) :
-    triStable_p23 s.k 0 (Set.Iic (s.k - 1)) s.a s.b (scsJSet_p23 s)
-      (fun i => (1 + i) % s.k) := by
-  obtain ⟨-, h3le, h6le, -, -, -, -, haP, -, -, hbP, -, hsymm, hchain, hadiag,
-    hage2, hb3, -, hJadj, hJsqrt, hcard⟩ := hs
-  refine ⟨⟨h3le, h6le, torsor_succ_mod_p23 (by omega), ?_, ?_, ?_, ?_⟩, hk, ?_, ?_, ?_⟩
-  · -- symmetry of a, b and a ≤ b
-    intro i j
-    exact ⟨(hsymm i j).1, (hsymm i j).2.2.2.1,
-      le_trans (hchain i j).1 (le_trans (hchain i j).2.1 (hchain i j).2.2)⟩
-  · -- periodicity under the successor cycle
-    intro i j
-    have hit : (fun n => (1 + n) % s.k)^[s.k] j = j % s.k :=
-      iterate_mod_eq_p23 s.k (by omega) j
-    constructor
-    · rw [hit]; exact periodic2_mod_r_p23 haP i j
-    · rw [hit]; exact periodic2_mod_r_p23 hbP i j
-  · -- every J edge is a successor edge {i, f i}
-    intro e he
-    simp only [scsJSet_p23, Set.mem_setOf_eq] at he
-    obtain ⟨i, j, hi, hj, hJm, rfl⟩ := he
-    simp only [Set.mem_setOf_eq]
-    rcases hJadj i j hJm with hadj | hadj
-    · refine ⟨i, by rw [Set.mem_Iic]; omega, ?_⟩
-      have hjeq : j = (i + 1) % s.k := by
-        rw [Nat.mod_eq_of_lt hj] at hadj; exact hadj
-      show ({i, j} : Set ℕ) = {i, (1 + i) % s.k}
-      rw [hjeq, Nat.add_comm 1 i]
-    · refine ⟨j, by rw [Set.mem_Iic]; omega, ?_⟩
-      have hieq : i = (j + 1) % s.k := by
-        rw [Nat.mod_eq_of_lt hi] at hadj; exact hadj
-      show ({i, j} : Set ℕ) = {j, (1 + j) % s.k}
-      rw [hieq, setPair_comm_p23, Nat.add_comm 1 j]
-  · -- the card bound: scsJSet routes into the bad-index set
-    have hsub : scsJSet_p23 s ⊆
-        (fun i : ℕ => ({i, (1 + i) % s.k} : Set ℕ)) ''
-          {i | i < s.k ∧ (2 * h0 < s.b i (i + 1) ∨ 2 < s.a i (i + 1))} := by
-      rintro e he
-      simp only [scsJSet_p23, Set.mem_setOf_eq] at he
-      obtain ⟨i, j, hi, hj, hJm, rfl⟩ := he
-      rcases hJadj i j hJm with hadj | hadj
-      · refine ⟨i, ⟨hi, Or.inr ?_⟩, ?_⟩
-        · have hshift : s.a i (i + 1) = s.a i ((i + 1) % s.k) :=
-            periodic2_mod_r_p23 haP i (i + 1)
-          have hjeq : (i + 1) % s.k = j := by
-            rw [Nat.mod_eq_of_lt hj] at hadj; exact hadj.symm
-          rw [hshift, hjeq]
-          exact lt_of_lt_of_eq two_lt_sqrt8_p23 (hJsqrt i j hJm).1.symm
-        · have hjeq : j = (i + 1) % s.k := by
-            rw [Nat.mod_eq_of_lt hj] at hadj; exact hadj
-          show ({i, (1 + i) % s.k} : Set ℕ) = {i, j}
-          rw [hjeq, Nat.add_comm 1 i]
-      · refine ⟨j, ⟨hj, Or.inr ?_⟩, ?_⟩
-        · have hshift : s.a j (j + 1) = s.a j ((j + 1) % s.k) :=
-            periodic2_mod_r_p23 haP j (j + 1)
-          have hieq : (j + 1) % s.k = i := by
-            rw [Nat.mod_eq_of_lt hi] at hadj; exact hadj.symm
-          rw [hshift, hieq, (hsymm j i).1]
-          exact lt_of_lt_of_eq two_lt_sqrt8_p23 (hJsqrt i j hJm).1.symm
-        · have hieq : i = (j + 1) % s.k := by
-            rw [Nat.mod_eq_of_lt hi] at hadj; exact hadj
-          show ({j, (1 + j) % s.k} : Set ℕ) = {i, j}
-          rw [hieq, setPair_comm_p23, Nat.add_comm 1 j]
-    have hfinB : {i | i < s.k ∧ (2 * h0 < s.b i (i + 1) ∨ 2 < s.a i (i + 1))}.Finite :=
-      Set.Finite.subset (Set.finite_Ico 0 s.k) (fun x hx => ⟨Nat.zero_le _, hx.1⟩)
-    have h1 : Nat.card (scsJSet_p23 s) = Set.ncard (scsJSet_p23 s) :=
-      Nat.card_coe_set_eq _
-    have h2 : Set.ncard (scsJSet_p23 s) ≤
-        Set.ncard ((fun i : ℕ => ({i, (1 + i) % s.k} : Set ℕ)) ''
-          {i | i < s.k ∧ (2 * h0 < s.b i (i + 1) ∨ 2 < s.a i (i + 1))}) :=
-      Set.ncard_le_ncard hsub (Set.Finite.image _ hfinB)
-    have h3 : Set.ncard ((fun i : ℕ => ({i, (1 + i) % s.k} : Set ℕ)) ''
-          {i | i < s.k ∧ (2 * h0 < s.b i (i + 1) ∨ 2 < s.a i (i + 1))})
-        ≤ Set.ncard {i | i < s.k ∧ (2 * h0 < s.b i (i + 1) ∨ 2 < s.a i (i + 1))} :=
-      Set.ncard_image_le hfinB
-    have h6 : s.k ≤ 6 := by omega
-    omega
-  · -- off-diagonal a-bound
-    intro i hi j hj hne
-    exact hage2 i j ⟨by rw [Set.mem_Iic] at hi; omega,
-      by rw [Set.mem_Iic] at hj; omega, hne⟩
-  · -- diagonal + successor b-bound (k = 3: the `hb3` conjunct)
-    intro i hi
-    refine ⟨hadiag i, ?_⟩
-    have hshift : s.b i (i + 1) = s.b i ((i + 1) % s.k) :=
-      periodic2_mod_r_p23 hbP i (i + 1)
-    show s.b i ((1 + i) % s.k) < 4
-    rw [show (1 + i) % s.k = (i + 1) % s.k from by rw [Nat.add_comm], ← hshift]
-    exact hb3 i hk
-  · -- J edges carry the sqrt8 / cstab pair
-    intro i j hmem
-    simp only [scsJSet_p23, Set.mem_setOf_eq] at hmem
-    obtain ⟨i', j', hi', hj', hJ', hpair⟩ := hmem
-    rcases Set.pair_eq_pair_iff.mp hpair with ⟨he1, he2⟩ | ⟨he1, he2⟩
-    · subst he1; subst he2; exact hJsqrt i j hJ'
-    · subst he2; subst he1
-      constructor
-      · rw [(hsymm i j).1]; exact (hJsqrt j i hJ').1
-      · rw [(hsymm i j).2.2.2.1]; exact (hJsqrt j i hJ').2
-
 /-- The `stable_sy ((k),(d),(0..k-1),(a),(b),(J),(\i. (1+i) MOD k)) = s1`
 record of the JKQEWGV hypotheses, built from `s`.  SF-81 案①: the `stable`
 field is the Lean rendering of the HOL `stable_sy` SUBTYPE predicate
@@ -745,56 +520,6 @@ theorem IS_SCS_IN_V_SY_6_p23 (vv : ℕ → V3) (j : ℕ) (hj : j < 6) :
   refine Set.mem_range.mpr ⟨⟨(j + 5) % 6, by omega⟩, ?_⟩
   show vv (((j + 5) % 6 + 1) % 6) = vv j
   rw [show ((j + 5) % 6 + 1) % 6 = j % 6 by omega, Nat.mod_eq_of_lt hj]
-
-/-- `IS_SCS_IN_BALL_ANNULUS_4` (JKQEWGV.hl:707): every row of the k=4
-vector lies in the ball annulus. -/
-theorem IS_SCS_IN_BALL_ANNULUS_4_p23 (s : ScsV39) (vv : ℕ → V3)
-    (hBB : BBsV39 s vv) (i : Fin 4) : cycRow_p23 vv 4 i ∈ ballAnnulus :=
-  hBB.1 ⟨((i : ℕ) + 1) % 4, rfl⟩
-
-/-- `IS_SCS_IN_BALL_ANNULUS_5` (JKQEWGV.hl:1329). -/
-theorem IS_SCS_IN_BALL_ANNULUS_5_p23 (s : ScsV39) (vv : ℕ → V3)
-    (hBB : BBsV39 s vv) (i : Fin 5) : cycRow_p23 vv 5 i ∈ ballAnnulus :=
-  hBB.1 ⟨((i : ℕ) + 1) % 5, rfl⟩
-
-/-- `IS_SCS_IN_BALL_ANNULUS_6` (JKQEWGV.hl:1822). -/
-theorem IS_SCS_IN_BALL_ANNULUS_6_p23 (s : ScsV39) (vv : ℕ → V3)
-    (hBB : BBsV39 s vv) (i : Fin 6) : cycRow_p23 vv 6 i ∈ ballAnnulus :=
-  hBB.1 ⟨((i : ℕ) + 1) % 6, rfl⟩
-
-/-- `PROVE_E_SY_INV_TAC_4` (JKQEWGV.hl:729) membership content: the cyclic
-edge at `r` is an `E_SY` edge of the k=4 vector. -/
-theorem IS_SCS_IN_E_SY_4_p23 (vv : ℕ → V3) (r : ℕ) (hr : r < 4)
-    (hp : Periodic vv 4) :
-    ({vv r, vv (r + 1)} : Set V3) ∈ E_SY_p4 (cycRow_p23 vv 4) := by
-  refine ⟨⟨(r + 3) % 4, by omega⟩, Set.mem_univ _, ?_⟩
-  show ({vv (((r + 3) % 4 + 1) % 4),
-    vv ((((r + 3) % 4 + 1) % 4 + 1) % 4)} : Set V3) = ({vv r, vv (r + 1)} : Set V3)
-  rw [show ((r + 3) % 4 + 1) % 4 = r % 4 by omega,
-    show ((r % 4) + 1) % 4 = (r + 1) % 4 by omega,
-    ← periodic_mod_eq_p23 hp (r + 1), Nat.mod_eq_of_lt hr]
-
-/-- `PROVE_E_SY_INV_TAC_5` (JKQEWGV.hl:1195). -/
-theorem IS_SCS_IN_E_SY_5_p23 (vv : ℕ → V3) (r : ℕ) (hr : r < 5)
-    (hp : Periodic vv 5) :
-    ({vv r, vv (r + 1)} : Set V3) ∈ E_SY_p4 (cycRow_p23 vv 5) := by
-  refine ⟨⟨(r + 4) % 5, by omega⟩, Set.mem_univ _, ?_⟩
-  show ({vv (((r + 4) % 5 + 1) % 5),
-    vv ((((r + 4) % 5 + 1) % 5 + 1) % 5)} : Set V3) = ({vv r, vv (r + 1)} : Set V3)
-  rw [show ((r + 4) % 5 + 1) % 5 = r % 5 by omega,
-    show ((r % 5) + 1) % 5 = (r + 1) % 5 by omega,
-    ← periodic_mod_eq_p23 hp (r + 1), Nat.mod_eq_of_lt hr]
-
-/-- `PROVE_E_SY_INV_TAC_6` (JKQEWGV.hl:1679). -/
-theorem IS_SCS_IN_E_SY_6_p23 (vv : ℕ → V3) (r : ℕ) (hr : r < 6)
-    (hp : Periodic vv 6) :
-    ({vv r, vv (r + 1)} : Set V3) ∈ E_SY_p4 (cycRow_p23 vv 6) := by
-  refine ⟨⟨(r + 5) % 6, by omega⟩, Set.mem_univ _, ?_⟩
-  show ({vv (((r + 5) % 6 + 1) % 6),
-    vv ((((r + 5) % 6 + 1) % 6 + 1) % 6)} : Set V3) = ({vv r, vv (r + 1)} : Set V3)
-  rw [show ((r + 5) % 6 + 1) % 6 = r % 6 by omega,
-    show ((r % 6) + 1) % 6 = (r + 1) % 6 by omega,
-    ← periodic_mod_eq_p23 hp (r + 1), Nat.mod_eq_of_lt hr]
 
 /-! ### la23prereq-w1 fill kit: V/E/F image bookkeeping (draft B1) + the
 HDPLYGY minimizer port (la24casebank probe2, general-m) + the SF-C3
@@ -893,15 +618,6 @@ theorem continuous_rowSy_p23 {m : ℕ} (i : ℕ) :
   · exact continuous_vecmatsV3_row_p23 ⟨i, h⟩
   · exact continuous_const
 
-/-- `J1_SY` finiteness (draft A `FINITE_J1_SY`). -/
-theorem finite_J1_SY_p23 (s : StableSyP23) : (J1_SY_p23 s).Finite := by
-  refine Set.Finite.subset
-    (Set.Finite.image (fun i : ℕ => (i, i % s.k + 1)) (Set.finite_Icc 1 s.k)) ?_
-  intro x hx
-  simp only [J1_SY_p23, Set.mem_setOf_eq] at hx
-  obtain ⟨i, -, hi, rfl⟩ := hx
-  exact ⟨i, hi, rfl⟩
-
 /-- HOL `CONTINUOUS_ON_D_FUN` at full strength (draft A leg 1, CLEAN). -/
 theorem continuous_dFun_p23 (s : StableSyP23) {m : ℕ} :
     Continuous (fun l : FinVec m 3 => dFun_p23 s l) := by
@@ -945,40 +661,6 @@ theorem bodyBounded_p23 (m : ℕ) (aR bR : Fin m → Fin m → ℝ) :
   refine Bornology.IsBounded.subset (annulusBox_bounded_p23 m) ?_
   intro v hv
   exact hv.1
-
-/-- the (annulus ∧ CONDITION1) factor is closed (draft A leg 3 factor, CLEAN;
-the remaining CONDITION2 factor is the CLOSED_SY giant). -/
-theorem annulus_c1_closed_p23 (m : ℕ) (aR bR : Fin m → Fin m → ℝ) :
-    IsClosed {v : Fin m → V3 | (∀ i, v i ∈ ballAnnulus) ∧
-      CONDITION1_SY_p4 aR bR v} := by
-  have hrw : {v : Fin m → V3 | ∀ i, v i ∈ ballAnnulus}
-      = ⋂ i : Fin m, (fun p : Fin m → V3 => p i) ⁻¹' ballAnnulus := by
-    ext v
-    simp [Set.mem_iInter]
-  have h1 : IsClosed {v : Fin m → V3 | ∀ i, v i ∈ ballAnnulus} := by
-    rw [hrw]
-    exact isClosed_iInter fun i => IsClosed.preimage (continuous_apply i) CLOSED_BALL_ANNULUS
-  have hrw2 : {v : Fin m → V3 | CONDITION1_SY_p4 aR bR v}
-      = ⋂ (i : Fin m), ⋂ j : Fin m,
-          {v : Fin m → V3 | aR i j ≤ ‖v i - v j‖ ∧ ‖v i - v j‖ ≤ bR i j} := by
-    ext v
-    simp [CONDITION1_SY_p4, Set.mem_iInter]
-  have key : ∀ i j : Fin m, IsClosed {v : Fin m → V3 |
-      aR i j ≤ ‖v i - v j‖ ∧ ‖v i - v j‖ ≤ bR i j} := by
-    intro i j
-    have hc : Continuous fun v : Fin m → V3 => ‖v i - v j‖ :=
-      ((continuous_apply i).sub (continuous_apply j)).norm
-    have hrw3 : {v : Fin m → V3 | aR i j ≤ ‖v i - v j‖ ∧ ‖v i - v j‖ ≤ bR i j}
-        = (fun v : Fin m → V3 => ‖v i - v j‖) ⁻¹' Set.Ici (aR i j)
-          ∩ (fun v : Fin m → V3 => ‖v i - v j‖) ⁻¹' Set.Iic (bR i j) := by
-      ext w
-      simp [Set.mem_inter_iff]
-    rw [hrw3]
-    exact (IsClosed.preimage hc isClosed_Ici).inter (IsClosed.preimage hc isClosed_Iic)
-  have h2 : IsClosed {v : Fin m → V3 | CONDITION1_SY_p4 aR bR v} := by
-    rw [hrw2]
-    exact isClosed_iInter fun i => isClosed_iInter fun j => key i j
-  exact h1.inter h2
 
 /-! ### fanchain-w8 (W8 收口): discharge of `continuousOn_tauFun_p23` through
 LA9 `CONTINUOUS_ON_TAU_FUN_p9` (W7, standard three axioms). Carrier → record:
@@ -2116,7 +1798,6 @@ private theorem w2sg_finrank_span_pair {a b : V3} (hab : ¬ Collinear3 0 a b) :
   simp
 
 
-
 /-! ### W2 车道私件（scsgeneric-w2b, 2026-10-28）：CASE_4 主装配的
  Witness→平面化→逐 dart π 消歧套件 + 法向泛函件（目标 JKQEWGV2_CASE_4_p23 保持
  sorry，备料式交付；套件全部零 sorry，#print axioms 标准三）。关键引理
@@ -2158,43 +1839,6 @@ private theorem w2sg_mem_span_of_azim_pi {a b d : V3} (ha0 : a ≠ 0)
   simp only [sub_zero] at hd
   refine Submodule.mem_span_pair.mpr ⟨h, -(r₂ / r₁), ?_⟩
   rw [hd, add_comm]
-
-private theorem w2sg_inner_eq (v w : V3) (hvv : (0:ℝ) < inner ℝ v v) :
-    inner ℝ w (w - (inner ℝ w v / inner ℝ v v) • v)
-      = inner ℝ (w - (inner ℝ w v / inner ℝ v v) • v)
-          (w - (inner ℝ w v / inner ℝ v v) • v) := by
-  have hvne : inner ℝ v v ≠ 0 := ne_of_gt hvv
-  set K : ℝ := inner ℝ w v / inner ℝ v v with hKdef
-  have hkey : K * inner ℝ v v = inner ℝ w v := by
-    rw [hKdef]; field_simp [hvne]
-  have h1 : inner ℝ w (w - K • v) = inner ℝ w w - K * inner ℝ w v := by
-    simp only [inner_sub_right, real_inner_smul_right]
-  have h2 : inner ℝ (w - K • v) (w - K • v)
-      = inner ℝ w w - 2 * (K * inner ℝ w v) + K * K * inner ℝ v v := by
-    simp only [inner_sub_left, inner_sub_right, real_inner_smul_right, real_inner_comm]
-    ring
-  rw [h1, h2, ← hkey]
-  ring
-
-private theorem w2sg_normal_exists (hv0 : v ≠ 0) (hnc : ¬ Collinear3 0 v w) :
-    ∃ n : V3, (inner ℝ n v = 0) ∧ (0 < inner ℝ n n) ∧ (inner ℝ w n = inner ℝ n n) := by
-  have hvv : (0:ℝ) < inner ℝ v v := by
-    rw [real_inner_self_eq_norm_sq]
-    exact sq_pos_iff.mpr (ne_of_gt (norm_pos_iff.mpr hv0))
-  have hvne : inner ℝ v v ≠ 0 := ne_of_gt hvv
-  refine ⟨w - (inner ℝ w v / inner ℝ v v) • v, ?_, ?_, ?_⟩
-  · rw [inner_sub_left, real_inner_smul_left]
-    have hkm : inner ℝ w v / inner ℝ v v * inner ℝ v v = inner ℝ w v := by
-      field_simp [hvne]
-    rw [hkm, sub_self]
-  · have hn0 : (w - (inner ℝ w v / inner ℝ v v) • v) ≠ 0 := by
-      intro hzero
-      have hc : w = (inner ℝ w v / inner ℝ v v) • v := sub_eq_zero.mp hzero
-      refine hnc ?_
-      exact (collinear3_iff_smul hv0).mpr ⟨_, by rw [hc, sub_zero, sub_zero]⟩
-    rw [real_inner_self_eq_norm_sq]
-    exact sq_pos_iff.mpr (ne_of_gt (norm_pos_iff.mpr hn0))
-  · exact w2sg_inner_eq v w hvv
 
 private theorem w2sg_arcsin_third_ge : (1/3 : ℝ) ≤ Real.arcsin (1/3) := by
   have h1 : Real.sin (1/3) ≤ (1/3 : ℝ) := le_of_lt (Real.sin_lt (by norm_num))
@@ -2347,7 +1991,6 @@ private theorem w2sg_coll3_of_smul_sum {a b u : V3} (hncol : ¬ Collinear3 0 a b
         ⟨_, by rw [ha', sub_zero, sub_zero]⟩))
 
 
-
 private theorem w2sg_span_pair_eq {a b c d : V3}
     (h1 : ¬ Collinear3 0 a b) (h2 : ¬ Collinear3 0 c d)
     (hc : c ∈ Submodule.span ℝ ({a, b} : Set V3))
@@ -2367,13 +2010,6 @@ private theorem w2sg_neg_of_pos_mul_neg {r s : ℝ} (hrs : 0 < r * s) (hs : s < 
   · exfalso
     have h2 : (0:ℝ) ≤ r := not_lt.mp h
     nlinarith [hrs, h2, hs]
-
-private theorem w2sg_neg_of_pos_mul_neg' {r s : ℝ} (hrs : 0 < r * s) (hr : r < 0) : s < 0 := by
-  rcases Classical.em (s < 0) with h | h
-  · exact h
-  · exfalso
-    have h2 : (0:ℝ) ≤ s := not_lt.mp h
-    nlinarith [hrs, h2, hr]
 
 set_option maxHeartbeats 1600000 in
 private theorem w2sg_wheel_core {a b w₂ w₃ u : V3} {f₁ f₂ t : ℝ}
@@ -3913,86 +3549,6 @@ theorem JKQEWGV2_CASE_6_p23 (s : ScsV39) (vv : ℕ → V3)
 
 /-! ### The k = 3 kit -/
 
-/-- HOL `V_E_FF_IS_SCS_CASES_3` (JKQEWGV.hl:2203): the V/E/F images of a
-3-cycle realisation are the three explicit edges/darts. -/
-theorem V_E_FF_IS_SCS_CASES_3_p23 (s : ScsV39) (vv : ℕ → V3)
-    (hs : isScsV39 s) (hk : s.k = 3) (hBB : BBsV39 s vv) :
-    (fun i : ℕ => {vv i, vv (i + 1)}) '' (Set.univ : Set ℕ) =
-      insert ({vv 0, vv 1} : Set V3) (insert ({vv 1, vv 2} : Set V3)
-        ({{vv 2, vv 0}} : Set (Set V3))) ∧
-    (fun i : ℕ => (vv i, vv (i + 1))) '' (Set.univ : Set ℕ) =
-      insert ((vv 0, vv 1) : V3 × V3) (insert ((vv 1, vv 2) : V3 × V3)
-        (insert ((vv 2, vv 0) : V3 × V3) (∅ : Set (V3 × V3)))) := by
-  have hp : Periodic vv s.k := hBB.2.1
-  rw [hk] at hp
-  have hv3 : vv 3 = vv 0 := by
-    simpa using (periodic_mod_eq_p23 hp 3).symm
-  constructor
-  · ext e
-    constructor
-    · rintro ⟨i, _, rfl⟩
-      have h0 : vv (i % 3) = vv i := periodic_mod_eq_p23 hp i
-      have h1 : vv ((i + 1) % 3) = vv (i + 1) := periodic_mod_eq_p23 hp (i + 1)
-      show ({vv i, vv (i + 1)} : Set V3) ∈ (insert ({vv 0, vv 1} : Set V3)
-        (insert ({vv 1, vv 2} : Set V3) ({{vv 2, vv 0}} : Set (Set V3))))
-      rw [← h0, ← h1]
-      rcases (show i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 from by omega) with h | h | h
-      · rw [h, show (i + 1) % 3 = 1 by omega]
-        simp
-      · rw [h, show (i + 1) % 3 = 2 by omega]
-        simp
-      · rw [h, show (i + 1) % 3 = 0 by omega]
-        simp
-    · intro h
-      rcases (show e = ({vv 0, vv 1} : Set V3) ∨ e = ({vv 1, vv 2} : Set V3) ∨
-          e = ({vv 2, vv 0} : Set V3) from by simpa using h) with h | h | h
-      · exact ⟨0, Set.mem_univ _, h.symm⟩
-      · exact ⟨1, Set.mem_univ _, h.symm⟩
-      · refine ⟨2, Set.mem_univ _, ?_⟩
-        show ({vv 2, vv 3} : Set V3) = e
-        rw [hv3]
-        exact h.symm
-  · ext d
-    constructor
-    · rintro ⟨i, _, rfl⟩
-      have h0 : vv (i % 3) = vv i := periodic_mod_eq_p23 hp i
-      have h1 : vv ((i + 1) % 3) = vv (i + 1) := periodic_mod_eq_p23 hp (i + 1)
-      show ((vv i, vv (i + 1)) : V3 × V3) ∈ (insert ((vv 0, vv 1) : V3 × V3)
-        (insert ((vv 1, vv 2) : V3 × V3)
-          (insert ((vv 2, vv 0) : V3 × V3) (∅ : Set (V3 × V3)))))
-      rw [← h0, ← h1]
-      rcases (show i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 from by omega) with h | h | h
-      · rw [h, show (i + 1) % 3 = 1 by omega]
-        simp
-      · rw [h, show (i + 1) % 3 = 2 by omega]
-        simp
-      · rw [h, show (i + 1) % 3 = 0 by omega]
-        simp
-    · intro h
-      rcases (show d = ((vv 0, vv 1) : V3 × V3) ∨ d = ((vv 1, vv 2) : V3 × V3) ∨
-          d = ((vv 2, vv 0) : V3 × V3) from by simpa using h) with h | h | h
-      · exact ⟨0, Set.mem_univ _, h.symm⟩
-      · exact ⟨1, Set.mem_univ _, h.symm⟩
-      · refine ⟨2, Set.mem_univ _, ?_⟩
-        show ((vv 2, vv 3) : V3 × V3) = d
-        rw [hv3]
-        exact h.symm
-
-/-- HOL `IS_SCS_POINT_IN_BBS_IS_NOT_0_3` (JKQEWGV.hl:2285): no point of a
-3-cycle realisation is the origin. -/
-theorem IS_SCS_POINT_IN_BBS_IS_NOT_0_3_p23 (s : ScsV39) (vv : ℕ → V3)
-    (hs : isScsV39 s) (hk : s.k = 3) (hBB : BBsV39 s vv) :
-    vv 1 ≠ 0 ∧ vv 2 ≠ 0 ∧ vv 0 ≠ 0 := by
-  have hr : Set.range vv ⊆ ballAnnulus := hBB.1
-  exact ⟨ballAnnulus_ne_0_p23 _ (hr ⟨1, rfl⟩), ballAnnulus_ne_0_p23 _ (hr ⟨2, rfl⟩),
-    ballAnnulus_ne_0_p23 _ (hr ⟨0, rfl⟩)⟩
-
-/-- HOL `IS_SCS_POINT_IN_BBS_IS_NOT_0_LE_3` (JKQEWGV.hl:2758): the same
-for every index when `k > 3`. -/
-theorem IS_SCS_POINT_IN_BBS_IS_NOT_0_LE_3_p23 (s : ScsV39) (vv : ℕ → V3) (i : ℕ)
-    (hs : isScsV39 s) (hk : 3 < s.k) (hBB : BBsV39 s vv) : vv i ≠ 0 :=
-  ballAnnulus_ne_0_p23 _ (hBB.1 ⟨i, rfl⟩)
-
 /-! ### W5c lane (scsgeneric-w5cF2): helpers for the two
 `IS_SCS_NOT_COLLINEAR_BBs_*_p23` fill-ins
 
@@ -4104,22 +3660,6 @@ theorem IS_SCS_NOT_COLLINEAR_BBs_CASE_3_p23 (s : ScsV39) (vv : ℕ → V3)
     (hdist 1 2).2 hc, fun hc => w5cF2_not_coll (hmem 1) (hmem 0) ha10 hb10
     (hdist 1 0).1 (hdist 1 0).2 hc, fun hc => w5cF2_not_coll (hmem 2) (hmem 0)
     ha20 hb20 (hdist 2 0).1 (hdist 2 0).2 hc⟩
-
-/-- HOL `IS_SCS_NOT_COLLINEAR_BBs_CASE_LE_3` (JKQEWGV.hl:2785); the same
-`w5cF2_*` collinearity kit carries the distance core. -/
-theorem IS_SCS_NOT_COLLINEAR_BBs_CASE_LE_3_p23 (s : ScsV39) (vv : ℕ → V3)
-    (i j : ℕ) (hs : isScsV39 s) (hk : 3 < s.k) (hBB : BBsV39 s vv)
-    (hmod : i % s.k ≠ j % s.k)
-    (hd : dist (vv (i % s.k)) (vv (j % s.k)) ≤ cstab) :
-    ¬ Collinear ℝ ({0, vv (i % s.k), vv (j % s.k)} : Set V3) := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hage, -, -, -, -, -⟩ := hs
-  have hkpos : 0 < s.k := by omega
-  have hik : i % s.k < s.k := Nat.mod_lt _ hkpos
-  have hjk : j % s.k < s.k := Nat.mod_lt _ hkpos
-  have ha2 : (2:ℝ) ≤ s.a (i % s.k) (j % s.k) := hage _ _ ⟨hik, hjk, hmod⟩
-  have hc4 : (cstab:ℝ) < 4 := by show 3.01 < 4; norm_num
-  exact fun hc => w5cF2_not_coll (hBB.1 ⟨i % s.k, rfl⟩) (hBB.1 ⟨j % s.k, rfl⟩)
-    ha2 hc4 (hBB.2.2.1 _ _).1 hd hc
 
 /-! ### W5b lane (scsgeneric-w5b4): helpers for `JKQEWGV1_p23`
 

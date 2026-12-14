@@ -1,100 +1,6 @@
 /-
-LocalAuto26 — Local Fan chapter appendix leftovers, four-file bundle
-(skeleton-first pass):
-
-  - `scripts/local/RRCWNSJ.hl` (878 ln, 8 thms; H. L. Truong 2012) — the
-    `BB_VV_FUN_EQ` / `WL_IN_E` / `LUNAR_IN_V` folio used by the terminal
-    nonlinear argument, the `B_LE_2h0_A_EQ2_IN_CASES_6` /
-    `J_EMPY_CASES_6` k=6 arithmetic kit, `BB_RHO_NODE_IVS`, `BB_F_SUC_PRE`
-    and the main `RRCWNSJ` (`main_nonlinear_terminal_v11 ==> generic`).
-  - `scripts/local/AXJRPNC.hl` (1058 ln, 9 thms) — the `DIST_LE_2h0_IN_CASES_6`
-    / `DIST_EDGE_IN_BB_LE_2` / `is_scs_k_le_3` / `NORM_V_IN_BB_LE_CSTAB`
-    scs bound kit, the `arclength222h0` / `arclength_2h0_cstab` numeric
-    lemmas, the pentagon / quadrilateral `DIST_LE2_BB_CASSE_4/5`, and the
-    main `AXJRPNC` (a lunar pair in `MMs` is the k=6 switch with
-    `v j = v (i+3)`).
-  - `scripts/local/PPBTYDQ.hl` (614 ln, 15 thms) — `PPBTYDQ` / `OIQKKEP`
-    geometry lemmas, the `MXQTIED` monotonic-permutation family
-    (`MXQTIED`, `MXQTIED_PRIME2`, `MXQTIED_PRIME`, `MXQTIED_TAU`,
-    `MXQTIED_TAU_DSV`, `MXQTIED_BB`, `MXQTIED_INDEX`, `BBPRIME_IMP_BB`),
-    `SCS_BASIC_DSV` / `SCS_BASIC_TAUSTAR` / `TAUSTAR_LE_0_XWNHLMD` and
-    `XWNHLMD_MM` / `XWNHLMD`.
-  - `scripts/local/GBYCPXS.hl` (690 ln, 12 thms) — the `stable_sy` fan
-    bounds: `CARD_F_SY_IN_B_SY`, `SOL0_POS`, `SIGMA_SY_LE1`,
-    `B_SY_LE_CSTAB`, `PROPERTIES_EAR_SY`, `SING_J1_SY`, `D_FUN_LE`,
-    `TAU_FUN_LE`, `TAU_STAR_POS`, `CIRCULAR_SOL_EQ_2PI`,
-    `NOT_CIRCULAR_SY`, `GBYCPXS`.
-
-FILE MAP
-  Section 0 (`_p26` helpers): `periodic2_mod_eq_p26` (two-index periodic
-    reduction, used by every `CHANGE_*_SCS_MOD` step), `succ_mod_ne_p26`
-    (adjacent indices are distinct mod `k`), `sigmaSy_p26` / `aSyRow_p26`
-    / `bSyRow_p26` (the GBYCPXS `sigma_sy` / 1-based row lifts feeding
-    `B_SY1_p4`).
-  Section A (RRCWNSJ): `BB_VV_FUN_EQ_p26`, `WL_IN_E_p26`,
-    `LUNAR_IN_V_p26`, `B_LE_2h0_A_EQ2_IN_CASES_6_p26`,
-    `J_EMPY_CASES_6_p26`, `BB_RHO_NODE_IVS_p26`, `BB_F_SUC_PRE_p26`,
-    `RRCWNSJ_p26` (with the `w5sg_*` / `w5sg3b_*` prep blocks inserted before it).
-  Section B (AXJRPNC): `DIST_LE_2h0_IN_CASES_6_p26`,
-    `DIST_EDGE_IN_BB_LE_2_p26`, `arclength222h0_p26`,
-    `is_scs_k_le_3_p26`, `DIST_LE2_BB_CASSE_4_p26`,
-    `NORM_V_IN_BB_LE_CSTAB_p26`, `arclength_2h0_cstab_p26`,
-    `DIST_LE2_BB_CASSE_5_p26`, `AXJRPNC_p26`.
-  Section C (PPBTYDQ): `PPBTYDQ_p26`, `OIQKKEP_p26`, `MXQTIED_p26`,
-    `MXQTIED_PRIME2_p26`, `MXQTIED_PRIME_p26`, `MXQTIED_TAU_p26`,
-    `MXQTIED_TAU_DSV_p26`, `MXQTIED_BB_p26`, `MXQTIED_INDEX_p26`,
-    `BBPRIME_IMP_BB_p26`, `SCS_BASIC_DSV_p26`, `SCS_BASIC_TAUSTAR_p26`,
-    `TAUSTAR_LE_0_XWNHLMD_p26`, `XWNHLMD_MM_p26`, `XWNHLMD_p26`.
-  Section D (GBYCPXS): `CARD_F_SY_IN_B_SY_p26`, `SOL0_POS_p26`,
-    `SIGMA_SY_LE1_p26`, `B_SY_LE_CSTAB_p26`, `PROPERTIES_EAR_SY_p26`,
-    `SING_J1_SY_p26`, `D_FUN_LE_p26`, `TAU_FUN_LE_p26`,
-    `TAU_STAR_POS_p26`, `CIRCULAR_SOL_EQ_2PI_p26`,
-    `NOT_CIRCULAR_SY_p26`, `GBYCPXS_p26`.
-
-ENCODING NOTES
-  - Import discipline: this file sits entirely on the LocalAuto1 side
-    (LocalAuto2/9/11 and PackingAuto20 are NOT imported; LocalAuto19-27
-    same-wave lanes are NOT imported).  The historic "fatal `atn2PA18`
-    duplication" is resolved: atn2-merge wave 3 single-sourced `atn2` into
-    `SphereKit`, the clash does not exist and the trees coexist
-    (la35-access-recon-w1 ruling, 2026-10-28); the non-imports are now lane
-    discipline, not a blocker. The
-    scs record (`ScsV39`, `isScsV39`, `BBsV39`, `taustarV39`, `MMsV39`,
-    `BBprimeV39`/`BBprime2V39`/`BBindexV39`, `dsvV39`, `scsBasicV39`,
-    `scsM`, `scsArrowV39`, `scsDiag`, `scsGeneric`,
-    `main_nonlinear_terminal_v11`), the local-fan kit (`Lunar`,
-    `Circular`, `Generic`, `solLocal`, `ConvexLocalFan`,
-    `rhoNode1`/`ivsRhoNode1`) and the `sol0`/`h0`/`cstab` constants come
-    from LocalAuto1; the dih2k matrix / stable-system substrate
-    (`FinVec`, `vecmatsV3_p4`, `V_SY_p4`/`E_SY_p4`/`F_SY_p4`,
-    `CONDITION*_SY_p4`, `B_SY1_p4`, `StableSyP23`, `rowSy_p23`,
-    `J1_SY_p23`, `dFun_p23`, `tauStar_p23`, `earSy_p23`) from
-    LocalAuto23/LocalAuto4 (via import); `arclength` ↦ `arcLength`
-    (PackingAuto18); `arcV` from LuneVolume.
-  - HOL `SUC i` ↦ `i + 1` (defeq via `Nat.succ`); HOL `dist(x,y)` ↦
-    `dist x y`; `vec 0` ↦ `(0 : V3)`; `scs_k_v39 s` ↦ `s.k`; the HOL
-    `scs_J_v39 s i = {}` writing is ported as `∀ j, ¬ s.J i j` in the
-    k=6 J-emptiness lemmas (the `=`-form `scsM`/`scs_basic`-reduction uses
-    `scsJSet_p23`-style sets only where the source does).
-  - GBYCPXS: HOL `k_sy s = k /\ dimindex(:M) = k /\ I_SY s = 0..k-1 /\
-    f_sy s = (\i. (1+i) MOD k)` is rendered with `k` fixed at `s.k`
-    (`k_sy` is the record field `s.k`, the `dimindex` dummy is the
-    `FinVec s.k 3` argument), `I_SY s = 0..k-1` as the set equality
-    `s.I = {i | i < s.k}`, `f_sy s` as the field `s.f`, and
-    `B_SY1 (a_sy s) (b_sy s)` as `B_SY1_p4 (aSyRow_p26 s) (bSyRow_p26 s)`
-    (1-based HOL rows `1..k` read off 0-based).  `sigma_sy` is the new
-    `sigmaSy_p26 = if ear_sy s then 1 else -1`.
-  - DISCHARGES: proved items are mechanical (set/image bookkeeping, mod
-    arithmetic, `isScsV39`/`BBsV39` unpacking, `arccos` monotonicity,
-    `Set.ncard = 1` singleton extraction, solid-angle positivity); the
-    giants are `sorry` with NEEDS markers naming the blocking kit.
-    Section D: `SOL0_POS`/`SIGMA_SY_LE1`/`PROPERTIES_EAR_SY`/`SING_J1_SY`
-    proved (the last via `j1SingAux_p26` + `Nat.modEq_iff_dvd'`);
-    `TAU_STAR_POS`/`GBYCPXS` are proved compositions over the `sorry`ed
-    `D_FUN_LE`/`TAU_FUN_LE`/`CIRCULAR_SOL_EQ_2PI`; `NOT_CIRCULAR_SY`
-    reduces to the single `convexLocalFan_p4 -> ConvexLocalFan` bridge
-    sorry; `CARD_F_SY_IN_B_SY`/`B_SY_LE_CSTAB` need the `INJ_ROW_B_SY`
-    1-based-row bridge.
+  LocalAuto26 — Local Fan chapter appendix leftovers, four-file bundle
+  HOL provenance: scripts/local/AXJRPNC.hl, scripts/local/GBYCPXS.hl, scripts/local/PPBTYDQ.hl, scripts/local/RRCWNSJ.hl
 -/
 
 import Kepler.Text.CircularSolKit
@@ -180,18 +86,6 @@ theorem succ_mod_ne_p26 {a n : ℕ} (hn : 1 < n) : a % n ≠ (a + 1) % n := by
       exact h
     omega
 
-/-- HOL `sigma_sy` (HDPLYGY.hl:39, inlined in `d_fun`). -/
-noncomputable def sigmaSy_p26 (s : StableSyP23) : ℝ :=
-  if earSy_p23 s then 1 else -1
-
-/-- The `a_sy s` k×k matrix read 0-based (HOL row `i` = 1-based). -/
-def aSyRow_p26 (s : StableSyP23) : Fin s.k → Fin s.k → ℝ :=
-  fun i j => s.a (i.val + 1) (j.val + 1)
-
-/-- The `b_sy s` k×k matrix read 0-based (HOL row `i` = 1-based). -/
-def bSyRow_p26 (s : StableSyP23) : Fin s.k → Fin s.k → ℝ :=
-  fun i j => s.b (i.val + 1) (j.val + 1)
-
 /-! ## Section A: RRCWNSJ -/
 
 /-- HOL `BB_VV_FUN_EQ` (RRCWNSJ.hl:92).
@@ -218,17 +112,6 @@ theorem BB_VV_FUN_EQ_p26 (s : ScsV39) (vv : ℕ → V3) (hs : isScsV39 s)
       (by linarith)
   · intro hmod
     rw [← periodic_mod_eq_p23 hv.2.1 i, hmod, periodic_mod_eq_p23 hv.2.1 j]
-
-/-- HOL `WL_IN_E` (RRCWNSJ.hl:100). -/
-theorem WL_IN_E_p26 (w : ℕ → V3) (l : ℕ) :
-    ({w l, w (l + 1)} : Set V3) ∈ Set.range (fun i : ℕ => ({w i, w (i + 1)} : Set V3)) := by
-  exact ⟨l, rfl⟩
-
-/-- HOL `LUNAR_IN_V` (RRCWNSJ.hl:108). -/
-theorem LUNAR_IN_V_p26 (v w : V3) (V : Set V3) (E : Set (Set V3))
-    (h : Lunar v w V E) : v ∈ V ∧ w ∈ V := by
-  unfold Lunar at h
-  exact ⟨h.2.1 (by simp), h.2.1 (by simp)⟩
 
 /-- HOL `B_LE_2h0_A_EQ2_IN_CASES_6` (RRCWNSJ.hl:114). -/
 theorem B_LE_2h0_A_EQ2_IN_CASES_6_p26 (s : ScsV39) (hk : s.k = 6)
@@ -401,18 +284,6 @@ theorem BB_RHO_NODE_IVS_p26 (s : ScsV39) (k : ℕ) (vv : ℕ → V3) (u : V3)
     exact huniqpred _ (Classical.epsilon_spec (p := fun a => (a, u) ∈ FF)
       ⟨vv (p1 + s.k - 1), hwpred⟩)
 
-/-- HOL `BB_F_SUC_PRE` (RRCWNSJ.hl:223). -/
-theorem BB_F_SUC_PRE_p26 (s : ScsV39) (f : ℕ → V3) (hs : isScsV39 s)
-    (hv : BBsV39 s f) : ∀ i, f (i + s.k - 1 + 1) = f i := by
-  have h1k : 1 ≤ s.k := by
-    unfold isScsV39 at hs
-    omega
-  have heq : ∀ i, i + s.k - 1 + 1 = i + s.k := by
-    intro i
-    omega
-  intro i
-  rw [heq, hv.2.1]
-
 /-! ## w5sg prep block for `RRCWNSJ_p26` (lane scsgeneric-w5a): in-place
 re-derivations of the LA28/LA34 legs (outside this file's import closure)
 and assembly bridges for the RRCWNSJ.hl:248-861 materialization. -/
@@ -424,12 +295,6 @@ private theorem w5sg_mms_bbs_p26 (s : ScsV39) (w : ℕ → V3) (h : w ∈ MMsV39
   simp only [MMsV39, BBprime2V39, BBprimeV39, Set.mem_setOf_eq] at h
   exact h.1.1.1
 
-/-- HOL `MMS_IMP_BBPRIME` (NUXCOEA.hl:217; LA28:196) — in-place re-derivation. -/
-private theorem w5sg_mms_bbprime_p26 (s : ScsV39) (w : ℕ → V3) (h : w ∈ MMsV39 s) :
-    w ∈ BBprimeV39 s := by
-  simp only [MMsV39, BBprime2V39, BBprimeV39, Set.mem_setOf_eq] at h
-  exact h.1.1
-
 /-- The `taustar < 0` leg consumed by `JKQEWGV2_p23`'s `hta` hypothesis
 (HOL `MRESAL_TAC MMS_IMP_BBPRIME` at RRCWNSJ.hl:258 supplies it via
 `BBprime_v39`). -/
@@ -437,70 +302,6 @@ private theorem w5sg_mms_taustar_neg_p26 (s : ScsV39) (w : ℕ → V3)
     (h : w ∈ MMsV39 s) : taustarV39 s w < 0 := by
   simp only [MMsV39, BBprime2V39, BBprimeV39, Set.mem_setOf_eq] at h
   exact h.1.1.2.2
-
-/-- HOL `BBS_IMP_CONVEX_LOCAL_FAN` (IMJXPHR.hl:97; LA34:494) — in-place
-re-derivation (LA34 is outside LA26's import closure); body verbatim. -/
-private theorem w5sg_bbs_convexlocalfan_p26 (s : ScsV39) (k : ℕ) (w : ℕ → V3)
-    (hk : 3 < k) (hkk : s.k = k) (hBB : BBsV39 s w) :
-    ConvexLocalFan (Set.range w)
-      (Set.range fun i => ({w i, w (i + 1)} : Set V3))
-      (Set.range fun i => (w i, w (i + 1))) := by
-  rcases hBB.2.2.2 with h3 | hcf
-  · exact absurd h3 (by omega)
-  · exact hcf
-
-/-- HOL `WL_IN_V` (Odxlstc; LA28:172 twin) — in-place re-derivation. -/
-private theorem w5sg_wl_in_v_p26 (w : ℕ → V3) (l : ℕ) : w l ∈ Set.range w := ⟨l, rfl⟩
-
-/-- Diagonal-premise extraction (RRCWNSJ.hl:404-414 / 682-692 shape):
-on a diagonal pair the frozen premises give `a i j < dist (v i) (v j)`
-(`a ≤ cstab < dist`). -/
-private theorem w5sg_diag_lt_dist_p26 (s : ScsV39) (v : ℕ → V3)
-    (hdiag : ∀ i j, scsDiag s.k i j → s.a i j ≤ cstab ∧ cstab < dist (v i) (v j))
-    {i j : ℕ} (hd : scsDiag s.k i j) : s.a i j < dist (v i) (v j) :=
-  lt_of_le_of_lt (hdiag i j hd).1 (hdiag i j hd).2
-
-/-- `scsDiag` is invariant under reducing both indices mod `k` (role of HOL
-`Ocbicby.MOD_EQ_MOD_SHIFT` in the RRCWNSJ case bash). -/
-private theorem w5sg_diag_mod_p26 {k i j : ℕ} :
-    scsDiag k i j ↔ scsDiag k (i % k) (j % k) := by
-  have hred : ∀ a : ℕ, a % k % k = a % k := fun a => Nat.mod_mod a k
-  have hshift1 : ∀ a : ℕ, (a % k + 1) % k = (a + 1) % k := fun a =>
-    Nat.ModEq.add (Nat.mod_modEq a k) (Nat.ModEq.refl 1)
-  constructor
-  · intro h
-    obtain ⟨h1, h2, h3⟩ := h
-    refine ⟨fun hc => h1 (by rw [hred i, hred j] at hc; exact hc), ?_, ?_⟩
-    · intro hc
-      rw [hshift1 i, hred j] at hc
-      exact h2 hc
-    · intro hc
-      rw [hred i, hshift1 j] at hc
-      exact h3 hc
-  · intro h
-    obtain ⟨h1, h2, h3⟩ := h
-    refine ⟨fun hc => h1 (by rw [hred i, hred j]; exact hc),
-      fun hc => h2 (by rw [hshift1 i, hred j]; exact hc),
-      fun hc => h3 (by rw [hred i, hshift1 j]; exact hc)⟩
-
-/-- The RRCWNSJ.hl:829-833 diagonal instance: for `4 ≤ k` the pair
-`(x+1, x+k-1)` (one step after `x` against the `k-1`-th predecessor) is a
-diagonal. -/
-private theorem w5sg_diag_ends_p26 {k x : ℕ} (hk : 4 ≤ k) :
-    scsDiag k (x + 1) (x + k - 1) := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro hc
-    have hdvd := (Nat.modEq_iff_dvd' (show (x + 1) ≤ x + k - 1 by omega)).mp hc
-    have hle : k ≤ (x + k - 1) - (x + 1) := Nat.le_of_dvd (by omega) hdvd
-    omega
-  · intro hc
-    have hdvd := (Nat.modEq_iff_dvd' (show x + 1 + 1 ≤ x + k - 1 by omega)).mp hc
-    have hle : k ≤ (x + k - 1) - (x + 2) := Nat.le_of_dvd (by omega) hdvd
-    omega
-  · intro hc
-    have hdvd := (Nat.modEq_iff_dvd' (show (x + 1) ≤ x + k - 1 + 1 by omega)).mp hc
-    have hle : k ≤ (x + k - 1 + 1) - (x + 1) := Nat.le_of_dvd (by omega) hdvd
-    omega
 
 /-! ### The `ConvexLocalFan` → `convexLocalFan_p2` gate
 
@@ -559,18 +360,6 @@ private theorem w5sg_clf2_p26 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V
     exact (hcvx d hd).2
 
 /-! ### Def-family bridges for `CIZMRRH` (LA3, `p3` family) -/
-
-/-- `lunar_p3` (LA3, pair-curried) is the LA1 `Lunar` (RRCWNSJ assembly form);
-bodies coincide modulo the `Collinear3` notation (`Geom/Azim.lean:43`). -/
-private theorem w5sg_lunar_p3_p26 {V : Set V3} {E : Set (Set V3)} {a b : V3} :
-    lunar_p3 (a, b) V E ↔ Lunar a b V E := by
-  constructor
-  · intro h
-    obtain ⟨h1, h2, h3, h4⟩ := h
-    exact ⟨h1, h2, h3, h4⟩
-  · intro h
-    obtain ⟨h1, h2, h3, h4⟩ := h
-    exact ⟨h1, h2, h3, h4⟩
 
 /-! ### The `w5sg3b` block (lane scsgeneric-w5b3): in-place re-derivations of
 the two remaining lunar-bank debts consumed by the `RRCWNSJ` assembly — debt
@@ -943,27 +732,6 @@ private theorem w6a_dist_le2_k4 (s : ScsV39) (v : ℕ → V3) (hk : s.k = 4)
   omega
 
 
-
-/-- `arclength222h0` (copy of the Section B numeric lemma). -/
-private theorem w6a_arclength222h0 : arcLength 2 2 (2 * h0) < Real.pi / 2 := by
-  have hh0 : h0 = 1.26 := rfl
-  have hy : ((2 * h0) * (2 * h0) - 2 * 2 - 2 * 2 : ℝ) = -1.6496 := by
-    rw [hh0]; norm_num
-  have hsqrt : Real.sqrt (upsX (2 * 2) (2 * 2) ((2 * h0) * (2 * h0)))
-      = Real.sqrt 61.27881984 := by
-    rw [hh0]; unfold upsX; norm_num
-  have hbranch : |((2 * h0) * (2 * h0) - 2 * 2 - 2 * 2 : ℝ)|
-      < Real.sqrt (upsX (2 * 2) (2 * 2) ((2 * h0) * (2 * h0))) := by
-    rw [hy, hsqrt, abs_of_neg (by norm_num : (-1.6496 : ℝ) < 0)]
-    exact Real.lt_sqrt_of_sq_lt (by norm_num)
-  unfold arcLength atn2
-  rw [if_pos hbranch, hy, hsqrt]
-  have hneg : Real.arctan ((-1.6496 : ℝ) / Real.sqrt 61.27881984) < 0 := by
-    rw [neg_div, Real.arctan_neg]
-    linarith [Real.arctan_pos.mpr (by norm_num :
-      (0 : ℝ) < 1.6496 / Real.sqrt 61.27881984)]
-  linarith
-
 /-- `arclength_2h0_cstab` (copy of the Section B numeric lemma). -/
 private theorem w6a_arclength_2h0_cstab :
     arcLength 2 2 (2 * h0) + arcLength 2 2 cstab < Real.pi := by
@@ -1330,7 +1098,6 @@ private theorem w6a_a_far (s : ScsV39) (hs : isScsV39 s) (hk : s.k = 6) (i : ℕ
     periodic2_mod_eq_p26 (by norm_num : 0 < 6) hpa i (i + 1)
   rw [h1, h2, ← h3]
   exact (B_LE_2h0_A_EQ2_IN_CASES_6_p26 s hk hs i).2
-
 
 
 -- PROVED (2026-11-12, lane rrw-w1): `RRCWNS_WEAK_p22` assembled from the four
@@ -1727,11 +1494,6 @@ theorem DIST_LE_2h0_IN_CASES_6_p26 (s : ScsV39) (v : ℕ → V3) (hk : s.k = 6)
   rw [← dist_eq_norm]
   exact le_trans hd hB
 
-/-- HOL `is_scs_k_le_3` (AXJRPNC.hl:175). -/
-theorem is_scs_k_le_3_p26 (s : ScsV39) (hs : isScsV39 s) : 3 ≤ s.k := by
-  unfold isScsV39 at hs
-  exact hs.2.1
-
 /-- HOL `DIST_EDGE_IN_BB_LE_2` (AXJRPNC.hl:131). -/
 theorem DIST_EDGE_IN_BB_LE_2_p26 (s : ScsV39) (v : ℕ → V3) (hv : BBsV39 s v)
     (hs : isScsV39 s) : ∀ i, 2 ≤ ‖v i - v (i + 1)‖ := by
@@ -1761,29 +1523,6 @@ theorem NORM_V_IN_BB_LE_CSTAB_p26 (s : ScsV39) (v : ℕ → V3)
   have hd : dist (v i) (v (i + 1)) ≤ s.b i (i + 1) := (hv.2.2.1 i (i + 1)).2
   rw [← dist_eq_norm]
   exact le_trans hd (hb i)
-
-/-- HOL `arclength222h0` (AXJRPNC.hl:152).
-DISCHARGED: numerically — `h0 = #1.26` makes `|c²-a²-b²| < sqrt (upsX 4 4
-4h0²)` (the `atn2` first branch, the `ATN_UPS_X_BREAKDOWN1` role) and
-`c²-a²-b² < 0`, so the arctangent is negative and `arclength < pi/2`. -/
-theorem arclength222h0_p26 : arcLength 2 2 (2 * h0) < Real.pi / 2 := by
-  have hh0 : h0 = 1.26 := rfl
-  have hy : ((2 * h0) * (2 * h0) - 2 * 2 - 2 * 2 : ℝ) = -1.6496 := by
-    rw [hh0]; norm_num
-  have hsqrt : Real.sqrt (upsX (2 * 2) (2 * 2) ((2 * h0) * (2 * h0)))
-      = Real.sqrt 61.27881984 := by
-    rw [hh0]; unfold upsX; norm_num
-  have hbranch : |((2 * h0) * (2 * h0) - 2 * 2 - 2 * 2 : ℝ)|
-      < Real.sqrt (upsX (2 * 2) (2 * 2) ((2 * h0) * (2 * h0))) := by
-    rw [hy, hsqrt, abs_of_neg (by norm_num : (-1.6496 : ℝ) < 0)]
-    exact Real.lt_sqrt_of_sq_lt (by norm_num)
-  unfold arcLength atn2
-  rw [if_pos hbranch, hy, hsqrt]
-  have hneg : Real.arctan ((-1.6496 : ℝ) / Real.sqrt 61.27881984) < 0 := by
-    rw [neg_div, Real.arctan_neg]
-    linarith [Real.arctan_pos.mpr (by norm_num :
-      (0 : ℝ) < 1.6496 / Real.sqrt 61.27881984)]
-  linarith
 
 /-- HOL `arclength_2h0_cstab` (AXJRPNC.hl:272).
 DISCHARGED: numerically — both `atn2`s hit the first branch (`h0 = #1.26`,
@@ -2239,90 +1978,6 @@ private lemmas give the 1-based-row ↔ 0-based-vertex bridge that plays the
 role of HOL `INJ_ROW_B_SY` (the LocalAuto9 twin lives on the other side of
 the `atn2` split and is not importable here). -/
 
-private theorem encApp_p26 {m : ℕ} (v : Fin m → V3) (r : Fin m) (k : Fin 3)
-    (x : ℕ) (hx : x = r * 3 + k) :
-    (v ⟨x / 3, ((Nat.div_lt_iff_lt_mul (k := 3) (by norm_num)).mpr
-        (by rw [hx]; exact INDEX_VECMAT r k))⟩ : Fin 3 → ℝ)
-      ⟨x % 3, Nat.mod_lt _ (by norm_num : (0:ℕ) < 3)⟩
-      = (v r).ofLp k := by
-  have hr : (⟨x / 3, ((Nat.div_lt_iff_lt_mul (k := 3) (by norm_num)).mpr
-      (by rw [hx]; exact INDEX_VECMAT r k))⟩ : Fin m) = r := by
-    refine Fin.ext ?_
-    show x / 3 = r.val
-    rw [hx]
-    exact (div_mod_row (m := m) (n := 3) (by norm_num) (r : ℕ) (k : ℕ) r.isLt k.isLt).1
-  have hk : (⟨x % 3, Nat.mod_lt _ (by norm_num : (0:ℕ) < 3)⟩ : Fin 3) = k := by
-    refine Fin.ext ?_
-    show x % 3 = k.val
-    rw [hx]
-    exact (div_mod_row (m := m) (n := 3) (by norm_num) (r : ℕ) (k : ℕ) r.isLt k.isLt).2
-  rw [hr, hk]
-
-private theorem rowId_p26 {m : ℕ} {v : Fin m → V3} {l : FinVec m 3}
-    (hvl : (fun w : Fin m → V3 => fun i : Fin (m * 3) =>
-        (v ⟨(i : ℕ) / 3, (Nat.div_lt_iff_lt_mul (k := 3) (by norm_num)).mpr i.isLt⟩ :
-          Fin 3 → ℝ) ⟨(i : ℕ) % 3, Nat.mod_lt (i : ℕ) (by norm_num : 0 < 3)⟩) v = l)
-    (r : Fin m) : vecmatsV3_p4 l r = v r := by
-  have h : (WithLp.ofLp (vecmatsV3_p4 l r) : Fin 3 → ℝ) = WithLp.ofLp (v r) := by
-    show vecmats_p4 l r = _
-    rw [← hvl]
-    funext k
-    exact encApp_p26 v r k (finProdEquiv m 3 (⟨r, k⟩)) (finProdEquiv_val r k)
-  exact (WithLp.equiv (2 : ENNReal) (Fin 3 → ℝ)).injective h
-
-private theorem fIterateSuccMod_p26 {k : ℕ} {f : ℕ → ℕ} (hf : ∀ j, f j = (j + 1) % k)
-    (hk0 : 0 < k) (j : ℕ) : f^[k] j = j % k := by
-  have key : ∀ n j : ℕ, 0 < n → f^[n] j = (j + n) % k := by
-    intro n
-    induction n with
-    | zero => intro j hn; exact absurd hn (Nat.not_lt_zero (0:ℕ))
-    | succ n ih =>
-        intro j hn
-        rcases Nat.eq_zero_or_pos n with h0 | hp
-        · rw [h0]
-          simp [hf]
-        · rw [Function.iterate_succ_apply, hf, ih ((j + 1) % k) hp, Nat.mod_add_mod]
-          congr 1
-          ring
-  rw [key k j hk0, Nat.add_mod_right]
-
-private theorem ballUb_p26 {x : V3} (hx : x ∈ ballAnnulus) : ‖x‖ ≤ 2 * h0 := by
-  have hd : dist x 0 ≤ 2 * h0 := Metric.mem_closedBall.mp hx.1
-  rwa [dist_zero_right] at hd
-
-private theorem setSum_le_of_le_p26 {α : Type*} {A : Set α} (hA : A.Finite) {f g : α → ℝ}
-    (h : ∀ x ∈ A, f x ≤ g x) : setSum A f ≤ setSum A g := by
-  simp only [setSum, dif_pos hA]
-  exact Finset.sum_le_sum (fun x hx => h x (hA.mem_toFinset.mp hx))
-
-private theorem setSum_nonneg_of_nonneg_p26 {α : Type*} {A : Set α} (hA : A.Finite)
-    {f : α → ℝ} (h : ∀ x ∈ A, 0 ≤ f x) : 0 ≤ setSum A f := by
-  simp only [setSum, dif_pos hA]
-  exact Finset.sum_nonneg (fun x hx => h x (hA.mem_toFinset.mp hx))
-
-private theorem setSum_empty_p26 {α : Type*} (f : α → ℝ) : setSum (∅ : Set α) f = 0 := by
-  simp [setSum]
-
-private theorem setSum_singleton_p26 {α : Type*} [DecidableEq α] {a : α} (f : α → ℝ) :
-    setSum ({a} : Set α) f = f a := by
-  simp [setSum]
-
-/-- HOL `BBPRIME_IMP_BB` (PPBTYDQ.hl:402). -/
-theorem BBPRIME_IMP_BB_p26 (s : ScsV39) (w : ℕ → V3) (h : w ∈ BBprimeV39 s) :
-    BBsV39 s w := by
-  exact h.1
-
-/-- HOL `MXQTIED_TAU_DSV` (PPBTYDQ.hl:273). -/
-theorem MXQTIED_TAU_DSV_p26 (s s' : ScsV39) (v : ℕ → V3)
-    (hs : isScsV39 s) (hs' : isScsV39 s') (hb : scsBasicV39 s) (hb' : scsBasicV39 s')
-    (hM : scsM s = scsM s') (hk : s.k = s'.k) (hd : s'.d = s.d)
-    (ha : ∀ i, s'.a i (i + 1) = s.a i (i + 1)) : dsvV39 s' v = dsvV39 s v := by
-  have hJ : s.J = fun _ _ => False := funext fun i => funext fun j => hb.2 i j
-  have hJ' : s'.J = fun _ _ => False := funext fun i => funext fun j => hb'.2 i j
-  have hdsv : dsvV39 s v = s.d := dsv_J_empty s v hJ
-  have hdsv' : dsvV39 s' v = s'.d := dsv_J_empty s' v hJ'
-  rw [hdsv', hdsv, hd]
-
 /-- HOL `MXQTIED_TAU` (PPBTYDQ.hl:265). -/
 theorem MXQTIED_TAU_p26 (s s' : ScsV39) (v : ℕ → V3)
     (hs : isScsV39 s) (hs' : isScsV39 s') (hb : scsBasicV39 s) (hb' : scsBasicV39 s')
@@ -2499,13 +2154,6 @@ theorem MXQTIED_p26 (s s' : ScsV39) (v : ℕ → V3)
   rw [unadorned_MMs_concl s' hb'.1]
   exact h2
 
-/-- HOL `OIQKKEP` (PPBTYDQ.hl:172). Delegates to the existing
-`sorry`-based `OIQKKEP_concl` in LocalAuto1. -/
-theorem OIQKKEP_p26 (u v : V3) (c : ℝ) (hu : u ∈ ballAnnulus) (hv : v ∈ ballAnnulus)
-    (hc : c < 4) (hdist : dist u v ≤ c) (h2 : 2 ≤ dist u v) :
-    arcV 0 u v ≤ arcLength 2 2 c := by
-  exact OIQKKEP_concl u v c hu hv hc h2 hdist
-
 /-- HOL `PPBTYDQ` (PPBTYDQ.hl:92).  DISCHARGED (2026-11-05, lane
 m1a-root-w3): the LocalAuto1 W5c-F1 analytic kit proves the faithful twin
 `PPBTYDQ_concl` (same statement, standard axioms). -/
@@ -2543,434 +2191,3 @@ theorem XWNHLMD_p26 (s s' : ScsV39) (v : ℕ → V3)
     have hnon : MMsV39 s' ≠ ∅ := XWNHLMD_MM_p26 s s' v hs hs' hb hb' hk hv hv' hds
     exact ⟨s', by simp, hnon⟩
 
-/-! ## Section D: GBYCPXS -/
-
-/-- HOL `SOL0_POS` (GBYCPXS.hl:59): the regular-tetrahedron solid angle
-`sol0 = 3*arccos(1/3) - pi` is positive (`pi/3 < arccos(1/3)` since
-`cos` is strictly decreasing on `[0,pi]` and `1/3 < cos(pi/3) = 1/2`). -/
-theorem SOL0_POS_p26 : 0 < sol0 := by
-  have h2 : (1 / 2 : ℝ) = Real.cos (Real.pi / 3) := Real.cos_pi_div_three.symm
-  have h3 : Real.arccos (1 / 2) = Real.pi / 3 := by
-    rw [h2]; exact Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
-  have h4 : Real.arccos (1 / 2) < Real.arccos (1 / 3) :=
-    Real.arccos_lt_arccos (by norm_num) (by norm_num) (by norm_num)
-  have h5 : sol0 = 3 * Real.arccos (1 / 3) - Real.pi := rfl
-  linarith
-
-/-- HOL `SIGMA_SY_LE1` (GBYCPXS.hl:72). -/
-theorem SIGMA_SY_LE1_p26 (s : StableSyP23) : sigmaSy_p26 s ≤ 1 := by
-  unfold sigmaSy_p26
-  by_cases h : earSy_p23 s
-  · rw [if_pos h]
-  · rw [if_neg h]
-    norm_num
-
-/-- HOL `PROPERTIES_EAR_SY` (GBYCPXS.hl:178): an ear stable system has a
-singleton `J_SY` of the form `{i, f_sy s i}` with `i IN I_SY s`. -/
-theorem PROPERTIES_EAR_SY_p26 (s : StableSyP23) (h : earSy_p23 s) :
-    ∃ i, s.J = {({i, s.f i} : Set ℕ)} ∧ i ∈ s.I := by
-  have hcard : s.J.ncard = 1 := h.2.2.1
-  obtain ⟨e, he⟩ := Set.ncard_eq_one.mp hcard
-  have hJsub : s.J ⊆ {e | ∃ i ∈ s.I, e = {i, s.f i}} := s.stable.1.2.2.2.2.2.1
-  have heJ : e ∈ s.J := by simp [he]
-  obtain ⟨i, hi, hie⟩ := hJsub heJ
-  refine ⟨i, ?_, hi⟩
-  rw [he, hie]
-
-
-/-- Aux for `SING_J1_SY_p26`: with `J_SY s` the singleton `{{c, s.f c}}`
-(`c < s.k`, `s.f` the successor-mod cycle, `w` the unique element of
-`[1, s.k]` with `w % s.k = c`), `J1_SY s` is `{(w, w % s.k + 1)}`. -/
-private theorem j1SingAux_p26 (s : StableSyP23) (w c : ℕ) (hwc : w % s.k = c)
-    (hw1 : 1 ≤ w) (hwk : w ≤ s.k) (hck : c < s.k) (hk : 2 < s.k)
-    (hf : ∀ i, s.f i = (i + 1) % s.k)
-    (hJ : s.J = {({c, s.f c} : Set ℕ)}) :
-    J1_SY_p23 s = {(w, w % s.k + 1)} := by
-  have hk0 : 0 < s.k := by omega
-  ext x
-  simp only [J1_SY_p23, Set.mem_setOf_eq, Set.mem_singleton_iff]
-  constructor
-  · rintro ⟨j, hje, hjIcc, rfl⟩
-    rw [hJ, Set.mem_singleton_iff] at hje
-    have hj1 : 1 ≤ j := hjIcc.1
-    have hjk : j ≤ s.k := hjIcc.2
-    have hm : j % s.k ∈ ({c, s.f c} : Set ℕ) := by rw [← hje]; simp
-    rcases Set.mem_insert_iff.mp hm with hjc | hjc'
-    · have hmod : j % s.k = w % s.k := by rw [hjc, hwc]
-      have hjw : j = w := by
-        rcases Nat.lt_or_ge j s.k with hjlt | hjge
-        · have hjm : j % s.k = j := Nat.mod_eq_of_lt hjlt
-          rcases Nat.lt_or_ge w s.k with hwlt | hwge
-          · rw [hjm, Nat.mod_eq_of_lt hwlt] at hmod
-            exact hmod
-          · have hw0 : w % s.k = 0 := by
-              rw [le_antisymm hwk hwge, Nat.mod_self]
-            rw [hjm, hw0] at hmod
-            omega
-        · have hjm : j % s.k = 0 := by
-            rw [le_antisymm hjk hjge, Nat.mod_self]
-          rcases Nat.lt_or_ge w s.k with hwlt | hwge
-          · rw [hjm, Nat.mod_eq_of_lt hwlt] at hmod
-            omega
-          · omega
-      rw [hjw]
-    · -- `j % k = f c` is impossible: `f (f c) = (c+2) % k` would meet
-      -- `{c, f c}`, forcing `k | 2` or `k | 1`, contradicting `2 < k`.
-      have hjf : j % s.k = s.f c := Set.mem_singleton_iff.mp hjc'
-      rw [hf c] at hjf
-      have hfu : s.f (j % s.k) = (c + 2) % s.k := by
-        rw [hf (j % s.k), hjf, Nat.mod_add_mod]
-      have hm2 : (c + 2) % s.k ∈ ({c, s.f c} : Set ℕ) := by rw [← hje, hfu]; simp
-      rcases Set.mem_insert_iff.mp hm2 with hA | hA'
-      · have hd : (c + 2) % s.k = c % s.k := by rw [hA, Nat.mod_eq_of_lt hck]
-        have hdvd : s.k ∣ (c + 2) - c :=
-          (Nat.modEq_iff_dvd' (by omega)).mp hd.symm
-        have := Nat.le_of_dvd (by omega) hdvd
-        omega
-      · have hd : (c + 2) % s.k = (c + 1) % s.k := by
-          rw [Set.mem_singleton_iff.mp hA', hf c]
-        have hdvd : s.k ∣ (c + 2) - (c + 1) :=
-          (Nat.modEq_iff_dvd' (by omega)).mp hd.symm
-        have := Nat.le_of_dvd (by omega) hdvd
-        omega
-  · rintro rfl
-    refine ⟨w, ?_, ⟨hw1, hwk⟩, rfl⟩
-    rw [hJ, Set.mem_singleton_iff, hwc]
-
-/-- HOL `SING_J1_SY` (GBYCPXS.hl:202): an ear stable system has `J1_SY s`
-a singleton `(i, SUC (i MOD k))` and `J_SY s = {{i MOD k, f_sy s i}}` with
-`1 <= i <= k`. -/
-theorem SING_J1_SY_p26 (s : StableSyP23) (h : earSy_p23 s)
-    (hI : s.I = {i | i < s.k}) (hf : ∀ i, s.f i = (i + 1) % s.k) (hk : 2 < s.k) :
-    ∃ i, J1_SY_p23 s = {(i, i % s.k + 1)} ∧
-      s.J = {({i % s.k, s.f (i % s.k)} : Set ℕ)} ∧ i ≤ s.k ∧ 1 ≤ i := by
-  obtain ⟨c, hJc, hcI⟩ := PROPERTIES_EAR_SY_p26 s h
-  have hck : c < s.k := by
-    rw [hI] at hcI
-    exact hcI
-  rcases Nat.eq_zero_or_pos c with hc0 | hcpos
-  · subst hc0
-    refine ⟨s.k, ?_, ?_, le_rfl, by omega⟩
-    · exact j1SingAux_p26 s s.k 0 (Nat.mod_self s.k) (by omega) le_rfl hck hk hf hJc
-    · have hmk : s.k % s.k = 0 := Nat.mod_self s.k
-      rw [hmk]
-      exact hJc
-  · refine ⟨c, ?_, ?_, le_of_lt hck, hcpos⟩
-    · exact j1SingAux_p26 s c c (Nat.mod_eq_of_lt hck) hcpos (le_of_lt hck) hck hk hf hJc
-    · rw [Nat.mod_eq_of_lt hck]
-      exact hJc
-
-/-- HOL `CARD_F_SY_IN_B_SY` (GBYCPXS.hl:43).
-DISCHARGED: the 1-based-row / 0-based-vertex bridge (`rowId_p26`, the local
-stand-in for the `INJ_ROW_B_SY` kit) shows distinct rows; `CONDITION1_SY_p4`
-with the stable system's off-diagonal bound `2 ≤ a i j` (`s.stable.2.1`,
-indices shifted by one via `aSyRow_p26`) gives row injectivity, and the
-proved LocalAuto4 `CARD_F_SY_EQ` counts the `k` cyclic darts. -/
-theorem CARD_F_SY_IN_B_SY_p26 (s : StableSyP23) (l : FinVec s.k 3)
-    (hI : s.I = {i | i < s.k}) (hf : ∀ i, s.f i = (i + 1) % s.k) (hk : 2 < s.k)
-    (hl : l ∈ B_SY1_p4 (aSyRow_p26 s) (bSyRow_p26 s)) :
-    (F_SY_p4 (vecmatsV3_p4 l)).ncard = s.k := by
-  obtain ⟨v, ⟨hball, hC1, -⟩, hvl⟩ := Iff.mp (Set.mem_image _ _ _) hl
-  have hrow : ∀ r : Fin s.k, vecmatsV3_p4 l r = v r := fun r => rowId_p26 hvl r
-  have hmemI : ∀ u : ℕ, u < s.k → u ∈ s.I := fun u hu => by
-    rw [hI]; exact hu
-  have hk0 : 0 < s.k := by omega
-  have h2off : ∀ x y : ℕ, x < s.k → y < s.k → x ≠ y → 2 ≤ s.a x y :=
-    fun x y hx hy hne => s.stable.2.1 x (hmemI x hx) y (hmemI y hy) hne
-  -- the wrap row `s.k` reduces to row `0` by symmetry + `f^[s.k]`-periodicity
-  have hwrap : ∀ x : ℕ, 1 ≤ x → x < s.k → 2 ≤ s.a x s.k := by
-    intro x hx1 hx
-    have hper : ∀ u w : ℕ, s.a u w = s.a u (s.f^[s.k] w) :=
-      fun u w => (s.stable.1.2.2.2.2.1 u w).1
-    have hsym : ∀ u w : ℕ, s.a u w = s.a w u := fun u w => (s.stable.1.2.2.2.1 u w).1
-    have hzero : s.f^[s.k] s.k = 0 := by
-      rw [fIterateSuccMod_p26 hf hk0 s.k]
-      simp
-    have h2x0 : 2 ≤ s.a x (s.f^[s.k] s.k) := by
-      rw [hzero]
-      exact h2off x 0 hx (by omega) (by omega)
-    rw [← hper x s.k] at h2x0
-    exact h2x0
-  have hinj : ∀ i j : Fin s.k, vecmatsV3_p4 l i = vecmatsV3_p4 l j → i = j := by
-    intro i j hij
-    by_contra hne
-    have hne2 : ((i : ℕ) + 1) ≠ ((j : ℕ) + 1) := fun he =>
-      hne (Fin.ext (Nat.succ_injective he))
-    have hvi : v i = v j := by rw [← hrow i, ← hrow j]; exact hij
-    have hz : ‖v i - v j‖ = 0 := by rw [hvi]; simp
-    have hC := (hC1 i j).1
-    simp only [aSyRow_p26] at hC
-    rw [hz] at hC
-    have hzero : s.f^[s.k] s.k = 0 := by
-      rw [fIterateSuccMod_p26 hf hk0 s.k]
-      simp
-    rcases Nat.lt_or_ge ((i : ℕ) + 1) s.k with hix | hix
-    · rcases Nat.lt_or_ge ((j : ℕ) + 1) s.k with hjy | hjy
-      · have ha2 := h2off ((i : ℕ) + 1) ((j : ℕ) + 1) hix hjy hne2
-        linarith
-      · have hjk : ((j : ℕ) + 1) = s.k := le_antisymm (by omega) hjy
-        have ha2 : 2 ≤ s.a ((i : ℕ) + 1) ((j : ℕ) + 1) := by
-          rw [hjk]
-          exact hwrap ((i : ℕ) + 1) (by omega) hix
-        linarith
-    · have hik2 : ((i : ℕ) + 1) = s.k := le_antisymm (by omega) hix
-      have hsym : ∀ u w : ℕ, s.a u w = s.a w u := fun u w => (s.stable.1.2.2.2.1 u w).1
-      have hper : ∀ u w : ℕ, s.a u w = s.a u (s.f^[s.k] w) :=
-        fun u w => (s.stable.1.2.2.2.2.1 u w).1
-      rcases Nat.lt_or_ge ((j : ℕ) + 1) s.k with hjy | hjy
-      · have h0I : (0 : ℕ) ∈ s.I := hmemI 0 (by omega)
-        have h2j0 := s.stable.2.1 ((j : ℕ) + 1) (hmemI _ hjy) 0 h0I (by omega)
-        have ha2' : 2 ≤ s.a ((i : ℕ) + 1) ((j : ℕ) + 1) := by
-          rw [hik2, hsym _ _, hper _ _, hzero]
-          exact h2j0
-        linarith
-      · have hik3 : (i : ℕ) = s.k - 1 := by omega
-        have hjk2 : (j : ℕ) = s.k - 1 := by omega
-        exact hne (Fin.ext (by rw [hik3, hjk2]))
-  exact CARD_F_SY_EQ l hinj
-
-/-- HOL `B_SY_LE_CSTAB` (GBYCPXS.hl:80): every cyclic adjacent row pair of
-`vecmats l` is at most `cstab` apart.
-DISCHARGED: the row bridge `rowId_p26` reads the statement off
-`CONDITION1_SY_p4` (`bSyRow_p26` shift), with the `b i (f i) ≤ cstab` stable
-bound transported by `fIterateSuccMod_p26` + symmetry; the two out-of-range
-cyclic indices (`i = s.k` resp. `i = s.k - 1`) fall back to the ball-annulus
-upper bound `‖v‖ ≤ 2*h0 < cstab`. -/
-theorem B_SY_LE_CSTAB_p26 (s : StableSyP23) (l : FinVec s.k 3)
-    (hI : s.I = {i | i < s.k}) (hf : ∀ i, s.f i = (i + 1) % s.k) (hk : 2 < s.k)
-    (hl : l ∈ B_SY1_p4 (aSyRow_p26 s) (bSyRow_p26 s)) :
-    ∀ i, 1 ≤ i → i ≤ s.k →
-      ‖rowSy_p23 l i - rowSy_p23 l (i % s.k + 1)‖ ≤ cstab := by
-  intro i hi1 hi2
-  obtain ⟨v, ⟨hball, hC1, -⟩, hvl⟩ := Iff.mp (Set.mem_image _ _ _) hl
-  have hrow : ∀ r : Fin s.k, vecmatsV3_p4 l r = v r := fun r => rowId_p26 hvl r
-  have hballle : ∀ r : Fin s.k, ‖v r‖ ≤ 2 * h0 := fun r => ballUb_p26 (hball r)
-  -- the stable-system bound `b j (f j) ≤ cstab` transported to `b u (u%k+1)`
-  have hbnd : ∀ u : ℕ, 1 ≤ u → u ≤ s.k → s.b u (u % s.k + 1) ≤ cstab := by
-    intro u hu1 hu2
-    have hk0 : 0 < s.k := by omega
-    have hmemI : ∀ w : ℕ, w < s.k → w ∈ s.I := fun w hw => by rw [hI]; exact hw
-    have hper : ∀ u w : ℕ, s.b u w = s.b u (s.f^[s.k] w) :=
-      fun u w => (s.stable.1.2.2.2.2.1 u w).2
-    have hsym : ∀ u w : ℕ, s.b u w = s.b w u :=
-      fun u w => (s.stable.1.2.2.2.1 u w).2.1
-    have hfit : (u % s.k) ∈ s.I := hmemI _ (Nat.mod_lt _ hk0)
-    have hle := (s.stable.2.2.1 (u % s.k) hfit).2
-    rw [hf] at hle
-    have hf1 : s.f^[s.k] u = u % s.k := fIterateSuccMod_p26 hf hk0 u
-    have hf2 : s.f^[s.k] (u % s.k + 1) = (u % s.k + 1) % s.k := fIterateSuccMod_p26 hf hk0 _
-    calc s.b u (u % s.k + 1)
-        _ = s.b (u % s.k + 1) u := hsym u _
-        _ = s.b (u % s.k + 1) (s.f^[s.k] u) := hper _ _
-        _ = s.b (u % s.k + 1) (u % s.k) := by rw [hf1]
-        _ = s.b (u % s.k) (u % s.k + 1) := hsym _ _
-        _ = s.b (u % s.k) (s.f^[s.k] (u % s.k + 1)) := hper _ _
-        _ = s.b (u % s.k) ((u % s.k + 1) % s.k) := by rw [hf2]
-        _ ≤ cstab := hle
-  by_cases hik : i = s.k
-  · -- rows `s.k` (junk `0`) and `1`: `‖0 - v 1‖ = ‖v 1‖ ≤ 2*h0 < cstab`
-    have h1lt : s.k % s.k + 1 < s.k := by rw [Nat.mod_self]; omega
-    have hr1 : rowSy_p23 l (s.k % s.k + 1) = v ⟨s.k % s.k + 1, h1lt⟩ := by
-      show (if h : s.k % s.k + 1 < s.k then vecmatsV3_p4 l ⟨s.k % s.k + 1, h⟩ else 0) = _
-      rw [dif_pos h1lt, hrow]
-    have hr0 : rowSy_p23 l s.k = 0 := by
-      show (if h : s.k < s.k then vecmatsV3_p4 l ⟨s.k, h⟩ else 0) = 0
-      rw [dif_neg (by omega)]
-    rw [hik, hr0, hr1]
-    calc ‖(0 : V3) - v ⟨s.k % s.k + 1, h1lt⟩‖
-        = ‖v ⟨s.k % s.k + 1, h1lt⟩‖ := by simp
-      _ ≤ 2 * h0 := hballle ⟨s.k % s.k + 1, h1lt⟩
-      _ ≤ cstab := by norm_num [h0, cstab]
-  · -- adjacent in-range rows: `CONDITION1_SY_p4` + the `b i (f i) ≤ cstab` bound
-    have hilt : i < s.k := by omega
-    have hr1 : rowSy_p23 l i = v ⟨i, hilt⟩ := by
-      show (if h : i < s.k then vecmatsV3_p4 l ⟨i, h⟩ else 0) = _
-      rw [dif_pos hilt, hrow]
-    by_cases hip1 : i + 1 = s.k
-    · have hr2 : rowSy_p23 l (i % s.k + 1) = 0 := by
-        show (if h : i % s.k + 1 < s.k then vecmatsV3_p4 l ⟨i % s.k + 1, h⟩ else 0) = 0
-        rw [dif_neg (show ¬(i % s.k + 1 < s.k) from by
-          have := Nat.mod_eq_of_lt hilt
-          have := hip1
-          omega)]
-      rw [hr1, hr2]
-      have hle := hballle ⟨i, hilt⟩
-      calc ‖v ⟨i, hilt⟩ - (0 : V3)‖ = ‖v ⟨i, hilt⟩‖ := by simp
-        _ ≤ 2 * h0 := hle
-        _ ≤ cstab := by norm_num [h0, cstab]
-    · have hip1lt : i % s.k + 1 < s.k := by
-        have h1 := Nat.mod_eq_of_lt hilt
-        have h2 := hip1
-        omega
-      have hr2 : rowSy_p23 l (i % s.k + 1) = v ⟨i % s.k + 1, hip1lt⟩ := by
-        show (if h : i % s.k + 1 < s.k then vecmatsV3_p4 l ⟨i % s.k + 1, h⟩ else 0) = _
-        rw [dif_pos hip1lt, hrow]
-      have hC := (hC1 ⟨i, hilt⟩ ⟨i % s.k + 1, hip1lt⟩).2
-      simp only [bSyRow_p26] at hC
-      rw [hr1, hr2]
-      have hmeq : (i % s.k + 1) % s.k = (i + 1) % s.k :=
-        Nat.ModEq.add_right 1 (Nat.mod_modEq i s.k)
-      have h5 := hbnd (i + 1) (by omega) (by omega)
-      have h5' : s.b (i + 1) ((i % s.k + 1) % s.k + 1) ≤ cstab := by rwa [← hmeq] at h5
-      have h5'' : s.b (i + 1) (i % s.k + 1 + 1) ≤ cstab := by
-        rwa [Nat.mod_eq_of_lt hip1lt] at h5'
-      calc ‖v ⟨i, hilt⟩ - v ⟨i % s.k + 1, hip1lt⟩‖
-          _ ≤ s.b ((⟨i, hilt⟩ : Fin s.k).val + 1)
-              ((⟨i % s.k + 1, hip1lt⟩ : Fin s.k).val + 1) := hC
-          _ ≤ cstab := h5''
-
-set_option maxHeartbeats 20000000 in
-/-- HOL `D_FUN_LE` (GBYCPXS.hl:365).
-DISCHARGED: the summand `cstab - ‖row (x.1-1) - row (x.2-1)‖` is bounded by
-`CONDITION1_SY_p4` + `hbnd` (the `B_SY_LE_CSTAB` transport of the stable
-`b j (f j) ≤ cstab` bound).  Ear case: `SING_J1_SY_p26` collapses `J1_SY` to
-a singleton and `d = 0.11`, so `d_fun ≤ 0.11 + 0.1*cstab ≤ 0.92`; otherwise
-the `-1` coefficient makes `d_fun ≤ d ≤ 0.9`. -/
-theorem D_FUN_LE_p26 (s : StableSyP23) (l : FinVec s.k 3)
-    (hI : s.I = {i | i < s.k}) (hf : ∀ i, s.f i = (i + 1) % s.k) (hk : 2 < s.k)
-    (hd : s.d ≤ 0.9)
-    (hsol : Real.pi ≤ solLocal (E_SY_p4 (vecmatsV3_p4 l)) (F_SY_p4 (vecmatsV3_p4 l)))
-    (hl : l ∈ B_SY1_p4 (aSyRow_p26 s) (bSyRow_p26 s)) :
-    dFun_p23 s l ≤ 0.92 := by
-  obtain ⟨v, ⟨hball, hC1, -⟩, hvl⟩ := Iff.mp (Set.mem_image _ _ _) hl
-  have hrow : ∀ r : Fin s.k, vecmatsV3_p4 l r = v r := fun r => rowId_p26 hvl r
-  have hbnd : ∀ u : ℕ, 1 ≤ u → u ≤ s.k → s.b u (u % s.k + 1) ≤ cstab := by
-    intro u hu1 hu2
-    have hk0 : 0 < s.k := by omega
-    have hmemI : ∀ w : ℕ, w < s.k → w ∈ s.I := fun w hw => by rw [hI]; exact hw
-    have hper : ∀ u w : ℕ, s.b u w = s.b u (s.f^[s.k] w) :=
-      fun u w => (s.stable.1.2.2.2.2.1 u w).2
-    have hsym : ∀ u w : ℕ, s.b u w = s.b w u :=
-      fun u w => (s.stable.1.2.2.2.1 u w).2.1
-    have hfit : (u % s.k) ∈ s.I := hmemI _ (Nat.mod_lt _ hk0)
-    have hle := (s.stable.2.2.1 (u % s.k) hfit).2
-    rw [hf] at hle
-    have hf1 : s.f^[s.k] u = u % s.k := fIterateSuccMod_p26 hf hk0 u
-    have hf2 : s.f^[s.k] (u % s.k + 1) = (u % s.k + 1) % s.k := fIterateSuccMod_p26 hf hk0 _
-    calc s.b u (u % s.k + 1)
-        _ = s.b (u % s.k + 1) u := hsym u _
-        _ = s.b (u % s.k + 1) (s.f^[s.k] u) := hper _ _
-        _ = s.b (u % s.k + 1) (u % s.k) := by rw [hf1]
-        _ = s.b (u % s.k) (u % s.k + 1) := hsym _ _
-        _ = s.b (u % s.k) (s.f^[s.k] (u % s.k + 1)) := hper _ _
-        _ = s.b (u % s.k) ((u % s.k + 1) % s.k) := by rw [hf2]
-        _ ≤ cstab := hle
-  -- every `J1_SY` element is a cyclic adjacent row pair bounded by `cstab`
-  have hJ1fin : (J1_SY_p23 s : Set (ℕ × ℕ)).Finite :=
-    Set.Finite.subset
-      (Set.Finite.image (fun i : ℕ => (i, i % s.k + 1)) (Set.finite_Icc 1 s.k))
-      (by
-        intro x hx
-        simp only [J1_SY_p23, Set.mem_setOf_eq] at hx
-        obtain ⟨w, -, hwI, rfl⟩ := hx
-        exact Set.mem_image_of_mem _ hwI)
-  have hterm : ∀ x ∈ J1_SY_p23 s,
-      0 ≤ cstab - ‖rowSy_p23 l (x.1 - 1) - rowSy_p23 l (x.2 - 1)‖ := by
-    intro x hx
-    simp only [J1_SY_p23, Set.mem_setOf_eq] at hx
-    obtain ⟨w, -, hwI, rfl⟩ := hx
-    obtain ⟨hw1, hw2⟩ := hwI
-    have hw : w ≤ s.k := hw2
-    have hwpos : 0 < s.k := by omega
-    have h1 : rowSy_p23 l (w - 1) = v ⟨w - 1, by omega⟩ := by
-      show (if h : w - 1 < s.k then vecmatsV3_p4 l ⟨w - 1, h⟩ else 0) = _
-      rw [dif_pos (by omega), hrow]
-    have h2 : rowSy_p23 l (w % s.k + 1 - 1) = v ⟨w % s.k, Nat.mod_lt _ hwpos⟩ := by
-      show (if h : w % s.k + 1 - 1 < s.k then vecmatsV3_p4 l ⟨w % s.k + 1 - 1, h⟩ else 0) = _
-      rw [Nat.succ_sub_one, dif_pos (Nat.mod_lt _ hwpos), hrow]
-    have hC := (hC1 ⟨w - 1, by omega⟩ ⟨w % s.k, Nat.mod_lt _ hwpos⟩).2
-    simp only [bSyRow_p26] at hC
-    have hw1 : (w - 1) + 1 = w := by omega
-    rw [hw1] at hC
-    rw [h1, h2]
-    exact sub_nonneg.mpr (le_trans hC (hbnd w (by omega) hw))
-  show s.d + (1 : ℝ) / 10 * (if earSy_p23 s then 1 else -1) *
-      setSum (J1_SY_p23 s)
-        (fun x => cstab - ‖rowSy_p23 l (x.1 - 1) - rowSy_p23 l (x.2 - 1)‖) ≤ 0.92
-  by_cases hear : earSy_p23 s
-  · -- ear: singleton sum, d = 0.11
-    have hsing := SING_J1_SY_p26 s hear hI hf hk
-    obtain ⟨-, hdd, -, -, -⟩ := id hear
-    obtain ⟨w, hJ1, -, -⟩ := hsing
-    have hcst : (cstab : ℝ) = 3.01 := by norm_num [cstab]
-    have hnorm : 0 ≤ ‖rowSy_p23 l ((w, w % s.k + 1).1 - 1)
-        - rowSy_p23 l ((w, w % s.k + 1).2 - 1)‖ := norm_nonneg _
-    have hseq : setSum (J1_SY_p23 s)
-        (fun x => cstab - ‖rowSy_p23 l (x.1 - 1) - rowSy_p23 l (x.2 - 1)‖)
-        = cstab - ‖rowSy_p23 l ((w, w % s.k + 1).1 - 1)
-            - rowSy_p23 l ((w, w % s.k + 1).2 - 1)‖ := by
-      rw [hJ1]
-      exact setSum_singleton_p26 (f := fun x => cstab - ‖rowSy_p23 l (x.1 - 1) -
-        rowSy_p23 l (x.2 - 1)‖) (a := (w, w % s.k + 1))
-    rw [if_pos hear, hseq]
-    linarith
-  · -- non-ear: the coefficient is -1 and the sum is nonnegative
-    rw [if_neg hear]
-    have hsum : 0 ≤ setSum (J1_SY_p23 s)
-        (fun x => cstab - ‖rowSy_p23 l (x.1 - 1) - rowSy_p23 l (x.2 - 1)‖) :=
-      setSum_nonneg_of_nonneg_p26 hJ1fin hterm
-    linarith
-
-/-- HOL `TAU_FUN_LE` (GBYCPXS.hl:467). Proof pending (needs
-`CARD_F_SY_IN_B_SY` / `LOFA_DETERMINE_AZIM_IN_FA` / the Flyspeck-constants
-bound `sol0 < #0.551286`). -/
-theorem TAU_FUN_LE_p26 (s : StableSyP23) (l : FinVec s.k 3)
-    (hI : s.I = {i | i < s.k}) (hf : ∀ i, s.f i = (i + 1) % s.k) (hk : 2 < s.k)
-    (hsol : Real.pi ≤ solLocal (E_SY_p4 (vecmatsV3_p4 l)) (F_SY_p4 (vecmatsV3_p4 l)))
-    (hl : l ∈ B_SY1_p4 (aSyRow_p26 s) (bSyRow_p26 s)) :
-    0.92 < tauFun (V_SY_p4 (vecmatsV3_p4 l)) (E_SY_p4 (vecmatsV3_p4 l))
-      (F_SY_p4 (vecmatsV3_p4 l)) := by
-  sorry
-
-/-- HOL `TAU_STAR_POS` (GBYCPXS.hl:578): `tau_star = tau_fun - d_fun` is
-positive, by `TAU_FUN_LE` (`#0.92 <`) and `D_FUN_LE` (`d_fun <= #0.92`). -/
-theorem TAU_STAR_POS_p26 (s : StableSyP23) (l : FinVec s.k 3)
-    (hI : s.I = {i | i < s.k}) (hf : ∀ i, s.f i = (i + 1) % s.k) (hk : 2 < s.k)
-    (hd : s.d ≤ 0.9)
-    (hsol : Real.pi ≤ solLocal (E_SY_p4 (vecmatsV3_p4 l)) (F_SY_p4 (vecmatsV3_p4 l)))
-    (hl : l ∈ B_SY1_p4 (aSyRow_p26 s) (bSyRow_p26 s)) :
-    0 < tauStar_p23 s l := by
-  have htf := TAU_FUN_LE_p26 s l hI hf hk hsol hl
-  have hdf := D_FUN_LE_p26 s l hI hf hk hd hsol hl
-  unfold tauStar_p23
-  linarith
-
-/-- HOL `CIRCULAR_SOL_EQ_2PI` (GBYCPXS.hl:592): on a circular fan every
-dart azimuth equals `pi`, so the solid angle is `2 * pi` (KCHMAMG engine,
-discharged by `circularSolEq2Pi_cs`, CircularSolKit). -/
-theorem CIRCULAR_SOL_EQ_2PI_p26 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3))
-    (hclf : ConvexLocalFan V E FF) (hc : Circular V E) : solLocal E FF = 2 * Real.pi := by
-  exact circularSolEq2Pi_cs hclf hc
-
-/-- HOL `NOT_CIRCULAR_SY` (GBYCPXS.hl:621): `tau_star s l <= 0` forces the
-fan of `l` to be non-circular, since circularity would give
-`sol_local = 2*pi >= pi`, hence `tau_star > 0` by `TAU_STAR_POS`. -/
-theorem NOT_CIRCULAR_SY_p26 (s : StableSyP23) (l : FinVec s.k 3)
-    (hI : s.I = {i | i < s.k}) (hf : ∀ i, s.f i = (i + 1) % s.k) (hk : 2 < s.k)
-    (hd : s.d ≤ 0.9) (htau : tauStar_p23 s l ≤ 0)
-    (hl : l ∈ B_SY1_p4 (aSyRow_p26 s) (bSyRow_p26 s)) :
-    ¬ Circular (V_SY_p4 (vecmatsV3_p4 l)) (E_SY_p4 (vecmatsV3_p4 l)) := by
-  intro hc
-  have hclf : ConvexLocalFan (V_SY_p4 (vecmatsV3_p4 l)) (E_SY_p4 (vecmatsV3_p4 l))
-      (F_SY_p4 (vecmatsV3_p4 l)) := by
-    sorry -- NEEDS: `convexLocalFan_p4`/`CONDITION2_SY_p4` (from B_SY1) ->
-    -- `ConvexLocalFan` bridge
-  have h2pi := CIRCULAR_SOL_EQ_2PI_p26 _ _ _ hclf hc
-  have hpi : Real.pi ≤ solLocal (E_SY_p4 (vecmatsV3_p4 l)) (F_SY_p4 (vecmatsV3_p4 l)) := by
-    rw [h2pi]
-    linarith [Real.pi_pos]
-  exact absurd (TAU_STAR_POS_p26 s l hI hf hk hd hpi hl) (not_lt.mpr htau)
-
-/-- HOL `GBYCPXS` (GBYCPXS.hl:668): the main stable-system disjunct — under
-`l IN B_SY1 (a_sy s) (b_sy s)`, either `tau_star` is positive, or the fan is
-not circular. -/
-theorem GBYCPXS_p26 (s : StableSyP23) (l : FinVec s.k 3)
-    (hI : s.I = {i | i < s.k}) (hf : ∀ i, s.f i = (i + 1) % s.k) (hk : 2 < s.k)
-    (hl : l ∈ B_SY1_p4 (aSyRow_p26 s) (bSyRow_p26 s)) :
-    (s.d ≤ 0.9 →
-        Real.pi ≤ solLocal (E_SY_p4 (vecmatsV3_p4 l)) (F_SY_p4 (vecmatsV3_p4 l)) →
-        0 < tauStar_p23 s l) ∧
-      (s.d ≤ 0.9 → tauStar_p23 s l ≤ 0 →
-        ¬ Circular (V_SY_p4 (vecmatsV3_p4 l)) (E_SY_p4 (vecmatsV3_p4 l))) := by
-  refine ⟨fun hd hsol => TAU_STAR_POS_p26 s l hI hf hk hd hsol hl, fun hd htau => ?_⟩
-  exact NOT_CIRCULAR_SY_p26 s l hI hf hk hd htau hl

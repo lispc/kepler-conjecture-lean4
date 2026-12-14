@@ -1,78 +1,6 @@
 /-
-Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 6
-(Conforming.hl:1267-1477).
-
-Source: `reference/flyspeck/text_formalization/fan/Conforming.hl`
-(Flyspeck book formalization, Hoang Le Truong, 2010); persistent copies
-`lean/scripts/conforming.hl` and
-`/dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl`.
-
-Coverage (batch 6, Conforming.hl:1267-1477):
-- `fully_surrounded_imp_aff_gt_3_1_of_dart_eq_fan` (1267)
-- `OPEN_TOPOLOGICAL_COMPONENT_YFAN` (1292)
-- `OPEN_TOPOLOGICAL_COMPONENT_YFAN_INTER_BALL` (1333)
-- `MEASURABLE_TOPOLOGICAL_COMPONENT_YFAN_INTER_BALL` (1342)
-- `RADIAL_TOPOLOGICAL_COMPONENT_YFAN` (1352)
-- `FINITE_TOPOLOGICAL_COMPONENT_YFAN` (1396)
-- `SUM_SOL_TOPOLOGICAL_COMPONENT_YFAN_EQ_SOL_UNIONS` (1419)
-- `UNIONS_TOPOLOGICAL_COMPONENT_EQ_YFAN` (1435)
-- `SUM_SOL_IN_FACE_SET_EQ_4PI` (1456)
-- `DART_EQ_UNIONS_FACE_SET_NODE_SET_EDGE_SET` (1470)
-
-Porting method: skeleton (frozen statements + per-theorem HOL docstrings);
-proofs to be filled by the auto_loop/big-pickle harness. Every proof is a
-bare `sorry`.
-
-Encoding notes (gaps / closest existing encodings):
-- HOL `real^3` ↔ `V3 = EuclideanSpace ℝ (Fin 3)` (Kepler/Geom/Azim.lean:33).
-- HOL `FAN(x,V,E)` ↔ `FAN x V E` (Kepler/Text/Fan.lean:56); HOL
-  `CARD (set_of_edge v V E) > 1` ↔ `1 < (setOfEdge v V E).ncard`
-  (repo convention, cf. Kepler/Text/PlanarityDarts.lean:94); HOL
-  `fan80` ↔ `fan80` (Kepler/Text/Fan.lean:227); HOL `sigma_fan` ↔
-  `sigmaFan` (Kepler/Text/Fan.lean:67); HOL `f1_fan` ↔ `f1Fan`
-  (Kepler/Text/ConformingDefs.lean:87).
-- HOL `conforming_fan (x,V,E)` ↔ `conformingFan x V E hfan`
-  (Kepler/Text/ConformingDefs.lean:184); the explicit `hfan : FAN x V E`
-  witness is carried through because `hypermapOfFan` needs it (HOL's
-  `hypermap_of_fan` is total).
-- HOL `hypermap1_of_fanx (x,V,E)` is NOT ported; as in
-  Kepler/Text/PlanarityComponent.lean:37-48, `face_set
-  (hypermap1_of_fanx (x,V,E))` is encoded as
-  `(hypermapOfFan x V E hfan).faceSet` with pair darts `V3 × V3`.
-- HOL quadruple darts `real^3#real^3#real^3#real^3` are encoded as pair
-  darts `V3 × V3` (Kepler/Text/PlanarityComponent.lean:37-48);
-  `pr2 y`/`pr3 y` ↦ `y.1`/`y.2`; `pr3 (f1_fan x V E y)` ↦
-  `(f1Fan x V E y).2`.
-- HOL `topological_component_yfan` ↔ `topologicalComponentYfan`
-  (Kepler/Text/Fan.lean:199); HOL `yfan` ↔ `yfan` (Kepler/Text/Fan.lean:158);
-  HOL `dartset_leads_into_fan` ↔ `dartsetLeadsIntoFan`
-  (Kepler/Text/PlanarityComponent.lean:348).
-- HOL `open` ↔ `IsOpen`; HOL `measurable` ↔ `MeasurableSet`; HOL
-  `normball x r` ↔ Mathlib `Metric.ball x r` (both are
-  `{y | dist y x < r}`; cf. `NORMBALL_BALL`, sphere.hl); HOL
-  `bounded` ↔ `Bornology.IsBounded` (repo convention, cf.
-  Kepler/Text/TopologyFan.lean:2764).
-- HOL `radial_norm r x C` ↔ `radialNorm r x C`
-  (Kepler/Geom/Volume.lean:27); HOL `sol x C` ↔ `Kepler.Geom.sol x C`
-  (Kepler/Geom/Volume.lean:36).
-- HOL `UNIONS f` ↔ `⋃₀ f` (`Set.sUnion`); HOL `INTERS f` ↔ `⋂₀ f`
-  (`Set.sInter`); HOL `INTER` ↔ `∩`; HOL `sum S g` (set sum) ↔ finsum
-  `∑ᶠ y ∈ S, g y` (`open scoped BigOperators`); HOL `&4 * pi` ↔
-  `4 * Real.pi`.
-- HOL `(A)hypermap` ↔ `Hypermap α` (Kepler/Text/Hypermap.lean:765); HOL
-  `dart H` (the dart *set*) ↔ `(↑H.darts : Set α)` (Kepler/Text/Hypermap.lean:767);
-  HOL `face_set`/`node_set`/`edge_set` ↔ `H.faceSet`/`H.nodeSet`/`H.edgeSet`
-  (Kepler/Text/Hypermap.lean:1002-1008).
-- `OPEN_TOPOLOGICAL_COMPONENT_YFAN_INTER_BALL` has `r` free in HOL
-  (implicitly universally quantified); as in `BOUNDED_INTER_BALL`
-  (ConformingAuto5.lean:380), `r` is an explicit parameter here.
-- None of the ten statements is Mathlib-general: every one mentions the
-  repo-specific `FAN`/`conformingFan`/`topologicalComponentYfan`/`affGt`/
-  `radialNorm`/`sol`/`Hypermap` vocabulary, so nothing is skipped.
-  `DART_EQ_UNIONS_FACE_SET_NODE_SET_EDGE_SET` is repo-specific to the
-  `Hypermap` structure, but its content is the three specializations of
-  the already-ported `sUnion_setOfOrbits` (Hypermap.lean:1562); it is kept
-  (public, HOL name) as required by the batch.
+  Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 6
+  HOL provenance: /dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl, Conforming.hl, lean/scripts/conforming.hl, reference/flyspeck/text_formalization/fan/Conforming.hl, sphere.hl
 -/
 
 import Kepler.Text.PlanarityAuto16
@@ -740,38 +668,5 @@ theorem SUM_SOL_IN_FACE_SET_EQ_4PI {x : V3} {V : Set V3} {E : Set (Set V3)}
     ← SUM_SOL_TOPOLOGICAL_COMPONENT_YFAN_EQ_SOL_UNIONS hfan hconf,
     UNIONS_TOPOLOGICAL_COMPONENT_EQ_YFAN]
   exact SOLID_ANGLE_YFAN x V E hfan
-
-/-- HOL Conforming.hl :1470-1477 `DART_EQ_UNIONS_FACE_SET_NODE_SET_EDGE_SET`
-
-HOL 原文：
-```
-!(H:(A)hypermap). dart H = UNIONS (face_set H)/\ dart H = UNIONS (node_set H)/\ dart H = UNIONS (edge_set H)
-```
-
-编码说明：HOL `(A)hypermap` ↔ `Hypermap α`（Kepler/Text/Hypermap.lean:765）；
-HOL `dart H`（dart *集合*）↔ `(↑H.darts : Set α)`（`H.darts : Finset α`）；
-`face_set`/`node_set`/`edge_set` ↔ `H.faceSet`/`H.nodeSet`/`H.edgeSet`；
-`UNIONS` ↔ `⋃₀`。
-
-证明思路：三条等式分别是 `sUnion_setOfOrbits`（Hypermap.lean:1562）
-在 `H.faceMap`、`H.nodeMap`、`H.edgeMap` 上的实例化，配合
-`H.faceMap_permutes`/`H.nodeMap_permutes`/`H.edgeMap_permutes`
-（即 HOL `lemma_partition` + `hypermap_lemma`）。
-
-候选已有引理：
-- `sUnion_setOfOrbits`（Kepler/Text/Hypermap.lean:1562）
-- `Hypermap.faceMap_permutes`、`Hypermap.nodeMap_permutes`、
-  `Hypermap.edgeMap_permutes`（Kepler/Text/Hypermap.lean:774-780）
-- `Hypermap.faceSet`/`nodeSet`/`edgeSet`（Kepler/Text/Hypermap.lean:1002-1008）
-- 缺口：无（该结果在本仓库已由 `sUnion_setOfOrbits` 覆盖，但按批次
-  要求保留 HOL 名与公开陈述） -/
-theorem DART_EQ_UNIONS_FACE_SET_NODE_SET_EDGE_SET {α : Type*} [DecidableEq α]
-    (H : Hypermap α) :
-    (↑H.darts : Set α) = ⋃₀ H.faceSet ∧
-      (↑H.darts : Set α) = ⋃₀ H.nodeSet ∧
-      (↑H.darts : Set α) = ⋃₀ H.edgeSet := by
-  exact ⟨sUnion_setOfOrbits H.faceMap_permutes,
-    sUnion_setOfOrbits H.nodeMap_permutes,
-    sUnion_setOfOrbits H.edgeMap_permutes⟩
 
 end Kepler.Text

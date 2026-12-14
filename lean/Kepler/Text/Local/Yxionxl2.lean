@@ -1,63 +1,6 @@
 /-
-LocalAuto13: port of `scripts/local/YXIONXL2.hl` (Flyspeck "Local Fan"
-appendix continuation, Hoang Le Truong, 2012-04-01; 3528 lines, 0 defs +
-105 theorems — `SUM_AZIM_SYM_0` is stated twice, src:1361 and src:1371,
-with a verbatim-identical body; ported once).
-
-FILE MAP
-  Section 0 (`_p13` copies, each with a NEEDS marker): the scs_v39 record
-  lane (`ScsV39P13`, `isScsV39P13`, the BB*/MM* minimality tower,
-  `scsOppV39P13`, `scsArrowV39P13`, `subdivV39P13`), the periodic kit
-  (`PeriodicP13`, `Periodic2P13`, `peroppP13`, `peropp2P13`), the tau kit
-  (`rhoFunP13`, `tau3P13`, `tauFunP13`), the local-fan skeleton
-  (`localFanP13`, `ConvexLocalFanP13`), and the hypermap-of-HYP kit
-  signatures (`eeP13`, `ordPairsP13`, `selfPairsP13`, `dartsOfHypP13`,
-  `azimCycleP13`, `ivsAzimCycleP13`, `ffOfHypP13`, `nnOfHypP13`,
-  `eeOfHypP13`, `hypFaceP13`).
-  Sections 1-5: the 105 theorems in source order.  Mechanical image /
-  pair / mod lemmas are PROVED; the scs / hypermap / azim giants keep
-  `sorry` (DISCHARGES convention, like LocalAuto1's `*_concl` items).
-
-ENCODING NOTES
-  - HOL `real^3` <-> `V3` (Kepler.Geom); `vec 0` <-> `0`; `--x` <-> `-x`;
-    `IMAGE` <-> `Set.image`/`''`; `CARD` <-> `Nat.card`; `POWER n` /
-    `ITER n` <-> `Function.iterate` (`f^[n]`); `SUC n` <-> `n + 1`;
-    `dist`/`norm` verbatim; NO `native_decide` anywhere.
-  - HOL `linear f` (additivity + scalar compat) is rendered as the explicit
-    conjunction in `LINAER_SYM_0_p13`; HOL `collinear` <-> `Collinear ℝ`;
-    HOL `graph` <-> `Kepler.Text.Fan.Graph`; `FAN` <-> `Kepler.Text.Fan.FAN`;
-    `ball_annulus` <-> `ballAnnulus` (PackingAuto2); `sum` <-> `setSum`.
-  - Name plan: every declaration carries the `_p13` suffix because the
-    canonical owners (LocalAuto1 scs record lane, LocalAuto2-12, and the
-    hypermap-of-HYP foundation deferred with `hypermapOfFan`, Fan.lean head
-    note) are parallel-in-flight and must NOT be imported yet.  Each
-    `_p13` block names its future import; LocalAuto1-derived bodies are
-    verbatim copies.  The `darts_of_hyp`-kit bodies (`ord_pairs`,
-    `self_pairs`, `azim_cycle`, `ivs_azim_cycle`, `ff_of_hyp`, `nn_of_hyp`,
-    `ee_of_hyp`) are summarized from the source proofs and marked
-    NEEDS-VERIFY for the upstream lane: `ORD_PAIRS_E_VV` (no hypotheses)
-    forces `ord_pairs` WITHOUT a `v ≠ w` guard, and `SELF_PAIR_EMPTY_VV`
-    (no hypotheses, proof witnesses `vv (SUC x)` against `EE v E`) forces
-    the `EE v E = ∅` (isolated-vertex) reading of `self_pairs`.
-  - `cstab` is copied as `cstabP13` (NEEDS LocalAuto1); `h0`/`sol0`/
-    `setSum`/`ballAnnulus`/`wedgeGe` come from PackingAuto2 (importable);
-    `dihV` from Kepler.Geom.LuneVolume; `azim`/`Collinear` from Kepler.Geom.
-  - The recurring SCS-block hypothesis
-    `scs_k_v39 s = k /\ IMAGE vv (:num) = V /\ ... /\ is_scs_v39 s /\
-    ~(k <= 3) /\ BBs_v39 s vv` is kept conjunct-by-conjunct, with the
-    structure projection `s.k` for `scs_k_v39 s`.
-
-DISCHARGES: nothing yet; the `sorry` bodies are the registry (same
-convention as LocalAuto1's `*_concl` items).
-FILL ROUND (2026-09-19): 47 -> 43 sorries.  Proved `EE_SYM_0_p13` and
-`SUM_PAIR_SYM_0_p13` (negation transports two-point sets / the neg-pair
-involution reindexes `setSum`), `COLLINEAR_SYM_0_p13` +
-`COLLINEAR_POINT_SYM_0_p13` (`collinear_iff_of_mem` with negated anchors).
-FIDELITY-FIX 2026-09-17: `POINT_IN_AFF_LT_SYM_0_p13` hypothesis restored to
-the HOL `DISJOINT {vec 0,v1} {w2}` (YXIONXL2.hl:1324; the earlier port's
-`Disjoint {v1} {w2}` admitted the `w2 = 0` counterexample) — statement
-fixed, then PROVED with the HOL witnesses `&2, &0, --&1` (src:1330-1332);
-ledger 43 -> 40 tactic-sorries.
+  LocalAuto13: port of `scripts/local/YXIONXL2.hl` (Flyspeck "Local Fan"
+  HOL provenance: YXIONXL2.hl, scripts/local/YXIONXL2.hl
 -/
 
 import Kepler.Text.Fan
@@ -109,55 +52,9 @@ def selfPairsP13 (E : Set (Set V3)) (V : Set V3) : Set (V3 × V3) :=
 def dartsOfHypP13 (E : Set (Set V3)) (V : Set V3) : Set (V3 × V3) :=
   ordPairsP13 E ∪ selfPairsP13 E V
 
-/-- NEEDS-VERIFY: HOL `azim_cycle` (wrgcvdr_cizmrrh.hl): the fan-successor
-choice with junk `u` when `u` is not a neighbour, and on a singleton
-neighbourhood. -/
-noncomputable def azimCycleP13 (Ev : Set V3) (x v u : V3) : V3 :=
-  if u ∉ Ev then u
-  else if Ev = {u} then u
-  else
-    Classical.epsilon fun w => w ∈ Ev ∧ w ≠ u ∧
-      ∀ w1 ∈ Ev, w1 ≠ u → azim x v u w ≤ azim x v u w1
-
-/-- NEEDS-VERIFY: HOL `ivs_azim_cycle` (wrgcvdr_cizmrrh.hl): the inverse
-fan-successor choice. -/
-noncomputable def ivsAzimCycleP13 (Ev : Set V3) (x v u : V3) : V3 :=
-  Classical.epsilon fun w => azimCycleP13 Ev x v w = u
-
-/-- NEEDS-VERIFY: HOL `ff_of_hyp` (Hypermap.hl): the face map
-`(v,w) ↦ (v, azim_cycle (EE v E) x v w)` on darts, junk identity off the
-dart set. -/
-noncomputable def ffOfHypP13 (x : V3) (V : Set V3) (E : Set (Set V3))
-    (d : V3 × V3) : V3 × V3 :=
-  if d ∈ dartsOfHypP13 E V then (d.1, azimCycleP13 (eeP13 d.1 E) x d.1 d.2)
-  else d
-
-/-- NEEDS-VERIFY: HOL `nn_of_hyp` (Hypermap.hl): the node map
-`(v,w) ↦ (ivs_azim_cycle (EE w E) x w v, w)` on darts. -/
-noncomputable def nnOfHypP13 (x : V3) (V : Set V3) (E : Set (Set V3))
-    (d : V3 × V3) : V3 × V3 :=
-  if d ∈ dartsOfHypP13 E V then (ivsAzimCycleP13 (eeP13 d.2 E) x d.2 d.1, d.2)
-  else d
-
-/-- NEEDS-VERIFY: HOL `ee_of_hyp` (Hypermap.hl): the edge map
-`(v,w) ↦ (w, azim_cycle (EE w E) x w v)` on darts. -/
-noncomputable def eeOfHypP13 (x : V3) (V : Set V3) (E : Set (Set V3))
-    (d : V3 × V3) : V3 × V3 :=
-  if d ∈ dartsOfHypP13 E V then (d.2, azimCycleP13 (eeP13 d.2 E) x d.2 d.1)
-  else d
-
-/-- HOL `face (hypermap (HYP (x,V,E))) d`: the `ff` orbit
-(Hypermap.lean `orbitMap` convention). -/
-def hypFaceP13 (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
-    Set (V3 × V3) := {y | ∃ n : ℕ, (ffOfHypP13 x V E)^[n] d = y}
-
 -- NEEDS: LocalAuto1 `rho_fun` (appendix.hl:80).
-noncomputable def rhoFunP13 (y : ℝ) : ℝ :=
-  1 + (1 / (2 * h0 - 2)) * (1 / Real.pi) * sol0 * (y - 2)
 
 -- NEEDS: LocalAuto1 `rho` (sphere.hl local copy).
-noncomputable def rhoP13 (y : ℝ) : ℝ :=
-  1 + (y - 2) * (sol0 / Real.pi) / (2 * h0 - 2)
 
 -- NEEDS: LocalAuto1 `azim_in_fan` (localization.hl:74).
 noncomputable def azimInFanP13 (e : V3 × V3) (E : Set (Set V3)) : ℝ :=
@@ -178,15 +75,8 @@ def ConvexLocalFanP13 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)) : Pr
   localFanP13 V E FF ∧ ∀ x ∈ FF, azimInFanP13 x E ≤ Real.pi ∧ V ⊆ wedgeInFanGeP13 x E
 
 -- NEEDS: LocalAuto1 `tau_fun` (appendix.hl:96).
-noncomputable def tauFunP13 (V : Set V3) (E : Set (Set V3)) (f : Set (V3 × V3)) :
-    ℝ :=
-  setSum f (fun e => rhoFunP13 (norm e.1) * azimInFanP13 e E) -
-    (Real.pi + sol0) * ((f.ncard - 2 : ℕ) : ℝ)
 
 -- NEEDS: LocalAuto1 `tau3` (appendix.hl:98).
-noncomputable def tau3P13 (v1 v2 v3 : V3) : ℝ :=
-  rhoP13 (norm v1) * dihV 0 v1 v2 v3 + rhoP13 (norm v2) * dihV 0 v2 v3 v1 +
-    rhoP13 (norm v3) * dihV 0 v3 v1 v2 - (Real.pi + sol0)
 
 -- NEEDS: LocalAuto1 `ScsV39` record (appendix.hl:216-228, the 10-tuple
 -- `(k,d,a,alpha,beta,b,J,lo,hi,str)` under `new_type_definition`).
@@ -235,9 +125,6 @@ def unadornedV39P13 (s : ScsV39P13) : Prop :=
     s.str = (fun _ => False : ℕ → Prop) ∧ s.a = s.am ∧ s.b = s.bm
 
 -- NEEDS: LocalAuto1 `mk_unadorned_v39` (appendix.hl:448).
-def mkUnadornedV39P13 (k : ℕ) (d : ℝ) (a b : ℕ → ℕ → ℝ) : ScsV39P13 :=
-  ScsV39P13.mk k d a a b b (fun _ _ => False) (fun _ => False : ℕ → Prop)
-    (fun _ => False : ℕ → Prop) (fun _ => False : ℕ → Prop)
 
 -- NEEDS: LocalAuto1 `is_ear_v39` (appendix.hl:408).
 def isEarV39P13 (s : ScsV39P13) : Prop :=
@@ -256,81 +143,32 @@ def BBsV39P13 (s : ScsV39P13) (vv : ℕ → V3) : Prop :=
     (Set.range fun i => {vv i, vv (i + 1)}) (Set.range fun i => (vv i, vv (i + 1))))
 
 -- NEEDS: LocalAuto1 `dsv_v39` (appendix.hl:427).
-noncomputable def dsvV39P13 (s : ScsV39P13) (vv : ℕ → V3) : ℝ :=
-  s.d + 0.1 * (if isEarV39P13 s then 1 else -1) *
-    setSum {i | i < s.k ∧ s.J i (i + 1)}
-      (fun i => cstabP13 - dist (vv i) (vv (i + 1)))
 
 -- NEEDS: LocalAuto1 `taustar_v39` (appendix.hl:441).
-noncomputable def taustarV39P13 (s : ScsV39P13) (vv : ℕ → V3) : ℝ :=
-  if s.k ≤ 3 then tau3P13 (vv 0) (vv 1) (vv 2) - dsvV39P13 s vv
-  else
-    tauFunP13 (Set.range vv) (Set.range fun i => {vv i, vv (i + 1)})
-      (Set.range fun i => (vv i, vv (i + 1))) - dsvV39P13 s vv
 
 -- NEEDS: LocalAuto1 `min_num` (LEAST via choice; junk on `∅`).
-noncomputable def minNumP13 (S : Set ℕ) : ℕ :=
-  Classical.epsilon fun n => n ∈ S ∧ ∀ m ∈ S, n ≤ m
 
 -- NEEDS: LocalAuto1 `BBprime_v39` (appendix.hl:656).
-def BBprimeV39P13 (s : ScsV39P13) : Set (ℕ → V3) :=
-  {vv | BBsV39P13 s vv ∧
-    (∀ ww, BBsV39P13 s ww → taustarV39P13 s vv ≤ taustarV39P13 s ww) ∧
-    taustarV39P13 s vv < 0}
 
 -- NEEDS: LocalAuto1 `BBindex_v39` (appendix.hl:659).
-noncomputable def BBindexV39P13 (s : ScsV39P13) (vv : ℕ → V3) : ℕ :=
-  {i | i < s.k ∧ s.a i (i + 1) = dist (vv i) (vv (i + 1))}.ncard
 
 -- NEEDS: LocalAuto1 `BBindex_min_v39` (appendix.hl:662).
-noncomputable def BBindexMinV39P13 (s : ScsV39P13) : ℕ :=
-  minNumP13 (BBindexV39P13 s '' BBprimeV39P13 s)
 
 -- NEEDS: LocalAuto1 `BBprime2_v39` (appendix.hl:665).
-def BBprime2V39P13 (s : ScsV39P13) : Set (ℕ → V3) :=
-  {vv | vv ∈ BBprimeV39P13 s ∧ BBindexV39P13 s vv = BBindexMinV39P13 s}
 
 -- NEEDS: LocalAuto1 `MMs_v39` (appendix.hl:668).
-def MMsV39P13 (s : ScsV39P13) : Set (ℕ → V3) :=
-  {vv | vv ∈ BBprime2V39P13 s ∧
-    (∀ i, s.str i → azim 0 (vv i) (vv (i + 1)) (vv (i + (s.k - 1))) = Real.pi) ∧
-    (∀ i, s.lo i → norm (vv i) = 2) ∧
-    (∀ i, s.hi i → norm (vv i) = 2 * h0) ∧
-    (∀ i j, s.am i j ≤ dist (vv i) (vv j)) ∧
-    (∀ i j, dist (vv i) (vv j) ≤ s.bm i j)}
 
 -- NEEDS: LocalAuto1 `scs_arrow_v39` (appendix.hl:804).
-def scsArrowV39P13 (S1 S2 : Set ScsV39P13) : Prop :=
-  (∀ s ∈ S2, isScsV39P13 s) ∧
-    ((∀ s ∈ S1, MMsV39P13 s = ∅) ∨ ∃ s ∈ S2, MMsV39P13 s ≠ ∅)
 
 -- NEEDS: LocalAuto1 `psort` (appendix.hl:455).
-noncomputable def psortP13 (k : ℕ) (u : ℕ × ℕ) : ℕ × ℕ :=
-  if u.1 % k ≤ u.2 % k then (u.1 % k, u.2 % k) else (u.2 % k, u.1 % k)
 
 -- NEEDS: LocalAuto1 `override` (appendix.hl:479).
-noncomputable def overrideP13 (a : ℕ → ℕ → ℝ) (k : ℕ) (u : ℕ × ℕ) (d : ℝ)
-    (i j : ℕ) : ℝ :=
-  if psortP13 k u = psortP13 k (i, j) then d else a i j
 
 -- NEEDS: LocalAuto1 `restriction_cs1_v39` (appendix.hl:723).
-noncomputable def restrictionCs1V39P13 (s : ScsV39P13) (p q : ℕ) (c : ℝ) : ScsV39P13 :=
-  let b1 := overrideP13 s.b s.k (p, q) c
-  let bm := if c < s.bm p q then overrideP13 s.bm s.k (p, q) c else s.bm
-  ScsV39P13.mk s.k s.d s.a s.am bm b1 s.J s.lo s.hi s.str
 
 -- NEEDS: LocalAuto1 `restriction_cs2_v39` (appendix.hl:730).
-noncomputable def restrictionCs2V39P13 (s : ScsV39P13) (p q : ℕ) (c : ℝ) : ScsV39P13 :=
-  let a1 := overrideP13 s.a s.k (p, q) c
-  let am := if s.am p q < c then overrideP13 s.am s.k (p, q) c else s.am
-  ScsV39P13.mk s.k s.d a1 am s.bm s.b s.J s.lo s.hi s.str
 
 -- NEEDS: LocalAuto1 `subdiv_v39` (appendix.hl:737).
-noncomputable def subdivV39P13 (s : ScsV39P13) (p q : ℕ) (c : ℝ) : List ScsV39P13 :=
-  if c ≤ s.a p q then [s]
-  else if c ≤ s.am p q then [restrictionCs2V39P13 s p q c]
-  else if c < s.bm p q then [restrictionCs1V39P13 s p q c, restrictionCs2V39P13 s p q c]
-  else if c < s.b p q then [restrictionCs1V39P13 s p q c] else [s]
 
 -- NEEDS: LocalAuto1 `scs_opp_v39` (appendix.hl:763).
 def scsOppV39P13 (s : ScsV39P13) : ScsV39P13 :=

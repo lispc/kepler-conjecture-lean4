@@ -1377,12 +1377,6 @@ theorem cc_4_UL (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ
     rw [ccCell, hk4, hd4, LIST_OF_CC_UH hs hp hl', e0, e1, e2, h3d]
   · exact absurd hbad hsuc
 
-/-- HOL `EDGEX_PAIR`. -/
-theorem EDGEX_PAIR (V : Set V3) (X : Set V3) (e : Set V3) (he : e ∈ edgeX V X) :
-    ∃ u v : V3, e = {u, v} ∧ u ≠ v := by
-  obtain ⟨u, v, huv, _, _, huvne⟩ := he
-  exact ⟨u, v, huv, huvne⟩
-
 /-- 私件（mcell3 波 2026-10-12）：`voronoiNondg` 长度差矛盾（PA20 `p20k_vn_contra`
 的本文件私拷——上游 private 不可见，查重后无公开同件；affDim 恒等式 `omega` 收口，
 自含完整证明）。 -/
@@ -1394,134 +1388,6 @@ private theorem p25m_vn_contra {V : Set V3} {ul vm : List V3}
   simp only [voronoiList] at e1 e2
   rw [hset, hlen] at e1
   omega
-
-/-- HOL `MCELL4_EDGE_EXPLICIT`. -/
-theorem MCELL4_EDGE_EXPLICIT (V : Set V3) (u0 u1 u2 u3 : V3) (hp : Packing V)
-    (hs : saturated V) (hn : ¬ nullSet (mcell4 V [u0, u1, u2, u3]))
-    (hb : barV V 3 [u0, u1, u2, u3]) :
-    edgeX V (mcell4 V [u0, u1, u2, u3]) =
-      {{u0, u1}, {u0, u2}, {u0, u3}, {u1, u2}, {u1, u3}, {u2, u3}} := by
-  -- MCELL3_EDGE_EXPLICIT 的 4 点版：`p25m_vn_contra` 给出六对茎点两两不等，
-  -- `HDTFNFZ`+`LEPJBDJ`(k=4) 把 VX 钉死为见证四元组，`edgeX` 十六案鸽笼枚举。
-  have hv0 : voronoiNondg V [u0] := hb.2 [u0] ⟨⟨[u1, u2, u3], rfl⟩, by simp⟩
-  have hv1 : voronoiNondg V [u0, u1] := hb.2 [u0, u1] ⟨⟨[u2, u3], rfl⟩, by simp⟩
-  have hv2 : voronoiNondg V [u0, u1, u2] := hb.2 [u0, u1, u2] ⟨⟨[u3], rfl⟩, by simp⟩
-  have hv3 : voronoiNondg V [u0, u1, u2, u3] := hb.2 _ ⟨⟨[], rfl⟩, by simp⟩
-  have hdd : u0 ≠ u1 ∧ u0 ≠ u2 ∧ u0 ≠ u3 ∧ u1 ≠ u2 ∧ u1 ≠ u3 ∧ u2 ≠ u3 := by
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-    · intro h
-      refine p25m_vn_contra hv1 hv0 ?_ ?_
-      · rw [← h]; ext z; simp only [setOfList, List.mem_cons, Set.mem_setOf_eq]; tauto
-      · simp
-    · intro h
-      refine p25m_vn_contra hv2 hv1 ?_ ?_
-      · rw [← h]; ext z; simp only [setOfList, List.mem_cons, Set.mem_setOf_eq]; tauto
-      · simp
-    · intro h
-      refine p25m_vn_contra hv3 hv2 ?_ ?_
-      · rw [← h]; ext z; simp only [setOfList, List.mem_cons, Set.mem_setOf_eq]; tauto
-      · simp
-    · intro h
-      refine p25m_vn_contra hv2 hv1 ?_ ?_
-      · rw [← h]; ext z; simp only [setOfList, List.mem_cons, Set.mem_setOf_eq]; tauto
-      · simp
-    · intro h
-      refine p25m_vn_contra hv3 hv2 ?_ ?_
-      · rw [← h]; ext z; simp only [setOfList, List.mem_cons, Set.mem_setOf_eq]; tauto
-      · simp
-    · intro h
-      refine p25m_vn_contra hv3 hv2 ?_ ?_
-      · rw [← h]; ext z; simp only [setOfList, List.mem_cons, Set.mem_setOf_eq]; tauto
-      · simp
-  have hne : mcell4 V [u0, u1, u2, u3] ≠ ∅ := by
-    intro h0
-    apply hn
-    rw [h0]
-    exact measure_empty
-  have hVX : VX V (mcell4 V [u0, u1, u2, u3])
-      = setOfList (truncateSimplex 3 [u0, u1, u2, u3]) := by
-    have h1 : VX V (mcell4 V [u0, u1, u2, u3])
-        = V ∩ mcell4 V [u0, u1, u2, u3] :=
-      HDTFNFZ (v := u0) (k := 4) hs hp hb rfl hn
-    rw [h1, show mcell4 V [u0, u1, u2, u3] = mcell 4 V [u0, u1, u2, u3] from rfl,
-      LEPJBDJ V [u0, u1, u2, u3] 4 hs hp hb (by omega) (by omega) hne]
-  have htr : setOfList (truncateSimplex 3 [u0, u1, u2, u3])
-      = ({u0, u1, u2, u3} : Set V3) := by
-    rw [TRUNCATE_SIMPLEX_EXPLICIT_3 u0 u1 u2 u3]
-    ext z
-    simp only [setOfList, Set.mem_setOf_eq, List.mem_cons, List.not_mem_nil,
-      Set.mem_insert_iff, Set.mem_singleton_iff]
-    tauto
-  have hVX4 : ∀ z : V3, z ∈ VX V (mcell4 V [u0, u1, u2, u3]) ↔
-      z ∈ ({u0, u1, u2, u3} : Set V3) := by
-    intro z
-    rw [hVX, htr]
-  have pEq : ∀ (p q : V3), ({p, q} : Set V3) = {q, p} := by
-    intro p q
-    ext z
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-    tauto
-  have key : ∀ p q : V3, p ∈ ({u0, u1, u2, u3} : Set V3) →
-      q ∈ ({u0, u1, u2, u3} : Set V3) → p ≠ q →
-      ({p, q} : Set V3) = ({u0, u1} : Set V3) ∨ ({p, q} : Set V3) = {u0, u2} ∨
-        ({p, q} : Set V3) = {u0, u3} ∨ ({p, q} : Set V3) = {u1, u2} ∨
-          ({p, q} : Set V3) = {u1, u3} ∨ ({p, q} : Set V3) = {u2, u3} := by
-    intro p q hp hq hpq
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp hq
-    rcases hp with ha | ha | ha | ha <;> rcases hq with hb | hb | hb | hb
-    · exact absurd (ha.trans hb.symm) hpq
-    · rw [ha, hb]; exact Or.inl rfl
-    · rw [ha, hb]; exact Or.inr (Or.inl rfl)
-    · rw [ha, hb]; exact Or.inr (Or.inr (Or.inl rfl))
-    · rw [ha, hb]; exact Or.inl (pEq u1 u0)
-    · exact absurd (ha.trans hb.symm) hpq
-    · rw [ha, hb]; exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
-    · rw [ha, hb]; exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
-    · rw [ha, hb]; exact Or.inr (Or.inl (pEq u2 u0))
-    · rw [ha, hb]; exact Or.inr (Or.inr (Or.inr (Or.inl (pEq u2 u1))))
-    · exact absurd (ha.trans hb.symm) hpq
-    · rw [ha, hb]; exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl))))
-    · rw [ha, hb]; exact Or.inr (Or.inr (Or.inl (pEq u3 u0)))
-    · rw [ha, hb]; exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (pEq u3 u1)))))
-    · rw [ha, hb]; exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (pEq u3 u2)))))
-    · exact absurd (ha.trans hb.symm) hpq
-  ext e
-  simp only [edgeX, Set.mem_setOf_eq]
-  constructor
-  · rintro ⟨a, b, rfl, ha, hbv, hab⟩
-    rcases key a b ((hVX4 a).mp ha) ((hVX4 b).mp hbv) hab with h | h | h | h | h | h
-    · simp only [h]; exact Set.mem_insert ({u0, u1} : Set V3) _
-    · simp only [h]
-      exact Set.mem_insert_of_mem (y := ({u0, u1} : Set V3))
-        (Set.mem_insert ({u0, u2} : Set V3) _)
-    · simp only [h]
-      exact Set.mem_insert_of_mem (y := ({u0, u1} : Set V3))
-        (Set.mem_insert_of_mem (y := ({u0, u2} : Set V3))
-          (Set.mem_insert ({u0, u3} : Set V3) _))
-    · simp only [h]
-      exact Set.mem_insert_of_mem (y := ({u0, u1} : Set V3))
-        (Set.mem_insert_of_mem (y := ({u0, u2} : Set V3))
-          (Set.mem_insert_of_mem (y := ({u0, u3} : Set V3))
-            (Set.mem_insert ({u1, u2} : Set V3) _)))
-    · simp only [h]
-      exact Set.mem_insert_of_mem (y := ({u0, u1} : Set V3))
-        (Set.mem_insert_of_mem (y := ({u0, u2} : Set V3))
-          (Set.mem_insert_of_mem (y := ({u0, u3} : Set V3))
-            (Set.mem_insert_of_mem (y := ({u1, u2} : Set V3))
-              (Set.mem_insert ({u1, u3} : Set V3) _))))
-    · simp [h]
-  · rintro (rfl | rfl | rfl | rfl | h6)
-    · exact ⟨u0, u1, rfl, (hVX4 u0).mpr (by simp), (hVX4 u1).mpr (by simp), hdd.1⟩
-    · exact ⟨u0, u2, rfl, (hVX4 u0).mpr (by simp), (hVX4 u2).mpr (by simp), hdd.2.1⟩
-    · exact ⟨u0, u3, rfl, (hVX4 u0).mpr (by simp), (hVX4 u3).mpr (by simp), hdd.2.2.1⟩
-    · exact ⟨u1, u2, rfl, (hVX4 u1).mpr (by simp), (hVX4 u2).mpr (by simp), hdd.2.2.2.1⟩
-    · rcases Set.mem_insert_iff.mp h6 with h6' | h6'
-      · subst h6'
-        exact ⟨u1, u3, rfl, (hVX4 u1).mpr (by simp), (hVX4 u3).mpr (by simp),
-          hdd.2.2.2.2.1⟩
-      · subst h6'
-        exact ⟨u2, u3, rfl, (hVX4 u2).mpr (by simp), (hVX4 u3).mpr (by simp),
-          hdd.2.2.2.2.2⟩
 
 /-- 私件（M4 波 2026-10-13，零债）：共面集的凸包 Haar 零测——包 ⊆ 仿射包 ⊆
 三点仿射平面（`affineSpan_mono`），后者 `p25_affineSpan_three_ne_top` 给非全空间，
@@ -1897,21 +1763,6 @@ private theorem p25w3_betaBumpV1_cc4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f :
             g ∈ subcriticalEdgeX V (ccCell V [u0, u1, f i])) :=
       fun hK => hS (key.mp hK)
     rw [if_neg hK, if_neg hS]
-
-/-- HOL `CC_4_BETA_BUMP_EXPLICIT`. -/
-theorem CC_4_BETA_BUMP_EXPLICIT (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n)
-    (h4 : cc_4 V u0 u1 f i) (hcey : criticalEdgeY (dist u0 u1))
-    (hcey' : criticalEdgeY (dist (f i) (f (i + 1))))
-    (hd1 : dist u0 (f i) < 2 * hminus) (hd2 : dist u0 (f (i + 1)) < 2 * hminus)
-    (hd3 : dist u1 (f i) < 2 * hminus) (hd4 : dist u1 (f (i + 1)) < 2 * hminus) :
-    betaBumpV1 V {u0, u1} (ccCell V [u0, u1, f i]) =
-      bump (dist u0 u1 / 2) - bump (dist (f i) (f (i + 1)) / 2) := by
-  -- poolc-w3 W1 真证（2026-10-27）：`p25w3_betaBumpV1_cc4` 定义性展开后
-  -- 六重合取全部在库（hcey/hcey' 为假设，四跨边距离 < 2·hminus 即非临界）。
-  rw [p25w3_betaBumpV1_cc4 V u0 u1 w0 n f i hp hs hr hnc hn h4]
-  exact if_pos ⟨hcey, hcey', hd1, hd2, hd3, hd4⟩
 
 /-- HOL `CC_4_BETA_BUMP_0`. -/
 theorem CC_4_BETA_BUMP_0 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
@@ -4411,25 +4262,6 @@ private theorem p25w6_cc3_weight_wit (V : Set V3) (u0 u1 u2 : V3) (u3 : V3)
       if_neg (by intro hc; exact absurd hd2 (not_lt.mpr hc.1))]
   rw [hwt]
   norm_num
-
-/-- HOL `critical_weight1`. -/
-theorem critical_weight1 (V : Set V3) (u0 u1 u2 : V3)
-    (hcey : criticalEdgeY (dist u0 u1)) (hd1 : dist u0 u2 < 2 * hminus)
-    (hd2 : dist u1 u2 < 2 * hminus) (hk : ccKe V [u0, u1, u2] = 3)
-    (hp : Packing V) (hs : saturated V)
-    (hb : barV V 3 (ccUh V [u0, u1, u2])) (hl' : leaf V [u0, u1, u2])
-    (hnn : ¬ nullSet (ccCell V [u0, u1, u2])) :
-    criticalWeight V (ccCell V [u0, u1, u2]) = 1 := by
-  have hlist := LIST_OF_CC_UH (V := V) (ul := [u0, u1, u2]) hs hp hl'
-  obtain ⟨f0, f1, f2⟩ := EL_CC_UH (V := V) (ul := [u0, u1, u2]) hp hs hl'
-  have e0 : (ccUh V [u0, u1, u2]).getD 0 0 = u0 := by rw [f0]; rfl
-  have e1 : (ccUh V [u0, u1, u2]).getD 1 0 = u1 := by rw [f1]; rfl
-  have e2 : (ccUh V [u0, u1, u2]).getD 2 0 = u2 := by rw [f2]; rfl
-  have hcell : ccCell V [u0, u1, u2] = mcell 3 V (ccUh V [u0, u1, u2]) := by
-    unfold ccCell
-    rw [hk]
-  exact p25w6_cc3_weight_wit V u0 u1 u2 ((ccUh V [u0, u1, u2]).getD 3 0) hp hs hlist
-    e0 e1 e2 hb hcell hnn hcey hd1 hd2
 
 /-- HOL `critical_weight1a`. -/
 theorem critical_weight1a (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)

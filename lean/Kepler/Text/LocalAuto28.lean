@@ -1,63 +1,6 @@
 /-
-LocalAuto28 — port of `scripts/local/NUXCOEA.hl` (7741 ln; 1 def + 100
-theorems — the BBs/MMs annulus *deformation* bank of the appendix-to-Local-Fan
-chapter).  The file is organised as the source: a shared deformation substrate
-(`v3_defor_v4`/`v3_defor_v5`), the mod/annulus toolkit, the `MK` deformation
-family around the index `l` (using `w (l+k-1)` as the fixed neighbour), the
-`TWO_CASES` twins of the same family (using `w (SUC l)`), the local-fan
-deformation tower, and the terminal `NUXCOEA` / `*v2` registry twins.
-
-Encoding:
-- HOL `real^3` <-> `V3`; `norm v pow 2` <-> `norm v ^ 2`; `dist(x,y)` <->
-  `dist x y`; `SUC n` <-> `n + 1`; `w (l + k - 1)` kept verbatim.
-- `collinear {vec 0, a, b}` <-> `Collinear ℝ ({0, a, b} : Set V3)`;
-  `aff_gt {vec 0} {u, v}` <-> `affGt {0} {u, v}` (Kepler.Geom);
-  `azim (vec 0) u v w` <-> `azim 0 u v w` (4-point `azim`, Kepler.Geom).
-- scs accessors: `scs_k_v39 s` <-> `s.k`, `scs_a_v39` <-> `s.a`,
-  `scs_b_v39` <-> `s.b`, `scs_J_v39 s l i` <-> `s.J l i`, `scs_diag k l i` <->
-  `scsDiag k l i`; `is_scs_v39`/`MMs_v39`/`BBs_v39`/`BBprime_v39`/`taustar_v39`/
-  `dsv_v39` <-> `isScsV39`/`MMsV39`/`BBsV39`/`BBprimeV39`/`taustarV39`/`dsvV39`
-  (LocalAuto1); `ball_annulus`/`h0` <-> `ballAnnulus`/`h0` (PackingAuto2).
-- `v3_defor_v1 a v1 v2 x1 x2 x5 x6 x3` <-> `v3DeforV1_p17` (LocalAuto17,
-  EYYPQDW lane; `ups_x` <-> `upsX` (SphereKit canonical)).  `rho_node1` <-> `rhoNode1`,
-  `interior_angle1` <-> `interiorAngle1`, `deformation` <-> `Deformation`,
-  `lunar` <-> `Lunar`, `generic` <-> `Generic`, `convex_local_fan` <->
-  `ConvexLocalFan` (LocalAuto1).
-- `IMAGE w (:num)` <-> `Set.range w`; `IMAGE (\i. w i, w (SUC i)) (:num)` <->
-  `Set.range fun i => (w i, w (i + 1))`; `ITER i f x` <-> `f^[i] x`;
-  `@a. a, x IN FF` <-> `Classical.epsilon`, abbreviated `epPair_p28`;
-  `--e < t /\ t < e` <-> `-ε < t ∧ t < ε`.
-- `v3_defor_v4` (IMJXPHR.hl:87) is copied as `v3DeforV4_p28` — NEEDS: the
-  IMJXPHR lane (same wave, LocalAuto29+) should delete this copy and import.
-- The composed registry twins `NUXCOEA`/`NUXCOEAv2`/`IMJXPHRv2`/`ODXLSTCv2`
-  are `mk_imp(ZLZTHIC_concl, mk_imp (MHAEYJN_concl, _concl))`; the two
-  antecedents are carried as the hypothesis arguments `ZLZTHIC_concl` /
-  `MHAEYJN_concl` (LocalAuto1 statements).  DISCHARGES: proving the local
-  giants below discharges those registry `sorry`s.  `IMJXPHR_concl`
-  (IMJXPHR.hl:9682) and `ODXLSTCv2_concl` (ODXLSTC.hl:1695) are restated
-  verbatim (their owners are same-wave LocalAuto29-33; not imported).
-- `check_completeness_claimA_concl` is commented out in the source
-  (NUXCOEA.hl:7735) and is not ported.
-- No `native_decide`; the proved items are mechanical (mod arithmetic,
-  annulus membership, definitional unfolding of `v3_defor_v5`, continuity
-  lift).  The deformation/fan giants are `sorry` (skeleton-first).
-- FILL ROUND (2026-09): 76 -> 63 sorries.  Proved: `W_IN_BB_FUN_EQ`
-  (quasi-injectivity via is_scs diag >= 2), the continuity/openness pair
-  `EXISTS_SMALL_{LE,LT}_CONST_ADD` (via a `_p28` fill kit: local copies of
-  LA17's private cross3/upsX bridges + the deformation identities
-  `deforEval_p28` (`norm^2 = X3`, `norm(deform + v1)^2 = x2`) and
-  `deforId_p28` (`deform(x5) + v1 = v2`, shimming the sorried IMJXPHR-lane
-  `V3_DEFOR_ID`/`EYYPQDW_NORM*`)), the annulus membership
-  `DEFORMATION_MK_DEFOR_IN_BALL_ANNULUS`, the NOT_IN_V quartet + COM/EQ
-  folds (sitting on the sorried LA34 `HYPER_MM_COLLINEAR(_TWO_CASES)`
-  blockers), `DIST_V3_DEFOR_EDGE_SUC`, `EYYPQDW_V3_DEFOR_INCREASING_IN_ANGLE`
-  (norm design), and the MK `V3_DEFOR_EQ_IN_FF_{MK,MK_SYM}` quartet
-  (quasi-injectivity + residue arithmetic).  Fill-kit helpers are `private`.
-- KNOWN MIS-PORTS (unprovable as stated, left `sorry` + NEEDS note):
-  `V3_DEFOR_EQ_IN_FF_SUB_MK` and `V3_DEFOR_EQ_IN_FF_SUC_MK_SYM_TWO_CASES`
-  use the INCOMING epsilon (`epPair_p28`) where HOL's statement uses the
-  OUTGOING one (`rhoNode1`-style); the incoming sets are singletons different
-  from `deform`.
+  LocalAuto28 — port of `scripts/local/NUXCOEA.hl` (7741 ln; 1 def + 100
+  HOL provenance: IMJXPHR.hl, NUXCOEA.hl, ODXLSTC.hl, scripts/local/NUXCOEA.hl
 -/
 
 import Kepler.Text.LocalAuto1
@@ -456,7 +399,7 @@ private theorem upsX_pos_p28 (v1 v2 : V3) (x1 x2 x6 : ℝ)
         (by rw [abs_mul_abs_self]; exact hD)
     have hinner : ‖inner ℝ v1 v2‖ = ‖v1‖ * ‖v2‖ := by
       rw [inner_eq_dot, Real.norm_eq_abs]; exact habs
-    rcases ((norm_inner_eq_norm_tfae ℝ v1 v2).out 1 3).mp hinner with h0 | ⟨c, hc⟩
+    rcases ((norm_inner_eq_norm_tfae ℝ v1 v2).out 0 2).mp hinner with h0 | ⟨c, hc⟩
     · exact absurd h0 hv1
     · exact collinear3_iff_smul (v := (0:V3)) (w := v1) (w1 := v2) hv1 |>.mpr
         ⟨c, by simpa using hc⟩
@@ -1796,13 +1739,6 @@ theorem DEFORMATION_V3_DEFOR_NOT_IN_V_COM_EQ_MK_p28 (s : ScsV39) (w : ℕ → V3
   rw [con, dist_self] at hd
   exact lt_irrefl (0:ℝ) hd
 
-/-- Dot product against a scalar multiple (right slot). -/
-private theorem w5cD6_dot_smul_right_p28 (u x : V3) (c : ℝ) :
-    (u ⬝ᵥ (c • x)) = c * (u ⬝ᵥ x) := by
-  show (u : Fin 3 → ℝ) ⬝ᵥ ((c • x : V3) : Fin 3 → ℝ)
-    = c * ((u : Fin 3 → ℝ) ⬝ᵥ (x : Fin 3 → ℝ))
-  rw [WithLp.ofLp_smul, dotProduct_smul, smul_eq_mul]
-
 /-- W6 (a) ingredient: three points on the line span{x} are collinear with 0. -/
 private theorem w5cD6_collinear3_zero_of_eq_smul_p28 {u v x : V3} {c d : ℝ}
     (hu : u = c • x) (hv : v = d • x) : Collinear3 0 u v := by
@@ -1866,7 +1802,6 @@ private theorem w5cD6_indep_of_not_collinear3_p28 {u v : V3} (hnc : ¬ Collinear
             ring
     exact hnc (w5cD6_collinear3_zero_of_eq_smul_p28 (u := u) (v := v) (x := v)
       (c := -(b / a)) (d := 1) hu' (by simp))
-
 
 
 /-- W6 (a): `x = r • u + s • v` with `r, s > 0` and `0, u, v` non-collinear
@@ -4139,7 +4074,7 @@ theorem DEFORMATION_LUNAR_AFFINE_HULL_MK_p28 (s : ScsV39) (k : ℕ) (w : ℕ →
     · exact hmem_w'
   have hgoal : (Submodule.span ℝ ({v, w1, v2} : Set V3) : Set V3)
       = (affineSpan ℝ ({0, v, w1, v2} : Set V3) : Set V3) := by
-    simpa using (affineSpan_insert_zero (k := ℝ) (V := V3) ({v, w1, v2} : Set V3))
+    simpa using (affineSpan_insert_zero (k := ℝ) (V := V3) ({v, w1, v2} : Set V3)).symm
   rw [← SetLike.mem_coe, ← hgoal]
   exact SetLike.mem_coe.mpr hspan'
 
@@ -6750,7 +6685,7 @@ theorem DEFORMATION_LUNAR_AFFINE_HULL_MK_TWO_CASES_p28 (s : ScsV39) (k : ℕ) (w
     · exact hmem_w'
   have hgoal : (Submodule.span ℝ ({v, w1, v2} : Set V3) : Set V3)
       = (affineSpan ℝ ({0, v, w1, v2} : Set V3) : Set V3) := by
-    simpa using (affineSpan_insert_zero (k := ℝ) (V := V3) ({v, w1, v2} : Set V3))
+    simpa using (affineSpan_insert_zero (k := ℝ) (V := V3) ({v, w1, v2} : Set V3)).symm
   rw [← SetLike.mem_coe, ← hgoal]
   exact SetLike.mem_coe.mpr hspan'
 

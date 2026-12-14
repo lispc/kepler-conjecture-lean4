@@ -570,11 +570,6 @@ theorem edgeMapTl_of_notMem {d : V3 × V3} (hd : d ∉ dart1OfFan V E) :
   simp only [hypermapOfFanTl, hypermapOfFan, extendPerm, Equiv.ofBijective_apply]
   exact if_neg (fun hmem => hd (by simpa using hmem))
 
-theorem nodeMapTl_of_notMem {d : V3 × V3} (hd : d ∉ dart1OfFan V E) :
-    (hypermapOfFanTl V E hfan).nodeMap d = d := by
-  simp only [hypermapOfFanTl, hypermapOfFan, extendPerm, Equiv.ofBijective_apply]
-  exact if_neg (fun hmem => hd (by simpa using hmem))
-
 /-- edge-轨道的显式形态：iterates 只在 `{d, eFanPair d}` 中取值。 -/
 theorem edgeMapTl_iterate (d : V3 × V3) (hd : d ∈ dart1OfFan V E) (k : ℕ) :
     (hypermapOfFanTl V E hfan).edgeMap^[k] d = d ∨
@@ -886,21 +881,6 @@ theorem perimSumFaceArc (V : Set V3) (E : Set (Set V3))
     exact ⟨(v, w), hw, rfl⟩
   conv_lhs => rw [perimFaceEqImageRhoNode1 V E f hloc hhedge]
   rw [perimSumImageInjOn hfinV hinj (fun d => arcV 0 d.1 d.2)]
-
-/-- HOL `fully_surrounded_perimeter_bound`（`lp_main_estimate-compiled.hl:1530-1543`，
-section PerimeterBound（fanV + f_surr，:1473-1477）finalized 形）。
-DISCHARGES：骨架占位；HOL 证明走 `lemma_face_representation` +
-`sum_face_rho_node1` + 极扇周长 `Polar_fan.FAN_PERIMETER`/`WSEWPCH` + 凸性
-（`f_surr_localization_convex_local`），依赖 Polar_fan / Local_lemmas 章。 -/
-theorem fully_surrounded_perimeter_bound (V : Set V3) (E : Set (Set V3))
-    (hfan : FAN 0 V E) (hsurr : FullySurrounded V E) :
-    PerimeterBound V E hfan := by
-  -- NEEDS（Lane G 侦察 2026-10-23）：卡具名桥——LocalAuto7（Polar_fan 移植）的
-  -- 周长 lane `WSEWPCH`/`FAN_PERIMETER`/`BGMIFTE` 均为 faithful sorry 陈述
-  -- （LocalAuto7.lean 周长 lane），且 Local_lemmas 章的
-  -- `f_surr_localization_convex_local`/`lemma_face_representation`/
-  -- `sum_face_rho_node1` 未移植。三桥齐备后按 HOL 五步机械装配。
-  sorry
 
 /-- HOL `NODE_TYPE_lemma`（`tame/tame_general.hl:488-495`，"Alternative form
 for type_of_node"）。DISCHARGES：骨架占位；HOL 证明经
@@ -2054,11 +2034,6 @@ private theorem wk_f_surr_tau3_eq_tauVEF (hfan : FAN 0 V E) (hfs : FullySurround
 end W2Kit
 
 
-
-
-
-
-
 /-! ### 3a. ineq_tauK_tauVEF_std 群（lp_main_estimate-compiled.hl，
 section MainEstimate（h_fan := lp_fan，:568-571）× FaceK（ineq := JEJTVGB_*_concl）
 × Std（E = ESTD V）的 finalized 形；K = 3,4,5,6。
@@ -2503,14 +2478,6 @@ theorem CDTETAT_lemma1 (p t : ℕ)
   all_goals first
     | (simp only [cdTetatPairs]; decide)
     | (exfalso; linarith)
-
-/-- 成对 `(P, T) ∈ cdTetatPairs` 的粗界（成员逐项消解；`List.mem_nil_iff`
-收尾后 `omega`）。 -/
-theorem cdTetatPairs_bound (P T : ℕ) (h : (P, T) ∈ cdTetatPairs) :
-    P ≤ 7 ∧ T ≤ 5 := by
-  simp only [cdTetatPairs, List.mem_cons, List.mem_nil_iff, false_or,
-    Prod.mk.injEq, or_false] at h
-  omega
 
 theorem cdTetatPairs_sum_le (P T : ℕ) (h : (P, T) ∈ cdTetatPairs) : P + T ≤ 7 := by
   simp only [cdTetatPairs, List.mem_cons, List.mem_nil_iff, false_or,
@@ -3977,66 +3944,6 @@ private theorem face_sum_snd_eq_fst (hfan : FAN 0 V E) {x : V3 × V3}
 
 /-! ### 轨道划分和（generic） -/
 
-private theorem setSum_setOfOrbits {α : Type*} [DecidableEq α] (D : Finset α)
-    (f : Equiv.Perm α) (hf : PermutesOn f D) (g : α → ℝ) :
-    setSum (setOfOrbits D f) (fun o => setSum o g) = setSum (↑D : Set α) g := by
-  classical
-  have hFO : (setOfOrbits D f).Finite := setOfOrbits_finite D f
-  set S : Finset (Set α) := hFO.toFinset with hSdef
-  have hmemS : ∀ o ∈ S, o ∈ setOfOrbits D f := by
-    intro o ho
-    exact (Set.Finite.mem_toFinset hFO).mp (Finset.mem_coe.mp ho)
-  have hdisj : (↑S : Set (Set α)).PairwiseDisjoint
-      (fun o : Set α => if h : o.Finite then h.toFinset else ∅) := by
-    intro o₁ h₁ o₂ h₂ hne
-    obtain ⟨x, hx, rfl⟩ := hmemS o₁ h₁
-    obtain ⟨y, hy, rfl⟩ := hmemS o₂ h₂
-    rcases orbitMap_disjoint_or_eq hf x y with hd | he
-    · refine Finset.disjoint_left.mpr ?_
-      intro a ha hab
-      simp only [dif_pos (orbitMap_finite hf x), dif_pos (orbitMap_finite hf y)] at ha hab
-      have hm : a ∈ (orbitMap f x ∩ orbitMap f y : Set α) :=
-        ⟨(Set.Finite.mem_toFinset (orbitMap_finite hf x)).mp ha,
-          (Set.Finite.mem_toFinset (orbitMap_finite hf y)).mp hab⟩
-      rw [hd] at hm
-      exact absurd hm (by simp)
-    · exact absurd he hne
-  have hinner : ∀ o ∈ S, setSum o g
-      = ∑ y ∈ (fun o : Set α => if h : o.Finite then h.toFinset else ∅) o, g y := by
-    intro o ho
-    obtain ⟨x, hx, rfl⟩ := hmemS o ho
-    rw [setSum, dif_pos (orbitMap_finite hf x)]
-    simp only [dif_pos (orbitMap_finite hf x)]
-  have huni : (S.biUnion (fun o : Set α => if h : o.Finite then h.toFinset else ∅) : Finset α)
-      = D := by
-    ext y
-    simp only [Finset.mem_biUnion]
-    constructor
-    · rintro ⟨o, ho, hyo⟩
-      obtain ⟨x, hx, rfl⟩ := hmemS o ho
-      simp only [dif_pos (orbitMap_finite hf x)] at hyo
-      have hyD : y ∈ (orbitMap f x : Set α) :=
-        (Set.Finite.mem_toFinset (orbitMap_finite hf x)).mp hyo
-      have hsub := orbitMap_subset_of_permutesOn hf hx hyD
-      simpa using hsub
-    · intro hy
-      refine ⟨orbitMap f y, ?_, ?_⟩
-      · rw [hSdef]
-        exact Set.Finite.mem_toFinset hFO |>.mpr ⟨y, by simpa using hy, rfl⟩
-      · simp only [dif_pos (orbitMap_finite hf y)]
-        exact (Set.Finite.mem_toFinset (orbitMap_finite hf y)).mpr
-          (pow_apply_mem_orbitMap f 0 y)
-  have hstep : ∑ o ∈ S,
-      ∑ y ∈ (fun o : Set α => if h : o.Finite then h.toFinset else ∅) o, g y
-      = ∑ y ∈ D, g y := by
-    rw [← huni]
-    exact (Finset.sum_biUnion (t := fun (o : Set α) => if h : o.Finite then h.toFinset else ∅)
-      (f := fun y => g y) hdisj).symm
-  have hD : Set.Finite.toFinset D.finite_toSet = D := by ext y; simp
-  rw [setSum, setSum, dif_pos hFO, dif_pos D.finite_toSet, hD, ← hSdef]
-  rw [Finset.sum_congr rfl (fun o ho => hinner o ho)]
-  exact hstep
-
 /-! ### SUM_IMAGE 双生 -/
 
 private theorem setSum_image_injOn {α β : Type*} [DecidableEq β] {s : Set α} (hs : s.Finite)
@@ -4123,197 +4030,9 @@ section NodeSum
 
 variable {V : Set V3} {E : Set (Set V3)}
 
-private theorem node_sum_azim (hfan : FAN 0 V E) {d : V3 × V3} (hd : d ∈ dart1OfFan V E) :
-    setSum ((hypermapOfFanTl V E hfan).node d) (fun y => azimDart V E y) = 2 * Real.pi := by
-  set H := hypermapOfFanTl V E hfan with hHdef
-  rcases Nat.lt_or_ge (setOfEdge d.1 V E).ncard 2 with h1 | h2
-  · -- card(soe d.1) ≤ 1：card = 1，node d = {d}，azimDart d = 2π
-    have hdm : d.2 ∈ setOfEdge d.1 V E := (FAN_in_setOfEdge 0 V E d.1 d.2 hfan hd).2.2.1
-    have hpos : 0 < (setOfEdge d.1 V E).ncard :=
-      Iff.mpr (Set.ncard_pos (hs := remark_finite_fan1 d.1 V E hfan.2.2.1.1)) ⟨d.2, hdm⟩
-    have hcard1 : (setOfEdge d.1 V E).ncard = 1 := by omega
-    obtain ⟨x, hx⟩ := Set.ncard_eq_one.mp hcard1
-    have hx2 : x = d.2 := by
-      have h2' : d.2 ∈ setOfEdge d.1 V E := hdm
-      rw [hx] at h2'
-      exact (Set.mem_singleton_iff.mp h2').symm
-    have hsoe : setOfEdge d.1 V E = {d.2} := by rw [hx, hx2]
-    have hnode : H.node d = {d} := by
-      rw [nodeTl_eq_image hfan hd, hsoe, Set.image_singleton]
-    have hncard1 : ¬ ((setOfEdge d.1 V E).ncard > 1) := by
-      rw [hsoe, Set.ncard_singleton]
-      simp
-    have hazim : azimDart V E d = 2 * Real.pi := by
-      show (if d.1 = d.2 then 2 * Real.pi
-        else if (setOfEdge d.1 V E).ncard > 1 then
-          azim 0 d.1 d.2 (sigmaFan 0 V E d.1 d.2)
-        else 2 * Real.pi) = 2 * Real.pi
-      rw [if_neg (edge_ne_of_fan hfan hd), if_neg hncard1]
-    rw [hnode, setSum, dif_pos (Set.finite_singleton d), Set.Finite.toFinset_singleton,
-      Finset.sum_singleton]
-    exact hazim
-  · -- card ≥ 2：σ-循环双射 + sum_azims_eq_2pi
-    have hne_u : setOfEdge d.1 V E ≠ {d.2} := by
-      intro he
-      rw [he, Set.ncard_singleton] at h2
-      omega
-    have hdE : {d.1, d.2} ∈ E := hd
-    have hfin : (H.node d).Finite := orbitMap_finite H.nodeMap_permutes d
-    have step1 : (∑ i ∈ Finset.range (setOfEdge d.1 V E).ncard,
-          azimDart V E (d.1, (sigmaFan 0 V E d.1)^[i] d.2))
-        = setSum (H.node d) (fun y => azimDart V E y) := by
-      rw [setSum, dif_pos hfin]
-      refine Finset.sum_bij (fun i _ => (d.1, (sigmaFan 0 V E d.1)^[i] d.2)) ?_ ?_ ?_ ?_
-      · intro i hi
-        have hmem : (d.1, (sigmaFan 0 V E d.1)^[i] d.2) ∈ H.node d := by
-          have h1' : H.nodeMap^[i] d = (d.1, (sigmaFan 0 V E d.1)^[i] d.2) :=
-            nodeMapTl_iterate hd i
-          rw [← h1']
-          exact pow_apply_mem_orbitMap H.nodeMap i d
-        exact (Set.Finite.mem_toFinset hfin).mpr hmem
-      · intro i hi j hj heq
-        have hin : i < (setOfEdge d.1 V E).ncard := Finset.mem_range.mp hi
-        have hjn : j < (setOfEdge d.1 V E).ncard := Finset.mem_range.mp hj
-        simp only [Prod.mk.injEq] at heq
-        rcases lt_trichotomy i j with hlt | heqi | hgt
-        · exact absurd heq.2.symm (cyclic_power_sigmaFan 0 V E hfan hdE j i hjn hlt)
-        · exact heqi
-        · exact absurd heq.2 (cyclic_power_sigmaFan 0 V E hfan hdE i j hin hgt)
-      · intro y hy
-        have hyn : y ∈ H.node d := (Set.Finite.mem_toFinset hfin).mp hy
-        simp only [Hypermap.node, orbitMap, Set.mem_setOf_eq] at hyn
-        obtain ⟨n, hn⟩ := hyn
-        rw [Equiv.Perm.coe_pow] at hn
-        rw [nodeMapTl_iterate hd n] at hn
-        have hsoe : (sigmaFan 0 V E d.1)^[n] d.2 ∈ setOfEdge d.1 V E :=
-          iterates_mem_setOfEdge hfan d.1 d.2
-            ((properties_of_setOfEdge_fan 0 V E d.1 d.2 hfan).mp hdE) n
-        obtain ⟨j, hj, hj_eq⟩ := iterates_mem_sigmaFan hfan hdE hsoe
-        refine ⟨j, Finset.mem_range.mpr hj, ?_⟩
-        rw [hj_eq]
-        exact hn
-      · intro i hi
-        rfl
-    have step2 : (∑ i ∈ Finset.range (setOfEdge d.1 V E).ncard,
-          azimDart V E (d.1, (sigmaFan 0 V E d.1)^[i] d.2))
-        = (∑ i ∈ Finset.range (setOfEdge d.1 V E).ncard, azimIfan 0 V E d.1 d.2 i) :=
-      Finset.sum_congr rfl (fun i hi =>
-        azimDart_iterate_eq hfan hdE (by omega) i (Finset.mem_range.mp hi))
-    calc setSum (H.node d) (fun y => azimDart V E y)
-        = ∑ i ∈ Finset.range (setOfEdge d.1 V E).ncard,
-            azimDart V E (d.1, (sigmaFan 0 V E d.1)^[i] d.2) := step1.symm
-      _ = ∑ i ∈ Finset.range (setOfEdge d.1 V E).ncard, azimIfan 0 V E d.1 d.2 i := step2
-      _ = 2 * Real.pi := sum_azims_eq_2pi hfan hdE hne_u
-
-/-- node 轨道上 azim·lmfun 的和 = 2π·lmfun(hDart d)（HRXEFDM_lemma1 的
-逐 node 核：node 轨道首分量恒定 + `node_sum_azim`）。 -/
-private theorem node_sum_azim_lmfun (hfan : FAN 0 V E) {d : V3 × V3} (hd : d ∈ dart1OfFan V E) :
-    setSum ((hypermapOfFanTl V E hfan).node d)
-        (fun y => azimDart V E y * lmfun (hDart_p2 y))
-      = 2 * Real.pi * lmfun (hDart_p2 d) := by
-  set H := hypermapOfFanTl V E hfan with hHdef
-  have hfin : (H.node d).Finite := orbitMap_finite H.nodeMap_permutes d
-  have hconst : ∀ y ∈ H.node d, lmfun (hDart_p2 y) = lmfun (hDart_p2 d) := by
-    intro y hy
-    rw [nodeTl_eq_image hfan hd] at hy
-    obtain ⟨q, hq, hyq⟩ := hy
-    have hy1 : y.1 = d.1 := by rw [← hyq]
-    show lmfun (‖y.1‖ / 2) = lmfun (‖d.1‖ / 2)
-    rw [hy1]
-  calc setSum (H.node d) (fun y => azimDart V E y * lmfun (hDart_p2 y))
-      = setSum (H.node d) (fun y => azimDart V E y * lmfun (hDart_p2 d)) := by
-        rw [setSum, setSum, dif_pos hfin, dif_pos hfin]
-        exact Finset.sum_congr rfl (fun y hy => by
-          rw [hconst y ((Set.Finite.mem_toFinset hfin).mp hy)])
-    _ = setSum (H.node d) (fun y => azimDart V E y) * lmfun (hDart_p2 d) := by
-        rw [setSum, setSum, dif_pos hfin, dif_pos hfin, Finset.sum_mul]
-    _ = 2 * Real.pi * lmfun (hDart_p2 d) := by rw [node_sum_azim hfan hd]
-
 end NodeSum
 
 /-! ### HRXEFDM_lemma1 与 CRTTXAT_lemma1 -/
-
-/-- HOL `HRXEFDM_lemma1`（`tame/HRXEFDM.hl:109-199`）：face 集上
-`azim_dart·lmfun(h_dart)` 的两层和 = `2π·scriptL V`。
-偏差注记：HOL `hypermap_of_fan` 的 dart 集含孤立 `(v,v)`，Lean 折算取
-`dart1OfFan`，孤立顶点由 `hns` 排除（contravening/fully_surrounded 消费者
-处自由：card(setOfEdge) ≥ 3 / dart_of_fan = dart1）。 -/
-theorem HRXEFDM_lemma1 (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
-    (hns : ∀ v ∈ V, (setOfEdge v V E).Nonempty) :
-    setSum (hypermapOfFanTl V E hfan).faceSet
-        (fun o => setSum o (fun x => azimDart V E x * lmfun (hDart_p2 x)))
-      = 2 * Real.pi * scriptL V := by
-  classical
-  set H := hypermapOfFanTl V E hfan with hHdef
-  have hVfin : V.Finite := hfan.2.2.1.1
-  have hex : ∀ v : V3, v ∈ V → ∃ w, (v, w) ∈ dart1OfFan V E := by
-    intro v hv
-    obtain ⟨w, hw⟩ := hns v hv
-    exact ⟨w, (properties_of_setOfEdge_fan 0 V E v w hfan).mpr hw⟩
-  set dd : V3 → V3 × V3 :=
-    fun v => if h : v ∈ V then (v, Classical.choose (hex v h)) else (v, v) with hdddef
-  have hdd : ∀ v : V3, v ∈ V → dd v ∈ dart1OfFan V E := by
-    intro v hv
-    simp only [hdddef, dif_pos hv]
-    exact Classical.choose_spec (hex v hv)
-  have hddfst : ∀ v : V3, v ∈ V → (dd v).1 = v := by
-    intro v hv
-    simp only [hdddef, dif_pos hv]
-  have himg : H.nodeSet = (fun v : V3 => H.node (dd v)) '' V := by
-    ext S
-    constructor
-    · intro hS
-      obtain ⟨d, hd, rfl⟩ := hS.out
-      have hvV : d.1 ∈ V := (FAN_in_setOfEdge 0 V E d.1 d.2 hfan (dartsTl_mem hd)).1
-      refine ⟨d.1, hvV, ?_⟩
-      show H.node (dd d.1) = H.node d
-      rw [nodeTl_eq_image hfan (dartsTl_mem hd), nodeTl_eq_image hfan (hdd d.1 hvV),
-        hddfst d.1 hvV]
-    · rintro ⟨v, hv, rfl⟩
-      exact ⟨dd v, mem_dartsTl (hdd v hv),
-        (by rfl : orbitMap H.nodeMap (dd v) = (fun v : V3 => H.node (dd v)) v)⟩
-  have hinj : Set.InjOn (fun v : V3 => H.node (dd v)) V := by
-    intro v hv w hw heq
-    simp only [] at heq
-    have hmem0 : dd v ∈ H.node (dd v) := mem_orbitMap_self H.nodeMap (dd v)
-    rw [nodeTl_eq_image hfan (hdd v hv)] at hmem0
-    simp only [Set.mem_image, Set.mem_setOf_eq] at hmem0
-    obtain ⟨q, hq, hprod⟩ := hmem0
-    rw [hddfst v hv] at hq
-    have hddv : dd v = (v, q) := by rw [hprod.symm, hddfst v hv]
-    rw [hddv] at heq
-    have hmq : (v, q) ∈ H.node (dd w) := by
-      rw [← heq, nodeTl_eq_image hfan (by rw [← hddv]; exact hdd v hv)]
-      exact ⟨q, hq, rfl⟩
-    rw [nodeTl_eq_image hfan (hdd w hw)] at hmq
-    simp only [Set.mem_image, Set.mem_setOf_eq] at hmq
-    obtain ⟨q2, hq2, hprod2⟩ := hmq
-    injection hprod2 with h5 h6
-    exact h5.symm.trans (hddfst w hw)
-  calc setSum H.faceSet (fun o => setSum o (fun x => azimDart V E x * lmfun (hDart_p2 x)))
-      = setSum (↑H.darts : Set (V3 × V3)) (fun x => azimDart V E x * lmfun (hDart_p2 x)) :=
-        setSum_setOfOrbits H.darts H.faceMap H.faceMap_permutes _
-    _ = setSum H.nodeSet (fun o => setSum o (fun x => azimDart V E x * lmfun (hDart_p2 x))) :=
-        (setSum_setOfOrbits H.darts H.nodeMap H.nodeMap_permutes _).symm
-    _ = setSum ((fun v : V3 => H.node (dd v)) '' V)
-          (fun o => setSum o (fun x => azimDart V E x * lmfun (hDart_p2 x))) := by rw [himg]
-    _ = setSum V (fun v => setSum (H.node (dd v))
-          (fun x => azimDart V E x * lmfun (hDart_p2 x))) :=
-        setSum_image_injOn hVfin hinj _
-    _ = setSum V (fun v => 2 * Real.pi * lmfun (hDart_p2 (dd v))) := by
-        rw [setSum, setSum, dif_pos hVfin, dif_pos hVfin]
-        exact Finset.sum_congr rfl (fun v hv => node_sum_azim_lmfun hfan
-          (hdd v ((Set.Finite.mem_toFinset hVfin).mp hv)))
-    _ = setSum V (fun v => 2 * Real.pi * lmfun (‖v‖ / 2)) := by
-        rw [setSum, setSum, dif_pos hVfin, dif_pos hVfin]
-        exact Finset.sum_congr rfl (fun v hv => by
-          show 2 * Real.pi * lmfun (‖(dd v).1‖ / 2) = 2 * Real.pi * lmfun (‖v‖ / 2)
-          rw [hddfst v ((Set.Finite.mem_toFinset hVfin).mp hv)])
-    _ = 2 * Real.pi * setSum V (fun v => lmfun (‖v‖ / 2)) := by
-        rw [setSum, setSum, dif_pos hVfin, dif_pos hVfin]
-        exact (Finset.mul_sum _ _ _).symm
-    _ = 2 * Real.pi * scriptL V := by rw [scriptL, dif_pos hVfin, setSum, dif_pos hVfin]
-
 
 /-- HOL `CRTTXAT_lemma1`（`tame/CRTTXAT.hl:90-225`）：simple 超映射下
 contravening 的 face 上 `lmfun∘h_dart` 的和 ≥ `12 + card f − card V`。
@@ -4612,43 +4331,6 @@ theorem CRTTXAT
   exact Nat.le_of_lt_succ (Nat.cast_lt.mp hk)
 
 
-/-! ## 8. 债务图锚点备忘
-
-`Kepler/Assembly.lean` 消费对应：
-- §2c `mqmsmab`（Assembly.lean:449-452）的填实直接消费本文件：
-  `contravening_lp_fan`（:33）、`COMPONENTS_HYPERMAP_OF_FAN`（:35）、
-  `CRTTXAT`+`JGTDEBU4`+`fully_surrounded_perimeter_bound`（:36）、
-  `tame_9a`+`JGTDEBU10/11`+`SZIPOAS`+`BDJYFFB1`（:37-38）、
-  `tame_1..tame_8`+`JGTDEBU1..8`（:39-44）、
-  `sum_tauVEF_upper_bound`（:50）、`ineq_tau3/4/5/6_tauVEF_std`（:59-66）、
-  `KCBLRQC`（:70）、`BDJYFFB2`（:73）。
-- §2d `lpArchiveCertificates`（Assembly.lean:536-539）的逐图证书桥依赖
-  CRTTXAT/KCBLRQC 群（Assembly §2d 注记）。
-
-关键路径（填实优先级建议；★ = 本文件已真证明，0 error）：
-1. ★ `JGTDEBU2/5/6/7`（dart 层展开，§2b/§2c 支撑件）。
-2. ★ `JGTDEBU4/1/3`（Conforming 章 twin SRPRNPL/GGRLKHP/WGVWSKE +
-   `contraveningConformingTl`——SURROUNDED_IMP_CARD_SET_OF_EDGE_GE_3 经
-   `sum_azims_eq_2pi` 落地；§0b/§0c 处理 dartDecEq2/instProd 重标）。
-3. ★ `JGTDEBU8/10/11`（SIMPLE_HYPERMAP 计数 + NODE_SET_AS_IMAGE +
-   SURROUNDED_IMP_CARD_NODE_GE_3_TL）；★ `NODE_TYPE_lemma`（faceInjOn_of_node
-   计数核，CDTETAT/KCBLRQC/BDJYFFB1 共用）。
-4. ★ `COMPONENTS_HYPERMAP_OF_FAN`（构造性证明）。
-5. 剩余债务：`fully_surrounded_perimeter_bound` 等深章件（`contravening_fanTl` 已于 T3 波经 ContraFan.lean 真化，`contravening_lp_fan`
-   仅欠此一步，其余由 `contravening_lp_fan_of_fan` 真证明）→ `CDTETAT`
-   （21 情形算术 + kcblrqc_ineq_def 两条 azim 边界）→ `SZIPOAS` →
-   `KCBLRQC`/`BDJYFFB1/2`（b_tame 表逐情形算术）。
-6. ★ `CRTTXAT`（2026-10-12 第二波已真证明：arc kit 五件套自证（§7，
-   `arcV_eq_arcLen`/`arc_lemma1`/`arc_lemma3`/`arc_lemma4`/`estimate0`+
-   `arc_lemma5_num`）+ `face_sum_snd_eq_fst`（FACE_SUM_lemma 的鸽笼路线，
-   绕开 SUM_ORBIT 轨道周期性=WRGCVDR 内容）+ `CRTTXAT_lemma1`（§7b）+
-   `Real.pi_lt_d4`；3≤card 半边 = `CARD_FACE_GE_3_TL` +
-   `SURROUNDED_IMP_CARD_SET_OF_EDGE_GE_3_TL`）。
-7. `fully_surrounded_perimeter_bound`、`sum_tauVEF_upper_bound`、
-   `ineq_tauK_tauVEF_std`（各依赖 Polar_fan / HRXEFDM / FaceK 分支不等式，
-   属 formal_lp 侧子工程）。
--/
-
 /-! ## 9. S1 keystone：hypermapOfList 构造（list_hypermap-compiled.hl:152-517）
 
 通用 α 层（getD/idxOf/nextEl/prevEl）+ findFaceDarts/fList/nList 层 +
@@ -4757,12 +4439,6 @@ theorem idxOf_getElem {s : List α} (hn : s.Nodup) {i : ℕ} (hi : i < s.length)
       simp only [List.getElem_cons_succ, List.idxOf_cons_ne t hne]
       exact congrArg Nat.succ (ih (List.nodup_cons.mp hn).2 hj)
 
-theorem nodup_getElem_inj {s : List α} (hn : s.Nodup) {i j : ℕ}
-    (hi : i < s.length) (hj : j < s.length) (h : s[i] = s[j]) : i = j := by
-  have e1 : s.idxOf s[j] = i := by rw [← h]; exact idxOf_getElem hn hi
-  have e2 := idxOf_getElem hn hj
-  exact e1.symm.trans e2
-
 /-! ### nextEl / prevEl 层 -/
 
 theorem nextEl_eq_getD {s : List α} {x : α} (hx : x ∈ s) :
@@ -4805,18 +4481,6 @@ theorem getLastD_eq_getElem_last {s : List α} (hpos : 0 < s.length) (d : α) :
         List.getElem?_eq_getElem
           (show (a :: b :: u).length - 1 < (a :: b :: u).length from by omega)]
       simp
-
-/-- prevEl 的 def-body 内部 BEq（由 [DecidableEq α] 导出；与 nextEl 的
-外部 [BEq α]（ℕ×ℕ 处为 instBEqProd）不同实例）。 -/
-theorem lawful_beqPrev : @LawfulBEq α (instBEqOfDecidableEq (α := α)) := by
-  infer_instance
-
-/-- 内部世界的 idxOf 事实：`s[内部 idxOf y] = y`（y ∈ s）。 -/
-theorem getElem_idxOf_internal {s : List α} {y : α} (hy : y ∈ s) :
-    s[@List.idxOf α (instBEqOfDecidableEq (α := α)) y s]'(
-      @List.idxOf_lt_length_iff α (instBEqOfDecidableEq (α := α)) lawful_beqPrev s y |>.mpr hy) = y :=
-  @getElem_idxOf α (instBEqOfDecidableEq (α := α)) lawful_beqPrev
-    (inferInstanceAs (DecidableEq α)) s y hy
 
 theorem prevEl_mem_of_mem {s : List α} {x : α} (hx : x ∈ s) : prevEl s x ∈ s := by
   unfold prevEl
@@ -5225,10 +4889,6 @@ end S1HypermapOfList
 open Kepler.Assembly (listOfDarts GoodList)
 open Kepler.Graphs (fgraph)
 
-theorem hypermapOfList_iso_refl (L : fgraph ℕ) (hL : GoodList L) :
-    Hypermap.Iso (hypermapOfList L hL) (hypermapOfList L hL) :=
-  Kepler.Text.Hypermap.Iso.refl (hypermapOfList L hL)
-
 /-! ### S11: GoodGraphV4 / GoodListNodes 忠实 def 层（tame_defs2.hl:31-80） -/
 
 /-- HOL `list_of_elements`（list_hypermap-compiled.hl:28）。 -/
@@ -5248,7 +4908,6 @@ Assembly §1b `GoodListNodes`（现为 `True` 占位）的补全源；装配 lan
 DEF-FIX 折算登记后切换。 -/
 def GoodListNodesTl (L : fgraph ℕ) (hL : GoodList L) : Prop :=
   (hypermapOfList L hL).nodeSet = nodesOfListSet L
-
 
 
 /-! ## 10. L-A7 支撑层：rot 1 / swap / map-运输序列件（ELLLNYZ.hl:209-494 + tame_list.hl）
@@ -5286,12 +4945,6 @@ variable {α : Type*} [BEq α] [LawfulBEq α] [DecidableEq α]
 /-- ssreflect `rot 1 s`（Mathlib `List.rotate 1` 的 la7 别名）。 -/
 def la7RotOne {α : Type*} (l : List α) : List α := l.rotate 1
 
-/-- ssreflect 侧 `rot 1 = drop 1 ++ take 1` 折算。 -/
-theorem la7_rotOne_eq (l : List α) : la7RotOne l = l.drop 1 ++ l.take 1 := by
-  cases l with
-  | nil => simp [la7RotOne]
-  | cons a t => exact List.rotate_eq_drop_append_take (by rw [List.length_cons]; omega)
-
 theorem la7_eList_involutory (d : ℕ × ℕ) : eList (eList d) = d := by
   cases d with
   | mk a b => rfl
@@ -5313,11 +4966,6 @@ theorem la7_nodup_map_on {α β : Type*} {f : α → β} {l : List α}
 /-- `rotOne` 保元素。 -/
 theorem la7_mem_rotOne {α : Type*} {l : List α} {z : α} : z ∈ la7RotOne l ↔ z ∈ l :=
   List.mem_rotate
-
-theorem la7_rotOne_nodup {α : Type*} {l : List α} (h : l.Nodup) : (la7RotOne l).Nodup := by
-  unfold la7RotOne
-  rw [List.nodup_rotate]
-  exact h
 
 theorem la7_length_rotOne {α : Type*} (l : List α) :
     (la7RotOne l).length = l.length :=
@@ -5684,79 +5332,6 @@ theorem la7_listOfDarts_reverse (L : fgraph ℕ) (d : ℕ × ℕ) :
     refine ⟨List.reverse l, List.mem_map.mpr ⟨l, hl, rfl⟩,
       (la7_mem_listPairs_reverse (l := l) (d := (d.2, d.1))).mpr hmem⟩
 
-/-- tame_list.hl:3403 `map_list_pairs`。 -/
-theorem la7_listPairs_map {α β : Type*} (phi : α → β) (l : List α) :
-    listPairs (l.map phi) = (listPairs l).map (Prod.map phi phi) := by
-  show (l.map phi).zip ((l.map phi).drop 1 ++ (l.map phi).take 1)
-      = (l.zip (l.drop 1 ++ l.take 1)).map (Prod.map phi phi)
-  rw [← List.map_drop, ← List.map_take, ← List.map_append, ← List.zip_map]
-
-/-- tame_list.hl `map_list_of_darts`（find_face_map 上游件）。 -/
-theorem la7_listOfDarts_map (L : fgraph ℕ) (phi : ℕ → ℕ) :
-    listOfDarts (L.map (List.map phi))
-      = (listOfDarts L).map (fun d : ℕ × ℕ => (phi d.1, phi d.2)) := by
-  show ((L.map (List.map phi)).map listPairs).flatten
-      = ((L.map listPairs).flatten).map (fun d : ℕ × ℕ => (phi d.1, phi d.2))
-  rw [List.map_map,
-    List.map_congr_left (f := listPairs ∘ List.map phi)
-      (g := fun l => (listPairs l).map (fun d : ℕ × ℕ => (phi d.1, phi d.2)))
-      (fun l _ => la7_listPairs_map phi l)]
-  show List.flatMap (fun l => (listPairs l).map (fun d : ℕ × ℕ => (phi d.1, phi d.2))) L
-      = List.map (fun d : ℕ × ℕ => (phi d.1, phi d.2)) (List.flatMap listPairs L)
-  rw [List.map_flatMap]
-
-/-- `lift`（pair-lift）在 `listOfDarts L` 上的单射性（flatten-元素 ⊆ flatten L）。 -/
-private theorem la7_injOn_listOfDarts (L : fgraph ℕ) {phi : ℕ → ℕ}
-    (hinj : ∀ u ∈ L.flatten, ∀ v ∈ L.flatten, phi u = phi v → u = v)
-    (d e : ℕ × ℕ) (hd : d ∈ listOfDarts L) (he : e ∈ listOfDarts L)
-    (h : (phi d.1, phi d.2) = (phi e.1, phi e.2)) : d = e := by
-  have h1 : phi d.1 = phi e.1 := congrArg Prod.fst h
-  have h2 : phi d.2 = phi e.2 := congrArg Prod.snd h
-  obtain ⟨l, hl, hdl⟩ := (la7_mem_listOfDarts_iff_face L d).mp hd
-  obtain ⟨m, hm, hem⟩ := (la7_mem_listOfDarts_iff_face L e).mp he
-  have hd1 : d.1 ∈ l ∧ d.2 ∈ (l.drop 1 ++ l.take 1) := by
-    have h2 : (d.1, d.2) ∈ l.zip (l.drop 1 ++ l.take 1) := hdl
-    exact List.of_mem_zip h2
-  have he1 : e.1 ∈ m ∧ e.2 ∈ (m.drop 1 ++ m.take 1) := by
-    have h2 : (e.1, e.2) ∈ m.zip (m.drop 1 ++ m.take 1) := hem
-    exact List.of_mem_zip h2
-  have hd2 : d.2 ∈ l := by
-    rcases List.mem_append.mp hd1.2 with h | h
-    · exact List.drop_subset 1 l h
-    · exact List.take_subset 1 l h
-  have he2 : e.2 ∈ m := by
-    rcases List.mem_append.mp he1.2 with h | h
-    · exact List.drop_subset 1 m h
-    · exact List.take_subset 1 m h
-  have h11 : d.1 = e.1 :=
-    hinj d.1 (List.mem_flatten.mpr ⟨l, hl, hd1.1⟩) e.1
-      (List.mem_flatten.mpr ⟨m, hm, he1.1⟩) h1
-  have h12 : d.2 = e.2 :=
-    hinj d.2 (List.mem_flatten.mpr ⟨l, hl, hd2⟩) e.2
-      (List.mem_flatten.mpr ⟨m, hm, he2⟩) h2
-  show Prod.mk d.1 d.2 = Prod.mk e.1 e.2
-  rw [h11, h12]
-
-/-- tame_list.hl:3403 `map_good_list`。 -/
-theorem la7_mapGoodList (L : fgraph ℕ) {phi : ℕ → ℕ}
-    (hinj : ∀ u ∈ L.flatten, ∀ v ∈ L.flatten, phi u = phi v → u = v)
-    (hgood : GoodList L) : GoodList (L.map (List.map phi)) := by
-  obtain ⟨hnd, hne, hswap⟩ := hgood
-  refine ⟨?_, ?_, ?_⟩
-  · rw [la7_listOfDarts_map]
-    exact la7_nodup_map_on (f := fun d : ℕ × ℕ => (phi d.1, phi d.2))
-      (fun u hu v hv huv => la7_injOn_listOfDarts L hinj u v hu hv huv) hnd
-  · intro l hl
-    obtain ⟨m, hm, hme⟩ := List.mem_map.mp hl
-    rw [← hme]
-    intro hc
-    exact hne m hm (List.map_eq_nil_iff.mp hc)
-  · intro d hd
-    rw [la7_listOfDarts_map, List.mem_map] at hd
-    obtain ⟨c, hc, hcd⟩ := hd
-    rw [← hcd, la7_listOfDarts_map, List.mem_map]
-    exact ⟨eList c, hswap c hc, rfl⟩
-
 theorem la7_dart_in_findFace (L : fgraph ℕ) (d : ℕ × ℕ)
     (hd : d ∈ listOfDarts L) : d ∈ findFaceDarts L d := by
   obtain ⟨l, hl, hdl⟩ := (la7_mem_listOfDarts_iff_face L d).mp hd
@@ -5784,20 +5359,6 @@ theorem la7_findFace_nodup (L : fgraph ℕ) (d : ℕ × ℕ)
     have hms : m ∈ L := List.mem_of_find?_eq_some hf
     show (listPairs m).Nodup
     exact (List.nodup_flatten.mp hnd).1 (listPairs m) (List.mem_map.mpr ⟨m, hms, rfl⟩)
-
-theorem la7_findFace_mem (L : fgraph ℕ) (d x : ℕ × ℕ)
-    (hx : x ∈ findFaceDarts L d) : x ∈ listOfDarts L := by
-  unfold findFaceDarts at hx
-  cases hf : List.find? (fun l => decide (d ∈ listPairs l)) L with
-  | none =>
-    rw [hf] at hx
-    exfalso
-    have h2 : x ∈ listPairs [] := hx
-    simp [listPairs] at h2
-  | some m =>
-    have hms : m ∈ L := List.mem_of_find?_eq_some hf
-    rw [hf] at hx
-    exact (la7_mem_listOfDarts_iff_face L x).mpr ⟨m, hms, hx⟩
 
 /-- 逐面 Perm：`list_pairs (REVERSE l)` 与 `eList`-像同元素（rotate + reverse）。 -/
 private theorem la7_listPairs_reverse_perm (l : List ℕ) :
@@ -5834,68 +5395,6 @@ theorem la7_findFace_reverse (L : fgraph ℕ) (hgood : GoodList L) (p1 p2 : ℕ)
       rfl
     rw [hFF]
     exact la7_listPairs_reverse m
-
-theorem la7_findFace_map (L : fgraph ℕ) {phi : ℕ → ℕ}
-    (hinj : ∀ u ∈ L.flatten, ∀ v ∈ L.flatten, phi u = phi v → u = v)
-    (d : ℕ × ℕ) (hd : d ∈ listOfDarts L) :
-    findFaceDarts (L.map (List.map phi)) (phi d.1, phi d.2)
-      = (findFaceDarts L d).map (fun x : ℕ × ℕ => (phi x.1, phi x.2)) := by
-  have hdm : d.1 ∈ L.flatten ∧ d.2 ∈ L.flatten := by
-    obtain ⟨l, hl, hdl⟩ := (la7_mem_listOfDarts_iff_face L d).mp hd
-    have h1 : d.1 ∈ l ∧ d.2 ∈ (l.drop 1 ++ l.take 1) := by
-      have h2 : (d.1, d.2) ∈ l.zip (l.drop 1 ++ l.take 1) := hdl
-      exact List.of_mem_zip h2
-    refine ⟨List.mem_flatten.mpr ⟨l, hl, h1.1⟩, ?_⟩
-    rcases List.mem_append.mp h1.2 with h | h
-    · exact List.mem_flatten.mpr ⟨l, hl, List.drop_subset 1 l h⟩
-    · exact List.mem_flatten.mpr ⟨l, hl, List.take_subset 1 l h⟩
-  unfold findFaceDarts
-  rw [List.find?_map]
-  show listPairs ((Option.map (List.map phi)
-    (L.find? (fun l => decide ((phi d.1, phi d.2) ∈ listPairs (l.map phi))))).getD [])
-    = (findFaceDarts L d).map (fun x : ℕ × ℕ => (phi x.1, phi x.2))
-  have hpred : ∀ l ∈ L, decide ((phi d.1, phi d.2) ∈ listPairs (l.map phi))
-      = decide (d ∈ listPairs l) := by
-    intro l hl
-    have hstep : (phi d.1, phi d.2) ∈ listPairs (l.map phi) ↔ d ∈ listPairs l := by
-      rw [la7_listPairs_map, List.mem_map]
-      constructor
-      · rintro ⟨c, hc, hcd⟩
-        have h1 : phi c.1 = phi d.1 := congrArg Prod.fst hcd
-        have h2 : phi c.2 = phi d.2 := congrArg Prod.snd hcd
-        have hc1 : c.1 ∈ l ∧ c.2 ∈ (l.drop 1 ++ l.take 1) := by
-          have h3 : (c.1, c.2) ∈ l.zip (l.drop 1 ++ l.take 1) := hc
-          exact List.of_mem_zip h3
-        have hc2 : c.2 ∈ l := by
-          rcases List.mem_append.mp hc1.2 with h | h
-          · exact List.drop_subset 1 l h
-          · exact List.take_subset 1 l h
-        have h11 : c.1 = d.1 :=
-          hinj c.1 (List.mem_flatten.mpr ⟨l, hl, hc1.1⟩) d.1 hdm.1 h1
-        have h12 : c.2 = d.2 :=
-          hinj c.2 (List.mem_flatten.mpr ⟨l, hl, hc2⟩) d.2 hdm.2 h2
-        have hcd' : c = d := by
-          show Prod.mk c.1 c.2 = Prod.mk d.1 d.2
-          rw [h11, h12]
-        rw [← hcd']
-        exact hc
-      · rintro hmem
-        exact ⟨d, hmem, rfl⟩
-    exact Bool.decide_congr hstep
-  rw [List.find?_congr hpred]
-  cases hf : List.find? (fun l => decide (d ∈ listPairs l)) L with
-  | none =>
-    exfalso
-    have hnone := List.find?_eq_none.mp hf
-    obtain ⟨l, hl, hdl⟩ := (la7_mem_listOfDarts_iff_face L d).mp hd
-    exact hnone l hl (decide_eq_true hdl)
-  | some m =>
-    have hFF : findFaceDarts L d = listPairs m := by
-      unfold findFaceDarts
-      rw [hf]
-      rfl
-    rw [hFF]
-    exact la7_listPairs_map phi m
 
 /-- flatten-逐面 Perm 提升。 -/
 private theorem la7_flatMap_congr {γ δ : Type*} {f g : List γ → List δ} :
@@ -5957,9 +5456,6 @@ theorem la7_darts_reverse (L : fgraph ℕ) (hgood : GoodList L) :
   · intro h
     exact (la7_listOfDarts_reverse L (d.2, d.1)).mpr (hgood.2.2 d h)
 
-theorem la7_edgeMap_reverse (L : fgraph ℕ) (hgood : GoodList L) (d : ℕ × ℕ)
-    (hd : d ∈ listOfDarts L) : eList (eList d) = d := la7_eList_involutory d
-
 theorem la7_faceMap_reverse (L : fgraph ℕ) (hgood : GoodList L) (d : ℕ × ℕ)
     (hd : d ∈ listOfDarts L) :
     fList (L.map List.reverse) (eList d) = nList L d := by
@@ -6010,67 +5506,6 @@ theorem la7_nodeMap_reverse (L : fgraph ℕ) (hgood : GoodList L) (d : ℕ × �
     la7_prevEl_reverse hmapnodup hmem,
     la7_nextEl_map (f := fun x : ℕ × ℕ => (x.2, x.1)) hinjF hFd]
   exact la7_eList_involutory _
-
-theorem la7_hypermapOfList_reverse (L : fgraph ℕ) (hgood : GoodList L) :
-    Set.BijOn id {d : ℕ × ℕ | d ∈ listOfDarts (L.map List.reverse)}
-        {d : ℕ × ℕ | d ∈ listOfDarts L}
-      ∧ ∀ d ∈ listOfDarts L,
-          eList (eList d) = d
-          ∧ fList (L.map List.reverse) (eList d) = nList L d
-          ∧ nList (L.map List.reverse) (eList d) = fList L d := by
-  refine ⟨?_, fun d hd => ⟨la7_eList_involutory d, la7_faceMap_reverse L hgood d hd,
-    la7_nodeMap_reverse L hgood d hd⟩⟩
-  have hA := la7_darts_reverse L hgood
-  refine ⟨?_, ?_, ?_⟩
-  · intro x hx
-    rw [hA] at hx
-    exact hx
-  · intro x _ y _ h
-    exact h
-  · intro x hx
-    refine ⟨x, ?_, rfl⟩
-    rw [hA]
-    exact hx
-
-/-- tame_list.hl:3493 `hypermap_of_list_map` 的列表层 Iso（同构函数 = pair-lift）。 -/
-theorem la7_hypermapOfList_map (L : fgraph ℕ) {phi : ℕ → ℕ}
-    (hinj : ∀ u ∈ L.flatten, ∀ v ∈ L.flatten, phi u = phi v → u = v)
-    (hgood : GoodList L) :
-    Set.BijOn (fun d : ℕ × ℕ => (phi d.1, phi d.2))
-        {d : ℕ × ℕ | d ∈ listOfDarts L}
-        {d : ℕ × ℕ | d ∈ listOfDarts (L.map (List.map phi))}
-      ∧ ∀ d ∈ listOfDarts L,
-          nList (L.map (List.map phi)) (phi d.1, phi d.2)
-            = (phi (nList L d).1, phi (nList L d).2)
-          ∧ fList (L.map (List.map phi)) (phi d.1, phi d.2)
-            = (phi (fList L d).1, phi (fList L d).2)
-          ∧ eList (phi d.1, phi d.2) = (phi (eList d).1, phi (eList d).2) := by
-  refine ⟨?_, fun d hd => ?_⟩
-  · refine ⟨?_, ?_, ?_⟩
-    · intro x hx
-      rw [la7_listOfDarts_map]
-      exact List.mem_map.mpr ⟨x, hx, rfl⟩
-    · intro x hx y hy hxy
-      exact la7_injOn_listOfDarts L hinj x y hx hy hxy
-    · intro y hy
-      simp only [Set.mem_setOf_eq] at hy
-      rw [la7_listOfDarts_map, List.mem_map] at hy
-      obtain ⟨c, hc, hcd⟩ := hy
-      exact ⟨c, hc, hcd⟩
-  · have hFF := la7_findFace_map L hinj d hd
-    have hinjF : ∀ u ∈ findFaceDarts L d, ∀ v ∈ findFaceDarts L d,
-        (phi u.1, phi u.2) = (phi v.1, phi v.2) → u = v :=
-      fun u hu v hv huv =>
-        la7_injOn_listOfDarts L hinj u v (la7_findFace_mem L d u hu)
-          (la7_findFace_mem L d v hv) huv
-    have hFd : d ∈ findFaceDarts L d := la7_dart_in_findFace L d hd
-    refine ⟨?_, ?_, ?_⟩
-    · unfold nList
-      rw [hFF, la7_prevEl_map (f := fun x : ℕ × ℕ => (phi x.1, phi x.2)) hinjF hFd]
-      rfl
-    · unfold fList
-      rw [hFF, la7_nextEl_map (f := fun x : ℕ × ℕ => (phi x.1, phi x.2)) hinjF hFd]
-    · rfl
 
 end LA7ReverseMap
 
@@ -6139,16 +5574,6 @@ theorem mem_darts_hypermapOfList_reverse (L : fgraph ℕ) (hgood : GoodList L)
     exact hgood.2.2 d hdL
   exact h
 
-/-- HOL `edge_map_reverse`（ELLLNYZ.hl:254）的 eList-共轭形：
-`edge_map L' (e_list d) = e_list (edge_map L d)`（两边同为 `d`，由单对换自逆）。 -/
-theorem edgeMap_hypermapOfList_reverse (L : fgraph ℕ) (hgood : GoodList L)
-    {d : ℕ × ℕ} (hd : d ∈ (hypermapOfList L hgood).darts) :
-    (hypermapOfList (L.map List.reverse) (la7_goodList_reverse L hgood)).edgeMap (eList d)
-      = eList ((hypermapOfList L hgood).edgeMap d) := by
-  have hmem := mem_darts_hypermapOfList_reverse L hgood hd
-  rw [edgeMap_hypermapOfList (L.map List.reverse) (la7_goodList_reverse L hgood) hmem,
-    edgeMap_hypermapOfList L hgood hd]
-
 /-- HOL `face_map_reverse`（ELLLNYZ.hl:370；`hypermap_of_list_reverse` 的
 opposite_hypermap 语义）的类型层形：REVERSE 侧 faceMap 与原侧 nodeMap 经
 eList 互换。 -/
@@ -6181,57 +5606,6 @@ theorem nodeMap_hypermapOfList_reverse (L : fgraph ℕ) (hgood : GoodList L)
   exact (faceMap_hypermapOfList L hgood hd).symm
 
 /-! ### MAP 类型层 Iso（tame_list.hl:3486 `hypermap_of_list_map`） -/
-
-/-- HOL `hypermap_of_list_map`（tame_list.hl:3486-3488）的 Hypermap 类型层落地：
-`iso (hypermap_of_list L) (hypermap_of_list (MAP (MAP phi) L))`，同构函数 =
-pair-lift `\d. phi (FST d), phi (SND d)`；injectivity 形状 = `∀ u ∈ L.flatten`
-（= HOL `inj_on phi (elements_of_list L)` 的折算）。 -/
-theorem hypermapOfList_iso_map (L : fgraph ℕ) {phi : ℕ → ℕ}
-    (hinj : ∀ u ∈ L.flatten, ∀ v ∈ L.flatten, phi u = phi v → u = v)
-    (hgood : GoodList L) :
-    Hypermap.Iso (hypermapOfList L hgood)
-      (hypermapOfList (L.map (List.map phi)) (la7_mapGoodList L hinj hgood)) := by
-  have hbij := (la7_hypermapOfList_map L hinj hgood).1
-  have hmaps := (la7_hypermapOfList_map L hinj hgood).2
-  have hbij' : Set.BijOn (fun d : ℕ × ℕ => (phi d.1, phi d.2))
-      (↑(hypermapOfList L hgood).darts : Set (ℕ × ℕ))
-      (↑(hypermapOfList (L.map (List.map phi)) (la7_mapGoodList L hinj hgood)).darts :
-        Set (ℕ × ℕ)) := by
-    rw [darts_hypermapOfList L hgood,
-      darts_hypermapOfList (L.map (List.map phi)) (la7_mapGoodList L hinj hgood)]
-    exact hbij
-  refine ⟨fun d => (phi d.1, phi d.2), hbij', ?_⟩
-  intro d hd
-  have hd2 : (phi d.1, phi d.2) ∈
-      (hypermapOfList (L.map (List.map phi)) (la7_mapGoodList L hinj hgood)).darts :=
-    hbij'.1 hd
-  have hds : d ∈ ({e : ℕ × ℕ | e ∈ listOfDarts L} : Set (ℕ × ℕ)) := by
-    have h4 : d ∈ (↑(hypermapOfList L hgood).darts : Set (ℕ × ℕ)) := hd
-    rw [darts_hypermapOfList] at h4
-    exact h4
-  obtain ⟨hn, hf, he⟩ := hmaps d hds
-  refine ⟨?_, ?_, ?_⟩
-  · show (hypermapOfList (L.map (List.map phi)) (la7_mapGoodList L hinj hgood)).edgeMap
-        (phi d.1, phi d.2)
-      = (phi ((hypermapOfList L hgood).edgeMap d).1,
-          phi ((hypermapOfList L hgood).edgeMap d).2)
-    rw [edgeMap_hypermapOfList (L.map (List.map phi)) (la7_mapGoodList L hinj hgood) hd2,
-      edgeMap_hypermapOfList L hgood hd]
-    exact he
-  · show (hypermapOfList (L.map (List.map phi)) (la7_mapGoodList L hinj hgood)).nodeMap
-        (phi d.1, phi d.2)
-      = (phi ((hypermapOfList L hgood).nodeMap d).1,
-          phi ((hypermapOfList L hgood).nodeMap d).2)
-    rw [nodeMap_hypermapOfList (L.map (List.map phi)) (la7_mapGoodList L hinj hgood) hd2,
-      nodeMap_hypermapOfList L hgood hd]
-    exact hn
-  · show (hypermapOfList (L.map (List.map phi)) (la7_mapGoodList L hinj hgood)).faceMap
-        (phi d.1, phi d.2)
-      = (phi ((hypermapOfList L hgood).faceMap d).1,
-          phi ((hypermapOfList L hgood).faceMap d).2)
-    rw [faceMap_hypermapOfList (L.map (List.map phi)) (la7_mapGoodList L hinj hgood) hd2,
-      faceMap_hypermapOfList L hgood hd]
-    exact hf
 
 end HypermapTypeBridge
 

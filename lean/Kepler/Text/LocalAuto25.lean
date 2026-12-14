@@ -1,113 +1,6 @@
 /-
-LocalAuto25 — Local Fan chapter appendix leftovers, two-file bundle
-(skeleton-first pass):
-
-  - `scripts/local/VASYYAU.hl` (2861 ln, 35 thms; H. L. Truong 2012) — the
-    k = 4 quad-closing kit: the stratum-count bound `WGDHPPI`, the
-    `arclength_lt_1553` numeric lemma, the mod-4 case kit
-    (`NOT_MOD_4_CASES`/`_3`), `SCS_STR_CASES_4`, the `NEHXMWH`/
-    `NEHXMWH1`/`TUAPYYU` registry chain, the `scs_M`-cases quartet
-    (`SCS_M_CASES_4_LE_2`/`_EQ`/`_EQ1`, `B_LE_2h0(_2)_SCS_M_4*`),
-    `WKZZEEH`, the a/b edge-value kit (`BASIC_IMP_NOT_J`,
-    `CONDTION_A_LT_B`, `A_EQ2_IMP_B`, `A_EQ2h0_IMP_B`, `A_NOT_EQ2_IMP_B`,
-    `B_LE_2h0_IMP_B`), the `scs_is_str` mod kit (`STR_MOD_EQ`,
-    `IN_SCS_STR_CASES_4`, `FINITE_SET_STR`, `NOT_STR_IN_CASES_4`/`_1`),
-    `PRO_ADD_NOT_IN_SCS_M`, `SCS_A_SYM`/`SCS_B_SYM`, `PWEIWBZ`,
-    `h0_CSTAB_LT_4` and the master arrow `VASYYAU`.
-  - `scripts/local/ZITHLQN.hl` (3202 ln, 26 thms; H. L. Truong 2012) — the
-    `s_init_list` empty-J kit (`s_init_J_empty`, `dsv_scs_init`), the
-    cyclic-enumeration lemmas (`exists_point_in_V`, `exists_vv_FF`,
-    `exists_vv`, `exists_vv3`), the mod-3 bookkeeping kit (`SUC_MOD_*`,
-    `IMP_SUC_MOD_EQ*`, `CHOOSE_MOD_3`), the `SMALL_BALL_ANNULUS_6*`
-    trio, the `cs_adj` identity `CS_ADJ`, the eight scs-realisation
-    verifications `ZITHLQN_CASE_3/4/5/6`, `ZITHLQN_CASE_5_pro_cs`,
-    `ZITHLQN_CASE_4_3`, `ZITHLQN_CASE_5_sqrt8`, `ZITHLQN_CASE_4_pro_cs`,
-    and the final registry arrow `ZITHLQN`
-    (`0 <= taustar_v39` on `s_init_list` implies `JEJTVGB_assume_v39`).
-
-FILE MAP
-  Section 0 (`_p25` substrate; see ENCODING): `aPro_p25` (the HOL `a_pro`
-    inlined in `sInitListV39` entries 7-8), `periodic2_mod_eq_p25` /
-    `periodic2_suc_mod_eq_p25` (two-index `Periodic2` → mod bridges;
-    twins of the same-wave LocalAuto26 `_p26` copies).
-  Section A (ZITHLQN): `s_init_J_empty_p25` (proved), `dsv_scs_init_p25`
-    (proved), `exists_point_in_V_p25` (proved), `exists_vv_FF_p25` (sorry),
-    `exists_vv_p25` (sorry), the mod-3 kit `SUC_MOD_NOT_EQ_p25`,
-    `SUC_MOD_EQ1_p25`, `SUC_MOD_EQ_p25`, `NOT_IMP_SUC_MOD_EQ_p25`,
-    `IMP_SUC_MOD_EQ1_p25`, `IMP_SUC_MOD_EQ_p25`, `CHOOSE_MOD_3_p25` (all
-    proved), `SMALL_BALL_ANNULUS_6_p25` / `_sqrt8` / `_3` (proved),
-    `CS_ADJ_p25` (proved, definitional), `ZITHLQN_CASE_3_p25` (proved; the
-    csAdj value-table exemplar), `ZITHLQN_CASE_4_p25`, `ZITHLQN_CASE_5_p25`,
-    `ZITHLQN_CASE_6_p25`, `ZITHLQN_CASE_4_3_p25`, `ZITHLQN_CASE_5_sqrt8_p25`
-    (all proved via the generic `bbsV39_csAdj_cycle_p25` value-table kit),
-    `ZITHLQN_CASE_5_pro_cs_p25`, `ZITHLQN_CASE_4_pro_cs_p25` (proved via the
-    `bbsV39_aPro_cycle_p25` kit), `exists_vv3_p25` (proved), `ZITHLQN_p25`
-    (statement verbatim; body assembled IN PLACE by wave la27-zithlqn-w1
-    from the Section-A kit — `exists_vv_p25` parameterises each fan, the
-    `exists_vv3_p25`/`ZITHLQN_CASE_*` components realise the systems, and
-    the private `zithlqnRot_w1` rotation kit re-anchors the two `a_pro`
-    cases, so `exists_vv_FF_p25` is not consumed any more; the only
-    inherited root is `exists_vv_p25`'s own `sorry`). It is therefore no
-    longer a re-export of the LocalAuto1 registry arrow `ZITHLQN_concl`
-    (which itself stays `sorry`: LA25 imports LA1, so the LA1 twin cannot
-    cite any of this kit — the arrow direction blocks an LA1-side
-    assembly).
-  Section B (VASYYAU): `WGDHPPI_p25` (re-export of LocalAuto1
-    `WGDHPPI_concl`), `DIST_V_IN_BB_LE_C_p25` (proved),
-    `arclength_lt_1553_p25` (proved: atn2 case splits + tan double-angle +
-    exact decimal norm_num), `YEBWJNG_p25` (re-export),
-    `NOT_MOD_4_CASES_p25` / `_3` (proved), `SCS_STR_CASES_4_p25`
-    (proved), the registry defs `NEHXMWH_concl_p25` / `NEHXMWH1_concl_p25`
-    / `TUAPYYU_concl_p25` with `TUAPYYU1_p25`, `TUAPYYU_p25`,
-    `TUAPYYU_IMP_CASES_p25`, the scsM quartet `SCS_M_CASES_4_LE_2_p25`
-    (proved from the isScsV39 cardinality conjunct), `SCS_M_CASES_4_EQ_p25`,
-    `B_LE_2h0_SCS_M_4_p25`, `B_LE_2h0_2_SCS_M_4_p25`,
-    `B_LE_2h0_2_SCS_M_4_pair_p25` (the second HOL
-    `B_LE_2h0_2_SCS_M_4`), `SCS_M_CASES_4_EQ1_p25`,
-    `B_LE_2h0_2_SCS_M_4_1_p25` (all proved), `WKZZEEH_p25` (re-export),
-    the edge-value kit `BASIC_IMP_NOT_J_p25`, `CONDTION_A_LT_B_p25`,
-    `A_EQ2_IMP_B_p25`, `A_EQ2h0_IMP_B_p25`, `A_NOT_EQ2_IMP_B_p25`,
-    `B_LE_2h0_IMP_B_p25` (proved), `STR_MOD_EQ_p25`,
-    `IN_SCS_STR_CASES_4_p25`, `FINITE_SET_STR_p25`,
-    `NOT_STR_IN_CASES_4_p25`, `NOT_STR_IN_CASES_4_1_p25`,
-    `PRO_ADD_NOT_IN_SCS_M_p25`, `SCS_A_SYM_p25`, `SCS_B_SYM_p25`,
-    `h0_CSTAB_LT_4_p25` (all proved), `PWEIWBZ_p25`, `VASYYAU_p25`
-    (re-exports of the LocalAuto1 registry twins).
-  HOL `check_completeness_claimA_concl` is commented out in both sources
-  (VASYYAU.hl:2855, ZITHLQN.hl:3196) and is not ported.
-
-ENCODING NOTES
-  - Import discipline: LocalAuto1 (the scs record `ScsV39`, `isScsV39`
-    whose 21st conjunct is exactly the `scs_M` cardinality bound,
-    `BBsV39`, `MMsV39`, `scsM`, `scsIsStr`, `scsDiag`, `csAdj`,
-    `mkUnadornedV39`, `sInitListV39`, `taustarV39`, `dsvV39`,
-    `JEJTVGB_assume_v39`, `cstab`, and the `*_concl` registry twins) and
-    LocalAuto23 (`periodic_mod_eq_p23`). Same-wave LocalAuto24/26 are NOT
-    imported; the Periodic2 bridges are carried as `_p25` twins (NEEDS
-    merge with LocalAuto26 `periodic2_mod_eq_p26`).
-  - HOL `real^3` ↔ `V3` (Kepler.Geom); `dist(v i, v j)` ↔ `dist (v i) (v j)`;
-    `vec 0` ↔ `0`; `interior_angle1` ↔ `interiorAngle1`; the `scs_*_v39`
-    accessors ↔ `ScsV39` projections; `IMAGE f (:num)` ↔ `Set.range f`;
-    HOL `CARD` ↔ `Set.ncard`; `SUC n` ↔ `n + 1`; `MEM s l` ↔ `s ∈ l`.
-  - `sqrt8` ↔ `Real.sqrt 8`; `#0.616`/`#0.467`/`#0.477` are exact decimal
-    literals; `h0` = 1.26 (PackingAuto2), `cstab` = 3.01 (LocalAuto1).
-  - The HOL `let upperbd = &6 in let a_pro = ... in mk_unadorned_v39 k d A B`
-    scs displays are encoded by `mkUnadornedV39 k d (csAdj k .. ..)
-    (csAdj k .. ..)` / `aPro_p25 k p a1 a2`, matching `sInitListV39`
-    entries 1-8 term by term.
-  - `main_nonlinear_terminal_v11` is the LocalAuto1 registry Prop.
-  - DISCHARGES: every `sorry` carries a NEEDS note naming the blocking
-    kit; after the 2026-09-21 re-scan the only three sorries are the two
-    `rhoNode1`-cycle enumerators (`exists_vv_FF_p25`/`exists_vv_p25`, blocked
-    by the unported `ITER`/dart-layer orbit kit) and `TUAPYYU1_p25` (blocked
-    by the interior-angle→azim kit, whose LocalAuto23 plug-ins are still
-    `sorry`). Of the 7 circuit-concl twins
-    (ZITHLQN/WGDHPPI/TUAPYYU/YEBWJNG/WKZZEEH/PWEIWBZ/VASYYAU) six are kept
-    as LocalAuto1 registry re-exports (LocalConcl category (b): vacuous, not
-    discharges); ZITHLQN left the class on 2026-10-28 (wave la27-zithlqn-w1
-    assembled its body in place from the Section-A kit, statement verbatim;
-    inherited taint: the single `exists_vv_p25` root). Proved items are mechanical (mod arithmetic, set
-    bookkeeping, csAdj value tables, `norm_num` numerics).
+  LocalAuto25 — Local Fan chapter appendix leftovers, two-file bundle
+  HOL provenance: VASYYAU.hl, ZITHLQN.hl, scripts/local/VASYYAU.hl, scripts/local/ZITHLQN.hl
 -/
 
 import Kepler.Text.LocalAuto1
@@ -199,43 +92,6 @@ theorem exists_point_in_V_p25 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V
   rw [h0] at h3
   simp at h3
 
-/-- HOL `SUC_MOD_NOT_EQ` (ZITHLQN.hl:483). -/
-theorem SUC_MOD_NOT_EQ_p25 (i : ℕ) : ¬(i % 3 = (i + 1) % 3) := by omega
-
-/-- HOL `SUC_MOD_EQ1` (ZITHLQN.hl:523). -/
-theorem SUC_MOD_EQ1_p25 (i j : ℕ) (h : (i + 1) % 3 = (j + 1) % 3) (_hij : i ≤ j) :
-    i % 3 = j % 3 := by omega
-
-/-- HOL `SUC_MOD_EQ` (ZITHLQN.hl:620). -/
-theorem SUC_MOD_EQ_p25 (i j : ℕ) (h : (i + 1) % 3 = (j + 1) % 3) :
-    i % 3 = j % 3 := by omega
-
-/-- HOL `NOT_IMP_SUC_MOD_EQ` (ZITHLQN.hl:639). -/
-theorem NOT_IMP_SUC_MOD_EQ_p25 (i j : ℕ) (h : ¬(i % 3 = j % 3)) :
-    ¬((i + 1) % 3 = (j + 1) % 3) := by omega
-
-/-- HOL `IMP_SUC_MOD_EQ1` (ZITHLQN.hl:647); HOL `Nat.ModEq` bookkeeping
-(the `i <= j` hypothesis is carried for fidelity, it is unused). -/
-theorem IMP_SUC_MOD_EQ1_p25 (k i j : ℕ) (hk : k ≠ 0) (h : i % k = j % k) (_hij : i ≤ j) :
-    (i + 1) % k = (j + 1) % k :=
-  Nat.ModEq.add_right 1 h
-
-/-- HOL `IMP_SUC_MOD_EQ` (ZITHLQN.hl:749). -/
-theorem IMP_SUC_MOD_EQ_p25 (k i j : ℕ) (_hk : k ≠ 0) (h : i % k = j % k) :
-    (i + 1) % k = (j + 1) % k :=
-  Nat.ModEq.add_right 1 h
-
-/-- HOL `CHOOSE_MOD_3` (ZITHLQN.hl:766). -/
-theorem CHOOSE_MOD_3_p25 (i j : ℕ) (h1 : ¬(i % 3 = j % 3))
-    (h2 : ¬((j + 1) % 3 = i % 3)) : j % 3 = (i + 1) % 3 := by omega
-
-/-- HOL `CS_ADJ` (ZITHLQN.hl:918): definitional identity. -/
-theorem CS_ADJ_p25 :
-    csAdj = fun (k : ℕ) (a1 a2 : ℝ) (i j : ℕ) =>
-      (if i % k = j % k then 0
-       else if j % k = (i + 1) % k ∨ (j + 1) % k = i % k then a1 else a2) :=
-  rfl
-
 /-- Ball-annulus membership: the annulus bounds (PackingAuto2
 `ballAnnulus = closedBall 0 (2*h0) \ ball 0 2`). -/
 theorem ballAnnulus_norm_bounds_p25 {x : V3} (hx : x ∈ ballAnnulus) :
@@ -245,49 +101,6 @@ theorem ballAnnulus_norm_bounds_p25 {x : V3} (hx : x ∈ ballAnnulus) :
   exact ⟨le_of_not_gt fun hh => h2 (Metric.mem_ball.mpr hh), Metric.mem_closedBall.mp h1⟩
 
 /-! ### The SMALL_BALL_ANNULUS_6 trio -/
-
-/-- HOL `SMALL_BALL_ANNULUS_6` (ZITHLQN.hl:814): the annulus supplies the
-`dist <= &6` upper bound on top of the assumed lower bound. -/
-theorem SMALL_BALL_ANNULUS_6_p25 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3))
-    (_hlf : ConvexLocalFan V E FF) (_hp : Kepler.Packing V) (hb : V ⊆ ballAnnulus)
-    (hlb : ∀ v w : V3, v ≠ w → v ∈ V → w ∈ V → {v, w} ∉ E → 2 * h0 ≤ dist v w)
-    (v w : V3) (hne : v ≠ w) (hv : v ∈ V) (hw : w ∈ V) (hE : {v, w} ∉ E) :
-    2 * h0 ≤ dist v w ∧ dist v w ≤ 6 := by
-  refine ⟨hlb v w hne hv hw hE, ?_⟩
-  obtain ⟨d0, d0'⟩ := ballAnnulus_norm_bounds_p25 (hb hv)
-  obtain ⟨e0, _⟩ := ballAnnulus_norm_bounds_p25 (hb hw)
-  calc dist v w ≤ dist v 0 + dist 0 w := dist_triangle v 0 w
-    _ = dist v 0 + dist w 0 := by rw [dist_comm 0 w]
-    _ ≤ 2 * h0 + 2 * h0 := by linarith
-    _ ≤ 6 := by norm_num [h0]
-
-/-- HOL `SMALL_BALL_ANNULUS_6_sqrt8` (ZITHLQN.hl:850). -/
-theorem SMALL_BALL_ANNULUS_6_sqrt8_p25 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3))
-    (_hlf : ConvexLocalFan V E FF) (_hp : Kepler.Packing V) (hb : V ⊆ ballAnnulus)
-    (hlb : ∀ v w : V3, v ≠ w → v ∈ V → w ∈ V → {v, w} ∉ E → Real.sqrt 8 ≤ dist v w)
-    (v w : V3) (hne : v ≠ w) (hv : v ∈ V) (hw : w ∈ V) (hE : {v, w} ∉ E) :
-    Real.sqrt 8 ≤ dist v w ∧ dist v w ≤ 6 := by
-  refine ⟨hlb v w hne hv hw hE, ?_⟩
-  obtain ⟨d0, d0'⟩ := ballAnnulus_norm_bounds_p25 (hb hv)
-  obtain ⟨e0, _⟩ := ballAnnulus_norm_bounds_p25 (hb hw)
-  calc dist v w ≤ dist v 0 + dist 0 w := dist_triangle v 0 w
-    _ = dist v 0 + dist w 0 := by rw [dist_comm 0 w]
-    _ ≤ 2 * h0 + 2 * h0 := by linarith
-    _ ≤ 6 := by norm_num [h0]
-
-/-- HOL `SMALL_BALL_ANNULUS_6_3` (ZITHLQN.hl:884). -/
-theorem SMALL_BALL_ANNULUS_6_3_p25 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3))
-    (_hlf : ConvexLocalFan V E FF) (_hp : Kepler.Packing V) (hb : V ⊆ ballAnnulus)
-    (hlb : ∀ v w : V3, v ≠ w → v ∈ V → w ∈ V → {v, w} ∉ E → 3 ≤ dist v w)
-    (v w : V3) (hne : v ≠ w) (hv : v ∈ V) (hw : w ∈ V) (hE : {v, w} ∉ E) :
-    3 ≤ dist v w ∧ dist v w ≤ 6 := by
-  refine ⟨hlb v w hne hv hw hE, ?_⟩
-  obtain ⟨d0, d0'⟩ := ballAnnulus_norm_bounds_p25 (hb hv)
-  obtain ⟨e0, _⟩ := ballAnnulus_norm_bounds_p25 (hb hw)
-  calc dist v w ≤ dist v 0 + dist 0 w := dist_triangle v 0 w
-    _ = dist v 0 + dist w 0 := by rw [dist_comm 0 w]
-    _ ≤ 2 * h0 + 2 * h0 := by linarith
-    _ ≤ 6 := by norm_num [h0]
 
 /-! ### The rhoNode1 dart-cycle kit (wave la25-rhonode1-w1)
 
@@ -304,9 +117,6 @@ kit rebuilt (private there). Import note: AzimBridge is already in the
 transitive environment of every LA25 consumer (LA24 → LA36 → AzimBridge), and
 LA7/la36 witness the LA1+LA23+AzimBridge co-existence. -/
 
-/-- `rhoNode1_p2` (LA2:210) is LA1's `rhoNode1` (LocalAuto1:100) verbatim. -/
-private theorem rhoNode1_p2_eq (FF : Set (V3 × V3)) : rhoNode1_p2 FF = rhoNode1 FF := rfl
-
 /-- Every vertex of `V` lies on an edge (from the 2-regular conjunct). -/
 private theorem w1hedge {V : Set V3} {E : Set (Set V3)}
     (h2reg : ∀ u ∈ V, (ee u E).ncard = 2) : ∀ v ∈ V, ∃ w, {v, w} ∈ E := by
@@ -318,15 +128,6 @@ private theorem w1hedge {V : Set V3} {E : Set (Set V3)}
     omega
   obtain ⟨w, hw⟩ := Set.nonempty_iff_ne_empty.mpr hne
   exact ⟨w, hw⟩
-
-/-- The first component of a dart is a vertex (p2 dart bijection, maps-to half). -/
-private theorem w1fstMem {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    (hlf : LocalFan V E FF) (h3 : 3 ≤ ncard V) {v w : V3} (hvw : (v, w) ∈ FF) :
-    v ∈ V := by
-  have hcopy := hlf
-  obtain ⟨-, -, -, -, -, h2reg⟩ := hcopy
-  obtain ⟨hmap, -, -⟩ := WRGCVDR_BIJ (localFan_p2.of_LocalFan_noIso hlf (w1hedge h2reg))
-  exact hmap hvw
 
 /-- `Classical.epsilon` collapse under a uniqueness hypothesis (LA7 `w6a_epsilon_fixed`). -/
 private theorem w1epsFixed {α : Type*} [Nonempty α] {p : α → Prop} {a : α} (hpa : p a)
@@ -656,35 +457,6 @@ private theorem exists_vv_aux_p25 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 
     · rw [hcard]; exact h
     · exact absurd hcon.symm (hdis _ _ h (Nat.mod_lt i hp0))
 
-
-/-- HOL `exists_vv_FF` (ZITHLQN.hl:70): the `rho_node1`-cycle enumeration.
-The HOL proof witnesses `vv := fun i => ITER i (rho_node1 FF) v` from the dart
-`(v,w) ∈ FF`; `DETER_RHO_NODE` gives `vv 1 = w`, and the mod-periodicity /
-injectivity / `range vv = V` / `range {vv i, vv (i+1)} = E` / `range (vv i,
-vv (i+1)) = FF` identities come from `POWER_TO_ITER`, `LOFA_IMP_ITER_RHO_NODE_ID2`,
-`Hypermap.power_map_fix_point`, `LT_CARD_MONO_LOFA`, `LOCAL_FAN_ORBIT_MAP_VITER*`,
-`LOCAL_RHO_NODE_PAIR_E`, `LOCAL_FAN_RHO_NODE_PROS` (Local_lemmas/Wrgcvdr/Tecoxbm).
-DISCHARGES: none of that `rhoNode1`-iterate↔`orbitMap (hypermapOfFan ...).faceMap`
-dart-layer kit is ported on this side (LocalAuto1 only has the `LocalFan`/`Dih2k`
-head and the generic `Hypermap.orbitMap` permutation theory; no FF→`rhoNode1`
-dynamics bridge), so a non-vacuous proof is impossible here. NEEDS: the
-polar-fan/dart-layer bridge, then `exists_point_in_V_p25` seeds `exists_vv_p25`. -/
-theorem exists_vv_FF_p25 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3))
-    (_hlf : ConvexLocalFan V E FF) (_hp : Kepler.Packing V) (_hb : V ⊆ ballAnnulus)
-    (_h3 : 3 ≤ ncard V) (_h6 : ncard V ≤ 6) (v w : V3) (_hvw : (v, w) ∈ FF) :
-    ∃ vv : ℕ → V3, vv 0 = v ∧ vv 1 = w ∧
-      (∀ i, vv i = vv (i % ncard V)) ∧
-      (∀ i j, vv i = vv j → i % ncard V = j % ncard V) ∧
-      (Set.range vv : Set V3) = V ∧
-      (Set.range fun i => {vv i, vv (i + 1)} : Set (Set V3)) = E ∧
-      (Set.range fun i => (vv i, vv (i + 1)) : Set (V3 × V3)) = FF := by
-  obtain ⟨-, -, -, -, -, h2reg⟩ := _hlf.1
-  obtain ⟨vv, h0, hsucc, hper, hinj, hV, hE, hFF⟩ :=
-    exists_vv_aux_p25 V E FF _hlf _h3 v (w1fstMem _hlf.1 _h3 _hvw)
-  refine ⟨vv, h0, ?_, hper, hinj, hV, hE, hFF⟩
-  have h1 : vv 1 = rhoNode1 FF (vv 0) := hsucc 0
-  rw [h1, h0]
-  exact w1deter_p2 (localFan_p2.of_LocalFan_noIso _hlf.1 (w1hedge h2reg)) _hvw
 
 /-- HOL `exists_vv` (ZITHLQN.hl:288). NEEDS: same `rhoNode1`-iterate cycle
 kit as `exists_vv_FF_p25`; HOL seeds the base point via `exists_point_in_V`
@@ -1255,43 +1027,6 @@ theorem bbsV39_aPro_cycle_p25 (k : ℕ) (d a2 : ℝ) (s : ScsV39) (vv : ℕ → 
     rw [hV, hE, hFF]
     exact hlf
 
-/-- HOL `ZITHLQN_CASE_5_pro_cs` (ZITHLQN.hl:1478): the `a_pro` pentagon
-(sInitListV39 entry 7). aPro value table over the 25 residue pairs via
-`bbsV39_aPro_cycle_p25`: the `{0, 1}` residue pair is the `{v0, w0}` edge
-(`2*h0 ≤ dist ≤ sqrt8`), other adjacent pairs are edges, distance-2 pairs
-are non-edges, plus the fan transfer. -/
-theorem ZITHLQN_CASE_5_pro_cs_p25 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3))
-    (vv : ℕ → V3) (s : ScsV39) (v0 w0 : V3)
-    (_hlf : ConvexLocalFan V E FF) (_hp : Kepler.Packing V) (_hb : V ⊆ ballAnnulus)
-    (_hc : ncard V = 5)
-    (_hne : ∀ v w : V3, v ≠ w → v ∈ V → w ∈ V → {v, w} ∉ E → 2 * h0 ≤ dist v w)
-    (_hd : ∀ v w : V3, {v, w} ∈ E → {v, w} ≠ ({v0, w0} : Set V3) →
-      2 ≤ dist v w ∧ dist v w ≤ 2 * h0)
-    (_he : ({v0, w0} : Set V3) ∈ E)
-    (_hv0 : 2 * h0 ≤ dist v0 w0) (_hw0 : dist v0 w0 ≤ Real.sqrt 8)
-    (_hs : s = mkUnadornedV39 5 0.616 (aPro_p25 5 (2 * h0) 2 (2 * h0))
-      (aPro_p25 5 (Real.sqrt 8) (2 * h0) 6))
-    (_hper : ∀ i, vv (i % ncard V) = vv i)
-    (_hinj : ∀ i j, vv i = vv j → i % ncard V = j % ncard V)
-    (_hV : (Set.range vv : Set V3) = V)
-    (_hE : (Set.range fun i => {vv i, vv (i + 1)} : Set (Set V3)) = E)
-    (_hFF : (Set.range fun i => (vv i, vv (i + 1)) : Set (V3 × V3)) = FF)
-    (_hvv0 : vv 0 = v0) (_hvv1 : vv 1 = w0) :
-    BBsV39 s vv := by
-  have hper : ∀ i, vv (i % 5) = vv i := by
-    intro i
-    have h := _hper i
-    rwa [_hc] at h
-  have hinj : ∀ i j, vv i = vv j → i % 5 = j % 5 := by
-    intro i j hij
-    have h := _hinj i j hij
-    rwa [_hc] at h
-  exact bbsV39_aPro_cycle_p25 5 0.616 (2 * h0) s vv V E FF _hs (by omega)
-    hper hinj _hV _hE _hFF _hlf _hb
-    (fun v w hvw hne => _hd v w hvw (by rw [← _hvv0, ← _hvv1]; exact hne))
-    (by rw [_hvv0, _hvv1]; exact _hv0) (by rw [_hvv0, _hvv1]; exact _hw0)
-    _hne
-
 /-- HOL `ZITHLQN_CASE_4_3` (ZITHLQN.hl:1750): the `&3` diagonal quad
 (sInitListV39 entry 6). csAdj value table with diagonal band `&3 ≤ dist ≤
 &6` (lower bound from the `&3` non-edge hypothesis, upper bound from the
@@ -1791,17 +1526,6 @@ theorem ZITHLQN_p25 (h : ∀ s ∈ sInitListV39, ∀ vv : ℕ → V3, BBsV39 s v
 
 /-! ## Section B: VASYYAU (Vasyyau.hl) -/
 
-/-- HOL `WGDHPPI` (VASYYAU.hl:100): at most one straight (str) index.
-Re-export of the LocalAuto1 registry twin `WGDHPPI_concl`. -/
-theorem WGDHPPI_p25 (s : ScsV39) (v : ℕ → V3) (his : isScsV39 s) (hk : s.k = 4)
-    (hv : v ∈ MMsV39 s) : {i | i < s.k ∧ scsIsStr s v i}.ncard ≤ 1 :=
-  WGDHPPI_concl s v his hk hv
-
-/-- HOL `DIST_V_IN_BB_LE_C` (VASYYAU.hl:111). -/
-theorem DIST_V_IN_BB_LE_C_p25 (s : ScsV39) (v : ℕ → V3) (i : ℕ) (c : ℝ)
-    (hc : s.b i (i + 1) ≤ c) (hb : BBsV39 s v) : dist (v i) (v (i + 1)) ≤ c :=
-  (hb.2.2.1 i (i + 1)).2.trans hc
-
 /-- HOL `arclength_lt_1553` (VASYYAU.hl:121): both arcLength displays are
 unfolded to their `atn2` case splits; the comparison `arctan (n2/7.53) <
 2 * arctan (1.6496/n1)` reduces via `Real.arctan_tan` to the tangent
@@ -2165,35 +1889,6 @@ theorem STR_MOD_EQ_p25 (s : ScsV39) (v : ℕ → V3) (k : ℕ) (his : isScsV39 s
       ← h23 ((q % s.k) + (s.k - 1)), h2, h23 (q + (s.k - 1))]
   exact Iff.of_eq (hconv p)
 
-/-- HOL `SCS_STR_CASES_4` (VASYYAU.hl:424): with two adjacent non-str
-indices, at least one of the two remaining indices is non-str. -/
-theorem SCS_STR_CASES_4_p25 (s : ScsV39) (v : ℕ → V3) (p : ℕ) (his : isScsV39 s)
-    (hk : s.k = 4) (hv : v ∈ MMsV39 s) (h1 : ¬scsIsStr s v p)
-    (h2 : ¬scsIsStr s v (p + 1)) :
-    ¬scsIsStr s v (p + 3) ∨ ¬scsIsStr s v (p + 2) := by
-  by_contra hcon
-  push Not at hcon
-  obtain ⟨hc3, hc2⟩ := hcon
-  have hW := WGDHPPI_p25 s v his hk hv
-  have hS : ({i | i < s.k ∧ scsIsStr s v i} : Set ℕ).Finite :=
-    (Set.finite_Iio s.k).subset fun x hx => Set.mem_Iio.mpr hx.1
-  have hme : ∀ q : ℕ, scsIsStr s v q → q % 4 ∈ {i | i < s.k ∧ scsIsStr s v i} := by
-    intro q hq
-    refine ⟨by omega, ?_⟩
-    exact (STR_MOD_EQ_p25 s v 4 his hk hv q).mpr hq
-  have m3 := hme (p + 3) hc3
-  have m2 := hme (p + 2) hc2
-  have hpair : ({(p + 3) % 4, (p + 2) % 4} : Set ℕ) ⊆ {i | i < s.k ∧ scsIsStr s v i} := by
-    intro x hx
-    rw [Set.mem_insert_iff] at hx
-    rcases hx with hx | hx
-    · rw [hx]; exact m3
-    · rw [Set.mem_singleton_iff] at hx
-      rw [hx]; exact m2
-  have hle := Set.ncard_le_ncard hpair hS
-  rw [Set.ncard_pair (by omega : (p + 3) % 4 ≠ (p + 2) % 4)] at hle
-  omega
-
 /-- HOL `NEHXMWH_concl` (VASYYAU.hl:498): the quad endpoint registry
 display (FF-image form). -/
 def NEHXMWH_concl_p25 : Prop :=
@@ -2226,32 +1921,6 @@ def TUAPYYU_concl_p25 : Prop :=
       (s.a i (i + 1) = 2 * h0 ∧ s.b i (i + 1) = cstab)) →
     ¬scsIsStr s v p → ¬scsIsStr s v (p + 1) →
     dist (v p) (v (p + 1)) = s.a p (p + 1) ∨ dist (v p) (v (p + 1)) = s.b p (p + 1)
-
-/-- HOL `TUAPYYU` (VASYYAU.hl:640): from `TUAPYYU1` via the JOTSWIX quad
-endpoint lemmas (`NEHXMWH`/`BZQNDMN`, ported as LocalAuto23
-`NEHXMWH_p23`/`BZQNDMN_p23`); discharged here by the identical LocalAuto1
-registry twin. -/
-theorem TUAPYYU_p25 : TUAPYYU_concl_p25 := fun h => TUAPYYU_concl h
-
-/-- HOL `TUAPYYU_IMP_CASES` (VASYYAU.hl:1058): the endpoint distance is one
-of `&2, &2*h0, cstab`. -/
-theorem TUAPYYU_IMP_CASES_p25 (h : main_nonlinear_terminal_v11) (s : ScsV39)
-    (v : ℕ → V3) (p : ℕ) (h1 : isScsV39 s) (h2 : scsBasicV39 s) (h3 : s.k = 4)
-    (h4 : v ∈ MMsV39 s)
-    (h5 : ∀ i j, scsDiag 4 i j → s.a i j ≤ cstab ∧ cstab < dist (v i) (v j) ∧
-      4 * h0 < s.b i j)
-    (h6 : ∀ i, (s.a i (i + 1) = 2 ∧ s.b i (i + 1) = 2 * h0) ∨
-      (s.a i (i + 1) = 2 * h0 ∧ s.b i (i + 1) = cstab))
-    (h7 : ¬scsIsStr s v p) (h8 : ¬scsIsStr s v (p + 1)) :
-    dist (v p) (v (p + 1)) = 2 ∨ dist (v p) (v (p + 1)) = 2 * h0 ∨
-      dist (v p) (v (p + 1)) = cstab := by
-  rcases h6 p with ⟨a1, a2⟩ | ⟨a1, a2⟩
-  · rcases TUAPYYU_p25 h s v p h1 h2 h3 h4 h5 h6 h7 h8 with he | he
-    · left; rw [he, a1]
-    · right; left; rw [he, a2]
-  · rcases TUAPYYU_p25 h s v p h1 h2 h3 h4 h5 h6 h7 h8 with he | he
-    · right; left; rw [he, a1]
-    · right; right; rw [he, a2]
 
 /-- HOL `SCS_M_CASES_4_LE_2` (VASYYAU.hl:652): the `scs_M` cardinality —
 exactly the 21st `isScsV39` conjunct specialised to `k = 4`. -/
@@ -2365,20 +2034,6 @@ theorem B_LE_2h0_2_SCS_M_4_1_p25 (s : ScsV39) (his : isScsV39 s) (hk : s.k = 4)
   rw [e]
   exact le_of_not_gt hnb
 
-/-- HOL `WKZZEEH` (VASYYAU.hl:720). Re-export of the LocalAuto1 registry
-twin `WKZZEEH_concl`. -/
-theorem WKZZEEH_p25 (h : main_nonlinear_terminal_v11) (s : ScsV39)
-    (v : ℕ → V3) (p : ℕ) (his : isScsV39 s)
-    (hbasic : scsBasicV39 s) (hk : s.k = 4) (hv : v ∈ MMsV39 s)
-    (hdiag : ∀ i j, scsDiag 4 i j → s.a i j ≤ cstab ∧ cstab < dist (v i) (v j) ∧
-      4 * h0 < s.b i j)
-    (hval : ∀ i, (s.a i (i + 1) = 2 ∧ s.b i (i + 1) = 2 * h0) ∨
-      (s.a i (i + 1) = 2 * h0 ∧ s.b i (i + 1) = cstab))
-    (h1 : ¬scsIsStr s v p) (h2 : ¬scsIsStr s v (p + 1))
-    (h3 : ¬scsIsStr s v (p + 3)) :
-    ¬(dist (v p) (v (p + 3)) = cstab ∧ dist (v p) (v (p + 1)) = cstab) :=
-  WKZZEEH_concl h s v p his hbasic hk hv hdiag hval h1 h2 h3
-
 /-- HOL `BASIC_IMP_NOT_J` (VASYYAU.hl:915). -/
 theorem BASIC_IMP_NOT_J_p25 (s : ScsV39) (hb : scsBasicV39 s) (p i : ℕ) :
     s.J p i = False := hb.2 p i
@@ -2401,15 +2056,6 @@ theorem A_EQ2_IMP_B_p25 (s : ScsV39) (p : ℕ) (h : ∀ i : ℕ,
   · exact h2
   · rw [h1] at hp; norm_num [h0] at hp
 
-/-- HOL `A_EQ2h0_IMP_B` (VASYYAU.hl:938). -/
-theorem A_EQ2h0_IMP_B_p25 (s : ScsV39) (p : ℕ) (h : ∀ i : ℕ,
-    (s.a i (i + 1) = 2 ∧ s.b i (i + 1) = 2 * h0) ∨
-    (s.a i (i + 1) = 2 * h0 ∧ s.b i (i + 1) = cstab))
-    (hp : s.a p (p + 1) = 2 * h0) : s.b p (p + 1) = cstab := by
-  rcases h p with ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · rw [h1] at hp; norm_num [h0] at hp
-  · exact h2
-
 /-- HOL `A_NOT_EQ2_IMP_B` (VASYYAU.hl:949). -/
 theorem A_NOT_EQ2_IMP_B_p25 (s : ScsV39) (p : ℕ) (h : ∀ i : ℕ,
     (s.a i (i + 1) = 2 ∧ s.b i (i + 1) = 2 * h0) ∨
@@ -2430,56 +2076,10 @@ theorem B_LE_2h0_IMP_B_p25 (s : ScsV39) (p : ℕ) (h : ∀ i : ℕ,
   · exact ⟨h1, h2⟩
   · rw [h2] at hle; norm_num [h0, cstab] at hle
 
-/-- HOL `IN_SCS_STR_CASES_4` (VASYYAU.hl:987). -/
-theorem IN_SCS_STR_CASES_4_p25 (s : ScsV39) (v : ℕ → V3) (p : ℕ) (his : isScsV39 s)
-    (hk : s.k = 4) (hv : v ∈ MMsV39 s) (hstr : scsIsStr s v p) :
-    p % 4 ∈ {i | i < s.k ∧ scsIsStr s v i} :=
-  ⟨by omega, (STR_MOD_EQ_p25 s v 4 his hk hv p).mpr hstr⟩
-
 /-- HOL `FINITE_SET_STR` (VASYYAU.hl:998). -/
 theorem FINITE_SET_STR_p25 (k : ℕ) (s : ScsV39) (v : ℕ → V3) :
     ({i | i < k ∧ scsIsStr s v i} : Set ℕ).Finite :=
   (Set.finite_Iio k).subset fun x hx => Set.mem_Iio.mpr hx.1
-
-/-- HOL `NOT_STR_IN_CASES_4` (VASYYAU.hl:1004): the three successor
-indices are non-str. -/
-theorem NOT_STR_IN_CASES_4_p25 (s : ScsV39) (v : ℕ → V3) (p : ℕ) (his : isScsV39 s)
-    (hk : s.k = 4) (hv : v ∈ MMsV39 s) (hstr : scsIsStr s v p) :
-    ¬scsIsStr s v (p + 1) ∧ ¬scsIsStr s v (p + 2) ∧ ¬scsIsStr s v (p + 3) := by
-  have hW := WGDHPPI_p25 s v his hk hv
-  have hS := FINITE_SET_STR_p25 s.k s v
-  have hme : ∀ q : ℕ, scsIsStr s v q → q % 4 ∈ {i | i < s.k ∧ scsIsStr s v i} := by
-    intro q hq
-    exact ⟨by omega, (STR_MOD_EQ_p25 s v 4 his hk hv q).mpr hq⟩
-  have hcontra : ∀ j : ℕ, 1 ≤ j → j ≤ 3 → scsIsStr s v (p + j) → False := by
-    intro j hj hsj hc
-    have m0 := hme p hstr
-    have mj := hme (p + j) hc
-    have hpair : ({p % 4, (p + j) % 4} : Set ℕ) ⊆ {i | i < s.k ∧ scsIsStr s v i} := by
-      intro x hx
-      rw [Set.mem_insert_iff] at hx
-      rcases hx with hx | hx
-      · rw [hx]; exact m0
-      · rw [Set.mem_singleton_iff] at hx
-        rw [hx]; exact mj
-    have hle := Set.ncard_le_ncard hpair hS
-    rw [Set.ncard_pair (show p % 4 ≠ (p + j) % 4 by omega)] at hle
-    omega
-  exact ⟨fun hc => hcontra 1 (by omega) (by omega) hc,
-    fun hc => hcontra 2 (by omega) (by omega) hc,
-    fun hc => hcontra 3 (by omega) (by omega) hc⟩
-
-/-- HOL `NOT_STR_IN_CASES_4_1` (VASYYAU.hl:1032): the `p+1` variant. -/
-theorem NOT_STR_IN_CASES_4_1_p25 (s : ScsV39) (v : ℕ → V3) (p : ℕ) (his : isScsV39 s)
-    (hk : s.k = 4) (hv : v ∈ MMsV39 s) (hstr : scsIsStr s v (p + 1)) :
-    ¬scsIsStr s v p ∧ ¬scsIsStr s v (p + 2) ∧ ¬scsIsStr s v (p + 3) := by
-  obtain ⟨h2, h3, h4⟩ := NOT_STR_IN_CASES_4_p25 s v (p + 1) his hk hv hstr
-  refine ⟨fun hp => h4 ?_, h2, h3⟩
-  have hmp := (STR_MOD_EQ_p25 s v 4 his hk hv p).mpr hp
-  have he : scsIsStr s v (p + 4) = scsIsStr s v ((p + 4) % 4) :=
-    (propext (STR_MOD_EQ_p25 s v 4 his hk hv (p + 4))).symm
-  rw [he, show (p + 4) % 4 = p % 4 from by omega]
-  exact hmp
 
 /-- HOL `PRO_ADD_NOT_IN_SCS_M` (VASYYAU.hl:1047): an `a = &2*h0` edge
 puts its residue in `scs_M`. -/
@@ -2494,55 +2094,8 @@ theorem PRO_ADD_NOT_IN_SCS_M_p25 (s : ScsV39) (i k : ℕ) (his : isScsV39 s)
   rw [periodic2_suc_mod_eq_p25 hpa i, hval]
   norm_num [h0]
 
-/-- HOL `SCS_A_SYM` (VASYYAU.hl:1111). -/
-theorem SCS_A_SYM_p25 (s : ScsV39) (his : isScsV39 s) (i j : ℕ) :
-    s.a i j = s.a j i :=
-  (his.2.2.2.2.2.2.2.2.2.2.2.2.1 i j).1
-
-/-- HOL `SCS_B_SYM` (VASYYAU.hl:1116). -/
-theorem SCS_B_SYM_p25 (s : ScsV39) (his : isScsV39 s) (i j : ℕ) :
-    s.b i j = s.b j i :=
-  (his.2.2.2.2.2.2.2.2.2.2.2.2.1 i j).2.2.2.1
-
 /-- HOL `h0_CSTAB_LT_4` (VASYYAU.hl:2355). -/
 theorem h0_CSTAB_LT_4_p25 :
     2 < 2 * h0 ∧ cstab < 4 ∧ 2 ≤ 2 * h0 ∧ cstab ≤ 4 ∧ 2 * h0 < 4 ∧ 2 < 4 := by
   norm_num [h0, cstab]
 
-/-- HOL `PWEIWBZ` (VASYYAU.hl:1126). Re-export of the LocalAuto1 registry
-twin `PWEIWBZ_concl`. -/
-theorem PWEIWBZ_p25 (h : main_nonlinear_terminal_v11) (s : ScsV39)
-    (v : ℕ → V3) (p : ℕ) (his : isScsV39 s)
-    (hbasic : scsBasicV39 s) (hk : s.k = 4) (hv : v ∈ MMsV39 s)
-    (hdiag : ∀ i j, scsDiag 4 i j → s.a i j ≤ cstab ∧ cstab < dist (v i) (v j) ∧
-      4 * h0 < s.b i j)
-    (hval : ∀ i, (s.a i (i + 1) = 2 ∧ s.b i (i + 1) = 2 * h0) ∨
-      (s.a i (i + 1) = 2 * h0 ∧ s.b i (i + 1) = cstab))
-    (ha : s.a p (p + 1) = 2) : dist (v p) (v (p + 1)) = 2 :=
-  PWEIWBZ_concl h s v p his hbasic hk hv hdiag hval ha
-
-/-- HOL `VASYYAU` (VASYYAU.hl:2366): the master str-case conclusion.
-Re-export of the LocalAuto1 registry twin `VASYYAU_concl`. -/
-theorem VASYYAU_p25 (h : main_nonlinear_terminal_v11) (s : ScsV39)
-    (v : ℕ → V3) (p : ℕ) (his : isScsV39 s)
-    (hbasic : scsBasicV39 s) (hk : s.k = 4) (hv : v ∈ MMsV39 s)
-    (hdiag : ∀ i j, scsDiag 4 i j → s.a i j ≤ cstab ∧ cstab < dist (v i) (v j) ∧
-      4 * h0 < s.b i j)
-    (hval : ∀ i, (s.a i (i + 1) = 2 ∧ s.b i (i + 1) = 2 * h0) ∨
-      (s.a i (i + 1) = 2 * h0 ∧ s.b i (i + 1) = cstab))
-    (hstr : scsIsStr s v p) :
-    dist (v p) (v (p + 1)) = s.a p (p + 1) ∧ dist (v p) (v (p + 3)) = s.a p (p + 3) :=
-  VASYYAU_concl h s v p his hbasic hk hv hdiag hval hstr
-
-/-- HOL `YEBWJNG` (VASYYAU.hl:292). Re-export of the LocalAuto1 registry
-twin `YEBWJNG_concl`. -/
-theorem YEBWJNG_p25 (h : main_nonlinear_terminal_v11) (s : ScsV39)
-    (v : ℕ → V3) (p : ℕ) (his : isScsV39 s)
-    (hbasic : scsBasicV39 s) (hk : s.k = 4) (hv : v ∈ MMsV39 s)
-    (hdiag : ∀ i j, scsDiag 4 i j → s.a i j ≤ cstab ∧ cstab < dist (v i) (v j) ∧
-      4 * h0 < s.b i j)
-    (hval : ∀ i, (s.a i (i + 1) = 2 ∧ s.b i (i + 1) = 2 * h0) ∨
-      (s.a i (i + 1) = 2 * h0 ∧ s.b i (i + 1) = cstab))
-    (h1 : ¬scsIsStr s v p) (h2 : ¬scsIsStr s v (p + 1)) (ha : s.a p (p + 1) = 2) :
-    dist (v p) (v (p + 1)) = 2 :=
-  YEBWJNG_concl h s v p his hbasic hk hv hdiag hval h1 h2 ha

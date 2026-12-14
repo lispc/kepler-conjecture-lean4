@@ -1,47 +1,6 @@
 /-
-LocalAuto19Euler — the `hE` input of the 6T1 conditional assembly
-(`0 ≤ yOfX eulerAx_p19 …` on the even triple `vv 0, vv 2, vv 4`), reducing
-`empty_6T1_p22`'s residue to the single numeric input `ht4nn`.
-
-## Route (HOL `OCBICBY.hl:2860` `empty_6T1`, eulerA case `:3105-3125`)
-
-`DIH_IMP_EULER_A_POS_p22` (LA22:286, standard three) turns
-  * non-collinearity of the three even rays with the origin,
-  * `dihV 0 vv0 vv2 vv4 + dihV 0 vv2 vv4 vv0 + dihV 0 vv4 vv0 vv2 < 2π`
-    (the solid angle of the even cone at the origin),
-  * the length box (`2 ≤ y1..y3 ≤ 2h0`, `3.01 ≤ y4..y6 ≤ 3.915`)
-into `yOfX eulerA_x y1..y6 > 0`.
-
-The non-collinearity comes from `PROPERTIES_GENERIC_LOCAL_FAN_ALT_p14`, whose
-`Generic` input is `scs_6T1_generic_p22` — hence the `taustar < 0` hypothesis
-(HOL's `PROOF_BY_CONTR_TAC` shape).  **The unconditional form is false**: the
-regular hexagon (radius 2, adjacent chords 2, diagonals `2√3 ∈ [3.01, 6]`) is
-a `BBsV39 scs6T1` configuration whose `ConvexLocalFan` conjuncts both hold
-(planar case: `azimInFan = π`, all azimuths `0`/`π`), with Euler-A `= -4`;
-there `taustar > 0`.  See the lane's `RECON.md` §counterexample.
-
-## `hsum < 2π` (new, tree-internal)
-
-Write `t i = azim 0 (vv i) (vv (i+1)) (vv (i+5))` (the fan azimuth; `≤ π` from
-`ConvexLocalFan`, `≥ 0` from `azim_nonneg`).  The fan splits
-(`vv_split_azim_generic_p22`) give, for each `i`,
-`t i = A i + B i + C i` with
-`A i = azim 0 (vv i) (vv (i+1)) (vv (i+2))`,
-`B i = azim 0 (vv i) (vv (i+2)) (vv (i+4))`,
-`C i = azim 0 (vv i) (vv (i+4)) (vv (i+5))`;
-`AZIM_DIHV_SAME_STRONG` identifies each with the corresponding `dihV`.
-`EAR_SOL_NN_p22` on the tetrahedra `(0, vv i, vv (i+1), vv (i+2))` gives the
-solid-angle lower bounds `π ≤ A i + t (i+1) + C (i+2)` (for `i = 0,2,4`).
-Hence (with `h := B 0 + B 2 + B 4` the even-cone dihedral sum)
-`h = (t 0 + t 2 + t 4) - (A 0+A 2+A 4) - (C 0+C 2+C 4) ≤ Σ t - 3π`.
-On the other hand `tau_fun_azim` (LA38) + `dsv_unadorned` expand
-`taustar < 0` into `Σ rho_i · t i < 4(π + sol0) + 0.712`, and `rho_i ≥ 1`
-(annulus radius `≥ 2`) gives `Σ t < 4π + 4 sol0 + 0.712`.  With
-`4 sol0 + 0.712 < π` (`g4d_sol0_bounds`: `sol0 ≤ 0.551408`) this yields
-`h < π + 4 sol0 + 0.712 < 2π`.
-
-DAG: imports `LocalAuto22` (the `scs`/`EAR_SOL_NN` kit) + `LocalAuto19`
-(`eulerAx_p19`) + `Gamma4EnvNum` (the public `sol0` bracket); **not** Close/LA16.
+  LocalAuto19Euler — the `hE` input of the 6T1 conditional assembly
+  HOL provenance: OCBICBY.hl
 -/
 import Kepler.Text.LocalAuto22
 import Kepler.Text.LocalAuto19

@@ -362,13 +362,6 @@ theorem g4dDihX6_bounds {x1 x2 x3 x4 x5 x6 : ℝ}
     linarith
 
 
-/-- **W4-d**: the `dihXf` x₁-slot partial is positive on the sharp x-box,
-closing the wave-2 `x1` sign GAP through the two-sided `D1` enclosure. -/
-theorem g4d_dihXf_x1_pos {x1 x2 x3 x4 x5 x6 : ℝ} (hb : g4dInBox x1 x2 x3 x4 x5 x6) :
-    0 < g4dDihX1 x1 x2 x3 x4 x5 x6 := by
-  have := (g4dDihX1_bounds hb).1
-  linarith
-
 /-! ## Axiom audit (house style) -/
 
 #print axioms g4dDihX1_bounds
@@ -377,6 +370,5 @@ theorem g4d_dihXf_x1_pos {x1 x2 x3 x4 x5 x6 : ℝ} (hb : g4dInBox x1 x2 x3 x4 x5
 #print axioms g4dDihX4_bounds
 #print axioms g4dDihX5_bounds
 #print axioms g4dDihX6_bounds
-#print axioms g4d_dihXf_x1_pos
 
 end Kepler.Text

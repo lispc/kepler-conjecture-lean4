@@ -1,60 +1,6 @@
 /-
-Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 10
-(Conforming.hl:2357-2633).
-
-Source: `reference/flyspeck/text_formalization/fan/Conforming.hl`
-(Flyspeck book formalization, Hoang Le Truong, 2010); persistent copies
-`lean/scripts/conforming.hl` and
-`/dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl`.
-
-Coverage (batch 10, Conforming.hl:2357-2633):
-- `condition_set_of_edge_eq_empty` (2357)
-- `SET_OF_EDGE_INVARIANT` (2374)
-- `expand_unions` (2381)
-- `SIGMA_FAN_OF_FANADD1` (2394)
-- `add_edge_graph` (2431; Lean name `add_edge_graph_of_fanadd`)
-- `not_in_set_of_edge` (2443)
-- `set_of_only_edge` (2453)
-- `set_of_only_edge1` (2462)
-- `SIGMA_FAN_OF_FANADD_AT_POINT1` (2475)
-- `SIGMA_FAN_OF_FANADD_AT_POINT2` (2577)
-
-Porting method: skeleton (frozen statements + per-theorem HOL docstrings);
-proofs to be filled by the auto_loop/big-pickle harness. Every proof is a
-bare `sorry`.
-
-Encoding notes (gaps / closest existing encodings):
-- HOL `real^3` ↔ `V3 = EuclideanSpace ℝ (Fin 3)` (Kepler/Geom/Azim.lean:33).
-- HOL `set_of_edge v V E` ↔ `setOfEdge v V E` (Kepler/Text/Fan.lean:62);
-  HOL `sigma_fan` ↔ `sigmaFan` (Kepler/Text/Fan.lean:67); HOL `FAN(x,V,E)`
-  ↔ `FAN x V E` (Kepler/Text/Fan.lean:56); HOL `fan80` ↔ `fan80`
-  (Kepler/Text/Fan.lean:227).
-- HOL `CARD (set_of_edge v V E) > 1` ↔ `1 < (setOfEdge v V E).ncard`
-  (repo convention, cf. Kepler/Text/PlanarityDarts.lean:94).
-- HOL `UNIONS E` ↔ `⋃₀ E` (`Set.sUnion`); `E UNION {{v,w}}` ↔
-  `E ∪ {({v, w} : Set V3)}`; `{}` ↔ `∅`.
-- HOL `condition_set_of_edge_eq_empty` and `expand_unions` are polymorphic
-  in the point type `A`; the repo's `setOfEdge` is fixed to `V3`, so the
-  ported statements are specialised to `V3` (the only instantiation used by
-  the Flyspeck development). `expand_unions` is moreover Mathlib-general
-  (`Set.sUnion_singleton`, Mathlib/Data/Set/Lattice.lean:853); it is kept
-  here for batch completeness so the worker pool has the named target.
-- The HOL proof of `SET_OF_EDGE_INVARIANT` uses `SET_OF_EDGE_UNION_GRAPH`
-  (ported in ConformingAuto9.lean:344), and the `SIGMA_FAN_OF_FANADD*`
-  proofs use `add_edge_imp_card_set_edge_ge1_fan`
-  (ConformingAuto9.lean:376) and `add_edge_graph` (ConformingAuto9.lean:471).
-  HOL re-binds the name `add_edge_graph` at Conforming.hl:2431 (a different
-  statement from ConformingAuto9's :2304). Since the root module `Kepler.lean`
-  imports every Auto file, the batch-10 version here is renamed
-  `add_edge_graph_of_fanadd` to avoid the duplicate declaration. ConformingAuto9
-  is still NOT imported here; proofs needing the batch-9 lemmas must restate
-  them locally or use the Mathlib primitives directly.
-- HOL `remark1_fan` (fan.hl:423) and `UNIQUE_SIGMA_FAN` (fan.hl:2107) are
-  not ported under those names; the `SIGMA_FAN_OF_FANADD*` proof sketches
-  note the closest available substitutes.
-- Apart from `expand_unions` (see above) none of the ten statements is
-  already in Mathlib; the rest mention the repo-specific
-  `setOfEdge`/`sigmaFan`/`FAN`/`fan80` vocabulary.
+  Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 10
+  HOL provenance: /dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl, Conforming.hl, fan.hl, lean/scripts/conforming.hl, reference/flyspeck/text_formalization/fan/Conforming.hl
 -/
 
 import Kepler.Text.PlanarityAuto16
@@ -129,27 +75,6 @@ theorem SET_OF_EDGE_INVARIANT (v : V3) (V : Set V3) (E1 E2 : Set (Set V3)) :
     simp only [setOfEdge, Set.mem_setOf_eq, Set.mem_union, or_and_right]
   rw [hunion, condition_set_of_edge_eq_empty v V E2 h, Set.union_empty]
 
-/-- HOL Conforming.hl :2381-2391 `expand_unions`
-
-HOL 原文：
-```
-!v w:A. UNIONS {{v,w}}= {v,w}
-```
-
-编码说明：`UNIONS {{v,w}}` ↔ `⋃₀ ({{v, w}} : Set (Set V3))`。HOL 对点
-类型 `A` 多态，此处特化到 `V3`。该命题是 Mathlib-general，Mathlib 的
-`Set.sUnion_singleton`（Mathlib/Data/Set/Lattice.lean:853）即为它；此处
-保留命名目标以维持 batch 完整性。
-
-证明思路：`⋃₀ {s} = s`，直接 `exact Set.sUnion_singleton _`（或 `simp`）。
-
-候选已有引理：
-- `Set.sUnion_singleton`（Mathlib/Data/Set/Lattice.lean:853）
-- `Set.sUnion_pair`（Mathlib/Data/Set/Lattice.lean:925） -/
-theorem expand_unions (v w : V3) :
-    ⋃₀ ({{v, w}} : Set (Set V3)) = {v, w} := by
-  exact Set.sUnion_singleton _
-
 /-- HOL Conforming.hl :2394-2423 `SIGMA_FAN_OF_FANADD1`
 
 HOL 原文：
@@ -206,60 +131,6 @@ theorem SIGMA_FAN_OF_FANADD1 (x : V3) (V : Set V3) (E E1 : Set (Set V3))
   have h := setOfEdge_eq_of_add_edge V E E1 v w v1 hE1 hv1
   simp only [sigmaFan, h]
 
-/-- HOL Conforming.hl :2431-2441 `add_edge_graph`
-
-HOL 原文：
-```
-!v w E E1.
-E UNION {{v,w}}=E1
-==> {w,v} IN E1/\ {v,w}IN E1
-```
-
-编码说明：`E UNION {{v,w}}` ↔ `E ∪ {({v, w} : Set V3)}`；`E1` 为
-`Set (Set V3)`，故 `{w,v}`/`{v,w}` 是 `Set V3` 的元素。注意 HOL 在
-Conforming.hl:2304 与 :2431 两次以同名 `add_edge_graph` 绑定不同命题；
-本文件对应 :2431 版本。为避免与 `ConformingAuto9.lean:471` 的 :2304
-版本在根模块 `Kepler.lean` 中撞名，这里改名为 `add_edge_graph_of_fanadd`。
-
-证明思路：由 `h : E ∪ {{v,w}} = E1` 得 `{v,w} ∈ E1`
-（`Set.mem_union_right` + `Set.mem_singleton`）；又 `{w,v} = {v,w}`
-（`Set.pair_comm`），故 `{w,v} ∈ E1`。
-
-候选已有引理：
-- `Set.mem_union_right`、`Set.mem_singleton_iff`、`Set.pair_comm`（Mathlib） -/
-theorem add_edge_graph_of_fanadd (v w : V3) (E E1 : Set (Set V3)) :
-    E ∪ {{v, w}} = E1 →
-      ({w, v} : Set V3) ∈ E1 ∧ ({v, w} : Set V3) ∈ E1 := by
-  intro h
-  constructor
-  · rw [← h]
-    exact Set.mem_union_right E (by simp [Set.pair_comm])
-  · rw [← h]
-    exact Set.mem_union_right E (by simp)
-
-/-- HOL Conforming.hl :2443-2449 `not_in_set_of_edge`
-
-HOL 原文：
-```
-!v w V E. ~({w,v} IN E)
-==> ~(w IN set_of_edge v V E)
-```
-
-编码说明：`set_of_edge` ↔ `setOfEdge`（Fan.lean:62）；`{w,v}` ↔
-`({w, v} : Set V3)`。
-
-证明思路：若 `w ∈ setOfEdge v V E`，则 `{v,w} ∈ E`，由 `Set.pair_comm`
-得 `{w,v} ∈ E`，与 `{w,v} ∉ E` 矛盾。
-
-候选已有引理：
-- `setOfEdge`（Kepler/Text/Fan.lean:62）
-- `Set.pair_comm`（Mathlib） -/
-theorem not_in_set_of_edge (v w : V3) (V : Set V3) (E : Set (Set V3)) :
-    ({w, v} : Set V3) ∉ E → w ∉ setOfEdge v V E := by
-  intro h hw
-  rw [setOfEdge, Set.mem_setOf_eq] at hw
-  exact h ((Set.pair_comm v w) ▸ hw.1)
-
 /-- HOL Conforming.hl :2453-2459 `set_of_only_edge`
 
 HOL 原文：
@@ -290,38 +161,6 @@ theorem set_of_only_edge (v w : V3) (V : Set V3) :
     · rw [huv, hvw]
   · rintro rfl
     exact ⟨by simp, hw⟩
-
-/-- HOL Conforming.hl :2462-2468 `set_of_only_edge1`
-
-HOL 原文：
-```
-!v w V. v IN V ==> set_of_edge w V {{v, w}}={v}
-```
-
-编码说明：`set_of_edge w V {{v, w}}` ↔
-`setOfEdge w V ({{v, w}} : Set (Set V3))`；`{v}` ↔ `{v} : Set V3`。
-
-证明思路：由 `v ∈ V` 且 `{w,v} = {v,w} ∈ {{v,w}}` 得
-`v ∈ setOfEdge w V {{v,w}}`；反之若 `u ∈ setOfEdge w V {{v,w}}`，则
-`{w,u} = {v,w}`，由 `Set.pair_eq_pair_iff` 与 `u ∈ V` 得 `u = v`，故
-集合等于 `{v}`。
-
-候选已有引理：
-- `setOfEdge`（Kepler/Text/Fan.lean:62）
-- `Set.pair_eq_pair_iff`、`Set.mem_singleton_iff`、`Set.pair_comm`（Mathlib） -/
-theorem set_of_only_edge1 (v w : V3) (V : Set V3) :
-    v ∈ V → setOfEdge w V ({{v, w}} : Set (Set V3)) = {v} := by
-  intro hv
-  ext u
-  simp only [setOfEdge, Set.mem_setOf_eq, Set.mem_singleton_iff]
-  constructor
-  · rintro ⟨he, -⟩
-    rcases (Set.pair_eq_pair_iff.mp he) with ⟨hwv, huw⟩ | ⟨-, huv⟩
-    · exact huw.trans hwv
-    · exact huv
-  · intro hu
-    rw [hu]
-    exact ⟨Set.pair_comm w v, hv⟩
 
 /-! ## 加边对 σ 映射的影响（Conforming.hl:2475-2633） -/
 

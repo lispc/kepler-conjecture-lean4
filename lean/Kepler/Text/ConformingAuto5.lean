@@ -1,76 +1,6 @@
 /-
-Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 5
-(Conforming.hl:1037-1266).
-
-Source: `reference/flyspeck/text_formalization/fan/Conforming.hl`
-(Flyspeck book formalization, Hoang Le Truong, 2010); persistent copies
-`lean/scripts/conforming.hl` and
-`/dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl`.
-
-Coverage (batch 5, Conforming.hl:1037-1266):
-- `SUM_SOL_IN_TOPOLOGICAL_COMPONENET_EQ_IN_FACE_SET` (1037)
-- `SOL_EMPTY` (1085)
-- `SOL_DISJOINT_UNION` (1093)
-- `UNIONS_INTER` (1109)            [SKIPPED: Mathlib-general, see below]
-- `UNIONS_INTER1` (1135)           [SKIPPED: Mathlib-general, see below]
-- `MEASURABLE_UNIONS` (1158)       [SKIPPED: Mathlib-general, see below]
-- `SOL_UNIONS` (1170)
-- `BOUNDED_INTER_BALL` (1227)
-- `OPEN_AFF_GT_3_1` (1238)
-- `EQ_SET_THM` (1263)              [SKIPPED: Mathlib-general, see below]
-
-Porting method: skeleton (frozen statements + per-theorem HOL docstrings);
-proofs to be filled by the auto_loop/big-pickle harness. Every proof is a
-bare `sorry`.
-
-Encoding notes (gaps / closest existing encodings):
-- HOL `real^3` ↔ `V3 = EuclideanSpace ℝ (Fin 3)` (Kepler/Geom/Azim.lean:33).
-- HOL `sol x C` ↔ `Kepler.Geom.sol x C` (Kepler/Geom/Volume.lean:36);
-  HOL `radial_norm r x C` ↔ `radialNorm r x C`
-  (Kepler/Geom/Volume.lean:27); HOL `eventually_radial` ↔
-  `EventuallyRadial` (Kepler/Geom/Volume.lean:32).
-- HOL `measurable` ↔ `MeasurableSet`; HOL `normball x r` ↔ Mathlib
-  `Metric.ball x r` (both are `{y | dist y x < r}`; cf. `NORMBALL_BALL`,
-  sphere.hl); HOL `bounded s` ↔ `Bornology.IsBounded s` (repo convention,
-  cf. Kepler/Text/TopologyFan.lean:2764).
-- HOL `FAN(x,V,E)` ↔ `FAN x V E` (Kepler/Text/Fan.lean:56); HOL
-  `conforming_fan (x,V,E)` ↔ `conformingFan x V E hfan`
-  (Kepler/Text/ConformingDefs.lean:184); HOL
-  `topological_component_yfan` ↔ `topologicalComponentYfan`
-  (Kepler/Text/Fan.lean:199); HOL `dartset_leads_into_fan` ↔
-  `dartsetLeadsIntoFan` (Kepler/Text/PlanarityComponent.lean:348).
-- HOL `hypermap1_of_fanx (x,V,E)` is NOT ported; as in
-  Kepler/Text/PlanarityComponent.lean:37-48, `face_set
-  (hypermap1_of_fanx (x,V,E))` is encoded as
-  `(hypermapOfFan x V E hfan).faceSet` with pair darts `V3 × V3`, and the
-  explicit `hfan : FAN x V E` witness is carried through (HOL's
-  `hypermap_of_fan` is total).
-- HOL `sum S g` (set sum / `iterate`) ↔ finsum `∑ᶠ y ∈ S, g y`
-  (`open scoped BigOperators`); `UNIONS f` ↔ `⋃₀ f` (`Set.sUnion`);
-  `UNION`/`INTER` ↔ `∪`/`∩`; `DISJOINT s t` ↔ `Disjoint s t`.
-- HOL `coplanar` ↔ `Coplanar` (Kepler/Geom/Coplanar.lean:23); HOL
-  `aff_gt` ↔ `affGt` (Kepler/Geom/Aff.lean:39); HOL `open` ↔ `IsOpen`.
-
-Mathlib-general statements skipped (per task rules):
-- `UNIONS_INTER` (Conforming.hl:1109-1134) and `UNIONS_INTER1`
-  (1135-1157) are the same general distributive identity
-  `(⋃₀ f) ∩ t = ⋃₀ {s ∩ t | s ∈ f}`. Mathlib has it: `Set.iUnion_inter`
-  (Mathlib/Data/Set/Lattice.lean:337) after `Set.sUnion_eq_iUnion`
-  (Mathlib/Data/Set/Lattice.lean:1064). Nothing repo-specific.
-- `MEASURABLE_UNIONS` (1158-1169) is exactly
-  `Set.Finite.measurableSet_sUnion`
-  (Mathlib/MeasureTheory/MeasurableSpace/Defs.lean:132):
-  `s.Finite → (∀ t ∈ s, MeasurableSet t) → MeasurableSet (⋃₀ s)`.
-- `EQ_SET_THM` (1263-1266) is the defining equation of `Set.image`:
-  `f '' f' = {t | ∃ y ∈ f', t = f y}` is immediate from `Set.image`
-  (Mathlib/Data/Set/Defs.lean:261) and `Set.mem_image`
-  (Mathlib/Data/Set/Image.lean). No new content.
-- The remaining six statements mention the repo-specific
-  `FAN`/`conformingFan`/`topologicalComponentYfan`/`dartsetLeadsIntoFan`/
-  `sol`/`radialNorm`/`Coplanar`/`affGt` vocabulary, so none is skipped.
-- `OPEN_AFF_GT_3_1` was already proved in PlanarityAuto12.lean as the
-  `private` helper `isOpen_affGt_3_1`; it is restated here (public, with
-  its HOL name) as required by the batch, noting that helper.
+  Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 5
+  HOL provenance: /dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl, Conforming.hl, lean/scripts/conforming.hl, reference/flyspeck/text_formalization/fan/Conforming.hl, sphere.hl
 -/
 
 import Kepler.Text.PlanarityAuto16
@@ -348,42 +278,6 @@ theorem SOL_UNIONS (r : ℝ) (x : V3) (f : Set (Set V3))
       finsum_mem_insert (fun t => sol x t) has hs]
 
 /-! ## 有界性与 `aff_gt` 的开性（Conforming.hl:1227-1262） -/
-
-/-- HOL Conforming.hl :1227-1237 `BOUNDED_INTER_BALL`
-
-HOL 原文：
-```
-!x:real^3 V E.
-FAN(x,V,E) /\ conforming_fan (x,V,E)
-==>(!f. f IN topological_component_yfan (x,V,E)
-          ==> bounded (f INTER normball x r))
-```
-
-编码说明（缺口）：HOL 原文中 `r` 为自由变量（隐式全称量化），Lean 侧
-显式写作参数 `(r : ℝ)`。`bounded` ↔ `Bornology.IsBounded`（仓库约定，
-cf. Kepler/Text/TopologyFan.lean:2764）；`normball x r` ↔
-`Metric.ball x r`；`INTER` ↔ `∩`；`FAN`/`conforming_fan`/`yfan` 同前。
-
-证明思路：对任意 `f ∈ topologicalComponentYfan`，用
-`Bornology.IsBounded.subset` 取超集 `Metric.ball x r`：先由
-`Set.inter_subset_right` 得 `f ∩ ball x r ⊆ ball x r`，再由
-`Metric.isBounded_ball` 得球有界。（HOL 用 `BOUNDED_SUBSET` +
-`BOUNDED_BALL` + `ball_eq_normball`。）
-
-候选已有引理：
-- `Bornology.IsBounded.subset`
-  （Mathlib/Topology/Bornology/Basic.lean:163）
-- `Metric.isBounded_ball`
-  （Mathlib/Topology/MetricSpace/Bounded.lean:79）
-- `Set.inter_subset_right`（Mathlib/Data/Set/Basic.lean）
-- 缺口：无 -/
-theorem BOUNDED_INTER_BALL (x : V3) (V : Set V3) (E : Set (Set V3)) (r : ℝ)
-    (hfan : FAN x V E)
-    (hconf : conformingFan x V E hfan) :
-    ∀ f ∈ topologicalComponentYfan x V E,
-      Bornology.IsBounded (f ∩ Metric.ball x r) := by
-  intro f _
-  exact (Metric.isBounded_ball (x := x) (r := r)).subset Set.inter_subset_right
 
 /-- HOL Conforming.hl :1238-1262 `OPEN_AFF_GT_3_1`
 

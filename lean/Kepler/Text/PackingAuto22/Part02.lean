@@ -93,8 +93,6 @@ private def planeP22 : Submodule ℝ V3 where
 
 private theorem mem_planeP22 {v : V3} : v ∈ planeP22 ↔ (v : Fin 3 → ℝ) 2 = 0 := Iff.rfl
 
-private theorem planeP22_convex : Convex ℝ (planeP22 : Set V3) := Submodule.convex _
-
 /-- `dropout3P22` is injective on the `z = 0` plane. -/
 private theorem dropLin_injOn_plane :
     ∀ u ∈ planeP22, ∀ v ∈ planeP22, dropLin u = dropLin v → u = v := by
@@ -299,64 +297,6 @@ theorem pad2d3d_facet (P : Set V3) (n : ℕ) (hP : polyhedron P)
     calc c1 = pad2d3dP22 '' (dropout3P22 '' c1) := h1.symm
       _ = pad2d3dP22 '' (dropout3P22 '' c2) := congrArg (fun S => pad2d3dP22 '' S) heq
       _ = c2 := h2
-
-/-- HOL `complex_frac_cancel` (counting_spheres.hl:1767). -/
-theorem complex_frac_cancel (a b c : ℂ) (hb : b ≠ 0) :
-    (a / b) / (c / b) = a / c := by
-  by_cases hc : c = 0
-  · simp [hc]
-  · field_simp
-
-/-- HOL `REAL_CX0` (counting_spheres.hl:1781). HOL `real z` ↔ `Complex.im z = 0`. -/
-theorem REAL_CX0 (z : ℂ) (h1 : Complex.im z = 0) (h2 : Complex.re z = 0) :
-    z = 0 := by
-  exact Complex.ext (by simpa using h2) (by simpa using h1)
-
-/-- HOL `ARG_INV_ALT` (counting_spheres.hl:1791), restated over `holArg`
-(the faithful HOL `Arg`): for nonzero `u x y` with distinct `holArg (x/u)`,
-`holArg (y/u)`, the angle from `y` to `x` complements the angle from `x` to
-`y` to `2π`. -/
-theorem ARG_INV_ALT (u x y : ℂ) (hu : u ≠ 0) (hx : x ≠ 0) (hy : y ≠ 0)
-    (h : holArg (x / u) ≠ holArg (y / u)) :
-    holArg (x / y) = 2 * Real.pi - holArg (y / x) := by
-  have hlu : ∀ z : ℂ, holArg z =
-      if 0 ≤ Complex.arg z then Complex.arg z else Complex.arg z + 2 * Real.pi :=
-    fun z => rfl
-  have hxy : x / y = (y / x)⁻¹ := by field_simp
-  -- the hypothesis forces `arg (y/x) ≠ 0`
-  have hargne : Complex.arg (y / x) ≠ 0 := by
-    intro h0
-    have hzx : 0 ≤ (y / x).re ∧ (y / x).im = 0 := Complex.arg_eq_zero_iff.mp h0
-    have hre : 0 < (y / x).re := by
-      have hzne : (y / x).re ≠ 0 := by
-        intro he
-        have hzero : y / x = 0 := Complex.ext (by simpa using he) (by simpa using hzx.2)
-        exact div_ne_zero hy hx hzero
-      exact lt_of_le_of_ne hzx.1 (Ne.symm hzne)
-    have hzre : y / x = ((y / x).re : ℂ) := Complex.ext rfl (by simpa using hzx.2)
-    have h1 : x / u = (y / x)⁻¹ * (y / u) := by field_simp
-    have h2 : (y / x)⁻¹ = (↑(((y / x).re)⁻¹) : ℂ) := by
-      rw [congrArg Inv.inv hzre, ← Complex.ofReal_inv]
-    have harg2 : Complex.arg (x / u) = Complex.arg (y / u) := by
-      rw [h1, h2, Complex.arg_real_mul (y / u) (inv_pos.mpr hre)]
-    exfalso
-    have hne : holArg (x / u) = holArg (y / u) := by simp only [hlu, harg2]
-    exact h hne
-  rcases eq_or_lt_of_le (Complex.arg_le_pi (y / x)) with hπ | hlt
-  · -- `arg (y/x) = π`: both sides equal `π`
-    have hxarg : Complex.arg (x / y) = Real.pi := by
-      rw [hxy, Complex.arg_inv, if_pos hπ]
-    have hp : (0:ℝ) ≤ Real.pi := le_of_lt Real.pi_pos
-    rw [hlu, hlu, hπ, hxarg, if_pos hp]
-    ring
-  · rw [hlu, hlu, hxy, Complex.arg_inv, if_neg (ne_of_lt hlt)]
-    by_cases hge : 0 ≤ Complex.arg (y / x)
-    · have hpos : 0 < Complex.arg (y / x) := lt_of_le_of_ne hge (Ne.symm hargne)
-      rw [if_pos hge, if_neg (by linarith : ¬ (0:ℝ) ≤ -Complex.arg (y / x))]
-      ring
-    · have hneg : Complex.arg (y / x) < 0 := not_le.mp hge
-      rw [if_pos (by linarith : (0:ℝ) ≤ -Complex.arg (y / x)), if_neg hge]
-      ring
 
 private theorem p22w2_cosI_norm (a : ℝ) : ‖Real.cos a + Complex.I * Real.sin a‖ = 1 := by
   have h := Complex.norm_cos_add_sin_mul_I a
@@ -713,12 +653,6 @@ theorem EMPTY_NOT_EXISTS_IN {α : Type*} (a : Set α) :
 private theorem p22w4_holArg_real_mul (t : ℝ) (ht : 0 < t) (z : ℂ) :
     holArg ((t : ℂ) * z) = holArg z := by
   simp only [holArg, Complex.arg_real_mul z ht]
-
-/-- `holArg` of a real positive scaling on the left. -/
-private theorem p22w4_holArg_smul (t : ℝ) (ht : 0 < t) (z : ℂ) :
-    holArg (t • z) = holArg z := by
-  rw [Complex.real_smul]
-  exact p22w4_holArg_real_mul t ht z
 
 /-- Bilinearity of `dot2` for real scalars. -/
 private theorem p22w4_dot2_smul_smul (a b : ℝ) (u v : ℂ) :
@@ -1216,27 +1150,6 @@ private theorem p22w5_F_e {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) (i : Fin 3
   rw [p22w5_on3OB_apply] at h1
   simpa [p22w5_F, p22w5_ez] using h1
 
-private theorem p22w5_ez_apply (i j : Fin 3) :
-    (p22w5_ez i : Fin 3 → ℝ) j = if i = j then 1 else 0 := by
-  simp [p22w5_ez, eq_comm]
-
-private theorem p22w5_F_axis {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) (c : ℝ) :
-    p22w5_F h (c • e3) = c • p22w5_ez 2 := by
-  have he3 : p22w5_F h e3 = p22w5_ez 2 := by simpa using p22w5_F_e h 2
-  rw [show (p22w5_F h) (c • e3) = c • p22w5_F h e3 from map_smul (p22w5_F h) c e3, he3]
-
-private theorem p22w5_F_inner {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) (x y : V3) :
-    (p22w5_F h x) ⬝ᵥ (p22w5_F h y) = x ⬝ᵥ y := by
-  rw [← inner_eq_dot, ← inner_eq_dot]
-  exact LinearIsometryEquiv.inner_map_map _ x y
-
-private theorem p22w5_F_norm {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) (x : V3) :
-    ‖p22w5_F h x‖ = ‖x‖ := (p22w5_F h).norm_map x
-
-private theorem p22w5_F_dist {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) (x y : V3) :
-    dist (p22w5_F h x) (p22w5_F h y) = dist x y := by
-  rw [dist_eq_norm, dist_eq_norm, ← map_sub, p22w5_F_norm]
-
 private theorem p22w5_dropout_F {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) (x : V3) :
     dropout3P22 (p22w5_F h x) = zOf e1 e2 x := by
   refine Complex.ext ?_ ?_
@@ -1281,14 +1194,6 @@ private theorem p22w5_dot_symm (F : V3 ≃ₗᵢ[ℝ] V3) (a z : V3) :
   have h := p22w5_aff_dot F a (F.symm z)
   rw [LinearIsometryEquiv.apply_symm_apply] at h
   exact h.symm
-
-private theorem p22w5_dot_add (a x y : V3) : a ⬝ᵥ (x + y) = a ⬝ᵥ x + a ⬝ᵥ y := by
-  show a.ofLp ⬝ᵥ (x.ofLp + y.ofLp) = a.ofLp ⬝ᵥ x.ofLp + a.ofLp ⬝ᵥ y.ofLp
-  rw [dotProduct_add]
-
-private theorem p22w5_dot_sub (a x y : V3) : a ⬝ᵥ (x - y) = a ⬝ᵥ x - a ⬝ᵥ y := by
-  show a.ofLp ⬝ᵥ (x.ofLp - y.ofLp) = a.ofLp ⬝ᵥ x.ofLp - a.ofLp ⬝ᵥ y.ofLp
-  rw [dotProduct_sub]
 
 private theorem p22w5_image_openSegment (F : V3 ≃ₗᵢ[ℝ] V3) (t : V3) (a b : V3) :
     p22w5_aff F t '' openSegment ℝ a b
@@ -1469,22 +1374,6 @@ private theorem p22w5_facet_ncard (F : V3 ≃ₗᵢ[ℝ] V3) (t : V3) {P : Set V
     have h1 := congrArg (fun s => p22w5_aff F.symm (-(F.symm t)) '' s) heq
     rwa [p22w5_image_aff_inv, p22w5_image_aff_inv] at h1
 
-private theorem p22w5_convexHull_image (F : V3 ≃ₗᵢ[ℝ] V3) (t : V3) (s : Set V3) :
-    p22w5_aff F t '' (convexHull ℝ s) = convexHull ℝ (p22w5_aff F t '' s) := by
-  refine Set.Subset.antisymm ?_ ?_
-  · have hconv : Convex ℝ (convexHull ℝ (p22w5_aff F t '' s)) := convex_convexHull ℝ _
-    have hpre : Convex ℝ (p22w5_aff F t ⁻¹' (convexHull ℝ (p22w5_aff F t '' s))) :=
-      Convex.affine_preimage (p22w5_affMap F t) hconv
-    have hsub : s ⊆ p22w5_aff F t ⁻¹' (convexHull ℝ (p22w5_aff F t '' s)) := by
-      intro x hx
-      exact subset_convexHull ℝ _ ⟨x, hx, rfl⟩
-    intro y hy
-    obtain ⟨x, hx, rfl⟩ := hy
-    exact convexHull_min hsub hpre hx
-  · refine convexHull_min ?_ (p22w5_convex_image F t (convex_convexHull ℝ s))
-    exact Set.image_mono (subset_convexHull ℝ s)
-
-
 /-! ### 4. Planar (`ℂ`) drop of a plane polyhedron -/
 
 private theorem p22w5_dot2_one (z : ℂ) : dot2 1 z = z.re := by simp [dot2]
@@ -1503,16 +1392,6 @@ private theorem p22w5_dot_pad (a : V3) (z : ℂ) :
     Matrix.tail_cons, Matrix.head_cons, Complex.add_re, Complex.add_im, zero_mul, add_zero,
     Complex.mul_im, Complex.I_re, Complex.I_im, mul_zero, sub_zero]
   ring
-
-private theorem p22w5_rho_zero_iff (a : V3) :
-    p22w5_rho a = 0 ↔ (a : Fin 3 → ℝ) 0 = 0 ∧ (a : Fin 3 → ℝ) 1 = 0 := by
-  constructor
-  · intro h
-    have h1 := congrArg Complex.re h
-    have h2 := congrArg Complex.im h
-    simpa [p22w5_rho] using ⟨h1, h2⟩
-  · rintro ⟨h1, h2⟩
-    exact Complex.ext (by simpa [p22w5_rho] using h1) (by simpa [p22w5_rho] using h2)
 
 private theorem p22w5_dropout_inj_plane :
     ∀ u v : V3, (u : Fin 3 → ℝ) 2 = 0 → (v : Fin 3 → ℝ) 2 = 0 →
@@ -1779,17 +1658,6 @@ private theorem p22w5_azim_eq_holArg_dropout {e1 e2 e3 : V3}
 
 
 /-! ### 6. Radial transfer lemmas (ball / norm) -/
-
-private theorem p22w5_aff_dist (F : V3 ≃ₗᵢ[ℝ] V3) (t x y : V3) :
-    dist (p22w5_aff F t x) (p22w5_aff F t y) = dist x y := by
-  rw [dist_eq_norm, dist_eq_norm]
-  have h : p22w5_aff F t x - p22w5_aff F t y = F (x - y) := by
-    simp only [p22w5_aff, map_sub]; abel
-  rw [h, LinearIsometryEquiv.norm_map]
-
-private theorem p22w5_aff_anchor (F : V3 ≃ₗᵢ[ℝ] V3) (u0 : V3) :
-    p22w5_aff F (-(F u0)) u0 = 0 := by
-  rw [p22w5_aff]; abel
 
 private theorem p22w5_dot2_selfC (w : ℂ) : dot2 w w = ‖w‖ ^ 2 := by
   rw [dot2_expand, Complex.sq_norm, Complex.normSq_apply]
@@ -2066,12 +1934,6 @@ Glue between the w5 affine-transfer kit and the planar `ℂ` statement
 `x ↦ F x - F u0`, its planar inverse `H z = F⁻¹ (pad z) + u0`, injectivity of
 `zOf e1 e2` on the plane orthogonal to `e3`, and the real-scaling identity for
 the first `dot2` argument.  All items are `private`, `p22w6_` prefix. -/
-
-/-- The centred frame map as a difference: `p22w5_aff F (-(F u0)) x = F (x - u0)`. -/
-private theorem p22w6_aff_apply (F : V3 ≃ₗᵢ[ℝ] V3) (u0 x : V3) :
-    p22w5_aff F (-(F u0)) x = F (x - u0) := by
-  rw [p22w5_aff, map_sub]
-  abel
 
 /-- The second frame coordinate is the `e3` dot product. -/
 private theorem p22w6_second_eq_dot {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) (x : V3) :
@@ -2503,104 +2365,6 @@ private theorem p22_telescope (A : ℕ → ℝ) :
         (fun i => A (i + 1) - A i), ih hk1]
       ring
 
-/-- HOL `AZIM_SUM_LE` (counting_spheres.hl:2430). GIANT. -/
-theorem AZIM_SUM_LE (x y z w1 w2 w3 : V3)
-    (h1 : ¬ Collinear3 x y z) (h2 : ¬ Collinear3 x y w1) (h3 : ¬ Collinear3 x y w2)
-    (h4 : ¬ Collinear3 x y w3)
-    (h5 : azim x y z w1 ≤ azim x y z w2) (h6 : azim x y z w2 ≤ azim x y z w3) :
-    azim x y w1 w3 = azim x y w1 w2 + azim x y w2 w3 := by
-  have hxy : y ≠ x := p22_y_ne_x h1
-  have e12 := sum4_azim_fan hxy h1 h2 h3 h5
-  have e23 := sum4_azim_fan hxy h1 h3 h4 h6
-  have e13 := sum4_azim_fan hxy h1 h2 h4 (h5.trans h6)
-  linarith
-
-/-- HOL `AZIM_NN` (counting_spheres.hl:2454). -/
-theorem AZIM_NN (x y z u : V3) : 0 ≤ azim x y z u := azim_nonneg x y z u
-
-/-- HOL `AZIM_BASE_SHIFT_LT` (counting_spheres.hl:2463). GIANT. -/
-theorem AZIM_BASE_SHIFT_LT (x y z z' w1 w2 w3 : V3)
-    (h1 : ¬ Collinear3 x y z) (h2 : ¬ Collinear3 x y z') (h3 : ¬ Collinear3 x y w1)
-    (h4 : ¬ Collinear3 x y w2) (h5 : ¬ Collinear3 x y w3)
-    (h6 : azim x y z w1 < azim x y z w2) (h7 : azim x y z w2 < azim x y z w3)
-    (h8 : azim x y z' w1 < azim x y z' w3) :
-    azim x y z' w1 < azim x y z' w2 ∧ azim x y z' w2 < azim x y z' w3 := by
-  have hxy : y ≠ x := p22_y_ne_x h1
-  have e12 := sum4_azim_fan hxy h1 h3 h4 h6.le
-  have e23 := sum4_azim_fan hxy h1 h4 h5 h7.le
-  have e13 := sum4_azim_fan hxy h1 h3 h5 (h6.le.trans h7.le)
-  have e8 := sum4_azim_fan hxy h2 h3 h5 h8.le
-  have hw12 : 0 < azim x y w1 w2 := by linarith
-  have hw23 : 0 < azim x y w2 w3 := by linarith
-  rcases le_total (azim x y z' w1) (azim x y z' w2) with hc | hc
-  · have e' := sum4_azim_fan hxy h2 h3 h4 hc
-    refine ⟨by linarith, by linarith⟩
-  · exfalso
-    have e' := sum4_azim_fan hxy h2 h4 h3 hc
-    have hcomp : azim x y w2 w1 = 2 * Real.pi - azim x y w1 w2 := by
-      have h := azim_compl h3 h4
-      rwa [if_neg (ne_of_gt hw12)] at h
-    have hlt := azim_lt_two_pi x y z' w3
-    have hnn := azim_nonneg x y z' w2
-    linarith
-
-/-- HOL `AZIM_COMP_LT` (counting_spheres.hl:2513). Filled as in HOL:
-complement both sides (`azim_compl`, i.e. `AZIM_COMPL_EXT`, proved locally to
-avoid the PackingAuto6/PackingAuto7 name clash) and finish by order
-arithmetic with `azim_nonneg`/`azim_lt_two_pi`. -/
-theorem AZIM_COMP_LT (x y z u v : V3) (h1 : 0 < azim x y z u)
-    (h2 : azim x y z u < azim x y z v) : azim x y v z < azim x y u z := by
-  have hzu : azim x y z u ≠ 0 := ne_of_gt h1
-  have e1 : azim x y v z =
-      if azim x y z v = 0 then (0:ℝ) else 2 * Real.pi - azim x y z v := by
-    by_cases hc1 : Collinear3 x y z
-    · simp [azim, hc1]
-    · by_cases hc2 : Collinear3 x y v
-      · simp [azim, hc2]
-      · exact azim_compl hc1 hc2
-  have e2 : azim x y u z =
-      if azim x y z u = 0 then (0:ℝ) else 2 * Real.pi - azim x y z u := by
-    by_cases hc1 : Collinear3 x y z
-    · simp [azim, hc1]
-    · by_cases hc2 : Collinear3 x y u
-      · simp [azim, hc2]
-      · exact azim_compl hc1 hc2
-  rw [e1, e2, if_neg hzu]
-  by_cases hv0 : azim x y z v = 0
-  · rw [if_pos hv0]
-    have hnn := azim_nonneg x y z u
-    have hlt := azim_lt_two_pi x y z u
-    linarith
-  · rw [if_neg hv0]
-    linarith
-
-/-- HOL `AZIM_COMP_LE` (counting_spheres.hl:2524). Filled as `AZIM_COMP_LT`. -/
-theorem AZIM_COMP_LE (x y z u v : V3) (h1 : 0 < azim x y z u)
-    (h2 : azim x y z u ≤ azim x y z v) : azim x y v z ≤ azim x y u z := by
-  have hzu : azim x y z u ≠ 0 := ne_of_gt h1
-  have e1 : azim x y v z =
-      if azim x y z v = 0 then (0:ℝ) else 2 * Real.pi - azim x y z v := by
-    by_cases hc1 : Collinear3 x y z
-    · simp [azim, hc1]
-    · by_cases hc2 : Collinear3 x y v
-      · simp [azim, hc2]
-      · exact azim_compl hc1 hc2
-  have e2 : azim x y u z =
-      if azim x y z u = 0 then (0:ℝ) else 2 * Real.pi - azim x y z u := by
-    by_cases hc1 : Collinear3 x y z
-    · simp [azim, hc1]
-    · by_cases hc2 : Collinear3 x y u
-      · simp [azim, hc2]
-      · exact azim_compl hc1 hc2
-  rw [e1, e2, if_neg hzu]
-  by_cases hv0 : azim x y z v = 0
-  · rw [if_pos hv0]
-    have hnn := azim_nonneg x y z u
-    have hlt := azim_lt_two_pi x y z u
-    linarith
-  · rw [if_neg hv0]
-    linarith
-
 /-- Core of `WEDGE_ORDER_DISJOINT`: for `j < k` the two cyclic wedges are
 disjoint.  Interval wedges `[g j, g (j+1))`, `[g k, g (k+1))` are disjoint by
 the strict cyclic order; the wrap wedge `wedge (g n) (g 1)` is disjoint from
@@ -2796,29 +2560,6 @@ theorem AFFINE_VEC0 (u : V3) (t : ℝ) (ht : t ≠ 1) :
   rw [AffineMap.lineMap_apply, h1, smul_smul, h2]
   show (-1 : ℝ) • u + u = 0
   simp
-
-/-- HOL `RELATIVE_INTERIOR_AFFINE_FACE` (counting_spheres.hl:2702). GIANT. -/
-theorem RELATIVE_INTERIOR_AFFINE_FACE (C : Set V3) (p : V3) (f : Set V3)
-    (hc : Convex ℝ C) (hf : FaceOf f C) (hap : p ∈ (affineSpan ℝ f : Set V3))
-    (hip : p ∈ intrinsicInterior ℝ C) : f = C := by
-  -- Filled per docs/statement-fix-proposals.md item 7: `f = ∅` makes `hap`
-  -- unsatisfiable (`affineSpan ℝ ∅ = ⊥` has empty carrier); otherwise the
-  -- argument of `p22_face_of_affine_rint` (defined below in this file, hence
-  -- inlined here) closes the goal.
-  have hfne : f.Nonempty := by
-    by_contra h0
-    rw [Set.not_nonempty_iff_eq_empty.mp h0, AffineSubspace.span_empty,
-      AffineSubspace.bot_coe] at hap
-    exact hap
-  by_contra hne2
-  have hdisj := faceOf_disjoint_rinterior hf hne2
-  have hsub := faceOf_eq_affineInter hc hf
-  exact (Set.disjoint_left.mp hdisj (hsub ⟨hap, (mem_rint_iff.mp hip).1⟩)) hip
-
-/-- HOL `SUBSET_P_HULL` (counting_spheres.hl:2720). -/
-theorem SUBSET_P_HULL (P S : Set V3) : S ⊆ hullP22 P S := by
-  show S ⊆ convexHull ℝ (P ∪ S)
-  exact subset_trans (Set.subset_union_right) (subset_convexHull ℝ (P ∪ S))
 
 /-- A face containing a point `q` of `affineSpan f ∩ relativeInterior C` in its
 affine hull equals `C` (nonempty-face form of the HOL
@@ -3136,7 +2877,7 @@ theorem FCHANGED_MEASURABLE (p f : Set V3) (r : ℝ) (hb : Bornology.IsBounded p
     have h2 : ContinuousOn (fun x : V3 => x) U := continuous_id.continuousOn
     have h3 : ContinuousOn ((fun x : V3 => b / (a ⬝ᵥ x)) • (fun x : V3 => x)) U :=
       h1.smul h2
-    convert h3 using 1
+    convert h3 using 1; ext x; rfl
   have hSopen : IsOpen (U ∩ g ⁻¹' O) := hgcont.isOpen_inter_preimage hUopen hOopen
   have hSeq : fchanged f = U ∩ g ⁻¹' O := by
     ext x
@@ -3179,20 +2920,6 @@ theorem FCHANGED_MEASURABLE (p f : Set V3) (r : ℝ) (hb : Bornology.IsBounded p
       rw [hcancel, one_smul]
   rw [hSeq]
   exact hSopen.measurableSet.inter Metric.isOpen_ball.measurableSet
-
-/-- HOL `RADIAL_NORMBALL` (counting_spheres.hl:2968). -/
-theorem RADIAL_NORMBALL (p : V3) (r : ℝ) : radialNorm r p (normballP22 p r) := by
-  refine ⟨fun y hy => hy, ?_⟩
-  intro u hu t ht1 ht2
-  have hu' : ‖u‖ < r := by
-    have h1 : dist (p + u) p < r := Metric.mem_ball.mp hu
-    rwa [dist_eq_norm, add_sub_cancel_left] at h1
-  have htn : ‖t • u‖ = t * ‖u‖ := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos ht1]
-  have h2 : dist (p + t • u) p < r := by
-    rw [dist_eq_norm, add_sub_cancel_left, htn]
-    linarith
-  exact h2
 
 /-- HOL `FCHANGED_RADIAL` (counting_spheres.hl:2986).  Filled directly from
 the definitions: `fchanged f` is a positive cone over the relative interior
@@ -3303,68 +3030,6 @@ theorem cone0_subset_lune (u0 u1 u2 u3 : V3) :
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hw ⊢
     tauto
   exact p22_affsign_transfer hu ht hv'
-
-/-- HOL `COLLINEAR_UNEQUAL` (counting_spheres.hl:3075). -/
-theorem COLLINEAR_UNEQUAL {a : Type*} [AddCommGroup a] [Module ℝ a] (u0 u1 u2 : a)
-    (h : ¬ Collinear ℝ ({u0, u1, u2} : Set a)) :
-    u2 ∉ ({u0, u1} : Set a) ∧ u1 ≠ u0 := by
-  refine ⟨?_, ?_⟩
-  · intro hu
-    rw [Set.mem_insert_iff, Set.mem_singleton_iff] at hu
-    rcases hu with hu2 | hu2
-    · have hset : ({u0, u1, u2} : Set a) = {u0, u1} := by
-        rw [hu2]
-        ext z
-        simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-        tauto
-      rw [hset] at h
-      exact h (collinear_pair ℝ u0 u1)
-    · have hset : ({u0, u1, u2} : Set a) = {u0, u1} := by
-        rw [hu2]
-        ext z
-        simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-        tauto
-      rw [hset] at h
-      exact h (collinear_pair ℝ u0 u1)
-  · intro hu
-    rw [hu] at h
-    have hset : ({u0, u0, u2} : Set a) = {u0, u2} := by
-      ext z
-      simp
-    rw [hset] at h
-    exact h (collinear_pair ℝ u0 u2)
-
-/-- HOL `HAS_SIZE_GE_2` (counting_spheres.hl:3089). -/
-theorem HAS_SIZE_GE_2 {α : Type*} [DecidableEq α] (s : Set α) (hf : s.Finite)
-    (h : 1 < s.ncard) : ∀ x ∈ s, ∃ y ∈ s, y ≠ x := by
-  intro x hx
-  by_contra hno
-  push_neg at hno
-  have hset : s = {x} := by
-    ext y
-    simp only [Set.mem_singleton_iff]
-    constructor
-    · exact fun hy => hno y hy
-    · intro hy
-      rw [hy]
-      exact hx
-  rw [hset] at h
-  simp at h
-
-/-- HOL `TWO_IMP_HAS_SIZE_GE_2` (counting_spheres.hl:3106). -/
-theorem TWO_IMP_HAS_SIZE_GE_2 {α : Type*} [DecidableEq α] (s : Set α) (x y : α)
-    (hx : x ∈ s) (hy : y ∈ s) (hxy : x ≠ y) (hf : s.Finite) : 1 < s.ncard := by
-  have hsub : ({x, y} : Set α) ⊆ s := by
-    intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
-    rcases hz with rfl | rfl
-    · exact hx
-    · exact hy
-  have h2 : ({x, y} : Set α).ncard = 2 := by
-    simp [Set.mem_insert_iff, Set.mem_singleton_iff, hxy]
-  have hle := Set.ncard_le_ncard hsub hf
-  rw [h2] at hle
-  exact hle
 
 /-- HOL `AFF_GT_RELATIVE_INTERIOR` (counting_spheres.hl:3120). GIANT. -/
 theorem AFF_GT_RELATIVE_INTERIOR (s : Set V3) (hf : s.Finite) (h : 1 < s.ncard) :
@@ -3949,75 +3614,6 @@ private theorem p22_azim_axis_shift (a p q : V3) (s : ℝ) :
   · unfold azim
     rw [if_neg hdeg, if_neg (hc.not.mp hdeg), hpred]
 
-/-- HOL `collinear_translate_axis` (counting_spheres.hl:3332). Filled: both
-sides reduce, via `collinear3_iff_smul`, to `u2 ∈ span ℝ (u1 - t•u1)`; the
-degenerate case `u1 = t•u1` is trivial and the scalar-fraction bookkeeping
-`t•u1 = (t/(1-t)) • (u1 - t•u1)` is done once as `haxis`. -/
-theorem collinear_translate_axis (t : ℝ) (u1 u2 : V3) :
-    Collinear3 (t • u1) u1 u2 ↔ Collinear3 0 (u1 - t • u1) u2 := by
-  by_cases ha : u1 - t • u1 = 0
-  · constructor
-    · intro _
-      exact collinear3_of_eq ha
-    · intro _
-      exact collinear3_of_eq (sub_eq_zero.mp ha)
-  · have hne : u1 ≠ t • u1 := fun he => ha (by rw [← he]; exact sub_self u1)
-    rw [collinear3_iff_smul hne, collinear3_iff_smul ha]
-    simp only [sub_zero]
-    have h1v : u1 - t • u1 = (1 - t) • u1 := by module
-    have ht : (1:ℝ) - t ≠ 0 := by
-      intro hcon
-      rw [h1v, hcon, zero_smul] at ha
-      exact ha rfl
-    have haxis : t • u1 = (t / (1 - t)) • (u1 - t • u1) := by
-      rw [h1v, smul_smul]
-      congr 1
-      field_simp
-    have haxis' : (t / (1 - t)) • (u1 - t • u1) = t • u1 := haxis.symm
-    constructor
-    · rintro ⟨c, hc⟩
-      refine ⟨c + t / (1 - t), ?_⟩
-      rw [add_smul, haxis', ← hc, sub_add_cancel]
-    · rintro ⟨c, hc⟩
-      refine ⟨c - t / (1 - t), ?_⟩
-      rw [sub_smul, haxis', hc]
-
-/-- HOL `azim_axis` (counting_spheres.hl:3347). Filled: translate the base
-`t•u1` to the origin (`p22_azim_trans`), then shift the measured points `u`,
-`w` back along the axis `u1 - t•u1` by `-t/(1-t)` (`p22_azim_axis_shift`),
-using `t•u1 = (t/(1-t)) • (u1 - t•u1)`.  The non-collinearity hypotheses
-guarantee only nondegeneracy; the identity itself is unconditional. -/
-theorem azim_axis (t : ℝ) (u1 u w : V3)
-    (h1 : ¬ Collinear3 (t • u1) u1 u) (h2 : ¬ Collinear3 (t • u1) u1 w) :
-    azim (t • u1) u1 u w = azim 0 (u1 - t • u1) u w := by
-  have hne : u1 - t • u1 ≠ 0 := by
-    intro he
-    apply h1
-    rw [← sub_eq_zero.mp he]
-    exact collinear3_of_eq rfl
-  have h1v : u1 - t • u1 = (1 - t) • u1 := by module
-  have ht : (1:ℝ) - t ≠ 0 := by
-    intro hcon
-    rw [h1v, hcon, zero_smul] at hne
-    exact hne rfl
-  have haxis : t • u1 = (t / (1 - t)) • (u1 - t • u1) := by
-    rw [h1v, smul_smul]
-    congr 1
-    field_simp
-  have haxis' : (t / (1 - t)) • (u1 - t • u1) = t • u1 := haxis.symm
-  have e1 : u - t • u1 = u + (-(t / (1 - t))) • (u1 - t • u1) := by
-    rw [neg_smul, haxis']; abel
-  have e2 : w - t • u1 = w + (-(t / (1 - t))) • (u1 - t • u1) := by
-    rw [neg_smul, haxis']; abel
-  calc azim (t • u1) u1 u w
-      = azim 0 (u1 - t • u1) (u - t • u1) (w - t • u1) := p22_azim_trans _ _ _ _
-    _ = azim 0 (u1 - t • u1)
-          (u + (-(t / (1 - t))) • (u1 - t • u1))
-          (w + (-(t / (1 - t))) • (u1 - t • u1)) := by rw [e1, e2]
-    _ = azim 0 (u1 - t • u1) u w :=
-          (p22_azim_axis_shift (u1 - t • u1) u w (-(t / (1 - t)))).symm
-
-
 /-- HOL `rcone_def_alt` (counting_spheres.hl:4561), local copy: the original is
 declared later in the file than `EUSOTYP2_general`. -/
 private theorem p22w7_rcone_def_alt (v : V3) (t : ℝ) (p : V3) :
@@ -4379,35 +3975,6 @@ theorem EUSOTYP2_general (P : Set V3) (c3 : Set V3) (A : Set V3) (n : ℕ) (t : 
   · intro i hi
     rw [← haz (g i) (g (i + 1))]
     exact hlt i hi
-
-/-- `affGt` monotonicity for the `cone0 ⊆ wedge` landing: with a common
-underlying finite set, strengthening the free part and weakening the positive
-part preserves membership. -/
-private theorem p22w1_affGt_subset_union {s t s' t' : Set V3}
-    (h : s ∪ t = s' ∪ t') (ht : t' ⊆ t) (hs : s ⊆ s' ∪ t') :
-    affGt s t ⊆ affGt s' t' := by
-  rintro x ⟨f, hfin, hx, hpos, hsum⟩
-  have hfin' : (s' ∪ t').Finite := by rw [← h]; exact hfin
-  have hts : hfin'.toFinset = hfin.toFinset := by
-    apply Finset.coe_inj.mp
-    rw [hfin'.coe_toFinset, hfin.coe_toFinset, ← h]
-  refine ⟨f, hfin', ?_, ?_, ?_⟩
-  · rw [hts]; exact hx
-  · intro w hw; exact hpos w (ht hw)
-  · rw [hts]; exact hsum
-
-/-- HOL `CONE0_SUBSET_WEDGE` (counting_spheres.hl:3752). GIANT. -/
-theorem CONE0_SUBSET_WEDGE (v u w : V3) (h1 : ¬ Collinear3 0 v u)
-    (h2 : ¬ Collinear3 0 v w) (h3 : 0 < azim 0 v u w) (h4 : azim 0 v u w < Real.pi) :
-    cone0P22 0 {v, u, w} ⊆ wedge 0 v u w := by
-  show cone0P22 0 {v, u, w} ⊆ Kepler.Geom.wedge 0 v u w
-  rw [wedge_eq_affGt h1 h2 h3 h4]
-  show affGt ({0} : Set V3) {v, u, w} ⊆ affGt ({0, v} : Set V3) {u, w}
-  refine p22w1_affGt_subset_union ?_ (by simp) (by simp)
-  ext y; simp only [Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
-
-/-- HOL `CONE0_AFF_GT` (counting_spheres.hl:3770). -/
-theorem CONE0_AFF_GT (x : V3) (U : Set V3) : cone0P22 x U = affGt {x} U := rfl
 
 /-- HOL `DISJOINT0_SCALE` (counting_spheres.hl:3778). -/
 theorem DISJOINT0_SCALE (t : ℝ) (u0 u1 u2 : V3)
@@ -5112,23 +4679,6 @@ theorem gotcjah_sol_lemma (c3 : Set V3) (v : V3) (b : ℝ) (P W : Set V3) (t rho
       ring
 
 
-/-- HOL `c3_lemma` (counting_spheres.hl:4128). -/
-theorem c3_lemma (c3 : Set V3) (v : V3) (b : ℝ) (hsub : c3 ⊆ {p : V3 | p ⬝ᵥ v = b})
-    (hb : 0 < b) : {p : V3 | p ⬝ᵥ v = b} ∩ fchanged c3 ⊆ c3 := by
-  intro p hp
-  obtain ⟨v1, t, hpt, hv1c, ht⟩ := hp.2
-  have h1 : v1 ∈ c3 := intrinsicInterior_subset hv1c
-  have hv1b : v1 ⬝ᵥ v = b := hsub h1
-  have h2 : p ⬝ᵥ v = t * b := by
-    have e1 : p ⬝ᵥ v = (t • v1) ⬝ᵥ v := by rw [← hpt]
-    rw [e1, ← inner_eq_dot, inner_smul_left]
-    simp only [show (starRingEnd ℝ) t = t from rfl]
-    rw [inner_eq_dot v1 v, hv1b]
-  have h4 : t = 1 := mul_right_cancel₀ (ne_of_gt hb) (by
-    rw [← h2, hp.1, one_mul])
-  rw [hpt, h4, one_smul]
-  exact h1
-
 /-- HOL `NOT_COLLINEAR` (counting_spheres.hl:4150). Filled: some coordinate
 `v i` is nonzero; shearing a basis vector gives `u ≠ 0` with `v ⬝ᵥ u = 0`,
 which cannot be a real multiple of `v`. -/
@@ -5246,220 +4796,6 @@ theorem gotcjah_prep (c : Set V3) (v : V3) (b : ℝ) (P : Set V3) (WF : Set V3)
     obtain ⟨v1, hv1c, heq⟩ := hpin x hx.1 hxb
     rw [heq]
     exact hv1c
-
-/-- HOL `convex_sum_corollary` supporting lemma: `u ↦ asn (sin u * t)` is
-concave on `[0, π]` for `0 < t < 1`.  Its derivative `t cos u / B(u)` with
-`B(u)² = 1 - t² sin²u` is antitone on `(0, π)` — after cross-multiplying by
-the positive factor `t/(B(u)B(v))` the core identity is
-`cos²u·B(v)² − cos²v·B(u)² = (1−t²)(sin²v − sin²u)`. -/
-private theorem p22_arcsin_sin_concave {t : ℝ} (ht1 : 0 < t) (ht2 : t < 1) :
-    ConcaveOn ℝ (Set.Icc 0 Real.pi) (fun u => asn (Real.sin u * t)) := by
-  have hsinb : ∀ u : ℝ, -1 ≤ Real.sin u ∧ Real.sin u ≤ 1 :=
-    fun u => abs_le.mp (Real.abs_sin_le_one u)
-  have hne1 : ∀ u : ℝ, Real.sin u * t ≠ 1 := by
-    intro u hcon
-    have hsu : Real.sin u = 1 / t := by
-      rw [eq_comm, div_eq_iff ht1.ne']
-      exact hcon.symm
-    have h3 : Real.sin u ≤ 1 := (hsinb u).2
-    rw [hsu, div_le_iff₀ ht1] at h3
-    linarith
-  have hne2 : ∀ u : ℝ, Real.sin u * t ≠ -1 := by
-    intro u hcon
-    have hsu : Real.sin u = -1 / t := by
-      rw [eq_comm, div_eq_iff ht1.ne']
-      exact hcon.symm
-    have h3 : -1 ≤ Real.sin u := (hsinb u).1
-    rw [hsu, le_div_iff₀ ht1] at h3
-    linarith
-  have hBpos : ∀ u : ℝ, 0 < Real.sqrt (1 - (Real.sin u * t) ^ 2) := by
-    intro u
-    have h1 : |Real.sin u * t| ≤ t := by
-      have h2 : |Real.sin u * t| = |Real.sin u| * |t| := by rw [abs_mul]
-      rw [h2, abs_of_pos ht1]
-      exact (mul_le_mul_of_nonneg_right (Real.abs_sin_le_one u) (le_of_lt ht1)).trans
-        (by rw [one_mul])
-    have h2 : (Real.sin u * t) ^ 2 < 1 := by
-      rw [← sq_abs (Real.sin u * t)]
-      calc |Real.sin u * t| ^ 2 ≤ t ^ 2 := by
-            nlinarith [h1, abs_nonneg (Real.sin u * t), ht2]
-        _ < 1 := by nlinarith [h1, ht2]
-    exact Real.sqrt_pos.mpr (by linarith)
-  have hFderiv : ∀ u : ℝ, HasDerivAt (fun w => asn (Real.sin w * t))
-      (t * Real.cos u / Real.sqrt (1 - (Real.sin u * t) ^ 2)) u := by
-    intro u
-    have hcomp : HasDerivAt (fun w => Real.sin w * t) (Real.cos u * t) u :=
-      (Real.hasDerivAt_sin u).mul_const t
-    have h2 := (Real.hasDerivAt_arcsin (hne2 u) (hne1 u)).comp u hcomp
-    have hrw : (1 / Real.sqrt (1 - (Real.sin u * t) ^ 2)) * (Real.cos u * t)
-        = t * Real.cos u / Real.sqrt (1 - (Real.sin u * t) ^ 2) := by
-      field_simp
-    rw [hrw] at h2
-    exact h2
-  have hsinnonneg : ∀ u : ℝ, 0 < u → u < Real.pi → 0 ≤ Real.sin u :=
-    fun u h1 h2 => Real.sin_nonneg_of_nonneg_of_le_pi h1.le h2.le
-  have hcosnonneg : ∀ u : ℝ, 0 < u → u ≤ Real.pi / 2 → 0 ≤ Real.cos u := by
-    intro u hu1 hu2
-    rcases lt_or_eq_of_le hu2 with h | h
-    · have hb := Real.strictAntiOn_cos (Set.mem_Icc.mpr ⟨hu1.le, le_trans hu2
-        (by linarith [Real.pi_pos])⟩)
-        (Set.mem_Icc.mpr ⟨by linarith [Real.pi_pos.le], by linarith [Real.pi_pos]⟩) h
-      rw [Real.cos_pi_div_two] at hb
-      exact hb.le
-    · rw [h, Real.cos_pi_div_two]
-  have hcosnonpos : ∀ u : ℝ, Real.pi / 2 ≤ u → u < Real.pi → Real.cos u ≤ 0 := by
-    intro u hu1 hu2
-    rcases lt_or_eq_of_le hu1 with h | h
-    · have hb := Real.strictAntiOn_cos (Set.mem_Icc.mpr ⟨by linarith [Real.pi_pos.le],
-        le_trans hu1 hu2.le⟩)
-        (Set.mem_Icc.mpr ⟨by linarith [hu1], hu2.le⟩) h
-      rw [Real.cos_pi_div_two] at hb
-      exact le_of_lt hb
-    · rw [← h, Real.cos_pi_div_two]
-  have hsqle : ∀ w : ℝ, (Real.sin w * t) ^ 2 < 1 := by
-    intro w
-    have h1 : |Real.sin w * t| ≤ t := by
-      have h2 : |Real.sin w * t| = |Real.sin w| * |t| := by rw [abs_mul]
-      rw [h2, abs_of_pos ht1]
-      exact (mul_le_mul_of_nonneg_right (Real.abs_sin_le_one w) (le_of_lt ht1)).trans (by rw [one_mul])
-    rw [← sq_abs (Real.sin w * t)]
-    nlinarith [h1, ht2, abs_nonneg (Real.sin w * t)]
-  have hanti : AntitoneOn (deriv (fun w => asn (Real.sin w * t))) (Set.Ioo 0 Real.pi) := by
-    intro u hu v hv huv
-    rw [HasDerivAt.deriv (hFderiv u), HasDerivAt.deriv (hFderiv v)]
-    have hBu : 0 < Real.sqrt (1 - (Real.sin u * t) ^ 2) := hBpos u
-    have hBv : 0 < Real.sqrt (1 - (Real.sin v * t) ^ 2) := hBpos v
-    rw [div_le_div_iff₀ hBv hBu, mul_assoc, mul_assoc]
-    refine mul_le_mul_of_nonneg_left ?_ ht1.le
-    -- goal : cos v * Bu ≤ cos u * Bv
-    have hsu0 : 0 ≤ Real.sin u := hsinnonneg u hu.1 hu.2
-    have hsv0 : 0 ≤ Real.sin v := hsinnonneg v hv.1 hv.2
-    have hsq1 : Real.sqrt (1 - (Real.sin v * t) ^ 2) ^ 2 = 1 - (Real.sin v * t) ^ 2 :=
-      Real.sq_sqrt (by linarith [hsqle v])
-    have hsq2 : Real.sqrt (1 - (Real.sin u * t) ^ 2) ^ 2 = 1 - (Real.sin u * t) ^ 2 :=
-      Real.sq_sqrt (by linarith [hsqle u])
-    have ecu : Real.cos u ^ 2 = 1 - Real.sin u ^ 2 := by
-      linarith [Real.sin_sq_add_cos_sq u]
-    have ecv : Real.cos v ^ 2 = 1 - Real.sin v ^ 2 := by
-      linarith [Real.sin_sq_add_cos_sq v]
-    have h2 : (0:ℝ) ≤ 1 - t ^ 2 := by nlinarith [ht2]
-    have hX2 : (Real.cos u * Real.sqrt (1 - (Real.sin v * t) ^ 2)) ^ 2
-        = Real.cos u ^ 2 * (1 - (Real.sin v * t) ^ 2) := by
-      rw [mul_pow, hsq1]
-    have hY2 : (Real.cos v * Real.sqrt (1 - (Real.sin u * t) ^ 2)) ^ 2
-        = Real.cos v ^ 2 * (1 - (Real.sin u * t) ^ 2) := by
-      rw [mul_pow, hsq2]
-    rcases le_or_gt v (Real.pi / 2) with hvle | hvgt
-    · -- both arguments in (0, π/2]
-      have hcu0 : 0 ≤ Real.cos u := hcosnonneg u hu.1 (le_trans huv hvle)
-      have hcv0 : 0 ≤ Real.cos v := hcosnonneg v hv.1 hvle
-      have hsineq : Real.sin u ≤ Real.sin v := by
-        rcases lt_or_eq_of_le huv with h | h
-        · exact le_of_lt (Real.sin_lt_sin_of_lt_of_le_pi_div_two (x := u)
-            (by linarith [hu.1, Real.pi_pos]) hvle h)
-        · exact h ▸ le_refl _
-      have hsq' : (Real.sin u) ^ 2 ≤ (Real.sin v) ^ 2 := by
-        nlinarith [hsu0, hsv0, hsineq, sq_nonneg (Real.sin u), sq_nonneg (Real.sin v)]
-      have hY2X2 : (Real.cos v * Real.sqrt (1 - (Real.sin u * t) ^ 2)) ^ 2
-          ≤ (Real.cos u * Real.sqrt (1 - (Real.sin v * t) ^ 2)) ^ 2 := by
-        rw [hX2, hY2, ecu, ecv, ← sub_nonneg]
-        have hexp : (1 - Real.sin u ^ 2) * (1 - (Real.sin v * t) ^ 2)
-            - (1 - Real.sin v ^ 2) * (1 - (Real.sin u * t) ^ 2)
-            = (1 - t ^ 2) * ((Real.sin v) ^ 2 - (Real.sin u) ^ 2) := by
-          ring
-        rw [hexp]
-        exact mul_nonneg h2 (sub_nonneg.mpr hsq')
-      exact le_of_sq_le_sq hY2X2 (mul_nonneg hcu0 hBv.le)
-    · -- v > π/2
-      rcases le_or_gt u (Real.pi / 2) with hucase | hucase
-      · -- mixed: cos u ≥ 0 ≥ cos v
-        have hcu0 : 0 ≤ Real.cos u := hcosnonneg u hu.1 hucase
-        have hcv0 : Real.cos v ≤ 0 := hcosnonpos v hvgt.le hv.2
-        have hX0 : 0 ≤ Real.cos u * Real.sqrt (1 - (Real.sin v * t) ^ 2) :=
-          mul_nonneg hcu0 hBv.le
-        have hY0 : Real.cos v * Real.sqrt (1 - (Real.sin u * t) ^ 2) ≤ 0 :=
-          mul_nonpos_of_nonpos_of_nonneg hcv0 hBu.le
-        linarith
-      · -- both in [π/2, π): mirror of the first case
-        have hcu0 : Real.cos u ≤ 0 := hcosnonpos u hucase.le hu.2
-        have hcv0 : Real.cos v ≤ 0 := hcosnonpos v (hucase.le.trans huv) hv.2
-        have hsineq : Real.sin v ≤ Real.sin u := by
-          rcases lt_or_eq_of_le huv with h | h
-          · have h1 : Real.sin (Real.pi - v) ≤ Real.sin (Real.pi - u) :=
-              le_of_lt (Real.sin_lt_sin_of_lt_of_le_pi_div_two
-                (le_trans (by linarith [Real.pi_pos])
-                  (sub_nonneg.mpr (by linarith [hv.2])))
-                (by linarith [hucase.le]) (by linarith [h]))
-            rwa [Real.sin_pi_sub, Real.sin_pi_sub] at h1
-          · exact h ▸ le_refl _
-        have hsq' : (Real.sin v) ^ 2 ≤ (Real.sin u) ^ 2 := by
-          nlinarith [hsu0, hsv0, hsineq, sq_nonneg (Real.sin u), sq_nonneg (Real.sin v)]
-        have hX2Y2 : (Real.cos u * Real.sqrt (1 - (Real.sin v * t) ^ 2)) ^ 2
-            ≤ (Real.cos v * Real.sqrt (1 - (Real.sin u * t) ^ 2)) ^ 2 := by
-          rw [hX2, hY2, ecu, ecv, ← sub_nonneg]
-          have hexp : (1 - Real.sin v ^ 2) * (1 - (Real.sin u * t) ^ 2)
-              - (1 - Real.sin u ^ 2) * (1 - (Real.sin v * t) ^ 2)
-              = (1 - t ^ 2) * ((Real.sin u) ^ 2 - (Real.sin v) ^ 2) := by
-            ring
-          rw [hexp]
-          nlinarith [h2, hsq', hsu0, hsv0]
-        have hYneg : 0 ≤ -(Real.cos v * Real.sqrt (1 - (Real.sin u * t) ^ 2)) := by
-          rw [neg_nonneg]
-          nlinarith [hcv0, hBu.le]
-        have hXneg : 0 ≤ -(Real.cos u * Real.sqrt (1 - (Real.sin v * t) ^ 2)) := by
-          rw [neg_nonneg]
-          nlinarith [hcu0, hBv.le]
-        have hfin := le_of_sq_le_sq
-          (a := -(Real.cos u * Real.sqrt (1 - (Real.sin v * t) ^ 2)))
-          (b := -(Real.cos v * Real.sqrt (1 - (Real.sin u * t) ^ 2)))
-          (by have h1 : (-(Real.cos u * Real.sqrt (1 - (Real.sin v * t) ^ 2))) ^ 2
-                = (Real.cos u * Real.sqrt (1 - (Real.sin v * t) ^ 2)) ^ 2 := neg_sq _
-              have h2 : (-(Real.cos v * Real.sqrt (1 - (Real.sin u * t) ^ 2))) ^ 2
-                = (Real.cos v * Real.sqrt (1 - (Real.sin u * t) ^ 2)) ^ 2 := neg_sq _
-              rw [h1, h2]; exact hX2Y2) hYneg
-        linarith
-  refine AntitoneOn.concaveOn_of_deriv (convex_Icc 0 Real.pi) ?_ ?_
-    (by rw [interior_Icc]; exact hanti)
-  · exact (Real.continuous_arcsin.comp (Real.continuous_sin.mul_const t)).continuousOn
-  · intro z hz
-    rw [interior_Icc] at hz
-    exact (hFderiv z).differentiableAt.differentiableWithinAt
-
-/-- HOL `convex_sum_corollary` (counting_spheres.hl:4276). Filled via the
-concavity of `u ↦ asn (sin u * t)` and Jensen's inequality with uniform
-weights `1/n`. -/
-theorem convex_sum_corollary (n : ℕ) (t : ℝ) (bet : ℕ → ℝ) (hn : 0 < n)
-    (ht : 0 < t ∧ t < 1) (hsum : ∑ i ∈ Finset.Icc 1 n, bet i = Real.pi)
-    (hb : ∀ i : ℕ, i ∈ Finset.Icc 1 n → 0 ≤ bet i ∧ bet i ≤ Real.pi) :
-    Real.pi - n * asn (Real.sin (Real.pi / n) * t) ≤
-      ∑ i ∈ Finset.Icc 1 n, (bet i - asn (Real.sin (bet i) * t)) := by
-  have hcc := p22_arcsin_sin_concave ht.1 ht.2
-  have hw1 : ∑ i ∈ Finset.Icc 1 n, (1 / n : ℝ) = 1 := by
-    rw [Finset.sum_const, nsmul_eq_mul, Nat.card_Icc, Nat.add_sub_cancel]
-    field_simp
-  have hmem : ∀ i ∈ Finset.Icc 1 n, bet i ∈ Set.Icc 0 Real.pi := fun i hi =>
-    Set.mem_Icc.mpr ⟨(hb i hi).1, (hb i hi).2⟩
-  have hj := ConcaveOn.le_map_sum (𝕜 := ℝ) (β := ℝ) (s := Set.Icc 0 Real.pi)
-    (f := fun u => asn (Real.sin u * t)) (t := Finset.Icc 1 n) (w := fun _ => 1 / n)
-    (p := bet) hcc (fun i _ => by positivity) hw1 hmem
-  simp only [smul_eq_mul] at hj
-  have hsumw : ∑ i ∈ Finset.Icc 1 n, (1 / n : ℝ) * bet i = Real.pi / n := by
-    rw [← Finset.mul_sum, hsum]
-    field_simp
-  rw [hsumw] at hj
-  have hn' : (0:ℝ) ≤ n := by exact_mod_cast hn.le
-  have hlhs : ∑ i ∈ Finset.Icc 1 n, asn (Real.sin (bet i) * t)
-      ≤ n * asn (Real.sin (Real.pi / n) * t) := by
-    have h1 := mul_le_mul_of_nonneg_left hj hn'
-    rw [Finset.mul_sum] at h1
-    refine (Finset.sum_le_sum (fun i _ => ?_)).trans h1
-    have hni : ((n:ℝ) * ((1:ℝ) / n)) = 1 := by field_simp
-    rw [← mul_assoc, hni, one_mul]
-  have hrhs : ∑ i ∈ Finset.Icc 1 n, (bet i - asn (Real.sin (bet i) * t))
-      = Real.pi - ∑ i ∈ Finset.Icc 1 n, asn (Real.sin (bet i) * t) := by
-    rw [Finset.sum_sub_distrib, hsum]
-  rw [hrhs]
-  linarith [hlhs]
 
 /-- HOL `SOL_SUBSET` (counting_spheres.hl:4305). Filled from `sol_spec` and
 monotonicity of real-valued measure. -/
@@ -5872,73 +5208,6 @@ theorem BIJ_TRANS {a b c : Type*} (A : Set a) (B : Set b) (C : Set c)
   obtain ⟨g, hg⟩ := h2
   exact ⟨g ∘ f, Set.BijOn.comp hg hf⟩
 
-/-- HOL `PREIMAGE_BIJ` (counting_spheres.hl:4802), restated faithfully with
-`[Nonempty b]`: HOL's `preimage A f {c}` is `{x ∈ A | f x = c}`, whereas the
-original port dropped the `A`/`B` restrictions in `h3`, which breaks the
-theorem (take `a = Unit`, `b = c = ℕ`, `A = ∅`, `B = C = {0}`,
-`f = g = const 0`: the hypotheses hold but no bijection `∅ → {0}` is onto).
-The `Nonempty b` side condition is needed because the total map `a → b` of the
-conclusion need not exist otherwise (`a = Unit`, `b = Empty`, `A = B = C = ∅`).
-Filled by the HOL choice argument `q a := p_{f a} a`. -/
-theorem PREIMAGE_BIJ {a b c : Type*} [Nonempty b] (A : Set a) (B : Set b) (C : Set c)
-    (f : a → c) (g : b → c)
-    (h1 : ∀ x : a, x ∈ A → f x ∈ C) (h2 : ∀ y : b, y ∈ B → g y ∈ C)
-    (h3 : ∀ z : c, z ∈ C → ∃ p, Set.BijOn p {x : a | x ∈ A ∧ f x = z}
-      {y : b | y ∈ B ∧ g y = z}) :
-    ∃ q, Set.BijOn q A B := by
-  classical
-  -- totalize the choice: for `z ∉ C` take an arbitrary map (never used below)
-  have ht : ∀ z : c, ∃ p : a → b,
-      (z ∈ C → Set.BijOn p {x : a | x ∈ A ∧ f x = z} {y : b | y ∈ B ∧ g y = z}) := by
-    intro z
-    by_cases hz : z ∈ C
-    · obtain ⟨p, hp⟩ := h3 z hz
-      exact ⟨p, fun _ => hp⟩
-    · exact ⟨fun _ => Classical.choice ‹Nonempty b›, fun hz' => absurd hz' hz⟩
-  choose pp hpp using ht
-  refine ⟨fun x => pp (f x) x, ?_⟩
-  have hmem : ∀ x : a, x ∈ A → pp (f x) x ∈ B ∧ g (pp (f x) x) = f x := by
-    intro x hx
-    show pp (f x) x ∈ {y : b | y ∈ B ∧ g y = f x}
-    exact (hpp (f x) (h1 x hx)).mapsTo ⟨hx, rfl⟩
-  refine ⟨fun x hx => (hmem x hx).1, ?_, ?_⟩
-  · intro x₁ hx₁ x₂ hx₂ heq
-    simp only [] at heq
-    have hg₁ := (hmem x₁ hx₁).2
-    have hg₂ := (hmem x₂ hx₂).2
-    have hf12 : f x₁ = f x₂ := by rw [← hg₁, ← hg₂, heq]
-    have hp12 : pp (f x₁) = pp (f x₂) := by rw [hf12]
-    rw [← hp12] at heq
-    exact (hpp (f x₁) (h1 x₁ hx₁)).injOn ⟨hx₁, rfl⟩ ⟨hx₂, hf12.symm⟩ heq
-  · intro y hy
-    obtain ⟨x, hxmem, hex⟩ := (hpp (g y) (h2 y hy)).surjOn ⟨hy, rfl⟩
-    refine ⟨x, hxmem.1, ?_⟩
-    show pp (f x) x = y
-    rw [hxmem.2]
-    exact hex
-
-/-- `setOfEdgeP22` agrees with `Fan.setOfEdge` under `FAN` (the extra
-`w ∈ V` conjunct is implied by `⋃₀ E ⊆ V`). -/
-private theorem setOfEdgeP22_eq_fan {x : V3} {V : Set V3} {E : Set (Set V3)}
-    (hfan : Fan.FAN x V E) (v : V3) :
-    setOfEdgeP22 v V E = Fan.setOfEdge v V E := by
-  ext w
-  simp only [setOfEdgeP22, Fan.setOfEdge, Set.mem_setOf_eq]
-  exact ⟨fun hw => ⟨hw, hfan.1 (Set.mem_sUnion.mpr ⟨{v, w}, hw, by simp⟩)⟩,
-    fun hw => hw.1⟩
-
-/-- Two distinct vertices of an edge of a `FAN` (edges have cardinality two,
-`Fan.Graph`). -/
-private theorem p22_pair_ne {x : V3} {V : Set V3} {E : Set (Set V3)}
-    (hfan : Fan.FAN x V E) {a b : V3} (hab : ({a, b} : Set V3) ∈ E) : a ≠ b := by
-  have h2 : ({a, b} : Set V3).ncard = 2 := by
-    obtain ⟨hf, hc⟩ := hfan.2.1 _ hab
-    rw [← hc, Set.ncard_eq_toFinset_card _ hf]
-  intro heq
-  have hsingle : ({a, b} : Set V3) = {b} := by ext z; simp [heq]
-  rw [hsingle, Set.ncard_singleton] at h2
-  norm_num at h2
-
 /-- `conforming_fan` of a bounded polyhedron (counting_spheres.hl:4842):
 `POLYHEDRON_FAN` + `POLYTOPE_FAN80` + `CARD_SET_OF_EDGE_INEQ_1_POLYHEDRON`
 into `PIIJBJK`. -/
@@ -6001,21 +5270,6 @@ theorem BIJ_FACET_HYPERFACE (p : Set V3) (hp : polyhedron p) (hb : Bornology.IsB
     (Fan.topologicalComponentYfan 0 (verticesP22 p) (edgesP22 p))
     ⟨_, WBLARHH_BIJ p hb hp hi⟩
   exact BIJ_TRANS _ _ _ ⟨_, h1⟩ ⟨g, hg⟩
-
-/-- HOL `POLYHEDRON_CONFORMING_FAN` (counting_spheres.hl:4842). -/
-theorem POLYHEDRON_CONFORMING_FAN (p : Set V3) (hb : Bornology.IsBounded p)
-    (hp : polyhedron p) (hi : (0 : V3) ∈ interior p) :
-    ∃ h : Fan.FAN 0 (verticesP22 p) (edgesP22 p),
-      conformingFan 0 (verticesP22 p) (edgesP22 p) h :=
-  ⟨fanOfPolyhedronP22 p hb hp hi, conformingFanOfPolyhedronP22 p hb hp hi⟩
-
-/-- HOL `POLYHEDRON_D1_D` (counting_spheres.hl:4855): `d_fan = d1_fan`
-(both are the contracted `dart1OfFan` under the `hypermapOfFan` encoding). -/
-theorem POLYHEDRON_D1_D (p : Set V3) (hb : Bornology.IsBounded p) (hp : polyhedron p)
-    (hi : (0 : V3) ∈ interior p) :
-    dFanP22 0 (verticesP22 p) (edgesP22 p) (fanOfPolyhedronP22 p hb hp hi)
-      = d1FanP22 0 (verticesP22 p) (edgesP22 p) :=
-  dFanP22_eq_dart1 0 (verticesP22 p) (edgesP22 p) (fanOfPolyhedronP22 p hb hp hi)
 
 /-- `hypermapOfFan` 的 `edgeMap` 在 dart 上就是 `eFanPair`（HOL
 `hypermap_of_fan_rep` 的 e-分量；同 ConformingAuto23 的私有版本）。 -/
@@ -6146,125 +5400,5 @@ theorem POLYHEDRON_TGJISOK (p : Set V3) (hb : Bornology.IsBounded p)
     exact ⟨p22_edgeMap_ne 0 (verticesP22 p) (edgesP22 p) hfan x hx,
       POLYHEDRON_NODE_3 p x hb hp hi hx'⟩
   exact Hypermap.darts_card_le H hconn hplain hplanar hnondeg
-
-/-- HOL `EDGE_PAIR_pr23` (counting_spheres.hl:5003): `e_fan (v,w) = (w,v)`
-immediately gives the crossed projections. -/
-theorem EDGE_PAIR_pr23 (x : V3) (V : Set V3) (E : Set (Set V3)) (d d' : Dart3)
-    (h : eFanP22 x V E d = d') : pr2 d = pr3 d' ∧ pr3 d = pr2 d' := by
-  have h' : d' = (d.2, d.1) := by simpa [eFanP22, Fan.eFanPair] using h.symm
-  subst h'
-  simp [pr2, pr3]
-
-/-- HOL `EDGE_pr23` (counting_spheres.hl:5020): two distinct darts on the
-same underlying edge are the two orientations of it. -/
-theorem EDGE_pr23 (x : V3) (V : Set V3) (E : Set (Set V3)) (y y1 : Dart3)
-    (hfan : Fan.FAN x V E)
-    (hcard : ∀ v ∈ V, (setOfEdgeP22 v V E).ncard > 1)
-    (hy : y ∈ d1FanP22 x V E) (hy1 : y1 ∈ d1FanP22 x V E)
-    (hpr : ({pr2 y, pr3 y} : Set V3) = {pr2 y1, pr3 y1}) (hne : y ≠ y1) :
-    (hypermap1OfFanxP22 x V E hfan).edgeMap y1 = y := by
-  have hy1' : y1 ∈ Fan.dart1OfFan V E := hy1
-  have hedge : (hypermap1OfFanxP22 x V E hfan).edgeMap y1 = Fan.eFanPair V E y1 :=
-    p22_edgeMap_eq x V E hfan hy1'
-  rw [hedge]
-  have hy1ne : y1.1 ≠ y1.2 :=
-    p22_pair_ne hfan hy1'
-  have hpr' : ({y.1, y.2} : Set V3) = {y1.1, y1.2} := hpr
-  have h1 : y.1 ∈ ({y1.1, y1.2} : Set V3) := by
-    rw [← hpr']; exact Set.mem_insert _ _
-  have h2 : y.2 ∈ ({y1.1, y1.2} : Set V3) := by
-    rw [← hpr']; exact Set.mem_insert_of_mem _ (Set.mem_singleton _)
-  rw [Set.mem_insert_iff, Set.mem_singleton_iff] at h1 h2
-  rcases h1 with h1 | h1
-  all_goals rcases h2 with h2 | h2
-  · exfalso
-    have hpair : ({y.1, y.2} : Set V3) = {y1.1} := by ext z; simp [h1, h2]
-    have hy12mem : y1.2 ∈ ({y.1, y.2} : Set V3) := by
-      rw [hpr']; exact Set.mem_insert_of_mem _ (Set.mem_singleton _)
-    rw [hpair, Set.mem_singleton_iff] at hy12mem
-    exact hy1ne hy12mem.symm
-  · exfalso; exact hne (Prod.ext h1 h2)
-  · have hy : y = (y1.2, y1.1) := Prod.ext h1 h2
-    rw [hy]
-    simp [Fan.eFanPair]
-  · exfalso
-    have hpair : ({y.1, y.2} : Set V3) = {y1.2} := by ext z; simp [h1, h2]
-    have hy11mem : y1.1 ∈ ({y.1, y.2} : Set V3) := by
-      rw [hpr']; exact Set.mem_insert _ _
-    rw [hpair, Set.mem_singleton_iff] at hy11mem
-    exact hy1ne hy11mem
-
-/-- HOL `SIMPLE_FACE_EDGE_INJ` (counting_spheres.hl:5066). GIANT. -/
-theorem SIMPLE_FACE_EDGE_INJ {α : Type*} [DecidableEq α] (H : Hypermap α) (y y1 : α)
-    (hs : H.Simple) (hnode : 1 < (H.node (H.faceMap y)).ncard)
-    (hy : y ∈ H.darts) (hfy : y ∈ H.face y1) : y ≠ H.edgeMap y1 := by
-  intro h
-  have hNF : H.nodeMap (H.faceMap y) = y1 := by
-    rw [h]
-    have h1 := H.nodeMap_mul_faceMap
-    have key := congrArg (fun p : Equiv.Perm α => p (H.edgeMap y1)) h1
-    rw [Equiv.Perm.mul_apply] at key
-    simp at key
-    exact key
-  have hface1 : H.face (H.faceMap y) = H.face y :=
-    orbitMap_eq_of_mem H.faceMap_permutes
-      (pow_apply_mem_orbitMap H.faceMap 1 y)
-  have hface2 : H.face y = H.face y1 :=
-    orbitMap_eq_of_mem H.faceMap_permutes hfy
-  have h2 : y1 ∈ H.node (H.faceMap y) ∩ H.face (H.faceMap y) := by
-    refine ⟨⟨1, ?_⟩, ?_⟩
-    · rw [pow_one]; exact hNF
-    · rw [hface1, hface2]; exact H.mem_face_self y1
-  rw [Hypermap.Simple.apply H hs (H.faceMap y)] at h2
-  have hy1F : y1 = H.faceMap y := Set.mem_singleton_iff.mp h2
-  have hfix : H.nodeMap (H.faceMap y) = H.faceMap y := by rw [hNF, hy1F]
-  have hsingle : H.node (H.faceMap y) = {H.faceMap y} :=
-    orbitMap_eq_singleton hfix
-  rw [hsingle, Set.ncard_singleton] at hnode
-  norm_num at hnode
-
-/-- HOL `INJ_EDGES_FACE_pr23` (counting_spheres.hl:5119): inside one face of
-the fan the underlying edge determines the dart.  HOL proof: `SIMPLE_FACE_EDGE_INJ`
-(with `SRPRNPL`/`POLYHEDRON_NODE_3`) rules out the opposite orientation, and
-`EDGE_pr23` identifies the only remaining dart. -/
-theorem INJ_EDGES_FACE_pr23 (p : Set V3) (f : Set Dart3) (y1 y : Dart3)
-    (hb : Bornology.IsBounded p) (hp : polyhedron p) (hi : (0 : V3) ∈ interior p)
-    (hf : f ∈ (hypermapOfPolyhedronP22 p hb hp hi).faceSet)
-    (hy : y ∈ f) (hy1 : y1 ∈ f)
-    (hpr : ({pr2 y, pr3 y} : Set V3) = {pr2 y1, pr3 y1}) : y = y1 := by
-  let hfan : Fan.FAN 0 (verticesP22 p) (edgesP22 p) := fanOfPolyhedronP22 p hb hp hi
-  let H : Hypermap Dart3 := hypermapOfPolyhedronP22 p hb hp hi
-  have hconf : conformingFan 0 (verticesP22 p) (edgesP22 p) hfan :=
-    conformingFanOfPolyhedronP22 p hb hp hi
-  have hdarts : (↑H.darts : Set Dart3) = Fan.dart1OfFan (verticesP22 p) (edgesP22 p) :=
-    dFanP22_eq_dart1 0 (verticesP22 p) (edgesP22 p) hfan
-  obtain ⟨z, hz, hzf⟩ := hf
-  have hzf' : H.face z = f := hzf
-  have hyz : y ∈ H.face z := hzf' ▸ hy
-  have hy1z : y1 ∈ H.face z := hzf' ▸ hy1
-  have hfy : y ∈ H.face y1 := by
-    rw [← Hypermap.face_eq_of_mem H hy1z]
-    exact hyz
-  have hyD : y ∈ H.darts := Hypermap.face_subset_darts H hz hyz
-  by_contra hne
-  have hnode : 1 < (H.node (H.faceMap y)).ncard := by
-    have hfaceD : H.faceMap y ∈ H.darts := H.faceMap_permutes.apply_mem hyD
-    have h3 : 3 ≤ (H.node (H.faceMap y)).ncard :=
-      POLYHEDRON_NODE_3 p (H.faceMap y) hb hp hi hfaceD
-    omega
-  have hnot : y ≠ H.edgeMap y1 :=
-    SIMPLE_FACE_EDGE_INJ H y y1 (SRPRNPL hfan hconf) hnode hyD hfy
-  have hy1D : y1 ∈ Fan.dart1OfFan (verticesP22 p) (edgesP22 p) := by
-    have h := Hypermap.face_subset_darts H hz hy1z
-    rwa [hdarts] at h
-  have hyD1 : y ∈ Fan.dart1OfFan (verticesP22 p) (edgesP22 p) := by
-    have hyD' : y ∈ (↑H.darts : Set Dart3) := hyD
-    rwa [hdarts] at hyD'
-  have hcard : ∀ v ∈ verticesP22 p, (setOfEdgeP22 v (verticesP22 p) (edgesP22 p)).ncard > 1 := by
-    intro v hv
-    rw [setOfEdgeP22_eq_fan hfan v]
-    have h := CARD_SET_OF_EDGE_INEQ_1_POLYHEDRON hb hp hi v hv
-    rwa [← edgesP22_eq_edgesP7 p] at h
-  exact hnot (EDGE_pr23 0 (verticesP22 p) (edgesP22 p) y y1 hfan hcard hyD1 hy1D hpr hne).symm
 
 end Kepler.Text

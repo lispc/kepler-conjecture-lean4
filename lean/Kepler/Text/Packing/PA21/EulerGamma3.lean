@@ -1284,38 +1284,6 @@ theorem mi_gamma3_x_gamma3f (a b c y4 y5 y6 : ℝ)
   rw [e1, e2, e3, e4, e5, e6, ← hb4, ← hb5, ← hb6]
 
 
-/-! ## MERGE-INEQ wave 2b: `cell3_from_ineq_thm` (the cell3 dispatcher)
-
-The GIANT refinement (merge_ineq.hl:3507-3745) over the nine COMMENT tracks
-of charter §1.3.  Track map (kit consumers in parentheses):
-1. remove excess variables — the `bank_*` entries are instantiated at their
-   pinned `y1 y2 y3` values and projected onto the shared `(1,1,1)`-pinned
-   `x`-form (`p21_bank_proj`, via `mi_gamma3fXDivSqrtdelta_arg3`);
-2. insert Q — pure logic (the hypothesis bundle of `p21_cell3_core`);
-3. remove eta_y — every `eta_y^2 > 2` disjunct dies against `Q`'s
-   `eta_y < sqrt 2` (`mi_eta_y_nn` + `mi_ETA_Y_BOUNDS` +
-   `mi_sqrt_lt_sqrt2`); CIHTIUM/CJFZZDW collapse into empty-box
-   contrapositives;
-4. remove dih_4 — `0.008 * dih_y >= 0` under `Q`
-   (`mi_dih_y_div_sqrtdelta_pos`);
-5. make strict + h0cut y4/y5/y6 branches — `p21_h0cutA`/`p21_h0cutB` +
-   `mi_two_hminus_le_two_h0`/`p21_h0_lt_hplus` (the wt2-A `/2` step is plain
-   arithmetic against track 4);
-7. gamma3f — `p21_track7` consumes `mi_gamma3f_gamma3f_x_div_sqrtdelta`
-   (the one inherited wave-2a debt) and closes with the nonnegative
-   `sqrt(delta_x 2 2 2 …)` factor; the `mi_lmfun_h0cut` consumer lives
-   inside that key equation (HOL :3049 `GSYM lmfun_h0cut`);
-8. symmetry reduction — `mi_REAL_WLOG_SIMPLEX_3d` + `mi_gamma3f_sym` +
-   `mi_eta_y_sym` (the two symmetry `Iff`s below);
-9. `2*hminus < y4` closeout — the case tree of `p21_cell3_core`, boxes
-   ranked `2.01 / 2*hminus / 2*hplus / sqrt8` over the
-   `2*h0`-calibrated `h0cut` weights (`bank_QZECFICwt0corner`/`wt0`/`wt1`/
-   `wt2A`/`CIHTIUM`/`CJFZZDW` instances).
-
-(The theorem block itself was moved here verbatim from its wave-0 skeleton
-position — pure block move, statement/docstring frozen — mirroring the HOL
-layout, where `cell3_from_ineq_thm` :3507 sits after its kit :2873-3425.)  -/
-
 /-- Track 1/7 bridge: the `y_of_x` packaging of the bank entries projects
 onto the `(1,1,1)`-pinned `x`-form (`yOfX` squares its arguments;
 `mi_gamma3fXDivSqrtdelta_arg3`: the operator body ignores its first three

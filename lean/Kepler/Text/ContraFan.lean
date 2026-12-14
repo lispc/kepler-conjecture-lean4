@@ -1,41 +1,6 @@
 /-
   Kepler/Text/ContraFan — CKQOWSA 章移植：`(V, ESTD V)` 是 fan。
-
-  HOL 参照（/dev/shm/kepler-ref/flyspeck/text_formalization/）：
-  - `tame/CKQOWSA.hl`（module Ckqowsa，:1-580）：主章
-    （ESTD_fan0/fan1/fan2/fan6、fan7_2/fan7_3/fan7_4_0/fan7_4_1_one_case/
-    fan7_4_1_cases/fan7_4_1/fan7_4_2、ESTD_fan7、CKQOWSA）；
-  - `tame/CKQOWSA_3.hl`（module Ckqowsa_3_points）：aff_ge_0_2 显式锥、
-    dot_pos_lemma、LEMMA_3_POINTS(_FINAL) 链；
-  - `tame/CKQOWSA_4.hl`（module Ckqowsa_4_points）：estd_non_collinear_lemma、
-    points_in_aff_ge_0_2、LEMMA_4_POINTS_FINAL 链。
-
-  用途：`Kepler.Text.TameLp.contravening_fanTl`（CONTRAVENING_FAN twin，
-  contravening→lp_fan 桥链唯一缺口）的证明内核；下轮中央接线时
-  TameLp 反向 import 本模块，故本模块不得 import TameLp。
-
-  接口注记：本模块 `ESTD` 与 `Kepler.Text.TameLp.ESTD`（TameLp.lean:308）、
-  `Kepler.Assembly.ESTD`（Assembly.lean:41）同体（`exact` 级 definitional
-  unfolding 可互换）。`contraveningFanTl` 的三前提由 `Contravening V` 直接
-  给出：`hpack = hc.1`、`hann = hc.2.1`、`hne` 由 `V.ncard = 13 ∨ 14 ∨ 15`
-  （或 `scriptL V > 12` 加 scriptL 空集取 0）得到。
-
-  移植状态（2026-09-21 工位）：
-  - 真证明：inBallAnnulus、affGe_0_1_char / affGe_0_2_char / affGe_0_empty /
-    affGe_0_subset（aff_ge_0_2 与 HALFLINE 的 twin）、annulus_ray_absurd、
-    dot_pos_lemma（CKQOWSA_3:1071）、estd_non_collinear_lemma（CKQOWSA_4:45）、
-    ESTD_fan0/fan1/fan2/fan6、fan7_2、fan7_3、fan7_4_0、fan7_4_1_cases、
-    fan7_4_1_one_case、fan7_4_1、fan7_4_2、ESTD_fan7、CKQOWSA、
-    contraveningFanTl；
-  - 深几何核二枚：`LEMMA_3_POINTS_FINAL`（CKQOWSA_3.hl:1350-1356）已按路线 B
-    真化（CF-3，2026-09-29，commit e9ee264a：内积角加法 + 有理余弦界，绕开 HOL
-    连续旋转链）；`LEMMA_4_POINTS_FINAL`（CKQOWSA_4.hl:4093-4096）仍 sorry
-    （CF-4 三波进行中，新模块 ContraFanDeep.lean 承载）。HOL 依赖链存档：
-    LEMMA_3_POINTS:1306 ←
-    lemma_3_points:1147（IVT :1106）← rotation_lemma:828 ← 投影/三角链；
-    LEMMA_4_POINTS_FINAL ← lemma_4_points_contradiction:4035 ←
-    lemma_4_points_circumcenter:3866 ← 旋转段相交链 + ETA_Y_4_POINTS_INEQ）
-    约 4700 行，属后续轮次。
+  HOL provenance: CKQOWSA_3.hl, CKQOWSA_4.hl, tame/CKQOWSA.hl, tame/CKQOWSA_3.hl, tame/CKQOWSA_4.hl
 -/
 import Kepler.Text.Fan
 import Kepler.Text.PackingAuto2
@@ -77,12 +42,6 @@ HOL：`aff_ge_0_2`（CKQOWSA_3.hl:115-142）、`HALFLINE`、`points_in_aff_ge_0_
 （CKQOWSA_4.hl:313-336）。单点情形无条件成立（v = 0 时两侧同为 {0}）；两点
 情形需端点非零（v1 = 0 时 `affGe {0} {0,v2}` 是线段而非射线，恰为 HOL 加
 非零假设的原因）。 -/
-
-private theorem finset_union_pair {a b c : V3}
-    (hfin : (({a} : Set V3) ∪ {b, c}).Finite) :
-    hfin.toFinset = ({a, b, c} : Finset V3) := by
-  ext z
-  simp [Set.Finite.mem_toFinset] <;> tauto
 
 private theorem fin_sum_two {M : Type*} [AddCommMonoid M] {g : V3 → M} {a b : V3}
     (hne : a ≠ b) :
@@ -951,13 +910,6 @@ theorem fan7_4_0 (V : Set V3) (hann : V ⊆ ballAnnulus) (hpack : Packing V)
     (hpack.dist_ge_two hv3 hv4 fun h => hmem v3 (by simp) (by simp [h]))
     (hpack.dist_ge_two hv1 hv3 h13)
     (hpack.dist_ge_two hv2 hv4 h24)
-
-/-- HOL `fan7_4_2`（CKQOWSA.hl:477-506）：两边相等的情形（HOL 由
-`(e1 ∩ e2) HAS_SIZE 2` 推 `e1 = e2`；该基数论证归入 `ESTD_fan7` 的三分支）。 -/
-theorem fan7_4_2 {e1 e2 : Set V3} (heq : e1 = e2) :
-    affGe {0} e1 ∩ affGe {0} e2 = affGe {0} (e1 ∩ e2) := by
-  rw [heq]
-  simp only [Set.inter_self]
 
 /-! ## 7. 汇总：ESTD_fan7 与 CKQOWSA（CKQOWSA.hl:511-569/574-577） -/
 

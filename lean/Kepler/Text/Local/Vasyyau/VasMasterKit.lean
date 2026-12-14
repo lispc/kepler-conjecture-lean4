@@ -1,37 +1,6 @@
 /-
-VasMasterKit — VASYYAU wave 15 (lane vaswkz-w15): the downstream master kit.
-
-HOL source: `scripts/local/VASYYAU.hl`
-  * `WKZZEEH` (:720-911): the quad master.  Under
-    `main_nonlinear_terminal_v11`, a `k = 4` scs realisation `MMs_v39 s v`
-    whose perimeter edges take the two documented value pairs, with the
-    `p`, `p+1`, `p+3` indices all non-straight (`~scs_is_str`), cannot have
-    BOTH `dist(v p, v(p+3)) = cstab` and `dist(v p, v(p+1)) = cstab`.
-    The proof consumes `JOTSWIX` (the quad master of `LocalAuto23Vas`) with
-    the `xrr <= #15.53` diagonal hypothesis supplied by `ASSWPOW` at `p+1`,
-    whose two `b`-edge premises come from
-    `B_LE_2h0_2_SCS_M_4` via `{p MOD 4, (p+3) MOD 4} SUBSET scs_M s` (the
-    residues land in `scs_M` because the two pinned `cstab` distances force
-    the corresponding `b`-edges above `2*h0`); the interior-angle premise of
-    `JOTSWIX` is the `~scs_is_str` strictness at the three residues.
-
-This file is the DAG sink for the VASYYAU master family.  The LocalAuto1
-registry twin `WKZZEEH_concl` cannot be proved in place (LocalAuto1 is
-upstream of every local-fan kit); the downstream, proof-clean version
-`WKZZEEH_kit` carries the statement verbatim and is consumed through the
-LocalConcl `WKZZEEH` discharge.  Later VASYYAU waves add their tenants to
-this same file: `TUAPYYU_kit`, `PWEIWBZ_kit`, `VASYYAU_kit`.
-
-Statement provenance: `WKZZEEH_kit` is byte-identical to
-`LocalAuto1.WKZZEEH_concl` (LocalAuto1.lean:5278) modulo the theorem name;
-see the differential in `Evidence.md`.
-
-All dependencies are standard-three at HEAD 8a9e801a (probes in
-Evidence.md): `GSXRFWM_p33`, `MMS_IMP_BBS_p28`, `BBS_IMP_CONVEX_LOCAL_FAN_p34`,
-`w15_clf2`, `BB_RHO_NODE_IVS_p26`, `IN_V_IMP_AZIM_LESS_PI`,
-`JOTSWIX_p23`, `ASSWPOW_p25`, `B_LE_2h0_2_SCS_M_4_pair_p25`,
-`xrr_sym_p22`, `periodic_mod_eq_p23`, `periodic2_suc_mod_eq_p25`,
-`NOT_MOD_4_CASES_p25`.
+  VasMasterKit — VASYYAU wave 15 (lane vaswkz-w15): the downstream master kit.
+  HOL provenance: scripts/local/VASYYAU.hl
 -/
 import Kepler.Text.LocalAuto1
 import Kepler.Text.LocalAuto9
@@ -920,37 +889,6 @@ private theorem pweiwbz_B_a30ne2 (h : main_nonlinear_terminal_v11) (s : ScsV39)
     rw [dist_comm (v p) (v (p + 1))]
     exact hgoal
 
-/-! ## `PWEIWBZ`, `str (p+1)` branch (VASYYAU.hl:1784-2345)
-
-Under `scs_is_str s v (p+1)` the master's C-branch splits on
-`a(p+3)p = &2` (HOL `:1897-1924`, closed above by `pweiwbz_C1`) versus
-`a(p+3)p ≠ &2` (HOL `:1928-2345`).  This section covers the `≠ 2` trunk:
-`PweiwbzC2Prep` is the C-prep of HOL `:1784-1896` (generic position, `BBs`
-bounds, periodicity, the local-fan rho/interior-angle surface, the
-at-most-one-straight consequences, the value-table mod-shifts, the
-`WKZZEEH @ p+3` no-go of HOL `:1948-1950` and `PRO_ADD_NOT_IN_SCS_M @ p+3` of
-HOL `:1951`), and the `a(p+1)(p+2) = &2` group (HOL `:1955-2196`) is closed
-completely:
-
-* `pweiwbz_C_a12eq2` — HOL `:1955-2037`, the `dist(v(p+3),v(p+4)) = 2*h0`
-  branch: `LEMMA_PWE2 @ p+1` gives the `dihV` bound at `v p` that is
-  `CUXVZOZ @ p`'s `hcase`, and `CUXVZOZ @ p` lands on `dist(v p,v(p+1)) = 2`;
-* `pweiwbz_C_a23le` — HOL `:2040-2196`, the `dist(v(p+2),v(p+3)) ≤ 2*h0`
-  branch (both the `2` and the `2*h0` labels): `LEMMA_PWE1 @ p+1` gives the
-  `dihV` bound at `v(p+2)` that is `CJBDXXN @ p+2`'s `hcase`,
-  `CJBDXXN @ p+2` pins `dist(v(p+2),v(p+5)) = 2` and `CQAOQLR @ p`
-  transports it to the goal;
-* `pweiwbz_C_a12` — the dispatch: `TUAPYYU @ p+3` (HOL `:1958-1960`) splits
-  the `(p+3,p+4)` label; in the `cstab` branch `WKZZEEH @ p+3` (`:1948-1950`)
-  rules out `dist(v(p+2),v(p+3)) = cstab` and `TUAPYYU @ p+2`
-  (`:2030-2037`) then gives the `≤ 2*h0` label consumed by
-  `pweiwbz_C_a23le`.
-
-Both leaves take the `norm (v (p+1)) = 2` label of HOL `:1881` (the
-`NUXCOEAv2` side of that split; the `≠ 2` side is `IMJXPHRv2`, same
-conclusion).  The `a(p+1)(p+2) ≠ &2` group (HOL `:2199-2345`) is not
-covered here.
--/
 
 /-- Common facts of the `str (p+1)` C-prep under `s.a (p+3) p ≠ 2`
 (HOL `VASYYAU.hl:1784-1896` + the trunk `:1928-1953`), shared by the

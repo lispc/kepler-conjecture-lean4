@@ -218,39 +218,6 @@ theorem OEHDBEN (hmn : main_nonlinear_terminal_v11) :
   rw [hset] at hunion
   exact FZIOTEF_TRANS _ _ _ (OEHDBEN_PRIME hmn) hunion
 
-/-- HOL `JEJTVGB` (JEJTVGB.hl:218): `main_nonlinear_terminal_v11` implies
-`JEJTVGB_assume_v39`.
-NEEDS: Hexagons.OEHDBEN — the arrow in the JEJTVGB.hl breakdown reads
-`{scs6I1} -> {scs6T1, scs5M1, scs4M2, scs3M1}` (hexagons.hl:2135), while
-LocalAuto1's registry binding `OEHDBEN_concl` (appendix.hl:1394) carries
-the older `{..., scs3T1}` form, so the mechanical assembly
-(`JEJTVGB_case_breakdown_p16` + the 22 remaining `*_concl` arrows +
-`BKOSSGE_p16`) is short exactly that one theorem.  In HOL the step is
-pure rewriting (`REWRITE_TAC (map UNDISCH2 [...])`). -/
-theorem JEJTVGB_p16 (h : main_nonlinear_terminal_v11) : JEJTVGB_assume_v39 := by
-  exact JEJTVGB_case_breakdown_p16 h (OEHDBEN h) OTMTOTJ1_concl OTMTOTJ2_concl
-    OTMTOTJ3_concl OTMTOTJ4_concl
-    (p16h_arrow_congr HIJQAHA_concl rfl (by ext s; simp [Set.mem_insert_iff]; tauto))
-    (p16h_arrow_congr CNICGSF1_concl rfl (by ext s; simp [Set.mem_insert_iff]; tauto))
-    (p16h_arrow_congr CNICGSF2_concl rfl (by ext s; simp [Set.mem_insert_iff]; tauto))
-    (p16h_arrow_congr CNICGSF3_concl rfl (by ext s; simp [Set.mem_insert_iff]; tauto))
-    CNICGSF4_concl
-    (p16h_arrow_congr CNICGSF5_concl rfl (by ext s; simp [Set.mem_insert_iff]; tauto))
-    FYSSVEV_concl ARDBZYE_concl AUEAHEH_concl
-    (p16h_arrow_congr VQFYMZY_concl rfl (by ext s; simp [Set.mem_insert_iff]; tauto))
-    (p16h_arrow_congr BNAWVNH_concl rfl (by ext s; simp [Set.mem_insert_iff]; tauto))
-    (p16h_arrow_congr RAWZDIB_concl rfl (by ext s; simp [Set.mem_insert_iff]; tauto))
-    (p16h_arrow_congr MFKLVDK_concl rfl (by ext s; simp [Set.mem_insert_iff]; tauto))
-    (p16h_arrow_congr RYPDIXT_concl rfl (by ext s; simp [Set.mem_insert_iff]; tauto))
-    NWDGKXH_concl
-    (p16h_arrow_congr YOBIMPP_concl rfl (by ext s; simp [Set.mem_insert_iff]; tauto))
-    MIQMCSN_concl BKOSSGE_p16
-
-/-- HOL `nonlinear_imp_lp_main_estimate` (JEJTVGB.hl:244). -/
-theorem nonlinear_imp_lp_main_estimate_p16 :
-    main_nonlinear_terminal_v11 → lp_main_estimate := fun h =>
-  lp_main_estimate_JEJTVGB_p16.2 (JEJTVGB_p16 h)
-
 /-! ### (d) Twin proved but the shape delta is not bridgeable (4 after
       SF-87 wired QKNVMLB3; was 5) -/
 

@@ -1,100 +1,6 @@
 /-
-Kepler.Text.LocalAuto9 — Local Fan chapter, three-file bundle (skeleton pass):
-`HDPLYGY.hl` (1844 ln, 14 defs + 26 thms), `NKEZBFC.hl` (2618 ln, 8 defs +
-29 thms), `PCRTTID.hl` (367 ln, 9 defs + 6 thms). Persistent HOL copies:
-`lean/scripts/local/{HDPLYGY,NKEZBFC,PCRTTID}.hl`.
-
-File map
-* Section 1 (HDPLYGY, Hdplygy.hl):
-  - ear constants `a_ear0`/`b_ear0` (Hdplygy.hl:35-41);
-  - `MOD_EQ_MOD1`/`MOD_EQ_MOD` (Hdplygy.hl:43-74, proved);
-  - the `stable_sy` record lane (Hdplygy.hl:198-238): `exist_stable_system`,
-    `stable_sy_tybij` (type definition), projections `k_sy..f_sy`,
-    `stable_sy_lemma`, `ear_sy`, `sigma_sy`, `J1_SY`, `d_fun`, `tau_star`;
-  - `EAR_STABLE_SYSTEM` (Hdplygy.hl:76-195);
-  - finite/continuity/injectivity chain over `B_SY1`:
-    `FINITE_J_SY`, `FINITE_J1_SY`, `CONTINUOUS_ON_ROW`, `INDEX_J1_SY`,
-    `CONTINUOUS_ON_D_FUN`, `INJ_B_SY`, `INJ_ROW_B_SY`, `CHANGE_SUM_TAU_FUN`,
-    `CONTINUOUS_ON_SAME_DOMAIN`, `EDGE_IN_F_SY`, `JBDNJJB3`,
-    `SEQUENTIALLY_DIVH`, `COLLINEAR_B_SY`, `COLLINEAR_AZIM_CYCLE_B_SY`,
-    `AZIM_EQ_DIHV_IN_B_SY`, `CONTINUOUS_ON_RHO_FUN_AND_AZIM`,
-    `CONTINUOUS_ON_TAU_FUN`, `CONTINUOUS_ON_TAU_STAR`, `MINIMUM_IN_B_SY`,
-    `HDPLYGY`.
-* Section 2 (NKEZBFC, Nkezbfc.hl): `sol_local` (+ deprecated `sol_local_fan`),
-  the local-fan inangle/solid-angle kit, the `aff_ge`/`aff_gt`/`wedge`
-  coefficient kit, `order`/`slicev`/`slicee`/`slicef`, `rho_fun`/`tau_fun`,
-  the two `lemma`s, `ORDER`/`UNIQUE_ORDER`, the compatible-slice pair
-  `COMPATIBLE_BW_TWO_LEMMAS(2)`, `EJRCFJD_concl` and `NKEZBFC_PREP`.
-* Section 3 (PCRTTID, Pcrttid.hl): the `tri_sy` record lane (`tri_stable`,
-  `tri_sy_tybij`, `k_ts..f_ts`), `EAR_TRI_STABLE_SYSTEM`,
-  `exist_tri_stable`, `augmented_constraint_system1`, and the
-  closed/bounded/compact kit `CLOSED_TRI_SY`, `BOUNDED_TRI_SY`,
-  `COMPACT_TRI_STABLE`, `PCRTTID`.
-
-Encoding (HOL → Lean), following LocalAuto1 (`ScsV39` precedent) and
-LocalAuto4 (`FinVec`/`vecmatsV3_p4` precedent):
-- HOL `real^3` ↔ `V3` (Kepler.Geom); `vec 0` ↔ `0`; darts `V3 × V3`.
-- HOL `real^(M,3)finite_product` (with `dimindex(:M) = m`) ↔ `FinVec m 3 =
-  Fin (m * 3) → ℝ`; HOL 1-based `row i (vecmats l)` ↔ `rowV3_p9 l i`
-  (0-based `Fin m` index `i-1`, junk value `0` off-range), the V3-valued row
-  with the Euclidean norm.
-- HOL `stable_sy` / `tri_sy` (`new_type_definition` over the 7-tuples
-  `(k,d,s,a,b,J,f)`) ↔ the proof-carrying structures `StableSyP9`/`TriSyP9`;
-  the projections `k_sy..f_sy`/`k_ts..f_ts` are the structure fields, so
-  `*_tybij` and the `*_explicit` destructors are definitional (`ScsV39`
-  precedent), and `stable_sy_lemma`/`tri_sy_lemma` are `s.prop`.
-- HOL `num->bool` index sets ↔ `Finset ℕ`; `((num->bool)->bool)` ↔
-  `Finset (Finset ℕ)`; `J1_SY`'s set comprehension ↔ the filtered image
-  `Finset` (same members). HOL `constraint_system`'s polymorphic `d` is
-  instantiated at `ℝ` here (`#0.11`), so `torsor_p9`/`constraintSystem_p9`/
-  `stableSystem_p9` are `_p9` copies of LocalAuto4's `torsor_p4`-kit with
-  `d : ℝ`. NEEDS: dedup at merge.
-- `B_SY1`/`CONDITION1_SY`/`CONDITION2_SY` get `_p9` copies at `ℕ` index type
-  (the `a_sy`/`b_sy` shapes of the stable_sy lane), reusing LocalAuto4's
-  `V_SY_p4`/`E_SY_p4`/`F_SY_p4`/`convexLocalFan_p4`; `V_SY (vecmats l)` ↔
-  `V_SY_p4 (vecmatsV3_p4 l)`.
-- The localization-layer vocabulary used by all three sources (`azim_in_fan`,
-  `azim_cycle`, `EE`, `rho_node1`, `ivs_rho_node1`, `interior_angle1`,
-  `wedge_in_fan_gt/ge`, `convex_local_fan`, `local_fan`, `generic`,
-  `v_prime`, `e_prime`, `hypermap (HYP (vec 0, V, E))`, `slicev`/`slicee`/
-  `slicef`, `order`) is the importable LocalAuto2 `_p2` kit (`azimInFan_p2`,
-  `azimCycle_p2`, `EE_p2`, `rhoNode1_p2`, `ivsRhoNode1_p2`,
-  `interiorAngle1_p2`, `wedgeInFanGt_p2`/`wedgeInFanGe_p2`,
-  `convexLocalFan_p2`, `localFan_p2`, `generic_p2`, `vPrime_p2`, `ePrime_p2`,
-  `IsHyp_p2`, `slicev_p2`/`slicee_p2`/`slicef_p2`, `order_p2`). The three
-  sources' OWN defs (`rho_fun`, `tau_fun`, `sol_local`, the deprecated
-  `sol_local_fan`, ...) still get `_p9` copies below (verbatim bodies,
-  lane convention — cf. `wedgeGe_p2` duplicating `wedgeGe`), each with a
-  NEEDS-dedup marker pointing at the identical importable twin.
-- The dih2k-layer SY kit (`V_SY`/`E_SY`/`F_SY`/`convex_local_fan` over
-  matrices, `ball_annulus`, `cstab`) is LocalAuto4's `V_SY_p4`/`E_SY_p4`/
-  `F_SY_p4`/`convexLocalFan_p4` and PackingAuto2's `ballAnnulus`;
-  `cstab` ↦ `cstab_p4` in the HDPLYGY/PCRTTID sections and `cstab_p2` in the
-  NKEZBFC section (same value 3.01, per-lane lineage).
-- HOL `sum S f` over a set ↔ `Kepler.Text.setSum` (junk 0 on infinite sets,
-  PackingAuto2 convention); sums over the `Finset` `J1_SY`/numsegs use
-  `Finset.sum`. HOL `lift o f continuous_on s` ↔ `ContinuousOn f s`.
-- HOL `ITER n f` ↔ `f^[n]`; `order f x y` keeps the epsilon-choice junk
-  convention (verbatim `_p9` copy of LocalAuto2 `order_p2`'s body).
-- HOL `(v - x) cross (w - x)` ↔ `cross3_p9` (the repo
-  `WithLp.toLp 2 (crossProduct …)` idiom, as in `polarFan_p2`).
-- `hypermap (HYP (vec 0, V, E))` hypotheses of the slice theorems ↦
-  `IsHyp_p2 0 V E HS` (LocalAuto2); `CARD` on finite sets ↔ `Finset.card` /
-  `Set.ncard` as in the sources.
-- `wedge`/`aff_gt`/`aff_ge`/`aff_lt`/`azim`/`dihV`/`collinear` ↔ Kepler.Geom
-  `wedge`/`affGt`/`affGe`/`affLt`/`azim`/`dihV` and Mathlib `Collinear ℝ`.
-- Constants: `cstab`/`h0`/`sol0` ↦ `cstab_p2`/`cstab_p4` (LocalAuto2/4),
-  `h0`/`sol0` (PackingAuto2); `#0.11` is the exact literal `11/100` rendered
-  `0.11`; `ball_annulus` ↔ `ballAnnulus`.
-- DISCHARGES convention: `sorry` bodies carry a `-- DISCHARGES:` marker with
-  the blocking external item; mechanical proofs are discharged here.
-- DEDUP (atn2-merge wave 3): NO code change here. `SphereKit` (reached via
-  `LocalAuto2` → `PackingAuto20`) hosts only the sphere.hl numeric kit, so
-  `torsor_p9`/`constraintSystem_p9`/`stableSystem_p9` (dih2k kit, deferred)
-  and the `_p2` localization kit stay as-is (plan §3/§6); this file also
-  consumes no atn2-family names. With the hub `atn2` clash resolved,
-  `LocalAuto1` + `LocalAuto2` are co-importable again (dual-import probe
-  verified 2026-09-18).
+  Kepler.Text.LocalAuto9 — Local Fan chapter, three-file bundle (skeleton pass):
+  HOL provenance: HDPLYGY.hl, Hdplygy.hl, NKEZBFC.hl, Nkezbfc.hl, PCRTTID.hl, Pcrttid.hl (+1 more)
 -/
 
 import Kepler.Text.Polytope
@@ -831,36 +737,6 @@ private theorem fw7_dart_eq {m : ℕ} (l : FinVec m 3) {i : ℕ}
     rw [show i - 1 + 1 = i from by omega]
   rw [h1, h2]
 
-/-- fw7: the dart map `i ↦ (row i, row (i % m + 1))` is a bijection
-`1..m → F_SY` — MapsTo by `fw7_dart_eq`, InjOn by `INJ_B_SY_p9`, and every
-`F_SY` dart is generated at index `j.val + 1`. -/
-private theorem fw7_bijon (s : StableSyP9) {m : ℕ} (hm : StableSysHyp_p9 s m)
-    (l : FinVec m 3) (hl : l ∈ B_SY1_p9 m s.a_sy s.b_sy) :
-    Set.BijOn (fun i : ℕ => (rowV3_p9 l i, rowV3_p9 l (i % m + 1)))
-      (Set.Icc 1 m) (F_SY_p4 (vecmatsV3_p4 l)) := by
-  refine ⟨?_, ?_, ?_⟩
-  · rintro i hi
-    simp only [Set.mem_Icc] at hi
-    rw [show (fun i : ℕ => (rowV3_p9 l i, rowV3_p9 l (i % m + 1))) i
-          = (vecmatsV3_p4 l ⟨i - 1, by omega⟩,
-              vecmatsV3_p4 l (finNext ⟨i - 1, by omega⟩)) from fw7_dart_eq l hi,
-      F_SY_p4]
-    exact Set.mem_image_of_mem _ (Set.mem_univ (x := (⟨i - 1, by omega⟩ : Fin m)))
-  · intro i hi j hj hij
-    simp only [Set.mem_Icc] at hi hj
-    exact INJ_B_SY_p9 s hm l hl i j hi.1 hi.2 hj.1 hj.2 hij
-  · rintro e he
-    simp only [F_SY_p4, Set.mem_image, Set.mem_univ, true_and] at he
-    obtain ⟨j, -, rfl⟩ := he
-    have hjm : (j : ℕ) < m := j.isLt
-    have hmod : ((j : ℕ) + 1) % m < m := Nat.mod_lt _ (by omega)
-    refine ⟨(j : ℕ) + 1, ⟨by omega, by omega⟩, ?_⟩
-    simp only [rowV3_p9,
-      dif_pos (show 1 ≤ (j : ℕ) + 1 ∧ (j : ℕ) + 1 ≤ m from by omega),
-      dif_pos (show 1 ≤ ((j : ℕ) + 1) % m + 1 ∧ ((j : ℕ) + 1) % m + 1 ≤ m
-        from by omega),
-      Nat.add_sub_cancel, finNext]
-
 /-- HOL `CHANGE_SUM_TAU_FUN` (Hdplygy.hl:370): the `F_SY`-sum of
 `rho_fun * azim_in_fan` re-indexed over `1..k_sy s` by `INJ_B_SY`.
 fanchain-w7: discharged via the `fw7` re-index kit (`fw7_bijon` + the
@@ -1246,33 +1122,9 @@ theorem CONTINUOUS_ON_TAU_STAR_p9 (s : StableSyP9) {m : ℕ}
       (B_SY1_p9 m s.a_sy s.b_sy) :=
   (CONTINUOUS_ON_TAU_FUN_p9 s hm).sub (CONTINUOUS_ON_D_FUN_p9 s m)
 
-/-- HOL `MINIMUM_IN_B_SY` (Hdplygy.hl:1814): `tau_star` attains its minimum
-on `B_SY1` (HOL: `CONTINUOUS_ATTAINS_INF` + `WJSCPRO` compactness).
-DISCHARGES: from the compactness of `B_SY1` (WJSCPRO; cf. `PCRTTID_p9`). -/
-theorem MINIMUM_IN_B_SY_p9 (s : StableSyP9) {m : ℕ} (hm : StableSysHyp_p9 s m)
-    (hne : (B_SY1_p9 m s.a_sy s.b_sy).Nonempty) :
-    ∃ x ∈ B_SY1_p9 m s.a_sy s.b_sy, ∀ y ∈ B_SY1_p9 m s.a_sy s.b_sy,
-      tauStar_p9 s x ≤ tauStar_p9 s y := by
-  sorry
-
-/-- HOL `HDPLYGY` (Hdplygy.hl:1831), the chapter conclusion. -/
-theorem HDPLYGY_p9 (s : StableSyP9) {m : ℕ} (hm : StableSysHyp_p9 s m)
-    (hne : (B_SY1_p9 m s.a_sy s.b_sy).Nonempty) :
-    ContinuousOn (fun l : FinVec m 3 => tauStar_p9 s l)
-        (B_SY1_p9 m s.a_sy s.b_sy) ∧
-      ∃ x ∈ B_SY1_p9 m s.a_sy s.b_sy, ∀ y ∈ B_SY1_p9 m s.a_sy s.b_sy,
-        tauStar_p9 s x ≤ tauStar_p9 s y :=
-  ⟨CONTINUOUS_ON_TAU_STAR_p9 s hm, MINIMUM_IN_B_SY_p9 s hm hne⟩
-
 /-! ## Section 2: NKEZBFC (Nkezbfc.hl) -/
 
 /-! ### NKEZBFC definitions (Nkezbfc.hl:33-1359) -/
-
-/-- HOL `sol_local_fan` (Nkezbfc.hl:33, deprecated 2013-02-22 in the
-source — kept verbatim; `V` unused in the body). -/
-noncomputable def solLocalFan_p9 (_V : Set V3) (E : Set (Set V3))
-    (f : Set (V3 × V3)) : ℝ :=
-  2 * Real.pi + setSum f (fun e => azimInFan_p2 e E - Real.pi)
 
 /-- HOL `sol_local` (Nkezbfc.hl:36). NEEDS: dedup with `solLocal_p2`. -/
 noncomputable def solLocal_p9 (E : Set (Set V3)) (f : Set (V3 × V3)) : ℝ :=
@@ -2055,18 +1907,6 @@ private theorem p9_dot_cross3_collinear {A B X : V3} (hcol : Collinear3 0 A X) :
     rw [hXv, p9_dot_cross3_smul, p9_dot_cross3_self]
     ring
 
-/-- LA9 support (wave 2): `dot3_p9` is additive in its second argument. -/
-private theorem p9_dot_cross3_add (Z A B : V3) :
-    dot3_p9 Z (A + B) = dot3_p9 Z A + dot3_p9 Z B := by
-  rw [dot3_p9, dot3_p9, dot3_p9]
-  exact dotProduct_add ((Z : V3) : Fin 3 → ℝ) ((A : V3) : Fin 3 → ℝ)
-    ((B : V3) : Fin 3 → ℝ)
-
-/-- LA9 support (wave 2): the cross product annihilates its second factor
-under the `dot3_p9` pairing. -/
-private theorem p9_dot_cross3_self2 (A B : V3) : dot3_p9 (cross3_p9 A B) B = 0 := by
-  rw [cross3_p9, dot3_p9, coe_toLp, dotProduct_comm, dot_cross_self]
-
 /-- HOL `AZIM_PI_WEDGE_CROSS_DOT` (Nkezbfc.hl:517). -/
 theorem AZIM_PI_WEDGE_CROSS_DOT_p9 (u v w ww : V3) (h : azim u v w ww = Real.pi) :
     wedge u v w ww = {x | 0 < dot3_p9 (cross3_p9 (v - u) (w - u)) (x - u)} := by
@@ -2459,12 +2299,6 @@ theorem AFF_GE_2_2_p9 (x u v w : V3) (hd : Disjoint ({x, u} : Set V3) {v, w}) :
         y = t1 • x + t2 • u + t3 • v + t4 • w} := by
   exact AFF_GE22 x u v w hd
 
-/-- LA9 support (wave 2): membership in a span-as-set, via the `SetLike` coe
-(the `Coplanar.lean` helper, private there). -/
-private theorem p9_mem_affineSpan_coe {p : V3} {s : Set V3} (hp : p ∈ s) :
-    p ∈ (affineSpan ℝ s : Set V3) :=
-  SetLike.mem_coe.mpr (mem_affineSpan ℝ hp)
-
 /-- LA9 support (wave 2): an affine combination of three points lies in their
 affine span (the LuneVolume `mem_affineSpan_triple_of_eq` route). -/
 private theorem p9_mem_affineSpan_triple {p q r s : V3} {α β γ : ℝ}
@@ -2549,23 +2383,6 @@ private theorem p9_set4_rot (a b c d : V3) :
     · exact Or.inr (Or.inl h3)
     · exact Or.inr (Or.inr (Or.inl h4))
 
-/-- LA9 support (wave 2): four-point set invariant under swapping the middle
-two enumeration entries. -/
-private theorem p9_set4_swap23 (a b c d : V3) :
-    ({a, c, b, d} : Set V3) = ({a, b, c, d} : Set V3) := by
-  ext p
-  constructor
-  · rintro (h1 | h2 | h3 | h4)
-    · exact Or.inl h1
-    · exact Or.inr (Or.inr (Or.inl h2))
-    · exact Or.inr (Or.inl h3)
-    · exact Or.inr (Or.inr (Or.inr h4))
-  · rintro (h1 | h2 | h3 | h4)
-    · exact Or.inl h1
-    · exact Or.inr (Or.inr (Or.inl h2))
-    · exact Or.inr (Or.inl h3)
-    · exact Or.inr (Or.inr (Or.inr h4))
-
 /-- LA9 support (wave 2): four-point set invariant under swapping the last
 two enumeration entries. -/
 private theorem p9_set4_swap34 (a b c d : V3) :
@@ -2582,35 +2399,6 @@ private theorem p9_set4_swap34 (a b c d : V3) :
     · exact Or.inr (Or.inl h2)
     · exact Or.inr (Or.inr (Or.inr h3))
     · exact Or.inr (Or.inr (Or.inl h4))
-
-/-- LA9 support (wave 2): four-point set invariant under inserting the first
-enumeration entry last (explicit casework). -/
-private theorem p9_set4_ins (a b c d : V3) :
-    (insert d ({a, b, c} : Set V3)) = ({a, b, c, d} : Set V3) := by
-  ext p
-  constructor
-  · rintro (h1 | h2 | h3 | h4)
-    · exact Or.inr (Or.inr (Or.inr h1))
-    · exact Or.inl h2
-    · exact Or.inr (Or.inl h3)
-    · exact Or.inr (Or.inr (Or.inl h4))
-  · rintro (h1 | h2 | h3 | h4)
-    · exact Or.inr (Or.inl h1)
-    · exact Or.inr (Or.inr (Or.inl h2))
-    · exact Or.inr (Or.inr (Or.inr h3))
-    · exact Or.inl h4
-
-/-- LA9 support (wave 2): subset into a folded three-insert, by the member
-enumeration `z = p ∨ z = a ∨ z = b ∨ z = c`. -/
-private theorem p9_subset_ins {S : Set V3} {p a b c : V3}
-    (hS : ∀ z ∈ S, z = p ∨ z = a ∨ z = b ∨ z = c) :
-    S ⊆ (insert p (insert a (insert b ({c} : Set V3)) : Set V3)) := by
-  intro z hz
-  rcases hS z hz with h1 | h2 | h3 | h4
-  · exact Or.inl h1
-  · exact Or.inr (Or.inl h2)
-  · exact Or.inr (Or.inr (Or.inl h3))
-  · exact Or.inr (Or.inr (Or.inr h4))
 
 /-- LA9 support (wave 2): four-point set invariant under moving the last
 enumeration entry to the middle. -/
@@ -3071,109 +2859,6 @@ def EJRCFJD_concl_p9 : Prop :=
                       generic_p2 (slicev_p9 E FF v w) (slicee_p9 E FF v w) ∧
                         generic_p2 (slicev_p9 E FF w v) (slicee_p9 E FF w v))
 
-/-- LA9 support (wave 1, HOL Nkezbfc.hl:1751-1800): the chord case of the
-`NKEZBFC_PREP` induction — when a slice chord `{v, w}` exists
-(`∀ e ∈ FF, aff_gt {0} {v,w} ⊆ wedge_in_fan_gt e E`), `EJRCFJD_concl` cuts the
-fan into two strictly smaller convex local fans whose solid angles sum to
-`sol_local E FF`, so the strong induction hypothesis at both slices gives
-nonnegativity. -/
-theorem p9_chord_case (h : EJRCFJD_concl_p9) (N : ℕ)
-    (IH : ∀ (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)),
-      convexLocalFan_p2 V E FF → generic_p2 V E → V.ncard < N → 0 ≤ solLocal_p9 E FF)
-    (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3))
-    (hlf : convexLocalFan_p2 V E FF) (hg : generic_p2 V E) (hN : V.ncard = N)
-    (v w : V3) (hv : v ∈ V) (hw : w ∈ V)
-    (hchord : ∀ e ∈ FF, affGt ({0} : Set V3) {v, w} ⊆ wedgeInFanGt_p2 e E) :
-    0 ≤ solLocal_p9 E FF := by
-  have hgen0 : generic_p2 V E → ∀ u u1 : V3, u ∈ ({v, w} : Set V3) → u1 ∈ V → u ≠ u1 →
-      ¬ Collinear ℝ ({0, u, u1} : Set V3) := by
-    intro hgu u u1 hu hu1 hne
-    rcases Set.mem_insert_iff.mp hu with heq | heq
-    · rw [heq]
-      exact PROPERTIES_GENERIC_LOCAL_FAN_p9 hlf.1 (fun z _ => trivial) hgu v hv u1 hu1
-        (fun hh => hne (heq.trans hh.symm))
-    · rw [heq]
-      exact PROPERTIES_GENERIC_LOCAL_FAN_p9 hlf.1 (fun z _ => trivial) hgu w hw u1 hu1
-        (fun hh => hne (heq.trans hh.symm))
-  have h2 : ∀ (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)) (v w : V3),
-      convexLocalFan_p2 V E FF → v ∈ V → w ∈ V →
-      (∀ u u1 : V3, u ∈ ({v, w} : Set V3) → u1 ∈ V → u ≠ u1 →
-        ¬ Collinear ℝ ({0, u, u1} : Set V3)) →
-      (∀ e ∈ FF, affGt ({0} : Set V3) {v, w} ⊆ wedgeInFanGt_p2 e E) →
-      convexLocalFan_p2 (slicev_p9 E FF v w) (slicee_p9 E FF v w)
-          (slicef_p9 E FF v w) ∧
-        convexLocalFan_p2 (slicev_p9 E FF w v) (slicee_p9 E FF w v)
-            (slicef_p9 E FF w v) ∧
-          tauFun_p9 V E FF ≥
-              tauFun_p9 (slicev_p9 E FF v w) (slicee_p9 E FF v w)
-                (slicef_p9 E FF v w) +
-              tauFun_p9 (slicev_p9 E FF w v) (slicee_p9 E FF w v)
-                (slicef_p9 E FF w v) ∧
-            solLocal_p9 E FF =
-                solLocal_p9 (slicee_p9 E FF v w) (slicef_p9 E FF v w) +
-                  solLocal_p9 (slicee_p9 E FF w v) (slicef_p9 E FF w v) ∧
-              (slicev_p9 E FF v w).ncard < V.ncard ∧
-                (slicev_p9 E FF w v).ncard < V.ncard ∧
-                  (generic_p2 V E →
-                    generic_p2 (slicev_p9 E FF v w) (slicee_p9 E FF v w) ∧
-                      generic_p2 (slicev_p9 E FF w v) (slicee_p9 E FF w v)) := h
-  obtain ⟨hcf1, hcf2, -, hsol, hnc1, hnc2, hgen⟩ :=
-    h2 V E FF v w hlf hv hw (hgen0 hg) hchord
-  have hg1 : generic_p2 (slicev_p9 E FF v w) (slicee_p9 E FF v w) := (hgen hg).1
-  have hg2 : generic_p2 (slicev_p9 E FF w v) (slicee_p9 E FF w v) := (hgen hg).2
-  have hs1 := IH (slicev_p9 E FF v w) (slicee_p9 E FF v w) (slicef_p9 E FF v w) hcf1 hg1
-    (hnc1.trans_le hN.le)
-  have hs2 := IH (slicev_p9 E FF w v) (slicee_p9 E FF w v) (slicef_p9 E FF w v) hcf2 hg2
-    (hnc2.trans_le hN.le)
-  rw [hsol]
-  linarith
-
-/-- LA9 support (wave 1): the strong-induction skeleton of `NKEZBFC_PREP`
-(HOL Nkezbfc.hl:1718-1800). With `stepB` — the no-chord branch, which needs
-the `EGHNAVX` orbit-ordering kit and is the second-wave target — this
-assembles the full theorem: base case `CARD V = 3`
-(`SOL_LOCAL_FAN_POS_CASE3_p9`), chord case (`p9_chord_case`), no-chord case
-(`stepB`). -/
-theorem p9_main_induction (h : EJRCFJD_concl_p9)
-    (stepB : ∀ (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)),
-      convexLocalFan_p2 V E FF → generic_p2 V E →
-      (¬ ∃ v w : V3, v ∈ V ∧ w ∈ V ∧
-        ∀ e ∈ FF, affGt ({0} : Set V3) {v, w} ⊆ wedgeInFanGt_p2 e E) →
-      0 ≤ solLocal_p9 E FF)
-    (N : ℕ) :
-    ∀ (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)),
-      convexLocalFan_p2 V E FF → generic_p2 V E → V.ncard = N → 0 ≤ solLocal_p9 E FF := by
-  induction N using Nat.strong_induction_on with
-  | _ N ih =>
-    intro V E FF hlf hg hN
-    have h3 := CARD_VERTEX_GE_3_LOCAL_FAN_p9 hlf
-    rw [hN] at h3
-    rcases lt_or_ge N 3 with hN3 | hNge
-    · omega
-    · rcases eq_or_lt_of_le hNge with hNeq | hNgt
-      · have hV3 : V.ncard = 3 := by
-          rw [hN]
-          exact hNeq.symm
-        exact SOL_LOCAL_FAN_POS_CASE3_p9 hlf hV3
-      · by_cases hex : ∃ v w : V3, v ∈ V ∧ w ∈ V ∧
-          ∀ e ∈ FF, affGt ({0} : Set V3) {v, w} ⊆ wedgeInFanGt_p2 e E
-        · obtain ⟨v, w, hv, hw, hchord⟩ := hex
-          exact p9_chord_case h N (fun V E FF hlf hg hlt => ih _ hlt V E FF hlf hg rfl)
-            V E FF hlf hg hN v w hv hw hchord
-        · exact stepB V E FF hlf hg hex
-
-/-- HOL `COMPATIBLE_BW_TWO_LEMMAS` (Nkezbfc.hl:1413). -/
-theorem COMPATIBLE_BW_TWO_LEMMAS_p9 {V : Set V3} {E : Set (Set V3)}
-    {FF : Set (V3 × V3)} (h : convexLocalFan_p2 V E FF) (v w : V3) (hv : v ∈ V)
-    (hw : w ∈ V) (hvw : v ≠ w)
-    (hsub : ∀ x ∈ FF, affGt {0} {v, w} ⊆ wedgeInFanGt_p2 x E)
-    (HS : Hypermap (V3 × V3)) (hHS : IsHyp_p2 0 V (E ∪ {{v, w}}) HS)
-    (hfv : HS.face (v, rhoNode1_p2 FF v) = fv) :
-    (vPrime_p2 V fv = slicev_p9 E FF v w) ∧
-      (ePrime_p2 (E ∪ {{v, w}}) fv = slicee_p9 E FF v w) ∧
-      (fv = slicef_p9 E FF v w) := by
-  sorry
-
 /-! ## Section 3: PCRTTID (Pcrttid.hl) -/
 
 /-! ### PCRTTID definitions (Pcrttid.hl:32-182) -/
@@ -3200,18 +2885,6 @@ structure TriSyP9 where
   J_TS : Finset (Finset ℕ)
   f_ts : ℕ → ℕ
   prop : triStable_p9 k_ts d_ts I_TS a_ts b_ts J_TS f_ts
-
-/-- HOL `augmented_constraint_system1` (Pcrttid.hl:174) over a
-`stable_sy` record; the dummy flags `I_lo`/`I_str` are unused in the HOL
-body and carried as `Prop`. -/
-def augmentedConstraintSystem1_p9 (s : StableSyP9) (_I_lo _I_str : Prop)
-    (a b : ℕ → ℕ → ℝ) (m : ℕ) : Prop :=
-  s.d_sy ≤ 0.9 ∧
-    m = ((s.I_SY.filter (fun i => ∃ j ∈ s.I_SY,
-          2 < s.a_sy i j ∨ 2 * h0 < s.b_sy i j))).card / 2 ∧
-    m + s.k_sy ≤ 6 ∧
-    (∀ i ∈ s.I_SY, ∀ j ∈ s.I_SY,
-      s.a_sy i j ≤ a i j ∧ a i j ≤ b i j ∧ b i j ≤ s.b_sy i j)
 
 /-! ### PCRTTID theorems (Pcrttid.hl:42-359) -/
 
@@ -3255,11 +2928,6 @@ theorem exist_tri_stable_p9 :
       (J : Finset (Finset ℕ)), ∃ f : ℕ → ℕ, triStable_p9 k d s a b J f :=
   ⟨3, 0.11, Finset.Icc 0 2, aEar0_p9 {{1, 2}}, bEar0_p9 {{1, 2}},
     {{1, 2}}, fun i => (1 + i) % 3, EAR_TRI_STABLE_SYSTEM_p9⟩
-
-/-- HOL `CONDITION2_SY` (dih2k.hl:88) at `ℕ` index type. -/
-def CONDITION2_SY_p9 (k : ℕ) (l : FinVec k 3) : Prop :=
-  convexLocalFan_p4 (V_SY_p4 (vecmatsV3_p4 l)) (E_SY_p4 (vecmatsV3_p4 l))
-    (F_SY_p4 (vecmatsV3_p4 l))
 
 /-- The B_SY1 body-set: HOL `{matvec v | rows v in ball_annulus ∧
 CONDITION1_SY a b v}` (k = dimindex(:M)). -/
@@ -3392,7 +3060,5 @@ theorem COMPACT_TRI_STABLE_p9 {k : ℕ} {d : ℝ} {s : Finset ℕ} {a b : ℕ �
 #print axioms p9_azim_translate
 #print axioms p9_comb_zero_of_not_coplanar
 #print axioms p9_mem_affineSpan_triple
-#print axioms p9_dot_cross3_add
 #print axioms p9_set4_rot
 #print axioms p9_subset3_of_eq
-#print axioms p9_subset_ins

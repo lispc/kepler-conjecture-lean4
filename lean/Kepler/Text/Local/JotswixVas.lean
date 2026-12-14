@@ -249,17 +249,6 @@ theorem ab4_assumption_reduction_p23 (s : ScsV39) (p : ℕ) (f : V3 → ℝ → 
         rw [hfi, hfj]
         exact (hdistBB i j).2
 
-/-- HOL `PERIODIC_INJ_MOD` (JOTSWIX.hl:668). -/
-theorem PERIODIC_INJ_MOD_p23 {α : Sort u} (v : ℕ → α) (k : ℕ) (hk : k ≠ 0)
-    (hp : Periodic v k) (hinj : ∀ i j, i < k → j < k → v i = v j → i = j)
-    (i j : ℕ) : (v i = v j ↔ i % k = j % k) := by
-  constructor
-  · intro hij
-    apply hinj _ _ (Nat.mod_lt _ (by omega : 0 < k)) (Nat.mod_lt _ (by omega : 0 < k))
-    rw [periodic_mod_eq_p23 hp i, periodic_mod_eq_p23 hp j, hij]
-  · intro hmod
-    rw [← periodic_mod_eq_p23 hp i, ← periodic_mod_eq_p23 hp j, hmod]
-
 /-- Shared row assembly for the `ab4_assumption_reduction` family: two
 one-row endpoint lemmas at a single vertex `q` (both sides, `j < 4`) are
 lifted to all index pairs.  This is the `periodic2_mod_reduce` +

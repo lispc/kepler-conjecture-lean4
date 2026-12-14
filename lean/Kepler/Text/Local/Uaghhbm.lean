@@ -1,98 +1,6 @@
 /-
-LocalAuto30 — the ninth micro-file bundle of the appendix-to-Local-Fan
-wave (skeleton-first pass), porting `scripts/local/UAGHHBM.hl`
-(4106 ln, 0 defs + 47 thms): the subdivision (FORK) machinery for the
-appendix — `psort` periodicity/case kit, override monotonicity,
-`BBs`/`BBprime`/`BBprime2`/`MMs` transfer through the two restrictions
-`restriction_cs1/2_v39`, the `BBindex`/`BBindex_min` comparison kit
-(cs1-branch `dist <= c`, cs2-branch `c < dist`, and the `c = am`
-edge-branch), ending in the master arrow `UAGHHBM`
-(`scs_arrow_v39 {s} (set_of_list (subdiv_v39 s i j c))`).
-
-Encoding:
-- HOL `real^3` <-> `V3` (Kepler.Geom); `dist(ww i, ww j)` <->
-  `dist (ww i) (ww j)`; HOL `c < norm(ww i - ww j)` <->
-  `c < dist (ww i) (ww j)` (same statement via `dist_eq_norm`).
-- All toolkit defs live in `Kepler.Text.LocalAuto1` (`ScsV39`,
-  `isScsV39`, `Periodic(2)`, `psort`, `override`, `BBsV39`,
-  `BBprimeV39`, `BBprime2V39`, `BBindexV39`, `BBindexMinV39`,
-  `MMsV39`, `minNum`, `restrictionCs1V39`, `restrictionCs2V39`,
-  `subdivV39`, `dsvV39`, `taustarV39`, `isEarV39`, `scsArrowV39`);
-  this file only adds `_p30` substrate + statements.
-- Accessor projection: `scs_k_v39 s` <-> `s.k`, `scs_a_v39 s i j` <->
-  `s.a i j` (also `am`, `bm`, `b`, `J`); `IMAGE f s` <-> `f '' s`;
-  `set_of_list (subdiv_v39 s i j c)` <-> `{t | t ∈ subdivV39 s i j c}`;
-  `SUC` <-> `(· + 1)`; `min_num` <-> `minNum`.
-- HOL `Misc_defs_and_lemmas.min_least` is re-derived here from the
-  epsilon definition of `minNum` (`least_exists_p30` +
-  `minNum_mem_p30`/`minNum_le_p30`).
-- Same-wave workers own LocalAuto28/29/31-33; nothing is imported from
-  them — every shared input is an in-file `_p30` copy.
-- No `native_decide`. The 47 proved items use mod/periodicity folding, psort
-  case analysis, order arithmetic and set-cardinality bookkeeping
-  (`Set.ncard_le_ncard`); the `c = am` edge-branch index-counting
-  cancellations are discharged via `psort_suc_edge_p30`/`psort_suc_ne_p30`
-  (HOL `IMP_SUC_MOD_EQ` kit); the master `UAGHHBM` fork analysis is the
-  five-branch case split of Section H below.
-
-FILE MAP
-  Section 0 (`_p30` substrate): `periodic_mod_p30`, `periodic2_mod_p30`,
-    `per_eq_p30`, `per2_eq_p30`, `least_exists_p30`, `minNum_mem_p30`,
-    `minNum_le_p30`.
-  Transfer helpers (Sections B/C/G): `comp_psort_p30`, `a_psort_p30`,
-    `b_psort_p30`, `dist_psort_p30`, `not_isEar_p30`,
-    `BBs_s_to_restrictionCs2_p30`, `BBs_restrictionCs2_to_s_p30`,
-    `BBs_s_to_restrictionCs1_p30`, `BBs_restrictionCs1_to_s_p30`,
-    `BBs_s_to_restrictionCs2_eq_p30`.
-
-  Status: all 47 of the 47 HOL theorems are fully proved; zero `sorry`.
-
-  Section A (UAGHHBM.hl:84-146): `PERIODIC_PSORT_p30` (proved),
-    `CASE_PSORT_p30` (proved), `C_LE_2_IS_SCS_p30` (proved),
-    `C_LT_2_IS_SCS_p30` (proved).
-  Section B (150-219): `A_LE_A_OVERRIDE_p30`, `B_OVERRIDE_LE_B_p30`.
-  Section C (223-494): `BB_EQ_UNION_BB_SUBDIVISION_p30`,
-    `SUBDIVISION_IS_NOT_EAR_p30`, `SUBDIVISION_CS1_DSV_EQ_p30`,
-    `SUBDIVISION_CS1_TAUSTAR_EQ_p30`,
-    `BBPRIME_SUBSET_SUBDIVISION_UNION_p30`,
-    `BBPRIME_SUBSET_BBPRIME_SUBDIVISION_UNION_p30`.
-  Section D (499-1065, cs2/`c < dist`): `BBINDEX_EQ_SUBDIVISION_p30`,
-    `CONDITION_BBPRIME_SUBSET_BBPRIME_SUBDIVISION_p30`,
-    `BBPRIME_SUBDIVISION2_SUBSET_BBPRIME_p30`,
-    `IN_BBPRIME_SUBDIVISION_p30`, `MIN_NUM_SUBSET_p30`,
-    `BBINDEX_MIN_S_LE_SUBDIVISION2_p30`,
-    `BBINDEX_BBPRIME_LE_SUBDIVISION2_p30`.
-  Section E (1068-1342): `MIN_NUM_LE_IMAGE_p30`,
-    `CLAIM_BBINDEX_BBPRIME_LE_SUBDIVISION2_p30`,
-    `BBindex_min_LE_SUBDIVISION2_p30`,
-    `BBPRIME2_IS_NOT_2EMPTY_SUBDIVISION_p30`,
-    `MM_IS_NOT_2EMPTY_SUBDIVISION_p30`,
-    `MM_IS_NOT_1EMPTY_SUBDIVISION_p30`.
-  Section F (1350-1815, cs1/`dist <= c` twins): `BBINDEX_EQ_SUBDIVISION1_p30`,
-    `CONDITION_BBPRIME_SUBSET_BBPRIME_SUBDIVISION1_p30`,
-    `IN_BBPRIME_SUBDIVISION1_p30`,
-    `BBPRIME_SUBDIVISION2_SUBSET_BBPRIME1_p30`,
-    `BBINDEX_MIN_S_LE_SUBDIVISION1_p30`,
-    `BBINDEX_BBPRIME_LE_SUBDIVISION1_p30`,
-    `CLAIM_BBINDEX_BBPRIME_LE_SUBDIVISION1_p30`,
-    `BBindex_min_LE_SUBDIVISION1_p30`,
-    `BBPRIME2_IS_NOT_2EMPTY_SUBDIVISION1_p30`,
-    `MM_IS_NOT_2EMPTY_SUBDIVISION1_p30`,
-    `MM_IS_NOT_1EMPTY_SUBDIVISION1_p30`.
-  Section G (1820-2496, `c = am` edge-branch):
-    `BBINDEX_EQ_SUBDIVISION_C_EQ_AM_p30`,
-    `CONDITION_BBPRIME_SUBSET_BBPRIME_SUBDIVISION_C_EQ_AM_p30`,
-    `BBPRIME_SUBDIVISION2_SUBSET_BBPRIME_C_EQ_AM_p30`,
-    `IN_BBPRIME_SUBDIVISION_C_EQ_AM_p30`,
-    `BBINDEX_MIN_S_LE_SUBDIVISION2_C_EQ_AM_p30`,
-    `BBINDEX_BBPRIME_LE_SUBDIVISION2_C_EQ_AM_p30`,
-    `CLAIM_BBINDEX_BBPRIME_LE_SUBDIVISION2_C_EQ_AM_p30`,
-    `BBindex_min_LE_SUBDIVISION2_C_EQ_AM_p30`,
-    `BBPRIME2_IS_NOT_2EMPTY_SUBDIVISION_C_EQ_AM_p30`,
-    `MM_IS_NOT_2EMPTY_SUBDIVISION_C_EQ_AM_p30`.
-  Section H (2501-4095): `UAGHHBM_p30`.
-
-  DISCHARGES: no `sorry` remains in this file.
+  LocalAuto30 — the ninth micro-file bundle of the appendix-to-Local-Fan
+  HOL provenance: UAGHHBM.hl, scripts/local/UAGHHBM.hl
 -/
 
 import Kepler.Text.LocalAuto1
@@ -147,17 +55,6 @@ theorem periodic2_mod_p30 {α : Sort u} {f : ℕ → ℕ → α} {n : ℕ}
   nth_rewrite 1 [hI]
   nth_rewrite 1 [hJ]
   rw [key1 (i / n) (i % n) (n * (j / n) + j % n), key2 (j / n) (j % n) (i % n)]
-
-/-- Residue-equal indices are indistinguishable for a `Periodic` family. -/
-theorem per_eq_p30 {α : Sort u} {f : ℕ → α} {k : ℕ} (hper : Periodic f k)
-    {i x : ℕ} (h : i % k = x % k) : f i = f x := by
-  rw [periodic_mod_p30 hper i, periodic_mod_p30 hper x, h]
-
-/-- Residue-equal index pairs are indistinguishable for a `Periodic2`
-family. -/
-theorem per2_eq_p30 {α : Sort u} {f : ℕ → ℕ → α} {k : ℕ} (hper : Periodic2 f k)
-    {i j x y : ℕ} (hi : i % k = x % k) (hj : j % k = y % k) : f i j = f x y := by
-  rw [periodic2_mod_p30 hper i j, periodic2_mod_p30 hper x y, hi, hj]
 
 /-- A nonempty set of naturals has a least element (HOL
 `Misc_defs_and_lemmas.min_least` existence half). -/
@@ -218,16 +115,6 @@ theorem C_LE_2_IS_SCS_p30 (s : ScsV39) (i j : ℕ) (c : ℝ) (hs : isScsV39 s)
       hdiag (i % s.k) (j % s.k) ⟨Nat.mod_lt i hkpos, Nat.mod_lt j hkpos, hij⟩
     _ = s.a i j := (periodic2_mod_p30 hpa i j).symm
     _ ≤ c := h
-
-/-- HOL `C_LT_2_IS_SCS` (UAGHHBM.hl:126). -/
-theorem C_LT_2_IS_SCS_p30 (s : ScsV39) (i j : ℕ) (c : ℝ) (hs : isScsV39 s)
-    (hij : i % s.k ≠ j % s.k) (h : s.a i j < c) : 2 < c := by
-  obtain ⟨_, hk1, _, _, _, _, _, hpa, _, _, _, _, _, _, _, hdiag, _, _, _, _, _⟩ := hs
-  have hkpos : 0 < s.k := by omega
-  calc 2 ≤ s.a (i % s.k) (j % s.k) :=
-      hdiag (i % s.k) (j % s.k) ⟨Nat.mod_lt i hkpos, Nat.mod_lt j hkpos, hij⟩
-    _ = s.a i j := (periodic2_mod_p30 hpa i j).symm
-    _ < c := h
 
 /-! ## Section B: override monotonicity (UAGHHBM.hl:150-219) -/
 
@@ -392,31 +279,6 @@ theorem BBs_restrictionCs1_to_s_p30 (s : ScsV39) (i j : ℕ) (c : ℝ) (ww : ℕ
       le_trans (hdist x y).2 (B_OVERRIDE_LE_B_p30 s i j x y c hs h2)⟩
   · exact hfan
 
-/-- HOL `BB_EQ_UNION_BB_SUBDIVISION` (UAGHHBM.hl:223). HOL `BBs_v39 s` is
-the set of `ww` with `BBsV39 s ww`. -/
-theorem BB_EQ_UNION_BB_SUBDIVISION_p30 (s : ScsV39) (i j : ℕ) (c : ℝ)
-    (hs : isScsV39 s) (h1 : s.a i j ≤ c) (h2 : c ≤ s.b i j) :
-    {ww | BBsV39 s ww} = {ww | BBsV39 (restrictionCs1V39 s i j c) ww} ∪
-      {ww | BBsV39 (restrictionCs2V39 s i j c) ww} := by
-  ext ww
-  simp only [Set.mem_setOf_eq, Set.mem_union]
-  by_cases hd : dist (ww i) (ww j) ≤ c
-  · constructor
-    · intro hbb
-      exact Or.inl (BBs_s_to_restrictionCs1_p30 s i j c ww hs hbb h2 hd)
-    · intro h
-      rcases h with h | h
-      · exact BBs_restrictionCs1_to_s_p30 s i j c ww hs h2 h
-      · exact BBs_restrictionCs2_to_s_p30 s i j c ww hs h1 h
-  · have hd' : c < dist (ww i) (ww j) := not_le.mp hd
-    constructor
-    · intro hbb
-      exact Or.inr (BBs_s_to_restrictionCs2_p30 s i j c ww hs hbb h1 hd')
-    · intro h
-      rcases h with h | h
-      · exact BBs_restrictionCs1_to_s_p30 s i j c ww hs h2 h
-      · exact BBs_restrictionCs2_to_s_p30 s i j c ww hs h1 h
-
 /-! ## Section D: the cs2 (`c < dist`) BBindex chain (UAGHHBM.hl:499-1065) -/
 
 /-- HOL `BBINDEX_EQ_SUBDIVISION` (UAGHHBM.hl:499). -/
@@ -466,13 +328,6 @@ theorem BBINDEX_EQ_SUBDIVISION_p30 (s : ScsV39) (i j : ℕ) (c : ℝ) (ww : ℕ 
   have hkk : (restrictionCs2V39 s i j c).k = s.k := rfl
   simp only [hkk, Set.mem_setOf_eq]
   exact iff_a x
-
-/-- HOL `CONDITION_BBPRIME_SUBSET_BBPRIME_SUBDIVISION` (UAGHHBM.hl:643). -/
-theorem CONDITION_BBPRIME_SUBSET_BBPRIME_SUBDIVISION_p30 (s : ScsV39) (i j : ℕ)
-    (c : ℝ) (ww : ℕ → V3) (hs : isScsV39 s) (hk : 3 < s.k) (h1 : s.a i j ≤ c)
-    (h2 : c ≤ s.b i j) (hbp : ww ∈ BBprimeV39 s)
-    (hlt : c < dist (ww i) (ww j)) : BBsV39 (restrictionCs2V39 s i j c) ww :=
-  BBs_s_to_restrictionCs2_p30 s i j c ww hs hbp.1 h1 hlt
 
 /-- HOL `BBPRIME_SUBDIVISION2_SUBSET_BBPRIME` (UAGHHBM.hl:704). -/
 theorem BBPRIME_SUBDIVISION2_SUBSET_BBPRIME_p30 (s : ScsV39) (i j : ℕ) (c : ℝ)
@@ -677,20 +532,6 @@ theorem MM_IS_NOT_1EMPTY_SUBDIVISION_p30 (s : ScsV39) (i j : ℕ) (c : ℝ)
 
 /-! ## Section F: the cs1 (`dist <= c`) twins (UAGHHBM.hl:1350-1815) -/
 
-/-- HOL `BBINDEX_EQ_SUBDIVISION1` (UAGHHBM.hl:1350). The cs1-restriction
-does not touch `a` or `k`, so the two indices agree definitionally. -/
-theorem BBINDEX_EQ_SUBDIVISION1_p30 (s : ScsV39) (i j : ℕ) (c : ℝ) (ww : ℕ → V3)
-    (hs : isScsV39 s) (hk : 3 < s.k) (h1 : s.a i j ≤ c) (h2 : c ≤ s.b i j)
-    (hbb : BBsV39 s ww) (hle : dist (ww i) (ww j) ≤ c) :
-    BBindexV39 s ww = BBindexV39 (restrictionCs1V39 s i j c) ww := rfl
-
-/-- HOL `CONDITION_BBPRIME_SUBSET_BBPRIME_SUBDIVISION1` (UAGHHBM.hl:1370). -/
-theorem CONDITION_BBPRIME_SUBSET_BBPRIME_SUBDIVISION1_p30 (s : ScsV39) (i j : ℕ)
-    (c : ℝ) (ww : ℕ → V3) (hs : isScsV39 s) (hk : 3 < s.k) (h1 : s.a i j ≤ c)
-    (h2 : c ≤ s.b i j) (hbp : ww ∈ BBprimeV39 s)
-    (hle : dist (ww i) (ww j) ≤ c) : BBsV39 (restrictionCs1V39 s i j c) ww :=
-  BBs_s_to_restrictionCs1_p30 s i j c ww hs hbp.1 h2 hle
-
 /-- HOL `IN_BBPRIME_SUBDIVISION1` (UAGHHBM.hl:1435). -/
 theorem IN_BBPRIME_SUBDIVISION1_p30 (s : ScsV39) (i j : ℕ) (c : ℝ) (ww : ℕ → V3)
     (hs : isScsV39 s) (hk : 3 < s.k) (h1 : s.a i j ≤ c) (h2 : c ≤ s.b i j)
@@ -836,27 +677,6 @@ theorem MM_IS_NOT_1EMPTY_SUBDIVISION1_p30 (s : ScsV39) (i j : ℕ) (c : ℝ)
     rw [if_neg (not_lt.mpr hbm)]
     exact hmm.2.2.2.2.2 x y
 
-/-- HOL `BBPRIME_SUBSET_SUBDIVISION_UNION` (UAGHHBM.hl:432). -/
-theorem BBPRIME_SUBSET_SUBDIVISION_UNION_p30 (s : ScsV39) (i j : ℕ) (c : ℝ)
-    (ww : ℕ → V3) (hs : isScsV39 s) (hk : 3 < s.k) (h1 : s.a i j ≤ c)
-    (h2 : c ≤ s.b i j) (hbp : ww ∈ BBprimeV39 s)
-    (hlt : c < dist (ww i) (ww j)) :
-    ww ∈ BBprimeV39 (restrictionCs1V39 s i j c) ∪
-      BBprimeV39 (restrictionCs2V39 s i j c) :=
-  Or.inr (IN_BBPRIME_SUBDIVISION_p30 s i j c ww hs hk h1 h2 hbp hlt)
-
-/-- HOL `BBPRIME_SUBSET_BBPRIME_SUBDIVISION_UNION` (UAGHHBM.hl:485). -/
-theorem BBPRIME_SUBSET_BBPRIME_SUBDIVISION_UNION_p30 (s : ScsV39) (i j : ℕ)
-    (c : ℝ) (hs : isScsV39 s) (hk : 3 < s.k) (h1 : s.a i j ≤ c)
-    (h2 : c ≤ s.b i j) :
-    BBprimeV39 s ⊆ BBprimeV39 (restrictionCs1V39 s i j c) ∪
-      BBprimeV39 (restrictionCs2V39 s i j c) := by
-  intro x hx
-  by_cases hd : dist (x i) (x j) ≤ c
-  · exact Or.inl (IN_BBPRIME_SUBDIVISION1_p30 s i j c x hs hk h1 h2 hx hd)
-  · have hd' : c < dist (x i) (x j) := not_le.mp hd
-    exact Or.inr (IN_BBPRIME_SUBDIVISION_p30 s i j c x hs hk h1 h2 hx hd')
-
 /-! ## Section G: the `c = am` edge-branch (UAGHHBM.hl:1820-2496) -/
 
 /-- cs2-restriction transfer for the `dist (ww i) (ww j) = c` branch. -/
@@ -875,17 +695,6 @@ theorem BBs_s_to_restrictionCs2_eq_p30 (s : ScsV39) (i j : ℕ) (c : ℝ)
     exact hdc.ge
   · rw [if_neg hp]
     exact hab.1
-
-/-- HOL `CONDITION_BBPRIME_SUBSET_BBPRIME_SUBDIVISION_C_EQ_AM`
-(UAGHHBM.hl:1930). -/
-theorem CONDITION_BBPRIME_SUBSET_BBPRIME_SUBDIVISION_C_EQ_AM_p30 (s : ScsV39)
-    (i j : ℕ) (c : ℝ) (ww : ℕ → V3) (hs : isScsV39 s) (hk : 3 < s.k)
-    (h1 : s.a i j ≤ c) (h2 : c ≤ s.b i j) (hbp : ww ∈ BBprimeV39 s)
-    (hdc : dist (ww i) (ww j) = c) (ham : s.am i j = c)
-    (hedge : (j % s.k = (i + 1) % s.k ∨ (j + 1) % s.k = i % s.k) →
-      c ≠ s.am i j) :
-    BBsV39 (restrictionCs2V39 s i j c) ww :=
-  BBs_s_to_restrictionCs2_eq_p30 s i j c ww hs hbp.1 hdc
 
 /-- HOL `BBPRIME_SUBDIVISION2_SUBSET_BBPRIME_C_EQ_AM` (UAGHHBM.hl:1997). -/
 theorem BBPRIME_SUBDIVISION2_SUBSET_BBPRIME_C_EQ_AM_p30 (s : ScsV39) (i j : ℕ)

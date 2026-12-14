@@ -1,74 +1,6 @@
 /-
-LocalAuto12: port of `scripts/local/YXIONXL.hl` (2610 lines, 0 defs +
-39 theorems; H. L. Truong, 2012) — "remaining conclusions from appendix to
-Local Fan chapter": the BB-transfer lemmas for `scs_arrow_v39`, i.e. the
-invariance of the BB*/MM* tower under `transfer_v39` (dilation of the a/b
-windows) and under `scs_prop_equ_v39` (cyclic re-indexing of a system).
-
-NO overlap with YXIONXL2 (a different, parallel-owned file).
-
-FILE MAP
-  Section 0: port helpers — `Periodic`/`Periodic2` residue lemmas
-    (`periodicMod` = HOL `PERIODIC_PROPERTY`), the mod-shift kit
-    (`TRANS_MOD_EQ`, `TRANS_MOD_EQ_SUC`, `TRANS_ID_INDEX`), the cyclic
-    `funext` kit (`shiftBy_eq`, `shiftBy1_eq`), and `setSum` monotonicity
-    (HOL `SUM_SUBSET_SIMPLE`/`SUM_POS_LE`).
-  Section 1: the transfer kit (TRANSFER_SUBSET_BB, DSV_LE_DSV_TRANSFER,
-    TAUSTAR_LE_TAUSTAR_TRANSFER, TRANSTER_IS_UNADORNED, the `sgtrnaf_p12`
-    anchor, NOT_EMPETY_MMS_TRANSFER, YXIONXL1).
-  Section 2: cyclic images (TRANS_V, TRANS_FF, TRANS_E, BB_TRANS_SUBSET_BB).
-  Section 3: invariance under `scs_prop_equ_v39` (PROP_EQU_IS_SCS, the
-    `TRANS_SCS_*_ID` family, PRO_EQU_ID/ID1, the BBindex image/min kit,
-    TRANS_MMS_SUBSET, YXIONXL3).  Each section keeps source order.
-
-PROOF STATUS: 38 of the 39 theorems proved outright; 1 sorry'd with a
-per-item NEEDS note (the `sgtrnaf_p12` anchor).  NOT_EMPETY_MMS_TRANSFER
-and YXIONXL1 rest on that anchor.  The whole `scs_prop_equ_v39`
-invariance chain of Section 3 is proved in-file: `PROP_EQU_IS_SCS` /
-`TRANS_BBINDEX_ID` via the residue bijection `y ↦ (y + k - i % k) % k`
-(`Set.InjOn.ncard_image`), `PRO_EQU_IS_EAR` via the 3-cycle transport +
-`PRO_EQU_ID1`, `PRO_EQU_DSV_EQ` via a `SUM_EQ_GENERAL`-shaped setSum
-re-index, `PRO_EQU_TAUSTAR_EQ` via `tau3` cyclicity (k = 3) and the
-range equalities `TRANS_V`/`TRANS_E`/`TRANS_FF` (k > 3 — the HOL detour
-through `SUM_AZIM_EQ_ANGLE_LE4` is unnecessary on this route), and the
-BBprime/BBindex/MMs transports follow the HOL dependency order.
-
-ENCODING NOTES
-  - HOL `real^3` <-> `V3` (Kepler.Geom); `IMAGE f (:num)` <-> `Set.range f`;
-    `x IN (:num)` <-> `x ∈ Set.univ`; `SUC n` <-> `n + 1`; `i MOD k` <->
-    `i % k`; HOL `sum S f` <-> `setSum` (PackingAuto2, 0 on infinite sets).
-  - The scs_v39 lane (`ScsV39`, `isScsV39`, `unadornedV39`, `isEarV39`,
-    `BBsV39`, `dsvV39`, `taustarV39`, `BBprimeV39`, `BBindexV39`,
-    `BBindexMinV39`, `BBprime2V39`, `MMsV39`, `scsArrowV39`,
-    `scsPropEquV39`, `transferV39`, `Periodic`, `Periodic2`, `cstab`) is the
-    LocalAuto1 port of appendix.hl; `setSum`/`h0`/`ballAnnulus` are
-    PackingAuto2.  NO `_p12` copies needed for the defs.
-  - Source names kept verbatim, including the typos `TRANSTER_IS_UNADORNED`
-    and `NOT_EMPETY_MMS_TRANSFER` (1:1 traceability).
-  - `scs_prop_equ_v39 s i` is `scsPropEquV39 s i`; its `.k` field is
-    definitionally `s.k`, so the HOL side conditions `scs_k_v39 s = k`
-    stay as hypotheses where the source has them.
-  - `PRO_EQU_ID`/`PRO_EQU_ID1` are proved componentwise from the
-    `shiftBy_eq` funext kit (the HOL proofs rewrite the ten `scs_*_v39`
-    tuple projections; here the projections are structure fields, so
-    `ScsV39.mk` congruence replaces the `part*`/`drop*` rewriting).
-  - NEEDS: HOL `SGTRNAF` (sgtrnaf.hl:166) has no importable port; carried
-    as the `sgtrnaf_p12` anchor (its HOL proof consumes `unadorned_MMs` =
-    the `unadorned_MMs_concl` registry item of LocalAuto1 and `UXCKFPE2`
-    from uxckfpe.hl, also unported; the LocalAuto27 wave items
-    `unadorned_MMs_p27`/`AYQJTMD_p27` were still `sorry` at fill time).
-    The chain NOT_EMPETY_MMS_TRANSFER -> YXIONXL1 is proved modulo that
-    anchor.
-  - The former giants of Section 3 (PROP_EQU_IS_SCS, PRO_EQU_IS_EAR,
-    PRO_EQU_DSV_EQ, PRO_EQU_TAUSTAR_EQ, the BBindex image/min kit,
-    TRANS_MMS_SUBSET, YXIONXL3) are now PROVED in-file — see the header
-    PROOF STATUS note for the route map.
-
-DISCHARGES: nothing yet (the `sgtrnaf_p12` anchor stays `sorry`;
-DISCHARGES convention — later waves prove it and the `sorry` disappears).
-All other former gaps are closed in this file.  The remaining external
-need is SGTRNAF/UXCKFPE2/`unadorned_MMs` (sgtrnaf.hl, uxckfpe.hl,
-AYQJTMD.hl lane).
+  LocalAuto12: port of `scripts/local/YXIONXL.hl` (2610 lines, 0 defs +
+  HOL provenance: AYQJTMD.hl, appendix.hl, scripts/local/YXIONXL.hl, sgtrnaf.hl, uxckfpe.hl
 -/
 
 import Kepler.Text.LocalAuto1
@@ -490,33 +422,6 @@ private theorem psi_key {k i y : ℕ} (hk : k ≠ 0) (hy : y < k) :
     (i + (y + k - i % k) % k) % k = y :=
   (TRANS_MOD_EQ (i := i) (x := y) hk).trans (Nat.mod_eq_of_lt hy)
 
-/-- The reduced shift of a residue is the residue again
-(`ψ ∘ φ = id` on `{0..k-1}`). -/
-private theorem mod_pair_roundtrip {k i x : ℕ} (hk : k ≠ 0) (hx : x < k) :
-    ((i + x) % k + (k - i % k)) % k = x := by
-  have hle : i % k ≤ i := Nat.mod_le i k
-  have hmlt : i % k < k := Nat.mod_lt i (by omega)
-  have hid : i - i % k + i % k = i := by omega
-  have hsub : (i - i % k) % k = 0 := by
-    have h := Nat.ModEq.sub_left (Nat.mod_le i k) (le_refl i) (Nat.mod_modEq i k)
-    simpa [Nat.ModEq] using h
-  have h2 : Nat.ModEq k ((i + x) % k + (k - i % k)) ((i + x) + (k - i % k)) :=
-    (Nat.mod_modEq (i + x) k).add_right _
-  have h3 : (i + x) + (k - i % k) = x + k + (i - i % k) := by omega
-  have h4 : Nat.ModEq k ((i + x) + (k - i % k)) x := by
-    have e1 : (x + k + (i - i % k)) % k = (x + (i - i % k)) % k := by
-      rw [show x + k + (i - i % k) = x + (i - i % k) + k from by omega,
-        Nat.add_mod_right]
-    have e2 : (x + (i - i % k)) % k = x % k := by
-      rw [Nat.add_mod, hsub, Nat.add_zero]
-      exact Nat.mod_modEq x k
-    rw [h3]
-    show (x + k + (i - i % k)) % k = x % k
-    rw [e1, e2]
-  have h5 : Nat.ModEq k ((i + x) % k + (k - i % k)) x := h2.trans h4
-  have h5' : ((i + x) % k + (k - i % k)) % k = x % k := h5
-  rwa [Nat.mod_eq_of_lt hx] at h5'
-
 /-- `setSum` re-indexing along an injective index transport (HOL
 `SUM_EQ_GENERAL` shape, `setSum` rendering). -/
 private theorem setSum_image_bij {A B : Set ℕ} {f g : ℕ → ℝ} (φ : ℕ → ℕ)
@@ -891,121 +796,6 @@ theorem PRO_EQU_TAUSTAR_EQ {s : ScsV39} {vv : ℕ → V3} (hs : isScsV39 s)
         (Set.range fun x => (vv x, vv (x + 1))) - dsvV39 s vv
     rw [TRANS_V hs hBB i, TRANS_E hs hBB i, TRANS_FF hs hBB i]
 
-/-- HOL `TRANS_SCS_A_ID` (YXIONXL.hl:1961). -/
-theorem TRANS_SCS_A_ID {s : ScsV39} {k : ℕ} (hk : s.k = k) (hs : isScsV39 s)
-    (i : ℕ) :
-    (fun j j' => s.a (k - i % k + i + j) (k - i % k + i + j')) = s.a := by
-  subst hk
-  obtain ⟨-, h3, -, -, -, -, -, hpa, -, -, -, -, -, -, -, -, -, -, -, -, -⟩ := hs
-  have hk0 : s.k ≠ 0 := by omega
-  exact shiftBy_eq hk0 hpa (fun j => s.k - i % s.k + i + j)
-    (fun j => TRANS_ID_INDEX (i := i) (j := j) hk0)
-
-/-- HOL `TRANS_SCS_A_ID_MOD` (YXIONXL.hl:1986). -/
-theorem TRANS_SCS_A_ID_MOD {s : ScsV39} {k : ℕ} (hk : s.k = k)
-    (hs : isScsV39 s) (i : ℕ) :
-    (fun j j' => s.a (i + (j + k - i % k) % k) (i + (j' + k - i % k) % k)) = s.a := by
-  subst hk
-  obtain ⟨-, h3, -, -, -, -, -, hpa, -, -, -, -, -, -, -, -, -, -, -, -, -⟩ := hs
-  have hk0 : s.k ≠ 0 := by omega
-  exact shiftBy_eq hk0 hpa (fun j => i + (j + s.k - i % s.k) % s.k)
-    (fun j => TRANS_MOD_EQ (i := i) (x := j) hk0)
-
-/-- HOL `TRANS_SCS_B_ID` (YXIONXL.hl:2014). -/
-theorem TRANS_SCS_B_ID {s : ScsV39} {k : ℕ} (hk : s.k = k) (hs : isScsV39 s)
-    (i : ℕ) :
-    (fun j j' => s.b (k - i % k + i + j) (k - i % k + i + j')) = s.b := by
-  subst hk
-  obtain ⟨-, h3, -, -, -, -, -, -, -, -, hpb, -, -, -, -, -, -, -, -, -, -⟩ := hs
-  have hk0 : s.k ≠ 0 := by omega
-  exact shiftBy_eq hk0 hpb (fun j => s.k - i % s.k + i + j)
-    (fun j => TRANS_ID_INDEX (i := i) (j := j) hk0)
-
-/-- HOL `TRANS_SCS_AM_ID` (YXIONXL.hl:2041). -/
-theorem TRANS_SCS_AM_ID {s : ScsV39} {k : ℕ} (hk : s.k = k) (hs : isScsV39 s)
-    (i : ℕ) :
-    (fun j j' => s.am (k - i % k + i + j) (k - i % k + i + j')) = s.am := by
-  subst hk
-  obtain ⟨-, h3, -, -, -, -, -, -, hpam, -, -, -, -, -, -, -, -, -, -, -, -⟩ := hs
-  have hk0 : s.k ≠ 0 := by omega
-  exact shiftBy_eq hk0 hpam (fun j => s.k - i % s.k + i + j)
-    (fun j => TRANS_ID_INDEX (i := i) (j := j) hk0)
-
-/-- HOL `TRANS_SCS_BM_ID` (YXIONXL.hl:2067). -/
-theorem TRANS_SCS_BM_ID {s : ScsV39} {k : ℕ} (hk : s.k = k) (hs : isScsV39 s)
-    (i : ℕ) :
-    (fun j j' => s.bm (k - i % k + i + j) (k - i % k + i + j')) = s.bm := by
-  subst hk
-  obtain ⟨-, h3, -, -, -, -, -, -, -, hpbm, -, -, -, -, -, -, -, -, -, -, -⟩ := hs
-  have hk0 : s.k ≠ 0 := by omega
-  exact shiftBy_eq hk0 hpbm (fun j => s.k - i % s.k + i + j)
-    (fun j => TRANS_ID_INDEX (i := i) (j := j) hk0)
-
-/-- HOL `TRANS_SCS_J_ID` (YXIONXL.hl:2096). -/
-theorem TRANS_SCS_J_ID {s : ScsV39} {k : ℕ} (hk : s.k = k) (hs : isScsV39 s)
-    (i : ℕ) :
-    (fun j j' => s.J (k - i % k + i + j) (k - i % k + i + j')) = s.J := by
-  subst hk
-  obtain ⟨-, h3, -, -, -, -, -, -, -, -, -, hpJ, -, -, -, -, -, -, -, -, -⟩ := hs
-  have hk0 : s.k ≠ 0 := by omega
-  exact shiftBy_eq hk0 hpJ (fun j => s.k - i % s.k + i + j)
-    (fun j => TRANS_ID_INDEX (i := i) (j := j) hk0)
-
-/-- HOL `TRANS_SCS_LO_ID` (YXIONXL.hl:2127). -/
-theorem TRANS_SCS_LO_ID {s : ScsV39} {k : ℕ} (hk : s.k = k) (hs : isScsV39 s)
-    (i : ℕ) :
-    (fun j => s.lo (k - i % k + i + j)) = s.lo := by
-  subst hk
-  obtain ⟨-, h3, -, hplo, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -⟩ := hs
-  have hk0 : s.k ≠ 0 := by omega
-  exact shiftBy1_eq hk0 hplo (fun j => s.k - i % s.k + i + j)
-    (fun j => TRANS_ID_INDEX (i := i) (j := j) hk0)
-
-/-- HOL `TRANS_SCS_HI_ID` (YXIONXL.hl:2146). -/
-theorem TRANS_SCS_HI_ID {s : ScsV39} {k : ℕ} (hk : s.k = k) (hs : isScsV39 s)
-    (i : ℕ) :
-    (fun j => s.hi (k - i % k + i + j)) = s.hi := by
-  subst hk
-  obtain ⟨-, h3, -, -, hphi, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -⟩ := hs
-  have hk0 : s.k ≠ 0 := by omega
-  exact shiftBy1_eq hk0 hphi (fun j => s.k - i % s.k + i + j)
-    (fun j => TRANS_ID_INDEX (i := i) (j := j) hk0)
-
-/-- HOL `TRANS_SCS_STR_ID` (YXIONXL.hl:2165). -/
-theorem TRANS_SCS_STR_ID {s : ScsV39} {k : ℕ} (hk : s.k = k) (hs : isScsV39 s)
-    (i : ℕ) :
-    (fun j => s.str (k - i % k + i + j)) = s.str := by
-  subst hk
-  obtain ⟨-, h3, -, -, -, hpstr, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -⟩ := hs
-  have hk0 : s.k ≠ 0 := by omega
-  exact shiftBy1_eq hk0 hpstr (fun j => s.k - i % s.k + i + j)
-    (fun j => TRANS_ID_INDEX (i := i) (j := j) hk0)
-
-/-- HOL `PRO_EQU_ID` (YXIONXL.hl:2185). -/
-theorem PRO_EQU_ID {s : ScsV39} {k : ℕ} (hk : s.k = k) (hs : isScsV39 s)
-    (i : ℕ) :
-    s = scsPropEquV39 (scsPropEquV39 s (k - i % k)) i := by
-  subst hk
-  obtain ⟨-, h3, -, hplo, hphi, hpstr, -, hpa, hpam, hpbm, hpb, hpJ,
-    -, -, -, -, -, -, -, -, -⟩ := hs
-  have hk0 : s.k ≠ 0 := by omega
-  set m := s.k - i % s.k with hmdef
-  have hφ : ∀ j, (m + (i + j)) % s.k = j % s.k := fun j => by
-    rw [hmdef, ← add_assoc]; exact TRANS_ID_INDEX (i := i) (j := j) hk0
-  have hcomp : scsPropEquV39 (scsPropEquV39 s m) i
-      = ScsV39.mk s.k s.d s.a s.am s.bm s.b s.J s.lo s.hi s.str := by
-    simp only [scsPropEquV39, hmdef]
-    rw [shiftBy_eq hk0 hpa (fun j => m + (i + j)) hφ,
-      shiftBy_eq hk0 hpam (fun j => m + (i + j)) hφ,
-      shiftBy_eq hk0 hpbm (fun j => m + (i + j)) hφ,
-      shiftBy_eq hk0 hpb (fun j => m + (i + j)) hφ,
-      shiftBy_eq hk0 hpJ (fun j => m + (i + j)) hφ,
-      shiftBy1_eq hk0 hplo (fun j => m + (i + j)) hφ,
-      shiftBy1_eq hk0 hphi (fun j => m + (i + j)) hφ,
-      shiftBy1_eq hk0 hpstr (fun j => m + (i + j)) hφ]
-  have e : s = ScsV39.mk s.k s.d s.a s.am s.bm s.b s.J s.lo s.hi s.str := rfl
-  rw [hcomp, e]
-
 /-- HOL `PRO_EQU_ID1` (YXIONXL.hl:2212). -/
 theorem PRO_EQU_ID1 {s : ScsV39} {k : ℕ} (hk : s.k = k) (hs : isScsV39 s)
     (i : ℕ) :
@@ -1044,15 +834,6 @@ theorem PROP_EQU_EQ_BB {s : ScsV39} {k : ℕ} (hk : s.k = k) (hs : isScsV39 s)
     BB_TRANS_SUBSET_BB hse hBB (s.k - i % s.k)
   rw [← PRO_EQU_ID1 rfl hs i] at h1
   exact h1
-
-/-- HOL `TRANS_SCS_WW_ID` (YXIONXL.hl:2251). -/
-theorem TRANS_SCS_WW_ID {s : ScsV39} {k : ℕ} (hk : s.k = k) (hk3 : 3 ≤ k)
-    (i : ℕ) {ww : ℕ → V3} (hBB : BBsV39 (scsPropEquV39 s i) ww) :
-    (fun j => ww (k - i % k + i + j)) = ww := by
-  subst hk
-  have hk0 : s.k ≠ 0 := by omega
-  exact shiftBy1_eq hk0 hBB.2.1 (fun j => s.k - i % s.k + i + j)
-    (fun j => TRANS_ID_INDEX (i := i) (j := j) hk0)
 
 /-- HOL `TRANS_SCS_BBPRIME` (YXIONXL.hl:2275).  The taustar clause goes
 through `PRO_EQU_TAUSTAR_EQ` (forward and, via `PRO_EQU_ID1`, backward). -/

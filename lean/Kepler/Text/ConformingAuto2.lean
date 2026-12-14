@@ -1,65 +1,6 @@
 /-
-Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 2
-(Conforming.hl:484-730).
-
-Source: `reference/flyspeck/text_formalization/fan/Conforming.hl`
-(Flyspeck book formalization, Hoang Le Truong, 2010); persistent copies
-`lean/scripts/conforming.hl` and
-`/dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl`.
-
-Coverage (batch 2, Conforming.hl:484-730):
-- `version_JUTSTKG` (484)
-- `measurable_dartset_leads_into30_fan` (531)
-- `DWFBRQY` (550; HOL spells the binder `let   DWFBRQY`, the extra blanks
-  defeat the pipeline's `let `-name extraction, which is why the batch
-  listing showed an empty name at :550)
-- `NEGLIGIBLE_AFF_3` (652)
-- `NEGLIGIBLE_AFF_GE_2_1` (660)
-- `NEGLIGIBLE_AFF_GE_1_2` (681)
-- `NEGLIGIBLE_AFF_GT_1_2` (691)
-- `NEGLIGIBLE_AFF_3_INTER_BALL` (703)
-- `NEGLIGIBLE_AFF_GT_1_2_INTER_BALL` (713)
-- `MEASURE_AFF_GT_2_1_INTER_BALL` (722; HOL name says 2-1 but the statement
-  is about the 1-2 set `aff_gt {x} {v,u}`; the name is kept verbatim)
-
-Porting method: skeleton (frozen statements + per-theorem HOL docstrings);
-proofs to be filled by the auto_loop/big-pickle harness. Every proof is a
-bare `sorry`.
-
-Encoding notes (gaps / closest existing encodings):
-- HOL `real^3` ↔ `V3 = EuclideanSpace ℝ (Fin 3)` (Kepler/Geom/Azim.lean:33).
-- HOL `FAN(x,V,E)` ↔ `FAN x V E` (Kepler/Text/Fan.lean:56); HOL
-  `CARD (set_of_edge v V E) > 1` ↔ `1 < (setOfEdge v V E).ncard`
-  (repo convention, cf. Kepler/Text/PlanarityAuto15.lean:26).
-- HOL quadruple darts `real^3#real^3#real^3#real^3` are encoded as pair
-  darts `V3 × V3` (Kepler/Text/PlanarityComponent.lean:37-48); `pr2 y`/
-  `pr3 y` ↦ `y.1`/`y.2`, `d_fan` ↦ `dartOfFan` (Fan.lean:90).
-- HOL `hypermap1_of_fanx (x,V,E)` is NOT ported; `face_set
-  (hypermap1_of_fanx (x,V,E))` is encoded as
-  `(hypermapOfFan x V E hfan).faceSet` with pair darts
-  (Kepler/Text/Fan.lean:1169); `hfan : FAN x V E` is passed explicitly.
-- HOL `dartset_leads_into_fan` ↔ `dartsetLeadsIntoFan`
-  (Kepler/Text/PlanarityComponent.lean:348); HOL
-  `topological_component_yfan` ↔ `topologicalComponentYfan`
-  (Kepler/Text/Fan.lean:199); HOL `fan80` ↔ `fan80` (Fan.lean:227);
-  `CARD ds` ↔ `ds.ncard`.
-- HOL `conforming_fan (x,V,E)` ↔ `conformingFan x V E hfan`
-  (ConformingDefs.lean:184); HOL `N_FAN(x,V,E)` ↔ `nFan x V E hfan`
-  (ConformingDefs.lean:204).
-- HOL `measurable` ↔ `MeasurableSet`; HOL `ball (x,r)`/`normball x r` ↔
-  Mathlib `Metric.ball x r` (cf. Kepler/Text/PlanarityAuto15.lean:46).
-- HOL `aff {x,v,u}` (affine hull, `aff`) ↔ Mathlib
-  `affineSpan ℝ ({x,v,u} : Set V3)`. HOL `aff_ge`/`aff_gt` ↔ `affGe`/`affGt`
-  (Kepler/Geom/Aff.lean:39/42); HOL `collinear {x,v,u}` ↔
-  `Collinear3 x v u` (Kepler/Geom/Azim.lean:43).
-- HOL `negligible s` and `measure s = &0` are NOT ported. They are encoded
-  as the Mathlib Lebesgue measure-zero predicate `volume s = 0`
-  (`volume : Measure V3`, cf. Kepler/Geom/Volume.lean). `negligible` is
-  definitionally `measure s = &0` in HOL, so `NEGLIGIBLE_*` and
-  `MEASURE_*` share this encoding.
-- This file imports `Kepler.Text.PlanarityAuto16` and
-  `Kepler.Text.ConformingDefs` (the latter already pulls in `Mathlib`), so
-  `MeasurableSet`, `volume` and `affineSpan` are reachable.
+  Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 2
+  HOL provenance: /dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl, Conforming.hl, lean/scripts/conforming.hl, reference/flyspeck/text_formalization/fan/Conforming.hl
 -/
 
 import Kepler.Text.PlanarityAuto16
@@ -578,31 +519,6 @@ theorem NEGLIGIBLE_AFF_GT_1_2 (x v u : V3) (h : ¬ Collinear3 x v u) :
   apply measure_mono_null _ (NEGLIGIBLE_AFF_GE_1_2 x v u h)
   rintro y ⟨f, hfin, hyeq, hpos, hone⟩
   exact ⟨f, hfin, hyeq, fun w hw => le_of_lt (hpos w hw), hone⟩
-
-/-- HOL Conforming.hl :703-712 `NEGLIGIBLE_AFF_3_INTER_BALL`
-
-HOL 原文：
-```
-!x:real^3 v:real^3 u:real^3 r:real.
-negligible (aff  {x,v,u} INTER normball x r)
-```
-
-编码说明（缺口）：`negligible` 用 `volume = 0`（见文件头）；
-HOL `aff {x,v,u}` ↔ `affineSpan ℝ ({x,v,u} : Set V3)`；
-`normball x r` ↔ `Metric.ball x r`。
-
-证明思路：由 `Set.inter_subset_left` 得
-`affineSpan … ∩ Metric.ball x r ⊆ affineSpan …`，再用
-`measure_mono_null` 与 `NEGLIGIBLE_AFF_3`。
-
-候选已有引理：
-- `NEGLIGIBLE_AFF_3`（本文件上文，HOL :652）
-- `measure_mono_null`（Mathlib/MeasureTheory/OuterMeasure/Basic.lean:54）
-- `Set.inter_subset_left`（Mathlib/Data/Set/Basic.lean） -/
-theorem NEGLIGIBLE_AFF_3_INTER_BALL (x v u : V3) (r : ℝ) :
-    volume (((affineSpan ℝ ({x, v, u} : Set V3)) : Set V3) ∩
-      Metric.ball x r) = 0 := by
-  exact measure_mono_null Set.inter_subset_left (NEGLIGIBLE_AFF_3 x v u)
 
 /-- HOL Conforming.hl :713-721 `NEGLIGIBLE_AFF_GT_1_2_INTER_BALL`
 

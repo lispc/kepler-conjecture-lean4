@@ -1,214 +1,6 @@
 /-
-LocalAuto29 — the ninth micro-file bundle of the appendix-to-Local-Fan
-wave (skeleton-first pass). Source: `scripts/local/HIJQAHA.hl`
-(4145 ln, 6 `new_definition`s + 112 `prove` items), the terminal
-5M2-exhaustion chain of the Local Fan appendix.
-
-Sections (HOL order):
-  A. `scs_5M2` edge/diag transfer kit: `SCS_5I1_STAB_DIAG_2h0` (to the
-     `scs_5I2` diag-stab), `MM_5M2_IMP_MM_STAB_5I2`, the `2h0_sqrt8`
-     window to `scs_5I3`, the edge-pin pair
-     `SCS_5M2_EDGE_LE_2H0{,_IMP_0}` (a `> 2*h0` edge forces `l = 0`),
-     `MM_5M2_IMP_MM_STAB_5I3`, `SCS_5I1_STAB_DIAG_sqrt8` (to the
-     `scs_5M2` diag-stab).
-  B. New concrete systems: `scs_5M3` (also carried by
-     `Kepler.Text.LocalAuto20` as `scs5M3`; NEEDS merge — this file
-     reuses that definition and does NOT restate it), `scs_3T4_prime`,
-     `scs_4M6_prime`, `scs_4M7_prime`, `scs_3T1_prime` (via
-     `scs_3T1_PRELIM_prime` + the `mk_unadorned_v39` equation), and
-     `scs_4M8_prime`. Then `PSORT_5_EXPLICIT` (the 48-row psort table)
-     and the `H_SCS_TAC` rewrite kit it feeds.
-  C. Per-system `IS_SCS` / `BASIC` / `K` / `J` registries for
-     5T1, 5M3, 3T4, 3T6', 3T1, 3T1', 3T4', 4M6', 4M5', 4M6', 4M4',
-     4M3', 4M7, 4M7', 4M8, 4M8' (16 IS_SCS giants, 13 BASIC,
-     13 K, 12 J).
-  D. The `scs_5M3` diag-stab slice kit: `STAB_*_SCS`, the three
-     `SCS_DIAG_SCS_5M3_*` computations, `SCS_5M3_SLICE_{02,03,24}`
-     arrows, the `*_prime → plain` `BBs`/`MMs`/arrow bridges for
-     3T4/4M6/3T1/4M7/4M8, `PROP_OPP_DIAG_5M3_{03,02}`,
-     the `{stab_diag i j | diag 5 i j}` set expansions
-     (`SET_STAB_5M3`, `EXPAND_STAB_DIAG_5M3`, `SET_EQ_DIAG_STAB_5M3`,
-     `SET_EQ_DIAG_STAB_5M3_IMP_SCS_3_4`), and the finale
-     `SCS_5M2_IMP_SCS_5T1`, `HIJ_STEP_1`, `HIJQAHA`.
-  E. The 5M2 auxiliary bounds (`h0_LT_B_SCS_5M2`, `B_LE_CSTAB_5M2`,
-     `B_LE_CSTAB_5M2_A_LT_B`, `CARD_SCS_M_5M2`, `SCS_M_5M2`),
-     `JCYFMRP_V2/V3`, `ARC_222`, `xrr_le_1553{,_BB}`, `J_SCS_5M2_0`.
-
-Encoding (inherits `Kepler.Text.Polytope` / `Kepler.Text.LocalAuto1`):
-- HOL `real^3` <-> `V3`; `dist(v i, v j)` <-> `dist (v i) (v j)`;
-  `vec 0` <-> `(0 : V3)`; `collinear` <-> `Collinear ℝ`.
-- All toolkit defs live in `Kepler.Text.LocalAuto1` (`isScsV39`,
-  `scsBasicV39`, `MMsV39`, `BBsV39`, `scsDiag`, `scsStabDiagV39`,
-  `scsPropEquV39`, `scsOppV39`, `scsArrowV39`, `scsM`, `funlistV39`,
-  `psort`, `xrr`, `main_nonlinear_terminal_v11`); `arcLength` is
-  `Kepler.Text.PackingAuto18.arcLength`.
-- `scs_k_v39 s` <-> `s.k`, `scs_J_v39 s i j` <-> `s.J i j`,
-  `scs_a_v39`/`scs_b_v39` <-> `s.a`/`s.b`; `SUC n` <-> `n + 1`;
-  `~(X = {})` <-> `X ≠ ∅`; `sqrt8` <-> `Real.sqrt 8`;
-  `#15.53` <-> `15.53`.
-- HOL defines `STAB_5M3_SCS` twice with identical statements
-  (HL5 lines 2219 and 2354, the second shadowing the first); both
-  bindings are ported (`STAB_5M3_SCS_p29`, `STAB_5M3_SCS_v2_p29`).
-- HOL `check_completeness_claimA_concl` is an `Ineq.mk_tplate`
-  registry template (not a portable statement); it is skipped here,
-  consistent with the registry-twin convention of `LocalAuto27`
-  (the `*_concl` axioms in `Kepler.Text.LocalAuto1` carry it).
-- Same-wave note: `LocalAuto28`/`LocalAuto30-33` are NOT imported;
-  nothing from this file depends on them (no `_p29` copies of
-  other-wave material were needed beyond the `scs5M3` reuse above).
-- No `native_decide`. Proved items: the mechanical registries
-  (BASIC/K/J definitional folding, the `scsDiag` numeral checks,
-  the `PSORT_5_EXPLICIT` table, the `scs_3T1_prime` equation, and
-  `J_SCS_5M2_0`), plus 40 discharged sorries (see FILE MAP): the
-  Section E `scs_5M2` table/`scs_M` registries, `ARC_222` (via
-  PackingAuto18 `arclength2`), the Section A `BBs` edge/stab
-  transfers (proved `STAB_BB`-pattern shim `stabBB_p29` + residue
-  case work), the pure-table prime-to-plain `BBs` bridges, the
-  `stab`-record set identities, the two `PROP_OPP_DIAG_5M3`
-  definitional twins, and — 2026-09-19 pass — all 16 `SCS_*_IS_SCS`
-  giants (LocalAuto22's proved `is_scs_adj_p22` csAdj machine plus a
-  factored funlist skeleton `isScs_mkFunlist_p29` with 9/16-cell
-  residue sweeps; the LA22 `is_scs_*_p22` twins of these are still
-  `sorry`) and the three `STAB_*_SCS` diag-stab verifications (the
-  proved LocalAuto20 `STAB_6I1_SCS` method at `k = 5`). Remaining 28
-  sorries: the `MMs`-witness steps (blocked by the still-`sorry`
-  `XWNHLMD_MM` kit — LocalAuto26:688), the arrow/slice compositions
-  (`LKGRQUI_concl`/`YXIONXL3_concl` still pending in LocalAuto1;
-  `FZIOTEF` still `sorry` in LocalAuto20), the `JCYFMRP`/`xrr` kit
-  and the `main_nonlinear_terminal_v11` consumers — each carries a
-  NEEDS note naming its blocker.
-
-FILE MAP
-  Definitions (`scs5M3` reused from `Kepler.Text.LocalAuto20`):
-    `scs3T4Prime_p29` (HOL `scs_3T4_prime`), `scs4M6Prime_p29`,
-    `scs4M7Prime_p29`, `scs3T1Prime_p29` (HOL `scs_3T1_prime`,
-    defined through the `scs_3T1_PRELIM_prime` tuple so that the
-    `mk_unadorned_v39` equation `scs3T1Prime_eq_p29` is `rfl`),
-    `scs4M8Prime_p29`.
-  Section A (5M2 transfer kit): `SCS_5I1_STAB_DIAG_2h0_p29`
-    (DISCHARGED), `MM_5M2_IMP_MM_STAB_5I2_p29` (sorry; NEEDS
-    `XWNHLMD_MM`-class `MMs` transfer, still `sorry` in
-    LocalAuto26), `SCS_5I1_STAB_DIAG_2h0_sqrt8_p29` (DISCHARGED),
-    `SCS_5M2_EDGE_LE_2H0_p29` (DISCHARGED),
-    `SCS_5M2_EDGE_LE_2H0_IMP_0_p29` (DISCHARGED),
-    `MM_5M2_IMP_MM_STAB_5I3_p29` (sorry; NEEDS `XWNHLMD_MM`),
-    `SCS_5I1_STAB_DIAG_sqrt8_p29` (DISCHARGED).
-  Section B: `PSORT_5_EXPLICIT_p29` (proved).
-  Section C: `SCS_*_IS_SCS_p29` x16 (ALL DISCHARGED 2026-09-19:
-    `SCS_5T1` via LocalAuto22's proved `is_scs_adj_p22` csAdj machine
-    (its LA22 twin `is_scs_5T1_p22` left only the trivial `h5` side
-    condition open); the other 15 funlist-table systems via the
-    factored skeleton `isScs_mkFunlist_p29` + `funlist3/4_symm_p29`
-    + 9/16-cell residue sweeps — 5M3, 3T1, 3T4, 3T6', 3T1', 3T4',
-    4M3', 4M4', 4M5', 4M6', 4M7, 4M8 and the 4M6/4M7/4M8 primes; the
-    LA22 `is_scs_*_p22` twins of these are still `sorry` so nothing
-    was importable except the csAdj machine),
-    `SCS_*_BASIC_p29` x13 (proved), `K_SCS_*_p29` x13 (proved),
-    `J_SCS_*_p29` x12 (proved).
-  Section D: `STAB_5I1_SCS_p29` (DISCHARGED 2026-09-19: the proved
-    LocalAuto20 `STAB_6I1_SCS` 21-conjunct method at `k = 5` —
-    `diag_not_edge_psort_p20` keeps the override off the edge pairs,
-    `csAdj_adj_p22`/`periodic2_cs_adj_p22`/`csAdj_swap_p22` carry the
-    csAdj residue work), `STAB_5I2_SCS_p29` (DISCHARGED; same
-    method), `STAB_5M3_SCS_p29` (DISCHARGED; same method over the
-    funlist tables — override invisible on edges via
-    `stab5M3_edge_p29`, card set `{0}` as for `SCS_5M2_IS_SCS`),
-    `STAB_5M3_SCS_v2_p29` (derived from `STAB_5M3_SCS_p29`; the
-    HOL duplicate binding),
-    `SCS_5M3_STAB_DIAG_sqrt8_p29` (DISCHARGED),
-    `SCS_DIAG_SCS_5M3_{02,03,24}_p29` (proved),
-    `MM_5M2_IMP_MM_STAB_5M3_p29` (sorry; NEEDS `XWNHLMD_MM`), the
-    BB bridges `BB_{3T4,4M6,3T1,4M7,4M8}_prime_IMP_*_p29`
-    (DISCHARGED), the MM/arrow bridges
-    `MM_*_IMP_MM_*_p29` x5, `SCS_*_ARROW_MM_*_p29` x5 (sorry;
-    NEEDS `SCS_*_IS_SCS` + `MMs` witnesses),
-    `SCS_5M3_SLICE_{02,03,24}_p29` (sorry; NEEDS the slice kit),
-    `SCS_5M3_{02,03,24}_ARROW_*_p29` (sorry; NEEDS FTRANS over
-    the slices),
-    `PROP_OPP_DIAG_5M3_{03,02}_p29` (DISCHARGED),
-    `SET_STAB_5M3_p29`, `EXPAND_STAB_DIAG_5M3_p29` (DISCHARGED),
-    `SET_EQ_DIAG_STAB_5M3_p29`,
-    `SET_EQ_DIAG_STAB_5M3_IMP_SCS_3_4_p29` (sorry; NEEDS
-    `STAB_5M3_SCS` + `MMs` witnesses).
-  Section E: `h0_LT_B_SCS_5M2_p29`, `B_LE_CSTAB_5M2_p29`,
-    `B_LE_CSTAB_5M2_A_LT_B_p29`, `CARD_SCS_M_5M2_p29`,
-    `SCS_M_5M2_p29` (DISCHARGED; the LocalAuto20 twin was itself
-    still `sorry` at fill time, so discharged here directly),
-    `JCYFMRP_V2_p29` (DISCHARGED 2026-11-12, lane jv23-w1),
-    `JCYFMRP_V3_p29` (DISCHARGED 2026-11-13, lane tfitskc-w1:
-    `JCYFMRP_p27` tight edge + `JCYFMRP_V2_p29`),
-    `ARC_222_p29` (DISCHARGED via PackingAuto18 `arclength2`),
-    `xrr_le_1553_p29`, `xrr_le_1553_BB_p29` (DISCHARGED
-    2026-11-13, lane xrr1553-w1), `J_SCS_5M2_0_p29` (proved),
-    `SCS_5M2_IMP_SCS_5T1_p29` (DISCHARGED 2026-11-14, lane
-    scs5m2asm-w1; see the fill-wave note below), `HIJ_STEP_1_p29`,
-    `HIJQAHA_p29` (DISCHARGED 2026-10-28, lane la29-hijqaha-w1).
-
-  Fill-wave 2026-10-28 (lane la29-hijqaha-w1): +imports LocalAuto24,
-  LocalAuto26, LocalAuto28 (BFS-checked acyclic w.r.t. this file).
-  Discharged the three `MM_5M2_IMP_MM_STAB_*` transfers
-  (`XWNHLMD_MM_p26` route; the 5I2 transfer moved to just below
-  `STAB_5I2_SCS_p29` for declaration order), the five prime
-  `MM_*_IMP_MM_*` bridges and the five `SCS_*_prime_ARROW_MM_*`
-  arrows (`XWNHLMD_MM_p26` over the proved `BB_*_prime_IMP_scs_*`
-  table bridges), `HIJ_STEP_1_p29` (true four-branch assembly) and
-  `HIJQAHA_p29` (true `FZIOTEF_TRANS` assembly over `HIJ_STEP_1_p29`
-  and the private `p29arrow_B_T`). Remaining 13 sorries, each with
-  its blocker: `SCS_5M2_IMP_SCS_5T1_p29` (needs `scsGeneric` via
-  `RRCWNSJ_p26`, still sorry in LocalAuto26, plus the
-  `JCYFMRP_V2/V3` inputs and the terminal geometric assembly), the
-  `scs_5M3` slice kit (`SCS_5M3_SLICE_{02,03,24}`,
-  `SCS_5M3_{02,03,24}_ARROW_*`, `SET_EQ_DIAG_STAB_5M3{,_IMP_SCS_3_4}`;
-  needs `LKGRQUI_concl`/`QKNVMLB*_concl`, still sorry in LocalAuto1)
-  and the `xrr` monotone-envelope kit.
-
-  Fill-wave 2026-10-28 (lane la29-slice-w2): the slice kit is closed
-  natively. The three `SCS_5M3_SLICE_*_p29` arrows are `LKGRQUI_p27`
-  (LocalAuto27:943, real engine body over the LA35 QKNVMLB donors) in
-  the la18-slice-w1 assembly shape: `STAB_5M3_SCS_p29` supplies
-  `isScsV39` of the stabilised source, the in-file diag lemmas supply
-  `scsDiag`, and the `isScsSliceV39` slot is the six half-table
-  identities `la29w2_half_*` (`ScsV39.mk.injEq` 10-field bashes over
-  the `scsHalfSliceV39` override/residue mechanics vs the
-  `scsPropEquV39`-rotated primes; same recipe as LocalAuto18's
-  `la18slice_half_*`). The three `SCS_5M3_*_ARROW_*_p29` composites
-  chain each slice through the proved `YXIONXL3` (LocalAuto12) +
-  `la29w2_pe_pe` rotation identities + the five proved prime arrows.
-  `SET_EQ_DIAG_STAB_5M3_p29` expands the diag set to the five
-  representatives; the odd keys `(1,3)`/`(1,4)` route through a
-  `scsOppV39` arrow - the LA1 blanket `YXIONXL2_concl` is NOT used;
-  instead the LocalAuto33 twin (`OPP_IS_SCS_p33` + `YXIONXL2_p33`)
-  is ported privately (`la29w2_opp_*`: LA33 imports this file, so the
-  port is copies; the `MMs` slot is the proved FanBaseKit
-  `MM_SCS_OPP_fb`, and `la29w2_oppArrow` is standard-three) and
-  closes at the proved `PROP_OPP_DIAG_5M3_{02,03}_p29` targets.
-  `SET_EQ_DIAG_STAB_5M3_IMP_SCS_3_4_p29` is the `FZIOTEF_TRANS`
-  over `SET_EQ_DIAG_STAB_5M3_p29` and the three composite arrows
-  (HL HIJQAHA.hl:3299 route verbatim). `SCS_5M3_SLICE_03_p29` moved
-  above `SCS_5M3_03_ARROW_3T1_4M7_p29` for declaration order (its
-  old position held no forward references). No import changes
-  (LA27/LA35 already in the cone via LocalAuto26).
-
-  Fill-wave 2026-11-14 (lane scs5m2asm-w1): the LAST sorry of the
-  file, `SCS_5M2_IMP_SCS_5T1_p29`, is discharged — the file is now
-  in-file-sorry-free. Adds `import Kepler.Text.LocalAuto18`
-  (acyclic both directions, BFS-checked: LA18's 110-file closure
-  excludes LA29, LA29's 111-file closure excluded LA18). The
-  assembly is the HOL HIJQAHA.hl:3579-3945 route restructured:
-  genericity by `RRCWNSJ_p26`, one tight edge by `JCYFMRP_V3_p29`
-  plus the `JLXFDMJ_ge4_p27` transfer (`scsM scs5M2 = {0}`), a
-  three-way azimuth split proving `dist (v 0) (v 1) = 2` (the two
-  `azim = pi` branches by `NUXCOEAv2_p28` at `(l, j) = (0, 4)` and
-  `(1, 2)` with `coplanar_aff_gt_simple_p18`,
-  `AZIM_COND_FOR_COPLANAR`, `convex_local_fan_azim_le_pi` and the
-  `PROPERTIES_GENERIC_p29` pair instantiations; the `azim < pi`
-  branch by `IUNBUIG_p18` with its `hdist` from JLXFDMJ and its
-  `hxrr` bounds from `xrr_le_1553_BB_p29` at `3` and `1`), mod-5
-  extension to all edges, the `BBsV39 scs5T1 v` case split over
-  `csAdj` (annulus diameter bound for the diag upper side), and
-  the `XWNHLMD_MM_p26` transport. Theorem axioms face = standard
-  three; `HIJ_STEP_1_p29`/`HIJQAHA_p29` (its consumers) turn
-  standard three as well.
+  LocalAuto29 — the ninth micro-file bundle of the appendix-to-Local-Fan
+  HOL provenance: HIJQAHA.hl, scripts/local/HIJQAHA.hl
 -/
 
 import Kepler.Text.LocalAuto1
@@ -269,35 +61,6 @@ noncomputable def scs4M8Prime_p29 : ScsV39 :=
       ((1, 3), cstab)] 2 4)
     (funlistV39 [((0, 1), cstab), ((2, 3), cstab), ((0, 2), 6), ((1, 3), 6),
       ((1, 3), 6)] (2 * h0) 4)
-
-/-- HOL `PSORT_5_EXPLICIT` (HIJQAHA.hl:552). -/
-theorem PSORT_5_EXPLICIT_p29 :
-    psort 5 (0, 0) = (0, 0) ∧ psort 5 (1, 1) = (1, 1) ∧
-    psort 5 (2, 2) = (2, 2) ∧ psort 5 (3, 3) = (3, 3) ∧
-    psort 5 (4, 4) = (4, 4) ∧ psort 5 (0, 1) = (0, 1) ∧
-    psort 5 (0, 2) = (0, 2) ∧ psort 5 (0, 3) = (0, 3) ∧
-    psort 5 (0, 4) = (0, 4) ∧ psort 5 (1, 0) = (0, 1) ∧
-    psort 5 (1, 2) = (1, 2) ∧ psort 5 (1, 3) = (1, 3) ∧
-    psort 5 (1, 4) = (1, 4) ∧ psort 5 (2, 0) = (0, 2) ∧
-    psort 5 (2, 1) = (1, 2) ∧ psort 5 (2, 3) = (2, 3) ∧
-    psort 5 (2, 4) = (2, 4) ∧ psort 5 (3, 0) = (0, 3) ∧
-    psort 5 (3, 1) = (1, 3) ∧ psort 5 (3, 2) = (2, 3) ∧
-    psort 5 (3, 4) = (3, 4) ∧ psort 5 (4, 0) = (0, 4) ∧
-    psort 5 (4, 1) = (1, 4) ∧ psort 5 (4, 2) = (2, 4) ∧
-    psort 5 (4, 3) = (3, 4) ∧ psort 5 (4, 5) = (0, 4) ∧
-    psort 5 (3, 5) = (0, 3) ∧ psort 5 (2, 5) = (0, 2) ∧
-    psort 5 (1, 5) = (0, 1) ∧ psort 5 (5, 1) = (0, 1) ∧
-    psort 5 (5, 2) = (0, 2) ∧ psort 5 (5, 3) = (0, 3) ∧
-    psort 5 (5, 4) = (0, 4) ∧ psort 5 (5, 5) = (0, 0) ∧
-    psort 5 (5, 6) = (0, 1) ∧ psort 5 (5, 7) = (0, 2) ∧
-    psort 5 (4, 6) = (1, 4) ∧ psort 5 (6, 4) = (1, 4) ∧
-    psort 5 (6, 5) = (0, 1) ∧ psort 5 (6, 7) = (1, 2) ∧
-    psort 5 (7, 5) = (0, 2) ∧ psort 5 (7, 6) = (1, 2) ∧
-    psort 5 (7, 7) = (2, 2) ∧ psort 5 (6, 6) = (1, 1) ∧
-    psort 4 (3, 4) = (0, 3) ∧ psort 3 (2, 0) = (0, 2) ∧
-    psort 3 (2, 1) = (1, 2) ∧ psort 3 (1, 0) = (0, 1) := by
-  simp only [psort]
-  repeat' constructor
 
 /-! ## Section A0: proved table-arithmetic helpers (HIJQAHA `FUNLIST_EXPLICIT`
 lane): the residue case work the HOL `SCS_TAC` bag performed -/
@@ -723,19 +486,6 @@ theorem MM_5M2_IMP_MM_STAB_5I3_p29 : ∀ (v : ℕ → V3) (i j l : ℕ),
   exact SCS_5I1_STAB_DIAG_2h0_sqrt8_p29 v i j hbb hdij hdist
     (by rw [← hshift]; exact hlt.le) (by rw [← hshift]; exact hhi)
 
-/-- HOL `SCS_5I1_STAB_DIAG_sqrt8` (HIJQAHA.hl:452). DISCHARGED: the
-stab-diag `BBs` transfer for a same-system stab — LocalAuto20's proved
-`STAB_BB` step (importable, shape-matching modulo its `isScsV39 s`
-hypothesis, whose only use is `s.k ≠ 0`; supplied here explicitly by the
-`stabBB_p29` shim below). -/
-theorem SCS_5I1_STAB_DIAG_sqrt8_p29 : ∀ (v : ℕ → V3) (i j : ℕ),
-    BBsV39 scs5M2 v → scsDiag 5 i j → dist (v i) (v j) ≤ cstab →
-    Real.sqrt 8 ≤ dist (v 0) (v 1) →
-    BBsV39 (scsStabDiagV39 scs5M2 i j) v := by
-  intro v i j hbb _hdij hdist _hsqrt
-  have hk5 : scs5M2.k = 5 := rfl
-  exact stabBB_p29 scs5M2 v i j (by rw [hk5]; norm_num) hdist hbb
-
 /-! ## Section C1: `is_scs_v39` verifications (HIJQAHA.hl:616-2067) -/
 
 /-- Symmetry of the `funlist_v39` tables (`psort` is symmetric). -/
@@ -797,77 +547,6 @@ theorem SCS_5T1_IS_SCS_p29 : isScsV39 scs5T1 :=
     (fun _ => le_cstab_two_p20)
     (by norm_num) le_cstab_two_p20 (by norm_num) (by norm_num [cstab])
     (fun _ => ⟨by norm_num [h0], rfl⟩)
-
-/-- HOL `SCS_5M3_IS_SCS` (HIJQAHA.hl:688). DISCHARGED: direct 21-conjunct
-`is_scs_v39` verification of the funlist tables, cloning the proved
-LocalAuto20 `SCS_5M2_IS_SCS` method verbatim (identical b-table and `d`;
-the a-table differs only at the `(0,1)` slot, `2 → 2*h0`). -/
-theorem SCS_5M3_IS_SCS_p29 : isScsV39 scs5M3 := by
-  unfold isScsV39 scs5M3 mkUnadornedV39
-  dsimp only
-  have pa : Periodic2 (funlistV39 [((0, 1), 2 * h0), ((0, 2), cstab), ((0, 3), cstab),
-        ((1, 3), cstab), ((1, 4), cstab), ((2, 4), cstab)] 2 5) 5 :=
-    periodic2_funlist_p20 _ _ _
-  have pb : Periodic2 (funlistV39 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6),
-        ((1, 3), 6), ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5) 5 :=
-    periodic2_funlist_p20 _ _ _
-  refine ⟨by norm_num, by norm_num, by norm_num, periodic_empty 5, periodic_empty 5,
-    periodic_empty 5, periodic_empty 5, pa, pa, pb, pb,
-    fun _ _ => ⟨rfl, rfl⟩, ?_, ?_, ?_, ?_, ?_, ?_, fun _ _ hj => False.elim hj,
-    fun _ _ hj => False.elim hj, ?_⟩
-  · intro i j
-    simp only [funlistV39, psort]
-    have hz1 : i % 5 < 5 := Nat.mod_lt i (by omega)
-    have hz2 : j % 5 < 5 := Nat.mod_lt j (by omega)
-    interval_cases i % 5 <;> interval_cases j % 5 <;> simp [assocdV39]
-  · intro i j
-    simp only [funlistV39, psort]
-    refine ⟨le_refl _, ?_, le_refl _⟩
-    have hz1 : i % 5 < 5 := Nat.mod_lt i (by omega)
-    have hz2 : j % 5 < 5 := Nat.mod_lt j (by omega)
-    interval_cases i % 5 <;> interval_cases j % 5 <;> simp [assocdV39] <;>
-      norm_num [h0, cstab]
-  · intro i; simp [funlistV39]
-  · intro i j ⟨hik, hjk, hne⟩
-    interval_cases i <;> interval_cases j <;>
-      simp_all [funlistV39, psort, assocdV39] <;> norm_num [h0, cstab]
-  · intro i hk3
-    omega
-  · intro i hk5
-    rw [← funlist_mod_p20 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
-        ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 i (i + 1) (by omega),
-      ← Nat.mod_add_mod i 5 1]
-    have hz : i % 5 < 5 := Nat.mod_lt i (by omega)
-    interval_cases i % 5 <;> simp [funlistV39, psort, assocdV39] <;>
-      norm_num [h0, cstab]
-  · have key : ∀ r : ℕ, r < 5 →
-        ((2 * h0 < funlistV39 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6),
-              ((1, 3), 6), ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 r ((r + 1) % 5) ∨
-            2 < funlistV39 [((0, 1), 2 * h0), ((0, 2), cstab), ((0, 3), cstab),
-              ((1, 3), cstab), ((1, 4), cstab), ((2, 4), cstab)] 2 5
-              r ((r + 1) % 5)) ↔ r = 0) := by
-      intro r hr
-      interval_cases r <;>
-        simp [funlistV39, psort, assocdV39, two_h0_lt_cstab_p20] <;>
-        norm_num [h0, cstab]
-    have hS : {i | i < 5 ∧ (2 * h0 < funlistV39 [((0, 1), cstab), ((0, 2), 6),
-              ((0, 3), 6), ((1, 3), 6), ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5
-              i (i + 1) ∨
-            2 < funlistV39 [((0, 1), 2 * h0), ((0, 2), cstab), ((0, 3), cstab),
-              ((1, 3), cstab), ((1, 4), cstab), ((2, 4), cstab)] 2 5
-              i (i + 1))} = {0} := by
-      ext i
-      simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
-      rw [← funlist_mod_p20 [((0, 1), cstab), ((0, 2), 6), ((0, 3), 6), ((1, 3), 6),
-          ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 i (i + 1) (by omega),
-        ← funlist_mod_p20 [((0, 1), 2 * h0), ((0, 2), cstab), ((0, 3), cstab),
-          ((1, 3), cstab), ((1, 4), cstab), ((2, 4), cstab)] 2 5 i (i + 1) (by omega),
-        ← Nat.mod_add_mod i 5 1]
-      rw [key (i % 5) (Nat.mod_lt i (by omega))]
-      omega
-    rw [hS]
-    simp
-    all_goals norm_num
 
 /-- HOL `SCS_3T4_IS_SCS` (HIJQAHA.hl:780). DISCHARGED: direct 21-conjunct
 verification via the `isScs_mkFunlist_p29` skeleton; the numeric residue
@@ -1594,10 +1273,6 @@ theorem SCS_4M8_prime_IS_SCS_p29 : isScsV39 scs4M8Prime_p29 := by
       simp [Set.ncard_insert_of_notMem, Set.ncard_singleton] <;> omega)
 /-! ## Section C2: `scs_basic_v39` (HIJQAHA.hl:2068-2112) -/
 
-/-- HOL `SCS_5M3_BASIC` (HIJQAHA.hl:2068). -/
-theorem SCS_5M3_BASIC_p29 : scsBasicV39 scs5M3 :=
-  ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
-
 /-- HOL `SCS_5T1_BASIC` (HIJQAHA.hl:2071). -/
 theorem SCS_5T1_BASIC_p29 : scsBasicV39 scs5T1 :=
   ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
@@ -1610,28 +1285,12 @@ theorem SCS_4M6_prime_BASIC_p29 : scsBasicV39 scs4M6Prime_p29 :=
 theorem SCS_4M7_prime_BASIC_p29 : scsBasicV39 scs4M7Prime_p29 :=
   ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
 
-/-- HOL `SCS_4M4_BASIC` (HIJQAHA.hl:2082). -/
-theorem SCS_4M4_BASIC_p29 : scsBasicV39 scs4M4' :=
-  ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
-
 /-- HOL `SCS_4M7_BASIC` (HIJQAHA.hl:2086). -/
 theorem SCS_4M7_BASIC_p29 : scsBasicV39 scs4M7 :=
   ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
 
-/-- HOL `SCS_4M3_BASIC` (HIJQAHA.hl:2089). -/
-theorem SCS_4M3_BASIC_p29 : scsBasicV39 scs4M3' :=
-  ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
-
-/-- HOL `SCS_4M5_BASIC` (HIJQAHA.hl:2092). -/
-theorem SCS_4M5_BASIC_p29 : scsBasicV39 scs4M5' :=
-  ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
-
 /-- HOL `SCS_3T4_prime_BASIC` (HIJQAHA.hl:2095). -/
 theorem SCS_3T4_prime_BASIC_p29 : scsBasicV39 scs3T4Prime_p29 :=
-  ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
-
-/-- HOL `SCS_3T6_BASIC` (HIJQAHA.hl:2098). -/
-theorem SCS_3T6_BASIC_p29 : scsBasicV39 scs3T6' :=
   ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
 
 /-- HOL `SCS_3T1_prime_BASIC` (HIJQAHA.hl:2102). -/
@@ -1651,181 +1310,10 @@ theorem SCS_4M8_BASIC_p29 : scsBasicV39 scs4M8 :=
 /-- HOL `K_SCS_5M3` (HIJQAHA.hl:2113). -/
 theorem K_SCS_5M3_p29 : scs5M3.k = 5 := rfl
 
-/-- HOL `K_SCS_5T1` (HIJQAHA.hl:2116). -/
-theorem K_SCS_5T1_p29 : scs5T1.k = 5 := rfl
-
-/-- HOL `K_SCS_3T4_prime` (HIJQAHA.hl:2119). -/
-theorem K_SCS_3T4_prime_p29 : scs3T4Prime_p29.k = 3 := rfl
-
-/-- HOL `K_SCS_3T6` (HIJQAHA.hl:2122). -/
-theorem K_SCS_3T6_p29 : scs3T6'.k = 3 := rfl
-
-/-- HOL `K_SCS_4M4` (HIJQAHA.hl:2125). -/
-theorem K_SCS_4M4_p29 : scs4M4'.k = 4 := rfl
-
-/-- HOL `K_SCS_4M5` (HIJQAHA.hl:2128). -/
-theorem K_SCS_4M5_p29 : scs4M5'.k = 4 := rfl
-
-/-- HOL `K_SCS_4M3` (HIJQAHA.hl:2131). -/
-theorem K_SCS_4M3_p29 : scs4M3'.k = 4 := rfl
-
-/-- HOL `K_SCS_4M6_prime` (HIJQAHA.hl:2134). -/
-theorem K_SCS_4M6_prime_p29 : scs4M6Prime_p29.k = 4 := rfl
-
-/-- HOL `K_SCS_3T1_prime` (HIJQAHA.hl:2137). -/
-theorem K_SCS_3T1_prime_p29 : scs3T1Prime_p29.k = 3 := rfl
-
-/-- HOL `K_SCS_4M7_prime` (HIJQAHA.hl:2141). -/
-theorem K_SCS_4M7_prime_p29 : scs4M7Prime_p29.k = 4 := rfl
-
-/-- HOL `K_SCS_4M7` (HIJQAHA.hl:2144). -/
-theorem K_SCS_4M7_p29 : scs4M7.k = 4 := rfl
-
-/-- HOL `K_SCS_4M8_prime` (HIJQAHA.hl:2148). -/
-theorem K_SCS_4M8_prime_p29 : scs4M8Prime_p29.k = 4 := rfl
-
-/-- HOL `K_SCS_4M8` (HIJQAHA.hl:2151). -/
-theorem K_SCS_4M8_p29 : scs4M8.k = 4 := rfl
-
 /-! ## Section C4: the `scs_J_v39` emptiness registries (HIJQAHA.hl:2155-2193) -/
-
-/-- HOL `J_SCS_3T4_prime` (HIJQAHA.hl:2155). -/
-theorem J_SCS_3T4_prime_p29 (i i1 j : ℕ) :
-    (scsPropEquV39 scs3T4Prime_p29 i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_4M4` (HIJQAHA.hl:2159). -/
-theorem J_SCS_4M4_p29 (i i1 j : ℕ) :
-    (scsPropEquV39 scs4M4' i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_4M3` (HIJQAHA.hl:2163). -/
-theorem J_SCS_4M3_p29 (i i1 j : ℕ) :
-    (scsPropEquV39 scs4M3' i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_4M5` (HIJQAHA.hl:2166). -/
-theorem J_SCS_4M5_p29 (i i1 j : ℕ) :
-    (scsPropEquV39 scs4M5' i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_4M6_prime` (HIJQAHA.hl:2169). -/
-theorem J_SCS_4M6_prime_p29 (i i1 j : ℕ) :
-    (scsPropEquV39 scs4M6Prime_p29 i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_3T1_prime` (HIJQAHA.hl:2172). -/
-theorem J_SCS_3T1_prime_p29 (i i1 j : ℕ) :
-    (scsPropEquV39 scs3T1Prime_p29 i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_3T1` (HIJQAHA.hl:2175). -/
-theorem J_SCS_3T1_p29 (i i1 j : ℕ) :
-    (scsPropEquV39 scs3T1 i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_3T6` (HIJQAHA.hl:2178). -/
-theorem J_SCS_3T6_p29 (i i1 j : ℕ) :
-    (scsPropEquV39 scs3T6' i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_4M7_prime` (HIJQAHA.hl:2181). -/
-theorem J_SCS_4M7_prime_p29 (i i1 j : ℕ) :
-    (scsPropEquV39 scs4M7Prime_p29 i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_4M7` (HIJQAHA.hl:2184). -/
-theorem J_SCS_4M7_J_p29 (i i1 j : ℕ) :
-    (scsPropEquV39 scs4M7 i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_4M8` (HIJQAHA.hl:2187). -/
-theorem J_SCS_4M8_p29 (i i1 j : ℕ) :
-    (scsPropEquV39 scs4M8 i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_4M8_prime1` (HIJQAHA.hl:2190): directly on `scs_4M8_prime`,
-without the `scs_prop_equ_v39` wrapper. -/
-theorem J_SCS_4M8_prime1_p29 (i1 j : ℕ) :
-    scs4M8Prime_p29.J i1 j = False := rfl
 
 /-! ## Section D1: diag-stab verifications and `scs_5M3` basics
 (HIJQAHA.hl:2196-2363) -/
-
-/-- HOL `STAB_5I1_SCS` (HIJQAHA.hl:2196). DISCHARGED: the LocalAuto20
-`STAB_6I1_SCS` 21-conjunct verification method at `k = 5`: the `csAdj`
-a-table is untouched and the b-table is overridden by `cstab` exactly on the
-`psort`-slot of the diagonal pair `(i, j)`, which no edge pair hits
-(`diag_not_edge_psort_p20`); the `csAdj 5 (2*h0) 6` edge value is `2*h0`
-(`csAdj_adj_p22`), so the edge/card conjuncts survive the override. -/
-theorem STAB_5I1_SCS_p29 (i j : ℕ) : scsDiag scs5I1.k i j →
-    isScsV39 (scsStabDiagV39 scs5I1 i j) ∧ scsBasicV39 (scsStabDiagV39 scs5I1 i j) := by
-  intro hd
-  have hdd : scsDiag 5 i j := hd
-  have hk1 : (1 : ℕ) < 5 := by norm_num
-  have hE : ∀ p : ℕ, ¬(2 * h0 < (if psort 5 (i, j) = psort 5 (p, p + 1) then cstab
-        else csAdj 5 (2 * h0) 6 p (p + 1)) ∨ 2 < csAdj 5 2 (2 * h0) p (p + 1)) := by
-    intro p h
-    rcases h with hc | hc
-    · rw [csAdj_adj_p22 (by norm_num : (1:ℕ) < 5)] at hc
-      rw [if_neg (diag_not_edge_psort_p20 p hk1 hdd)] at hc
-      exact lt_irrefl (2 * h0) hc
-    · rw [csAdj_adj_p22 (by norm_num : (1:ℕ) < 5)] at hc
-      exact lt_irrefl 2 hc
-  constructor
-  · unfold isScsV39
-    simp only [scsStabDiagV39, mkUnadornedV39, scs5I1]
-    refine ⟨by norm_num [dTame], by norm_num, by norm_num, periodic_empty 5,
-      periodic_empty 5, periodic_empty 5, periodic_empty 5, periodic2_cs_adj_p22,
-      periodic2_cs_adj_p22, ?_, ?_, fun _ _ => ⟨rfl, rfl⟩, ?_, ?_, ?_, ?_, ?_, ?_,
-      fun _ _ hj => False.elim hj, fun _ _ hj => False.elim hj, ?_⟩
-    · intro p q
-      dsimp only
-      have h6 : Periodic2 (csAdj 5 (2 * h0) 6) 5 := periodic2_cs_adj_p22
-      simp only [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
-        h6 p q |>.1,
-        show psort 5 (p, q + 5) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
-        h6 p q |>.2]
-      exact ⟨rfl, rfl⟩
-    · intro p q
-      dsimp only
-      have h6 : Periodic2 (csAdj 5 (2 * h0) 6) 5 := periodic2_cs_adj_p22
-      simp only [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
-        h6 p q |>.1,
-        show psort 5 (p, q + 5) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
-        h6 p q |>.2]
-      exact ⟨rfl, rfl⟩
-    · intro p q
-      refine ⟨csAdj_swap_p22, csAdj_swap_p22, ?_, ?_⟩
-      · have hps : psort 5 (q, p) = psort 5 (p, q) := psort_swap_p20 5 q p
-        simp only [hps, csAdj_swap_p22] <;> rfl
-      · have hps : psort 5 (q, p) = psort 5 (p, q) := psort_swap_p20 5 q p
-        simp only [hps, csAdj_swap_p22]
-        exact ⟨rfl, trivial⟩
-    · intro p q
-      refine ⟨le_refl _, ?_, le_refl _⟩
-      show csAdj 5 2 (2 * h0) p q ≤ (if psort 5 (i, j) = psort 5 (p, q) then cstab
-        else csAdj 5 (2 * h0) 6 p q)
-      unfold csAdj
-      split_ifs <;> norm_num [h0, cstab]
-    · intro p
-      simp [csAdj]
-    · intro p q hpq
-      obtain ⟨hp, hq, hne⟩ := hpq
-      have e1 : p % 5 = p := Nat.mod_eq_of_lt hp
-      have e2 : q % 5 = q := Nat.mod_eq_of_lt hq
-      simp only [csAdj, e1, e2]
-      split_ifs with hc
-      · exact absurd (by rw [hc]) hne
-      · norm_num
-      · norm_num [h0]
-    · intro p h3
-      omega
-    · intro p _
-      show (if psort 5 (i, j) = psort 5 (p, p + 1) then cstab
-          else csAdj 5 (2 * h0) 6 p (p + 1)) ≤ cstab
-      rw [if_neg (diag_not_edge_psort_p20 p hk1 hdd)]
-      rw [csAdj_adj_p22 (by norm_num : (1:ℕ) < 5)]
-      exact two_h0_le_cstab_p20
-    · show {p | p < 5 ∧ (2 * h0 < (if psort 5 (i, j) = psort 5 (p, p + 1) then cstab
-            else csAdj 5 (2 * h0) 6 p (p + 1)) ∨
-          2 < csAdj 5 2 (2 * h0) p (p + 1))}.ncard + 5 ≤ 6
-      have hEmp : {p | p < 5 ∧ (2 * h0 < (if psort 5 (i, j) = psort 5 (p, p + 1) then
-            cstab else csAdj 5 (2 * h0) 6 p (p + 1)) ∨
-          2 < csAdj 5 2 (2 * h0) p (p + 1))} = ∅ :=
-        Set.eq_empty_iff_forall_notMem.2 (fun p hp => hE p hp.2)
-      rw [hEmp, Set.ncard_empty]
-      omega
-  · exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
 
 /-- HOL `STAB_5I2_SCS` (HIJQAHA.hl:2207). DISCHARGED: the `STAB_6I1_SCS`
 method at `k = 5` (see `STAB_5I1_SCS_p29`), with `d = 0.616` and the
@@ -1858,7 +1346,7 @@ theorem STAB_5I2_SCS_p29 (i j : ℕ) : scsDiag scs5I2.k i j →
         h6 p q |>.1,
         show psort 5 (p, q + 5) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         h6 p q |>.2]
-      exact ⟨rfl, rfl⟩
+      exact ⟨trivial, trivial⟩
     · intro p q
       dsimp only
       have h6 : Periodic2 (csAdj 5 (2 * h0) 6) 5 := periodic2_cs_adj_p22
@@ -1866,14 +1354,14 @@ theorem STAB_5I2_SCS_p29 (i j : ℕ) : scsDiag scs5I2.k i j →
         h6 p q |>.1,
         show psort 5 (p, q + 5) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         h6 p q |>.2]
-      exact ⟨rfl, rfl⟩
+      exact ⟨trivial, trivial⟩
     · intro p q
       refine ⟨csAdj_swap_p22, csAdj_swap_p22, ?_, ?_⟩
       · have hps : psort 5 (q, p) = psort 5 (p, q) := psort_swap_p20 5 q p
         simp only [hps, csAdj_swap_p22] <;> rfl
       · have hps : psort 5 (q, p) = psort 5 (p, q) := psort_swap_p20 5 q p
         simp only [hps, csAdj_swap_p22]
-        exact ⟨rfl, trivial⟩
+        exact ⟨trivial, trivial⟩
     · intro p q
       refine ⟨le_refl _, ?_, le_refl _⟩
       show csAdj 5 2 (Real.sqrt 8) p q ≤ (if psort 5 (i, j) = psort 5 (p, q) then cstab
@@ -1968,14 +1456,14 @@ theorem STAB_5M3_SCS_p29 (i j : ℕ) : scsDiag scs5M3.k i j →
         pb p q |>.1,
         show psort 5 (p, q + 5) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         pb p q |>.2]
-      exact ⟨rfl, rfl⟩
+      exact ⟨trivial, trivial⟩
     · intro p q
       dsimp only
       simp only [show psort 5 (p + 5, q) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         pb p q |>.1,
         show psort 5 (p, q + 5) = psort 5 (p, q) by simp only [psort, Nat.add_mod_right],
         pb p q |>.2]
-      exact ⟨rfl, rfl⟩
+      exact ⟨trivial, trivial⟩
     · intro p q
       refine ⟨funlist_symm_p29 _ _ _ _ _, funlist_symm_p29 _ _ _ _ _, ?_, ?_, trivial⟩
       · have hps : psort 5 (q, p) = psort 5 (p, q) := psort_swap_p20 5 q p
@@ -2054,13 +1542,6 @@ theorem STAB_5M3_SCS_p29 (i j : ℕ) : scsDiag scs5M3.k i j →
       simp
       all_goals norm_num
   · exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
-
-/-- HOL `STAB_5M3_SCS` — the SHADOWING DUPLICATE binding (HIJQAHA.hl:2354):
-identical statement re-proved in the source (the second `let` shadows the
-first); ported as its own binding for faithfulness. -/
-theorem STAB_5M3_SCS_v2_p29 : ∀ (i j : ℕ), scsDiag scs5M3.k i j →
-    isScsV39 (scsStabDiagV39 scs5M3 i j) ∧ scsBasicV39 (scsStabDiagV39 scs5M3 i j) :=
-  STAB_5M3_SCS_p29
 
 /-- HOL `SCS_5M3_STAB_DIAG_sqrt8` (HIJQAHA.hl:2231). DISCHARGED: the
 SCS_TAC table expansion `5M2 → 5M3` (`bbs_5M3_of_bbs_5M2_p29`: identical
@@ -3432,46 +2913,6 @@ private theorem diag2_keys_p29 (i j : ℕ)
   simp at hrel ⊢ <;>
   omega
 
-/-- HOL `SET_STAB_5M3` (HIJQAHA.hl:3179). DISCHARGED: `DIAG_MOD` plus the
-`psort`-invariance of the stab record (`stab_mod_p29`). -/
-theorem SET_STAB_5M3_p29 :
-    {t | ∃ i j, scsDiag 5 i j ∧ scsStabDiagV39 scs5M3 i j = t} =
-    {t | ∃ i j, scsDiag 5 (i % 5) (j % 5) ∧
-      scsStabDiagV39 scs5M3 (i % 5) (j % 5) = t} := by
-  ext t
-  constructor
-  · rintro ⟨i, j, hd, rfl⟩
-    exact ⟨i, j, (DIAG_MOD 5 i j (by norm_num)).mpr hd, stab_mod_p29 i j⟩
-  · rintro ⟨i, j, hd, heq⟩
-    exact ⟨i, j, (DIAG_MOD 5 i j (by norm_num)).mp hd,
-      (stab_mod_p29 i j).symm.trans heq⟩
-
-/-- HOL `EXPAND_STAB_DIAG_5M3` (HIJQAHA.hl:3184). DISCHARGED: residue case
-work listing the ten distance-2 pairs, collapsing to the five `(i + 2, i)`
-representatives (`stab_eq_of_key_p29`). -/
-theorem EXPAND_STAB_DIAG_5M3_p29 :
-    {t | ∃ i j, (i % 5 = (j % 5 + 2) % 5 ∨ j % 5 = (i % 5 + 2) % 5) ∧
-      scsStabDiagV39 scs5M3 (i % 5) (j % 5) = t} =
-    {t | ∃ i, i < 5 ∧ scsStabDiagV39 scs5M3 (i + 2) i = t} := by
-  ext t
-  constructor
-  · rintro ⟨i, j, hrel, heq⟩
-    rcases diag2_keys_p29 i j hrel with hk | hk | hk | hk | hk
-    · exact ⟨0, by norm_num, (stab_eq_of_key_p29 2 0 (i % 5) (j % 5)
-        (by rw [hk]; simp [psort])).trans heq⟩
-    · exact ⟨1, by norm_num, (stab_eq_of_key_p29 3 1 (i % 5) (j % 5)
-        (by rw [hk]; simp [psort])).trans heq⟩
-    · exact ⟨2, by norm_num, (stab_eq_of_key_p29 4 2 (i % 5) (j % 5)
-        (by rw [hk]; simp [psort])).trans heq⟩
-    · exact ⟨3, by norm_num, (stab_eq_of_key_p29 5 3 (i % 5) (j % 5)
-        (by rw [hk]; simp [psort])).trans heq⟩
-    · exact ⟨4, by norm_num, (stab_eq_of_key_p29 6 4 (i % 5) (j % 5)
-        (by rw [hk]; simp [psort])).trans heq⟩
-  · rintro ⟨i, hi5, heq⟩
-    refine ⟨i + 2, i, Or.inl (Nat.mod_add_mod i 5 2).symm, ?_⟩
-    rw [stab_mod_p29 (i + 2) i]
-    exact heq
-
 /-- HOL `SET_EQ_DIAG_STAB_5M3` (HIJQAHA.hl:3192). -/
 theorem SET_EQ_DIAG_STAB_5M3_p29 :
     scsArrowV39 {t | ∃ i j, scsDiag 5 i j ∧ scsStabDiagV39 scs5M3 i j = t}
@@ -3774,17 +3215,6 @@ theorem JCYFMRP_V3_p29 : main_nonlinear_terminal_v11 →
   -- row: `JCYFMRP_p27` (LA27, proved) supplies the tight edge `i`, then
   -- `JCYFMRP_V2_p29` at that same `i` discharges the goal directly.  No new
   -- sorry; theorem axioms face = standard three.
-
-/-- HOL `ARC_222` (HIJQAHA.hl:3512). DISCHARGED: the `arclength2` route —
-PackingAuto18's proved `arclength2` (importable, shape-matching) at `h = 1`
-plus the `arccos (1/2) = pi/3` evaluation, exactly the `e4` step of the
-PROVED `PackingAuto18.yssk_reduction` (small documented shim). -/
-theorem ARC_222_p29 : arcLength 2 2 2 = Real.pi / 3 := by
-  have h1 : arcLength 2 (2 * 1) 2 = Real.arccos (1 / 2) :=
-    arclength2 (by norm_num) (by have hv : h0 = 1.26 := rfl; linarith)
-  rw [show 2 * 1 = (2:ℝ) from by ring] at h1
-  rw [h1, Real.arccos_eq_pi_div_two_sub_arcsin, ← Real.sin_pi_div_six,
-    Real.arcsin_sin] <;> linarith [Real.pi_pos]
 
 /-- HOL `KEITDWB` = `ARCV_INEQUALTY` (trig2.hl:1050-1090): the angle
 triangle inequality, `arcV p u v ≤ arcV p u x + arcV p x v`.  Private

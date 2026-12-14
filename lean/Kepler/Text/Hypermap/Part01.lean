@@ -7650,6 +7650,26 @@ theorem Iso.trans {H : Hypermap α} {G : Hypermap β} {W : Hypermap γ}
   · show W.faceMap (g (f x)) = g (f (H.faceMap x))
     rw [(hmaps2 (f x) hfx).2.2, (hmaps1 x hx).2.2]
 
+/-- `hypermap.hl`:10233–10252 helper (retained from retired `Hypermap.Part02`). -/
+theorem symm_pow_mem_orbitMap' {p : Equiv.Perm α} {s : Finset α}
+    (hp : PermutesOn p s) {x y : α} (hy : y ∈ orbitMap p x) (n : ℕ) :
+    (p.symm ^ n) y ∈ orbitMap p x := by
+  have h1 : orbitMap p x = orbitMap p y := (orbitMap_eq_of_mem hp hy).symm
+  have h2 : orbitMap p.symm y = orbitMap p y := hp.orbitMap_symm y
+  have h3 : (p.symm ^ n) y ∈ orbitMap p.symm y := pow_apply_mem_orbitMap _ _ _
+  rwa [h2, ← h1] at h3
+
+/-- `hypermap.hl`:10233 `lemma_inverse_in_face` (retained from retired `Hypermap.Part02`). -/
+theorem faceMap_symm_mem_face (H : Hypermap α) {x y : α} (hy : y ∈ H.face x) :
+    H.faceMap.symm y ∈ H.face x := by
+  have h := symm_pow_mem_orbitMap' H.faceMap_permutes hy 1
+  rwa [pow_one] at h
+
+/-- Inverse face map preserves face membership (retained from retired `Hypermap.Part02`). -/
+theorem face_symm_mem {x z : α} (H : Hypermap α) (hz : z ∈ H.face x) :
+    H.faceMap.symm z ∈ H.face x :=
+  H.faceMap_symm_mem_face hz
+
 end Hypermap
 
 end Kepler.Text

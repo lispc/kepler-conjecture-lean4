@@ -1,44 +1,6 @@
 /-
-VasArcKit — VASYYAU wave 2 (lane `vasgate-w2`): the `norm (v p)` split tail (2b).
-
-HOL source: `reference/flyspeck/text_formalization/local/VASYYAU.hl:2594-2844`
-(the tail after `MP_TAC(SET_RULE `~(&2=norm (v p)) \/ norm (v p)= &2`)`).
-
-## Branch semantics (measured against the HOL script, not the SCOUT labels)
-
-`prove_by_refinement` applies each list element to the *head* goal only
-(`by`/`refine` on `hd gls`, HOL Light `tactics.ml:802`), so after the norm
-split the two goals are processed in order, one script element at a time:
-
-* goal 1 = `~(2 = norm (v p))` (i.e. `norm (v p) ≠ 2`): the elements
-  `:2601-:2663` build `azim = π` (`AZIM_COND_FOR_COPLANAR`), the wedge
-  membership `v p ∈ aff_gt {0} {v(p+1), v(p+3)}` (`coplanar_aff_gt_simple`
-  at `p+3`), the diagonal bound (`CONDTION_A_LT_B`), and close the goal with
-  `IMJXPHRv2` (`hnorm = ~(2 = norm (v p))` is one of its hypotheses).
-* goal 2 = `norm (v p) = 2`: the elements `:2667-:2844` never touch `azim`;
-  they are the arc chain: `ARCV_ADD_AFF_GE` + `KEITDWB` (arc triangle
-  inequality) + `arclength_xrr` + `xrr_increasing/decreasing` + `ACS_MONO`,
-  ending in a linear-arithmetic contradiction.
-
-So the SCOUT attribution ("2b-i = norm = 2") is reversed; here goal 1 is the
-`IMJXPHRv2` branch and goal 2 is the arc-chain branch.  Moreover the real
-entry context of the norm split is the *inner* branch `2 < a(p+3) p`
-(HOL `:2565` MP_TAC assumes both `2 < a p (p+1)` and `2 < a (p+3) p`);
-the `a(p+3) p = 2` sub-branch is closed earlier (`:2558` `NUXCOEAv2`) and
-never reaches the norm split.
-
-## What this file provides
-
-* `vasArcKit_2b_norm_ne`  — 2b / `norm (v p) ≠ 2` (HOL `:2601-2663`):
-  proves the two distance equalities via `IMJXPHRv2_p28`.
-* `vasArcKit_2b_norm_eq`  — 2b / `norm (v p) = 2` (HOL `:2667-2844`):
-  proves `False` (the arc-chain contradiction).
-* `vasArcKit_2b`          — both branches, yielding VASYYAU's two equalities.
-
-The arc chain avoids the private `p22w5_arcV_eq_arclength22`/`arclength_xrr`
-detour by the *definitional* bridge `arcV 0 a b = acs (1 - xrr ‖a‖ ‖b‖ d / 8)`
-(`vasArcKit_arcV_eq_acs`, cosine law); `arclength_xrr`'s content is consumed
-through the public `xrr_*_p22` monotonicity kit instead.
+  VasArcKit — VASYYAU wave 2 (lane `vasgate-w2`): the `norm (v p)` split tail (2b).
+  HOL provenance: reference/flyspeck/text_formalization/local/VASYYAU.hl
 -/
 import Kepler.Text.LocalAuto18
 import Kepler.Text.LocalAuto22

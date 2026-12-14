@@ -1,36 +1,6 @@
 /-
   Kepler/Text/ContraFanDeep — CKQOWSA 章深几何核 `LEMMA_4_POINTS_FINAL`（CF-4）的
-  独立移植模块（GIANT，切三波：CF-4a kit / CF-4b 主装配 / CF-4c 接线）。
-
-  HOL 参照（reference/flyspeck/text_formalization/tame/）：
-  - `tame/CKQOWSA_4.hl`（module Ckqowsa_4_points）：目标陈述 `LEMMA_4_POINTS_FINAL`
-    （:4093-4096）；分离平面 `separation_plane_4_points`（:2870-3003）；旋转族
-    `rotation_lemma_special`（:1012）、`rotation_about_axis`（:1676）；穿越不变量
-    `continuous_lemma_aff_ge`（:2204）、`continuous_intersection_point`（:1785）、
-    `aff_ge_inter_segments`（:1238）、`in_aff_ge_cases_lemma`（:1928）、
-    `segment_intersects_aff_ge_lemma`（:2138）；终局 `lemma_4_points_circumcenter`
-    （:3866）。
-  - `tame/CKQOWSA_3.hl`：`LEMMA_3_POINTS_FINAL`（:1350）——分离步 4 次调用的 twin，
-    本模块自带路线 B 私有副本（ContraFanDeep 不得 import ContraFan：接线方向是
-    ContraFan → ContraFanDeep）。
-
-  模块策略（scout 报告 docs/contrafan-scout.md §4.0/§4.2）：只 import
-  {Kepler.Geom.Aff, Kepler.Text.PackingAuto2}（ballAnnulus/h0 均在此，无环：
-  二者均不 import 本模块）；全部公开件 `cf4_*` 前缀或 private；ContraFan.lean
-  的接线（2 行转发）属 CF-4c，本模块不回头依赖它。
-
-  移植状态（CF-4a，2026-09-28 工位）：
-  - 真证明：twin 前奏（§0-1）、`cf4_cone_inter_imp_segment_conv`（件 1）、
-    `cf4_separation_plane_4_points`（件 2）、旋转族机器（件 3）、
-    穿越不变量易侧（件 4 的 `cf4_aff_ge_inter_segments` 等）、外心预备（件 5）；
-  - CF-4c 后（2026-09-28）：旋转族机器全净（rotation_lemma/family_special/
-    rotation_about_axis）+ `cf4_continuous_intersection_point`（Cramer 连续参数化）
-    均闭合。
-  - CF-4d 后（2026-09-28）：主件上游四件（affineSpan 刻画 / IVT 打靶
-    cf4_ivt_first_hit·dec / 穿锥判别 cf4_in_aff_ge_cases +
-    cf4_segment_intersects_aff_ge，HOL :1928/:2138/:785/:967）全部移植闭合，
-    主件 `cf4_continuous_lemma_aff_ge`（HOL :2204-2869）按 HOL 逐段闭合——
-    本模块 sorry 归零。
+  HOL provenance: tame/CKQOWSA_3.hl, tame/CKQOWSA_4.hl
 -/
 import Kepler.Geom.Aff
 import Kepler.Text.PackingAuto2
@@ -362,28 +332,6 @@ private theorem cf4_LEMMA_3_POINTS_FINAL {v1 v2 v3 : V3}
           exact absurd hv3t hv3n
       exact annulus_ray_absurd ha2 ha3 hd23 hau2 hau3 (le_of_lt (inv_pos.2 ht2p))
         (by rw [hv3t, inv_smul_smul₀ ht2p.ne'])
-
-/-- HOL `dot_pos_lemma`（CKQOWSA_3.hl:1071-1105）：annulus 中距离 ≤ 2h0 的
-两点内积为正。 -/
-private theorem dot_pos_lemma {v w : V3} (hv : v ∈ ballAnnulus) (hw : w ∈ ballAnnulus)
-    (hd : dist v w ≤ 2 * h0) : 0 < inner ℝ v w := by
-  obtain ⟨hv2, -⟩ := inBallAnnulus hv
-  obtain ⟨hw2, -⟩ := inBallAnnulus hw
-  by_contra hcon
-  push_neg at hcon
-  have hsqv : (4:ℝ) ≤ ‖v‖ ^ 2 := by nlinarith [hv2]
-  have hsqw : (4:ℝ) ≤ ‖w‖ ^ 2 := by nlinarith [hw2]
-  have hkey : ‖v - w‖ ^ 2 = ‖v‖ ^ 2 + ‖w‖ ^ 2 - 2 * inner ℝ v w := by
-    have h1 : ‖v - w‖ ^ 2 = inner ℝ (v - w) (v - w) := (real_inner_self_eq_norm_sq _).symm
-    rw [h1, inner_sub_left, inner_sub_right, inner_sub_right, real_inner_comm v w,
-      real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
-    ring
-  have hdist : dist v w = ‖v - w‖ := dist_eq_norm v w
-  have h1 : (8:ℝ) ≤ ‖v - w‖ ^ 2 := by rw [hkey]; linarith
-  have h2 : dist v w ^ 2 ≤ (2 * h0) ^ 2 := pow_le_pow_left₀ dist_nonneg hd 2
-  rw [two_h0] at h2
-  rw [← hdist] at h1
-  linarith
 
 /-- HOL `estd_non_collinear_lemma`（CKQOWSA_4.hl:45-53）：annulus 中距离
 约束 [2, 2h0] 的两点与原点不共线。 -/
@@ -2530,78 +2478,6 @@ theorem cf4_continuous_lemma_aff_ge {v1 v2 w : V3} (f : ℝ → V3) (h : ℝ) (h
 `collinear_iff_not_affineIndependent_set`）。R² 记号展开 =
 等距点的内积刻画 `cf4_dot_of_dist2`（终局 parallelogram + ETA_Y 的输入）。 -/
 
-/-- 非共线 {0, v2, v4} ⟹ ![0, v2, v4] 仿射独立。 -/
-private theorem cf4_affineIndependent3 {v2 v4 : V3}
-    (hcol : ¬ Collinear ℝ (insert (0:V3) ({v2, v4} : Set V3))) :
-    AffineIndependent ℝ ![0, v2, v4] :=
-  not_not.mp ((collinear_iff_not_affineIndependent_set (p₁ := (0:V3)) (p₂ := v2)
-    (p₃ := v4)).not.mp hcol)
-
-/-- 外心存在：非共线 {0, v2, v4} 的 affineSpan 内存在到三点等距的点
-（即外心；Mathlib `AffineIndependent.existsUnique_dist_eq` 的外接球见证，
-range/insert 换算经 ext+simp，点值换算走定义性展开免 rw）。 -/
-theorem cf4_circumcenter3_exists {v2 v4 : V3}
-    (hcol : ¬ Collinear ℝ (insert (0:V3) ({v2, v4} : Set V3))) :
-    ∃ c : V3, c ∈ affineSpan ℝ (insert (0:V3) ({v2, v4} : Set V3)) ∧
-      dist c (0:V3) = dist c v2 ∧ dist c v2 = dist c v4 := by
-  have hAI := cf4_affineIndependent3 hcol
-  have hrange : Set.range (![(0:V3), v2, v4] : Fin 3 → V3)
-      = insert (0:V3) ({v2, v4} : Set V3) := by
-    ext z
-    simp [Matrix.range_cons, Matrix.range_empty, Set.pair_comm]
-    tauto
-  obtain ⟨cs, ⟨hcmem, hcrange⟩, -⟩ := hAI.existsUnique_dist_eq
-  -- hcrange 的成员形经定义性展开直取（球成员 = dist z cs.center = cs.radius）
-  have h0' : dist (0:V3) cs.center = cs.radius := hcrange (Set.mem_range_self 0)
-  have h1' : dist v2 cs.center = cs.radius := hcrange (Set.mem_range_self 1)
-  have h2' : dist v4 cs.center = cs.radius := hcrange (Set.mem_range_self 2)
-  have h0 : dist cs.center (0:V3) = cs.radius := (dist_comm cs.center 0).trans h0'
-  have h1 : dist cs.center v2 = cs.radius := (dist_comm cs.center v2).trans h1'
-  have h2 : dist cs.center v4 = cs.radius := (dist_comm cs.center v4).trans h2'
-  refine ⟨cs.center, ?_, h0.trans h1.symm, h1.trans h2.symm⟩
-  rw [← hrange]
-  exact hcmem
-
-/-- 外心唯一：affineSpan 内到三点等距的点即外心（同一外接球唯一性：
-候选 y 连同半径 dist y 0 构成第二外接球，由 existsUnique 收敛到球等式再取心）。 -/
-theorem cf4_circumcenter3_existsUnique {v2 v4 : V3}
-    (hcol : ¬ Collinear ℝ (insert (0:V3) ({v2, v4} : Set V3))) :
-    ∃! c : V3, c ∈ affineSpan ℝ (insert (0:V3) ({v2, v4} : Set V3)) ∧
-      dist c (0:V3) = dist c v2 ∧ dist c v2 = dist c v4 := by
-  have hAI := cf4_affineIndependent3 hcol
-  have hrange : Set.range (![(0:V3), v2, v4] : Fin 3 → V3)
-      = insert (0:V3) ({v2, v4} : Set V3) := by
-    ext z
-    simp [Matrix.range_cons, Matrix.range_empty, Set.pair_comm]
-    tauto
-  obtain ⟨cs, ⟨hcmem, hcrange⟩, hcuniq⟩ := hAI.existsUnique_dist_eq
-  have h0' : dist (0:V3) cs.center = cs.radius := hcrange (Set.mem_range_self 0)
-  have h1' : dist v2 cs.center = cs.radius := hcrange (Set.mem_range_self 1)
-  have h2' : dist v4 cs.center = cs.radius := hcrange (Set.mem_range_self 2)
-  have h0 : dist cs.center (0:V3) = cs.radius := (dist_comm cs.center 0).trans h0'
-  have h1 : dist cs.center v2 = cs.radius := (dist_comm cs.center v2).trans h1'
-  have h2 : dist cs.center v4 = cs.radius := (dist_comm cs.center v4).trans h2'
-  refine ⟨cs.center, ?_, ?_⟩
-  · show cs.center ∈ affineSpan ℝ (insert (0:V3) ({v2, v4} : Set V3)) ∧
-      dist cs.center (0:V3) = dist cs.center v2 ∧ dist cs.center v2 = dist cs.center v4
-    rw [← hrange]
-    exact ⟨hcmem, h0.trans h1.symm, h1.trans h2.symm⟩
-  rintro y ⟨hymem, hy01, hy12⟩
-  have hspan : y ∈ affineSpan ℝ (Set.range (![(0:V3), v2, v4] : Fin 3 → V3)) := by
-    rw [hrange]; exact hymem
-  have hp : ∀ z ∈ Set.range (![(0:V3), v2, v4] : Fin 3 → V3), dist z y = dist y (0:V3) := by
-    intro z hz
-    have hz' : z = (0:V3) ∨ z = v2 ∨ z = v4 := by
-      rw [hrange, Set.mem_insert_iff, Set.mem_insert_iff, Set.mem_singleton_iff] at hz
-      tauto
-    rcases hz' with rfl | rfl | rfl
-    · exact dist_comm 0 y
-    · rw [dist_comm]; exact hy01.symm
-    · rw [dist_comm]; exact hy12.symm.trans hy01.symm
-  exact congrArg EuclideanGeometry.Sphere.center
-    (hcuniq (EuclideanGeometry.Sphere.mk y (dist y (0:V3))) (And.intro hspan hp))
-
-
 /-! ## W1（四点链 Wave-1）：分离平面重装 + dot_of_dist2 + rotation1 家族
 
 HOL 参照（CKQOWSA_4.hl:2870-3265 及 :3870-3882）：`separation_plane_4_points`
@@ -2890,9 +2766,6 @@ private theorem cf4Proj_self {d : V3} (hd : d ≠ 0) : cf4Proj d d = 0 := by
     rw [real_inner_self_eq_norm_sq, pow_two]
     field_simp
   rw [cf4Proj, h1, one_smul, sub_self]
-
-private theorem cf4Proj_id_of_orth {d y : V3} (h : inner ℝ y d = 0) : cf4Proj d y = y := by
-  rw [cf4Proj, h, zero_div, zero_smul, sub_zero]
 
 private theorem cf4Proj_add {d y z : V3} :
     cf4Proj d (y + z) = cf4Proj d y + cf4Proj d z := by

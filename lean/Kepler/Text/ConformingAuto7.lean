@@ -1,63 +1,6 @@
 /-
-Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 7
-(Conforming.hl:1478-1718).
-
-Source: `reference/flyspeck/text_formalization/fan/Conforming.hl`
-(Flyspeck book formalization, Hoang Le Truong, 2010); persistent copies
-`lean/scripts/conforming.hl` and
-`/dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl`.
-
-Coverage (batch 7, Conforming.hl:1478-1718):
-- `FINITE_NODE_FAN` (1478)
-- `lemma_node_identity_fan` (1487)
-- `node_subset_dart_fan` (1497)
-- `rep_node_set_fan` (1511)
-- `properties_of_elements_in_node_fully_surroundedfan` (1551)
-- `lemma_card_node_eq_set_of_orbits` (1569)
-- `mono_cyclic_power_sigma_fan` (1597)
-- `SUM_AZIM_FAN_OF_NODE_EQ_SUM_AZIM_I_FAN` (1626)
-- `exists_point_in_node` (1679)
-- `SUM_AZIM_FAN_OF_NODE_EQ_2PI_I_FAN` (1687)
-
-Porting method: skeleton (frozen statements + per-theorem HOL docstrings);
-proofs to be filled by the auto_loop/big-pickle harness. Every proof is a
-bare `sorry`.
-
-Encoding notes (gaps / closest existing encodings):
-- HOL `real^3` ↔ `V3 = EuclideanSpace ℝ (Fin 3)` (Kepler/Geom/Azim.lean:33).
-- HOL `FAN(x,V,E)` ↔ `FAN x V E` (Kepler/Text/Fan.lean:56); HOL
-  `CARD (set_of_edge v V E) > 1` ↔ `1 < (setOfEdge v V E).ncard`
-  (repo convention, cf. Kepler/Text/PlanarityDarts.lean:94).
-- HOL `hypermap1_of_fanx (x,V,E)` is NOT ported; as in
-  Kepler/Text/PlanarityComponent.lean:37-48, `node_set
-  (hypermap1_of_fanx (x,V,E))` is encoded as
-  `(hypermapOfFan x V E hfan).nodeSet`, and `node
-  (hypermap1_of_fanx (x,V,E)) y` as `(hypermapOfFan x V E hfan).node y`,
-  with pair darts `V3 × V3`. Because `hypermapOfFan` requires an explicit
-  `hfan : FAN x V E` witness (HOL's `hypermap_of_fan` is total), every
-  node-set theorem below carries an extra explicit `(hfan : FAN x V E)`
-  argument; this is the only deviation from the HOL signatures. In
-  particular `FINITE_NODE_FAN` (whose HOL statement has no `FAN`
-  hypothesis) acquires this argument as well.
-- HOL quadruple darts `real^3#real^3#real^3#real^3` are encoded as pair
-  darts `V3 × V3` (Kepler/Text/PlanarityComponent.lean:37-48); `pr2 y`/
-  `pr3 y` ↦ `y.1`/`y.2`; HOL `d_fan` ↔ `dartOfFan` (Kepler/Text/Fan.lean:90);
-  HOL `d1_fan` ↔ `dart1OfFan` (Kepler/Text/Fan.lean:86).
-- HOL `power_map_points sigma_fan x V E v u n` ↔ `(sigmaFan x V E v)^[n] u`
-  (Kepler/Text/ConformingAuto1.lean:50; Kepler/Text/TopologyFan.lean:132).
-- HOL `sum (0..n-1) g` (set sum over `{0,…,n-1}`) ↔
-  `∑ i ∈ Finset.range n, g i` (cf. Kepler/Text/TopologyFan.lean:681);
-  HOL `sum f g` (set sum) ↔ `∑ᶠ y ∈ f, g y` (`open scoped BigOperators`).
-- HOL `azim_i_fan` ↔ `azimIfan` (Kepler/Text/TopologyFan.lean:511);
-  HOL `azim_fan` ↔ `azimFan` (Kepler/Text/Fan.lean:177, alias
-  Kepler/Text/TopologyFan.lean:3484); HOL `set_of_orbits_points_fan` ↔
-  `setOfOrbitsPointsFan` (Kepler/Text/TopologyFan.lean:115).
-- `azim_fan`/`azim_i_fan` use the apex-parameterized `azimFan`/`azimIfan`
-  of `Kepler.Text`; both `Kepler.Text.azimFan` and `Kepler.Text.Fan.azimFan`
-  are in scope but have identical bodies.
-- None of the ten statements is Mathlib-general: every one mentions the
-  repo-specific `FAN`/`Hypermap.nodeSet`/`azimFan`/`sigmaFan` vocabulary,
-  so nothing is skipped.
+  Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 7
+  HOL provenance: /dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl, Conforming.hl, lean/scripts/conforming.hl, reference/flyspeck/text_formalization/fan/Conforming.hl
 -/
 
 import Kepler.Text.PlanarityAuto16
@@ -77,35 +20,6 @@ open scoped Topology
 open scoped BigOperators
 
 /-! ## 节点集的有限性与表示（Conforming.hl:1478-1568） -/
-
-/-- HOL Conforming.hl :1478-1486 `FINITE_NODE_FAN`
-
-HOL 原文：
-```
-!x:real^3 (V:real^3->bool) (E:(real^3->bool)->bool) ds.
-ds IN node_set(hypermap1_of_fanx (x,V,E))
-==> FINITE ds
-```
-
-编码说明：`node_set (hypermap1_of_fanx …)` ↔
-`(hypermapOfFan x V E hfan).nodeSet`。HOL 陈述没有 `FAN` 前提，但本仓库
-`hypermapOfFan` 需要显式 `hfan : FAN x V E`，故补此参数（唯一偏差）。
-
-证明思路：`node_representation` 把 `ds ∈ H.nodeSet` 化为 `∃ x ∈ H.darts,
-ds = H.node x`；再用 `node_finite`（或直接 `nodeSet_finite` 的成员）得到
-`ds.Finite`。
-
-候选已有引理：
-- `Hypermap.nodeSet_finite`（Kepler/Text/Hypermap.lean:1013）
-- `Hypermap.node_representation`（Kepler/Text/Hypermap.lean:2790）
-- `Hypermap.node_finite`（Kepler/Text/Hypermap.lean:866）
-- 缺口：无 -/
-theorem FINITE_NODE_FAN {x : V3} {V : Set V3} {E : Set (Set V3)}
-    {ds : Set (V3 × V3)}
-    (hfan : FAN x V E)
-    (hds : ds ∈ (hypermapOfFan x V E hfan).nodeSet) : ds.Finite := by
-  obtain ⟨y, -, rfl⟩ := (hypermapOfFan x V E hfan).node_representation hds
-  exact (hypermapOfFan x V E hfan).node_finite y
 
 /-- HOL Conforming.hl :1487-1496 `lemma_node_identity_fan`
 
@@ -299,53 +213,6 @@ theorem properties_of_elements_in_node_fully_surroundedfan
   have hy_dart : y ∈ dartOfFan V E := node_subset_dart_fan hfan hds hy
   rw [dartOfFan_eq_dart1_of_surrounded hfan hcard] at hy_dart
   simpa only [dart1OfFan, Set.mem_setOf_eq] using hy_dart
-
-/-- HOL Conforming.hl :1569-1596 `lemma_card_node_eq_set_of_orbits`
-
-HOL 原文：
-```
-!x V E f y. FAN (x,V,E)
-/\ (!v. v IN V==>CARD (set_of_edge v V E) > 1)
-/\ f IN (node_set (hypermap1_of_fanx (x,V,E)) )
- /\ y IN f
-==> CARD {z| ?i. i >= 0 /\ z=(x, pr2 y,power_map_points (sigma_fan) x V E (pr2 y) (pr3 y) i, power_map_points (sigma_fan) x V E (pr2 y) (pr3 y) (SUC i))}= CARD( set_of_orbits_points_fan (x:real^3) (V:real^3->bool) (E:(real^3->bool)->bool) ((pr2 y):real^3) ((pr3 y):real^3)
-)
-```
-
-编码说明：`CARD` ↔ `.ncard`；`set_of_orbits_points_fan` ↔
-`setOfOrbitsPointsFan`；收缩后的 LHS 集合为
-`{z : V3 × V3 | ∃ i : ℕ, 0 ≤ i ∧ z = (y.1, (sigmaFan x V E y.1)^[i] y.2)}`。
-
-证明思路：`Prod.snd` 在该集合上单射（首分量固定为 `y.1`），其像恰为
-`setOfOrbitsPointsFan x V E y.1 y.2`，故用 `Set.ncard_image_of_injective`
-（或 `Set.ncard_congr`）得两侧基数相等。
-
-候选已有引理：
-- `rep_node_set_fan`（本文件上文，HOL :1511）
-- `setOfOrbitsPointsFan`（Kepler/Text/TopologyFan.lean:115）
-- `Set.ncard_image_of_injective`（Mathlib/Data/Set/Card.lean:830）
-- `Set.ncard_congr`（Mathlib/Data/Set/Card.lean:906）
-- 缺口：HOL `BIJECTIONS_CARD_EQ` 未移植 -/
-theorem lemma_card_node_eq_set_of_orbits {x : V3} {V : Set V3} {E : Set (Set V3)}
-    {f : Set (V3 × V3)} {y : V3 × V3}
-    (hfan : FAN x V E)
-    (hcard : ∀ v ∈ V, 1 < (setOfEdge v V E).ncard)
-    (hf : f ∈ (hypermapOfFan x V E hfan).nodeSet) (hy : y ∈ f) :
-    ({z : V3 × V3 | ∃ i : ℕ, 0 ≤ i ∧
-        z = (y.1, (sigmaFan x V E y.1)^[i] y.2)}).ncard =
-      (setOfOrbitsPointsFan x V E y.1 y.2).ncard := by
-  have _ := hcard
-  have _ := hf
-  have _ := hy
-  apply Set.ncard_congr (fun z _ => z.2)
-  · rintro z ⟨i, -, rfl⟩
-    exact ⟨i, rfl⟩
-  · rintro z z' hz hz' h
-    obtain ⟨i, -, rfl⟩ := hz
-    obtain ⟨i', -, rfl⟩ := hz'
-    exact Prod.ext rfl h
-  · rintro w ⟨i, rfl⟩
-    exact ⟨(y.1, (sigmaFan x V E y.1)^[i] y.2), ⟨i, Nat.zero_le i, rfl⟩, rfl⟩
 
 /-! ## σ-迭代单循环性与节点上的角和（Conforming.hl:1597-1717） -/
 

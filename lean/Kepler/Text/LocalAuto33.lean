@@ -1,178 +1,7 @@
 /-
-LocalAuto33 — Local Fan chapter appendix leftovers, two-file bundle
-(skeleton-first pass, lane 33):
-
-  - `scripts/local/AUEAHEH.hl` (2960 ln, 0 defs + 101 thms; H. L. Truong /
-    T. Hales 2012-2013, "remaining conclusions from appendix to Local Fan
-    chapter") — the diag-stabilisation arrow tree over the k = 4 systems:
-    the `4I1 → 3M1` slice (`SCS_4I1_SLICE_02`/`AUEAHEH`), the four
-    `BB_4X_IMP_BB_4Y` / `MM_4X_IMP_4Y` family struts
-    (4I3→4T4/4M6', 4M2→4M6', 4M3'→4M6', 4M4'→4M7, 4M5'→4M8, 4M6'→4T5),
-    the `stab → prop_equ/opp` re-indexing identities
-    (`PROP_OPP_DIAG_*_13`), the slice arrows to the ear systems
-    (`SCS_4M2_SLICE_13` .. `SCS_4M5_SLICE_13`, `SCS_4M4_SLICE_02`), the
-    `SET_STAB`/`EXPAND_STAB_DIAG`/`SET_EQ_DIAG_STAB` set normalisations
-    and the master arrows `VQFYMZY`/`BNAWVNH`/`RAWZDIB`/`MFKLVDK`/`RYPDIXT`.
-  - `scripts/local/ARDBZYE.hl` (2907 ln, 0 defs + 81 thms) — the
-    `scs_4I2` / `scs_4I1` terminal kit: the `is_scs_v39` / `scs_basic_v39`
-    / `scs_k_v39` / `scs_J_v39` fact bank for the k = 4 concrete systems,
-    the `scs_M`-emptyness quartet, the mod-4 diag calculus
-    (`SCS_DIAG_4_CASES`, `SCS_DIAG_ADD1`, `SCS_DIAG_4_ADD*`,
-    `EXPAND_DIAG_4(V)`, `EXPAND_STAB_DIAG_4`), the straightness /
-    `EDGE_EQ_2` / `ear_acute` case bank consuming
-    `main_nonlinear_terminal_v11`, and the master arrows `ARDBZYE`
-    (`4I2 → 4T1, 4T2`) and `FYSSVEV` (`4I1 → 4I2, stab 4I1 0 2`).
-
-FILE MAP (all names `_p33`-suffixed; source order kept inside each section)
-  Section 0 (shared kit, this lane): `YXIONXL2_p33`, `OPP_IS_SCS_p33`
-    (NEEDS the v39 twins of the Ocbicby lemmas — LocalAuto13's are over
-    `ScsV39P13`), the mod-4 diag kit (`EXPAND_DIAG_4_p33`/`EXPAND_DIAG_4V_p33`
-    — ARDBZYE items kept in Section 0 for the forward reference from
-    `SET_EQ_DIAG_STAB_GEN4_p33`), the mod-4 diag case split
-    `diag_pair_cases_p33`, the
-    a/b table evaluations `a_diag_*_p33` / `b_diag_*_p33` / `a_edge_*` /
-    `b_edge_*`, the general-k=4 set lemmas `SET_STAB_GEN4_p33`,
-    `EXPAND_STAB_DIAG_GEN4_p33`, `SET_EQ_DIAG_STAB_GEN4_p33` (each
-    instantiated once per concrete system), the stab field kit
-    `stab_d_eq_p33`, `MMs_imp_BBs_p33`, the arrow scaffolds
-    `ARROW_SPLIT_p33`, `FZIOTEF_SUBSET_p33`, `PRO_EQU_INV_p33` and the
-    `pe_*_arrow_p33` prop-equation inverses.
-  Section R (ARDBZYE, 81 thms): `GSXRFWM1_p33` .. `FYSSVEV_p33`.
-  Section A (AUEAHEH, 101 thms): `SCS_DIAG_SCS_4I1_02_p33` ..
-    `MM_4M6_IMP_STAB_4M6_p33`.
-
-Encoding:
-- HOL `real^3` <-> `V3` (Kepler.Geom); `dist(v i,v j)` <->
-  `dist (v i) (v j)`; `vec 0` <-> `0`; `pi` <-> `Real.pi`.
-- All toolkit defs (`is_scs_v39`, `scs_basic_v39`, `scs_M`, `MMs_v39`,
-  `BBs_v39`, `scs_diag`, `scs_arrow_v39`, `scs_stab_diag_v39`,
-  `scs_half_slice_v39`, `scs_slice_v39`, `scs_prop_equ_v39`,
-  `scs_opp_v39`, `psort`, `funlist_v39`, `cs_adj`,
-  `main_nonlinear_terminal_v11` and the concrete systems `scs_4I1` ..
-  `scs_4M8`, `scs_3M1`, `scs_3T1`, `scs_3T3`, `scs_3T4`, `scs_3T6'`) are
-  already ported in `Kepler.Text.LocalAuto1` (camelCase); this file adds
-  no definitions.
-- HOL `x MOD k` <-> `x % k`; `SUC i` <-> `i + 1`; `&n` <-> `(n : ℝ)`;
-  `{}` <-> `∅`; `CARD` <-> `Set.ncard`; `{x | P}` set-builders <-> setOf.
-- `sqrt8` <-> `Real.sqrt 8`; `cstab`, `h0` from `LocalAuto1`; `ups_x` <->
-  `upsX` (Kepler.Geom); `dih_y` <-> `dihY` (Kepler.Text.SphereKit; DEDUP
-  2026-09-19: use sites renamed from LocalAuto18's verbatim twin
-  `dihY_p18`).
-- Same-wave files LocalAuto28-32 are NOT imported; everything this lane
-  needs from them is re-stated here as `_p33` twins with NEEDS markers
-  (`YXIONXL2_p33`, `OPP_IS_SCS_p33`).
-- Proved items: mod/order arithmetic (`omega`, `decide`), definitional
-  fold of `funlistV39`/`csAdj`/`scsStabDiagV39` tables, and assembly of
-  the imported scaffolds (`FZIOTEF_*`, `STAB_BB`, `YRTAFYH_p17`,
-  `XWNHLMD_MM_p26`, `PRO_EQU_ID1`, `YXIONXL3`).  Items whose own body is
-  complete but rest on a `sorry`-typed upstream twin are annotated
-  "proved modulo ..." in their docstring.
-- Giants are `sorry`; every `sorry` carries a NEEDS note naming the
-  blocking HOL input (DISCHARGES convention).
-
-DISCHARGES (2026-09-20, 23 of 48 sorries filled; 0 errors, 25 remaining):
-  - the four funlist `is_scs` registries `SCS_4T4/4T5/4I3/3T3_IS_SCS_p33`
-    (verbatim clone of LocalAuto29's private `isScs_mkFunlist_p29` skeleton
-    as `_p33` + 16-cell residue sweeps);
-  - the five opp-invariance twins `PROP_OPP_DIAG_*_13_p33` via the generic
-    `PROP_OPP_DIAG_GEN4_p33` reflection identity `T i = 4 - ((2+i)%4+1)`
-    (psort-class transfer `psort_T_p33` + per-system `funlist_T_p33` sweeps);
-  - the `4I1` stab-class chain `EQ_DIAG_STAB_4I1_02_p33`,
-    `SET_EQ_DIAG_STAB_4I1_02_p33`, `SET_EQ_DIAG_STAB_4I1_p33` (rotation
-    identity `STAB_PE_ROT_p33`: `pe (stab 4I1 1 3) 1 = stab 4I1 0 2`);
-  - the four mod-4 WLOG/min-diag struts `WLOG_4_BB_SCS_p33`,
-    `WLOG_4_BB_SCS_DIAG_p33`, `DIST_DIAG_2_CASES_EQ_3_p33`,
-    `ASSUME_MIN_DIAG_p33`;
-  - the seven BB-table struts `BB_4I3_IMP_4T4_p33`, `BB_4M6_IMP_4T5_p33`,
-    `BB_4I3_IMP_BB_4M6_p33`, `BB_4M2_IMP_BB_4M6_p33`, `BB_4M3_IMP_BB_4M6_p33`,
-    `BB_4M4_IMP_BB_4M7_p33`, `BB_4M5_IMP_BB_4M8_p33` (driver `BB_mono_p33` +
-    16-cell a/b-table class comparisons).
-  REMAINING (25): the `main_nonlinear_terminal_v11` case banks (`ear_acute`,
-  `EDGE_EQ_2_*`, `SCS_4I2_*`, `MM_4I2_*`, `ARDBZYE`, `SCS_4I1_*`, `FYSSVEV`),
-  the half-slice identities (`SCS_*_SLICE_*`), `YXIONXL2/OPP_IS_SCS_p33`,
-  `XWNHLMD_MM_p33`, `GSXRFWM1_p33` — real math downstream of still-`sorry`
-  giants (`main_nonlinear_terminal_v11`, `YRTAFYH_p17`, Ocbicby twins).
-
-DISCHARGES (2026-10-28, la33-ab-w1; 2 of the remaining 25): `OPP_IS_SCS_p33`
-  (fan-free residue-involution sweep, standard-three axioms) and
-  `XWNHLMD_MM_p33` (debt-consolidating wiring to the discharged
-  `LocalAuto26.XWNHLMD_MM_p26` twin — sorryAx standing via the LA24 case
-  bank, no new row).  `YXIONXL2_p33` stays: its closure needs a `ScsV39`
-  `MM_SCS_OPP`, i.e. the fan/hypermap foundation deferred with
-  `hypermapOfFan` (LocalAuto13 Section 6 block), not the fan-free sweep —
-  see its docstring.
-
-DISCHARGES (2026-10-28, la33yx2-w1; 1 more): `YXIONXL2_p33` closed — the
-  `MM_SCS_OPP` slot is supplied by the fan-base module `Kepler.Text.FanBaseKit`
-  (new `+import Kepler.Text.FanBaseKit` at the head; `MM_SCS_OPP_fb` delivers
-  the `MMs`-transport of the negative-`peropp` realisation, standard three),
-  and the `is_scs` slot by the la33-ab `OPP_IS_SCS_p33`.  The theorem now
-  stands after `OPP_IS_SCS_p33` (its body consumes it; no forward refs) —
-  see its docstring.
-
-DISCHARGES (2026-10-28, la33-slice-w1; 6 of the remaining 23): the six
-  half-slice arrows `SCS_4I1_SLICE_02_p33`, `SCS_4M2_SLICE_13_p33`,
-  `SCS_4M3_SLICE_13_p33`, `SCS_4M4_SLICE_13_p33`, `SCS_4M4_SLICE_02_p33`,
-  `SCS_4M5_SLICE_13_p33` — each as an `LKGRQUI_p27` instance over the
-  `scs_half_slice_v39` record identities `la33slice_half_*` (the half-fold at
-  `k' = 3` against the `scs_prop_equ_v39`/concrete ear twins, 3×3 mod-case
-  table sweeps + J/D collars; `+import Kepler.Text.LocalAuto27` at the head
-  for `LKGRQUI_p27`).  sorryAx standing via `LKGRQUI_p27`'s in-ledger roots
-  (`XWITCCN_CASE_3_IS_SCS_p24`, `bodyClosed_p23`, `continuousOn_tauFun_p23`,
-  LA35 `pmPlaneCrowding_p35`) — no new row.  `ARDBZYE_p33`/`FYSSVEV_p33`
-  stay: their `main_nonlinear_terminal_v11` case-bank inputs are untouched
-  this wave (transitive pollution `main_nonlinear_terminal_v11`, in ledger).
-
-DISCHARGES (2026-10-28, la33-w2; 3 of the remaining 16): the master `4I2`
-  arrow `ARDBZYE_p33`, the mid relay `SCS_4I1_ARROW_SCS_4I2_STAB_4I1_p33`
-  and the master `4I1` arrow `FYSSVEV_p33` — each a definition-level/`FZIOTEF`
-  assembly, zero new sorried declarations and zero new sorry (glue helpers
-  `FZIOTEF_TRANS`/`FZIOTEF_BOTH_p33`/`SING_PAD_p33` only).  The terminal
-  branches stay on the frozen leaves `SCS_4I2_IMP_SCS_4T1_p33`,
-  `MM_4I2_IMP_4T2_4T1_p33`, `SCS_4I1_IMP_SCS_4I2_p33` (farm family:
-  `RRCWNSJ`/`JCYFMRP_V3`/`JLXFDMJ` giants + `ear_acute`; HOL :1357/:2339/:2575
-  — gap list in the lane DELIVERY).  sorryAx standing: via the `_hmn`
-  hypothesis (口径 B) and the three leaves.  Master-cone direct-source net
-  estimate (lane probe, M0/M1): +1 (rows out: `ARDBZYE_p33`/`FYSSVEV_p33`;
-  attributed rows in: the three leaves) — 编排者裁决.
-
-DISCHARGES (2026-11-05, la33-straight-w1; 2 more): `SCS_4I2_STRAIGHT_p33` and
-  `SCS_4I2_STRAIGHT_ALL_p33` — the ear bound `ear_acute_p33` transported to
-  the azimuth through `azim = dihV` (`azim_dihv_same`/`_compl`) and
-  `dihV = dihY` (`DIHV_EQ_DIH_Y_4PT_B`), the `azim >= pi` branch killed by
-  the convex-local-fan wedge bound `azim <= pi`; the two half-angles are
-  then summed with `sum4_azim_fan` along the fan sector, and the four
-  residues follow by 4-periodicity.  New private helpers:
-  `upsX_pos_of_noncollinear_p33`, `azim_lt_half_pi_of_dihY_p33`,
-  `azim_lt_half_pi_of_dihY_swap_p33` (zero new sorry, standard three).
-  `MM_4I2_IMP_4T2_4T1_p33` stays: its `3 < dist` branch needs
-  `EDGE_EQ_2_4I2_ALL_p33`, i.e. the `CJBDXXN`/`general_482_deformation`
-  check-completeness leg (LocalAuto21, outside this file's import closure) —
-  gap list in the lane DELIVERY.
-
-DISCHARGES (2026-11-12, k3edge-w1; 1 of the 8 EDGE-cluster sorries): the
-  mod-4 transport `EXPAND_DIAG_4_DIST_p33` — pure `EXPAND_DIAG_4_p33` /
-  `SCS_DIAG_ADD1_p33` mod arithmetic riding `BB_VV_FUN_EQ_p26` (standard
-  three, no `main_nonlinear_terminal_v11` content).  The remaining 5 kit
-  items and the body `MM_4I2_IMP_4T2_4T1_p33` are NOT closable in this file:
-  their HOL routes bottom out at `CUXVZOZ`/`CJBDXXN` (deformation engine,
-  now proved clean in LocalAuto21), but LocalAuto21 transitively imports
-  this file (LA21 -> LA16 -> LA33, LA16:109), so the engine is outside this
-  file's import closure (import would create a cycle).  Conditional probes
-  (reductions + body from the two primordial lemmas as hypotheses, all
-  standard three) and the precise DEF-FIX unblock workorder are in the lane
-  DELIVERY (k3edge-w1).
-
-DISCHARGES (2026-11-12, k3edge-w1 wave 2; the remaining 6 of the 8 EDGE-cluster
-  sorries): `EDGE_EQ_2_4I2_p33` / `EDGE_EQ_2_4I2_1_p33` as the
-  `CUXVZOZ_p21`/`CJBDXXN_p21` (LocalAuto21, post-dagcut `04ab3cac`) instances
-  at `p1 := i + 1`; `EDGE_EQ_2_4I2_2/3/ALL_p33` and the body
-  `MM_4I2_IMP_4T2_4T1_p33` on top (`ASSUME_MIN_DIAG_p33` split + direct
-  `BBsV39 scs4T2/scs4T1` walks + `XWNHLMD_MM_p33`).  New import
-  `Kepler.Text.LocalAuto21` (cycle-free: dagcut broke LA21 -> LA16).  LA33
-  sorry-decls 8 -> 2 (the two out-of-cluster stragglers `SCS_4I2_IMP_SCS_4T1`
-  / `SCS_4I1_IMP_SCS_4I2` stay).  All seven = `[propext, Classical.choice,
-  Quot.sound]`. -/
+  LocalAuto33 — Local Fan chapter appendix leftovers, two-file bundle
+  HOL provenance: scripts/local/ARDBZYE.hl, scripts/local/AUEAHEH.hl
+-/
 
 import Kepler.Text.FanBaseKit
 import Kepler.Text.LocalAuto1
@@ -605,19 +434,7 @@ theorem EXPAND_DIAG_4V_p33 (i j : ℕ) : scsDiag 4 i j ↔ j % 4 = (i + 2) % 4 :
 
 /-! ### a/b table evaluations (csAdj systems) -/
 
-theorem a_edge_4I1_p33 (i : ℕ) : scs4I1.a i (i + 1) = 2 := by
-  simp only [scs4I1, mkUnadornedV39, csAdj, if_neg (by omega : ¬(i % 4 = (i + 1) % 4))]
-  simp
-
-theorem b_edge_4I1_p33 (i : ℕ) : scs4I1.b i (i + 1) = 2 * h0 := by
-  simp only [scs4I1, mkUnadornedV39, csAdj, if_neg (by omega : ¬(i % 4 = (i + 1) % 4))]
-  simp
-
 theorem a_diag_4I1_p33 (i j : ℕ) (h : scsDiag 4 i j) : scs4I1.a i j = 2 * h0 := by
-  obtain ⟨h1, h2, h3⟩ := h
-  simp only [scs4I1, mkUnadornedV39, csAdj]; split_ifs <;> first | rfl | (exfalso; omega)
-
-theorem b_diag_4I1_p33 (i j : ℕ) (h : scsDiag 4 i j) : scs4I1.b i j = 6 := by
   obtain ⟨h1, h2, h3⟩ := h
   simp only [scs4I1, mkUnadornedV39, csAdj]; split_ifs <;> first | rfl | (exfalso; omega)
 
@@ -1362,32 +1179,6 @@ theorem GSXRFWM_p33 (s : ScsV39) (v : ℕ → V3) (hs : isScsV39 s) (hk : s.k = 
     (hv : v ∈ MMsV39 s) : scsGeneric v :=
   GSXRFWM1_p33 s v hs hk hv fun i => SCS_B_LE_CSTAB_p33 s hs hk i
 
-/-- HOL `PSORT_5_EXPLICIT` (ARDBZYE.hl:376); the full 57-clause table. -/
-theorem PSORT_5_EXPLICIT_p33 :
-    psort 5 (0, 0) = (0, 0) ∧ psort 5 (1, 1) = (1, 1) ∧ psort 5 (2, 2) = (2, 2) ∧
-    psort 5 (3, 3) = (3, 3) ∧ psort 5 (4, 4) = (4, 4) ∧ psort 5 (0, 1) = (0, 1) ∧
-    psort 5 (0, 2) = (0, 2) ∧ psort 5 (0, 3) = (0, 3) ∧ psort 5 (0, 4) = (0, 4) ∧
-    psort 5 (1, 0) = (0, 1) ∧ psort 5 (1, 2) = (1, 2) ∧ psort 5 (1, 3) = (1, 3) ∧
-    psort 5 (1, 4) = (1, 4) ∧ psort 5 (2, 0) = (0, 2) ∧ psort 5 (2, 1) = (1, 2) ∧
-    psort 5 (2, 3) = (2, 3) ∧ psort 5 (2, 4) = (2, 4) ∧ psort 5 (3, 0) = (0, 3) ∧
-    psort 5 (3, 1) = (1, 3) ∧ psort 5 (3, 2) = (2, 3) ∧ psort 5 (3, 4) = (3, 4) ∧
-    psort 5 (4, 0) = (0, 4) ∧ psort 5 (4, 1) = (1, 4) ∧ psort 5 (4, 2) = (2, 4) ∧
-    psort 5 (4, 3) = (3, 4) ∧ psort 5 (4, 5) = (0, 4) ∧ psort 5 (3, 5) = (0, 3) ∧
-    psort 5 (2, 5) = (0, 2) ∧ psort 5 (1, 5) = (0, 1) ∧ psort 5 (5, 1) = (0, 1) ∧
-    psort 5 (5, 2) = (0, 2) ∧ psort 5 (5, 3) = (0, 3) ∧ psort 5 (5, 4) = (0, 4) ∧
-    psort 5 (5, 5) = (0, 0) ∧ psort 5 (5, 6) = (0, 1) ∧ psort 5 (5, 7) = (0, 2) ∧
-    psort 5 (4, 6) = (1, 4) ∧ psort 5 (6, 4) = (1, 4) ∧ psort 5 (6, 5) = (0, 1) ∧
-    psort 5 (6, 7) = (1, 2) ∧ psort 5 (7, 5) = (0, 2) ∧ psort 5 (7, 6) = (1, 2) ∧
-    psort 5 (7, 7) = (2, 2) ∧ psort 5 (6, 6) = (1, 1) ∧ psort 4 (3, 4) = (0, 3) ∧
-    psort 3 (2, 0) = (0, 2) ∧ psort 3 (2, 1) = (1, 2) ∧ psort 3 (1, 0) = (0, 1) ∧
-    psort 4 (0, 0) = (0, 0) ∧ psort 4 (1, 1) = (1, 1) ∧ psort 4 (2, 2) = (2, 2) ∧
-    psort 4 (3, 3) = (3, 3) ∧ psort 4 (4, 3) = (0, 3) ∧ psort 4 (4, 4) = (0, 0) ∧
-    psort 4 (0, 2) = (0, 2) ∧ psort 4 (4, 5) = (0, 1) ∧ psort 4 (5, 4) = (0, 1) ∧
-    psort 4 (5, 5) = (1, 1) := by
-  repeat' first
-    | constructor
-    | decide
-
 /-- HOL `SCS_4I2_IS_SCS` (ARDBZYE.hl:454).  DISCHARGED 2026-09-19: verbatim
 `LocalAuto22.is_scs_4I2_p22` (proved there; cs_adj card kit). -/
 theorem SCS_4I2_IS_SCS_p33 : isScsV39 scs4I2 := is_scs_4I2_p22
@@ -1718,9 +1509,6 @@ theorem SCS_4I1_BASIC_p33 : scsBasicV39 scs4I1 := ⟨⟨rfl, rfl, rfl, rfl, rfl�
 /-- HOL `K_SCS_4I1` (ARDBZYE.hl:1209). -/
 theorem K_SCS_4I1_p33 : scs4I1.k = 4 := rfl
 
-/-- HOL `J_SCS_4I1` (ARDBZYE.hl:1212). -/
-theorem J_SCS_4I1_p33 (i i1 j : ℕ) : (scsPropEquV39 scs4I1 i).J i1 j = False := rfl
-
 /-- HOL `SCS_4T1_BASIC` (ARDBZYE.hl:1216). -/
 theorem SCS_4T1_BASIC_p33 : scsBasicV39 scs4T1 := ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
 
@@ -1736,12 +1524,6 @@ theorem K_SCS_4T2_p33 : scs4T2.k = 4 := rfl
 /-- HOL `SCS_4T4_BASIC` (ARDBZYE.hl:1228). -/
 theorem SCS_4T4_BASIC_p33 : scsBasicV39 scs4T4 := ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
 
-/-- HOL `K_SCS_4T4` (ARDBZYE.hl:1231). -/
-theorem K_SCS_4T4_p33 : scs4T4.k = 4 := rfl
-
-/-- HOL `J_SCS_3T4_1` (ARDBZYE.hl:1234). -/
-theorem J_SCS_3T4_1_p33 (i1 j : ℕ) : scs3T4.J i1 j = False := rfl
-
 /-- HOL `SCS_4I3_BASIC` (ARDBZYE.hl:1238). -/
 theorem SCS_4I3_BASIC_p33 : scsBasicV39 scs4I3 := ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
 
@@ -1754,29 +1536,8 @@ theorem SCS_3T3_BASIC_p33 : scsBasicV39 scs3T3 := ⟨⟨rfl, rfl, rfl, rfl, rfl�
 /-- HOL `K_SCS_3T3` (ARDBZYE.hl:1247). -/
 theorem K_SCS_3T3_p33 : scs3T3.k = 3 := rfl
 
-/-- HOL `J_SCS_3T3` (ARDBZYE.hl:1250). -/
-theorem J_SCS_3T3_p33 (i i1 j : ℕ) : (scsPropEquV39 scs3T3 i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_3T3_1` (ARDBZYE.hl:1253). -/
-theorem J_SCS_3T3_1_p33 (i1 j : ℕ) : scs3T3.J i1 j = False := rfl
-
 /-- HOL `SCS_4T5_BASIC` (ARDBZYE.hl:1258). -/
 theorem SCS_4T5_BASIC_p33 : scsBasicV39 scs4T5 := ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
-
-/-- HOL `K_SCS_4T5` (ARDBZYE.hl:1261). -/
-theorem K_SCS_4T5_p33 : scs4T5.k = 4 := rfl
-
-/-- HOL `B_LE_CSTAB_SCS_4I2` (ARDBZYE.hl:1264). -/
-theorem B_LE_CSTAB_SCS_4I2_p33 :
-    (∀ i, scs4I2.b i (i + 1) ≤ cstab) ∧
-      (∀ i, scs4I2.a i (i + 1) = 2 ∧ scs4I2.b i (i + 1) ≤ 2 * h0) := by
-  refine ⟨fun i => ?_, fun i => ⟨a_edge_4I2_p33 i, ?_⟩⟩
-  · rw [b_edge_4I2_p33]; exact two_h0_le_cstab_p20
-  · rw [b_edge_4I2_p33]
-
-/-- HOL `B_LE_CSTAB_SCS_4I1` (ARDBZYE.hl:1273). -/
-theorem B_LE_CSTAB_SCS_4I1_p33 (i : ℕ) : scs4I1.b i (i + 1) ≤ cstab := by
-  rw [b_edge_4I1_p33]; exact two_h0_le_cstab_p20
 
 /-- HOL `h0_LT_B_SCS_4I2` (ARDBZYE.hl:1282). -/
 theorem h0_LT_B_SCS_4I2_p33 :
@@ -1785,14 +1546,6 @@ theorem h0_LT_B_SCS_4I2_p33 :
   constructor <;> intro i j hd
   · rw [b_diag_4I2_p33 i j hd]; exact four_h0_lt_six_p20
   · rw [a_diag_4I2_p33 i j hd]; norm_num [cstab]
-
-/-- HOL `h0_LT_B_SCS_4I1` (ARDBZYE.hl:1291). -/
-theorem h0_LT_B_SCS_4I1_p33 :
-    (∀ i j, scsDiag 4 i j → 4 * h0 < scs4I1.b i j) ∧
-      (∀ i j, scsDiag 4 i j → scs4I1.a i j ≤ cstab) := by
-  constructor <;> intro i j hd
-  · rw [b_diag_4I1_p33 i j hd]; exact four_h0_lt_six_p20
-  · rw [a_diag_4I1_p33 i j hd]; exact two_h0_le_cstab_p20
 
 /-- HOL `SCS_4I2_GENERIC` (ARDBZYE.hl:1305). Proved modulo `GSXRFWM_p33`. -/
 theorem SCS_4I2_GENERIC_p33 (v : ℕ → V3) (hv : v ∈ MMsV39 scs4I2) : scsGeneric v :=
@@ -1803,12 +1556,6 @@ theorem A_LT_B_4I2_p33 :
     (∀ i, 2 < scs4I2.b i (i + 1)) ∧ (∀ i, scs4I2.a i (i + 1) = 2) := by
   refine ⟨fun i => ?_, fun i => a_edge_4I2_p33 i⟩
   rw [b_edge_4I2_p33]; exact two_lt_two_h0_p20
-
-/-- HOL `A_LT_B_4I1` (ARDBZYE.hl:1321). -/
-theorem A_LT_B_4I1_p33 :
-    (∀ i, 2 < scs4I1.b i (i + 1)) ∧ (∀ i, scs4I1.a i (i + 1) = 2) := by
-  refine ⟨fun i => ?_, fun i => a_edge_4I1_p33 i⟩
-  rw [b_edge_4I1_p33]; exact two_lt_two_h0_p20
 
 /-- HOL `SCS_M_4I2` (ARDBZYE.hl:1337). -/
 theorem SCS_M_4I2_p33 : scsM scs4I2 = ∅ := by
@@ -1822,19 +1569,6 @@ theorem SCS_M_4I2_p33 : scsM scs4I2 = ∅ := by
 /-- HOL `CARD_SCS_M_4I2` (ARDBZYE.hl:1330). -/
 theorem CARD_SCS_M_4I2_p33 : Set.ncard (scsM scs4I2) ≤ 1 := by
   rw [SCS_M_4I2_p33]; simp
-
-/-- HOL `SCS_M_4I1` (ARDBZYE.hl:1349). -/
-theorem SCS_M_4I1_p33 : scsM scs4I1 = ∅ := by
-  refine Set.eq_empty_iff_forall_notMem.2 (fun i hi => ?_)
-  simp only [scsM, Set.mem_setOf_eq] at hi
-  rw [b_edge_4I1_p33, a_edge_4I1_p33] at hi
-  rcases hi.2 with h | h
-  · exact absurd h (lt_irrefl _)
-  · exact absurd h (by norm_num)
-
-/-- HOL `CARD_SCS_M_4I1` (ARDBZYE.hl:1343). -/
-theorem CARD_SCS_M_4I1_p33 : Set.ncard (scsM scs4I1) ≤ 1 := by
-  rw [SCS_M_4I1_p33]; simp
 
 /-- HOL `SCS_4I2_IMP_SCS_4T1` (ARDBZYE.hl:1357).  DISCHARGED 2026-11-13
 (la33keys-w1): the all-diags-open branch closes through
@@ -1917,20 +1651,6 @@ theorem SCS_4I2_IMP_SCS_4T1_p33 (_hmn : main_nonlinear_terminal_v11) (v : ℕ �
   -- classes via `CHANGE_W_IN_BBS_MOD_IS_SCS`) -> `XWNHLMD_MM`.  No new sorry;
   -- axioms = standard three.
 
-/-- HOL `SCS_DIAG_4_CASES` (ARDBZYE.hl:1439). -/
-theorem SCS_DIAG_4_CASES_p33 (i j : ℕ) :
-    scsDiag 4 i j ↔ (i % 4 = 0 ∧ j % 4 = 2) ∨ (i % 4 = 1 ∧ j % 4 = 3) ∨
-      (j % 4 = 0 ∧ i % 4 = 2) ∨ (j % 4 = 1 ∧ i % 4 = 3) := by
-  constructor
-  · intro h
-    rcases diag_pair_cases_p33 i j h with ⟨r1, r2⟩ | ⟨r1, r2⟩ | ⟨r1, r2⟩ | ⟨r1, r2⟩
-    · exact Or.inl ⟨r1, r2⟩
-    · exact Or.inr (Or.inl ⟨r1, r2⟩)
-    · exact Or.inr (Or.inr (Or.inl ⟨r2, r1⟩))
-    · exact Or.inr (Or.inr (Or.inr ⟨r2, r1⟩))
-  · rintro (⟨r1, r2⟩ | ⟨r1, r2⟩ | ⟨r1, r2⟩ | ⟨r1, r2⟩)
-    <;> rw [scsDiag] <;> omega
-
 /-- `Periodic v 4` reduces every index to its residue. -/
 private theorem per_mod4_p33 {v : ℕ → V3} (hv : Periodic v 4) (n : ℕ) :
     v n = v (n % 4) := by
@@ -1944,65 +1664,6 @@ private theorem per_mod4_p33 {v : ℕ → V3} (hv : Periodic v 4) (n : ℕ) :
         exact ih
   have h := key (n / 4)
   rwa [Nat.mod_add_div n 4] at h
-
-/-- HOL `WLOG_4_BB_SCS` (ARDBZYE.hl:1455).  DISCHARGED 2026-09-20: the
-mod-4 diag residue split + 4-periodicity of the `BBs` realisation + the
-point-symmetry of `P`. -/
-theorem WLOG_4_BB_SCS_p33 (s : ScsV39) (v : ℕ → V3) (i j : ℕ) (P : V3 → V3 → Prop)
-    (hs : isScsV39 s) (hbb : BBsV39 s v) (hk : s.k = 4) (hd : scsDiag 4 i j)
-    (hsym : ∀ i' j', P (v i') (v j') ↔ P (v j') (v i'))
-    (hP : P (v i) (v j)) : P (v 0) (v 2) ∨ P (v 1) (v 3) := by
-  have hp : Periodic v 4 := by rw [← hk]; exact hbb.2.1
-  have ered : ∀ n r, n % 4 = r → v n = v r := fun n r hr => by
-    rw [per_mod4_p33 hp n, hr]
-  rcases diag_pair_cases_p33 i j hd with ⟨r1, r2⟩ | ⟨r1, r2⟩ | ⟨r1, r2⟩ | ⟨r1, r2⟩
-  · refine Or.inl ?_
-    have h2' := hP
-    rwa [ered i 0 r1, ered j 2 r2] at h2'
-  · refine Or.inr ?_
-    have h2' := hP
-    rwa [ered i 1 r1, ered j 3 r2] at h2'
-  · refine Or.inl ?_
-    have h2' := hP
-    rw [ered i 2 r1, ered j 0 r2] at h2'
-    exact (hsym 2 0).mp h2'
-  · refine Or.inr ?_
-    have h2' := hP
-    rw [ered i 3 r1, ered j 1 r2] at h2'
-    exact (hsym 3 1).mp h2'
-
-/-- HOL `WLOG_4_BB_SCS_DIAG` (ARDBZYE.hl:1482).  DISCHARGED 2026-09-20: as
-`WLOG_4_BB_SCS_p33`, with the two swap symmetries of the 4-ary `P`. -/
-theorem WLOG_4_BB_SCS_DIAG_p33 (s : ScsV39) (v : ℕ → V3) (i j : ℕ)
-    (P : V3 → V3 → V3 → V3 → Prop) (hs : isScsV39 s) (hbb : BBsV39 s v)
-    (hk : s.k = 4) (hd : scsDiag 4 i j)
-    (hsym1 : ∀ a b c d : ℕ, P (v a) (v b) (v c) (v d) ↔ P (v b) (v a) (v c) (v d))
-    (hsym2 : ∀ a b c d : ℕ, P (v a) (v b) (v c) (v d) ↔ P (v a) (v b) (v d) (v c))
-    (hP : P (v i) (v j) (v (i + 1)) (v (j + 1))) :
-    P (v 0) (v 2) (v 1) (v 3) ∨ P (v 1) (v 3) (v 0) (v 2) := by
-  have hp : Periodic v 4 := by rw [← hk]; exact hbb.2.1
-  have ered : ∀ n r, n % 4 = r → v n = v r := fun n r hr => by
-    rw [per_mod4_p33 hp n, hr]
-  rcases diag_pair_cases_p33 i j hd with ⟨r1, r2⟩ | ⟨r1, r2⟩ | ⟨r1, r2⟩ | ⟨r1, r2⟩
-  · refine Or.inl ?_
-    have h2' := hP
-    rwa [ered i 0 r1, ered j 2 r2, ered (i + 1) 1 (by omega),
-      ered (j + 1) 3 (by omega)] at h2'
-  · refine Or.inr ?_
-    have h2' := hP
-    rw [ered i 1 r1, ered j 3 r2, ered (i + 1) 2 (by omega),
-      ered (j + 1) 0 (by omega)] at h2'
-    exact (hsym2 1 3 2 0).mp h2'
-  · refine Or.inl ?_
-    have h2' := hP
-    rw [ered i 2 r1, ered j 0 r2, ered (i + 1) 3 (by omega),
-      ered (j + 1) 1 (by omega)] at h2'
-    exact (hsym2 0 2 3 1).mp ((hsym1 2 0 3 1).mp h2')
-  · refine Or.inr ?_
-    have h2' := hP
-    rw [ered i 3 r1, ered j 1 r2, ered (i + 1) 0 (by omega),
-      ered (j + 1) 2 (by omega)] at h2'
-    exact (hsym1 3 1 0 2).mp h2'
 
 /-- HOL `DIST_DIAG_2_CASES_EQ_3` (ARDBZYE.hl:1536).  DISCHARGED 2026-09-20:
 the mod-4 diag residue split over the `4I2` realisation (4-periodicity;
@@ -2196,7 +1857,7 @@ private theorem upsX_pos_of_noncollinear_p33 {v1 v2 : V3}
       linarith
     have hinner : ‖inner ℝ v1 v2‖ = ‖v1‖ * ‖v2‖ := by
       rw [inner_eq_dot, Real.norm_eq_abs]; exact habs
-    rcases ((norm_inner_eq_norm_tfae ℝ v1 v2).out 1 3).mp hinner with h0 | ⟨c, hc⟩
+    rcases ((norm_inner_eq_norm_tfae ℝ v1 v2).out 0 2).mp hinner with h0 | ⟨c, hc⟩
     · exact hv1 h0
     · exact hnc (collinear3_iff_smul (v := (0:V3)) (w := v1) (w1 := v2) hv1 |>.mpr
         ⟨c, by simpa using hc⟩)
@@ -2461,31 +2122,6 @@ theorem SCS_4I2_STRAIGHT_p33 (_hmn : main_nonlinear_terminal_v11) (v : ℕ → V
   linarith
   -- DISCHARGES: NEEDS ARDBZYE.hl SCS_4I2_STRAIGHT.
 
-/-- HOL `SCS_4I2_STRAIGHT_ALL` (ARDBZYE.hl:1919).  DISCHARGED 2026-11-05
-(la33-straight-w1): the four residues instantiated from
-`SCS_4I2_STRAIGHT_p33` with the 4-periodicity rewrites `v 4 = v 0`,
-`v 5 = v 1`, `v 6 = v 2`. -/
-theorem SCS_4I2_STRAIGHT_ALL_p33 (_hmn : main_nonlinear_terminal_v11) (v : ℕ → V3)
-    (hv : v ∈ MMsV39 scs4I2) :
-    azim 0 (v 0) (v 1) (v 3) < Real.pi ∧ azim 0 (v 1) (v 2) (v 0) < Real.pi ∧
-      azim 0 (v 2) (v 3) (v 1) < Real.pi ∧ azim 0 (v 3) (v 0) (v 2) < Real.pi := by
-  have hp : Periodic v 4 := by
-    have h := (MMs_imp_BBs_p33 hv).2.1
-    rwa [K_SCS_4I2_p33] at h
-  have e4 : v 4 = v 0 := by simpa using hp 0
-  have e5 : v 5 = v 1 := by simpa using hp 1
-  have e6 : v 6 = v 2 := by simpa using hp 2
-  have h0 : azim 0 (v 0) (v 1) (v 3) < Real.pi := SCS_4I2_STRAIGHT_p33 _hmn v 0 hv
-  have h1 : azim 0 (v 1) (v 2) (v 0) < Real.pi := by
-    have h : azim 0 (v 1) (v 2) (v 4) < Real.pi := SCS_4I2_STRAIGHT_p33 _hmn v 1 hv
-    rwa [e4] at h
-  have h2 : azim 0 (v 2) (v 3) (v 1) < Real.pi := by
-    have h : azim 0 (v 2) (v 3) (v 5) < Real.pi := SCS_4I2_STRAIGHT_p33 _hmn v 2 hv
-    rwa [e5] at h
-  have h3 : azim 0 (v 3) (v 0) (v 2) < Real.pi := by
-    have h : azim 0 (v 3) (v 4) (v 6) < Real.pi := SCS_4I2_STRAIGHT_p33 _hmn v 3 hv
-    rwa [e4, e6] at h
-  exact ⟨h0, h1, h2, h3⟩
   -- DISCHARGES: NEEDS ARDBZYE.hl SCS_4I2_STRAIGHT_ALL.
 
 /-- HOL `EDGE_EQ_2_4I2` (ARDBZYE.hl:1965).  DISCHARGED 2026-11-12 (k3edge-w1):
@@ -2637,17 +2273,6 @@ theorem EXPAND_DIAG_4_DIST_p33 (_hmn : main_nonlinear_terminal_v11) (v : ℕ →
   · rw [← hvj1]; exact h3b
   -- DISCHARGES: NEEDS ARDBZYE.hl EXPAND_DIAG_4_DIST.
 
-/-- HOL `B_LE_CSTAB_SCS_4I2_prime` (ARDBZYE.hl:2107). -/
-theorem B_LE_CSTAB_SCS_4I2_prime_p33 (i : ℕ) :
-    scs4I2.a (i + 1) (1 * 4 + i) = 2 ∧ scs4I2.b (i + 1) (1 * 4 + i) ≤ 2 * h0 := by
-  have hneg : ¬((i + 1) % 4 = (1 * 4 + i) % 4) := by omega
-  have hpos : (1 * 4 + i) % 4 = ((i + 1) + 1) % 4 ∨
-      (1 * 4 + i + 1) % 4 = (i + 1) % 4 := by omega
-  refine ⟨?_, ?_⟩
-  · simp only [scs4I2, mkUnadornedV39, csAdj, if_neg hneg, if_pos hpos]
-  · simp only [scs4I2, mkUnadornedV39, csAdj, if_neg hneg, if_pos hpos]
-    exact le_refl _
-
 /-- HOL `EDGE_EQ_2_4I2_1` (ARDBZYE.hl:2118).  DISCHARGED 2026-11-12 (k3edge-w1):
 the mirrored `CJBDXXN_p21` instance at `p1 := i + 1` (backward edge: the
 `ha12`/`hb12` slots evaluate the a/b table at `((i+1), (i+4))` via `csAdj`
@@ -2756,51 +2381,8 @@ theorem EDGE_EQ_2_4I2_1_p33 (_hmn : main_nonlinear_terminal_v11) (v : ℕ → V3
   exact h
   -- DISCHARGES: NEEDS ARDBZYE.hl EDGE_EQ_2_4I2_1.
 
-/-- HOL `EDGE_EQ_2_4I2_2` (ARDBZYE.hl:2235).  DISCHARGED 2026-11-12 (k3edge-w1):
-`EDGE_EQ_2_4I2_1_p33` at the shifted diagonal pair `(i+2, i)`
-(`SCS_DIAG_4_ADD0_p33` symmetry-flipped), distances `DIST_SYM`-transported
-from `EXPAND_DIAG_4_DIST_p33`. -/
-theorem EDGE_EQ_2_4I2_2_p33 (_hmn : main_nonlinear_terminal_v11) (v : ℕ → V3) (i j : ℕ)
-    (hv : v ∈ MMsV39 scs4I2) (hd : scsDiag 4 i j) (h3a : 3 ≤ dist (v i) (v j))
-    (h3b : 3 < dist (v (i + 1)) (v (j + 1))) :
-    dist (v (i + 2)) (v (i + 3)) = 2 := by
-  obtain ⟨h02, h13⟩ := EXPAND_DIAG_4_DIST_p33 _hmn v i j hv hd h3a h3b
-  -- the shifted diagonal pair `(i + 2, i)`
-  have hd2 : scsDiag 4 (i + 2) i := by
-    have h := SCS_DIAG_4_ADD0_p33 i
-    exact ⟨fun hh => h.1 hh.symm, fun hh => h.2.2 hh.symm, fun hh => h.2.1 hh.symm⟩
-  have h3a' : 3 ≤ dist (v (i + 2)) (v i) := by
-    rw [dist_comm]; exact h02
-  have h3b' : 3 < dist (v (i + 2 + 1)) (v (i + 1)) := by
-    rw [show i + 2 + 1 = i + 3 by omega, dist_comm]; exact h13
-  have h := EDGE_EQ_2_4I2_1_p33 _hmn v (i + 2) i hv hd2 h3a' h3b'
-  rwa [show i + 2 + 1 = i + 3 by omega] at h
   -- DISCHARGES: NEEDS ARDBZYE.hl EDGE_EQ_2_4I2_2.
 
-/-- HOL `EDGE_EQ_2_4I2_3` (ARDBZYE.hl:2256).  DISCHARGED 2026-11-12 (k3edge-w1):
-`EDGE_EQ_2_4I2_p33` at `(i+2, i)` + 4-periodicity (`v (i+4) = v i`) +
-`DIST_SYM`. -/
-theorem EDGE_EQ_2_4I2_3_p33 (_hmn : main_nonlinear_terminal_v11) (v : ℕ → V3) (i j : ℕ)
-    (hv : v ∈ MMsV39 scs4I2) (hd : scsDiag 4 i j) (h3a : 3 ≤ dist (v i) (v j))
-    (h3b : 3 < dist (v (i + 1)) (v (j + 1))) :
-    dist (v i) (v (i + 3)) = 2 := by
-  obtain ⟨h02, h13⟩ := EXPAND_DIAG_4_DIST_p33 _hmn v i j hv hd h3a h3b
-  have hd2 : scsDiag 4 (i + 2) i := by
-    have h := SCS_DIAG_4_ADD0_p33 i
-    exact ⟨fun hh => h.1 hh.symm, fun hh => h.2.2 hh.symm, fun hh => h.2.1 hh.symm⟩
-  have h3a' : 3 ≤ dist (v (i + 2)) (v i) := by
-    rw [dist_comm]; exact h02
-  have h3b' : 3 < dist (v (i + 2 + 1)) (v (i + 1)) := by
-    rw [show i + 2 + 1 = i + 3 by omega, dist_comm]; exact h13
-  have h := EDGE_EQ_2_4I2_p33 _hmn v (i + 2) i hv hd2 h3a' h3b'
-  -- `h : dist (v (i + 2 + 1)) (v (i + 2 + 2)) = 2`; fold to `(i + 3, i)` by 4-periodicity
-  have hp : Periodic v 4 := by
-    have hper := (MMs_imp_BBs_p33 hv).2.1
-    rwa [K_SCS_4I2_p33] at hper
-  have e1 : i + 2 + 1 = i + 3 := by omega
-  have e2 : i + 2 + 2 = i + 4 := by omega
-  rw [e1, e2, hp i, dist_comm] at h
-  exact h
   -- DISCHARGES: NEEDS ARDBZYE.hl EDGE_EQ_2_4I2_3.
 
 /-- HOL `EDGE_EQ_2_4I2_ALL` (ARDBZYE.hl:2282).  DISCHARGED 2026-11-12
@@ -3072,12 +2654,6 @@ theorem SCS_4I1_IMP_SCS_4I2_p33 (_hmn : main_nonlinear_terminal_v11) (v : ℕ �
   -- (`cstab = 3.01`); `XWNHLMD_MM` upgrades with `d = d_tame 4 ≤ 0.467`.
   -- No new sorry; axioms = standard three.
 
-/-- HOL `SCS_4I1_STAB_DIAG` (ARDBZYE.hl:2642). -/
-theorem SCS_4I1_STAB_DIAG_p33 (v : ℕ → V3) (i j : ℕ) (hbb : BBsV39 scs4I1 v)
-    (hd : scsDiag 4 i j) (hc : dist (v i) (v j) ≤ cstab) :
-    BBsV39 (scsStabDiagV39 scs4I1 i j) v :=
-  BB_STAN_p33 scs4I1 SCS_4I1_IS_SCS_p33 v i j hbb hc
-
 /-- HOL `STAB_4I1_SCS` (ARDBZYE.hl:2679). -/
 theorem STAB_4I1_SCS_p33 (i j : ℕ) (h : scsDiag scs4I1.k i j) :
     isScsV39 (scsStabDiagV39 scs4I1 i j) ∧ scsBasicV39 (scsStabDiagV39 scs4I1 i j) :=
@@ -3125,33 +2701,6 @@ theorem SCS_4I1_ARROW_SCS_4I2_STAB_4I1_p33 (_hmn : main_nonlinear_terminal_v11) 
   -- DISCHARGES: NEEDS ARDBZYE.hl SCS_4I1_ARROW_SCS_4I2_STAB_4I1 (2026-10-28,
   -- la33-w2: assembly over the frozen all-open leaf; farm gap list in lane DELIVERY).
 
-/-- HOL `SET_STAB_4I1` (ARDBZYE.hl:2768). -/
-theorem SET_STAB_4I1_p33 :
-    {x | ∃ i j, scsDiag 4 i j ∧ x = scsStabDiagV39 scs4I1 i j} =
-      {x | ∃ i j, scsDiag 4 (i % 4) (j % 4) ∧
-        x = scsStabDiagV39 scs4I1 (i % 4) (j % 4)} :=
-  SET_STAB_GEN4_p33 scs4I1 SCS_4I1_IS_SCS_p33 K_SCS_4I1_p33
-
-/-- HOL `EXPAND_STAB_DIAG_4` (ARDBZYE.hl:2796). -/
-theorem EXPAND_STAB_DIAG_4_p33 (s : ScsV39) (hs : isScsV39 s) (hk : s.k = 4) :
-    {x | ∃ i j, j % 4 = (i % 4 + 2) % 4 ∧ x = scsStabDiagV39 s (i % 4) (j % 4)} =
-      {x | ∃ i, i < 4 ∧ x = scsStabDiagV39 s (i + 2) i} :=
-  EXPAND_STAB_DIAG_GEN4_p33 s hs hk
-
-/-- HOL `EXPAND_STAB_DIAG_4I1` (ARDBZYE.hl:2818). -/
-theorem EXPAND_STAB_DIAG_4I1_p33 :
-    {x | ∃ i j, j % 4 = (i % 4 + 2) % 4 ∧ x = scsStabDiagV39 scs4I1 (i % 4) (j % 4)} =
-      {x | ∃ i, i < 4 ∧ x = scsStabDiagV39 scs4I1 (i + 2) i} :=
-  EXPAND_STAB_DIAG_4_p33 scs4I1 SCS_4I1_IS_SCS_p33 K_SCS_4I1_p33
-
-/-- HOL `h0_EQ_B_SCS_4I1` (ARDBZYE.hl:2826). -/
-theorem h0_EQ_B_SCS_4I1_p33 :
-    (∀ i j, scsDiag 4 i j → scs4I1.b i j = 6) ∧
-      (∀ i j, scsDiag 4 i j → scs4I1.a i j = 2 * h0) := by
-  constructor <;> intro i j hd
-  · rw [b_diag_4I1_p33 i j hd]
-  · rw [a_diag_4I1_p33 i j hd]
-
 /-! ### The `stab 4I1` diag-class chain (`EQ_DIAG_STAB_4I1*`)
 
 The two diagonal stabilisations of `4I1` are prop-equation re-indexings of
@@ -3179,9 +2728,6 @@ private theorem psort_shift_p33 (i j : ℕ) :
   have e2 : (1 + j) % 4 = (j % 4 + 1) % 4 := by omega
   simp only [psort, e1, e2]
   interval_cases i % 4 <;> interval_cases j % 4 <;> simp <;> decide
-
-private theorem psort_ne_p33 : psort 4 (0, 2) ≠ psort 4 (1, 3) := by
-  decide
 
 /-- The `csAdj 4` tables are invariant under the index rotation `+1`. -/
 private theorem csAdj_rot_p33 (a1 a2 : ℝ) (i j : ℕ) :
@@ -3219,74 +2765,6 @@ private theorem STAB_PE_ROT_p33 :
     · rw [if_pos ((psort_shift_p33 i j).mpr hps), if_pos hps]
     · rw [if_neg (fun hc => hps ((psort_shift_p33 i j).mp hc)), if_neg hps]
       exact csAdj_rot_p33 (2 * h0) 6 i j
-
-/-- HOL `EQ_DIAG_STAB_4I1_02` (ARDBZYE.hl:2835).  DISCHARGED 2026-09-20:
-even residues give the same stabilisation (`STAB_MOD`/`STAB_SYM`); odd
-residues give the `(1,3)` class, which re-indexes onto `(0,2)` via
-`STAB_PE_ROT_p33` + `YXIONXL3_p33`. -/
-theorem EQ_DIAG_STAB_4I1_02_p33 (i : ℕ) :
-    scsArrowV39 {scsStabDiagV39 scs4I1 (i + 2) i} {scsStabDiagV39 scs4I1 0 2} := by
-  have his02 : isScsV39 (scsStabDiagV39 scs4I1 0 2) :=
-    (STAB_4I1_SCS_p33 0 2 SCS_DIAG_SCS_4I1_02_p33).1
-  have his13 : isScsV39 (scsStabDiagV39 scs4I1 1 3) :=
-    (STAB_4I1_SCS_p33 1 3 SCS_DIAG_SCS_4I1_13_p33).1
-  have harrow : scsArrowV39 {scsStabDiagV39 scs4I1 1 3}
-      {scsStabDiagV39 scs4I1 0 2} := by
-    have h := YXIONXL3_p33 (scsStabDiagV39 scs4I1 1 3) 1 his13
-    rw [STAB_PE_ROT_p33] at h
-    exact h
-  have hmod : scsStabDiagV39 scs4I1 ((i + 2) % 4) (i % 4) =
-      scsStabDiagV39 scs4I1 (i + 2) i :=
-    STAB_MOD4_p33 scs4I1 SCS_4I1_IS_SCS_p33 K_SCS_4I1_p33 (i + 2) i
-  have h3 : (i + 2) % 4 = (i % 4 + 2) % 4 := by omega
-  have h4 : i % 4 < 4 := Nat.mod_lt i (by omega)
-  rw [← hmod, h3]
-  interval_cases i % 4 <;> simp only [Nat.reduceAdd, Nat.reduceMod]
-  · rw [STAB_SYM scs4I1 2 0]
-    exact REFL_SING_p33 _ his02
-  · rw [STAB_SYM scs4I1 3 1]
-    exact harrow
-  · exact REFL_SING_p33 _ his02
-  · exact harrow
-
-/-- HOL `SET_EQ_DIAG_STAB_4I1_02` (ARDBZYE.hl:2860).  DISCHARGED 2026-09-20:
-the four residues collapse onto `{stab 0 2, stab 1 3}` pointwise
-(`STAB_SYM`/`STAB_MOD`), then `EQ_DIAG_STAB_4I1_02_p33`. -/
-theorem SET_EQ_DIAG_STAB_4I1_02_p33 :
-    scsArrowV39 {x | ∃ i, i < 4 ∧ x = scsStabDiagV39 scs4I1 (i + 2) i}
-      {scsStabDiagV39 scs4I1 0 2} := by
-  have his02 : isScsV39 (scsStabDiagV39 scs4I1 0 2) :=
-    (STAB_4I1_SCS_p33 0 2 SCS_DIAG_SCS_4I1_02_p33).1
-  have his13 : isScsV39 (scsStabDiagV39 scs4I1 1 3) :=
-    (STAB_4I1_SCS_p33 1 3 SCS_DIAG_SCS_4I1_13_p33).1
-  have harrow : scsArrowV39 {scsStabDiagV39 scs4I1 1 3}
-      {scsStabDiagV39 scs4I1 0 2} := by
-    have h := YXIONXL3_p33 (scsStabDiagV39 scs4I1 1 3) 1 his13
-    rw [STAB_PE_ROT_p33] at h
-    exact h
-  refine FZIOTEF_TRANS _ _ _
-    (FZIOTEF_SUBSET_p33 _ {scsStabDiagV39 scs4I1 0 2, scsStabDiagV39 scs4I1 1 3} ?_ ?_) ?_
-  · intro t ht
-    rw [Set.mem_setOf_eq] at ht
-    obtain ⟨m, hm, rfl⟩ := ht
-    interval_cases m
-    · rw [Set.mem_insert_iff]
-      exact Or.inl (STAB_SYM scs4I1 2 0)
-    · rw [Set.mem_insert_iff]
-      exact Or.inr (Set.mem_singleton_iff.mpr (STAB_SYM scs4I1 3 1))
-    · rw [Set.mem_insert_iff]
-      exact Or.inl (STAB_MOD4_p33 scs4I1 SCS_4I1_IS_SCS_p33 K_SCS_4I1_p33 4 2).symm
-    · rw [Set.mem_insert_iff]
-      exact Or.inr (Set.mem_singleton_iff.mpr
-        (STAB_MOD4_p33 scs4I1 SCS_4I1_IS_SCS_p33 K_SCS_4I1_p33 5 3).symm)
-  · intro t ht
-    rcases Set.mem_insert_iff.mp ht with h | h
-    · subst h; exact (STAB_4I1_SCS_p33 0 2 SCS_DIAG_SCS_4I1_02_p33).1
-    · rw [Set.mem_singleton_iff] at h; subst h
-      exact (STAB_4I1_SCS_p33 1 3 SCS_DIAG_SCS_4I1_13_p33).1
-  · exact FZIOTEF_BOTH_p33 {scsStabDiagV39 scs4I1 0 2} {scsStabDiagV39 scs4I1 1 3}
-      {scsStabDiagV39 scs4I1 0 2} (REFL_SING_p33 _ his02) harrow
-      (fun t ht => by rw [Set.mem_singleton_iff] at ht; subst ht; exact his02)
 
 /-- HOL `SET_EQ_DIAG_STAB_4I1` (ARDBZYE.hl:2875).  DISCHARGED 2026-09-20:
 `SET_EQ_DIAG_STAB_GEN4_p33` onto the two classes, then `REFL` on `(0,2)` and
@@ -3568,9 +3046,6 @@ private theorem la33slice_half_4M2_13_hi :
   · rfl
   · rfl
   · rfl
-
-
-
 
 
 private theorem la33slice_cA_4M3_13 (i j : ℕ) :
@@ -3941,7 +3416,6 @@ private theorem la33slice_half_4M5_13_hi :
   · rfl
 
 
-
 /-- HOL `SCS_4I1_SLICE_02` (AUEAHEH.hl:107): the LKGRQUI half-slice of
 `stab 4I1 0 2` at `(0, 2)`.  DISCHARGED 2026-10-28 (la33-slice-w1):
 `LKGRQUI_p27` instance over the `la33slice_half_4I1_02_lo/_hi` record
@@ -4285,12 +3759,6 @@ theorem MM_4I3_IMP_4M6_p33 {v : ℕ → V3} (hv : v ∈ MMsV39 scs4I3)
     (BB_4I3_IMP_BB_4M6_p33 v (MMs_imp_BBs_p33 hv) hdiag)
     (by norm_num [scs4I3, scs4M6', mkUnadornedV39])
 
-/-- HOL `BB_4I3_IMP_BB_STAN_4I3` (AUEAHEH.hl:599). -/
-theorem BB_4I3_IMP_BB_STAN_4I3_p33 (v : ℕ → V3) (i j : ℕ) (hbb : BBsV39 scs4I3 v)
-    (hd : scsDiag 4 i j) (hc : dist (v i) (v j) ≤ cstab) :
-    BBsV39 (scsStabDiagV39 scs4I3 i j) v :=
-  BB_STAN_p33 scs4I3 SCS_4I3_IS_SCS_p33 v i j hbb hc
-
 /-- HOL `MM_4I3_IMP_STAB_4I3` (AUEAHEH.hl:623). -/
 theorem MM_4I3_IMP_STAB_4I3_p33 {v : ℕ → V3} (i j : ℕ) (hv : v ∈ MMsV39 scs4I3)
     (hd : scsDiag 4 i j) (hc : dist (v i) (v j) ≤ cstab) :
@@ -4312,19 +3780,6 @@ theorem SCS_4I3_ARROW_SCS_4M6_STAB_4I3_p33 :
         obtain ⟨i, j, hd, hc⟩ := hdiag
         exact ⟨scsStabDiagV39 scs4I3 i j, ⟨i, j, hd, rfl⟩,
           MM_4I3_IMP_STAB_4I3_p33 i j hv hd hc⟩)
-
-/-- HOL `SET_STAB_4I3` (AUEAHEH.hl:708). -/
-theorem SET_STAB_4I3_p33 :
-    {x | ∃ i j, scsDiag 4 i j ∧ x = scsStabDiagV39 scs4I3 i j} =
-      {x | ∃ i j, scsDiag 4 (i % 4) (j % 4) ∧
-        x = scsStabDiagV39 scs4I3 (i % 4) (j % 4)} :=
-  SET_STAB_GEN4_p33 scs4I3 SCS_4I3_IS_SCS_p33 K_SCS_4I3_p33
-
-/-- HOL `EXPAND_STAB_DIAG_4I3` (AUEAHEH.hl:712). -/
-theorem EXPAND_STAB_DIAG_4I3_p33 :
-    {x | ∃ i j, j % 4 = (i % 4 + 2) % 4 ∧ x = scsStabDiagV39 scs4I3 (i % 4) (j % 4)} =
-      {x | ∃ i, i < 4 ∧ x = scsStabDiagV39 scs4I3 (i + 2) i} :=
-  EXPAND_STAB_DIAG_4_p33 scs4I3 SCS_4I3_IS_SCS_p33 K_SCS_4I3_p33
 
 /-- HOL `SET_EQ_DIAG_STAB_4I3` (AUEAHEH.hl:719). -/
 theorem SET_EQ_DIAG_STAB_4I3_p33 :
@@ -4396,12 +3851,6 @@ theorem MM_4M2_IMP_4M6_p33 {v : ℕ → V3} (hv : v ∈ MMsV39 scs4M2)
     (BB_4M2_IMP_BB_4M6_p33 v (MMs_imp_BBs_p33 hv) hdiag)
     (by norm_num [scs4M2, scs4M6', mkUnadornedV39])
 
-/-- HOL `BB_4M2_IMP_BB_STAN_4M2` (AUEAHEH.hl:855). -/
-theorem BB_4M2_IMP_BB_STAN_4M2_p33 (v : ℕ → V3) (i j : ℕ) (hbb : BBsV39 scs4M2 v)
-    (hd : scsDiag 4 i j) (hc : dist (v i) (v j) ≤ cstab) :
-    BBsV39 (scsStabDiagV39 scs4M2 i j) v :=
-  BB_STAN_p33 scs4M2 SCS_4M2_IS_SCS v i j hbb hc
-
 /-- HOL `MM_4M2_IMP_STAB_4M2` (AUEAHEH.hl:880). -/
 theorem MM_4M2_IMP_STAB_4M2_p33 {v : ℕ → V3} (i j : ℕ) (hv : v ∈ MMsV39 scs4M2)
     (hd : scsDiag 4 i j) (hc : dist (v i) (v j) ≤ cstab) :
@@ -4423,19 +3872,6 @@ theorem SCS_4M2_ARROW_SCS_4M6_STAB_4M2_p33 :
         obtain ⟨i, j, hd, hc⟩ := hdiag
         exact ⟨scsStabDiagV39 scs4M2 i j, ⟨i, j, hd, rfl⟩,
           MM_4M2_IMP_STAB_4M2_p33 i j hv hd hc⟩)
-
-/-- HOL `SET_STAB_4M2` (AUEAHEH.hl:968). -/
-theorem SET_STAB_4M2_p33 :
-    {x | ∃ i j, scsDiag 4 i j ∧ x = scsStabDiagV39 scs4M2 i j} =
-      {x | ∃ i j, scsDiag 4 (i % 4) (j % 4) ∧
-        x = scsStabDiagV39 scs4M2 (i % 4) (j % 4)} :=
-  SET_STAB_GEN4_p33 scs4M2 SCS_4M2_IS_SCS K_SCS_4M2
-
-/-- HOL `EXPAND_STAB_DIAG_4M2` (AUEAHEH.hl:972). -/
-theorem EXPAND_STAB_DIAG_4M2_p33 :
-    {x | ∃ i j, j % 4 = (i % 4 + 2) % 4 ∧ x = scsStabDiagV39 scs4M2 (i % 4) (j % 4)} =
-      {x | ∃ i, i < 4 ∧ x = scsStabDiagV39 scs4M2 (i + 2) i} :=
-  EXPAND_STAB_DIAG_4_p33 scs4M2 SCS_4M2_IS_SCS K_SCS_4M2
 
 /-- HOL `SET_EQ_DIAG_STAB_4M2` (AUEAHEH.hl:979). -/
 theorem SET_EQ_DIAG_STAB_4M2_p33 :
@@ -4606,12 +4042,6 @@ theorem MM_4M3_IMP_4M6_p33 {v : ℕ → V3} (hv : v ∈ MMsV39 scs4M3')
     (BB_4M3_IMP_BB_4M6_p33 v (MMs_imp_BBs_p33 hv) hdiag)
     (by norm_num [scs4M3', scs4M6', mkUnadornedV39])
 
-/-- HOL `BB_4M3_IMP_BB_STAN_4M3` (AUEAHEH.hl:1311). -/
-theorem BB_4M3_IMP_BB_STAN_4M3_p33 (v : ℕ → V3) (i j : ℕ) (hbb : BBsV39 scs4M3' v)
-    (hd : scsDiag 4 i j) (hc : dist (v i) (v j) ≤ cstab) :
-    BBsV39 (scsStabDiagV39 scs4M3' i j) v :=
-  BB_STAN_p33 scs4M3' is_scs_4M3_p33 v i j hbb hc
-
 /-- HOL `MM_4M3_IMP_STAB_4M3` (AUEAHEH.hl:1338). -/
 theorem MM_4M3_IMP_STAB_4M3_p33 {v : ℕ → V3} (i j : ℕ) (hv : v ∈ MMsV39 scs4M3')
     (hd : scsDiag 4 i j) (hc : dist (v i) (v j) ≤ cstab) :
@@ -4633,19 +4063,6 @@ theorem SCS_4M3_ARROW_SCS_4M6_STAB_4M3_p33 :
         obtain ⟨i, j, hd, hc⟩ := hdiag
         exact ⟨scsStabDiagV39 scs4M3' i j, ⟨i, j, hd, rfl⟩,
           MM_4M3_IMP_STAB_4M3_p33 i j hv hd hc⟩)
-
-/-- HOL `SET_STAB_4M3` (AUEAHEH.hl:1428). -/
-theorem SET_STAB_4M3_p33 :
-    {x | ∃ i j, scsDiag 4 i j ∧ x = scsStabDiagV39 scs4M3' i j} =
-      {x | ∃ i j, scsDiag 4 (i % 4) (j % 4) ∧
-        x = scsStabDiagV39 scs4M3' (i % 4) (j % 4)} :=
-  SET_STAB_GEN4_p33 scs4M3' is_scs_4M3_p33 K_SCS_4M3_p33
-
-/-- HOL `EXPAND_STAB_DIAG_4M3` (AUEAHEH.hl:1432). -/
-theorem EXPAND_STAB_DIAG_4M3_p33 :
-    {x | ∃ i j, j % 4 = (i % 4 + 2) % 4 ∧ x = scsStabDiagV39 scs4M3' (i % 4) (j % 4)} =
-      {x | ∃ i, i < 4 ∧ x = scsStabDiagV39 scs4M3' (i + 2) i} :=
-  EXPAND_STAB_DIAG_4_p33 scs4M3' is_scs_4M3_p33 K_SCS_4M3_p33
 
 /-- HOL `SET_EQ_DIAG_STAB_4M3` (AUEAHEH.hl:1439). -/
 theorem SET_EQ_DIAG_STAB_4M3_p33 :
@@ -4821,12 +4238,6 @@ theorem MM_4M4_IMP_4M7_p33 {v : ℕ → V3} (hv : v ∈ MMsV39 scs4M4')
     (BB_4M4_IMP_BB_4M7_p33 v (MMs_imp_BBs_p33 hv) hdiag)
     (by norm_num [scs4M4', scs4M7, mkUnadornedV39])
 
-/-- HOL `BB_4M4_IMP_BB_STAN_4M4` (AUEAHEH.hl:2365). -/
-theorem BB_4M4_IMP_BB_STAN_4M4_p33 (v : ℕ → V3) (i j : ℕ) (hbb : BBsV39 scs4M4' v)
-    (hd : scsDiag 4 i j) (hc : dist (v i) (v j) ≤ cstab) :
-    BBsV39 (scsStabDiagV39 scs4M4' i j) v :=
-  BB_STAN_p33 scs4M4' is_scs_4M4_p33 v i j hbb hc
-
 /-- HOL `MM_4M4_IMP_STAB_4M4` (AUEAHEH.hl:2365 ff). -/
 theorem MM_4M4_IMP_STAB_4M4_p33 {v : ℕ → V3} (i j : ℕ) (hv : v ∈ MMsV39 scs4M4')
     (hd : scsDiag 4 i j) (hc : dist (v i) (v j) ≤ cstab) :
@@ -4848,19 +4259,6 @@ theorem SCS_4M4_ARROW_SCS_4M7_STAB_4M4_p33 :
         obtain ⟨i, j, hd, hc⟩ := hdiag
         exact ⟨scsStabDiagV39 scs4M4' i j, ⟨i, j, hd, rfl⟩,
           MM_4M4_IMP_STAB_4M4_p33 i j hv hd hc⟩)
-
-/-- HOL `SET_STAB_4M4` (AUEAHEH.hl:1885). -/
-theorem SET_STAB_4M4_p33 :
-    {x | ∃ i j, scsDiag 4 i j ∧ x = scsStabDiagV39 scs4M4' i j} =
-      {x | ∃ i j, scsDiag 4 (i % 4) (j % 4) ∧
-        x = scsStabDiagV39 scs4M4' (i % 4) (j % 4)} :=
-  SET_STAB_GEN4_p33 scs4M4' is_scs_4M4_p33 K_SCS_4M4_p33
-
-/-- HOL `EXPAND_STAB_DIAG_4M4` (AUEAHEH.hl:1889). -/
-theorem EXPAND_STAB_DIAG_4M4_p33 :
-    {x | ∃ i j, j % 4 = (i % 4 + 2) % 4 ∧ x = scsStabDiagV39 scs4M4' (i % 4) (j % 4)} =
-      {x | ∃ i, i < 4 ∧ x = scsStabDiagV39 scs4M4' (i + 2) i} :=
-  EXPAND_STAB_DIAG_4_p33 scs4M4' is_scs_4M4_p33 K_SCS_4M4_p33
 
 /-- HOL `SET_EQ_DIAG_STAB_4M4` (AUEAHEH.hl:1896). -/
 theorem SET_EQ_DIAG_STAB_4M4_p33 :
@@ -5019,12 +4417,6 @@ theorem MM_4M5_IMP_4M8_p33 {v : ℕ → V3} (hv : v ∈ MMsV39 scs4M5')
     (BB_4M5_IMP_BB_4M8_p33 v (MMs_imp_BBs_p33 hv) hdiag)
     (by norm_num [scs4M5', scs4M8, mkUnadornedV39])
 
-/-- HOL `BB_4M5_IMP_BB_STAN_4M5` (AUEAHEH.hl:2745). -/
-theorem BB_4M5_IMP_BB_STAN_4M5_p33 (v : ℕ → V3) (i j : ℕ) (hbb : BBsV39 scs4M5' v)
-    (hd : scsDiag 4 i j) (hc : dist (v i) (v j) ≤ cstab) :
-    BBsV39 (scsStabDiagV39 scs4M5' i j) v :=
-  BB_STAN_p33 scs4M5' is_scs_4M5_p33 v i j hbb hc
-
 /-- HOL `MM_4M5_IMP_STAB_4M5` (AUEAHEH.hl:2808). -/
 theorem MM_4M5_IMP_STAB_4M5_p33 {v : ℕ → V3} (i j : ℕ) (hv : v ∈ MMsV39 scs4M5')
     (hd : scsDiag 4 i j) (hc : dist (v i) (v j) ≤ cstab) :
@@ -5046,19 +4438,6 @@ theorem SCS_4M5_ARROW_SCS_4M8_STAB_4M5_p33 :
         obtain ⟨i, j, hd, hc⟩ := hdiag
         exact ⟨scsStabDiagV39 scs4M5' i j, ⟨i, j, hd, rfl⟩,
           MM_4M5_IMP_STAB_4M5_p33 i j hv hd hc⟩)
-
-/-- HOL `SET_STAB_4M5` (AUEAHEH.hl:2436). -/
-theorem SET_STAB_4M5_p33 :
-    {x | ∃ i j, scsDiag 4 i j ∧ x = scsStabDiagV39 scs4M5' i j} =
-      {x | ∃ i j, scsDiag 4 (i % 4) (j % 4) ∧
-        x = scsStabDiagV39 scs4M5' (i % 4) (j % 4)} :=
-  SET_STAB_GEN4_p33 scs4M5' is_scs_4M5_p33 K_SCS_4M5_p33
-
-/-- HOL `EXPAND_STAB_DIAG_4M5` (AUEAHEH.hl:2440). -/
-theorem EXPAND_STAB_DIAG_4M5_p33 :
-    {x | ∃ i j, j % 4 = (i % 4 + 2) % 4 ∧ x = scsStabDiagV39 scs4M5' (i % 4) (j % 4)} =
-      {x | ∃ i, i < 4 ∧ x = scsStabDiagV39 scs4M5' (i + 2) i} :=
-  EXPAND_STAB_DIAG_4_p33 scs4M5' is_scs_4M5_p33 K_SCS_4M5_p33
 
 /-- HOL `SET_EQ_DIAG_STAB_4M5` (AUEAHEH.hl:2447). -/
 theorem SET_EQ_DIAG_STAB_4M5_p33 :
@@ -5276,19 +4655,6 @@ theorem STAB_4M6_02_ARROW_4T5_p33 :
     scsArrowV39 {scsStabDiagV39 scs4M6' 0 2} {scs4T5} :=
   FZIOTEF_TRANS _ _ _ (STAB_4M6_02_ARROW_4M6_13_p33) (STAB_4M6_13_ARROW_4T5_p33)
 
-/-- HOL `SET_STAB_4M6` (AUEAHEH.hl:2831). -/
-theorem SET_STAB_4M6_p33 :
-    {x | ∃ i j, scsDiag 4 i j ∧ x = scsStabDiagV39 scs4M6' i j} =
-      {x | ∃ i j, scsDiag 4 (i % 4) (j % 4) ∧
-        x = scsStabDiagV39 scs4M6' (i % 4) (j % 4)} :=
-  SET_STAB_GEN4_p33 scs4M6' is_scs_4M6_p33 K_SCS_4M6
-
-/-- HOL `EXPAND_STAB_DIAG_4M6` (AUEAHEH.hl:2835). -/
-theorem EXPAND_STAB_DIAG_4M6_p33 :
-    {x | ∃ i j, j % 4 = (i % 4 + 2) % 4 ∧ x = scsStabDiagV39 scs4M6' (i % 4) (j % 4)} =
-      {x | ∃ i, i < 4 ∧ x = scsStabDiagV39 scs4M6' (i + 2) i} :=
-  EXPAND_STAB_DIAG_4_p33 scs4M6' is_scs_4M6_p33 K_SCS_4M6
-
 /-- HOL `SET_EQ_DIAG_STAB_4M6` (AUEAHEH.hl:2842). -/
 theorem SET_EQ_DIAG_STAB_4M6_p33 :
     scsArrowV39 {x | ∃ i j, scsDiag 4 i j ∧ x = scsStabDiagV39 scs4M6' i j}
@@ -5307,12 +4673,6 @@ theorem SET_STAB_4M6_ARROW_4T5_p33 :
         have h2 := Set.mem_singleton_iff.mp ht
         subst h2
         exact SCS_4T5_IS_SCS_p33))
-
-/-- HOL `BB_4M6_IMP_BB_STAN_4M6` (AUEAHEH.hl:2906). -/
-theorem BB_4M6_IMP_BB_STAN_4M6_p33 (v : ℕ → V3) (i j : ℕ) (hbb : BBsV39 scs4M6' v)
-    (hd : scsDiag 4 i j) (hc : dist (v i) (v j) ≤ cstab) :
-    BBsV39 (scsStabDiagV39 scs4M6' i j) v :=
-  BB_STAN_p33 scs4M6' is_scs_4M6_p33 v i j hbb hc
 
 /-- HOL `MM_4M6_IMP_STAB_4M6` (AUEAHEH.hl:2930). -/
 theorem MM_4M6_IMP_STAB_4M6_p33 {v : ℕ → V3} (i j : ℕ) (hv : v ∈ MMsV39 scs4M6')

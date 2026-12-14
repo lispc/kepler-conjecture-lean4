@@ -1,74 +1,6 @@
 /-
-LocalAuto22 — port of `scripts/local/OCBICBY.hl` (4788 ln, 0 defs + 150 thms;
-T. Hales 2013, "Conclusions / Local Fan", Lemma OCBICBY): the s_init_list /
-slice case bank.  Three strata:
-
-  - The xrr / derived-form calculus (lines 24-2100): the `xrr y1 y2 y6`
-    replacement coordinates, the `derived_form` (one-real-variable
-    derivative) kit for `delta_x`, `delta_x4`, `dih_x`, `num1`, `taum`,
-    chain rules and second-derivative tests feeding `taum` monotonicity.
-  - The scs-machine facts (lines 2100-3470): `is_scs_funlist_basic`,
-    `is_scs_adj` (the cs_adj registry machine), the local-fan azimuth kit,
-    `scs_6T1`/`scs_5T1` props+emptiness, `EAR_SOL_NN`, `RRCWNS_WEAK`,
-    `SYNQIWN`, `delta4` obtuseness, `taum` interval tests.
-  - The 34-system case bank (lines 3470-4788): `is_scs_*` for every
-    appendix registry object `scs_6I1`..`scs_3M1`, the example
-    conjunctions, the arrow-to-empty facts, and the 14-arrow assembly
-    `OCBICBY` (`scs_arrow_v39 {scs_kT1} {}`).
-
-The giants (`empty_6T1`, `empty_5T1`, `RRCWNS_WEAK`, `SYNQIWN`, the taum
-second-derivative tests, `angle_sum_5T1`, `terminal_pent_taum2`,
-`EAR_SOL_NN`, `OCBICBY` itself) keep `sorry` bodies.
-
-ENCODING NOTES
-  - Imports: `LocalAuto1` (the whole scs lane: `ScsV39`, `isScsV39`,
-    `BBsV39`, `MMsV39`, `taustarV39`, `scsGeneric`, `scsBasicV39`,
-    `scsDiag`, `scsArrowV39`, `scsStabDiagV39`, `unadornedV39`,
-    `mkUnadornedV39`, `csAdj`, `psort`, `funlistV39`, `derivedForm`,
-    `xrr`, `deltaX4`, `deltaX5`, `rho`, `cstab`, `dTame`, `Lunar`,
-    `azimInFan`, `solLocal`, `interiorAngle1`, `Periodic`, `Periodic2`,
-    `main_nonlinear_terminal_v11`, the registry objects `scs6I1`..`scs3M1`,
-    plus `h0`/`sol0`/`dihV` (PackingAuto2) and `upsX`/`deltaX`/`arcLength`/
-    `reEqvl` (PackingAuto18)).  DEDUP 2026-09-17: the sphere-kit `_p22`
-    copies (atn2/dih_x/dih_y/delta_y/delta_x5/delta4_y/num1/dnum1 and the
-    `taum`/`sol_y` stubs — verbatim twins of the LocalAuto16 `_p16` lane)
-    are deleted against `Kepler.Text.SphereKit` (bodies verified
-    identical; `taum`/`sol_y` upgrade from sorry stubs to the real
-    bodies).
-    Same-wave lanes LocalAuto19-21/23-27 are NOT imported; any helper that
-    would live there is carried as a `_p22` copy with a NEEDS marker.
-  - `_p22` copies still here: `deltaX6_p22` (partial of `delta_x` at x6;
-    SphereKit defers `delta_x6`), `const1_p22` (`sol0 / π` rendering —
-    SphereKit's `const1` uses the `sol_y 2..2` rendering; not verbatim
-    twins, both kept this pass), `eulerP_p22`/`eulerAX_p22` (opaque
-    registry signatures), `acsP22` (flyspeck `acs` = `Real.arccos`),
-    `ineqP22` (sphere.hl `ineq`).  The reconstructed Terminal.hl bodies
-    (`num1`/`dnum1`) moved verbatim into SphereKit (DEDUP 2026-09-17).
-  - HOL `delta_x`/`delta_x4`/`delta_x5` ↔ canonical `deltaX`/`deltaX4`/
-    `deltaX5` (`Kepler.Text.SphereKit` since DEDUP 2026-09-17; `deltaX5`
-    is the corrected 6-term body — LocalAuto1's mis-port was fixed
-    2026-09-17, so `derived_form_delta_x_wrt_x5_p22` still holds by
-    construction).
-  - HOL `real^3` ↔ `V3` (Kepler.Geom); `vec 0` ↔ `0`; `dist(v,w)` ↔
-    `dist v w`; `dih_x` ↔ `dihXf`; `delta_x` ↔ `deltaX`;
-    `delta_y` ↔ `deltaY`; `dih_y` ↔ `dihY`; `taum` ↔ `taum` (all canonical
-    `Kepler.Text.SphereKit` names since DEDUP 2026-09-17);
-    `sqrt8` ↔ `Real.sqrt 8`; `acs` ↔ `acsP22`; `arclength` ↔ `arcLength`
-    (PackingAuto18; the `atn2` rendering of `acs(1 - xrr/8)`).
-    `real_open s` ↔ `IsOpen s`; `real_interval (a,b)` ↔ `Set.Ioo a b`;
-    `real_continuous f atreal x` ↔ `ContinuousAt f x`; `{y | P y}` ↔
-    set-builder; `sum {i | i < n} f` ↔ `Finset.sum (Finset.range n)`;
-    `re_eqvl` ↔ `reEqvl`; `lunar (v,w) V E` ↔ `Lunar v w V E`; HOL lets in
-    statement position are inlined as explicit conjunctions/args.
-  - HOL tactic-level items (`LET_THM`, `diff`, `DERIVED_TAC`,
-    `arrow_rewrite_list`, `scs_example_list`, the `c110186` numeric calc)
-    have no Lean counterpart; `c110186` is recorded as a comment at its
-    consumer `LEMMA_7175074394`.
-
-DISCHARGES: `is_scs_examples` / `unadorned_examples` / `basic_examples`
-assemble the case bank; `OCBICBY` (sorry) is the terminal-arrows-to-empty
-theorem that LocalAuto16's `JEJTVGB_case_breakdown_p16` NEEDS.  All items
-proved here are upstream-sorry-free except where marked.
+  LocalAuto22 — port of `scripts/local/OCBICBY.hl` (4788 ln, 0 defs + 150 thms;
+  HOL provenance: Terminal.hl, scripts/local/OCBICBY.hl, sphere.hl
 -/
 
 import Kepler.Text.LocalAuto1
@@ -141,13 +73,6 @@ open Kepler.Geom Set Classical
 -- the SphereKit import.  KEPT below: `deltaX6_p22` (SphereKit defers
 -- `delta_x6`) and `const1_p22` (different rendering from SphereKit's
 -- `const1`; not a verbatim twin). -/
-
-/-- HOL `delta_x6` (sphere.hl): partial derivative of `delta_x` at `x6`
-(no prior port; the canonical `deltaX5` is the x5 twin). KEEP: SphereKit
-defers `delta_x6`. -/
-noncomputable def deltaX6_p22 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
-  x1 * x4 + x2 * x5 - x1 * x2 - x4 * x5 - x3 * x6
-    + x3 * (x1 + x2 - x3 + x4 + x5 - x6)
 
 /-- HOL `const1` (Terminal.hl): `sol0 / pi`. KEPT: different rendering
 from SphereKit's `const1` (`solY 2 2 2 2 2 2 / π`); not a verbatim twin. -/
@@ -610,18 +535,6 @@ theorem derived_form_dnum1_p22 (x4 x5 x6 e1 e2 e3 : ℝ) :
   unfold dnum1
   ring
 
-/-- HOL `derived_form_sum_dih444`. -/
-theorem derived_form_sum_dih444_p22 (x4 x5 x6 e1 e2 e3 : ℝ)
-    (h4 : 0 < x4 ∧ x4 < 16) (h5 : 0 < x5 ∧ x5 < 16) (h6 : 0 < x6 ∧ x6 < 16)
-    (hd : 0 < deltaX 4 4 4 x4 x5 x6) :
-    derivedForm True
-      (fun q => e1 * dihXf 4 4 4 q x5 x6
-        + e2 * dihXf 4 4 4 x5 x6 q
-        + e3 * dihXf 4 4 4 x6 q x5)
-      (num1 e1 e2 e3 x4 x5 x6
-        / (2 * x4 * (16 - x4) * Real.sqrt (deltaX 4 4 4 x4 x5 x6))) x4 Set.univ := by
-  sorry
-
 /-- HOL `derived_form_unique`. -/
 theorem derived_form_unique_p22 (f : ℝ → ℝ) (f' f'' x : ℝ)
     (h1 : derivedForm True f f' x Set.univ) (h2 : derivedForm True f f'' x Set.univ) :
@@ -773,157 +686,6 @@ theorem xrr_bounds_2_p22 (y1 y2 y6 : ℝ) (hy1 : 0 < y1) (hy2 : 0 < y2) (hy6 : 0
 theorem xrr_le_16_p22 (y1 y2 y6 : ℝ) (hy1 : 0 < y1) (hy2 : 0 < y2) (hy6 : 0 < y6)
     (hu : 0 < upsX (y1 * y1) (y2 * y2) (y6 * y6)) : xrr y1 y2 y6 ≤ 16 :=
   le_of_lt (xrr_bounds_p22 y1 y2 y6 hy1 hy2 hy6 hu).2
-
-/-- Analytic core for `arclength_xrr` (private re-proof of `p38_atn2_arccos`,
-`LocalAuto38.lean:827` / `PackingAuto22.lean:15434` — both private elsewhere,
-hence the verbatim re-proof): `π/2 + atn2 s (-t) = arccos (t / √(s²+t²))`
-on `0 ≤ s`, `0 < s² + t²`. -/
-private theorem la22_atn2_arccos {s t : ℝ} (hs : 0 ≤ s) (hr : 0 < s ^ 2 + t ^ 2) :
-    Real.pi / 2 + atn2 s (-t) = Real.arccos (t / Real.sqrt (s * s + t * t)) := by
-  have hr0 : 0 < s * s + t * t := by
-    have h9 : s * s = s ^ 2 := by ring
-    have h10 : t * t = t ^ 2 := by ring
-    rw [h9, h10]
-    exact hr
-  have hr' : Real.sqrt (s * s + t * t) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hr0)
-  rw [atn2]
-  split
-  · next h =>
-    -- branch `|−t| < s`: atn2 = arctan (−t/s)
-    have hs1 : 0 < s := by
-      rcases abs_lt.mp h with ⟨h1, h2⟩
-      have h9 : -t = -1 * t := by ring
-      linarith
-    have hden : Real.sqrt (1 + (-(t / s)) ^ 2) = Real.sqrt (s * s + t * t) / s := by
-      have he : 1 + (-(t / s)) ^ 2 = (s * s + t * t) / (s * s) := by
-        field_simp
-      rw [he, Real.sqrt_div (by positivity : (0:ℝ) ≤ s * s + t * t),
-        Real.sqrt_mul_self (le_of_lt hs1)]
-    have hcos : t / Real.sqrt (s * s + t * t)
-        = Real.cos (Real.pi / 2 + Real.arctan (-(t / s))) := by
-      rw [Real.cos_add, Real.cos_pi_div_two, Real.sin_pi_div_two, Real.sin_arctan,
-        hden]
-      field_simp [show s ≠ 0 from ne_of_gt hs1, hr']
-      ring
-    rw [hcos, show -t / s = -(t / s) from by ring]
-    exact (Real.arccos_cos
-      (x := Real.pi / 2 + Real.arctan (-(t / s)))
-      (by linarith [Real.neg_pi_div_two_lt_arctan (-(t / s))])
-      (by linarith [Real.arctan_lt_pi_div_two (-(t / s))])).symm
-  · next h1 =>
-    split
-    · next h2 =>
-      -- branch `0 < −t`: atn2 = π/2 − arctan (s/(−t))
-      have hyt : t < 0 := by
-        have h9 : -t = -1 * t := by ring
-        linarith
-      have ht0 : (t : ℝ) ≠ 0 := ne_of_lt hyt
-      have hden : Real.sqrt (1 + (s / -t) ^ 2) = Real.sqrt (s * s + t * t) / -t := by
-        have he : 1 + (s / -t) ^ 2 = (s * s + t * t) / (t * t) := by
-          rw [div_pow, show (-t) ^ 2 = t ^ 2 from by ring,
-            eq_div_iff (mul_ne_zero ht0 ht0)]
-          field_simp
-          ring
-        rw [he, Real.sqrt_div (by positivity : (0:ℝ) ≤ s * s + t * t),
-          show (t * t) = t ^ 2 from by ring, Real.sqrt_sq_eq_abs, abs_of_neg hyt]
-      have hcos : t / Real.sqrt (s * s + t * t)
-          = Real.cos (Real.pi / 2 + (Real.pi / 2 - Real.arctan (s / -t))) := by
-        have eA : Real.pi / 2 + (Real.pi / 2 - Real.arctan (s / -t))
-            = Real.pi - Real.arctan (s / -t) := by ring
-        rw [eA, Real.cos_pi_sub, Real.cos_arctan, hden]
-        field_simp [ht0, hr']
-      rw [hcos]
-      have hA0 : 0 ≤ s / -t := div_nonneg hs (le_of_lt h2)
-      exact (Real.arccos_cos
-        (x := Real.pi / 2 + (Real.pi / 2 - Real.arctan (s / -t)))
-        (by linarith [Real.arctan_nonneg.mpr hA0, Real.arctan_lt_pi_div_two (s / -t),
-          Real.pi_pos])
-        (by linarith [Real.arctan_nonneg.mpr hA0, Real.arctan_lt_pi_div_two (s / -t),
-          Real.pi_pos])).symm
-    · next h3 =>
-      split
-      · next h4 =>
-        -- branch `−t < 0`: atn2 = −π/2 − arctan (s/(−t))
-        have hyt : 0 < t := by
-          have h9 : -t = -1 * t := by ring
-          linarith
-        have ht0 : (t : ℝ) ≠ 0 := ne_of_gt hyt
-        have hden : Real.sqrt (1 + (s / -t) ^ 2) = Real.sqrt (s * s + t * t) / t := by
-          have he : 1 + (s / -t) ^ 2 = (s * s + t * t) / (t * t) := by
-            rw [div_pow, show (-t) ^ 2 = t ^ 2 from by ring,
-              eq_div_iff (mul_ne_zero ht0 ht0)]
-            field_simp
-            ring
-          rw [he, Real.sqrt_div (by positivity : (0:ℝ) ≤ s * s + t * t),
-            show (t * t) = t ^ 2 from by ring, Real.sqrt_sq_eq_abs, abs_of_pos hyt]
-        have hcos : t / Real.sqrt (s * s + t * t)
-            = Real.cos (Real.pi / 2 + (-(Real.pi / 2) - Real.arctan (s / -t))) := by
-          have eA : Real.pi / 2 + (-(Real.pi / 2) - Real.arctan (s / -t))
-              = -(Real.arctan (s / -t)) := by ring
-          rw [eA, Real.cos_neg, Real.cos_arctan, hden]
-          field_simp [ht0, hr']
-        rw [hcos]
-        have hA0 : s / -t ≤ 0 := div_nonpos_of_nonneg_of_nonpos hs (le_of_lt h4)
-        have hA1 : Real.arctan (s / -t) ≤ 0 := by
-          have h2x : 0 ≤ -(s / -t) := by linarith
-          have h3x := Real.arctan_nonneg.mpr h2x
-          rw [Real.arctan_neg] at h3x
-          linarith
-        exact (Real.arccos_cos
-          (x := Real.pi / 2 + (-(Real.pi / 2) - Real.arctan (s / -t)))
-          (by linarith)
-          (by linarith [Real.neg_pi_div_two_lt_arctan (s / -t), Real.pi_pos])).symm
-      · next h5 =>
-        -- junk branch: `−t = 0` and `s = 0` contradict `0 < s² + t²`
-        exfalso
-        have h6 : -t = 0 := le_antisymm (not_lt.mp h3) (not_lt.mp h5)
-        have ht0 : t = 0 := by
-          have h9 : -t = -1 * t := by ring
-          linarith
-        have h7 : s = 0 := by
-          have h8 : ¬ (0 < s) := fun hc => h1 (by simpa [h6] using hc)
-          linarith
-        rw [h7, ht0] at hr0
-        norm_num at hr0
-
-/-- HOL `arclength_xrr`; the `atn2`/`acs` bridge is `la22_atn2_arccos` above,
-with `upsX + (a²+b²-c²)² = 4a²b²` collapsing the square root to `2ab`. -/
-theorem arclength_xrr_p22 (y1 y2 y6 : ℝ) (hy1 : 0 < y1) (hy2 : 0 < y2) (hy6 : 0 < y6)
-    (hu : 0 < upsX (y1 * y1) (y2 * y2) (y6 * y6)) :
-    arcLength y1 y2 y6 = acsP22 (1 - xrr y1 y2 y6 / 8) := by
-  have _ := hy6
-  have hs2 : Real.sqrt (upsX (y1 * y1) (y2 * y2) (y6 * y6)) ^ 2
-      = upsX (y1 * y1) (y2 * y2) (y6 * y6) := Real.sq_sqrt (le_of_lt hu)
-  have hst : Real.sqrt (upsX (y1 * y1) (y2 * y2) (y6 * y6)) ^ 2
-        + (y1 * y1 + y2 * y2 - y6 * y6) ^ 2 = 4 * y1 * y1 * y2 * y2 := by
-    rw [hs2]
-    simp only [upsX]
-    ring
-  have hr : 0 < Real.sqrt (upsX (y1 * y1) (y2 * y2) (y6 * y6)) ^ 2
-      + (y1 * y1 + y2 * y2 - y6 * y6) ^ 2 := by
-    rw [hst]
-    positivity
-  have hsqrt : Real.sqrt (Real.sqrt (upsX (y1 * y1) (y2 * y2) (y6 * y6))
-        * Real.sqrt (upsX (y1 * y1) (y2 * y2) (y6 * y6))
-        + (y1 * y1 + y2 * y2 - y6 * y6) * (y1 * y1 + y2 * y2 - y6 * y6))
-      = 2 * y1 * y2 := by
-    have e1 : Real.sqrt (upsX (y1 * y1) (y2 * y2) (y6 * y6))
-          * Real.sqrt (upsX (y1 * y1) (y2 * y2) (y6 * y6))
-        = Real.sqrt (upsX (y1 * y1) (y2 * y2) (y6 * y6)) ^ 2 := by ring
-    have e2 : (y1 * y1 + y2 * y2 - y6 * y6) * (y1 * y1 + y2 * y2 - y6 * y6)
-        = (y1 * y1 + y2 * y2 - y6 * y6) ^ 2 := by ring
-    rw [e1, e2, hst, show 4 * y1 * y1 * y2 * y2 = (2 * y1 * y2) ^ 2 by ring,
-      Real.sqrt_sq (by positivity)]
-  have hkey := la22_atn2_arccos (s := Real.sqrt (upsX (y1 * y1) (y2 * y2) (y6 * y6)))
-    (t := y1 * y1 + y2 * y2 - y6 * y6) (Real.sqrt_nonneg _) hr
-  rw [hsqrt] at hkey
-  unfold arcLength acsP22
-  rw [show y6 * y6 - y1 * y1 - y2 * y2 = -(y1 * y1 + y2 * y2 - y6 * y6) by ring,
-    show 1 - xrr y1 y2 y6 / 8 = (y1 * y1 + y2 * y2 - y6 * y6) / (2 * y1 * y2) from by
-      unfold xrr
-      field_simp
-      ring]
-  exact hkey
 
 /-! ## Section G: chain tests and taum monotonicity (OCBICBY.hl 1158-2100) -/
 
@@ -2151,13 +1913,6 @@ private theorem w5sg2_dot_self (a : V3) :
   exact Finset.sum_congr rfl fun i _ => by
     rw [Real.norm_eq_abs, sq_abs]; ring
 
-private theorem w5sg2_cos_law (u v : V3) :
-    u.ofLp ⬝ᵥ v.ofLp = (‖u‖ * ‖u‖ + ‖v‖ * ‖v‖ - ‖u - v‖ * ‖u - v‖) / 2 := by
-  have h1 : (u - v).ofLp ⬝ᵥ (u - v).ofLp = ‖u - v‖ * ‖u - v‖ := w5sg2_dot_self _
-  rw [w5sg2_ofLp_sub, sub_dotProduct, dotProduct_sub, dotProduct_sub] at h1
-  rw [dotProduct_comm v.ofLp u.ofLp] at h1
-  linarith [h1, w5sg2_dot_self u, w5sg2_dot_self v]
-
 /-- HOL `SYNQIWN`. -/
 theorem SYNQIWN_p22 (h : main_nonlinear_terminal_v11) (s : ScsV39) (v : ℕ → V3) (i k : ℕ)
     (h1 : isScsV39 s) (h2 : BBsV39 s v) (hkk : s.k = k) (h3 : 3 < k)
@@ -2766,8 +2521,6 @@ theorem vv_split_azim_generic_p22 (vv : ℕ → V3) (k i j j' : ℕ)
     (w2 := vv (i + j')) hne0i hcol1 hcolj hcolj' hle
 
 
-
-
 /-! ## LANE emptykit-3 (2026-11-12): the `OCBICBY_p22` `empty_*` kit.
 
 Six tri-system emptiness pieces (`empty_3T1`, `empty_3T3`..`empty_3T7`) and
@@ -2816,38 +2569,6 @@ private theorem emptykit_delta_rev (y1 y2 y3 y4 y5 y6 : ℝ) :
   (emptykit_delta_swap12 y1 y2 y3 y4 y5 y6).trans
     ((emptykit_delta_swap23 y2 y1 y3 y5 y4 y6).trans
       (emptykit_delta_swap12 y2 y3 y1 y5 y6 y4))
-
-/-- HOL `empty_6T1` case-1 fourth ear, `200 ≤ delta_y` half
-(OCBICBY.hl:3078-3122 = OWZLKVY0's branch): registry `6762190381`
-transported across `taum_sym2`/`emptykit_delta_swap12`.  HOL's fourth
-`tau3(vv2,vv3,vv4)` is free from the REAL_ARITH alien-atom convention
-(realarith.ml:460-466).  BRIDGE GAP (lane verdict, hex6t1prep-w1
-DELIVERY.md §4): the box-only `ht4nn` the bridge consumes is numerically
-true (box min ≈ 1.07, logs/taum_min2.out) but has NO registry cover —
-the missing DB box is `∀ y1 y2 y3 y5 ∈ [2,2.52]²×[3.01,3.915],
-0 ≤ taum y1 y2 y3 2 y5 2` (one LP-verified inequality, covering
-`delta_y < 200` incl. the `delta_y < 0` corners).  Assembly: `by_cases`
-on `200 ≤ deltaY …`; this lemma closes the `≥ 200` half, the `< 200`
-half stays blocked pending that inequality. -/
-theorem ht4nn_ge200 (h : main_nonlinear_terminal_v11) (y1 y2 y3 y4 y5 y6 : ℝ)
-    (hy1 : 2 ≤ y1 ∧ y1 ≤ 2 * h0) (hy2 : 2 ≤ y2 ∧ y2 ≤ 2 * h0)
-    (hy3 : 2 ≤ y3 ∧ y3 ≤ 2 * h0) (hy4 : y4 = 2) (hy5 : 3.01 ≤ y5 ∧ y5 ≤ 3.915)
-    (hy6 : y6 = 2) (hd2 : 200 ≤ deltaY y1 y2 y3 y4 y5 y6) :
-    0 ≤ taum y1 y2 y3 y4 y5 y6 := by
-  have h676 : mainEstimate_6762190381 :=
-    h "6762190381" (by simp [mainNonlinearTerminalV11Ids_t11])
-  unfold mainEstimate_6762190381 at h676
-  rw [(taum_sym2 y1 y2 y3 y4 y5 y6).1, hy4, hy6]
-  -- goal: 0 ≤ taum y2 y1 y3 y5 2 2 (slot-4 diagonal shape)
-  have hd2' : (200 : ℝ) ≤ deltaY y2 y1 y3 y5 2 2 := by
-    rw [hy4, hy6] at hd2
-    rw [← emptykit_delta_swap12 y1 y2 y3 2 y5 2]
-    exact hd2
-  rcases h676 y2 y1 y3 y5 2 2 hy2.1 hy2.2 hy1.1 hy1.2 hy3.1 hy3.2
-    hy5.1 hy5.2 (le_refl (2 : ℝ)) (le_refl (2 : ℝ)) (le_refl (2 : ℝ))
-    (le_refl (2 : ℝ)) with h1 | h2
-  · exfalso; linarith
-  · linarith
 
 /-- HOL `empty_3T3` (terminal.hl:2598). DISCHARGED 2026-11-12 (lane
 `emptykit-3`): `taustar_taum` + registry `4010906068`; the registry instance
@@ -3722,161 +3443,6 @@ theorem empty_4T2 (h : main_nonlinear_terminal_v11) (vv : ℕ → V3)
   exact terminal_quad_lemma 0.467 _ _ emptykit_apos_4T2 (emptykit_azim_4T2 h) vv hB
 
 
-/-! ## LANE quad4t3-w1 (2026-11-14): quad emptiness `empty_4T3` — PARTIAL.
-
-HOL `terminal.hl:3943` (`empty_4T3`, renamed from
-`terminal_adhoc_quad_4680581274_empty`) dispatches through
-`terminal_quad_lemma` with the constant `0.513` (the `scs_4T3` mk value,
-LA1:3867), but unlike 4T2/4T4/4T5 the final numeric kill is NOT a
-`9563139965`-family registry pair: HOL terminal.hl:4111 applies
-`quad_4680581274_derived`, whose hypotheses are fed by the `vv_enclosed4`
-enclosed identity (HOL terminal.hl:4037, relabel :4051-4095). In the
-current tree every one of those is still `sorry`: `quad_4680581274_derived`
-(LA38:3708) with its whole wrapper bank `quad_4680581274_y` (:3680) /
-`_a` (:3662) / `_delta_issue` (:3645), plus `taum_x_sym` (:3693) /
-`taud_x_taum_x` (:3698) — LP-class debts whose statements route through
-the `taumXP38` / `tauqP38` (IneqClosureDefs:208) external-anchor stubs —
-and `vv_enclosed4` (LA38:2709) with `enclosed_sym` (:2729) /
-`enclosed_sym2` (:2736) and the `enclosedP38` stub (LA38 header, carried
-as a `_p38` EXTERNAL-ANCHOR). Lane discipline forbids consuming any of
-them (probe must stay exactly the standard three), so the 4T3 branch is
-BLOCKED on that cluster; the emptykit-3 wave-2 / t4crux intel "quad 其余件
-ineq 侧已无阻塞（9563139965 同款）" does not cover 4T3.
-
-PARTIAL delivered here, both probe-clean:
-- `emptykit_apos_4T3`: the `terminal_quad_lemma` `a`-positivity conjunct
-  (HOL digression terminal.hl:3957-3961).
-- `emptykit_azim_4T3_pre`: the full azim-sum reduction (HOL
-  terminal.hl:3965-4035): periodicity collapse, the six pinned `funlist`
-  slots (`d01 = cstab`, `d03 = d12 = d23 = 2`, `d02`/`d13 ≥ cstab`), the
-  `hinj`/`hsep` kit, the two diagonal `< 4` kills via `delta_4680581274`
-  plus `DELTA_Y_POS_4POINTS`, and the `vv_quad_split_short` split —
-  reducing the goal to `∀ i < 2, 0.513 ≤ tau3 (vv i) (vv (i + 1))
-  (vv (i + 2)) + tau3 (vv (i + 2)) (vv (i + 3)) (vv i)`.
-
-Remaining for the closer (HOL terminal.hl:4036-4127): case on the split's
-`i`, the `tau3_taum_40` conversions, the `vv_enclosed4` relabel
-(`enclosed = dist (vv (i + 1)) (vv (i + 3))`, `y4 ≤ y0` from the split's
-diagonal compare), the `DELTA_Y_POS_4POINTS` delta facts, and the
-`quad_4680581274_derived` application (its `0.513 < tauqP38 …` conclusion
-unfolds to the `taum` pair once the `tauqP38` stub gets its real body). -/
-
-/-- HOL `empty_4T3` digression (terminal.hl:3957-3961): every off-diagonal
-slot of the lower funlist is `2` or `cstab`, hence positive. -/
-private theorem emptykit_apos_4T3 :
-    ∀ i j : ℕ, i < 4 ∧ j < 4 ∧ i ≠ j →
-      0 < funlistV39 [((0, 1), cstab), ((0, 2), cstab), ((1, 3), cstab)] 2 4 i j := by
-  intro i j ⟨hi, hj, hne⟩
-  interval_cases i <;> interval_cases j <;>
-    first
-      | exact absurd rfl hne
-      | norm_num [funlistV39, psort, assocdV39, cstab_eq_p22]
-
-/-- HOL `empty_4T3` (terminal.hl:3943) azim-sum reduction, up to the numeric
-quad inequality. The hypothesis `hnum` is exactly the statement the
-`quad_4680581274_derived` cluster will supply once discharged. -/
-private theorem emptykit_azim_4T3_pre :
-    ∀ vv : ℕ → V3, Set.range vv ⊆ ballAnnulus → Periodic vv 4 →
-      (∀ i j : ℕ,
-        funlistV39 [((0, 1), cstab), ((0, 2), cstab), ((1, 3), cstab)] 2 4 i j
-            ≤ dist (vv i) (vv j) ∧
-          dist (vv i) (vv j) ≤
-            funlistV39 [((0, 1), cstab), ((0, 2), 6), ((1, 3), 6)] 2 4 i j) →
-      ConvexLocalFan (Set.range vv) (Set.range fun i => {vv i, vv (i + 1)})
-        (Set.range fun i => (vv i, vv (i + 1))) →
-      (∀ i : ℕ, i < 2 →
-        (0.513 : ℝ) ≤ tau3 (vv i) (vv (i + 1)) (vv (i + 2)) +
-          tau3 (vv (i + 2)) (vv (i + 3)) (vv i)) →
-      0.513 ≤ (rhoFun ‖vv 0‖ * azim 0 (vv 0) (vv 1) (vv 3) +
-          rhoFun ‖vv 1‖ * azim 0 (vv 1) (vv 2) (vv 4) +
-          rhoFun ‖vv 2‖ * azim 0 (vv 2) (vv 3) (vv 5) +
-          rhoFun ‖vv 3‖ * azim 0 (vv 3) (vv 4) (vv 6) + 0) -
-          (Real.pi + sol0) * (4 - 2) := by
-  intro vv hsub hper hdij hcf hnum
-  have h40 : vv 4 = vv 0 := by rw [show (4 : ℕ) = 0 + 4 by norm_num]; exact hper 0
-  have h50 : vv 5 = vv 1 := by rw [show (5 : ℕ) = 1 + 4 by norm_num]; exact hper 1
-  have h62 : vv 6 = vv 2 := by rw [show (6 : ℕ) = 2 + 4 by norm_num]; exact hper 2
-  -- the pinned `funlist` slots: both bounds coincide
-  have e01 : dist (vv 0) (vv 1) = cstab := by
-    have h1 := (hdij 0 1).1
-    have h2 := (hdij 0 1).2
-    norm_num [funlistV39, psort, assocdV39] at h1 h2
-    exact le_antisymm h2 h1
-  have e03 : dist (vv 0) (vv 3) = 2 := by
-    have h1 := (hdij 0 3).1
-    have h2 := (hdij 0 3).2
-    norm_num [funlistV39, psort, assocdV39] at h1 h2
-    exact le_antisymm h2 h1
-  have e12 : dist (vv 1) (vv 2) = 2 := by
-    have h1 := (hdij 1 2).1
-    have h2 := (hdij 1 2).2
-    norm_num [funlistV39, psort, assocdV39] at h1 h2
-    exact le_antisymm h2 h1
-  have e23 : dist (vv 2) (vv 3) = 2 := by
-    have h1 := (hdij 2 3).1
-    have h2 := (hdij 2 3).2
-    norm_num [funlistV39, psort, assocdV39] at h1 h2
-    exact le_antisymm h2 h1
-  -- the two diagonal lower bounds
-  have lo02 : cstab ≤ dist (vv 0) (vv 2) := by
-    have h := (hdij 0 2).1
-    norm_num [funlistV39, psort, assocdV39] at h
-    exact h
-  have lo13 : cstab ≤ dist (vv 1) (vv 3) := by
-    have h := (hdij 1 3).1
-    norm_num [funlistV39, psort, assocdV39] at h
-    exact h
-  have hinj : ∀ i j : ℕ, i < 4 ∧ j < 4 ∧ vv i = vv j → i = j :=
-    emptykit_hinj4 vv _ emptykit_apos_4T3 (fun i j => (hdij i j).1)
-  have hsep : ∀ i j : ℕ, ¬(vv i = vv j) → 2 ≤ dist (vv i) (vv j) := by
-    refine emptykit_hsep4 vv _ hper hinj ?_ (fun i j => (hdij i j).1)
-    intro i j hne4
-    have hred : funlistV39 [((0, 1), cstab), ((0, 2), cstab), ((1, 3), cstab)] 2 4 i j =
-        funlistV39 [((0, 1), cstab), ((0, 2), cstab), ((1, 3), cstab)] 2 4 (i % 4) (j % 4) := by
-      simp only [funlistV39, psort, Nat.mod_mod]
-    rw [hred]
-    have hz1 : i % 4 < 4 := Nat.mod_lt i (by norm_num)
-    have hz2 : j % 4 < 4 := Nat.mod_lt j (by norm_num)
-    interval_cases i % 4 <;> interval_cases j % 4 <;>
-      first
-        | exact absurd rfl hne4
-        | norm_num [funlistV39, psort, assocdV39, cstab_eq_p22]
-  -- four sides pinned, well under `4`
-  have hct : cstab < 4 := by rw [cstab_eq_p22]; norm_num
-  have hd01 : dist (vv 0) (vv 1) < 4 := by rw [e01]; exact hct
-  have hd03 : dist (vv 0) (vv 3) < 4 := by rw [e03]; norm_num
-  have hd12 : dist (vv 1) (vv 2) < 4 := by rw [e12]; norm_num
-  have hd23 : dist (vv 2) (vv 3) < 4 := by rw [e23]; norm_num
-  -- the two diagonals: `delta_4680581274` plus 4-point delta positivity
-  -- (HOL `PROOF_BY_CONTR_TAC` + `DELTA_Y_POS_4POINTS`, terminal.hl:4001-4029)
-  have hd02 : dist (vv 0) (vv 2) < 4 := by
-    by_contra hcon
-    push Not at hcon
-    have hδ := delta_4680581274 (dist (vv 1) (vv 3)) (dist (vv 0) (vv 2)) lo13 hcon
-    have hpos := DELTA_Y_POS_4POINTS (vv 3) (vv 1) (vv 0) (vv 2)
-    rw [show dist (vv 3) (vv 1) = dist (vv 1) (vv 3) from dist_comm _ _,
-      show dist (vv 3) (vv 0) = dist (vv 0) (vv 3) from dist_comm _ _,
-      show dist (vv 3) (vv 2) = dist (vv 2) (vv 3) from dist_comm _ _,
-      show dist (vv 1) (vv 0) = dist (vv 0) (vv 1) from dist_comm _ _] at hpos
-    rw [e03, e23, e12, e01] at hpos
-    linarith
-  have hd13 : dist (vv 1) (vv 3) < 4 := by
-    by_contra hcon
-    push Not at hcon
-    have hδ := delta_4680581274 (dist (vv 0) (vv 2)) (dist (vv 1) (vv 3)) lo02 hcon
-    have hpos := DELTA_Y_POS_4POINTS (vv 2) (vv 0) (vv 1) (vv 3)
-    rw [show dist (vv 2) (vv 0) = dist (vv 0) (vv 2) from dist_comm _ _,
-      show dist (vv 2) (vv 1) = dist (vv 1) (vv 2) from dist_comm _ _] at hpos
-    rw [e12, e23, e03, e01] at hpos
-    linarith
-  -- short-diagonal split and the tau3 goal
-  have hsplit := vv_quad_split_short vv hper hsub hd01 hd03 hd02 hd12 hd13 hd23 hsep hcf hinj
-  rcases hsplit with ⟨i, hi2, _hdiag, hspl⟩
-  rw [h40, h50, h62]
-  have h42 : (4 : ℝ) - 2 = 2 := by norm_num
-  rw [h42, add_zero, hspl]
-  exact hnum i hi2
-
 /-- HOL `periodic_sum_shift`. NEEDS: `sum_nbij` 旋转双弹幕——注意本 Mathlib
 `Finset.sum_nbij` 的 h₀ 方向是 `f a = f' (g a)`(a ∈ LHS 集, g : LHS→RHS),
 故 g 须取逆向旋转 `fun x => (x + n - j % n) % n`(则 h₀ 化为 `j + g a ≡ a
@@ -4366,324 +3932,6 @@ theorem empty6T1_setSum6 (g : ℕ → ℝ) :
     ext i
     simp only [Set.Finite.mem_toFinset hf, Set.mem_setOf_eq, Finset.mem_range]
   rw [h2]
-
-/-- LANE hex51-w1 (2026-11-14): the geometric body of HOL `empty_6T1`
-(OCBICBY.hl:2860-3077), i.e. everything up to the final
-`Pent_hex.terminal_hex_taum` application.  Working directly at index `0`
-(6T1 has no apex-selection step), the fan azimuths at the even vertices
-`0, 2, 4` split along the diagonals to `vv (i+2)`, `vv (i+4)` and convert
-to `dihV`, giving the identity
-`taustarV39 scs6T1 vv = tau3 (vv 0) (vv 1) (vv 2) + tau3 (vv 0) (vv 2) (vv 4)
-+ tau3 (vv 0) (vv 4) (vv 5) + tau3 (vv 2) (vv 3) (vv 4) - dTame 6`.
-The hex-tower main inequality at the slot tuple
-`(y1..y135) := (‖vv 0‖, ‖vv 2‖, ‖vv 4‖, dist (vv 2) (vv 4), dist (vv 0) (vv 4),
-dist (vv 0) (vv 2), ‖vv 3‖, ‖vv 1‖, ‖vv 5‖)` is the hypothesis `hnum`;
-`ht4nn` is the fourth-ear nonnegativity
-`0 ≤ taum ‖vv 2‖ ‖vv 3‖ ‖vv 4‖ 2 (dist (vv 2) (vv 4)) 2` in raw-distance
-form, which HOL Light obtains from its `REAL_ARITH` alien-atom
-nonnegativity convention and which in Lean needs an OWZLKVY0-style numeric
-discharge (see DELIVERY.md).  Consumes only the clean kit:
-`scs_6T1_props_p22`, `scs_6T1_generic_p22`, `vv_inj_lemma_p22`,
-`vv_split_azim_generic_p22`, `azim_in_fan_azim_p22`,
-`PROPERTIES_GENERIC_LOCAL_FAN_ALT_p14`, `AZIM_DIHV_SAME_STRONG`,
-`tau_fun_azim`, `dsv_unadorned`, `tau3_taum_40`, `taum_sym2`,
-`azim_nonneg`, registry `6459846571` and `DELTA_Y_POS_4POINTS`. -/
-theorem empty6T1_hex_bridge_p22 (h : main_nonlinear_terminal_v11)
-    (vv : ℕ → V3) (hB : BBsV39 scs6T1 vv)
-    (hnum : 0.712 < taum ‖vv 1‖ ‖vv 0‖ ‖vv 2‖ (dist (vv 0) (vv 2)) 2 2
-      + taum ‖vv 0‖ ‖vv 2‖ ‖vv 4‖ (dist (vv 2) (vv 4)) (dist (vv 0) (vv 4))
-          (dist (vv 0) (vv 2))
-      + taum ‖vv 5‖ ‖vv 0‖ ‖vv 4‖ (dist (vv 0) (vv 4)) 2 2)
-    (ht4nn : 0 ≤ taum ‖vv 2‖ ‖vv 3‖ ‖vv 4‖ (dist (vv 3) (vv 4))
-      (dist (vv 2) (vv 4)) (dist (vv 2) (vv 3))) :
-    0 ≤ taustarV39 scs6T1 vv := by
-  classical
-  unfold scs6T1 at hB ⊢
-  by_contra ht0
-  push_neg at ht0
-  -- the scs kit
-  have hann : ∀ i : ℕ, vv i ∈ ballAnnulus := fun i => hB.1 (Set.mem_range_self i)
-  have hper6 : Periodic vv 6 := hB.2.1
-  have hdij : ∀ i i' : ℕ, csAdj 6 2 cstab i i' ≤ dist (vv i) (vv i') ∧
-      dist (vv i) (vv i') ≤ csAdj 6 2 6 i i' := hB.2.2.1
-  have hedge : ∀ i : ℕ, dist (vv i) (vv (i + 1)) = 2 :=
-    fun i => scs_6T1_props_p22.2.2.2 vv i hB
-  have hinj : ∀ i i' : ℕ, i < 6 ∧ i' < 6 ∧ vv i = vv i' → i = i' :=
-    vv_inj_lemma_p22 scs6T1 vv 6 is_scs_6T1_p22 hB rfl
-  have hgen := scs_6T1_generic_p22 h vv hB ht0
-  have hcf : ConvexLocalFan (Set.range vv)
-      (Set.range fun i => {vv i, vv (i + 1)}) (Set.range fun i => (vv i, vv (i + 1))) := by
-    rcases hB.2.2.2 with hk3 | hcf
-    · exact absurd hk3 (by norm_num : ¬ (6 : ℕ) ≤ 3)
-    · exact hcf
-  have hgen' : Generic (Set.range vv) (Set.range fun n : ℕ => {vv n, vv (n + 1)}) := hgen
-  have h3le6 : (3 : ℕ) ≤ 6 := by norm_num
-  -- periodic rewrites used throughout
-  have hv6 : vv 6 = vv 0 := hper6 0
-  have hv7 : vv 7 = vv 1 := hper6 1
-  have hv8 : vv 8 = vv 2 := hper6 2
-  have hv9 : vv 9 = vv 3 := hper6 3
-  have hv10 : vv 10 = vv 4 := hper6 4
-  -- diagonals at `cstab` (scsDiag via MOD_INJ1_ALT)
-  have hdiag20 : ∀ i : ℕ, scsDiag 6 i (i + 2) := by
-    intro i
-    refine ⟨MOD_INJ1_ALT (by norm_num : (6 : ℕ) ≠ 0) (by norm_num : (2 : ℕ) < 6)
-        (by norm_num : (2 : ℕ) ≠ 0) i,
-      MOD_INJ1_ALT (by norm_num : (6 : ℕ) ≠ 0) (by norm_num : (1 : ℕ) < 6)
-        (by norm_num : (1 : ℕ) ≠ 0) (i + 1),
-      MOD_INJ1_ALT (by norm_num : (6 : ℕ) ≠ 0) (by norm_num : (3 : ℕ) < 6)
-        (by norm_num : (3 : ℕ) ≠ 0) i⟩
-  have hdiag2 : ∀ i : ℕ, cstab ≤ dist (vv i) (vv (i + 2)) :=
-    fun i => scs_6T1_props_p22.2.2.1 vv i (i + 2) hB (hdiag20 i)
-  -- edge facts for the diagonal triangles and registry `6459846571`
-  have h2e : ∀ i : ℕ, dist (vv (i + 1)) (vv (i + 2)) = 2 := fun i => hedge (i + 1)
-  have h1e : ∀ i : ℕ, dist (vv (i + 1)) (vv i) = 2 := by
-    intro i
-    rw [dist_comm]
-    exact hedge i
-  have h4i : ∀ i : ℕ, dist (vv i) (vv (i + 2)) ≤ 4 := by
-    intro i
-    have htri := dist_triangle (vv i) (vv (i + 1)) (vv (i + 2))
-    rw [hedge i, h2e i] at htri
-    linarith
-  have hreg : mainEstimate_6459846571 :=
-    h "6459846571" (by simp [mainNonlinearTerminalV11Ids_t11])
-  unfold mainEstimate_6459846571 at hreg
-  have hdiag_le : ∀ i : ℕ, dist (vv i) (vv (i + 2)) < 3.915 := by
-    intro i
-    have hdpos := DELTA_Y_POS_4POINTS (0 : V3) (vv (i + 1)) (vv i) (vv (i + 2))
-    rw [dist_zero_left, dist_zero_left, dist_zero_left, h2e i, h1e i] at hdpos
-    have hb1 := ballAnnulus_norm_bounds (hann (i + 1))
-    have hb2 := ballAnnulus_norm_bounds (hann i)
-    have hb3 := ballAnnulus_norm_bounds (hann (i + 2))
-    have hu : (2 : ℝ) * h0 = 2.52 := by rw [h0_eq_p22]; norm_num
-    have hc2 := hdiag2 i
-    rw [cstab_eq_p22] at hc2
-    have hr := hreg ‖vv (i + 1)‖ ‖vv i‖ ‖vv (i + 2)‖ (dist (vv i) (vv (i + 2))) 2 2
-      hb1.1 (by linarith [hb1.2, hu]) hb2.1 (by linarith [hb2.2, hu])
-      hb3.1 (by linarith [hb3.2, hu]) (by linarith) (by linarith [h4i i])
-      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    rcases hr with hlt | hdlt
-    · exact hlt
-    · exact absurd hdlt (not_lt.mpr hdpos)
-  -- shifted-index distinctness + non-collinearity (HOL :3025-3043)
-  have hvvne : ∀ c d : ℕ, c < 6 → d < 6 → c ≠ d → vv c ≠ vv d := by
-    intro c d hc hd hcd he
-    have h1 : vv (c % 6) = vv (d % 6) := by
-      rw [la22periodic_mod hper6, la22periodic_mod hper6, he]
-    have h2 := hinj (c % 6) (d % 6)
-      ⟨Nat.mod_lt _ (by norm_num), Nat.mod_lt _ (by norm_num), h1⟩
-    omega
-  have hprop : ∀ c d : ℕ, c < 6 → d < 6 → c ≠ d →
-      ¬ Collinear3 0 (vv c) (vv d) := by
-    intro c d hc hd hcd
-    exact PROPERTIES_GENERIC_LOCAL_FAN_ALT_p14 (Set.range vv)
-      (Set.range fun n : ℕ => {vv n, vv (n + 1)}) (Set.range fun n : ℕ => (vv n, vv (n + 1)))
-      (vv c) (vv d) hcf.1 (Set.mem_range_self _) (Set.mem_range_self _)
-      (hvvne c d hc hd hcd) hgen'
-  -- fan azims at most pi (convex_local_fan component + azim_in_fan_azim)
-  have hfanle : ∀ i : ℕ, i < 6 → azim 0 (vv i) (vv (i + 1)) (vv (i + 5)) ≤ Real.pi := by
-    intro i hi
-    have hmem : (vv i, vv (i + 1)) ∈
-        (Set.range fun n : ℕ => (vv n, vv (n + 1))) := Set.mem_range_self _
-    have h1 := (hcf.2 (vv i, vv (i + 1)) hmem).1
-    rw [azim_in_fan_azim_p22 vv _ 6 i hper6 h3le6 hinj rfl,
-      show i + (6 - 1) = i + 5 from rfl] at h1
-    exact h1
-  -- the six split equations (HOL :2979-2988) at the even vertices
-  have split_0a := vv_split_azim_generic_p22 vv 6 0 4 5 hper6 h3le6
-    (by norm_num : (0 : ℕ) < 4) (by norm_num : (4 : ℕ) < 5) (by norm_num : (5 : ℕ) < 6)
-    hgen' hcf hinj
-  have split_0b := vv_split_azim_generic_p22 vv 6 0 2 4 hper6 h3le6
-    (by norm_num : (0 : ℕ) < 2) (by norm_num : (2 : ℕ) < 4) (by norm_num : (4 : ℕ) < 6)
-    hgen' hcf hinj
-  have split_2a := vv_split_azim_generic_p22 vv 6 2 4 5 hper6 h3le6
-    (by norm_num : (0 : ℕ) < 4) (by norm_num : (4 : ℕ) < 5) (by norm_num : (5 : ℕ) < 6)
-    hgen' hcf hinj
-  have split_2b := vv_split_azim_generic_p22 vv 6 2 2 4 hper6 h3le6
-    (by norm_num : (0 : ℕ) < 2) (by norm_num : (2 : ℕ) < 4) (by norm_num : (4 : ℕ) < 6)
-    hgen' hcf hinj
-  have split_4a := vv_split_azim_generic_p22 vv 6 4 4 5 hper6 h3le6
-    (by norm_num : (0 : ℕ) < 4) (by norm_num : (4 : ℕ) < 5) (by norm_num : (5 : ℕ) < 6)
-    hgen' hcf hinj
-  have split_4b := vv_split_azim_generic_p22 vv 6 4 2 4 hper6 h3le6
-    (by norm_num : (0 : ℕ) < 2) (by norm_num : (2 : ℕ) < 4) (by norm_num : (4 : ℕ) < 6)
-    hgen' hcf hinj
-  -- pi bounds for the twelve converted azimuths (HOL :3017-3024)
-  have hfan0 := hfanle 0 (by norm_num)
-  rw [show (0 : ℕ) + 1 = 1 from rfl, show (0 : ℕ) + 5 = 5 from rfl] at hfan0
-  have hfan2 := hfanle 2 (by norm_num)
-  rw [show (2 : ℕ) + 1 = 3 from rfl, show (2 : ℕ) + 5 = 7 from rfl, hv7] at hfan2
-  have hfan4 := hfanle 4 (by norm_num)
-  rw [show (4 : ℕ) + 1 = 5 from rfl, show (4 : ℕ) + 5 = 9 from rfl, hv9] at hfan4
-  have hfan1 := hfanle 1 (by norm_num)
-  rw [show (1 : ℕ) + 1 = 2 from rfl, show (1 : ℕ) + 5 = 6 from rfl, hv6] at hfan1
-  have hfan3 := hfanle 3 (by norm_num)
-  rw [show (3 : ℕ) + 1 = 4 from rfl, show (3 : ℕ) + 5 = 8 from rfl, hv8] at hfan3
-  have hfan5 := hfanle 5 (by norm_num)
-  rw [show (5 : ℕ) + 1 = 6 from rfl, show (5 : ℕ) + 5 = 10 from rfl, hv6, hv10] at hfan5
-  have e0 := split_0a
-  rw [split_0b] at e0
-  have hA01le : azim 0 (vv 0) (vv 1) (vv 2) ≤ Real.pi := by
-    linarith [hfan0, azim_nonneg 0 (vv 0) (vv 2) (vv 4),
-      azim_nonneg 0 (vv 0) (vv 4) (vv 5)]
-  have hA02le : azim 0 (vv 0) (vv 2) (vv 4) ≤ Real.pi := by
-    linarith [hfan0, azim_nonneg 0 (vv 0) (vv 1) (vv 2),
-      azim_nonneg 0 (vv 0) (vv 4) (vv 5)]
-  have hA04le : azim 0 (vv 0) (vv 4) (vv 5) ≤ Real.pi := by
-    linarith [hfan0, azim_nonneg 0 (vv 0) (vv 1) (vv 2),
-      azim_nonneg 0 (vv 0) (vv 2) (vv 4)]
-  have e2 := split_2a
-  rw [split_2b, hv6, hv7] at e2
-  have hA23le : azim 0 (vv 2) (vv 3) (vv 4) ≤ Real.pi := by
-    linarith [hfan2, azim_nonneg 0 (vv 2) (vv 4) (vv 0),
-      azim_nonneg 0 (vv 2) (vv 0) (vv 1)]
-  have hA24le : azim 0 (vv 2) (vv 4) (vv 0) ≤ Real.pi := by
-    linarith [hfan2, azim_nonneg 0 (vv 2) (vv 3) (vv 4),
-      azim_nonneg 0 (vv 2) (vv 0) (vv 1)]
-  have hA20le : azim 0 (vv 2) (vv 0) (vv 1) ≤ Real.pi := by
-    linarith [hfan2, azim_nonneg 0 (vv 2) (vv 3) (vv 4),
-      azim_nonneg 0 (vv 2) (vv 4) (vv 0)]
-  have e4 := split_4a
-  rw [split_4b, hv6, hv8, hv9] at e4
-  have hA45le : azim 0 (vv 4) (vv 5) (vv 0) ≤ Real.pi := by
-    linarith [hfan4, azim_nonneg 0 (vv 4) (vv 0) (vv 2),
-      azim_nonneg 0 (vv 4) (vv 2) (vv 3)]
-  have hA40le : azim 0 (vv 4) (vv 0) (vv 2) ≤ Real.pi := by
-    linarith [hfan4, azim_nonneg 0 (vv 4) (vv 5) (vv 0),
-      azim_nonneg 0 (vv 4) (vv 2) (vv 3)]
-  have hA42le : azim 0 (vv 4) (vv 2) (vv 3) ≤ Real.pi := by
-    linarith [hfan4, azim_nonneg 0 (vv 4) (vv 5) (vv 0),
-      azim_nonneg 0 (vv 4) (vv 0) (vv 2)]
-  have hA12le : azim 0 (vv 1) (vv 2) (vv 0) ≤ Real.pi := hfan1
-  have hA34le : azim 0 (vv 3) (vv 4) (vv 2) ≤ Real.pi := hfan3
-  have hA50le : azim 0 (vv 5) (vv 0) (vv 4) ≤ Real.pi := hfan5
-  -- azim -> dihV (HOL :3030-3043)
-  have cA01 : azim 0 (vv 0) (vv 1) (vv 2) = dihV 0 (vv 0) (vv 1) (vv 2) :=
-    AZIM_DIHV_SAME_STRONG (hprop 0 1 (by norm_num) (by norm_num) (by norm_num))
-      (hprop 0 2 (by norm_num) (by norm_num) (by norm_num)) hA01le
-  have cA02 : azim 0 (vv 0) (vv 2) (vv 4) = dihV 0 (vv 0) (vv 2) (vv 4) :=
-    AZIM_DIHV_SAME_STRONG (hprop 0 2 (by norm_num) (by norm_num) (by norm_num))
-      (hprop 0 4 (by norm_num) (by norm_num) (by norm_num)) hA02le
-  have cA04 : azim 0 (vv 0) (vv 4) (vv 5) = dihV 0 (vv 0) (vv 4) (vv 5) :=
-    AZIM_DIHV_SAME_STRONG (hprop 0 4 (by norm_num) (by norm_num) (by norm_num))
-      (hprop 0 5 (by norm_num) (by norm_num) (by norm_num)) hA04le
-  have cA12 : azim 0 (vv 1) (vv 2) (vv 0) = dihV 0 (vv 1) (vv 2) (vv 0) :=
-    AZIM_DIHV_SAME_STRONG (hprop 1 2 (by norm_num) (by norm_num) (by norm_num))
-      (hprop 1 0 (by norm_num) (by norm_num) (by norm_num)) hA12le
-  have cA23 : azim 0 (vv 2) (vv 3) (vv 4) = dihV 0 (vv 2) (vv 3) (vv 4) :=
-    AZIM_DIHV_SAME_STRONG (hprop 2 3 (by norm_num) (by norm_num) (by norm_num))
-      (hprop 2 4 (by norm_num) (by norm_num) (by norm_num)) hA23le
-  have cA24 : azim 0 (vv 2) (vv 4) (vv 0) = dihV 0 (vv 2) (vv 4) (vv 0) :=
-    AZIM_DIHV_SAME_STRONG (hprop 2 4 (by norm_num) (by norm_num) (by norm_num))
-      (hprop 2 0 (by norm_num) (by norm_num) (by norm_num)) hA24le
-  have cA20 : azim 0 (vv 2) (vv 0) (vv 1) = dihV 0 (vv 2) (vv 0) (vv 1) :=
-    AZIM_DIHV_SAME_STRONG (hprop 2 0 (by norm_num) (by norm_num) (by norm_num))
-      (hprop 2 1 (by norm_num) (by norm_num) (by norm_num)) hA20le
-  have cA34 : azim 0 (vv 3) (vv 4) (vv 2) = dihV 0 (vv 3) (vv 4) (vv 2) :=
-    AZIM_DIHV_SAME_STRONG (hprop 3 4 (by norm_num) (by norm_num) (by norm_num))
-      (hprop 3 2 (by norm_num) (by norm_num) (by norm_num)) hA34le
-  have cA45 : azim 0 (vv 4) (vv 5) (vv 0) = dihV 0 (vv 4) (vv 5) (vv 0) :=
-    AZIM_DIHV_SAME_STRONG (hprop 4 5 (by norm_num) (by norm_num) (by norm_num))
-      (hprop 4 0 (by norm_num) (by norm_num) (by norm_num)) hA45le
-  have cA40 : azim 0 (vv 4) (vv 0) (vv 2) = dihV 0 (vv 4) (vv 0) (vv 2) :=
-    AZIM_DIHV_SAME_STRONG (hprop 4 0 (by norm_num) (by norm_num) (by norm_num))
-      (hprop 4 2 (by norm_num) (by norm_num) (by norm_num)) hA40le
-  have cA42 : azim 0 (vv 4) (vv 2) (vv 3) = dihV 0 (vv 4) (vv 2) (vv 3) :=
-    AZIM_DIHV_SAME_STRONG (hprop 4 2 (by norm_num) (by norm_num) (by norm_num))
-      (hprop 4 3 (by norm_num) (by norm_num) (by norm_num)) hA42le
-  have cA50 : azim 0 (vv 5) (vv 0) (vv 4) = dihV 0 (vv 5) (vv 0) (vv 4) :=
-    AZIM_DIHV_SAME_STRONG (hprop 5 0 (by norm_num) (by norm_num) (by norm_num))
-      (hprop 5 4 (by norm_num) (by norm_num) (by norm_num)) hA50le
-  -- the taustar expansion (HOL :2917-2930, :2990-3010)
-  have hunfold_taustar : taustarV39
-      (mkUnadornedV39 6 (dTame 6) (csAdj 6 2 cstab) (csAdj 6 2 6)) vv =
-    (∑ i ∈ Finset.range 6, rhoFun ‖vv i‖ *
-        azim 0 (vv i) (vv (i + 1)) (vv (i + 5))) -
-      (Real.pi + sol0) * 4 - (dTame 6 : ℝ) := by
-    have e_k : (mkUnadornedV39 6 (dTame 6) (csAdj 6 2 cstab) (csAdj 6 2 6)).k = 6 := rfl
-    unfold taustarV39
-    rw [e_k, if_neg (by norm_num : ¬ (6 : ℕ) ≤ 3), dsv_unadorned,
-      tau_fun_azim vv 6 hper6 h3le6 hinj, empty6T1_setSum6]
-    simp only [Nat.reduceSub]
-    rw [show (((6 : ℕ) : ℝ) - 2) = 4 from by norm_num]
-  -- the linear identity fan-sum = tau3-sum + 4*(pi+sol0)
-  have key6 : taustarV39
-      (mkUnadornedV39 6 (dTame 6) (csAdj 6 2 cstab) (csAdj 6 2 6)) vv =
-    tau3 (vv 0) (vv 1) (vv 2) + tau3 (vv 0) (vv 2) (vv 4) +
-      tau3 (vv 0) (vv 4) (vv 5) + tau3 (vv 2) (vv 3) (vv 4) - (dTame 6 : ℝ) := by
-    rw [hunfold_taustar,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ]
-    simp only [add_zero, Finset.sum_range_zero, zero_add]
-    rw [split_0a, split_0b, split_2a, split_2b, split_4a, split_4b]
-    simp only [Nat.reduceAdd, hv6, hv7, hv8, hv9, hv10, cA01, cA02, cA04, cA12,
-      cA23, cA24, cA20, cA34, cA45, cA40, cA42, cA50, rho_rho_fun]
-    unfold tau3
-    ring
-  -- tau3 -> taum (HOL :3055-3061) with the edge/diagonal facts
-  have hd6 : (dTame 6 : ℝ) = 0.712 := by norm_num [dTame]
-  have hdj2ge : ∀ i : ℕ, (2 : ℝ) ≤ dist (vv i) (vv (i + 2)) := by
-    intro i
-    have hh := hdiag2 i
-    rw [cstab_eq_p22] at hh
-    linarith
-  have hdj2lt : ∀ i : ℕ, dist (vv i) (vv (i + 2)) < 4 := by
-    intro i
-    linarith [hdiag_le i]
-  have hd02ge : (2 : ℝ) ≤ dist (vv 0) (vv 2) := hdj2ge 0
-  have hd02lt : dist (vv 0) (vv 2) < 4 := hdj2lt 0
-  have hd24ge : (2 : ℝ) ≤ dist (vv 2) (vv 4) := hdj2ge 2
-  have hd24lt : dist (vv 2) (vv 4) < 4 := hdj2lt 2
-  have hd04ge : (2 : ℝ) ≤ dist (vv 0) (vv 4) := by
-    have hc4 := hdiag2 4
-    rw [cstab_eq_p22, show (4 : ℕ) + 2 = 6 from rfl, hv6, dist_comm] at hc4
-    linarith
-  have hd04lt : dist (vv 0) (vv 4) < 4 := by
-    have hlt4 := hdiag_le 4
-    rw [show (4 : ℕ) + 2 = 6 from rfl, hv6, dist_comm] at hlt4
-    linarith
-  have hedget1 : dist (vv 0) (vv 1) = 2 := hedge 0
-  have hedget2 : dist (vv 1) (vv 2) = 2 := hedge 1
-  have hedget3 : dist (vv 2) (vv 3) = 2 := hedge 2
-  have hedget4 : dist (vv 3) (vv 4) = 2 := hedge 3
-  have hedget5 : dist (vv 4) (vv 5) = 2 := hedge 4
-  have hedge5 : dist (vv 0) (vv 5) = 2 := by
-    have h := hedge 5
-    rw [show (5 : ℕ) + 1 = 6 from rfl, hv6] at h
-    rw [← dist_comm]
-    exact h
-  have ht3_1 : tau3 (vv 0) (vv 1) (vv 2) =
-      taum ‖vv 1‖ ‖vv 0‖ ‖vv 2‖ (dist (vv 0) (vv 2)) 2 2 := by
-    rw [tau3_taum_40 (vv 0) (vv 1) (vv 2) (hann 0) (hann 1) (hann 2)
-        hedget1.ge hd02ge hedget2.ge
-        (by rw [hedget1]; norm_num) hd02lt (by rw [hedget2]; norm_num),
-      hedget2, hedget1]
-    exact (taum_sym2 _ _ _ _ _ _).1
-  have ht3_2 : tau3 (vv 0) (vv 2) (vv 4) =
-      taum ‖vv 0‖ ‖vv 2‖ ‖vv 4‖ (dist (vv 2) (vv 4)) (dist (vv 0) (vv 4))
-        (dist (vv 0) (vv 2)) :=
-    tau3_taum_40 (vv 0) (vv 2) (vv 4) (hann 0) (hann 2) (hann 4)
-      hd02ge hd04ge hd24ge hd02lt hd04lt hd24lt
-  have ht3_3 : tau3 (vv 0) (vv 4) (vv 5) =
-      taum ‖vv 5‖ ‖vv 0‖ ‖vv 4‖ (dist (vv 0) (vv 4)) 2 2 := by
-    rw [tau3_taum_40 (vv 0) (vv 4) (vv 5) (hann 0) (hann 4) (hann 5)
-        hd04ge hedge5.ge hedget5.ge hd04lt
-        (by rw [hedge5]; norm_num) (by rw [hedget5]; norm_num),
-      hedget5, hedge5]
-    exact ((taum_sym2 _ _ _ _ _ _).2.trans (taum_sym2 _ _ _ _ _ _).1)
-  have ht3_4 : tau3 (vv 2) (vv 3) (vv 4) =
-      taum ‖vv 2‖ ‖vv 3‖ ‖vv 4‖ (dist (vv 3) (vv 4)) (dist (vv 2) (vv 4))
-        (dist (vv 2) (vv 3)) := by
-    rw [tau3_taum_40 (vv 2) (vv 3) (vv 4) (hann 2) (hann 3) (hann 4)
-        hedget3.ge hd24ge hedget4.ge (by rw [hedget3]; norm_num)
-        hd24lt (by rw [hedget4]; norm_num)]
-  have hres : (0 : ℝ) ≤ taustarV39
-      (mkUnadornedV39 6 (dTame 6) (csAdj 6 2 cstab) (csAdj 6 2 6)) vv := by
-    rw [key6, ht3_1, ht3_2, ht3_3, ht3_4]
-    linarith
-  exact (not_lt_of_ge hres) ht0
-
 
 /-- `dih_y` is invariant under swapping the 2nd/3rd (and 5th/6th) slots — the
 same dihedral edge with the other two vertices exchanged.  Local copy of the
@@ -5358,7 +4606,6 @@ private theorem la22_G_hasDerivAt (e1 e2 e3 x4 x5 x6 : ℝ)
   linear_combination hpoly
 
 
-
 private theorem la22_xrr_strictMonoOn (y2 y3 : ℝ) (hy2 : 0 < y2) (hy3 : 0 < y3)
     {q1 q2 : ℝ} (h1 : 0 < q1) (hlt : q1 < q2) : xrr y2 y3 q1 < xrr y2 y3 q2 := by
   have h2 : 0 < q2 := by linarith
@@ -5447,7 +4694,6 @@ private theorem la22_upsX_box (a b c : ℝ) (ha : 2 ≤ a) (ha' : a ≤ 2 * h0)
   · nlinarith
   · nlinarith
   · nlinarith
-
 
 
 private theorem la22_deltaY_continuous (y1 y2 y3 y5 y6 : ℝ) :
@@ -6003,21 +5249,6 @@ theorem LEMMA_6843920790_p22 (h : main_nonlinear_terminal_v11) (y1 y2 y3 y4 y5 y
 
 /-! ## Section M: the funlist case bank and the OCBICBY assembly -/
 
-/-- HOL `is_scs_4T3` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_4T3_p22 : isScsV39 scs4T3 := by
-  sorry
-
-/-- HOL `is_scs_4T4` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_4T4_p22 : isScsV39 scs4T4 := by
-  sorry
-
-/-- HOL `is_scs_4T5` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_4T5_p22 : isScsV39 scs4T5 := by
-  sorry
-
 /-- Numeric facts for the funlist case bank (decimal crutch via
 `sqrt8_flyspeck_p22`; this Mathlib's `norm_num` cannot order `√8` against
 decimals directly). -/
@@ -6095,21 +5326,6 @@ theorem is_scs_3T1_p22 : isScsV39 scs3T1 := by
     rw [hS]
     norm_num [Set.ncard_singleton]
 
-/-- HOL `is_scs_3T2` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_3T2_p22 : isScsV39 scs3T2 := by
-  sorry
-
-/-- HOL `is_scs_3T3` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_3T3_p22 : isScsV39 scs3T3 := by
-  sorry
-
-/-- HOL `is_scs_3T4` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_3T4_p22 : isScsV39 scs3T4 := by
-  sorry
-
 /-- HOL `is_scs_3T5`: direct `is_scs` verification of the `scs_3T5` funlist
 tables (`k = 3, d = 0.103`; slot `(0,1)` carries `2 * h0`, card set `{0}`;
 same generator-type caveat as `is_scs_3T1_p22`). -/
@@ -6163,16 +5379,6 @@ theorem is_scs_3T5_p22 : isScsV39 scs3T5 := by
       omega
     rw [hS]
     norm_num [Set.ncard_singleton]
-
-/-- HOL `is_scs_3T6` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_3T6_p22 : isScsV39 scs3T6' := by
-  sorry
-
-/-- HOL `is_scs_3T7` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_3T7_p22 : isScsV39 scs3T7 := by
-  sorry
 
 /-- HOL `is_scs_3M1`: direct `is_scs` verification of the `scs_3M1` funlist
 tables (`k = 3, d = 0.103`; slot `(0,1)` carries `2 * h0`, card set `{0}`).
@@ -6228,103 +5434,6 @@ theorem is_scs_3M1_p22 : isScsV39 scs3M1 := by
     rw [hS]
     norm_num [Set.ncard_singleton]
 
-/-- HOL `is_scs_5I3` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_5I3_p22 : isScsV39 scs5I3 := by
-  sorry
-
-/-- HOL `is_scs_4I3` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_4I3_p22 : isScsV39 scs4I3 := by
-  sorry
-
-/-- HOL `is_scs_5M1` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_5M1_p22 : isScsV39 scs5M1 := by
-  sorry
-
-/-- HOL `is_scs_5M2` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_5M2_p22 : isScsV39 scs5M2 := by
-  sorry
-
-/-- HOL `is_scs_4M1` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_4M1_p22 : isScsV39 scs4M1 := by
-  sorry
-
-/-- HOL `is_scs_4M2` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_4M2_p22 : isScsV39 scs4M2 := by
-  sorry
-
-/-- HOL `is_scs_4M3` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_4M3_p22 : isScsV39 scs4M3' := by
-  sorry
-
-/-- HOL `is_scs_4M4` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_4M4_p22 : isScsV39 scs4M4' := by
-  sorry
-
-/-- HOL `is_scs_4M5` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_4M5_p22 : isScsV39 scs4M5' := by
-  sorry
-
-/-- HOL `is_scs_4M6` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_4M6_p22 : isScsV39 scs4M6' := by
-  sorry
-
-/-- HOL `is_scs_4M7` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_4M7_p22 : isScsV39 scs4M7 := by
-  sorry
-
-/-- HOL `is_scs_4M8` (NEEDS the funlist evaluation + card kit of
-`is_scs_funlist_basic_p22`). -/
-theorem is_scs_4M8_p22 : isScsV39 scs4M8 := by
-  sorry
-
-/-- HOL `is_scs_examples`: the full 34-system registry bank. -/
-theorem is_scs_examples_p22 :
-    isScsV39 scs6I1 ∧
-    isScsV39 scs5I1 ∧
-    isScsV39 scs5I2 ∧
-    isScsV39 scs5I3 ∧
-    isScsV39 scs4I1 ∧
-    isScsV39 scs4I2 ∧
-    isScsV39 scs4I3 ∧
-    isScsV39 scs3I1 ∧
-    isScsV39 scs6T1 ∧
-    isScsV39 scs5T1 ∧
-    isScsV39 scs4T1 ∧
-    isScsV39 scs4T2 ∧
-    isScsV39 scs4T3 ∧
-    isScsV39 scs4T4 ∧
-    isScsV39 scs4T5 ∧
-    isScsV39 scs3T1 ∧
-    isScsV39 scs3T2 ∧
-    isScsV39 scs3T3 ∧
-    isScsV39 scs3T4 ∧
-    isScsV39 scs3T5 ∧
-    isScsV39 scs3T6' ∧
-    isScsV39 scs3T7 ∧
-    isScsV39 scs6M1 ∧
-    isScsV39 scs5M1 ∧
-    isScsV39 scs5M2 ∧
-    isScsV39 scs4M1 ∧
-    isScsV39 scs4M2 ∧
-    isScsV39 scs4M3' ∧
-    isScsV39 scs4M4' ∧
-    isScsV39 scs4M5' ∧
-    isScsV39 scs4M6' ∧
-    isScsV39 scs4M7 ∧
-    isScsV39 scs4M8 ∧
-    isScsV39 scs3M1 := by
-  exact ⟨is_scs_6I1_p22, is_scs_5I1_p22, is_scs_5I2_p22, is_scs_5I3_p22, is_scs_4I1_p22, is_scs_4I2_p22, is_scs_4I3_p22, is_scs_3I1_p22, is_scs_6T1_p22, is_scs_5T1_p22, is_scs_4T1_p22, is_scs_4T2_p22, is_scs_4T3_p22, is_scs_4T4_p22, is_scs_4T5_p22, is_scs_3T1_p22, is_scs_3T2_p22, is_scs_3T3_p22, is_scs_3T4_p22, is_scs_3T5_p22, is_scs_3T6_p22, is_scs_3T7_p22, is_scs_6M1_p22, is_scs_5M1_p22, is_scs_5M2_p22, is_scs_4M1_p22, is_scs_4M2_p22, is_scs_4M3_p22, is_scs_4M4_p22, is_scs_4M5_p22, is_scs_4M6_p22, is_scs_4M7_p22, is_scs_4M8_p22, is_scs_3M1_p22⟩
 /-- HOL `unadorned_examples`. -/
 theorem unadorned_examples_p22 :
     unadornedV39 scs6I1 ∧

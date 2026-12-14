@@ -18,7 +18,6 @@ namespace Kepler.Text
 -- refactor-c1a split marker: end of preamble, verbatim body follows
 
 
-
 open Kepler.Geom Set Classical MeasureTheory
 open scoped Pointwise
 
@@ -323,241 +322,6 @@ is *not* redeclared here (PA18's and PA21's statements differ, plan §6.1).) -/
 `Kepler.Text.PackingAuto18`（2026-09-21 骨架化：该块在两文件 verbatim 重复，
 导致 PA18 ⊕ PA25 无法共存于同一 import 环境，Assembly 脊柱需要二者）。 -/
 
-/-! ## FILL-ROUND STATUS (2026-09-28 wave: 155 -> 144 sorries)
-
-Filled this round (all self-contained, no unproved upstream dependencies):
-`MCELL3_CONVEX_HULL`, `MCELL4_CONVEX_HULL`, `MCELL3_EXTREME_CARD`,
-`MCELL4_CARD4`, `DIST_I_SUCI`, `s_leaf_collinear`, `LEAF_RANK_COLLINEAR`,
-`LEAF_RANK_AZIM_INJ`, `LEAF_RANK_AZIM_NZ`, `S_LEAF_SYM`, `NOT_COPLANAR_AFF_3`
-(+ private helpers `p25_collinear3_eq_dist`, `p25_take_cancel`,
-`p25_truncate_take`, `p25_null_conv3`, `p25_set4_dedup`, `p25_leaf_swap`).
-
-Remaining sorries, classified:
-  - 机械未填 (defs-level, doable next round): none identified beyond the above.
-  - 卡具名桥 / 上游未证引理 (named-bridge blockers):
-    `GAMMAX_NO_BETA` (needs Bump-lane `MCELL_BUMP_0`: betaBumpV1 = 0 for
-      k < 4 cells), `radius_le_circumradius(_all)` (needs PA2
-      `OAPVION2_concl`, itself unproved: radV-circumcenter bridge),
-      `S_LEAF_BOUNDED`/`S_LEAF_FINITE`/`MCELL_AVOID_LEAVES` (need the
-      leaf chord bound dist <= 2 * hl, i.e. the circumradius bridge),
-      `LEAF_RANK_REUHADY`/`c_4_azim_mcell_dih_y`/`real_model_sum_azim`
-      (need REUHADY / GRUTOTI lanes), `cc_4_*`/`CC_4_*`/`K3_*/K4_*`/
-      `NO_4CELL_IMP_K3`/`CC_CELL_*`/`LEAF_RANK4_*`/`cc_4_UL`/`CC_3_SUM_*`/
-      `LEAF_RANK_BIJ`/`MCELL_WEDGE_UNIQUE`/`MCELL_IN_WEDGE`/
-      `LEAF_RANKING_LEMMA`/`LEAF_RANK_PROPS`/`CELL_CLUSTER_ESTIMATE_*`/
-      `OXLZLEZ`-adjacent assembly (need PA18 `cc_uh_exists`/`cc_pe_exists`
-      and the wedge-uniqueness chain), `HL_IMP_BARV`/`AFF_DEP_COPLANAR`
-      (need full voronoi-face dimension theory),
-      `coplanar_delta_y`/`RADV_ETAY`/`ETA_Y_LEMMA(2)`——2026-10-13 四件已转真
-      （coplanar_delta_y 经 PA18 `delta_delta_x`+`POS_EQ_NOT_COPLANANR`+
-      `coplanar_eq_coplanar_alt` 全 rw 链；RADV_ETAY 经显式外心见证+Gram 行列式
-      `p25_radv_etay_core`；ETA_Y 双件经 `hl=radV∘setOfList`+`pow` 单调）,
-      `MCELL4_REPARAM` (permuted-prefix barV transfer),
-      （2026-10-12 更新：`ORDER_AZIM_SUM2Pi0` 已转真——azim 链算术
-      `AZIM_BASE_SHIFT_LE`+`azim_compl` 望远镜；`S_LEAF_IN_WEDGE_GE`/
-      `MCELL4_LEAF2`/`MCELL4_LEAF3`/`MCELL4_FI_EL`/`MCELL4_FI`/
-      `MCELL4_BARV_FI` 同波转真）,
-      `MCELL{2,3}_DIHX*`/`MCELL3_DOMAIN`/`MCELL4_*`-cell-structure cluster
-      (need the VX/cellParams characterization of edgeX/dihX).
-  - 卡外部锚 (certified banks / external anchors, skip):
-    `rad2XP25`/`ox3q1hP25`/`beta_bumpA_yP25` opaque defs; `GDRQXLGv3`,
-    `EDGE_LE_2RAD`, `RAD2_Y_SQRT8`, `TSKAJXY_3`, `JSPEVYT_EXPLICIT`,
-    `JSP_BOUNDS`, `leaf_CIHTIUM`, `real_model_*` bank (azim_c4, gamma_qu,
-    fhv2(2), gckb, ox3q1h_merge, gamma3f-cluster, quqy(2), ztg4, azim1,
-    gaz4/6/9, gamma_qx, g_qxd, gamma8/b, gamma10/11, azim2, pema/pemb,
-    txq, tew, 008, cell23(2), GAMMAX_008a/b, 3a/3b, gr, cell23_008),
-    `MCELL4_DOMAIN`, `real_model_azim_c4`, `CC_4_BETA_BUMP_EXPLICIT/0`,
-    `critical_weight*`, `CC_2_PROPS`, `MCELL2_CRITICAL_WEIGHT1`,
-    `MCELL3_CRITICAL_WEIGHT`, `MCELL3_008`, `real_model_008`,
-    `gamma4fgcy_POS`, `c2089`, `c1946`, `IXPOTPA/TXQTPVC/TEWNSCJ_MERGED`,
-    `CC_3_PROPS`, `WEDGE3_Y4`, `RAD_PI_IMP_WEDGE4`, `CELL_CLUSTER_N_LE_1`,
-    `PACKING_CHAPTER_MAIN_CONCLUSION` (TSKAJXY assembly merge),
-    `REUHADY` (PackingAuto24 lane).
-  - 疑似假陈述: none found this round (GAMMAX_NO_BETA is faithful to
-    OXLZLEZ3.hl:797; its proof needs the upstream MCELL_BUMP_0 lemma).
-
-FILL-ROUND STATUS r2 (2026-09-29 wave: 144 -> 137 sorries)
-
-Filled this round (7):
-  `PACKING_CHAPTER_MAIN_CONCLUSION` (the HOL Oxlzlez assembly goes through
-    VERBATIM: `RDWKARC_concl` + `OXLZLEZ` + pointwise `TSKAJXY` with the
-    `hnl` bank antecedent — PA21:1407's capstone IS `TSKAJXY_statement`
-    pointwise once the bank hypothesis is supplied; the "conclusion-surface
-    mismatch" in the r1 note was only the antecedent),
-  `GAMMAX_NO_BETA` (new import: `Kepler.Text.PackingAuto4` — `MCELL_BUMP_0`
-    was closed in PA4 wave2; `betaBumpV1`/`betaBump` are body-identical),
-  `S_LEAF_BOUNDED`/`S_LEAF_FINITE` (r1 said "circumradius bridge" — that
-    bridge now exists: PA2 `OAPVION2_concl` closed wave2; leaf chord bound
-    = 2 * radV via the circumcenter triangle, triple aff-independence via
-    `s_leaf_collinear` + private `p25_not_affdep3`),
-  `MCELL_AVOID_LEAVES` (HOL OXLZLEZ3.hl:1081 measure argument verbatim:
-    finite leaf planes + `NULLSET_AFF_2_1`),
-  `radius_le_circumradius(_all)` (same bridge; private
-    `p25_affdep4_coplanar` = forward half of `AFF_DEP_COPLANAR`).
-New helpers (all fully proved): `p25_not_affdep3`, `p25_mem_affSpan3`,
-  `p25_affdep4_coplanar`.
-Remaining blockers unchanged from the r1 lists above, except:
-  - `AFF_DEP_COPLANAR` backward (Coplanar + 4 distinct -> affineDependent)
-    is the ONLY open half; route: `AffineIndependent.card_le_card_of_subset_
-    affineSpan` (Mathlib FiniteDimensional.lean:252) with S.toFinset card 4
-    vs the Coplanar witness triple. `p25_affdep4_coplanar` is its forward
-    half and is done.
-
-FILL-ROUND STATUS r3 (2026-10-13 wave: 119 -> 116 sorries, MERGE-INEQ channel)
-  - `rad2XP25` stub re-pointed to `IneqClosureDefs.rad2X` (def-faithful,
-    statement unchanged; unlocks the rad2 disjunct refutation).
-  - `IXPOTPA_MERGED`/`TXQTPVC_MERGED` 转真（axiom 面标准三）: 消费 PA21
-    wave-2c 的 `mi_dih_gt_pi2`/`mi_lindihpi_lt_y`/`mi_lindihpi_gt_y`/
-    `mi_gamma3_x_gamma3f` (merge_ineq.hl:2761/2783/2825/4101) + 本文件
-    `p25_gamma23Full8X_yOfX_eq` 桥 + 数值臂 `c2089`/`c1946` + bank 投影
-    `proj_bank_IXPOTPA`/`proj_bank_TXQTPVC`。
-  - `TEWNSCJ_MERGED` 转真（SF-41 桥：PA3 `a_spine5`/`b_spine5` 重指向
-    sphere.hl:632/634 逐字体，见其 docstring）；其余 blocker 面不变。
-
-FILL-ROUND STATUS r4 (2026-10-13 wave: 116 -> 114, 楔形证书面/LEAF_S_LEAF 装配)
-  - `MCELL4_LEAF_S_LEAF` 转真（装配级，零新增记账行）: PA18 冻结版 `CFFONNL`
-    （真证，内部经规则⑤白名单流动 `pa18_ccCell_swap`/`ZWVCBMN`）以
-    `X := mcell4 V ul` 二分装配——等式支经 PA17 `AJRIPQN`+`CC_KE_34`/
-    `ZASUVOR`/`cc_uh_exists` 钉派单值 4，不等式支恰为其 `hne` 反得爆炸；
-    楔边证书 `HDTFNFZ`+`LEPJBDJ`(k=4) 内联 + 私件 `p25m_list4_eq`/
-    `p25m_card4_ne`。`S_LEAF_CARD2`/`LEAF_RANK_ONTO` 随之零在库欠件。
-  - `MCELL4_DOMAIN` 转真（装配级）: `CC_4_PROPS` 十二合取全数消费，delta
-    合取与 `coplanar_delta_y` 逐字同形直接实例化；记账件 `CC_4_PROPS`
-    （上游 PA18 `MCELL4_EDGE_FIRST`/`STEM_EDGEX` edge-rigidity kit 未落地）
-    与 `GDRQXLGv3`（radV² 桥）消费面在案，本体不动。
-
-FILL-ROUND STATUS r5 (2026-10-13 wave: 114 -> 111, GDRQXLGv3 解析桥 + rad2 双件)
-  - `GDRQXLGv3` 转真（M4 车道判词兑现：OAPVION2+代数，独立可装、不依赖
-    edge-rigidity GIANT）: `¬Coplanar` 经 `p25g_affdep4_coplanar` 给
-    `¬affineDependent`；Cayley–Menger 行列式 `deltaX > 0` 经 PA18
-    `POS_EQ_NOT_COPLANANR`+`delta_delta_x`；Gram 矩阵（差向量内积组）行列式
-    Δ>0，显式 Cramer 见证 q = (t₁•e₁+t₂•e₂+t₃•e₃)+ᵥv₀（tᵢ=nᵢ/2Δ）经
-    `OAPVION3_concl` 认定 circumcenter、`OAPVION2_concl` 取
-    `radV = dist q v₀`；平方后由多项式恒等式 `deltaX = 4Δ`、
-    `rhoX = 4·Σgᵢ·nᵢ`（纯 ring）收口——与 `p25_radv_etay_core` 三点
-    Heron 版同构，自身零债。
-  - 新私件两枚（全零债）: `p25g_mem_affSpan3`/`p25g_affdep4_coplanar`
-    （`p25_mem_affSpan3`/`p25_affdep4_coplanar` 的内联副本——原件定义在
-    本文件后段，Lean 无前向引用；主体逐字未动）。
-  - `MCELL4_DOMAIN` 对 `GDRQXLGv3` 的消费随本体升真（rad2_y 支出账，
-    消费处代码一字未动）；`CC_4_PROPS` 记账仍在账（上游 edge-rigidity
-    kit 未动）。本波零新增记账行。
-  - `EDGE_LE_2RAD` 转真（纯代数零债）: RHUFIIB 型多项式恒等式
-    `rhoX·upsX = chi_x² + 4·deltaX·x4x5x6`（chi_x = sphere.hl:142 逐字，
-    纯 ring 展开）+ 面半弦 `4x5x6 − upsX = (x5+x6−x4)²`（Heron 面式纯
-    ring）+ 面外接圆不等式 `x4x5x6/upsX ≤ rhoX/(4·deltaX)`（div_le_div_iff₀
-    交叉相乘）——即 HOL OXLZLEZ3.hl:599 的 `4·eta_x² ≤ 4·rad2_x` 通往
-    `x4 ≤ 4·rad2_x` 的代数直达线。
-  - `RAD2_Y_SQRT8` 转真（零债）: `deltaY`/`rad2YP25` 定义性展开 + `(√8)² = 8`
-    （`Real.mul_self_sqrt`）+ `UPS_X8_POS`（本文件真件）直接消费
-    `EDGE_LE_2RAD`——WEDGE3_Y4 的 rad2 支自此就绪。
-  - 本地预算: `GDRQXLGv3` 单件声明级 `set_option maxHeartbeats 25000000 in`
-    （六变量 degree-4 ring 核 ×5 + field_simp ×3 超出文件级 5M；
-    陈述与签名一字未动）。
-
-FILL-ROUND STATUS r6 (2026-10-13 wave: 100 -> 97, 楔形 3-cell 面三连)
-  - `NO_4CELL_IMP_K3` 装配级转真（HOL OXLZLEZ3.hl:3705 同构）: `k = 4` 反证
-    经 `K4_CC_WI_ALT`/`K4_CC_WIM`（胞入楔）+ PA18 `STEM_EDGEX`（茎边入胞
-    edgeX）+ `cc_uh`/`ccCell` 定义改写撞 `hno4`；`k = 3` 双胞入楔取
-    `K3_CC_WI_ALT`/`K3_CC_WIM_ALT`（b-侧指标经 `F_SUC_PRE` 周期回卷）；互异
-    取 PA18 `FUEIMOV_3`（首两点相等 ⟹ 共线撞 `hnc`）。债面 = PA18
-    `K3/K4` 家族 + `STEM_EDGEX` + `FUEIMOV_3`（leaf_cell edge-rigidity kit，
-    PA18 车道在案）。既有消费面 `p25m_cc3_wit`/`p25m_cc3_wit_b` 随本体升真。
-  - `WEDGE3_Y4` 装配级转真（HOL OXLZLEZ3.hl:4388 同构；dih 支收官）:
-    三分 witness——`pi ≤ azim` 与 `2√2 < d` 两枝取 `√8`（delta 支 =
-    `proj_bank_FWGKMBZ`；dih 支 = 新 dih 单调 kit + `DIHV_EQ_DIH_Y_4PT_B` +
-    `DIHV_LE_AZIM`；`delta_y(d) ≥ 0` 由 `DELTA_Y_POS_4POINTS_B` 无条件给出；
-    rad2 支 = `RAD2_Y_SQRT8`），末枝（`azim < pi ∧ d ≤ 2√2`）取 `d` 本身，
-    rad2 ≥ 2 经 `coplanar_delta_y` + `GDRQXLGv3` + `RAD_PI_IMP_WEDGE4`
-    反证撞 `hno4`。债面 = `RAD_PI_IMP_WEDGE4`（本文件在案）。
-  - 新 dih 单调 kit 七枚（全零债，真证）: `p25w_atn2_eq_arctan`（atn2 右半
-    平面分支消解）、`p25w_delta_inv`（判别式不变量 `P² + 4x1·Δ = const`，
-    纯 ring）、`p25w_dX4_sub`/`p25w_dX_mid`（仿射差 + 中点恒等式，纯
-    ring）、`p25w_ratio_le`（比值比较，正分子支 `abs_le_of_sq_le_sq'`）、
-    `p25w_dihXf_mono_x4`/`p25w_dihY_mono_y4`——即 HOL
-    `Tame_inequalities.DIH_X_MONO_LT_4` + `dih_y_mono`（CUXVZOZ.hl:3206）的
-    本文件解析版（纯代数，无微积分），可供 TSKAJXY 侧单调需求复用。
-  - `CC_3_PROPS` 装配级转真（HOL OXLZLEZ3.hl:5908 同构，三十三合取全数）:
-    `NO_4CELL_IMP_K3` 分派 + `WEDGE3_Y4` 收口 + `LEAF_RANK_REUHADY`
-    （azim 塌缩，在案 sorried）+ 真件 `LEAF_DOMAIN`/`CC_CELL_NOT_NULLSET`/
-    `ZASUVOR`/`BumpP4.MCELL_BUMP_0`（k = 3 胞 bump 归零）+ `cc_uh_exists`
-    见证。债面 = 上述两件 + `LEAF_RANK_REUHADY`。
-  - 既有件搬移（陈述逐字未动，字节级一致）: `EDGE_LE_2RAD`/`RAD2_Y_SQRT8`
-    自 Backfill 段上移至 `WEDGE3_Y4` 之前（Lean 无前向引用；消费面
-    `MCELL4_DOMAIN` 等不受影响）。
-  - 新雷区沉淀: ① 本 Mathlib 快照改名族——`le_or_lt`→`le_or_gt`、
-    `lt_or_le`→`lt_or_ge`、`div_le_div_iff`→`div_le_div_iff₀`（带 0< 参数）、
-    `div_le_div_right` 已消失、`sq_neg`→`neg_sq`、`push_neg` deprecated；
-    ② `rw [L (by tac)]` 内嵌 by-块在 pattern-metavariable 未解时即报
-    unsolved goals——提为前置 have；③ tactic 参数内 `_` 占位不与目标联解；
-    ④ 跨行 term-`by` 块（续行缩进低于 by 所在列）解析断裂；⑤
-    `GBEWYFX`（`l[i]!` 记法陈述）在 getD-归一上下文中应用会 whnf 爆心跳
-    （10M 不够）——改用 `LEAF_DOMAIN` 首合取支（同为 ¬Collinear3）；
-    ⑥ `Collinear3` 为 def，set-重写前须 `show Collinear ℝ ({...})`；
-    ⑦ 全量 `simp [elV]` 换自备 rfl 三引理 `simp only [eV0, eV1, eV2]`。
-
-FILL-ROUND STATUS r8 (2026-10-13 收官波: 90 -> 89, RAD_PI_IMP_WEDGE4 转真):
-  - `RAD_PI_IMP_WEDGE4` 转真（探针车道 P4rpi 全程验证后移植，~420 行 kit）：
-    非共面支 = 维数夹逼（`Coplanar` 第 4 点入 `{u0,u1,w1}` 平面向量 span，
-    `azim_frame_spec` 极坐标 + `Real.sin_eq_zero_iff` + 值域夹逼收口
-    azim ∈ {0,π}，mirror-of-Planarity 私件）；楔包含支 = `affGe` 2-2 ⊆
-    `wedgeGe`（LocalAuto5 `WEDGE_GE_EQ_AFF_GE` ⊆ 方向移植，mirror-of-
-    LocalAuto5，闭包不含 LocalAuto5 故本件重述）；barV 支 = `leaf V [u0,u1,f i]`
-    的 `barV V 2` 子表下降 + 四元表 voronoi 面 = 外心单点（正交唯一性 +
-    `vectorSpan = ⊤` + `affDim` 单点收口，`CIRCUMCENTER_IN_VORONOI_SET`
-    供非空）；零测 = `ZWVCBMN`；edgeX = `BumpP4.MCELL4_EDGE`。
-    `NOT_COPLANAR_AFF_3`/`LEAF_RANK_LEAF` 上移至 kit 之前（无前向引用）。
-    消费的具名记账兄弟：无新增（`MCELL4_CONVEX_HULL`/`ZWVCBMN`/
-    `BumpP4.MCELL4_EDGE`/`CONVEX_HULL_4_SUBSET_AFF_GE_2_2` 均为在库真叶）。
-  - `critical_weight_wtcount6_y` 二次止损维持记账（CARD_INSERT_INTER 六步
-    剥离 kit 已在探针车道 P4rpi 成型至最后 `split_ifs` 对齐：15 对互异事实、
-    `p25rpi_critEdge_mem`/`p25rpi_critEdge_count` 全部走通，唯 final
-    numerical-goal 的 finisher（rfl/omega/decide/norm_num/simp）全部意外
-    失败待查——纯 ℕ 数值等式全部 tactic 失败为本次新雷区候选；
-    接续点 = 探针文件 /tmp/p4rpi/lean/Kepler/Text/P4rpiProbe.lean）。
-
-FILL-ROUND STATUS r9 (2026-10-16 wave: 87 -> 86, critical_weight_wtcount6_y 转真):
-  - `critical_weight_wtcount6_y` 转真（finisher 落地，P4rpiMini2 配方在克隆
-    /tmp/p4rpi 全程验证后移植）：新私件 `p25rpi_mem4`/`p25rpi_sub4`/
-    `p25rpi_mem6`/`p25rpi_wtcount6_core` 六步 `CARD_INSERT_INTER` 剥离，
-    ∉-合取项走 `simp only [nK, not_false_iff, and_true]`（`rw [nK]` 撞 False
-    陷阱），末尾 `unfold wtcount6Y wtcount3Y; split_ifs <;> omega` 收口；
-    六边链 ∩ 临界边集的集合等式由 16 分支枚举（对角支 `absurd rfl hpq`，
-    其余 `simp [Set.pair_eq_pair_iff, hu01..hu34]`；纯 rfl-梯子撞 subst
-    方向不定——新雷区候选）。
-  - r8 雷区「0+1+1+1+1+1+1 = 1+1+1+(1+1+1) 双侧为 6 却 rfl/omega/decide/
-    norm_num 全拒（疑卡死 mvar）」破解 = `congrArg` 绕开：`criticalWeight`
-    先 rfl-化为 `1 / ((criticalEdgeX …).ncard : ℝ)`，`rw` 集合等式后把
-    `ncard = wtcount6Y` 等式整只推过 `Nat.cast`——分式两侧的 ℕ 求和从不
-    展开，卡死 mvar 的数值 finisher 根本不被调用。
-  - 消费的具名记账兄弟：无新增（`CC_4_PROPS`/`LEAF_DOMAIN`/
-    `LEAF_RANK_SUC_INJ`/`critical_edgeX_critical_edge_y`/`BumpP4.MCELL4_EDGE`
-    均为在库件；`GG_MCELL_QUARTER` 的 hgw 消费位自动升零债）。
-    剩余裸 sorry = 86（计数口径：行首裸 `sorry`）。
-
-FILL-ROUND STATUS r7 (2026-10-13 wave: 97 -> 90, M4 车道批量装配·骨架式预消费)
-  - 装配链 7 件转真（`cc_4_cc_ke4`→`cc_4_UL`→`CC_4_PROPS`→`cc_4_cc_cell`/
-    `c_4_azim_mcell_dih_y`/`real_model_azim_c4`/`GG_MCELL_QUARTER`），全部
-    骨架式预消费：消费的具名记账兄弟 = PA18 `MCELL4_EDGE_FIRST`（E8 车道在
-    攻，落地时 `cc_4_cc_ke4`/`cc_4_UL`/`CC_4_PROPS`/`cc_4_cc_cell` 自动升零债）+
-    本文件 `K3_CC_WI_ALT`/`MCELL4_FULL_WEDGE`/`K4_CC_WI_ALT`/
-    `CC_CELL_WEDGE_MATCH_UH`/`MCELL4_GG`/`MCELL4_AZIM_LT_PI`/`LEAF_RANK_REUHADY`
-    /`critical_weight_wtcount6_y`/`CC_4_BETA_BUMP_0`（兄弟翻转各自自动升零债）。
-  - 关键新私件 `p25m_coplanar_hull_null`（零债）：Coplanar t → hull Haar 零测
-    （affineSpan_le_of_subset_coe + addHaar_affineSubspace），CC_4_PROPS 的
-    ¬Coplanar 合取由 `mcell4` 空支+零测反推。
-  - 装配级技巧沉淀：`MCELL4_EDGE_FIRST` 见证表 getD 槽与目标 `elV` 槽不
-    定义等价（vl 不透明）——所有 hnc/hr/hw 类前提先 `simp only [elV, ← hv0,
-    ← hv1]` 改写再 exact；`f (i % n)` 必须带括号（`f i % n` 解析为 `(f i) % n`
-    爆 HMod V3 ℕ）；bank 盒约束的 y5/y6 与 `MCELL4_DOMAIN` 合取序错位
-    （y5=d(u1,f(i+1)) 在合取 11-12 而非 9-10）。
-  - `RAD_PI_IMP_WEDGE4` 两波不下 2-strike 止损（本件 docstring 记账）：楔
-    包含支与非共面支各卡一件闭包外 kit（LocalAuto5 的 WEDGE_GE_EQ_AFF_GE /
-    Planarity 的 zOf 私件），五条支线侦察已走通、路线图写入 docstring。
-  - `critical_weight_wtcount6_y` 一波止损（六边剥离计数需 15 对两两互异 +
-    符号 if 对齐，预算不济；`GG_MCELL_QUARTER` 已按预消费模式吃其记账位）。
-
--/
 
 /-! ## DEFINITIONS -/
 
@@ -644,27 +408,6 @@ theorem CARD_INSERT_INTER {α : Type*} (a : α) (A B : Set α) (hB : B.Finite) :
       · rintro ⟨hx, hxB⟩
         exact ⟨Or.inr hx, hxB⟩
     rw [hset, if_neg h1]
-
-/-- HOL `CARD_INSERT_INTER_ALT`. -/
-theorem CARD_INSERT_INTER_ALT {α : Type*} (a : α) (A B : Set α) (hB : B.Finite) :
-    Set.ncard ((insert a A) ∩ B) =
-      (if a ∈ B ∧ a ∉ A then 1 else 0) + Set.ncard (A ∩ B) := by
-  rw [CARD_INSERT_INTER a A B hB]
-  split_ifs with h
-  · omega
-  · push Not at h
-    omega
-
-/-- HOL `NUMSEG_LT`: `0..(r-1) = {i | i < r}` for `r ≠ 0`. -/
-theorem NUMSEG_LT (r : ℕ) (hr : r ≠ 0) :
-    (Finset.Icc 0 (r - 1) : Set ℕ) = {i | i < r} := by
-  ext i
-  simp only [Set.mem_setOf_eq, Finset.coe_Icc]
-  constructor
-  · rintro ⟨-, hi⟩
-    omega
-  · intro hi
-    exact ⟨Nat.zero_le _, by omega⟩
 
 /-- HOL `CARD4_IN_PAIRS`: a 4-element set written over a common pair fixes
 the complementary pair. -/
@@ -833,32 +576,6 @@ theorem CARD4_IN_PAIRS {α : Type*} (a b c d e f : α)
       · exact Or.inl (hq.trans hfd)
       · exact Or.inr (hq.trans hfd)
 
-/-- HOL `initial_sublist_cons` (generic in the source; instantiated at `V3`
-to reuse PackingAuto2's `initialSublist`). -/
-theorem initial_sublist_cons (a b : V3) (x y : List V3) :
-    initialSublist (a :: x) (b :: y) ↔ a = b ∧ initialSublist x y := by
-  constructor
-  · rintro ⟨zl, hzl⟩
-    injection hzl with h1 h2
-    exact ⟨h1.symm, zl, h2⟩
-  · rintro ⟨hab, zl, hzl⟩
-    subst hab
-    exact ⟨zl, by rw [hzl]; simp [List.cons_append]⟩
-/-- HOL `COPLANAR_CONVEX_HULL_COPLANAR`. -/
-theorem COPLANAR_CONVEX_HULL_COPLANAR (s : Set V3) :
-    Coplanar (convexHull ℝ s) ↔ Coplanar s := by
-  constructor
-  · rintro ⟨u, v, w, hsub⟩
-    exact ⟨u, v, w, Set.Subset.trans (subset_convexHull ℝ s) hsub⟩
-  · intro h
-    obtain ⟨u, v, w, hsub⟩ := h
-    refine ⟨u, v, w, ?_⟩
-    intro x hx
-    have h1' : x ∈ (affineSpan ℝ s : Set V3) := convexHull_subset_affineSpan (s := s) hx
-    have h2' : (affineSpan ℝ s : AffineSubspace ℝ V3) ≤
-        affineSpan ℝ ({u, v, w} : Set V3) := affineSpan_le.mpr hsub
-    exact SetLike.mem_coe.mpr (h2' h1')
-
 /-- HOL `BARV3_SET_OF_LIST4`. -/
 theorem BARV3_SET_OF_LIST4 (V : Set V3) (ul : List V3) (hp : Packing V)
     (hb : barV V 3 ul) :
@@ -993,29 +710,6 @@ theorem MOD_INJ1_ALT_p25 {k n : ℕ} (hn : n ≠ 0) (hk : k < n) (hk0 : k ≠ 0)
   have hle : n ≤ k := Nat.le_of_dvd (by omega) hdvd
   omega
 
-/-- HOL `MOD_PERIOD_BOUNDED_ALT`. -/
-theorem MOD_PERIOD_BOUNDED_ALT {k n : ℕ} (hn : n ≠ 0) (hk : k ≠ 0)
-    (x : ℕ) (h : (x + k) % n = x % n) : n ≤ k := by
-  by_contra hc
-  have hlt : k < n := by omega
-  exact MOD_INJ1_ALT_p25 hn hlt hk x h.symm
-
-/-- HOL `MOD_REFL_ALT` (`MOD_MULT` at `m, 1` after `MULT_CLAUSES`). -/
-theorem MOD_REFL_ALT (m : ℕ) : m % 1 = 0 := Nat.mod_one m
-
-/-- HOL `periodic_o`. -/
-theorem periodic_o {α β : Type*} (g : α → β) {f : ℕ → α} {n : ℕ}
-    (h : periodic f n) : periodic (g ∘ f) n := fun i => congrArg g (h i)
-
-/-- HOL `periodic_shift`. -/
-theorem periodic_shift {α : Type*} (k : ℕ) {f : ℕ → α} {n : ℕ}
-    (h : periodic f n) : periodic (fun i => f (i + k)) n := by
-  intro i
-  show f (i + n + k) = f (i + k)
-  have h2 : i + n + k = i + k + n := by omega
-  rw [h2]
-  exact h (i + k)
-
 /-- Helper: periodicity iterated `k` times. -/
 private theorem p25_periodic_mul {α : Type*} {f : ℕ → α} {n : ℕ} (h : periodic f n)
     (k i : ℕ) : f (i + n * k) = f i := by
@@ -1073,14 +767,6 @@ theorem F_DEMOD {α : Type*} {f : ℕ → α} {n : ℕ} (h : periodic f n) (hn :
   refine ⟨p25_f_mod h i, ?_⟩
   have h1 := Nat.mod_add_div i n
   have e : i + 1 = i % n + 1 + n * (i / n) := by omega
-  rw [e, p25_periodic_mul h]
-
-/-- HOL `FM_DEMOD`. -/
-theorem FM_DEMOD {α : Type*} {f : ℕ → α} {n : ℕ} (h : periodic f n) (hn : 1 < n)
-    (i : ℕ) : f (i % n) = f i ∧ f (i % n + n - 1) = f (i + n - 1) := by
-  refine ⟨p25_f_mod h i, ?_⟩
-  have h1 := Nat.mod_add_div i n
-  have e : i + n - 1 = i % n + n - 1 + n * (i / n) := by omega
   rw [e, p25_periodic_mul h]
 
 private theorem p25_finrank_span_pair_le_two (a b : V3) :
@@ -2594,11 +2280,6 @@ theorem S_LEAF_SYM (V : Set V3) (u0 u1 : V3) (hp : Packing V) (hs : saturated V)
     · exact Or.inr hc
     · exact Or.inl hc
 
-/-- HOL `S_LEAF_TRUNCATE`. -/
-theorem S_LEAF_TRUNCATE (V : Set V3) (ul : List V3) :
-    s_leaf V ul = s_leaf V [elV ul 0, elV ul 1] := by
-  simp [s_leaf, elV]
-
 /-- HOL `MCELL_AVOID_LEAVES`.  Proof (HOL OXLZLEZ3.hl:1081): otherwise `X`
 is covered by the finitely many leaf planes `aff_ge {u0,u1} {u}` (`s_leaf`
 is finite by `S_LEAF_FINITE`, and each is null by `NULLSET_AFF_2_1`), so
@@ -3158,40 +2839,6 @@ theorem LEAF_RANK_REUHADY (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
   exact REUHADY V (elV ul 0) (elV ul 1) (f i) (f (i + 1)) hs hp (hleaf i)
     (hleaf (i + 1)) hvne
 
-/-- HOL `LEAF_RANK_BIJ`. -/
-theorem LEAF_RANK_BIJ (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V ul) n) (h0 : elV ul 0 ∈ V) (h1 : elV ul 1 ∈ V)
-    (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hr : leaf_rank V ul w0 n f) :
-    Set.BijOn Prod.snd
-      {p : ℕ × Set V3 | p.1 < n ∧ mcellSet V p.2 ∧
-        {elV ul 0, elV ul 1} ∈ edgeX V p.2 ∧
-        p.2 ⊆ wedgeGe (elV ul 0) (elV ul 1) (f p.1) (f (p.1 + 1))}
-      {X | mcellSet V X ∧ {elV ul 0, elV ul 1} ∈ edgeX V X} := by
-  classical
-  have _ := h0
-  have _ := h1
-  -- the stem edge forces a non-null cell (`VX` is empty on null cells)
-  have hnotnull : ∀ (Y : Set V3), {elV ul 0, elV ul 1} ∈ edgeX V Y → ¬ nullSet Y := by
-    intro Y hY hnull
-    obtain ⟨a, b, -, ha, -, -⟩ := hY
-    rw [VX, if_pos hnull] at ha
-    exact ha
-  refine ⟨?_, ?_, ?_⟩
-  · rintro ⟨i, Y⟩ ⟨-, hYset, hYedge, -⟩
-    exact ⟨hYset, hYedge⟩
-  · rintro ⟨i, Y⟩ ⟨hi, hYset, hYedge, hYw⟩ ⟨j, Z⟩ ⟨hj, hZset, hZedge, hZw⟩ hYZ
-    have hYZ' : Y = Z := hYZ
-    rw [hYZ'] at hYset hYedge hYw
-    have hij : i = j := MCELL_WEDGE_UNIQUE V ul w0 n f Z hp hs hsize hnc hr hZset
-      (hnotnull Z hZedge) hZedge i j hi hj hYw hZw
-    rw [hij, hYZ']
-  · rintro X ⟨hXset, hXedge⟩
-    have hXnn : ¬ nullSet X := hnotnull X hXedge
-    obtain ⟨i, hi, hWi⟩ :=
-      MCELL_IN_WEDGE V ul w0 n f X hn hp hs hsize hnc hr hXset hXnn hXedge
-    exact ⟨(i, X), ⟨hi, hXset, hXedge, hWi⟩, rfl⟩
-
 /-- HOL `LEAF_RANK_GG_SUM`: the per-wedge gg sums telescope to the full
 edge sum over all cells carrying the stem edge. -/
 theorem LEAF_RANK_GG_SUM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
@@ -3532,101 +3179,6 @@ theorem MCELL3_CONVEX_HULL (V : Set V3) (ul : List V3) (hp : Packing V)
         rw [if_neg hlt]
       rw [heq] at hn
       exact absurd measure_empty hn
-
-/-- HOL `MCELL3_EXTREME_CARD`.  Proof: by `MCELL3_CONVEX_HULL` the cell is
-the hull of the four points; a repeated point would collapse the set onto a
-3-element subset, whose hull is null (`p25_null_conv3`). -/
-theorem MCELL3_EXTREME_CARD (V : Set V3) (ul : List V3) (hp : Packing V)
-    (hs : saturated V) (hb : barV V 3 ul)
-    (hn : ¬ nullSet (mcell3 V ul)) :
-    Set.ncard ({elV ul 0, elV ul 1, elV ul 2, mxi V ul} : Set V3) = 4 := by
-  have hcv := MCELL3_CONVEX_HULL V ul hp hs hb hn
-  by_contra hcon
-  refine hn ?_
-  rw [hcv]
-  rcases p25_set4_dedup hcon with hsub | hsub | hsub | hsub
-  · exact measure_mono_null (convexHull_mono hsub) (p25_null_conv3 _ _ _)
-  · exact measure_mono_null (convexHull_mono hsub) (p25_null_conv3 _ _ _)
-  · exact measure_mono_null (convexHull_mono hsub) (p25_null_conv3 _ _ _)
-  · exact measure_mono_null (convexHull_mono hsub) (p25_null_conv3 _ _ _)
-
-/-- HOL `MCELL3_DIHX`. -/
-theorem MCELL3_DIHX (V : Set V3) (X : Set V3) (ul : List V3) (hs : saturated V)
-    (hp : Packing V) (hb : barV V 3 ul) (hX : X = mcell3 V ul)
-    (he : {elV ul 0, elV ul 1} ∈ edgeX V X) (hn : ¬ nullSet X) :
-    dihX V X (elV ul 0, elV ul 1) =
-      dihV (elV ul 0) (elV ul 1) (elV ul 2) (mxi V ul) := by
-  -- HOL OXLZLEZ3.hl:1645 镜像：dihX 在 k = 3 支读出 cellParamsD 见证表的
-  -- dihu3；见证表经 MCELL_PARAM_D_UL（内含 AJRIPQN 唯一性）复现同一胞且共享
-  -- ul 茎，于是两侧极点四元组凸包相等、非共面 + CARD4_IN_PAIRS 刚性配对，
-  -- DIHV_SYM_2 收掉换位支（同 MCELL3_DIHX_POS 的 cellParamsD 开局）。
-  subst hX
-  have hlen : ul.length = 4 := hb.1
-  have hini : initialSublist [elV ul 0, elV ul 1] ul := INITIAL_SUBLIST_2 ul hlen
-  have hq1 : (cellParamsD V (mcell3 V ul) [elV ul 0, elV ul 1]).1 = 3 :=
-    MCELL_CELL_PARAMETERS_D_EXIST V ul [elV ul 0, elV ul 1] 3 (mcell3 V ul)
-      (by norm_num) hp hs (BumpP4.MCELL3 V ul) hb hini hn
-  rw [dihX, if_neg hn]
-  simp only [hq1, if_true, dihu3]
-  -- the cellParamsD witness reproduces the same cell with the same stem
-  obtain ⟨hXw, hbw, hisw⟩ := MCELL_PARAM_D_UL V ul [elV ul 0, elV ul 1]
-    (cellParamsD V (mcell3 V ul) [elV ul 0, elV ul 1]).2 (mcell3 V ul) 3
-    (by norm_num) hp hs (BumpP4.MCELL3 V ul) hb hn hini rfl
-  generalize hw : (cellParamsD V (mcell3 V ul) [elV ul 0, elV ul 1]).2 = w
-  rw [hw] at hXw hbw hisw
-  have hn' : ¬ nullSet (mcell3 V w) := by
-    rw [BumpP4.MCELL3, ← hXw]
-    exact hn
-  -- stem entries of the witness coincide with the ul stem
-  obtain ⟨yl, hyl⟩ := hisw
-  have e0 : elV w 0 = elV ul 0 := by rw [hyl]; simp [elV]
-  have e1 : elV w 1 = elV ul 1 := by rw [hyl]; simp [elV]
-  -- both cells are hulls of their extreme quadruples over the common stem
-  have hcvw := MCELL3_CONVEX_HULL V w hp hs hbw hn'
-  have hvul := MCELL3_CONVEX_HULL V ul hp hs hb hn
-  rw [e0, e1] at hcvw
-  have hcal : convexHull ℝ ({elV ul 0, elV ul 1, elV w 2, mxi V w} : Set V3)
-      = convexHull ℝ ({elV ul 0, elV ul 1, elV ul 2, mxi V ul} : Set V3) := by
-    rw [← hcvw, ← hvul, hXw, BumpP4.MCELL3]
-  -- affineness of both quadruples from non-nullity (coplanar hulls are null)
-  have hnullhull : ∀ S : Set V3, Coplanar S → nullSet (convexHull ℝ S) := by
-    intro S hcp
-    obtain ⟨a, b, c, hsub⟩ := hcp
-    exact measure_mono_null (convexHull_min hsub (AffineSubspace.convex _))
-      (Measure.addHaar_affineSubspace volume (affineSpan ℝ ({a, b, c} : Set V3))
-        (p25_affineSpan_three_ne_top a b c))
-  have haffw : ¬ affineDependent ({elV ul 0, elV ul 1, elV w 2, mxi V w} : Set V3) := by
-    intro haff
-    refine hn' ?_
-    rw [hcvw]
-    exact hnullhull _ (p25g_affdep4_coplanar haff)
-  have haffu : ¬ affineDependent ({elV ul 0, elV ul 1, elV ul 2, mxi V ul} : Set V3) := by
-    intro haff
-    refine hn ?_
-    rw [hvul]
-    exact hnullhull _ (p25g_affdep4_coplanar haff)
-  have hseteq := (CONVEX_HULL_EQ_EQ_SET_EQ _ _ haffw haffu).mp hcal
-  -- pair rigidity of the off-stem extremes
-  have hcardw : Set.ncard ({elV ul 0, elV ul 1, elV w 2, mxi V w} : Set V3) = 4 := by
-    have h4 := MCELL3_EXTREME_CARD V w hp hs hbw hn'
-    rwa [e0, e1] at h4
-  have hcardu : Set.ncard ({elV ul 0, elV ul 1, elV ul 2, mxi V ul} : Set V3) = 4 :=
-    MCELL3_EXTREME_CARD V ul hp hs hb hn
-  have hsol4 : ∀ (x0 x1 x2 x3 : V3), ({x0, x1, x2, x3} : Set V3)
-      = setOfList [x0, x1, x2, x3] := by
-    intro x0 x1 x2 x3
-    apply Set.ext (fun t => ?_)
-    simp [setOfList]
-  have hset' : setOfList [elV ul 0, elV ul 1, elV w 2, mxi V w]
-      = setOfList [elV ul 0, elV ul 1, elV ul 2, mxi V ul] := by
-    rw [← hsol4, ← hsol4]
-    exact hseteq
-  rw [e0, e1]
-  rcases LENGTH4_SET2 hcardw hset' with hev | hev
-  · rw [← hev.1, ← hev.2]
-    rfl
-  · rw [hev.1, hev.2]
-    exact DIHV_SYM_2 _ _ _ _
 
 /-- HOL `MCELL3_DIHX_POS`. -/
 theorem MCELL3_DIHX_POS (V : Set V3) (X : Set V3) (ul : List V3) (hs : saturated V)
@@ -5097,21 +4649,6 @@ private theorem p25r_idxMap_lt (ul vl : List V3) (hul : ul.length = 4)
   rw [hmap]
   simpa [hvl] using hlt
 
-private theorem p25r_idxMapInv_lt (ul vl : List V3) (hul : ul.length = 4)
-    (hvl : vl.length = 4) (hset : setOfList ul = setOfList vl)
-    {j : ℕ} (hj : j < 4) : p25r_idxMapInv ul vl j < 4 := by
-  have hmem : vl.getD j 0 ∈ ul := by
-    have h1 : vl.getD j 0 ∈ setOfList ul := by
-      rw [hset]
-      exact p25r_getD_mem (by rw [hvl]; exact hj)
-    exact h1
-  have hlt : ul.idxOf (vl.getD j 0) < ul.length := List.idxOf_lt_length_iff.mpr hmem
-  have hmap : p25r_idxMapInv ul vl j = ul.idxOf (vl.getD j 0) := by
-    unfold p25r_idxMapInv
-    rw [if_pos hj]
-  rw [hmap]
-  simpa [hul] using hlt
-
 private theorem p25r_idxMapInv_comp (ul vl : List V3) (hul : ul.length = 4)
     (hvl : vl.length = 4) (hset : setOfList ul = setOfList vl) (hnu : ul.Nodup)
     (hnv : vl.Nodup) : ∀ j, p25r_idxMapInv ul vl (p25r_idxMap ul vl j) = j := by
@@ -5332,13 +4869,6 @@ theorem MCELL4_GG (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V
     · rintro rfl
       exact ⟨hm4, he4, hw⟩
   rw [p25w3_setSum_congr hset, p25w3_setSum_sing]
-
-/-- HOL `LEAF_RANK_TRUNCATE`. -/
-theorem LEAF_RANK_TRUNCATE (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3) :
-    leaf_rank V ul w0 n f = leaf_rank V [elV ul 0, elV ul 1] w0 n f := by
-  unfold leaf_rank
-  rw [S_LEAF_TRUNCATE]
-  congr 1
 
 /-- HOL `LEAF_RANK_S_LEAF`. -/
 theorem LEAF_RANK_S_LEAF (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)

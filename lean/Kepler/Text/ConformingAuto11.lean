@@ -1,72 +1,6 @@
 /-
-Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 11
-(Conforming.hl:2638-3689).
-
-Source: `reference/flyspeck/text_formalization/fan/Conforming.hl`
-(Flyspeck book formalization, Hoang Le Truong, 2010); persistent copies
-`lean/scripts/conforming.hl` and
-`/dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl`.
-
-Coverage (batch 11, Conforming.hl:2638-3689):
-- `XFAN_INTER_SET` (2638)
-- `condition_azim_imp_edge_fan` (2668)
-- `condition_azim_le_pi` (2758)
-- `azim_trangle_le_azim_face_fan` (2820)
-- `SIGMA_FAN_OF_FANADD_AT_POINT3` (2932)
-- `SIGMA_FAN_OF_FANADD_AT_POINT4` (3073)
-- `SIGMA_FAN_OF_FANADD_AT_POINT5` (3275)
-- `SIGMA_FAN_OF_FANADD_AT_POINT6` (3476)
-- `f1_fan_of_f10_eq_f20` (3603)
-- `f1_fan_of_f20_eq_f30` (3642)
-
-Porting method: skeleton (frozen statements + per-theorem HOL docstrings);
-proofs to be filled by the auto_loop/big-pickle harness. Every proof is a
-bare `sorry`.
-
-Encoding notes (gaps / closest existing encodings):
-- HOL `real^3` ↔ `V3 = EuclideanSpace ℝ (Fin 3)` (Kepler/Geom/Azim.lean:33).
-- HOL `set_of_edge v V E` ↔ `setOfEdge v V E` (Kepler/Text/Fan.lean:62);
-  HOL `sigma_fan` ↔ `sigmaFan` (Kepler/Text/Fan.lean:67); HOL `FAN(x,V,E)`
-  ↔ `FAN x V E` (Kepler/Text/Fan.lean:56); HOL `fan80` ↔ `fan80`
-  (Kepler/Text/Fan.lean:227); HOL `xfan` ↔ `xfan` (Kepler/Text/Fan.lean:154);
-  HOL `aff_ge`/`aff_gt` ↔ `affGe`/`affGt` (Kepler/Geom/Aff.lean:42/39).
-- HOL `CARD (set_of_edge v V E) > 1` ↔ `1 < (setOfEdge v V E).ncard`
-  (repo convention, cf. Kepler/Text/PlanarityDarts.lean:94). HOL `CARD ds >3`
-  ↔ `3 < ds.ncard`.
-- HOL `E UNION {{v,w}}` ↔ `E ∪ {({v, w} : Set V3)}`.
-- HOL `UNIONS {y | ?e. e IN E /\ y = aff_ge {x} e INTER s}` is the indexed
-  union `⋃ e ∈ E, (affGe ({x} : Set V3) e ∩ s)` (cf. the identical convention
-  in `XFAN_EQ_UNIONS_AFF_GE_1_2`, Kepler/Text/ConformingAuto3.lean:306).
-- HOL quadruple darts `real^3#real^3#real^3#real^3` are encoded as pair darts
-  `V3 × V3` (Kepler/Text/PlanarityComponent.lean:37-48); `pr2 y`/`pr3 y` ↦
-  `y.1`/`y.2`. Consequently the HOL quadruples `f10=(x,w,v,u)`,
-  `f20=(x,v,u,w)`, `f30=(x,u,w,v)` contract to the pairs `(w,v)`, `(v,u)`,
-  `(u,w)`; `f1_fan` is `f1Fan` (Kepler/Text/ConformingDefs.lean:87).
-- HOL `hypermap1_of_fanx (x,V,E)` is NOT ported; as in
-  Kepler/Text/PlanarityComponent.lean:37-48 and ConformingAuto8.lean:34-40,
-  `face_set (hypermap1_of_fanx (x,V,E))` is encoded as
-  `(hypermapOfFan x V E hfan).faceSet` and
-  `face (hypermap1_of_fanx (x,V,E)) f` as
-  `(hypermapOfFan x V E hfan).face f`, with pair darts. Because
-  `hypermapOfFan` (Kepler/Text/Fan.lean:1169) needs an explicit
-  `hfan : FAN x V E`, every theorem that mentions it carries an extra
-  explicit `(hfan : FAN x V E)` argument. This is the only deviation from
-  the HOL signatures (HOL's `hypermap_of_fan` is total).
-- The last two theorems additionally mention
-  `face (hypermap1_of_fanx (x,V,E1))`, for which the HOL statement supplies
-  no `FAN(x,V,E1)` hypothesis (it is derivable in HOL via
-  `STEP3_REDUCE_FAN`, ConformingAuto9.lean:298). Since `hypermapOfFan` needs
-  a witness, those two statements carry one extra explicit argument
-  `(hfan1 : FAN x V E1)`; this is the second and only other deviation.
-- `SIGMA_FAN_OF_FANADD_AT_POINT2` (ConformingAuto10.lean:510) and
-  `SIGMA_FAN_OF_FANADD1` (ConformingAuto10.lean:197), used by the HOL proofs
-  of the last two theorems, live in ConformingAuto10, which is NOT imported
-  here (the batch imports only `PlanarityAuto16` and `ConformingDefs`, per
-  the porting convention); the proof sketches note them as candidates to be
-  restated or imported by the worker pool.
-- None of the ten statements is Mathlib-general: every one mentions the
-  repo-specific `xfan`/`FAN`/`sigmaFan`/`azim`/`hypermapOfFan` vocabulary,
-  so nothing is skipped.
+  Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 11
+  HOL provenance: /dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl, Conforming.hl, lean/scripts/conforming.hl, reference/flyspeck/text_formalization/fan/Conforming.hl
 -/
 
 import Kepler.Text.PlanarityAuto16
@@ -82,39 +16,6 @@ open Kepler.Text.Fan
 open Classical
 
 /-! ## 边锥与半空间的交（Conforming.hl:2638-2667） -/
-
-/-- HOL Conforming.hl :2638-2667 `XFAN_INTER_SET`
-
-HOL 原文：
-```
-!x:real^N V E s:real^N->bool.
-xfan(x,V,E) INTER s = UNIONS {y | ?e. e IN E /\ y = (aff_ge {x} e) INTER s}
-```
-
-编码说明：`xfan`（Fan.lean:154）与 `aff_ge`（Aff.lean:42）在仓库中固定为
-`V3`，故 HOL 的多态点类型 `real^N` 特化到 `V3`；右端的存在量词
-`UNIONS {y | ?e. e IN E /\ y = ...}` 编码为索引并
-`⋃ e ∈ E, (affGe {x} e ∩ s)`（与 `XFAN_EQ_UNIONS_AFF_GE_1_2` 同一约定）。
-
-证明思路：先用 `XFAN_EQ_UNIONS_AFF_GE_1_2` 把 `xfan x V E` 写成
-`⋃ e ∈ E, affGe {x} e`，再对 `v` 外延：`v ∈ (⋃ e ∈ E, affGe {x} e) ∩ s`
-当且仅当存在 `e ∈ E` 使 `v ∈ affGe {x} e ∧ v ∈ s`，即
-`v ∈ ⋃ e ∈ E, (affGe {x} e ∩ s)`；`Set.mem_iUnion₂`/`Set.mem_inter_iff`
-直接改写。
-
-候选已有引理：
-- `XFAN_EQ_UNIONS_AFF_GE_1_2`（Kepler/Text/ConformingAuto3.lean:306）
-- `xfan`（Kepler/Text/Fan.lean:154）、`affGe`（Kepler/Geom/Aff.lean:42）
-- `Set.mem_iUnion`、`Set.mem_iUnion₂`、`Set.mem_inter_iff`（Mathlib） -/
-theorem XFAN_INTER_SET (x : V3) (V : Set V3) (E : Set (Set V3)) (s : Set V3) :
-    xfan x V E ∩ s = ⋃ e ∈ E, (affGe ({x} : Set V3) e ∩ s) := by
-  ext v
-  simp only [Set.mem_inter_iff, xfan, Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
-  constructor
-  · rintro ⟨⟨e, he, hv⟩, hs⟩
-    exact ⟨e, he, hv, hs⟩
-  · rintro ⟨e, he, hv, hs⟩
-    exact ⟨⟨e, he, hv⟩, hs⟩
 
 /-! ## 方位角条件对 σ 与边的影响（Conforming.hl:2668-2931） -/
 

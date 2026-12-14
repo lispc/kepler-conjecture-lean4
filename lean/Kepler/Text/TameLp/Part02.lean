@@ -796,25 +796,6 @@ private theorem yk2_edgeMap_involutive (hfan : FAN x V E) :
 
 /-! ### 一般交错恒等式（comp_eq_one 路线，任意 Hypermap + edgeMap 对合） -/
 
-/-- 一般交错主恒等式：edgeMap 对合下 `edgeMap = nodeMap * faceMap`
-（nodeMap * faceMap = edgeMap⁻¹ + 对合消逆）。 -/
-private theorem yk2_gen_interleave_fw {α : Type*} [DecidableEq α] (H : Hypermap α)
-    (hinvo : H.edgeMap * H.edgeMap = 1) :
-    H.edgeMap = H.nodeMap * H.faceMap := by
-  have h1 := Hypermap.nodeMap_mul_faceMap H
-  have hinv : H.edgeMap⁻¹ = H.edgeMap := by
-    have hh : H.edgeMap⁻¹ * (H.edgeMap * H.edgeMap) = H.edgeMap⁻¹ * 1 := by rw [hinvo]
-    rw [inv_mul_cancel_left, mul_one] at hh
-    exact hh.symm
-  rw [hinv] at h1
-  exact h1.symm
-
-/-- 一般对称交错恒等式：`nodeMap = edgeMap * faceMap⁻¹`（fw + 群消去）。 -/
-private theorem yk2_gen_interleave_bw {α : Type*} [DecidableEq α] (H : Hypermap α)
-    (hinvo : H.edgeMap * H.edgeMap = 1) :
-    H.nodeMap = H.edgeMap * H.faceMap⁻¹ := by
-  rw [yk2_gen_interleave_fw H hinvo, mul_inv_cancel_right]
-
 /-! ### 探针 2：轨道闭包 + 像交换 + vPrime/ePrime 簿记 -/
 
 /-- 面轨道缩写（@-钉定实例；b = 基 dart）。 -/
@@ -860,48 +841,6 @@ private theorem yk2_faceOrbit_subset_dart1 (hfan : FAN x V E) (b : V3 × V3)
   have hsub := @Hypermap.face_subset_darts (V3 × V3) (fun a b' => instDecidableEqProd a b')
     b (hypermapOfFan x V E hfan) hx'
   exact (yk2_mem_darts_iff hfan d).mp (Finset.mem_coe.mp (hsub hd))
-
-/-- 交错点式（节点侧）：`nodeMap d = edgeMap (faceMap⁻¹ d)`。 -/
-private theorem yk2_node_apply_eq_edge_faceInv_apply (hfan : FAN x V E) (d : V3 × V3) :
-    @Hypermap.nodeMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-        (hypermapOfFan x V E hfan) d
-      = @Hypermap.edgeMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-          (hypermapOfFan x V E hfan)
-        ((@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-          (hypermapOfFan x V E hfan)).symm d) := by
-  have h := @yk2_gen_interleave_bw (V3 × V3) (fun a b => instDecidableEqProd a b)
-    (hypermapOfFan x V E hfan) (yk2_edgeMap_involutive hfan)
-  rw [h]
-  rfl
-
-/-- 交错点式（边侧）：`edgeMap d = nodeMap (faceMap d)`。 -/
-private theorem yk2_edge_apply_eq_node_face_apply (hfan : FAN x V E) (d : V3 × V3) :
-    @Hypermap.edgeMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-        (hypermapOfFan x V E hfan) d
-      = @Hypermap.nodeMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-          (hypermapOfFan x V E hfan)
-        (@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-          (hypermapOfFan x V E hfan) d) := by
-  have h := @yk2_gen_interleave_fw (V3 × V3) (fun a b => instDecidableEqProd a b)
-    (hypermapOfFan x V E hfan) (yk2_edgeMap_involutive hfan)
-  rw [h]
-  rfl
-
-/-- **轨道交错件（face-reversal 真形式）**：面轨道的 nodeMap 像 = edgeMap 像。
-即轨道 f 上 `(v,w) ↦ (w,v)` 的像 = n(f)——轨道级 reversal 的正确形状。 -/
-private theorem yk2_face_node_image_eq_edge_image (hfan : FAN x V E) (b : V3 × V3) :
-    (fun d => @Hypermap.nodeMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-        (hypermapOfFan x V E hfan) d) '' yk2_faceOrbit x V E hfan b
-      = (fun d => @Hypermap.edgeMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-        (hypermapOfFan x V E hfan) d) '' yk2_faceOrbit x V E hfan b := by
-  refine Set.Subset.antisymm (Set.image_subset_iff.2 fun d hd => ?_)
-    (Set.image_subset_iff.2 fun d hd => ?_)
-  · exact ⟨(@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-      (hypermapOfFan x V E hfan)).symm d, yk2_faceOrbit_symm_closure hfan hd,
-      (yk2_node_apply_eq_edge_faceInv_apply hfan d).symm⟩
-  · exact ⟨@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-      (hypermapOfFan x V E hfan) d, yk2_faceOrbit_closure hfan hd,
-      (yk2_edge_apply_eq_node_face_apply hfan d).symm⟩
 
 /-! ### 探针 2c：vPrime/ePrime 两端簿记 + FAN 继承 + setOfEdge 刻画 -/
 
@@ -3310,50 +3249,6 @@ private theorem yk9_Dih2k (hfan : FAN 0 V E)
   · exact yk9_face_hasOrders hfan hconf hV b hb f hf hk hfan'
   · exact yk9_edge_hasOrders hfan hconf hV b hb f hf hk hfan'
   · exact yk9_node_hasOrders hfan hconf hV b hb f hf hk hfan'
-/-! ### 9l. ykit10 波（Lane AT 2026-10-23）：解析装配波——tau4/5/6 三枚
-e2e 直源闭合 + perimeter 接线图刷新。全 private（yk10_*），纯追加。
-
-前置桥盘点（AJ/AQ 两波记账的"装配前置"）：`fully_surrounded_imp_conforming`
-在本文件内**早已真证**——§4 `p6g_fullySurrounded_conforming`（FullySurrounded
-直接输入，证明体 = PIIJBJK 消费），本波直接消费，无缺口。
-
-消费链（三枚 tau 同构，一枚共享 aux）：
-  目标 `tauVEF f` ⟸ `yk6_tauVEF_eq_tauFun_ePrime`（AE 波已备）；
-  `dTame k ≤ tauFun (vPrime, ePrime) f` ⟸ `hineq : JEJTVGB_std_concl` 在
-  `(vPrime_p2 V f, ePrime_p2 (ESTD V) f, f)` 上的实例，七前提：
-  ① ConvexLocalFan = 本波 `yk10_convexLocalFan`——LocalFan 面 = §9k
-    `yk9_Dih2k`（实例转移件 yk10_Dih2k_congr）+ `yk7_FF_eq_faceOrbit` +
-    `yk2_FAN_vPrime_ePrime`；azim≤π 面 = `yk6_azimInFan_ePrime_eq` +
-    `wk_azimInFan_eq_azimDart` + FullySurrounded；wedge 面 = 本波
-    `yk10_vPrime_subset_wedgeInFanGe`：§9g 锚3（AFF_GT_SUBSET_…_tl）+
-    PlanarityAuto13 POINT_IN_CLOSURE_AFF_GT_1_2 + ConformingAuto1 锚2
-    （DARTSET_LEADS_INTO_SUBSET_WDART_FAN，conformingHalfSpace 支）+
-    w_dart = 开 wedge（FullySurrounded 给 CARD>1）+ 闭扇收口
-    `yk10_closure_wedge_subset_wedgeGe`（HOL CLOSED_WEDGE_LT_PI 的 Lean
-    折算；PackingAuto18:5631-5644 同名件为未证桩，本波自证——路线：
-    wedge ⊆ aff_ge 2+2（wedge_eq_affGt + affGt⊆affGe）+ aff_ge 2+2 闭
-    （= aff_ge 1+3 两片之并，各片 = 平移闭锥 yk10_cone3）+ aff_ge 2+2 ⊆
-    wedge_ge（azim_eq_azim_iff 逐射线等值 + wedge_eq_affGt 严格内侧；
-    = LocalAuto5 WEDGE_GE_EQ_AFF_GE ←方向的轻量重组——LA5 与 PackingAuto18
-    声明重名（AFF_GE_MONO_TRANS）不可 import，故不引）；
-  ② Packing vPrime / ③ vPrime ⊆ ballAnnulus = yk6（AE 波）；
-  ④ 4 ≤ ncard vPrime = yk8（AJ 波，消费 p6g 桥的 conformingFan + V.Finite
-    ——V 有限由 Packing + annulus 有界，本波 yk10_packingFinite；
-    Assembly 同名件 private 且本模块不 import Assembly，机械复制）；
-  ⑤ ncard vPrime ≤ 6 = yk6_ncard_vPrime_le + ncard f = k ≤ 6；
-  ⑥ 非边前提 = 本波 `yk10_diag`：{a,b} ∉ E 支 = LpFan.3（yk6 路线）；
-    chord 支 = conforming_diagonal 合取支消费（hconf.2.2.2.2.2；上游
-    GGZWYRM 已在 ConformingAuto20 真证）——f1Fan 两分支出 (a,b)/(b,a) ∈ f
-    与 {a,b} ∉ ePrime 矛盾；第三支 affGt {0} {a,b} ⊆ dartsetLeadsIntoFan f
-    与 (a,b) ∈ dart1 给出的 affGt ⊆ affGe ⊆ xfan（PlanarityAuto13
-    AFF_GE_SUBSET_XFAN）、dartsetLeadsInto ⊆ yfan（PlanarityComponent
-    dartset_leads_into_subset_yfan）夹逼出 affGt ∋ 中点 ∈ xfan ∩ yfan = ∅
-    矛盾（= HOL diag_not_in_dart lp_main_estimate:415 的 pair-dart 重装，
-    超图同构步消失）；
-  ⑦ 边前提 = yk6_local_std。
-import 变更：本波在文件头追加 `import Kepler.Geom.AzimLemmas`
-（azim_eq_azim_iff / azim_eq_zero_iff_alt 所在；只依赖 Geom.Azim/Aff，
-与本模块无环）。 -/
 
 /-! #### 9l.0 杂件 -/
 
@@ -3670,21 +3565,6 @@ private theorem yk10_mem_affGe22_iff {u0 u1 u2 u3 : V3} (h01 : u0 ≠ u1)
     · -- ∑ g w = 1（第三合取）
       rw [hs.1, hg0, hg1, hg2, hg3]
       exact hsum4
-
-/-- aff_ge 1+3 = 平移闭锥（PlanarityAuto12 affGe_triple_eq_cone 的本地副本）。 -/
-private theorem yk10_affGe_triple_eq_cone (x v u w : V3)
-    (hdis : Disjoint ({x} : Set V3) ({v, u, w} : Set V3)) :
-    affGe ({x} : Set V3) ({v, u, w} : Set V3) =
-      {y : V3 | (y - x) ∈ yk10_cone3 (v - x) (u - x) (w - x)} := by
-  rw [AFF_GE_1_3 x v u w hdis]
-  ext y; constructor
-  · rintro ⟨t1, t2, t3, t4, ht2, ht3, ht4, hsum, hy⟩
-    exact ⟨t2, t3, t4, ht2, ht3, ht4, by
-      rw [hy, show t1 = 1 - t2 - t3 - t4 from by linarith]; module⟩
-  · rintro ⟨t2, t3, t4, ht2, ht3, ht4, hy⟩
-    refine ⟨1 - t2 - t3 - t4, t2, t3, t4, ht2, ht3, ht4, by ring, ?_⟩
-    rw [show y = (y - x) + x from (sub_add_cancel y x).symm, hy]
-    module
 
 /-- aff_ge {u0,u1} {u2,u3} = 两个平移闭锥之并（u1-系数变号 → 沿 u1−u0
 轴线的正/负两侧；cone3 = 有限生成闭锥）。 -/
@@ -4647,98 +4527,6 @@ theorem MQMSMAB_tame13a (V : Set V3) (hc : Contravening V) (hlpfan : LpFan V (ES
       (fun f => tauVEF_p2 V (ESTD V) f) < tgt
   exact lt_of_le_of_lt hsum four_pi_sub_20_sol0_lt_tgt
 
-/-- HOL `Mqmsmab.MQMSMAB`（MQMSMAB-compiled.hl:30-80）本章帽石（`hypermapOfFanTl`
-折算版）：`contravening V` + `FAN 0 V (ESTD V)` + `lp_main_estimate` +
-`kcblrqc_ineq_def` 消费切片 ⟹ `tame_planar_hypermap`。十二合取逐项：tame_1 ←
-JGTDEBU2（plain）+JGTDEBU1（planar）；tame_2 ← JGTDEBU3+JGTDEBU4；tame_3/4/5a/8 ←
-JGTDEBU5/6/7/8；tame_9a ← **CRTTXAT**（消费点，HOL 步 5：
-`CRTTXAT (JGTDEBU4 contrV) (fully_surrounded_perimeter_bound fanV f_surr)`）；
-tame_10/11a ← JGTDEBU10/11；tame_11b/12o ← SZIPOAS/BDJYFFB1；tame_13a ←
-`MQMSMAB_tame13a`。Assembly 侧 `mqmsmab` 消费时经 §0b congr 家族换实例。 -/
-theorem MQMSMAB (V : Set V3) (hc : Contravening V) (hfan : FAN 0 V (ESTD V))
-    (hmain : lp_main_estimate) (hineq : KcblrqcIneqDef) :
-    TamePlanarHypermap (hypermapOfFanTl V (ESTD V) hfan) := by
-  have hlpfan : LpFan V (ESTD V) := contravening_lp_fan V hc
-  have h9a := CRTTXAT (fun V' hfan' hc' => JGTDEBU4 V' hc' hfan') V hc hfan
-    (fully_surrounded_perimeter_bound V (ESTD V) hlpfan.1 hlpfan.2.1)
-  exact ⟨⟨JGTDEBU2 V hc hfan, JGTDEBU1 V hc hfan⟩,
-    ⟨JGTDEBU3 V hc hfan, JGTDEBU4 V hc hfan⟩, JGTDEBU5 V hc hfan, JGTDEBU6 V hc hfan,
-    JGTDEBU7 V hc hfan, JGTDEBU8 V hc hfan, h9a, JGTDEBU10 V hc hfan,
-    JGTDEBU11 V hc hfan, SZIPOAS hineq V hc hfan, BDJYFFB1 V hc hmain hineq hfan,
-    MQMSMAB_tame13a V hc hlpfan hmain hineq h9a⟩
-
-
-/-! ### 9m. ykit11 波（Lane AW 2026-10-23）：perimeter 精确降债波——
-`fully_surrounded_perimeter_bound` 的 WSEWPCH 核收敛桥落地（纯追加，
-yk11_* 前缀）。
-
-HOL 五步装配（`lp_main_estimate-compiled.hl` §PerimeterBound :1473-1543）
-在树内的对应物盘点与本波结论：
-  步 1（face 表示 f = face d）= `Hypermap.face_representation`
-    （hypermap.hl:2737 同名折算，树内真证）；
-  步 2/3（face 和到顶点轨道和的重表达：local_fan 版 lemma_face_representation +
-    sum_face_rho_node1 + `Polar_fan.FAN_PERIMETER`）= 本波**免除**：
-    §9l.4 `yk10_convexLocalFan` 已对每个 face 给出
-    `ConvexLocalFan (vPrime_p2, ePrime_p2, f)`，而周长和
-    `setSum f (fun d => arcV 0 d.1 d.2)` 本身就是 WSEWPCH 的内容对象，
-    `fanPerimeter`/rho_node1 轨道重表达可整体绕过——三桥自此不在依赖图上；
-  步 4/5 = WSEWPCH 核 + f_surr_localization_convex_local（后者已被
-    `yk10_convexLocalFan` 覆盖）。唯一残余锚 = **WSEWPCH 核**。
-
-WSEWPCH 核（polar_fan.hl:2213）的依赖树现状（CIZMRRH 三分 + CARD V 良基
-归纳三分支）：
-  - circular 分支：KCHMAMG（local_lemmas.hl:3197）⟹ 全顶点共面于过 0 平面 +
-    azim_cycle = rho_node1 + 逐点 azim = arcV，求和 = 2π 走
-    ORDER_AZIM_SUM2Pi0——**求和引擎已在树内真证**（PackingAuto25:8921
-    `ORDER_AZIM_SUM2Pi0`；PackingAuto22:7562 `ORDER_AZIM_SUM2Pi` 同）；
-    **本支已收口**：`FAN_PERIMETER_LE_2PI_OF_CIRCULAR`（LocalAuto7:7134，标准三）；
-  - lunar 分支：共线对劈半，周长和 = 两片平面扇 azim 望远镜和 ≤ π + π
-    （COLLINEAR_AZIM_0_OR_PI 收口）；**本支已收口**：
-    `FAN_PERIMETER_LE_2PI_OF_LUNAR`（LocalAuto7:4838，标准三），
-    RHO_NODE1_MONO_WITH_AZIM 与 ITER 轨道 kit 已在 LA7 内落地；
-  - generic 分支：内角全 < π 时走极扇 `BGMIFTE`（**已真证** LocalAuto7:7300，
-    标准五合取，标准三）+ `polarFan` 构造（**已在 LA7:3727 定义**）；存在平角
-    （interior_angle1 = π）顶点时直 dart 分裂成两小扇用归纳（W12 straight 支，
-    件已起：`p12a_*`/`p12b_*`，`UNION_AFF_GE_1_2` 已真证）；
-  - 三分前提 CIZMRRH（WRGCVDR.hl:3056；**已真证 LocalAuto3:2734，标准三**——
-    旧注记「LocalAuto3:1881 同名件为桩」作废，1881 现为无关 private 辅助区）。
-  即残余锚 = 极扇/局部扇深章整章（LocalAuto7 头注 DISCHARGES 契约本体），
-  非单波机械件，需专职 lane 多波推进。
-
-本波落地 `yk11_perimeterBound_of_core`：把 `PerimeterBound` 收敛为**单锚**
-hcore（WSEWPCH 核的 Lean 渲染，face-和形，与 fanPerimeter 表达解耦）。
-原位 `fully_surrounded_perimeter_bound` 及其 NEEDS 注记按纪律未动；下一波
-真证 hcore 后，以 `exact yk11_perimeterBound_of_core V hlpfan
-yk11_WSEWPCH_core` 一类单行装配即可闭合（建议新核心件命名
-yk11_WSEWPCH_core，陈述逐字同 hcore）。 -/
-
-/-- **PerimeterBound ⟸ WSEWPCH 核**（ykit11 装配桥）。hcore 即 HOL
-`WSEWPCH`（polar_fan.hl:2213，`convex_local_fan ⟹ fan_perimeter ≤ 2π`）的
-Lean 渲染：Content 对象直接取面-和 `setSum g (fun d => arcV 0 d.1 d.2)`
-（对 LocalFan 面，此和与 fanPerimeter 经 FAN_PERIMETER 轨道重表达相等，
-本桥无需该方向）。装配 = HOL 五步的树内对应：face 表示 =
-`Hypermap.face_representation`；face ≥ 3 元 = `CARD_FACE_GE_3_TL` +
-`SURROUNDED_IMP_CARD_SET_OF_EDGE_GE_3_TL`（FullySurrounded 逐 dart 供给）；
-ConvexLocalFan 面 = §9l.4 `yk10_convexLocalFan`；末端 = hcore 在
-`(vPrime_p2 V g, ePrime_p2 (ESTD V) g, g)` 上的实例。 -/
-private theorem yk11_perimeterBound_of_core (V : Set V3) (hlpfan : LpFan V (ESTD V))
-    (hcore : ∀ (U : Set V3) (E' : Set (Set V3)) (g : Set (V3 × V3)),
-      ConvexLocalFan U E' g → setSum g (fun d => arcV (0 : V3) d.1 d.2) ≤ 2 * Real.pi) :
-    PerimeterBound V (ESTD V) hlpfan.1 := by
-  have hfan : FAN 0 V (ESTD V) := hlpfan.1
-  have hsurr : FullySurrounded V (ESTD V) := hlpfan.2.1
-  intro f hfset
-  obtain ⟨d, hd, rfl⟩ := Hypermap.face_representation _ hfset
-  have hd1 : d ∈ dart1OfFan V (ESTD V) := dartsTl_mem hd
-  have hcard : ∀ v ∈ V, 3 ≤ (setOfEdge v V (ESTD V)).ncard := fun v hv =>
-    SURROUNDED_IMP_CARD_SET_OF_EDGE_GE_3_TL hfan hv (fun e he _ => hsurr e he)
-  have h3 : 3 ≤ ((hypermapOfFanTl V (ESTD V) hfan).face d).ncard :=
-    CARD_FACE_GE_3_TL hfan hd1 hcard
-  have hfo : ((hypermapOfFanTl V (ESTD V) hfan).face d)
-      = yk2_faceOrbit 0 V (ESTD V) hfan d := rfl
-  have hcl := yk10_convexLocalFan V hlpfan hd1 hfo (by omega)
-  exact hcore _ _ _ hcl
-
 /-! ### 9l.6d —— hLP M2.5 三族 diag3/pent-diag public wrappers
 （lane `hlp-m25-faceonly-w1` 上游补件，2026-12-10；纯新增，既有声明零改动）
 
@@ -4858,79 +4646,5 @@ The quad-`pro` companion of `ineq_tau4_diag3_tauVEF`: the numeric core
 `quad_pro_concl` is `{d.1, d.2}` and `yk6_local_std` supplies the other
 edges' `[2, 2h0]` bounds.
 -/
-
-/-- `yk10_tau4_pro_aux`: the `quad_pro` numeric core at k=4 with exceptional
-edge `{d.1, d.2}` (`2h0 ≤ y6 ≤ sqrt8`) and non-edges `≥ sqrt8`. -/
-private theorem yk10_tau4_pro_aux (V : Set V3) (hlpfan : LpFan V (ESTD V))
-    (hineq : JEJTVGB_quad_pro_concl) {d : V3 × V3}
-    (hd1 : d ∈ dart1OfFan V (ESTD V))
-    (hcard : ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d).ncard = 4)
-    (hex : 2 * h0 ≤ y6Fan d ∧ y6Fan d ≤ Real.sqrt 8)
-    (hnonedge : ∀ v w : V3, v ≠ w →
-      v ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
-      w ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
-      {v, w} ∉ ePrime_p2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
-      Real.sqrt 8 ≤ dist v w) :
-    (0.477 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
-  have hfan : FAN 0 V (ESTD V) := hlpfan.1
-  have hfs : FullySurrounded V (ESTD V) := hlpfan.2.1
-  have hsub : V ⊆ ballAnnulus := hlpfan.2.2.2.1
-  have hpack : Packing V := hlpfan.2.2.2.2
-  have hconf := p6g_fullySurrounded_conforming V (ESTD V) hfan hfs
-  have hV : V.Finite := yk10_packingFinite hpack hsub
-  have hfo : (hypermapOfFanTl V (ESTD V) hfan).face d = yk2_faceOrbit 0 V (ESTD V) hfan d := rfl
-  set f := (hypermapOfFanTl V (ESTD V) hfan).face d with hfd
-  have hk2 : 2 < f.ncard := by rw [hcard]; omega
-  have hcl := yk10_convexLocalFan V hlpfan hd1 hfo hk2
-  have h4eq : (vPrime_p2 V f).ncard = 4 := by
-    rw [yk8_ncard_vPrime_eq hfan hconf hV d hd1 f hfo, hcard]
-  have hdiag' : ∀ v w : V3, v ≠ w → v ∈ vPrime_p2 V f → w ∈ vPrime_p2 V f →
-      {v, w} ∉ ePrime_p2 (ESTD V) f → Real.sqrt 8 ≤ dist v w := by
-    intro v w hvw hv hw hne
-    exact hnonedge v w hvw (hfd ▸ hv) (hfd ▸ hw) (hfd ▸ hne)
-  -- exceptional-edge witness {d.1, d.2}
-  have hmemdart : d ∈ f := by
-    rw [hfd]; exact Hypermap.mem_face_self _ _
-  have hmemE : ({d.1, d.2} : Set V3) ∈ ePrime_p2 (ESTD V) f := by
-    rw [yk6_in_ePrime]
-    exact ⟨hd1, Or.inl hmemdart⟩
-  have hstd : ∀ v w : V3, ({v, w} : Set V3) ∈ ePrime_p2 (ESTD V) f →
-      ({v, w} : Set V3) ≠ ({d.1, d.2} : Set V3) →
-      2 ≤ dist v w ∧ dist v w ≤ 2 * h0 := by
-    intro v w hw _
-    exact yk6_local_std hfan hpack f hw
-  have hexw : ∃ v0 w0 : V3,
-      (∀ v w : V3, ({v, w} : Set V3) ∈ ePrime_p2 (ESTD V) f →
-        ({v, w} : Set V3) ≠ ({v0, w0} : Set V3) →
-        2 ≤ dist v w ∧ dist v w ≤ 2 * h0) ∧
-      ({v0, w0} : Set V3) ∈ ePrime_p2 (ESTD V) f ∧
-      2 * h0 ≤ dist v0 w0 ∧ dist v0 w0 ≤ Real.sqrt 8 :=
-    ⟨d.1, d.2, hstd, hmemE, by simpa [y6Fan] using hex.1,
-      by simpa [y6Fan] using hex.2⟩
-  have hkey := hineq (vPrime_p2 V f) (ePrime_p2 (ESTD V) f) f hcl
-    (yk6_packing_vPrime f hpack) (yk6_vPrime_sub_ballAnnulus f hsub) h4eq hdiag' hexw
-  rw [yk6_tauVEF_eq_tauFun_ePrime hlpfan d hd1 f hfo]
-  exact hkey
-
-/-- **HOL `ineq_tau4_pro_tauVEF`** (`lp_main_estimate-compiled.hl:1184`,
-aux at `:1134`): a 4-dart with one exceptional edge `y6 ∈ [2h0, sqrt8]`,
-all other edges in `[2, 2h0]` and all non-edges `≥ sqrt8` (the `quad_pro`
-split-pentagon branch) satisfies `0.477 ≤ tauVEF`.  Numeric core =
-`hmain.2.2.2.2.1` (`JEJTVGB_quad_pro_concl`). -/
-theorem ineq_tau4_pro_tauVEF (V : Set V3) (hlpfan : LpFan V (ESTD V))
-    (hineq : JEJTVGB_quad_pro_concl) (d : V3 × V3)
-    (hd : d ∈ dartsK 4 (hypermapOfFanTl V (ESTD V) hlpfan.1))
-    (hex : 2 * h0 ≤ y6Fan d ∧ y6Fan d ≤ Real.sqrt 8)
-    (hnonedge : ∀ v w : V3, v ≠ w →
-      v ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
-      w ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
-      {v, w} ∉ ePrime_p2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
-      Real.sqrt 8 ≤ dist v w) :
-    (0.477 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
-  obtain ⟨hdarts, hcard⟩ := hd
-  exact yk10_tau4_pro_aux V hlpfan hineq (dartsTl_mem hdarts) hcard hex hnonedge
-
-#print axioms yk10_tau4_pro_aux
-#print axioms ineq_tau4_pro_tauVEF
 
 end Kepler.Text.TameLp

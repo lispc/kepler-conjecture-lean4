@@ -52,39 +52,6 @@ namespace Kepler.Text
 open Kepler.Geom Set Classical MeasureTheory
 open scoped Matrix
 
-/-! ## TSKAJXY034W2: the `i = 3` (mcell3) arm of `TSKAJXY_034`
-
-Wave-2 deliverable (lane TSKAJXY, wave W2).  The W1 capstone
-`p21g_cell0_branch` closed the `i = 0` arm; this block closes the `i = 3`
-arm as a standalone true theorem `p21h_cell3_branch`, same statement shape
-(mcell3 premise bundle → `gammaX ≥ 0`), carrying the analytic leaf
-`cell3_from_ineq` as an explicit hypothesis — exactly the slot
-`tsk_hyp_new.2.1` feeds it at the `TSKAJXY_034` capstone (HOL
-TSKAJXY2.hl runs the same 3-cell case under hypothesis `cell3_hyp`).
-
-Route (keys verified at W1 handoff):
-1. `mcell 3 V ul` nonempty (via ¬ nullSet) splits the mcell3 branch condition
-   `hl (truncateSimplex 2 ul) < sqrt 2` + `sqrt 2 <= hl ul` (PA12
-   `MCELL_EXPLICIT` 4th component / PA2 `mcell3` body).
-2. `barV V 3 ul` gives `ul = [u0,u1,u2,u3]`; the triangle
-   `truncateSimplex 2 ul = [u0,u1,u2]` carries `barV V 2` (PA5
-   `TRUNCATE_SIMPLEX_BARV`), hence affine independence (PA7
-   `BARV_AFFINE_INDEPENDENT`).
-3. `PA20 gammaX_gamma3f` (public) reads the cell's gamma at the three base
-   edges `y4 = dist u1 u2`, `y5 = dist u0 u2`, `y6 = dist u0 u1`.
-4. The eta bridge `eta_y y4 y5 y6 = hl [u0,u1,u2]` (triangle circumradius =
-   Heron form) is reinstalled from PA25 `p25_radv_etay_core` (private there,
-   and PA25 imports this file, so no import edge is possible).  The
-   non-collinearity hypothesis of the PA25 original is traded for a direct
-   non-parallelism premise, discharged here from affine independence via the
-   W1 rewrite chain + `linearIndepOn_id_insert`.
-5. Edge bounds `2 <= y_k <= 2 sqrt 2`: lower from `Packing.dist_ge_two`,
-   upper from the circumcenter chord bound `dist a b <= 2 * hl [u0,u1,u2]`.
-
-Note: D2 (`MXI_EXPLICIT`) and D3 (`OMEGA_LIST_N_IN_VORONOI_LIST_GEN` /
-`CONVEX_VORONOI_LIST`) are not needed as separate keys at this layer — the
-PA20 giant `gammaX_gamma3f` encapsulates the whole Voronoi/mxi structure of
-the mcell3 vertex set. -/
 
 namespace TSKAJXY034W2
 
@@ -457,45 +424,6 @@ is introduced by this wave's own code. -/
 end TSKAJXY034W2
 
 namespace TSKAJXY034W3
-/-! ## TSKAJXY034W3: the `i ≥ 4` analytic core (`tsk_derived4`)
-
-Wave-3 deliverable (lane TSKAJXY, wave W3).  W1's public capstone
-`p21g_cell4_antecedents` packs the full geometric antecedent bundle of the
-HOL 4-cell analytic statement `TSKAJXY-DERIVED` (ineq.hl:94-111: six edge
-boxes `2 ≤ y_k ≤ sqrt8`, six `¬ criticalEdgeY`, `0 < delta_y`,
-`rad2_y < 2`, all at the `gammaX_gamm4fgcy` convention `y_k = dist …`), and
-the PA20 giant `gammaX_gamm4fgcy` reduces the arm's goal to
-`0 ≤ gamma4fgcy y1 … y6 lmfun`.  This block supplies that analytic step.
-
-Fidelity map (HOL sources read at reference/flyspeck/text_formalization):
-the 3-cell leaf `cell3_from_ineq` (TSKAJXY2.hl:61, tree PA21:154) is
-discharged by `cell3_from_ineq_thm : cell3_bank → cell3_from_ineq`
-(merge_ineq.hl:3507, tree PA21:4094); the 4-cell sibling is discharged by
-`TSKAJXY_DERIVED4 : tsk_hyp → TSKAJXY-DERIVED.ineq` (merge_ineq.hl:1674),
-where `tsk_hyp` is the ten-entry assumption bank = `tsk_bank` (tree
-PA21:393), i.e. the `tsk_hyp_new.2.2` slot with named projection
-`proj_tsk_bank` (PA21:975).  The leaf def below mirrors `cell3_from_ineq`
-at the 4-cell face; the capstone consumes it exactly the way W2's
-`p21h_cell3_branch` consumes `cell3_from_ineq`.
-
-Honest-gap bookkeeping (W2 precedent, recorded truthfully): the tree has no
-discharge piece of the shape `tsk_bank → <4-cell analytic face>` — the
-`bank_TSKAJXY*` defs are assumption leaves, no proved `gamma4fgcy`
-nonnegativity lemma exists anywhere in the module closure (the PA25 twin
-`gamma4fgcy_POS` is an unproved stub there, and PA25 imports PA21, so
-nothing can be borrowed across the cycle).  The port of
-merge_ineq.hl:1160-1753 (`gamma4fgcy_div_sqrtdelta` + `tsk_lemma1` + WLOG +
-CRIT interval bash, the largest analytic chain of the program) is the single
-recorded analytic debt; it enters here as the explicit hypothesis slot
-`h4 : cell4_from_ineq` of the capstone — never as an extra axiom — so the
-capstone's own axiom face stays the standard three (probe at the block
-tail).  What this wave proves outright (all private, all standard-three):
-the two combinatorial engines of the future discharge bash — the
-critical-edge dichotomy and its interval glue (merge_ineq.hl:1620
-`ineq_critical_edge` kernels) — plus the y-space symmetry kit the WLOG
-stage runs on: the `deltaX`/`deltaX4`/`rhoX`/`rad2X`/`deltaY` relabeling
-symmetries and the `gamma4fgcy` symmetries `sym12/sym23/sym03`
-(merge_ineq.hl:1247-1370, reinstalled from the PA25 template). -/
 
 /-- HOL `TSKAJXY-DERIVED` leaf (ineq.hl:94), the 4-cell sibling of
 `cell3_from_ineq` (PA21:154): a Marchal 4-cell without critical edges has
@@ -830,51 +758,6 @@ so the residual band of the future flip is readable from it. -/
 
 end TSKAJXY034W4
 
-/-! ## TSKAJXY034W5: the analytic half-wave (`cell4_from_ineq_thm` port)
-
-Wave-5 deliverable (lane TSKAJXY, wave W5): the port of the HOL
-`TSKAJXY_DERIVED4` four-piece set (merge_ineq.hl:1674, with its three
-components `gamma4fgcy_div_sqrtdelta` :1160-1233, `tsk_lemma1`
-:1383-1457 and the `REAL_WLOG_SIMPLEX` six-argument reduction + CRIT/BRANCH
-interval bash :1468-1809) down to the discharge face of the W3 leaf:
-
-`p21k_cell4_from_ineq_of_euler : p21k_euler_anchor → tsk_bank →
-  TSKAJXY034W3.cell4_from_ineq`.
-
-Honest-gap bookkeeping (recorded truthfully, W2/W4 explicit-premise
-pattern): the full discharge face `cell4_from_ineq_thm : tsk_bank →
-cell4_from_ineq` is NOT closable in this wave.  The `gamma4fgcy_div_sqrtdelta`
-bridge consumes, at full six-argument generality, Euler's solid-angle
-theorem `sol_x = sol_euler_x` (merge_ineq.hl:841 `sol_x_sol_euler_x`, backed
-by `Euler_main_theorem.EULER_TRIANGLE`, euler_main_theorem.hl:514, whose
-Flyspeck proof chain runs through `euler_complement.hl` +
-`euler_multivariate.hl`, ~4.5k lines of W-product/real-interval machinery).
-The tree carries only the `(u^2, v^2, 2, 2, 2, w^2)`-pinned specialization
-(`mi_p21e_euler`, the wave-2a EULER lane) — the 3-cell slice — and nothing
-at 6-ary generality, so the anchor is stated as an explicit hypothesis
-`p21k_euler_anchor` and threaded through every piece below.  No gap is
-closed by an axiom or an unproved stub; when the general Euler port lands,
-the flip is the one-liner
-
-`cell4_from_ineq_thm bank := p21k_cell4_from_ineq_of_euler <euler_thm> bank`.
-
-Everything under the anchor is fully built and closed here: the two
-`lmfun` branch kernels, the `ups_x` positivity kernel (`ups_x_pos24`,
-merge_ineq.hl:651), the generic dihedral bridge
-`dih_x = sqrt(delta_x) * dih_x_div_sqrtdelta_posbranch`
-(merge_ineq.hl:920, via the wave-2a `mi_p21e_dih_atn`/`mi_p21e_dihalg`
-kernels), the full `gamma4fgcy_div_sqrtdelta` identity modulo the anchor
-(the four `sol_y` terms routed through the anchor at the
-identity/`rotate5`/`rotate6`/`rotate4` shapes after the `sol_x` 3-cycle
-pre-rewrites, the six `dih_y` terms through the generic dihedral bridge at
-the four surviving slots, the two `2*h0` slots killed by `lmfun0`), the
-narrow-box lemma `tsk_lemma1` (bank GXSA/delta_x4/eulerA instantiations at
-the four box-matching permutations + `ups_x_pos24`), the six-argument WLOG
-(`REAL_WLOG_SIMPLEX` two-stage max argument; the slot-`{2,3,5,6}` reversal
-derived from the three relabelings by the group word sym12 sym23 sym03
-sym23 sym12), and the ordered-case interval bash (the CRIT/BRANCH tree:
-TADIAMB kills the double-big corner, RIBCYXU/IYOUOBF/XLLIPLS/WKGUESB cover
-the outer boxes, tsk_lemma1 the narrow box). -/
 namespace TSKAJXY034W5
 
 /-! ### §1: the `lmfun` branch kernels (Nonlinear_lemma.hl:753-771) -/

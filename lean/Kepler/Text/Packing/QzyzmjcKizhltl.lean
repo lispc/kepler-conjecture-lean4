@@ -1,113 +1,6 @@
 /-
-Packing chapter, solid-angle totals and ball bounds (S16 stage): the
-`QZYZMJC` + `KIZHLTL` lane.
-
-HOL sources:
-- `scripts/packing/QZYZMJC.hl` (1111 lines, module `Qzyzmjc`, VU KHAC KY,
-  book lemma QZYZMJC, chapter Packing): the capstone `QZYZMJC` — the solid
-  angles of the Marchal cells around a packing point sum to `4π` — over its
-  private chain `mcell_set_2`, `BARV_3_IMP_FINITE_lemma1/2`,
-  `lemma_r_r'_fix2`, `MCELL_SET_NOT_EMPTY`.
-- `scripts/packing/KIZHLTL.hl` (1032 lines, module `Kizhltl`): the three
-  capstones `KIZHLTL1`/`KIZHLTL2`/`KIZHLTL4` (isoperimetric-style upper
-  bounds of the cell volume / total solid angle / edge-dihedral sums over
-  `ball 0 r` by Voronoi / vertex-count / edge sums over the packing, up to
-  `c * r^2`). `KIZHLTL3_concl` (`pack_concl.hl:210-220`, the general-`f`
-  version with `dist < sqrt 8`) has NO proof anywhere in the local HL tree
-  (`KIZHLTL.hl` proves the `lmfun`/`2 * h0` specialization `KIZHLTL4`
-  instead; `UPFZBZM_support_lemmas.hl:71` only restates a `_new_concl`) —
-  stated faithfully here and sorried.
-
-## File map
-
-1. Private support chain of QZYZMJC.hl (proved mechanical lemmas +
-   one sorried giant `MCELL_SET_NOT_EMPTY`).
-2. The five capstones `QZYZMJC`, `KIZHLTL1`, `KIZHLTL2`, `KIZHLTL3`,
-   `KIZHLTL4` (all sorried giants).
-
-## DISCHARGES convention
-
-- `QZYZMJC` matches the `pack_concl` interface verbatim:
-  DISCHARGES: PackingAuto2.QZYZMJC_concl (PackingAuto2.lean:803).
-- `KIZHLTL1` DISCHARGES: PackingAuto2.KIZHLTL1_concl (PackingAuto2.lean:808);
-  the statement is unchanged, with the private `voronoiOpenP16` copy of
-  `voronoi_open` (identical body; PackingAuto2's `voronoiOpen` is private to
-  that file — merge-time `exact` works up to delta).
-- `KIZHLTL2` DISCHARGES: PackingAuto2.KIZHLTL2_concl (PackingAuto2.lean:816).
-- `KIZHLTL3` DISCHARGES: PackingAuto2.KIZHLTL3_concl (PackingAuto2.lean:824).
-- `KIZHLTL4` has no `pack_concl` interface (defined locally in KIZHLTL.hl:533
-  and consumed by UPFZBZM.hl:122): DISCHARGES: none (feeds UPFZBZM
-  downstream).
-
-## Encoding notes
-
-- HOL `real^3` ↔ `V3` (Kepler.Geom); `ball`/`normball` ↔ `Metric.ball` (HL
-  `ball` is open); `vol` ↔ `volume.real`; `measurable` ↔ `MeasurableSet`;
-  `sum S f` ↔ `setSum` (PackingAuto2, junk 0 on infinite sets); `packing` ↔
-  `Packing` (Kepler.Statement); `saturated`, `voronoi_closed`, `voronoi_list`,
-  `barV`, `rogers`, `mcell`, `mcell_set`, `cell_params`, `VX`, `edgeX`,
-  `dihX`, `sol` (Kepler.Geom.Volume), `hl`, `mm1`, `mm2`, `h0`, `lmfun`,
-  `total_solid` ↔ `totalSolid` are the PackingAuto2 / Kepler.Geom.Volume
-  definitions. `HD ul` ↔ `hdV`; `truncate_simplex` ↔ `truncateSimplex`;
-  `set_of_list` ↔ `setOfList`; `negligible` ↔ `nullSet` (the VX convention).
-- HOL `\({u,v}). g X {u,v}` (pattern lambda over unordered edge pairs) ↔ the
-  gammaX/KIZHLTL3_concl encoding by `Classical.epsilon` over the unfolding
-  `e = {u.1, u.2}` (PackingAuto2 gammaX precedent; the chapter proves the
-  value order-independent via DIHX_SYM).
-- The pattern-lambda `if {u,v} IN edgeX V X then ... else &0` guard of
-  KIZHLTL4 is kept verbatim (it is definitionally satisfied on `edgeX`).
-- `lemma_r_r'_fix2`: HL `radial_norm` ↔ `Kepler.Geom.Volume.radialNorm`
-  (same junk-free body); the `s < r` case is
-  `radialNorm.volume_scaling` (Vol1 `lemma_r_r'`), the `s = r` case is
-  `C ⊆ ball x r` from `radialNorm`'s first conjunct.
-- Proof architecture of the sorried giants (for the fill-in harness):
-  QZYZMJC needs (beyond this file's chain) NEEDS URRPHBZ2, NEEDS SLTSTLO1
-  (marchal3 lane, parallel-owned PackingAuto13 — its olean is not built in
-  this checkout, NOT importable here), NEEDS LEPJBDJ (PackingAuto11),
-  NEEDS HDTFNFZ (PackingAuto10), NEEDS AJRIPQN
-  (AJRIPQN.hl — NOT yet on the Lean side: unique-representation of a cell as
-  `mcell i V ul` with `ul IN barV V 3 /\ i IN 0..4`; needs a `_p16` copy at
-  fill-in time), NEEDS GLTVHUM (PackingAuto6), NEEDS VORONOI_LIST_3_
-  SINGLETON_EXPLICIT (marchal2.hl:2231 — parallel-owned PackingAuto12, also
-  unbuilt here: private `voronoiList3SingletonExplicit_p16` copy below,
-  delete at merge), NEEDS `sol_spec` (Kepler.Geom.Volume).
-  KIZHLTL1/2/4 additionally need NEEDS FINITE_MCELL_SET_LEMMA,
-  NEEDS PACKING_BALL_BOUNDARY, NEEDS MCELL_SUBSET_BALL_4, NEEDS DIHX_SYM
-  (marchal3.hl — parallel-owned Auto15, NOT importable: `_p16` copies +
-  NEEDS markers at fill-in), NEEDS MEASURE_NEGLIGIBLE_UNIONS_IMAGE and
-  NEEDS MEASURE_VORONOI_CLOSED_OPEN / MEASURABLE_VORONOI_CLOSED /
-  NEGLIGIBLE_INTER_VORONOI_CLOSED (Pack2.hl, not on the Lean side), NEEDS
-  TIWWFYQ (PackingAuto5), NEEDS Flyspeck_constants bounds
-  `#1.012080 < mm1` (numerical: mm1 ≈ 1.0121).
-- The `mcell` dispatch step of `mcell_set_2` (HL uses marchal2
-  `MCELL_EXPLICIT`) is proved inline from the public PackingAuto2 `mcell`
-  definition — no Auto12 dependency needed.
-- Proof status (2026-09-19): `voronoiList3SingletonExplicit_p16` SHIMMED to
-  `PackingAuto12.VORONOI_LIST_3_SINGLETON_EXPLICIT` (olean landed; still
-  `sorry`ed upstream there — documented transitive shim). The four mechanical
-  private lemmas of QZYZMJC.hl are proved; `MCELL_SET_NOT_EMPTY` and the five
-  capstones remain `sorry`ed giants (HL proofs run 350-600 lines each).
-- Proof status (2026-09-30, U-2B/2C fill lane): `KIZHLTL1` and `KIZHLTL2`
-  DISCHARGED (HL KIZHLTL.hl:46-279 / :285-527 ported; both consume the sorried
-  giants listed above as legal in-tree flow: QZYZMJC, AJRIPQN/PackingAuto17,
-  HDTFNFZ/PackingAuto10, MCELL_SUBSET_BALL_4 + PACKING_BALL_BOUNDARY +
-  FINITE_MCELL_SET_LEMMA/PackingAuto15, TIWWFYQ + CLOSED/CONVEX_VORONOI_CLOSED
-  + VORONOI_BALL2/PackingAuto5). The Pack2.hl measure bridge (all four pieces)
-  is proved inline below as `p16_` privates (hyperplane-null via
-  `Measure.addHaar_affineSubspace`, closed-vs-open volume via
-  `Convex.addHaar_frontier` + the tie-point/interior argument, a.e.-disjoint
-  finite unions by Finset induction, measurable-voronoi-closed from PA5).
-  KIZHLTL2 needs only the SIGN `0 ≤ mm1` of the Flyspeck constant (proved
-  from `cos_pi_div_five` + arccos antitonicity; no Taylor machinery). The
-  `KIZHLTL1` proof of this file also discharges the wave-2 scout's pieces 1-4
-  without needing `IsOpen (voronoi_open)`. KIZHLTL4 discharged (wave 3,
-  2026-09-30): the edge-dihedral capstone, consuming PA15's three ★ stars
-  (`DIHX_SYM` / `FINITE_EDGE_X2` / `SUM_PAIR_2_SET`) + PA23 `GRUTOTI`
-  directly (re-pointed from the sorried PA2 `GRUTOTI1_concl` interface,
-  2026-11-04, lane grutoti1-d-w1; see its docstring;
-  `MCELL_SUBSET_BALL_4`/`PACKING_BALL_BOUNDARY`
-  turned out unnecessary). Still sorried: `MCELL_SET_NOT_EMPTY`,
-  `QZYZMJC`, `KIZHLTL3` (no HL proof exists).
+  Packing chapter, solid-angle totals and ball bounds (S16 stage): the
+  HOL provenance: AJRIPQN.hl, KIZHLTL.hl, Pack2.hl, QZYZMJC.hl, UPFZBZM.hl, UPFZBZM_support_lemmas.hl (+5 more)
 -/
 
 import Kepler.Text.PackingAuto2
@@ -201,22 +94,6 @@ private theorem barV3ImpFinite2 {V : Set V3} {ul : List V3} {v : V3}
   · rw [hx1]
     exact hv
 
-/-- HOL `lemma_r_r'_fix2` (QZYZMJC.hl:114-133): the volume of a radial set cut
-by a smaller normball scales as `(s / r)^3` (`s < r` is Vol1 `lemma_r_r'_fix`
-= `Kepler.Geom.Volume.radialNorm.volume_scaling`; `s = r` is the identity
-case via `C ⊆ ball x r` from `radial_norm`). -/
-private theorem lemmaRRFix2 {C : Set V3} {x : V3} {r s : ℝ}
-    (hm : MeasurableSet C) (hrad : radialNorm r x C) (hs0 : 0 < s) (hsr : s ≤ r) :
-    MeasurableSet (C ∩ Metric.ball x s) ∧
-      volume.real (C ∩ Metric.ball x s) = volume.real C * (s / r) ^ 3 := by
-  rcases lt_or_eq_of_le hsr with hlt | heq
-  · exact ⟨hm.inter Metric.isOpen_ball.measurableSet,
-      radialNorm.volume_scaling hrad hs0 hlt⟩
-  · have hr0 : r ≠ 0 := ne_of_gt (lt_of_lt_of_le hs0 hsr)
-    refine ⟨hm.inter Metric.isOpen_ball.measurableSet, ?_⟩
-    rw [heq, Set.inter_eq_left.mpr hrad.1]
-    field_simp
-
 /-! ### p16q helpers for the QZYZMJC fill-in (2026-11-03 lane; all placed
 before their first consumer, `p16q_` prefix, zero new imports) -/
 
@@ -274,21 +151,6 @@ private theorem p16q_volume_ball_real {c : V3} {q : ℝ} (hq : 0 ≤ q) :
     ENNReal.toReal_pow, ENNReal.toReal_ofReal hq,
     ENNReal.toReal_ofReal (by positivity : (0:ℝ) ≤ Real.pi * 4 / 3)]
   ring
-
-/-- A ball of positive radius has nonzero volume. -/
-private theorem p16q_ball_volume_ne_zero {c : V3} {q : ℝ} (hq : 0 < q) :
-    volume (Metric.ball c q) ≠ 0 := by
-  intro h0
-  have h1 : volume.real (Metric.ball c q) = 0 := by
-    rw [Measure.real_def, h0, ENNReal.toReal_zero]
-  rw [p16q_volume_ball_real (le_of_lt hq)] at h1
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
-  have hq3 : q ^ 3 ≠ 0 := pow_ne_zero 3 (ne_of_gt hq)
-  have hc : (4:ℝ) * Real.pi / 3 ≠ 0 :=
-    div_ne_zero (by nlinarith) (by norm_num)
-  rcases mul_eq_zero.mp h1 with h5 | h5
-  · exact hc h5
-  · exact hq3 h5
 
 /-- A Rogers simplex has finite volume: it is the compact convex hull of a
 finite point family (the `MEASURABLE_ROGERS` construction in PackingAuto12),
@@ -1826,28 +1688,6 @@ theorem KIZHLTL2 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Pac
           exact hscaled
   · exact ⟨0, fun r hs' hp' _ => absurd ⟨hs', hp'⟩ hmain⟩
 
-/-- GIANT — HOL `KIZHLTL3_concl` (pack_concl.hl:210-220): the general-`f`
-edge-dihedral bound with `dist < sqrt 8`. NOTE: no HL proof exists anywhere in
-the local tree — `KIZHLTL.hl` proves only the `lmfun`/`2 * h0` specialization
-`KIZHLTL4` (below), and `UPFZBZM_support_lemmas.hl:71` merely restates a
-`KIZHLTL3_new_concl`; stated faithfully here (mirroring the PackingAuto2
-interface encoding of the `\{u,v}` pattern lambda) and sorried.
-
-DISCHARGES: PackingAuto2.KIZHLTL3_concl (PackingAuto2.lean:824). -/
-theorem KIZHLTL3 : ∀ (V : Set V3) (f : ℝ → ℝ), ∃ c : ℝ, ∀ r : ℝ,
-    saturated V → Packing V → 1 ≤ r →
-    (∃ c1 : ℝ, ∀ x : ℝ, 2 ≤ x ∧ x < Real.sqrt 8 → |f x| ≤ c1) →
-    ((8 * mm2 / Real.pi) *
-          setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X}
-            (fun X => setSum (edgeX V X) fun e =>
-              let q := Classical.epsilon fun u : V3 × V3 => e = {u.1, u.2}
-              dihX V X (q.1, q.2) * f (hl [q.1, q.2]))
-        + c * r ^ 2 ≤
-      8 * mm2 * setSum (V ∩ Metric.ball 0 r)
-        (fun u => setSum {v | v ∈ V ∧ v ≠ u ∧ dist u v < Real.sqrt 8}
-          (fun v => f (hl [u, v])))) := by
-  sorry
-
 /-! ### KIZHLTL4 support kit -/
 
 /-! == NEW KIT for KIZHLTL4 == -/
@@ -1997,16 +1837,6 @@ private theorem p16_setSum_prod {A U : Set V3} (hA : A.Finite) (hU : U.Finite)
   simp only [dif_pos hU]
   rw [← Set.Finite.toFinset_prod hA hU]
   exact Finset.sum_product _ _ _
-
-/-- A pointwise-nonnegative summand gives a nonnegative `setSum` (junk `0`
-included). -/
-private theorem p16_setSum_nonneg {α : Type*} {s : Set α} (f : α → ℝ)
-    (h : ∀ a ∈ s, 0 ≤ f a) : 0 ≤ setSum s f := by
-  unfold setSum
-  split
-  · rename_i hs
-    exact Finset.sum_nonneg fun a ha => h a ((Set.Finite.mem_toFinset hs).mp ha)
-  · exact le_refl 0
 
 /-- `radV {u, v} = hl [u, v]` (the pair circumradius is the half-distance). -/
 private theorem p16_radV_pair (u v : V3) : radV {u, v} = hl [u, v] := by

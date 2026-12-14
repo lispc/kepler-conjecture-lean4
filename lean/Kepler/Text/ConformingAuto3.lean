@@ -1,59 +1,6 @@
 /-
-Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 3
-(Conforming.hl:731-858).
-
-Source: `reference/flyspeck/text_formalization/fan/Conforming.hl`
-(Flyspeck book formalization, Hoang Le Truong, 2010); persistent copies
-`lean/scripts/conforming.hl` and
-`/dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl`.
-
-Coverage (batch 3, Conforming.hl:731-858):
-- `HAS_MEASURE_AFF_GT_1_2_INTER_BALL` (731)
-- `MEASURABLE_AFF_GT_2_1_INTER_BALL` (738; HOL name says 2-1 but the
-  statement is about the 1-2 set `aff_gt {x} {v,u}`; the name is kept
-  verbatim)
-- `XFAN_EQ_UNIONS_AFF_GE_1_2` (746)
-- `NEGLIGIBLE_XFAN` (754)
-- `NEGLIGIBLE_XFAN_INTER_BALL` (772)
-- `HAS_MEASURE_XFAN_INTER_BALL` (779)
-- `MEASURE_YFAN_INTER_BALL` (786)
-- `MESURABLE_YFAN_INTER_BALL` (800; HOL misspelling kept verbatim)
-- `RADIAL_DIFF` (815)
-- `RADIAL_UNION` (852)
-
-Porting method: skeleton (frozen statements + per-theorem HOL docstrings);
-proofs to be filled by the auto_loop/big-pickle harness. Every proof is a
-bare `sorry`.
-
-Encoding notes (gaps / closest existing encodings):
-- HOL `real^3` ↔ `V3 = EuclideanSpace ℝ (Fin 3)` (Kepler/Geom/Azim.lean:33).
-- HOL `FAN(x,V,E)` ↔ `FAN x V E` (Kepler/Text/Fan.lean:56).
-- HOL `xfan (x,V,E)` ↔ `xfan x V E` (Kepler/Text/Fan.lean:154);
-  HOL `yfan (x,V,E)` = `UNIV DIFF xfan` ↔ `yfan x V E`
-  (Kepler/Text/Fan.lean:158).
-- HOL `normball x r` ↔ Mathlib `Metric.ball x r` (both are
-  `{y | dist y x < r}`; cf. `NORMBALL_BALL`, sphere.hl).
-- HOL `aff_ge`/`aff_gt` ↔ `affGe`/`affGt` (Kepler/Geom/Aff.lean:39/42);
-  HOL `collinear {x,v,u}` ↔ `Collinear3 x v u` (Kepler/Geom/Azim.lean:43).
-- HOL `UNIONS {y | ?e. e IN E /\ y = f e}` ↔ `⋃ e ∈ E, f e`
-  (`Set.iUnion`); HOL `INTER` ↔ `∩`, `DIFF` ↔ `\`, `SUBSET` ↔ `⊆`,
-  `UNION` ↔ `∪`.
-- HOL `measurable` ↔ `MeasurableSet`; HOL `negligible s`,
-  `measure s = &0` and `s has_measure &0` are all encoded as the Mathlib
-  Lebesgue measure-zero predicate `volume s = 0` (cf.
-  Kepler/Text/ConformingAuto2.lean:55-59). For the non-zero value in
-  `MEASURE_YFAN_INTER_BALL`, HOL `measure s` (a real) is encoded as
-  `volume.real s` (`Measure.real`, the real-valued part of `volume`),
-  matching `Kepler.Geom.Volume`'s use of `volume.real`
-  (Kepler/Geom/Volume.lean:40).
-- HOL `radial_norm r v0 C` ↔ `radialNorm r v0 C`
-  (Kepler/Geom/Volume.lean:27). HOL's statement is for a general
-  `real^N`; the repo only defines `radialNorm` for `V3`, so `RADIAL_DIFF`
-  and `RADIAL_UNION` are stated for `V3` (noted per-theorem).
-- None of the ten statements is Mathlib-general: every one mentions the
-  repo-specific `FAN`/`xfan`/`yfan`/`affGt`/`affGe`/`radialNorm`
-  vocabulary (or is the exact `affGt`-ball statement already ported in
-  ConformingAuto2), so nothing is skipped.
+  Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 3
+  HOL provenance: /dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl, Conforming.hl, lean/scripts/conforming.hl, reference/flyspeck/text_formalization/fan/Conforming.hl, sphere.hl
 -/
 
 import Kepler.Text.PlanarityAuto16
@@ -161,31 +108,6 @@ private theorem finset_sum_smul_mem_affineSpan_auto3 {T : Set V3} {s : Finset V3
     abel
   rw [hy]
   exact AffineSubspace.vadd_mem_of_mem_direction hdir hbS
-
-private theorem affGt_singleton_pair_subset_affineSpan_auto3 (x v u : V3) :
-    affGt ({x} : Set V3) {v, u} ⊆ (affineSpan ℝ ({x, v, u} : Set V3) : Set V3) := by
-  intro y hy
-  simp only [affGt, Set.mem_setOf_eq, Affsign] at hy
-  obtain ⟨f, hfin, hcomb, _hpos, hone⟩ := hy
-  have hmem : ∀ w ∈ hfin.toFinset, w ∈ (affineSpan ℝ ({x, v, u} : Set V3) : Set V3) := by
-    intro w hw
-    have hw' : w ∈ ({x} ∪ {v, u} : Set V3) := by
-      rw [← hfin.coe_toFinset]
-      exact hw
-    have hw'' : w ∈ ({x, v, u} : Set V3) := by
-      simp only [Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff] at hw' ⊢
-      tauto
-    exact subset_affineSpan ℝ _ hw''
-  rw [hcomb]
-  exact finset_sum_smul_mem_affineSpan_auto3 hmem hone
-
-theorem HAS_MEASURE_AFF_GT_1_2_INTER_BALL (x v u : V3) (r : ℝ)
-    (h : ¬ Collinear3 x v u) :
-    volume (affGt ({x} : Set V3) {v, u} ∩ Metric.ball x r) = 0 := by
-  have _ : ¬ Collinear3 x v u := h
-  exact measure_mono_null
-    (Set.inter_subset_left.trans (affGt_singleton_pair_subset_affineSpan_auto3 x v u))
-    (NEGLIGIBLE_AFF_3_auto3 x v u)
 
 private theorem measurableSet_affGt_pair_auto3 (x v u : V3) (h : ¬ Collinear3 x v u) :
     MeasurableSet (affGt ({x} : Set V3) {v, u}) := by
@@ -514,56 +436,6 @@ theorem MESURABLE_YFAN_INTER_BALL (x : V3) (V : Set V3) (E : Set (Set V3))
   exact measurableSet_ball.diff (hxfan.inter measurableSet_ball)
 
 /-! ## 径向集在差与并下的封闭性（Conforming.hl:815-858） -/
-
-/-- HOL Conforming.hl :815-851 `RADIAL_DIFF`
-
-HOL 原文：
-```
-!r v0 A B:real^N->bool. radial_norm r v0 A /\ radial_norm r v0 B /\ A SUBSET B ==> radial_norm r v0 (B DIFF A)
-```
-
-编码说明（缺口）：HOL 陈述对一般 `real^N`，而仓库
-`radialNorm`（Kepler/Geom/Volume.lean:27）只对 `V3` 定义，故此处
-限定 `V3`（不引入新定义）。`radial_norm` ↔ `radialNorm`；
-`B DIFF A` ↔ `B \ A`；`A SUBSET B` ↔ `A ⊆ B`。
-`radialNorm r v0 C` 展开为
-`C ⊆ Metric.ball v0 r ∧ ∀ u, v0 + u ∈ C → ∀ t, 0 < t → t * ‖u‖ < r →
-v0 + t • u ∈ C`。
-
-证明思路：两条 `radialNorm` 合取。第一支 `B \ A ⊆ ball v0 r` 由
-`B ⊆ ball` 与差集子集传递。第二支取 `v0 + u ∈ B \ A`，先用 `B` 的
-径向性得 `v0 + t•u ∈ B`，再用反证：若 `v0 + t•u ∈ A`，对 `A` 用
-径向性于方向 `t•u` 与参数 `inv t`（`t > 0`，`t * ‖t•u‖ < r`）反推
-`v0 + u ∈ A`，与 `v0 + u ∉ A` 矛盾；故 `v0 + t•u ∈ B \ A`。
-
-候选已有引理：
-- `radialNorm`（Kepler/Geom/Volume.lean:27）
-- `Set.diff_subset`、`Set.diff_subset_iff`（Mathlib/Data/Set/Basic.lean）
-- `norm_smul`、`Real.norm_eq_abs`（Mathlib，用于 `t * ‖t•u‖` 计算）
-- `inv_mul_cancel₀` / `mul_inv_cancel₀`（Mathlib/Algebra/GroupPower/...）
-- 缺口：HOL 的 `real^N` 一般维度未覆盖；`radial_norm` 仅 `V3` 版 -/
-theorem RADIAL_DIFF (r : ℝ) (v0 : V3) (A B : Set V3)
-    (hA : radialNorm r v0 A) (hB : radialNorm r v0 B) (hsub : A ⊆ B) :
-    radialNorm r v0 (B \ A) := by
-  refine ⟨?_, ?_⟩
-  · intro y hy
-    exact hB.1 hy.1
-  · intro u hu t ht htu
-    have hBmem : v0 + t • u ∈ B := hB.2 u hu.1 t ht htu
-    have hu_norm : ‖u‖ < r := by
-      have h := hB.1 hu.1
-      rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left] at h
-      exact h
-    refine ⟨hBmem, ?_⟩
-    intro hAt
-    have htu' : t⁻¹ * ‖t • u‖ < r := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos ht, ← mul_assoc,
-        inv_mul_cancel₀ (ne_of_gt ht), one_mul]
-      exact hu_norm
-    have hAu : v0 + u ∈ A := by
-      have h := hA.2 (t • u) hAt t⁻¹ (inv_pos.mpr ht) htu'
-      simpa [smul_smul, inv_mul_cancel₀ (ne_of_gt ht)] using h
-    exact hu.2 hAu
 
 /-- HOL Conforming.hl :852-858 `RADIAL_UNION`
 

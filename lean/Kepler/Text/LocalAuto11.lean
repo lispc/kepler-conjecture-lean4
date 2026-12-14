@@ -1,117 +1,6 @@
 /-
-LocalAuto11: port of three Flyspeck chapters feeding the LP / fan layer,
-
-  - `scripts/local/lp_details.hl` (1768 lines, 1 def + 40 theorems) —
-    "Treatment of special inequalities for the linear programs"
-    (T. C. Hales, 2013): the quadratic-root kit behind the quad
-    inequalities, the IVT/monotonicity machinery for `delta_x` /
-    `delta_y`, the two LP lemmas `LEMMA_8673686234` /
-    `LEMMA_5691615370`, the `lindihpi` line, the `atn (sqrt _)` numeric
-    bounds, and the quad registry statements `quad_4240815464_a` /
-    `quad_3862621143_revised` (consumers of `quad_nonlinear_v10`).
-  - `scripts/local/PQCSXWG.hl` (320 lines, 1 def + 14 theorems) —
-    sqrt-continuity suite (J. Harrison) and `mk_simplex1`: the
-    unit-circumradius simplex completion `v3` of a triangle with the
-    first three Cayley–Menger coordinates prescribed, its translation
-    invariance, continuity, and the distance-realization statement
-    `PQCSXWG1`.
-  - `scripts/local/TECOXBM.hl` (1742 lines, 0 defs + 8 theorems) —
-    (H. M. Le Truong) `B_SY1`-fan properties: `CROSS_DOT_POS_SY`,
-    the `ivs_rho_node1` edge/inverse lemmas, row separation,
-    `AFF_GT_INTER_AFF_SY`, and the TECOXBM1/2/TECOXBM wedge-coverage
-    conclusions for short non-edge vertex pairs.
-
-FILE MAP
-  Section A (lp_details): quadratic-root kit (`quadraticRootPlus`,
-    `deltaX1f_p11`, `edge2FlatD_x1f_p11`), the `ineq_p11` renderer of
-    HOL `Sphere.ineq`, the `y_of_x` functional, the registry types
-    (`quadNonlinearV10`, `getQuadNonlinear_p11`), then the 40 lp
-    theorems in source order.
-  Section B (PQCSXWG): `mkSimplex1_p11` (+ `deltaX5`), the eight
-    sqrt-continuity lemmas, `MK_SIMPLEX_TRANSLATION`, the two
-    `*_concl` registry props, `PQCSXWG1` and the continuity chain.
-  Section C (TECOXBM): `wedgeInFanGt_p11` (localization.hl:79), the
-    ℕ-indexed lift `liftAB_p11` of the `Fin`-indexed coefficient
-    tables, and the 8 TECOXBM theorems.
-
-ENCODING NOTES
-  - HOL `real^3` ↔ `V3` (Kepler.Geom); `real^N` (sqrt suite) ↔ an
-    arbitrary topological space; `dist(v,w) pow 2` ↔ `dist v w ^ 2`;
-    `vec 0` ↔ `0`; `sqrt8` ↔ `Real.sqrt 8`; `h0`/`cstab` are the
-    PackingAuto2/LocalAuto4 constants (1.26 / 3.01); NO
-    `native_decide` anywhere.
-  - Name plan: historically every declaration carried the `_p11`
-    suffix.  The
-    sphere.hl kit `atn2`/`delta_x`/`delta_x4`/`dih_x`/`dih_y`/`sol_y`
-    USED TO exist TWICE in the corpus (`PackingAuto20` via LocalAuto2,
-    `PackingAuto21` via PackingAuto25, verbatim-identical bodies),
-    making a dual import fatal.  DEDUP (atn2-merge wave 3, plan
-    §5.15): the kit is now single-sourced in `Kepler.Text.SphereKit`
-    (via LocalAuto2 → PackingAuto20); the Section-A `_p11`
-    aliases/pins (`atn2_p11`, `deltaXf_p11`, `deltaX4f_p11`,
-    `dihXf_p11`, `dihY_p11`) and the verbatim copies SphereKit hosts
-    (`upsX_p11`, `deltaY_p11`, `quadraticRootPlus_p11`, `deltaX5f_p11`,
-    `yOfX_p11`, `delta4Y_p11`, `taum_p11`) are deleted, and every use
-    is renamed to the canonical name (plan §4).  `deltaX1f_p11` STAYS
-    (SphereKit does not host `delta_x1`), as do the lane-own ports
-    `edge2_flatD_x1`, `delta_234_x`, `ineq`, `dart_std4`, `tauq`,
-    `x1_delta_y`, `delta4_squared_y`, `mk_simplex1`,
-    `wedge_in_fan_gt` (`_p11` copies here).  With the clash resolved,
-    `LocalAuto1` + `LocalAuto2` are co-importable again (dual-import
-    probe verified 2026-09-18).
-  - `delta_x1` (Nonlin_def.hl, not in the corpus) is recovered as the
-    x1-partial of `delta_x`, the sibling recovery of `deltaX4`
-    (ex-`deltaX4f`, PackingAuto20.lean:80): it satisfies both consumers
-    checked here — `delta_x1 x1.. - delta_x1 x1'.. = 2*x4*(x1'-x1)`
-    (lp_details.hl:390) and the quadratic normal form in
-    `edge2_flatD_x1_quadratic_root_plus` (lp_details.hl:233).
-    Same recovery for `delta_x5` (used by `mk_simplex1`), now
-    canonical `deltaX5` in SphereKit.
-  - `edge2_flatD_x1` is rendered through `quadratic_root_plus`
-    (lp_details.hl:221-227 identifies the two forms; Nonlin_def.hl's
-    own expanded body is not in the corpus).
-  - HOL `Sphere.ineq [(lo,x,hi); ...] u` ("bounds imply u") is the
-    recursive `ineq_p11`.  `dart_std4`/`tauq` (Ineq.hl / sphere.hl,
-    not in the corpus) are carried as opaque constants — only their
-    signatures are consumed by the quad registry statements.  `taum`
-    (Terminal.hl) is now the REAL body in `Kepler.Text.SphereKit`
-    (the old opaque `taum` stub is deleted); the registry
-    statements consume it by signature only, so the stub→real-body
-    upgrade is meaning-preserving for this file (plan §6.3).
-  - HOL `quad_nonlinear` (lp_details.hl:71) defines `quad_nonlinear_v10`
-    as the 17-fold conjunction of registry inequalities selected by
-    `quad_idv`; the registry itself lives in
-    main_nonlinear_terminal_v11 (another wave), so the conjunction is
-    parameterised over the 17 statements in `quad_idv` order:
-    6184614449, 6078657299, 8384429938, 9893763499, 5429228381,
-    3508342905, 2327525027, 1611600345x, 2608321088x, JNTEFVP 1,
-    8425800388, 3253650737, 6723997360, 1968758929, 6404645741,
-    2513405547, 8293089898.
-  - The HOL `real_continuous` / `continuous atreal` / `continuous`
-    trichotomy on reals collapses to Mathlib's `ContinuousWithinAt` /
-    `ContinuousAt`; the 8 sqrt-suite lemmas are kept as separate
-    statements for 1:1 traceability (several share one Lean body).
-    HOL `lift`/`drop` disappear in the rendering.
-  - TECOXBM: `stable_system`, `B_SY1`, `V_SY`, `E_SY`, `F_SY`,
-    `vecmats`, `local_fan`, `ivs_rho_node1`, `rho_node1` are the
-    LocalAuto4 (`*_p4`) / LocalAuto2 (`*_p2`) ports; `dimindex(:M)=k`
-    becomes the `Fin k` row indexing, `row (SUC (i MOD dimindex(:M)))`
-    becomes `finNext i`; the HOL 1-based rows `1<=i<=dimindex` are
-    0-based `Fin k` indices.  The ℕ-indexed `stable_system` consumes
-    the `Fin k`-indexed `a b` through `liftAB_p11`.  HOL
-    `collinear ({vec 0} ∪ {u,w})` ↔ `Collinear3 0 u w`; HOL
-    `aff {vec 0, y}` ↔ `affineSpan ℝ {0, y}`; `wedge (vec 0) v w d` is
-    Kepler.Geom.wedge (Azim.lean:63); `aff`-kit from Kepler.Geom.Aff.
-  - `atn (sqrt _)` numeric facts (`atn_sqrt_*`) were discharged in HOL
-    by `Flyspeck_constants.calc` (rigorous interval arithmetic); they
-    are sorry'd here pending an interval tactic (DISCHARGES).
-  - The 8 TECOXBM statements and the giants `LEMMA_8673686234`,
-    `LEMMA_5691615370`, `PQCSXWG1`, the `lindihpi` pair, the IVT
-    family and `quad_*` registry theorems are the chapter's contract
-    registry (sorry'd; DISCHARGES convention — later waves prove them
-    and the `sorry` disappears).
-
-DISCHARGES: nothing yet (registry items keep `sorry`).
+  LocalAuto11: port of three Flyspeck chapters feeding the LP / fan layer,
+  HOL provenance: Ineq.hl, Nonlin_def.hl, Terminal.hl, localization.hl, lp_details.hl, scripts/local/PQCSXWG.hl (+3 more)
 -/
 
 import Kepler.Text.LocalAuto2
@@ -156,12 +45,6 @@ noncomputable def edge2FlatD_x1f_p11 (d x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   quadraticRootPlus x4 (-(deltaX1f_p11 0 x2 x3 x4 x5 x6))
     (d - deltaX 0 x2 x3 x4 x5 x6)
 
-/-- HOL `delta_234_x` (sphere.hl): `delta_x` with the x1/x5/x6 slots
-frozen (curried first); argument shape recovered from the two lp_details
-call sites (lp_details.hl:1535). -/
-noncomputable def delta234X_p11 (x1 x5 x6 x2 x3 x4 : ℝ) : ℝ :=
-  deltaX x1 x2 x3 x4 x5 x6
-
 /-- HOL `x1_delta_y` (sphere.hl:842): `y_of_x x1_delta_x` with
 `x1_delta_x = x1 * delta_x` (sphere.hl:840).  PORT-FIX (atn2-merge
 follow-up wave, LA11 lane): the body previously multiplied by
@@ -197,12 +80,6 @@ registry entries (main_nonlinear_terminal_v11) are parameters here, in
 `quad_idv` order (see the header). -/
 def quadNonlinearV10 (Q : Fin 17 → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop) : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, ∀ i : Fin 17, Q i y1 y2 y3 y4 y5 y6
-
-/-- HOL `get_quad_nonlinear` (lp_details.hl:79-86): the conjunct
-selector at index `i`. -/
-theorem getQuadNonlinear_p11 {Q : Fin 17 → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop}
-    (h : quadNonlinearV10 Q) (i : Fin 17) (y1 y2 y3 y4 y5 y6 : ℝ) :
-    Q i y1 y2 y3 y4 y5 y6 := h y1 y2 y3 y4 y5 y6 i
 
 /-! ### The quadratic-root kit -/
 
@@ -330,12 +207,6 @@ theorem edge2_flatD_x1_expanded_p11 (d x2 x3 x4 x5 x6 : ℝ) :
         Real.sqrt (upsX x2 x3 x4 * upsX x4 x5 x6 - 4 * x4 * d)) / (2 * x4)
   rw [hid, neg_neg]
 
-/-- HOL `derived_form` (Calc_derivative.hl) at the `T`/univ guard, the
-only form consumed in this corpus: `f` has derivative `f'` at `x` (the
-continuity conjunct follows from `HasDerivAt`). -/
-def DerivedForm_p11 (f : ℝ → ℝ) (f' : ℝ → ℝ) (x : ℝ) : Prop :=
-  HasDerivAt f (f' x) x
-
 /-- lp_details.hl:288 `edge2_flatD_x1_continuous`. -/
 theorem edge2_flatD_x1_continuous_p11 {x2 x3 x4 x5 x6 : ℝ}
     (_h1 : 0 < upsX x2 x3 x4) (_h2 : 0 < upsX x4 x5 x6) (hx4 : 0 < x4) :
@@ -392,12 +263,6 @@ theorem delta_x1_decreasing_p11 {x1 x2 x3 x4 x5 x6 x1' : ℝ} (hle : x1 ≤ x1')
     rw [hid]; nlinarith
   linarith
 
-/-- lp_details.hl:447 `delta_x1_sym`. -/
-theorem delta_x1_sym_p11 (x1 x2 x3 x4 x5 x6 : ℝ) :
-    deltaX1f_p11 x1 x3 x2 x4 x6 x5 = deltaX1f_p11 x1 x2 x3 x4 x5 x6 ∧
-    deltaX1f_p11 x1 x5 x6 x4 x2 x3 = deltaX1f_p11 x1 x2 x3 x4 x5 x6 := by
-  constructor <;> simp only [deltaX1f_p11] <;> ring
-
 /-! ### The IVT family and the square bijection -/
 
 /-- lp_details.hl:662 `FORALL_BIJ_SQUARE`. -/
@@ -423,25 +288,6 @@ theorem FORALL_BIJ_SQUARE_p11 {P : ℝ → Prop} {ym yM : ℝ} (h1 : 0 ≤ ym)
     have hx' : x = Real.sqrt x * Real.sqrt x := hy4.symm
     rw [hx']
     exact hv
-
-/-- lp_details.hl:698 `EXISTS_BIJ_SQUARE`. -/
-theorem EXISTS_BIJ_SQUARE_p11 {P : ℝ → Prop} {ym yM : ℝ} (h1 : 0 ≤ ym)
-    (h2 : 0 ≤ yM) :
-    ((∃ x, ym * ym ≤ x ∧ x ≤ yM * yM ∧ P x) ↔
-      ∃ y, ym ≤ y ∧ y ≤ yM ∧ P (y * y)) := by
-  constructor
-  · rintro ⟨x, hx1, hx2, hxP⟩
-    have hx0 : 0 ≤ x := by nlinarith [sq_nonneg ym, hx1]
-    have hy4 : Real.sqrt x * Real.sqrt x = x := Real.mul_self_sqrt hx0
-    refine ⟨Real.sqrt x, ?_, ?_, ?_⟩
-    · have hle : Real.sqrt (ym * ym) ≤ Real.sqrt x := Real.sqrt_le_sqrt hx1
-      rwa [Real.sqrt_mul_self h1] at hle
-    · have hle : Real.sqrt x ≤ Real.sqrt (yM * yM) := Real.sqrt_le_sqrt hx2
-      rwa [Real.sqrt_mul_self h2] at hle
-    · rw [hy4]
-      exact hxP
-  · rintro ⟨y, hy1, hy2, hyP⟩
-    exact ⟨y * y, by nlinarith, by nlinarith, hyP⟩
 
 /-! ### The WLOG lemmas and the two LP lemmas -/
 
@@ -482,21 +328,6 @@ theorem REAL_WLOG_DS_LEMMA_p11 {P : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ 
     rw [← h56 y1 y5 y6 y4 y2 y3, ← h23 y1 y6 y5 y4 y3 y2]
     exact hmax y1 y6 y5 y4 y3 y2 b5 b3 b2
 
-
-/-- lp_details.hl:818 `WLOG_8673686234`: as stated in HOL the hypothesis
-and conclusion coincide (the WLOG content is `REAL_WLOG_DS_LEMMA_p11`
-consumption). -/
-theorem WLOG_8673686234_p11 :
-    (∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(Real.sqrt 8, y1, 3.0), (2, y2, 2 * h0), (2, y3, 2 * h0),
-         (Real.sqrt 8, y4, 4 * h0), (2, y5, 2 * h0), (2, y6, 2 * h0)]
-        (y2 + y3 + y5 + y6 - 7.99 > 2.75 * (y1 - Real.sqrt 8) ∨
-          deltaY y1 y2 y3 y4 y5 y6 < 0 ∨ y4 < y1)) →
-    ∀ y1 y2 y3 y4 y5 y6 : ℝ, ineq_p11
-        [(Real.sqrt 8, y1, 3.0), (2, y2, 2 * h0), (2, y3, 2 * h0),
-         (Real.sqrt 8, y4, 4 * h0), (2, y5, 2 * h0), (2, y6, 2 * h0)]
-        (y2 + y3 + y5 + y6 - 7.99 > 2.75 * (y1 - Real.sqrt 8) ∨
-          deltaY y1 y2 y3 y4 y5 y6 < 0 ∨ y4 < y1) := fun h => h
 
 /-! ### The `lindihpi` line and the numeric `atn (sqrt _)` bounds -/
 
@@ -615,37 +446,6 @@ theorem lindihpi_lt_y_small_p11 {b y1 y2 y3 y4 y5 y6 : ℝ} (hy1 : 0 < y1)
   rw [hb2, ← Real.sqrt_lt' hB0]
   exact hcore.symm
 
-/-- lp_details.hl:1348 `dih_y_imp_delta_y_nz`. -/
-theorem dih_y_imp_delta_y_nz_p11 {y1 y2 y3 y4 y5 y6 : ℝ} (hy1 : 0 < y1)
-    (hpi : dihY y1 y2 y3 y4 y5 y6 < Real.pi)
-    (hd4 : delta4Y y1 y2 y3 y4 y5 y6 < 0) :
-    deltaY y1 y2 y3 y4 y5 y6 ≠ 0 := by
-  intro h0
-  -- BODY-FIX (atn2-merge wave 3): the old set `[deltaY_p11, deltaXf_p11,
-  -- delta4Y_p11, deltaX4f_p11]` unfolded the y-space twins and stopped at
-  -- the plain kit names, keeping `h0`/`hd4` in `deltaXf`/`deltaX4f`
-  -- spelling.  With the aliases deleted we stop at the canonical
-  -- `deltaX`/`deltaX4` spellings instead (NOT unfolded) — same rewrite
-  -- shape, now matching the canonical `dihXf` body below; `yOfX` is
-  -- included because canonical `delta4Y` routes through `yOfX`
-  -- (`yOfX deltaX4 …` → `deltaX4 (y1*y1) …`), which the old inline body
-  -- did not.
-  simp only [deltaY, delta4Y, yOfX] at h0 hd4
-  simp only [dihY, dihXf] at hpi
-  have hsqrt : Real.sqrt
-      ((4:ℝ) * (y1 * y1) * deltaX (y1 * y1) (y2 * y2) (y3 * y3)
-        (y4 * y4) (y5 * y5) (y6 * y6)) = 0 := by
-    simp only [h0, mul_zero, Real.sqrt_zero]
-  have harg : atn2 (Real.sqrt
-      ((4:ℝ) * (y1 * y1) * deltaX (y1 * y1) (y2 * y2) (y3 * y3)
-        (y4 * y4) (y5 * y5) (y6 * y6)))
-      (-(deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5)
-        (y6 * y6))) = Real.pi / 2 := by
-    simp only [atn2, hsqrt]
-    simp [hd4]
-  rw [harg] at hpi
-  linarith
-
 /-! ### The numeric `atn (sqrt _)` bounds
 
 The HOL proofs are `Flyspeck_constants.calc` interval evaluations; the
@@ -659,367 +459,6 @@ mirrors of the PA25 private kit (docstring-documented; PA25 keeps them
 `private`, so they cannot be imported) plus one tan-addition split
 `arctan t = π/4 + arctan ((t-1)/(t+1))` for the two items whose
 squeeze point sits above 1 after complementing. -/
-
-/-- Mirror-of-PA25 (`p25_arctan_add_arctan_inv`): complement identity
-`arctan x + arctan x⁻¹ = π/2` (`0 < x`). -/
-private theorem la11_arctan_add_arctan_inv (x : ℝ) (hx : 0 < x) :
-    Real.arctan x + Real.arctan (x⁻¹) = Real.pi / 2 := by
-  have hpos1 : (0:ℝ) < Real.arctan x := by
-    have h := Real.arctan_lt_arctan_iff.2 hx
-    rwa [Real.arctan_zero] at h
-  have hpos2 : (0:ℝ) < Real.arctan (x⁻¹) := by
-    have h := Real.arctan_lt_arctan_iff.2 (inv_pos.2 hx)
-    rwa [Real.arctan_zero] at h
-  have hcos : Real.cos (Real.arctan x + Real.arctan (x⁻¹)) = 0 := by
-    rw [Real.cos_add]
-    have e1 : Real.sin (Real.arctan x) * Real.sin (Real.arctan (x⁻¹))
-        = Real.cos (Real.arctan x) * Real.cos (Real.arctan (x⁻¹)) := by
-      rw [Real.sin_arctan, Real.sin_arctan, Real.cos_arctan, Real.cos_arctan]
-      field_simp
-    linarith
-  have hrange1 : Real.arctan x + Real.arctan (x⁻¹) ∈ Icc (0:ℝ) Real.pi :=
-    ⟨le_of_lt (by linarith),
-      by linarith [Real.arctan_lt_pi_div_two x, Real.arctan_lt_pi_div_two (x⁻¹),
-        Real.pi_pos]⟩
-  have hrange2 : (Real.pi / 2 : ℝ) ∈ Icc (0:ℝ) Real.pi :=
-    ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
-  have heq := Real.strictAntiOn_cos.injOn hrange1 hrange2
-    (by rw [Real.cos_pi_div_two]; exact hcos)
-  linarith
-
-/-- Mirror-of-PA25 (`p25_arctan_ge_taylor6`): Taylor lower envelope
-`arctan t ≥ t - t³/3 + t⁵/5 - t⁷/7 + t⁹/9 - t¹¹/11` on `[0,∞)` (the
-derivative error `u¹²/(1+u²) ≥ 0`, FTC at 0). -/
-private theorem la11_arctan_ge_taylor6 (t : ℝ) (ht : 0 ≤ t) :
-    t - t ^ 3 / 3 + t ^ 5 / 5 - t ^ 7 / 7 + t ^ 9 / 9 - t ^ 11 / 11 ≤ Real.arctan t := by
-  have h3 : ∀ u : ℝ, HasDerivAt (fun v : ℝ => v ^ 3 / 3) (u ^ 2) u := by
-    intro u; simpa using ((hasDerivAt_id u).pow 3).div_const 3
-  have h5 : ∀ u : ℝ, HasDerivAt (fun v : ℝ => v ^ 5 / 5) (u ^ 4) u := by
-    intro u; simpa using ((hasDerivAt_id u).pow 5).div_const 5
-  have h7 : ∀ u : ℝ, HasDerivAt (fun v : ℝ => v ^ 7 / 7) (u ^ 6) u := by
-    intro u; simpa using ((hasDerivAt_id u).pow 7).div_const 7
-  have h9 : ∀ u : ℝ, HasDerivAt (fun v : ℝ => v ^ 9 / 9) (u ^ 8) u := by
-    intro u; simpa using ((hasDerivAt_id u).pow 9).div_const 9
-  have h11 : ∀ u : ℝ, HasDerivAt (fun v : ℝ => v ^ 11 / 11) (u ^ 10) u := by
-    intro u; simpa using ((hasDerivAt_id u).pow 11).div_const 11
-  have hpoly : ∀ u : ℝ, HasDerivAt (fun v : ℝ => v - v ^ 3 / 3 + v ^ 5 / 5 - v ^ 7 / 7
-      + v ^ 9 / 9 - v ^ 11 / 11) (1 - u ^ 2 + u ^ 4 - u ^ 6 + u ^ 8 - u ^ 10) u := by
-    intro u
-    have s1 : HasDerivAt (fun v : ℝ => v - v ^ 3 / 3) (1 - u ^ 2) u :=
-      (hasDerivAt_id u).sub (h3 u)
-    have s2 : HasDerivAt (fun v : ℝ => v - v ^ 3 / 3 + v ^ 5 / 5)
-        (1 - u ^ 2 + u ^ 4) u := s1.add (h5 u)
-    have s3 : HasDerivAt (fun v : ℝ => v - v ^ 3 / 3 + v ^ 5 / 5 - v ^ 7 / 7)
-        (1 - u ^ 2 + u ^ 4 - u ^ 6) u := s2.sub (h7 u)
-    have s4 : HasDerivAt (fun v : ℝ => v - v ^ 3 / 3 + v ^ 5 / 5 - v ^ 7 / 7
-        + v ^ 9 / 9) (1 - u ^ 2 + u ^ 4 - u ^ 6 + u ^ 8) u := s3.add (h9 u)
-    exact s4.sub (h11 u)
-  have hf' : deriv (fun u => Real.arctan u
-      - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11))
-      = fun u => u ^ 12 / (1 + u ^ 2) := by
-    funext u
-    have hd : HasDerivAt (fun v : ℝ => Real.arctan v
-        - (v - v ^ 3 / 3 + v ^ 5 / 5 - v ^ 7 / 7 + v ^ 9 / 9 - v ^ 11 / 11))
-        (1 / (1 + u ^ 2) - (1 - u ^ 2 + u ^ 4 - u ^ 6 + u ^ 8 - u ^ 10)) u :=
-      HasDerivAt.sub (Real.hasDerivAt_arctan u) (hpoly u)
-    rw [hd.deriv]
-    field_simp
-    ring
-  have hdiff : ∀ x ∈ uIcc (0:ℝ) t, DifferentiableAt ℝ (fun u => Real.arctan u
-      - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11)) x := by
-    intro x _
-    have hp : DifferentiableAt ℝ (fun u : ℝ =>
-        u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11) x := by fun_prop
-    exact DifferentiableAt.sub (Real.differentiableAt_arctan x) hp
-  have hcont : Continuous (fun u : ℝ => u ^ 12 / (1 + u ^ 2)) := by
-    have hnum : Continuous (fun u : ℝ => u ^ 12) := by fun_prop
-    have hden : Continuous (fun u : ℝ => 1 + u ^ 2) := by fun_prop
-    exact Continuous.div hnum hden (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))
-  have hftc := intervalIntegral.integral_deriv_eq_sub'
-    (fun u => Real.arctan u
-      - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11)) hf' hdiff
-    hcont.continuousOn
-  have hint : ∫ y in (0:ℝ)..t, y ^ 12 / (1 + y ^ 2)
-      = Real.arctan t - (t - t ^ 3 / 3 + t ^ 5 / 5 - t ^ 7 / 7 + t ^ 9 / 9 - t ^ 11 / 11) := by
-    have hzero : (fun u => Real.arctan u
-        - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9 - u ^ 11 / 11)) (0:ℝ) = 0 := by
-      simp [Real.arctan_zero]
-    simpa [hzero] using hftc
-  have hnonneg : (0:ℝ) ≤ ∫ y in (0:ℝ)..t, y ^ 12 / (1 + y ^ 2) :=
-    intervalIntegral.integral_nonneg ht
-      (fun y (hy : y ∈ Icc (0:ℝ) t) => div_nonneg (pow_nonneg hy.1 12) (by positivity))
-  linarith
-
-/-- Mirror-of-PA25 (`p25_arctan_le_taylor5`): Taylor upper envelope
-`arctan t ≤ t - t³/3 + t⁵/5 - t⁷/7 + t⁹/9` on `[0,∞)` (the derivative
-error `-u¹⁰/(1+u²) ≤ 0`, FTC at 0). -/
-private theorem la11_arctan_le_taylor5 (t : ℝ) (ht : 0 ≤ t) :
-    Real.arctan t ≤ t - t ^ 3 / 3 + t ^ 5 / 5 - t ^ 7 / 7 + t ^ 9 / 9 := by
-  have h3 : ∀ u : ℝ, HasDerivAt (fun v : ℝ => v ^ 3 / 3) (u ^ 2) u := by
-    intro u; simpa using ((hasDerivAt_id u).pow 3).div_const 3
-  have h5 : ∀ u : ℝ, HasDerivAt (fun v : ℝ => v ^ 5 / 5) (u ^ 4) u := by
-    intro u; simpa using ((hasDerivAt_id u).pow 5).div_const 5
-  have h7 : ∀ u : ℝ, HasDerivAt (fun v : ℝ => v ^ 7 / 7) (u ^ 6) u := by
-    intro u; simpa using ((hasDerivAt_id u).pow 7).div_const 7
-  have h9 : ∀ u : ℝ, HasDerivAt (fun v : ℝ => v ^ 9 / 9) (u ^ 8) u := by
-    intro u; simpa using ((hasDerivAt_id u).pow 9).div_const 9
-  have hpoly : ∀ u : ℝ, HasDerivAt (fun v : ℝ => v - v ^ 3 / 3 + v ^ 5 / 5 - v ^ 7 / 7
-      + v ^ 9 / 9) (1 - u ^ 2 + u ^ 4 - u ^ 6 + u ^ 8) u := by
-    intro u
-    have s1 : HasDerivAt (fun v : ℝ => v - v ^ 3 / 3) (1 - u ^ 2) u :=
-      (hasDerivAt_id u).sub (h3 u)
-    have s2 : HasDerivAt (fun v : ℝ => v - v ^ 3 / 3 + v ^ 5 / 5)
-        (1 - u ^ 2 + u ^ 4) u := s1.add (h5 u)
-    have s3 : HasDerivAt (fun v : ℝ => v - v ^ 3 / 3 + v ^ 5 / 5 - v ^ 7 / 7)
-        (1 - u ^ 2 + u ^ 4 - u ^ 6) u := s2.sub (h7 u)
-    exact s3.add (h9 u)
-  have hf' : deriv (fun u => Real.arctan u
-      - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9))
-      = fun u => -(u ^ 10 / (1 + u ^ 2)) := by
-    funext u
-    have hd : HasDerivAt (fun v : ℝ => Real.arctan v
-        - (v - v ^ 3 / 3 + v ^ 5 / 5 - v ^ 7 / 7 + v ^ 9 / 9))
-        (1 / (1 + u ^ 2) - (1 - u ^ 2 + u ^ 4 - u ^ 6 + u ^ 8)) u :=
-      HasDerivAt.sub (Real.hasDerivAt_arctan u) (hpoly u)
-    rw [hd.deriv]
-    field_simp
-    ring
-  have hdiff : ∀ x ∈ uIcc (0:ℝ) t, DifferentiableAt ℝ (fun u => Real.arctan u
-      - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9)) x := by
-    intro x _
-    have hp : DifferentiableAt ℝ (fun u : ℝ =>
-        u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9) x := by fun_prop
-    exact DifferentiableAt.sub (Real.differentiableAt_arctan x) hp
-  have hcont : Continuous (fun u : ℝ => -(u ^ 10 / (1 + u ^ 2))) := by
-    have hnum : Continuous (fun u : ℝ => u ^ 10) := by fun_prop
-    have hden : Continuous (fun u : ℝ => 1 + u ^ 2) := by fun_prop
-    exact (Continuous.div hnum hden (fun u => ne_of_gt (by positivity : (0:ℝ) < 1 + u ^ 2))).neg
-  have hftc := intervalIntegral.integral_deriv_eq_sub'
-    (fun u => Real.arctan u
-      - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9)) hf' hdiff hcont.continuousOn
-  have hint : ∫ y in (0:ℝ)..t, -(y ^ 10 / (1 + y ^ 2))
-      = Real.arctan t - (t - t ^ 3 / 3 + t ^ 5 / 5 - t ^ 7 / 7 + t ^ 9 / 9) := by
-    have hzero : (fun u => Real.arctan u
-        - (u - u ^ 3 / 3 + u ^ 5 / 5 - u ^ 7 / 7 + u ^ 9 / 9)) (0:ℝ) = 0 := by
-      simp [Real.arctan_zero]
-    simpa [hzero] using hftc
-  have hpos : (0:ℝ) ≤ ∫ y in (0:ℝ)..t, y ^ 10 / (1 + y ^ 2) :=
-    intervalIntegral.integral_nonneg ht
-      (fun y (hy : y ∈ Icc (0:ℝ) t) => div_nonneg (pow_nonneg hy.1 10) (by positivity))
-  have hneg : (∫ y in (0:ℝ)..t, -(y ^ 10 / (1 + y ^ 2))) ≤ 0 := by
-    have hne : (∫ y in (0:ℝ)..t, -(y ^ 10 / (1 + y ^ 2)))
-        = -(∫ y in (0:ℝ)..t, y ^ 10 / (1 + y ^ 2)) :=
-      intervalIntegral.integral_neg (f := fun y : ℝ => y ^ 10 / (1 + y ^ 2))
-    linarith [hne, hpos]
-  linarith
-
-/-- Tan-addition split `arctan t = π/4 + arctan ((t-1)/(t+1))`
-(`0 < t`), through Mathlib `Real.arctan_add` at `(1, w)`.  Used where
-the complement point `x⁻¹` exceeds 1 (`atn_sqrt_1914`,
-`atn_sqrt_833`), where the Taylor envelopes decay too slowly. -/
-private theorem la11_arctan_eq_pi4_add {t : ℝ} (ht : 0 < t) :
-    Real.arctan t = Real.pi / 4 + Real.arctan ((t - 1) / (t + 1)) := by
-  have htp1 : 0 < t + 1 := by linarith
-  have hwlt : (t - 1) / (t + 1) < 1 := by
-    rw [div_lt_iff₀ htp1]; linarith
-  have h := Real.arctan_add (x := (1:ℝ)) (y := (t - 1) / (t + 1)) (by linarith)
-  rw [Real.arctan_one] at h
-  have heq : (1 + (t - 1) / (t + 1)) / (1 - 1 * ((t - 1) / (t + 1))) = t := by
-    field_simp; ring
-  rw [heq] at h
-  exact h.symm
-
-/-- lp_details.hl:1367 `atn_sqrt_39609` (HOL: `Flyspeck_constants.calc`
-interval evaluation; needs an interval tactic; DISCHARGES).
-BODY: zero-certificate-chain route (mirror of PA25 `c2089`): complement
-identity + six-term Taylor lower envelope at the rational squeeze point
-`r = 502461/10⁷ ≤ (√396.09)⁻¹`; `π` anchor `pi_gt_d20` (the true
-margin is ~2.2e-7, so the 6-digit `pi_gt_d6` is NOT enough here). -/
-theorem atn_sqrt_39609_p11 :
-    (1.621:ℝ) < Real.pi - Real.arctan (Real.sqrt 396.09) := by
-  have hcomp := la11_arctan_add_arctan_inv (Real.sqrt 396.09) (by positivity)
-  have hz : (502461 / 10000000:ℝ) ≤ (Real.sqrt 396.09)⁻¹ := by
-    have h1 : Real.sqrt 396.09 ≤ (10000000 / 502461:ℝ) :=
-      (Real.sqrt_le_sqrt (by norm_num : (396.09:ℝ) ≤ (10000000 / 502461) ^ 2)).trans
-        (Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 10000000 / 502461)).le
-    have h2 := (inv_le_inv₀ (by positivity : (0:ℝ) < 10000000 / 502461)
-      (by positivity)).2 h1
-    rwa [inv_div] at h2
-  have hmono := Real.arctan_le_arctan_iff.mpr hz
-  have hlow := la11_arctan_ge_taylor6 (502461 / 10000000:ℝ) (by positivity)
-  have hV : (0.0502037:ℝ) ≤ (502461 / 10000000:ℝ) - (502461 / 10000000:ℝ) ^ 3 / 3
-      + (502461 / 10000000:ℝ) ^ 5 / 5 - (502461 / 10000000:ℝ) ^ 7 / 7
-      + (502461 / 10000000:ℝ) ^ 9 / 9 - (502461 / 10000000:ℝ) ^ 11 / 11 := by
-    norm_num
-  have h1 : Real.arctan (Real.sqrt 396.09)
-      = Real.pi / 2 - Real.arctan ((Real.sqrt 396.09)⁻¹) := by linarith
-  rw [h1]
-  linarith [hmono, hlow, hV, Real.pi_gt_d20]
-
-/-- lp_details.hl:1375 `atn_sqrt_3418` (DISCHARGES).
-BODY: complement identity + Taylor lower envelope at
-`r = 67612/125000 ≤ (√3.418)⁻¹`, `π < 3.141593`. -/
-theorem atn_sqrt_3418_p11 :
-    Real.arctan (Real.sqrt 3.418) < (2.15:ℝ) / 2 := by
-  have hcomp := la11_arctan_add_arctan_inv (Real.sqrt 3.418) (by positivity)
-  have hz : (67612 / 125000:ℝ) ≤ (Real.sqrt 3.418)⁻¹ := by
-    have h1 : Real.sqrt 3.418 ≤ (125000 / 67612:ℝ) :=
-      (Real.sqrt_le_sqrt (by norm_num : (3.418:ℝ) ≤ (125000 / 67612) ^ 2)).trans
-        (Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 125000 / 67612)).le
-    have h2 := (inv_le_inv₀ (by positivity : (0:ℝ) < 125000 / 67612)
-      (by positivity)).2 h1
-    rwa [inv_div] at h2
-  have hmono := Real.arctan_le_arctan_iff.mpr hz
-  have hlow := la11_arctan_ge_taylor6 (67612 / 125000:ℝ) (by positivity)
-  have hV : (0.495804:ℝ) ≤ (67612 / 125000:ℝ) - (67612 / 125000:ℝ) ^ 3 / 3
-      + (67612 / 125000:ℝ) ^ 5 / 5 - (67612 / 125000:ℝ) ^ 7 / 7
-      + (67612 / 125000:ℝ) ^ 9 / 9 - (67612 / 125000:ℝ) ^ 11 / 11 := by
-    norm_num
-  have h1 : Real.arctan (Real.sqrt 3.418)
-      = Real.pi / 2 - Real.arctan ((Real.sqrt 3.418)⁻¹) := by linarith
-  rw [h1]
-  linarith [hmono, hlow, hV, Real.pi_lt_d6]
-
-/-- lp_details.hl:1383 `atn_sqrt_38` (DISCHARGES).
-BODY: complement identity + Taylor lower envelope at
-`r = 811107/5000000 ≤ (√38)⁻¹`, `π < 3.141593`. -/
-theorem atn_sqrt_38_p11 : Real.arctan (Real.sqrt 38.0) < (1.41:ℝ) := by
-  have hcomp := la11_arctan_add_arctan_inv (Real.sqrt 38.0) (by positivity)
-  have hz : (811107 / 5000000:ℝ) ≤ (Real.sqrt 38.0)⁻¹ := by
-    have h1 : Real.sqrt 38.0 ≤ (5000000 / 811107:ℝ) :=
-      (Real.sqrt_le_sqrt (by norm_num : (38.0:ℝ) ≤ (5000000 / 811107) ^ 2)).trans
-        (Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 5000000 / 811107)).le
-    have h2 := (inv_le_inv₀ (by positivity : (0:ℝ) < 5000000 / 811107)
-      (by positivity)).2 h1
-    rwa [inv_div] at h2
-  have hmono := Real.arctan_le_arctan_iff.mpr hz
-  have hlow := la11_arctan_ge_taylor6 (811107 / 5000000:ℝ) (by positivity)
-  have hV : (0.16082:ℝ) ≤ (811107 / 5000000:ℝ) - (811107 / 5000000:ℝ) ^ 3 / 3
-      + (811107 / 5000000:ℝ) ^ 5 / 5 - (811107 / 5000000:ℝ) ^ 7 / 7
-      + (811107 / 5000000:ℝ) ^ 9 / 9 - (811107 / 5000000:ℝ) ^ 11 / 11 := by
-    norm_num
-  have h1 : Real.arctan (Real.sqrt 38.0)
-      = Real.pi / 2 - Real.arctan ((Real.sqrt 38.0)⁻¹) := by linarith
-  rw [h1]
-  linarith [hmono, hlow, hV, Real.pi_lt_d6]
-
-/-- lp_details.hl:1391 `atn_sqrt_405` (DISCHARGES).
-BODY: complement identity + Taylor lower envelope at
-`r = 4969/10⁴ ≤ (√4.05)⁻¹`, `π < 3.141593`. -/
-theorem atn_sqrt_405_p11 : Real.arctan (Real.sqrt 4.05) < (1.11:ℝ) := by
-  have hcomp := la11_arctan_add_arctan_inv (Real.sqrt 4.05) (by positivity)
-  have hz : (4969 / 10000:ℝ) ≤ (Real.sqrt 4.05)⁻¹ := by
-    have h1 : Real.sqrt 4.05 ≤ (10000 / 4969:ℝ) :=
-      (Real.sqrt_le_sqrt (by norm_num : (4.05:ℝ) ≤ (10000 / 4969) ^ 2)).trans
-        (Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 10000 / 4969)).le
-    have h2 := (inv_le_inv₀ (by positivity : (0:ℝ) < 10000 / 4969)
-      (by positivity)).2 h1
-    rwa [inv_div] at h2
-  have hmono := Real.arctan_le_arctan_iff.mpr hz
-  have hlow := la11_arctan_ge_taylor6 (4969 / 10000:ℝ) (by positivity)
-  have hV : (0.46115:ℝ) ≤ (4969 / 10000:ℝ) - (4969 / 10000:ℝ) ^ 3 / 3
-      + (4969 / 10000:ℝ) ^ 5 / 5 - (4969 / 10000:ℝ) ^ 7 / 7
-      + (4969 / 10000:ℝ) ^ 9 / 9 - (4969 / 10000:ℝ) ^ 11 / 11 := by
-    norm_num
-  have h1 : Real.arctan (Real.sqrt 4.05)
-      = Real.pi / 2 - Real.arctan ((Real.sqrt 4.05)⁻¹) := by linarith
-  rw [h1]
-  linarith [hmono, hlow, hV, Real.pi_lt_d6]
-
-/-- lp_details.hl:1399 `atn_sqrt_29` (DISCHARGES).
-BODY: complement identity + Taylor lower envelope at
-`r = 367/625 ≤ (√2.9)⁻¹`, `π < 3.141593`. -/
-theorem atn_sqrt_29_p11 : Real.arctan (Real.sqrt 2.9) < (1.04:ℝ) := by
-  have hcomp := la11_arctan_add_arctan_inv (Real.sqrt 2.9) (by positivity)
-  have hz : (367 / 625:ℝ) ≤ (Real.sqrt 2.9)⁻¹ := by
-    have h1 : Real.sqrt 2.9 ≤ (625 / 367:ℝ) :=
-      (Real.sqrt_le_sqrt (by norm_num : (2.9:ℝ) ≤ (625 / 367) ^ 2)).trans
-        (Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 625 / 367)).le
-    have h2 := (inv_le_inv₀ (by positivity : (0:ℝ) < 625 / 367)
-      (by positivity)).2 h1
-    rwa [inv_div] at h2
-  have hmono := Real.arctan_le_arctan_iff.mpr hz
-  have hlow := la11_arctan_ge_taylor6 (367 / 625:ℝ) (by positivity)
-  have hV : (0.5308945:ℝ) ≤ (367 / 625:ℝ) - (367 / 625:ℝ) ^ 3 / 3
-      + (367 / 625:ℝ) ^ 5 / 5 - (367 / 625:ℝ) ^ 7 / 7
-      + (367 / 625:ℝ) ^ 9 / 9 - (367 / 625:ℝ) ^ 11 / 11 := by
-    norm_num
-  have h1 : Real.arctan (Real.sqrt 2.9)
-      = Real.pi / 2 - Real.arctan ((Real.sqrt 2.9)⁻¹) := by linarith
-  rw [h1]
-  linarith [hmono, hlow, hV, Real.pi_lt_d6]
-
-/-- lp_details.hl:1407 `atn_sqrt_1914` (DISCHARGES).
-BODY: the complement point `(√1.914)⁻¹ > 1`, where the envelopes decay
-too slowly, so use the `π/4` split `la11_arctan_eq_pi4_add` with
-`w = (t-1)/(t+1) ≤ 767/4767` and the five-term Taylor UPPER envelope at
-that rational point, `π < 3.141593`. -/
-theorem atn_sqrt_1914_p11 : Real.arctan (Real.sqrt 1.914) < (0.945:ℝ) := by
-  have ht : 0 < Real.sqrt 1.914 := by positivity
-  have ht1 : Real.sqrt 1.914 ≤ (2767 / 2000:ℝ) :=
-    (Real.sqrt_le_sqrt (by norm_num : (1.914:ℝ) ≤ (2767 / 2000) ^ 2)).trans
-      (Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 2767 / 2000)).le
-  have hw : (Real.sqrt 1.914 - 1) / (Real.sqrt 1.914 + 1) ≤ 767 / 4767 := by
-    rw [div_le_iff₀ (by linarith)]
-    linarith [ht1]
-  have hmono := Real.arctan_le_arctan_iff.mpr hw
-  have hupp := la11_arctan_le_taylor5 (767 / 4767:ℝ) (by positivity)
-  have hV : (767 / 4767:ℝ) - (767 / 4767:ℝ) ^ 3 / 3 + (767 / 4767:ℝ) ^ 5 / 5
-      - (767 / 4767:ℝ) ^ 7 / 7 + (767 / 4767:ℝ) ^ 9 / 9 ≤ (0.159532:ℝ) := by
-    norm_num
-  rw [la11_arctan_eq_pi4_add ht]
-  linarith [hmono, hupp, hV, Real.pi_lt_d6]
-
-/-- lp_details.hl:1415 `atn_sqrt_68158` (DISCHARGES).
-BODY: complement identity + Taylor lower envelope at
-`r = 30643/80000 ≤ (√6.8158)⁻¹`, `π < 3.141593`. -/
-theorem atn_sqrt_68158_p11 : Real.arctan (Real.sqrt 6.8158) < (1.205:ℝ) := by
-  have hcomp := la11_arctan_add_arctan_inv (Real.sqrt 6.8158) (by positivity)
-  have hz : (30643 / 80000:ℝ) ≤ (Real.sqrt 6.8158)⁻¹ := by
-    have h1 : Real.sqrt 6.8158 ≤ (80000 / 30643:ℝ) :=
-      (Real.sqrt_le_sqrt (by norm_num : (6.8158:ℝ) ≤ (80000 / 30643) ^ 2)).trans
-        (Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 80000 / 30643)).le
-    have h2 := (inv_le_inv₀ (by positivity : (0:ℝ) < 80000 / 30643)
-      (by positivity)).2 h1
-    rwa [inv_div] at h2
-  have hmono := Real.arctan_le_arctan_iff.mpr hz
-  have hlow := la11_arctan_ge_taylor6 (30643 / 80000:ℝ) (by positivity)
-  have hV : (0.365798:ℝ) ≤ (30643 / 80000:ℝ) - (30643 / 80000:ℝ) ^ 3 / 3
-      + (30643 / 80000:ℝ) ^ 5 / 5 - (30643 / 80000:ℝ) ^ 7 / 7
-      + (30643 / 80000:ℝ) ^ 9 / 9 - (30643 / 80000:ℝ) ^ 11 / 11 := by
-    norm_num
-  have h1 : Real.arctan (Real.sqrt 6.8158)
-      = Real.pi / 2 - Real.arctan ((Real.sqrt 6.8158)⁻¹) := by linarith
-  rw [h1]
-  linarith [hmono, hlow, hV, Real.pi_lt_d6]
-
-/-- lp_details.hl:1423 `atn_sqrt_833` (DISCHARGES).
-BODY: `√0.833 < 1`, so the complement point exceeds 1; use the `π/4`
-split `la11_arctan_eq_pi4_add`: `arctan √0.833 = π/4 + arctan w` with
-`w = (t-1)/(t+1) ≤ -87/1913`, bounded through `arctan_neg` and the
-six-term Taylor lower envelope at `87/1913`, `π < 3.141593`. -/
-theorem atn_sqrt_833_p11 : Real.arctan (Real.sqrt 0.833) < (0.74:ℝ) := by
-  have ht : 0 < Real.sqrt 0.833 := by positivity
-  have ht1 : Real.sqrt 0.833 ≤ 913 / 1000 :=
-    (Real.sqrt_le_sqrt (by norm_num : (0.833:ℝ) ≤ (913 / 1000) ^ 2)).trans
-      (Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 913 / 1000)).le
-  have hw : 87 / 1913 ≤ (1 - Real.sqrt 0.833) / (1 + Real.sqrt 0.833) := by
-    rw [le_div_iff₀ (by linarith)]
-    field_simp; linarith [ht1]
-  have hmono := Real.arctan_le_arctan_iff.mpr hw
-  have hlow := la11_arctan_ge_taylor6 (87 / 1913:ℝ) (by positivity)
-  have hV : (0.045446:ℝ) ≤ (87 / 1913:ℝ) - (87 / 1913:ℝ) ^ 3 / 3
-      + (87 / 1913:ℝ) ^ 5 / 5 - (87 / 1913:ℝ) ^ 7 / 7
-      + (87 / 1913:ℝ) ^ 9 / 9 - (87 / 1913:ℝ) ^ 11 / 11 := by
-    norm_num
-  have hneg : Real.arctan ((Real.sqrt 0.833 - 1) / (Real.sqrt 0.833 + 1))
-      ≤ -(0.045446:ℝ) := by
-    have hsplit : (Real.sqrt 0.833 - 1) / (Real.sqrt 0.833 + 1)
-        = -((1 - Real.sqrt 0.833) / (1 + Real.sqrt 0.833)) := by ring
-    rw [hsplit, Real.arctan_neg]
-    linarith [hmono, hlow, hV]
-  rw [la11_arctan_eq_pi4_add ht]
-  linarith [hneg, Real.pi_lt_d6]
 
 /-! ## Section B: PQCSXWG.hl — sqrt continuity and `mk_simplex1` -/
 
@@ -1043,70 +482,6 @@ HOL states these for `real^N` with `lift`/`drop` round-trips and the
 `real_continuous`/`atreal` refinements; the Lean rendering is uniform in
 `ContinuousWithinAt`/`ContinuousAt` (Mathlib's `Real.sqrt` is continuous
 everywhere, so the sign disjunction is carried in the statement only). -/
-
-/-- PQCSXWG.hl:16 `CONTINUOUS_WITHIN_SQRT_COMPOSE`. -/
-theorem CONTINUOUS_WITHIN_SQRT_COMPOSE_p11 {α : Type*} [TopologicalSpace α]
-    {f : α → ℝ} {s : Set α} {a : α}
-    (hf : ContinuousWithinAt f s a) (_h : 0 < f a ∨ ∀ x ∈ s, 0 ≤ f x) :
-    ContinuousWithinAt (fun x => Real.sqrt (f x)) s a :=
-  hf.sqrt
-
-/-- PQCSXWG.hl:34 `CONTINUOUS_AT_SQRT_COMPOSE`. -/
-theorem CONTINUOUS_AT_SQRT_COMPOSE_p11 {α : Type*} [TopologicalSpace α]
-    {f : α → ℝ} {a : α}
-    (hf : ContinuousAt f a) (_h : 0 < f a ∨ ∀ x, 0 ≤ f x) :
-    ContinuousAt (fun x => Real.sqrt (f x)) a :=
-  hf.sqrt
-
-/-- PQCSXWG.hl:43 `REAL_CONTINUOUS_WITHIN_SQRT_COMPOSE` (same Lean body
-as `CONTINUOUS_WITHIN_SQRT_COMPOSE_p11` after the `lift`-collapse). -/
-theorem REAL_CONTINUOUS_WITHIN_SQRT_COMPOSE_p11 {α : Type*}
-    [TopologicalSpace α] {f : α → ℝ} {s : Set α} {a : α}
-    (hf : ContinuousWithinAt f s a) (_h : 0 < f a ∨ ∀ x ∈ s, 0 ≤ f x) :
-    ContinuousWithinAt (fun x => Real.sqrt (f x)) s a :=
-  hf.sqrt
-
-/-- PQCSXWG.hl:51 `REAL_CONTINUOUS_AT_SQRT_COMPOSE`. -/
-theorem REAL_CONTINUOUS_AT_SQRT_COMPOSE_p11 {α : Type*} [TopologicalSpace α]
-    {f : α → ℝ} {a : α}
-    (hf : ContinuousAt f a) (_h : 0 < f a ∨ ∀ x, 0 ≤ f x) :
-    ContinuousAt (fun x => Real.sqrt (f x)) a :=
-  hf.sqrt
-
-/-- PQCSXWG.hl:59 `CONTINUOUS_WITHINREAL_SQRT_COMPOSE`. -/
-theorem CONTINUOUS_WITHINREAL_SQRT_COMPOSE_p11 {f : ℝ → ℝ} {s : Set ℝ}
-    {a : ℝ}
-    (hf : ContinuousWithinAt f s a) (_h : 0 < f a ∨ ∀ x ∈ s, 0 ≤ f x) :
-    ContinuousWithinAt (fun x => Real.sqrt (f x)) s a :=
-  hf.sqrt
-
-/-- PQCSXWG.hl:68 `CONTINUOUS_ATREAL_SQRT_COMPOSE`. -/
-theorem CONTINUOUS_ATREAL_SQRT_COMPOSE_p11 {f : ℝ → ℝ} {a : ℝ}
-    (hf : ContinuousAt f a) (_h : 0 < f a ∨ ∀ x, 0 ≤ f x) :
-    ContinuousAt (fun x => Real.sqrt (f x)) a :=
-  hf.sqrt
-
-/-- PQCSXWG.hl:76 `REAL_CONTINUOUS_WITHINREAL_SQRT_COMPOSE`. -/
-theorem REAL_CONTINUOUS_WITHINREAL_SQRT_COMPOSE_p11 {f : ℝ → ℝ} {s : Set ℝ}
-    {a : ℝ}
-    (hf : ContinuousWithinAt f s a) (_h : 0 < f a ∨ ∀ x ∈ s, 0 ≤ f x) :
-    ContinuousWithinAt (fun x => Real.sqrt (f x)) s a :=
-  hf.sqrt
-
-/-- PQCSXWG.hl:83 `REAL_CONTINUOUS_ATREAL_SQRT_COMPOSE`. -/
-theorem REAL_CONTINUOUS_ATREAL_SQRT_COMPOSE_p11 {f : ℝ → ℝ} {a : ℝ}
-    (hf : ContinuousAt f a) (_h : 0 < f a ∨ ∀ x, 0 ≤ f x) :
-    ContinuousAt (fun x => Real.sqrt (f x)) a :=
-  hf.sqrt
-
-/-- PQCSXWG.hl:102 `MK_SIMPLEX_TRANSLATION` (the HOL
-`add_translation_invariants` registration is implicit: Lean has no
-invariant database, consumers apply the lemma directly). -/
-theorem MK_SIMPLEX_TRANSLATION_p11 (a v0 v1 v2 : V3) (x1 x2 x3 x4 x5 x6 : ℝ) :
-    mkSimplex1_p11 (a + v0) (a + v1) (a + v2) x1 x2 x3 x4 x5 x6
-      = a + mkSimplex1_p11 v0 v1 v2 x1 x2 x3 x4 x5 x6 := by
-  simp only [mkSimplex1_p11, add_sub_add_left_eq_sub]
-  rw [add_assoc]
 
 /-- PQCSXWG.hl:117 `PQCSXWG1_concl` (statement-registry term; carried as
 a Prop def, cf. the LocalAuto1 `*_concl` convention). -/
@@ -1141,10 +516,6 @@ private theorem inner_w5pq_crossV_left (a b : V3) : inner ℝ (w5pq_crossV a b) 
 private theorem inner_w5pq_crossV_right (a b : V3) : inner ℝ (w5pq_crossV a b) b = 0 := by
   rw [Kepler.Geom.inner_eq_dot, w5pq_crossV_ofLp, dotProduct_comm]
   exact dot_cross_self (WithLp.ofLp a) (WithLp.ofLp b)
-
-private theorem inner_self_w5pq_crossV_left (a b : V3) : inner ℝ a (w5pq_crossV a b) = 0 := by
-  rw [Kepler.Geom.inner_eq_dot, w5pq_crossV_ofLp]
-  exact dot_self_cross (WithLp.ofLp a) (WithLp.ofLp b)
 
 private theorem inner_self_w5pq_crossV_right (a b : V3) : inner ℝ a (w5pq_crossV b a) = 0 := by
   rw [Kepler.Geom.inner_eq_dot, w5pq_crossV_ofLp]
@@ -1489,7 +860,7 @@ private theorem w11_upsX_pos_of_noncollinear {v0 v1 v2 : V3} {x1 x2 x6 : ℝ}
     have hinner : ‖inner ℝ u w‖ = ‖u‖ * ‖w‖ := by
       rw [inner_eq_dot, Real.norm_eq_abs]
       exact habs
-    rcases ((norm_inner_eq_norm_tfae ℝ u w).out 1 3).mp hinner with h0 | ⟨c, hc⟩
+    rcases ((norm_inner_eq_norm_tfae ℝ u w).out 0 2).mp hinner with h0 | ⟨c, hc⟩
     · exact hu_ne h0
     · exact hnc' c hc
   have hups_gram : upsX (‖u‖ * ‖u‖) (‖w‖ * ‖w‖) (dist u w * dist u w)
@@ -1653,91 +1024,5 @@ noncomputable def wedgeInFanGt_p11 (e : V3 × V3) (E : Set (Set V3)) : Set V3 :=
 `B_SY1_p4` is `Fin k`-indexed; entries outside `k × k` read 0. -/
 def liftAB_p11 {k : ℕ} (a : Fin k → Fin k → ℝ) : ℕ → ℕ → ℝ :=
   fun i j => if h : i < k ∧ j < k then a ⟨i, h.1⟩ ⟨j, h.2⟩ else 0
-
-/-- Service lemma (fw1): rows of the re-flattened vector read back as the
-original vectors — the `VECMATS_MATVEC_ID` bridge (LA4:176, dih2k.hl:187)
-at the `WithLp.ofLp` rendering used by `B_SY1_p4`'s flattening map. -/
-private theorem fw1_row {k : ℕ} (v : Fin k → V3) (p : Fin k) :
-    vecmatsV3_p4 (matvec_p4 (fun q : Fin k => WithLp.ofLp (v q))) p = v p := by
-  show (WithLp.toLp 2
-      (vecmats_p4 (matvec_p4 (fun q : Fin k => WithLp.ofLp (v q))) p) : V3) = v p
-  rw [VECMATS_MATVEC_ID, WithLp.toLp_ofLp]
-
-/-- TECOXBM.hl:207 `PROPERTIES_OF_FAN_IN_B_SY` (giant: row separation
-inside `B_SY1`; DISCHARGES).  HOL proof shape: `B_SY1` membership gives
-`CONDITION1_SY` (`a(i,j) ≤ norm(row i − row j)`), `stable_system` clause 2
-gives `2 ≤ a(i,j)` for `i ≠ j` (TECOXBM branches only bookkeep the ℕ
-`1..dimindex` vs `0..k-1` index shift — absorbed by `Fin k` here); combine
-by transitivity (final `REAL_ARITH_TAC`). -/
-theorem PROPERTIES_OF_FAN_IN_B_SY_p11 {k : ℕ} {a b : Fin k → Fin k → ℝ}
-    {J : Finset (Finset ℕ)} {d : ℕ} (hk : 2 < k) (l : FinVec k 3)
-    (i j : Fin k) (hij : i ≠ j)
-    (hss : stableSystem_p4 k d (Finset.Ico 0 k) (liftAB_p11 a) (liftAB_p11 b) J
-      (fun n => (n + 1) % k))
-    (hl : l ∈ B_SY1_p4 a b) :
-    (2:ℝ) ≤ ‖vecmatsV3_p4 l i - vecmatsV3_p4 l j‖ := by
-  -- stable_system clause 2 (TECOXBM "THYGIANG2", the `2 ≤ a(i,j)` input).
-  have h2 : ∀ x ∈ Finset.Ico 0 k, ∀ y ∈ Finset.Ico 0 k, x ≠ y →
-      (2:ℝ) ≤ liftAB_p11 a x y := hss.2.1
-  -- B_SY1 body (dih2k.hl:122): `l` flattens some `v` satisfying CONDITION1.
-  obtain ⟨v, hvbody, hlv⟩ := hl
-  have hcond : ∀ p q : Fin k, a p q ≤ ‖v p - v q‖ ∧ ‖v p - v q‖ ≤ b p q :=
-    hvbody.2.1
-  -- Rows of `l` read back as the `v` vectors (VECMATS_MATVEC_ID).
-  have hrow : ∀ p : Fin k, vecmatsV3_p4 l p = v p := by
-    intro p
-    rw [← hlv]
-    exact fw1_row v p
-  rw [hrow i, hrow j]
-  -- Clause 2 instantiated at the ℕ coe indices (TECOXBM MOD branches).
-  have hge := h2 (i : ℕ) (Finset.mem_Ico.mpr ⟨Nat.zero_le _, i.isLt⟩)
-      (j : ℕ) (Finset.mem_Ico.mpr ⟨Nat.zero_le _, j.isLt⟩)
-      (fun h => hij (Fin.eq_of_val_eq h))
-  have hab : liftAB_p11 a (i : ℕ) (j : ℕ) = a i j := by
-    unfold liftAB_p11
-    rw [dif_pos ⟨i.isLt, j.isLt⟩]
-  rw [hab] at hge
-  exact hge.trans (hcond i j).1
-
-/-- TECOXBM.hl:1456 `TECOXBM1` (giant through `convex_local_fan` +
-`DETERMINE_WEDGE_IN_FAN`; DISCHARGES). -/
-theorem TECOXBM1_p11 {k : ℕ} {a b : Fin k → Fin k → ℝ}
-    {J : Finset (Finset ℕ)} {d : ℕ} (hk : 2 < k) (l : FinVec k 3) (u w : V3)
-    (hss : stableSystem_p4 k d (Finset.Ico 0 k) (liftAB_p11 a) (liftAB_p11 b) J
-      (fun n => (n + 1) % k))
-    (hsub : {u, w} ⊆ V_SY_p4 (vecmatsV3_p4 l)) (hn1 : ‖u - w‖ ≤ cstab_p4)
-    (hn2 : (2:ℝ) ≤ ‖u - w‖)
-    (hE : {u, w} ∉ E_SY_p4 (vecmatsV3_p4 l)) (hl : l ∈ B_SY1_p4 a b) :
-    ∀ x ∈ F_SY_p4 (vecmatsV3_p4 l),
-      affGt {0} {u, w} ⊆ wedgeInFanGt_p11 x (E_SY_p4 (vecmatsV3_p4 l)) := by
-  sorry
-
-/-- TECOXBM.hl:1682 `TECOXBM2` (giant through
-`NONPARALLEL_BALL_ANNULUS`; DISCHARGES).  HOL
-`~(collinear ({vec 0} ∪ {u, w}))` ↔ `¬Collinear3 0 u w`. -/
-theorem TECOXBM2_p11 {k : ℕ} {a b : Fin k → Fin k → ℝ}
-    {J : Finset (Finset ℕ)} {d : ℕ} (hk : 2 < k) (l : FinVec k 3) (u w : V3)
-    (hss : stableSystem_p4 k d (Finset.Ico 0 k) (liftAB_p11 a) (liftAB_p11 b) J
-      (fun n => (n + 1) % k))
-    (hsub : {u, w} ⊆ V_SY_p4 (vecmatsV3_p4 l)) (hn1 : ‖u - w‖ ≤ cstab_p4)
-    (hn2 : (2:ℝ) ≤ ‖u - w‖)
-    (hE : {u, w} ∉ E_SY_p4 (vecmatsV3_p4 l)) (hl : l ∈ B_SY1_p4 a b) :
-    ¬Collinear3 0 u w := by
-  sorry
-
-/-- TECOXBM.hl:1726 `TECOXBM` — the conjunction of TECOXBM1/TECOXBM2
-(the HOL proof pairs the two). -/
-theorem TECOXBM_p11 {k : ℕ} {a b : Fin k → Fin k → ℝ}
-    {J : Finset (Finset ℕ)} {d : ℕ} (hk : 2 < k) (l : FinVec k 3) (u w : V3)
-    (hss : stableSystem_p4 k d (Finset.Ico 0 k) (liftAB_p11 a) (liftAB_p11 b) J
-      (fun n => (n + 1) % k))
-    (hsub : {u, w} ⊆ V_SY_p4 (vecmatsV3_p4 l)) (hn1 : ‖u - w‖ ≤ cstab_p4)
-    (hn2 : (2:ℝ) ≤ ‖u - w‖)
-    (hE : {u, w} ∉ E_SY_p4 (vecmatsV3_p4 l)) (hl : l ∈ B_SY1_p4 a b) :
-    ¬Collinear3 0 u w ∧
-      ∀ x ∈ F_SY_p4 (vecmatsV3_p4 l),
-        affGt {0} {u, w} ⊆ wedgeInFanGt_p11 x (E_SY_p4 (vecmatsV3_p4 l)) :=
-  ⟨TECOXBM2_p11 hk l u w hss hsub hn1 hn2 hE hl,
-   TECOXBM1_p11 hk l u w hss hsub hn1 hn2 hE hl⟩
 
 end Kepler.Text

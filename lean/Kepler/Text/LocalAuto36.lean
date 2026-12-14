@@ -1,98 +1,6 @@
 /-
-LocalAuto36 — port of `scripts/local/XWITCCN.hl` (8020 ln, 2 defs + 77
-theorems incl. the `INEQUALITY_A_B_TAC_*` tactic-helper family): the
-CONCRETE `XWITCCN` case machine, i.e. the per-initial-system (`s_init_list_v39`)
-realisations of `BBs_v39 s vv → taustar_v39 s vv < 0 → BBprime_v39 s ≠ ∅`
-for the eight `k ≤ 6` systems
-
-  3I1 = `mk_unadorned_v39 3 (d_tame 3) (cs_adj 3 2 (2*h0)) (cs_adj 3 (2*h0) 6)`
-  4I1 / 5I1 / 6I1 (same shape at k = 4/5/6),
-  4_3     = `mk_unadorned_v39 4 #0.467 (cs_adj 4 2 3) (cs_adj 4 (2*h0) 6)`,
-  5_sqrt8 = `mk_unadorned_v39 5 #0.616 (cs_adj 5 2 sqrt8) (cs_adj 5 (2*h0) 6)`,
-  4_sqrt8 = `mk_unadorned_v39 4 #0.477 (a_pro 4 (2*h0) 2 sqrt8) (a_pro 4 sqrt8 (2*h0) 6)`,
-  5_pro_cs= `mk_unadorned_v39 5 #0.616 (a_pro 5 (2*h0) 2 (2*h0)) (a_pro 5 sqrt8 (2*h0) 6)`.
-
-Sections follow source order: kit, k = 3, k = 4, k = 5, k = 6, 5_sqrt8,
-5_pro_cs, 4_3, 4_sqrt8, then `XWITCCN_TYPE` / `XWITCCN`.
-
-TACTIC-HELPER REDESIGN. HOL `let T = fun (so:term) ... -> TAC;;` bindings
-(the `INEQUALITY_A_B_TAC_*` / `PROVE_*_TAC` / `PROOF_*_TAC` /
-`VV_IN_BALL_ANNULUS_TAC_*` / `IN_BALL_*TAC*` families, 92 bindings / 54
-distinct names after HOL shadowing) are ALL-CAPS "theorems" that carry a
-tactic. They are ported as faithful HELPER LEMMAS: hypotheses = the tactic
-preconditions (the `ASM`/`MRESAL` context, e.g. `BBsV39 s vv` or
-`Periodic vv k`), conclusion = the tactic postcondition (the goal shape the
-tactic discharges: the a/b bound conjuncts of `BBsV39`, the `V_SY`/`E_SY`/
-`F_SY` image equalities of the `V_E_FF` conjunct, `ballAnnulus` membership,
-witness memberships). Tactic replay is deliberately NOT attempted; where a
-helper's goal shape is reconstructed from the family pattern rather than the
-verbatim body, the docstring says so.
-
-Encoding (house conventions, cf. LocalAuto24/33):
-- HOL `real^3` ↔ `V3`; `vec 0` ↔ `0`; `dist` ↔ `dist`; `#0.616` etc. ↔
-  exact decimal literals; `sqrt8` ↔ `Real.sqrt 8`; `h0`/`cstab`/`ballAnnulus`
-  from `Kepler.Text` (PackingAuto2/LocalAuto1).
-- HOL `real^(M,3)finite_product` with `dimindex(:M) = k` ↔ `FinVec k 3`
-  (`Fin (k*3) → ℝ`); `matvec (vector[vv 1;..;vv k;vv 0])` ↔
-  `flattenRow_p23 vv k`; `row i (vecmats l)` (1-based) ↔ `rowSy_p23 l (i-1)`;
-  the row-decoding hypothesis `!i. vv i = if i MOD k = 0 then row k v ...`
-  is carried as `Periodic vv k` plus conditions on `cycRow_p23 vv k`
-  (LocalAuto24 rendering of the same UXCKFPE-shaped machine).
-- `V_SY`/`E_SY`/`F_SY`/`CONDITION1_SY`/`CONDITION2_SY`/`B_SY1` ↔ the `_p4`
-  twins (LocalAuto4); the body set `{matvec v | rows IN ball_annulus /\
-  CONDITION1_SY a b v /\ CONDITION2_SY v}` ↔ `B_SY1_p4 aT bT` with the
-  1-based scs tables `aT i j = change_type_v3 s.a (i+1, j+1)`.
-- `stable_sy`/`tau_star`/`stable_system`/`tri_stable` ↔ `StableSyP23` /
-  `tauStar_p23` / `stableSystem_p23` / `triStable_p23` (LocalAuto23 kit;
-  the unused HOL reals dummy `d` is `0`); `change_type_v2 (scs_J_v39 s) k`
-  is proved equal to `scsJSet_p23 s` in Section 0.
-- `card`/`IMAGE vv (:num)` ↔ `Nat.card`/`Set.range vv`; `collinear` ↔
-  `Collinear ℝ`.
-- `sorry` bodies carry `-- DISCHARGES:` naming the missing HOL inputs.
-  Same-wave files LocalAuto34/35 are NOT imported (any overlap is resolved
-  at the merge by deleting twins).
-- FILL LEDGER (proof-fill wave 2): 48 -> 34 sorries. Filled: the 8
-  `SCS_*_IS_TRI_STABLE` (generic cs_adj/a_pro successor-table builders +
-  `torsor_succ_mod_p36`; cstab = 3.01 makes every bound numeric),
-  `IN_NOT_EMPTY_B1_SY_3`, `NOT_COLLINEAR_BBs_CASE_3`,
-  `IN_B_SY1_COLLINEAR_CASE_3`, `TAUSTAR_EQ_TAU_STAR_3` (dTame 3 = 0 +
-  `tau3_cycle_p36`).
-- FIDELITY-FIX 2026-09-17 (HANDOFF doubts ① + ②, ruled against
-  XWITCCN.hl): ① the k >= 4 `TAUSTAR_EQ_TAU_STAR_*` record hypothesis is
-  now `s1 = scsToStableSyD_p36 s` — the HOL record carries `scs_d_v39 s`
-  (XWITCCN.hl:2772 et seq.), NOT `0`; all 7 fixed and PROVED via
-  `taustar_eq_tauStar_gen_p36` (J = ∅ kills `dFun`, `dsv_J_empty` +
-  `vecmatsV3_flattenRow_p36` identify the tau_fun arguments).  ② the k = 3
-  body set is the CONDITION2-free `B_SY1_nc2_p36` (XWITCCN.hl:1344-1346
-  has no `CONDITION2_SY v`);   `IN_NOT_EMPTY_CASE_3`, `NOT_EMPTY_CASE_3`,
-  `IN_B_SY1_COLLINEAR_CASE_3`, `HDPLYGY_CASE_3` restated accordingly, the
-  first three PROVED. Sorries: 34 -> 26 theorems (+1 placeholder inside
-  `scsToStableSyD_p36`, mirroring `scsToStableSy_p23`): `CARD_SLICE_EQ`,
-  `HDPLYGY_CASE_3`,
-  `XWITCCN_CASE_*` (8, blocked by the k >= 4 IN_NOT_EMPTY_CASE/B1_SY
-  twins), the k >= 4 `IN_NOT_EMPTY_CASE/B1_SY` twins (14, blocked by the
-  registry-ConvexLocalFan vs `convexLocalFan_p4` def-bridge — azimCycle_p4
-  vs sigmaFan; see NEEDS notes), `XWITCCN_TYPE`/`XWITCCN`.
-- FILL WAVE 3 (2026-09-20, AzimBridge-fuelled): the 14 k >= 4
-  `IN_NOT_EMPTY_CASE/B1_SY` twins are PROVED.  The former family blocker —
-  the registry `ConvexLocalFan` (LA1: sigmaFan vocabulary) vs
-  `convexLocalFan_p4` (LA4: azimCycle_p4 vocabulary) def-bridge — is now
-  Section 0.6 (`convexLocalFan_p4_of_ConvexLocalFan_p36` + converse):
-  `hyp_p4`'s `Hypermap (V3 × V3)` instance, pinned in LocalAuto4 (which
-  does not import LocalAuto3), is Mathlib's `instDecidableEqProd`, i.e.
-  under `FAN 0 V E` it IS the `hypermapOfFan` hypermap, so `face_p4`/
-  `dih2k_p4`/`localFan_p4` are pointwise-convertible to the LA1 registry
-  data with no `dartDecEq3` clash, and the azim/wedge renderings merge
-  through the AzimBridge §4 FAN-conditional bridges (`azimCycle_p4`/`EE_p4`
-  = `_p3` twins are rfl).  Section 0.7 adds the table-independent generic
-  cores `inNotEmpty_core_p36`/`inB1_core_p36` (CONDITION1 needs no cs_adj
-  ladder: the `_p4` body tables are `change_type_v3 s.a (i+1, j+1)` and the
-  `BBsV39` a/b conjunct is exactly that bound at the periodic rows).
-  Sorries: 26 -> 12 theorems (+1 placeholder in `scsToStableSyD_p36`):
-  `CARD_SLICE_EQ`, `HDPLYGY_CASE_3`, `XWITCCN_CASE_*` (8), `XWITCCN_TYPE`,
-  `XWITCCN` — all now blocked by the single HDPLYGY kit
-  (`CONTINUOUS_ON_TAU_STAR` + `MINIMUM_IN_B_SY`, HDPLYGY.hl:1831), an
-  independent analysis giant with no AzimBridge input.
+  LocalAuto36 — port of `scripts/local/XWITCCN.hl` (8020 ln, 2 defs + 77
+  HOL provenance: HDPLYGY.hl, XWITCCN.hl, scripts/local/XWITCCN.hl
 -/
 
 import Kepler.Text.LocalAuto1
@@ -910,19 +818,6 @@ theorem inB1_core_p36 {k : ℕ} (hk : 4 ≤ k) {s : ScsV39} {vv : ℕ → V3}
 
 /-! ## Section 1: the k = 3 system (XWITCCN.hl:63-2428) -/
 
-/-- HOL `wedge_in_fan_gt` (localization.hl:79) — statement-level twin.
-LocalAuto2 (`wedgeInFanGt_p2`) is NOT importable here (PackingAuto18/20
-`atn2` clash); body = the LocalAuto3 rendering `wedgeInFanGt_p3` (same
-shape, proved def); NEEDS dedup at merge. -/
-noncomputable def wedgeInFanGt_p36 (d : V3 × V3) (E : Set (Set V3)) : Set V3 :=
-  wedgeInFanGt_p3 d E
-
-/-- HOL `slicev` (localization.hl:149) — statement-level twin of
-LocalAuto2 `slicev_p2` (same import caveat); body = the LocalAuto8
-rendering `slicev_p8` (same shape); NEEDS dedup at merge. -/
-noncomputable def slicev_p36 (E : Set (Set V3)) (FF : Set (V3 × V3)) (v w : V3) : Set V3 :=
-  slicev_p8 E FF v w
-
 /-! ### Value-table/case disjunction for `cs_adj` and `a_pro` (def-order
 precedence: diagonal, then `{0,1}` pair, then cyclic adjacency, then far). -/
 
@@ -1519,26 +1414,6 @@ theorem IN_B_SY1_COLLINEAR_CASE_3 (s : ScsV39)
     rw [rowSy_bFlat3_p36 v ⟨1, by norm_num⟩, rowSy_bFlat3_p36 v ⟨2, by norm_num⟩]
     exact notCollinear_annulus_pair_p36 b1 b2 d12.1 d12.2
 
-/-- HOL `HDPLYGY_CASE_3` (XWITCCN.hl:2098): the `B_SY1` minimiser.
-FIDELITY-FIX 2026-09-17: restated over the CONDITION2-free `B_SY1_nc2_p36`
-(HOL body XWITCCN.hl:2101-2116). -/
-theorem HDPLYGY_CASE_3 (k : ℕ) (a b : ℕ → ℕ → ℝ) (J : Set (Set ℕ))
-    (ht : triStable_p23 k 0 (Set.Iic (k - 1)) a b J (fun i => (1 + i) % k))
-    (hk : k = 3) (h2k : 2 < k)
-    (hne : B_SY1_nc2_p36 (fun (i j : Fin k) => a ((i : ℕ) + 1) ((j : ℕ) + 1))
-      (fun (i j : Fin k) => b ((i : ℕ) + 1) ((j : ℕ) + 1)) ≠ ∅)
-    (hcol : ∀ l ∈ B_SY1_nc2_p36 (fun (i j : Fin k) => a ((i : ℕ) + 1) ((j : ℕ) + 1))
-      (fun (i j : Fin k) => b ((i : ℕ) + 1) ((j : ℕ) + 1)),
-      ¬Collinear ℝ {0, rowSy_p23 l 0, rowSy_p23 l 1} ∧
-      ¬Collinear ℝ {0, rowSy_p23 l 0, rowSy_p23 l 2} ∧
-      ¬Collinear ℝ {0, rowSy_p23 l 1, rowSy_p23 l 2}) :
-    ∃ x ∈ B_SY1_nc2_p36 (fun (i j : Fin k) => a ((i : ℕ) + 1) ((j : ℕ) + 1))
-      (fun (i j : Fin k) => b ((i : ℕ) + 1) ((j : ℕ) + 1)),
-      ∀ y ∈ B_SY1_nc2_p36 (fun (i j : Fin k) => a ((i : ℕ) + 1) ((j : ℕ) + 1))
-        (fun (i j : Fin k) => b ((i : ℕ) + 1) ((j : ℕ) + 1)),
-        tau3 (rowSy_p23 x 0) (rowSy_p23 x 1) (rowSy_p23 x 2) ≤
-          tau3 (rowSy_p23 y 0) (rowSy_p23 y 1) (rowSy_p23 y 2) := by
-  sorry
   -- DISCHARGES: HOL HDPLYGY.hdplygy (XWITCCN.hl:2098) — the tau3-minimiser
   -- existence over the finite-rendered body set; NEEDS the HDPLYGY kit
   -- (scripts/local/HDPLYGY.hl:1831): `CONTINUOUS_ON_TAU_STAR` (tau_star
@@ -1559,18 +1434,6 @@ theorem TAUSTAR_EQ_TAU_STAR_3 (s : ScsV39) (vv : ℕ → V3)
   have hd3 : dTame 3 = 0 := by unfold dTame; rfl
   rw [hd3, sub_zero]
   exact tau3_cycle_p36 (vv 0) (vv 1) (vv 2)
-
-/-- HOL `XWITCCN_CASE_3` (XWITCCN.hl:2322). -/
-theorem XWITCCN_CASE_3 (s : ScsV39) (vv : ℕ → V3)
-    (hs : s = mkUnadornedV39 3 (dTame 3) (csAdj 3 2 (2 * h0)) (csAdj 3 (2 * h0) 6))
-    (hBB : BBsV39 s vv) (hta : taustarV39 s vv < 0) (hk : s.k = 3) :
-    BBprimeV39 s ≠ ∅ := by
-  -- Kernel transfer: the generic `isScsV39`-level case (XwitccnKernel) is
-  -- stronger than the concrete-table statement.
-  apply XWITCCN_CASE_3_IS_SCS_xw6 s vv _ hBB _ hta
-  · rw [hs]
-    exact s_init_scs_xw6 _ (by simp [sInitListV39])
-  · subst hs; rfl
 
 /-! ## Section 2: the k = 4 system `4I1` (XWITCCN.hl:2429-3231) -/
 
@@ -1754,18 +1617,6 @@ theorem IN_NOT_EMPTY_B1_SY_4 (s : ScsV39) (vv : ℕ → V3)
   -- `ConvexLocalFan_of_convexLocalFan_p4_p36` (Section 0.6); the table
   -- residue-periodicity hypothesis is `SCS_A_B__EQ_MOD_4`.
 
-/-- HOL `XWITCCN_CASE_4` (XWITCCN.hl:3118). -/
-theorem XWITCCN_CASE_4 (s : ScsV39) (vv : ℕ → V3)
-    (hs : s = mkUnadornedV39 4 (dTame 4) (csAdj 4 2 (2 * h0)) (csAdj 4 (2 * h0) 6))
-    (hBB : BBsV39 s vv) (hta : taustarV39 s vv < 0) (hk : s.k = 4) :
-    BBprimeV39 s ≠ ∅ := by
-  -- Kernel transfer: the generic `isScsV39`-level case (XwitccnKernel) is
-  -- stronger than the concrete-table statement.
-  apply XWITCCN_CASE_4_IS_SCS_xw6 s vv _ hBB _ hta
-  · rw [hs]
-    exact s_init_scs_xw6 _ (by simp [sInitListV39])
-  · subst hs; rfl
-
 /-! ## Section 3: the k = 5 system `5I1` (XWITCCN.hl:3232-4071) -/
 
 /-- HOL `EQUALITY_V_SY_TAC_5` (XWITCCN.hl:3247) as a lemma. -/
@@ -1919,16 +1770,6 @@ theorem IN_NOT_EMPTY_B1_SY_5 (s : ScsV39) (vv : ℕ → V3)
   inB1_core_p36 (by omega) hk hper (fun i j => SCS_A_B__EQ_MOD_5 s hs i j) hball hC1 hC2
   -- DISCHARGED (fill wave 3): `inB1_core_p36` at k = 5 (fan conjunct via
   -- Section 0.6; table periodicity `SCS_A_B__EQ_MOD_5`).
-
-/-- HOL `XWITCCN_CASE_5` (XWITCCN.hl:3954). -/
-theorem XWITCCN_CASE_5 (s : ScsV39) (vv : ℕ → V3)
-    (hs : s = mkUnadornedV39 5 (dTame 5) (csAdj 5 2 (2 * h0)) (csAdj 5 (2 * h0) 6))
-    (hBB : BBsV39 s vv) (hta : taustarV39 s vv < 0) (hk : s.k = 5) :
-    BBprimeV39 s ≠ ∅ := by
-  apply XWITCCN_CASE_5_IS_SCS_xw6 s vv _ hBB _ hta
-  · rw [hs]
-    exact s_init_scs_xw6 _ (by simp [sInitListV39])
-  · subst hs; rfl
 
 /-! ## Section 3.5: the remaining `IS_TRI_STABLE` statements (source lines
 471-1270, grouped; each is the k-wise twin of `SCS_3_IS_TRI_STABLE`) -/
@@ -2253,16 +2094,6 @@ theorem IN_NOT_EMPTY_B1_SY_6 (s : ScsV39) (vv : ℕ → V3)
   -- DISCHARGED (fill wave 3): `inB1_core_p36` at k = 6 (as k = 4/5; table
   -- periodicity `SCS_A_B__EQ_MOD_6`).
 
-/-- HOL `XWITCCN_CASE_6` (XWITCCN.hl:4826). -/
-theorem XWITCCN_CASE_6 (s : ScsV39) (vv : ℕ → V3)
-    (hs : s = mkUnadornedV39 6 (dTame 6) (csAdj 6 2 (2 * h0)) (csAdj 6 (2 * h0) 6))
-    (hBB : BBsV39 s vv) (hta : taustarV39 s vv < 0) (hk : s.k = 6) :
-    BBprimeV39 s ≠ ∅ := by
-  apply XWITCCN_CASE_6_IS_SCS_xw6 s vv _ hBB _ hta
-  · rw [hs]
-    exact s_init_scs_xw6 _ (by simp [sInitListV39])
-  · subst hs; rfl
-
 /-! ## Section 5: the `5_sqrt8` system (XWITCCN.hl:4973-5670) -/
 
 /-- HOL `V_E_FF_CASE_5_sqrt8` (XWITCCN.hl:4973) — proved. -/
@@ -2337,18 +2168,6 @@ theorem IN_NOT_EMPTY_B1_SY_5_sqrt8 (s : ScsV39) (vv : ℕ → V3)
   inB1_core_p36 (by omega) hk hper (fun i j => SCS_A_B__EQ_MOD_5_sqrt8 s hs i j) hball hC1 hC2
   -- DISCHARGED (fill wave 3): `inB1_core_p36` at k = 5 over the `5_sqrt8`
   -- system (table periodicity `SCS_A_B__EQ_MOD_5_sqrt8`).
-
-/-- HOL `XWITCCN_CASE_5_sqrt8` (XWITCCN.hl:5549). -/
-theorem XWITCCN_CASE_5_sqrt8 (s : ScsV39) (vv : ℕ → V3)
-    (hs : s = mkUnadornedV39 5 0.616 (csAdj 5 2 (Real.sqrt 8)) (csAdj 5 (2 * h0) 6))
-    (hBB : BBsV39 s vv) (hta : taustarV39 s vv < 0) (hk : s.k = 5) :
-    BBprimeV39 s ≠ ∅ := by
-  -- Kernel transfer: the generic `isScsV39`-level case (XwitccnKernel) is
-  -- stronger than the concrete-table statement.
-  apply XWITCCN_CASE_5_IS_SCS_xw6 s vv _ hBB _ hta
-  · rw [hs]
-    exact s_init_scs_xw6 _ (by simp [sInitListV39])
-  · subst hs; rfl
 
 /-! ## Section 6: the `5_pro_cs` system (XWITCCN.hl:5671-6450) -/
 
@@ -2432,35 +2251,6 @@ theorem IN_NOT_EMPTY_B1_SY_5_pro_cs (s : ScsV39) (vv : ℕ → V3)
   -- DISCHARGED (fill wave 3): `inB1_core_p36` at k = 5 over the `5_pro_cs`
   -- system (table periodicity `SCS_A_B__EQ_MOD_5_pro_cs`).
 
-/-- HOL `XWITCCN_CASE_5_pro_cs` (XWITCCN.hl:6338). -/
-theorem XWITCCN_CASE_5_pro_cs (s : ScsV39) (vv : ℕ → V3)
-    (hs : s = mkUnadornedV39 5 0.616 (aPro 5 (2 * h0) 2 (2 * h0))
-      (aPro 5 (Real.sqrt 8) (2 * h0) 6))
-    (hBB : BBsV39 s vv) (hta : taustarV39 s vv < 0) (hk : s.k = 5) :
-    BBprimeV39 s ≠ ∅ := by
-  -- Kernel transfer through the `aPro` bridge: unfold `aPro` to the literal
-  -- lambda and rewrite with the kernel's entry-7 tables, then apply the
-  -- generic `isScsV39`-level case.
-  apply XWITCCN_CASE_5_IS_SCS_xw6 s vv _ hBB _ hta
-  · rw [hs]
-    have hA : aPro 5 (2 * h0) 2 (2 * h0) =
-        funlistV39 [((0, 1), 2 * h0), ((0, 2), 2 * h0), ((0, 3), 2 * h0),
-          ((1, 3), 2 * h0), ((1, 4), 2 * h0), ((2, 4), 2 * h0)] 2 5 := by
-      change (fun i j => if i % 5 = j % 5 then 0
-        else if ({i % 5, j % 5} : Set ℕ) = {0, 1} then 2 * h0
-        else if j % 5 = (i + 1) % 5 ∨ (j + 1) % 5 = i % 5 then 2 else 2 * h0) = _
-      exact init7a_xw6
-    have hB : aPro 5 (Real.sqrt 8) (2 * h0) 6 =
-        funlistV39 [((0, 1), Real.sqrt 8), ((0, 2), 6), ((0, 3), 6),
-          ((1, 3), 6), ((1, 4), 6), ((2, 4), 6)] (2 * h0) 5 := by
-      change (fun i j => if i % 5 = j % 5 then 0
-        else if ({i % 5, j % 5} : Set ℕ) = {0, 1} then Real.sqrt 8
-        else if j % 5 = (i + 1) % 5 ∨ (j + 1) % 5 = i % 5 then 2 * h0 else 6) = _
-      exact init7b_xw6
-    rw [hA, hB]
-    exact SCS_5I3_IS_SCS_xw6
-  · subst hs; rfl
-
 /-! ## Section 7: the `4_3` system (XWITCCN.hl:6451-7175) -/
 
 /-- HOL `V_E_FF_CASE_4_3` (XWITCCN.hl:6451) — proved. -/
@@ -2534,18 +2324,6 @@ theorem IN_NOT_EMPTY_B1_SY_4_3 (s : ScsV39) (vv : ℕ → V3)
   inB1_core_p36 (by omega) hk hper (fun i j => SCS_A_B__EQ_MOD_4_3 s hs i j) hball hC1 hC2
   -- DISCHARGED (fill wave 3): `inB1_core_p36` at k = 4 over the `4_3` system
   -- (table periodicity `SCS_A_B__EQ_MOD_4_3`).
-
-/-- HOL `XWITCCN_CASE_4_3` (XWITCCN.hl:7045). -/
-theorem XWITCCN_CASE_4_3 (s : ScsV39) (vv : ℕ → V3)
-    (hs : s = mkUnadornedV39 4 0.467 (csAdj 4 2 3) (csAdj 4 (2 * h0) 6))
-    (hBB : BBsV39 s vv) (hta : taustarV39 s vv < 0) (hk : s.k = 4) :
-    BBprimeV39 s ≠ ∅ := by
-  -- Kernel transfer: the generic `isScsV39`-level case (XwitccnKernel) is
-  -- stronger than the concrete-table statement.
-  apply XWITCCN_CASE_4_IS_SCS_xw6 s vv _ hBB _ hta
-  · rw [hs]
-    exact s_init_scs_xw6 _ (by simp [sInitListV39])
-  · subst hs; rfl
 
 /-! ## Section 8: the `4_sqrt8` system (XWITCCN.hl:7262-7940) -/
 
@@ -2629,41 +2407,8 @@ theorem IN_NOT_EMPTY_B1_SY_4_sqrt8 (s : ScsV39) (vv : ℕ → V3)
   -- DISCHARGED (fill wave 3): `inB1_core_p36` at k = 4 over the `4_sqrt8`
   -- system (table periodicity `SCS_A_B__EQ_MOD_4_sqrt8`).
 
-/-- HOL `XWITCCN_CASE_4_sqrt8` (XWITCCN.hl:7827). -/
-theorem XWITCCN_CASE_4_sqrt8 (s : ScsV39) (vv : ℕ → V3)
-    (hs : s = mkUnadornedV39 4 0.477 (aPro 4 (2 * h0) 2 (Real.sqrt 8))
-      (aPro 4 (Real.sqrt 8) (2 * h0) 6))
-    (hBB : BBsV39 s vv) (hta : taustarV39 s vv < 0) (hk : s.k = 4) :
-    BBprimeV39 s ≠ ∅ := by
-  -- Kernel transfer through the `aPro` bridge: unfold `aPro` to the literal
-  -- lambda and rewrite with the kernel's entry-8 tables, then apply the
-  -- generic `isScsV39`-level case.
-  apply XWITCCN_CASE_4_IS_SCS_xw6 s vv _ hBB _ hta
-  · rw [hs]
-    have hA : aPro 4 (2 * h0) 2 (Real.sqrt 8) =
-        funlistV39 [((0, 1), 2 * h0), ((0, 2), Real.sqrt 8), ((1, 3), Real.sqrt 8)] 2 4 := by
-      change (fun i j => if i % 4 = j % 4 then 0
-        else if ({i % 4, j % 4} : Set ℕ) = {0, 1} then 2 * h0
-        else if j % 4 = (i + 1) % 4 ∨ (j + 1) % 4 = i % 4 then 2 else Real.sqrt 8) = _
-      exact init8a_xw6
-    have hB : aPro 4 (Real.sqrt 8) (2 * h0) 6 =
-        funlistV39 [((0, 1), Real.sqrt 8), ((0, 2), 6), ((1, 3), 6)] (2 * h0) 4 := by
-      change (fun i j => if i % 4 = j % 4 then 0
-        else if ({i % 4, j % 4} : Set ℕ) = {0, 1} then Real.sqrt 8
-        else if j % 4 = (i + 1) % 4 ∨ (j + 1) % 4 = i % 4 then 2 * h0 else 6) = _
-      exact init8b_xw6
-    rw [hA, hB]
-    exact init8_isScs_xw6
-  · subst hs; rfl
-
 /-! ## Section 9: the master conclusions (XWITCCN.hl:7941-8020) -/
 
-/-- HOL `XWITCCN_TYPE` (XWITCCN.hl:7941): `XWITCCN` relativised to an index
-type `M` with `scs_k_v39 s = dimindex(:M)`; the `k` is explicit here. -/
-theorem XWITCCN_TYPE (k : ℕ) (s : ScsV39) (vv : ℕ → V3)
-    (hmem : s ∈ sInitListV39) (hBB : BBsV39 s vv) (hta : taustarV39 s vv < 0)
-    (hk : s.k = k) : BBprimeV39 s ≠ ∅ := by
-  exact XWITCCN_xw6 s vv hmem hBB hta
   -- The kernel capstone `XWITCCN_xw6` already quantifies over all of
   -- `sInitListV39` (via `s_init_scs_xw6` + `UXCKFPE_xw6`), so the explicit
   -- eight-way `k` split is not needed here.

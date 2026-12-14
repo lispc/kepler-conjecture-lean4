@@ -49,10 +49,6 @@ theorem azim_eq_zero_of_collinearY (v0 v1 w y : V3) (h : Collinear3 v0 v1 y) :
   unfold azim
   exact if_pos (Or.inr h)
 
-/-- HOL `UNIV_GSPEC` (REUHADY.hl:157). -/
-theorem univGspec : {x : V3 | True} = (Set.univ : Set V3) := by
-  rfl
-
 /-- HOL `WEDGE_SIMPLE` (REUHADY.hl:68): the open wedge is the strict
 azimuth interval (the `¬Collinear3` guard is implied by `0 < azim`). -/
 theorem wedgeSimple (v0 v1 w1 w2 : V3) :
@@ -771,80 +767,6 @@ REUHADY1 残件 (d)（HL REUHADY.hl ~400-8356）的方位角-可加性前置件�
 `azim_dihv_compl`：叶胞 `dihV` 项到方位角的换算件，(d) 测度三明治残件
 消费）。 -/
 
-/-- HOL `AZIM_BASE_SHIFT_LE` (leaf_cell.hl:3529-3547), via two applications of
-fan.hl:1698 `sum4_azim_fan` (the three-point azimuth addition) and linear
-arithmetic. Genuine twin of PA18:3532; pick one at merge. -/
-private theorem p24_azim_base_shift (x y b1 b2 w1 w2 : V3)
-    (h1 : ¬Collinear3 x y b1) (h2 : ¬Collinear3 x y b2) (h3 : ¬Collinear3 x y w1)
-    (h4 : ¬Collinear3 x y w2)
-    (h5 : azim x y b1 b2 ≤ azim x y b1 w1) (h6 : azim x y b1 b2 ≤ azim x y b1 w2) :
-    azim x y b1 w2 - azim x y b1 w1 = azim x y b2 w2 - azim x y b2 w1 := by
-  have hyx : y ≠ x := fun he => h1 (collinear3_of_eq he)
-  have e1 := sum4_azim_fan hyx h1 h2 h4 h6
-  have e2 := sum4_azim_fan hyx h1 h2 h3 h5
-  linarith
-
-/-- HOL `WEDGE_GE_SPLIT` (leaf_cell.hl:3548-3611): inserting an interior ray
-splits the closed wedge into two closed wedges (`p24_azim_base_shift`).
-Genuine twin of PA18:3566; pick one at merge. -/
-private theorem p24_wedge_ge_split (u0 u1 u2 u3 w : V3)
-    (h2 : ¬Collinear3 u0 u1 u2) (h3 : ¬Collinear3 u0 u1 u3)
-    (hw : w ∈ wedge u0 u1 u2 u3) :
-    ¬Collinear3 u0 u1 w ∧
-      wedgeGe u0 u1 u2 u3 = wedgeGe u0 u1 u2 w ∪ wedgeGe u0 u1 w u3 := by
-  rw [wedge, Set.mem_setOf_eq] at hw
-  refine ⟨hw.1, ?_⟩
-  refine Set.ext fun x => ?_
-  by_cases hcol : Collinear3 u0 u1 x
-  · have hx0 : azim u0 u1 u2 x = 0 := by rw [azim, if_pos (Or.inr hcol)]
-    constructor
-    · intro hx
-      refine Set.mem_union_left _ ?_
-      rw [wedgeGe, Set.mem_setOf_eq] at hx ⊢
-      refine ⟨azim_nonneg u0 u1 u2 x, ?_⟩
-      rw [hx0]
-      exact le_of_lt hw.2.1
-    · intro hx
-      rw [Set.mem_union] at hx
-      rw [wedgeGe, Set.mem_setOf_eq] at hx ⊢
-      rcases hx with hx | hx
-      · rw [hx0]
-        exact ⟨le_refl 0, azim_nonneg u0 u1 u2 u3⟩
-      · rw [hx0]
-        exact ⟨le_refl 0, azim_nonneg u0 u1 u2 u3⟩
-  · rcases le_or_gt (azim u0 u1 u2 x) (azim u0 u1 u2 w) with hle | hgt
-    · constructor
-      · intro hx
-        refine Set.mem_union_left _ ?_
-        rw [wedgeGe, Set.mem_setOf_eq] at hx ⊢
-        exact ⟨azim_nonneg u0 u1 u2 x, hle⟩
-      · intro hx
-        rw [Set.mem_union] at hx
-        rw [wedgeGe, Set.mem_setOf_eq] at hx ⊢
-        rcases hx with hx | hx
-        · exact ⟨hx.1, le_trans hx.2 (le_of_lt hw.right.right)⟩
-        · exact ⟨azim_nonneg u0 u1 u2 x, le_trans hle (le_of_lt hw.right.right)⟩
-    · have hshift := p24_azim_base_shift u0 u1 u2 w x u3 h2 hw.1 hcol h3 (le_of_lt hgt)
-        (le_of_lt hw.2.2)
-      constructor
-      · intro hx
-        refine Set.mem_union_right _ ?_
-        rw [wedgeGe, Set.mem_setOf_eq] at hx ⊢
-        refine ⟨azim_nonneg u0 u1 w x, ?_⟩
-        linarith
-      · intro hx
-        rw [Set.mem_union] at hx
-        rw [wedgeGe, Set.mem_setOf_eq] at hx ⊢
-        rcases hx with hx | hx
-        · exact ⟨hx.1, le_trans hx.2 (le_of_lt hw.right.right)⟩
-        · rcases le_or_gt (azim u0 u1 u2 x) (azim u0 u1 u2 w) with hle'' | hgt''
-          · exact ⟨azim_nonneg u0 u1 u2 x, le_trans hle'' (le_of_lt hw.2.2)⟩
-          · have hshift' := p24_azim_base_shift u0 u1 u2 w x u3 h2 hw.1 hcol h3
-              (le_of_lt hgt'') (le_of_lt hw.2.2)
-            rw [wedgeGe, Set.mem_setOf_eq] at hx
-            refine ⟨azim_nonneg u0 u1 u2 x, ?_⟩
-            linarith
-
 /-- HOL `SUM_EQ` content: `setSum` agrees on pointwise-equal functions
 (junk convention: both sides `0` on infinite sets). (d) final-assembly kit
 (HL REUHADY.hl ~8200-8356). -/
@@ -855,37 +777,6 @@ theorem p24_setSum_congr {α : Type*} {s : Set α} {f g : α → ℝ}
   · rw [dif_pos hs, dif_pos hs]
     exact Finset.sum_congr rfl fun a ha => h a (hs.mem_toFinset.mp ha)
   · rw [dif_neg hs, dif_neg hs]
-
-/-- HOL `SUM_SUPERSET` content: extending the family by zero-valued members
-keeps the `setSum`. (d) final-assembly kit. -/
-private theorem p24_setSum_superset_eq {α : Type*} {s t : Set α} (hs : s.Finite)
-    (ht : t.Finite) (hsub : s ⊆ t) (f : α → ℝ)
-    (hz : ∀ a ∈ t, a ∉ s → f a = 0) : setSum s f = setSum t f := by
-  unfold setSum
-  rw [dif_pos hs, dif_pos ht]
-  have hsd : ht.toFinset \ hs.toFinset ⊆ ht.toFinset := fun a ha =>
-    (Finset.mem_sdiff.mp ha).1
-  have hsplit : ∑ x ∈ ht.toFinset \ hs.toFinset, f x + ∑ x ∈ hs.toFinset, f x
-      = ∑ x ∈ ht.toFinset, f x := Finset.sum_sdiff
-      (fun a ha => (Set.Finite.mem_toFinset ht).mpr
-        (hsub ((Set.Finite.mem_toFinset hs).mp ha)))
-  have hzero : ∑ x ∈ ht.toFinset \ hs.toFinset, f x = 0 := by
-    refine Finset.sum_eq_zero fun x hx => ?_
-    have h1 : x ∈ t := (Set.Finite.mem_toFinset ht).mp (Finset.mem_sdiff.mp hx).1
-    have h2 : x ∉ s := fun hcon =>
-      (Finset.mem_sdiff.mp hx).2 ((Set.Finite.mem_toFinset hs).mpr hcon)
-    rw [hz x h1 h2]
-  linarith [hsplit, hzero]
-
-/-- HOL `SUM_UNION` content (disjoint finite families). (d) final-assembly
-kit: the fan cells split side-wise along the interior ray. -/
-private theorem p24_setSum_union {α : Type*} {s t : Set α} (hs : s.Finite) (ht : t.Finite)
-    (hdisj : Disjoint s t) (f : α → ℝ) : setSum (s ∪ t) f = setSum s f + setSum t f := by
-  unfold setSum
-  rw [dif_pos (hs.union ht), dif_pos hs, dif_pos ht, Set.Finite.toFinset_union hs ht]
-  exact Finset.sum_union (Finset.disjoint_left.mpr fun a ha hb =>
-    Set.disjoint_left.mp hdisj ((Set.Finite.mem_toFinset hs).mp ha)
-      ((Set.Finite.mem_toFinset ht).mp hb))
 
 /-- The `cellParamsD` epsilon satisfies its predicate whenever a witness
 exists (PA21 wave-B1 first half, import-free private copy; the `k'`
@@ -900,83 +791,12 @@ theorem p24_cellParamsD_spec (V : Set V3) (X : Set V3) (vl : List V3)
   Classical.epsilon_spec (p := fun p : ℕ × List V3 =>
     p.1 ≤ 4 ∧ barV V 3 p.2 ∧ X = mcell p.1 V p.2 ∧ initialSublist vl p.2) h
 
-/-- (d)(i) read-off kit, `k = 4` arm: for a non-null cell whose
-`cellParamsD` witness at the edge `[u0,u1]` has first component `4`,
-`dihX` is the plain tetrahedral dihedral `dihu4`. -/
-private theorem p24_dihX_of_k4 (V X : Set V3) (u0 u1 : V3)
-    (hn : ¬ nullSet X)
-    (h2 : (cellParamsD V X [u0, u1]).1 ≠ 2) (h3 : (cellParamsD V X [u0, u1]).1 ≠ 3)
-    (h4 : (cellParamsD V X [u0, u1]).1 = 4) :
-    dihX V X (u0, u1) = dihu4 (cellParamsD V X [u0, u1]).2 := by
-  have hd : dihX V X (u0, u1) =
-      if nullSet X then 0
-      else if (cellParamsD V X [u0, u1]).1 = 2 then dihu2 V (cellParamsD V X [u0, u1]).2
-      else if (cellParamsD V X [u0, u1]).1 = 3 then dihu3 V (cellParamsD V X [u0, u1]).2
-      else if (cellParamsD V X [u0, u1]).1 = 4 then dihu4 (cellParamsD V X [u0, u1]).2
-      else 0 := by unfold dihX; rfl
-  rw [hd, if_neg hn, if_neg h2, if_neg h3, if_pos h4]
-
-/-- (d)(i) read-off kit, `k = 3` arm: for a non-null cell whose
-`cellParamsD` witness at the edge `[u0,u1]` has first component `3`,
-`dihX` is the `mxi`-dihedral `dihu3` (the HL leaf-cell arm). -/
-private theorem p24_dihX_of_k3 (V X : Set V3) (u0 u1 : V3)
-    (hn : ¬ nullSet X)
-    (h2 : (cellParamsD V X [u0, u1]).1 ≠ 2) (h3 : (cellParamsD V X [u0, u1]).1 = 3) :
-    dihX V X (u0, u1) = dihu3 V (cellParamsD V X [u0, u1]).2 := by
-  have hd : dihX V X (u0, u1) =
-      if nullSet X then 0
-      else if (cellParamsD V X [u0, u1]).1 = 2 then dihu2 V (cellParamsD V X [u0, u1]).2
-      else if (cellParamsD V X [u0, u1]).1 = 3 then dihu3 V (cellParamsD V X [u0, u1]).2
-      else if (cellParamsD V X [u0, u1]).1 = 4 then dihu4 (cellParamsD V X [u0, u1]).2
-      else 0 := by unfold dihX; rfl
-  rw [hd, if_neg hn, if_neg h2, if_pos h3]
-
-
 /-! ## Harrison's `Arg` halfline lemmas (REUHADY.hl:88, :110)
 
 HOL states these over `real^2` (complex identified); encoded over `ℂ`
 (PackingAuto22 precedent). HOL `aff_ge {vec 0} {b}` (a closed halfline
 from the origin through `b`) is encoded as the closed ray
 `{z : ℂ | ∃ t ≥ 0, z = (t : ℂ) * b}`. -/
-
-/-- HOL `ARG_EQ_SUBSET_HALFLINE` (REUHADY.hl:88). -/
-theorem argEqSubsetHalfline : ∀ a : ℝ, ∃ b : ℂ, b ≠ 0 ∧
-    {z : ℂ | Complex.arg z = a} ⊆ {z : ℂ | ∃ t : ℝ, 0 ≤ t ∧ z = (t : ℂ) * b} := by
-  intro a
-  by_cases hsub : {z : ℂ | Complex.arg z = a} ⊆ {0}
-  · refine ⟨1, one_ne_zero, fun z hz => ?_⟩
-    have hz0 : z = 0 := hsub hz
-    exact ⟨0, le_refl 0, by simp [hz0]⟩
-  · obtain ⟨z, hz, hz0⟩ := Set.not_subset.mp hsub
-    simp only [Set.mem_setOf_eq] at hz
-    simp only [Set.mem_singleton_iff] at hz0
-    refine ⟨z, hz0, fun w hw => ?_⟩
-    by_cases hwz : w = 0
-    · exact ⟨0, le_refl 0, by simp [hwz]⟩
-    · have hpz : (0:ℝ) < ‖z‖ := norm_pos_iff.mpr hz0
-      have hzne : ‖z‖ ≠ 0 := hpz.ne'
-      refine ⟨‖w‖ / ‖z‖, div_nonneg (norm_nonneg _) hpz.le, ?_⟩
-      have h1 : ‖((‖w‖ / ‖z‖ : ℝ) : ℂ)‖ = ‖w‖ / ‖z‖ := by
-        norm_cast
-        exact abs_of_nonneg (div_nonneg (norm_nonneg w) (norm_nonneg z))
-      have hpw : (0:ℝ) < ‖w‖ := norm_pos_iff.mpr hwz
-      have hre : Complex.arg ((↑(‖w‖ / ‖z‖) : ℂ) * z) = Complex.arg z :=
-        Complex.arg_real_mul (r := ‖w‖ / ‖z‖) z (div_pos hpw hpz)
-      refine Complex.ext_norm_arg ?_ ?_
-      · rw [norm_mul, h1]
-        field_simp
-      · rw [hre, hw, hz]
-
-/-- HOL `ARG_DIV_EQ_SUBSET_HALFLINE` (REUHADY.hl:110). -/
-theorem argDivEqSubsetHalfline : ∀ w : ℂ, w ≠ 0 → ∀ a : ℝ, ∃ b : ℂ, b ≠ 0 ∧
-    {z : ℂ | Complex.arg (z / w) = a} ⊆ {z : ℂ | ∃ t : ℝ, 0 ≤ t ∧ z = (t : ℂ) * b} := by
-  intro w hw a
-  obtain ⟨b₀, hb₀, hsub⟩ := argEqSubsetHalfline a
-  refine ⟨b₀ * w, mul_ne_zero hb₀ hw, fun z hz => ?_⟩
-  obtain ⟨t, ht0, hzr⟩ := hsub hz
-  refine ⟨t, ht0, ?_⟩
-  rw [← mul_assoc]
-  exact (div_eq_iff hw).mp hzr
 
 /-! ## List kit for the REUHADY1 preamble (glue, proved) -/
 
@@ -994,22 +814,6 @@ theorem truncateSimplex1_pair (vl : List V3) (h2 : 2 ≤ vl.length) :
       have hsub : initialSublist [x, y] (x :: y :: rest) := ⟨rest, rfl⟩
       have h := (INITIAL_SUBLIST_IMP_TRUNCATE_SIMPLEX hsub (by simp)).1
       exact h.symm
-
-/-- HOL `set_of_list (truncate_simplex 1 vl) = {EL 0 vl, EL 1 vl}`. -/
-theorem setOfList_truncateSimplex1 (vl : List V3) (h2 : 2 ≤ vl.length) :
-    setOfList (truncateSimplex 1 vl) = {elV vl 0, elV vl 1} := by
-  rw [truncateSimplex1_pair vl h2]
-  ext x
-  simp [setOfList]
-
-/-- Collinearity with a pair puts the point on the pair's line
-(forward direction; used by `coplanarAzimEq`'s axis case). -/
-theorem collinear3_mem_affineSpan_pair {v0 v1 z : V3} (hne : v0 ≠ v1)
-    (hc : Collinear3 v0 v1 z) : z ∈ (affineSpan ℝ {v0, v1} : Set V3) := by
-  have hz : z ∈ ({v0, v1, z} : Set V3) := by simp
-  have hm := hc.mem_affineSpan_of_mem_of_ne (p₁ := v0) (p₂ := v1) (p₃ := z)
-    (by simp) (by simp) hz hne
-  simpa using hm
 
 /-! ## COPLANAR_AZIM_EQ and the measure theorems (giants for this lane) -/
 
@@ -1126,31 +930,6 @@ theorem p24_finrank_span_pair_le_two (a b : V3) :
   refine h2.trans ?_
   calc ({a, b} : Finset V3).card ≤ ({b} : Finset V3).card + 1 := Finset.card_insert_le a {b}
     _ = 2 := by simp
-
-private theorem p24_affineSpan_triple_ne_top (x v u : V3) :
-    (affineSpan ℝ ({x, v, u} : Set V3)) ≠ ⊤ := by
-  intro h
-  have hdir : (affineSpan ℝ ({x, v, u} : Set V3)).direction = ⊤ := by
-    rw [h]; exact AffineSubspace.direction_top ℝ V3 V3
-  have hvs : vectorSpan ℝ ({x, v, u} : Set V3)
-      = Submodule.span ℝ ({v - x, u - x} : Set V3) := by
-    rw [vectorSpan_eq_span_vsub_set_right ℝ (show x ∈ ({x, v, u} : Set V3) from by simp)]
-    apply le_antisymm
-    · rw [Submodule.span_le]
-      rintro p ⟨q, hq, rfl⟩
-      rcases hq with rfl | rfl | rfl
-      · simp
-      · exact Submodule.subset_span (by left; rfl)
-      · exact Submodule.subset_span (by right; rfl)
-    · rw [Submodule.span_le]
-      rintro p (rfl | rfl)
-      · exact Submodule.subset_span ⟨v, by simp, rfl⟩
-      · exact Submodule.subset_span ⟨u, by simp, rfl⟩
-  have hle : Module.finrank ℝ (affineSpan ℝ ({x, v, u} : Set V3)).direction ≤ 2 := by
-    rw [direction_affineSpan, hvs]
-    exact p24_finrank_span_pair_le_two (v - x) (u - x)
-  rw [hdir, finrank_top] at hle
-  exact absurd hle (by norm_num)
 
 /-- COPLANAR_IMP_NEGLIGIBLE (HOL `COPLANAR_IMP_NEGLIGIBLE` content, in the
 root-`Coplanar` form `Module.rank ℝ (vectorSpan ℝ S) ≤ 2` that PA24's frozen
@@ -1466,47 +1245,6 @@ theorem volumeConicCapWedgeGeVsConicCap (v0 v1 w1 w2 : V3) (r a : ℝ)
   rw [key, p24_cap_eq_ccv]
   exact volumeConicCapWedge v0 v1 w1 w2 r a ha1 h1 h2
 
-/-! ## (d) 段分层施工骨架（2026-10-19 REUHADY1 二发波，lane pa24reuhady）
-
-HL REUHADY.hl 345-8356（(d) 主体，8100 行 / 642 NEW_GOAL）施工图（分层沿 HL 界标注释）：
-
-- D1 走廊章（HL 345-1250，界标 "OK until here" :1250）：S = voronoi_list V [u0;u1]
-  的闭性/仿射性/有界性矛盾（:416-504）、内点 p = circumcenter、margin d、最近包装点
-  a' 与 8-界分离 `dist (p,u0) + 4d ≤ dist (p,w)`（:733-830）。产出 b ∈ (0,1)：
-  无其他 Voronoi 胞侵入走廊。纯度量/凸性，无 Marchal 依赖，可独立移植。
-- D2 覆盖章（HL 1251-2386）：aff_ge_alt W、c = max b (hl/√2)、C = ball(u0,1) ∩
-  rcone_gt(u0,u1,c)；C 内每点落在某 `mcell i V ul`（i ≤ 4、barV V 3、
-  truncate 1 = [u0;u1]，:1531-1629）；P1/P2/P3 半径参数集与 r1/r2/r、d1/d2/d 的
-  min-max 装配（:1705-2790）。
-- D3 k=2 章（HL 2834-3562，界标 "OK here" :3562）：mcell2 胞的
-  `vol (X ∩ D) = vol D · dihX / (2π)`（VOLUME_CONIC_CAP_WEDGE + MCELL_EXPLICIT）。
-- D4 k≥4 章（HL 3908-5596，界标 "OK here" :5198）：mcell4 胞同上 + AJRIPQN 首批识别。
-- D5 k=3 章（HL 5627-7358）：mcell3 胞同上（"begin the computation" :6692）。
-- D6 家族装配章（HL 7395-8250）：E = D ∩ wedge_ge、s = 楔族、
-  MEASURE_NEGLIGIBLE_UNIONS_IMAGE 三支（有限性 FINITE_EDGE_X2 / 成对零交 AJRIPQN
-  :7437 / 覆盖 = D2）+ 逐胞 SUM_EQ（junk 零侧 :8187-8241）。
-- D7 终墙（HL 8250-8356）：`vol E = vol D · azim / (2π)`
-  （VOLUME_CONIC_CAP_WEDGE_GE_VS_CONIC_CAP）+ vol D > 0 + 2π > 0 消去
-  ⇒ `sum s dihX = azim`。
-
-本章落地状态（2026-10-19）：
-- **真证**：D6 并集-求和桥（`p24_measure_setSum_biUnion`，PA23 银行桥私拷——PA23
-  import PA15 故不可 import）、有限性（`p24_finite_edge_cells`，PA15
-  `FINITE_EDGE_X2` 链私拷——PA15 的 `Kepler.Text.wedge` 会遮蔽本文件的开楔，
-  见文件头注）、D7 终墙（`p24_cap_wedge_vol`，消费本文件
-  `volumeConicCapWedgeGeVsConicCap` + CCV `volumeConicCapPos`）、junk 零侧
-  定义性件（`p24_dihX_of_nullSet`）、(d) 前置真证件
-  `p24_barV2_far_noncollinear`、装配（`p24_wedge_setSum_eq_azim`，纯组合零 sorry）。
-- **scaffold 三 sorry**（每条 `-- NEEDS` 记账，注 HL 行段 + 闭链路径）：
-  `p24_wedge_cells_pair_null`（D6 成对零交支；闭链 = PA17 `AJRIPQN`——帽石
-  2026-10-12 已闭，其上游 PA13 SLTSTLO2/DDZUPHJ、PA10 RVFXZBU、PA14 QZKSYKG
-  语句在树而体开放（SF-20 shim 债）；PA17 import 拓扑 2026-10-19 已验证安全：
-  不传递依赖 PA24，其 Kepler.Text 顶层 def 不遮蔽 wedge/dihV/azim/hl）；
-  `p24_cell_cap_dihX`（D3+D4+D5 逐臂比例式 + junk 零侧，含 (d)(i) k′-vs-k
-  识别与 fan-triple 胞非空性）；`p24_cap_wedge_cover`（D1+D2 走廊与覆盖，
-  产出半径 r d 存在性）。
-- `REUHADY1` 本体改真装配（消费以上全部），原 8100 行单体黑箱 `sorry` 退役；
-  残余 sorryAx 入口从 1 个不可定位黑箱 → 3 个 HL 行段精确定位 scaffold。 -/
 
 /-- (d) 骨架的楔形胞族：REUHADY_concl1_new 结论中 `setSum` 家族的本体。 -/
 def p24_wedgeCells (V : Set V3) (u0 u1 n1 n2 : V3) (e : Set V3) : Set (Set V3) :=
@@ -2201,82 +1939,6 @@ private theorem p24_fan_leaf_bridge (V : Set V3) (u0 u1 : V3) (vl : List V3) (x 
   · rw [hw2]; exact ⟨2, by simp [hlen], rfl⟩
   · rw [hw3]; exact ⟨3, by simp [hlen], ha3.trans ha2⟩
 
-/-! ### scaffold 3 min-max 结构装配 + RH3 备选路线侦察（2026-10-19 五发波记档；
-HL REUHADY.hl :1705-2386（P1/r1、P2/r2、r、P3/d1）与 :2386-2790（P4/d2、
-d = max c (max d1 d2)，界标 :2783）的 Lean 侧施工结构。零新语句，引理清单供
-六发波照单落码。）
-
-**已落消费链（本波真证，三条即走廊-叶桥全链）**：
-- margin (i)　`p24_vor_pair_margin`：等距点近中点球 ⊆ `voronoiList V [u0,u1]`；
-- 走廊 (ii)　`p24_cone_corridor`：`x ∈ rconeGt u0 u1 (d01/√(d01²+4d²)) ∩
-  ball(u0,1)` ⟹ ∃ y, `x ∈ conv {u0,y}` ∧ `y ∈ voronoiList V [u0,u1]` ∧
-  `dist y m ≤ d`；
-- 叶桥 (iii)　`p24_fan_leaf_bridge`：`y ∈ conv {ω₁,ω₂,cc}`（叶 vl）+
-  `x ∈ conv {u0,y}` ⟹ `x ∈ rogers V vl`。
-即：C = cap ∩ wedge 固定侧内每点 x ⟹ ∃ vl（barV V 3, truncateSimplex 1 vl =
-[u0,u1]），`x ∈ rogers V vl`。剩余 = 把 `rogers V vl` 折进某 `mcell i V ul` 并
-指认正确楔侧 —— 正是 HL 的 P1/P2/P3(4) 半径-角度 min-max 机制（hwedge 硬核：
-轴与两边界方位平面同属 W1∩W2，heX 二分对边界扇上的点不判定）。
-
-**HL :1705-2386 结构逐段（Lean 侧积木对照）**：
-- [F] 有限性支（:1705-1755）：叶表族 {vl | barV V 3 vl ∧ truncate 1 vl =
-  [u0;u1] ∧ 四点 ∈ V ∩ ball(u0,4)} 有限。Lean：`p24_finite_inter_ball_at`
-  （本文件）+ `p24_barV3ImpFinite1/2`（BARV_3_IMP_FINITE 链私拷）+
-  `BARV_3_EXPLICIT`；缺 = 四点表的 List 有限组合（PA15
-  FINITE_SET_LIST_LEMMA/FINITE_PACK_LEMMA 链私拷，~40 行）。
-- [r1]（:1711-1830）P1 = {f1 vl | barV V 3 vl ∧ ¬null (mcell 3 V vl ∩ C) ∧
-  truncate 1 vl = [u0;u1]}，f1 vl = dist(u0, closestPoint (affineSpan ℝ
-  {u1, elV vl 2, mxi V vl}) u0)；r1 = min P1（∅ ↦ 1）；`0 < r1` 证法：u0 ∉
-  affineSpan {u1, elV 2, mxi}（反设则 mcell 3 V vl ⊆ 该 3-平面，经
-  MCELL_EXPLICIT + CONVEX_HULL_SUBSET_AFFINE_HULL，与 ¬null(mcell 3 ∩ C) 矛盾
-  ——3-平面零体积）。Lean 缺 = closestPoint 反射律私拷
-  （CLOSEST_POINT_REFL：p ∈ 闭集 ⟺ closestPoint S p = p）+ 平面零体积私拷
-  （NEGLIGIBLE_AFFINE_HULL_3；scaffold 2 的 (α) 支 COPLANAR_IMP_NEGLIGIBLE
-  可共享）。
-- [r2]（:1857-1975）同构，mcell 4、f2 用 elV vl 3 替 mxi V vl（壳 =
-  affineSpan {u1, elV 2, elV 3}）。
-- [r]（:1977-1982）r = min 1 (min r1 r2)；0 < r 纯序算术。
-- [d1]（:1984-2090）P3 = {f3 vl | …mcell 3…}，f3 = ((smallestAngleLine
-  (elV vl 2) (mxi V vl) u0 u1 − u0) ⬝ᵥ (u1−u0)) / (‖·‖·‖u1−u0‖)（方向余弦）；
-  d1 = max P3（∅ ↦ c）；d1 < 1：smallestAngleLine ∈ conv {elV 2, mxi}
-  （SMALLEST_ANGLE_IN_CONVEX_HULL）+ Cauchy–Schwarz。Lean：smallestAngleLine
-  在 PA15:1423，PA24 不可 import PA15（wedge 遮蔽），须私拷定义 + 该凸包成员
-  引理（PA23:2585-2900 有同款 f3 消费先例可抄）。
-- [d2]+[d]（:2386-2790）P4/d2 同构 mcell 4（smallestAngleLine (elV 2) (elV 3)）；
-  d = max c (max d1 d2)，d < 1（c = max b (hl[u0;u1]/√2)，b = 走廊倾角，
-  本波 `p24_cone_corridor` 已按 b < 1 圈闭其一角容差面）。
-- 消费/排除链：cap 固定侧点 x → 走廊+叶桥给 vl 与 x ∈ rogers V vl →
-  rogers V vl ⊆ mcell i V vl（MCELL_EXPLICIT 逐臂，与 scaffold 2 共享消费面）
-  → 若 x 只能落在非本侧叶 vl′ 的 rogers 单形，则 mcell i V vl′ ∩ C 非零体积
-  给 vl′ ∈ P_i，min-max 把 f_i vl′ / f3 vl′ 钉进 r/d 容差，与半径比较矛盾 →
-  每点只落本侧叶 → p24_cap_wedge_cover 的 ∃ r d 封口。
-
-**六发波处方（按依赖序；估行数为 Lean 私拷+装配量级）**：
-1. [F] 叶表有限性（~60 行；积木全在树）；
-2. [r1] f1 正性（~150 行；closestPoint 反射私拷 + MCELL_EXPLICIT 消费与
-   scaffold 2 的 (α)/(β) 共享）；
-3. [r2] 同构改造（~40 行）；
-4. [d1]/[d2] smallestAngleLine 私拷 + 方向余弦上界（~200 行）；
-5. p24_cap_wedge_cover 装配（rogers ⊆ mcell 逐臂 + 侧指认 min-max 消费，
-   ~300 行；与 scaffold 2 的 dihX 比例式共享 MCELL_EXPLICIT 消费面）。
-scaffold 2（p24_cell_cap_dihX）与 scaffold 3 收口顺序可互换；建议先 2 后 3
-（scaffold 2 的逐臂比例式不依赖 min-max，且其 MCELL_EXPLICIT 消费面是 3 的
-第 5 步的先导）。
-
-**RH3 塔换路线可行性（备选侦察，不落码）**：
-- 提法：以 ω-链（omegaListN vl 2 = truncate 2 外接圆心、ω₃ = cc =
-  p24_leaf_singleton 的外心）替换 min-max 定位件 closestPoint(affineSpan
-  {u1, elV 2, mxi/elV 3})。
-- 可省项：ω₃ = 外心恒等式已在树（p24_leaf_singleton），f1 > 0 正性支的
-  closestPoint 反射律可望省 ~50 行（u0 ∉ affineSpan {u1, elV 2, cc} 直接由
-  mcell 3 ∩ C 非零体积 + rogers ⊆ mcell3 推出）。
-- 不可行项：整塔换线需要 affineSpan {u1, elV 2, mxi} = affineSpan {u1, ω₂, ω₃}
-  的壳换元——mxi ∈ conv {ω₂,ω₃}（PA2:311 定义即然）给出
-  affineSpan {u1, elV 2, mxi} ⊆ affineSpan {u1, elV 2, ω₂, ω₃}，但反向包含
-  需要 elV 2 与 ω₂ 的共面冗余，无先验事实（HL 亦未走此路，:1705-2790 全程用
-  closestPoint 形）。估 ~200 行无把握成本换 ~50 行节省，止损。
-- 结论：主路线照 HL closestPoint 形走，仅正性支按上式微简化；RH3 全塔换线
-  记档止损。 -/
 
 /-! ### D3 k=2 章私拷 kit（2026-10-19 六发波，lane pa24reuhady；PA23 GT-3e/3f
 逐字移植 —— PA24 不可 import PA15 链（wedge 遮蔽），Auto23 同理不可 import，
@@ -2293,21 +1955,6 @@ scaffold 2 冻结语句对 `d` 无窄性约束，而 k=2 臂的恒等式需要 `
 `p24_d3_cell2_vol` 即该形；scaffold 2-2 处方 = REUHADY1 装配体改接加强形，
 冻结语句本体不动）。k=3/4 臂同理需 `hw3/hw4` 型 min-max 窄性（PA23
 `grutoti_cell_vol` 全套前提），此为 scaffold 2-2 的主体量。 -/
-
-/-- `dihX` 在 k=2 见证臂读出 `mxi`-层二面角 `dihu2`（PA23:718
-`p23_dihX_of_cellParamsD_ne` 的正向姊妹件；与已落 `p24_dihX_of_k3/k4` 同款
-if-链装配）。 -/
-private theorem p24_dihX_of_k2 (V X : Set V3) (u0 u1 : V3)
-    (hns : ¬ nullSet X)
-    (h2 : (cellParamsD V X [u0, u1]).1 = 2) :
-    dihX V X (u0, u1) = dihu2 V (cellParamsD V X [u0, u1]).2 := by
-  have hd : dihX V X (u0, u1) =
-      if nullSet X then 0
-      else if (cellParamsD V X [u0, u1]).1 = 2 then dihu2 V (cellParamsD V X [u0, u1]).2
-      else if (cellParamsD V X [u0, u1]).1 = 3 then dihu3 V (cellParamsD V X [u0, u1]).2
-      else if (cellParamsD V X [u0, u1]).1 = 4 then dihu4 (cellParamsD V X [u0, u1]).2
-      else 0 := by unfold dihX; rfl
-  rw [hd, if_neg hns, if_pos h2]
 
 /-- 锥帽的第一分量即闭球成员（`conicCapP24 = closedBall ∩ rconeGt`）。 -/
 private theorem p24_cap_subset_closedBall {u0 u1 : V3} {r d : ℝ} {z : V3}
@@ -3099,20 +2746,6 @@ scaffold 3 侧 min-max 的 r1 极值数据支。closestPoint 为 PA2:178 的
 affineSpan 层叙述（HL :1711-1830 的 P1/r1 形），供六发波二的 min-max
 装配消费。） -/
 
-/-- `CLOSEST_POINT_REFL` 私拷（PA2 ε-选取形下的唯一极小元论证）：点在
-`K` 内时它自己是距离最小元，且最小元唯一。 -/
-private theorem p24_closestPoint_refl {K : Set V3} {x : V3} (hx : x ∈ K) :
-    closestPoint K x = x := by
-  have huniq : ∀ z : V3, (z ∈ K ∧ ∀ w ∈ K, dist x z ≤ dist x w) → z = x := by
-    intro z hz
-    have h0 : dist x z ≤ dist x x := hz.2 x hx
-    rw [dist_self] at h0
-    have h0' : dist z x ≤ 0 := by rw [dist_comm]; exact h0
-    exact dist_eq_zero.mp (le_antisymm h0' dist_nonneg)
-  exact huniq _ (Classical.epsilon_spec
-    (p := fun y : V3 => y ∈ K ∧ ∀ z ∈ K, dist x y ≤ dist x z)
-    ⟨x, hx, fun z _ => by rw [dist_self]; exact dist_nonneg⟩)
-
 /-- `mcell 3` 胞体落在含其四个定义点的任一仿射包内（PA23:2173 逐字移植；
 [α] junk 侧与 [r1] 平面塌缩共享）。 -/
 private theorem p24_mcell3_sub_span {V : Set V3} {ul : List V3} {u0 u1 v2 : V3}
@@ -3339,174 +2972,12 @@ private theorem p24_li_of_ncopl {u0 u1 w1 w2 : V3}
         · exact mem_affineSpan (k := ℝ) (by simp)
       exact Coplanar.subset hsub (p24_coplanar_affineSpan_triple u0 w1 w2)
     exact absurd hc1 hcop
-private theorem p24_coll3_zero_sub {x a b : V3} :
-    Collinear3 x a b ↔ Collinear3 0 (a - x) (b - x) := by
-  by_cases h : a = x
-  · rw [h]
-    simp only [sub_self]
-    constructor <;> intro _ <;> exact collinear3_of_eq rfl
-  · have h' : a - x ≠ 0 := sub_ne_zero.mpr h
-    rw [collinear3_iff_smul h, collinear3_iff_smul h']
-    simp only [sub_zero]
-
-private theorem p24_azim_zero_of_collY (v0 v1 w y : V3) (h : Collinear3 v0 v1 y) :
-    azim v0 v1 w y = 0 := by
-  unfold azim
-  exact if_pos (Or.inr h)
 
 private theorem p24_smul_dot (t : ℝ) (a b : V3) : (t • a) ⬝ᵥ b = t * (a ⬝ᵥ b) := by
   rw [← inner_eq_dot, ← inner_eq_dot, real_inner_smul_left]
 
 private theorem p24_add_dot (a b c : V3) : (a + b) ⬝ᵥ c = a ⬝ᵥ c + b ⬝ᵥ c := by
   rw [← inner_eq_dot, ← inner_eq_dot, ← inner_eq_dot, inner_add_left]
-
-private theorem p24_dot_comm (a b : V3) : a ⬝ᵥ b = b ⬝ᵥ a := by
-  rw [← inner_eq_dot, ← inner_eq_dot, real_inner_comm]
-
-/-- 平分线点：方位角 θ ∈ (0, 2π) 时存在 `b` 使 `azim v0 v1 w1 b = θ/2`、
-`¬Collinear3 v0 v1 b` 且三差向量线性无关。 -/
-private theorem p24_bisector_exists {v0 v1 w1 w2 : V3}
-    (h1 : ¬ Collinear3 v0 v1 w1) (h2 : ¬ Collinear3 v0 v1 w2)
-    (h0 : 0 < azim v0 v1 w1 w2) :
-    ∃ b : V3, azim v0 v1 w1 b = azim v0 v1 w1 w2 / 2 ∧
-      ¬ Collinear3 v0 v1 b ∧
-      LinearIndependent ℝ ![v1 - v0, w1 - v0, b - v0] := by
-  have hv0v1 : v0 ≠ v1 := fun he => h1 (collinear3_of_eq he.symm)
-  have hdne : v1 - v0 ≠ 0 := sub_ne_zero.mpr (Ne.symm hv0v1)
-  have hv1ne : (v1 : V3) ≠ v0 := Ne.symm hv0v1
-  obtain ⟨f1, f2, f3, hon, halign⟩ := exists_on3_eq_smul (v1 - v0) hdne
-  have hax : (v1 - v0 : V3) = dist v1 v0 • f3 := by
-    rw [dist_eq_norm]
-    exact halign
-  have hax0 : (v1 - v0 : V3) = dist (v1 - v0) 0 • f3 := by
-    rw [dist_eq_norm, sub_zero]
-    exact halign
-  obtain ⟨ψ, r1, r2, hr1, hr2, hz1, hz2⟩ := azim_frame_spec h1 h2 hon hax hv1ne
-  set b : V3 := v0 + (Real.cos (ψ + azim v0 v1 w1 w2 / 2)) • f1
-    + (Real.sin (ψ + azim v0 v1 w1 w2 / 2)) • f2 with hbdef
-  have hbv : b - v0 = (Real.cos (ψ + azim v0 v1 w1 w2 / 2)) • f1
-      + (Real.sin (ψ + azim v0 v1 w1 w2 / 2)) • f2 := by rw [hbdef]; abel
-  have hf11 : (f1 : V3) ⬝ᵥ f1 = 1 := hon.1
-  have hf22 : (f2 : V3) ⬝ᵥ f2 = 1 := hon.2.1
-  have hf12 : (f1 : V3) ⬝ᵥ f2 = 0 := hon.2.2.2.1
-  have hf21 : (f2 : V3) ⬝ᵥ f1 = 0 := by rw [p24_dot_comm]; exact hf12
-  have hdot1 : ((Real.cos (ψ + azim v0 v1 w1 w2 / 2)) • f1
-      + (Real.sin (ψ + azim v0 v1 w1 w2 / 2)) • f2 : V3) ⬝ᵥ f1
-      = Real.cos (ψ + azim v0 v1 w1 w2 / 2) := by
-    rw [p24_add_dot, p24_smul_dot, p24_smul_dot, hf11, hf21]
-    ring
-  have hdot2 : ((Real.cos (ψ + azim v0 v1 w1 w2 / 2)) • f1
-      + (Real.sin (ψ + azim v0 v1 w1 w2 / 2)) • f2 : V3) ⬝ᵥ f2
-      = Real.sin (ψ + azim v0 v1 w1 w2 / 2) := by
-    rw [p24_add_dot, p24_smul_dot, p24_smul_dot, hf12, hf22]
-    ring
-  have hzb : zOf f1 f2 (b - v0) = Complex.exp ((ψ + azim v0 v1 w1 w2 / 2 : ℝ) * Complex.I) := by
-    rw [hbv]
-    show _ + _ * Complex.I = _
-    rw [hdot1, hdot2, Complex.exp_mul_I]
-    push_cast
-    ring
-  have hax0' : v1 - v0 - 0 = dist (v1 - v0) 0 • f3 := by rw [sub_zero]; exact hax0
-  have hbnc : ¬ Collinear3 0 (v1 - v0) (b - v0) := by
-    rw [← zOf_ne_zero_iff (e1 := f1) (e2 := f2) (e3 := f3) hon hax0' hdne,
-      show (b - v0) - 0 = b - v0 from by rw [sub_zero], hzb]
-    exact Complex.exp_ne_zero _
-  have haz : azim v0 v1 w1 b = azim v0 v1 w1 w2 / 2 := by
-    rw [p24_azim_sub_self v0 v1 w1 b, azim_eq_ang_of_frame f1 f2 f3 hon hax0 hdne
-      (fun hc => h1 (p24_coll3_zero_sub.mpr hc)) hbnc]
-    have hdiv : (zOf f1 f2 (w1 - v0))⁻¹
-        * Complex.exp ((ψ + azim v0 v1 w1 w2 / 2 : ℝ) * Complex.I)
-        = ((r1 : ℝ)⁻¹ : ℂ) * Complex.exp ((azim v0 v1 w1 w2 / 2 : ℝ) * Complex.I) := by
-      rw [hz1, exp_add_I]
-      have hr1c : ((r1 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hr1.ne'
-      have hE : Complex.exp ((ψ : ℝ) * Complex.I) ≠ 0 := Complex.exp_ne_zero _
-      field_simp
-    rw [hzb, hdiv, ← Complex.ofReal_inv, ang_ofReal_mul_of_pos (by positivity),
-      ang_exp_mul_I (by linarith [azim_nonneg v0 v1 w1 w2])
-        (by linarith [azim_lt_two_pi v0 v1 w1 w2])]
-  refine ⟨b, haz, ?_, ?_⟩
-  · intro hc
-    have hzz := haz
-    rw [p24_azim_zero_of_collY v0 v1 w1 b hc] at hzz
-    have hz2 : azim v0 v1 w1 w2 = 0 := by linarith
-    exact h0.ne' hz2
-  · rw [Fintype.linearIndependent_iff]
-    intro g hg
-    have hsum : g 0 • (v1 - v0) + g 1 • (w1 - v0) + g 2 • (b - v0) = 0 := by
-      simpa [Fin.sum_univ_three] using hg
-    have hzf : (v1 - v0 : V3) ⬝ᵥ f1 = 0 ∧ (v1 - v0 : V3) ⬝ᵥ f2 = 0 :=
-      axis_perp hax hon
-    have hzax : zOf f1 f2 (v1 - v0) = 0 := by
-      show (v1 - v0 : V3) ⬝ᵥ f1 + (v1 - v0 : V3) ⬝ᵥ f2 * Complex.I = 0
-      rw [hzf.1, hzf.2]
-      simp
-    have hz : ((g 1 : ℝ) : ℂ) * ((r1 : ℝ) : ℂ)
-        + ((g 2 : ℝ) : ℂ) * Complex.exp ((azim v0 v1 w1 w2 / 2 : ℝ) * Complex.I) = 0 := by
-      have hunit : Complex.exp ((-(ψ:ℝ)) * Complex.I)
-          * Complex.exp ((ψ:ℝ) * Complex.I) = 1 := by
-        rw [← Complex.exp_add]
-        simp
-      have harg : (-(ψ:ℝ)) * Complex.I
-          + ((ψ + azim v0 v1 w1 w2 / 2 : ℝ) * Complex.I)
-          = (azim v0 v1 w1 w2 / 2 : ℝ) * Complex.I := by
-        rw [Complex.ofReal_add]
-        push_cast
-        ring
-      have hsplit : Complex.exp ((-(ψ:ℝ)) * Complex.I)
-          * Complex.exp ((ψ + azim v0 v1 w1 w2 / 2 : ℝ) * Complex.I)
-          = Complex.exp ((azim v0 v1 w1 w2 / 2 : ℝ) * Complex.I) := by
-        rw [← Complex.exp_add, harg]
-      have hE' : Complex.exp ((-(ψ:ℝ)) * Complex.I) * zOf f1 f2 (w1 - v0)
-          = ((r1 : ℝ) : ℂ) := by
-        rw [hz1, mul_left_comm, hunit, mul_one]
-      have hz2' : Complex.exp ((-(ψ:ℝ)) * Complex.I)
-          * (((g 1 : ℝ) : ℂ) * zOf f1 f2 (w1 - v0)
-            + ((g 2 : ℝ) : ℂ) * Complex.exp ((ψ + azim v0 v1 w1 w2 / 2 : ℝ) * Complex.I))
-          = ((g 1 : ℝ) : ℂ) * ((r1 : ℝ) : ℂ)
-            + ((g 2 : ℝ) : ℂ) * Complex.exp ((azim v0 v1 w1 w2 / 2 : ℝ) * Complex.I) := by
-        rw [mul_add, mul_left_comm, hE', mul_left_comm, hsplit]
-      have h0' := congrArg (zOf f1 f2) hsum
-      rw [zOf_add, zOf_add, zOf_smul, zOf_smul, zOf_smul, hzax, hzb] at h0'
-      have hr0 : zOf f1 f2 0 = 0 := by simp [zOf]
-      rw [hr0, mul_zero, zero_add] at h0'
-      have h0'' := congrArg (fun z : ℂ => Complex.exp ((-(ψ:ℝ)) * Complex.I) * z) h0'
-      rw [mul_zero] at h0''
-      exact hz2'.symm.trans h0''
-    have him : (g 2 : ℝ) * Real.sin (azim v0 v1 w1 w2 / 2) = 0 := by
-      have hexp2 : Complex.exp ((azim v0 v1 w1 w2 / 2 : ℝ) * Complex.I)
-          = Complex.cos ((azim v0 v1 w1 w2 / 2 : ℝ) : ℂ)
-            + Complex.sin ((azim v0 v1 w1 w2 / 2 : ℝ) : ℂ) * Complex.I :=
-        Complex.exp_mul_I _
-      have h4 := congrArg Complex.im hz
-      rw [hexp2] at h4
-      simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_im,
-        Complex.ofReal_re, Complex.cos_ofReal_im,
-        Complex.sin_ofReal_re, Complex.sin_ofReal_im, Complex.I_re,
-        Complex.I_im, zero_mul, zero_add, mul_zero, add_zero] at h4
-      simpa using h4
-    have hthpos : 0 < azim v0 v1 w1 w2 / 2 := by linarith
-    have hthlt : azim v0 v1 w1 w2 / 2 < Real.pi := by
-      have h2π := azim_lt_two_pi v0 v1 w1 w2
-      linarith
-    have hsin : Real.sin (azim v0 v1 w1 w2 / 2) ≠ 0 :=
-      ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hthpos hthlt)
-    have hg2 : g 2 = 0 := by
-      rcases mul_eq_zero.mp him with h | h
-      · exact h
-      · exact absurd h hsin
-    have hre : (g 1 : ℝ) * r1 = 0 := by
-      have h're := congrArg Complex.re hz
-      rw [hg2] at h're
-      simpa [Complex.ofReal_zero, zero_mul, add_zero, Complex.I_re] using h're
-    have hg1 : g 1 = 0 := by
-      rcases mul_eq_zero.mp hre with h | h
-      · exact h
-      · exact absurd h hr1.ne'
-    rw [hg1, hg2, zero_smul, zero_smul, add_zero, add_zero] at hsum
-    rcases smul_eq_zero.mp hsum with h | h
-    · intro i; fin_cases i <;> simp [h, hg1, hg2]
-    · exact absurd h hdne
-
 
 /-! ### Kit D: affine-box positivity (p24_box_pos; rebuilt from the GT-3a
 continuation map, probe /tmp/gt3a_probeD.lean)
@@ -4425,7 +3896,6 @@ theorem p24_edgeX_of_leaf4 (V : Set V3) (u0 u1 : V3) (e : Set V3)
   · rw [hVXeq]; exact hu1in
 
 
-
 /-! ### 十三发波 SF-46 测度级收口 kit（纯追加私有件，2026-10-20 十三发波）
 
 scaffold 3 覆盖结论按 SF-46 恢复为 HL 忠实测度级形（`nullSet (E \ ⋃₀楔族迹)`
@@ -4463,79 +3933,6 @@ theorem p24_mem_sUnion_image {f : Set V3 → Set V3} {s : Set (Set V3)}
     exact ⟨X, hXmem, hzY⟩
   · rintro ⟨X, hXmem, hzX⟩
     exact ⟨f X, ⟨X, hXmem, rfl⟩, hzX⟩
-
-/-- initialSublist 长度支：前缀表长 ≤ 全表长。 -/
-private theorem p24_initialSublist_length {xl zl : List V3} (h : initialSublist xl zl) :
-    xl.length ≤ zl.length := by
-  obtain ⟨yl, rfl⟩ := h
-  rw [List.length_append]
-  omega
-
-/-- initialSublist 逐位读出：前缀表与全表在前缀长度内逐位相等。 -/
-private theorem p24_initialSublist_getElem {xl zl : List V3} (h : initialSublist xl zl)
-    {j : ℕ} (hj : j < xl.length) :
-    xl[j]'hj = zl[j]'(by have := p24_initialSublist_length h; omega) := by
-  obtain ⟨yl, rfl⟩ := h
-  rw [List.getElem_append, dif_pos hj]
-
-/-- 截断表的显式 take 形：`truncateSimplex m w = w.take (m+1)`（ε-谓词由
-take 见证；前缀表经 take_left 同一）。 -/
-private theorem p24_truncateSimplex_eq_take (w : List V3) (m : ℕ)
-    (hm : m + 1 ≤ w.length) :
-    truncateSimplex m w = w.take (m + 1) := by
-  have htklen : (w.take (m + 1)).length = m + 1 := by rw [List.length_take]; omega
-  have htk : initialSublist (w.take (m + 1)) w :=
-    ⟨w.drop (m + 1), (List.take_append_drop (m + 1) w).symm⟩
-  have heps : (truncateSimplex m w).length = m + 1 ∧
-      initialSublist (truncateSimplex m w) w :=
-    Classical.epsilon_spec
-      (p := fun v : List V3 => v.length = m + 1 ∧ initialSublist v w)
-      ⟨w.take (m + 1), htklen, htk⟩
-  refine List.ext_getElem ?_ fun j hj₁ hj₂ => ?_
-  · rw [heps.1, List.length_take]; omega
-  · rw [p24_initialSublist_getElem heps.2 hj₁,
-      p24_initialSublist_getElem htk hj₂]
-
-/-- 左行动下截断表的集合不变性：`permutes p (Icc 0 m)` 时 `leftActionList p ul`
-的前 `m+1` 元素集合 = `ul` 的前 `m+1` 元素集合（`p.symm` 双射性）。 -/
-private theorem p24_setOfList_trunc_leftAction (ul : List V3) (m : ℕ)
-    (p : Equiv.Perm ℕ) (hp : permutes p (Set.Icc 0 m)) (hm : m + 1 ≤ ul.length) :
-    setOfList (truncateSimplex m (leftActionList p ul))
-      = setOfList (truncateSimplex m ul) := by
-  classical
-  have hlen : (leftActionList p ul).length = ul.length := by
-    rw [leftActionList, List.length_map, List.length_range]
-  rw [p24_truncateSimplex_eq_take _ _ (hm.trans hlen.ge),
-    p24_truncateSimplex_eq_take _ _ hm]
-  have hmap : (leftActionList p ul).take (m + 1)
-      = (List.range (m + 1)).map (fun j : ℕ => ul.getD (p.symm j) default) := by
-    refine List.ext_getElem ?_ fun i h₁ h₂ => ?_
-    · rw [List.length_take, min_eq_left (hm.trans hlen.ge)]; simp
-    · rw [List.getElem_take]
-      simp only [leftActionList, List.getElem_map, List.getElem_range]
-  have htakeR : ul.take (m + 1)
-      = (List.range (m + 1)).map (fun j : ℕ => ul.getD j default) := by
-    refine List.ext_getElem ?_ fun i h₁ h₂ => ?_
-    · rw [List.length_take, min_eq_left hm]; simp
-    · rw [List.getElem_take, List.getElem_map, List.getElem_range,
-        List.getElem_eq_getD]
-  rw [hmap, htakeR]
-  ext x
-  simp only [setOfList, Set.mem_setOf_eq, List.mem_map, List.mem_range]
-  constructor
-  · rintro ⟨i, hi, hfl⟩
-    refine ⟨p.symm i, ?_, ?_⟩
-    · have hbi : p.symm i ∈ Set.Icc 0 m ↔ i ∈ Set.Icc 0 m :=
-        (hp (p.symm i)).trans (by rw [Equiv.apply_symm_apply])
-      simp only [Set.mem_Icc, Set.mem_Iio] at hbi hi ⊢
-      omega
-    · exact hfl
-  · rintro ⟨j, hj, hfl⟩
-    refine ⟨p j, ?_, ?_⟩
-    · have hbi : p j ∈ Set.Icc 0 m ↔ j ∈ Set.Icc 0 m := (hp j).symm
-      simp only [Set.mem_Icc, Set.mem_Iio] at hbi hj ⊢
-      omega
-    · rw [Equiv.symm_apply_apply]; exact hfl
 
 /-- **RVFXZBU2 树内替件（BF 波 2026-10-23；SF 提案草案，随 lane 快照交付）**：
 同指标胞非零测重合 ⟹ 两参数表的首段顶点集一致。这是 HL REUHADY.hl:7628-7745
@@ -4822,101 +4219,6 @@ theorem p24_cap_wedge_cover (V : Set V3) (u0 u1 : V3) (vl1 vl2 : List V3)
       · exact Or.inl (hwedge (Set.mem_inter hxE.2 (hW2 hxm)))
 
 /-! ### (d) 装配章（真证，零 sorry）：D6+D7 的家族求和恒等式 -/
-
-/-- (d) 装配（真证）：楔族上 `dihX` 的 `setSum` = 边方位角。消费 D-FIN
-（有限性）、scaffold 1-3（成对零交 / 逐胞比例式 / 覆盖）、D-WALL（终墙）、
-D6 并集-求和桥与 `p24_setSum_congr`。HL 对应 = REUHADY.hl 7395-8356 的
-家族章 + 终墙章；三 scaffold 收口后本件即 (d) 完整真证。
-**SF-46 收口（2026-10-20 十三发波）**：scaffold 1-3 全部真证（scaffold 3 的
-覆盖结论按 §46 恢复 HL 忠实测度级形后，经走廊低维排除 + 零迹自毁二分 +
-k=4/k∈{2,3} edgeX 指认（AJRIPQN+RVFXZBU2，R3）+ heX 二分 + 边界/零迹吸收
-收口），PA24 直 sorry 1 → 0；D6/D7 装配线换接 `p24_wedge_setSum_eq_azim_msr`
-/`_gated_msr`（测度级 hcovM 合同），旧点态件语句冻结保型。 -/
-theorem p24_wedge_setSum_eq_azim (V : Set V3) (u0 u1 n1 n2 : V3) (e : Set V3)
-    (r d : ℝ) (hs : saturated V) (hp : Packing V) (hu0 : u0 ∈ V) (hu1 : u1 ∈ V)
-    (hne : u0 ≠ u1) (hr : 0 < r) (hr1 : r ≤ 1) (hd : 0 < d) (hd1 : d < 1)
-    (hnc1 : ¬ Collinear3 u0 u1 n1) (hnc2 : ¬ Collinear3 u0 u1 n2)
-    (hfin : {X : Set V3 | mcellSet V X ∧ e ∈ edgeX V X}.Finite)
-    (hpair : ∀ X ∈ p24_wedgeCells V u0 u1 n1 n2 e, ∀ Y ∈ p24_wedgeCells V u0 u1 n1 n2 e,
-      X ≠ Y → volume (X ∩ Y) = 0)
-    (hcov : ∀ x ∈ conicCapP24 u0 u1 r d ∩ wedgeGe u0 u1 n1 n2,
-      x ∈ ⋃₀ p24_wedgeCells V u0 u1 n1 n2 e)
-    (hcell : ∀ X ∈ p24_wedgeCells V u0 u1 n1 n2 e,
-      volume.real (conicCapP24 u0 u1 r d ∩ X)
-        = volume.real (conicCapP24 u0 u1 r d) * dihX V X (u0, u1) / (2 * Real.pi)) :
-    setSum (p24_wedgeCells V u0 u1 n1 n2 e) (fun X => dihX V X (u0, u1))
-      = azim u0 u1 n1 n2 := by
-  classical
-  set s : Set (Set V3) := p24_wedgeCells V u0 u1 n1 n2 e with hsdef
-  -- D-FIN: the wedge family is finite (subset of the edge-cell family)
-  have hsfin : s.Finite := hfin.subset (fun X hX => ⟨hX.1, hX.2.1⟩)
-  -- measurability of the traces `X ∩ cap` (X is an mcell, cap is Borel)
-  have hmeas : ∀ X ∈ s, MeasurableSet (X ∩ conicCapP24 u0 u1 r d) := by
-    intro X hX
-    obtain ⟨hm, -, -⟩ := hX
-    obtain ⟨i, ul, rfl, hbar⟩ := hm
-    exact (MEASURABLE_MCELL V ul i hs hp hbar).inter (measurableConicCap u0 u1 r d)
-  -- traces have finite volume (they sit in the closed ball of radius r)
-  have hnetop : ∀ X ∈ s, volume (X ∩ conicCapP24 u0 u1 r d) ≠ ⊤ := by
-    intro X hX
-    have hsub : X ∩ conicCapP24 u0 u1 r d ⊆ Metric.closedBall u0 r := fun z hz => hz.2.1
-    have hlt : volume (Metric.closedBall u0 r) < ⊤ :=
-      IsCompact.measure_lt_top (isCompact_closedBall u0 r)
-    exact fun hcon =>
-      absurd (lt_of_le_of_lt (measure_mono hsub) hlt)
-        (by rw [hcon]; exact not_lt.mpr le_top)
-  -- pairwise-null for the traces (subsets of the pairwise-null cell intersections)
-  have hpair' : ∀ X ∈ s, ∀ Y ∈ s, X ≠ Y →
-      volume ((X ∩ conicCapP24 u0 u1 r d) ∩ (Y ∩ conicCapP24 u0 u1 r d)) = 0 := by
-    intro X hX Y hY hne
-    have hsub : (X ∩ conicCapP24 u0 u1 r d) ∩ (Y ∩ conicCapP24 u0 u1 r d) ⊆ X ∩ Y :=
-      fun z hz => ⟨hz.1.1, hz.2.1⟩
-    exact measure_mono_null hsub (hpair X hX Y hY hne)
-  -- the trace family's union is exactly `cap ∩ wedgeGe` (set identity + D-COVER)
-  have huniteq : ⋃₀ ((fun X => X ∩ conicCapP24 u0 u1 r d) '' s)
-      = conicCapP24 u0 u1 r d ∩ wedgeGe u0 u1 n1 n2 := by
-    ext z
-    constructor
-    · rintro ⟨S, ⟨X, hX, rfl⟩, hz⟩
-      obtain ⟨hz1, hz2⟩ : z ∈ X ∩ conicCapP24 u0 u1 r d := hz
-      exact ⟨hz2, hX.2.2 hz1⟩
-    · rintro ⟨hzc, hzw⟩
-      obtain ⟨X, hX, hzX⟩ := hcov z ⟨hzc, hzw⟩
-      exact ⟨X ∩ conicCapP24 u0 u1 r d, ⟨X, hX, rfl⟩, ⟨hzX, hzc⟩⟩
-  -- D6 sum identity: sum of trace volumes = volume of the union = vol E
-  have hsum : setSum s (fun X => volume.real (X ∩ conicCapP24 u0 u1 r d))
-      = volume.real (conicCapP24 u0 u1 r d ∩ wedgeGe u0 u1 n1 n2) := by
-    rw [p24_measure_setSum_biUnion hsfin hmeas hpair' hnetop, huniteq]
-  -- D7 wall: vol E = vol D * azim / (2π), with vol D > 0
-  have hwpos := p24_cap_wedge_vol u0 u1 n1 n2 r d hr hr1 hd hd1 hne hnc1 hnc2
-  -- per-cell congruence + factorization
-  have hc := p24_setSum_congr (s := s)
-    (f := fun X : Set V3 => volume.real (X ∩ conicCapP24 u0 u1 r d))
-    (g := fun X : Set V3 => volume.real (conicCapP24 u0 u1 r d)
-      * dihX V X (u0, u1) / (2 * Real.pi))
-    (fun X hX => by
-      rw [Set.inter_comm]
-      exact hcell X hX)
-  have hfactor : setSum s (fun X => volume.real (conicCapP24 u0 u1 r d)
-        * dihX V X (u0, u1) / (2 * Real.pi))
-      = volume.real (conicCapP24 u0 u1 r d) / (2 * Real.pi)
-        * setSum s (fun X => dihX V X (u0, u1)) := by
-    unfold setSum
-    simp only [dif_pos hsfin]
-    calc ∑ a ∈ hsfin.toFinset,
-          volume.real (conicCapP24 u0 u1 r d) * dihX V a (u0, u1) / (2 * Real.pi)
-        = ∑ a ∈ hsfin.toFinset,
-            volume.real (conicCapP24 u0 u1 r d) / (2 * Real.pi) * dihX V a (u0, u1) :=
-          Finset.sum_congr rfl fun a _ => by ring
-      _ = volume.real (conicCapP24 u0 u1 r d) / (2 * Real.pi)
-            * ∑ a ∈ hsfin.toFinset, dihX V a (u0, u1) := (Finset.mul_sum _ _ _).symm
-  have hkey : volume.real (conicCapP24 u0 u1 r d) / (2 * Real.pi)
-      * setSum s (fun X => dihX V X (u0, u1))
-      = volume.real (conicCapP24 u0 u1 r d) / (2 * Real.pi) * azim u0 u1 n1 n2 := by
-    rw [← hfactor, ← hc, hsum, hwpos.2]
-    ring
-  have h2pi : (0:ℝ) < 2 * Real.pi := by positivity
-  exact mul_left_cancel₀ (ne_of_gt (div_pos hwpos.1 h2pi)) hkey
 
 /-! ### §1 k = 3/4 臂 kit（PA23 GT-3f 私拷） -/
 
@@ -5529,102 +4831,6 @@ theorem p24_cell_cap_dihX_strong (V : Set V3) (u0 u1 : V3) (r d : ℝ)
         (show (cellParamsD V X [u0, u1]).1 = 4 by omega) hbar hinit hXm
 
 
-/-- NEEDS（scaffold 2/3，D3+D4+D5 逐臂锥帽比例式；HL REUHADY.hl 2386-7358：
-k=2 章 :2834-3562 / k≥4 章 :3908-5596 / k=3 章 :5627-7358 的
-`vol (X ∩ D) = vol D · dihX V X (u0,u1) / (2π)`，junk 零侧 :8187-8241）。
-分解：(α) junk 侧（nullSet 或 cellParamsD 首 ∈ {0,1}）双零——dihX 侧已由
-`p24_dihX_of_nullSet` 与 `dihX` if-链定义性收口；vol 侧需 MCELL_EXPLICIT 的
-mcell0/1 显式形 + {u0,u1,m,R} 共面零体积（COPLANAR_IMP_NEGLIGIBLE）。
-(β) k′ ∈ {2,3,4} 侧：`p24_cellParamsD_spec`（已落）读出臂型，`p24_dihX_of_k3`/
-`p24_dihX_of_k4`（已落）读出 dihX；vol 侧 = VOLUME_CONIC_CAP_WEDGE per 臂
-（锥帽 ∩ aff_ge 楔片比例）+ mcell k′ 形状按 MCELL_EXPLICIT 分解 + 共面零体积修边；
-其中 (d)(i) 的 k′-vs-k 识别（给定的楔族胞 X 的参数表 ul 与 fan 叶表 vl 的同一化，
-PA17 `AJRIPQN` 刚性，见 scaffold 1 记账）与 fan-triple 胞非空性（HL :1476-1629）
-也在本债内。消(side) 费件已全部在树：`volumeConicCapWedgeGeVsConicCap`（本文件
-:1599）、`azim_dihv_same`/`azim_dihv_compl`（LuneVolume）、MCELL_EXPLICIT
-（PA12:623）、`MEASURABLE_MCELL`（PA10:585）。
-**CLOSED（2026-10-19，SF-44 应用 + SF-45 §45.3-2 hwit 加门微调，十一发波
-lane pa24reuhady）**：六发波发现的本语句 `d`-窄性缺陷（k=2 臂需
-`hl [u0,u1]/√2 ≤ d`；k=3/4 臂需 `hw3/hw4` 型 min-max 窄性）按 SF-44 五前提
-方案闭合：hw1/hw3/hw4 前提新增（消费体 = 七发波 `p24_cell_cap_dihX_strong`
-换接），hn 门 + hwit 按 SF-45 §45.3-2 加 `¬ nullSet (X ∩ D)` 门（HL :2818
-门形对齐；退化见证角点的门下见证由十一波 `p24_wedge_witness_of_trace`
-供出）。供数：`p24_region_data_strong`（hw1/hw3/hw4）+ cover_strong
-capstone。本冻结语句随批转真证，REUHADY1 装配线同步改接
-`p24_wedge_setSum_eq_azim_gated`。 -/
-private theorem p24_cell_cap_dihX (V : Set V3) (u0 u1 n1 n2 : V3) (e : Set V3) (X : Set V3)
-    (r d : ℝ) (hs : saturated V) (hp : Packing V) (hu0 : u0 ∈ V) (hu1 : u1 ∈ V)
-    (hne : u0 ≠ u1) (he : e = {u0, u1}) (hr : 0 < r) (hr1 : r ≤ 1) (hd : 0 < d) (hd1 : d < 1)
-    (hw1 : hl [u0, u1] / Real.sqrt 2 ≤ d)
-    (hw3 : ∀ vl : List V3, barV V 3 vl → truncateSimplex 1 vl = [u0, u1] →
-      ¬ nullSet (mcell 3 V vl ∩ conicCapP24 u0 u1 r d) →
-      (∀ z ∈ (affineSpan ℝ {u1, elV vl 2, mxi V vl} : Set V3), r ≤ dist u0 z) ∧
-        ∀ z ∈ convexHull ℝ ({elV vl 2, mxi V vl} : Set V3), z ∉ rconeGt u0 u1 d)
-    (hw4 : ∀ vl : List V3, barV V 3 vl → truncateSimplex 1 vl = [u0, u1] →
-      ¬ nullSet (mcell 4 V vl ∩ conicCapP24 u0 u1 r d) →
-      (∀ z ∈ (affineSpan ℝ {u1, elV vl 2, elV vl 3} : Set V3), r ≤ dist u0 z) ∧
-        ∀ z ∈ convexHull ℝ ({elV vl 2, elV vl 3} : Set V3), z ∉ rconeGt u0 u1 d)
-    (hn : ¬ nullSet (X ∩ conicCapP24 u0 u1 r d))
-    (hwit : ¬ nullSet (X ∩ conicCapP24 u0 u1 r d) →
-      barV V 3 (cellParamsD V X [u0, u1]).2 ∧
-      initialSublist [u0, u1] (cellParamsD V X [u0, u1]).2 ∧
-      X = mcell (cellParamsD V X [u0, u1]).1 V (cellParamsD V X [u0, u1]).2)
-    (hX : X ∈ p24_wedgeCells V u0 u1 n1 n2 e) :
-    volume.real (conicCapP24 u0 u1 r d ∩ X)
-      = volume.real (conicCapP24 u0 u1 r d) * dihX V X (u0, u1) / (2 * Real.pi) := by
-  exact p24_cell_cap_dihX_strong V u0 u1 r d X hr hr1 hd hd1 hne hp hw1 hw3 hw4
-    (hwit hn).1 (hwit hn).2.1 (hwit hn).2.2 hn
-
-/-- **强装配（REUHADY1 装配改接件，七发波真证）**：`p24_wedge_setSum_eq_azim`
-的帽石路径版 —— 逐胞恒等式不再消费冻结语句 `p24_cell_cap_dihX`，改由
-`p24_cell_cap_dihX_strong`（k=2 现成帽石直用 + k=3/4 新帽石 + junk 臂）
-按 nullity 二分供出；null-trace 胞的 `dihX` 零侧由 `hnullarm` 显式承接
-（= HL :7799 `SUM_SUPERSET` 臂的接口形；其本体 = HL :7829-8000 的
-LEPJBDJ/HDTFNFZ 近轴正体积论证，八发波处方）。REUHADY1 的换接在
-scaffold 3 加强形（产出 hwit/hw1/hw3/hw4 + hnullarm 供货）落地时启用。 -/
-private theorem p24_wedge_setSum_eq_azim_strong (V : Set V3) (u0 u1 n1 n2 : V3)
-    (e : Set V3) (r d : ℝ)
-    (hs : saturated V) (hp : Packing V) (hu0 : u0 ∈ V) (hu1 : u1 ∈ V)
-    (hne : u0 ≠ u1) (hr : 0 < r) (hr1 : r ≤ 1) (hd : 0 < d) (hd1 : d < 1)
-    (hnc1 : ¬ Collinear3 u0 u1 n1) (hnc2 : ¬ Collinear3 u0 u1 n2)
-    (hfin : {X : Set V3 | mcellSet V X ∧ e ∈ edgeX V X}.Finite)
-    (hpair : ∀ X ∈ p24_wedgeCells V u0 u1 n1 n2 e, ∀ Y ∈ p24_wedgeCells V u0 u1 n1 n2 e,
-      X ≠ Y → volume (X ∩ Y) = 0)
-    (hcov : ∀ x ∈ conicCapP24 u0 u1 r d ∩ wedgeGe u0 u1 n1 n2,
-      x ∈ ⋃₀ p24_wedgeCells V u0 u1 n1 n2 e)
-    (hnullarm : ∀ X ∈ p24_wedgeCells V u0 u1 n1 n2 e,
-      nullSet (X ∩ conicCapP24 u0 u1 r d) → dihX V X (u0, u1) = 0)
-    (hwit : ∀ X ∈ p24_wedgeCells V u0 u1 n1 n2 e,
-      barV V 3 (cellParamsD V X [u0, u1]).2 ∧
-      initialSublist [u0, u1] (cellParamsD V X [u0, u1]).2 ∧
-      X = mcell (cellParamsD V X [u0, u1]).1 V (cellParamsD V X [u0, u1]).2)
-    (hw1 : hl [u0, u1] / Real.sqrt 2 ≤ d)
-    (hw3 : ∀ vl : List V3, barV V 3 vl → truncateSimplex 1 vl = [u0, u1] →
-      ¬ nullSet (mcell 3 V vl ∩ conicCapP24 u0 u1 r d) →
-      (∀ z ∈ (affineSpan ℝ {u1, elV vl 2, mxi V vl} : Set V3), r ≤ dist u0 z) ∧
-        ∀ z ∈ convexHull ℝ ({elV vl 2, mxi V vl} : Set V3), z ∉ rconeGt u0 u1 d)
-    (hw4 : ∀ vl : List V3, barV V 3 vl → truncateSimplex 1 vl = [u0, u1] →
-      ¬ nullSet (mcell 4 V vl ∩ conicCapP24 u0 u1 r d) →
-      (∀ z ∈ (affineSpan ℝ {u1, elV vl 2, elV vl 3} : Set V3), r ≤ dist u0 z) ∧
-        ∀ z ∈ convexHull ℝ ({elV vl 2, elV vl 3} : Set V3), z ∉ rconeGt u0 u1 d) :
-    setSum (p24_wedgeCells V u0 u1 n1 n2 e) (fun X => dihX V X (u0, u1))
-      = azim u0 u1 n1 n2 := by
-  refine p24_wedge_setSum_eq_azim V u0 u1 n1 n2 e r d hs hp hu0 hu1 hne hr hr1
-    hd hd1 hnc1 hnc2 hfin hpair hcov ?_
-  intro X hX
-  by_cases hnT : nullSet (X ∩ conicCapP24 u0 u1 r d)
-  · -- null-trace 臂：LHS = 0，dihX = 0（hnullarm）
-    have hdih0 := hnullarm X hX hnT
-    have h0 : volume.real (conicCapP24 u0 u1 r d ∩ X) = 0 := by
-      show (volume (conicCapP24 u0 u1 r d ∩ X) : ENNReal).toReal = 0
-      rw [Set.inter_comm, show volume (X ∩ conicCapP24 u0 u1 r d) = 0 from hnT]
-      rfl
-    rw [hdih0, h0]
-    ring
-  · -- 非 null-trace 臂：逐胞强派发
-    exact p24_cell_cap_dihX_strong V u0 u1 r d X hr hr1 hd hd1 hne hp hw1 hw3 hw4
-      (hwit X hX).1 (hwit X hX).2.1 (hwit X hX).2.2 hnT
-
 /-! ### §4 [r1] 收口：closestPoint 存在性桥 → f1 正性 → r1 = min P1
 （六发波处方 scaffold 3-2；HL REUHADY.hl :1703-1810 的 f1/P1/r1 形） -/
 
@@ -5707,43 +4913,6 @@ private theorem p24_f1_pos (V : Set V3) (u0 u1 : V3) (hp : Packing V)
     rw [show u0 = closestPoint K u0 from dist_eq_zero.mp h0]
     exact hcpK
   · exact lt_of_le_of_ne dist_nonneg (Ne.symm h0)
-
-/-- HL :1703-1705 `f1`：叶表到「次位-远点-mxi 平面」的最近距离。 -/
-noncomputable def p24_f1 (V : Set V3) (u0 u1 : V3) (ul : List V3) : ℝ :=
-  dist u0 (closestPoint
-    (affineSpan ℝ ({u1, elV ul 2, mxi V ul} : Set V3) : Set V3) u0)
-
-/-- HL :1707-1710 `P1`：f1 在叶表族（barV + trunc 1 = 边 + mcell3 ∩ Cst
-非零测门）上的像。 -/
-private noncomputable def p24_P1 (V : Set V3) (u0 u1 : V3) (Cst : Set V3) : Set ℝ :=
-  p24_f1 V u0 u1 '' {ul : List V3 | barV V 3 ul ∧
-    ¬ nullSet (mcell 3 V ul ∩ Cst) ∧ truncateSimplex 1 ul = [u0, u1]}
-
-/-- **[r1] 收口件**（HL :1771-1810 的 `r1 = min P1` / `∅ ↦ 1` 装配，本仓
-min-max 合同形）：P1 有限（六发波 `p24_finite_leaf_family` + 门控子族 +
-像）非空时最小元在族内，`r1` 是正下界。八发波 min-max 覆盖装配的
-`r1 = min 1 (min r1 r2)` 供货面即此（[r2] 的 `p24_f2`/`p24_P2` 为
-mcell4 同构支，PA23:2493 先例）。 -/
-private theorem p24_r1_min_exists (V : Set V3) (u0 u1 : V3) (hp : Packing V)
-    (hs : saturated V) (Cst : Set V3) :
-    ∃ r1 : ℝ, 0 < r1 ∧ (∀ b ∈ p24_P1 V u0 u1 Cst, r1 ≤ b) ∧
-      ((p24_P1 V u0 u1 Cst).Nonempty → r1 ∈ p24_P1 V u0 u1 Cst) := by
-  classical
-  have hleaffin := p24_finite_leaf_family V u0 u1 hp hs
-  have hsub : {ul : List V3 | barV V 3 ul ∧ ¬ nullSet (mcell 3 V ul ∩ Cst) ∧
-      truncateSimplex 1 ul = [u0, u1]} ⊆ {ul : List V3 | barV V 3 ul ∧
-      truncateSimplex 1 ul = [u0, u1]} := fun ul hul => ⟨hul.1, hul.2.2⟩
-  have hfin : (p24_P1 V u0 u1 Cst).Finite :=
-    (hleaffin.subset hsub).image _
-  by_cases hne : (p24_P1 V u0 u1 Cst).Nonempty
-  · obtain ⟨m, hmP1, hmle⟩ :=
-      Set.exists_min_image (p24_P1 V u0 u1 Cst) id hfin hne
-    obtain ⟨ul0, hul0, hmeq⟩ := hmP1
-    have hm0 : 0 < m := by
-      rw [← hmeq]
-      exact p24_f1_pos V u0 u1 hp hs hul0.1 hul0.2.2 Cst hul0.2.1
-    exact ⟨m, hm0, hmle, fun _ => ⟨ul0, hul0, hmeq⟩⟩
-  · exact ⟨1, by norm_num, fun b hb => absurd ⟨b, hb⟩ hne, fun hcon => absurd hcon hne⟩
 
 /-! ### §5 [d1]/[d2] smallestAngleLine 私拷（结构装配起步）
 PA15:1411-1472 的 marchal3.hl smallest-angle kit 私拷（PA24 不 import
@@ -6270,144 +5439,6 @@ theorem p24_null_trace_pos2 {V : Set V3} {u0 u1 : V3} {r d : ℝ} {X : Set V3}
     show volume X = 0
     rw [hXm, (MCELL_EXPLICIT 2 V ul).2.2.1, mcell2, if_neg hcond]
     exact measure_empty
-
-/-- hnullarm k=3 正体积支：非退化四点凸包与锥帽交非零测（PA15 kit 私拷帽石）。 -/
-private theorem p24_null_trace_pos3 {V : Set V3} {u0 u1 : V3} {r d : ℝ} {X : Set V3}
-    (hr : 0 < r) (hd : 0 < d) (hd1 : d < 1) (hne : u0 ≠ u1)
-    {ul : List V3} (hbar : barV V 3 ul) (hinit : initialSublist [u0, u1] ul)
-    (hXm : X = mcell 3 V ul) (hns : ¬ nullSet X) :
-    ¬ nullSet (X ∩ conicCapP24 u0 u1 r d) := by
-  have htr1 : truncateSimplex 1 ul = [u0, u1] := p24_trunc1_of_init hinit
-  have htr2 : truncateSimplex 2 ul = [u0, u1, elV ul 2] := by
-    obtain ⟨v0, v1, v2, v3, hvul⟩ := BARV_3_EXPLICIT V ul hbar
-    have h1 : truncateSimplex 1 ul = [v0, v1] := by
-      rw [hvul]; exact (TRUNCATE_SIMPLEX_EXPLICIT_1 v0 v1 v2 v3).2.2
-    have h2t : truncateSimplex 2 ul = [v0, v1, v2] := by
-      rw [hvul]; exact (TRUNCATE_SIMPLEX_EXPLICIT_2 v0 v1 v2 v3).2
-    injection (htr1.symm.trans h1).symm with ha hb
-    injection hb with hc _
-    have hv2 : v2 = elV ul 2 := by rw [hvul]; simp [elV]
-    rw [h2t, ha, hc, hv2]
-  by_cases hcond : hl (truncateSimplex 2 ul) < Real.sqrt 2 ∧ Real.sqrt 2 ≤ hl ul
-  · have hXhull : X
-        = convexHull ℝ ({u0, u1, elV ul 2, mxi V ul} : Set V3) := by
-      ext z
-      rw [hXm, (MCELL_EXPLICIT 3 V ul).2.2.2.1]
-      rw [mcell3, if_pos hcond, htr2]
-      have hsets : setOfList [u0, u1, elV ul 2] ∪ {mxi V ul}
-          = ({u0, u1, elV ul 2, mxi V ul} : Set V3) := by
-        ext w
-        simp only [setOfList, Set.mem_setOf_eq, List.mem_cons,
-          List.not_mem_nil, Set.mem_union, Set.mem_insert_iff,
-          Set.mem_singleton_iff]
-        tauto
-      rw [hsets]
-    have hsub : (convexHull ℝ ({u0, u1, elV ul 2, mxi V ul} : Set V3)) ⊆
-        ((affineSpan ℝ ({u0, u1, elV ul 2, mxi V ul} : Set V3)) : Set V3) :=
-      convexHull_min (subset_affineSpan ℝ _) (AffineSubspace.convex _)
-    have hcop : ¬ Coplanar ℝ ({u0, u1, elV ul 2, mxi V ul} : Set V3) := fun hc =>
-      hns (p24_coplanar_affineSpan_null hc (by rw [hXhull]; exact hsub))
-    have hpos := p24_CONIC_CAP_INTER_CONVEX_HULL_4_GT_0 u0 u1 (elV ul 2) (mxi V ul) r d
-      hr hd1 (le_of_lt hd) hcop
-    rw [Set.inter_comm, ← hXhull] at hpos
-    intro h0
-    have h0v : volume (X ∩ conicCapP24 u0 u1 r d) = 0 := h0
-    have h0r : volume.real (X ∩ conicCapP24 u0 u1 r d) = 0 := by
-      show (volume (X ∩ conicCapP24 u0 u1 r d) : ENNReal).toReal = 0
-      rw [h0v]; rfl
-    exact absurd h0r (ne_of_gt hpos)
-  · exfalso
-    refine hns ?_
-    show volume X = 0
-    rw [hXm, (MCELL_EXPLICIT 3 V ul).2.2.2.1, mcell3, if_neg hcond]
-    exact measure_empty
-
-/-- hnullarm k=4 正体积支（同 k=3，第四顶点替 `mxi`）。 -/
-private theorem p24_null_trace_pos4 {V : Set V3} {u0 u1 : V3} {r d : ℝ} {X : Set V3}
-    (hr : 0 < r) (hd : 0 < d) (hd1 : d < 1) (hne : u0 ≠ u1)
-    {ul : List V3} (hbar : barV V 3 ul) (hinit : initialSublist [u0, u1] ul)
-    (hXm : X = mcell 4 V ul) (hns : ¬ nullSet X) :
-    ¬ nullSet (X ∩ conicCapP24 u0 u1 r d) := by
-  have htr1 : truncateSimplex 1 ul = [u0, u1] := p24_trunc1_of_init hinit
-  obtain ⟨v0, v1, v2, v3, hvul⟩ := BARV_3_EXPLICIT V ul hbar
-  have hv01 : v0 = u0 ∧ v1 = u1 := by
-    have h1 : truncateSimplex 1 ul = [v0, v1] := by
-      rw [hvul]; exact (TRUNCATE_SIMPLEX_EXPLICIT_1 v0 v1 v2 v3).2.2
-    rw [h1] at htr1
-    have h2 := List.cons.injEq v0 [v1] u0 [u1] |>.mp htr1
-    exact ⟨h2.1, (List.cons.injEq v1 [] u1 [] |>.mp h2.2).1⟩
-  have htr4 : setOfList ul = ({u0, u1, v2, v3} : Set V3) := by
-    rw [hvul, hv01.1, hv01.2]
-    ext z; simp [setOfList]
-  by_cases hcond : hl ul < Real.sqrt 2
-  · have hXhull : X = convexHull ℝ ({u0, u1, v2, v3} : Set V3) := by
-      ext z
-      rw [hXm, (MCELL_EXPLICIT 4 V ul).2.2.2.2 (Nat.le_refl 4)]
-      rw [mcell4, if_pos hcond, htr4]
-    have hsub : (convexHull ℝ ({u0, u1, v2, v3} : Set V3)) ⊆
-        ((affineSpan ℝ ({u0, u1, v2, v3} : Set V3)) : Set V3) :=
-      convexHull_min (subset_affineSpan ℝ _) (AffineSubspace.convex _)
-    have hcop : ¬ Coplanar ℝ ({u0, u1, v2, v3} : Set V3) := fun hc =>
-      hns (p24_coplanar_affineSpan_null hc (by rw [hXhull]; exact hsub))
-    have hpos := p24_CONIC_CAP_INTER_CONVEX_HULL_4_GT_0 u0 u1 v2 v3 r d hr hd1
-      (le_of_lt hd) hcop
-    rw [Set.inter_comm, ← hXhull] at hpos
-    intro h0
-    have h0v : volume (X ∩ conicCapP24 u0 u1 r d) = 0 := h0
-    have h0r : volume.real (X ∩ conicCapP24 u0 u1 r d) = 0 := by
-      show (volume (X ∩ conicCapP24 u0 u1 r d) : ENNReal).toReal = 0
-      rw [h0v]; rfl
-    exact absurd h0r (ne_of_gt hpos)
-  · exfalso
-    refine hns ?_
-    show volume X = 0
-    rw [hXm, (MCELL_EXPLICIT 4 V ul).2.2.2.2 (Nat.le_refl 4), mcell4, if_neg hcond]
-    exact measure_empty
-
-/-- **八发波 hnullarm 本体**（HL REUHADY.hl :7799-8000 迹零臂的接口形）：hwit
-三元组见证胞的锥帽迹零给 `dihX = 0`。`dihX` if-链二分（null 胞零 / k∈{0,1}
-零），k∈{2,3,4} 由正体积矛盾排除（k=2：hw1 窄性双锥消去 + 扇体积式 +
-dihV 正性；k=3/4：`CONIC_CAP_INTER_CONVEX_HULL_4_GT_0` 私拷帽石）。 -/
-private theorem p24_null_trace_dihX_zero (V : Set V3) (u0 u1 : V3) (r d : ℝ) (X : Set V3)
-    (hr : 0 < r) (hr1 : r ≤ 1) (hd : 0 < d) (hd1 : d < 1) (hne : u0 ≠ u1) (hp : Packing V)
-    (hw1 : hl [u0, u1] / Real.sqrt 2 ≤ d)
-    (hbar : barV V 3 (cellParamsD V X [u0, u1]).2)
-    (hinit : initialSublist [u0, u1] (cellParamsD V X [u0, u1]).2)
-    (hXm : X = mcell (cellParamsD V X [u0, u1]).1 V (cellParamsD V X [u0, u1]).2)
-    (hnT : nullSet (X ∩ conicCapP24 u0 u1 r d)) :
-    dihX V X (u0, u1) = 0 := by
-  have hdih : dihX V X (u0, u1) =
-      if nullSet X then 0
-      else if (cellParamsD V X [u0, u1]).1 = 2 then dihu2 V (cellParamsD V X [u0, u1]).2
-      else if (cellParamsD V X [u0, u1]).1 = 3 then dihu3 V (cellParamsD V X [u0, u1]).2
-      else if (cellParamsD V X [u0, u1]).1 = 4 then dihu4 (cellParamsD V X [u0, u1]).2
-      else 0 := by unfold dihX; rfl
-  by_cases hns : nullSet X
-  · rw [hdih, if_pos hns]
-  · have hwit' : ∃ p : ℕ × List V3, p.1 ≤ 4 ∧ barV V 3 p.2 ∧
-        X = mcell p.1 V p.2 ∧ initialSublist [u0, u1] p.2 := by
-      refine ⟨(min (cellParamsD V X [u0, u1]).1 4, (cellParamsD V X [u0, u1]).2),
-        Nat.min_le_right _ _, hbar, ?_, hinit⟩
-      conv_lhs => rw [hXm]
-      rw [p24_mcell_reduce]
-    have hq4le : (cellParamsD V X [u0, u1]).1 ≤ 4 :=
-      (p24_cellParamsD_spec V X [u0, u1] hwit').1
-    rcases Nat.lt_or_ge (cellParamsD V X [u0, u1]).1 2 with h12 | hge2
-    · rw [hdih, if_neg hns,
-        if_neg (show (cellParamsD V X [u0, u1]).1 ≠ 2 by omega),
-        if_neg (show (cellParamsD V X [u0, u1]).1 ≠ 3 by omega),
-        if_neg (show (cellParamsD V X [u0, u1]).1 ≠ 4 by omega)]
-    · exfalso
-      by_cases hn2 : (cellParamsD V X [u0, u1]).1 = 2
-      · exact absurd hnT (p24_null_trace_pos2 hr hr1 hd hd1 hne hp hw1 hbar hinit
-          (by rw [hn2] at hXm; exact hXm) hns)
-      · by_cases hn3 : (cellParamsD V X [u0, u1]).1 = 3
-        · exact absurd hnT (p24_null_trace_pos3 hr hd hd1 hne hbar hinit
-            (by rw [hn3] at hXm; exact hXm) hns)
-        · by_cases hn4 : (cellParamsD V X [u0, u1]).1 = 4
-          · exact absurd hnT (p24_null_trace_pos4 hr hd hd1 hne hbar hinit
-              (by rw [hn4] at hXm; exact hXm) hns)
-          · omega
 
 /-! ### §7 八发波 min-max 数据 kit（HL REUHADY.hl :1705-2790 的 B6/B7 供货形；
 PA23 `p23_region_data_full` 的移植——P3/P4 有限族以走廊锥集 C 门控

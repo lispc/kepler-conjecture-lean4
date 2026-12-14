@@ -1,39 +1,6 @@
 /-
-Packing chapter, part 3: the `omega_list` / truncation calculus over Marchal
-cells and the Voronoi-cell polytopality toolkit.
-
-HOL source: Flyspeck `scripts/packing/pack3.hl` (module `Packing3`,
-2529 lines; 1 `new_definition` (`discrete`) + 144 `prove` items, of which the
-two leading ones (`packing_lt`, `BIS_SYM`) are the pack1/sphere bridges).
-Ported as `Kepler/Text/PackingAuto5.lean`, skeleton batch: statements are
-verbatim-faithful; short/mechanical proofs are discharged, the remaining
-geometric arguments carry `sorry`.
-
-Encoding notes.
-- HOL `real^3` / `real^N` ↔ `V3 = EuclideanSpace ℝ (Fin 3)` (Kepler.Geom);
-  generic (`A`-polymorphic) list/set lemmas are kept polymorphic where the
-  dependencies allow, otherwise instantiated at `V3` (the only instance used
-  downstream), matching the `V3`-specialized defs of PackingAuto2.
-- HOL `packing` ↔ `Packing` (Kepler.Statement); `dist(x,y)` ↔ `dist x y`;
-  `ball(x,r)` ↔ `Metric.ball x r`; `dot` ↔ `⬝ᵥ` (`Matrix.dotProduct`,
-  bridged to the inner product by `Kepler.Geom.inner_eq_dot`).
-- HOL `INTERS f` ↔ `⋂₀ f`; `UNIONS f` ↔ `⋃₀ f`; `IMAGE f s` ↔ `f '' s`;
-  `PSUBSET` ↔ `⊂`; `HAS_SIZE n` ↔ `Set.Finite ∧ Nat.card = n`.
-- HOL `bounded` ↔ `Bornology.IsBounded`; `closed`/`open` ↔ `IsClosed`/
-  `IsOpen`; `compact` ↔ `IsCompact`; `measurable` ↔ `MeasurableSet`.
-- HOL `BUTLAST`/`LAST` ↔ `List.dropLast`/`List.getLast` (junk-value cases
-  are never used: all occurrences are guarded by length hypotheses).
-- HOL `p permutes s` (pointwise biconditional `!x. x IN s <=> p x IN s`)
-  ↔ `PackingAuto2.permutes`. NOTE: HOL Light's `permutes` additionally
-  fixes the complement pointwise; `PERMUTES_TRIVIAL` is only true for the
-  HOL-strong relation, hence `sorry`ed here (kept for statement fidelity).
-- `bis`, `voronoi_open` are public re-copies of the private
-  `PackingAuto2.bis` / `PackingAuto2.voronoiOpen` (sphere.hl:360/304);
-  delete the private copies in a later merge lane.
-- Imports: `Kepler.Text.PackingAuto2` only (it transitively supplies
-  Polytope/Fan/Statement/Mathlib and all needed pack_defs encodings;
-  `PackingAuto1` is a parallel lane whose `saturated`/`KIUMVTC`/`DRUQUFE`
-  clash, so it is deliberately not imported here).
+  Packing chapter, part 3: the `omega_list` / truncation calculus over Marchal
+  HOL provenance: scripts/packing/pack3.hl, sphere.hl
 -/
 
 import Kepler.Text.PackingAuto2
@@ -103,22 +70,6 @@ theorem BIS_SYM (p q : V3) : bis p q = bis q p :=
 
 /-! ## Auxiliary general lemmas (pack3.hl:45-381) -/
 
-/-- pack3.hl:56 `IMAGE_LEMMA`. -/
-theorem IMAGE_LEMMA {α β : Type*} (f : α → β) (s : Set α) : f '' s = {f x | x ∈ s} :=
-  rfl
-
-/-- pack3.hl:62 `SING_GSPEC_APP` (`{f x | x = a} = {f a}`). -/
-theorem SING_GSPEC_APP {α β : Type*} (f : α → β) (a : α) : f '' {a} = {f a} :=
-  Set.image_singleton
-
-/-- pack3.hl:69 `SING_UNION_EQ_INSERT`. -/
-theorem SING_UNION_EQ_INSERT {α : Type*} (s : Set α) (x : α) : {x} ∪ s = insert x s :=
-  Set.singleton_union.symm
-
-/-- pack3.hl:72 `IN_TRANS`. -/
-theorem IN_TRANS {α : Type*} {x : α} {s t : Set α} (h : x ∈ t ∧ t ⊆ s) : x ∈ s :=
-  h.2 h.1
-
 /-- HOL `projection` (vectors.ml): `v - ((v dot d) / (d dot d)) % d`. -/
 noncomputable def projection (v d : V3) : V3 := v - ((v ⬝ᵥ d) / (d ⬝ᵥ d)) • d
 
@@ -141,15 +92,6 @@ theorem LENGTH_1_LEMMA (ul : List V3) (h : ul.length = 1) : ul = [hdV ul] := by
     subst ht
     simp [hdV]
 
-/-- pack3.hl:103 `PERMUTES_TRIVIAL`. Unprovable as encoded: `PackingAuto2.permutes`
-is the weak membership biconditional (see header), under which e.g. the
-transposition `1 ↔ 2` permutes `{0}` without being the identity. The HOL
-statement needs HOL Light's complement-fixing `permutes`.
-STATEMENT-FIX 项 26 处置（2026-09-30 用户批准）：**冻结黑名单**——弱编码下
-不可证（`swap 1↔2` 反例，扫雷探针 P4），待语义 `permutesHL` 重述波；零真实
-消费者（仅 PA14:882 docstring 提及）。此 sorry 为永久记账，不入任何修复波。 -/
-theorem PERMUTES_TRIVIAL (p : Equiv.Perm ℕ) : permutes p {0} ↔ p = Equiv.refl ℕ := sorry
-
 /-- pack3.hl:131 `CONTAINS_BALL_AFFINE_HULL`. A set containing an open ball
 has full affine span (the ball is open inside the convex hull). -/
 theorem CONTAINS_BALL_AFFINE_HULL (s : Set V3) (x : V3) (r : ℝ) (hr : 0 < r)
@@ -158,11 +100,6 @@ theorem CONTAINS_BALL_AFFINE_HULL (s : Set V3) (x : V3) (r : ℝ) (hr : 0 < r)
     ⟨x, (interior_maximal
       ((subset_convexHull ℝ (Metric.ball x r)).trans (convexHull_mono h))
       Metric.isOpen_ball) (Metric.mem_ball_self hr)⟩
-
-/-- pack3.hl:144 `CONV_UNION_lemma`. -/
-theorem CONV_UNION_lemma (A B : Set V3) :
-    convexHull ℝ (A ∪ B) = convexHull ℝ (A ∪ convexHull ℝ B) :=
-  (convexHull_convexHull_union_right A B).symm
 
 /-! ### pack3.hl:177 `CONVEX_HULL_EQ_EQ_SET_EQ` support kit
 
@@ -354,57 +291,6 @@ theorem CONVEX_HULL_EQ_EQ_SET_EQ (s t : Set V3) (hs : ¬ affineDependent s)
     exact Set.Subset.antisymm hst hts
   · rintro rfl; rfl
 
-/-- pack3.hl:208 `HULL_INTER_SUBSET_INTER_HULL` (instantiated at the convex
-hull operator; HOL is generic in `P`). -/
-theorem HULL_INTER_SUBSET_INTER_HULL (s t : Set V3) :
-    convexHull ℝ (s ∩ t) ⊆ convexHull ℝ s ∩ convexHull ℝ t :=
-  Set.subset_inter (convexHull_mono Set.inter_subset_left)
-    (convexHull_mono Set.inter_subset_right)
-
-/-- pack3.hl:213 `HULL_INTER_EQ_INTER` (convex-hull instance). -/
-theorem HULL_INTER_EQ_INTER (s t : Set V3) (hs : Convex ℝ s) (ht : Convex ℝ t) :
-    convexHull ℝ (s ∩ t) = s ∩ t :=
-  Set.eq_of_subset_of_subset
-    (Set.subset_inter (convexHull_min Set.inter_subset_left hs)
-      (convexHull_min Set.inter_subset_right ht))
-    (subset_convexHull ℝ _)
-
-/-- pack3.hl:221 `SUBSET_INTERS`. -/
-theorem SUBSET_INTERS {α : Type*} (s : Set α) (f : Set (Set α)) :
-    s ⊆ ⋂₀ f ↔ ∀ t ∈ f, s ⊆ t :=
-  Set.subset_sInter_iff
-
-/-- pack3.hl:224 `HULL_INTERS_SUBSET_INTERS_HULL` (convex-hull instance). -/
-theorem HULL_INTERS_SUBSET_INTERS_HULL (s : Set (Set V3)) :
-    convexHull ℝ (⋂₀ s) ⊆ ⋂₀ (convexHull ℝ '' s) := by
-  refine Set.subset_sInter_iff.2 fun u hu => ?_
-  obtain ⟨t, ht, rfl⟩ := hu
-  exact convexHull_mono (Set.sInter_subset_of_mem ht)
-
-/-- pack3.hl:235 `HULL_INTERS_EQ_INTERS` (convex-hull instance). -/
-theorem HULL_INTERS_EQ_INTERS (s : Set (Set V3)) (h : ∀ t ∈ s, Convex ℝ t) :
-    convexHull ℝ (⋂₀ s) = ⋂₀ s :=
-  Set.eq_of_subset_of_subset (convexHull_min (le_refl _) (convex_sInter h))
-    (subset_convexHull ℝ _)
-
-/-- pack3.hl:260 `INTERS_2_LEMMA`. -/
-theorem INTERS_2_LEMMA {α β : Type*} (a b : α) (f : α → Set β) :
-    ⋂₀ (f '' {a, b}) = f a ∩ f b := by
-  simp [Set.sInter_image]
-
-/-- pack3.hl:263 `INTER_INTERS`. -/
-theorem INTER_INTERS {α β : Type*} (s : Set α) (f : Set β) (Q : β → Set α)
-    (hne : f ≠ ∅) : s ∩ ⋂₀ (Q '' f) = ⋂₀ ((fun t => s ∩ Q t) '' f) := by
-  ext x
-  constructor
-  · rintro ⟨hs, h⟩ t ⟨y, hy, rfl⟩
-    exact ⟨hs, h (Q y) ⟨y, hy, rfl⟩⟩
-  · rintro h
-    obtain ⟨y, hy⟩ := Set.nonempty_iff_ne_empty.2 hne
-    refine ⟨(h _ ⟨y, hy, rfl⟩).1, ?_⟩
-    rintro u ⟨z, hz, rfl⟩
-    exact (h _ ⟨z, hz, rfl⟩).2
-
 /-- pack3.hl:306 `INTERS_UNIV`. -/
 theorem INTERS_UNIV {α : Type*} (f : Set (Set α)) : ⋂₀ f = ⋂₀ (f \ {Set.univ}) := by
   ext x
@@ -419,48 +305,6 @@ theorem INTERS_UNIV {α : Type*} (f : Set (Set α)) : ⋂₀ f = ⋂₀ (f \ {Se
 theorem INTERS_INTER_INTERS {α : Type*} (f g : Set (Set α)) :
     ⋂₀ f ∩ ⋂₀ g = ⋂₀ (f ∪ g) :=
   Set.sInter_union f g |>.symm
-
-/-- pack3.hl:316 `INTERS_INTER_INTERS_ALT`. -/
-theorem INTERS_INTER_INTERS_ALT {α β : Type*} (f g : Set β) (Q : β → Set α) :
-    ⋂₀ (Q '' f) ∩ ⋂₀ (Q '' g) = ⋂₀ (Q '' (f ∪ g)) := by
-  rw [Set.image_union, Set.sInter_union]
-
-/-- pack3.hl:321 `REAL_DIV_LE_1`. -/
-theorem REAL_DIV_LE_1 (a b : ℝ) (hb : 0 < b) : (a / b ≤ 1 ↔ a ≤ b) :=
-  div_le_one hb
-
-/-- pack3.hl:327 `UNIONS_FINITE_LEMMA`. -/
-theorem UNIONS_FINITE_LEMMA {α β : Type*} (g : Set β) (Q : β → Set α)
-    (hg : g.Finite) (hQ : ∀ t ∈ g, (Q t).Finite) : (⋃₀ (Q '' g)).Finite := by
-  refine (hg.biUnion fun t ht => hQ t ht).subset ?_
-  rintro x ⟨s, hsmem, hx⟩
-  obtain ⟨t, ht, rfl⟩ := hsmem
-  have : x ∈ Q t := hx
-  exact Set.subset_biUnion_of_mem ht this
-
-/-- pack3.hl:344 `REAL_FINITE_MIN_EXISTS`. -/
-theorem REAL_FINITE_MIN_EXISTS (S : Set ℝ) (hS : S.Finite) (hne : S ≠ ∅) :
-    ∃ m ∈ S, ∀ x ∈ S, m ≤ x := by
-  obtain ⟨a, ha, hb⟩ :=
-    Set.exists_min_image S id hS (Set.nonempty_iff_ne_empty.2 hne)
-  exact ⟨a, ha, fun x hx => hb x hx⟩
-
-/-- pack3.hl:348 `REAL_FINITE_MAX_EXISTS`. -/
-theorem REAL_FINITE_MAX_EXISTS (S : Set ℝ) (hS : S.Finite) (hne : S ≠ ∅) :
-    ∃ m ∈ S, ∀ x ∈ S, x ≤ m := by
-  obtain ⟨a, ha, hb⟩ :=
-    Set.exists_max_image S id hS (Set.nonempty_iff_ne_empty.2 hne)
-  exact ⟨a, ha, fun x hx => hb x hx⟩
-
-/-- pack3.hl:352 `REAL_FINITE_ARGMIN`. -/
-theorem REAL_FINITE_ARGMIN {α : Type*} (f : α → ℝ) (S : Set α) (hS : S.Finite)
-    (hne : S ≠ ∅) : ∃ a ∈ S, ∀ x ∈ S, f a ≤ f x :=
-  Set.exists_min_image S f hS (Set.nonempty_iff_ne_empty.2 hne)
-
-/-- pack3.hl:366 `REAL_FINITE_ARGMAX`. -/
-theorem REAL_FINITE_ARGMAX {α : Type*} (f : α → ℝ) (S : Set α) (hS : S.Finite)
-    (hne : S ≠ ∅) : ∃ a ∈ S, ∀ x ∈ S, f x ≤ f a :=
-  Set.exists_max_image S f hS (Set.nonempty_iff_ne_empty.2 hne)
 
 /-! ## Bisector halfspaces (pack3.hl:385-431) -/
 
@@ -584,61 +428,6 @@ theorem CONVEX_BIS (u v : V3) : Convex ℝ (bis u v) := by
   rw [h]
   exact (CONVEX_BIS_LE u v).inter (CONVEX_BIS_LE v u)
 
-/-- pack3.hl:410 `POLYHEDRON_BIS`. -/
-theorem POLYHEDRON_BIS (u v : V3) : polyhedron (bis u v) := by
-  by_cases huv : u = v
-  · subst huv
-    refine ⟨∅, Set.finite_empty, ?_, ?_⟩
-    · ext x
-      simp only [Set.sInter_empty, Set.mem_univ, bis, Set.mem_setOf_eq]
-    · intro h hF
-      exact absurd hF (by simp)
-  · have hne1 : v - u ≠ 0 := sub_ne_zero.2 (Ne.symm huv)
-    have hne2 : u - v ≠ 0 := sub_ne_zero.2 huv
-    set hA : Set V3 := {x : V3 | (v - u) ⬝ᵥ x ≤ (v ⬝ᵥ v - u ⬝ᵥ u) / 2} with hAdef
-    set hB : Set V3 := {x : V3 | (u - v) ⬝ᵥ x ≤ (u ⬝ᵥ u - v ⬝ᵥ v) / 2} with hBdef
-    refine ⟨{hA, hB}, Set.Finite.insert hA (Set.finite_singleton hB), ?_, ?_⟩
-    · rw [Set.sInter_pair, BIS_EQ_HYPERPLANE u v]
-      ext x
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
-      have hduv := dsub_dot v u x
-      have hdvu := dsub_dot u v x
-      constructor
-      · intro h1
-        have hA1 : (v - u) ⬝ᵥ x ≤ (v ⬝ᵥ v - u ⬝ᵥ u) / 2 := by linarith
-        have hB1 : (u - v) ⬝ᵥ x ≤ (u ⬝ᵥ u - v ⬝ᵥ v) / 2 := by
-          rw [hdvu]
-          linarith
-        rw [hAdef, hBdef]
-        simp only [Set.mem_setOf_eq]
-        exact ⟨hA1, hB1⟩
-      · rintro ⟨h1, h2⟩
-        rw [hAdef] at h1
-        rw [hBdef] at h2
-        simp only [Set.mem_setOf_eq] at h1 h2
-        rw [hdvu] at h2
-        linarith
-    · intro h hmem
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hmem
-      rcases hmem with hE | hE
-      · rw [hE, hAdef]
-        exact ⟨v - u, (v ⬝ᵥ v - u ⬝ᵥ u) / 2, hne1, rfl⟩
-      · rw [hE, hBdef]
-        exact ⟨u - v, (u ⬝ᵥ u - v ⬝ᵥ v) / 2, hne2, rfl⟩
-
-/-- Bridge: dot additivity in the second argument (`V3`-level, via the Pi-side
-`dotProduct_add`). -/
-private theorem p5_dot_add (u x y : V3) : u ⬝ᵥ (x + y) = u ⬝ᵥ x + u ⬝ᵥ y :=
-  dotProduct_add (u : Fin 3 → ℝ) (x : Fin 3 → ℝ) (y : Fin 3 → ℝ)
-
-/-- Bridge: dot homogeneity in the second argument (`V3`-level). -/
-private theorem p5_dot_smul (u x : V3) (r : ℝ) : u ⬝ᵥ (r • x) = r * (u ⬝ᵥ x) :=
-  dotProduct_smul r (u : Fin 3 → ℝ) (x : Fin 3 → ℝ)
-
-/-- Bridge: dot subtractivity in the second argument (`V3`-level). -/
-private theorem p5_dot_sub_right (u x y : V3) : u ⬝ᵥ (x - y) = u ⬝ᵥ x - u ⬝ᵥ y :=
-  dotProduct_sub (u : Fin 3 → ℝ) (x : Fin 3 → ℝ) (y : Fin 3 → ℝ)
-
 /-- pack3.hl:415 `AFFINE_BIS`. The bisector is the carrier of the affine
 subspace through the midpoint `2⁻¹ • (a + b)` with direction the kernel of
 `x ↦ inner (b - a) x` (membership algebra on the distance-equality squares). -/
@@ -751,77 +540,6 @@ theorem CLOSED_DISCRETE (A : Set V3) (hA : discrete A) : IsClosed A := by
     rw [hzy] at hzd
     linarith
   exact closure_subset_iff_isClosed.1 hsub
-
-/-- pack3.hl:472 `DISCRETE_SUBSET`. -/
-theorem DISCRETE_SUBSET (A B : Set V3) (hA : discrete A) (hB : B ⊆ A) : discrete B := by
-  obtain ⟨e, he, hsep⟩ := hA
-  exact ⟨e, he, fun x y hx hy hlt => hsep x y (hB hx) (hB hy) hlt⟩
-
-/-- pack3.hl:485 `DISCRETE_OPEN_COVER` (`(b INTER S) HAS_SIZE 1` encoded as
-`∃ p : V3, b ∩ S = {p}`). -/
-theorem DISCRETE_OPEN_COVER (S : Set V3) (hS : discrete S) :
-    ∃ f : Set (Set V3), (∀ b ∈ f, IsOpen b ∧ ∃ p : V3, b ∩ S = {p}) ∧
-      S ⊆ ⋃₀ f := by
-  obtain ⟨e, he, hsep⟩ := hS
-  refine ⟨(fun x : V3 => Metric.ball x (e / 2)) '' S, ?_, ?_⟩
-  · rintro b ⟨x, hxS, rfl⟩
-    have hsub : (Metric.ball x (e / 2) ∩ S).Subsingleton := by
-      rintro a ⟨ha1, ha2⟩ c ⟨hc1, hc2⟩
-      have ha := Metric.mem_ball.1 ha1
-      have hc := Metric.mem_ball.1 hc1
-      rw [dist_comm c x] at hc
-      have ht := dist_triangle a x c
-      exact hsep a c ha2 hc2 (by linarith)
-    have hxmem : x ∈ Metric.ball x (e / 2) ∩ S :=
-      ⟨Metric.mem_ball_self (by linarith), hxS⟩
-    refine ⟨Metric.isOpen_ball, x, hsub.eq_singleton_of_mem hxmem⟩
-  · intro x hx
-    exact Set.subset_sUnion_of_mem (Set.mem_image_of_mem _ hx)
-      (Metric.mem_ball_self (by linarith))
-
-/-- pack3.hl:503 `DISCRETE_BOUNDED_IMP_FINITE`. -/
-theorem DISCRETE_BOUNDED_IMP_FINITE (S : Set V3) (hS : discrete S)
-    (hb : Bornology.IsBounded S) : S.Finite := by
-  obtain ⟨e, he, hsep⟩ := hS
-  obtain ⟨R, hR⟩ := Metric.isBounded_iff.1 hb
-  rcases Set.eq_empty_or_nonempty S with hE | ⟨c0, hc0⟩
-  · exact hE.symm ▸ Set.finite_empty
-  have hsubCB : S ⊆ Metric.closedBall c0 R := fun x hx =>
-    Metric.mem_closedBall.2 (by rw [dist_comm]; exact hR (x := c0) hc0 (y := x) hx)
-  obtain ⟨t, htcov⟩ :=
-    (isCompact_closedBall c0 R).elim_finite_subcover (fun i : V3 => Metric.ball i (e / 2))
-      (fun _ => Metric.isOpen_ball)
-      (fun p _ => Set.mem_iUnion.2 ⟨p, Metric.mem_ball_self (ε := e / 2) (by linarith)⟩)
-  have htF : (t : Set V3).Finite := t.finite_toSet
-  have hfin : ∀ y ∈ t, (Metric.ball y (e / 2) ∩ S).Finite := by
-    intro y _
-    have hsub1 : (Metric.ball y (e / 2) ∩ S).Subsingleton := by
-      rintro a ⟨ha1, ha2⟩ b ⟨hb1, hb2⟩
-      have hta := dist_triangle a y b
-      have ha := Metric.mem_ball.1 ha1
-      have hb' := Metric.mem_ball.1 hb1
-      rw [dist_comm b y] at hb'
-      exact hsep a b ha2 hb2 (by linarith)
-    rcases Set.eq_empty_or_nonempty (Metric.ball y (e / 2) ∩ S) with hE | ⟨p, hp⟩
-    · rw [hE]
-      exact Set.finite_empty
-    · have heq : Metric.ball y (e / 2) ∩ S = {p} := hsub1.eq_singleton_of_mem hp
-      exact heq ▸ Set.finite_singleton p
-  refine (UNIONS_FINITE_LEMMA (t : Set V3) (fun y => Metric.ball y (e / 2) ∩ S) htF
-    hfin).subset ?_
-  intro x hx
-  obtain ⟨y, hy, hxy⟩ := Set.mem_iUnion₂.1 (htcov (hsubCB hx))
-  have hxy' : x ∈ (Metric.ball y (e / 2) ∩ S : Set V3) := ⟨hxy, hx⟩
-  exact Set.subset_sUnion_of_mem (Set.mem_image_of_mem _ hy) hxy'
-
-/-- pack3.hl:479 `DISCRETE_IMP_BOUNDED_EQ_COMPACT`. -/
-theorem DISCRETE_IMP_BOUNDED_EQ_COMPACT (S : Set V3) (hS : discrete S) :
-    (Bornology.IsBounded S ↔ IsCompact S) := by
-  constructor
-  · intro hb
-    exact (DISCRETE_BOUNDED_IMP_FINITE S hS hb).isCompact
-  · intro hc
-    exact hc.isBounded
 
 /-- pack3.hl:536 `PACKING_IMP_DISCRETE`. -/
 theorem PACKING_IMP_DISCRETE (V : Set V3) (hV : Packing V) : discrete V :=
@@ -942,11 +660,6 @@ theorem VORONOI_BALL2 (V : Set V3) (v : V3) (hs : saturated V) :
   obtain ⟨y, hy, hxy⟩ := hs x
   exact Metric.mem_ball.2 (lt_of_le_of_lt (hx y hy) hxy)
 
-/-- pack3.hl:782 `BOUNDED_VORONOI_CLOSED`. -/
-theorem BOUNDED_VORONOI_CLOSED (V : Set V3) (v : V3) (hs : saturated V) :
-    Bornology.IsBounded (voronoiClosed V v) :=
-  (Metric.isBounded_ball).subset (VORONOI_BALL2 V v hs)
-
 /-! ## voronoi_closed as intersection of bisectors (pack3.hl:789-970) -/
 
 /-- pack3.hl:789 `VORONOI_CLOSED_EQ_INTERS_BIS_LE`. -/
@@ -958,20 +671,6 @@ theorem VORONOI_CLOSED_EQ_INTERS_BIS_LE (S : Set V3) (v : V3) :
   obtain ⟨w, hw, heq⟩ := ht
   rw [← heq]
   exact h w hw
-
-/-- pack3.hl:803 `VORONOI_CLOSED_EQ_INTERS_BIS_LE_ALT`. -/
-theorem VORONOI_CLOSED_EQ_INTERS_BIS_LE_ALT (S : Set V3) (v : V3) :
-    voronoiClosed S v =
-      ⋂₀ ((fun w : V3 => bisLe v w) '' {w : V3 | w ∈ S ∧ w ≠ v}) := by
-  rw [voronoiClosed]
-  ext x
-  refine ⟨fun h t ht => ?_, fun h w hw => ?_⟩
-  · obtain ⟨w, ⟨hw, hwne⟩, heq⟩ := ht
-    rw [← heq]
-    exact h w hw
-  · by_cases hwe : w = v
-    · subst hwe; exact le_refl _
-    · exact h (bisLe v w) ⟨w, ⟨hw, hwe⟩, rfl⟩
 
 /-- pack3.hl:823 `VORONOI_INTER_BIS_LE`. -/
 theorem VORONOI_INTER_BIS_LE (V : Set V3) (v : V3) (hV : Packing V) (hs : saturated V)
@@ -1091,59 +790,11 @@ theorem CLOSED_VORONOI_CLOSED (S : Set V3) (v : V3) : IsClosed (voronoiClosed S 
   rintro t ⟨w, -, rfl⟩
   exact CLOSED_BIS_LE v w
 
-/-- pack3.hl:957 `COMPACT_VORONOI_CLOSED`. -/
-theorem COMPACT_VORONOI_CLOSED (S : Set V3) (v : V3) (hs : saturated S) :
-    IsCompact (voronoiClosed S v) :=
-  (isCompact_closedBall v 2).of_isClosed_subset (CLOSED_VORONOI_CLOSED S v)
-    (fun x hx => Metric.ball_subset_closedBall (VORONOI_BALL2 S v hs hx))
-
-/-- pack3.hl:970 `DRUQUFE`. -/
-theorem DRUQUFE (V : Set V3) (v : V3) (hV : Packing V) (hs : saturated V) :
-    IsCompact (voronoiClosed V v) ∧ Convex ℝ (voronoiClosed V v) ∧
-      MeasurableSet (voronoiClosed V v) :=
-  ⟨COMPACT_VORONOI_CLOSED V v hs, CONVEX_VORONOI_CLOSED V v,
-    (CLOSED_VORONOI_CLOSED V v).measurableSet⟩
-
 /-! ## initial_sublist and list utilities (pack3.hl:992-1672) -/
-
-private theorem getD_map'' {α : Type*} [Inhabited α] (g : ℕ → α) (l : List ℕ) (i : ℕ)
-    (d : α) (h : i < l.length) : (l.map g).getD i d = g (l.getD i (0 : ℕ)) := by
-  have hlen : i < (l.map g).length := by
-    simp only [List.length_map]
-    exact h
-  have h1 : (l.map g).getD i d = (l.map g)[i] :=
-    List.getD_eq_getElem (l := l.map g) (n := i) (d := d) (by simpa using h)
-  have h2 : (l.map g)[i] = g (l[i]) := by rw [List.getElem_map]
-  have h3 : l[i] = l.getD i (0 : ℕ) :=
-    (List.getD_eq_getElem l (0 : ℕ) h).symm
-  rw [h1, h2, h3]
 
 /-- pack3.hl:992 `INITIAL_SUBLIST_APPEND`. -/
 theorem INITIAL_SUBLIST_APPEND (ul vl : List V3) : initialSublist ul (ul ++ vl) :=
   ⟨vl, rfl⟩
-
-/-- pack3.hl:997 `INITIAL_SUBLIST_HEAD_EQ`. -/
-theorem INITIAL_SUBLIST_HEAD_EQ {xl zl : List V3} {hx hz : V3} {tx tz : List V3}
-    (hxl : xl = hx :: tx) (hzl : zl = hz :: tz) (h : initialSublist xl zl) : hx = hz := by
-  obtain ⟨yl, hyl⟩ := h
-  rw [hyl, hxl, List.cons_append] at hzl
-  injection hzl with _ _
-
-/-- pack3.hl:1006 `INITIAL_SUBLIST_HEAD_EQ_2`. -/
-theorem INITIAL_SUBLIST_HEAD_EQ_2 {xl yl zl : List V3} {hx hy : V3} {tx ty : List V3}
-    (hxl : xl = hx :: tx) (hyl : yl = hy :: ty)
-    (h1 : initialSublist xl zl) (h2 : initialSublist yl zl) : hx = hy := by
-  obtain ⟨t, ht⟩ := h1
-  obtain ⟨t', ht'⟩ := h2
-  have e1 : zl = hx :: (tx ++ t) := by rw [ht, hxl, List.cons_append]
-  have e2 : zl = hy :: (ty ++ t') := by rw [ht', hyl, List.cons_append]
-  injection e1.symm.trans e2
-
-/-- pack3.hl:1011 `INITIAL_SUBLIST_TAIL`. -/
-theorem INITIAL_SUBLIST_TAIL {xl zl : List V3} {hx : V3} {tx : List V3}
-    (hxl : xl = hx :: tx) (h : initialSublist xl zl) : initialSublist tx zl.tail := by
-  obtain ⟨yl, hyl⟩ := h
-  exact ⟨yl, by rw [hyl, hxl, List.cons_append, List.tail_cons]⟩
 
 /-- pack3.hl:1022 `INITIAL_SUBLIST_UNIQUE`. -/
 theorem INITIAL_SUBLIST_UNIQUE {xl yl zl : List V3} {n : ℕ} (h1 : initialSublist xl zl)
@@ -1169,20 +820,6 @@ theorem INITIAL_SUBLIST_TRANS {xl yl zl : List V3} (h1 : initialSublist xl yl)
 /-- pack3.hl:1051 `INITIAL_SUBLIST_REFL`. -/
 theorem INITIAL_SUBLIST_REFL (ul : List V3) : initialSublist ul ul := ⟨[], by simp⟩
 
-/-- pack3.hl:1055 `INITIAL_SUBLIST_NIL`. -/
-theorem INITIAL_SUBLIST_NIL (zl : List V3) : initialSublist [] zl := ⟨zl, rfl⟩
-
-/-- pack3.hl:1060 `INITIAL_SUBLIST_EXISTS_ALT`. -/
-theorem INITIAL_SUBLIST_EXISTS_ALT (zl : List V3) (n : ℕ) (k : ℕ) (hn : zl.length = n)
-    (hk : k ≤ n) : ∃ xl, initialSublist xl zl ∧ xl.length = k :=
-  ⟨zl.take k, ⟨zl.drop k, (List.take_append_drop k zl).symm⟩, by
-    rw [List.length_take_of_le (by omega)]⟩
-
-/-- pack3.hl:1103 `INITIAL_SUBLIST_EXISTS`. -/
-theorem INITIAL_SUBLIST_EXISTS (zl : List V3) (k : ℕ) (hk : k ≤ zl.length) :
-    ∃ xl, initialSublist xl zl ∧ xl.length = k :=
-  INITIAL_SUBLIST_EXISTS_ALT zl zl.length k rfl hk
-
 /-- pack3.hl:1108 `INITIAL_SUBLIST_LENGTH_LE`. -/
 theorem INITIAL_SUBLIST_LENGTH_LE {xl zl : List V3} (h : initialSublist xl zl) :
     xl.length ≤ zl.length := by
@@ -1190,70 +827,6 @@ theorem INITIAL_SUBLIST_LENGTH_LE {xl zl : List V3} (h : initialSublist xl zl) :
   rw [hyl, List.length_append]
   omega
 
-/-- pack3.hl:1115 `INITIAL_SUBLIST_APPEND_2`. Standard take/drop case split on
-the relative lengths of `xl` and `ul`. -/
-theorem INITIAL_SUBLIST_APPEND_2 (xl ul vl : List V3) :
-    initialSublist xl (ul ++ vl) ↔
-      initialSublist xl ul ∨ ∃ yl, initialSublist yl vl ∧ xl = ul ++ yl := by
-  constructor
-  · rintro ⟨t, ht⟩
-    -- ht : ul ++ vl = xl ++ t
-    rcases le_or_gt xl.length ul.length with hle | hlt
-    · left
-      have e1 : xl = (xl ++ t).take xl.length := List.take_left.symm
-      rw [← ht, List.take_append, Nat.sub_eq_zero_iff_le.2 hle, List.take_zero,
-        List.append_nil] at e1
-      refine ⟨ul.drop xl.length, ?_⟩
-      nth_rewrite 1 [e1]
-      rw [List.take_append_drop]
-    · -- `ul` is a proper prefix of `xl` : the remainder sits in `vl`
-      right
-      have e1 : ul = xl.take ul.length := by
-        have h0 : ul = (ul ++ vl).take ul.length :=
-          (List.take_left' (rfl : ul.length = ul.length)).symm
-        rw [ht, List.take_append, Nat.sub_eq_zero_iff_le.2 (by omega), List.take_zero,
-          List.append_nil] at h0
-        exact h0
-      have e2 : xl = ul ++ xl.drop ul.length := by
-        have h3 := List.take_append_drop ul.length xl
-        rw [← e1] at h3
-        exact h3.symm
-      refine ⟨xl.drop ul.length, ⟨t, ?_⟩, e2⟩
-      have hcancel : xl ++ t = ul ++ vl := ht.symm
-      rw [e2, List.append_assoc] at hcancel
-      exact (List.append_inj_right hcancel rfl).symm
-  · rintro (⟨t, ht⟩ | ⟨yl, ⟨t, hyl⟩, hxl⟩)
-    · exact ⟨t ++ vl, by rw [ht, List.append_assoc]⟩
-    · exact ⟨t, by rw [hxl, hyl, List.append_assoc]⟩
-/-- pack3.hl:1185 `INITIAL_SUBLIST_SING`. -/
-theorem INITIAL_SUBLIST_SING (v : V3) (xl : List V3) :
-    initialSublist xl [v] ↔ xl = [] ∨ xl = [v] := by
-  constructor
-  · rintro ⟨yl, hyl⟩
-    cases xl with
-    | nil => exact Or.inl rfl
-    | cons a t =>
-      right
-      injection hyl with he htail
-      have h2 := List.append_eq_nil_iff.1 htail.symm
-      rw [he, h2.1]
-  · rintro (rfl | rfl)
-    · exact ⟨[v], by simp⟩
-    · exact ⟨[], by simp⟩
-/-- pack3.hl:1218 `INITIAL_SUBLIST_APPEND_SING`. The `[v]`-instance of
-`INITIAL_SUBLIST_APPEND_2` via `INITIAL_SUBLIST_SING`. -/
-theorem INITIAL_SUBLIST_APPEND_SING (xl ul : List V3) (v : V3) :
-    initialSublist xl (ul ++ [v]) ↔ initialSublist xl ul ∨ xl = ul ++ [v] := by
-  rw [INITIAL_SUBLIST_APPEND_2]
-  constructor
-  · rintro (h | ⟨yl, ⟨t, ht⟩, hxl⟩)
-    · exact Or.inl h
-    · rcases (INITIAL_SUBLIST_SING v yl).1 ⟨t, ht⟩ with rfl | rfl
-      · exact Or.inl (by rw [hxl, List.append_nil]; exact INITIAL_SUBLIST_REFL ul)
-      · exact Or.inr hxl
-  · rintro (h | rfl)
-    · exact Or.inl h
-    · exact Or.inr ⟨[v], ⟨[], rfl⟩, rfl⟩
 /-- pack3.hl:1235 `INITIAL_SUBLIST_HD`. -/
 theorem INITIAL_SUBLIST_HD (ul : List V3) (h : 1 ≤ ul.length) :
     initialSublist [hdV ul] ul := by
@@ -1279,15 +852,6 @@ theorem HD_IN_SET_OF_LIST (ul : List V3) (h : 1 ≤ ul.length) : hdV ul ∈ setO
   | nil => simp at h
   | cons a t => simp [setOfList, hdV]
 
-/-- pack3.hl:1283 `HD_INITIAL_SUBLIST`. -/
-theorem HD_INITIAL_SUBLIST {xl yl : List V3} (h : 1 ≤ yl.length)
-    (hsub : initialSublist yl xl) : hdV yl = hdV xl := by
-  cases yl with
-  | nil => simp at h
-  | cons a t =>
-    obtain ⟨s, hs⟩ := hsub
-    rw [hs]
-    simp [hdV]
 /-- pack3.hl:1303 `SET_OF_LIST_INITIAL_SUBLIST_SUBSET`. -/
 theorem SET_OF_LIST_INITIAL_SUBLIST_SUBSET {vl ul : List V3} (h : initialSublist vl ul) :
     setOfList vl ⊆ setOfList ul := by
@@ -1296,75 +860,12 @@ theorem SET_OF_LIST_INITIAL_SUBLIST_SUBSET {vl ul : List V3} (h : initialSublist
   rw [ht]
   simp only [setOfList, List.mem_append]
   exact Or.inl hx
-/-- pack3.hl:1309 `LENGTH_REVERSE`. -/
-theorem LENGTH_REVERSE (ul : List V3) : ul.reverse.length = ul.length :=
-  List.length_reverse
 
-/-- pack3.hl:1315 `EL_REVERSE`. -/
-theorem EL_REVERSE (ul : List V3) (i : ℕ) (h : i < ul.length) :
-    elV ul.reverse i = elV ul (ul.length - 1 - i) := by
-  have hrev : ul.reverse.length = ul.length := List.length_reverse
-  have hlt : ul.length - 1 - i < ul.length := by omega
-  have hr' : i < ul.reverse.length := by rw [hrev]; exact h
-  simp only [elV, List.getD_eq_getElem _ _ hr', List.getD_eq_getElem _ _ hlt]
-  rw [List.getElem_reverse hr']
-/-- pack3.hl:1350 `LENGTH_TABLE`. -/
-theorem LENGTH_TABLE (f : ℕ → V3) (n : ℕ) : (table f n).length = n := by
-  have hrev : ∀ m : ℕ, (reverseTable f m).length = m := by
-    intro m
-    induction m with
-    | zero => simp [reverseTable]
-    | succ m ih => simp [reverseTable, ih, List.length_cons]
-  simp [table, hrev, List.length_reverse]
-
-/-- Bridge: element `j` of `reverseTable f m` is `f (m - 1 - j)` (in range). -/
-private theorem el_reverseTable (f : ℕ → V3) : ∀ (m j : ℕ), j < m →
-    elV (reverseTable f m) j = f (m - 1 - j)
-  | 0, j, h => absurd h (by simp)
-  | m + 1, j, h => by
-    by_cases hj0 : j = 0
-    · subst hj0
-      simp [reverseTable, elV, List.getD_cons_zero]
-    · obtain ⟨j', rfl⟩ := Nat.exists_eq_succ_of_ne_zero hj0
-      have hjm : j' < m := by omega
-      have e1 : elV (reverseTable f (m + 1)) (j' + 1)
-          = elV (reverseTable f m) j' := by
-        simp only [reverseTable, elV, List.getD_cons_succ]
-      rw [e1, el_reverseTable f m j' hjm]
-      congr 1
-      omega
-/-- pack3.hl:1360 `EL_TABLE`. -/
-theorem EL_TABLE (f : ℕ → V3) (n : ℕ) (i : ℕ) (h : i < n) :
-    elV (table f n) i = f i := by
-  have hlen : (reverseTable f n).length = n := by
-    have h := LENGTH_TABLE f n
-    simpa [table, List.length_reverse] using h
-  rw [table, EL_REVERSE _ i (by rw [hlen]; exact h), hlen,
-    el_reverseTable f n (n - 1 - i) (by omega)]
-  congr 1
-  omega
 /-- pack3.hl:1380 `LENGTH_LEFT_ACTION_LIST`. -/
 theorem LENGTH_LEFT_ACTION_LIST (ul : List V3) (p : Equiv.Perm ℕ) :
     (leftActionList p ul).length = ul.length := by
   simp [leftActionList]
 
-/-- pack3.hl:1385 `EL_LEFT_ACTION_LIST`. -/
-theorem EL_LEFT_ACTION_LIST (ul : List V3) (p : Equiv.Perm ℕ)
-    (hp : permutes p {i : ℕ | i < ul.length}) (i : ℕ) (hi : i < ul.length) :
-    elV ul i = elV (leftActionList p ul) (p i) := by
-  have hpi : p i < ul.length := (hp i).1 hi
-  have hd1 : ((List.range ul.length).map
-        (fun j => ul.getD (p.symm j) (0:V3))).getD (p i) (0:V3)
-      = ul.getD (p.symm (p i)) (0:V3) := by
-    have hlen : p i < ((List.range ul.length).map
-        (fun j => ul.getD (p.symm j) (0:V3))).length := by
-      simpa using hpi
-    rw [List.getD_eq_getElem _ _ hlen,
-      List.getElem_map (fun j => ul.getD (p.symm j) (0:V3)),
-      List.getElem_range (by simpa using hpi)]
-  show ul.getD i 0 =
-    ((List.range ul.length).map (fun j => ul.getD (p.symm j) (0:V3))).getD (p i) 0
-  rw [hd1, Equiv.symm_apply_apply]
 /-- pack3.hl:1408 `MEM_LEFT_ACTION_LIST`. -/
 theorem MEM_LEFT_ACTION_LIST (ul : List V3) (p : Equiv.Perm ℕ)
     (hp : permutes p {i : ℕ | i < ul.length}) (x : V3) :
@@ -1428,48 +929,6 @@ theorem CARD_SET_OF_LIST_EQ_LENGTH_IMP_ALL_DISTINCT (ul : List V3)
   rcases lt_or_gt_of_ne hij with hlt | hlt'
   · exact key i j hlt hj hcon
   · exact key j i hlt' hi hcon.symm
-/-- pack3.hl:1499 `LENGTH_DROP`. -/
-theorem LENGTH_DROP (i : ℕ) (ul : List V3) (h : i < ul.length) :
-    (dropIth ul i).length = ul.length - 1 := by
-  induction i generalizing ul with
-  | zero => simp [dropIth, List.length_tail]
-  | succ i ih =>
-    cases ul with
-    | nil => simp at h
-    | cons a t =>
-      have hi : i < t.length := by simpa using h
-      simp only [dropIth, List.headD_cons, List.tail_cons, List.length_cons, ih t hi]
-      omega
-theorem EL_DROP (i : ℕ) (ul : List V3) (j : ℕ) (h : i < ul.length)
-    (hj : j < ul.length - 1) :
-    elV (dropIth ul i) j = if j < i then elV ul j else elV ul (j + 1) := by
-  induction i generalizing ul j with
-  | zero =>
-    cases ul with
-    | nil => exact absurd h (by simp)
-    | cons a t =>
-      simp only [dropIth, List.tail_cons]
-      rw [if_neg (Nat.not_lt_zero j)]
-      rfl
-  | succ i ih =>
-    cases ul with
-    | nil => exact absurd h (by simp)
-    | cons a t =>
-      have hlen : (a :: t).length = t.length + 1 := rfl
-      have hi : i < t.length := by simpa [hlen] using h
-      simp only [dropIth, List.headD_cons, List.tail_cons]
-      cases j with
-      | zero =>
-        rw [if_pos (by omega : 0 < i + 1)]
-        rfl
-      | succ j' =>
-        rw [show elV (a :: dropIth t i) (j' + 1) = elV (dropIth t i) j' from rfl,
-          ih t j' hi (by omega)]
-        by_cases hjc : j' < i
-        · rw [if_pos hjc, if_pos (by omega : j' + 1 < i + 1)]
-          rfl
-        · rw [if_neg hjc, if_neg (by omega : ¬ (j' + 1 < i + 1))]
-          rfl
 
 /-! ## barV and the truncation calculus (pack3.hl:1686-1960) -/
 
@@ -1499,46 +958,6 @@ theorem BARV_INITIAL_SUBLIST (V : Set V3) (k : ℕ) (ul : List V3) (vl : List V3
     barV V (vl.length - 1) vl := by
   refine ⟨by omega, fun wl hwl => hbar.2 wl ⟨INITIAL_SUBLIST_TRANS hwl.1 hsub, hwl.2⟩⟩
 
-/-- Bridge: `voronoi_list` of a singleton is the cell (early copy; the public
-`VORONOI_LIST_SING` appears later in the file). -/
-private theorem vlist_sing (V : Set V3) (u : V3) : voronoiList V [u] = voronoiClosed V u := by
-  rw [voronoiList, voronoiSet]
-  ext x
-  simp [setOfList]
-
-/-- pack3.hl:1727 `BARV_0`. A single packing point is a `barV V 0` list: the
-initial-sublist clause is `AFF_DIM_VORONOI_CLOSED` (full cell) or the empty
-list (full space), both of dimension 3. -/
-theorem BARV_0 (V : Set V3) (v : V3) (hV : Packing V) (hv : v ∈ V) : barV V 0 [v] := by
-  refine ⟨by simp, ?_⟩
-  rintro wl ⟨⟨yl, heq⟩, hpos⟩
-  have hlen : wl.length + yl.length = 1 := by
-    rw [← List.length_append, ← heq]; simp
-  have hylen : yl.length = 0 := by omega
-  have hyl : yl = [] := List.length_eq_zero_iff.mp hylen
-  rw [hyl, List.append_nil] at heq
-  subst heq
-  refine ⟨by simp, ?_, ?_⟩
-  · intro z hz
-    have hz' : z = v := by simpa [setOfList] using hz
-    rw [hz']
-    exact hv
-  · have hvl : voronoiList V [v] = voronoiClosed V v := by
-      rw [voronoiList, voronoiSet]
-      ext x
-      constructor
-      · intro hx
-        exact hx (voronoiClosed V v) ⟨v, (by simp [setOfList] : v ∈ setOfList [v]), rfl⟩
-      · intro hx T hT
-        obtain ⟨w, hw, rfl⟩ := hT
-        have hwv : w = v := by simpa [setOfList] using hw
-        rw [hwv]
-        exact hx
-    rw [hvl]
-    have hd3 := AFF_DIM_VORONOI_CLOSED V v hV
-    simp only [List.length_cons, List.length_nil]
-    omega
-
 /-- pack3.hl:1740 `BARV_IMP_K_LE_3`. -/
 theorem BARV_IMP_K_LE_3 (V : Set V3) (ul : List V3) (k : ℕ) (hbar : barV V k ul) :
     k ≤ 3 := by
@@ -1546,12 +965,6 @@ theorem BARV_IMP_K_LE_3 (V : Set V3) (ul : List V3) (k : ℕ) (hbar : barV V k u
   have h2 := h1.1
   have h3 := hbar.1
   omega
-
-/-- pack3.hl:1749 `BARV_IMP_HD_IN_SET_OF_LIST`. -/
-theorem BARV_IMP_HD_IN_SET_OF_LIST (V : Set V3) (k : ℕ) (ul : List V3) (hbar : barV V k ul) :
-    hdV ul ∈ setOfList ul := by
-  have h1 := hbar.1
-  exact HD_IN_SET_OF_LIST ul (by omega)
 
 /-- pack3.hl:1760 `TRUNCATE_SIMPLEX_INITIAL_SUBLIST`. -/
 theorem TRUNCATE_SIMPLEX_INITIAL_SUBLIST (k : ℕ) (xl zl : List V3) :
@@ -1684,49 +1097,6 @@ theorem EL_TRUNCATE_SIMPLEX (ul : List V3) (k j : ℕ) (h : k + 1 ≤ ul.length)
     congrArg (fun w => elV w j) hyl
   rw [h2, hget]
 
-/-- pack3.hl:1883 `TRUNCATE_SIMPLEX_ADD1`. -/
-theorem TRUNCATE_SIMPLEX_ADD1 (ul : List V3) (k : ℕ) (h : k + 2 ≤ ul.length) :
-    truncateSimplex (k + 1) ul =
-      truncateSimplex k ul ++ [elV (truncateSimplex (k + 1) ul) (k + 1)] := by
-  have hA1 : initialSublist (truncateSimplex k ul) ul :=
-    ((TRUNCATE_SIMPLEX_INITIAL_SUBLIST k (truncateSimplex k ul) ul).1 ⟨rfl, by omega⟩).1
-  have hA2 : (truncateSimplex k ul).length = k + 1 := LENGTH_TRUNCATE_SIMPLEX k ul (by omega)
-  have hB1 : initialSublist (truncateSimplex (k + 1) ul) ul :=
-    ((TRUNCATE_SIMPLEX_INITIAL_SUBLIST (k + 1) (truncateSimplex (k + 1) ul) ul).1
-      ⟨rfl, by omega⟩).1
-  have hB2 : (truncateSimplex (k + 1) ul).length = k + 2 :=
-    LENGTH_TRUNCATE_SIMPLEX (k + 1) ul (by omega)
-  obtain ⟨yl, hyl⟩ := hA1
-  have hylen : ul.length = k + 1 + yl.length := by
-    rw [hyl, List.length_append, hA2]
-  have hy1 : 0 < yl.length := by omega
-  rw [EL_TRUNCATE_SIMPLEX ul (k + 1) (k + 1) (by omega) (le_refl _)]
-  rcases yl with _ | ⟨c, yl'⟩
-  · have hL1 : ul.length = (truncateSimplex k ul).length := by
-      conv => lhs; rw [hyl]
-      rw [List.append_nil]
-    have hle := INITIAL_SUBLIST_LENGTH_LE hB1
-    rw [hL1, hA2] at hle
-    omega
-  · have hc : elV ul (k + 1) = c := by
-      rw [hyl]
-      simp only [elV, List.getD_append_right _ _ _ _ (le_of_eq hA2), hA2, Nat.sub_self,
-        List.getD_cons_zero]
-    have hR : initialSublist (truncateSimplex k ul ++ [elV ul (k + 1)]) ul := by
-      rw [hc]
-      refine ⟨yl', ?_⟩
-      rw [List.append_assoc, List.cons_append, List.nil_append]
-      exact hyl
-    exact INITIAL_SUBLIST_UNIQUE hB1 hR hB2
-      (by rw [List.length_append, List.length_singleton, hA2])
-
-/-- pack3.hl:1928 `TRUNCATE_SIMPLEX_ADD1_ALT`. -/
-theorem TRUNCATE_SIMPLEX_ADD1_ALT (ul : List V3) (k : ℕ) (h : k + 2 ≤ ul.length) :
-    truncateSimplex (k + 1) ul = truncateSimplex k ul ++ [elV ul (k + 1)] := by
-  have h1 := TRUNCATE_SIMPLEX_ADD1 ul k h
-  rw [EL_TRUNCATE_SIMPLEX ul (k + 1) (k + 1) h (by omega)] at h1
-  exact h1
-
 /-! ## voronoi_set / voronoi_list (pack3.hl:1956-2158) -/
 
 /-- pack3.hl:1956 `VORONOI_SET_SING`. -/
@@ -1764,80 +1134,6 @@ theorem VORONOI_SET_2 (V : Set V3) (u v : V3) :
       exact hu
     · rw [← hwe]
       exact hv
-
-/-- pack3.hl:1971 `VORONOI_SET_2_BIS`. -/
-theorem VORONOI_SET_2_BIS (V : Set V3) (u v : V3) (hu : u ∈ V) (hv : v ∈ V) :
-    voronoiSet V {u, v} = voronoiClosed V v ∩ bis u v := by
-  rw [VORONOI_SET_2]
-  ext x
-  simp only [voronoiClosed, bis, Set.mem_setOf_eq, Set.mem_inter_iff]
-  constructor
-  · rintro ⟨h1, h2⟩
-    exact ⟨h1, le_antisymm (h2 v hv) (h1 u hu)⟩
-  · rintro ⟨h1, h2⟩
-    exact ⟨h1, fun w hw => le_trans h2.le (h1 w hw)⟩
-
-/-- pack3.hl:1979 `VORONOI_SET_2_BIS_LE`. -/
-theorem VORONOI_SET_2_BIS_LE (V : Set V3) (u v : V3) (hu : u ∈ V) (hv : v ∈ V) :
-    voronoiSet V {u, v} = voronoiClosed V v ∩ bisLe u v := by
-  rw [VORONOI_SET_2]
-  ext x
-  simp only [voronoiClosed, bisLe, Set.mem_setOf_eq, Set.mem_inter_iff]
-  constructor
-  · rintro ⟨h1, h2⟩
-    exact ⟨h1, h2 v hv⟩
-  · rintro ⟨h1, h2⟩
-    exact ⟨h1, fun w hw => le_trans h2 (h1 w hw)⟩
-
-/-- pack3.hl:1987 `VORONOI_LIST_BIS`. For a head `h` and tail `t`, the
-`voronoi_list` is the cell of `h` cut by the bisectors against the tail
-points (all in `V` by `hsub`). -/
-theorem VORONOI_LIST_BIS (V : Set V3) (ul : List V3) (h : V3) (t : List V3)
-    (hsub : setOfList ul ⊆ V) (hcons : ul = h :: t) :
-    voronoiList V ul = voronoiClosed V h ∩ ⋂₀ ((fun u : V3 => bis h u) '' setOfList t) := by
-  subst hcons
-  have hhV : h ∈ V := hsub (by simp [setOfList])
-  have hset : setOfList (h :: t) = insert h (setOfList t) := by
-    ext x; simp [setOfList]
-  have h1 : voronoiList V (h :: t)
-      = ⋂₀ {voronoiClosed V v | v ∈ insert h (setOfList t)} := by
-    rw [voronoiList, voronoiSet, hset]
-  have h2 : {voronoiClosed V v | v ∈ insert h (setOfList t)}
-      = insert (voronoiClosed V h) {voronoiClosed V v | v ∈ setOfList t} := by
-    congr 1
-    ext T
-    simp only [Set.mem_insert_iff]
-    constructor
-    · rintro ⟨v, hv | hv, rfl⟩
-      · rw [hv]
-        exact Or.inl rfl
-      · exact Or.inr ⟨v, hv, rfl⟩
-    · rintro (rfl | ⟨v, hv, rfl⟩)
-      · exact ⟨h, Set.mem_insert h (setOfList t), rfl⟩
-      · exact ⟨v, Set.mem_insert_of_mem h hv, rfl⟩
-  rw [h1, h2, Set.sInter_insert]
-  ext x
-  constructor
-  · rintro ⟨hx1, hx2⟩
-    have hx' : ∀ w ∈ setOfList t, ∀ w' ∈ V, dist x w ≤ dist x w' := by
-      intro w hw w' hw'
-      have hzw : x ∈ voronoiClosed V w := hx2 _ ⟨w, hw, rfl⟩
-      exact hzw w' hw'
-    refine ⟨hx1, ?_⟩
-    rw [Set.mem_sInter]
-    intro T hT
-    obtain ⟨u, hu, rfl⟩ := by simpa using hT
-    exact le_antisymm (hx1 u (hsub (List.mem_cons_of_mem _ hu)))
-      (hx' u hu h hhV)
-  · rintro ⟨hx1, hx2⟩
-    refine ⟨hx1, ?_⟩
-    rw [Set.mem_sInter]
-    intro T hT
-    obtain ⟨w, hw, rfl⟩ := by simpa using hT
-    have hbw : x ∈ bis h w := hx2 (bis h w) ⟨w, hw, rfl⟩
-    intro w' hw'
-    rw [← hbw]
-    exact hx1 w' hw'
 
 /-- pack3.hl:2068 `LIST_SUBSET`. -/
 theorem LIST_SUBSET (V : Set V3) (ul : List V3) (h : V3) (t : List V3)
@@ -1880,14 +1176,6 @@ theorem VORONOI_LIST_BIS_LE (V : Set V3) (ul : List V3) (h : V3) (t : List V3)
       have hv2 : dist x v ≤ dist x h := hu' v hv
       have hc : dist x h ≤ dist x w := hcell w hw
       exact le_trans hv2 hc
-
-/-- pack3.hl:2099 `BOUNDED_VORONOI_LIST`. -/
-theorem BOUNDED_VORONOI_LIST (V : Set V3) (k : ℕ) (ul : List V3) (hs : saturated V)
-    (hbar : barV V k ul) : Bornology.IsBounded (voronoiList V ul) := by
-  have hbl := hbar.1
-  refine (Metric.isBounded_ball (x := hdV ul) (r := (2 : ℕ))).subset fun x hx => ?_
-  have hmem := hx (voronoiClosed V (hdV ul)) ⟨hdV ul, HD_IN_SET_OF_LIST ul (by omega), rfl⟩
-  exact Metric.mem_ball.2 (VORONOI_BALL2 V (hdV ul) hs hmem)
 
 /-- pack3.hl:2115 `VORONOI_LIST_INTER_BIS`. Cutting by the bisector of `v ∈ V`
 appends `v` to the list. -/
@@ -1942,12 +1230,6 @@ theorem VORONOI_LIST_INTER_BIS (V : Set V3) (ul : List V3) (v : V3) (h : V3) (t 
       have h2 : dist x v ≤ dist x h := hxm (voronoiClosed V v) ⟨v, hm2, rfl⟩ h hVh
       exact le_antisymm h1 h2
 
-/-- pack3.hl:2145 `SUPSET_INTER`. -/
-theorem SUPSET_INTER (s t u : Set V3) (h1 : s ⊆ t) (h2 : s = u) : u = t ∩ u := by
-  subst h2
-  rw [Set.inter_comm]
-  exact (Set.inter_eq_self_of_subset_left h1).symm
-
 /-- pack3.hl:2148 `INTER_AFFINE_HULL`. -/
 theorem INTER_AFFINE_HULL (s : Set V3) :
     s = ((affineSpan ℝ s : Set V3) ∩ s) := by
@@ -1980,22 +1262,6 @@ private theorem p5_minimal_inters_aux {α : Type*} (s t : Set α) (f : Set (Set 
   have hgfin : g.Finite := hf.subset hgA.1
   have hlt : Nat.card ↥g' < Nat.card ↥g := hgfin.card_lt_card hg'
   exact absurd (hmin g' hg'A) (not_le.2 hlt)
-
-/-- pack3.hl:2207 `lemma1` (`HAS_SIZE n` encoded as `Finite ∧ Nat.card = n`). -/
-theorem lemma1 {α : Type*} {f : Set α} (P : Set α → Prop) (hf : f.Finite) (hP : P f) :
-    ∃ (n : ℕ) (g : Set α), g ⊆ f ∧ g.Finite ∧ Nat.card ↥g = n ∧ P g :=
-  ⟨Nat.card ↥f, f, le_refl _, hf, rfl, hP⟩
-
-/-- pack3.hl:2211 `MINIMAL_INTERS_EXISTS`. Pick an admissible subfamily of
-minimal cardinality; any proper subfamily then strictly grows the
-intersection (else it would contradict minimality). -/
-theorem MINIMAL_INTERS_EXISTS {α : Type*} (s : Set α) (f : Set (Set α)) (hf : f.Finite)
-    (hs : s = ⋂₀ f) : ∃ g ⊆ f, s = ⋂₀ g ∧ ∀ g' ⊂ g, s ⊂ ⋂₀ g' := by
-  obtain ⟨g, hg1, hg2, hg3⟩ := p5_minimal_inters_aux s univ f hf (by rw [Set.univ_inter]; exact hs)
-  refine ⟨g, hg1, by rwa [Set.univ_inter] at hg2, ?_⟩
-  intro g' hg'
-  have := hg3 g' hg'
-  rwa [Set.univ_inter] at this
 
 /-- pack3.hl:2235 `MINIMAL_INTER_INTERS_EXISTS`. Same extremal-subfamily
 argument for `t ∩ ⋂₀ f` presentations. -/

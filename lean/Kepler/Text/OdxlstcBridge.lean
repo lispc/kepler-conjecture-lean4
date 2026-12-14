@@ -1,37 +1,5 @@
 /-
-OdxlstcBridge — the parameter-version bridge from the LA31 `ODXLSTC` lane to
-the LA34 `IMJXPHR` lane.
-
-LA31 proves the parametric `ODXLSTCv2` (`ODXLSTCv2_p31`) with **arrow-shaped**
-time windows
-
-  `∃ e, 0 < e ∧ ∀ t, -e < t → t < e → ...`,
-
-while LA34 states the registry props `ZLZTHIC_prop_p34` / `MHAEYJN_prop_p34`
-with **conjunction-shaped** windows
-
-  `∃ e, 0 < e ∧ ∀ t, -e < t ∧ t < e → ...`.
-
-The two window shapes are propositionally (not definitionally) equivalent, so
-LA34 must cross an explicit bridge.  This module provides the two-directional
-`ZLZTHIC`/`MHAEYJN` bridges plus the assembled parametric `ODXLSTCv2` in the
-exact shape the LA34 `IMJXPHR_p34` proof consumes, i.e. with hypotheses
-
-  `ZLZTHIC_prop_p34 → MHAEYJN_prop_p34 → <ODXLSTCv2 conclusion>`.
-
-Import DAG / acyclicity: this module imports **only** `Kepler.Text.LocalAuto31`
-(which imports `LocalAuto18`, `PackingAuto2`, `Mathlib`).  The transitive
-closure of `LocalAuto31` does not contain `LocalAuto34` (nor `LocalAuto28`), so
-adding `import Kepler.Text.OdxlstcBridge` to `LocalAuto34` cannot create an
-import cycle: `LocalAuto34 → OdxlstcBridge → LocalAuto31 → [LocalAuto18 → … ]`.
-The mirrored `*_prop_p34_bridge` definitions below are byte-for-byte copies of
-the `Prop` bodies in `LocalAuto34` (which cannot be imported here without
-closing the cycle); they are transparent `def`s, hence definitionally equal to
-the LA34 originals — LA34 consumes these theorems directly.
-
-Provenance: statements and proofs are the verified `probe_bridge.lean` of lane
-`la34-odxlstc-w13` (RC=0, all five theorems std-3), adapted only by renaming
-the mirrored props and by dropping the now-unneeded `import LocalAuto34`.
+  OdxlstcBridge — the parameter-version bridge from the LA31 `ODXLSTC` lane to
 -/
 
 import Kepler.Text.LocalAuto31
@@ -78,28 +46,12 @@ def MHAEYJN_prop_p34_bridge : Prop :=
       Lunar v w ((fun v => f v t) '' V)
         ((fun e => (fun v => f v t) '' e) '' E)
 
-/-- Propositional bridge: LA31's `ZLZTHIC_concl_p31` (arrow-shaped window)
-implies LA34's `ZLZTHIC_prop_p34` (conjunction-shaped window). -/
-theorem w13_zlzthic_p34_of_p31 (h : ZLZTHIC_concl_p31) :
-    ZLZTHIC_prop_p34_bridge := by
-  intro a b V E FF f hcf hg hd hang
-  obtain ⟨e, he, hee⟩ := h a b V E FF f hcf hg hd hang
-  exact ⟨e, he, fun t ht => hee t ht.1 ht.2⟩
-
 /-- Converse bridge. -/
 theorem w13_zlzthic_p31_of_p34 (h : ZLZTHIC_prop_p34_bridge) :
     ZLZTHIC_concl_p31 := by
   intro a b V E FF f hcf hg hd hang
   obtain ⟨e, he, hee⟩ := h a b V E FF f hcf hg hd hang
   exact ⟨e, he, fun t ht1 ht2 => hee t ⟨ht1, ht2⟩⟩
-
-/-- Propositional bridge: LA31's `MHAEYJN_concl_p31` implies LA34's
-`MHAEYJN_prop_p34`. -/
-theorem w13_mhaeyjn_p34_of_p31 (h : MHAEYJN_concl_p31) :
-    MHAEYJN_prop_p34_bridge := by
-  intro a b V E FF f v w u hcf hl hd hang hu hv hw hpin haff
-  obtain ⟨e, he, hee⟩ := h a b V E FF f v w u hcf hl hd hang hu hv hw hpin haff
-  exact ⟨e, he, fun t ht => hee t ht.1 ht.2⟩
 
 /-- Converse bridge. -/
 theorem w13_mhaeyjn_p31_of_p34 (h : MHAEYJN_prop_p34_bridge) :

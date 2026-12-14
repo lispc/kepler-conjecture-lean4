@@ -1,106 +1,6 @@
 /-
-LocalAuto32 — the ninth micro-file bundle of the appendix-to-Local-Fan
-wave (skeleton-first pass). Single source:
-
-  - `scripts/local/MIQMCSN.hl` (3469 ln, 5 defs + 114 thms; the file's
-    `SCS_TAC` is a HOL *tactic* (rewrite bag), not a theorem, and is
-    absorbed into the Lean `simp [isScsV39, mkUnadornedV39, psort,
-    funlistV39, ...]` expansions) — the terminal `MMs`-decay chain:
-    the five prime/quasi systems (`scs_3T4_prime2`, `scs_3T3_prime`,
-    `scs_3M1_prime`, `scs_4M8_02`, `scs_4M8_13`), their `is_scs` /
-    `scs_basic` / `scs_k` / `J`-empty verifications, the
-    prime-to-standard `BB`/`MM`/arrow steps for the 3-row systems, the
-    `scs_stab_diag` slicing chains for `scs_4M7`/`scs_4M8`, the
-    `main_nonlinear_terminal_v11` extremal dichotomies
-    (`EXTREMAL_SCS_4M6`, `MIN_NOT_STAND_4M7/4M8`), the 4M6/4M7/4M8
-    one-step arrows, and the headline `MIQMCSN`:
-    `scs_arrow_v39 {scs_4M8} {scs_4M6', scs_3T7, scs_3T4}`.
-
-Encoding:
-- HOL `real^3` <-> `V3` (Kepler.Geom); `dist(v i,v j)` <->
-  `dist (v i) (v j)`; `&2` <-> `(2:ℝ)`; `#0.513` <-> `0.513`;
-  `#3.62` <-> `3.62`; `F` (HOL false) <-> `False`.
-- All toolkit defs (`ScsV39`, `isScsV39`, `unadornedV39`,
-  `mkUnadornedV39`, `funlistV39`, `psort`, `BBsV39`, `MMsV39`,
-  `scsBasicV39`, `scsDiag`, `scsArrowV39`, `scsStabDiagV39`,
-  `scsHalfSliceV39`, `scsPropEquV39`, `scsOppV39`, `peropp`,
-  `peropp2`, `main_nonlinear_terminal_v11`, the concrete systems
-  `scs4T3..scs4M8`) are already ported in `Kepler.Text.LocalAuto1`
-  (camelCase); `h0 = 1.26` lives in `Kepler.Text.PackingAuto2`,
-  `cstab = 3.01` in `Kepler.Text.LocalAuto1`.
-- HOL `scs_k_v39 s` <-> `s.k`; `scs_a_v39 s i j` <-> `s.a i j`;
-  `scs_J_v39 s i j` <-> `s.J i j`; `MMs_v39 s = {}` <->
-  `MMsV39 s = ∅`; `MMs_v39 s v` <-> `v ∈ MMsV39 s`.
-- HOL set-builders `{f i j | scs_diag 4 i j}` <->
-  `{s | ∃ i j, scsDiag 4 i j ∧ s = f i j}`; `{a,b,c}` <-> `{a, b, c}`;
-  `UNION` <-> `∪`.
-- Same-wave workers own LocalAuto28-31/33 (MIQMCSN neighbours); they
-  are NOT imported. `scs_3T4_prime` (HIJQAHA.hl:510, not yet ported by
-  any earlier lane) is carried here as the `_p32` copy
-  `scs3T4Prime_p32` with a NEEDS marker.
-- No `native_decide`; proved items are definitional foldings (`rfl`),
-  `psort`/`funlistV39` evaluation, and mod/order arithmetic. The
-  `is_scs_v39` verifications, the stability kit (`YRTAFYH` consumers)
-  and the `main_nonlinear_terminal_v11` giants are `sorry`.
-
-FILE MAP
-  Section 0 (defs): `scs3T4Prime2`, `scs3T3Prime`, `scs3M1Prime`,
-    `scs4M8_02`, `scs4M8_13` (MIQMCSN.hl:82-116) plus the foreign
-    `scs3T4Prime_p32` copy (HIJQAHA.hl:510).
-  Section 1 (arithmetic helpers): `PSORT_5_EXPLICIT_p32` (proved),
-    `small_nz_p32` (proved), `mod_prep_p32` (proved),
-    `suc_ex_p32` (proved).
-  Section 2 (IS_SCS): `SCS_4T3_IS_SCS_p32`,
-    `SCS_4M8_02_IS_SCS_p32`, `SCS_4M8_13_IS_SCS_p32`,
-    `SCS_3T4_prime2_IS_SCS_p32`, `SCS_3T3_prime_IS_SCS_p32`,
-    `SCS_3M1_prime_IS_SCS_p32`, `SCS_3T7_IS_SCS_p32` (all sorry).
-  Section 3 (BASIC/K/J kit): `*_BASIC_p32` (proved, definitional),
-    `K_SCS_*_p32` (proved, rfl), `J_SCS_*_p32` (proved, rfl);
-    3T4-prime/3T3-prime/3M1-prime BB/MM/arrow steps (sorry);
-    4M7/4M8 stab-diag BB/MM steps (sorry).
-  Section 4 (4M7 slices): `SET_STAB_4M7_p32` (proved),
-    `EXPAND_STAB_DIAG_4M7_p32`, `SET_EQ_DIAG_STAB_4M7_p32`,
-    `SCS_4M7_SLICE_13_p32`, `SCS_4M7_SLICE_13_ARROW_3T4_p32`,
-    `SCS_4M7_SLICE_02_p32`, `SCS_4M7_SLICE_02_ARROW_3T3_3M1_p32`,
-    `STAB_SCS_4M7_ARROW_3T3_3M1_3T4_p32` (sorry).
-  Section 5 (4M8 slices): `SET_STAB_4M8_p32` (proved),
-    `EXPAND_STAB_DIAG_4M8_p32` (proved), `PROP_OPP_DIAG_4M8_13_p32`
-    (proved, 16-cell reflection sweeps),
-    `SET_EQ_DIAG_STAB_4M8_p32`, `STAB_4M8_02_ARROW_4M8_13_p32`,
-    `SCS_4M8_SLICE_13_p32`, `SCS_4M8_SLICE_13_ARROW_3T4_p32`,
-    `SCS_4M8_SLICE_02_ARROW_3T4_p32`, `SET_STAB_4M8_ARROW_3T4_p32`
-    (sorry).
-  Section 6 (4M6): `h0_LT_B_SCS_4M6_p32` (proved),
-    `SCS_4M6_STAND_OR_PRO_p32` (proved), `SCS_4M6_STAND_p32`
-    (proved), `h0_CSTAB_LT_4_p32` (proved), `EXTREMAL_SCS_4M6_p32`,
-    `BB_4M6_IMP_scs_4T3_p32`, `MM_4M6_IMP_MM_4T3_p32`,
-    `SCS_4M6_ARROW_SCS_4T3_STAB_4M6_p32`, `NWDGKXH_p32` (sorry).
-  Section 7 (4M7): `h0_LT_B_SCS_4M7_p32` (proved),
-    `SCS_4M7_STAND_OR_PRO_p32` (proved), `SCS_4M7_STAND_p32`
-    (proved), `MIN_NOT_STAND_4M7_p32` .. `SCS_4M7_ARROW_STAB_4M7_4M6_p32`
-    (sorry), `K_SCS_OPP_4M6_p32` (proved),
-    `SCS_4M6_OPP_IS_SCS_p32` (proved, 21-conjunct peropp2 sweep),
-    `YOBIMPP_p32` (sorry).
-  Section 8 (4M8): `h0_LT_B_SCS_4M8_p32` (proved),
-    `SCS_4M8_STAND_OR_PRO_p32` (proved), `SCS_4M8_STAND_p32`
-    (proved), `MIN_NOT_STAND_4M8_p32` .. `SCS_4M8_ARROW_STEP_ONE_p32`
-    (sorry).
-  Section 9 (diag + half-slice kit): `SCS_DIAG_SCS_4M8_02_02_p32`,
-    `SCS_DIAG_SCS_4M8_02_13_p32`, `SCS_DIAG_SCS_4M8_13_13_p32`
-    (proved, decide), `STAB_4M8_02_SCS_p32`, `STAB_4M8_13_SCS_p32`
-    (sorry), `BASIC_HALF_SLICE_p32` (proved), `D_HALF_SLICE1_p32`
-    (proved), `J_SCS_3T7_OPP_PROP_p32`, `J_SCS_3T7_OPP_p32`
-    (proved).
-  Section 10 (3T7 chain + MIQMCSN): `SCS_4M8_02_SLICE_02_p32`,
-    `SCS_4M8_13_SLICE_13_p32`, `SCS_4M8_13_ARROW_3T7_p32`,
-    `K_SCS_OPP_3T7_p32` (proved), `SCS_3T7_OPP_IS_SCS_p32`,
-    `SCS_4M8_13_ARROW_3T7_OPP_p32`, `PROP_OPP_4M8_13_p32`,
-    `SCS_4M8_02_ARROW_4M8_13_p32`, `SCS_4M8_02_ARROW_3T7_p32`,
-    `MIQMCSN_p32` (sorry).
-
-  DISCHARGES: every `sorry` carries a NEEDS note naming the blocking
-  HOL input (stability kit / nonlinear terminal / FZIOTEF chains);
-  the proved items use definitional folding and arithmetic only.
+  LocalAuto32 — the ninth micro-file bundle of the appendix-to-Local-Fan
+  HOL provenance: HIJQAHA.hl, MIQMCSN.hl, scripts/local/MIQMCSN.hl
 -/
 
 import Kepler.Text.LocalAuto1
@@ -164,58 +64,6 @@ noncomputable def scs3T4Prime_p32 : ScsV39 :=
     (funlistV39 [((0, 1), 2 * h0)] cstab 3)
 
 /-! ## Section 1: arithmetic helpers (MIQMCSN.hl:120-200) -/
-
-/-- HOL `PSORT_5_EXPLICIT` (MIQMCSN.hl:120). -/
-theorem PSORT_5_EXPLICIT_p32 :
-    psort 5 (0, 0) = (0, 0) ∧ psort 5 (1, 1) = (1, 1) ∧
-    psort 5 (2, 2) = (2, 2) ∧ psort 5 (3, 3) = (3, 3) ∧
-    psort 5 (4, 4) = (4, 4) ∧ psort 5 (0, 1) = (0, 1) ∧
-    psort 5 (0, 2) = (0, 2) ∧ psort 5 (0, 3) = (0, 3) ∧
-    psort 5 (0, 4) = (0, 4) ∧ psort 5 (1, 0) = (0, 1) ∧
-    psort 5 (1, 2) = (1, 2) ∧ psort 5 (1, 3) = (1, 3) ∧
-    psort 5 (1, 4) = (1, 4) ∧ psort 5 (2, 0) = (0, 2) ∧
-    psort 5 (2, 1) = (1, 2) ∧ psort 5 (2, 3) = (2, 3) ∧
-    psort 5 (2, 4) = (2, 4) ∧ psort 5 (3, 0) = (0, 3) ∧
-    psort 5 (3, 1) = (1, 3) ∧ psort 5 (3, 2) = (2, 3) ∧
-    psort 5 (3, 4) = (3, 4) ∧ psort 5 (4, 0) = (0, 4) ∧
-    psort 5 (4, 1) = (1, 4) ∧ psort 5 (4, 2) = (2, 4) ∧
-    psort 5 (4, 3) = (3, 4) ∧ psort 5 (4, 5) = (0, 4) ∧
-    psort 5 (3, 5) = (0, 3) ∧ psort 5 (2, 5) = (0, 2) ∧
-    psort 5 (1, 5) = (0, 1) ∧ psort 5 (5, 1) = (0, 1) ∧
-    psort 5 (5, 2) = (0, 2) ∧ psort 5 (5, 3) = (0, 3) ∧
-    psort 5 (5, 4) = (0, 4) ∧ psort 5 (5, 5) = (0, 0) ∧
-    psort 5 (5, 6) = (0, 1) ∧ psort 5 (5, 7) = (0, 2) ∧
-    psort 5 (4, 6) = (1, 4) ∧ psort 5 (6, 4) = (1, 4) ∧
-    psort 5 (6, 5) = (0, 1) ∧ psort 5 (6, 7) = (1, 2) ∧
-    psort 5 (7, 5) = (0, 2) ∧ psort 5 (7, 6) = (1, 2) ∧
-    psort 5 (7, 7) = (2, 2) ∧ psort 5 (6, 6) = (1, 1) ∧
-    psort 4 (3, 4) = (0, 3) ∧ psort 3 (2, 0) = (0, 2) ∧
-    psort 3 (2, 1) = (1, 2) ∧ psort 3 (1, 0) = (0, 1) ∧
-    psort 4 (0, 0) = (0, 0) ∧ psort 4 (1, 1) = (1, 1) ∧
-    psort 4 (2, 2) = (2, 2) ∧ psort 4 (3, 3) = (3, 3) ∧
-    psort 4 (4, 3) = (0, 3) ∧ psort 4 (4, 4) = (0, 0) ∧
-    psort 4 (0, 2) = (0, 2) ∧ psort 4 (4, 5) = (0, 1) ∧
-    psort 4 (5, 4) = (0, 1) ∧ psort 4 (5, 5) = (1, 1) ∧
-    psort 4 (1, 4) = (0, 1) ∧ psort 4 (2, 5) = (1, 2) ∧
-    psort 4 (3, 6) = (2, 3) := by
-  repeat' constructor
-
-/-- HOL `small_nz` (MIQMCSN.hl:186). -/
-theorem small_nz_p32 :
-    (1:ℕ) ≠ 0 ∧ (2:ℕ) ≠ 0 ∧ (3:ℕ) ≠ 0 ∧ (4:ℕ) ≠ 0 ∧ (5:ℕ) ≠ 0 ∧ (6:ℕ) ≠ 0 :=
-  by decide
-
-/-- HOL `mod_prep` (MIQMCSN.hl:190). -/
-theorem mod_prep_p32 (i k : ℕ) :
-    i + 3 = 1 * 3 + i ∧ i + 4 = 1 * 4 + i ∧ i + 5 = 1 * 5 + i ∧
-    i + 6 = 1 * 6 + i ∧ (1 * k + i + 1) = 1 * k + (i + 1) := by
-  constructor <;> omega
-
-/-- HOL `suc_ex` (MIQMCSN.hl:195). -/
-theorem suc_ex_p32 :
-    (0:ℕ) + 1 = 1 ∧ 1 + 1 = 2 ∧ 2 + 1 = 3 ∧ 3 + 1 = 4 ∧ 4 + 1 = 5 ∧
-    5 + 1 = 6 ∧ 6 + 1 = 7 ∧ 7 + 1 = 8 := by
-  decide
 
 /-! ### `_p32` substrate: `funlist_v39` mod invariance -/
 
@@ -638,20 +486,11 @@ theorem SCS_4M8_13_IS_SCS_p32 : isScsV39 scs4M8_13 := by
   -- DISCHARGED (k8slice-w1, 2026-11-14): same skeleton, `3.62` in the
   -- `(1, 3)` slot instead of the `(0, 2)` slot.
 
-/-- HOL `SCS_3T4_prime2_IS_SCS` (MIQMCSN.hl:549). -/
-theorem SCS_3T4_prime2_IS_SCS_p32 : isScsV39 scs3T4Prime2 :=
-  la32IS_SCS_3T4_prime2
   -- DISCHARGED (k7slice-w1, 2026-11-14): `la32isScs_mkFunlist` skeleton +
   -- 9-cell `k = 3` residue sweep over the `FUNLIST_EXPLICIT` tables.
 
-/-- HOL `SCS_3T3_prime_IS_SCS` (MIQMCSN.hl:621). -/
-theorem SCS_3T3_prime_IS_SCS_p32 : isScsV39 scs3T3Prime :=
-  la32IS_SCS_3T3_prime
   -- DISCHARGED (k7slice-w1, 2026-11-14): same skeleton, `cstab` edge slot.
 
-/-- HOL `SCS_3M1_prime_IS_SCS` (MIQMCSN.hl:694). -/
-theorem SCS_3M1_prime_IS_SCS_p32 : isScsV39 scs3M1Prime :=
-  la32IS_SCS_3M1_prime
   -- DISCHARGED (k7slice-w1, 2026-11-14): same skeleton, `2`-edge a-table.
 
 /-- HOL `SCS_3T7_IS_SCS` (MIQMCSN.hl:766). -/
@@ -699,39 +538,12 @@ theorem SCS_3T4_prime2_BASIC_p32 : scsBasicV39 scs3T4Prime2 :=
 /-- HOL `K_SCS_3T4_prime2` (MIQMCSN.hl:844). -/
 theorem K_SCS_3T4_prime2_p32 : scs3T4Prime2.k = 3 := rfl
 
-/-- HOL `J_SCS_3T4_prime2` (MIQMCSN.hl:847). -/
-theorem J_SCS_3T4_prime2_p32 (i i1 j : ℕ) :
-    (scsPropEquV39 scs3T4Prime2 i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_3T4_prime2_1` (MIQMCSN.hl:850). -/
-theorem J_SCS_3T4_prime2_1_p32 (i1 j : ℕ) :
-    scs3T4Prime2.J i1 j = False := rfl
-
-/-- HOL `SCS_3T7_BASIC` (MIQMCSN.hl:853). -/
-theorem SCS_3T7_BASIC_p32 : scsBasicV39 scs3T7 :=
-  ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
-
-/-- HOL `K_SCS_3T7` (MIQMCSN.hl:856). -/
-theorem K_SCS_3T7_p32 : scs3T7.k = 3 := rfl
-
-/-- HOL `J_SCS_3T7` (MIQMCSN.hl:859). -/
-theorem J_SCS_3T7_p32 (i i1 j : ℕ) :
-    (scsPropEquV39 scs3T7 i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_3T7_1` (MIQMCSN.hl:864). -/
-theorem J_SCS_3T7_1_p32 (i1 j : ℕ) :
-    scs3T7.J i1 j = False := rfl
-
 /-- HOL `SCS_3T3_prime_BASIC` (MIQMCSN.hl:867). -/
 theorem SCS_3T3_prime_BASIC_p32 : scsBasicV39 scs3T3Prime :=
   ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
 
 /-- HOL `K_SCS_3T3_prime` (MIQMCSN.hl:870). -/
 theorem K_SCS_3T3_prime_p32 : scs3T3Prime.k = 3 := rfl
-
-/-- HOL `J_SCS_3T3_prime` (MIQMCSN.hl:873). -/
-theorem J_SCS_3T3_prime_p32 (i i1 j : ℕ) :
-    (scsPropEquV39 scs3T3Prime i).J i1 j = False := rfl
 
 /-- HOL `SCS_3M1_prime_BASIC` (MIQMCSN.hl:877). -/
 theorem SCS_3M1_prime_BASIC_p32 : scsBasicV39 scs3M1Prime :=
@@ -740,20 +552,12 @@ theorem SCS_3M1_prime_BASIC_p32 : scsBasicV39 scs3M1Prime :=
 /-- HOL `K_SCS_3M1_prime` (MIQMCSN.hl:880). -/
 theorem K_SCS_3M1_prime_p32 : scs3M1Prime.k = 3 := rfl
 
-/-- HOL `J_SCS_3M1_prime` (MIQMCSN.hl:883). -/
-theorem J_SCS_3M1_prime_p32 (i i1 j : ℕ) :
-    (scsPropEquV39 scs3M1Prime i).J i1 j = False := rfl
-
 /-- HOL `SCS_4T3_BASIC` (MIQMCSN.hl:887). -/
 theorem SCS_4T3_BASIC_p32 : scsBasicV39 scs4T3 :=
   ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
 
 /-- HOL `K_SCS_4T3` (MIQMCSN.hl:890). -/
 theorem K_SCS_4T3_p32 : scs4T3.k = 4 := rfl
-
-/-- HOL `J_SCS_4T3` (MIQMCSN.hl:893). -/
-theorem J_SCS_4T3_p32 (i i1 j : ℕ) :
-    (scsPropEquV39 scs4T3 i).J i1 j = False := rfl
 
 /-- HOL `SCS_4M8_02_BASIC` (MIQMCSN.hl:897). -/
 theorem SCS_4M8_02_BASIC_p32 : scsBasicV39 scs4M8_02 :=
@@ -762,20 +566,9 @@ theorem SCS_4M8_02_BASIC_p32 : scsBasicV39 scs4M8_02 :=
 /-- HOL `K_SCS_4M8_02` (MIQMCSN.hl:900). -/
 theorem K_SCS_4M8_02_p32 : scs4M8_02.k = 4 := rfl
 
-/-- HOL `J_SCS_4M8_02` (MIQMCSN.hl:903). -/
-theorem J_SCS_4M8_02_p32 (i i1 j : ℕ) :
-    (scsPropEquV39 scs4M8_02 i).J i1 j = False := rfl
-
 /-- HOL `SCS_4M8_13_BASIC` (MIQMCSN.hl:907). -/
 theorem SCS_4M8_13_BASIC_p32 : scsBasicV39 scs4M8_13 :=
   ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, fun _ _ => rfl⟩
-
-/-- HOL `K_SCS_4M8_13` (MIQMCSN.hl:910). -/
-theorem K_SCS_4M8_13_p32 : scs4M8_13.k = 4 := rfl
-
-/-- HOL `J_SCS_4M8_13` (MIQMCSN.hl:913). -/
-theorem J_SCS_4M8_13_p32 (i i1 j : ℕ) :
-    (scsPropEquV39 scs4M8_13 i).J i1 j = False := rfl
 
 /-! ### k7slice-w1 substrate: prime-to-standard BB/MM/arrow steps -/
 
@@ -826,63 +619,27 @@ private theorem la32ARROW_3M1_prime : scsArrowV39 {scs3M1Prime} {scs3M1} :=
 
 /-! ### 3-row prime-to-standard steps (MIQMCSN.hl:918-1075) -/
 
-/-- HOL `BB_3T4_prime2_IMP_scs_3T4` (MIQMCSN.hl:918). -/
-theorem BB_3T4_prime2_IMP_scs_3T4_p32 (v : ℕ → V3)
-    (h : BBsV39 scs3T4Prime2 v) : BBsV39 scs3T4 v :=
-  la32BB_3T4_prime2_IMP_scs_3T4_p32 v h
   -- DISCHARGED (k7slice-w1, 2026-11-14): `FUNLIST_EXPLICIT` pointwise
   -- re-index; a-table dominated (2*h0 ≤ cstab at the extra (0,2) slot),
   -- b-tables identical.
 
-/-- HOL `MM_3T4_prime2_IMP_MM_3T4` (MIQMCSN.hl:931). -/
-theorem MM_3T4_prime2_IMP_MM_3T4_p32 (v : ℕ → V3)
-    (h : v ∈ MMsV39 scs3T4Prime2) : MMsV39 scs3T4 ≠ ∅ :=
-  la32MM_3T4_prime2 v h
   -- DISCHARGED (k7slice-w1, 2026-11-14): `XWNHLMD_MM_p33` +
   -- `MMs_imp_BBs_p33` + the BB step + IS_SCS/BASIC kit.
 
-/-- HOL `SCS_3T4_prime2_ARROW_MM_3T4` (MIQMCSN.hl:943). -/
-theorem SCS_3T4_prime2_ARROW_MM_3T4_p32 :
-    scsArrowV39 {scs3T4Prime2} {scs3T4} :=
-  la32ARROW_3T4_prime2
   -- DISCHARGED (k7slice-w1, 2026-11-14): IS_SCS target + MM case split.
 
-/-- HOL `BB_3T3_prime_IMP_scs_3T3` (MIQMCSN.hl:973). -/
-theorem BB_3T3_prime_IMP_scs_3T3_p32 (v : ℕ → V3)
-    (h : BBsV39 scs3T3Prime v) : BBsV39 scs3T3 v :=
-  la32BB_3T3_prime_IMP_scs_3T3_p32 v h
   -- DISCHARGED (k7slice-w1, 2026-11-14): a-table dominated (2*h0 ≤ cstab
   -- at the (0,1) slot), b-tables identical.
 
-/-- HOL `MM_3T3_prime_IMP_MM_3T3` (MIQMCSN.hl:985). -/
-theorem MM_3T3_prime_IMP_MM_3T3_p32 (v : ℕ → V3)
-    (h : v ∈ MMsV39 scs3T3Prime) : MMsV39 scs3T3 ≠ ∅ :=
-  la32MM_3T3_prime v h
   -- DISCHARGED (k7slice-w1, 2026-11-14): `XWNHLMD_MM_p33` chain.
 
-/-- HOL `SCS_3T3_prime_ARROW_MM_3T3` (MIQMCSN.hl:996). -/
-theorem SCS_3T3_prime_ARROW_MM_3T3_p32 :
-    scsArrowV39 {scs3T3Prime} {scs3T3} :=
-  la32ARROW_3T3_prime
   -- DISCHARGED (k7slice-w1, 2026-11-14): IS_SCS target + MM case split.
 
-/-- HOL `BB_3M1_prime_IMP_scs_3M1` (MIQMCSN.hl:1024). -/
-theorem BB_3M1_prime_IMP_scs_3M1_p32 (v : ℕ → V3)
-    (h : BBsV39 scs3M1Prime v) : BBsV39 scs3M1 v :=
-  la32BB_3M1_prime_IMP_scs_3M1_p32 v h
   -- DISCHARGED (k7slice-w1, 2026-11-14): a-table dominated (2*h0 ≤ cstab
   -- at the (0,1) slot), b-tables identical.
 
-/-- HOL `MM_3M1_prime_IMP_MM_3M1` (MIQMCSN.hl:1036). -/
-theorem MM_3M1_prime_IMP_MM_3M1_p32 (v : ℕ → V3)
-    (h : v ∈ MMsV39 scs3M1Prime) : MMsV39 scs3M1 ≠ ∅ :=
-  la32MM_3M1_prime v h
   -- DISCHARGED (k7slice-w1, 2026-11-14): `XWNHLMD_MM_p33` chain.
 
-/-- HOL `SCS_3M1_prime_ARROW_MM_3M1` (MIQMCSN.hl:1047). -/
-theorem SCS_3M1_prime_ARROW_MM_3M1_p32 :
-    scsArrowV39 {scs3M1Prime} {scs3M1} :=
-  la32ARROW_3M1_prime
   -- DISCHARGED (k7slice-w1, 2026-11-14): IS_SCS target + MM case split.
 
 /-! ### 4M7 stab-diag BB/MM steps (MIQMCSN.hl:1077-1130) -/
@@ -960,18 +717,6 @@ theorem BB_4M7_IMP_BB_STAN_4M7_p32 (v : ℕ → V3) (i j : ℕ)
     BBsV39 (scsStabDiagV39 scs4M7 i j) v :=
   la32stabBB4 scs4M7 v i j rfl h1 h3
 
-/-- HOL `MM_4M7_IMP_STAB_4M7` (MIQMCSN.hl:1101). -/
-theorem MM_4M7_IMP_STAB_4M7_p32 (v : ℕ → V3) (i j : ℕ)
-    (h1 : v ∈ MMsV39 scs4M7) (h2 : scsDiag 4 i j)
-    (h3 : dist (v i) (v j) ≤ cstab) :
-    MMsV39 (scsStabDiagV39 scs4M7 i j) ≠ ∅ := by
-  have hk4 : scs4M7.k = 4 := rfl
-  have hd' : scsDiag scs4M7.k i j := by rw [hk4]; exact h2
-  exact XWNHLMD_MM_p33 scs4M7 (scsStabDiagV39 scs4M7 i j) v
-    SCS_4M7_IS_SCS_p29 (STAB_4M7_SCS_p33 i j hd').1 SCS_4M7_BASIC_p29
-    (STAB_4M7_SCS_p33 i j hd').2 rfl h1
-    (BB_4M7_IMP_BB_STAN_4M7_p32 v i j (MMS_IMP_BBS_p28 scs4M7 v h1) h2 h3)
-    (le_refl _)
   -- DISCHARGED (k8-arrow-w1, 2026-11-14): in-region twin of the K7 private
   -- `la32MM_4M7_IMP_STAB` (:2429; statements verbatim identical, same HOL
   -- `MIQMCSN.hl:1101`). The twin sits below this declaration, so the body is
@@ -997,62 +742,8 @@ theorem stabDiag_mod_p32 (s : ScsV39) (hk : s.k ≠ 0) (i j : ℕ) :
 slicing below). -/
 theorem K_SCS_4M7_p32 : scs4M7.k = 4 := rfl
 
-/-- HOL `SET_STAB_4M7` (MIQMCSN.hl:1120). -/
-theorem SET_STAB_4M7_p32 :
-    {s | ∃ i j, scsDiag 4 i j ∧ s = scsStabDiagV39 scs4M7 i j} =
-    {s | ∃ i j, scsDiag 4 (i % 4) (j % 4) ∧
-      s = scsStabDiagV39 scs4M7 (i % 4) (j % 4)} := by
-  have h4 : (4:ℕ) ≠ 0 := by omega
-  apply Set.ext
-  intro s
-  constructor
-  · rintro ⟨i, j, hd, rfl⟩
-    refine ⟨i % 4, j % 4, ?_, ?_⟩
-    · have h' := (DIAG_MOD 4 i j h4).mpr hd
-      simpa only [Nat.mod_mod] using h'
-    · have he := stabDiag_mod_p32 scs4M7 h4 i j
-      simp only [Nat.mod_mod, K_SCS_4M7_p32] at he ⊢
-      exact he
-  · rintro ⟨i, j, hd, rfl⟩
-    exact ⟨i % 4, j % 4, hd, rfl⟩
   -- NEEDS: STAB_MOD + DIAG_MOD (both discharged by `stabDiag_mod_p32`
   -- and the hexagons `DIAG_MOD` twin).
-
-/-- HOL `EXPAND_STAB_DIAG_4M7` (MIQMCSN.hl:1124). Residue enumeration
-`i % 4 ∈ {0,1,2,3}` collapsing to the two records `(0,2)`/`(1,3)` (the
-`(2,0)`/`(3,1)` pairs re-orient by `STAB_SYM`); over the PROVED local
-`stabDiag_mod_p32`. -/
-theorem EXPAND_STAB_DIAG_4M7_p32 :
-    {s | ∃ i j, j % 4 = (i % 4 + 2) % 4 ∧
-      s = scsStabDiagV39 scs4M7 (i % 4) (j % 4)} =
-    {s | ∃ i, i < 4 ∧ s = scsStabDiagV39 scs4M7 (i + 2) i} := by
-  have h4 : (4:ℕ) ≠ 0 := by omega
-  have hk4 : scs4M7.k = 4 := rfl
-  have hmod := fun i j => stabDiag_mod_p32 scs4M7 h4 i j
-  rw [hk4] at hmod
-  ext x
-  constructor
-  · rintro ⟨i, j, hj, rfl⟩
-    have hzi : i % 4 < 4 := Nat.mod_lt i (by omega)
-    have hzj : j % 4 < 4 := Nat.mod_lt j (by omega)
-    interval_cases i % 4
-    · have hj2 : j % 4 = 2 := by omega
-      refine ⟨2, by omega, ?_⟩
-      rw [hj2, hmod 4 2]
-    · have hj2 : j % 4 = 3 := by omega
-      refine ⟨1, by omega, ?_⟩
-      rw [hj2]
-      exact STAB_SYM scs4M7 1 3
-    · have hj2 : j % 4 = 0 := by omega
-      refine ⟨0, by omega, ?_⟩
-      rw [hj2]
-    · have hj2 : j % 4 = 1 := by omega
-      refine ⟨1, by omega, ?_⟩
-      rw [hj2]
-  · rintro ⟨i, hi, rfl⟩
-    refine ⟨i + 2, i, ?_, ?_⟩
-    · omega
-    · exact hmod (i + 2) i
 
 /-- HOL `SET_EQ_DIAG_STAB_4M7` (MIQMCSN.hl:1131). DISCHARGED: field 1 is
 `YRTAFYH_p17` on the two records (`is_scs_4M7_p22` + `h0_LT_B_SCS_4M7_p32`
@@ -1236,7 +927,6 @@ private theorem la32slice13_half_hi :
   · rfl
 
 
-
 /-! ### SLICE 02 (scsStabDiagV39 scs4M7 0 2) -/
 
 private theorem la32slice02_cA (i j : ℕ) :
@@ -1338,7 +1028,6 @@ private theorem la32slice02_half_hi :
   · rfl
   · rfl
   · rfl
-
 
 
 /-- `{s} → {y}` pair union into a single target. -/
@@ -1487,34 +1176,16 @@ private theorem la32STAB_HEAD :
   rw [e1, e2] at hU
   exact FZIOTEF_TRANS _ _ _ SET_EQ_DIAG_STAB_4M7_p32 hU
 
-/-- HOL `SCS_4M7_SLICE_13` (MIQMCSN.hl:1182). -/
-theorem SCS_4M7_SLICE_13_p32 :
-    scsArrowV39 {scsStabDiagV39 scs4M7 1 3}
-      {scsPropEquV39 scs3T4Prime_p32 2, scs3T4Prime2} :=
-  la32SLICE_13
   -- DISCHARGED (k7slice-w1, 2026-11-14): `LKGRQUI_p27` instance at (p, q) =
   -- (1, 3); both halves fold to their `prop_equ`/prime records (3×3 sweeps).
 
-/-- HOL `SCS_4M7_SLICE_13_ARROW_3T4` (MIQMCSN.hl:1308). -/
-theorem SCS_4M7_SLICE_13_ARROW_3T4_p32 :
-    scsArrowV39 {scsStabDiagV39 scs4M7 1 3} {scs3T4} :=
-  la32SLICE_13_ARROW
   -- DISCHARGED (k7slice-w1, 2026-11-14): `FZIOTEF_TRANS` +
   -- `FZIOTEF_UNION` over `SCS_4M7_SLICE_13_p32`, `PRO_EQU_INV_p33`
   -- (`PRO_EQU_ID1_p33`/`YXIONXL3_p33`) and the prime arrows.
 
-/-- HOL `SCS_4M7_SLICE_02` (MIQMCSN.hl:1326). -/
-theorem SCS_4M7_SLICE_02_p32 :
-    scsArrowV39 {scsStabDiagV39 scs4M7 0 2}
-      {scsPropEquV39 scs3T3Prime 1, scsPropEquV39 scs3M1Prime 1} :=
-  la32SLICE_02
   -- DISCHARGED (k7slice-w1, 2026-11-14): `LKGRQUI_p27` instance at (p, q) =
   -- (0, 2); halves fold to `pe scs_3T3_prime 1` and `pe scs_3M1_prime 1`.
 
-/-- HOL `SCS_4M7_SLICE_02_ARROW_3T3_3M1` (MIQMCSN.hl:1454). -/
-theorem SCS_4M7_SLICE_02_ARROW_3T3_3M1_p32 :
-    scsArrowV39 {scsStabDiagV39 scs4M7 0 2} {scs3T3, scs3M1} :=
-  la32SLICE_02_ARROW
   -- DISCHARGED (k7slice-w1, 2026-11-14): `FZIOTEF_TRANS` +
   -- pairwise union over `SCS_4M7_SLICE_02_p32`, `PRO_EQU_INV_p33` and the
   -- two prime arrows.
@@ -1550,60 +1221,6 @@ theorem MM_4M8_IMP_STAB_4M8_p32 (v : ℕ → V3) (i j : ℕ)
     (STAB_4M8_SCS_p33 i j hd').2 rfl h1
     (BB_4M8_IMP_BB_STAN_4M8_p32 v i j (MMS_IMP_BBS_p28 scs4M8 v h1) h2 h3)
     (le_refl _)
-
-/-- HOL `SET_STAB_4M8` (MIQMCSN.hl:1539). -/
-theorem SET_STAB_4M8_p32 :
-    {s | ∃ i j, scsDiag 4 i j ∧ s = scsStabDiagV39 scs4M8 i j} =
-    {s | ∃ i j, scsDiag 4 (i % 4) (j % 4) ∧
-      s = scsStabDiagV39 scs4M8 (i % 4) (j % 4)} := by
-  have h4 : (4:ℕ) ≠ 0 := by omega
-  have hk4 : scs4M8.k = 4 := rfl
-  apply Set.ext
-  intro s
-  constructor
-  · rintro ⟨i, j, hd, rfl⟩
-    refine ⟨i % 4, j % 4, ?_, ?_⟩
-    · have h' := (DIAG_MOD 4 i j h4).mpr hd
-      simpa only [Nat.mod_mod] using h'
-    · have he := stabDiag_mod_p32 scs4M8 h4 i j
-      simp only [Nat.mod_mod, hk4] at he ⊢
-      exact he
-  · rintro ⟨i, j, hd, rfl⟩
-    exact ⟨i % 4, j % 4, hd, rfl⟩
-
-/-- HOL `EXPAND_STAB_DIAG_4M8` (MIQMCSN.hl:1543). As `EXPAND_STAB_DIAG_4M7_p32`
-on `scs_4M8`. -/
-theorem EXPAND_STAB_DIAG_4M8_p32 :
-    {s | ∃ i j, j % 4 = (i % 4 + 2) % 4 ∧
-      s = scsStabDiagV39 scs4M8 (i % 4) (j % 4)} =
-    {s | ∃ i, i < 4 ∧ s = scsStabDiagV39 scs4M8 (i + 2) i} := by
-  have h4 : (4:ℕ) ≠ 0 := by omega
-  have hk4 : scs4M8.k = 4 := rfl
-  have hmod := fun i j => stabDiag_mod_p32 scs4M8 h4 i j
-  rw [hk4] at hmod
-  ext x
-  constructor
-  · rintro ⟨i, j, hj, rfl⟩
-    have hzi : i % 4 < 4 := Nat.mod_lt i (by omega)
-    have hzj : j % 4 < 4 := Nat.mod_lt j (by omega)
-    interval_cases i % 4
-    · have hj2 : j % 4 = 2 := by omega
-      refine ⟨2, by omega, ?_⟩
-      rw [hj2, hmod 4 2]
-    · have hj2 : j % 4 = 3 := by omega
-      refine ⟨1, by omega, ?_⟩
-      rw [hj2]
-      exact STAB_SYM scs4M8 1 3
-    · have hj2 : j % 4 = 0 := by omega
-      refine ⟨0, by omega, ?_⟩
-      rw [hj2]
-    · have hj2 : j % 4 = 1 := by omega
-      refine ⟨1, by omega, ?_⟩
-      rw [hj2]
-  · rintro ⟨i, hi, rfl⟩
-    refine ⟨i + 2, i, ?_, ?_⟩
-    · omega
-    · exact hmod (i + 2) i
 
 /-- HOL `SET_EQ_DIAG_STAB_4M8` (MIQMCSN.hl:1550). DISCHARGED as
 `SET_EQ_DIAG_STAB_4M7_p32` on `scs_4M8`. -/
@@ -1991,12 +1608,6 @@ theorem SCS_4M6_STAND_p32 :
     scs4M6'.a 0 1 = 2 * h0 ∧ scs4M6'.a 1 4 = 2 * h0 ∧
     scs4M6'.b 0 1 = cstab := by
   simp [scs4M6', mkUnadornedV39, funlistV39, psort, assocdV39]
-
-/-- HOL `h0_CSTAB_LT_4` (MIQMCSN.hl:1850). -/
-theorem h0_CSTAB_LT_4_p32 :
-    2 < 2 * h0 ∧ cstab < 4 ∧ 2 ≤ 2 * h0 ∧ cstab ≤ 4 ∧ 2 * h0 < 4 ∧
-    2 < 4 ∧ 2 * h0 ≠ 2 := by
-  norm_num [h0, cstab]
 
 /-- HOL `EXTREMAL_SCS_4M6` (MIQMCSN.hl:1855). -/
 theorem EXTREMAL_SCS_4M6_p32 :
@@ -3173,195 +2784,19 @@ theorem SCS_4M8_ARROW_STEP_ONE_p32 :
 
 /-! ## Section 9: diag + half-slice kit (MIQMCSN.hl:3016-3074) -/
 
-/-- HOL `SCS_DIAG_SCS_4M8_02_02` (MIQMCSN.hl:3016). -/
-theorem SCS_DIAG_SCS_4M8_02_02_p32 : scsDiag scs4M8_02.k 0 2 := by
-  unfold scsDiag; decide
-
-/-- HOL `SCS_DIAG_SCS_4M8_02_13` (MIQMCSN.hl:3020). -/
-theorem SCS_DIAG_SCS_4M8_02_13_p32 : scsDiag scs4M8_02.k 1 3 := by
-  unfold scsDiag; decide
-
 /-- HOL `SCS_DIAG_SCS_4M8_13_13` (MIQMCSN.hl:3024). -/
 theorem SCS_DIAG_SCS_4M8_13_13_p32 : scsDiag scs4M8_13.k 1 3 := by
   unfold scsDiag; decide
 
-/-- Diagonal `a`-table value of `scs_4M8_02` (both diagonal classes). -/
-private theorem la32a_diag_4M8_02 (i j : ℕ) (h : scsDiag 4 i j) :
-    scs4M8_02.a i j = cstab := by
-  rcases diag_pair_cases_p33 i j h with ⟨r1, r2⟩ | ⟨r1, r2⟩ | ⟨r1, r2⟩ | ⟨r1, r2⟩
-  all_goals simp [scs4M8_02, mkUnadornedV39, funlistV39, psort, assocdV39, r1, r2, h.1]
-
-/-- Diagonal `a`-table value of `scs_4M8_13` (both diagonal classes). -/
-private theorem la32a_diag_4M8_13 (i j : ℕ) (h : scsDiag 4 i j) :
-    scs4M8_13.a i j = cstab := by
-  rcases diag_pair_cases_p33 i j h with ⟨r1, r2⟩ | ⟨r1, r2⟩ | ⟨r1, r2⟩ | ⟨r1, r2⟩
-  all_goals simp [scs4M8_13, mkUnadornedV39, funlistV39, psort, assocdV39, r1, r2, h.1]
-
-/-- HOL `STAB_4M8_02_SCS` (MIQMCSN.hl:3029). -/
-theorem STAB_4M8_02_SCS_p32 (i j : ℕ) (h : scsDiag scs4M8_02.k i j) :
-    isScsV39 (scsStabDiagV39 scs4M8_02 i j) ∧
-    scsBasicV39 (scsStabDiagV39 scs4M8_02 i j) := by
-  exact STAB_SCS_p33 scs4M8_02 SCS_4M8_02_IS_SCS_p32 SCS_4M8_02_BASIC_p32 K_SCS_4M8_02_p32
-    (fun i' j' hd => by rw [la32a_diag_4M8_02 i' j' hd]) i j
-    (show scsDiag 4 i j from h)
   -- DISCHARGED (k8slice-w1, 2026-11-14): `YRTAFYH_p17` instantiation via
   -- `STAB_SCS_p33`; diagonal `a = cstab` from the 4-class `diag_pair_cases`.
 
-/-- HOL `STAB_4M8_13_SCS` (MIQMCSN.hl:3042). -/
-theorem STAB_4M8_13_SCS_p32 (i j : ℕ) (h : scsDiag scs4M8_13.k i j) :
-    isScsV39 (scsStabDiagV39 scs4M8_13 i j) ∧
-    scsBasicV39 (scsStabDiagV39 scs4M8_13 i j) := by
-  exact STAB_SCS_p33 scs4M8_13 SCS_4M8_13_IS_SCS_p32 SCS_4M8_13_BASIC_p32 K_SCS_4M8_13_p32
-    (fun i' j' hd => by rw [la32a_diag_4M8_13 i' j' hd]) i j
-    (show scsDiag 4 i j from h)
   -- DISCHARGED (k8slice-w1, 2026-11-14): as above, for `scs_4M8_13`.
-
-/-- HOL `BASIC_HALF_SLICE` (MIQMCSN.hl:3054). -/
-theorem BASIC_HALF_SLICE_p32 (s : ScsV39) (p q : ℕ) (d' : ℝ)
-    (h : scsBasicV39 s) : scsBasicV39 (scsHalfSliceV39 s p q d' False) := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ?_⟩
-  intro i j
-  simp only [scsHalfSliceV39]
-  split <;> simp [h.2]
-
-/-- HOL `D_HALF_SLICE1` (MIQMCSN.hl:3059). -/
-theorem D_HALF_SLICE1_p32 (s : ScsV39) (p q : ℕ) (d' : ℝ) (mkj : Prop) :
-    (scsHalfSliceV39 s p q d' mkj).d = d' := rfl
-
-/-- HOL `J_SCS_3T7_OPP_PROP` (MIQMCSN.hl:3062). -/
-theorem J_SCS_3T7_OPP_PROP_p32 (i i1 j : ℕ) :
-    (scsPropEquV39 (scsOppV39 scs3T7) i).J i1 j = False := rfl
-
-/-- HOL `J_SCS_3T7_OPP` (MIQMCSN.hl:3068). -/
-theorem J_SCS_3T7_OPP_p32 (i1 j : ℕ) :
-    (scsOppV39 scs3T7).J i1 j = False := rfl
 
 /-! ## Section 10: the 3T7 chain and MIQMCSN (MIQMCSN.hl:3075-3469) -/
 
 /-! ### k8slice-w1 substrate: 4M8 half-slice table records (`SLICE_02`/`SLICE_13`) -/
 
-private theorem la32slice02M8_cA (i j : ℕ) :
-    (scsHalfSliceV39 scs4M8_02 0 2 0.2565 False).a i j
-      = (scsPropEquV39 (scsOppV39 scs3T7) 2).a i j := by
-  simp only [scsHalfSliceV39, scs4M8_02, mkUnadornedV39, scsPropEquV39, scsOppV39,
-    peropp2, Nat.reduceMod, Nat.reduceSub, Nat.reduceAdd, scs3T7]
-  have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
-  have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
-  rw [Nat.add_mod 2 i 3, Nat.add_mod 2 j 3]
-  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
-  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
-  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
-    simp only [h, h'] <;>
-    simp [funlistV39, psort, assocdV39, la32set02, la32set02s]
-
-private theorem la32slice02M8_cB (i j : ℕ) :
-    (scsHalfSliceV39 scs4M8_02 0 2 0.2565 False).b i j
-      = (scsPropEquV39 (scsOppV39 scs3T7) 2).b i j := by
-  simp only [scsHalfSliceV39, scs4M8_02, mkUnadornedV39, scsPropEquV39, scsOppV39,
-    peropp2, Nat.reduceMod, Nat.reduceSub, Nat.reduceAdd, scs3T7]
-  have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
-  have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
-  rw [Nat.add_mod 2 i 3, Nat.add_mod 2 j 3]
-  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
-  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
-  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
-    simp only [h, h'] <;>
-    simp [funlistV39, psort, assocdV39, la32set02, la32set02s] <;>
-    norm_num [h0, cstab]
-
-private theorem la32slice02M8_cAhi (i j : ℕ) :
-    (scsHalfSliceV39 scs4M8_02 2 0 0.2565 False).a i j
-      = (scsPropEquV39 (scsOppV39 scs3T7) 2).a i j := by
-  simp only [scsHalfSliceV39, scs4M8_02, mkUnadornedV39, scsPropEquV39, scsOppV39,
-    peropp2, Nat.reduceMod, Nat.reduceSub, Nat.reduceAdd, scs3T7]
-  have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
-  have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
-  rw [Nat.add_mod 2 i 3, Nat.add_mod 2 j 3]
-  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
-  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
-  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
-    simp only [h, h'] <;>
-    simp [funlistV39, psort, assocdV39, la32set02, la32set02s] <;>
-    norm_num [h0, cstab]
-
-private theorem la32slice02M8_cBhi (i j : ℕ) :
-    (scsHalfSliceV39 scs4M8_02 2 0 0.2565 False).b i j
-      = (scsPropEquV39 (scsOppV39 scs3T7) 2).b i j := by
-  simp only [scsHalfSliceV39, scs4M8_02, mkUnadornedV39, scsPropEquV39, scsOppV39,
-    peropp2, Nat.reduceMod, Nat.reduceSub, Nat.reduceAdd, scs3T7]
-  have hi3 : i % 3 < 3 := Nat.mod_lt i (by omega)
-  have hj3 : j % 3 < 3 := Nat.mod_lt j (by omega)
-  rw [Nat.add_mod 2 i 3, Nat.add_mod 2 j 3]
-  have hc : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2 := by omega
-  have hd : j % 3 = 0 ∨ j % 3 = 1 ∨ j % 3 = 2 := by omega
-  rcases hc with h | h | h <;> rcases hd with h' | h' | h' <;>
-    simp only [h, h'] <;>
-    simp [funlistV39, psort, assocdV39, la32set02, la32set02s] <;>
-    norm_num [h0, cstab]
-
-private theorem la32slice02M8_half_lo :
-    scsHalfSliceV39 scs4M8_02 0 2 0.2565 False
-      = scsPropEquV39 (scsOppV39 scs3T7) 2 := by
-  simp only [scsHalfSliceV39, scs4M8_02, mkUnadornedV39, scsPropEquV39, scsOppV39,
-    peropp2, Nat.reduceMod, Nat.reduceSub, Nat.reduceAdd, scs3T7]
-  rw [ScsV39.mk.injEq]
-  refine ⟨rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · funext i j; exact la32slice02M8_cA i j
-  · funext i j; exact la32slice02M8_cA i j
-  · funext i j; exact la32slice02M8_cB i j
-  · funext i j; exact la32slice02M8_cB i j
-  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
-  · rfl
-  · rfl
-  · rfl
-
-private theorem la32slice02M8_half_hi :
-    scsHalfSliceV39 scs4M8_02 2 0 0.2565 False
-      = scsPropEquV39 (scsOppV39 scs3T7) 2 := by
-  simp only [scsHalfSliceV39, scs4M8_02, mkUnadornedV39, scsPropEquV39, scsOppV39,
-    peropp2, Nat.reduceMod, Nat.reduceSub, Nat.reduceAdd, scs3T7]
-  rw [ScsV39.mk.injEq]
-  refine ⟨rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · funext i j; exact la32slice02M8_cAhi i j
-  · funext i j; exact la32slice02M8_cAhi i j
-  · funext i j; exact la32slice02M8_cBhi i j
-  · funext i j; exact la32slice02M8_cBhi i j
-  · funext i j; by_cases h : ({i % 3, j % 3} : Set ℕ) = {0, 2} <;> simp [h]
-  · rfl
-  · rfl
-  · rfl
-
-/-- HOL `SCS_4M8_02_SLICE_02` (MIQMCSN.hl:3075). -/
-theorem SCS_4M8_02_SLICE_02_p32 :
-    scsArrowV39 {scs4M8_02} {scsPropEquV39 (scsOppV39 scs3T7) 2} := by
-  have mkjF : (scsPropEquV39 (scsOppV39 scs3T7) 2).J 0
-      ((scsPropEquV39 (scsOppV39 scs3T7) 2).k - 1) = False := rfl
-  have hsl : isScsSliceV39 scs4M8_02
-      (scsPropEquV39 (scsOppV39 scs3T7) 2)
-      (scsPropEquV39 (scsOppV39 scs3T7) 2) 0 2 := by
-    simp only [isScsSliceV39]
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · simp only [scsSliceV39, Prod.mk.injEq, mkjF]
-      exact ⟨la32slice02M8_half_lo.symm, la32slice02M8_half_hi.symm⟩
-    · show (0.2565 : ℝ) < 0.9
-      norm_num
-    · show (0.2565 : ℝ) < 0.9
-      norm_num
-    · show (0.513 : ℝ) ≤ 0.2565 + 0.2565
-      norm_num
-    · show (3.62 : ℝ) < 4
-      norm_num
-    · left
-      rfl
-    · rw [mkjF]
-      exact fun hc => False.elim hc
-  have h := LKGRQUI_p27 scs4M8_02 (scsPropEquV39 (scsOppV39 scs3T7) 2)
-    (scsPropEquV39 (scsOppV39 scs3T7) 2) 0 2 0.2565 0.2565 False
-    SCS_4M8_02_IS_SCS_p32 SCS_DIAG_SCS_4M8_02_02_p32 hsl
-  rw [show ({scsPropEquV39 (scsOppV39 scs3T7) 2} : Set ScsV39)
-      = {scsPropEquV39 (scsOppV39 scs3T7) 2, scsPropEquV39 (scsOppV39 scs3T7) 2}
-      from by ext x; simp]
-  exact h
   -- DISCHARGED (k8slice-w1, 2026-11-14): `LKGRQUI_p27` at (p, q) = (0, 2)
   -- with both halves folded to `pe (opp scs_3T7) 2` (identical targets, so
   -- the HOL `{t} ↦ {t, t}` duplication collapses the pair arrow).
@@ -3522,30 +2957,10 @@ theorem SCS_4M8_13_ARROW_3T7_p32 :
   -- then `YXIONXL3` at shift `2` collapsed back to `scs_3T7` by `PRO_EQU_ID1`
   -- (`3 - 1 MOD 3 = 2`, the HOL `ARITH_RULE` slot).
 
-/-- HOL `K_SCS_OPP_3T7` (MIQMCSN.hl:3346). -/
-theorem K_SCS_OPP_3T7_p32 : (scsOppV39 scs3T7).k = 3 := rfl
-
-/-- HOL `SCS_3T7_OPP_IS_SCS` (MIQMCSN.hl:3350). -/
-theorem SCS_3T7_OPP_IS_SCS_p32 : isScsV39 (scsOppV39 scs3T7) :=
-  OPP_IS_SCS_p33 scs3T7 SCS_3T7_IS_SCS_p32
   -- DISCHARGED (k8-arrow-w1, 2026-11-14): HOL applies the generic
   -- `OPP_IS_SCS` to `scs_3T7`; no mod-3 table sweep is needed (the `peropp`
   -- transport is the LA33 `OPP_IS_SCS_p33` kit).
 
-/-- HOL `SCS_4M8_13_ARROW_3T7_OPP` (MIQMCSN.hl:3357). -/
-theorem SCS_4M8_13_ARROW_3T7_OPP_p32 :
-    scsArrowV39 {scs4M8_02} {scsOppV39 scs3T7} := by
-  have hopp : isScsV39 (scsOppV39 scs3T7) := SCS_3T7_OPP_IS_SCS_p32
-  have hm2 : isScsV39 (scsPropEquV39 (scsOppV39 scs3T7) 2) :=
-    PROP_EQU_IS_SCS_p33 (s := scsOppV39 scs3T7) rfl hopp 2
-  have hid : scsPropEquV39 (scsPropEquV39 (scsOppV39 scs3T7) 2) 1
-      = scsOppV39 scs3T7 :=
-    (PRO_EQU_ID1_p33 (s := scsOppV39 scs3T7) (k := 3) rfl hopp 2).symm
-  have h2 : scsArrowV39 {scsPropEquV39 (scsOppV39 scs3T7) 2}
-      {scsOppV39 scs3T7} := by
-    have h3 := YXIONXL3_p33 (scsPropEquV39 (scsOppV39 scs3T7) 2) 1 hm2
-    rwa [hid] at h3
-  exact FZIOTEF_TRANS _ _ _ SCS_4M8_02_SLICE_02_p32 h2
   -- DISCHARGED (k8-arrow-w1, 2026-11-14): HOL chain `FZIOTEF_TRANS` via
   -- `{scs_prop_equ_v39 (scs_opp_v39 scs_3T7) 2}` — `SCS_4M8_02_SLICE_02`
   -- into that set, then `YXIONXL3` at shift `1` collapsed back to

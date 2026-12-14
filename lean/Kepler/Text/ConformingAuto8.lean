@@ -1,67 +1,6 @@
 /-
-Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 8
-(Conforming.hl:1719-2099).
-
-Source: `reference/flyspeck/text_formalization/fan/Conforming.hl`
-(Flyspeck book formalization, Hoang Le Truong, 2010); persistent copies
-`lean/scripts/conforming.hl` and
-`/dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl`.
-
-Coverage (batch 8, Conforming.hl:1719-2099):
-- `SUM_CARD_FACE_NODE_DART_FAN` (1719)
-- `nonconformin_fan_imp_n_fan_ge0` (1806)
-- `nonconformin_fan_imp_exist_face_gt_3` (1819)
-- `exists_face_in_face_set` (1843)
-- `identity_face_in_face_set` (1857)
-- `condition_f1_eq_fan` (1868)
-- `nonconformin_fan_imp_exist_3point_in_face` (1880)
-- `condition_aff_gt_subset_yfan` (2009)
-- `segment_subset_aff_gt_union` (2031)
-- `SEGMENT_CONNECTED` (2094)
-
-Porting method: skeleton (frozen statements + per-theorem HOL docstrings);
-proofs to be filled by the auto_loop/big-pickle harness. Every proof is a
-bare `sorry`.
-
-Encoding notes (gaps / closest existing encodings):
-- HOL `real^3` ↔ `V3 = EuclideanSpace ℝ (Fin 3)` (Kepler/Geom/Azim.lean:33).
-- HOL `FAN(x,V,E)` ↔ `FAN x V E` (Kepler/Text/Fan.lean:56); HOL
-  `CARD (set_of_edge v V E) > 1` ↔ `1 < (setOfEdge v V E).ncard`
-  (repo convention, cf. Kepler/Text/PlanarityDarts.lean:94).
-- HOL `hypermap1_of_fanx (x,V,E)` is NOT ported; as in
-  Kepler/Text/PlanarityComponent.lean:37-48, `face_set
-  (hypermap1_of_fanx (x,V,E))` is encoded as
-  `(hypermapOfFan x V E hfan).faceSet`, `node_set` as
-  `(hypermapOfFan x V E hfan).nodeSet`, `dart` (the dart set) as
-  `(hypermapOfFan x V E hfan).darts` (a `Finset`), and `face
-  (hypermap1_of_fanx (x,V,E)) f` as `(hypermapOfFan x V E hfan).face f`,
-  with pair darts `V3 × V3`. Because `hypermapOfFan` requires an explicit
-  `hfan : FAN x V E` witness (HOL's `hypermap_of_fan` is total), every
-  face/node-set theorem below carries an extra explicit `(hfan : FAN x V E)`
-  argument; this is the only deviation from the HOL signatures. In
-  particular `exists_face_in_face_set`/`identity_face_in_face_set` (whose
-  HOL statements have no `FAN` hypothesis) acquire this argument as well.
-- HOL quadruple darts `real^3#real^3#real^3#real^3` are encoded as pair
-  darts `V3 × V3` (Kepler/Text/PlanarityComponent.lean:37-48); `pr2 y`/
-  `pr3 y` ↦ `y.1`/`y.2`; HOL `f1_fan` ↔ `f1Fan` (ConformingDefs.lean:87);
-  HOL `sigma_fan` ↔ `sigmaFan` (Fan.lean:67); HOL `fan80` ↔ `fan80`
-  (Fan.lean:227); HOL `N_FAN` ↔ `nFan` (ConformingDefs.lean:204).
-- HOL `conforming_fan (x,V,E)` ↔ `conformingFan x V E hfan`
-  (ConformingDefs.lean:184); HOL `CARD f` ↔ `f.ncard` (`f` a set), HOL
-  `CARD (dart H)` ↔ `H.darts.card`.
-- HOL `aff_gt` ↔ `affGt` (Kepler/Geom/Aff.lean:39); HOL `yfan`/`xfan` ↔
-  `yfan`/`xfan` (Kepler/Text/Fan.lean:158/154); HOL `coplanar` ↔
-  `Coplanar` (Kepler/Geom/Coplanar.lean:23); HOL `segment [a,b]` ↔
-  `segment ℝ a b` (Mathlib closed segment, cf. PlanarityAuto7.lean:34).
-- HOL `sum (f) g` (set sum) ↔ `∑ᶠ y ∈ f, g y` (finsum); HOL `&2 * ...`
-  ↔ `2 * ...`, `&4` ↔ `4`.
-- HOL `connected(segment [a,b])` ↔ `IsConnected (segment ℝ a b)`
-  (Mathlib/Topology/Connected/Basic.lean:55).
-- None of the ten statements is already available as a named Mathlib
-  theorem (the only Mathlib-general one, `SEGMENT_CONNECTED`, is not
-  packaged in Mathlib; its ingredients `convex_segment` +
-  `Convex.isConnected` are). All others mention the repo-specific
-  `FAN`/`hypermapOfFan`/`affGt`/`yfan` vocabulary, so nothing is skipped.
+  Port of the HOL Light Flyspeck `Conforming.hl` top-level theorems, batch 8
+  HOL provenance: /dev/shm/kepler-ref/flyspeck/text_formalization/fan/Conforming.hl, Conforming.hl, lean/scripts/conforming.hl, reference/flyspeck/text_formalization/fan/Conforming.hl
 -/
 
 import Kepler.Text.PlanarityAuto16
@@ -323,37 +262,6 @@ theorem nonconformin_fan_imp_exist_face_gt_3 {x : V3} {V : Set V3}
     exact (NSUM_EQ_0_IFF
       (Hypermap.faceSet_finite (hypermapOfFan x V E hfan))).mpr hzero
   omega
-
-/-- HOL Conforming.hl :1843-1855 `exists_face_in_face_set`
-
-HOL 原文：
-```
-!x:real^3 (V:real^3->bool) (E:(real^3->bool)->bool) ds.
- ds IN face_set(hypermap1_of_fanx (x,V,E))
-==> ?f1. f1 IN ds
-```
-
-编码说明：`face_set` ↔ `H.faceSet`。HOL 陈述无 `FAN` 前提，但本仓库
-`hypermapOfFan` 需要显式 `hfan : FAN x V E`，故补此参数（唯一偏差）。
-
-证明思路：由 `Hypermap.face_representation` 把 `ds ∈ H.faceSet` 化为
-`∃ x ∈ H.darts, ds = H.face x`；`H.face x = orbitMap H.faceMap x` 含
-`x`（`mem_orbitMap_self`，对应 HOL 取 `POWER 0`），取 `f1 = x` 即得。
-
-候选已有引理：
-- `Hypermap.face_representation`（Kepler/Text/Hypermap.lean:2794）
-- `Hypermap.orbitMap`（Kepler/Text/Hypermap.lean:708）、
-  `Hypermap.mem_orbitMap_self`（同:713）
-- `Hypermap.setOfOrbits`（Kepler/Text/Hypermap.lean:981）、
-  `Hypermap.PermutesOn.mem_iff_orbitMap_mem_setOfOrbits`（同:2756）
-- 缺口：无 -/
-theorem exists_face_in_face_set {x : V3} {V : Set V3} {E : Set (Set V3)}
-    {ds : Set (V3 × V3)}
-    (hfan : FAN x V E)
-    (hds : ds ∈ (hypermapOfFan x V E hfan).faceSet) :
-    ∃ f1, f1 ∈ ds := by
-  obtain ⟨d, _hd, rfl⟩ := (hypermapOfFan x V E hfan).face_representation hds
-  exact ⟨d, mem_orbitMap_self _ d⟩
 
 /-- HOL Conforming.hl :1857-1866 `identity_face_in_face_set`
 
@@ -711,32 +619,5 @@ theorem segment_subset_aff_gt_union {x y z v u w : V3}
       rw [hfac, hsumy, hsumz, mul_one, mul_one, hab]
     · rw [← hp_eq, hy_eq, hz_eq]
       module
-
-/-- HOL Conforming.hl :2094-2099 `SEGMENT_CONNECTED`
-
-HOL 原文：
-```
-!a b. connected(segment [a,b])
-```
-
-编码说明：HOL `connected s` ↔ Mathlib `IsConnected s`
-（Mathlib/Topology/Connected/Basic.lean:55）；`segment [a,b]` ↔
-`segment ℝ a b`。
-
-证明思路：`segment ℝ a b` 凸（`convex_segment`），且非空
-（`left_mem_segment`/`right_mem_segment`），由 `Convex.isConnected` 得
-`IsConnected (segment ℝ a b)`。HOL 用 `CONVEX_CONNECTED` +
-`SEGMENT_CONVEX_HULL` + `CONVEX_CONVEX_HULL`。
-
-候选已有引理：
-- `convex_segment`（Mathlib/Analysis/Convex/Basic.lean:164）
-- `Convex.isConnected`（Mathlib/Analysis/Convex/PathConnected.lean:88）
-- `left_mem_segment`（Mathlib/Analysis/Convex/Segment.lean:105）、
-  `right_mem_segment`（同:108）
-- `IsConnected`（Mathlib/Topology/Connected/Basic.lean:55）
-- 缺口：Mathlib 无与 HOL `SEGMENT_CONNECTED` 同名/同形的整句引理
-  （本陈述为 Mathlib-general，但未预打包），故保留 -/
-theorem SEGMENT_CONNECTED (a b : V3) : IsConnected (segment ℝ a b) := by
-  exact (convex_segment a b).isConnected ⟨a, left_mem_segment ℝ a b⟩
 
 end Kepler.Text

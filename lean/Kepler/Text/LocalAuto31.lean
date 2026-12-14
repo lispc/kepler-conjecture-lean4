@@ -1,70 +1,6 @@
 /-
-LocalAuto31 — the `ww_defor` deformation lane: `scripts/local/ODXLSTC.hl`
-(3689 ln, 1 def + 55 theorems, "remaining conclusions from appendix to
-Local Fan chapter", Hoang Le Truong 2012).  The file builds the pointwise
-deformation `ww_defor w v t = if v = w then (1-t) % w else v` (a shrink of
-the single vertex `w` along itself) and proves:
-
-  * the epsilon-distance kit: for every strict a-distance/b-distance margin
-    at `w l` there is a uniform `t`-window in which the deformed realisation
-    keeps the margin (`DEFORMATION_DIST_LE_*`, both the `3 < k` and `3 <= k`
-    series, plus the Skolem/min combined `_COM` forms);
-  * the dart-image kit: `IMAGE (ww_defor w1 ..) FF` membership characterised
-    dart-by-dart (`WW_DEFOR_FF*`), so the `rho_node1`/`ivs` choices transfer
-    (`WW_DEFOR_rho_node1`, `WW_DEFOR_APHA`, `*_RHO_NODE*`);
-  * the affine-hull and `rho_fun` monotonicity facts feeding the giants
-    (`WW_DEFOR_AFFINE_HULL`, `rho_fun_decreasing`);
-  * the registry conclusions `MHAEYJN_concl`/`ZLZTHIC_concl`/`LEMMA1_concl`/
-    `ODXLSTCv2_concl`/`TAUSTAR_WW_DEFOR_concl` and their wrappers
-    `WW_DEFORMATION_CONVEX_LOCAL_FAN`, `TAUSTAR_WW_DEFOR`, `ODXLSTCv2`
-    (skeleton).
-
-Encoding:
-- HOL `real^3` <-> `V3` (Kepler.Geom); `dist(w,v)` <-> `dist w v`;
-  `(&1 - t) % w` <-> `(1 - t) • w`; `vec 0` <-> `(0 : V3)`; `SUC i` <-> `i + 1`.
-- HOL `ww_defor` <-> `wwDefor_p31` (camelCase, `_p31` suffix: LocalAuto28-33
-  are same-wave lanes and are NOT imported).
-- Toolkit defs (`is_scs_v39`, `MMs_v39`, `BBs_v39`, `dsv_v39`, `taustar_v39`,
-  `scs_diag`, `periodic`) are already ported in `Kepler.Text.LocalAuto1`;
-  record accessors `scs_k_v39 s` <-> `s.k`, `scs_a_v39 s l i` <-> `s.a l i`,
-  `scs_b_v39` <-> `s.b`, `scs_J_v39 s l i` <-> `s.J l i`.
-- Local-fan kit (`local_fan`, `convex_local_fan`, `generic`, `lunar`,
-  `rho_node1`, `interior_angle1`, `deformation`) from LocalAuto1 (`LocalFan`
-  is the registry stub there; the `local_fan`-conditioned statements keep the
-  hypothesis for signature fidelity — see NEEDS markers).
-- `ball_annulus` <-> `ballAnnulus` (PackingAuto2: `closedBall 0 (2*h0) \
-  ball 0 2`); `real_interval (a,b)` <-> `Icc a b`; `t IN real_interval
-  (--e,e)` written `t ∈ Icc (-e) e`.
-- `IMAGE (\uv. f (FST uv) t, f (SND uv) t) FF` <-> `(fun uv => ...) '' FF`;
-  `(@w. P w)` <-> `Classical.epsilon (fun w => P w)`.
-- `#1.26` <-> `h0` (PackingAuto2); `rho_fun` from LocalAuto1.
-   - DISCHARGES: proved items are mechanical (norm/triangle epsilon arithmetic,
-   set/image bookkeeping, epsilon-congruence, periodicity folding, finite
-   minima over `Finset.range k`). The 2026-09-18 pass filled the four
-   `DEFORMATION_DIST_LE_BLL_EDGE*` (via an in-file `CLOSER_POINTS_LEMMA`
-   shim), `CARD_V_EQ_SCS_K1` (via an in-file `VV_INJ_p31` shim — the twin
-   `VV_INJ_p35` is proved but LocalAuto35's transitive `Polytope` chain
-   would drag the `atn2` clash into this branch), and `DSV_WW_DEFOR_EQ`
-   (J-row emptyness + `VV_INJ_p31` + `setSum` congruence). The
-   2026-09-19 pass filled `CARD_FF_EQ_WW_DEFORMATION` (shim: both dart
-   ranges counted to `k` by the in-file `dartRange_ncard_p31` core —
-   `VV_INJ_p31` injectivity for the original family, dart-by-dart
-   residue case analysis for the deformed one; the HOL route's
-   `LOFA_IMP_CARD_FF_V_EQ` local-fan kit is unavailable). Still `sorry`,
-   all blocked by the *same* root cause: `LocalFan V E FF` is the stub
-   `fun _ _ _ => True` (LocalAuto1.lean:138), so local-fan-conditioned
-   hypotheses carry no structure, and the azim scale invariance
-   `AZIM_SPECIAL_SCALE`/`AZIM_SCALE_ALL` is not ported (see NEEDS markers).
-
-   ERRATUM (2026-11-03, scsgeneric-w5cC probe): every "root blocker:
-   `LocalFan` stub (`True`, LocalAuto1.lean:138)" NEEDS marker below is
-   OBSOLETE — `LocalFan` has been the real encoding since the lf-alpha
-   wave (LocalAuto1.lean:161: FAN witness + `hypermapOfFan` dart orbit +
-   `Dih2k` + 2-regularity `(ee u E).ncard = 2`), and the azim scale
-   invariance is ported as `w5cC_azim_scale` (Section 8 head).  The import
-   closure of this file reaches LocalAuto5/9/12/23/35 and AzimBridge, so
-   the LA5 fan-rho kit, `JKQEWGV2_p23` (standard-three) and
-   `SUM_AZIM_EQ_ANGLE_LE4_p35` are directly citable without new imports.
+  LocalAuto31 — the `ww_defor` deformation lane: `scripts/local/ODXLSTC.hl`
+  HOL provenance: scripts/local/ODXLSTC.hl
 -/
 
 import Kepler.Text.LocalAuto21
@@ -107,12 +43,6 @@ theorem wwDefor_apply_p31 (w v : V3) (t : ℝ) :
     wwDefor_p31 w v t = if v = w then (1 - t) • w else v := by
   unfold wwDefor_p31
   by_cases h : v = w <;> simp [h]
-
-/-- HOL `FUN_WW_DEFOR` (ODXLSTC.hl:87). -/
-theorem FUN_WW_DEFOR_p31 (w v : V3) :
-    wwDefor_p31 w v = fun t => if v = w then (1 - t) • w else v := by
-  funext t
-  exact wwDefor_apply_p31 w v t
 
 /-- HOL `WW_DEFOR_0_ID` (ODXLSTC.hl:1032): at `t = 0` nothing moves. -/
 theorem WW_DEFOR_0_ID_p31 (v w : V3) : wwDefor_p31 v w 0 = w := by
@@ -267,10 +197,6 @@ theorem isScsV39_periodic2_a_p31 (s : ScsV39) (h : isScsV39 s) : Periodic2 s.a s
 /-- The `Periodic2 s.b s.k` conjunct of `is_scs_v39`. -/
 theorem isScsV39_periodic2_b_p31 (s : ScsV39) (h : isScsV39 s) : Periodic2 s.b s.k :=
   h.2.2.2.2.2.2.2.2.2.2.1
-
-/-- The `s.a i j = s.a j i` conjunct of `is_scs_v39`. -/
-theorem isScsV39_symm_a_p31 (s : ScsV39) (h : isScsV39 s) : ∀ i j, s.a i j = s.a j i :=
-  fun i j => (h.2.2.2.2.2.2.2.2.2.2.2.2.1 i j).1
 
 /-- Annulus membership of a `MMs_v39` realisation. -/
 theorem MMsV39_annulus_p31 {s : ScsV39} {w : ℕ → V3} (h : w ∈ MMsV39 s) :
@@ -435,74 +361,6 @@ theorem DEFORMATION_DIST_LE_BLL_p31 (s : ScsV39) (k l : ℕ) (w : ℕ → V3)
 
 /-! ## Section 3: the scs epsilon-distance kit (3 <= k series) -/
 
-/-- HOL `DEFORMATION_DIST_LE_ALL_LE3` (ODXLSTC.hl:3087). -/
-theorem DEFORMATION_DIST_LE_ALL_LE3_p31 (s : ScsV39) (k l : ℕ) (w : ℕ → V3)
-    (_his : isScsV39 s) (_hmm : w ∈ MMsV39 s) (_hk : s.k = k) (_hk3 : 3 ≤ k)
-    (hA : ∀ i, ¬(i % k = l % k) → s.a l i < dist (w l) (w i)) :
-    ∀ i, ¬(i % k = l % k) → ∃ e : ℝ, 0 < e ∧ ∀ t, 0 < t → t < e →
-      s.a l i < dist ((1 - t) • w l) (w i) :=
-  fun i hmod => DEFORMATION_DIST_LE_A_p31 (w l) (w i) (s.a l i) (hA i hmod)
-
-/-- HOL `DEFORMATION_DIST_LE_ALL_COM_LE3` (ODXLSTC.hl:3103). -/
-theorem DEFORMATION_DIST_LE_ALL_COM_LE3_p31 (s : ScsV39) (k l : ℕ) (w : ℕ → V3)
-    (his : isScsV39 s) (hmm : w ∈ MMsV39 s) (hk : s.k = k) (hk3 : 3 ≤ k)
-    (hA : ∀ i, ¬(i % k = l % k) → s.a l i < dist (w l) (w i)) :
-    ∃ e : ℝ, 0 < e ∧ ∀ t i, 0 < t → t < e → ¬(i % k = l % k) →
-      s.a l i < dist ((1 - t) • w l) (w i) := by
-  have hkpos : k ≠ 0 := by omega
-  have hpa := isScsV39_periodic2_a_p31 s his
-  have hwper : Periodic w s.k := MMsV39_periodic_p31 hmm
-  choose! e he using DEFORMATION_DIST_LE_ALL_LE3_p31 s k l w his hmm hk hk3 hA
-  set S : Finset ℕ := Finset.filter (fun i => i % k ≠ l % k) (Finset.range k) with hSdef
-  have hne : S.Nonempty := by
-    by_cases h0 : l % k = 0
-    · refine ⟨1, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), ?_⟩⟩
-      rw [h0, Nat.mod_eq_of_lt (by omega : (1:ℕ) < k)]
-      exact fun hh => absurd hh (by decide)
-    · refine ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), ?_⟩⟩
-      rw [Nat.zero_mod]
-      exact fun hh => h0 hh.symm
-  have himg : (S.image e).Nonempty := by
-    obtain ⟨j, hj⟩ := hne
-    exact ⟨e j, Finset.mem_image.mpr ⟨j, hj, rfl⟩⟩
-  refine ⟨(S.image e).min' himg, ?_, ?_⟩
-  · obtain ⟨j, hj, hjE⟩ := Finset.mem_image.mp (Finset.min'_mem _ himg)
-    rw [hSdef, Finset.mem_filter, Finset.mem_range] at hj
-    rw [← hjE]
-    exact (he j hj.2).1
-  · intro t i ht hte hmod
-    have hmodik : (i % k) % k ≠ l % k := by
-      rw [Nat.mod_mod]; exact hmod
-    have hik : i % k ∈ S := by
-      rw [hSdef, Finset.mem_filter, Finset.mem_range]
-      exact ⟨Nat.mod_lt i (by omega), hmodik⟩
-    have hmemik : e (i % k) ∈ S.image e :=
-      Finset.mem_image.mpr ⟨i % k, hik, rfl⟩
-    have hmin : (S.image e).min' himg ≤ e (i % k) := Finset.min'_le _ _ hmemik
-    obtain ⟨hep, hew⟩ := he (i % k) hmodik
-    have key := hew t ht (by have := hmin; linarith)
-    have hsai : s.a l (i % k) = s.a l i := by
-      rw [← hk]; exact periodic_mod_p18 (fun j => (hpa l j).2) i
-    have hwi : w (i % k) = w i := by
-      rw [← hk]; exact periodic_mod_p18 hwper i
-    rwa [hsai, hwi] at key
-
-/-- HOL `DEFORMATION_DIST_LE_BLL_LE3` (ODXLSTC.hl:3198). -/
-theorem DEFORMATION_DIST_LE_BLL_LE3_p31 (s : ScsV39) (k l : ℕ) (w : ℕ → V3)
-    (_his : isScsV39 s) (hmm : w ∈ MMsV39 s) (_hk : s.k = k) (_hk3 : 3 ≤ k)
-    (hdiag : ∀ i, scsDiag k l i → 4 * h0 < s.b l i) :
-    ∀ i, scsDiag k l i → ∃ e : ℝ, 0 < e ∧ ∀ t, 0 < t → t < e →
-      dist ((1 - t) • w l) (w i) < s.b l i := by
-  intro i hdg
-  have h4 := hdiag i hdg
-  obtain ⟨hlm1, -⟩ := ballAnnulus_norm_p31 (MMsV39_annulus_p31 hmm (Set.mem_range_self l))
-  obtain ⟨him1, -⟩ := ballAnnulus_norm_p31 (MMsV39_annulus_p31 hmm (Set.mem_range_self i))
-  have hd : dist (w l) (w i) < s.b l i := by
-    have ht := dist_triangle (w l) 0 (w i)
-    rw [dist_zero_right, dist_zero_left] at ht
-    linarith
-  exact DEFORMATION_DIST_LE_B_p31 (w l) (w i) (s.b l i) hd
-
 /-! ## Section 4: the edge cases and the combined b-window -/
 
 /-- Shared core of HOL `DEFORMATION_DIST_LE_BLL_EDGE{,2}` (ODXLSTC.hl:457,
@@ -662,82 +520,6 @@ theorem DEFORMATION_DIST_LE_BLL_COM_p31 (s : ScsV39) (k l : ℕ) (w : ℕ → V3
 
 /-! ## Section 5: edge cases and the combined b-window (3 <= k series) -/
 
-/-- HOL `DEFORMATION_DIST_LE_BLL_EDGE_LE3` (ODXLSTC.hl:3267): the 3 <= k
-variant of the successor-edge case. -/
-theorem DEFORMATION_DIST_LE_BLL_EDGE_LE3_p31 (s : ScsV39) (k l : ℕ) (w : ℕ → V3)
-    (his : isScsV39 s) (hmm : w ∈ MMsV39 s) (hk : s.k = k) (hk3 : 3 ≤ k) :
-    ∀ i, l % k = (i + 1) % k → ∃ e : ℝ, 0 < e ∧ ∀ t, 0 < t → t < e →
-      dist ((1 - t) • w l) (w i) < s.b l i :=
-  fun i h => distEdge_p31 s k l i w (by have := hk3; omega) hk his hmm (Or.inl h)
-
-/-- HOL `DEFORMATION_DIST_LE_BLL_EDGE2_LE3` (ODXLSTC.hl:3408): the 3 <= k
-variant of the predecessor-edge case. -/
-theorem DEFORMATION_DIST_LE_BLL_EDGE2_LE3_p31 (s : ScsV39) (k l : ℕ) (w : ℕ → V3)
-    (his : isScsV39 s) (hmm : w ∈ MMsV39 s) (hk : s.k = k) (hk3 : 3 ≤ k) :
-    ∀ i, i % k = (l + 1) % k → ∃ e : ℝ, 0 < e ∧ ∀ t, 0 < t → t < e →
-      dist ((1 - t) • w l) (w i) < s.b l i :=
-  fun i h => distEdge_p31 s k l i w (by have := hk3; omega) hk his hmm (Or.inr h)
-
-/-- HOL `DEFORMATION_DIST_LE_BLL_PRIME_LE3` (ODXLSTC.hl:3549). -/
-theorem DEFORMATION_DIST_LE_BLL_PRIME_LE3_p31 (s : ScsV39) (k l : ℕ) (w : ℕ → V3)
-    (his : isScsV39 s) (hmm : w ∈ MMsV39 s) (hk : s.k = k) (hk3 : 3 ≤ k)
-    (hdiag : ∀ i, scsDiag k l i → 4 * h0 < s.b l i) :
-    ∀ i, ¬(i % k = l % k) → ∃ e : ℝ, 0 < e ∧ ∀ t, 0 < t → t < e →
-      dist ((1 - t) • w l) (w i) < s.b l i := by
-  intro i hmod
-  by_cases hl : l % k = (i + 1) % k
-  · exact DEFORMATION_DIST_LE_BLL_EDGE_LE3_p31 s k l w his hmm hk hk3 i hl
-  by_cases h2 : i % k = (l + 1) % k
-  · exact DEFORMATION_DIST_LE_BLL_EDGE2_LE3_p31 s k l w his hmm hk hk3 i h2
-  · refine DEFORMATION_DIST_LE_BLL_LE3_p31 s k l w his hmm hk hk3 hdiag i ⟨?_, ?_, ?_⟩
-    · exact fun hh => hmod hh.symm
-    · exact fun hh => h2 hh.symm
-    · exact hl
-
-/-- HOL `DEFORMATION_DIST_LE_BLL_COM_LE3` (ODXLSTC.hl:3581). -/
-theorem DEFORMATION_DIST_LE_BLL_COM_LE3_p31 (s : ScsV39) (k l : ℕ) (w : ℕ → V3)
-    (his : isScsV39 s) (hmm : w ∈ MMsV39 s) (hk : s.k = k) (hk3 : 3 ≤ k)
-    (hdiag : ∀ i, scsDiag k l i → 4 * h0 < s.b l i) :
-    ∃ e : ℝ, 0 < e ∧ ∀ t i, 0 < t → t < e → ¬(i % k = l % k) →
-      dist ((1 - t) • w l) (w i) < s.b l i := by
-  have hkpos : k ≠ 0 := by omega
-  have hpb := isScsV39_periodic2_b_p31 s his
-  have hwper : Periodic w s.k := MMsV39_periodic_p31 hmm
-  choose! e he using DEFORMATION_DIST_LE_BLL_PRIME_LE3_p31 s k l w his hmm hk hk3 hdiag
-  set S : Finset ℕ := Finset.filter (fun i => i % k ≠ l % k) (Finset.range k) with hSdef
-  have hne : S.Nonempty := by
-    by_cases h0 : l % k = 0
-    · refine ⟨1, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), ?_⟩⟩
-      rw [h0, Nat.mod_eq_of_lt (by omega : (1:ℕ) < k)]
-      exact fun hh => absurd hh (by decide)
-    · refine ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), ?_⟩⟩
-      rw [Nat.zero_mod]
-      exact fun hh => h0 hh.symm
-  have himg : (S.image e).Nonempty := by
-    obtain ⟨j, hj⟩ := hne
-    exact ⟨e j, Finset.mem_image.mpr ⟨j, hj, rfl⟩⟩
-  refine ⟨(S.image e).min' himg, ?_, ?_⟩
-  · obtain ⟨j, hj, hjE⟩ := Finset.mem_image.mp (Finset.min'_mem _ himg)
-    rw [hSdef, Finset.mem_filter, Finset.mem_range] at hj
-    rw [← hjE]
-    exact (he j hj.2).1
-  · intro t i ht hte hmod
-    have hmodik : (i % k) % k ≠ l % k := by
-      rw [Nat.mod_mod]; exact hmod
-    have hik : i % k ∈ S := by
-      rw [hSdef, Finset.mem_filter, Finset.mem_range]
-      exact ⟨Nat.mod_lt i (by omega), hmodik⟩
-    have hmemik : e (i % k) ∈ S.image e :=
-      Finset.mem_image.mpr ⟨i % k, hik, rfl⟩
-    have hmin : (S.image e).min' himg ≤ e (i % k) := Finset.min'_le _ _ hmemik
-    obtain ⟨hep, hew⟩ := he (i % k) hmodik
-    have key := hew t ht (by have := hmin; linarith)
-    have hsbi : s.b l (i % k) = s.b l i := by
-      rw [← hk]; exact periodic_mod_p18 (fun j => (hpb l j).2) i
-    have hwi : w (i % k) = w i := by
-      rw [← hk]; exact periodic_mod_p18 hwper i
-    rwa [hsbi, hwi] at key
-
 /-! ## Section 6: the dart-image kit for `ww_defor v` at the base vertex -/
 
 /-- `Classical.epsilon` congruence under pointwise logical equivalence. -/
@@ -826,67 +608,6 @@ theorem WW_DEFOR_APHA_p31 {FF : Set (V3 × V3)} {v : V3} {t : ℝ}
   epsilon_ext_p31 (fun u => WW_DEFOR_FF2_p31 h u)
 
 /-! ## Section 7: the dart-image kit for `ww_defor w1` off the base vertex -/
-
-/-- HOL `WW_DEFOR_FF3` (ODXLSTC.hl:1062): dart membership for the deformed
-image at `w1`, with `(w1, v)` the outgoing dart. -/
-theorem WW_DEFOR_FF3_p31 {FF : Set (V3 × V3)} {w1 v : V3} {t : ℝ}
-    (h : ∀ x ∈ FF, x.1 ≠ x.2 ∧ (1 - t) • w1 ≠ x.1 ∧ (1 - t) • w1 ≠ x.2)
-    (hw1v : (w1, v) ∈ FF) (hv : (v, w1) ∉ FF) (_ht : t ≠ 0) (w : V3) :
-    (wwDefor_p31 w1 v t, w) ∈
-      ((fun uv => (wwDefor_p31 w1 uv.1 t, wwDefor_p31 w1 uv.2 t)) '' FF) ↔
-      (v, w) ∈ FF := by
-  have hvw1 : v ≠ w1 := by
-    intro hh
-    exact (h (w1, v) hw1v).1 (by show w1 = v; exact hh.symm)
-  have hbase : wwDefor_p31 w1 v t = v := by
-    rw [wwDefor_apply_p31, if_neg hvw1]
-  constructor
-  · intro him
-    obtain ⟨uv, huv, hpair⟩ := (Set.mem_image _ _ _).mp him
-    have hinj := hpair
-    simp only [Prod.mk.injEq] at hinj
-    obtain ⟨he1, he2⟩ := hinj
-    rw [hbase] at he1
-    have hu1 : uv.1 = v := by
-      by_cases hv1 : uv.1 = w1
-      · rw [wwDefor_apply_p31, if_pos hv1] at he1
-        exact absurd he1 (h (w1, v) hw1v).2.2
-      · rw [wwDefor_apply_p31, if_neg hv1] at he1
-        exact he1
-    have hu2 : uv.2 = w := by
-      by_cases hv2 : uv.2 = w1
-      · exact absurd (by
-          have huvEq : uv = (v, w1) := by rw [← hu1, ← hv2]
-          rw [← huvEq]; exact huv) hv
-      · rw [wwDefor_apply_p31, if_neg hv2] at he2
-        exact he2
-    rw [← hu1, ← hu2]
-    exact huv
-  · intro hmem
-    have hw : w ≠ w1 := by
-      intro hh
-      have hwv2 : (v, w1) ∈ FF := by rw [← hh]; exact hmem
-      exact hv hwv2
-    refine (Set.mem_image _ _ _).mpr ⟨(v, w), hmem, ?_⟩
-    rw [hbase]
-    simp only [Prod.mk.injEq, hbase, wwDefor_apply_p31, if_neg hw, if_neg hvw1,
-      and_true]
-
-/-- HOL `WW_DEFOR_RHO_NODE1` (ODXLSTC.hl:1115): the `rho_node1` choice
-transfers through the `w1`-deformation. -/
-theorem WW_DEFOR_RHO_NODE1_p31 {FF : Set (V3 × V3)} {w1 v : V3} {t : ℝ}
-    (h : ∀ x ∈ FF, x.1 ≠ x.2 ∧ (1 - t) • w1 ≠ x.1 ∧ (1 - t) • w1 ≠ x.2)
-    (hw1v : (w1, v) ∈ FF) (hv : (v, w1) ∉ FF) (ht : t ≠ 0) :
-    rhoNode1 ((fun uv => (wwDefor_p31 w1 uv.1 t, wwDefor_p31 w1 uv.2 t)) '' FF)
-        (wwDefor_p31 w1 v t) = rhoNode1 FF v :=
-  epsilon_ext_p31 (fun u => WW_DEFOR_FF3_p31 h hw1v hv ht u)
-
-/-- Genericity keeps every other vertex off the line `0u`. -/
-theorem w5cC_gen_excl {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    (hlf : LocalFan V E FF) (hg : Generic V E) {u x : V3} (hu : u ∈ V)
-    (hx : x ∈ V) (hne : x ≠ u) : ¬ Collinear ℝ ({0, u, x} : Set V3) :=
-  PROPERTIES_GENERIC_LOCAL_FAN_p9 (w5cC_lf2_of_LocalFan hlf)
-    (fun _ _ => True.intro) hg u hu x hx hne
 
 /-- Off-base genericity kit (the repeated block of HOL
 `GENERIC_HYPOTHESIS_WW_DEFOR`-style arguments at the shrunk vertex `w1`). -/
@@ -1022,89 +743,6 @@ theorem w5cC_WW_DEFOR_FF4 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     refine ⟨(w, v), hmem, ?_⟩
     simp only [wwDefor_apply_p31, if_neg haw, if_neg hne]
 
-theorem w5cC_WW_DEFOR_FF5 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    {w1 v : V3} {t : ℝ}
-    (hlf : LocalFan V E FF) (hg : Generic V E) (hnev : v ≠ w1)
-    (hwv : (w1, v) ∉ FF) (hvw : (v, w1) ∉ FF) (ht : t ≠ 0)
-    (hvV : v ∈ V) (hw1V : w1 ∈ V) (w : V3) :
-    (wwDefor_p31 w1 v t, w) ∈
-      ((fun uv => (wwDefor_p31 w1 uv.1 t, wwDefor_p31 w1 uv.2 t)) '' FF) ↔
-      (v, w) ∈ FF := by
-  have h2 := w5cC_lf2_of_LocalFan hlf
-  have hgen := w5cC_generic_hyp_offbase hlf hg ht hw1V
-  have hvw' : wwDefor_p31 w1 v t = v := by simp [wwDefor_apply_p31, hnev]
-  constructor
-  · rintro ⟨x, hx, hpair⟩
-    have hinj := hpair
-    simp only [Prod.mk.injEq] at hinj
-    obtain ⟨hxa, hxb⟩ := hinj
-    rw [hvw'] at hxa
-    by_cases hxw1 : x.1 = w1
-    · rw [hxw1, wwDefor_apply_p31, if_pos rfl] at hxa
-      exact (hgen v hvV hxa).elim
-    · rw [wwDefor_apply_p31, if_neg hxw1] at hxa
-      have hxv : x.1 = v := hxa
-      have hd0 : (x.1, x.2) ∈ FF := hx
-      rw [hxv] at hd0
-      have hru : rhoNode1_p2 FF v = x.2 := DETER_RHO_NODE h2 hd0
-      have hrne : rhoNode1_p2 FF v ≠ w1 := by
-        intro hcon
-        rw [hcon] at hru
-        exact hvw (by rw [hru]; exact hd0)
-      have hx2w : x.2 ≠ w1 := by rw [← hru]; exact hrne
-      rw [wwDefor_apply_p31, if_neg hx2w] at hxb
-      rw [← hxb]
-      exact hd0
-  · intro hmem
-    have hbw : w ≠ w1 := by
-      intro hcon
-      rw [hcon] at hmem
-      exact hvw hmem
-    refine ⟨(v, w), hmem, ?_⟩
-    simp only [wwDefor_apply_p31, if_neg hnev, if_neg hbw]
-
-theorem w5cC_WW_DEFOR_FF6 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    {w1 v : V3} {t : ℝ}
-    (hlf : LocalFan V E FF) (hg : Generic V E) (hnev : v ≠ w1)
-    (hwv : (w1, v) ∉ FF) (hvw : (v, w1) ∉ FF) (ht : t ≠ 0)
-    (hvV : v ∈ V) (hw1V : w1 ∈ V) (w : V3) :
-    (w, wwDefor_p31 w1 v t) ∈
-      ((fun uv => (wwDefor_p31 w1 uv.1 t, wwDefor_p31 w1 uv.2 t)) '' FF) ↔
-      (w, v) ∈ FF := by
-  have h2 := w5cC_lf2_of_LocalFan hlf
-  have hgen := w5cC_generic_hyp_offbase hlf hg ht hw1V
-  have hvw' : wwDefor_p31 w1 v t = v := by simp [wwDefor_apply_p31, hnev]
-  constructor
-  · rintro ⟨x, hx, hpair⟩
-    have hinj := hpair
-    simp only [Prod.mk.injEq] at hinj
-    obtain ⟨hxa, hxb⟩ := hinj
-    rw [hvw'] at hxb
-    by_cases hyw : x.2 = w1
-    · rw [hyw, wwDefor_apply_p31, if_pos rfl] at hxb
-      exact (hgen v hvV hxb).elim
-    · rw [wwDefor_apply_p31, if_neg hyw] at hxb
-      have hd0 : (x.1, x.2) ∈ FF := hx
-      rw [hxb] at hd0
-      have hd : (x.1, v) ∈ FF := hd0
-      have hivs : ivsRhoNode1_p2 FF v = x.1 := PRE_IVS_RHO_NODE1_DETE h2 hd
-      have hwv' : ivsRhoNode1_p2 FF v ≠ w1 := by
-        intro hcon
-        have hx1 : x.1 = w1 := hivs.symm.trans hcon
-        exact hwv (by rw [← hx1]; exact hd)
-      have hx1w : x.1 ≠ w1 := fun hh => hwv' (hivs.trans hh)
-      rw [wwDefor_apply_p31, if_neg hx1w] at hxa
-      rw [← hxa, ← hxb]
-      simpa using hx
-  · intro hmem
-    have haw : w ≠ w1 := by
-      intro hcon
-      rw [hcon] at hmem
-      exact hwv hmem
-    refine ⟨(w, v), hmem, ?_⟩
-    simp only [wwDefor_apply_p31, if_neg haw, if_neg hnev]
-
-
 /-- HOL `WW_DEFOR_FF4` (ODXLSTC.hl:1222): the local-fan version of `FF3` for
 the incoming dart `(v, w1)`. -/
 theorem WW_DEFOR_FF4_p31 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
@@ -1124,56 +762,6 @@ theorem WW_DEFOR_RHO_NODE2_p31 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × 
         (fun uv => (wwDefor_p31 w1 uv.1 t, wwDefor_p31 w1 uv.2 t)) '' FF)
       = (Classical.epsilon fun a => (a, v) ∈ FF) :=
   epsilon_ext_p31 (fun u => WW_DEFOR_FF4_p31 hlf hg hvw ht u)
-
-/-- HOL `WW_DEFOR_FF5` (ODXLSTC.hl:1393): neither edge case, outgoing. -/
-theorem WW_DEFOR_FF5_p31 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    {w1 v : V3} {t : ℝ}
-    (_hlf : LocalFan V E FF) (_hg : Generic V E) (hv : v ≠ w1)
-    (hwv : (w1, v) ∉ FF) (_hvw : (v, w1) ∉ FF) (_ht : t ≠ 0)
-    (_hvV : v ∈ V) (_hw1V : w1 ∈ V) (w : V3) :
-    (wwDefor_p31 w1 v t, w) ∈
-      ((fun uv => (wwDefor_p31 w1 uv.1 t, wwDefor_p31 w1 uv.2 t)) '' FF) ↔
-      (v, w) ∈ FF := by
-  exact w5cC_WW_DEFOR_FF5 _hlf _hg hv hwv _hvw _ht _hvV _hw1V w
-
-/-- HOL `GENERIC_WW_DEFOR_RHO_NODE1_NOT_EDGE` (ODXLSTC.hl:1454). -/
-theorem GENERIC_WW_DEFOR_RHO_NODE1_NOT_EDGE_p31 {V : Set V3} {E : Set (Set V3)}
-    {FF : Set (V3 × V3)} {w1 v : V3} {t : ℝ}
-    (hlf : LocalFan V E FF) (hg : Generic V E) (hv : v ≠ w1)
-    (hwv : (w1, v) ∉ FF) (hvw : (v, w1) ∉ FF) (ht : t ≠ 0)
-    (hvV : v ∈ V) (hw1V : w1 ∈ V) :
-    rhoNode1 ((fun uv => (wwDefor_p31 w1 uv.1 t, wwDefor_p31 w1 uv.2 t)) '' FF)
-        (wwDefor_p31 w1 v t) = rhoNode1 FF v :=
-  epsilon_ext_p31 (fun u =>
-    WW_DEFOR_FF5_p31 hlf hg hv hwv hvw ht hvV hw1V u)
-
-/-- HOL `WW_DEFOR_FF6` (ODXLSTC.hl:1470): neither edge case, incoming. -/
-theorem WW_DEFOR_FF6_p31 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    {w1 v : V3} {t : ℝ}
-    (_hlf : LocalFan V E FF) (_hg : Generic V E) (hv : v ≠ w1)
-    (hwv : (w1, v) ∉ FF) (_hvw : (v, w1) ∉ FF) (_ht : t ≠ 0)
-    (_hvV : v ∈ V) (_hw1V : w1 ∈ V) (w : V3) :
-    (w, wwDefor_p31 w1 v t) ∈
-      ((fun uv => (wwDefor_p31 w1 uv.1 t, wwDefor_p31 w1 uv.2 t)) '' FF) ↔
-      (w, v) ∈ FF := by
-  exact w5cC_WW_DEFOR_FF6 _hlf _hg hv hwv _hvw _ht _hvV _hw1V w
-
-/-- HOL `GENERIC_WW_DEFOR_RHO_NODE1_NOT_EDGE2` (ODXLSTC.hl:1527). -/
-theorem GENERIC_WW_DEFOR_RHO_NODE1_NOT_EDGE2_p31 {V : Set V3} {E : Set (Set V3)}
-    {FF : Set (V3 × V3)} {w1 v : V3} {t : ℝ}
-    (hlf : LocalFan V E FF) (hg : Generic V E) (hv : v ≠ w1)
-    (hwv : (w1, v) ∉ FF) (hvw : (v, w1) ∉ FF) (ht : t ≠ 0)
-    (hvV : v ∈ V) (hw1V : w1 ∈ V) :
-    (Classical.epsilon fun a => (a, wwDefor_p31 w1 v t) ∈
-        (fun uv => (wwDefor_p31 w1 uv.1 t, wwDefor_p31 w1 uv.2 t)) '' FF)
-      = (Classical.epsilon fun a => (a, v) ∈ FF) :=
-  epsilon_ext_p31 (fun u =>
-    WW_DEFOR_FF6_p31 hlf hg hv hwv hvw ht hvV hw1V u)
-
-
-
-
-
 
 open Kepler.Geom Set Classical
 
@@ -1663,27 +1251,6 @@ theorem w5cC_AZIM_DEFOR_EDGE3 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V
 
 
 /-! ## Section 8: genericity hypothesis and the azimuth transfer -/
-
-/-- HOL `GENERIC_HYPOTHESIS_WW_DEFOR` (ODXLSTC.hl:973): under `local_fan` +
-genericity the deformed base point `(1 - t) % v` misses every dart end. -/
-theorem GENERIC_HYPOTHESIS_WW_DEFOR_p31 {V : Set V3} {E : Set (Set V3)}
-    {FF : Set (V3 × V3)} {v : V3} {t : ℝ}
-    (_hlf : LocalFan V E FF) (_ht : t ≠ 0) (_hv : v ∈ V) (_hg : Generic V E) :
-    ∀ x ∈ FF, x.1 ≠ x.2 ∧ (1 - t) • v ≠ x.1 ∧ (1 - t) • v ≠ x.2 := by
-  exact w5cC_GENERIC_HYPOTHESIS_WW_DEFOR _hlf _ht _hv _hg
-
-/-- HOL `WW_DEFOR_AZIM` (ODXLSTC.hl:954): the interior azimuth at the
-deformed base point equals the original (azimuth scale invariance). -/
-theorem WW_DEFOR_AZIM_p31 {FF : Set (V3 × V3)} {v : V3} {t : ℝ}
-    (h : ∀ x ∈ FF, x.1 ≠ x.2 ∧ (1 - t) • v ≠ x.1 ∧ (1 - t) • v ≠ x.2) (ht : t < 1) :
-    azim 0 (wwDefor_p31 v v t)
-      (rhoNode1 ((fun uv => (wwDefor_p31 v uv.1 t, wwDefor_p31 v uv.2 t)) '' FF)
-        (wwDefor_p31 v v t))
-      (Classical.epsilon fun a => (a, wwDefor_p31 v v t) ∈
-        (fun uv => (wwDefor_p31 v uv.1 t, wwDefor_p31 v uv.2 t)) '' FF)
-      = azim 0 v (rhoNode1 FF v)
-        (Classical.epsilon fun a => (a, v) ∈ FF) := by
-  exact w5cC_WW_DEFOR_AZIM h ht
 
 /-- HOL `GENEIRC_WW_DEFOR_AZIM` (ODXLSTC.hl:1039): the local-fan generic
 version of WW_DEFOR_AZIM (with the `t = 0` identity case). -/
@@ -3068,33 +2635,3 @@ theorem ODXLSTCv2_p31 (hz : ZLZTHIC_concl_p31) (_hm : MHAEYJN_concl_p31) :
     hmin (fun i => wwDefor_p31 (w l) (w i) t0) (hbbs t0 ht0pos ht0e1)
   linarith
 
-/-- HOL `GENERIC_WW_DEFOR_RHO_NODE1` (ODXLSTC.hl:1126): the `rho_node1`
-transfer for the outgoing edge dart under `local_fan`. -/
-theorem GENERIC_WW_DEFOR_RHO_NODE1_p31 {V : Set V3} {E : Set (Set V3)}
-    {FF : Set (V3 × V3)} {w1 v : V3} {t : ℝ}
-    (_hlf : LocalFan V E FF) (_hg : Generic V E) (_hw : (w1, v) ∈ FF)
-    (_ht : t ≠ 0) :
-    rhoNode1 ((fun uv => (wwDefor_p31 w1 uv.1 t, wwDefor_p31 w1 uv.2 t)) '' FF)
-        (wwDefor_p31 w1 v t) = rhoNode1 FF v := by
-  exact w5cC_GENERIC_WW_DEFOR_RHO_NODE1 _hlf _hg _hw _ht
-
-/-- HOL `WW_DEFOR_ALPHA3` (ODXLSTC.hl:1144): the `ivs` choice at the deformed
-point is `(1 - t) % w1` for the outgoing edge case. -/
-theorem WW_DEFOR_ALPHA3_p31 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    {w1 v : V3} {t : ℝ}
-    (_hlf : LocalFan V E FF) (_hg : Generic V E) (_hw : (w1, v) ∈ FF)
-    (_ht : t ≠ 0) :
-    (Classical.epsilon fun a => (a, wwDefor_p31 w1 v t) ∈
-        (fun uv => (wwDefor_p31 w1 uv.1 t, wwDefor_p31 w1 uv.2 t)) '' FF)
-      = (1 - t) • w1 := by
-  exact w5cC_WW_DEFOR_ALPHA3 _hlf _hg _hw _ht
-
-/-- HOL `GENERIC_WW_DEFOR_RHO_NODE2` (ODXLSTC.hl:1317): the `rho_node1` at
-the deformed point is `(1 - t) % w1` for the incoming edge case. -/
-theorem GENERIC_WW_DEFOR_RHO_NODE2_p31 {V : Set V3} {E : Set (Set V3)}
-    {FF : Set (V3 × V3)} {w1 v : V3} {t : ℝ}
-    (_hlf : LocalFan V E FF) (_hg : Generic V E) (_hv : (v, w1) ∈ FF)
-    (_ht : t ≠ 0) :
-    rhoNode1 ((fun uv => (wwDefor_p31 w1 uv.1 t, wwDefor_p31 w1 uv.2 t)) '' FF)
-        (wwDefor_p31 w1 v t) = (1 - t) • w1 := by
-  exact w5cC_GENERIC_WW_DEFOR_RHO_NODE2 _hlf _hg _hv _ht

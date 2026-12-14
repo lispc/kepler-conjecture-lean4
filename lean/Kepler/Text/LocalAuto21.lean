@@ -1,101 +1,6 @@
 /-
-LocalAuto21 — Local Fan appendix lane, `scripts/local/CUXVZOZ.hl` (4348 ln,
-0 defs + 62 thms; T. Hales 2013, check_completeness chapter).  The file
-carries the deformation-existence kit for the 684-pent/planar strata
-(`mk_simplex1`-driven edge and two-vertex deformations), the ε-interleaving
-and continuity small-print, the `SKOLEM_PERIODIC` uniform-ε reduction over
-the `periodic`/`periodic2` scs symmetries, the `BBs_inj`/`interior_angle1`
-fan transport, the a/b/azim assumption reductions, the `dih_x`/`dihV`
-obtuse-monotonicity kit, and the terminal chain `general_482_deformation`,
-`CUXVZOZ`, `CJBDXXN` (all under the `main_nonlinear_terminal_v11` seal).
-
-FILE MAP (all 62 HOL theorems, source order; `_p21` suffix throughout)
-  Section A (simplex completion kit): `PQCSXWG1_SYM_p21` (proved),
-    `homog_2x2_p21`
-    (proved), `simplex_unique_p21` (proved), `re_eqvl_pos_pos_p21` (proved),
-    `mk_simplex_uniq_p21` (proved).
-  Section B (ε/continuity small-print): `continuous_nbd_pos_p21`,
-    `epsilon_pair_p21`, `epsilon_triple_p21`, `epsilon_quad_p21` (all proved).
-  Section C (deformation existence): `deform_simplex_decrease_edge23_p21`
-    (proved), `deform_simplex_edge_exists_p21` (from the decrease thm),
-    `deform_simplex_684_pent_p21` (proved), `deform_684_pent_exists_p21`,
-    `mk_planar_unique_p21` (proved), `mk_planar2_continuous_p21` (proved),
-    `collinear_expand_p21` (proved), `deform_planar_p21` (proved
-    2026-11-13, lane n2def-w1), `deform_planar_exists_p21` (from it),
-    `deform_planar_second_version_p21` (sorry
-    giant), `deform_planar_exists_second_version_p21`,
-    `deformation_restrict_p21` (proved).
-  Section D (periodic/mod kit): `SKOLEM_PERIODIC_p21`,
-    `SKOLEM_PERIODIC2_p21` (proved), `scs_k_bounds_p21` (proved),
-    `periodic2_MOD_p21`, `MOD_periodic2_p21`, `MOD_SHIFT_p21` (proved),
-    `I_IMP_p21` (proved), `psort_inj_p21`, `psort_mod_p21`,
-    `solve_mod_k_p21` (proved), `sin_azim_pos_p21` (proved).
-  Section E (BBs/fan transport): `VV_SUC_EQ_IVS_RHO_NODE_PRIME_p21` (proved),
-    `vv_azim_le_alt_p21`, `vv_split_azim_alt_p21` (proved),
-    `interior_angle1_azim_p21`, `LOFA_IMP_INANGLE_EQ_AZIM_IVS_p21`
-    (proved, definitional), `BBs_inj_p21` (proved), `IMAGE_FF_p21` (proved),
-    `interior_angle1_azim_scs_p21` (proved), `deformation_BBs_p21`,
-    `deformation_BBs_ALT_p21` (proved; §E1 `w4clamp` kit).
-  Section F (assumption reductions): `a_assumption_reduction_p21`,
-    `b_assumption_reduction_p21`, `azim_assumption_reduction_p21`,
-    `WNWSHJT_ALT_p21` (sorry giants).
-  Section G (obtuse-monotonicity kit): `dih_x5_mono_p21` (sorry),
-    `delta_x5_delta_x6_p21` (proved), `dih_obtuse_mono_p21` (sorry),
-    `dih_obtuse_mono_b_p21` (sorry), `square_add_neg_lemma_p21` (proved),
-    `dihV_obtuse_mono_a_p21`, `dihV_obtuse_mono_b_p21` (sorry),
-    `dihV_obtuse_mono_p21` (from a+b), `real_continuous_abs_p21` (proved).
-  Section H (terminal chain): `deformation_restrict` lives above; here
-    `MMs_minimize_tau_fun_p21` (sorry), `solve_mod_k_p21` (Section D),
-    `tau3_taum_nonplanar_p21`, `tau3_azim_p21` (proved),
-    `general_482_deformation_p21` (sorry giant), `CUXVZOZ_p21` and
-    `CJBDXXN_p21` (each from `general_482_deformation_p21` by instantiating
-    `p0`/`p2` — the HOL proofs are exactly these substitutions).
-
-ENCODING NOTES
-  - Import discipline: this file sits on the LocalAuto1/`PackingAuto18` side
-    of the fatal `atn2` duplication. LocalAuto2/PackingAuto20 and everything
-    importing them (LocalAuto9/LocalAuto11, hence `mkSimplex1_p11`,
-    `taum_p11` and the PQCSXWG/`delta_x_sym` kit) must NOT be imported; the
-    LocalAuto1-side twins `mkSimplex1`, `mkPlanar2`, `deltaX4`, `deltaX5`
-    (LocalAuto1 — its `deltaX5` carries the corrected 6-term body since
-    DEDUP 2026-09-17) and `upsX`/`deltaX` (canonical, SphereKit) are used
-    instead.  Same-wave lanes LocalAuto19/20/22-27 are NOT imported.
-  - HOL `real^3` ↔ `V3` (Kepler.Geom); `vec 0` ↔ `0`; `a cross b` ↔
-    `cross3 a b` (PackingAuto18:86); `dot` ↔ `⬝ᵥ`; `%` ↔ `•`; `dist (a,b)`
-    ↔ `dist a b`; `norm` ↔ `‖·‖`; `pow 2` ↔ `^ 2`; `collinear {a,b,c}` ↔
-    `Collinear ℝ {a,b,c}`; `coplanar s` ↔ `Coplanar s` (Geom.Coplanar,
-    "⊂ affineSpan of three points").
-  - DEDUP 2026-09-17: `dih_x` ↔ `dihXf`, `dih_y` ↔ `dihY`, `taum` ↔ `taum`
-    — the LocalAuto16 `_p16` sphere-kit copies are deleted; these names are
-    canonical `Kepler.Text.SphereKit` definitions now (the `taum` stub was
-    upgraded to the real body).  `delta_x` ↔ `deltaX` (canonical,
-    SphereKit).  `delta_x5` matched the canonical corrected `deltaX5`
-    verbatim and its `_p21` copy is deleted (DEDUP 2026-09-17);
-    `delta_x6` (sphere.hl:114) is NOT yet hosted by SphereKit, so the
-    `deltaX6_p21` copy stays until that wave.
-  - `deformation f V (a,b)` ↔ `Deformation f V a b` (LocalAuto1:128);
-    `real_continuous_on (real_interval (--e,e))` ↔ `ContinuousOn _ (Ioo (-e) e)`;
-    `real_continuous atreal t` / `continuous atreal t` ↔ `ContinuousAt`.
-  - `periodic P k` ↔ `Periodic P k`, `periodic2` ↔ `Periodic2` (LocalAuto1);
-    `IMAGE v (:num)` ↔ `Set.range v`; `IMAGE (\i. (v i, v (SUC i))) (:num)` ↔
-    `Set.range fun i => (v i, v (i + 1))`; `interior_angle1 (vec 0) FF v` ↔
-    `interiorAngle1 0 FF v` — definitionally `azim 0 v (rhoNode1 FF v)
-    (ivsRhoNode1 FF v)`, which makes `interior_angle1_azim_p21` and its
-    HOL duplicate `LOFA_IMP_INANGLE_EQ_AZIM_IVS` `rfl`.
-  - scs accessors: `scs_k_v39 s` ↔ `s.k`, `scs_a_v39`/`scs_b_v39` ↔
-    `s.a`/`s.b`, `is_scs_v39` ↔ `isScsV39`, `BBs_v39` ↔ `BBsV39`,
-    `MMs_v39 s v` ↔ `v ∈ MMsV39 s`, `scs_basic_v39` ↔ `scsBasicV39`,
-    `scs_generic` ↔ `scsGeneric`, `scs_diag` ↔ `scsDiag`, `psort` ↔ `psort`
-    (LocalAuto1). `BBprime_v39 s v` ↔ `v ∈ BBprimeV39 s`.
-  - `main_nonlinear_terminal_v11` (terminal.hl:37, bare Prop) ↔
-    `mainNonlinearTerminalV11_p21 := main_nonlinear_terminal_v11` (alias of the
-    `LocalAuto1` 109-entry registry conjunction; twin of LocalAuto18's `_p18`;
-    DEF-FIX charter `docs/def-fix-charters/p21-anchor/`).
-  - The HOL source's `let assumptions = ...` (CUXVZOZ.hl:2391) is a term
-    abbreviation, not a theorem — not ported. The `//`-commented azim
-    assumption inside `deformation_BBs` is dropped as in the source.
-  - No `native_decide` anywhere; `sorry` bodies carry `-- DISCHARGES:`
-    markers naming the missing HOL inputs.
+  LocalAuto21 — Local Fan appendix lane, `scripts/local/CUXVZOZ.hl` (4348 ln,
+  HOL provenance: CUXVZOZ.hl, scripts/local/CUXVZOZ.hl, sphere.hl, terminal.hl
 -/
 
 import Kepler.Text.LocalAuto1
@@ -319,18 +224,6 @@ noncomputable def deltaX6_p21 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   -x1 * x2 - x3 * x6 + x1 * x4 + x2 * x5 - x4 * x5 +
     x3 * (-x3 + x1 + x2 - x6 + x4 + x5)
 
-/-- EXTERNAL-ANCHOR: the `MainNonlinearTerminalV11` box (LocalAnchors:49;
-terminal.hl:2240-2249/2496-2505, appendix.hl:1514-1532 `CUXVZOZ`):
-`2 ≤ y1..y3 ≤ 2*h0`, `cstab ≤ y4 ≤ 3.915`, `y5 = y6 = 2`. Verbatim copy —
-LocalAnchors cannot be imported next to LocalAuto1 (duplicate
-`scsBasicV39`). NEEDS: merge. -/
-def MainNonlinearTerminalV11_p21 (y : Fin 6 → ℝ) : Prop :=
-  2 ≤ y 0 ∧ y 0 ≤ 2 * h0 ∧
-    2 ≤ y 1 ∧ y 1 ≤ 2 * h0 ∧
-    2 ≤ y 2 ∧ y 2 ≤ 2 * h0 ∧
-    cstab ≤ y 3 ∧ y 3 ≤ 3.915 ∧
-    y 4 = 2 ∧ y 5 = 2
-
 /-- HOL `main_nonlinear_terminal_v11` (terminal.hl:37, bare Prop): **alias of
 `LocalAuto1.main_nonlinear_terminal_v11`** (the closed conjunction of the 109
 registry entries), per DEF-FIX charter `docs/def-fix-charters/p21-anchor/`.
@@ -370,38 +263,6 @@ theorem PQCSXWG1_SYM_p21 (v0 v1 v2 v3 : V3) (x1 x2 x3 x4 x5 x6 : ℝ)
   have hp := PQCSXWG1_p11 v0 v2 v1 v3 x2 x1 x3 x5 x4 x6
     ⟨h2, h1, h3, h5, h4, h6, hnc', hx2, hx1, hx6', hΔ', hv3'⟩
   exact ⟨hp.1, hp.2.2.1, hp.2.1, hp.2.2.2⟩
-
-/-- HOL `homog_2x2` (CUXVZOZ.hl:99): invertible 2×2 homogeneous linear
-system has only the trivial solution. -/
-theorem homog_2x2_p21 (a b c d x y : ℝ) (hdet : a * d - b * c ≠ 0)
-    (h1 : a * x + b * y = 0) (h2 : c * x + d * y = 0) : x = 0 ∧ y = 0 := by
-  have e1 : (a * d - b * c) * x = d * (a * x + b * y) - b * (c * x + d * y) := by ring
-  have e2 : (a * d - b * c) * y = a * (c * x + d * y) - c * (a * x + b * y) := by ring
-  rw [h1, h2] at e1 e2
-  simp only [mul_zero, sub_zero] at e1 e2
-  rcases mul_eq_zero.mp e1 with hx | hx
-  · simp [hdet] at hx
-  · refine ⟨hx, ?_⟩
-    rcases mul_eq_zero.mp e2 with hy | hy
-    · simp [hdet] at hy
-    · exact hy
-
-/-- HOL `simplex_unique` (CUXVZOZ.hl:113): a tetrahedron completion is
-uniquely determined by the three distances and the orientation class. -/
-theorem simplex_unique_p21 (v0 v1 v2 v3 v3' : V3)
-    (hnc : ¬ Collinear ℝ ({v0, v1, v2} : Set V3))
-    (d0 : dist v0 v3 = dist v0 v3') (d1 : dist v1 v3 = dist v1 v3')
-    (d2 : dist v2 v3 = dist v2 v3')
-    (hre : reEqvl ((v3 - v0) ⬝ᵥ cross3 (v1 - v0) (v2 - v0))
-      ((v3' - v0) ⬝ᵥ cross3 (v1 - v0) (v2 - v0))) : v3 = v3' := by
-  -- PROVED: HOL `NONCOPLANAR_3_BASIS` basis-expansion ported verbatim (same
-  -- statement) in `LocalAuto21Kit.simplex_unique_w2`.
-  exact simplex_unique_w2 v0 v1 v2 v3 v3' hnc d0 d1 d2 hre
-
-/-- HOL `re_eqvl_pos_pos` (CUXVZOZ.hl:218). -/
-theorem re_eqvl_pos_pos_p21 (a b : ℝ) (ha : 0 < a) (hb : 0 < b) : reEqvl a b := by
-  refine ⟨a / b, div_pos ha hb, ?_⟩
-  field_simp
 
 /-- HOL `mk_simplex_uniq` (CUXVZOZ.hl:232): `mk_simplex1` returns its
 non-coplanar completion target. -/
@@ -1759,17 +1620,6 @@ private noncomputable def planarF_p21 (v0 v1 v2 v3 : V3) (g01 g02 g23 : ℝ → 
         ((dist v0 v1 + g01 t) ^ 2) ((dist v0 v2 + g02 t) ^ 2) (-1)
     else w
 
-/-- HOL let `f` (CUXVZOZ.hl:1419): the planar deformation second version —
-`mk_planar2` reading the `(f1 v2 t, v0)` slots. -/
-private noncomputable def planar2F_p21 (v0 v1 v2 v3 : V3) (g12 g02 g23 : ℝ → ℝ) :
-    V3 → ℝ → V3 :=
-  fun w t => if w = v2 then planarF1_p21 v0 v2 v3 g02 g23 v2 t
-    else if w = v1 then
-      mkPlanar2 0 (planarF1_p21 v0 v2 v3 g02 g23 v2 t) v0
-        (‖v2‖ ^ 2) (‖v0‖ ^ 2) (‖v1‖ ^ 2)
-        ((dist v1 v2 + g12 t) ^ 2) ((dist v0 v2 + g02 t) ^ 2) (-1)
-    else w
-
 /-- `cross3 0 v = 0` (component computation). -/
 private theorem w2b_cross3_zero_left (v : V3) : cross3 0 v = 0 := by
   ext i
@@ -2353,55 +2203,6 @@ theorem deform_planar_exists_p21 (V : Set V3) (g01 g02 g23 : ℝ → ℝ) (v0 v1
     deform_planar_p21 V g01 g02 g23 v0 v1 v2 v3 e h1 h2 hc1 hc2 hne he h23 h23z h01 h01z
       h02 h02z⟩
 
-/-- HOL `deform_planar_second_version` (CUXVZOZ.hl:1413): the planar
-two-vertex deformation (edge-23-second version, `v0` fixed slot). -/
-theorem deform_planar_second_version_p21 (V : Set V3) (g12 g02 g23 : ℝ → ℝ)
-    (v0 v1 v2 v3 : V3) (e : ℝ)
-    (h1 : ¬ Coplanar ({0, v0, v2, v3} : Set V3))
-    (h2 : Coplanar ({0, v0, v1, v2} : Set V3))
-    (hc1 : v2 ⬝ᵥ cross3 v3 v0 > 0) (hc2 : cross3 v1 v2 ⬝ᵥ cross3 v0 v2 > 0)
-    (hne : v1 ≠ v0) (he : 0 < e)
-    (h23 : ContinuousOn g23 (Ioo (-e) e)) (h23z : g23 0 = 0)
-    (h12 : ContinuousOn g12 (Ioo (-e) e)) (h12z : g12 0 = 0)
-    (h02 : ContinuousOn g02 (Ioo (-e) e)) (h02z : g02 0 = 0) :
-    ∃ e', 0 < e' ∧ Deformation (planar2F_p21 v0 v1 v2 v3 g12 g02 g23) V (-e') e' ∧
-      (∀ v t, v ≠ v1 ∧ v ≠ v2 → planar2F_p21 v0 v1 v2 v3 g12 g02 g23 v t = v) ∧
-      (∀ t, |t| < e' →
-        Coplanar ({0, v0, planar2F_p21 v0 v1 v2 v3 g12 g02 g23 v1 t,
-          planar2F_p21 v0 v1 v2 v3 g12 g02 g23 v2 t} : Set V3) ∧
-        dist (planar2F_p21 v0 v1 v2 v3 g12 g02 g23 v1 t)
-          (planar2F_p21 v0 v1 v2 v3 g12 g02 g23 v2 t) = dist v1 v2 + g12 t ∧
-        ‖planar2F_p21 v0 v1 v2 v3 g12 g02 g23 v1 t‖ = ‖v1‖ ∧
-        dist (planar2F_p21 v0 v1 v2 v3 g12 g02 g23 v2 t) v0 = dist v2 v0 + g02 t ∧
-        dist (planar2F_p21 v0 v1 v2 v3 g12 g02 g23 v2 t) v3 = dist v2 v3 + g23 t ∧
-        ‖planar2F_p21 v0 v1 v2 v3 g12 g02 g23 v2 t‖ = ‖v2‖) := by
-  -- DISCHARGES: HOL `deform_planar_second_version` (350 lines): the mirror
-  -- of `deform_planar` with `mk_planar2` reading the (v2,v0) slots.
-  -- NEEDS: same kit as the edge23 giant plus `mk_planar_unique`.
-  sorry
-
-/-- HOL `deform_planar_exists_second_version` (CUXVZOZ.hl:1762):
-existential-witness form of the preceding theorem. -/
-theorem deform_planar_exists_second_version_p21 (V : Set V3) (g12 g02 g23 : ℝ → ℝ)
-    (v0 v1 v2 v3 : V3) (e : ℝ) :
-    ∃ f : V3 → ℝ → V3,
-      (¬ Coplanar ({0, v0, v2, v3} : Set V3) → Coplanar ({0, v0, v1, v2} : Set V3) →
-        v2 ⬝ᵥ cross3 v3 v0 > 0 → cross3 v1 v2 ⬝ᵥ cross3 v0 v2 > 0 → v1 ≠ v0 → 0 < e →
-        ContinuousOn g23 (Ioo (-e) e) → g23 0 = 0 →
-        ContinuousOn g12 (Ioo (-e) e) → g12 0 = 0 →
-        ContinuousOn g02 (Ioo (-e) e) → g02 0 = 0 →
-        ∃ e', 0 < e' ∧ Deformation f V (-e') e' ∧
-          (∀ v t, v ≠ v1 ∧ v ≠ v2 → f v t = v) ∧
-          (∀ t, |t| < e' → Coplanar ({0, v0, f v1 t, f v2 t} : Set V3) ∧
-            dist (f v1 t) (f v2 t) = dist v1 v2 + g12 t ∧ ‖f v1 t‖ = ‖v1‖ ∧
-            dist (f v2 t) v0 = dist v2 v0 + g02 t ∧
-            dist (f v2 t) v3 = dist v2 v3 + g23 t ∧ ‖f v2 t‖ = ‖v2‖)) := by
-  refine ⟨planar2F_p21 v0 v1 v2 v3 g12 g02 g23, fun h1 h2 hc1 hc2 hne he h23 h23z h12 h12z
-    h02 h02z => ?_⟩
-  have h := deform_planar_second_version_p21 V g12 g02 g23 v0 v1 v2 v3 e h1 h2 hc1 hc2 hne he
-    h23 h23z h12 h12z h02 h02z
-  exact h
-
 /-- HOL `deformation_restrict` (CUXVZOZ.hl:3529): shrink the deformation
 window. -/
 theorem deformation_restrict_p21 (e : ℝ) (f : V3 → ℝ → V3) (V : Set V3) (e' : ℝ)
@@ -2511,10 +2312,6 @@ theorem SKOLEM_PERIODIC2_p21 {P : ℕ → ℕ → ℝ → Prop} (k : ℕ) (hper 
   · rintro ⟨e, he, hall⟩ i j
     exact ⟨e, he, hall i j⟩
 
-/-- HOL `scs_k_bounds` (CUXVZOZ.hl:1875). -/
-theorem scs_k_bounds_p21 (s : ScsV39) (h : isScsV39 s) : 3 ≤ s.k ∧ s.k ≤ 6 :=
-  ⟨h.2.1, h.2.2.1⟩
-
 /-- HOL `periodic2_MOD` (CUXVZOZ.hl:2340). -/
 theorem periodic2_MOD_p21 {α : Sort u} {a : ℕ → ℕ → α} {i j k : ℕ} (hk : k ≠ 0)
     (hper : Periodic2 a k) : a i j = a (i % k) (j % k) := by
@@ -2524,14 +2321,6 @@ theorem periodic2_MOD_p21 {α : Sort u} {a : ℕ → ℕ → α} {i j k : ℕ} (
     (periodic_mod_p21 (f := fun m => a m (j % k)) hk
       (fun m => (hper m (j % k)).1) i).symm
   exact step1.trans step2
-
-/-- HOL `MOD_periodic2` (CUXVZOZ.hl:2359). -/
-theorem MOD_periodic2_p21 {α : Sort u} {a : ℕ → ℕ → α} {k : ℕ} (_hk : k ≠ 0)
-    (h : ∀ i j, a i j = a (i % k) (j % k)) : Periodic2 a k := by
-  intro i j
-  refine ⟨?_, ?_⟩
-  · rw [h (i + k) j, h i j, Nat.add_mod_right]
-  · rw [h i (j + k), h i j, Nat.add_mod_right]
 
 /-- HOL `azim_dominated_split` (CUXVZOZ.hl:2371): a split azimuth identity
 transports under two dominated azimuths on non-collinear triples. -/
@@ -2565,9 +2354,6 @@ theorem MOD_SHIFT_p21 (k a b c : ℕ) (_hk : k ≠ 0) (h : a % k = b % k) :
     _ = (b % k + c % k) % k := by rw [h]
     _ = (b + c) % k := (Nat.add_mod b c k).symm
 
-/-- HOL `I_IMP` (CUXVZOZ.hl:2399). -/
-theorem I_IMP_p21 (x : Prop) (h : id x) : x := h
-
 /-- HOL `psort_inj` (CUXVZOZ.hl:2407). -/
 theorem psort_inj_p21 (k a b c d : ℕ) (h : psort k (a, b) = psort k (c, d)) :
     a % k = c % k ∨ a % k = d % k := by
@@ -2587,25 +2373,6 @@ theorem psort_mod_p21 (k a b : ℕ) (_hk : k ≠ 0) :
     psort k (a % k, b % k) = psort k (a, b) := by
   simp only [psort]
   rw [Nat.mod_mod_of_dvd a (dvd_refl k), Nat.mod_mod_of_dvd b (dvd_refl k)]
-
-/-- HOL `solve_mod_k` (CUXVZOZ.hl:3589). -/
-theorem solve_mod_k_p21 (k a b x : ℕ) (hk : k ≠ 0) (h : b = (x + a) % k) :
-    x % k = (b + k - a % k) % k := by
-  rw [h, Nat.add_mod]
-  have hr : x % k < k := Nat.mod_lt x (Nat.pos_of_ne_zero hk)
-  have hs : a % k < k := Nat.mod_lt a (Nat.pos_of_ne_zero hk)
-  rcases Nat.lt_or_ge (x % k + a % k) k with hlt | hge
-  · rw [Nat.mod_eq_of_lt hlt]
-    have h1 : x % k + a % k + k - a % k = x % k + k := by omega
-    rw [h1, Nat.add_mod_right, Nat.mod_mod_of_dvd x (dvd_refl k)]
-  · have h2 : x % k + a % k < 2 * k := by omega
-    have hb : (x % k + a % k) % k = x % k + a % k - k := by
-      conv_lhs => rw [show x % k + a % k = x % k + a % k - k + k from by omega]
-      rw [Nat.add_mod_right]
-      rw [Nat.mod_eq_of_lt (by omega)]
-    rw [hb]
-    have h3 : x % k + a % k - k + k - a % k = x % k := by omega
-    rw [h3, Nat.mod_eq_of_lt hr]
 
 /-- HOL `sin_azim_pos` (CUXVZOZ.hl:3107). -/
 theorem sin_azim_pos_p21 (v1 v2 v3 v4 : V3) :
@@ -2826,12 +2593,6 @@ theorem interior_angle1_azim_p21 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 �
     (v : V3) (_h : LocalFan V E FF) (_hv : v ∈ V) :
     interiorAngle1 0 FF v = azim 0 v (rhoNode1 FF v) (ivsRhoNode1 FF v) := rfl
 
-/-- HOL `LOFA_IMP_INANGLE_EQ_AZIM_IVS` (CUXVZOZ.hl:2140): verbatim duplicate
-of `interior_angle1_azim` in the source (same statement, same proof). -/
-theorem LOFA_IMP_INANGLE_EQ_AZIM_IVS_p21 (V : Set V3) (E : Set (Set V3))
-    (FF : Set (V3 × V3)) (v : V3) (_h : LocalFan V E FF) (_hv : v ∈ V) :
-    interiorAngle1 0 FF v = azim 0 v (rhoNode1 FF v) (ivsRhoNode1 FF v) := rfl
-
 /-- HOL `BBs_inj` (CUXVZOZ.hl:2154): an scs realisation is injective below
 `k` (the `a i j ≥ 2` lower bound off the diagonal). -/
 theorem BBs_inj_p21 (s : ScsV39) (v : ℕ → V3) (k : ℕ) (hs : isScsV39 s) (hk : s.k = k)
@@ -2846,13 +2607,6 @@ theorem BBs_inj_p21 (s : ScsV39) (v : ℕ → V3) (k : ℕ) (hs : isScsV39 s) (h
   have hle : s.a i j ≤ dist (v i) (v j) := (hdist i j).1
   rw [hvv, dist_self] at hle
   linarith
-
-/-- HOL `IMAGE_FF` (CUXVZOZ.hl:2169): the two `IMAGE` spellings of the
-deformed dart set coincide (HOL `FST`/`SND` vs pattern pair — both are the
-same projection in Lean, so the equality is definitional). -/
-theorem IMAGE_FF_p21 (FF : Set (V3 × V3)) (f : V3 → ℝ → V3) (t : ℝ) :
-    (fun uv : V3 × V3 => (f uv.1 t, f uv.2 t)) '' FF =
-      (fun p : V3 × V3 => (f p.1 t, f p.2 t)) '' FF := rfl
 
 /-- HOL `interior_angle1_azim_scs` (CUXVZOZ.hl:2178): the interior angle of
 the deformed fan stays the deformed azimuth near `0`. -/
@@ -4767,10 +4521,6 @@ theorem dihV_obtuse_mono_p21 (v0 v1 v2 v3 : V3)
     intro hcon
     exact absurd hcon hz
 
-/-- HOL `real_continuous_abs` (CUXVZOZ.hl:3517). -/
-theorem real_continuous_abs_p21 (x : ℝ) : ContinuousAt abs x :=
-  (Real.uniformContinuous_abs.continuous.continuousAt : ContinuousAt abs x)
-
 /-! ## Section H: terminal chain -/
 
 /-- HOL `MMs_minimize_tau_fun` (CUXVZOZ.hl:3549): the tau-fun sum is
@@ -5186,33 +4936,6 @@ theorem g482w3_eps6 (e1 e2 e3 e4 e5 e6 : ℝ) (h1 : 0 < e1) (h2 : 0 < e2) (h3 : 
   · intro t ht
     exact lt_of_lt_of_le ht (le_trans (min_le_right _ _) (le_trans (min_le_right _ _)
       (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_right _ _)))))
-
-/-- Nested-epsilon intersection, four bounds. -/
-theorem g482w3_eps4 (e1 e2 e3 e4 : ℝ) (h1 : 0 < e1) (h2 : 0 < e2) (h3 : 0 < e3)
-    (h4 : 0 < e4) :
-    ∃ e, 0 < e ∧ (∀ t, |t| < e → |t| < e1) ∧ (∀ t, |t| < e → |t| < e2) ∧
-      (∀ t, |t| < e → |t| < e3) ∧ (∀ t, |t| < e → |t| < e4) := by
-  obtain ⟨e, he, h1', h2', h3', h4', -, -⟩ := g482w3_eps6 e1 e2 e3 e4 e1 e2 h1 h2 h3 h4 h1 h2
-  exact ⟨e, he, h1', h2', h3', h4'⟩
-
-/-- Algebra of the final three-point comparison (HOL `general_482_deformation`,
-`MATCH_MP_TAC (arith ...)` closing step): the two sums differ only in the
-`r1*a1 + r2*a2 + r3*b2` bracket once the `(A1)`/`(A2)` splits are substituted. -/
-theorem g482w3_T_lt_alg (r1 r2 r3 A1 A1' X X' Y Y' C2 C3 G H : ℝ)
-    (hG : G = r1 * A1 + r2 * (C2 + Y) + r3 * (X + C3))
-    (hH : H = r1 * A1' + r2 * (C2 + Y') + r3 * (X' + C3))
-    (hlt : r1 * A1' + r2 * Y' + r3 * X' < r1 * A1 + r2 * Y + r3 * X) : H < G := by
-  rw [hG, hH]; linarith
-
-/-- Interface of the `LEMMA_4828966562` monotonicity witness at a decreased
-`y4`: the only obligations are the two `Ioo` memberships and the strict drop. -/
-theorem g482w3_taum_lt (y1 y2 y3 y4 y4a y5 y6 a b : ℝ)
-    (hmem : y4 ∈ Set.Ioo a b)
-    (hmono : ∀ p q, p ∈ Set.Ioo a b → q ∈ Set.Ioo a b → p < q →
-      taum y1 y2 y3 p y5 y6 < taum y1 y2 y3 q y5 y6)
-    (hlt : y4a < y4) (hlo : a < y4a) (hhi : y4a < b) :
-    taum y1 y2 y3 y4a y5 y6 < taum y1 y2 y3 y4 y5 y6 :=
-  hmono y4a y4 ⟨hlo, hhi⟩ hmem hlt
 
 set_option maxHeartbeats 20000000 in
 /-- HOL `general_482_deformation` (CUXVZOZ.hl:3649, 640 lines): the master

@@ -380,12 +380,6 @@ noncomputable def scsToStableSyD_p36 (s : ScsV39) (hs : isScsV39 s)
   f := fun i => (1 + i) % s.k
   stable := IS_SCS_STABLE_SYSTEM_p23 s hs hk
 
-/-- `setSum` over the empty set is `0`. -/
-private theorem setSum_empty_p36 {α : Type*} (f : α → ℝ) : setSum (∅ : Set α) f = 0 := by
-  classical
-  rw [setSum, dif_pos (Set.finite_empty : Set.Finite (∅ : Set α))]
-  simp
-
 /-- `MATVEC_VECMATS_ID` for `real^3` rows: the `flattenRow_p23` flattening
 decodes back to the cyclic row vector. -/
 theorem vecmatsV3_flattenRow_p36 {k : ℕ} (vv : ℕ → V3) :
@@ -417,48 +411,6 @@ def B_SY1_nc2_p36 {m : ℕ} (a b : Fin m → Fin m → ℝ) : Set (FinVec m 3) :
         (v ⟨(i : ℕ) / 3, (Nat.div_lt_iff_lt_mul (k := 3) (by norm_num)).mpr i.isLt⟩ :
               Fin 3 → ℝ) ⟨(i : ℕ) % 3, Nat.mod_lt (i : ℕ) (by norm_num : 0 < 3)⟩)
     '' {v | (∀ i : Fin m, v i ∈ ballAnnulus) ∧ CONDITION1_SY_p4 a b v}
-
-/-- Core of the `k ≥ 4` `TAUSTAR_EQ_TAU_STAR_*` family (XWITCCN.hl:2763 et
-seq.): with `J = ∅`, `taustar_v39 = tau_fun(...) - scs_d_v39 s` and
-`tau_star s1 = tau_fun(...) - d_fun s1` where `d_fun s1 = s1.d` because
-`J1_SY s1 = ∅`. -/
-private theorem taustar_eq_tauStar_gen_p36 {k : ℕ} (hk3 : ¬(k ≤ 3)) (s : ScsV39)
-    (s1 : StableSyP23) (vv : ℕ → V3) (l : FinVec k 3)
-    (hJ : s.J = fun _ _ => False) (hk : s.k = k)
-    (hVEF : V_SY_p4 (cycRow_p23 vv k) = Set.range vv ∧
-      E_SY_p4 (cycRow_p23 vv k) = Set.range (fun i : ℕ => {vv i, vv (i + 1)}) ∧
-      F_SY_p4 (cycRow_p23 vv k) = Set.range (fun i : ℕ => (vv i, vv (i + 1))))
-    (hsS : isScsV39 s) (h3k : 3 < s.k)
-    (hs1 : s1 = scsToStableSyD_p36 s hsS h3k) (hl : flattenRow_p23 vv k = l) :
-    taustarV39 s vv = tauStar_p23 s1 l := by
-  subst hs1
-  subst hl
-  obtain ⟨hV, hE, hF⟩ := hVEF
-  have hn3 : ¬(s.k ≤ 3) := by omega
-  have hvb : vecmatsV3_p4 (flattenRow_p23 vv k) = cycRow_p23 vv k :=
-    vecmatsV3_flattenRow_p36 vv
-  have hJs : (scsToStableSyD_p36 s hsS h3k).J = (∅ : Set (Set ℕ)) := by
-    show scsJSet_p23 s = ∅
-    ext e
-    simp only [scsJSet_p23, Set.mem_setOf_eq, Set.mem_empty_iff_false]
-    constructor
-    · rintro ⟨i, j, -, -, hJm, -⟩
-      rw [hJ] at hJm
-      exact hJm
-    · intro h
-      exact absurd h (by simp)
-  have hJ1 : J1_SY_p23 (scsToStableSyD_p36 s hsS h3k) = ∅ := by
-    rw [Set.eq_empty_iff_forall_notMem]
-    intro x hx
-    simp only [J1_SY_p23, Set.mem_setOf_eq] at hx
-    obtain ⟨i, hm, -, -⟩ := hx
-    rw [hJs] at hm
-    exact absurd hm (by simp)
-  unfold taustarV39
-  rw [if_neg hn3, dsv_J_empty s vv hJ]
-  unfold tauStar_p23 dFun_p23
-  rw [hvb, hV, hE, hF, hJ1, setSum_empty_p36, mul_zero, add_zero]
-  rfl
 
 /-! ## Section 0.6: the registry-`ConvexLocalFan` ↔ `convexLocalFan_p4`
 def-bridge (AzimBridge-fuelled).  Under `Fan.FAN x V E` the LA4 `hyp_p4 x V E`
@@ -1199,22 +1151,6 @@ private theorem table_shift_eq_p24 (f : ℕ → ℕ → ℝ) (n : ℕ) (hp : Per
       = f ((i + 1) % n) (n * ((j + 1) / n) + (j + 1) % n) := by
     conv_lhs => rw [(Nat.div_add_mod (j + 1) n).symm]
   rw [e2, periodic2_right_p24 hp]
-
-/-- SF-89 feed: `isScsV39`'s adjacent-edge upper bound (the
-`3 < s.k → s.b i (i + 1) ≤ cstab` conjunct of LA1 `isScsV39`, HOL is_scs_v39 appendix.hl:354) shifted onto
-the `((i + 1) % k)`-indexing that the CASE_4/5/6 tables `aRk`/`bRk` use —
-this is exactly the repaired `hstab` premise of `bodyClosed_p23` at
-`m = k`, since `bRk s i (finNext i) = s.b ((i + 1) % k)
-(((finNext i : ℕ) + 1) % k)` definitionally. -/
-private theorem stabAdj_of_isScsV39 {k : ℕ} (s : ScsV39) (hs : isScsV39 s)
-    (hk : s.k = k) (hk3 : 3 < s.k) (i : Fin k) :
-    s.b (((i : ℕ) + 1) % k) ((((finNext i : Fin k) : ℕ) + 1) % k) ≤ cstab_p4 := by
-  unfold isScsV39 at hs
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, hperb, -, -, -, -, -, -, hup, -, -, -⟩ := hs
-  subst hk
-  rw [show ((finNext i : Fin s.k) : ℕ) = ((i : ℕ) + 1) % s.k from rfl, Nat.mod_add_mod,
-    ← periodic2_mod_eq_p24 hperb ((i : ℕ) + 1) ((i : ℕ) + 1 + 1)]
-  exact le_trans (hup ((i : ℕ) + 1) hk3) (le_of_eq rfl)
 
 /-- SF-91 案② feed: the full `stableSystem_p23` carrier of the CASE_4/5/6
 shifted tables, witnessed by the scs record itself — `IS_SCS_STABLE_SYSTEM_p23`
@@ -2312,44 +2248,9 @@ private theorem w1continuous_dFun3 (s : ScsV39) :
   refine Continuous.add continuous_const (Continuous.const_mul ?_ _)
   exact continuous_finsetSum _ (fun x hx => hterms x (hfin.mem_toFinset.mp hx))
 
-/-- HOL `CONTINUOUS_ON_D_FUN3` (UXCKFPE.hl:1813): `d_fun3` is continuous
-on the k = 3 body set (sum over the finite `J1_TS_xw6` of row differences).
-SF-80: row-indexed body set. -/
-theorem CONTINUOUS_ON_D_FUN3_xw6 (s : ScsV39) (hk : s.k = 3)
-    (vv : ℕ → V3) :
-    ContinuousOn
-      (fun l : FinVec 3 3 =>
-        dFun3_xw6 s.d (isEarV39 s) (scsJSet_p23 s) (fun i => (1 + i) % s.k) l)
-      {l : FinVec 3 3 |
-        (∀ i : Fin 3, rowSy_p23 l i ∈ ballAnnulus) ∧
-          CONDITION1_SY_p4
-            (fun i j : Fin 3 => s.a (((i : ℕ) + 1) % 3) (((j : ℕ) + 1) % 3))
-            (fun i j : Fin 3 => s.b (((i : ℕ) + 1) % 3) (((j : ℕ) + 1) % 3))
-            (fun i : Fin 3 => rowSy_p23 l i)} := by
-  exact (w1continuous_dFun3 s).continuousOn
   -- DISCHARGES: setSum over the 3-point FINITE_J1_TS_xw6 set of
   -- `cstab - ‖rowSy_p23 l _ - rowSy_p23 l _‖` (continuous in `l`), the
   -- constant `d`/ear terms (HOL CONTINUOUS_ON_ADD/VSUM/ROW kit).
-
-/-- HOL `tri_sy_explicit` (UXCKFPE.hl:1856): the projections of the
-`tri_sy (k,d,s,a,b,J,f)` record (↦ `StableSyP23`) return its components. -/
-theorem tri_sy_explicit_xw6 (k : ℕ) (d : ℝ) (s : Set ℕ) (a b : ℕ → ℕ → ℝ)
-    (J : Set (Set ℕ)) (f : ℕ → ℕ) (hs : stableSystem_p23 k 0 s a b J f) :
-    ({ k := k, d := d, I := s, a := a, b := b, J := J, f := f,
-        stable := hs } : StableSyP23).k = k ∧
-      ({ k := k, d := d, I := s, a := a, b := b, J := J, f := f,
-          stable := hs } : StableSyP23).d = d ∧
-      ({ k := k, d := d, I := s, a := a, b := b, J := J, f := f,
-          stable := hs } : StableSyP23).a = a ∧
-      ({ k := k, d := d, I := s, a := a, b := b, J := J, f := f,
-          stable := hs } : StableSyP23).b = b ∧
-      ({ k := k, d := d, I := s, a := a, b := b, J := J, f := f,
-          stable := hs } : StableSyP23).J = J ∧
-      ({ k := k, d := d, I := s, a := a, b := b, J := J, f := f,
-          stable := hs } : StableSyP23).I = s ∧
-      ({ k := k, d := d, I := s, a := a, b := b, J := J, f := f,
-          stable := hs } : StableSyP23).f = f :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- HOL `IN_B_SY1_COLLINEAR_CASE_3_IS_SCS` (UXCKFPE.hl:1878): the rows of
 any k = 3 body point form three non-collinear triples with the origin
@@ -2642,41 +2543,6 @@ theorem UXCKFPE_xw6 (s : ScsV39) (vv : ℕ → V3) (hs : isScsV39 s)
   · exact XWITCCN_CASE_4_IS_SCS_xw6 s vv hs hBB hk hta
   · exact XWITCCN_CASE_5_IS_SCS_xw6 s vv hs hBB hk hta
   · exact XWITCCN_CASE_6_IS_SCS_xw6 s vv hs hBB hk hta
-
-/-- HOL `UXCKFPE2` (SGTRNAF.hl:75), kernel copy (see module docstring). -/
-theorem UXCKFPE2_xw6 : ∀ (s : ScsV39) (vv : ℕ → V3), isScsV39 s →
-    BBsV39 s vv → taustarV39 s vv < 0 → BBprime2V39 s ≠ ∅ := by
-  intro s vv hs hBB hta
-  have hbp : (BBprimeV39 s : Set (ℕ → V3)) ≠ ∅ := UXCKFPE_xw6 s vv hs hBB hta
-  have himage : (BBindexV39 s '' BBprimeV39 s).Nonempty := by
-    obtain ⟨w, hw⟩ := Set.nonempty_iff_ne_empty.mpr hbp
-    exact ⟨BBindexV39 s w, w, hw, rfl⟩
-  have hmin : BBindexMinV39 s ∈ BBindexV39 s '' BBprimeV39 s ∧
-      ∀ m ∈ BBindexV39 s '' BBprimeV39 s, BBindexMinV39 s ≤ m :=
-    Classical.epsilon_spec (p := fun n => n ∈ BBindexV39 s '' BBprimeV39 s ∧
-      ∀ m ∈ BBindexV39 s '' BBprimeV39 s, n ≤ m)
-      ⟨sInf _, Nat.sInf_mem himage, fun m hm => Nat.sInf_le hm⟩
-  obtain ⟨w, hwprime, hwidx⟩ := hmin.1
-  intro hcon
-  rw [Set.eq_empty_iff_forall_notMem] at hcon
-  exact hcon w ⟨hwprime, hwidx⟩
-
-/-- HOL `SGTRNAF` (SGTRNAF.hl:166), kernel copy: the `sgtrnaf_p12` body.
-The `unadorned_MMs` conversion (AYQJTMD.hl:161) is inlined. -/
-theorem SGTRNAF_xw6 : ∀ (s : ScsV39) (vv : ℕ → V3), isScsV39 s →
-    unadornedV39 s → BBsV39 s vv → taustarV39 s vv < 0 → MMsV39 s ≠ ∅ := by
-  intro s vv hs hu hBB hta
-  have h2 : (BBprime2V39 s : Set (ℕ → V3)) ≠ ∅ := UXCKFPE2_xw6 s vv hs hBB hta
-  obtain ⟨hlo, hhi, hstr, ham, hbm⟩ := hu
-  intro hcon
-  rw [Set.eq_empty_iff_forall_notMem] at hcon
-  obtain ⟨w, hwprime, hwidx⟩ := Set.nonempty_iff_ne_empty.mpr h2
-  exact hcon w ⟨⟨hwprime, hwidx⟩,
-    fun i hi => by rw [hstr] at hi; exact hi.elim,
-    fun i hi => by rw [hlo] at hi; exact hi.elim,
-    fun i hi => by rw [hhi] at hi; exact hi.elim,
-    fun i j => by rw [← ham]; exact (hwprime.1.2.2.1 i j).1,
-    fun i j => by rw [← hbm]; exact (hwprime.1.2.2.1 i j).2⟩
 
 /-- HOL `XWITCCN` (XWITCCN.hl:7980), upstream twin: every `sInitListV39` member
 is `isScsV39` (`s_init_scs_xw6`), so the `UXCKFPE` capstone applies. -/
