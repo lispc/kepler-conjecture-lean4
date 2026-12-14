@@ -52,7 +52,7 @@ this docstring is historical.  `DELIVERY.md` is not in-repo — see
 No `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Nli.Gamma23.Cell3
-import Kepler.Text.PackingAuto21.Part01
+import Kepler.Text.PackingAuto21
 
 set_option maxHeartbeats 1000000
 

@@ -18,7 +18,6 @@ open Kepler.Geom Set Classical MeasureTheory
 open scoped Pointwise
 namespace Kepler.Text
 
-private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
 
 -- refactor-c1a split marker: end of preamble, verbatim body follows
 
@@ -3702,586 +3701,155 @@ theorem real_model_ox3q1h_merge (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ 
   simp only [hf4]
   rw [← ha12, ← hb12]
   simp only [hgam]
-  by_cases hY0 : 2 * Kepler.Text.h0 ≤ Y
-  ·
-    by_cases hC0 : 2 * Kepler.Text.h0 ≤ C1
-    ·
-      by_cases hK4a : hminus + 1 ≤ K4
-      ·
-        have key := ox3q1h_merge_combine hdih
-          (g8_1 Y a12 a14 C1 b14 b12 hY0 hYh ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-          (g8_2 Y a23 a12 K2 b12 b23 hY0 hYh ha23l ha23u ha12l ha12u hK2l hK2u hb12l hb12u hb23l hb23u)
-          (g8_3 Y a34 a23 K3 b23 b34 hY0 hYh ha34l ha34u ha23l ha23u hK3l hK3u hb23l hb23u hb34l hb34u)
-          (g8_4 Y a14 a34 K4 b34 b14 hY0 hYh ha14l ha14u ha34l ha34u hK4a hK4u hb34l hb34u hb14l hb14u)
-          (g8_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-          rfl rfl rfl rfl
-        linarith [key]
-      ·
-        by_cases hK3a : hminus + 1 ≤ K3
-        ·
-          have key := ox3q1h_merge_combine hdih
-            (g9_1 Y a12 a14 C1 b14 b12 hY0 hYh ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-            (g9_2 Y a23 a12 K2 b12 b23 hY0 hYh ha23l ha23u ha12l ha12u hK2l hK2u hb12l hb12u hb23l hb23u)
-            (g9_3 Y a34 a23 K3 b23 b34 hY0 hYh ha34l ha34u ha23l ha23u hK3a hK3u hb23l hb23u hb34l hb34u)
-            (g9_4 Y a14 a34 K4 b34 b14 hY0 hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-            (g9_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-            rfl rfl rfl rfl
-          linarith [key]
-        ·
-          by_cases hK2a : hminus + 1 ≤ K2
-          ·
-            have key := ox3q1h_merge_combine hdih
-              (g10_1 Y a12 a14 C1 b14 b12 hY0 hYh ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-              (g10_2 Y a23 a12 K2 b12 b23 hY0 hYh ha23l ha23u ha12l ha12u hK2a hK2u hb12l hb12u hb23l hb23u)
-              (g10_3 Y a34 a23 K3 b23 b34 hY0 hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-              (g10_4 Y a14 a34 K4 b34 b14 hY0 hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-              (g10_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-              rfl rfl rfl rfl
-            linarith [key]
-          ·
-            by_cases hYa : Kepler.Text.h0 + hplus ≤ Y
-            ·
-              by_cases hYb : 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2 ≤ Y
-              ·
-                by_cases hK4b : 1 * hminus / 2 + 3 / 2 ≤ K4
-                ·
-                  have key := ox3q1h_merge_combine hdih
-                    (g11_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-                    (g11_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                    (g11_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-                    (g11_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4b (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-                    (g11_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                    rfl rfl rfl rfl
-                  linarith [key]
-                ·
-                  by_cases hK3b : 1 * hminus / 2 + 3 / 2 ≤ K3
-                  ·
-                    have key := ox3q1h_merge_combine hdih
-                      (g12_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-                      (g12_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                      (g12_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3b (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-                      (g12_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                      (g12_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                      rfl rfl rfl rfl
-                    linarith [key]
-                  ·
-                    by_cases hK2b : 1 * hminus / 2 + 3 / 2 ≤ K2
-                    ·
-                      have key := ox3q1h_merge_combine hdih
-                        (g13_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-                        (g13_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2b (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                        (g13_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                        (g13_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                        (g13_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                        rfl rfl rfl rfl
-                      linarith [key]
-                    ·
-                      by_cases hC1a : Kepler.Text.h0 + hplus ≤ C1
-                      ·
-                        have key := ox3q1h_merge_combine hdih
-                          (g14_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC1a hC1h hb14l hb14u hb12l hb12u)
-                          (g14_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                          (g14_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                          (g14_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                          (g14_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                          rfl rfl rfl rfl
-                        linarith [key]
-                      ·
-                        have key := ox3q1h_merge_combine hdih
-                          (g15_1 Y a12 a14 C1 b14 b12 hYb hYh ha12l ha12u ha14l ha14u hC0 (by linarith only [hC1a] : C1 ≤ Kepler.Text.h0 + hplus) hb14l hb14u hb12l hb12u)
-                          (g15_2 Y a23 a12 K2 b12 b23 hYb hYh ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                          (g15_3 Y a34 a23 K3 b23 b34 hYb hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                          (g15_4 Y a14 a34 K4 b34 b14 hYb hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                          (g15_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYb hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                          rfl rfl rfl rfl
-                        linarith [key]
-              ·
-                by_cases hK4b : 1 * hminus / 2 + 3 / 2 ≤ K4
-                ·
-                  have key := ox3q1h_merge_combine hdih
-                    (g11_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-                    (g11_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                    (g11_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-                    (g11_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4b (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-                    (g11_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                    rfl rfl rfl rfl
-                  linarith [key]
-                ·
-                  by_cases hK3b : 1 * hminus / 2 + 3 / 2 ≤ K3
-                  ·
-                    have key := ox3q1h_merge_combine hdih
-                      (g12_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-                      (g12_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                      (g12_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3b (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-                      (g12_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                      (g12_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                      rfl rfl rfl rfl
-                    linarith [key]
-                  ·
-                    by_cases hK2b : 1 * hminus / 2 + 3 / 2 ≤ K2
-                    ·
-                      have key := ox3q1h_merge_combine hdih
-                        (g13_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-                        (g13_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2b (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                        (g13_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                        (g13_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                        (g13_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                        rfl rfl rfl rfl
-                      linarith [key]
-                    ·
-                      by_cases hC1a : Kepler.Text.h0 + hplus ≤ C1
-                      ·
-                        have key := ox3q1h_merge_combine hdih
-                          (g14_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC1a hC1h hb14l hb14u hb12l hb12u)
-                          (g14_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                          (g14_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                          (g14_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                          (g14_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                          rfl rfl rfl rfl
-                        linarith [key]
-                      ·
-                        by_cases hK4c : 1 * hminus / 4 + 7 / 4 ≤ K4
-                        ·
-                          have key := ox3q1h_merge_combine hdih
-                            (g16_1 Y a12 a14 C1 b14 b12 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha12l ha12u ha14l ha14u hC0 (by linarith only [hC1a] : C1 ≤ Kepler.Text.h0 + hplus) hb14l hb14u hb12l hb12u)
-                            (g16_2 Y a23 a12 K2 b12 b23 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                            (g16_3 Y a34 a23 K3 b23 b34 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                            (g16_4 Y a14 a34 K4 b34 b14 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha14l ha14u ha34l ha34u hK4c (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                            (g16_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                            rfl rfl rfl rfl
-                          linarith [key]
-                        ·
-                          by_cases hK3c : 1 * hminus / 4 + 7 / 4 ≤ K3
-                          ·
-                            have key := ox3q1h_merge_combine hdih
-                              (g17_1 Y a12 a14 C1 b14 b12 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha12l ha12u ha14l ha14u hC0 (by linarith only [hC1a] : C1 ≤ Kepler.Text.h0 + hplus) hb14l hb14u hb12l hb12u)
-                              (g17_2 Y a23 a12 K2 b12 b23 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                              (g17_3 Y a34 a23 K3 b23 b34 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha34l ha34u ha23l ha23u hK3c (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                              (g17_4 Y a14 a34 K4 b34 b14 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                              (g17_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                              rfl rfl rfl rfl
-                            linarith [key]
-                          ·
-                            by_cases hK2c : 1 * hminus / 4 + 7 / 4 ≤ K2
-                            ·
-                              have key := ox3q1h_merge_combine hdih
-                                (g18_1 Y a12 a14 C1 b14 b12 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha12l ha12u ha14l ha14u hC0 (by linarith only [hC1a] : C1 ≤ Kepler.Text.h0 + hplus) hb14l hb14u hb12l hb12u)
-                                (g18_2 Y a23 a12 K2 b12 b23 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha23l ha23u ha12l ha12u hK2c (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                                (g18_3 Y a34 a23 K3 b23 b34 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3c] : K3 ≤ 1 * hminus / 4 + 7 / 4) hb23l hb23u hb34l hb34u)
-                                (g18_4 Y a14 a34 K4 b34 b14 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                                (g18_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                                rfl rfl rfl rfl
-                              linarith [key]
-                            ·
-                              by_cases hYc : 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4 ≤ Y
-                              ·
-                                have key := ox3q1h_merge_combine hdih
-                                  (g19_1 Y a12 a14 C1 b14 b12 hYc (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha12l ha12u ha14l ha14u hC0 (by linarith only [hC1a] : C1 ≤ Kepler.Text.h0 + hplus) hb14l hb14u hb12l hb12u)
-                                  (g19_2 Y a23 a12 K2 b12 b23 hYc (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2c] : K2 ≤ 1 * hminus / 4 + 7 / 4) hb12l hb12u hb23l hb23u)
-                                  (g19_3 Y a34 a23 K3 b23 b34 hYc (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3c] : K3 ≤ 1 * hminus / 4 + 7 / 4) hb23l hb23u hb34l hb34u)
-                                  (g19_4 Y a14 a34 K4 b34 b14 hYc (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                                  (g19_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYc (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                                  rfl rfl rfl rfl
-                                linarith [key]
-                              ·
-                                by_cases hC1b : 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2 ≤ C1
-                                ·
-                                  have key := ox3q1h_merge_combine hdih
-                                    (g20_1 Y a12 a14 C1 b14 b12 hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) ha12l ha12u ha14l ha14u hC1b (by linarith only [hC1a] : C1 ≤ Kepler.Text.h0 + hplus) hb14l hb14u hb12l hb12u)
-                                    (g20_2 Y a23 a12 K2 b12 b23 hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2c] : K2 ≤ 1 * hminus / 4 + 7 / 4) hb12l hb12u hb23l hb23u)
-                                    (g20_3 Y a34 a23 K3 b23 b34 hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3c] : K3 ≤ 1 * hminus / 4 + 7 / 4) hb23l hb23u hb34l hb34u)
-                                    (g20_4 Y a14 a34 K4 b34 b14 hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                                    (g20_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                                    rfl rfl rfl rfl
-                                  linarith [key]
-                                ·
-                                  have key := ox3q1h_merge_combine hdih
-                                    (g21_1 Y a12 a14 C1 b14 b12 hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) ha12l ha12u ha14l ha14u hC0 (by linarith only [hC1b] : C1 ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) hb14l hb14u hb12l hb12u)
-                                    (g21_2 Y a23 a12 K2 b12 b23 hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2c] : K2 ≤ 1 * hminus / 4 + 7 / 4) hb12l hb12u hb23l hb23u)
-                                    (g21_3 Y a34 a23 K3 b23 b34 hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3c] : K3 ≤ 1 * hminus / 4 + 7 / 4) hb23l hb23u hb34l hb34u)
-                                    (g21_4 Y a14 a34 K4 b34 b14 hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                                    (g21_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                                    rfl rfl rfl rfl
-                                  linarith [key]
-            ·
-              by_cases hK4b : 1 * hminus / 2 + 3 / 2 ≤ K4
-              ·
-                have key := ox3q1h_merge_combine hdih
-                  (g22_1 Y a12 a14 C1 b14 b12 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-                  (g22_2 Y a23 a12 K2 b12 b23 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                  (g22_3 Y a34 a23 K3 b23 b34 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-                  (g22_4 Y a14 a34 K4 b34 b14 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha14l ha14u ha34l ha34u hK4b (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-                  (g22_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                  rfl rfl rfl rfl
-                linarith [key]
-              ·
-                by_cases hK3b : 1 * hminus / 2 + 3 / 2 ≤ K3
-                ·
-                  have key := ox3q1h_merge_combine hdih
-                    (g23_1 Y a12 a14 C1 b14 b12 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-                    (g23_2 Y a23 a12 K2 b12 b23 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                    (g23_3 Y a34 a23 K3 b23 b34 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha34l ha34u ha23l ha23u hK3b (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-                    (g23_4 Y a14 a34 K4 b34 b14 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                    (g23_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                    rfl rfl rfl rfl
-                  linarith [key]
-                ·
-                  by_cases hK2b : 1 * hminus / 2 + 3 / 2 ≤ K2
-                  ·
-                    have key := ox3q1h_merge_combine hdih
-                      (g24_1 Y a12 a14 C1 b14 b12 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-                      (g24_2 Y a23 a12 K2 b12 b23 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha23l ha23u ha12l ha12u hK2b (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                      (g24_3 Y a34 a23 K3 b23 b34 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                      (g24_4 Y a14 a34 K4 b34 b14 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                      (g24_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                      rfl rfl rfl rfl
-                    linarith [key]
-                  ·
-                    by_cases hC1a : Kepler.Text.h0 + hplus ≤ C1
-                    ·
-                      by_cases hYa2 : 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2 ≤ Y
-                      ·
-                        have key := ox3q1h_merge_combine hdih
-                          (g25_1 Y a12 a14 C1 b14 b12 hYa2 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha12l ha12u ha14l ha14u hC1a hC1h hb14l hb14u hb12l hb12u)
-                          (g25_2 Y a23 a12 K2 b12 b23 hYa2 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                          (g25_3 Y a34 a23 K3 b23 b34 hYa2 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                          (g25_4 Y a14 a34 K4 b34 b14 hYa2 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                          (g25_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa2 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                          rfl rfl rfl rfl
-                        linarith [key]
-                      ·
-                        by_cases hK4c : 1 * hminus / 4 + 7 / 4 ≤ K4
-                        ·
-                          have key := ox3q1h_merge_combine hdih
-                            (g26_1 Y a12 a14 C1 b14 b12 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha12l ha12u ha14l ha14u hC1a hC1h hb14l hb14u hb12l hb12u)
-                            (g26_2 Y a23 a12 K2 b12 b23 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                            (g26_3 Y a34 a23 K3 b23 b34 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                            (g26_4 Y a14 a34 K4 b34 b14 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha14l ha14u ha34l ha34u hK4c (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                            (g26_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                            rfl rfl rfl rfl
-                          linarith [key]
-                        ·
-                          by_cases hK3c : 1 * hminus / 4 + 7 / 4 ≤ K3
-                          ·
-                            have key := ox3q1h_merge_combine hdih
-                              (g27_1 Y a12 a14 C1 b14 b12 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha12l ha12u ha14l ha14u hC1a hC1h hb14l hb14u hb12l hb12u)
-                              (g27_2 Y a23 a12 K2 b12 b23 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                              (g27_3 Y a34 a23 K3 b23 b34 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha34l ha34u ha23l ha23u hK3c (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                              (g27_4 Y a14 a34 K4 b34 b14 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                              (g27_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                              rfl rfl rfl rfl
-                            linarith [key]
-                          ·
-                            by_cases hK2c : 1 * hminus / 4 + 7 / 4 ≤ K2
-                            ·
-                              have key := ox3q1h_merge_combine hdih
-                                (g28_1 Y a12 a14 C1 b14 b12 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha12l ha12u ha14l ha14u hC1a hC1h hb14l hb14u hb12l hb12u)
-                                (g28_2 Y a23 a12 K2 b12 b23 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha23l ha23u ha12l ha12u hK2c (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                                (g28_3 Y a34 a23 K3 b23 b34 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3c] : K3 ≤ 1 * hminus / 4 + 7 / 4) hb23l hb23u hb34l hb34u)
-                                (g28_4 Y a14 a34 K4 b34 b14 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                                (g28_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                                rfl rfl rfl rfl
-                              linarith [key]
-                            ·
-                              by_cases hC1c : 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2 ≤ C1
-                              ·
-                                by_cases hYd : 7 * Kepler.Text.h0 / 4 + 1 * hplus / 4 ≤ Y
-                                ·
-                                  have key := ox3q1h_merge_combine hdih
-                                    (g29_1 Y a12 a14 C1 b14 b12 hYd (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha12l ha12u ha14l ha14u hC1c hC1h hb14l hb14u hb12l hb12u)
-                                    (g29_2 Y a23 a12 K2 b12 b23 hYd (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2c] : K2 ≤ 1 * hminus / 4 + 7 / 4) hb12l hb12u hb23l hb23u)
-                                    (g29_3 Y a34 a23 K3 b23 b34 hYd (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3c] : K3 ≤ 1 * hminus / 4 + 7 / 4) hb23l hb23u hb34l hb34u)
-                                    (g29_4 Y a14 a34 K4 b34 b14 hYd (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                                    (g29_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYd (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                                    rfl rfl rfl rfl
-                                  linarith [key]
-                                ·
-                                  have key := ox3q1h_merge_combine hdih
-                                    (g30_1 Y a12 a14 C1 b14 b12 hY0 (by linarith only [hYd] : Y ≤ 7 * Kepler.Text.h0 / 4 + 1 * hplus / 4) ha12l ha12u ha14l ha14u hC1c hC1h hb14l hb14u hb12l hb12u)
-                                    (g30_2 Y a23 a12 K2 b12 b23 hY0 (by linarith only [hYd] : Y ≤ 7 * Kepler.Text.h0 / 4 + 1 * hplus / 4) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2c] : K2 ≤ 1 * hminus / 4 + 7 / 4) hb12l hb12u hb23l hb23u)
-                                    (g30_3 Y a34 a23 K3 b23 b34 hY0 (by linarith only [hYd] : Y ≤ 7 * Kepler.Text.h0 / 4 + 1 * hplus / 4) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3c] : K3 ≤ 1 * hminus / 4 + 7 / 4) hb23l hb23u hb34l hb34u)
-                                    (g30_4 Y a14 a34 K4 b34 b14 hY0 (by linarith only [hYd] : Y ≤ 7 * Kepler.Text.h0 / 4 + 1 * hplus / 4) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                                    (g30_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 (by linarith only [hYd] : Y ≤ 7 * Kepler.Text.h0 / 4 + 1 * hplus / 4) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                                    rfl rfl rfl rfl
-                                  linarith [key]
-                              ·
-                                have key := ox3q1h_merge_combine hdih
-                                  (g31_1 Y a12 a14 C1 b14 b12 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha12l ha12u ha14l ha14u hC1a (by linarith only [hC1c] : C1 ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) hb14l hb14u hb12l hb12u)
-                                  (g31_2 Y a23 a12 K2 b12 b23 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2c] : K2 ≤ 1 * hminus / 4 + 7 / 4) hb12l hb12u hb23l hb23u)
-                                  (g31_3 Y a34 a23 K3 b23 b34 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3c] : K3 ≤ 1 * hminus / 4 + 7 / 4) hb23l hb23u hb34l hb34u)
-                                  (g31_4 Y a14 a34 K4 b34 b14 hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                                  (g31_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 (by linarith only [hYa2] : Y ≤ 3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                                  rfl rfl rfl rfl
-                                linarith [key]
-                    ·
-                      have key := ox3q1h_merge_combine hdih
-                        (g32_1 Y a12 a14 C1 b14 b12 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha12l ha12u ha14l ha14u hC0 (by linarith only [hC1a] : C1 ≤ Kepler.Text.h0 + hplus) hb14l hb14u hb12l hb12u)
-                        (g32_2 Y a23 a12 K2 b12 b23 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                        (g32_3 Y a34 a23 K3 b23 b34 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                        (g32_4 Y a14 a34 K4 b34 b14 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                        (g32_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                        rfl rfl rfl rfl
-                      linarith [key]
-    ·
-      by_cases hK4a : hminus + 1 ≤ K4
-      ·
-        have key := ox3q1h_merge_combine hdih
-          (g33_1 Y a12 a14 C1 b14 b12 hY0 hYh ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-          (g33_2 Y a23 a12 K2 b12 b23 hY0 hYh ha23l ha23u ha12l ha12u hK2l hK2u hb12l hb12u hb23l hb23u)
-          (g33_3 Y a34 a23 K3 b23 b34 hY0 hYh ha34l ha34u ha23l ha23u hK3l hK3u hb23l hb23u hb34l hb34u)
-          (g33_4 Y a14 a34 K4 b34 b14 hY0 hYh ha14l ha14u ha34l ha34u hK4a hK4u hb34l hb34u hb14l hb14u)
-          (g33_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-          rfl rfl rfl rfl
-        linarith [key]
-      ·
-        by_cases hK3a : hminus + 1 ≤ K3
-        ·
-          have key := ox3q1h_merge_combine hdih
-            (g34_1 Y a12 a14 C1 b14 b12 hY0 hYh ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-            (g34_2 Y a23 a12 K2 b12 b23 hY0 hYh ha23l ha23u ha12l ha12u hK2l hK2u hb12l hb12u hb23l hb23u)
-            (g34_3 Y a34 a23 K3 b23 b34 hY0 hYh ha34l ha34u ha23l ha23u hK3a hK3u hb23l hb23u hb34l hb34u)
-            (g34_4 Y a14 a34 K4 b34 b14 hY0 hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-            (g34_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-            rfl rfl rfl rfl
-          linarith [key]
-        ·
-          by_cases hK2a : hminus + 1 ≤ K2
-          ·
-            have key := ox3q1h_merge_combine hdih
-              (g35_1 Y a12 a14 C1 b14 b12 hY0 hYh ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-              (g35_2 Y a23 a12 K2 b12 b23 hY0 hYh ha23l ha23u ha12l ha12u hK2a hK2u hb12l hb12u hb23l hb23u)
-              (g35_3 Y a34 a23 K3 b23 b34 hY0 hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-              (g35_4 Y a14 a34 K4 b34 b14 hY0 hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-              (g35_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-              rfl rfl rfl rfl
-            linarith [key]
-          ·
-            by_cases hYa : Kepler.Text.h0 + hplus ≤ Y
-            ·
-              by_cases hYb : 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2 ≤ Y
-              ·
-                by_cases hK4b : 1 * hminus / 2 + 3 / 2 ≤ K4
-                ·
-                  have key := ox3q1h_merge_combine hdih
-                    (g36_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                    (g36_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                    (g36_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-                    (g36_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4b (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-                    (g36_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                    rfl rfl rfl rfl
-                  linarith [key]
-                ·
-                  by_cases hK3b : 1 * hminus / 2 + 3 / 2 ≤ K3
-                  ·
-                    have key := ox3q1h_merge_combine hdih
-                      (g37_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                      (g37_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                      (g37_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3b (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-                      (g37_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                      (g37_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                      rfl rfl rfl rfl
-                    linarith [key]
-                  ·
-                    by_cases hK2b : 1 * hminus / 2 + 3 / 2 ≤ K2
-                    ·
-                      have key := ox3q1h_merge_combine hdih
-                        (g38_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                        (g38_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2b (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                        (g38_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                        (g38_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                        (g38_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                        rfl rfl rfl rfl
-                      linarith [key]
-                    ·
-                      have key := ox3q1h_merge_combine hdih
-                        (g39_1 Y a12 a14 C1 b14 b12 hYb hYh ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                        (g39_2 Y a23 a12 K2 b12 b23 hYb hYh ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                        (g39_3 Y a34 a23 K3 b23 b34 hYb hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                        (g39_4 Y a14 a34 K4 b34 b14 hYb hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                        (g39_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYb hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                        rfl rfl rfl rfl
-                      linarith [key]
-              ·
-                by_cases hK4b : 1 * hminus / 2 + 3 / 2 ≤ K4
-                ·
-                  have key := ox3q1h_merge_combine hdih
-                    (g36_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                    (g36_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                    (g36_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-                    (g36_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4b (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-                    (g36_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                    rfl rfl rfl rfl
-                  linarith [key]
-                ·
-                  by_cases hK3b : 1 * hminus / 2 + 3 / 2 ≤ K3
-                  ·
-                    have key := ox3q1h_merge_combine hdih
-                      (g37_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                      (g37_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                      (g37_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3b (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-                      (g37_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                      (g37_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                      rfl rfl rfl rfl
-                    linarith [key]
-                  ·
-                    by_cases hK2b : 1 * hminus / 2 + 3 / 2 ≤ K2
-                    ·
-                      have key := ox3q1h_merge_combine hdih
-                        (g38_1 Y a12 a14 C1 b14 b12 hYa hYh ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                        (g38_2 Y a23 a12 K2 b12 b23 hYa hYh ha23l ha23u ha12l ha12u hK2b (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                        (g38_3 Y a34 a23 K3 b23 b34 hYa hYh ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                        (g38_4 Y a14 a34 K4 b34 b14 hYa hYh ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                        (g38_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa hYh (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                        rfl rfl rfl rfl
-                      linarith [key]
-                    ·
-                      by_cases hK4c : 1 * hminus / 4 + 7 / 4 ≤ K4
-                      ·
-                        have key := ox3q1h_merge_combine hdih
-                          (g40_1 Y a12 a14 C1 b14 b12 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                          (g40_2 Y a23 a12 K2 b12 b23 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                          (g40_3 Y a34 a23 K3 b23 b34 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                          (g40_4 Y a14 a34 K4 b34 b14 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha14l ha14u ha34l ha34u hK4c (by linarith only [hK4b] : K4 ≤ 1 * hminus / 2 + 3 / 2) hb34l hb34u hb14l hb14u)
-                          (g40_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                          rfl rfl rfl rfl
-                        linarith [key]
-                      ·
-                        by_cases hK3c : 1 * hminus / 4 + 7 / 4 ≤ K3
-                        ·
-                          have key := ox3q1h_merge_combine hdih
-                            (g41_1 Y a12 a14 C1 b14 b12 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                            (g41_2 Y a23 a12 K2 b12 b23 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                            (g41_3 Y a34 a23 K3 b23 b34 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha34l ha34u ha23l ha23u hK3c (by linarith only [hK3b] : K3 ≤ 1 * hminus / 2 + 3 / 2) hb23l hb23u hb34l hb34u)
-                            (g41_4 Y a14 a34 K4 b34 b14 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                            (g41_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                            rfl rfl rfl rfl
-                          linarith [key]
-                        ·
-                          by_cases hK2c : 1 * hminus / 4 + 7 / 4 ≤ K2
-                          ·
-                            have key := ox3q1h_merge_combine hdih
-                              (g42_1 Y a12 a14 C1 b14 b12 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                              (g42_2 Y a23 a12 K2 b12 b23 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha23l ha23u ha12l ha12u hK2c (by linarith only [hK2b] : K2 ≤ 1 * hminus / 2 + 3 / 2) hb12l hb12u hb23l hb23u)
-                              (g42_3 Y a34 a23 K3 b23 b34 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3c] : K3 ≤ 1 * hminus / 4 + 7 / 4) hb23l hb23u hb34l hb34u)
-                              (g42_4 Y a14 a34 K4 b34 b14 hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                              (g42_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                              rfl rfl rfl rfl
-                            linarith [key]
-                          ·
-                            by_cases hYc : 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4 ≤ Y
-                            ·
-                              have key := ox3q1h_merge_combine hdih
-                                (g43_1 Y a12 a14 C1 b14 b12 hYc (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                                (g43_2 Y a23 a12 K2 b12 b23 hYc (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2c] : K2 ≤ 1 * hminus / 4 + 7 / 4) hb12l hb12u hb23l hb23u)
-                                (g43_3 Y a34 a23 K3 b23 b34 hYc (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3c] : K3 ≤ 1 * hminus / 4 + 7 / 4) hb23l hb23u hb34l hb34u)
-                                (g43_4 Y a14 a34 K4 b34 b14 hYc (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                                (g43_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYc (by linarith only [hYb] : Y ≤ 1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                                rfl rfl rfl rfl
-                              linarith [key]
-                            ·
-                              have key := ox3q1h_merge_combine hdih
-                                (g44_1 Y a12 a14 C1 b14 b12 hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                                (g44_2 Y a23 a12 K2 b12 b23 hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2c] : K2 ≤ 1 * hminus / 4 + 7 / 4) hb12l hb12u hb23l hb23u)
-                                (g44_3 Y a34 a23 K3 b23 b34 hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3c] : K3 ≤ 1 * hminus / 4 + 7 / 4) hb23l hb23u hb34l hb34u)
-                                (g44_4 Y a14 a34 K4 b34 b14 hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4c] : K4 ≤ 1 * hminus / 4 + 7 / 4) hb34l hb34u hb14l hb14u)
-                                (g44_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYa (by linarith only [hYc] : Y ≤ 3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                                rfl rfl rfl rfl
-                              linarith [key]
-            ·
-              have key := ox3q1h_merge_combine hdih
-                (g45_1 Y a12 a14 C1 b14 b12 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-                (g45_2 Y a23 a12 K2 b12 b23 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-                (g45_3 Y a34 a23 K3 b23 b34 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-                (g45_4 Y a14 a34 K4 b34 b14 hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-                (g45_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hY0 (by linarith only [hYa] : Y ≤ Kepler.Text.h0 + hplus) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-                rfl rfl rfl rfl
-              linarith [key]
-  ·
-    by_cases hC0 : 2 * Kepler.Text.h0 ≤ C1
-    ·
-      by_cases hK4a : hminus + 1 ≤ K4
-      ·
-        have key := ox3q1h_merge_combine hdih
-          (g0_1 Y a12 a14 C1 b14 b12 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-          (g0_2 Y a23 a12 K2 b12 b23 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha23l ha23u ha12l ha12u hK2l hK2u hb12l hb12u hb23l hb23u)
-          (g0_3 Y a34 a23 K3 b23 b34 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha34l ha34u ha23l ha23u hK3l hK3u hb23l hb23u hb34l hb34u)
-          (g0_4 Y a14 a34 K4 b34 b14 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha14l ha14u ha34l ha34u hK4a hK4u hb34l hb34u hb14l hb14u)
-          (g0_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-          rfl rfl rfl rfl
-        linarith [key]
-      ·
-        by_cases hK3a : hminus + 1 ≤ K3
-        ·
-          have key := ox3q1h_merge_combine hdih
-            (g1_1 Y a12 a14 C1 b14 b12 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-            (g1_2 Y a23 a12 K2 b12 b23 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha23l ha23u ha12l ha12u hK2l hK2u hb12l hb12u hb23l hb23u)
-            (g1_3 Y a34 a23 K3 b23 b34 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha34l ha34u ha23l ha23u hK3a hK3u hb23l hb23u hb34l hb34u)
-            (g1_4 Y a14 a34 K4 b34 b14 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-            (g1_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-            rfl rfl rfl rfl
-          linarith [key]
-        ·
-          by_cases hK2a : hminus + 1 ≤ K2
-          ·
-            have key := ox3q1h_merge_combine hdih
-              (g2_1 Y a12 a14 C1 b14 b12 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-              (g2_2 Y a23 a12 K2 b12 b23 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha23l ha23u ha12l ha12u hK2a hK2u hb12l hb12u hb23l hb23u)
-              (g2_3 Y a34 a23 K3 b23 b34 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-              (g2_4 Y a14 a34 K4 b34 b14 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-              (g2_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-              rfl rfl rfl rfl
-            linarith [key]
-          ·
-            have key := ox3q1h_merge_combine hdih
-              (g3_1 Y a12 a14 C1 b14 b12 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha12l ha12u ha14l ha14u hC0 hC1h hb14l hb14u hb12l hb12u)
-              (g3_2 Y a23 a12 K2 b12 b23 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-              (g3_3 Y a34 a23 K3 b23 b34 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-              (g3_4 Y a14 a34 K4 b34 b14 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-              (g3_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-              rfl rfl rfl rfl
-            linarith [key]
-    ·
-      by_cases hK4a : hminus + 1 ≤ K4
-      ·
-        have key := ox3q1h_merge_combine hdih
-          (g4_1 Y a12 a14 C1 b14 b12 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-          (g4_2 Y a23 a12 K2 b12 b23 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha23l ha23u ha12l ha12u hK2l hK2u hb12l hb12u hb23l hb23u)
-          (g4_3 Y a34 a23 K3 b23 b34 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha34l ha34u ha23l ha23u hK3l hK3u hb23l hb23u hb34l hb34u)
-          (g4_4 Y a14 a34 K4 b34 b14 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha14l ha14u ha34l ha34u hK4a hK4u hb34l hb34u hb14l hb14u)
-          (g4_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-          rfl rfl rfl rfl
-        linarith [key]
-      ·
-        by_cases hK3a : hminus + 1 ≤ K3
-        ·
-          have key := ox3q1h_merge_combine hdih
-            (g5_1 Y a12 a14 C1 b14 b12 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-            (g5_2 Y a23 a12 K2 b12 b23 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha23l ha23u ha12l ha12u hK2l hK2u hb12l hb12u hb23l hb23u)
-            (g5_3 Y a34 a23 K3 b23 b34 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha34l ha34u ha23l ha23u hK3a hK3u hb23l hb23u hb34l hb34u)
-            (g5_4 Y a14 a34 K4 b34 b14 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-            (g5_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-            rfl rfl rfl rfl
-          linarith [key]
-        ·
-          by_cases hK2a : hminus + 1 ≤ K2
-          ·
-            have key := ox3q1h_merge_combine hdih
-              (g6_1 Y a12 a14 C1 b14 b12 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-              (g6_2 Y a23 a12 K2 b12 b23 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha23l ha23u ha12l ha12u hK2a hK2u hb12l hb12u hb23l hb23u)
-              (g6_3 Y a34 a23 K3 b23 b34 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-              (g6_4 Y a14 a34 K4 b34 b14 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-              (g6_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-              rfl rfl rfl rfl
-            linarith [key]
-          ·
-            have key := ox3q1h_merge_combine hdih
-              (g7_1 Y a12 a14 C1 b14 b12 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha12l ha12u ha14l ha14u hC1l (by linarith only [hC0] : C1 ≤ 2 * Kepler.Text.h0) hb14l hb14u hb12l hb12u)
-              (g7_2 Y a23 a12 K2 b12 b23 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha23l ha23u ha12l ha12u hK2l (by linarith only [hK2a] : K2 ≤ hminus + 1) hb12l hb12u hb23l hb23u)
-              (g7_3 Y a34 a23 K3 b23 b34 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha34l ha34u ha23l ha23u hK3l (by linarith only [hK3a] : K3 ≤ hminus + 1) hb23l hb23u hb34l hb34u)
-              (g7_4 Y a14 a34 K4 b34 b14 hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) ha14l ha14u ha34l ha34u hK4l (by linarith only [hK4a] : K4 ≤ hminus + 1) hb34l hb34u hb14l hb14u)
-              (g7_0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hYl (by linarith only [hY0] : Y ≤ 2 * Kepler.Text.h0) (by linarith only [ha12l, hb12l]) (by linarith only [ha12u, hb12u]) (by linarith only [ha23l, hb23l]) (by linarith only [ha23u, hb23u]) (by linarith only [ha34l, hb34l]) (by linarith only [ha34u, hb34u]) (by linarith only [ha14l, hb14l]) (by linarith only [ha14u, hb14u]))
-              rfl rfl rfl rfl
-            linarith [key]
+  have hm12l : 2 ≤ (a12 + b12) / 2 := by linarith only [ha12l, hb12l]
+  have hm12u : (a12 + b12) / 2 ≤ 2 * hminus := by linarith only [ha12u, hb12u]
+  have hm23l : 2 ≤ (a23 + b23) / 2 := by linarith only [ha23l, hb23l]
+  have hm23u : (a23 + b23) / 2 ≤ 2 * hminus := by linarith only [ha23u, hb23u]
+  have hm34l : 2 ≤ (a34 + b34) / 2 := by linarith only [ha34l, hb34l]
+  have hm34u : (a34 + b34) / 2 ≤ 2 * hminus := by linarith only [ha34u, hb34u]
+  have hm14l : 2 ≤ (a14 + b14) / 2 := by linarith only [ha14l, hb14l]
+  have hm14u : (a14 + b14) / 2 ≤ 2 * hminus := by linarith only [ha14u, hb14u]
+  let leaf {τ c1 c2 c3 c4 b1 b2 b3 b4 d1 d2 d3 d4 yl yh cl ch k2l k2h k3l k3h k4l k4h : ℝ}
+      (g0 : ∀ y1 y12 y23 y34 y41 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y12 → y12 ≤ 2 * hminus →
+        2 ≤ y23 → y23 ≤ 2 * hminus → 2 ≤ y34 → y34 ≤ 2 * hminus → 2 ≤ y41 → y41 ≤ 2 * hminus →
+        2 * Real.pi * τ + (b1 + b2 + b3 + b4) * y1 + 2 * (c1 + c2) * y12 + 2 * (c2 + c3) * y23 +
+        2 * (c3 + c4) * y34 + 2 * (c4 + c1) * y41 + (d1 + d2 + d3 + d4) < 0)
+      (g1 : ∀ y1 y2 y3 y4 y5 y6 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y2 → y2 ≤ 2 * hminus →
+        2 ≤ y3 → y3 ≤ 2 * hminus → cl ≤ y4 → y4 ≤ ch → 2 ≤ y5 → y5 ≤ 2 * hminus →
+        2 ≤ y6 → y6 ≤ 2 * hminus → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 +
+        (bump (y1 / 2) - bump (y4 / 2)) + τ * dihY y1 y2 y3 y4 y5 y6 + b1 * y1 +
+        c1 * (y2 + y3 + y5 + y6) + d1 > 0)
+      (g2 : ∀ y1 y2 y3 y4 y5 y6 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y2 → y2 ≤ 2 * hminus →
+        2 ≤ y3 → y3 ≤ 2 * hminus → k2l ≤ y4 → y4 ≤ k2h → 2 ≤ y5 → y5 ≤ 2 * hminus →
+        2 ≤ y6 → y6 ≤ 2 * hminus → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun +
+        τ * dihY y1 y2 y3 y4 y5 y6 + b2 * y1 + c2 * (y2 + y3 + y5 + y6) + d2 > 0)
+      (g3 : ∀ y1 y2 y3 y4 y5 y6 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y2 → y2 ≤ 2 * hminus →
+        2 ≤ y3 → y3 ≤ 2 * hminus → k3l ≤ y4 → y4 ≤ k3h → 2 ≤ y5 → y5 ≤ 2 * hminus →
+        2 ≤ y6 → y6 ≤ 2 * hminus → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun +
+        τ * dihY y1 y2 y3 y4 y5 y6 + b3 * y1 + c3 * (y2 + y3 + y5 + y6) + d3 > 0)
+      (g4 : ∀ y1 y2 y3 y4 y5 y6 : ℝ, yl ≤ y1 → y1 ≤ yh → 2 ≤ y2 → y2 ≤ 2 * hminus →
+        2 ≤ y3 → y3 ≤ 2 * hminus → k4l ≤ y4 → y4 ≤ k4h → 2 ≤ y5 → y5 ≤ 2 * hminus →
+        2 ≤ y6 → y6 ≤ 2 * hminus → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun +
+        τ * dihY y1 y2 y3 y4 y5 y6 + b4 * y1 + c4 * (y2 + y3 + y5 + y6) + d4 > 0)
+      (hyl : yl ≤ Y) (hyh : Y ≤ yh) (hcl : cl ≤ C1) (hch : C1 ≤ ch)
+      (hk2l : k2l ≤ K2) (hk2h : K2 ≤ k2h) (hk3l : k3l ≤ K3) (hk3h : K3 ≤ k3h)
+      (hk4l : k4l ≤ K4) (hk4h : K4 ≤ k4h) :
+      0 ≤ gamma4fgcy Y a12 a14 C1 b14 b12 lmfun / 2 + bump (Y / 2) - bump (C1 / 2) +
+        gamma4fgcy Y a14 a34 K4 b34 b14 lmfun + gamma4fgcy Y a34 a23 K3 b23 b34 lmfun +
+        gamma4fgcy Y a23 a12 K2 b12 b23 lmfun := by
+    have key := ox3q1h_merge_combine hdih
+      (g1 Y a12 a14 C1 b14 b12 hyl hyh ha12l ha12u ha14l ha14u hcl hch hb14l hb14u hb12l hb12u)
+      (g2 Y a23 a12 K2 b12 b23 hyl hyh ha23l ha23u ha12l ha12u hk2l hk2h hb12l hb12u hb23l hb23u)
+      (g3 Y a34 a23 K3 b23 b34 hyl hyh ha34l ha34u ha23l ha23u hk3l hk3h hb23l hb23u hb34l hb34u)
+      (g4 Y a14 a34 K4 b34 b14 hyl hyh ha14l ha14u ha34l ha34u hk4l hk4h hb34l hb34u hb14l hb14u)
+      (g0 Y ((a12 + b12) / 2) ((a23 + b23) / 2) ((a34 + b34) / 2) ((a14 + b14) / 2) hyl hyh hm12l hm12u hm23l hm23u hm34l hm34u hm14l hm14u)
+      rfl rfl rfl rfl
+    linarith [key]
+  rcases le_total (2 * Kepler.Text.h0) (Y) with hY0 | hY0
+  · rcases le_total (2 * Kepler.Text.h0) (C1) with hC0 | hC0
+    · rcases le_total (hminus + 1) (K4) with hK4a | hK4a
+      · exact leaf g8_0 g8_1 g8_2 g8_3 g8_4 hY0 hYh hC0 hC1h hK2l hK2u hK3l hK3u hK4a hK4u
+      · rcases le_total (hminus + 1) (K3) with hK3a | hK3a
+        · exact leaf g9_0 g9_1 g9_2 g9_3 g9_4 hY0 hYh hC0 hC1h hK2l hK2u hK3a hK3u hK4l hK4a
+        · rcases le_total (hminus + 1) (K2) with hK2a | hK2a
+          · exact leaf g10_0 g10_1 g10_2 g10_3 g10_4 hY0 hYh hC0 hC1h hK2a hK2u hK3l hK3a hK4l hK4a
+          · rcases le_total (Kepler.Text.h0 + hplus) (Y) with hYa | hYa
+            · rcases le_total (1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) (Y) with hYb | hYb
+              · rcases le_total (1 * hminus / 2 + 3 / 2) (K4) with hK4b | hK4b
+                · exact leaf g11_0 g11_1 g11_2 g11_3 g11_4 hYa hYh hC0 hC1h hK2l hK2a hK3l hK3a hK4b hK4a
+                · rcases le_total (1 * hminus / 2 + 3 / 2) (K3) with hK3b | hK3b
+                  · exact leaf g12_0 g12_1 g12_2 g12_3 g12_4 hYa hYh hC0 hC1h hK2l hK2a hK3b hK3a hK4l hK4b
+                  · rcases le_total (1 * hminus / 2 + 3 / 2) (K2) with hK2b | hK2b
+                    · exact leaf g13_0 g13_1 g13_2 g13_3 g13_4 hYa hYh hC0 hC1h hK2b hK2a hK3l hK3b hK4l hK4b
+                    · rcases le_total (Kepler.Text.h0 + hplus) (C1) with hC1a | hC1a
+                      · exact leaf g14_0 g14_1 g14_2 g14_3 g14_4 hYa hYh hC1a hC1h hK2l hK2b hK3l hK3b hK4l hK4b
+                      · exact leaf g15_0 g15_1 g15_2 g15_3 g15_4 hYb hYh hC0 hC1a hK2l hK2b hK3l hK3b hK4l hK4b
+              · rcases le_total (1 * hminus / 2 + 3 / 2) (K4) with hK4b | hK4b
+                · exact leaf g11_0 g11_1 g11_2 g11_3 g11_4 hYa hYh hC0 hC1h hK2l hK2a hK3l hK3a hK4b hK4a
+                · rcases le_total (1 * hminus / 2 + 3 / 2) (K3) with hK3b | hK3b
+                  · exact leaf g12_0 g12_1 g12_2 g12_3 g12_4 hYa hYh hC0 hC1h hK2l hK2a hK3b hK3a hK4l hK4b
+                  · rcases le_total (1 * hminus / 2 + 3 / 2) (K2) with hK2b | hK2b
+                    · exact leaf g13_0 g13_1 g13_2 g13_3 g13_4 hYa hYh hC0 hC1h hK2b hK2a hK3l hK3b hK4l hK4b
+                    · rcases le_total (Kepler.Text.h0 + hplus) (C1) with hC1a | hC1a
+                      · exact leaf g14_0 g14_1 g14_2 g14_3 g14_4 hYa hYh hC1a hC1h hK2l hK2b hK3l hK3b hK4l hK4b
+                      · rcases le_total (1 * hminus / 4 + 7 / 4) (K4) with hK4c | hK4c
+                        · exact leaf g16_0 g16_1 g16_2 g16_3 g16_4 hYa hYb hC0 hC1a hK2l hK2b hK3l hK3b hK4c hK4b
+                        · rcases le_total (1 * hminus / 4 + 7 / 4) (K3) with hK3c | hK3c
+                          · exact leaf g17_0 g17_1 g17_2 g17_3 g17_4 hYa hYb hC0 hC1a hK2l hK2b hK3c hK3b hK4l hK4c
+                          · rcases le_total (1 * hminus / 4 + 7 / 4) (K2) with hK2c | hK2c
+                            · exact leaf g18_0 g18_1 g18_2 g18_3 g18_4 hYa hYb hC0 hC1a hK2c hK2b hK3l hK3c hK4l hK4c
+                            · rcases le_total (3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) (Y) with hYc | hYc
+                              · exact leaf g19_0 g19_1 g19_2 g19_3 g19_4 hYc hYb hC0 hC1a hK2l hK2c hK3l hK3c hK4l hK4c
+                              · rcases le_total (3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) (C1) with hC1b | hC1b
+                                · exact leaf g20_0 g20_1 g20_2 g20_3 g20_4 hYa hYc hC1b hC1a hK2l hK2c hK3l hK3c hK4l hK4c
+                                · exact leaf g21_0 g21_1 g21_2 g21_3 g21_4 hYa hYc hC0 hC1b hK2l hK2c hK3l hK3c hK4l hK4c
+            · rcases le_total (1 * hminus / 2 + 3 / 2) (K4) with hK4b | hK4b
+              · exact leaf g22_0 g22_1 g22_2 g22_3 g22_4 hY0 hYa hC0 hC1h hK2l hK2a hK3l hK3a hK4b hK4a
+              · rcases le_total (1 * hminus / 2 + 3 / 2) (K3) with hK3b | hK3b
+                · exact leaf g23_0 g23_1 g23_2 g23_3 g23_4 hY0 hYa hC0 hC1h hK2l hK2a hK3b hK3a hK4l hK4b
+                · rcases le_total (1 * hminus / 2 + 3 / 2) (K2) with hK2b | hK2b
+                  · exact leaf g24_0 g24_1 g24_2 g24_3 g24_4 hY0 hYa hC0 hC1h hK2b hK2a hK3l hK3b hK4l hK4b
+                  · rcases le_total (Kepler.Text.h0 + hplus) (C1) with hC1a | hC1a
+                    · rcases le_total (3 * Kepler.Text.h0 / 2 + 1 * hplus / 2) (Y) with hYa2 | hYa2
+                      · exact leaf g25_0 g25_1 g25_2 g25_3 g25_4 hYa2 hYa hC1a hC1h hK2l hK2b hK3l hK3b hK4l hK4b
+                      · rcases le_total (1 * hminus / 4 + 7 / 4) (K4) with hK4c | hK4c
+                        · exact leaf g26_0 g26_1 g26_2 g26_3 g26_4 hY0 hYa2 hC1a hC1h hK2l hK2b hK3l hK3b hK4c hK4b
+                        · rcases le_total (1 * hminus / 4 + 7 / 4) (K3) with hK3c | hK3c
+                          · exact leaf g27_0 g27_1 g27_2 g27_3 g27_4 hY0 hYa2 hC1a hC1h hK2l hK2b hK3c hK3b hK4l hK4c
+                          · rcases le_total (1 * hminus / 4 + 7 / 4) (K2) with hK2c | hK2c
+                            · exact leaf g28_0 g28_1 g28_2 g28_3 g28_4 hY0 hYa2 hC1a hC1h hK2c hK2b hK3l hK3c hK4l hK4c
+                            · rcases le_total (1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) (C1) with hC1c | hC1c
+                              · rcases le_total (7 * Kepler.Text.h0 / 4 + 1 * hplus / 4) (Y) with hYd | hYd
+                                · exact leaf g29_0 g29_1 g29_2 g29_3 g29_4 hYd hYa2 hC1c hC1h hK2l hK2c hK3l hK3c hK4l hK4c
+                                · exact leaf g30_0 g30_1 g30_2 g30_3 g30_4 hY0 hYd hC1c hC1h hK2l hK2c hK3l hK3c hK4l hK4c
+                              · exact leaf g31_0 g31_1 g31_2 g31_3 g31_4 hY0 hYa2 hC1a hC1c hK2l hK2c hK3l hK3c hK4l hK4c
+                    · exact leaf g32_0 g32_1 g32_2 g32_3 g32_4 hY0 hYa hC0 hC1a hK2l hK2b hK3l hK3b hK4l hK4b
+    · rcases le_total (hminus + 1) (K4) with hK4a | hK4a
+      · exact leaf g33_0 g33_1 g33_2 g33_3 g33_4 hY0 hYh hC1l hC0 hK2l hK2u hK3l hK3u hK4a hK4u
+      · rcases le_total (hminus + 1) (K3) with hK3a | hK3a
+        · exact leaf g34_0 g34_1 g34_2 g34_3 g34_4 hY0 hYh hC1l hC0 hK2l hK2u hK3a hK3u hK4l hK4a
+        · rcases le_total (hminus + 1) (K2) with hK2a | hK2a
+          · exact leaf g35_0 g35_1 g35_2 g35_3 g35_4 hY0 hYh hC1l hC0 hK2a hK2u hK3l hK3a hK4l hK4a
+          · rcases le_total (Kepler.Text.h0 + hplus) (Y) with hYa | hYa
+            · rcases le_total (1 * Kepler.Text.h0 / 2 + 3 * hplus / 2) (Y) with hYb | hYb
+              · rcases le_total (1 * hminus / 2 + 3 / 2) (K4) with hK4b | hK4b
+                · exact leaf g36_0 g36_1 g36_2 g36_3 g36_4 hYa hYh hC1l hC0 hK2l hK2a hK3l hK3a hK4b hK4a
+                · rcases le_total (1 * hminus / 2 + 3 / 2) (K3) with hK3b | hK3b
+                  · exact leaf g37_0 g37_1 g37_2 g37_3 g37_4 hYa hYh hC1l hC0 hK2l hK2a hK3b hK3a hK4l hK4b
+                  · rcases le_total (1 * hminus / 2 + 3 / 2) (K2) with hK2b | hK2b
+                    · exact leaf g38_0 g38_1 g38_2 g38_3 g38_4 hYa hYh hC1l hC0 hK2b hK2a hK3l hK3b hK4l hK4b
+                    · exact leaf g39_0 g39_1 g39_2 g39_3 g39_4 hYb hYh hC1l hC0 hK2l hK2b hK3l hK3b hK4l hK4b
+              · rcases le_total (1 * hminus / 2 + 3 / 2) (K4) with hK4b | hK4b
+                · exact leaf g36_0 g36_1 g36_2 g36_3 g36_4 hYa hYh hC1l hC0 hK2l hK2a hK3l hK3a hK4b hK4a
+                · rcases le_total (1 * hminus / 2 + 3 / 2) (K3) with hK3b | hK3b
+                  · exact leaf g37_0 g37_1 g37_2 g37_3 g37_4 hYa hYh hC1l hC0 hK2l hK2a hK3b hK3a hK4l hK4b
+                  · rcases le_total (1 * hminus / 2 + 3 / 2) (K2) with hK2b | hK2b
+                    · exact leaf g38_0 g38_1 g38_2 g38_3 g38_4 hYa hYh hC1l hC0 hK2b hK2a hK3l hK3b hK4l hK4b
+                    · rcases le_total (1 * hminus / 4 + 7 / 4) (K4) with hK4c | hK4c
+                      · exact leaf g40_0 g40_1 g40_2 g40_3 g40_4 hYa hYb hC1l hC0 hK2l hK2b hK3l hK3b hK4c hK4b
+                      · rcases le_total (1 * hminus / 4 + 7 / 4) (K3) with hK3c | hK3c
+                        · exact leaf g41_0 g41_1 g41_2 g41_3 g41_4 hYa hYb hC1l hC0 hK2l hK2b hK3c hK3b hK4l hK4c
+                        · rcases le_total (1 * hminus / 4 + 7 / 4) (K2) with hK2c | hK2c
+                          · exact leaf g42_0 g42_1 g42_2 g42_3 g42_4 hYa hYb hC1l hC0 hK2c hK2b hK3l hK3c hK4l hK4c
+                          · rcases le_total (3 * Kepler.Text.h0 / 4 + 5 * hplus / 4) (Y) with hYc | hYc
+                            · exact leaf g43_0 g43_1 g43_2 g43_3 g43_4 hYc hYb hC1l hC0 hK2l hK2c hK3l hK3c hK4l hK4c
+                            · exact leaf g44_0 g44_1 g44_2 g44_3 g44_4 hYa hYc hC1l hC0 hK2l hK2c hK3l hK3c hK4l hK4c
+            · exact leaf g45_0 g45_1 g45_2 g45_3 g45_4 hY0 hYa hC1l hC0 hK2l hK2a hK3l hK3a hK4l hK4a
+  · rcases le_total (2 * Kepler.Text.h0) (C1) with hC0 | hC0
+    · rcases le_total (hminus + 1) (K4) with hK4a | hK4a
+      · exact leaf g0_0 g0_1 g0_2 g0_3 g0_4 hYl hY0 hC0 hC1h hK2l hK2u hK3l hK3u hK4a hK4u
+      · rcases le_total (hminus + 1) (K3) with hK3a | hK3a
+        · exact leaf g1_0 g1_1 g1_2 g1_3 g1_4 hYl hY0 hC0 hC1h hK2l hK2u hK3a hK3u hK4l hK4a
+        · rcases le_total (hminus + 1) (K2) with hK2a | hK2a
+          · exact leaf g2_0 g2_1 g2_2 g2_3 g2_4 hYl hY0 hC0 hC1h hK2a hK2u hK3l hK3a hK4l hK4a
+          · exact leaf g3_0 g3_1 g3_2 g3_3 g3_4 hYl hY0 hC0 hC1h hK2l hK2a hK3l hK3a hK4l hK4a
+    · rcases le_total (hminus + 1) (K4) with hK4a | hK4a
+      · exact leaf g4_0 g4_1 g4_2 g4_3 g4_4 hYl hY0 hC1l hC0 hK2l hK2u hK3l hK3u hK4a hK4u
+      · rcases le_total (hminus + 1) (K3) with hK3a | hK3a
+        · exact leaf g5_0 g5_1 g5_2 g5_3 g5_4 hYl hY0 hC1l hC0 hK2l hK2u hK3a hK3u hK4l hK4a
+        · rcases le_total (hminus + 1) (K2) with hK2a | hK2a
+          · exact leaf g6_0 g6_1 g6_2 g6_3 g6_4 hYl hY0 hC1l hC0 hK2a hK2u hK3l hK3a hK4l hK4a
+          · exact leaf g7_0 g7_1 g7_2 g7_3 g7_4 hYl hY0 hC1l hC0 hK2l hK2a hK3l hK3a hK4l hK4a
 
 /-- 私件：`dihY` 的 (2 6)(3 5) 槽对称（PA20 `p20g_dihY_rev` 的本文件私拷——上游为
 private 不可见，查重后无公开同件；`deltaX`/`deltaX4` 多项式恒等，自含完整证明）。 -/
