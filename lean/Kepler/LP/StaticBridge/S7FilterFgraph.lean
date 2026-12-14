@@ -136,7 +136,7 @@ def isTameTightS7Fgraph (y : fgraph ℕ) : Bool :=
       else true
 
 /-- Tightened `S7` tame archive list (`3,129` graphs). -/
-def tameArchiveListsS7 : List (fgraph ℕ) :=
+noncomputable def tameArchiveListsS7 : List (fgraph ℕ) :=
   tameArchiveLists.filter isTameTightS7Fgraph
 
 /-! ## §2 `AllGoodList` Inheritance -/

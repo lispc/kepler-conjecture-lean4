@@ -1196,7 +1196,7 @@ static void write_subdag_lean_files(const string& out_dir, const string& family,
         out << "import Kepler.Graphs.StaticCert.Defs\n\n";
         out << "namespace Kepler.Graphs.StaticCert." << famCap << "Roots\n\n";
         for (int i = lo; i < hi; ++i) {
-            out << "def r" << i << " : PeelState := " << lean_peel_state(thms[i].root) << "\n";
+            out << "noncomputable def r" << i << " : PeelState := " << lean_peel_state(thms[i].root) << "\n";
         }
         out << "\nend Kepler.Graphs.StaticCert." << famCap << "Roots\n";
     }
@@ -1260,13 +1260,13 @@ static void write_subdag_lean_files(const string& out_dir, const string& family,
         string checkFn = (maxFace >= 5) ? "checkPackedStaticDagS7" : "checkPackedStaticDag";
         for (int i = lo; i < hi; ++i) {
             const auto& t = thms[i];
-            out << "def seeds_" << i << " : List (Nat × PeelState) := [";
+            out << "noncomputable def seeds_" << i << " : List (Nat × PeelState) := [";
             for (size_t k = 0; k < t.seeds.size(); ++k) {
                 if (k > 0) out << ", ";
                 out << "(" << t.seeds[k].first << ", r" << t.seeds[k].second << ")";
             }
             out << "]\n";
-            out << "private def words_" << i << " : List Nat := [\n";
+            out << "private noncomputable def words_" << i << " : List Nat := [\n";
             for (size_t k = 0; k < t.words.size(); ++k) {
                 if (k % 12 == 0) out << "  ";
                 out << t.words[k];

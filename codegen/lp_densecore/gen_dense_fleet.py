@@ -219,6 +219,15 @@ def is_tame_tight_s7(faces: list[list[int]]) -> bool:
 
 
 def load_archive_part(repo: Path, name: str) -> list[list[list[int]]]:
+    chunk_dir = repo / f"lean/Kepler/Graphs/ArchiveData/{name}Chunks"
+    if chunk_dir.is_dir():
+        out: list[list[list[int]]] = []
+        for p in sorted(chunk_dir.glob("Chunk*.lean")):
+            txt = p.read_text(encoding="utf-8")
+            i0 = txt.index(":= [") + 3
+            i1 = txt.rindex("]") + 1
+            out.extend(json.loads(txt[i0:i1]))
+        return out
     txt = (repo / f"lean/Kepler/Graphs/ArchiveData/{name}.lean").read_text(encoding="utf-8")
     i0 = txt.index(":= [") + 3
     i1 = txt.rindex("]") + 1
@@ -1051,9 +1060,9 @@ def main() -> None:
             "set_option maxHeartbeats 0\n\n"
             f"namespace Kepler.Text.LP.DenseCore.Fleet.{mod_nm}\n\n"
             "open Kepler.Text.LP.DenseCore.Core\n\n"
-            "def batch : List (List (List Nat) × Nat × List Nat) := [\n"
+            "noncomputable def batch : List (List (List Nat) × Nat × List Nat) := [\n"
             + ",\n".join(entries) + "\n]\n\n"
-            "def graphs : List (List (List Nat)) := batch.map Prod.fst\n\n"
+            "noncomputable def graphs : List (List (List Nat)) := batch.map Prod.fst\n\n"
             "theorem ok : checkDenseM3Batch batch = true := by decide +kernel\n\n"
             f"end Kepler.Text.LP.DenseCore.Fleet.{mod_nm}\n"
         )
@@ -1101,13 +1110,13 @@ def main() -> None:
             for aidx, gname, faces0, ast in small_cur:
                 leaf_defs: list[str] = []
                 texpr = emit_tree_expr(ast, leaf_defs, gname)
-                lines.append(f"def L_{gname} : List (List Nat) := {fmt_faces(faces0)}")
+                lines.append(f"noncomputable def L_{gname} : List (List Nat) := {fmt_faces(faces0)}")
                 lines.extend(leaf_defs)
                 lines.append(f"noncomputable def cert_{gname} : DenseTreeCert := {texpr}")
                 lines.append(f"theorem ok_{gname} : checkDenseTree L_{gname} cert_{gname} = true := by decide +kernel")
                 lines.append("")
                 glist.append((gname, aidx))
-            lines.append("def graphs : List (List (List Nat)) := [" + ", ".join(f"L_{gn}" for gn, _ in glist) + "]")
+            lines.append("noncomputable def graphs : List (List (List Nat)) := [" + ", ".join(f"L_{gn}" for gn, _ in glist) + "]")
             lines.append("")
             lines.append(f"end Kepler.Text.LP.DenseCore.Fleet.{mod_nm}")
             hdr = E.make_header(
@@ -1163,7 +1172,7 @@ def main() -> None:
                         "",
                         "open Kepler.Text.LP.DenseCore.Core",
                         "",
-                        f"def L0 : List (List Nat) := {fmt_faces(faces0)}",
+                        f"noncomputable def L0 : List (List Nat) := {fmt_faces(faces0)}",
                         "",
                     ]
                     grp_leaves = 0
@@ -1198,7 +1207,7 @@ def main() -> None:
                     "",
                     "open Kepler.Text.LP.DenseCore.Core",
                     "",
-                    f"def L_{gname} : List (List Nat) := {fmt_faces(faces0)}",
+                    f"noncomputable def L_{gname} : List (List Nat) := {fmt_faces(faces0)}",
                     "",
                 ]
 
@@ -1288,7 +1297,7 @@ def main() -> None:
                 c_root, p_root = build_glue_cert_and_proof(ast, f"(DenseFaceState.root L_{gname})", "")
                 glines.append(f"noncomputable def cert_{gname} : DenseTreeCert := {c_root}")
                 glines.append(f"theorem ok_{gname} : checkDenseTree L_{gname} cert_{gname} = true := {p_root}")
-                glines.append(f"def graphs : List (List (List Nat)) := [L_{gname}]")
+                glines.append(f"noncomputable def graphs : List (List (List Nat)) := [L_{gname}]")
                 glines.append("")
                 glines.append(f"end Kepler.Text.LP.DenseCore.Fleet.{mod_root}")
                 hdr = E.make_header(
@@ -1372,9 +1381,9 @@ def main() -> None:
         "",
     ]
     for wi, aidxs in enumerate(m3_wave_aidxs):
-        la_lines.append(f"def wM3_{wi:02d} : List (List (List Nat)) := {fmt_fgraph_list_packed(aidxs, per_line=4)}")
+        la_lines.append(f"noncomputable def wM3_{wi:02d} : List (List (List Nat)) := {fmt_fgraph_list_packed(aidxs, per_line=4)}")
         la_lines.append("")
-    la_lines.append("def m3All : List (List (List Nat)) := " + " ++ ".join(f"wM3_{wi:02d}" for wi in range(len(m3_wave_aidxs))))
+    la_lines.append("noncomputable def m3All : List (List (List Nat)) := " + " ++ ".join(f"wM3_{wi:02d}" for wi in range(len(m3_wave_aidxs))))
     la_lines.append("")
     la_lines.append("end Kepler.Text.LP.DenseCore.Fleet.S7ListsA")
     hdr = E.make_header(
@@ -1394,14 +1403,14 @@ def main() -> None:
         "",
     ]
     for wi, aidxs in enumerate(m25_wave_aidxs):
-        lb_lines.append(f"def wM25_{wi:02d} : List (List (List Nat)) := {fmt_fgraph_list_packed(aidxs, per_line=4)}")
+        lb_lines.append(f"noncomputable def wM25_{wi:02d} : List (List (List Nat)) := {fmt_fgraph_list_packed(aidxs, per_line=4)}")
         lb_lines.append("")
-    lb_lines.append("def m25All : List (List (List Nat)) := " + " ++ ".join(f"wM25_{wi:02d}" for wi in range(len(m25_wave_aidxs))))
+    lb_lines.append("noncomputable def m25All : List (List (List Nat)) := " + " ++ ".join(f"wM25_{wi:02d}" for wi in range(len(m25_wave_aidxs))))
     lb_lines.append("")
     for wi, aidxs in enumerate(mx_wave_aidxs):
-        lb_lines.append(f"def wMx_{wi:02d} : List (List (List Nat)) := {fmt_fgraph_list_packed(aidxs, per_line=4)}")
+        lb_lines.append(f"noncomputable def wMx_{wi:02d} : List (List (List Nat)) := {fmt_fgraph_list_packed(aidxs, per_line=4)}")
         lb_lines.append("")
-    lb_lines.append("def mxAll : List (List (List Nat)) := " + " ++ ".join(f"wMx_{wi:02d}" for wi in range(len(mx_wave_aidxs))))
+    lb_lines.append("noncomputable def mxAll : List (List (List Nat)) := " + " ++ ".join(f"wMx_{wi:02d}" for wi in range(len(mx_wave_aidxs))))
     lb_lines.append("")
     lb_lines.append("end Kepler.Text.LP.DenseCore.Fleet.S7ListsB")
     hdr = E.make_header(

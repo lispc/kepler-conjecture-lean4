@@ -79,7 +79,7 @@ def AllGoodList (a : List (fgraph ℕ)) : Prop := ∀ L ∈ a, GoodList L
 /-- HOL `tame_archive_lists`（`archive = set_of_list tame_archive_lists`，
 the_kepler_conjecture.hl:40）的 Lean 侧数据形态：Phase 2 archive 的底层清单
 （`Archive` 的数据部分，RelativeCompleteness.lean:110）。 -/
-def tameArchiveLists : List (fgraph ℕ) := TriData ++ QuadData ++ PentData ++ HexData
+noncomputable def tameArchiveLists : List (fgraph ℕ) := TriData ++ QuadData ++ PentData ++ HexData
 
 /-! ### Bool 反射层（P6-C 量产机器） -/
 
