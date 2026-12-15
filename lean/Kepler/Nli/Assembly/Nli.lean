@@ -12,16 +12,20 @@
 
   Trust: True Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorryAx`, 0 `native_decide`.
 -/
-import Kepler.Text.PackingAuto21
-import Kepler.Text.PackingAuto22
-import Kepler.TextCapstone
-import Kepler.Assembly.IdLists
-import Kepler.Nli.Tier1Diet.IntervalClose
-import Kepler.Nli.Assembly.NliTskCell3
-import Kepler.Nli.Assembly.NliRest
-import Kepler.Nli.Assembly.NliOx
-import Kepler.Nli.Assembly.NliT11
-import Kepler.Nli.Assembly.NliLp
+module
+
+public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Text.Packing.PackingAuto22
+public import Kepler.Text.Capstone
+public import Kepler.LP.StaticBridge.IdLists
+public import Kepler.Nli.Certs.Tier1Diet.IntervalClose
+public import Kepler.Nli.Assembly.NliTskCell3
+public import Kepler.Nli.Assembly.NliRest
+public import Kepler.Nli.Assembly.NliOx
+public import Kepler.Nli.Assembly.NliT11
+public import Kepler.Nli.Assembly.NliLp
+
+@[expose] public section
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan

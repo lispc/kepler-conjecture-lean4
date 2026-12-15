@@ -7,8 +7,12 @@ via a **1-LEAF** conic combination (`cayleyR + 3027232 * (deltaX - 10) > 0`)!
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Nli.Engines.BernPoly.Subbox
-import Kepler.Text.LocalAuto1
+module
+
+public import Kepler.Nli.Engines.BernPoly.Subbox
+public import Kepler.Text.Local.LocalAuto1
+
+@[expose] public section
 
 set_option autoImplicit false
 

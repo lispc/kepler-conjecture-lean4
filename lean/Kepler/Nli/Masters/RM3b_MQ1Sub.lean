@@ -10,11 +10,15 @@ gamma4fgcy / 2 > 0.0057 ∨ yOfX rad2X > 2`), and specializes in 1 line each to 
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Masters.BoxConcaveBounds
-import Kepler.Nli.Masters.Shards.RM3b_Bands
-import Kepler.Nli.Masters.Shards.RM3b_Core
-import Kepler.Nli.Banks.Rest.NliBanks17
-import Kepler.Text.PackingAuto21
+module
+
+public import Kepler.Nli.Masters.BoxConcaveBounds
+public import Kepler.Nli.Masters.Shards.RM3b_Bands
+public import Kepler.Nli.Masters.Shards.RM3b_Core
+public import Kepler.Nli.Banks.Rest.NliBanks17
+public import Kepler.Text.Packing.PackingAuto21
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters.RM3b_MQ1Sub
 

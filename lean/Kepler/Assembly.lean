@@ -16,16 +16,20 @@
   ZERO `sorryAx`, ZERO `native_decide`, ZERO legacy `JCAJYDU` / `Hypermap.Part02` /
   `TameSpine` / `Tame.Reduction` / `PlaneGraphs` / `ProdCert` / `*IsoCert` imports!
 -/
-import Kepler.Statement
-import Kepler.Assembly.GoodListDefs
-import Kepler.Assembly.GoodListAll
-import Kepler.Assembly.IdLists
-import Kepler.Assembly.IneqPilot
-import Kepler.Assembly.LpIneqProps
-import Kepler.TextCapstone
-import Kepler.Graphs.StaticPeel.StaticCapstoneBridge
-import Kepler.LP.StaticBridge.AllHlpS7Static
-import Kepler.Nli.Assembly.Nli
+module
+
+public import Kepler.Statement
+public import Kepler.Graphs.GoodList.GoodListDefs
+public import Kepler.Graphs.GoodList.GoodListAll
+public import Kepler.LP.StaticBridge.IdLists
+public import Kepler.Nli.Assembly.IneqPilot
+public import Kepler.LP.StaticBridge.LpIneqProps
+public import Kepler.Text.Capstone
+public import Kepler.Graphs.StaticPeel.StaticCapstoneBridge
+public import Kepler.LP.StaticBridge.AllHlpS7Static
+public import Kepler.Nli.Assembly.Nli
+
+@[expose] public section
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
@@ -129,3 +133,5 @@ end Kepler.Assembly
 
 #print axioms Kepler.Assembly.nliCell3CIHTIUM
 #print axioms Kepler.Assembly.nliRestJSPEVYT
+
+end

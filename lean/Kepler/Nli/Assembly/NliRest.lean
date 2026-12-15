@@ -3,28 +3,32 @@
   Wires Tier1Diet D2/W6 + Backport3 + Kepler 2.0 Parametric Masters (RM1/RM2/RM3b/RM5)
   + remaining 22 unique RestCompact theorems (True Standard Three).
 -/
-import Kepler.Text.PackingAuto21
-import Kepler.Nli.Banks.Rest.NliQitnpea
-import Kepler.Nli.Banks.Rest.NliBanks
-import Kepler.Nli.Banks.Rest.NliBanks3
-import Kepler.Nli.Banks.Rest.NliBanks4
-import Kepler.Nli.Banks.Rest.NliBanks5
-import Kepler.Nli.Banks.Rest.NliBanks8
-import Kepler.Nli.Banks.Rest.Nli5691615370
-import Kepler.Nli.Banks.Rest.Nli8673686234
-import Kepler.Nli.Rqwuddu.Close
-import Kepler.Nli.Tier1Diet.IntervalClose
-import Kepler.Nli.Tier1Diet.W64b5b.W6Close
-import Kepler.Nli.Backport3.IxpotpaFlat56Close
-import Kepler.Nli.Backport3.Backport3PolyClose
-import Kepler.Nli.Masters.RM1_RestQ6
-import Kepler.Nli.Masters.RM2_RestHQB0
-import Kepler.Nli.Masters.RM3b_MQ1Sub
-import Kepler.Nli.Masters.RM5_GlfSupercrit
-import Kepler.Nli.RestCompact.CloseW0
-import Kepler.Nli.RestCompact.CloseW1B
-import Kepler.Nli.RestCompact.CloseW2
-import Kepler.Nli.RestCompact.CloseW3
+module
+
+public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Nli.Banks.Rest.NliQitnpea
+public import Kepler.Nli.Banks.Rest.NliBanks
+public import Kepler.Nli.Banks.Rest.NliBanks3
+public import Kepler.Nli.Banks.Rest.NliBanks4
+public import Kepler.Nli.Banks.Rest.NliBanks5
+public import Kepler.Nli.Banks.Rest.NliBanks8
+public import Kepler.Nli.Banks.Rest.Nli5691615370
+public import Kepler.Nli.Banks.Rest.Nli8673686234
+public import Kepler.Nli.Certs.Rqwuddu.Close
+public import Kepler.Nli.Certs.Tier1Diet.IntervalClose
+public import Kepler.Nli.Certs.Tier1Diet.W64b5b.W6Close
+public import Kepler.Nli.Certs.Backport3.IxpotpaFlat56Close
+public import Kepler.Nli.Certs.Backport3.Backport3PolyClose
+public import Kepler.Nli.Masters.RM1_RestQ6
+public import Kepler.Nli.Masters.RM2_RestHQB0
+public import Kepler.Nli.Masters.RM3b_MQ1Sub
+public import Kepler.Nli.Masters.RM5_GlfSupercrit
+public import Kepler.Nli.Certs.RestCompact.CloseW0
+public import Kepler.Nli.Certs.RestCompact.CloseW1B
+public import Kepler.Nli.Certs.RestCompact.CloseW2
+public import Kepler.Nli.Certs.RestCompact.CloseW3
+
+@[expose] public section
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan

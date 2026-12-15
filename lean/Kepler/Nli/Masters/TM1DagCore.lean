@@ -4,7 +4,11 @@ Exact node-for-node mirror of `gen_tm1_seeds.py` and `gen_tm1_secondary.py`.
 Imports ONLY `Kepler.Nli.Masters.RestDagCore` (pure `Init`, zero Mathlib).
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Masters.RestDagCore
+module
+
+public import Kepler.Nli.Masters.RestDagCore
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters
 

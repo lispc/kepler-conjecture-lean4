@@ -6,7 +6,11 @@
 
   True Standard Three: ZERO `sorry`, ZERO `admit`, ZERO `axiom`, ZERO `native_decide`.
 -/
-import Kepler.Text.Hypermap.Part01
+module
+
+public import Kepler.Text.Hypermap.Part01
+
+@[expose] public section
 
 open Classical
 

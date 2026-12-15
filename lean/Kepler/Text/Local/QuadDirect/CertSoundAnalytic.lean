@@ -10,8 +10,12 @@ Contents:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Text.Local.QuadDirect.QuadGeom
-import Kepler.Nli.Engines.LpCompact.Bridges
+module
+
+public import Kepler.Text.Local.QuadDirect.QuadGeom
+public import Kepler.Nli.Engines.LpCompact.Bridges
+
+@[expose] public section
 
 namespace Kepler.Text.Local.QuadDirect
 

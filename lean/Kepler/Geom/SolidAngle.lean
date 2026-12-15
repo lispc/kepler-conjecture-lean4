@@ -17,15 +17,19 @@ Kepler.Geom.SolidAngle — HOL Light `VOLUME_SOLID_TRIANGLE`
    `dihV 0 v1 v2 (-v3) = π - dihV 0 v1 v2 v3`）线性组合即得结论。
 -/
 
-import Kepler.Geom.LuneVolume
-import Kepler.Geom.WedgeVolume
-import Kepler.Geom.Aff
-import Kepler.Geom.Azim
-import Kepler.Geom.Coplanar
-import Mathlib.AlgebraicTopology.SimplexCategory.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.MeasureTheory.Measure.NullMeasurable
-import Mathlib.Analysis.Convex.Measure
+module
+
+public import Kepler.Geom.LuneVolume
+public import Kepler.Geom.WedgeVolume
+public import Kepler.Geom.Aff
+public import Kepler.Geom.Azim
+public import Kepler.Geom.Coplanar
+public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.NullMeasurable
+public import Mathlib.Analysis.Convex.Measure
+
+@[expose] public section
 
 open Classical MeasureTheory
 open Module

@@ -8,7 +8,11 @@
   ZERO interval arithmetic, ZERO certificates, ZERO `LocalAuto*` imports, ZERO `Nli` imports!
   Zero `sorry`, zero `native_decide`.
 -/
-import Kepler.Text.Local.PentHexDirect.VarPoly5
+module
+
+public import Kepler.Text.Local.PentHexDirect.VarPoly5
+
+@[expose] public section
 
 open Kepler.Geom Kepler.Text
 
@@ -657,7 +661,9 @@ theorem taumMonoY5_proved : TaumMonoY5 := by
       · exact Continuous.continuousAt (by unfold deltaX4; fun_prop)
       · by_contra hboth; push Not at hboth
         have hsq0 : 4 * (y1 * y1) * deltaY y1 y2 y3 y4 t y6 = 0 := by
-          have := congrArg (· ^ 2) hboth.1; rwa [zero_pow (by norm_num), Real.sq_sqrt (by positivity)] at this
+          have hΔx : 0 ≤ deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (t * t) (y6 * y6) := hΔ_nn
+          have := congrArg (· ^ 2) hboth.1
+          rwa [zero_pow (by norm_num), Real.sq_sqrt (mul_nonneg (by positivity) hΔx)] at this
         have hd40 : deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (t * t) (y6 * y6) = 0 := by linarith [hboth.2]
         have hcm := four_x1_deltaX_add_deltaX4_sq (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (t * t) (y6 * y6)
         have hprod : 0 < upsX (y1 * y1) (y2 * y2) (y6 * y6) * upsX (y1 * y1) (y3 * y3) (t * t) := mul_pos hu126 hu135

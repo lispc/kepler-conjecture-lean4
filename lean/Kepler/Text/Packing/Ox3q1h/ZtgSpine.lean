@@ -1,7 +1,11 @@
 /-
 Kepler.Text.Packing.Ox3q1h.ZtgSpine — Modular `OXLZLEZ` / 3q1h cell-cluster layer.
 -/
-import Kepler.Text.Packing.Ox3q1h.OxMerge
+module
+
+public import Kepler.Text.Packing.Ox3q1h.OxMerge
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -1350,10 +1354,10 @@ theorem CC_3_SUM_SET (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i 
     (hper : periodic f n) (hno4 : ¬ cc_4 V u0 u1 f i)
     (hnc : ¬ Collinear3 u0 u1 w0) (hcey : criticalEdgeY (dist u0 u1))
     (hr : leaf_rank V [u0, u1] w0 n f) :
-    {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+    {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
         X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} =
       insert (ccCell V [u0, u1, f i]) (insert (ccCell V [u1, u0, f (i + 1)])
-        {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+        {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
           X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
           X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]}) := by
 
@@ -1380,11 +1384,11 @@ theorem CC_3_SUM_SET (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i 
       tauto
     rwa [hpair] at hE
   have hmemA : ccCell V [u0, u1, f i] ∈
-      {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+      {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
         X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} :=
     ⟨CC_CELL_IN_MCELL_SET (V := V) (ul := [u0, u1, f i]) hs hp hleafA, hedgeA, hsubA⟩
   have hmemB : ccCell V [u1, u0, f (i + 1)] ∈
-      {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+      {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
         X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} :=
     ⟨CC_CELL_IN_MCELL_SET (V := V) (ul := [u1, u0, f (i + 1)]) hs hp hleafB,
       hedgeB, hsubB⟩
@@ -1408,18 +1412,18 @@ theorem CC_3_SUM_fn (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i :
     (h1 : u1 ∈ V) (hper : periodic f n) (hno4 : ¬ cc_4 V u0 u1 f i)
     (hnc : ¬ Collinear3 u0 u1 w0) (hcey : criticalEdgeY (dist u0 u1))
     (hr : leaf_rank V [u0, u1] w0 n f) :
-    setSum {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+    setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
         X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} fn =
       fn (ccCell V [u0, u1, f i]) + fn (ccCell V [u1, u0, f (i + 1)]) +
-        setSum {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+        setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
           X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
           X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]} fn := by
 
-  have hfinS : ({X : Set V3 | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+  have hfinS : ({X : Set V3 | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
       X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} : Set (Set V3)).Finite :=
     Set.Finite.subset (FINITE_EDGE_X2 V {u0, u1} u0 u1 hp hs rfl)
       (fun z hz => ⟨hz.1, hz.2.1⟩)
-  have hfinR : ({X : Set V3 | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+  have hfinR : ({X : Set V3 | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
       X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
       X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]} :
       Set (Set V3)).Finite :=
@@ -1430,11 +1434,11 @@ theorem CC_3_SUM_fn (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i :
     exact hd.2.2.2.2
   rw [CC_3_SUM_SET V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hno4 hnc hcey hr]
   exact p25w1_setSum_insert_insert hne
-    (fun (h : ccCell V [u0, u1, f i] ∈ {X : Set V3 | mcellSet V X ∧
+    (fun (h : ccCell V [u0, u1, f i] ∈ {X : Set V3 | X ∈ mcellSet V ∧
         {u0, u1} ∈ edgeX V X ∧ X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
         X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]}) =>
       h.2.2.2.1 rfl)
-    (fun (h : ccCell V [u1, u0, f (i + 1)] ∈ {X : Set V3 | mcellSet V X ∧
+    (fun (h : ccCell V [u1, u0, f (i + 1)] ∈ {X : Set V3 | X ∈ mcellSet V ∧
         {u0, u1} ∈ edgeX V X ∧ X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
         X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]}) =>
       h.2.2.2.2 rfl) hfinR fn
@@ -1444,7 +1448,7 @@ theorem EDGE_IMP_K23 (V : Set V3) (X : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : �
     (hs : saturated V) (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V)
     (h1 : u1 ∈ V) (hper : periodic f n) (hno4 : ¬ cc_4 V u0 u1 f i)
     (hnc : ¬ Collinear3 u0 u1 w0) (hcey : criticalEdgeY (dist u0 u1))
-    (hr : leaf_rank V [u0, u1] w0 n f) (hm : mcellSet V X)
+    (hr : leaf_rank V [u0, u1] w0 n f) (hm : X ∈ mcellSet V)
     (he : {u0, u1} ∈ edgeX V X)
     (hX : X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))) :
     ∃ k v1 v2, barV V 3 [u0, u1, v1, v2] ∧ (k = 2 ∨ k = 3) ∧

@@ -9,7 +9,11 @@ This eliminates impossible global `shift_lo` on `k=0` (where `t0 > 1`) and `shif
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Text.Local.QuadDirect.CertCore
+module
+
+public import Kepler.Text.Local.QuadDirect.CertCore
+
+@[expose] public section
 
 namespace Kepler.Text.Local.QuadDirect
 

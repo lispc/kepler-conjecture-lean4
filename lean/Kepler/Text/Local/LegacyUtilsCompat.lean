@@ -9,7 +9,11 @@ Now that legacy `LocalAuto11/19/22/38` are retired, this tiny shim preserves exa
 
 Trust: True Standard Three (`[propext, Classical.choice, Quot.sound]`), zero `sorry`.
 -/
-import Kepler.Text.Local.PentHexDirect.LegacyUtils
+module
+
+public import Kepler.Text.Local.PentHexDirect.LegacyUtils
+
+@[expose] public section
 
 namespace Kepler.Text
 

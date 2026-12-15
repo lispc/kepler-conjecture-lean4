@@ -9,15 +9,19 @@ HOL provenance: `scripts/local/polar_fan.hl` (orbit cycle, `fan_perimeter`,
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Geom.Aff
-import Kepler.Geom.LuneVolume
-import Kepler.Text.Fan
-import Kepler.Text.LocalAuto1
-import Kepler.Text.PackingAuto5
-import Kepler.Text.AzimBridge
-import Kepler.Text.LocalAuto5
-import Kepler.Text.Local.AzimDihBridge
-import Mathlib
+module
+
+public import Kepler.Geom.Aff
+public import Kepler.Geom.LuneVolume
+public import Kepler.Text.Fan.Fan
+public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Packing.PackingAuto5
+public import Kepler.Text.Fan.AzimBridge
+public import Kepler.Text.Local.LocalAuto5
+public import Kepler.Text.Local.AzimDihBridge
+public import Mathlib
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 attribute [local instance 2000] instDecidableEqProd

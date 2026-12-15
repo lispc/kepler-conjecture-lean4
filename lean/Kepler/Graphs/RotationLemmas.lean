@@ -16,9 +16,13 @@ Note: Isabelle's proof of `norm_eq_if_face_cong` goes through ListAux.thy's
 `rotate_eq_rotate_to_of_cons` (a rotation of a `Nodup` list is determined by
 its head), which gives a more direct route.
 -/
-import Kepler.Graphs.Rotation
-import Kepler.Graphs.ListAuxLemmas
-import Mathlib.Data.List.Rotate
+module
+
+public import Kepler.Graphs.Rotation
+public import Kepler.Graphs.ListAuxLemmas
+public import Mathlib.Data.List.Rotate
+
+@[expose] public section
 
 namespace Kepler.Graphs
 

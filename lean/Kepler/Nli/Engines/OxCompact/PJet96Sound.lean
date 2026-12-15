@@ -16,8 +16,12 @@ Architecture:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Nli.Engines.OxCompact.BoxBase
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Kepler.Nli.Engines.OxCompact.BoxBase
+public import Mathlib.Analysis.Calculus.MeanValue
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.OxCompact.PJet96
 
@@ -1187,7 +1191,7 @@ noncomputable def jetEncl_sub {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n �
       have h := (hA.hd2 a b ha hb t ht i).sub (hB.hd2 a b ha hb t ht i)
       exact h.congr_deriv (by simp only [← Finset.sum_sub_distrib, sub_mul]) }
 
-private theorem const_of_pjConstB {n : Nat} {c wR : Fin n → ℝ} {f : (Fin n → ℝ) → ℝ} {X : PJet n}
+theorem const_of_pjConstB {n : Nat} {c wR : Fin n → ℝ} {f : (Fin n → ℝ) → ℝ} {X : PJet n}
     (hE : JetEncl96 c wR f X) (hC : pjConstB X = true) :
     (∀ x, InBox c wR x → ∀ i, hE.g x i = 0) ∧ (∀ x, InBox c wR x → f x = f c) := by
   unfold pjConstB at hC

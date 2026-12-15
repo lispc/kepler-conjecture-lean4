@@ -3,14 +3,18 @@
   HOL provenance: AJRIPQN.hl, KIZHLTL.hl, Pack2.hl, QZYZMJC.hl, UPFZBZM.hl, UPFZBZM_support_lemmas.hl (+5 more)
 -/
 
-import Kepler.Text.PackingAuto2
-import Kepler.Text.PackingAuto5
-import Kepler.Text.PackingAuto10
-import Kepler.Text.PackingAuto12
-import Kepler.Text.PackingAuto15
-import Kepler.Text.PackingAuto17
-import Kepler.Text.PackingAuto23
-import Mathlib
+module
+
+public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackingAuto5
+public import Kepler.Text.Packing.PackingAuto10
+public import Kepler.Text.Packing.PackingAuto12
+public import Kepler.Text.Packing.PackingAuto15
+public import Kepler.Text.Packing.PackingAuto17
+public import Kepler.Text.Packing.PackingAuto23
+public import Mathlib
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 set_option maxHeartbeats 20000000
@@ -183,7 +187,7 @@ plus `set_of_list (truncate_simplex 0 ul) = {v} ⊆ set_of_list
 (truncate_simplex (i - 1) ul)` (TRUNCATE_SIMPLEX_SUBSET). -/
 private theorem mcellSetNotEmpty (V : Set V3) (v : V3) (hs : saturated V)
     (hp : Packing V) (hv : v ∈ V) :
-    {X | mcellSet V X ∧ ¬nullSet X ∧ v ∈ V ∩ X} ≠ ∅ := by
+    {X | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X} ≠ ∅ := by
   classical
   by_cases hall : ∀ (i : ℕ) (ul : List V3), 1 ≤ i → i ≤ 4 → barV V 3 ul →
       truncateSimplex 0 ul = [v] → nullSet (mcell i V ul)
@@ -338,7 +342,7 @@ private theorem mcellSetNotEmpty (V : Set V3) (v : V3) (hs : saturated V)
           Classical.byContradiction fun hnn =>
             (hc ⟨i, ul, hi1, hi4, hb, htr, hnn⟩).elim
     have hlen4 : ul.length = 4 := hb.1
-    have hcellset : mcellSet V (mcell i V ul) := by
+    have hcellset : mcell i V ul ∈ mcellSet V := by
       rw [mcellSet2 V]
       exact ⟨i, ul, rfl, hb, hi4⟩
     have hv1 : v ∈ V ∩ mcell i V ul := by
@@ -489,12 +493,12 @@ same flow the discharged `KIZHLTL1`/`KIZHLTL2`/`KIZHLTL4` already consume.
 
 DISCHARGES: PackingAuto2.QZYZMJC_concl (PackingAuto2.lean:803). -/
 theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈ V →
-    setSum {X | mcellSet V X ∧ v ∈ VX V X} (fun t => sol v t) = 4 * Real.pi := by
+    setSum {X | X ∈ mcellSet V ∧ v ∈ VX V X} (fun t => sol v t) = 4 * Real.pi := by
   classical
   intro V v hs hp hv
   -- Step A: rewrite the summation domain to the non-null cells around v
-  have hAS : {X | mcellSet V X ∧ v ∈ VX V X}
-      = {X | mcellSet V X ∧ ¬nullSet X ∧ v ∈ V ∩ X} := by
+  have hAS : {X | X ∈ mcellSet V ∧ v ∈ VX V X}
+      = {X | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X} := by
     ext X
     simp only [Set.mem_setOf_eq]
     constructor
@@ -516,7 +520,7 @@ theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈
       exact ⟨hm, hmem⟩
   rw [hAS]
   -- Step B: the ambient finite family F of cells containing v
-  have hFfin : {X : Set V3 | mcellSet V X ∧ v ∈ V ∩ X}.Finite := by
+  have hFfin : {X : Set V3 | X ∈ mcellSet V ∧ v ∈ V ∩ X}.Finite := by
     have hs4 : (V ∩ Metric.ball v 4).Finite := KIUMVTC v 4 V hp
     have hlistfin := p16q_finite_lists4 hs4
     have hI4 : ({i : ℕ | i ≤ 4} : Set ℕ).Finite := Set.finite_Iic 4
@@ -550,13 +554,13 @@ theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈
     rw [mcellSet2 V] at hm'
     obtain ⟨i, ul, rfl, hb, hi4⟩ := hm'
     exact ⟨(i, ul), ⟨hi4, hb, hvX⟩, rfl⟩
-  have hSfin : {X : Set V3 | mcellSet V X ∧ ¬nullSet X ∧ v ∈ V ∩ X}.Finite :=
+  have hSfin : {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X}.Finite :=
     hFfin.subset (fun X hX => ⟨hX.1, hX.2.2⟩)
   -- Step C: SKOLEM choice of a radiality radius per cell (URRPHBZ2)
-  have hsk : ∀ X : Set V3, ∃ c : ℝ, X ∈ {X : Set V3 | mcellSet V X ∧ ¬nullSet X ∧
+  have hsk : ∀ X : Set V3, ∃ c : ℝ, X ∈ {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧
       v ∈ V ∩ X} → 0 < c ∧ radialNorm c v (X ∩ Metric.ball v c) := by
     intro X
-    by_cases hX : X ∈ {X : Set V3 | mcellSet V X ∧ ¬nullSet X ∧ v ∈ V ∩ X}
+    by_cases hX : X ∈ {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X}
     · have hXm := hX.1
       rw [mcellSet2 V] at hXm
       obtain ⟨i, ul, rfl, hb, -⟩ := hXm
@@ -565,17 +569,17 @@ theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈
     · exact ⟨1, fun hn => absurd hn hX⟩
   choose f hf using hsk
   -- Step E: uniform small radius r' (nonemptiness: mcellSetNotEmpty)
-  have hneS : {X : Set V3 | mcellSet V X ∧ ¬nullSet X ∧ v ∈ V ∩ X} ≠ ∅ :=
+  have hneS : {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X} ≠ ∅ :=
     mcellSetNotEmpty V v hs hp hv
   obtain ⟨r₀, hr₀pos, hr₀min⟩ : ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ X ∈
-      {X : Set V3 | mcellSet V X ∧ ¬nullSet X ∧ v ∈ V ∩ X}, r₀ ≤ f X := by
+      {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X}, r₀ ≤ f X := by
     have hne : ((hFfin.toFinset.filter fun X : Set V3 =>
-        X ∈ {X : Set V3 | mcellSet V X ∧ ¬nullSet X ∧ v ∈ V ∩ X} : Finset (Set V3))).Nonempty := by
+        X ∈ {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X} : Finset (Set V3))).Nonempty := by
       obtain ⟨X, hXS⟩ := Set.nonempty_iff_ne_empty.mpr hneS
       exact ⟨X, Finset.mem_filter.mpr
         ⟨(Set.Finite.mem_toFinset hFfin).mpr ⟨hXS.1, hXS.2.2⟩, hXS⟩⟩
     have himg : (((hFfin.toFinset.filter fun X : Set V3 =>
-        X ∈ {X : Set V3 | mcellSet V X ∧ ¬nullSet X ∧ v ∈ V ∩ X}).image f : Finset ℝ)).Nonempty := by
+        X ∈ {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X}).image f : Finset ℝ)).Nonempty := by
       obtain ⟨X, hXm⟩ := hne
       exact ⟨f X, Finset.mem_image_of_mem f hXm⟩
     refine ⟨Finset.min' _ himg, ?_, ?_⟩
@@ -591,10 +595,10 @@ theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈
   have hr'pos : 0 < r' := lt_min hr₀pos (by norm_num)
   have hr'lt1 : r' < 1 := lt_of_le_of_lt (min_le_right _ _) (by norm_num)
   have hr'ne : r' ≠ 0 := ne_of_gt hr'pos
-  have hr'min : ∀ X ∈ {X : Set V3 | mcellSet V X ∧ ¬nullSet X ∧ v ∈ V ∩ X},
+  have hr'min : ∀ X ∈ {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X},
       r' ≤ f X := fun X hX => le_trans (min_le_left _ _) (hr₀min X hX)
   -- Step D: sol v t is the scaled truncated volume of t
-  have hsol : ∀ t ∈ {X : Set V3 | mcellSet V X ∧ ¬nullSet X ∧ v ∈ V ∩ X},
+  have hsol : ∀ t ∈ {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X},
       sol v t = 3 / r' ^ 3 * volume.real (t ∩ Metric.ball v r') := by
     intro t ht
     obtain ⟨hc0, hcr⟩ := hf t ht
@@ -617,11 +621,11 @@ theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈
     ring
   -- Step D': transfer the sum from the non-null family S to the finite F,
   -- null cells contributing zero
-  have hsum1 : setSum {X : Set V3 | mcellSet V X ∧ ¬nullSet X ∧ v ∈ V ∩ X}
+  have hsum1 : setSum {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X}
         (fun t => sol v t)
-      = setSum {X : Set V3 | mcellSet V X ∧ v ∈ V ∩ X}
+      = setSum {X : Set V3 | X ∈ mcellSet V ∧ v ∈ V ∩ X}
           (fun t => 3 / r' ^ 3 * volume.real (t ∩ Metric.ball v r')) := by
-    rw [p16q_setSumCongr (s := {X : Set V3 | mcellSet V X ∧ ¬nullSet X ∧ v ∈ V ∩ X})
+    rw [p16q_setSumCongr (s := {X : Set V3 | X ∈ mcellSet V ∧ ¬nullSet X ∧ v ∈ V ∩ X})
       (f := fun t => sol v t)
       (g := fun t => 3 / r' ^ 3 * volume.real (t ∩ Metric.ball v r')) hsol]
     refine p16q_setSum_superset_eq hSfin hFfin (fun X hX => ⟨hX.1, hX.2.2⟩)
@@ -636,17 +640,17 @@ theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈
         ENNReal.toReal_zero]
     rw [h0r, mul_zero]
   -- Step G: scalar out; collapse the a.e.-disjoint finite union
-  have hmeasF : ∀ t ∈ {X : Set V3 | mcellSet V X ∧ v ∈ V ∩ X}, MeasurableSet t := by
+  have hmeasF : ∀ t ∈ {X : Set V3 | X ∈ mcellSet V ∧ v ∈ V ∩ X}, MeasurableSet t := by
     intro t ht
     obtain ⟨hm, -⟩ := ht
     rw [mcellSet2 V] at hm
     obtain ⟨i, ul, rfl, hb, -⟩ := hm
     exact MEASURABLE_MCELL V ul i hs hp hb
-  have htopF : ∀ t ∈ {X : Set V3 | mcellSet V X ∧ v ∈ V ∩ X},
+  have htopF : ∀ t ∈ {X : Set V3 | X ∈ mcellSet V ∧ v ∈ V ∩ X},
       volume (t ∩ Metric.ball v r') ≠ ⊤ := fun t _ =>
     ne_of_lt (lt_of_le_of_lt (measure_mono Set.inter_subset_right) p16q_ball_lt_top)
-  have hpairF : ∀ a ∈ {X : Set V3 | mcellSet V X ∧ v ∈ V ∩ X},
-      ∀ b ∈ {X : Set V3 | mcellSet V X ∧ v ∈ V ∩ X}, a ≠ b →
+  have hpairF : ∀ a ∈ {X : Set V3 | X ∈ mcellSet V ∧ v ∈ V ∩ X},
+      ∀ b ∈ {X : Set V3 | X ∈ mcellSet V ∧ v ∈ V ∩ X}, a ≠ b →
         volume ((a ∩ Metric.ball v r') ∩ (b ∩ Metric.ball v r')) = 0 := by
     intro a haF b hbF hne
     have hab : volume (a ∩ b) = 0 := by
@@ -660,14 +664,14 @@ theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈
         (by simp; omega) (by simp; omega) hpos).2
     exact measure_mono_null
       (Set.inter_subset_inter Set.inter_subset_left Set.inter_subset_left) hab
-  have hsumdef : setSum {X : Set V3 | mcellSet V X ∧ v ∈ V ∩ X}
+  have hsumdef : setSum {X : Set V3 | X ∈ mcellSet V ∧ v ∈ V ∩ X}
         (fun t => volume.real (t ∩ Metric.ball v r'))
       = ∑ t ∈ hFfin.toFinset, volume.real (t ∩ Metric.ball v r') := by
     unfold setSum
     rw [dif_pos hFfin]
   -- Step I/J/K: the union of the cells meets the small ball in the whole ball
   have hcover : Metric.ball v r' ⊆
-      ⋃₀ {X : Set V3 | mcellSet V X ∧ v ∈ V ∩ X} := by
+      ⋃₀ {X : Set V3 | X ∈ mcellSet V ∧ v ∈ V ∩ X} := by
     intro x hx
     have hbx : dist x v < r' := by simpa using hx
     have hvc : x ∈ voronoiClosed V v := by
@@ -707,7 +711,7 @@ theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈
         exact TRUNCATE_SIMPLEX_SUBSET ul (i - 1) 0 (by omega) (by omega) h0mem
       refine Set.mem_sUnion.mpr ⟨mcell i V ul, ⟨⟨i, ul, rfl, hb⟩, hmemv⟩, hxm⟩
   have hunion : ⋃ t ∈ hFfin.toFinset, t ∩ Metric.ball v r'
-      = ⋃₀ {X : Set V3 | mcellSet V X ∧ v ∈ V ∩ X} ∩ Metric.ball v r' := by
+      = ⋃₀ {X : Set V3 | X ∈ mcellSet V ∧ v ∈ V ∩ X} ∩ Metric.ball v r' := by
     ext x
     rw [Set.mem_iUnion₂]
     constructor
@@ -734,7 +738,7 @@ theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈
 /-- HOL `voronoi_open` (sphere.hl:304; pack1.hl:153). NEEDS:
 PackingAuto1.voronoi_open (parallel worker) / the private PackingAuto2 copy —
 identical body, private to those files; keep one public copy at merge. -/
-private def voronoiOpenP16 (V : Set V3) (v : V3) : Set V3 :=
+def voronoiOpenP16 (V : Set V3) (v : V3) : Set V3 :=
   {x | ∀ w ∈ V, w ≠ v → dist x v < dist x w}
 
 /-! ### open-cell kit -/
@@ -1180,7 +1184,7 @@ DISCHARGES: PackingAuto2.KIZHLTL1_concl (PackingAuto2.lean:808; the private
 `voronoiOpenP16` copy is delta-equivalent to PackingAuto2's `voronoiOpen`). -/
 theorem KIZHLTL1 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Packing V →
     1 ≤ r →
-    setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X} volume.real +
+    setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V} volume.real +
         c * r ^ 2 ≤
       setSum (V ∩ Metric.ball 0 r) (fun u => volume.real (voronoiOpenP16 V u)) := by
   intro V
@@ -1190,20 +1194,20 @@ theorem KIZHLTL1 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Pac
     intro r _hs' _hp' hr
     classical
     have hr0 : (0 : ℝ) ≤ r := le_trans (by norm_num) hr
-    set S : Set (Set V3) := {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X} with hSdef
+    set S : Set (Set V3) := {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V} with hSdef
     have hSfin : S.Finite := FINITE_MCELL_SET_LEMMA V r hp hs
     have hballfin : volume (Metric.ball (0 : V3) r) ≠ ⊤ :=
       ne_of_lt (p16_volume_ball_lt_top hr0)
     -- Step A (HL:58-121): measurability, pairwise a.e.-disjointness, boundedness
     have hmeas : ∀ X ∈ S, MeasurableSet X := by
       intro X hX
-      have hX' : X ⊆ Metric.ball 0 r ∧ mcellSet V X := hX
+      have hX' : X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V := hX
       obtain ⟨i, ul, rfl, hb⟩ := Set.mem_setOf.mp hX'.2
       exact MEASURABLE_MCELL V ul i hs hp hb
     have hpair : ∀ s ∈ S, ∀ t ∈ S, s ≠ t → volume (s ∩ t) = 0 := by
       intro s hs' t ht' hne
-      have hsS : s ⊆ Metric.ball 0 r ∧ mcellSet V s := hs'
-      have htS : t ⊆ Metric.ball 0 r ∧ mcellSet V t := ht'
+      have hsS : s ⊆ Metric.ball 0 r ∧ s ∈ mcellSet V := hs'
+      have htS : t ⊆ Metric.ball 0 r ∧ t ∈ mcellSet V := ht'
       obtain ⟨i, ul, rfl, hb⟩ := Set.mem_setOf.mp hsS.2
       obtain ⟨i', ul', rfl, hb'⟩ := Set.mem_setOf.mp htS.2
       by_contra hnn
@@ -1224,7 +1228,7 @@ theorem KIZHLTL1 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Pac
       exact hne (by rw [hcap1, hcap2, heq])
     have htop : ∀ X ∈ S, volume X ≠ ⊤ := by
       intro X hX hc
-      have hX' : X ⊆ Metric.ball 0 r ∧ mcellSet V X := hX
+      have hX' : X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V := hX
       have h1 : volume X ≤ volume (Metric.ball (0 : V3) r) := measure_mono hX'.1
       have h2 : volume (Metric.ball (0 : V3) r) < ⊤ := p16_volume_ball_lt_top hr0
       rw [hc] at h1
@@ -1498,7 +1502,7 @@ vertex `u ∈ V ∩ ball 0 (r - 8)` lies entirely inside `ball 0 r` (`MCELL_SUBS
 case, which alone funds the `VX` unfolding). -/
 private theorem p16_step8 (V : Set V3) (r : ℝ) (hs : saturated V) (hp : Packing V)
     (u : V3) (hu : u ∈ V ∩ Metric.ball 0 (r - 8)) (X : Set V3)
-    (hX : mcellSet V X ∧ u ∈ VX V X) : X ⊆ Metric.ball 0 r := by
+    (hX : X ∈ mcellSet V ∧ u ∈ VX V X) : X ⊆ Metric.ball 0 r := by
   obtain ⟨i, ul, hXul, hb⟩ := Set.mem_setOf.mp hX.1
   have hnull : ¬nullSet X := by
     intro hc
@@ -1508,12 +1512,12 @@ private theorem p16_step8 (V : Set V3) (r : ℝ) (hs : saturated V) (hp : Packin
       · rfl
       · rename_i hcon
         exact absurd hc hcon
-    have hX' : mcellSet V X ∧ u ∈ VX V X := hX
+    have hX' : X ∈ mcellSet V ∧ u ∈ VX V X := hX
     rw [hvx0] at hX'
     exact absurd hX'.2 (Set.notMem_empty u)
   have hvxeq : VX V X = V ∩ X := @HDTFNFZ V ul i u X hs hp hb hXul hnull
   have huX : u ∈ X := by
-    have hX' : mcellSet V X ∧ u ∈ VX V X := hX
+    have hX' : X ∈ mcellSet V ∧ u ∈ VX V X := hX
     rw [hvxeq] at hX'
     have hx'' : u ∈ V ∧ u ∈ X := hX'.2
     exact hx''.2
@@ -1545,14 +1549,14 @@ theorem KIZHLTL2 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Pac
     1 ≤ r →
     ((Nat.card ((V ∩ Metric.ball 0 r : Set V3)) : ℕ) : ℝ) * 8 * mm1 + c * r ^ 2 ≤
       (2 * mm1 / Real.pi) *
-        setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X} (totalSolid V) := by
+        setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V} (totalSolid V) := by
   intro V
   by_cases hmain : saturated V ∧ Packing V
   · obtain ⟨hs, hp⟩ := hmain
     obtain ⟨C, hCB⟩ := PACKING_BALL_BOUNDARY V 0 0 8 hp
     refine ⟨(2 * mm1 / Real.pi) * (4 * Real.pi) * (-C), fun r _ _ hr => ?_⟩
     classical
-    set B : Set (Set V3) := {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X} with hBdef
+    set B : Set (Set V3) := {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V} with hBdef
     have hBfin : B.Finite := FINITE_MCELL_SET_LEMMA V r hp hs
     have hA1fin : (V ∩ Metric.ball 0 r).Finite := hp.finite_inter_ball r
     have hA2fin : (V ∩ Metric.ball 0 (r - 8)).Finite := hp.finite_inter_ball (r - 8)
@@ -1573,26 +1577,26 @@ theorem KIZHLTL2 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Pac
       rw [hdiff]; exact hPB
     -- per-vertex QZYZMJC (HL:454-458)
     have hQZ : ∀ u ∈ (V ∩ Metric.ball 0 (r - 8)),
-        setSum {X : Set V3 | mcellSet V X ∧ u ∈ VX V X} (fun X => sol u X) = 4 * Real.pi :=
+        setSum {X : Set V3 | X ∈ mcellSet V ∧ u ∈ VX V X} (fun X => sol u X) = 4 * Real.pi :=
       fun u hu => QZYZMJC V u hs hp hu.1
     -- the setSum re-indexing chain (HL:320-461)
     have e8set : ∀ u ∈ (V ∩ Metric.ball 0 (r - 8)),
-        {X : Set V3 | X ∈ B ∧ u ∈ VX V X} = {X : Set V3 | mcellSet V X ∧ u ∈ VX V X} := by
+        {X : Set V3 | X ∈ B ∧ u ∈ VX V X} = {X : Set V3 | X ∈ mcellSet V ∧ u ∈ VX V X} := by
       intro u hu
       apply Set.eq_of_subset_of_subset
       · intro X hX
         have hX' : X ∈ B ∧ u ∈ VX V X := hX
-        have hx'' : mcellSet V X ∧ u ∈ VX V X := ⟨hX'.1.2, hX'.2⟩
+        have hx'' : X ∈ mcellSet V ∧ u ∈ VX V X := ⟨hX'.1.2, hX'.2⟩
         exact hx''
       · intro X hX
-        have hX' : mcellSet V X ∧ u ∈ VX V X := hX
+        have hX' : X ∈ mcellSet V ∧ u ∈ VX V X := hX
         have hstep : X ⊆ Metric.ball 0 r := p16_step8 V r hs hp u hu X hX'
         have hx'' : X ∈ B ∧ u ∈ VX V X := ⟨⟨hstep, hX'.1⟩, hX'.2⟩
         exact hx''
     have e8 : setSum (V ∩ Metric.ball 0 (r - 8))
         (fun u => setSum {X : Set V3 | X ∈ B ∧ u ∈ VX V X} (fun X => sol u X))
         = setSum (V ∩ Metric.ball 0 (r - 8))
-            (fun u => setSum {X : Set V3 | mcellSet V X ∧ u ∈ VX V X}
+            (fun u => setSum {X : Set V3 | X ∈ mcellSet V ∧ u ∈ VX V X}
               (fun X => sol u X)) := by
       refine p16_setSumCongr fun u hu => ?_
       rw [e8set u hu]
@@ -1628,7 +1632,7 @@ theorem KIZHLTL2 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Pac
           ≤ setSum B (fun X => setSum (VX V X) (fun u => sol u X)) := by
         calc setSum (V ∩ Metric.ball 0 (r - 8)) (fun _ => (4 * Real.pi : ℝ))
             = setSum (V ∩ Metric.ball 0 (r - 8))
-                (fun u => setSum {X : Set V3 | mcellSet V X ∧ u ∈ VX V X}
+                (fun u => setSum {X : Set V3 | X ∈ mcellSet V ∧ u ∈ VX V X}
                   (fun X => sol u X)) := by
               refine p16_setSumCongr fun u hu => ?_
               rw [hQZ u hu]
@@ -1684,7 +1688,7 @@ theorem KIZHLTL2 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Pac
             rw [hkeyeq]; ring
           linarith [hfinal, hcr]
       _ ≤ (2 * mm1 / Real.pi) *
-          setSum {X : Set V3 | X ≤ Metric.ball 0 r ∧ mcellSet V X} (totalSolid V) := by
+          setSum {X : Set V3 | X ≤ Metric.ball 0 r ∧ X ∈ mcellSet V} (totalSolid V) := by
           exact hscaled
   · exact ⟨0, fun r hs' hp' _ => absurd ⟨hs', hp'⟩ hmain⟩
 
@@ -1785,7 +1789,7 @@ private noncomputable def p16_gammaE (V X : Set V3) (f : ℝ → ℝ) (e : Set V
 weight (`DIHX_RANGE` + `hf`; replaces the HOL `gamma_y_pos_le`, whose PA15
 `gammaY` uses the private `pairOf`). -/
 private theorem p16_gammaE_nonneg (V X : Set V3) (f : ℝ → ℝ) (hf : ∀ x, 0 ≤ f x)
-    (e : Set V3) (hm : mcellSet V X) (he : e ∈ edgeX V X) : 0 ≤ p16_gammaE V X f e := by
+    (e : Set V3) (hm : X ∈ mcellSet V) (he : e ∈ edgeX V X) : 0 ≤ p16_gammaE V X f e := by
   unfold p16_gammaE
   rw [if_pos he]
   exact mul_nonneg (DIHX_RANGE V X _ _).1 (hf _)
@@ -1873,7 +1877,7 @@ interface; it feeds UPFZBZM (UPFZBZM.hl:122) downstream). -/
 theorem KIZHLTL4 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Packing V →
     1 ≤ r →
     (8 * mm2 / Real.pi) *
-        setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X}
+        setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}
           (fun X => setSum (edgeX V X) fun e =>
             let q := Classical.epsilon fun u : V3 × V3 => e = {u.1, u.2}
             if {q.1, q.2} ∈ edgeX V X then
@@ -1888,7 +1892,7 @@ theorem KIZHLTL4 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Pac
   · obtain ⟨hs, hp⟩ := hmain
     refine ⟨0, fun r _ _ _hr => ?_⟩
     classical
-    set S1 : Set (Set V3) := {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X}
+    set S1 : Set (Set V3) := {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}
       with hS1def
     set V1 : Set V3 := V ∩ Metric.ball 0 r with hV1def
     set T1 : Set (Set V3) := {e : Set V3 | ∃ u ∈ V1, ∃ v ∈ V1, e = {u, v}}
@@ -1904,7 +1908,7 @@ theorem KIZHLTL4 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Pac
       obtain ⟨m, hm, n, hn, _hne, _hd, hme⟩ := he
       exact ⟨m, hm, n, hn, hme⟩
     have hT2fin : T2.Finite := Set.Finite.subset hT1fin hT2sub
-    have hVXsub : ∀ X : Set V3, mcellSet V X → (VX V X : Set V3) ⊆ V ∩ X := by
+    have hVXsub : ∀ X : Set V3, X ∈ mcellSet V → (VX V X : Set V3) ⊆ V ∩ X := by
       intro X hm z hz
       obtain ⟨i, ul, hXm, hb⟩ := Set.mem_setOf.mp hm
       by_cases hnull : nullSet X
@@ -2025,26 +2029,26 @@ theorem KIZHLTL4 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Pac
         ring
     have hstep4 : setSum T2 (fun e => setSum {X : Set V3 | X ∈ S1 ∧ e ∈ edgeX V X}
           (fun X => p16_gammaE V X lmfun e))
-        ≤ setSum T2 (fun e => setSum {X : Set V3 | mcellSet V X ∧ e ∈ edgeX V X}
+        ≤ setSum T2 (fun e => setSum {X : Set V3 | X ∈ mcellSet V ∧ e ∈ edgeX V X}
             (fun X => p16_gammaE V X lmfun e)) := by
       refine p16_setSum_mono hT2fin _ _ fun e he => ?_
       obtain ⟨m, hm, n, hn, hne, hdist, hme⟩ := he
       have hf1 : ({X : Set V3 | X ∈ S1 ∧ e ∈ edgeX V X}).Finite :=
         Set.Finite.subset hS1fin fun X hX => hX.1
-      have hf2 : ({X : Set V3 | mcellSet V X ∧ e ∈ edgeX V X}).Finite :=
+      have hf2 : ({X : Set V3 | X ∈ mcellSet V ∧ e ∈ edgeX V X}).Finite :=
         FINITE_EDGE_X2 V e m n hp hs hme
       exact p16_setSum_le_of_subset hf1 hf2 (fun X hX => ⟨hX.1.2, hX.2⟩)
         (fun X => p16_gammaE V X lmfun e)
         (fun X hX => p16_gammaE_nonneg V X lmfun lmfun_pos_le e hX.1 hX.2)
-    have hstep5 : setSum T2 (fun e => setSum {X : Set V3 | mcellSet V X ∧ e ∈ edgeX V X}
+    have hstep5 : setSum T2 (fun e => setSum {X : Set V3 | X ∈ mcellSet V ∧ e ∈ edgeX V X}
           (fun X => p16_gammaE V X lmfun e))
         = setSum T2 (fun e => 2 * Real.pi * lmfun (radV e)) := by
       refine p16_setSumCongr fun e he => ?_
       obtain ⟨m, hm, n, hn, hne, hdist, hme⟩ := he
       subst hme
-      have hXfin : ({X : Set V3 | mcellSet V X ∧ {m, n} ∈ edgeX V X}).Finite :=
+      have hXfin : ({X : Set V3 | X ∈ mcellSet V ∧ {m, n} ∈ edgeX V X}).Finite :=
         FINITE_EDGE_X2 V {m, n} m n hp hs rfl
-      have hperX : ∀ X ∈ {X : Set V3 | mcellSet V X ∧ {m, n} ∈ edgeX V X},
+      have hperX : ∀ X ∈ {X : Set V3 | X ∈ mcellSet V ∧ {m, n} ∈ edgeX V X},
           p16_gammaE V X lmfun {m, n} = dihX V X (m, n) * lmfun (hl [m, n]) := by
         intro X hX
         obtain ⟨hmset, hed⟩ := hX
@@ -2098,7 +2102,7 @@ theorem KIZHLTL4 : ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Pac
                 setSum {X : Set V3 | X ∈ S1 ∧ e ∈ edgeX V X}
                   (fun X => p16_gammaE V X lmfun e))
           ≤ (8 * mm2 / Real.pi) * setSum T2 (fun e =>
-                setSum {X : Set V3 | mcellSet V X ∧ e ∈ edgeX V X}
+                setSum {X : Set V3 | X ∈ mcellSet V ∧ e ∈ edgeX V X}
                   (fun X => p16_gammaE V X lmfun e)) :=
             mul_le_mul_of_nonneg_left (le_trans (le_of_eq hstep3) hstep4) hscale
         _ = (8 * mm2 / Real.pi) * setSum T2 (fun e => 2 * Real.pi * lmfun (radV e)) := by

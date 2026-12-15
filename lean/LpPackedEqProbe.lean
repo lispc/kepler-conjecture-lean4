@@ -13,9 +13,9 @@
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`; every new
   theorem here is a composition of landed facts plus `rfl`/congruence.
 -/
-import LpTermBBound
-import LpSemR
-import LpPackedEq
+import Kepler.LP.Legacy.LpTermBBound
+import Kepler.LP.Legacy.LpSemR
+import Kepler.LP.Legacy.LpPackedEq
 import Kepler.LP.M05.Packed.PackedA0070
 import Kepler.LP.M05.Packed.PackedB0111
 import Kepler.LP.M05.Packed.PackedC0112

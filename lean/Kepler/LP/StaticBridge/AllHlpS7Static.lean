@@ -9,18 +9,22 @@
   True Standard Three: `[propext, Classical.choice, Quot.sound]`, ZERO `sorry`,
   ZERO `admit`, ZERO `axiom`, ZERO `native_decide`.
 -/
-import Kepler.LP.StaticBridge.S7FilterFgraph
-import Kepler.LP.StaticBridge.LpNodesS7
-import Kepler.Text.LP.DenseCore.SoundGeo
-import Kepler.Text.LP.DenseCore.Fleet.S7CoverCheck
-import Kepler.Text.LP.DenseCore.Fleet.Waves.WM3_00Sound
-import Kepler.Text.LP.DenseCore.Fleet.Waves.WM3_01Sound
-import Kepler.Text.LP.DenseCore.Fleet.Waves.WM3_02Sound
-import Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_00Sound
-import Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_01Sound
-import Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_02Sound
-import Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_03Sound
-import Kepler.Text.LP.DenseCore.Fleet.Waves.WMx_00Sound
+module
+
+public import Kepler.LP.StaticBridge.S7FilterFgraph
+public import Kepler.LP.StaticBridge.LpNodesS7
+public import Kepler.LP.DenseCore.SoundGeo
+public import Kepler.LP.DenseCore.Fleet.S7CoverCheck
+public import Kepler.LP.DenseCore.Fleet.Waves.WM3_00Sound
+public import Kepler.LP.DenseCore.Fleet.Waves.WM3_01Sound
+public import Kepler.LP.DenseCore.Fleet.Waves.WM3_02Sound
+public import Kepler.LP.DenseCore.Fleet.Waves.WM25_00Sound
+public import Kepler.LP.DenseCore.Fleet.Waves.WM25_01Sound
+public import Kepler.LP.DenseCore.Fleet.Waves.WM25_02Sound
+public import Kepler.LP.DenseCore.Fleet.Waves.WM25_03Sound
+public import Kepler.LP.DenseCore.Fleet.Waves.WMx_00Sound
+
+@[expose] public section
 
 set_option maxHeartbeats 2000000
 

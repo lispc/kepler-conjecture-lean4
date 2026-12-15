@@ -9,10 +9,14 @@ Tier-1/2 B6a cleanup: pruned 58 unused `*_concl_discharged` forwarding shims and
 5 dead `*_capstone_w1` reachability conjunctions (2,819 -> ~165 LOC).
 -/
 
-import Kepler.Text.PackingAuto2
-import Kepler.Text.Packing.Upfzbzm
-import Kepler.Text.PackingAuto21
-import Kepler.Text.PackingAuto25
+module
+
+public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.Upfzbzm
+public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Text.Packing.PackingAuto25
+
+@[expose] public section
 
 namespace Kepler.Text
 

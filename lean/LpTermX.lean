@@ -25,7 +25,7 @@
   landed standard-three `farkasCheckCol` and the soundness chain is
   `sparseCheck_soundX` (a faithful copy of the landed `sparseCheck_sound`).
 -/
-import LpCoreX
+import Kepler.LP.Legacy.LpCoreX
 
 set_option maxHeartbeats 0
 

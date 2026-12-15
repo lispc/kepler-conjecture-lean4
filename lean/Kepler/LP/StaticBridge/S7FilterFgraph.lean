@@ -12,10 +12,14 @@
 
   True Standard Three: ZERO `sorry`, ZERO `admit`, ZERO `axiom`, ZERO `native_decide`.
 -/
-import Kepler.Graphs.StaticPeel.SquanderConsts
-import Kepler.Assembly.GoodListDefs
-import Kepler.Assembly.GoodListAll
-import Kepler.Graphs.StaticCert.Defs
+module
+
+public import Kepler.Graphs.StaticPeel.SquanderConsts
+public import Kepler.Graphs.GoodList.GoodListDefs
+public import Kepler.Graphs.GoodList.GoodListAll
+public import Kepler.Graphs.StaticCert.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

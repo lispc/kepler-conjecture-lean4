@@ -22,7 +22,11 @@ Mathematical mechanism (0-`sqrt`, 0-`inv`, 0-`atan`!):
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.OxCompact.Core
+module
+
+public import Kepler.Nli.Engines.OxCompact.Core
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.FermatPoly
 

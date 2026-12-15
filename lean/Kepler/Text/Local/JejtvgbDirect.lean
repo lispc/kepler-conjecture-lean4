@@ -10,9 +10,13 @@ contracts) into a direct True Standard Three proof of all 6 conjuncts of
 Trust: True Standard Three (`[propext, Classical.choice, Quot.sound]`),
 zero `sorry` / `admit` / `axiom` / `native_decide`.
 -/
-import Kepler.Text.Local.LpMainEstimate
-import Kepler.Text.Local.QuadDirect
-import Kepler.Text.Local.PentHexDirect
+module
+
+public import Kepler.Text.Local.LpMainEstimate
+public import Kepler.Text.Local.QuadDirect.Root
+public import Kepler.Text.Local.PentHexDirect.Root
+
+@[expose] public section
 
 namespace Kepler.Text.Local.JejtvgbDirect
 

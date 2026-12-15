@@ -1,9 +1,13 @@
+module
+
 /-
 Kepler.Text.Packing.Grutoti.PivotCell — Per-cell non-nullness, wedge-volume identity,
 and reversed-edge k ∈ {3,4} exclusion for `GRUTOTI`.
 -/
 
-import Kepler.Text.Packing.Grutoti.CapWedgeVol
+public import Kepler.Text.Packing.Grutoti.CapWedgeVol
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 

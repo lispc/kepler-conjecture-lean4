@@ -6,7 +6,11 @@ Source: `reference/afp-flyspeck-tame/Rotation.thy`
 Only the definitions `rotate_to` and `rotate_min` are ported; the lemmas
 (about `cong`, rotation equivalence) are not needed for the executable core.
 -/
-import Kepler.Graphs.ListAux
+module
+
+public import Kepler.Graphs.ListAux
+
+@[expose] public section
 
 namespace Kepler.Graphs
 

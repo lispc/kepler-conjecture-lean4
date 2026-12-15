@@ -9,8 +9,8 @@
   Check: decode + O(nnz) `farkasCheckSp`; bridge `farkasCheckSp_toDense`;
   soundness `farkasCheckSp_sound` (standard three).
 -/
-import LpPackedCheck
-import Kepler.Text.LP.LPFarkasCM
+import Kepler.LP.Legacy.LpPackedCheck
+import Kepler.LP.LPFarkasCM
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

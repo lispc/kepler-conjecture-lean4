@@ -9,10 +9,10 @@
   Quot.sound]` (Mathlib-consuming lemmas) — zero `sorryAx`, zero new
   axioms.
 -/
-import LpTermB
-import LpSoundR
-import LpSemR
-import LpTermBBound
+import Kepler.LP.Legacy.LpTermB
+import Kepler.LP.Legacy.LpSoundR
+import Kepler.LP.Legacy.LpSemR
+import Kepler.LP.Legacy.LpTermBBound
 
 set_option maxHeartbeats 0
 

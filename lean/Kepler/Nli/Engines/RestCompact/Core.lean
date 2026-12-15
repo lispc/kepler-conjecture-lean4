@@ -20,8 +20,12 @@ Contents:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.RestCompact.CornerGuardCore
-import Kepler.Nli.Engines.RestCompact.Gamma3fCore
+module
+
+public import Kepler.Nli.Engines.RestCompact.CornerGuardCore
+public import Kepler.Nli.Engines.RestCompact.Gamma3fCore
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.RestCompact
 

@@ -17,9 +17,13 @@ Proves:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.RestCompact.Flat56Core
-import Kepler.Nli.Engines.RestCompact.CoreSound
-import Kepler.Nli.Engines.LpCompact.FlatCoreSound
+module
+
+public import Kepler.Nli.Engines.RestCompact.Flat56Core
+public import Kepler.Nli.Engines.RestCompact.CoreSound
+public import Kepler.Nli.Engines.LpCompact.FlatCoreSound
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.RestCompact
 
@@ -1077,11 +1081,12 @@ private theorem fVB56_mem {b : CBox6} (hv : boxValidB b.lo b.hi = true)
   unfold fVB56
   cases hc : X.isConst
   · simp only [Bool.false_eq_true, ↓reduceIte]
-    obtain ⟨ξ, hξ, hTay⟩ := taylorN_exact_point (boxMidR_mem hv)
+    obtain ⟨ξ, hξ, hTay⟩ := taylorN_exact_point (D := {x | (tBox b).mem x}) (boxMidR_mem hv)
       (fun y hy t ht => tBox_convex b y hy hv t ht) h.diff2 hx
     set δ : Fin 6 → ℝ := fun i => x i - boxMidR b i
     have hsum2_eq : fSum256 box X = ∑ i : Fin 6, if box.getA i then fMulUp (box.getW i) (fIabs (X.getG i)) else 0 := by
       unfold fSum256; simp [hc, Fin.sum_univ_six, FlatBox56.getA, FlatBox56.getW, FlatJet6.getG]
+      convert rfl <;> exact ite_congr rfl (fun _ => rfl) (fun _ => rfl)
     have herr_eq : fErr56 box X = ∑ i : Fin 6, if box.getA i then
         fMulUp (box.getW i) (∑ j : Fin 6, if box.getA j then fMulUp (box.getW j) (fIabs (X.getE i j)) else 0) else 0 := by
       unfold fErr56; simp only [hc, Bool.false_eq_true, ↓reduceIte, Fin.sum_univ_six, FlatBox56.getA, FlatBox56.getW]
@@ -1773,7 +1778,7 @@ private theorem pRuleOxFlat56_sound {b : CBox6} (hv : boxValidB b.lo b.hi = true
           unfold partial2; rw [hev]; simp
         fin_cases k <;>
           (simp only [mkCoordFlat6, Option.some.injEq] at hR0; subst hR0
-           refine ⟨fun x _ => contDiffAt_apply ℝ ℝ _ x, fqiMem_packQR56 _, ?_, ?_, fun h => by cases h⟩
+           refine ⟨fun x _ => contDiffAt_apply ℝ (fun _ : Fin 6 => ℝ) _ x, fqiMem_packQR56 _, ?_, ?_, fun h => by cases h⟩
            · intro i hi; rw [hp1]; fin_cases i <;> simp_all [FlatBox56.getA, FlatJet6.getG, fqiMem_one, fqiMem_zero]
            · intro i j _ _ ξ _; rw [hp2]; fin_cases i <;> fin_cases j <;> exact fqiMem_zero)
       by_cases ha : a < 6

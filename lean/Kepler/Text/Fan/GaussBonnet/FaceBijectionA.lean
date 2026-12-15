@@ -3,7 +3,11 @@ Copyright (c) 2026 Kepler Conjecture Lean 4 Formalization.
 Open half-spaces, face cones, dart collar components, and half-space
 characterization of connected components of `yfan 0 V E`.
 -/
-import Kepler.Text.Fan.GaussBonnet.ConvexComponent
+module
+
+public import Kepler.Text.Fan.GaussBonnet.ConvexComponent
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

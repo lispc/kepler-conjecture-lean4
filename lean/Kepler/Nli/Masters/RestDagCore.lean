@@ -3,7 +3,11 @@ Kepler.Nli.Masters.RestDagCore — Zero-Mathlib `FlatCore` DAG Builders for RM2_
 Exact node-for-node mirror of `gen_rest_flat56_seeds.py` using ONLY `DagBuilderCore` (`FlatCore`).
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Masters.DagBuilderCore
+module
+
+public import Kepler.Nli.Masters.DagBuilderCore
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters
 

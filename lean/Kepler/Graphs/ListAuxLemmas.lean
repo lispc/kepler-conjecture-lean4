@@ -24,7 +24,11 @@ Added for the `GraphProps` port: `length3D`/`length4D`, `split_between`, and
 two auxiliary `splitAt`-over-append lemmas (`splitAtRec_eq_append`,
 `splitAt_append_of_not_mem`, no direct Isabelle counterpart).
 -/
-import Kepler.Graphs.ListAux
+module
+
+public import Kepler.Graphs.ListAux
+
+@[expose] public section
 
 namespace Kepler.Graphs
 

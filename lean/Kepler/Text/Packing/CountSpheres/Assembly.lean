@@ -4,7 +4,11 @@ and `XULJEPR_full` from `CountSpheres.{Defs,SphericalVoronoi}`, bypassing the
 entire legacy `PolyAuto{3,5,7}` + `PackingAuto22/Part01..03` + `FAN`/`Hypermap`
 machinery.
 -/
-import Kepler.Text.Packing.CountSpheres.SphericalVoronoi
+module
+
+public import Kepler.Text.Packing.CountSpheres.SphericalVoronoi
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

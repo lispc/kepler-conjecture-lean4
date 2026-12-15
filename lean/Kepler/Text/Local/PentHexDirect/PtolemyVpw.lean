@@ -7,7 +7,11 @@
 
   Zero `sorry`, zero `native_decide`, zero imports from `LocalAuto*`.
 -/
-import Kepler.Geom.Aff
+module
+
+public import Kepler.Geom.Aff
+
+@[expose] public section
 
 open Kepler.Geom
 

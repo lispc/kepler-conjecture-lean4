@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate docs/text-hol-index.tsv and docs/text-hol-index.md.
 
-Maps all Kepler.Text.* modules in Kepler.TextCapstone to their HOL Light
+Maps all Kepler.Text.* modules in Kepler.Text.Capstone to their HOL Light
 Flyspeck chapter and .hl files, along with line counts, declaration counts,
 and exact transitive downstream NLI/LP blast-radius tiers (T0/T1/T2/T3).
 """
@@ -129,7 +129,7 @@ def compute_blast(text_cone, final_cone, imports):
 
     # Top-level modules strictly above TextCapstone (Assembly/Nli/Final/GeoCore bridges)
     top_above_tc = set()
-    q = ["Kepler.TextCapstone"]
+    q = ["Kepler.Text.Capstone"]
     while q:
         u = q.pop()
         for v in rev_all.get(u, []):
@@ -266,7 +266,7 @@ def main():
     today = datetime.date.today().isoformat()
     hl_by_base, hl_by_rel, thm_to_hl = index_hol()
     mod_to_file, imports, line_counts = parse_lean_graph()
-    text_cone = closure(["Kepler.TextCapstone"], mod_to_file, imports)
+    text_cone = closure(["Kepler.Text.Capstone"], mod_to_file, imports)
     final_cone = closure(["Kepler.Final"], mod_to_file, imports)
     blast, top_above_tc = compute_blast(text_cone, final_cone, imports)
 
@@ -340,7 +340,7 @@ def main():
         f"（实测 `{sha}`，{today}）。机读全表见 [`text-hol-index.tsv`](text-hol-index.tsv)。\n"
     )
     md.append(
-        f"覆盖 `Kepler.TextCapstone` 闭包内全部 **{len(rows)}** 个 `Kepler.Text.*` 模块"
+        f"覆盖 `Kepler.Text.Capstone` 闭包内全部 **{len(rows)}** 个 `Kepler.Text.*` 模块"
         f"（共 **{total_lines:,}** 行、**{total_decls:,}** 条声明；其中 **{hol_mapped_cnt}** 个模块已自动关联到具体 HOL `.hl` 文件；"
         f"完整 `TextCapstone` 闭包为 {len(text_cone)} 模块，其余 {len(text_cone)-len(rows)} 个在 `Graphs`/`Interval`/`Geom`/`Assembly`/`Statement`/`Nli`）。\n"
     )
@@ -365,7 +365,7 @@ def main():
     md.append("")
 
     md.append("## 2. 新增代码目录铁律（2026-12-10 起生效，防继续变乱）\n")
-    md.append("1. **禁止将新的 NLI / LP 模块放入 `lean/Kepler/Text/`**：新 NLI 模块一律放 `lean/Kepler/Nli/`，新 LP 模块放 `lean/Kepler/LP/`（或既有 `Kepler/Text/LP/` 隔离区，不向 `Kepler/Text/` 根目录平铺）。")
+    md.append("1. **禁止将新的 NLI / LP 模块放入 `lean/Kepler/Text/`**：新 NLI 模块一律放 `lean/Kepler/Nli/`，新 LP 模块放 `lean/Kepler/LP/`（或既有 `Kepler/LP/` 隔离区，不向 `Kepler/Text/` 根目录平铺）。")
     md.append("2. **禁止在 `lean/Kepler/Text/` 根目录继续新增 `*Auto<N>.lean`、`Part<N>.lean` 或编号平铺文件**：新增 Text 模块必须放进按主题/HOL 章节划分的子目录（`Tame/`、`Local/`、`Packing/`、`Fan/`、`Hypermap/`、`Trig/` 等）。")
     md.append("3. **新单文件控制在 ≤1,500–2,000 行**：避免新增万行巨石；文件头第一段注明对应的 HOL Light `text_formalization/<chapter>/<FILE>.hl` 与核心定理。\n")
 

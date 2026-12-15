@@ -37,6 +37,11 @@ from pathlib import Path
 from typing import Callable
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from codegen.lib import module_postprocess as mod_post  # noqa: E402
+
 IMPORT_RE = re.compile(
     r"^\s*(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.']+)"
 )
@@ -141,6 +146,22 @@ def compute_final_closure_rels(repo_root: Path, root_mod: str = "Kepler.Final") 
             if imp in all_mods and imp not in seen:
                 q.append(imp)
     return {"lean/" + m.replace(".", "/") + ".lean" for m in seen}
+
+
+def manifest_expected_rels(repo_root: Path, manifest_rel: str, base_subdir: str) -> set[str]:
+    """Return canonical repo-relative paths listed in `manifest_rel`."""
+    mpath = repo_root / manifest_rel
+    if not mpath.is_file():
+        return set()
+    out: set[str] = set()
+    for raw in mpath.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        parts = line.split(None, 1)
+        if len(parts) == 2:
+            out.add(normalize_manifest_rel(repo_root, parts[1], base_subdir))
+    return out
 
 
 def verify_manifest_file(
@@ -554,7 +575,7 @@ ACTIVE_FAMILIES: list[FamilySpec] = [
         base_subdir="",
         seed_paths=("codegen/nli_t11_direct/c2_c3_v2_meta.json",),
         generator_desc="codegen/nli_t11_direct/gen_all.py",
-        materialize_fn=_make_py_runner("codegen/nli_t11_direct/gen_all.py"),
+        materialize_fn=_make_py_runner("codegen/nli_t11_direct/gen_all.py", ["--skip-verify"]),
     ),
     FamilySpec(
         name="nli_ox_4masters",
@@ -586,11 +607,11 @@ ACTIVE_FAMILIES: list[FamilySpec] = [
         materialize_fn=_make_multi_py_runner([
             (
                 "codegen/nli_tier1_w64b5b/emit_w6.py",
-                ["--out-dir", "{REPO}/lean/Kepler/Nli/Tier1Diet/W64b5b/Shards"],
+                ["--out-dir", "{REPO}/lean/Kepler/Nli/Certs/Tier1Diet/W64b5b/Shards"],
             ),
             (
                 "codegen/nli_tier1_w64b5b/emit_w4b_w5b.py",
-                ["--out-dir", "{REPO}/lean/Kepler/Nli/Tier1Diet/W64b5b/Shards"],
+                ["--out-dir", "{REPO}/lean/Kepler/Nli/Certs/Tier1Diet/W64b5b/Shards"],
             ),
         ]),
         aliases=("w64b5b",),
@@ -603,7 +624,7 @@ ACTIVE_FAMILIES: list[FamilySpec] = [
         generator_desc="codegen/nli_masters/emit_all.py --repo-root {REPO}",
         materialize_fn=_make_py_runner(
             "codegen/nli_masters/emit_all.py",
-            ["--repo-root", "{REPO}"],
+            ["--repo-root", "{REPO}", "--skip-verify"],
         ),
         aliases=("nli_masters",),
     ),
@@ -614,11 +635,11 @@ ACTIVE_FAMILIES: list[FamilySpec] = [
         seed_paths=("codegen/nli_backport3/seeds",),
         generator_desc="codegen/nli_backport3/emit_{w0_flat56,poly_backport3,iyou_flat56,ixpotpa_flat56,has111}.py",
         materialize_fn=_make_multi_py_runner([
-            ("codegen/nli_backport3/emit_w0_flat56.py", ["--repo-root", "{REPO}", "--out-dir", "{REPO}/lean/Kepler/Nli/Backport3/W0"]),
-            ("codegen/nli_backport3/emit_poly_backport3.py", ["--repo-root", "{REPO}", "--out-file", "{REPO}/lean/Kepler/Nli/Backport3/Backport3PolyCore.lean"]),
-            ("codegen/nli_backport3/emit_iyou_flat56.py", ["--repo-root", "{REPO}", "--out-dir", "{REPO}/lean/Kepler/Nli/Backport3"]),
-            ("codegen/nli_backport3/emit_ixpotpa_flat56.py", ["--repo-root", "{REPO}", "--out-dir", "{REPO}/lean/Kepler/Nli/Backport3"]),
-            ("codegen/nli_backport3/emit_has111.py", ["--repo-root", "{REPO}", "--out-dir", "{REPO}/lean/Kepler/Nli/Backport3"]),
+            ("codegen/nli_backport3/emit_w0_flat56.py", ["--repo-root", "{REPO}", "--out-dir", "{REPO}/lean/Kepler/Nli/Certs/Backport3/W0"]),
+            ("codegen/nli_backport3/emit_poly_backport3.py", ["--repo-root", "{REPO}", "--out-file", "{REPO}/lean/Kepler/Nli/Certs/Backport3/Backport3PolyCore.lean"]),
+            ("codegen/nli_backport3/emit_iyou_flat56.py", ["--repo-root", "{REPO}", "--out-dir", "{REPO}/lean/Kepler/Nli/Certs/Backport3"]),
+            ("codegen/nli_backport3/emit_ixpotpa_flat56.py", ["--repo-root", "{REPO}", "--out-dir", "{REPO}/lean/Kepler/Nli/Certs/Backport3"]),
+            ("codegen/nli_backport3/emit_has111.py", ["--repo-root", "{REPO}", "--out-dir", "{REPO}/lean/Kepler/Nli/Certs/Backport3"]),
         ]),
         aliases=("backport3",),
     ),
@@ -639,7 +660,7 @@ ACTIVE_FAMILIES: list[FamilySpec] = [
         generator_desc="codegen/nli_lp_compact/emit_lp_l2plus.py --wave W1 --engine flat56",
         materialize_fn=_make_py_runner(
             "codegen/nli_lp_compact/emit_lp_l2plus.py",
-            ["--wave", "W1", "--engine", "flat56", "--out-dir", "{REPO}/lean/Kepler/Nli/LpCompact"],
+            ["--wave", "W1", "--engine", "flat56", "--out-dir", "{REPO}/lean/Kepler/Nli/Certs/LpCompact"],
         ),
         aliases=("lp_w1",),
     ),
@@ -651,7 +672,7 @@ ACTIVE_FAMILIES: list[FamilySpec] = [
         generator_desc="codegen/nli_lp_compact/emit_lp_l2plus.py --wave W2 --engine flat56",
         materialize_fn=_make_py_runner(
             "codegen/nli_lp_compact/emit_lp_l2plus.py",
-            ["--wave", "W2", "--engine", "flat56", "--out-dir", "{REPO}/lean/Kepler/Nli/LpCompact"],
+            ["--wave", "W2", "--engine", "flat56", "--out-dir", "{REPO}/lean/Kepler/Nli/Certs/LpCompact"],
         ),
         aliases=("lp_w2",),
     ),
@@ -663,7 +684,7 @@ ACTIVE_FAMILIES: list[FamilySpec] = [
         generator_desc="codegen/nli_lp_compact/emit_lp_l2plus.py --wave W3 --engine flat56",
         materialize_fn=_make_py_runner(
             "codegen/nli_lp_compact/emit_lp_l2plus.py",
-            ["--wave", "W3", "--engine", "flat56", "--out-dir", "{REPO}/lean/Kepler/Nli/LpCompact"],
+            ["--wave", "W3", "--engine", "flat56", "--out-dir", "{REPO}/lean/Kepler/Nli/Certs/LpCompact"],
         ),
         aliases=("lp_w3",),
     ),
@@ -933,6 +954,12 @@ def main() -> int:
     if do_materialize:
         mode = "DRY-RUN PLAN" if args.dry_run else "Materializing"
         print(f"=== {mode}: {len(selected)} certificate families in {repo} ===", flush=True)
+        tracked_ctx = None
+        if not args.dry_run:
+            all_active_rels: set[str] = set()
+            for af in ACTIVE_FAMILIES:
+                all_active_rels |= manifest_expected_rels(repo, af.manifest_rel, af.base_subdir)
+            tracked_ctx = mod_post.build_tracked_context(repo, all_active_rels)
         for f in selected:
             seed_sz = sum(path_size_bytes(repo / s) for s in f.seed_paths)
             seed_status = fmt_size(seed_sz) if seed_sz > 0 else "MISSING_SEED"
@@ -940,14 +967,31 @@ def main() -> int:
                 tag = " [C++17+GLPK]" if f.requires_glpk else (" [C+Python]" if f.requires_cc else " [Python]")
                 print(f"[PLAN] {f.name:28s} seeds={seed_status:>12s}{tag:13s} <- {f.generator_desc}")
                 continue
-            if not (repo / f.manifest_rel).is_file():
+            mpath = repo / f.manifest_rel
+            if not mpath.is_file():
                 print(f"[SKIP] {f.name}: manifest {f.manifest_rel} not found", flush=True)
                 continue
             assert f.materialize_fn is not None
             t0 = time.monotonic()
             print(f"[GEN ] {f.name:28s} <- {f.generator_desc}", flush=True)
-            f.materialize_fn(repo, args)
-            print(f"[DONE] {f.name:28s} ({time.monotonic() - t0:.1f}s)", flush=True)
+            orig_manifest_bytes = mpath.read_bytes()
+            before_snap = mod_post.snapshot_lean_tree(repo) if not f.legacy else {}
+            try:
+                f.materialize_fn(repo, args)
+            finally:
+                # Preserve tracked v4.36.0 manifest if a raw emitter overwrote it
+                if mpath.is_file() and mpath.read_bytes() != orig_manifest_bytes:
+                    mpath.write_bytes(orig_manifest_bytes)
+            if not f.legacy:
+                assert tracked_ctx is not None
+                expected_rels = manifest_expected_rels(repo, f.manifest_rel, f.base_subdir)
+                n_post = mod_post.postprocess_family_outputs(repo, before_snap, expected_rels, tracked_ctx)
+                print(
+                    f"[DONE] {f.name:28s} ({time.monotonic() - t0:.1f}s, {n_post} shards -> v4.36+module)",
+                    flush=True,
+                )
+            else:
+                print(f"[DONE] {f.name:28s} ({time.monotonic() - t0:.1f}s)", flush=True)
         if args.dry_run:
             dedup_sz = deduplicated_seed_bytes(repo, selected)
             print(f"[DRY-RUN] Total deduplicated in-git seed size for selected families: {fmt_size(dedup_sz)}")

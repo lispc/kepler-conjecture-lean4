@@ -11,13 +11,17 @@
 
   Trust: zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `LocalAuto*` imports.
 -/
-import Kepler.Text.Local.PentHexDirect.CertSoundFolds56A
-import Kepler.Text.Local.PentHexDirect.Shards.CertSmall
-import Kepler.Text.Local.PentHexDirect.Shards.Cert1AEar
-import Kepler.Text.Local.PentHexDirect.Shards.Cert1AEarDiag
-import Kepler.Text.Local.PentHexDirect.Shards.Cert1AMid
-import Kepler.Text.Local.PentHexDirect.Shards.Cert1AMidDiag
-import Kepler.Text.Local.PentHexDirect.Shards.Cert1AMidPro
+module
+
+public import Kepler.Text.Local.PentHexDirect.CertSoundFolds56A
+public import Kepler.Text.Local.PentHexDirect.Shards.CertSmall
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert1AEar
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert1AEarDiag
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert1AMid
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert1AMidDiag
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert1AMidPro
+
+@[expose] public section
 
 namespace Kepler.Text.Local.PentHexDirect
 

@@ -11,8 +11,12 @@
 
   Trust: zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `LocalAuto*` imports.
 -/
-import Kepler.Nli.Engines.LpCompact.Bridges
-import Kepler.Text.Gamma4Deriv4
+module
+
+public import Kepler.Nli.Engines.LpCompact.Bridges
+public import Kepler.Text.Packing.Gamma4.Gamma4Deriv4
+
+@[expose] public section
 
 namespace Kepler.Text.Local.PentHexDirect
 

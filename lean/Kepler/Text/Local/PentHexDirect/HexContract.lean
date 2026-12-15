@@ -10,10 +10,14 @@
   Trust: zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`,
   zero direct imports of `LocalAuto2..38`, `LocalConcl`, `ScsV39`.
 -/
-import Kepler.Text.Local.PentHexDirect.PentContracts
-import Kepler.Text.Local.PentHexDirect.Analytic6T1
-import Kepler.Text.Local.PentHexDirect.VarPoly6
-import Kepler.Text.Local.PentHexDirect.HexGeom
+module
+
+public import Kepler.Text.Local.PentHexDirect.PentContracts
+public import Kepler.Text.Local.PentHexDirect.Analytic6T1
+public import Kepler.Text.Local.PentHexDirect.VarPoly6
+public import Kepler.Text.Local.PentHexDirect.HexGeom
+
+@[expose] public section
 
 namespace Kepler.Text.Local.PentHexDirect
 

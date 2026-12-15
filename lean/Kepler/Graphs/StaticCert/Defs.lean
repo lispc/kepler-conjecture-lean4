@@ -9,6 +9,10 @@ Zero imports (pure Lean 4 core): shared cleanly between:
 Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`.
 -/
 
+module
+
+@[expose] public section
+
 namespace Kepler.Graphs.StaticCert
 
 /-! ## §1 Minimal `StaticPeel` State & Stepper -/

@@ -13,11 +13,15 @@
 
   Trust: zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `LocalAuto*` imports.
 -/
-import Kepler.Text.Local.PentHexDirect.CertCore56
-import Kepler.Text.Local.PentHexDirect.CertSoundAnalytic56
-import Kepler.Nli.Engines.LpCompact.FlatCoreSound
-import Kepler.Nli.Engines.LpCompact.Bridges
-import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
+module
+
+public import Kepler.Text.Local.PentHexDirect.CertCore56
+public import Kepler.Text.Local.PentHexDirect.CertSoundAnalytic56
+public import Kepler.Nli.Engines.LpCompact.FlatCoreSound
+public import Kepler.Nli.Engines.LpCompact.Bridges
+public import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
+
+@[expose] public section
 
 namespace Kepler.Text.Local.PentHexDirect
 

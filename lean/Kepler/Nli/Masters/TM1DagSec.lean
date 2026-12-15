@@ -3,7 +3,11 @@ Kepler.Nli.Masters.TM1DagSec — Secondary Term Targets, Concave Secant Lemmas &
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Masters.TM1DagBase
+module
+
+public import Kepler.Nli.Masters.TM1DagBase
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters
 

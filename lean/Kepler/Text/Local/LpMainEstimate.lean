@@ -6,7 +6,11 @@ and `JejtvgbDirect` share the exact `Kepler.Text.lp_main_estimate` definition
 without importing legacy `LocalAuto{6..38}` or loading `QuadDirect`/`PentHexDirect`
 shards into `TameLp`.
 -/
-import Kepler.Text.LocalAuto1
+module
+
+public import Kepler.Text.Local.LocalAuto1
+
+@[expose] public section
 
 namespace Kepler.Text
 

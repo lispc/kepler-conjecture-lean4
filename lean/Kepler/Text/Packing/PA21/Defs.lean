@@ -1,13 +1,17 @@
 /-
 Cohesive submodule `Kepler.Text.Packing.PA21.Defs` (split from `PackingAuto21`).
 -/
-import Kepler.Text.PackingAuto2
-import Kepler.Text.PackingAuto15
-import Kepler.Text.PackingAuto20
-import Kepler.Text.SphereKit
-import Kepler.Text.IneqClosureDefs
-import Mathlib.Data.Real.Basic
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackingAuto15
+public import Kepler.Text.Packing.PackingAuto20
+public import Kepler.Text.Trig.SphereKit
+public import Kepler.Nli.Kernels.TextBridges.IneqClosureDefs
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 

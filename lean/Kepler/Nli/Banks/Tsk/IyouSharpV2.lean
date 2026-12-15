@@ -34,10 +34,14 @@ generated modules; nothing here is a `sorry`.
 
 No new `axiom` / `sorry` / `admit` / `native_decide`; audited at the tail.
 -/
-import Kepler.Text.Gamma4Deriv8
-import Kepler.Text.Gamma4SharpRoute
-import Kepler.Text.Gamma4EnvNum
-import Kepler.Nli.Banks.Rest.NliBanks17
+module
+
+public import Kepler.Text.Packing.Gamma4.Gamma4Deriv8
+public import Kepler.Text.Packing.Gamma4.Gamma4SharpRoute
+public import Kepler.Text.Packing.Gamma4.Gamma4EnvNum
+public import Kepler.Nli.Banks.Rest.NliBanks17
+
+@[expose] public section
 
 set_option maxHeartbeats 8000000
 

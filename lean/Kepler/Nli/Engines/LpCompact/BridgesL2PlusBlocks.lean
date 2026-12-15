@@ -1,4 +1,8 @@
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusMath
+module
+
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusMath
+
+@[expose] public section
 
 /-!
 # LpCompact L2+ Shared Block Folds & Vocab Lemmas

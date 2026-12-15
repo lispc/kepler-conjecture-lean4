@@ -17,7 +17,7 @@
   `decide`s are on literal integer data (packed check + data alignment).
 -/
 import LpPackedAlign
-import LpLitP3
+import Kepler.LP.Legacy.LpLitP3
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

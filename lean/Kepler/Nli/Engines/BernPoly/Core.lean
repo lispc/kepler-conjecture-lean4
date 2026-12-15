@@ -12,8 +12,12 @@ and certifies strict positivity on `[0, 1]^n` by a single kernel `decide`
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Nli.Core.Monotone
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Kepler.Nli.Core.Monotone
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

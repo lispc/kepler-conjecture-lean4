@@ -5,6 +5,10 @@ Source: `reference/afp-flyspeck-tame/Archives/Pent.ML`
 (split from monolithic `ArchiveData/Pent.lean` into 16 `noncomputable` chunks
 to eliminate the 20.6 GiB RAM / 328.8 MiB `.olean` LCNF compiler bottleneck).
 -/
+module
+
+@[expose] public section
+
 namespace Kepler.Graphs.PentChunks
 
 set_option maxRecDepth 1000000 in

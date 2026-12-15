@@ -29,7 +29,17 @@ except ModuleNotFoundError:  # Python < 3.11
     sys.exit("ERROR: 需要 Python >= 3.11（tomllib）")
 
 BLOCK_COMMENT = re.compile(r"/-.*?-/", re.S)
-IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.'«»]+)", re.M)
+LINE_COMMENT = re.compile(r"--[^\n]*")
+IMPORT_RE = re.compile(
+    r"^\s*(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.'«»]+)",
+    re.M,
+)
+EXTERNAL_TOP = {
+    "Mathlib", "Init", "Std", "Lean", "Batteries", "Aesop", "Qq",
+    "ProofWidgets", "Plausible", "Cli",
+}
+EXPECTED_FINAL_CLOSURE = 4365
+EXPECTED_SPEC_CLOSURE = 4366
 ROOT_PROBE = "the_kepler_conjecture_e2e"
 
 FAILS: list[str] = []
@@ -63,12 +73,23 @@ def main() -> int:
           f"当前 = {default_targets}")
     text_lib = [lib for lib in libs
                 if lib.get("name") == "KeplerText"
-                and (lib.get("roots") or []) == ["Kepler.TextCapstone"]]
-    check("Text-only target 名为 KeplerText 且 roots = [Kepler.TextCapstone]",
+                and (lib.get("roots") or []) == ["Kepler.Text.Capstone"]]
+    check("Text-only target 名为 KeplerText 且 roots = [Kepler.Text.Capstone]",
           len(text_lib) == 1, f"当前 = {text_lib or '无'}")
     acc_names = [lib.get("name") for lib in acc]
     check("验收 target 名为 KeplerAcceptance", acc_names == ["KeplerAcceptance"],
           f"当前 = {acc_names}")
+    spec_lib = [lib for lib in libs
+                if lib.get("name") == "KeplerSpec"
+                and (lib.get("roots") or []) == ["Kepler.Spec"]]
+    check("Spec target 名为 KeplerSpec 且 roots = [Kepler.Spec]",
+          len(spec_lib) == 1, f"当前 = {spec_lib or '无'}")
+    legacy_lib = [lib for lib in libs if lib.get("name") == "KeplerLegacyRoots"]
+    legacy_roots = (legacy_lib[0].get("roots") or []) if len(legacy_lib) == 1 else []
+    stale_legacy = [r for r in legacy_roots if not r.startswith("Kepler.LP.Legacy.")]
+    check("KeplerLegacyRoots 全部为 5-pillar Kepler.LP.Legacy.*（零顶层 Lp*）",
+          len(legacy_lib) == 1 and len(legacy_roots) == 20 and not stale_legacy,
+          f"count={len(legacy_roots)}, stale={stale_legacy}")
 
     # ---- 3 根文件与探针 ----
     final_path = os.path.join(repo, "lean", "Kepler", "Final.lean")
@@ -136,42 +157,60 @@ def main() -> int:
 
     # ---- 6 import 图 ----
     lean_dir = os.path.join(repo, "lean")
-    mod2imports: dict[str, list[str]] = {}
+    mod2raw_imports: dict[str, list[str]] = {}
     mods: set[str] = set()
     for dirpath, dirnames, filenames in os.walk(lean_dir):
         dirnames[:] = [d for d in dirnames
-                       if not d.startswith(".lake") and d not in (".git", "_distfiles")]
+                       if not d.startswith(".lake") and d not in (".git", "_distfiles", "legacy")]
         for fn in filenames:
             if not fn.endswith(".lean"):
                 continue
             rel = os.path.relpath(os.path.join(dirpath, fn), lean_dir)
             mod = rel[:-5].replace(os.sep, ".")
             mods.add(mod)
-            mod2imports[mod] = IMPORT_RE.findall(
-                BLOCK_COMMENT.sub("", read(os.path.join(dirpath, fn))))
-    # 第二遍过滤内部边（第一遍收集全部模块名后）
-    for mod in mod2imports:
-        mod2imports[mod] = [m for m in mod2imports[mod] if m in mods]
+            cleaned = LINE_COMMENT.sub("", BLOCK_COMMENT.sub("", read(os.path.join(dirpath, fn))))
+            mod2raw_imports[mod] = IMPORT_RE.findall(cleaned)
 
-    def closure(start: str) -> set[str]:
+    def closure_with_missing(start: str) -> tuple[set[str], list[tuple[str, str]]]:
         seen: set[str] = set()
+        missing: list[tuple[str, str]] = []
         stack = [start]
         while stack:
             m = stack.pop()
             if m in seen:
                 continue
             seen.add(m)
-            stack.extend(mod2imports.get(m, []))
-        return seen
+            for imp in mod2raw_imports.get(m, []):
+                if imp.split(".")[0] in EXTERNAL_TOP:
+                    continue
+                if imp not in mods:
+                    missing.append((m, imp))
+                elif imp not in seen:
+                    stack.append(imp)
+        return seen, missing
 
     final_mod = "Kepler.Final"
+    spec_mod = "Kepler.Spec"
     check("import 图中存在模块 Kepler.Final", final_mod in mods)
-    cone = closure(final_mod)
-    check("Kepler.Final import 闭包规模 ≥ 700 模块（2026-12-14 B1+B5 瘦身后 tracked=981 / total=4,375）", len(cone) >= 700,
-          f"closure = {len(cone)}")
-    default_cone = closure("Kepler.TextCapstone") if "Kepler.TextCapstone" in mods else set()
-    check("Kepler.Final 不在 defaultTargets（KeplerText/TextCapstone）闭包内 —— default build ≠ 验收",
-          final_mod not in default_cone,
+    check("import 图中存在模块 Kepler.Spec", spec_mod in mods)
+    cone, final_missing = closure_with_missing(final_mod)
+    spec_cone, spec_missing = closure_with_missing(spec_mod)
+    check(f"Kepler.Final import 闭包规模 == {EXPECTED_FINAL_CLOSURE} 模块（v4.36.0 + 5-pillar）",
+          len(cone) == EXPECTED_FINAL_CLOSURE and not final_missing,
+          f"closure = {len(cone)}, missing = {len(final_missing)}")
+    check(f"Kepler.Spec import 闭包规模 == {EXPECTED_SPEC_CLOSURE} 模块（v4.36.0 + 5-pillar）",
+          len(spec_cone) == EXPECTED_SPEC_CLOSURE and not spec_missing,
+          f"closure = {len(spec_cone)}, missing = {len(spec_missing)}")
+    bare_legacy_in_final = sorted(m for m in cone if "." not in m)
+    check("Kepler.Final 闭包零顶层裸模块（0 legacy root）",
+          not bare_legacy_in_final,
+          f"bare = {bare_legacy_in_final}")
+    default_cone, default_missing = (
+        closure_with_missing("Kepler.Text.Capstone")
+        if "Kepler.Text.Capstone" in mods else (set(), [])
+    )
+    check("Kepler.Final 不在 defaultTargets（KeplerText/Kepler.Text.Capstone）闭包内 —— default build ≠ 验收",
+          final_mod not in default_cone and len(default_cone) > 0 and not default_missing,
           f"default closure = {len(default_cone)}, Final closure = {len(cone)}")
 
     rc = 1 if FAILS else 0

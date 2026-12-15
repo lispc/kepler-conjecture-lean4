@@ -1,16 +1,20 @@
 /-
 Kepler.Text.Packing.Ox3q1h.Defs — Modular `OXLZLEZ` / 3q1h cell-cluster layer.
 -/
-import Kepler.Text.Polytope
-import Kepler.Text.PackingAuto2
-import Kepler.Text.PackingAuto3
-import Kepler.Text.PackingAuto4
-import Kepler.Text.PackingAuto18
-import Kepler.Text.PackingAuto21
-import Kepler.Text.Packing.Reuhady
-import Kepler.Text.SphereKit
-import Kepler.Statement
-import Mathlib
+module
+
+public import Kepler.Text.Fan.Polytope
+public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackingAuto3
+public import Kepler.Text.Packing.PackingAuto4
+public import Kepler.Text.Packing.PackingAuto18
+public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Text.Packing.Reuhady
+public import Kepler.Text.Trig.SphereKit
+public import Kepler.Statement
+public import Mathlib
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -288,12 +292,12 @@ def s_leaf (V : Set V3) (ul : List V3) : Set V3 :=
     (ccKe V [elV ul 0, elV ul 1, u] = 4 ∨ ccKe V [elV ul 1, elV ul 0, u] = 4)}
 
 noncomputable def gg_mcell (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) (i : ℕ) : ℝ :=
-  setSum {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+  setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
     X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} fun X =>
       gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X
 
 noncomputable def azim_mcell (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) (i : ℕ) : ℝ :=
-  setSum {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+  setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
     X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} fun X => dihX V X (u0, u1)
 
 noncomputable def cc_data_v8 (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) : CcV11 where
@@ -1614,7 +1618,7 @@ private theorem p25w_azim_ne_of_leaves {V : Set V3} {u0 u1 v1 v2 : V3}
 
 theorem REUHADY (V : Set V3) (u0 u1 v1 v2 : V3) (hs : saturated V) (hp : Packing V)
     (hl1 : leaf V [u0, u1, v1]) (hl2 : leaf V [u0, u1, v2]) (hv : v1 ≠ v2) :
-    setSum {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧ X ⊆ wedgeGe u0 u1 v1 v2}
+    setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧ X ⊆ wedgeGe u0 u1 v1 v2}
         (fun t => dihX V t (u0, u1)) =
       azim u0 u1 v1 v2 := by
 

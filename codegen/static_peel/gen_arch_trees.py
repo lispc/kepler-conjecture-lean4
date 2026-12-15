@@ -8,6 +8,7 @@ and separate `ArchToList` modules proving `archTree.toListAux [] = <Fam>Data := 
 import argparse
 import hashlib
 import pathlib
+import re
 import sys
 
 
@@ -45,19 +46,29 @@ def _parse_archive_text(text: str, label: str):
     return graphs
 
 
+def _canonical_archive_bytes(path: pathlib.Path) -> bytes:
+    """Strip Lean 4.36+ `module` header wrappers so INPUT_SHA256 reflects canonical archive data."""
+    txt = path.read_text(encoding="utf-8")
+    txt = txt.replace("module\n\n@[expose] public section\n\n", "")
+    txt = txt.replace("module\n\n", "")
+    txt = txt.replace("\n@[expose] public section\n", "")
+    txt = re.sub(r"^public import ", "import ", txt, flags=re.M)
+    return txt.encode("utf-8")
+
+
 def parse_archive_lean(path: pathlib.Path):
     text = path.read_text(encoding="utf-8")
     if ":= [" in text:
-        return _parse_archive_text(text, str(path)), hashlib.sha256(path.read_bytes()).hexdigest()
+        return _parse_archive_text(text, str(path)), hashlib.sha256(_canonical_archive_bytes(path)).hexdigest()
     chunk_dir = path.parent / f"{path.stem}Chunks"
     chunks = sorted(chunk_dir.glob("Chunk*.lean")) if chunk_dir.is_dir() else []
     if not chunks:
         raise ValueError(f"Missing ':= [' in {path} and no {chunk_dir}/Chunk*.lean found")
     h = hashlib.sha256()
-    h.update(path.read_bytes())
+    h.update(_canonical_archive_bytes(path))
     graphs = []
     for cp in chunks:
-        h.update(cp.read_bytes())
+        h.update(_canonical_archive_bytes(cp))
         graphs.extend(_parse_archive_text(cp.read_text(encoding="utf-8"), str(cp)))
     return graphs, h.hexdigest()
 

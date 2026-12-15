@@ -9,7 +9,11 @@ for a fully surrounded fan when `|face (v, w)| > 3`:
 Replaces `ConformingAuto9`, `ConformingAuto10`, `ConformingAuto11`, `ConformingAuto15`
 for `LpGeoSplitFan` and `LpGeoSplitFanNSplit`.
 -/
-import Kepler.Text.Fan.GaussBonnet.ConformingBridge
+module
+
+public import Kepler.Text.Fan.GaussBonnet.ConformingBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

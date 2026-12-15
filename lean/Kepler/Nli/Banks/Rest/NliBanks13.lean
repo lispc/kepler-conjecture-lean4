@@ -16,7 +16,11 @@ filled by `1`.  The T2 box makes the argument (`Δ/(4a²)`, `4x₁Δ/Δ₄²`)
 
 No `axiom` / `sorry` / `admit` / `native_decide`; audit at the tail.
 -/
-import Kepler.Nli.Banks.Rest.NliBanks12
+module
+
+public import Kepler.Nli.Banks.Rest.NliBanks12
+
+@[expose] public section
 
 set_option maxHeartbeats 2000000
 

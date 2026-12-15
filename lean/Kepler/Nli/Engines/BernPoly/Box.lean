@@ -9,7 +9,11 @@ and `checkBoxTree` only evaluates the 1-2 disjuncts actually used at each leaf!
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Nli.Engines.BernPoly.Subbox
+module
+
+public import Kepler.Nli.Engines.BernPoly.Subbox
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -426,10 +430,12 @@ private theorem ubBoxComb_nonpos {n : ℕ} (ps : List (Poly n)) (degs : List (Fi
           · exact hb
           · rw [evalUB_pScale]; exact mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg _) hb
     cases rest with
-    | nil => simpa only [ubBoxComb] using hterm
+    | nil =>
+      simp only [ubBoxComb]
+      cases hp : ps[idx]? <;> cases hd : degs[idx]? <;> simp_all
     | cons p2 rest2 =>
       simp only [ubBoxComb, evalUB_ubAdd]
-      linarith
+      cases hp : ps[idx]? <;> cases hd : degs[idx]? <;> simp_all <;> linarith
 
 /-- Check that every `(p, dg)` pair in `ps` / `degs` satisfies `pDegsOK dg p = true`. -/
 def allDegsOK {n : ℕ} : List (Poly n) → List (Fin n → ℕ) → Bool

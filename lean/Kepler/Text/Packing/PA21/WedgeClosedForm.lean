@@ -1,49 +1,53 @@
 /-
 Cohesive submodule `Kepler.Text.Packing.PA21.WedgeClosedForm` (split from `PackingAuto21`).
 -/
-import Kepler.Text.Packing.PA21.Mcell2Split
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Group.Real
-import Mathlib.Analysis.Normed.Lp.WithLp
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.ENNReal.Basic
-import Mathlib.Data.Finset.Defs
-import Mathlib.Data.Nat.Cast.Order.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Set.Basic
-import Mathlib.Data.Set.Defs
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Data.Set.Insert
-import Mathlib.Data.Set.Operations
-import Mathlib.Data.Set.SymmDiff
-import Mathlib.Data.SetLike.Basic
-import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Order.Interval.Set.Defs
-import Mathlib.Order.SetNotation
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.NormNum.RealSqrt
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import Kepler.Text.Packing.PA21.Mcell2Split
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Analysis.Normed.Lp.WithLp
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.ENNReal.Basic
+public import Mathlib.Data.Finset.Defs
+public import Mathlib.Data.Nat.Cast.Order.Basic
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Set.Basic
+public import Mathlib.Data.Set.Defs
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Data.Set.Insert
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Data.Set.SymmDiff
+public import Mathlib.Data.SetLike.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Order.SetNotation
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.NormNum.RealSqrt
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -457,7 +461,7 @@ private theorem p21w_lintegral_frust (a h θ : ℝ) (u : ℂ) (hu : u ≠ 0) (ha
     · exact if_neg (fun hc => hth hc.2)
   have hsplit := lintegral_add_compl
     (f := fun t : ℝ => if 0 < t ∧ t ≤ h then ENNReal.ofReal ((1 - a ^ 2) / a ^ 2 * t ^ 2 * θ / 2) else 0)
-    (μ := volume) (A := Set.Ioc 0 h) measurableSet_Ioc
+    (μ := volume) (s := Set.Ioc 0 h) measurableSet_Ioc
   rw [hcompl] at hsplit
   rw [add_zero] at hsplit
   rw [← hsplit]

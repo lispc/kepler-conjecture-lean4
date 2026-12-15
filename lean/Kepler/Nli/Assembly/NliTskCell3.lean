@@ -2,16 +2,20 @@
   Kepler/Nli/Assembly/NliTskCell3 — Stage 1 Split (Component 1a/1b/1c: Cell3 + Tsk + Grk).
   Preserves exact `Kepler.Assembly` theorem names & types with True Standard Three.
 -/
-import Kepler.Text.PackingAuto21
-import Kepler.Nli.TskCell3.TskGxsa
-import Kepler.Nli.TskCell3.TskRibSharp
-import Kepler.Nli.TskCell3.Cell3Sound
-import Kepler.Nli.TskCell3.Cell3Close
-import Kepler.Nli.TskCell3.WkgXllClose
-import Kepler.Nli.Tier1Diet.W64b5b.W6Close
-import Kepler.Nli.Backport3.IyouSharpV2Close
-import Kepler.Nli.Backport3.Backport3PolyClose
-import Kepler.Nli.RestCompact.CloseW1A
+module
+
+public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Nli.Certs.TskCell3.TskGxsa
+public import Kepler.Nli.Certs.TskCell3.TskRibSharp
+public import Kepler.Nli.Certs.TskCell3.Cell3Sound
+public import Kepler.Nli.Certs.TskCell3.Cell3Close
+public import Kepler.Nli.Certs.TskCell3.WkgXllClose
+public import Kepler.Nli.Certs.Tier1Diet.W64b5b.W6Close
+public import Kepler.Nli.Certs.Backport3.IyouSharpV2Close
+public import Kepler.Nli.Certs.Backport3.Backport3PolyClose
+public import Kepler.Nli.Certs.RestCompact.CloseW1A
+
+@[expose] public section
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan

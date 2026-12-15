@@ -9,6 +9,10 @@ needed for the termination proof of `ExcessNotAtRec` in `Generator.lean`).
 
 Naming: Isabelle names are kept, snake_case where they already were.
 -/
+module
+
+@[expose] public section
+
 namespace Kepler.Graphs
 
 /-- `ListAux.thy: splitAtRec`. Splits `as` at the first occurrence of `c`,

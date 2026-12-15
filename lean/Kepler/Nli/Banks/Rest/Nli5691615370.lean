@@ -37,9 +37,13 @@ Case split on `y2 + y3 + y5 + y6 <= 8.472`:
 The 4 ordering disjuncts never appear. No `sorry`, `axiom`, or `native_decide`.
 -/
 
-import Kepler.Text.SphereKit
-import Kepler.Text.LocalAuto1
-import Kepler.Assembly.LpIneqProps
+module
+
+public import Kepler.Text.Trig.SphereKit
+public import Kepler.Text.Local.LocalAuto1
+public import Kepler.LP.StaticBridge.LpIneqProps
+
+@[expose] public section
 
 namespace Kepler.Nli5691615370
 

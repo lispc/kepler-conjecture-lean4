@@ -10,22 +10,26 @@ Refactored into 16 `noncomputable` chunk submodules under
 under 2 GiB RSS (down from 20.6 GiB) while keeping the exact same
 definitionally equal `List (List (List Nat))` value (`16080` fgraphs).
 -/
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk00
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk01
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk02
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk03
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk04
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk05
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk06
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk07
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk08
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk09
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk10
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk11
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk12
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk13
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk14
-import Kepler.Graphs.ArchiveData.PentChunks.Chunk15
+module
+
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk00
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk01
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk02
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk03
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk04
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk05
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk06
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk07
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk08
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk09
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk10
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk11
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk12
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk13
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk14
+public import Kepler.Graphs.ArchiveData.PentChunks.Chunk15
+
+@[expose] public section
 
 namespace Kepler.Graphs
 

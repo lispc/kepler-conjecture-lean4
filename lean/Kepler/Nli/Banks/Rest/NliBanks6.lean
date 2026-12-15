@@ -1,4 +1,8 @@
-import Kepler.Nli.Banks.Rest.NliBanks5
+module
+
+public import Kepler.Nli.Banks.Rest.NliBanks5
+
+@[expose] public section
 
 /-!
 Kepler.NliBanks6 — W3 lane `nli-unknown-w3`, task 3 (GCKBQEA), part 1.

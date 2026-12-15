@@ -3,7 +3,11 @@ Kepler.Text.Packing.Grutoti.RegionCover — Truncation finiteness, Rogers/mcell 
 and P1-P4 extremal bounds (`p23_region_data_full`) for `GRUTOTI`.
 -/
 
-import Kepler.Text.Packing.Grutoti.BisectorRegion
+module
+
+public import Kepler.Text.Packing.Grutoti.BisectorRegion
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 

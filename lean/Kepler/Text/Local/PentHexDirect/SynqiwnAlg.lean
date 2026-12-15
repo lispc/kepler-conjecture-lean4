@@ -10,8 +10,12 @@
 
   Zero `sorry`, zero `native_decide`, zero imports from `LocalAuto*`.
 -/
-import Kepler.Text.SphereKit
-import Kepler.Text.Local.PentHexDirect.PtolemyVpw
+module
+
+public import Kepler.Text.Trig.SphereKit
+public import Kepler.Text.Local.PentHexDirect.PtolemyVpw
+
+@[expose] public section
 
 open Kepler.Geom Kepler.Text
 
@@ -528,6 +532,8 @@ lemma dihY_le_pi_div_two_sub_arctan_of_ratio {y1 y2 y3 y4 y5 y6 r : ℝ}
   set x1 := y1 * y1
   set Δ := deltaX x1 (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
   set d4 := deltaX4 x1 (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
+  have hx1 : 0 < x1 := by positivity
+  have hΔ' : 0 < Δ := hΔ
   have hspos : 0 < Real.sqrt (4 * x1 * Δ) := Real.sqrt_pos.mpr (by positivity)
   have hatn : atn2 (Real.sqrt (4 * x1 * Δ)) (-d4) = Real.arctan (-d4 / Real.sqrt (4 * x1 * Δ)) := by
     unfold atn2

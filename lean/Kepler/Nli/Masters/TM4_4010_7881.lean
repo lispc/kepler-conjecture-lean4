@@ -7,7 +7,11 @@ Derives verbatim `mainEstimate_7881254908` in 0 leaves from the already-landed
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.T11Direct.CloseAll
+module
+
+public import Kepler.Nli.Certs.T11Direct.CloseAll
+
+@[expose] public section
 
 set_option autoImplicit false
 

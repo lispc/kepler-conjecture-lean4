@@ -75,7 +75,11 @@
 
   Downstream wiring: `Kepler.lean` (import), `docs/module-map.md`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace Kepler.LP
 

@@ -1,51 +1,41 @@
 name = "kepler"
-# 2026-11-27 用户裁决：升级 Lean 4.36，默认构建 = Text-only 入口
-# （`Kepler.TextCapstone`，闭包 868 模块；2026-11-28 结构重构 NLI P1 后为
-# **885**，见 docs/MIGRATION-436.md）。NLI / LP / Tsk / CertShards / tame-graph
-# 等其余代码转为 legacy，保留源码与 target，但不再默认编译。
 defaultTargets = ["KeplerText"]
+
+[leanOptions]
+# Suppress Lean 4.36+ numeric projection (.1/.2 on Subtype/Fin) style warnings during initial port
+linter.style.numericProjection = false
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.32.2"                                  # Pinned v4.32.2 (rev 905b95818eb32af7874a58b427f50c1711a5e96c in lake-manifest.json)
+rev = "v4.36.0"
 
-# 默认构建 target（defaultTargets 的唯一成员）：root = Kepler.TextCapstone，
-# 闭包 885 模块（2026-11-28 重构后口径）—— 这是 4.36 下唯一允许的常规构建面。
-# 验收语言仍是 `#print axioms Kepler.Assembly.textCapstone`（期望标准三、0 sorryAx）。
+# Text-only default target (post-5-pillar path: Kepler.Text.Capstone, 615 modules)
 [[lean_lib]]
 name = "KeplerText"
-roots = ["Kepler.TextCapstone"]
+roots = ["Kepler.Text.Capstone"]
 
-# DO NOT BUILD: glob 全树 + lean/Kepler.lean 聚合器 = 11k 模块全树；AGENTS §4 禁止。
-# LEGACY（4.32 时代的全库 target）：包含 NLI/LP/Tsk/CertShards 全部分支。
-# 显式 glob 全树：Lake 4.36 的 TOML 键是 `globs`（没有布尔 `glob` 键），
-# `"Kepler.*"` = Glob.andSubmodules ⇒ Kepler 自身 + 全部 Kepler/** 子模块。
-# 因此 `lake build Kepler` 会拖出 11,385 模块 + 聚合器全树，是 AGENTS §4
-# 明令禁止的入口。4.36 下不可全编（CQITNPEA 深度墙、shard 全量重放成本），
-# 仅保留源码与 target 名。
-# 保留本 lib 是为了让单模块 target（lake build Foo.Bar）仍有 glob 成员资格；
-# 删除它会让 auto_gate.sh 的模块 build 报 unknown target。见 docs/MIGRATION-436.md。
+# Full-tree library glob for single-module membership (DO NOT run raw `lake build Kepler` — AGENTS §4)
 [[lean_lib]]
 name = "Kepler"
 globs = ["Kepler.*"]
 
-# 验收 target（P0-1，4.32 artifact）：root = Kepler.Final，
-# 唯一验收语言 `#print axioms Kepler.the_kepler_conjecture_e2e`（**历史 legacy 口径
-# 589 = 585 native + 标准三 + sorryAx；现行锥内债务计数以 docs/priority-queue.md
-# 文件头为准，2026-12-01 起声明级 SORRIED 466**），闭包 9,137 模块。4.36 下同样
-# 不可全编；见 docs/wrapup/REPRODUCE.md §5 与 docs/MIGRATION-436.md。
-# 本 target 不进 defaultTargets（默认 = KeplerText）；全树构建仍被 AGENTS §4 禁止。
-# 静态自检：python3 scripts/check_acceptance_targets.py
+# Full end-to-end acceptance target (Kepler.Final, 4,365 modules; Standard Three verified via `scripts/verify.py`)
 [[lean_lib]]
 name = "KeplerAcceptance"
 roots = ["Kepler.Final"]
 
+# Self-contained top-level specification & audit target (Kepler.Spec, 4,366 modules; 9/9 True Standard Three)
+[[lean_lib]]
+name = "KeplerSpec"
+roots = ["Kepler.Spec"]
+
+# Consolidated legacy LP roots (moved from top-level lean/Lp*.lean into lean/Kepler/LP/Legacy/ under 5-pillar)
 [[lean_lib]]
 name = "KeplerLegacyRoots"
 roots = [
-  "LpBridgeFix", "LpCoreX", "LpFamIdx", "LpFamIdxRecon",
-  "LpLitP3", "LpLitP4", "LpLitP5", "LpLitP6", "LpLitP7",
-  "LpPackedCheck", "LpPackedEq", "LpSemFamX", "LpSemKit", "LpSemKitX",
-  "LpSemR", "LpSoundR", "LpSparseCheck", "LpTermB", "LpTermBBound", "LpU2Asm"
+  "Kepler.LP.Legacy.LpBridgeFix", "Kepler.LP.Legacy.LpCoreX", "Kepler.LP.Legacy.LpFamIdx", "Kepler.LP.Legacy.LpFamIdxRecon",
+  "Kepler.LP.Legacy.LpLitP3", "Kepler.LP.Legacy.LpLitP4", "Kepler.LP.Legacy.LpLitP5", "Kepler.LP.Legacy.LpLitP6", "Kepler.LP.Legacy.LpLitP7",
+  "Kepler.LP.Legacy.LpPackedCheck", "Kepler.LP.Legacy.LpPackedEq", "Kepler.LP.Legacy.LpSemFamX", "Kepler.LP.Legacy.LpSemKit", "Kepler.LP.Legacy.LpSemKitX",
+  "Kepler.LP.Legacy.LpSemR", "Kepler.LP.Legacy.LpSoundR", "Kepler.LP.Legacy.LpSparseCheck", "Kepler.LP.Legacy.LpTermB", "Kepler.LP.Legacy.LpTermBBound", "Kepler.LP.Legacy.LpU2Asm"
 ]

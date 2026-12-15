@@ -13,10 +13,14 @@ Proves:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.RestCompact.Core
-import Kepler.Nli.Engines.RestCompact.CornerGuardSound
-import Kepler.Nli.Engines.LpCompact.CoreSoundL2Plus
-import Kepler.Nli.Engines.LpCompact.Bridges
+module
+
+public import Kepler.Nli.Engines.RestCompact.Core
+public import Kepler.Nli.Engines.RestCompact.CornerGuardSound
+public import Kepler.Nli.Engines.LpCompact.CoreSoundL2Plus
+public import Kepler.Nli.Engines.LpCompact.Bridges
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.RestCompact
 
@@ -1368,7 +1372,8 @@ theorem dihY_lt_of_cosDihCmp_pos {c cCos : ℝ} {x : Fin 6 → ℝ}
     have hden_pos : 0 < den := Real.sqrt_pos.mpr (mul_pos (by positivity) hdel)
     have hid : 4 * x0 * deltaX x0 x1 x2 x3 x4 x5 + dx4 ^ 2 = upsX x0 x1 x5 * upsX x0 x2 x4 := by
       dsimp only [dx4]; unfold deltaX deltaX4 upsX; ring
-    have hsq_den : den ^ 2 = 4 * x0 * deltaX x0 x1 x2 x3 x4 x5 := Real.sq_sqrt (by positivity)
+    have hsq_den : den ^ 2 = 4 * x0 * deltaX x0 x1 x2 x3 x4 x5 :=
+      Real.sq_sqrt (le_of_lt (mul_pos (by positivity) hdel))
     have hsq_su : su ^ 2 = upsX x0 x1 x5 * upsX x0 x2 x4 := Real.sq_sqrt (le_of_lt (mul_pos hu1 hu2))
     rw [hdih, Real.cos_add, Real.cos_pi_div_two, Real.sin_pi_div_two, zero_mul, one_mul, zero_sub, Real.sin_arctan]
     have h1 : 1 + (-dx4 * den⁻¹) ^ 2 = (su / den) ^ 2 := by
@@ -1411,7 +1416,8 @@ theorem dihY_gt_of_cosDihCmp_pos {c cCos : ℝ} {x : Fin 6 → ℝ}
     have hden_pos : 0 < den := Real.sqrt_pos.mpr (mul_pos (by positivity) hdel)
     have hid : 4 * x0 * deltaX x0 x1 x2 x3 x4 x5 + dx4 ^ 2 = upsX x0 x1 x5 * upsX x0 x2 x4 := by
       dsimp only [dx4]; unfold deltaX deltaX4 upsX; ring
-    have hsq_den : den ^ 2 = 4 * x0 * deltaX x0 x1 x2 x3 x4 x5 := Real.sq_sqrt (by positivity)
+    have hsq_den : den ^ 2 = 4 * x0 * deltaX x0 x1 x2 x3 x4 x5 :=
+      Real.sq_sqrt (le_of_lt (mul_pos (by positivity) hdel))
     have hsq_su : su ^ 2 = upsX x0 x1 x5 * upsX x0 x2 x4 := Real.sq_sqrt (le_of_lt (mul_pos hu1 hu2))
     rw [hdih, Real.cos_add, Real.cos_pi_div_two, Real.sin_pi_div_two, zero_mul, one_mul, zero_sub, Real.sin_arctan]
     have h1 : 1 + (-dx4 * den⁻¹) ^ 2 = (su / den) ^ 2 := by

@@ -16,12 +16,16 @@ Zero-`TaylorSecond` / zero-`TaylorCert` / zero-`OxIsland.Bridge` core foundation
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Nli.Engines.OxCompact.Core
-import Kepler.Text.OxV4Bridge
-import Kepler.Text.Gamma4Val
-import Kepler.Nli.Banks.Rest.NliBanks5
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+module
+
+public import Kepler.Nli.Engines.OxCompact.Core
+public import Kepler.Nli.Kernels.TextBridges.OxV4Bridge
+public import Kepler.Text.Packing.Gamma4.Gamma4Val
+public import Kepler.Nli.Banks.Rest.NliBanks5
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.OxCompact
 

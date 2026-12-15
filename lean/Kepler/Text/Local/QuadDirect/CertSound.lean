@@ -13,16 +13,20 @@ plus 2 pure-kernel negative controls (`neg_ctl_bad_box`, `neg_ctl_unsplit_root`)
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Text.Local.QuadDirect.CertCore
-import Kepler.Text.Local.QuadDirect.CertCoreQuad
-import Kepler.Text.Local.QuadDirect.CertSoundAnalytic
-import Kepler.Text.Local.QuadDirect.CertSoundFolds
-import Kepler.Text.Local.QuadDirect.CertSmall
-import Kepler.Text.Local.QuadDirect.Shards.CertIneq2
-import Kepler.Text.Local.QuadDirect.Shards.CertIneq4a
-import Kepler.Text.Local.QuadDirect.Shards.CertIneq4b
-import Kepler.Text.Local.QuadDirect.Shards.CertIneq5
-import Kepler.Text.Local.QuadDirect.Shards.CertIneq3
+module
+
+public import Kepler.Text.Local.QuadDirect.CertCore
+public import Kepler.Text.Local.QuadDirect.CertCoreQuad
+public import Kepler.Text.Local.QuadDirect.CertSoundAnalytic
+public import Kepler.Text.Local.QuadDirect.CertSoundFolds
+public import Kepler.Text.Local.QuadDirect.CertSmall
+public import Kepler.Text.Local.QuadDirect.Shards.CertIneq2
+public import Kepler.Text.Local.QuadDirect.Shards.CertIneq4a
+public import Kepler.Text.Local.QuadDirect.Shards.CertIneq4b
+public import Kepler.Text.Local.QuadDirect.Shards.CertIneq5
+public import Kepler.Text.Local.QuadDirect.Shards.CertIneq3
+
+@[expose] public section
 
 namespace Kepler.Text.Local.QuadDirect
 

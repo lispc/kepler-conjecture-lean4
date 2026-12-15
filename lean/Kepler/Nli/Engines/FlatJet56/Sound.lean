@@ -15,12 +15,16 @@ for all unified `2^56` flat fixed-point checkers in `Kepler.Nli.Engines.FlatJet5
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Nli.Engines.FlatJet56.Core
-import Kepler.Nli.Engines.LpCompact.FlatCoreSound
-import Kepler.Nli.Engines.RestCompact.Flat56Sound
-import Kepler.Nli.OxCompact.Masters.WingConcavSound
-import Kepler.Nli.Tier1Diet.LpDisjExtSound
-import Kepler.Nli.Tier1Diet.W64b5b.LpExtSound
+module
+
+public import Kepler.Nli.Engines.FlatJet56.Core
+public import Kepler.Nli.Engines.LpCompact.FlatCoreSound
+public import Kepler.Nli.Engines.RestCompact.Flat56Sound
+public import Kepler.Nli.Certs.OxCompact.Masters.WingConcavSound
+public import Kepler.Nli.Certs.Tier1Diet.LpDisjExtSound
+public import Kepler.Nli.Certs.Tier1Diet.W64b5b.LpExtSound
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.FlatJet56
 

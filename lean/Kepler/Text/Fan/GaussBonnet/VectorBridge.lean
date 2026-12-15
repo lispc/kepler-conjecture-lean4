@@ -3,9 +3,13 @@ Copyright (c) 2026 Kepler Conjecture Lean 4 Formalization.
 3D vector algebra, `azim` <-> `crossV` orientation bridge, `xfan`/`yfan` geometry,
 local half-disk obstruction, and great-circle arc exclusion.
 -/
-import Kepler.Text.Fan
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Kepler.Text.Fan.Fan
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

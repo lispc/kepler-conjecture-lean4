@@ -1,61 +1,65 @@
 /-
 Cohesive submodule `Kepler.Text.Packing.PA21.ConvexBisector` (split from `PackingAuto21`).
 -/
-import Kepler.Text.Packing.PA21.EulerGamma3
-import Kepler.Text.PackingAuto4
-import Kepler.Text.PackingAuto5
-import Kepler.Text.PackingAuto6
-import Kepler.Text.PackingAuto7
-import Kepler.Text.PackingAuto8
-import Kepler.Text.PackingAuto10
-import Kepler.Text.PackingAuto11
-import Kepler.Text.PackingAuto12
-import Kepler.Text.PackingAuto13
-import Kepler.Text.PackingAuto17
-import Kepler.Text.PackingAuto18
-import Kepler.Text.Polytope
-import Kepler.Text.ConicCapVolume
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Group.Real
-import Mathlib.Analysis.Normed.Lp.WithLp
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.ENNReal.Basic
-import Mathlib.Data.Finset.Defs
-import Mathlib.Data.Nat.Cast.Order.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Set.Basic
-import Mathlib.Data.Set.Defs
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Data.Set.Insert
-import Mathlib.Data.Set.Operations
-import Mathlib.Data.Set.SymmDiff
-import Mathlib.Data.SetLike.Basic
-import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Order.Interval.Set.Defs
-import Mathlib.Order.SetNotation
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.NormNum.RealSqrt
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import Kepler.Text.Packing.PA21.EulerGamma3
+public import Kepler.Text.Packing.PackingAuto4
+public import Kepler.Text.Packing.PackingAuto5
+public import Kepler.Text.Packing.PackingAuto6
+public import Kepler.Text.Packing.PackingAuto7
+public import Kepler.Text.Packing.PackingAuto8
+public import Kepler.Text.Packing.PackingAuto10
+public import Kepler.Text.Packing.PackingAuto11
+public import Kepler.Text.Packing.PackingAuto12
+public import Kepler.Text.Packing.PackingAuto13
+public import Kepler.Text.Packing.PackingAuto17
+public import Kepler.Text.Packing.PackingAuto18
+public import Kepler.Text.Fan.Polytope
+public import Kepler.Text.Packing.ConicCapVolume
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Analysis.Normed.Lp.WithLp
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.ENNReal.Basic
+public import Mathlib.Data.Finset.Defs
+public import Mathlib.Data.Nat.Cast.Order.Basic
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Set.Basic
+public import Mathlib.Data.Set.Defs
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Data.Set.Insert
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Data.Set.SymmDiff
+public import Mathlib.Data.SetLike.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Order.SetNotation
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.NormNum.RealSqrt
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -429,7 +433,7 @@ theorem GAMMAX_MCELL2 (V X : Set V3) (ul : List V3) (_hs : saturated V)
       Finset.sum_singleton]
   -- the single-edge sum: the epsilon picks the pair up to swap; the swapped
   -- branch closes by DIHX_SYM (edge membership) and HL_2/dist_comm
-  have hms : mcellSet V X := ⟨2, ul, by rw [hX]; exact BumpP4.MCELL2 V ul, hb⟩
+  have hms : X ∈ mcellSet V := ⟨2, ul, by rw [hX]; exact BumpP4.MCELL2 V ul, hb⟩
   have hedg_in : ({elV ul 0, elV ul 1} : Set V3) ∈ edgeX V X := by rw [hedg]; simp
   have heps := Classical.epsilon_spec
     (p := fun r : V3 × V3 => ({elV ul 0, elV ul 1} : Set V3) = {r.1, r.2})

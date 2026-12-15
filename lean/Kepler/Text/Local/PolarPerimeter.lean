@@ -25,7 +25,11 @@ with a self-contained ~800-LOC 3D spherical-geometry proof:
 
 Zero `Hypermap` duality, zero `polarFan`, zero `NKEZBFC`, zero `sorry`.
 -/
-import Kepler.Text.Local.PolarFan.CircularLunar
+module
+
+public import Kepler.Text.Local.PolarFan.CircularLunar
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -36,10 +40,10 @@ open Kepler.Geom Kepler.Text Kepler.Text.Fan Set Classical
 
 /-! ## Section 1: 3D Vector Algebra (`dotV`, `crossV`, BAC-CAB, Lagrange) -/
 
-private noncomputable def dotV (a b : V3) : ℝ :=
+noncomputable def dotV (a b : V3) : ℝ :=
   a 0 * b 0 + a 1 * b 1 + a 2 * b 2
 
-private noncomputable def crossV (a b : V3) : V3 :=
+noncomputable def crossV (a b : V3) : V3 :=
   WithLp.toLp 2 ![a 1 * b 2 - a 2 * b 1, a 2 * b 0 - a 0 * b 2, a 0 * b 1 - a 1 * b 0]
 
 private theorem dotV_eq_dotProduct (a b : V3) : (a : Fin 3 → ℝ) ⬝ᵥ (b : Fin 3 → ℝ) = dotV a b := by
@@ -468,7 +472,7 @@ private theorem dihV_triangle_sum_ge_pi {a b c : V3} (hdet : dotV (crossV a b) c
 
 /-! ## Section 3: Pure S² Convex Spherical Polygon Perimeter Theorem -/
 
-private noncomputable def edgeNormal (w : ℕ → V3) (i : ℕ) : V3 :=
+noncomputable def edgeNormal (w : ℕ → V3) (i : ℕ) : V3 :=
   ‖crossV (w i) (w (i + 1))‖⁻¹ • crossV (w i) (w (i + 1))
 
 private theorem edgeNormal_norm {w : ℕ → V3} {i : ℕ} (h : crossV (w i) (w (i + 1)) ≠ 0) :
@@ -881,7 +885,7 @@ theorem polar_polygon_perimeter_le_two_pi :
       ∑ i ∈ Finset.range k, arcV 0 (w i) (w (i + 1)) ≤ 2 * Real.pi := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro hk3 w hper hunit hcross hnoanti hconv hnoedge hncop
     by_cases hk3eq : k = 3
     · subst hk3eq

@@ -12,14 +12,18 @@
   True Standard Three: `[propext, Classical.choice, Quot.sound]`, ZERO `sorry`,
   ZERO `admit`, ZERO `axiom`, ZERO `native_decide`.
 -/
-import Kepler.LP.StaticBridge.S7FilterFgraph
-import Kepler.LP.StaticBridge.NodesS7.Base
-import Kepler.LP.StaticBridge.NodesS7.M3_00
-import Kepler.LP.StaticBridge.NodesS7.M3_01
-import Kepler.LP.StaticBridge.NodesS7.M3_02
-import Kepler.LP.StaticBridge.NodesS7.M25Mx
-import Kepler.Text.LP.GeoCore.LpNodesCheck
-import Kepler.Text.LP.DenseCore.Fleet.S7CoverCheck
+module
+
+public import Kepler.LP.StaticBridge.S7FilterFgraph
+public import Kepler.LP.StaticBridge.NodesS7.Base
+public import Kepler.LP.StaticBridge.NodesS7.M3_00
+public import Kepler.LP.StaticBridge.NodesS7.M3_01
+public import Kepler.LP.StaticBridge.NodesS7.M3_02
+public import Kepler.LP.StaticBridge.NodesS7.M25Mx
+public import Kepler.LP.GeoCore.LpNodesCheck
+public import Kepler.LP.DenseCore.Fleet.S7CoverCheck
+
+@[expose] public section
 
 set_option maxHeartbeats 2000000
 

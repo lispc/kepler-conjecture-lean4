@@ -19,7 +19,7 @@
 - cone-token = 锥内非 comment token 数（Text 444 + Assembly 债区 54 + Statement.lean 1；
   Assembly 债区 = Kepler/Assembly.lean + Kepler/Nli/Assembly/Nli.lean，P4 搬移后同口径）。
 - repo-token = 全仓非 comment token 数（practices 实测 43,422）。
-- LP-debt    = `lean/Kepler/Text/LP/` 目录内非 comment token 数（REPORT §2.2 实测
+- LP-debt    = `lean/Kepler/LP/` 目录内非 comment token 数（REPORT §2.2 实测
   42,889；该目录完全不在 Final import 锥内）。
 
 `--check` 退出码语义：0 = 全部对账通过；1 = 任一 pin/对账失败。任何新增/删除
@@ -63,7 +63,7 @@ DECL_RE = re.compile(
 STUB_RE = re.compile(r":=[ \t]*sorry\s*\Z", re.S)
 
 FINAL_MODULE = "Kepler.Final"
-LP_DIR_PREFIX = "Kepler/Text/LP/"
+LP_DIR_PREFIX = "Kepler/LP/"
 
 # ---- --check 基线 pin（口径 = 非 comment token） ----
 # 三个 token pin 与 practices-w1 evidence/per_file_metrics.tsv 逐文件一致（基线树
@@ -74,7 +74,7 @@ LP_DIR_PREFIX = "Kepler/Text/LP/"
 # + 1 hLP。2026-11-27 仪器重跑后地图 SORRIED 已同步为 48，stale 豁免归 0。
 EXPECT_REPO_TOKEN = 43421   # 基线 6b5aa7da 为 43422；wt1 闭合 −1
 EXPECT_CONE_TOKEN = 498     # 基线 6b5aa7da 为 499；wt1 闭合 −1
-EXPECT_LP_TOKEN = 42889     # 全在 Kepler/Text/LP/，不在 Final 锥内
+EXPECT_LP_TOKEN = 42889     # 全在 Kepler/LP/，不在 Final 锥内
 # 仪器 SORRIED 行数（e2e-reachability-map.tsv，2026-11-27 重跑；历史 AQ 51）。
 EXPECT_MAP_SORRIED = 48
 # 历史兼容豁免清单：仅当使用旧 AQ 地图（51 行）时，仪器列出、但当前树已无静态

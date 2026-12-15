@@ -4,10 +4,15 @@ lower bound (exact orthogonal-basis Girard evaluation + symmetrization) and
 Jensen's inequality for `regularSphericalPolygonAreaP22`, replacing the 1,500-LOC
 HOL `GOTCJAH` + `EUSOTYP` machinery.
 -/
-import Kepler.Text.Packing.CountSpheres.Defs
-import Kepler.Text.Fan.GaussBonnet.DiscreteGaussBonnet
-import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
-import Mathlib.Analysis.Convex.Jensen
+module
+
+public import Kepler.Text.Packing.CountSpheres.Defs
+public import Kepler.Text.Fan.GaussBonnet.DiscreteGaussBonnet
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
+public import Mathlib.Analysis.Convex.Jensen
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

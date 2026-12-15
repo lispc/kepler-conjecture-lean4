@@ -19,7 +19,7 @@ from typing import Iterable, Mapping
 
 FORBIDDEN_CODE_RE = re.compile(r"\b(sorry|admit|axiom|native_decide)\b")
 HEAVY_IMPORT_RE = re.compile(
-    r"^\s*import\s+(Mathlib\b|Kepler\.Text\.(?:LocalAuto|PackingAuto|SphereKit|Hypermap|Planarity)|Kepler\.TextCapstone\b|Kepler\.Assembly\b|.*Align[A-Za-z0-9_]*\b)",
+    r"^\s*(?:(?:public|private)\s+)?(?:meta\s+)?import\s+(?:all\s+)?(Mathlib\b|Kepler\.Text\.(?:(?:Local\.)?LocalAuto|(?:Packing\.)?PackingAuto|(?:Trig\.)?SphereKit|Hypermap|Planarity|Capstone\b)|Kepler\.TextCapstone\b|Kepler\.Assembly\b|.*Align[A-Za-z0-9_]*\b)",
     re.M,
 )
 

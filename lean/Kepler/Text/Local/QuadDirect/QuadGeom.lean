@@ -15,13 +15,17 @@ Proves:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Geom.Aff
-import Kepler.Geom.Azim
-import Kepler.Geom.Coplanar
-import Kepler.Geom.LuneVolume
-import Kepler.Text.Fan
-import Kepler.Text.LocalAuto1
-import Kepler.Text.SphereKit
+module
+
+public import Kepler.Geom.Aff
+public import Kepler.Geom.Azim
+public import Kepler.Geom.Coplanar
+public import Kepler.Geom.LuneVolume
+public import Kepler.Text.Fan.Fan
+public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Trig.SphereKit
+
+@[expose] public section
 
 namespace Kepler.Text.Local.QuadDirect
 
@@ -524,8 +528,9 @@ private theorem dart1_ncard_eq_two_mul_V {V : Set V3} {E : Set (Set V3)}
     constructor
     · intro hab
       have hm := mem_dart1_endpoints hfan hab
-      exact ⟨a, hm.1, b, hab, rfl, rfl⟩
-    · rintro ⟨u, -, w, hw, rfl, rfl⟩
+      exact ⟨a, hm.1, b, hab, rfl⟩
+    · rintro ⟨u, -, w, hw, h⟩
+      cases h
       exact hw
   rw [Set.ncard_eq_toFinset_card _ hfinD, Set.ncard_eq_toFinset_card _ hfinV, hbi]
   rw [Finset.card_biUnion]

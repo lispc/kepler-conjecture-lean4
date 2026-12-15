@@ -19,9 +19,13 @@ Provides:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.RestCompact.DagSound
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusMath
-import Kepler.Nli.Banks.Rest.NliBanks3
+module
+
+public import Kepler.Nli.Engines.RestCompact.DagSound
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusMath
+public import Kepler.Nli.Banks.Rest.NliBanks3
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.RestCompact
 

@@ -20,7 +20,11 @@ and `Kepler.Nli.Engines.OxCompact.ShapeBank` (compiled ONCE for the entire Ox fa
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.OxIsland.PackedFastDefs
+module
+
+public import Kepler.Nli.Engines.OxCompact.PackedFastDefs
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.OxCompact
 

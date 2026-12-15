@@ -18,10 +18,14 @@ Contents:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.CoreSound
-import Kepler.Nli.Kc.Kit.TaumSlotKitDirty
-import Kepler.Text.Gamma4Deriv4
-import Kepler.Text.EulerAssembly
+module
+
+public import Kepler.Nli.Engines.LpCompact.CoreSound
+public import Kepler.Nli.Certs.Kc.Kit.TaumSlotKitDirty
+public import Kepler.Text.Packing.Gamma4.Gamma4Deriv4
+public import Kepler.Text.Trig.EulerAssembly
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.LpCompact
 
@@ -483,6 +487,8 @@ theorem cos_dihY_eq_d4_div_sqrt_ups (y1 y2 y3 y4 y5 y6 : ℝ)
   set Δ := deltaX x1 x2 x3 x4 x5 x6
   set d4 := deltaX4 x1 x2 x3 x4 x5 x6
   set A := Real.sqrt (4 * x1 * Δ)
+  have hx1 : 0 < x1 := by positivity
+  have hΔ : 0 < Δ := hd
   have hApos : 0 < A := Real.sqrt_pos.mpr (by positivity)
   have hAsq : A ^ 2 = 4 * x1 * Δ := Real.sq_sqrt (by positivity)
   have hcm : 4 * x1 * Δ + d4 ^ 2 = upsX x1 x2 x6 * upsX x1 x3 x5 := by

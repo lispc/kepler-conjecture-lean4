@@ -7,8 +7,12 @@ of radii `theta v`), produces face degrees `k : V3 → ℕ` satisfying:
   2. `∑ v ∈ C.V, k v ≤ 6 * C.V.card - 12`
   3. `∑ v ∈ C.V, max 0 (regularSphericalPolygonAreaP22 (Real.cos (C.theta v)) (k v)) ≤ 4 * Real.pi`.
 -/
-import Kepler.Text.Packing.CountSpheres.FaceWedge
-import Kepler.Geom.LuneVolume
+module
+
+public import Kepler.Text.Packing.CountSpheres.FaceWedge
+public import Kepler.Geom.LuneVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

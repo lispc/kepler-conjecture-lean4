@@ -28,8 +28,8 @@
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`; definitions and
   proofs only.  The checker and the semantic kit are untouched.
 -/
-import LpPackedCheck
-import LpSemKitX
+import Kepler.LP.Legacy.LpPackedCheck
+import Kepler.LP.Legacy.LpSemKitX
 import LpTermX
 
 set_option maxHeartbeats 0

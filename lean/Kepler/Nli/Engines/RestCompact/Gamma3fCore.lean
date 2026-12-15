@@ -13,7 +13,11 @@ DAG on 6-variable boxes (variables `y0 = y1`, `y1 = y2`, `y5 = y6`):
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.CoreL2Plus
+module
+
+public import Kepler.Nli.Engines.LpCompact.CoreL2Plus
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.RestCompact
 

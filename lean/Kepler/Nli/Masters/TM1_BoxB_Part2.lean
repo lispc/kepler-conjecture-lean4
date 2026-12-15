@@ -9,8 +9,12 @@ Kepler.Nli.Masters.TM1_BoxB_Part2 — Remaining 6 verbatim `LocalAuto1.mainEstim
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Masters.TM1_MasterCore
-import Kepler.Nli.Masters.Shards.TM1_SecB
+module
+
+public import Kepler.Nli.Masters.TM1_MasterCore
+public import Kepler.Nli.Masters.Shards.TM1_SecB
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters.TM1_BoxB13
 

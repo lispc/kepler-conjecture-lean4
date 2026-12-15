@@ -4,12 +4,16 @@ Kepler.Text.Packing.CountSpheres.Defs — Public definitions, bank-consuming
 and spherical-disk separation (`YSSKQOY_VECTOR`, `YSSKQOY_VECTOR2_ALT`,
 `THETA_BOUNDS`) replacing `PackingAuto22/Part01` + `Part03` boilerplate.
 -/
-import Kepler.Text.PackingAuto2
-import Kepler.Text.PackingAuto3
-import Kepler.Text.PackingAuto15
-import Kepler.Text.IneqClosureDefs
-import Kepler.Geom.LuneVolume
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+module
+
+public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackingAuto3
+public import Kepler.Text.Packing.PackingAuto15
+public import Kepler.Nli.Kernels.TextBridges.IneqClosureDefs
+public import Kepler.Geom.LuneVolume
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+
+@[expose] public section
 
 set_option maxHeartbeats 2000000
 

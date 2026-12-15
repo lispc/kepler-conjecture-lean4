@@ -10,9 +10,13 @@ Kepler.Nli.Masters.TM1_BoxB_Part1 — First 7 verbatim `LocalAuto1.mainEstimate_
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Masters.TM1_MasterCore
-import Kepler.Nli.Masters.Shards.TM1_3D_3665
-import Kepler.Nli.Masters.Shards.TM1_SecA
+module
+
+public import Kepler.Nli.Masters.TM1_MasterCore
+public import Kepler.Nli.Masters.Shards.TM1_3D_3665
+public import Kepler.Nli.Masters.Shards.TM1_SecA
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters.TM1_BoxB13
 

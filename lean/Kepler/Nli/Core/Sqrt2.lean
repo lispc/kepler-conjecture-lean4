@@ -21,7 +21,7 @@ bodies reference them locally (P1 forbids proof-body edits).
 
 No `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Text.SphereKit
+import Kepler.Text.Trig.SphereKit
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring

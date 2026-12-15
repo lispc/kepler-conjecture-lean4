@@ -1,4 +1,8 @@
-import Kepler.Final
+module
+
+public import Kepler.Final
+
+@[expose] public section
 
 /-! # `Kepler.Spec` — Standalone Human-Auditable Specification of the Kepler Conjecture
 
@@ -78,3 +82,5 @@ theorem leanEval_delta_three_eq :
 #print axioms leanEval_delta_three_eq
 
 end Kepler.Spec
+
+end

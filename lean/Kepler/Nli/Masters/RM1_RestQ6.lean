@@ -16,12 +16,16 @@ Proves all 6 verbatim `Nli.lean` theorem statements:
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.OxCompact.Masters.MasterM1
-import Kepler.Nli.Masters.Shards.RM1_M2D_Tree
-import Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree
-import Kepler.Nli.Masters.Shards.RM1_Bern
-import Kepler.Nli.Banks.Rest.NliBanks17
-import Kepler.Text.PackingAuto21
+module
+
+public import Kepler.Nli.Certs.OxCompact.Masters.MasterM1
+public import Kepler.Nli.Masters.Shards.RM1_M2D_Tree
+public import Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree
+public import Kepler.Nli.Masters.Shards.RM1_Bern
+public import Kepler.Nli.Banks.Rest.NliBanks17
+public import Kepler.Text.Packing.PackingAuto21
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 200000

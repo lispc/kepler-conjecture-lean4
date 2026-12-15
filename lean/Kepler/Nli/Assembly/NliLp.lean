@@ -3,24 +3,28 @@
   Wires Tier1Diet D2/D4/W5b + Backport3 (`Backport3PolyClose`, `W0Flat56Close`)
   + LpCompact W1/W2/W3 + BernP1.GroupALP + C549G5 (True Standard Three).
 -/
-import Kepler.Assembly.IdLists
-import Kepler.Assembly.LpIneqProps
-import Kepler.TextCapstone
-import Kepler.Text.TameLp
-import Kepler.Nli.Banks.Rest.Nli5691615370
-import Kepler.Nli.Banks.Rest.Nli8673686234
-import Kepler.Nli.Slim.C549Close
-import Kepler.Nli.Engines.BernPoly.GroupALP
-import Kepler.Nli.Tier1Diet.IntervalClose
-import Kepler.Nli.Tier1Diet.T11PolyClose
-import Kepler.Nli.Tier1Diet.T11TaumClose
-import Kepler.Nli.Tier1Diet.LpWhalesClose
-import Kepler.Nli.Tier1Diet.W64b5b.W5bClose
-import Kepler.Nli.Backport3.Backport3PolyClose
-import Kepler.Nli.Backport3.W0Flat56Close
-import Kepler.Nli.LpCompact.CloseW1
-import Kepler.Nli.LpCompact.W2.CloseW2
-import Kepler.Nli.LpCompact.W3.CloseW3
+module
+
+public import Kepler.LP.StaticBridge.IdLists
+public import Kepler.LP.StaticBridge.LpIneqProps
+public import Kepler.Text.Capstone
+public import Kepler.Text.Local.TameLp.Root
+public import Kepler.Nli.Banks.Rest.Nli5691615370
+public import Kepler.Nli.Banks.Rest.Nli8673686234
+public import Kepler.Nli.Certs.Slim.C549Close
+public import Kepler.Nli.Engines.BernPoly.GroupALP
+public import Kepler.Nli.Certs.Tier1Diet.IntervalClose
+public import Kepler.Nli.Certs.Tier1Diet.T11PolyClose
+public import Kepler.Nli.Certs.Tier1Diet.T11TaumClose
+public import Kepler.Nli.Certs.Tier1Diet.LpWhalesClose
+public import Kepler.Nli.Certs.Tier1Diet.W64b5b.W5bClose
+public import Kepler.Nli.Certs.Backport3.Backport3PolyClose
+public import Kepler.Nli.Certs.Backport3.W0Flat56Close
+public import Kepler.Nli.Certs.LpCompact.CloseW1
+public import Kepler.Nli.Certs.LpCompact.W2.CloseW2
+public import Kepler.Nli.Certs.LpCompact.W3.CloseW3
+
+@[expose] public section
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan

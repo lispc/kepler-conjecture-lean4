@@ -29,10 +29,10 @@
   and the landed terminal statement are untouched; this module is purely
   additive.
 -/
-import Kepler.Text.LP.LPRecipeG5Sample00
-import LpSemKit
-import LpSparseCheck
-import LpPackedCheck
+import Kepler.LP.LPRecipeG5Sample00
+import Kepler.LP.Legacy.LpSemKit
+import Kepler.LP.Legacy.LpSparseCheck
+import Kepler.LP.Legacy.LpPackedCheck
 import LpPackedSample00
 
 set_option maxHeartbeats 0

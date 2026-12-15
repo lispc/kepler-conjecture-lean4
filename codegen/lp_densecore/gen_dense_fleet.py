@@ -242,7 +242,7 @@ def parse_inductive_fams(path: Path, ind_name: str) -> list[str]:
 
 
 def load_d3_boxes(repo: Path) -> dict[str, str]:
-    txt = (repo / "lean/Kepler/Text/LP/GeoCore/LpModelSatXM2d3.lean").read_text(encoding="utf-8")
+    txt = (repo / "lean/Kepler/LP/GeoCore/LpModelSatXM2d3.lean").read_text(encoding="utf-8")
     out: dict[str, str] = {}
     for m in re.finditer(r"theorem mSatRX_(\w+)_guarded\b(.*?):= by", txt, re.S):
         nm, sig = m.group(1), m.group(2)
@@ -1077,8 +1077,8 @@ def main() -> None:
     print(f"   Archive total: {len(arch)} (Tri={len(tri)}, Quad={len(quad)}, Pent={len(pent)}, Hex={len(hex_)})")
     print(f"   S7 survivors:  {len(surv_idxs)}")
 
-    m3_fams = parse_inductive_fams(repo / "lean/Kepler/Text/LP/M3/M3CheckCore.lean", "M3Fam")
-    m2_fams = parse_inductive_fams(repo / "lean/Kepler/Text/LP/M25/Fleet/M25CheckCore.lean", "M2Fam")
+    m3_fams = parse_inductive_fams(repo / "lean/Kepler/LP/M3/M3CheckCore.lean", "M3Fam")
+    m2_fams = parse_inductive_fams(repo / "lean/Kepler/LP/M25/Fleet/M25CheckCore.lean", "M2Fam")
     d3_box = load_d3_boxes(repo)
     fam_to_code = DC.FAM_TO_CODE
 
@@ -2322,9 +2322,7 @@ private theorem anySeed1CoverExceedsC_eq (bs : Nat) (all : List (Nat × Nat)) :
   | _ + 1, [] => rfl
   | k + 1, (m0, e0) :: rest => by
       simp only [anySeed1CoverExceedsC, anySeed1CoverExceeds, greedy1CoverC_eq, squanderTargetC, Kepler.Graphs.squanderTarget]
-      split
-      · rfl
-      · exact anySeed1CoverExceedsC_eq bs all k rest
+      by_cases h : 15410 ≤ bs + greedy1Cover all m0 e0 <;> simp [h, anySeed1CoverExceedsC_eq]
 
 private theorem greedy2CoverC_eq : ∀ (l : List (Nat × Nat)) (c1 c2 s : Nat),
     greedy2CoverC l c1 c2 s = greedy2Cover l c1 c2 s

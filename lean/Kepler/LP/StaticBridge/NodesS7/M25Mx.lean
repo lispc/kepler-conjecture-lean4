@@ -1,5 +1,9 @@
-import Kepler.LP.StaticBridge.NodesS7.Base
-import Kepler.Text.LP.DenseCore.Fleet.S7ListsB
+module
+
+public import Kepler.LP.StaticBridge.NodesS7.Base
+public import Kepler.LP.DenseCore.Fleet.S7ListsB
+
+@[expose] public section
 
 set_option Elab.async false
 set_option maxRecDepth 2000000

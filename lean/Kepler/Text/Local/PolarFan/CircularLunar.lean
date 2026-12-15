@@ -7,7 +7,11 @@ HOL provenance: `scripts/local/polar_fan.hl:2272-2537`
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Text.Local.PolarFan.OrbitPerimeter
+module
+
+public import Kepler.Text.Local.PolarFan.OrbitPerimeter
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 attribute [local instance 2000] instDecidableEqProd

@@ -17,12 +17,12 @@
   Compile (lane island, 4.32.2):
     LEAN_PATH=<pool>:<island> lean -o <out> LpFamIdxProbe.lean
 -/
-import LpFamIdx
-import LpTermB
-import LpSoundR
-import LpSemR
-import LpTermBBound
-import Kepler.Text.LP.LPRecipeG5Sample00
+import Kepler.LP.Legacy.LpFamIdx
+import Kepler.LP.Legacy.LpTermB
+import Kepler.LP.Legacy.LpSoundR
+import Kepler.LP.Legacy.LpSemR
+import Kepler.LP.Legacy.LpTermBBound
+import Kepler.LP.LPRecipeG5Sample00
 
 set_option maxHeartbeats 0
 

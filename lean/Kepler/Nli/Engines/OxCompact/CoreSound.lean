@@ -10,10 +10,14 @@ Directly connects pure-`Init` `OxCompact.Core` (`OxI.*` + `SymK2.*`) to:
 ZERO `TaylorSecond` / ZERO `TaylorCert` / ZERO `OxIsland.{Bridge,Simulate,Fuse}` imports!
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Nli.Engines.OxCompact.BoxBase
-import Kepler.Nli.Engines.OxCompact.PJet96Sound
-import Kepler.Text.OxV4Bridge
-import Kepler.Nli.Banks.Rest.NliBanks5
+module
+
+public import Kepler.Nli.Engines.OxCompact.BoxBase
+public import Kepler.Nli.Engines.OxCompact.PJet96Sound
+public import Kepler.Nli.Kernels.TextBridges.OxV4Bridge
+public import Kepler.Nli.Banks.Rest.NliBanks5
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.OxCompact
 

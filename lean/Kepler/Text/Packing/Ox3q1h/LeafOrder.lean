@@ -1,7 +1,11 @@
 /-
 Kepler.Text.Packing.Ox3q1h.LeafOrder — Modular `OXLZLEZ` / 3q1h cell-cluster layer.
 -/
-import Kepler.Text.Packing.Ox3q1h.LeafRank
+module
+
+public import Kepler.Text.Packing.Ox3q1h.LeafRank
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -673,7 +677,7 @@ theorem MCELL4_FULL_WEDGE (V : Set V3) (X : Set V3) (ul : List V3) (w0 : V3) (n 
     (f : ℕ → V3) (i : ℕ) (hp : Packing V) (hs : saturated V)
     (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
-    (hnn : ¬ nullSet (mcell4 V ul)) (hm : mcellSet V X)
+    (hnn : ¬ nullSet (mcell4 V ul)) (hm : X ∈ mcellSet V)
     (hX : X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1)))
     (he : {elV ul 0, elV ul 1} ∈ edgeX V X)
     (hw : mcell4 V ul ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))) :
@@ -713,12 +717,12 @@ theorem MCELL4_FULL_WEDGE (V : Set V3) (X : Set V3) (ul : List V3) (w0 : V3) (n 
   have hsize : HasSizeP25 (s_leaf V [elV ul 0, elV ul 1]) n :=
     LEAF_RANK_HAS_SIZE V [elV ul 0, elV ul 1] w0 n f (by omega) hp hs hr hnc
   have hreu : setSum
-      {Y | mcellSet V Y ∧ {elV ul 0, elV ul 1} ∈ edgeX V Y ∧
+      {Y | Y ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V Y ∧
         Y ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))}
       (fun Y => dihX V Y (elV ul 0, elV ul 1)) =
       azim (elV ul 0) (elV ul 1) (f i) (f (i + 1)) :=
     LEAF_RANK_REUHADY V [elV ul 0, elV ul 1] w0 n f i hn hp hs hsize hnc hr
-  have hM4in : mcell4 V ul ∈ {Y | mcellSet V Y ∧ {elV ul 0, elV ul 1} ∈ edgeX V Y ∧
+  have hM4in : mcell4 V ul ∈ {Y | Y ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V Y ∧
       Y ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))} :=
     ⟨⟨4, ul, BumpP4.MCELL4 V ul, hb⟩,
       (BumpP4.MCELL4_EDGE V ul (elV ul 0) (elV ul 1) hp hs hnn hb).2
@@ -728,7 +732,7 @@ theorem MCELL4_FULL_WEDGE (V : Set V3) (X : Set V3) (ul : List V3) (w0 : V3) (n 
           · rcases Set.mem_singleton_iff.mp hz2 with rfl
             exact hmem1⟩,
       hw⟩
-  have hAfin : ({Y | mcellSet V Y ∧ {elV ul 0, elV ul 1} ∈ edgeX V Y ∧
+  have hAfin : ({Y | Y ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V Y ∧
       Y ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))} : Set (Set V3)).Finite :=
     Set.Finite.subset
       (FINITE_EDGE_X2 V {elV ul 0, elV ul 1} (elV ul 0) (elV ul 1) hp hs rfl)
@@ -736,7 +740,7 @@ theorem MCELL4_FULL_WEDGE (V : Set V3) (X : Set V3) (ul : List V3) (w0 : V3) (n 
   have hle0 : dihX V X (elV ul 0, elV ul 1) ≤ 0 := by
     have hchain := p25_sum_le_of_subset
       (s := ({X, mcell4 V ul} : Set (Set V3)))
-      (t := {Y | mcellSet V Y ∧ {elV ul 0, elV ul 1} ∈ edgeX V Y ∧
+      (t := {Y | Y ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V Y ∧
         Y ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))})
       (Set.Finite.insert X (Set.finite_singleton (mcell4 V ul))) hAfin
       (fun z hz => by
@@ -1080,7 +1084,7 @@ theorem MCELL4_GG (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V
         · rcases Set.mem_singleton_iff.mp hz2 with rfl
           exact hmem1⟩
   unfold gg_mcell
-  have hset : ({Y | mcellSet V Y ∧ {elV ul 0, elV ul 1} ∈ edgeX V Y ∧
+  have hset : ({Y | Y ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V Y ∧
         Y ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))} : Set (Set V3))
       = {mcell4 V ul} := by
     ext Y

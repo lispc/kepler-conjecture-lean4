@@ -20,7 +20,11 @@ reduction live in `Kepler.Nli.Engines.OxCompact.Y4Mono`.
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.OxCompact.Core
+module
+
+public import Kepler.Nli.Engines.OxCompact.Core
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.OxCompact
 

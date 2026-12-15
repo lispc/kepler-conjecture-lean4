@@ -6,6 +6,10 @@
   True Standard Three: ZERO `sorry`, ZERO `admit`, ZERO `axiom`, ZERO `native_decide`.
 -/
 
+module
+
+@[expose] public section
+
 namespace Kepler.Graphs
 
 /-- `Tame.thy: squanderTarget`. -/

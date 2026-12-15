@@ -8,8 +8,12 @@
 
   Zero `sorry`, zero `native_decide`, zero imports from `LocalAuto*`.
 -/
-import Kepler.Text.Local.PentHexDirect.GeomTri
-import Mathlib.Topology.MetricSpace.ProperSpace
+module
+
+public import Kepler.Text.Local.PentHexDirect.GeomTri
+public import Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 open Kepler.Geom Kepler.Text
 

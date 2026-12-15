@@ -7,7 +7,7 @@
   semantic data leaf at ~43 KB instead of ~145 KB (measured: the literal
   costs ~101 KB of olean, far above the recon's 3 KB estimate).
 -/
-import Kepler.Text.LP.LPRecipeG5Bridge
+import Kepler.LP.LPRecipeG5Bridge
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

@@ -4,7 +4,11 @@ Single-face bijection (`faceCone_bijection_components`), degree-1 `S^2`
 partition (`faceCones_partition_yfan`), `Simple H`, `|f| >= 3`, and strict
 convexity of face cones (`face_vertex_strict_pos`).
 -/
-import Kepler.Text.Fan.GaussBonnet.FaceBijectionA
+module
+
+public import Kepler.Text.Fan.GaussBonnet.FaceBijectionA
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -190,7 +194,7 @@ theorem component_eq_unique_faceCone {V : Set V3} {E : Set (Set V3)}
       intro d hd
       have hcl_sub : closure U ⊆ {y : V3 | 0 ≤ dotV (crossV d.1 d.2) y} :=
         closure_minimal (fun y hy => show 0 ≤ dotV (crossV d.1 d.2) y from
-          (Set.mem_iInter₂.mp (hU_eq ▸ hy) d hd).le)
+          le_of_lt (Set.mem_iInter₂.mp (hU_eq ▸ hy) d hd))
           (isClosed_le continuous_const (dotV_continuous_right _))
       exact hcl_sub hz_cl
     -- Expand `z = c1 e1 + c2 e2 + c3 p0`.
@@ -415,11 +419,11 @@ theorem component_eq_unique_faceCone {V : Set V3} {E : Set (Set V3)}
             -- and `dotV (crossV (σ d.2) d.1) u ≥ 0`, forcing `u = d.2` or `u = σ d.2`!
             have hcl_d : 0 ≤ dotV (crossV d.1 d.2) (a' • d.1 + b' • u) :=
               closure_minimal (fun x hx => show 0 ≤ dotV (crossV d.1 d.2) x from
-                (Set.mem_iInter₂.mp (hU_eq ▸ hx) d hd_FU).le)
+                le_of_lt (Set.mem_iInter₂.mp (hU_eq ▸ hx) d hd_FU))
                 (isClosed_le continuous_const (dotV_continuous_right _)) hycl
             have hcl_p : 0 ≤ dotV (crossV d_prev.1 d_prev.2) (a' • d.1 + b' • u) :=
               closure_minimal (fun x hx => show 0 ≤ dotV (crossV d_prev.1 d_prev.2) x from
-                (Set.mem_iInter₂.mp (hU_eq ▸ hx) d_prev (hf_sub_FU hd_prev_f)).le)
+                le_of_lt (Set.mem_iInter₂.mp (hU_eq ▸ hx) d_prev (hf_sub_FU hd_prev_f)))
                 (isClosed_le continuous_const (dotV_continuous_right _)) hycl
             rw [dotV_add_right, dotV_smul_right, dotV_smul_right, crossV_dot_self_left, mul_zero, zero_add] at hcl_d
             have hnn1 : 0 ≤ dotV (crossV d.1 d.2) u := nonneg_of_mul_nonneg_right hcl_d hb'_pos
@@ -520,11 +524,11 @@ theorem component_eq_unique_faceCone {V : Set V3} {E : Set (Set V3)}
             ⟨a', 0, ha', le_rfl, by simp⟩)
         · have hcl_n : 0 ≤ dotV (crossV d_next.1 d_next.2) (a' • d_next.1 + b' • u) :=
             closure_minimal (fun x hx => show 0 ≤ dotV (crossV d_next.1 d_next.2) x from
-              (Set.mem_iInter₂.mp (hU_eq ▸ hx) d_next hd_next_FU).le)
+              le_of_lt (Set.mem_iInter₂.mp (hU_eq ▸ hx) d_next hd_next_FU))
               (isClosed_le continuous_const (dotV_continuous_right _)) hycl
           have hcl_d : 0 ≤ dotV (crossV d.1 d.2) (a' • d_next.1 + b' • u) :=
             closure_minimal (fun x hx => show 0 ≤ dotV (crossV d.1 d.2) x from
-              (Set.mem_iInter₂.mp (hU_eq ▸ hx) d hd_FU).le)
+              le_of_lt (Set.mem_iInter₂.mp (hU_eq ▸ hx) d hd_FU))
               (isClosed_le continuous_const (dotV_continuous_right _)) hycl
           rw [dotV_add_right, dotV_smul_right, dotV_smul_right, crossV_dot_self_left, mul_zero, zero_add] at hcl_n
           have hnn1 : 0 ≤ dotV (crossV d_next.1 d_next.2) u := nonneg_of_mul_nonneg_right hcl_n hb'_pos
@@ -932,7 +936,7 @@ theorem face_vertex_strict_pos {V : Set V3} {E : Set (Set V3)}
       have h2 : ε / (2 * ‖u‖) * ‖u‖ = ε / 2 := by field_simp
       nlinarith [norm_nonneg u]
   have hcl_nn : ∀ d ∈ f, ∀ d' ∈ f, 0 ≤ dotV (crossV d.1 d.2) d'.1 := fun d hdf d' hd'f =>
-    closure_minimal (fun y hy => show 0 ≤ dotV (crossV d.1 d.2) y from (Set.mem_iInter₂.mp hy d hdf).le)
+    closure_minimal (fun y hy => show 0 ≤ dotV (crossV d.1 d.2) y from le_of_lt (Set.mem_iInter₂.mp hy d hdf))
       (isClosed_le continuous_const (dotV_continuous_right _)) (hcl_vertex d' hd'f)
   have hnn : 0 ≤ dotV (crossV d1.1 d1.2) d2.1 := hcl_nn d1 hd1 d2 hd2
   rcases eq_or_lt_of_le hnn with h0 | hpos

@@ -10,11 +10,15 @@
 
   Trust: zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `LocalAuto*` imports.
 -/
-import Kepler.Text.Local.PentHexDirect.Analytic1A
-import Kepler.Text.Local.PentHexDirect.Shards.Cert1BQStd
-import Kepler.Text.Local.PentHexDirect.Shards.Cert1BQCut
-import Kepler.Text.Local.PentHexDirect.Shards.Cert1BQCutDiag
-import Kepler.Text.Local.PentHexDirect.Shards.Cert1BQProCut
+module
+
+public import Kepler.Text.Local.PentHexDirect.Analytic1A
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert1BQStd
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert1BQCut
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert1BQCutDiag
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert1BQProCut
+
+@[expose] public section
 
 namespace Kepler.Text.Local.PentHexDirect
 

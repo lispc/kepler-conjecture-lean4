@@ -8,13 +8,17 @@ Contents:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Text.Local.QuadDirect.CertCore
-import Kepler.Text.Local.QuadDirect.CertCoreQuad
-import Kepler.Text.Local.QuadDirect.CertSoundAnalytic
-import Kepler.Nli.Engines.LpCompact.FlatCoreSound
-import Kepler.Nli.Engines.LpCompact.Bridges
-import Kepler.Nli.Engines.LpCompact.BridgesDirty
-import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
+module
+
+public import Kepler.Text.Local.QuadDirect.CertCore
+public import Kepler.Text.Local.QuadDirect.CertCoreQuad
+public import Kepler.Text.Local.QuadDirect.CertSoundAnalytic
+public import Kepler.Nli.Engines.LpCompact.FlatCoreSound
+public import Kepler.Nli.Engines.LpCompact.Bridges
+public import Kepler.Nli.Engines.LpCompact.BridgesDirty
+public import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
+
+@[expose] public section
 
 namespace Kepler.Text.Local.QuadDirect
 

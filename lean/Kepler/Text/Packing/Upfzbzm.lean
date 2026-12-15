@@ -3,13 +3,17 @@
   HOL provenance: RDWKARC.hl, UPFZBZM.hl, UPFZBZM_support_lemmas.hl, pack1.hl, pack_concl.hl, scripts/packing/RDWKARC.hl (+4 more)
 -/
 
-import Kepler.Text.PackingAuto2
-import Kepler.Text.PackingAuto12
-import Kepler.Text.PackingAuto15
-import Kepler.Text.Packing.QzyzmjcKizhltl
-import Kepler.Text.PackingAuto18
-import Kepler.Text.PackingJGXZYGW
-import Mathlib
+module
+
+public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackingAuto12
+public import Kepler.Text.Packing.PackingAuto15
+public import Kepler.Text.Packing.QzyzmjcKizhltl
+public import Kepler.Text.Packing.PackingAuto18
+public import Kepler.Text.Packing.PackingJGXZYGW
+public import Mathlib
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -372,7 +376,7 @@ documented transitive-shim fill, deleting the statement duplication). -/
 theorem SUM_GAMMAX_LMFUN_ESTIMATE_p19 (V : Set V3) :
     ∃ c : ℝ, ∀ r : ℝ, saturated V → Packing V → 1 ≤ r →
       cellClusterInequality V → TSKAJXY_statement →
-      c * r ^ 2 ≤ setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X}
+      c * r ^ 2 ≤ setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}
         (fun X => gammaX V X lmfun) :=
   SUM_GAMMAX_LMFUN_ESTIMATE V
 
@@ -382,7 +386,7 @@ theorem SUM_GAMMAX_LMFUN_ESTIMATE_p19 (V : Set V3) :
 PackingAuto2's `voronoiOpen` and PackingAuto16's `voronoiOpenP16` have
 identical bodies but are private to their files — keep one public copy at
 merge. -/
-private def voronoiOpenP19 (V : Set V3) (v : V3) : Set V3 :=
+def voronoiOpenP19 (V : Set V3) (v : V3) : Set V3 :=
   {x | ∀ w ∈ V, w ≠ v → dist x v < dist x w}
 
 /-- Delta bridge: `fccCompatible` (whose body mentions PackingAuto2's
@@ -581,17 +585,17 @@ theorem NEGLIGIBLE_FUNC (V : Set V3) (hs : saturated V) (hp : Packing V)
   -- finiteness of the two summation families (HL FINITE_PACK_LEMMA via
   -- `Statement.Packing.finite_inter_ball`, FINITE_MCELL_SET_LEMMA via PA15)
   have hfinV : (V ∩ Metric.ball 0 r).Finite := hp.finite_inter_ball r
-  have hfinB : ({X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X}).Finite :=
+  have hfinB : ({X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}).Finite :=
     FINITE_MCELL_SET_LEMMA V r hp hs
   -- the three cell-family aggregates (HL abbreviations T1/T2/T3)
   obtain ⟨T1, hT1⟩ : ∃ T : ℝ,
-      T = setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X} volume.real :=
+      T = setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V} volume.real :=
     ⟨_, rfl⟩
   obtain ⟨T2, hT2⟩ : ∃ T : ℝ, T = -((2 * mm1 / Real.pi) *
-      setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X} (totalSolid V)) :=
+      setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V} (totalSolid V)) :=
     ⟨_, rfl⟩
   obtain ⟨T3, hT3⟩ : ∃ T : ℝ, T = (8 * mm2 / Real.pi) *
-      setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X}
+      setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}
         (fun X : Set V3 => setSum (edgeX V X) fun e =>
           let q := Classical.epsilon fun u : V3 × V3 => e = {u.1, u.2}
           if {q.1, q.2} ∈ edgeX V X then
@@ -600,9 +604,9 @@ theorem NEGLIGIBLE_FUNC (V : Set V3) (hs : saturated V) (hp : Packing V)
     ⟨_, rfl⟩
   -- Σ_B gammaX unfolds to the vol / totalSolid / edge triple, with the
   -- inner epsilon-guard aligned to KIZHLTL4's encoding
-  have hgam : setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X}
+  have hgam : setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}
       (fun X => gammaX V X lmfun)
-      = setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X} (fun X : Set V3 =>
+      = setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V} (fun X : Set V3 =>
           volume.real X - (2 * mm1 / Real.pi) * totalSolid V X
             + (8 * mm2 / Real.pi) * setSum (edgeX V X) fun e =>
               let q := Classical.epsilon fun u : V3 × V3 => e = {u.1, u.2}
@@ -613,17 +617,17 @@ theorem NEGLIGIBLE_FUNC (V : Set V3) (hs : saturated V) (hp : Packing V)
     unfold gammaX
     rw [p19_inner_guard_congr V X]
   -- the `T1 + T2 + T3 = Σ_B gammaX` regrouping over the finite family B
-  have hsplitB : setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X} volume.real
+  have hsplitB : setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V} volume.real
         - (2 * mm1 / Real.pi) *
-          setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X} (totalSolid V)
+          setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V} (totalSolid V)
         + (8 * mm2 / Real.pi) *
-          setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X}
+          setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}
             (fun X : Set V3 => setSum (edgeX V X) fun e =>
               let q := Classical.epsilon fun u : V3 × V3 => e = {u.1, u.2}
               if {q.1, q.2} ∈ edgeX V X then
                 dihX V X (q.1, q.2) * lmfun (hl [q.1, q.2])
               else 0)
-      = setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X} (fun X : Set V3 =>
+      = setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V} (fun X : Set V3 =>
           volume.real X - (2 * mm1 / Real.pi) * totalSolid V X
             + (8 * mm2 / Real.pi) * setSum (edgeX V X) fun e =>
               let q := Classical.epsilon fun u : V3 × V3 => e = {u.1, u.2}
@@ -637,7 +641,7 @@ theorem NEGLIGIBLE_FUNC (V : Set V3) (hs : saturated V) (hp : Packing V)
           dihX V X (q.1, q.2) * lmfun (hl [q.1, q.2])
         else 0) (2 * mm1 / Real.pi) (8 * mm2 / Real.pi)
   have hregroup : T1 + T2 + T3
-      = setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X}
+      = setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}
           (fun X => gammaX V X lmfun) := by
     linarith [hT1, hT2, hT3, hsplitB, hgam]
   have hkey : c''' * r ^ 2 ≤ T1 + T2 + T3 := by
@@ -673,7 +677,7 @@ theorem NEGLIGIBLE_FUNC (V : Set V3) (hs : saturated V) (hp : Packing V)
       setSum {v | v ∈ V ∧ v ≠ u ∧ dist u v ≤ 2 * h0} (fun v => lmfun (hl [u, v])))]
   -- bound sum f1 by KIZHLTL1 (voronoiOpenP16 summand is definitionally the
   -- voronoiOpenP19 one, so the ascribed statement type-checks verbatim)
-  have hb1 : setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X} volume.real
+  have hb1 : setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V} volume.real
         + c * r ^ 2
       ≤ setSum (V ∩ Metric.ball 0 r)
           (fun u : V3 => volume.real (voronoiOpenP19 V u)) :=
@@ -690,7 +694,7 @@ theorem NEGLIGIBLE_FUNC (V : Set V3) (hs : saturated V) (hp : Packing V)
   have hb2 : ((Nat.card ((V ∩ Metric.ball 0 r : Set V3)) : ℕ) : ℝ) * 8 * mm1
         + c' * r ^ 2
       ≤ (2 * mm1 / Real.pi) *
-        setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X} (totalSolid V) :=
+        setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V} (totalSolid V) :=
     hc2 r hs hp hr
   have hconst : setSum (V ∩ Metric.ball 0 r) (fun _ : V3 => (8 : ℝ) * mm1)
       = ((Nat.card ((V ∩ Metric.ball 0 r : Set V3)) : ℕ) : ℝ) * 8 * mm1 :=
@@ -700,7 +704,7 @@ theorem NEGLIGIBLE_FUNC (V : Set V3) (hs : saturated V) (hp : Packing V)
     linarith [hconst, hb2, hT2]
   -- bound sum f4 by KIZHLTL4
   have hb3 : (8 * mm2 / Real.pi) *
-        setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ mcellSet V X}
+        setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}
           (fun X : Set V3 => setSum (edgeX V X) fun e =>
             let q := Classical.epsilon fun u : V3 × V3 => e = {u.1, u.2}
             if {q.1, q.2} ∈ edgeX V X then

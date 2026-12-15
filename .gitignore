@@ -56,63 +56,63 @@ lean/Kepler/Graphs/PentIsoCertS7/
 
 # Has140 W1-W3 零-Mathlib 3D 证书生成物（18 文件 / 7,068 行 > 5k 行门槛）：
 # 生成器与 sha256 清单在 codegen/nli_has140/；Cert444.lean 保留 tracked。
-lean/Kepler/Nli/Has140/Cert*.lean
-!lean/Kepler/Nli/Has140/Cert444.lean
+lean/Kepler/Nli/Certs/Has140/Cert*.lean
+!lean/Kepler/Nli/Certs/Has140/Cert444.lean
 
 # OxCompact Y4/WingSlab 生成物（SharedDeriv + Oxn1_i* 等 >20 文件 / >5k 行）：
 # 生成器、紧凑 cert JSON 与 sha256 清单在 codegen/nli_ox_compact/；不进 git。
-lean/Kepler/Nli/OxCompact/SharedDeriv/
-lean/Kepler/Nli/OxCompact/Oxn1_i*/
+lean/Kepler/Nli/Certs/OxCompact/SharedDeriv/
+lean/Kepler/Nli/Certs/OxCompact/Oxn1_i*/
 
 # M2.5 462-graph 无条件 Fleet 生成物（275 零-Mathlib Core 批 + 10 瘦 Sound 波）：
 # 生成器与 sha256 清单在 codegen/lp_m25/；引擎与 M25All462 保留 tracked。
-lean/Kepler/Text/LP/M25/Fleet/Core/
-lean/Kepler/Text/LP/M25/Fleet/Waves/
+lean/Kepler/LP/M25/Fleet/Core/
+lean/Kepler/LP/M25/Fleet/Waves/
 
 
 
 
 # OxCompact WaveA 生成物（54 债 / 229 生成文件 / 22.9k 行 > 5k 行门槛）：
 # 生成器、紧凑 cert JSON 与 sha256 清单在 codegen/nli_ox_compact/；ExtCore/ExtBridge 保留 tracked。
-lean/Kepler/Nli/OxCompact/WaveA/*
-!lean/Kepler/Nli/OxCompact/WaveA/ExtCore.lean
-!lean/Kepler/Nli/OxCompact/WaveA/ExtBridge.lean
+lean/Kepler/Nli/Certs/OxCompact/WaveA/*
+!lean/Kepler/Nli/Certs/OxCompact/WaveA/ExtCore.lean
+!lean/Kepler/Nli/Certs/OxCompact/WaveA/ExtBridge.lean
 
 # OxCompact WaveB 生成物（38 债 / 230 生成文件 > 5k 行门槛）：
-lean/Kepler/Nli/OxCompact/WaveB/*
-!lean/Kepler/Nli/OxCompact/WaveB/DerivExtCore.lean
-!lean/Kepler/Nli/OxCompact/WaveB/DerivExt.lean
+lean/Kepler/Nli/Certs/OxCompact/WaveB/*
+!lean/Kepler/Nli/Certs/OxCompact/WaveB/DerivExtCore.lean
+!lean/Kepler/Nli/Certs/OxCompact/WaveB/DerivExt.lean
 
 # T11Direct 零-Mathlib 证书生成物（125 文件 / >5k 行门槛，ADR-10）：
 # 生成器与 sha256 清单在 codegen/nli_t11_direct/；14 个 Core/Sound/Align/MonoKit/Close* 保留 tracked。
-lean/Kepler/Nli/T11Direct/Cert*.lean
-lean/Kepler/Nli/T11Direct/Taud*Polys.lean
-lean/Kepler/Nli/T11Direct/MonoPolyCerts.lean
+lean/Kepler/Nli/Certs/T11Direct/Cert*.lean
+lean/Kepler/Nli/Certs/T11Direct/Taud*Polys.lean
+lean/Kepler/Nli/Certs/T11Direct/MonoPolyCerts.lean
 
 # M3 19,237-graph 无条件 Fleet 生成物（962 零-Mathlib Core 批 > 5k 行门槛，ADR-10）：
 # 生成器与 sha256 清单在 codegen/lp_m3/；10 波 Sound + M3All19237（11 文件 / 4,751 行）保留 tracked。
-lean/Kepler/Text/LP/M3/Fleet/B*Core.lean
+lean/Kepler/LP/M3/Fleet/B*Core.lean
 
 # Phase 2 Tier 1 Core Diet 零-Mathlib 生成分片（Wave D2-D4 63 文件 / 16.4k 行 > 5k 行门槛，ADR-10）：
 # 生成器与 sha256 清单在 codegen/nli_tier1_diet/；19 个核心/Close 模块保留 tracked。
-lean/Kepler/Nli/Tier1Diet/BiefShard*.lean
-lean/Kepler/Nli/Tier1Diet/Lp989Shard*.lean
-lean/Kepler/Nli/Tier1Diet/L2Lp_*/
-lean/Kepler/Nli/Tier1Diet/L2Omk/
-lean/Kepler/Nli/Tier1Diet/L2T11_*/
+lean/Kepler/Nli/Certs/Tier1Diet/BiefShard*.lean
+lean/Kepler/Nli/Certs/Tier1Diet/Lp989Shard*.lean
+lean/Kepler/Nli/Certs/Tier1Diet/L2Lp_*/
+lean/Kepler/Nli/Certs/Tier1Diet/L2Omk/
+lean/Kepler/Nli/Certs/Tier1Diet/L2T11_*/
 
 # Pilot 1 OXLZLEZ 4 Master Parametric Theorems 零-Mathlib 生成分片（186 文件 > 20 文件门槛，ADR-10）：
 # 生成器、1.6 MiB 紧凑种子与 sha256 清单在 codegen/nli_ox_4masters/；13 个引擎/主定理/CloseAll230 保留 tracked。
-lean/Kepler/Nli/OxCompact/Masters/Shards/
+lean/Kepler/Nli/Certs/OxCompact/Masters/Shards/
 
 # Phase 2 Tier 1 W6+W4b+W5b 零-Mathlib 生成分片（72 文件 / 43.4k 行 > 20 文件门槛，ADR-10）：
 # 生成器、2.3 MiB 紧凑种子与 sha256 清单在 codegen/nli_tier1_w64b5b/；10 个引擎/Close/NegCtl 模块保留 tracked。
-lean/Kepler/Nli/Tier1Diet/W64b5b/Shards/
+lean/Kepler/Nli/Certs/Tier1Diet/W64b5b/Shards/
 
 
 # Unified DenseCore hLP S7 Fleet 零-Mathlib 生成分片（189 文件 > 20 文件门槛，ADR-10）：
 # 生成器、3.3 MiB 紧凑种子与 sha256 清单在 codegen/lp_densecore/；18 个引擎/Sound/S7Filter/NegCtl/AllHlpS7 模块保留 tracked。
-lean/Kepler/Text/LP/DenseCore/Fleet/
+lean/Kepler/LP/DenseCore/Fleet/
 
 # Route B2 StaticPeel 纯内核 Tri/Quad S7 零-Mathlib 生成分片（589 文件 > 20 文件门槛，ADR-10）：
 # 生成器与 sha256 清单在 codegen/static_peel/；手写 Static/StaticCert 模块保留 tracked。
@@ -127,15 +127,15 @@ lean/Kepler/Nli/Masters/Shards/
 
 # Stage 1 Polish Backport 3 零-Mathlib 生成分片（17 文件 / 10k+ 行 > 5k 行门槛，ADR-10）：
 # 生成器、1.07 MiB 紧凑种子与 sha256 清单在 codegen/nli_backport3/；7 个手写 Close/Bridge/NegCtl 保留 tracked。
-lean/Kepler/Nli/Backport3/Backport3PolyCore.lean
-lean/Kepler/Nli/Backport3/Cert111.lean
-lean/Kepler/Nli/Backport3/IyouSharpV2Core.lean
-lean/Kepler/Nli/Backport3/IyouSharpV2Cert.lean
-lean/Kepler/Nli/Backport3/IyouSharpV2Fold.lean
-lean/Kepler/Nli/Backport3/IxpotpaFlat56Core.lean
-lean/Kepler/Nli/Backport3/IxpotpaFlat56Cert.lean
-lean/Kepler/Nli/Backport3/IxpotpaFlat56Fold.lean
-lean/Kepler/Nli/Backport3/W0/
+lean/Kepler/Nli/Certs/Backport3/Backport3PolyCore.lean
+lean/Kepler/Nli/Certs/Backport3/Cert111.lean
+lean/Kepler/Nli/Certs/Backport3/IyouSharpV2Core.lean
+lean/Kepler/Nli/Certs/Backport3/IyouSharpV2Cert.lean
+lean/Kepler/Nli/Certs/Backport3/IyouSharpV2Fold.lean
+lean/Kepler/Nli/Certs/Backport3/IxpotpaFlat56Core.lean
+lean/Kepler/Nli/Certs/Backport3/IxpotpaFlat56Cert.lean
+lean/Kepler/Nli/Certs/Backport3/IxpotpaFlat56Fold.lean
+lean/Kepler/Nli/Certs/Backport3/W0/
 
 
 
@@ -143,17 +143,17 @@ lean/Kepler/Nli/Backport3/W0/
 # Wave W1-W3 LpCompact (flat56 / l2plus) 零-Mathlib 生成分片（373 文件 > 20 文件门槛，ADR-10）：
 # 生成器在 codegen/nli_lp_compact/emit_lp_l2plus.py，sha256 清单在 codegen/nli_lp_compact/manifest_lp_w{1,2,3}.sha256；
 # Flat56Bridge / CloseW1* / W2/{HelpersW2,CloseW2*} / W3/CloseW3* 保留 tracked。
-lean/Kepler/Nli/LpCompact/W1/Cert_*.lean
-lean/Kepler/Nli/LpCompact/W2/Cert_*.lean
-lean/Kepler/Nli/LpCompact/W3/Cert_*.lean
+lean/Kepler/Nli/Certs/LpCompact/W1/Cert_*.lean
+lean/Kepler/Nli/Certs/LpCompact/W2/Cert_*.lean
+lean/Kepler/Nli/Certs/LpCompact/W3/Cert_*.lean
 
 # RestCompact Flat56 All-36 (34 Rest + 2 Tsk) 零-Mathlib 生成分片（291 文件 / 65.8k 行 > 20 文件门槛，ADR-10）：
 # 生成器、202 KiB 紧凑种子与 sha256 清单在 codegen/nli_rest_compact/；12 个引擎 + 16 个装配模块保留 tracked。
-lean/Kepler/Nli/RestCompact/Shards/
+lean/Kepler/Nli/Certs/RestCompact/Shards/
 
 # TskCell3 7 Legacy Extinction 零-Mathlib 生成分片（25 文件 / 2.2k 行 > 20 文件门槛，ADR-10）：
 # 生成器、紧凑 JSON 种子与 sha256 清单在 codegen/nli_tsk_cell3/；6 个 Core/Sound/Close 模块保留 tracked。
-lean/Kepler/Nli/TskCell3/Shards/
+lean/Kepler/Nli/Certs/TskCell3/Shards/
 
 # B4b-Phase1 QuadDirect 3/4-gon JEJTVGB 零-Mathlib 生成分片（90 文件 / 14.9k 行 > 20 文件门槛，ADR-10）：
 # 生成器、425 KiB 紧凑种子与 sha256 清单在 codegen/quad_direct/；手写 8 模块保留 tracked。

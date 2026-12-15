@@ -12,7 +12,11 @@
   ZERO Mathlib, ZERO `PlaneGraphs`, ZERO `Graph`, ZERO `sorry`, ZERO `admit`,
   ZERO `axiom`, ZERO `native_decide`.
 -/
-import Kepler.Graphs.StaticCert.Checker
+module
+
+public import Kepler.Graphs.StaticCert.Checker
+
+@[expose] public section
 
 namespace Kepler.Graphs.StaticCert
 

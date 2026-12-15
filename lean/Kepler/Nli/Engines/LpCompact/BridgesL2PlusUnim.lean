@@ -1,4 +1,8 @@
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusBlocks
+module
+
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusBlocks
+
+@[expose] public section
 
 /-!
 # LpCompact L2+ Unimodality & Concavity DAG Bridges

@@ -1,8 +1,12 @@
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusMath
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusBlocks
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusTrig
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusUnim
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusSimplex
+module
+
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusMath
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusBlocks
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusTrig
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusUnim
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusSimplex
+
+@[expose] public section
 
 /-!
 # LpCompact L2+ Soundness & Mathematical Bridge Umbrella

@@ -11,7 +11,7 @@
   Do not edit; regenerate with `TAG=p python3 -I gen/emit_tmpl.py`.
 -/
 import LpAlignSlot
-import LpLitP7
+import Kepler.LP.Legacy.LpLitP7
 
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000

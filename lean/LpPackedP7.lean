@@ -19,7 +19,7 @@ import LpTermSound
 import LpPackedP7Core
 import LpPackedP7Data
 import LpTermPack
-import LpLitP7
+import Kepler.LP.Legacy.LpLitP7
 import LpPackedAlign
 
 set_option maxRecDepth 1000000

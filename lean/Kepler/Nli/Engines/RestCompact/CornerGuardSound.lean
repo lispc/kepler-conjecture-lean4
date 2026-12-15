@@ -12,10 +12,14 @@ Connects:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.RestCompact.CornerGuardCore
-import Kepler.Nli.Engines.OxCompact.CoreSound
-import Kepler.Nli.Banks.Rest.NliBanks5
-import Kepler.Nli.Banks.Rest.NliBanks17
+module
+
+public import Kepler.Nli.Engines.RestCompact.CornerGuardCore
+public import Kepler.Nli.Engines.OxCompact.CoreSound
+public import Kepler.Nli.Banks.Rest.NliBanks5
+public import Kepler.Nli.Banks.Rest.NliBanks17
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.RestCompact
 

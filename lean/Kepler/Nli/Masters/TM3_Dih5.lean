@@ -7,7 +7,11 @@ with `15` total `BernPoly` leaves via `Kepler.Nli.Tier1Diet.T11PolyClose`).
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Tier1Diet.T11PolyClose
+module
+
+public import Kepler.Nli.Certs.Tier1Diet.T11PolyClose
+
+@[expose] public section
 
 set_option autoImplicit false
 

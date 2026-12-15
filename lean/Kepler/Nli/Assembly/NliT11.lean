@@ -3,29 +3,33 @@
   Wires Tier1Diet D2/D3 + Kepler 2.0 Masters (TM1_BoxB13, TM3_Dih5, TM4_4010_7881) + Backport3
   (`Has140.Close222`, `Backport3.Close111`) + Has140 + BernP1 + T11Direct (True Standard Three).
 -/
-import Kepler.Text.LocalAuto1
-import Kepler.Nli.Banks.Rest.Nli5691615370
-import Kepler.Nli.Banks.Rest.Nli8673686234
-import Kepler.Nli.Tier1Diet.IntervalClose
-import Kepler.Nli.Tier1Diet.T11PolyClose
-import Kepler.Nli.Tier1Diet.T11TaumClose
-import Kepler.Nli.Masters.TM1_BoxB13
-import Kepler.Nli.Masters.TM3_Dih5
-import Kepler.Nli.Masters.TM4_4010_7881
-import Kepler.Nli.T11Direct.CloseAll
-import Kepler.Nli.Slim.T11_4680581274_1x
-import Kepler.Nli.Has140.Close222
-import Kepler.Nli.Has140.Close444
-import Kepler.Nli.Has140.CloseW1
-import Kepler.Nli.Has140.CloseW2
-import Kepler.Nli.Has140.CloseW3
-import Kepler.Nli.Has140.CloseHas1
-import Kepler.Nli.Backport3.Close111
-import Kepler.Nli.Slim.T11_7823243247S3
-import Kepler.Nli.Engines.BernPoly.GroupAT11
-import Kepler.Nli.Engines.BernPoly.CayleyR468
-import Kepler.Nli.Engines.BernPoly.Taud660
-import Kepler.Nli.Engines.BernPoly.Taud969
+module
+
+public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Nli.Banks.Rest.Nli5691615370
+public import Kepler.Nli.Banks.Rest.Nli8673686234
+public import Kepler.Nli.Certs.Tier1Diet.IntervalClose
+public import Kepler.Nli.Certs.Tier1Diet.T11PolyClose
+public import Kepler.Nli.Certs.Tier1Diet.T11TaumClose
+public import Kepler.Nli.Masters.TM1_BoxB13
+public import Kepler.Nli.Masters.TM3_Dih5
+public import Kepler.Nli.Masters.TM4_4010_7881
+public import Kepler.Nli.Certs.T11Direct.CloseAll
+public import Kepler.Nli.Certs.Slim.T11_4680581274_1x
+public import Kepler.Nli.Certs.Has140.Close222
+public import Kepler.Nli.Certs.Has140.Close444
+public import Kepler.Nli.Certs.Has140.CloseW1
+public import Kepler.Nli.Certs.Has140.CloseW2
+public import Kepler.Nli.Certs.Has140.CloseW3
+public import Kepler.Nli.Certs.Has140.CloseHas1
+public import Kepler.Nli.Certs.Backport3.Close111
+public import Kepler.Nli.Certs.Slim.T11_7823243247S3
+public import Kepler.Nli.Engines.BernPoly.GroupAT11
+public import Kepler.Nli.Engines.BernPoly.CayleyR468
+public import Kepler.Nli.Engines.BernPoly.Taud660
+public import Kepler.Nli.Engines.BernPoly.Taud969
+
+@[expose] public section
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan

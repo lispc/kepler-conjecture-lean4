@@ -2,7 +2,11 @@
 Kepler.Nli.Engines.LpCompact.BridgesDirty — Split DAG Fold Soundness for `LpCompact`.
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.Bridges
+module
+
+public import Kepler.Nli.Engines.LpCompact.Bridges
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.LpCompact
 

@@ -5,8 +5,12 @@ cross-product (`JBDNJJB`), and angle helpers extracted from the retired
 `Planarity*` modules for downstream `Polytope`, `Local*`, `Packing*`, and
 `TameLp` consumers.
 -/
-import Kepler.Text.Fan.GaussBonnet.VectorBridge
-import Kepler.Geom.Coplanar
+module
+
+public import Kepler.Text.Fan.GaussBonnet.VectorBridge
+public import Kepler.Geom.Coplanar
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

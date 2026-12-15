@@ -9,8 +9,12 @@ This gives 100% elementary, shard-free proofs of `deltaXY > c` and `dihRatio` bo
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Text.PackingAuto2
-import Kepler.Nli.Masters.RestDagDeriv
+module
+
+public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Nli.Masters.RestDagDeriv
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters
 

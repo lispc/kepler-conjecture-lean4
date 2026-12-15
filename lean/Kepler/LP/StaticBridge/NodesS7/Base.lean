@@ -8,6 +8,10 @@
   `{(v, w) | (u, v, w) ∈ triples}` forms a single directed cycle using only
   primitive `Nat.beq`.
 -/
+module
+
+@[expose] public section
+
 set_option Elab.async false
 set_option maxRecDepth 2000000
 set_option maxHeartbeats 0

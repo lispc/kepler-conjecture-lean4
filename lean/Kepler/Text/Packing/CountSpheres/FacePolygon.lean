@@ -3,7 +3,11 @@ Kepler.Text.Packing.CountSpheres.FacePolygon — 2D planar frame, cyclic vertex
 ordering, convexity edge-support, and supporting half-spaces for each face of
 the polar polytope.
 -/
-import Kepler.Text.Packing.CountSpheres.PolarPolytope
+module
+
+public import Kepler.Text.Packing.CountSpheres.PolarPolytope
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -826,7 +830,9 @@ theorem exists_faceSetup (v : V3) (hv : v ∈ C.V) : Nonempty (C.FaceSetup v) :=
       rw [hlin]; nlinarith
     intro q hq
     rw [C.face_eq_convexHull_faceVerts v hv] at hq
-    exact convexHull_min hverts hH_conv hq
+    exact convexHull_min
+      (show C.faceVerts v ⊆ {q : V3 | 0 ≤ cross2 (Φ (p (i + 1)) - Φ (p i)) (Φ q - Φ (p i))} from hverts)
+      hH_conv hq
   have hsupp : ∀ i, ∃ w ∈ C.V, w ≠ v ∧ dotV (C.a w) (p i) = 1 ∧ dotV (C.a w) (p (i + 1)) = 1 := by
     intro i
     set mid := (1 / 2 : ℝ) • p i + (1 / 2 : ℝ) • p (i + 1)

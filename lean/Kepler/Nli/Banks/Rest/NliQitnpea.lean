@@ -25,8 +25,12 @@ and `16u − 4u² + 4tu − 2t²` is concave in `t` with vertex at `t = u`, so i
 `≥ 16u − 4u² + 4Tu − 2T²`, whose minimum on the `u`-interval is `0.3159…` at
 `u = 0.97325936` (`> 0.14`). No certificates, no `sorry`/`axiom`/`native_decide`.
 -/
-import Kepler.Text.PackingAuto21
-import Kepler.Nli.Banks.Rest.NliBanks3
+module
+
+public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Nli.Banks.Rest.NliBanks3
+
+@[expose] public section
 
 set_option maxHeartbeats 4000000
 

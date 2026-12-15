@@ -3,8 +3,12 @@
   Wired directly to the 4 Parametric Master Theorems (`Kepler.Nli.OxCompact.Masters.CloseAll230`).
   Replaces 964 legacy Ox files (`2.624 GiB`), True Standard Three.
 -/
-import Kepler.Text.PackingAuto25
-import Kepler.Nli.OxCompact.Masters.CloseAll230
+module
+
+public import Kepler.Text.Packing.PackingAuto25
+public import Kepler.Nli.Certs.OxCompact.Masters.CloseAll230
+
+@[expose] public section
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan

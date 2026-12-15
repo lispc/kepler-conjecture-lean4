@@ -1,7 +1,11 @@
 /-
 Kepler.Text.Packing.Ox3q1h.LeafRank — Modular `OXLZLEZ` / 3q1h cell-cluster layer.
 -/
-import Kepler.Text.Packing.Ox3q1h.Defs
+module
+
+public import Kepler.Text.Packing.Ox3q1h.Defs
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -307,7 +311,7 @@ theorem S_LEAF_SYM (V : Set V3) (u0 u1 : V3) (hp : Packing V) (hs : saturated V)
     · exact Or.inl hc
 
 theorem MCELL_AVOID_LEAVES (V : Set V3) (ul : List V3) (X : Set V3) (hp : Packing V)
-    (hs : saturated V) (hn : ¬ nullSet X) (hm : mcellSet V X) :
+    (hs : saturated V) (hn : ¬ nullSet X) (hm : X ∈ mcellSet V) :
     ∃ v, v ∈ X ∧ ∀ u, u ∈ s_leaf V ul → ¬ v ∈ affGe {elV ul 0, elV ul 1} {u} := by
   by_contra hcon
   push_neg at hcon
@@ -510,7 +514,7 @@ theorem MCELL_WEDGE_UNIQUE (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : 
     (X : Set V3) (hp : Packing V) (hs : saturated V)
     (hsize : HasSizeP25 (s_leaf V ul) n)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0)
-    (hr : leaf_rank V ul w0 n f) (hm : mcellSet V X) (hn : ¬ nullSet X)
+    (hr : leaf_rank V ul w0 n f) (hm : X ∈ mcellSet V) (hn : ¬ nullSet X)
     (he : {elV ul 0, elV ul 1} ∈ edgeX V X) :
     ∀ i j, i < n → j < n →
       X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1)) →
@@ -658,7 +662,7 @@ theorem MCELL_IN_WEDGE (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ 
     (X : Set V3) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
     (hsize : HasSizeP25 (s_leaf V ul) n)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0)
-    (hr : leaf_rank V ul w0 n f) (hm : mcellSet V X) (hnn : ¬ nullSet X)
+    (hr : leaf_rank V ul w0 n f) (hm : X ∈ mcellSet V) (hnn : ¬ nullSet X)
     (he : {elV ul 0, elV ul 1} ∈ edgeX V X) :
     ∃ i, i < n ∧ X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1)) := by
   classical
@@ -821,7 +825,7 @@ theorem LEAF_RANK_REUHADY (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
     rw [h] at hnz
     exact hnz (azim_self _ _ _)
   show setSum
-      {X | mcellSet V X ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
+      {X | X ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
         X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))}
       (fun X => dihX V X (elV ul 0, elV ul 1)) =
     azim (elV ul 0) (elV ul 1) (f i) (f (i + 1))
@@ -833,13 +837,13 @@ theorem LEAF_RANK_GG_SUM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
     (hsize : HasSizeP25 (s_leaf V ul) n) (h0 : elV ul 0 ∈ V) (h1 : elV ul 1 ∈ V)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hr : leaf_rank V ul w0 n f) :
     ∑ i ∈ Finset.Icc 0 (n - 1), gg_mcell V f (elV ul 0) (elV ul 1) i =
-      setSum {X | mcellSet V X ∧ {elV ul 0, elV ul 1} ∈ edgeX V X} fun X =>
+      setSum {X | X ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V X} fun X =>
         gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {elV ul 0, elV ul 1} X := by
   classical
   have _ := h0
   have _ := h1
   simp only [gg_mcell]
-  have hSfin : ({X : Set V3 | mcellSet V X ∧ {elV ul 0, elV ul 1} ∈ edgeX V X}).Finite :=
+  have hSfin : ({X : Set V3 | X ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V X}).Finite :=
     FINITE_EDGE_X2 V {elV ul 0, elV ul 1} (elV ul 0) (elV ul 1) hp hs rfl
   have hnotnull : ∀ Y : Set V3, {elV ul 0, elV ul 1} ∈ edgeX V Y → ¬ nullSet Y := by
     intro Y hY hnull
@@ -847,9 +851,9 @@ theorem LEAF_RANK_GG_SUM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
     rw [VX, if_pos hnull] at ha
     exact ha
   have hdisj : ∀ i j, i < n → j < n → i ≠ j →
-      ({X : Set V3 | mcellSet V X ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
+      ({X : Set V3 | X ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
           X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))} ∩
-        {X : Set V3 | mcellSet V X ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
+        {X : Set V3 | X ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
           X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f j) (f (j + 1))}) = ∅ := by
     intro i j hi hj hij
     rw [Set.eq_empty_iff_forall_notMem]
@@ -874,12 +878,12 @@ theorem LEAF_RANK_GG_SUM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
     rw [hAB] at hmem
     exact hmem
   have key : ∀ t : Finset ℕ, (∀ i ∈ t, i < n) →
-      ∑ i ∈ t, setSum {X : Set V3 | mcellSet V X ∧
+      ∑ i ∈ t, setSum {X : Set V3 | X ∈ mcellSet V ∧
           {elV ul 0, elV ul 1} ∈ edgeX V X ∧
           X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))}
         (fun X => gammaX V X lmfun * criticalWeight V X +
           betaBumpV1 V {elV ul 0, elV ul 1} X) =
-      setSum (⋃ i ∈ (t : Set ℕ), {X : Set V3 | mcellSet V X ∧
+      setSum (⋃ i ∈ (t : Set ℕ), {X : Set V3 | X ∈ mcellSet V ∧
           {elV ul 0, elV ul 1} ∈ edgeX V X ∧
           X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))})
         (fun X => gammaX V X lmfun * criticalWeight V X +
@@ -894,7 +898,7 @@ theorem LEAF_RANK_GG_SUM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
         rw [Finset.sum_insert ha, ih (fun i hi => ht i (Finset.mem_insert_of_mem hi))]
         have ha_lt : a < n := ht a (Finset.mem_insert_self a t)
         rw [Finset.coe_insert, Set.biUnion_insert]
-        have hBfin : (⋃ i ∈ ((t : Finset ℕ) : Set ℕ), {X : Set V3 | mcellSet V X ∧
+        have hBfin : (⋃ i ∈ ((t : Finset ℕ) : Set ℕ), {X : Set V3 | X ∈ mcellSet V ∧
             {elV ul 0, elV ul 1} ∈ edgeX V X ∧
             X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))}).Finite :=
           hSfin.subset (fun X hX => by
@@ -903,12 +907,12 @@ theorem LEAF_RANK_GG_SUM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
             rw [Set.mem_iUnion] at hi
             obtain ⟨-, hXi⟩ := hi
             exact ⟨hXi.1, hXi.2.1⟩)
-        have hAf : ({X : Set V3 | mcellSet V X ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
+        have hAf : ({X : Set V3 | X ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
             X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f a) (f (a + 1))}).Finite :=
           hSfin.subset (fun X hX => ⟨hX.1, hX.2.1⟩)
-        have hAB : ({X : Set V3 | mcellSet V X ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
+        have hAB : ({X : Set V3 | X ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
             X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f a) (f (a + 1))} ∩
-            (⋃ i ∈ ((t : Finset ℕ) : Set ℕ), {X : Set V3 | mcellSet V X ∧
+            (⋃ i ∈ ((t : Finset ℕ) : Set ℕ), {X : Set V3 | X ∈ mcellSet V ∧
               {elV ul 0, elV ul 1} ∈ edgeX V X ∧
               X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))})) = ∅ := by
           rw [Set.eq_empty_iff_forall_notMem]
@@ -926,9 +930,9 @@ theorem LEAF_RANK_GG_SUM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
           exact hd X ⟨hXa, hXi⟩
         rw [hsum_union _ _ hAf hBfin hAB]
   have hcover : (⋃ i ∈ ((Finset.Icc 0 (n - 1) : Finset ℕ) : Set ℕ),
-      {X : Set V3 | mcellSet V X ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
+      {X : Set V3 | X ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
         X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))}) =
-      {X : Set V3 | mcellSet V X ∧ {elV ul 0, elV ul 1} ∈ edgeX V X} := by
+      {X : Set V3 | X ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V X} := by
     ext X
     constructor
     · intro hX

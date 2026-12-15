@@ -13,7 +13,11 @@
 
   Trust: zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `LocalAuto*` imports.
 -/
-import Kepler.Text.Local.PentHexDirect.CertSoundFolds56A
+module
+
+public import Kepler.Text.Local.PentHexDirect.CertSoundFolds56A
+
+@[expose] public section
 
 namespace Kepler.Text.Local.PentHexDirect
 

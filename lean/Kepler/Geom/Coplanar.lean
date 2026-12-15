@@ -11,7 +11,11 @@ Kepler.Geom.Coplanar — HOL Light `coplanar` 概念的移植。
 （三点共线/重合）自动退化为更低维仿射包，与 HOL 语义相同。
 -/
 
-import Kepler.Geom.Azim
+module
+
+public import Kepler.Geom.Azim
+
+@[expose] public section
 
 namespace Kepler.Geom
 

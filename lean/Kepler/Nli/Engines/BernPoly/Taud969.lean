@@ -7,8 +7,12 @@ and shared staged `S = 200` `taud` polynomials reused by `Taud687`.
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Nli.Engines.BernPoly.Box
-import Kepler.Text.LocalAuto1
+module
+
+public import Kepler.Nli.Engines.BernPoly.Box
+public import Kepler.Text.Local.LocalAuto1
+
+@[expose] public section
 
 set_option autoImplicit false
 

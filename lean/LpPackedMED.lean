@@ -2,7 +2,7 @@
   Packed semantic-bridge terminal `MED` — proofs (lane `lp-packed-bridge-p7-w1`).
   Data in `LpPackedMEDData`; statements are the dense lane's, unchanged. -/
 import LpPackedMEDData
-import LpLitP3
+import Kepler.LP.Legacy.LpLitP3
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

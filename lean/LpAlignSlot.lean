@@ -21,7 +21,7 @@
 
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`; definitions only.
 -/
-import LpSemFamX
+import Kepler.LP.Legacy.LpSemFamX
 
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000

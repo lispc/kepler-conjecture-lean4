@@ -19,7 +19,11 @@ Key optimizations over `CoreL2Plus` (`PJet 6`, `2^-96`):
 Reuses `LpTreeL2Plus`, `LpGuard`, and all 12 DAG builders from `CoreL2Plus.lean`.
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.CoreL2Plus
+module
+
+public import Kepler.Nli.Engines.LpCompact.CoreL2Plus
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.LpCompact
 

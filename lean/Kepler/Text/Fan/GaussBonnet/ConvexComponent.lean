@@ -3,9 +3,13 @@ Copyright (c) 2026 Kepler Conjecture Lean 4 Formalization.
 Master Lemma: every connected component of `yfan 0 V E` for a fully surrounded
 fan is convex (`isConvex_component_yfan`).
 -/
-import Kepler.Text.Fan.GaussBonnet.VectorBridge
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+module
+
+public import Kepler.Text.Fan.GaussBonnet.VectorBridge
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

@@ -19,7 +19,7 @@
 import LpPackedP7Core
 import LpPackedP7Graph
 import LpTermPack
-import LpLitP7
+import Kepler.LP.Legacy.LpLitP7
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

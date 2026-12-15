@@ -11,7 +11,11 @@ Defines the two custom 6D DAG builders for our 4-triangle Lagrange decoupling:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.FlatCore
+module
+
+public import Kepler.Nli.Engines.LpCompact.FlatCore
+
+@[expose] public section
 
 namespace Kepler.Text.Local.QuadDirect
 

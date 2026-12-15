@@ -83,9 +83,9 @@ def run_selftests() -> list[str]:
         errs.append(f"selftest light core import rejected: {e}")
     for bad_imp in (
         "import Mathlib",
-        "import Mathlib.Data.Real.Basic",
-        "import Kepler.Text.LocalAuto22",
-        "import Kepler.Text.SphereKit",
+        "public import Mathlib.Data.Real.Basic",
+        "public import Kepler.Text.Local.LocalAuto22",
+        "public import Kepler.Text.Trig.SphereKit",
         "import Kepler.Text.TaylorSecond.NLI6.T11Pilot.AlignP8875146520",
     ):
         try:

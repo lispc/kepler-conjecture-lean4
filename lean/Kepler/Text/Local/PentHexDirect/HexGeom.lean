@@ -7,8 +7,12 @@
   Reuses all azimuth/dihedral primitives from `PentGeom.lean` and `Poly6Base.lean`.
   Zero `sorry`, zero `native_decide`, zero `LocalAuto2..38` imports.
 -/
-import Kepler.Text.Local.PentHexDirect.PentGeom
-import Kepler.Text.Local.PentHexDirect.Poly6Base
+module
+
+public import Kepler.Text.Local.PentHexDirect.PentGeom
+public import Kepler.Text.Local.PentHexDirect.Poly6Base
+
+@[expose] public section
 
 namespace Kepler.Text.Local.PentHexDirect
 
@@ -61,8 +65,8 @@ private lemma dart1_ncard_eq_two_mul_V6 {V : Set V3} {E : Set (Set V3)}
     simp only [Set.Finite.mem_toFinset, Finset.mem_biUnion, Finset.mem_map,
       Function.Embedding.coeFn_mk, Prod.mk.injEq]
     constructor
-    · intro hab; have hm := mem_dart1_endpoints6 hfan hab; exact ⟨a, hm.1, b, hab, rfl, rfl⟩
-    · rintro ⟨u, -, w, hw, rfl, rfl⟩; exact hw
+    · intro hab; have hm := mem_dart1_endpoints6 hfan hab; exact ⟨a, hm.1, b, hab, rfl⟩
+    · rintro ⟨u, -, w, hw, h⟩; cases h; exact hw
   rw [Set.ncard_eq_toFinset_card _ hfinD, Set.ncard_eq_toFinset_card _ hfinV, hbi, Finset.card_biUnion]
   · calc ∑ u ∈ hfinV.toFinset,
           ((hfinV.subset (fun w (hw : w ∈ ee u E) =>

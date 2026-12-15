@@ -4,13 +4,17 @@ Local triangulation, Girard's formula (`sol_faceCone_eq_girard`),
 `SUM_SOL = 4*pi`, node angle sum `2*pi`, Frankel connectivity (`C = 1`),
 and Discrete Gauss-Bonnet (`planar_hypermapOfFan`, `fullySurrounded_gauss_bonnet_suite`).
 -/
-import Kepler.Text.Fan.GaussBonnet.FaceBijectionB
-import Kepler.Geom.SolidAngle
-import Kepler.Geom.Volume
-import Kepler.Geom.LuneVolume
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Kepler.Text.Fan.GaussBonnet.FaceBijectionB
+public import Kepler.Geom.SolidAngle
+public import Kepler.Geom.Volume
+public import Kepler.Geom.LuneVolume
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -845,7 +849,9 @@ theorem volume_xfan_eq_zero {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E) :
   refine (measure_biUnion_null_iff (setEdgesFiniteFan hfan).countable).mpr fun e he => ?_
   obtain ⟨v, w, _, rfl⟩ := edge_eq_pair hfan.2.1 he
   have hnc := hfan.2.2.2.2.1 {v, w} he
-  refine measure_mono_null (fun y hy => ((mem_affGe_zero_pair_dot_iff hnc).mp hy).1) ?_
+  have hsub' : affGe ({0} : Set V3) {v, w} ⊆ {y : V3 | dotV (crossV v w) y = 0} :=
+    fun y hy => ((mem_affGe_zero_pair_dot_iff hnc).mp hy).1
+  refine measure_mono_null hsub' ?_
   exact volume_dotV_eq_zero (crossV_ne_zero_iff_not_collinear3.mpr hnc)
 
 /-- `sol 0 (yfan 0 V E) = 4 * π`. -/
@@ -1678,11 +1684,13 @@ theorem numberOfComponents_hypermapOfFan_eq_one {V : Set V3} {E : Set (Set V3)}
   have hV2_sub_V : ∀ v ∈ V2, v ∈ V := by
     rintro v ⟨d, hd, rfl⟩
     exact (fan_mem_of_edge hfan ((finite_dart1_fan hfan).mem_toFinset.mp (Finset.mem_coe.mp hd.1))).1
+  have hE1_E : E1 ⊆ E := fun _ h => h.1
+  have hE2_E : E2 ⊆ E := fun _ h => h.1
   obtain ⟨t1, dt1, dq1t1, dt1q2, δ1, hδ1, hK1_arc⟩ :=
-    hex_tangent (fun _ h => h.1) hE1_V1 hV1_sub_V hE1_all rfl hq1 dq1 dq2 hgt_neg1 hlt1
+    hex_tangent hE1_E hE1_V1 hV1_sub_V hE1_all rfl hq1 dq1 dq2 hgt_neg1 hlt1
       (fun q' hq' => hmax (Set.mk_mem_prod hq' hq2))
   obtain ⟨t2, dt2, dq2t2, dt2q1, δ2, hδ2, hK2_arc⟩ :=
-    hex_tangent (fun _ h => h.1) hE2_V2 hV2_sub_V hE2_all rfl hq2 dq2 dq1
+    hex_tangent hE2_E hE2_V2 hV2_sub_V hE2_all rfl hq2 dq2 dq1
       (by rwa [dotV_comm]) (by rwa [dotV_comm])
       (fun q' hq' => by rw [dotV_comm q' q1, dotV_comm q2 q1]; exact hmax (Set.mk_mem_prod hq1 hq'))
   -- Since `q1, q2` are linearly independent, both `t1` and `t2` are unit vectors parallel to `crossV q1 q2`,

@@ -15,7 +15,11 @@ Proves:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.RestCompact.CoreSound
+module
+
+public import Kepler.Nli.Engines.RestCompact.CoreSound
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.RestCompact
 

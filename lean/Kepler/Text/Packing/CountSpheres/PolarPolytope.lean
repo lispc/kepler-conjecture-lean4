@@ -3,9 +3,13 @@ Kepler.Text.Packing.CountSpheres.PolarPolytope — Direct polar-polytope and
 2D convex-polygon cyclic vertex structure for spherical Voronoi cells,
 completely bypassing `PolyAuto{3,5,7}`, `FAN`, `Hypermap`, and `Conforming`.
 -/
-import Kepler.Text.Packing.CountSpheres.JensenArea
-import Kepler.Text.Fan.GaussBonnet.PolyCutHelpers
-import Mathlib.Analysis.Convex.KreinMilman
+module
+
+public import Kepler.Text.Packing.CountSpheres.JensenArea
+public import Kepler.Text.Fan.GaussBonnet.PolyCutHelpers
+public import Mathlib.Analysis.Convex.KreinMilman
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

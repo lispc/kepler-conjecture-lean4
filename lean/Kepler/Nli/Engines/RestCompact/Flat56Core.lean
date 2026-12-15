@@ -19,8 +19,12 @@ Bridges ALL 36 `Rest + Tsk` debts + 4 shared lemmas onto `LpCompact.FlatCore` (`
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.RestCompact.Core
-import Kepler.Nli.Engines.LpCompact.FlatCore
+module
+
+public import Kepler.Nli.Engines.RestCompact.Core
+public import Kepler.Nli.Engines.LpCompact.FlatCore
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.RestCompact
 

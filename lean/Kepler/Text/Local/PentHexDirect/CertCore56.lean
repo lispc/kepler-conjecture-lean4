@@ -7,7 +7,11 @@
   Imports ONLY `Kepler.Nli.Engines.LpCompact.FlatCore` (ZERO Mathlib, ZERO `LocalAuto*`).
   Zero `sorry`, zero `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.FlatCore
+module
+
+public import Kepler.Nli.Engines.LpCompact.FlatCore
+
+@[expose] public section
 
 namespace Kepler.Text.Local.PentHexDirect
 

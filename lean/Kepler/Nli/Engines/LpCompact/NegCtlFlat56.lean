@@ -16,10 +16,14 @@ Contents:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Assembly.LpIneqProps
-import Kepler.Nli.Slim.DeltaXCorners
-import Kepler.Nli.Engines.LpCompact.BridgesL2Plus
-import Kepler.Nli.Engines.LpCompact.FlatCoreSound
+module
+
+public import Kepler.LP.StaticBridge.LpIneqProps
+public import Kepler.Nli.Certs.Slim.DeltaXCorners
+public import Kepler.Nli.Engines.LpCompact.BridgesL2Plus
+public import Kepler.Nli.Engines.LpCompact.FlatCoreSound
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.LpCompact.NegCtlFlat56
 
@@ -37,17 +41,17 @@ set_option maxHeartbeats 8000000
 
 /-! ## 1. Six Pure-Kernel Negative Controls (`= false := by decide +kernel`) -/
 
-private def negDualBox56 : CBox6 :=
+def negDualBox56 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩,
    vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩⟩
 
-private def negDualSqrts56 : List QR :=
+def negDualSqrts56 : List QR :=
   [⟨(7678711391893 : Int), 999999999999⟩, ⟨(3839355695947 : Int), 499999999999⟩,
    ⟨(7439515302759 : Int), 999999999999⟩, ⟨(7910678184581 : Int), 999999999999⟩,
    ⟨(188441492097 : Int), 24999999999⟩, ⟨(7537659683881 : Int), 999999999999⟩,
    ⟨(36547362569 : Int), 4999999999⟩, ⟨(3879569518323 : Int), 499999999999⟩]
 
-private def negCosElimDag56 : Nat → List QR → List (NNode 6) :=
+def negCosElimDag56 : Nat → List QR → List (NNode 6) :=
   mkCosElimAdapter 0 false ⟨(32809221 : Int), 39999999⟩
     (vec6 ⟨(159149 : Int), 999999⟩ ⟨(-6203 : Int), 31249⟩ ⟨(-99653 : Int), 499999⟩
           ⟨(590083 : Int), 999999⟩ ⟨(-888111 : Int), 9999999⟩ ⟨(-440923 : Int), 4999999⟩)
@@ -66,7 +70,7 @@ theorem negctl_flat56_dualChol_zero_lam :
   decide +kernel
 
 /-- Negative Control 2: tightening `Lc0` by `+1/50` (insufficient `v_lo`) -> `false`. -/
-private def negCosElimTightDag56 : Nat → List QR → List (NNode 6) :=
+def negCosElimTightDag56 : Nat → List QR → List (NNode 6) :=
   mkCosElimAdapter 0 false ⟨(33609221 : Int), 39999999⟩
     (vec6 ⟨(159149 : Int), 999999⟩ ⟨(-6203 : Int), 31249⟩ ⟨(-99653 : Int), 499999⟩
           ⟨(590083 : Int), 999999⟩ ⟨(-888111 : Int), 9999999⟩ ⟨(-440923 : Int), 4999999⟩)
@@ -78,7 +82,7 @@ theorem negctl_flat56_dualChol_tampered_vlo :
   decide +kernel
 
 /-- Negative Control 3: direct `verifyDualCholWitness56` rejects tampered negative `root.v.lo` -> `false`. -/
-private def negTamperedFlatJet : FlatJet6 :=
+def negTamperedFlatJet : FlatJet6 :=
   { (mkConstFlat6 ⟨-1, 1⟩) with isConst := false }
 
 theorem negctl_flat56_verifyDualChol_bad_vlo :
@@ -88,7 +92,7 @@ theorem negctl_flat56_verifyDualChol_bad_vlo :
   decide +kernel
 
 /-- Negative Control 4: corrupting `s0` sqrt bracket (`×2`) -> `false`. -/
-private def negBadSqrts56 : List QR :=
+def negBadSqrts56 : List QR :=
   [⟨(15357422783786 : Int), 999999999999⟩, ⟨(3839355695947 : Int), 499999999999⟩,
    ⟨(7439515302759 : Int), 999999999999⟩, ⟨(7910678184581 : Int), 999999999999⟩,
    ⟨(188441492097 : Int), 24999999999⟩, ⟨(7537659683881 : Int), 999999999999⟩,
@@ -100,7 +104,7 @@ theorem negctl_flat56_bad_sqrt_bracket :
   decide +kernel
 
 /-- Negative Control 5: unsplit root box `k2t` & out-of-range `bisect` cut -> `false`. -/
-private def negUnsplitRootBox : CBox6 :=
+def negUnsplitRootBox : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
    vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩⟩
 
@@ -113,7 +117,7 @@ theorem negctl_flat56_unsplit_root_and_bad_cut :
   decide +kernel
 
 /-- Negative Control 6: out-of-range `disj` DAG index & tampered non-pruned `guardPrune` -> `false`. -/
-private def negDemoGuard56 : LpGuard :=
+def negDemoGuard56 : LpGuard :=
   { c0 := ⟨(-1 : Int), 0⟩
     cy := fun _ => ⟨(0 : Int), 0⟩ }
 

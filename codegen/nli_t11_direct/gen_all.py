@@ -48,7 +48,7 @@ def main() -> None:
         subprocess.run([sys.executable, str(HERE / script)], check=True)
     if "--write-manifest" in sys.argv:
         write_manifest()
-    else:
+    elif "--skip-verify" not in sys.argv:
         chk, errs = emit.verify_manifest(MANIFEST, REPO)
         if errs:
             raise SystemExit(f"Manifest verification FAILED ({len(errs)} errors): {errs[:5]}")

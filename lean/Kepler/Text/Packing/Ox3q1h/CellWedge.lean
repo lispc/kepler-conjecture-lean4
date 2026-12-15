@@ -1,7 +1,11 @@
 /-
 Kepler.Text.Packing.Ox3q1h.CellWedge — Modular `OXLZLEZ` / 3q1h cell-cluster layer.
 -/
-import Kepler.Text.Packing.Ox3q1h.LeafOrder
+module
+
+public import Kepler.Text.Packing.Ox3q1h.LeafOrder
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -673,7 +677,7 @@ theorem JSPEVYT_EXPLICIT (u0 u1 u2 : V3) (hnl : pack_nonlinear_non_ox3q1h)
 
 theorem CELL_CLUSTER_ESTIMATE_REDUCE (V : Set V3) (hp : Packing V) (hs : saturated V)
     (hedge : ∀ u0 u1 : V3, u0 ≠ u1 → hminus ≤ hl [u0, u1] → hl [u0, u1] ≤ hplus →
-      0 ≤ setSum {X | {u0, u1} ∈ edgeX V X ∧ mcellSet V X} fun X =>
+      0 ≤ setSum {X | {u0, u1} ∈ edgeX V X ∧ X ∈ mcellSet V} fun X =>
         gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X) :
     cellClusterInequality V := by
 
@@ -1043,7 +1047,7 @@ theorem LEAF_DOMAIN (V : Set V3) (ul : List V3) (hs : saturated V) (hp : Packing
 theorem CELL_CLUSTER_N_LE_1 (V : Set V3) (u0 u1 : V3) (hnl : pack_nonlinear_non_ox3q1h)
     (hp : Packing V) (hs : saturated V) (hlo : hminus ≤ hl [u0, u1])
     (hhi : hl [u0, u1] ≤ hplus) (hcard : Set.ncard (s_leaf V [u0, u1]) ≤ 1) :
-    0 ≤ setSum {X | {u0, u1} ∈ edgeX V X ∧ mcellSet V X} fun X =>
+    0 ≤ setSum {X | {u0, u1} ∈ edgeX V X ∧ X ∈ mcellSet V} fun X =>
       gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X := by
   classical
 

@@ -1,7 +1,11 @@
 /-
 Kepler.Text.Packing.Ox3q1h.WedgePrep — Modular `OXLZLEZ` / 3q1h cell-cluster layer.
 -/
-import Kepler.Text.Packing.Ox3q1h.CellWedge
+module
+
+public import Kepler.Text.Packing.Ox3q1h.CellWedge
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 

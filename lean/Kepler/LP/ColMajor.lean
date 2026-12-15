@@ -74,7 +74,11 @@
   two independent decidable facts, so generated modules close them by
   separate kernel `decide`s and reassemble term-mode (`checkDualCMT_split`).
  -/
-import Kepler.LP.Cert
+module
+
+public import Kepler.LP.Cert
+
+@[expose] public section
 
 namespace Kepler.LP
 

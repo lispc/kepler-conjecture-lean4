@@ -5,8 +5,12 @@
   LpGeoIneq106, LpModelSatXYapexIvt). Zero imports of LocalAuto2..38.
 -/
 
-import Kepler.Text.LocalAuto1
-import Mathlib
+module
+
+public import Kepler.Text.Local.LocalAuto1
+public import Mathlib
+
+@[expose] public section
 
 namespace Kepler.Text.Local.PentHexDirect
 
@@ -214,7 +218,7 @@ theorem dih_y_mono_p22 (y1 y2 y3 y4 y5 y6 y4' : ℝ)
     dihXf (y1 * y1) (y2 * y2) (y3 * y3) (y4' * y4') (y5 * y5) (y6 * y6)
   unfold dihXf
   have hs0 : 0 < 4 * (y1 * y1) * deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) :=
-    by positivity
+    mul_pos (by positivity) hd
   rcases lt_or_ge 0 (deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4' * y4') (y5 * y5) (y6 * y6)) with hD1 | hD1
   · have hs1 : 0 < 4 * (y1 * y1) * deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4' * y4') (y5 * y5) (y6 * y6) :=
       by positivity

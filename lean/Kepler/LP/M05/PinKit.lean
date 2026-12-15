@@ -16,8 +16,12 @@
   axiom/sorry/native_decide; the consumer's kernel `decide` is the trust
   boundary (these decoders are part of the checked data path).
 -/
-import Kepler.Text.LP.LPSchema
-import LpPackedCheck
+module
+
+public import Kepler.LP.LPSchema
+public import Kepler.LP.Legacy.LpPackedCheck
+
+@[expose] public section
 
 set_option maxRecDepth 100000
 

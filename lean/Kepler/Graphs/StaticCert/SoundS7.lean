@@ -7,7 +7,11 @@
   `SoundMirror`, `SoundFastEq`, `TriCert*`, or `QuadCert*`.
   True Standard Three: ZERO `sorry`, ZERO `admit`, ZERO `axiom`, ZERO `native_decide`.
 -/
-import Kepler.Graphs.StaticCert.SoundS7Base
+module
+
+public import Kepler.Graphs.StaticCert.SoundS7Base
+
+@[expose] public section
 
 set_option maxHeartbeats 4000000
 

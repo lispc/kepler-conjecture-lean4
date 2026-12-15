@@ -14,16 +14,20 @@
 
   Trust: zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `LocalAuto2..38` imports.
 -/
-import Kepler.Text.Local.PentHexDirect.CertSoundFolds56B
-import Kepler.Text.Local.PentHexDirect.Analytic5T1
-import Kepler.Text.Local.PentHexDirect.Poly6Base
-import Kepler.Text.Local.PentHexDirect.Shards.CertSmall6
-import Kepler.Text.Local.PentHexDirect.Shards.Cert6Ear0
-import Kepler.Text.Local.PentHexDirect.Shards.Cert6EarB0
-import Kepler.Text.Local.PentHexDirect.Shards.Cert6EarB1
-import Kepler.Text.Local.PentHexDirect.Shards.Cert6EarB2
-import Kepler.Text.Local.PentHexDirect.Shards.Cert6EarB3
-import Kepler.Text.Local.PentHexDirect.Shards.Cert6MidAll
+module
+
+public import Kepler.Text.Local.PentHexDirect.CertSoundFolds56B
+public import Kepler.Text.Local.PentHexDirect.Analytic5T1
+public import Kepler.Text.Local.PentHexDirect.Poly6Base
+public import Kepler.Text.Local.PentHexDirect.Shards.CertSmall6
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert6Ear0
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert6EarB0
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert6EarB1
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert6EarB2
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert6EarB3
+public import Kepler.Text.Local.PentHexDirect.Shards.Cert6MidAll
+
+@[expose] public section
 
 namespace Kepler.Text.Local.PentHexDirect
 

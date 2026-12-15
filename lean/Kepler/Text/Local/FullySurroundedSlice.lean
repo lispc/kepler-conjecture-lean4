@@ -8,12 +8,16 @@ Consolidates 19 worker-fragmented localization files (`JcajyduAqLeafW22c3a`,
 * `p20_face_representation`: face-set orbit witness (`u ∈ H.faceSet → ∃ x ∈ H.darts, u = H.face x`)
 * `p22a_*`, `p22b_*`, `p22c_*`, `p22c2_*`, `p22dK_*` helpers consumed by `LpGeoSplitFan` and `LpSplitTauPent`.
 -/
-import Kepler.Text.AzimBridge
-import Kepler.Text.Fan.GaussBonnet.ConformingBridge
-import Kepler.Text.LocalAuto10
-import Kepler.Text.LocalAuto5
-import Kepler.Text.PackingAuto2
-import Kepler.Text.TameLp
+module
+
+public import Kepler.Text.Fan.AzimBridge
+public import Kepler.Text.Fan.GaussBonnet.ConformingBridge
+public import Kepler.Text.Local.LocalAuto10
+public import Kepler.Text.Local.LocalAuto5
+public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Local.TameLp.Root
+
+@[expose] public section
 
 set_option maxHeartbeats 4000000
 set_option linter.unusedVariables false

@@ -1,4 +1,8 @@
-import Kepler.Text.PackingAuto21
+module
+
+public import Kepler.Text.Packing.PackingAuto21
+
+@[expose] public section
 
 namespace Kepler.NliBanks
 open Kepler.Text

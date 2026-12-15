@@ -11,12 +11,16 @@ Provides:
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Masters.DagBuilderSound
-import Kepler.Nli.Masters.RestDagCore
-import Kepler.Nli.Engines.OxCompact.Y4Mono
-import Kepler.Nli.Engines.OxCompact.ShapeBank
-import Kepler.Text.PackingAuto20
-import Kepler.Text.PackingAuto21
+module
+
+public import Kepler.Nli.Masters.DagBuilderSound
+public import Kepler.Nli.Masters.RestDagCore
+public import Kepler.Nli.Engines.OxCompact.Y4Mono
+public import Kepler.Nli.Engines.OxCompact.ShapeBank
+public import Kepler.Text.Packing.PackingAuto20
+public import Kepler.Text.Packing.PackingAuto21
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters
 

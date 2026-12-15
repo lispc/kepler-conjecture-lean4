@@ -6,9 +6,13 @@
   Every hot path uses raw primitive recursion, `Nat.beq`/`Nat.ble`/`Nat.blt`, and
   zero `Option`/tuple allocation in the main streaming loop for maximum kernel WHNF speed.
 -/
-import Kepler.Graphs.StaticCert.Defs
-import Kepler.Graphs.ArchiveData.Tri
-import Kepler.Graphs.ArchiveData.Quad
+module
+
+public import Kepler.Graphs.StaticCert.Defs
+public import Kepler.Graphs.ArchiveData.Tri
+public import Kepler.Graphs.ArchiveData.Quad
+
+@[expose] public section
 
 namespace Kepler.Graphs.StaticCert
 

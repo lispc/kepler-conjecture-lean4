@@ -36,10 +36,10 @@
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`; no landed
   statement or definition is changed.
 -/
-import Kepler.Text.LP.LPRecipeG5Sample00
-import LpSemKit
-import LpSparseCheck
-import LpPackedCheck
+import Kepler.LP.LPRecipeG5Sample00
+import Kepler.LP.Legacy.LpSemKit
+import Kepler.LP.Legacy.LpSparseCheck
+import Kepler.LP.Legacy.LpPackedCheck
 import LpPackedGi342
 
 set_option maxHeartbeats 0

@@ -4,9 +4,13 @@ Bridges ANY well-formed `DagB` straight-line DAG (`op ∈ {0..7, 11}`) to `evalR
 eliminating all manual `FoldI` / `Option` / `sqrts` plumbing across `RestDagSound` & `TM1DagSound`.
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.FlatCoreSound
-import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
-import Kepler.Nli.Masters.DagBuilderCore
+module
+
+public import Kepler.Nli.Engines.LpCompact.FlatCoreSound
+public import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
+public import Kepler.Nli.Masters.DagBuilderCore
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters
 

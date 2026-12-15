@@ -17,9 +17,13 @@ Contents:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.CoreSoundL2Plus
-import Kepler.Nli.Engines.LpCompact.Bridges
-import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
+module
+
+public import Kepler.Nli.Engines.LpCompact.CoreSoundL2Plus
+public import Kepler.Nli.Engines.LpCompact.Bridges
+public import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.LpCompact
 

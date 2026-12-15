@@ -2,7 +2,7 @@
   Packed semantic-bridge terminal `H7` — proofs (lane `lp-packed-bridge-p7-w1`).
   Data in `LpPackedH7Data`; statements are the dense lane's, unchanged. -/
 import LpPackedH7Data
-import LpLitP4
+import Kepler.LP.Legacy.LpLitP4
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

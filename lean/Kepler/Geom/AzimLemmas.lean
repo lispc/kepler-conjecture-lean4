@@ -12,8 +12,12 @@ AZIM_COMPL:2632 / AZIM_EQ_0_SYM:2661）。
 - AZIM_COMPL：单位相位乘积为 1 ⟹ θ₁₂ + θ₂₁ ∈ {0, 2π}。
 -/
 
-import Kepler.Geom.Azim
-import Kepler.Geom.Aff
+module
+
+public import Kepler.Geom.Azim
+public import Kepler.Geom.Aff
+
+@[expose] public section
 
 open Classical
 open Complex

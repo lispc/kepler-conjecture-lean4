@@ -15,8 +15,12 @@
 
   Zero `sorry`, zero `native_decide`, zero imports from `LocalAuto*`.
 -/
-import Kepler.Text.Local.PentHexDirect.SynqiwnAlg
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+module
+
+public import Kepler.Text.Local.PentHexDirect.SynqiwnAlg
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+
+@[expose] public section
 
 open Kepler.Geom Kepler.Text
 

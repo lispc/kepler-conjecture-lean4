@@ -8,7 +8,7 @@
   (`LpPackedP7Data`) carries only the packed column/instance data and the
   derived rows.  Values are the archived ones, verbatim.
 -/
-import LpPackedCheck
+import Kepler.LP.Legacy.LpPackedCheck
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

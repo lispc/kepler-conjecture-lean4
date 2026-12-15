@@ -11,8 +11,12 @@ Proves:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.RestCompact.Gamma3fSound
-import Kepler.Nli.Engines.OxCompact.Y4Mono
+module
+
+public import Kepler.Nli.Engines.RestCompact.Gamma3fSound
+public import Kepler.Nli.Engines.OxCompact.Y4Mono
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.RestCompact
 

@@ -17,12 +17,16 @@ Key ingredients:
 Trust: True Standard Three `[propext, Classical.choice, Quot.sound]`,
 zero `sorry` / `admit` / `axiom` / `native_decide`.
 -/
-import Kepler.Nli.Engines.FermatPoly.Core
-import Kepler.Nli.Engines.LpCompact.CoreSound
-import Kepler.Nli.Engines.LpCompact.Bridges
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusMath
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusBlocks
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusUnim
+module
+
+public import Kepler.Nli.Engines.FermatPoly.Core
+public import Kepler.Nli.Engines.LpCompact.CoreSound
+public import Kepler.Nli.Engines.LpCompact.Bridges
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusMath
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusBlocks
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusUnim
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.FermatPoly
 

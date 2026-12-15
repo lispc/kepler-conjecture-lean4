@@ -6,5 +6,9 @@ proved in `TM1_MasterCore`, `TM1_BoxB_Part1` (7 theorems), and `TM1_BoxB_Part2` 
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Masters.TM1_BoxB_Part1
-import Kepler.Nli.Masters.TM1_BoxB_Part2
+module
+
+public import Kepler.Nli.Masters.TM1_BoxB_Part1
+public import Kepler.Nli.Masters.TM1_BoxB_Part2
+
+@[expose] public section

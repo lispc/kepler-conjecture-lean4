@@ -19,7 +19,7 @@ Features:
 Usage:
   python3 scripts/verify.py --dry-run
   python3 scripts/verify.py --materialize --max-jobs 4 --max-ram-gb 24 --check-axioms
-  python3 scripts/verify.py --root Kepler.TextCapstone --max-jobs 4 --max-ram-gb 16
+  python3 scripts/verify.py --root Kepler.Text.Capstone --max-jobs 4 --max-ram-gb 16
 """
 from __future__ import annotations
 
@@ -203,7 +203,7 @@ def resolve_lean_bin(repo_root: Path, explicit: str | None) -> str:
     tc_path = repo_root / "lean" / "lean-toolchain"
     if tc_path.is_file():
         tc = tc_path.read_text(encoding="utf-8").strip()
-        # e.g. leanprover/lean4:v4.32.2 -> leanprover--lean4---v4.32.2
+        # e.g. leanprover/lean4:v4.36.0 -> leanprover--lean4---v4.36.0
         elan_dir_name = tc.replace("/", "--").replace(":", "---")
         cand = Path.home() / ".elan" / "toolchains" / elan_dir_name / "bin" / "lean"
         if cand.is_file():
@@ -399,6 +399,11 @@ def run_dag_build(
                 dt = time.monotonic() - job.start_ts
                 if rc == 0 and job.tmp_olean.is_file():
                     shutil.move(str(job.tmp_olean), str(job.final_olean))
+                    for ext in (".server", ".private"):
+                        tmp_sib = Path(str(job.tmp_olean) + ext)
+                        fin_sib = Path(str(job.final_olean) + ext)
+                        if tmp_sib.is_file():
+                            shutil.move(str(tmp_sib), str(fin_sib))
                     sz = job.final_olean.stat().st_size
                     built += 1
                     if tsv_fp:
@@ -415,6 +420,8 @@ def run_dag_build(
                             ready.append(v)
                 else:
                     job.tmp_olean.unlink(missing_ok=True)
+                    for ext in (".server", ".private"):
+                        Path(str(job.tmp_olean) + ext).unlink(missing_ok=True)
                     failed.append(mod)
                     if tsv_fp:
                         tsv_fp.write(f"{mod}\t{rc}\t{dt:.2f}\t0\n")
@@ -445,7 +452,7 @@ def run_dag_build(
                 src = mod_to_src(lean_dir, mod)
                 final_ol = mod_to_olean(olean_root, mod)
                 final_ol.parent.mkdir(parents=True, exist_ok=True)
-                tmp_ol = final_ol.with_suffix(f".olean.tmp.{os.getpid()}")
+                tmp_ol = final_ol.parent / f".{final_ol.stem}.tmp.{os.getpid()}.olean"
                 lpath = log_dir / (mod.replace(".", "_") + ".log")
                 lpath.parent.mkdir(parents=True, exist_ok=True)
                 lf = lpath.open("wb")
@@ -476,6 +483,8 @@ def run_dag_build(
                 except Exception:
                     pass
             job.tmp_olean.unlink(missing_ok=True)
+            for ext in (".server", ".private"):
+                Path(str(job.tmp_olean) + ext).unlink(missing_ok=True)
         if tsv_fp:
             tsv_fp.close()
         signal.signal(signal.SIGINT, old_int)

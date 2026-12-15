@@ -4,7 +4,11 @@ directly from `Kepler.Text.Packing.Grutoti.Capstone.grutoti_edge_cap_package`, r
 the legacy 11,653-line `PackingAuto24` (`Part01.lean` + `Part02.lean`) monolith.
 -/
 
-import Kepler.Text.Packing.Grutoti.Capstone
+module
+
+public import Kepler.Text.Packing.Grutoti.Capstone
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -243,7 +247,7 @@ theorem REUHADY_p24 : ∀ (V : Set V3) (u0 u1 : V3) (vl1 vl2 : List V3) (v1 v2 :
     v1 = elV vl1 2 ∧ v2 = elV vl2 2 ∧
     (∀ X : Set V3, X ∈ mcellSet V ∧ e ∈ edgeX V X →
       X ⊆ wedgeGe u0 u1 v1 v2 ∨ X ⊆ wedgeGe u0 u1 v2 v1) →
-    setSum {X : Set V3 | mcellSet V X ∧ e ∈ edgeX V X ∧
+    setSum {X : Set V3 | X ∈ mcellSet V ∧ e ∈ edgeX V X ∧
         X ⊆ wedgeGe u0 u1 v1 v2} (fun t => dihX V t (u0, u1)) =
       azim u0 u1 v1 v2 := by
   intro V u0 u1 vl1 vl2 v1 v2 e _w1 _w2 hs hp hdist he _haz _hhl ⟨hbar1, hbar2⟩
@@ -258,7 +262,7 @@ theorem REUHADY_p24 : ∀ (V : Set V3) (u0 u1 : V3) (vl1 vl2 : List V3) (v1 v2 :
   set W1 := wedgeGe u0 u1 v1 v2
   set W2 := wedgeGe u0 u1 v2 v1
   set s := grutotiEdgeCells V e
-  set s1 : Set (Set V3) := {X : Set V3 | mcellSet V X ∧ e ∈ edgeX V X ∧ X ⊆ W1}
+  set s1 : Set (Set V3) := {X : Set V3 | X ∈ mcellSet V ∧ e ∈ edgeX V X ∧ X ⊆ W1}
   have hs1sub : s1 ⊆ s := fun _ h => ⟨h.1, h.2.1⟩
   have hs1fin : s1.Finite := hfin.subset hs1sub
   set T := ⋃₀ ((fun X => X ∩ D) '' s)

@@ -3,7 +3,11 @@ Kepler.Text.Packing.Grutoti.Capstone — Edge-cell measure cover, per-cell volum
 (`grutoti_edge_cap_package`), and `GRUTOTI` capstone theorem.
 -/
 
-import Kepler.Text.Packing.Grutoti.PivotCell
+module
+
+public import Kepler.Text.Packing.Grutoti.PivotCell
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -333,7 +337,7 @@ cells along a short edge sum to `2π`. -/
 theorem GRUTOTI : ∀ (V : Set V3) (u0 u1 : V3) (e : Set V3), saturated V →
     Packing V → u0 ∈ V → u1 ∈ V → u0 ≠ u1 → hl [u0, u1] < Real.sqrt 2 →
     e = {u0, u1} →
-    setSum {X | mcellSet V X ∧ e ∈ edgeX V X} (fun t => dihX V t (u0, u1)) =
+    setSum {X | X ∈ mcellSet V ∧ e ∈ edgeX V X} (fun t => dihX V t (u0, u1)) =
       2 * Real.pi := by
   intro V u0 u1 e hs hp hu0 hu1 hne hhl he
   obtain ⟨r, d, _hr0, hr1, _hd0, _hd1, hfin, hvol, hmeas, hpair, htop, hcovNull, hpt⟩ :=

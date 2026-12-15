@@ -5,8 +5,12 @@
   soundly implies `Certified maxFace arch root` in True Standard Three.
   ZERO `sorry`, ZERO `admit`, ZERO `axiom`, ZERO `native_decide`.
 -/
-import Kepler.Graphs.StaticCert.SoundFastEq
-import Kepler.Text.Tame.Static.JordanPeel
+module
+
+public import Kepler.Graphs.StaticCert.SoundFastEq
+public import Kepler.Graphs.StaticPeel.JordanPeel
+
+@[expose] public section
 
 set_option maxHeartbeats 4000000
 

@@ -16,7 +16,7 @@ The full 14-bank exact-corner alphabet has 52 distinct algebraic arguments
 (enumerated in `Evidence.md`); the generic ratio lemma here instantiates any
 of them mechanically.
 -/
-import Kepler.Text.Gamma4Val
+import Kepler.Text.Packing.Gamma4.Gamma4Val
 
 set_option maxHeartbeats 4000000
 

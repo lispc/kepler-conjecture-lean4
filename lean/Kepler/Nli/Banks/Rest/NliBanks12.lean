@@ -31,8 +31,12 @@ Contents
 No `axiom` / `sorry` / `admit` / `native_decide`; every declaration is audited
 at the tail (standard three only).
 -/
-import Kepler.Nli.Core.Monotone
-import Kepler.Text.IneqClosureDefs
+module
+
+public import Kepler.Nli.Core.Monotone
+public import Kepler.Nli.Kernels.TextBridges.IneqClosureDefs
+
+@[expose] public section
 
 set_option maxHeartbeats 2000000
 

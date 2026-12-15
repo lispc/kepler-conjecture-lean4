@@ -8,7 +8,12 @@
 
   Zero `sorry`, zero `native_decide`, zero imports from `LocalAuto*`.
 -/
-import Kepler.Text.Local.PentHexDirect.Poly5Base
+module
+
+public import Kepler.Text.Local.PentHexDirect.Poly5Base
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 open Kepler.Geom Kepler.Text
 

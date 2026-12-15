@@ -1,5 +1,9 @@
-import Kepler.Assembly
-import Kepler.DensityBridge
+module
+
+public import Kepler.Assembly
+public import Kepler.DensityBridge
+
+@[expose] public section
 
 /-! # Top-Level Unconditional Entry Point (`Kepler.Final`)
 
@@ -52,3 +56,5 @@ theorem leanEval_delta_three_eq :
 #print axioms leanEval_delta_three_eq
 
 end Kepler
+
+end

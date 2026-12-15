@@ -7,10 +7,14 @@
   as well as `checkArchLeaf` archive witnesses.
   True Standard Three: ZERO `sorry`, ZERO `admit`, ZERO `axiom`, ZERO `native_decide`.
 -/
-import Kepler.Graphs.StaticCert.Checker
-import Kepler.Text.Tame.Static.JordanPeelTopo
-import Kepler.Text.Tame.Static.TameFgraphBridge
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Kepler.Graphs.StaticCert.Checker
+public import Kepler.Graphs.StaticPeel.JordanPeelTopo
+public import Kepler.Graphs.StaticPeel.TameFgraphBridge
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 set_option maxHeartbeats 2000000
 

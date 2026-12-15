@@ -11,8 +11,13 @@ Pure-additive bridge over `Flat56Sound` and `RestBridge`:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.RestCompact.Flat56Sound
-import Kepler.Nli.Engines.RestCompact.RestBridge
+module
+
+public meta import Lean.Elab.Term
+public import Kepler.Nli.Engines.RestCompact.Flat56Sound
+public import Kepler.Nli.Engines.RestCompact.RestBridge
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.RestCompact
 

@@ -27,7 +27,11 @@ Contents:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.Core
+module
+
+public import Kepler.Nli.Engines.LpCompact.Core
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.LpCompact
 

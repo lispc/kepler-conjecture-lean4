@@ -19,7 +19,7 @@ Guardrails:
     (Linux `/proc/meminfo` fallback) checked before dispatching every new job.
   - Automatic prefix-collision isolation: `leanchecker <M>` replays every `.olean`
     with prefix `M.*` in parallel via `IO.asTask`; modules with submodules (e.g.,
-    `Kepler.Assembly`, `Kepler.Text.Fan`, `Kepler.Text.TameLp`) are automatically
+    `Kepler.Assembly`, `Kepler.Text.Fan.Fan`, `Kepler.Text.Local.TameLp.Root`) are automatically
     drained and executed exclusively so they cannot trigger an unbounded RAM spike.
 
 Features:
@@ -394,7 +394,7 @@ def select_sample(order: list[str], n: int) -> list[str]:
     priority = [
         "Kepler.Statement",
         "Kepler.DensityBridge",
-        "Kepler.TextCapstone",
+        "Kepler.Text.Capstone",
         "Kepler.Assembly",
         "Kepler.Final",
     ]
@@ -665,11 +665,51 @@ def main() -> int:
                 elif proc_cnt > 0 and rss_gb + args.ram_headroom_gb > args.max_ram_gb:
                     break
 
-                slot = try_acquire_slot(slot_paths)
-                if slot is None:
-                    break
-
-                mod = excl_q.popleft() if next_is_excl else normal_q.popleft()
+                if not next_is_excl:
+                    def _is_ultra(m: str) -> bool:
+                        return "TskCell3.Shards.QPade" in m
+                    def _is_heavy(m: str) -> bool:
+                        return any(k in m for k in (
+                            ".Fleet.M3B", ".Fleet.MxGG", ".Fleet.M25B",
+                            "Has140.Cert", "GoodListShardPent", "L2T11",
+                            "T11Direct.Cert", "RestCompact.Shards.SH_",
+                        ))
+                    if not hasattr(main, "_last_heavy_ts"):
+                        main._last_heavy_ts = 0.0
+                    ultra_run = sum(1 for k in running if _is_ultra(k))
+                    heavy_run = sum(1 for k in running if _is_heavy(k))
+                    now_ts = time.monotonic()
+                    allow_ultra = (ultra_run == 0 and heavy_run == 0 and rss_gb <= 10.0)
+                    allow_heavy = (
+                        ultra_run == 0
+                        and heavy_run < 2
+                        and (now_ts - main._last_heavy_ts >= 12.0 or heavy_run == 0)
+                        and (rss_gb + 7.5 <= args.max_ram_gb or heavy_run == 0)
+                    )
+                    pick = None
+                    for cand in normal_q:
+                        if _is_ultra(cand):
+                            if allow_ultra:
+                                pick = cand; break
+                        elif _is_heavy(cand):
+                            if allow_heavy:
+                                pick = cand; break
+                        else:
+                            pick = cand; break
+                    if pick is None:
+                        break
+                    slot = try_acquire_slot(slot_paths)
+                    if slot is None:
+                        break
+                    normal_q.remove(pick)
+                    mod = pick
+                    if _is_heavy(mod) or _is_ultra(mod):
+                        main._last_heavy_ts = time.monotonic()
+                else:
+                    slot = try_acquire_slot(slot_paths)
+                    if slot is None:
+                        break
+                    mod = excl_q.popleft()
                 ol = olean_root / (mod.replace(".", "/") + ".olean")
                 ol_sha = sha256_file(ol)
                 ol_bytes = ol.stat().st_size

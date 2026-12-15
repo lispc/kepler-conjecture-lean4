@@ -1,5 +1,9 @@
-import Kepler.Text.PackingAuto21
-import Kepler.Nli.Banks.Rest.NliHminus
+module
+
+public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Nli.Banks.Rest.NliHminus
+
+@[expose] public section
 
 /-!
 Kepler.NliBanks3 — W2 lane `nli-unknown-w2`, task W2-1.

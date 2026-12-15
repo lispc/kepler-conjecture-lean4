@@ -8,9 +8,13 @@ legacy `Conforming*` / `PlanarityComponent` / `PlanarityAuto12..14` contracts
 `DARTSET_LEADS_INTO_SUBSET_WDART_FAN`, `PROPERTIES_TRIANGLE_FAN`,
 `aff_gt_1_3_subset_dart_leads_into_fan`) for arbitrary base point `x : V3`.
 -/
-import Kepler.Text.Fan.GaussBonnet.DiscreteGaussBonnet
-import Kepler.Text.Fan.GaussBonnet.PolyCutHelpers
-import Kepler.Text.TopologyFan
+module
+
+public import Kepler.Text.Fan.GaussBonnet.DiscreteGaussBonnet
+public import Kepler.Text.Fan.GaussBonnet.PolyCutHelpers
+public import Kepler.Text.Fan.TopologyFan
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -1256,7 +1260,7 @@ theorem PIIJBJK (x : V3) (V : Set V3) (E : Set (Set V3)) (hfan : FAN x V E) :
       have hy21 : {y.2, y.1} ∈ E := by rw [Set.pair_comm]; exact hy1
       have hpy := hp (shiftPair x y) ⟨y, hy, rfl⟩
       have h0 : ({(0 : V3), (shiftPair x y).1, (shiftPair x y).2} : Set V3) =
-          (· - x) '' {x, y.1, y.2} := by ext z; simp [shiftPair, shiftPt]; tauto
+          (· - x) '' {x, y.1, y.2} := by ext z; simp [shiftPair, shiftPt]
       have hf1 : ({(f1Fan 0 (shiftV x V) (shiftE x E) (shiftPair x y)).2} : Set V3) =
           (· - x) '' {(f1Fan x V E y).2} := by
         simp only [f1Fan, shiftPair, Equiv.prodCongr_apply, Prod.map_fst,
@@ -1272,7 +1276,7 @@ theorem PIIJBJK (x : V3) (V : Set V3) (E : Set (Set V3)) (hfan : FAN x V E) :
       have hy1 : y ∈ dart1OfFan V E := dart1_of_mem_face hfan hf hy
       have hy21 : {y.2, y.1} ∈ E := by rw [Set.pair_comm]; exact hy1
       have h0 : ({(0 : V3), (shiftPair x y).1, (shiftPair x y).2} : Set V3) =
-          (· - x) '' {x, y.1, y.2} := by ext z; simp [shiftPair, shiftPt]; tauto
+          (· - x) '' {x, y.1, y.2} := by ext z; simp [shiftPair, shiftPt]
       have hf1 : ({(f1Fan 0 (shiftV x V) (shiftE x E) (shiftPair x y)).2} : Set V3) =
           (· - x) '' {(f1Fan x V E y).2} := by
         simp only [f1Fan, shiftPair, Equiv.prodCongr_apply, Prod.map_fst,
@@ -1353,7 +1357,7 @@ theorem PIIJBJK (x : V3) (V : Set V3) (E : Set (Set V3)) (hfan : FAN x V E) :
       intro p hp
       have h0 : ({(0 : V3)} : Set V3) = (· - x) '' {x} := by simp
       have hpair : ({(shiftPair x y).1, (shiftPair x z).1} : Set V3) =
-          (· - x) '' {y.1, z.1} := by ext q; simp [shiftPair, shiftPt]; tauto
+          (· - x) '' {y.1, z.1} := by ext q; simp [shiftPair, shiftPt]
       rw [h0, hpair, affGt_shift_image] at h3
       exact (shiftPt x).injective.mem_set_image.mp (h3 ⟨p, hp, rfl⟩)
 
@@ -1670,7 +1674,7 @@ theorem aff_gt_1_3_subset_dart_leads_into_fan (x : V3) (V : Set V3) (E : Set (Se
   intro p hp
   have hp0 : p - x ∈ affGt ({(0 : V3)} : Set V3) {v0, u0, w0} := by
     have h0 : ({(0 : V3)} : Set V3) = (· - x) '' {x} := by simp
-    have h3 : ({v0, u0, w0} : Set V3) = (· - x) '' {v, u, w} := by ext z; simp [v0, u0, w0]; tauto
+    have h3 : ({v0, u0, w0} : Set V3) = (· - x) '' {v, u, w} := by ext z; simp [v0, u0, w0]
     rw [h0, h3, affGt_shift_image]
     exact ⟨p, hp, rfl⟩
   have hdis0 : Disjoint ({(0 : V3)} : Set V3) {v0, u0, w0} := by

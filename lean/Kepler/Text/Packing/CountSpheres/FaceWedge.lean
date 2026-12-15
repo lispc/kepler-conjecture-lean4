@@ -3,7 +3,11 @@ Kepler.Text.Packing.CountSpheres.FaceWedge — Spherical triangulation, radial
 angle sum, tangent vertex-wedge equality, wedge split, and non-coplanarity for
 each polar polytope face `face v`.
 -/
-import Kepler.Text.Packing.CountSpheres.FacePolygon
+module
+
+public import Kepler.Text.Packing.CountSpheres.FacePolygon
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

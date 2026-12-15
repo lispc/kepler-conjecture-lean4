@@ -3,13 +3,17 @@ Kepler.Text.Packing.Grutoti.BisectorRegion — Bisector hyperplane, midpoint bri
 critical radius, and interface cone lemmas for `GRUTOTI`.
 -/
 
-import Kepler.Text.PackingAuto2
-import Kepler.Text.ConicCapVolume
-import Kepler.Text.PackingAuto6
-import Kepler.Text.PackingAuto12
-import Kepler.Text.PackingAuto15
-import Kepler.Text.PackingAuto17
-import Mathlib
+module
+
+public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.ConicCapVolume
+public import Kepler.Text.Packing.PackingAuto6
+public import Kepler.Text.Packing.PackingAuto12
+public import Kepler.Text.Packing.PackingAuto15
+public import Kepler.Text.Packing.PackingAuto17
+public import Mathlib
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 

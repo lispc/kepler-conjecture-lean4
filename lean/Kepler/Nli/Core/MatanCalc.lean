@@ -14,9 +14,13 @@ Provides:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Text.Wt1TowerKit
-import Kepler.Text.Wt1MatanDDAnti
-import Mathlib.Analysis.SpecialFunctions.Artanh
+module
+
+public import Kepler.Nli.Kernels.TextBridges.Wt1TowerKit
+public import Kepler.Nli.Kernels.TextBridges.Wt1MatanDDAnti
+public import Mathlib.Analysis.SpecialFunctions.Artanh
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -182,7 +186,10 @@ theorem lkB_matanDD_deriv_neg_of_neg {t : ℝ} (ht1 : -1 < t) (ht0 : t < 0) :
       field_simp
     linarith [hmul, hcancel]
   have hD : 8 * t ^ 3 * (1 + t) ^ 3 < 0 := by
-    have h3 : t ^ 3 < 0 := Odd.pow_neg (by norm_num : Odd 3) ht0
+    have h3 : t ^ 3 < 0 := by
+      have ht3 : t ^ 3 = t * t ^ 2 := by ring
+      rw [ht3]
+      exact mul_neg_of_neg_of_pos ht0 (sq_pos_of_neg ht0)
     have h8 : 8 * t ^ 3 < 0 := by nlinarith [h3]
     have h1tp : (0 : ℝ) < 1 + t := by linarith
     have h1p : (0 : ℝ) < (1 + t) ^ 3 := by positivity

@@ -3,12 +3,16 @@
   `Kepler/Text/Hypermap.lean` @ HEAD 004237b6 (module refactor lane refactor-c1b).
   No statement, definition or proof body was edited; only file layout.
 -/
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Data.Set.Card.Arithmetic
+module
+
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Data.Set.Card
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Data.Set.Card.Arithmetic
+
+@[expose] public section
 
 namespace Kepler.Text
 
@@ -3171,7 +3175,7 @@ theorem planarIndex_edgeWalkup_isolated (H : Hypermap α) {x : α} (hx : x ∈ H
   unfold planarIndex
   rw [hX1, hX2, hX3, hX4, hX5]
   push_cast
-  ring
+  omega
 
 /-- `hypermap.hl`:4228 `lemma_planar_index_on_walkup_at_edge_degenerate_dart`。 -/
 theorem planarIndex_edgeWalkup_edge_degenerate (H : Hypermap α) {x : α} (hx : x ∈ H.darts)
@@ -3313,7 +3317,7 @@ theorem planarIndex_edgeWalkup_edge_degenerate (H : Hypermap α) {x : α} (hx : 
   unfold planarIndex
   rw [hX1, hX2, hX4, hX5, hX6]
   push_cast
-  ring
+  omega
 
 /-- `hypermap.hl`:4398 `lemma_planar_index_on_walkup_at_degenerate_dart`。 -/
 theorem planarIndex_edgeWalkup_degenerate (H : Hypermap α) {x : α} (hx : x ∈ H.darts)

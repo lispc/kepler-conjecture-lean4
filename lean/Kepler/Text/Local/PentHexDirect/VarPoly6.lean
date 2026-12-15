@@ -13,8 +13,12 @@
 
   Zero `sorry`, zero `native_decide`, zero `LocalAuto*` imports.
 -/
-import Kepler.Text.Local.PentHexDirect.Poly6Base
-import Kepler.Text.Local.PentHexDirect.VarPoly5
+module
+
+public import Kepler.Text.Local.PentHexDirect.Poly6Base
+public import Kepler.Text.Local.PentHexDirect.VarPoly5
+
+@[expose] public section
 
 namespace Kepler.Text.Local.PentHexDirect
 

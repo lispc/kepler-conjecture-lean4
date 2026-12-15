@@ -19,9 +19,13 @@ Directly powered by `OxCompact.PJet96Sound` (`JetEncl96` + `pFuseNodesSymK2S_sou
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Nli.Engines.LpCompact.Core
-import Kepler.Nli.Engines.OxCompact.CoreSound
-import Kepler.Nli.Engines.OxCompact.ShapeBank
+module
+
+public import Kepler.Nli.Engines.LpCompact.Core
+public import Kepler.Nli.Engines.OxCompact.CoreSound
+public import Kepler.Nli.Engines.OxCompact.ShapeBank
+
+@[expose] public section
 
 /-! ## 0. Minimal Zero-Import Compat Types for DO-NOT-TOUCH `Text/Local/QuadDirect/*` -/
 

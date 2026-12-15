@@ -4,7 +4,11 @@
   (`Kepler.Graphs.StaticCert.SoundFastEq`).
   True Standard Three: ZERO `sorry`, ZERO `admit`, ZERO `axiom`, ZERO `native_decide`.
 -/
-import Kepler.Graphs.StaticCert.SoundMirror
+module
+
+public import Kepler.Graphs.StaticCert.SoundMirror
+
+@[expose] public section
 
 set_option maxHeartbeats 2000000
 

@@ -20,11 +20,11 @@
     main row; the other 12 leaves + all coverage obligations stay explicit
     supply slots (the HOL split-lemma port target).
 -/
-import LpU2Asm
-import LpPackedEq
-import Kepler.Text.LP.W6Data.Shard00
-import Kepler.Text.LP.W6Data.Shard00
-import Kepler.Text.LP.W6Data.Shard01
+import Kepler.LP.Legacy.LpU2Asm
+import Kepler.LP.Legacy.LpPackedEq
+import Kepler.LP.W6Data.Shard00
+import Kepler.LP.W6Data.Shard00
+import Kepler.LP.W6Data.Shard01
 import Kepler.LP.M05.T204880136538t0000
 import Kepler.LP.M05.T229367313231t0000
 import Kepler.LP.M05.Packed.PackedD0000

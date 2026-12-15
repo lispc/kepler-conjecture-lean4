@@ -6,7 +6,11 @@ block is ever duplicated in tactics, guaranteeing <10s compilation with zero `wh
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Masters.TM1DagBase
+module
+
+public import Kepler.Nli.Masters.TM1DagBase
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters
 

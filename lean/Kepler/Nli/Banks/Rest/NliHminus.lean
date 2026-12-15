@@ -1,4 +1,8 @@
-import Kepler.Text.PackingAuto21
+module
+
+public import Kepler.Text.Packing.PackingAuto21
+
+@[expose] public section
 
 /-!
 Kepler.NliHminus — W2 lane `nli-unknown-w2`, task W2-0.

@@ -1,7 +1,11 @@
 /-
 Kepler.Text.Packing.Ox3q1h.CellDomain — Modular `OXLZLEZ` / 3q1h cell-cluster layer.
 -/
-import Kepler.Text.Packing.Ox3q1h.WedgePrep
+module
+
+public import Kepler.Text.Packing.Ox3q1h.WedgePrep
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -1227,7 +1231,7 @@ theorem pkLeafRankCriticalEdge (V : Set V3) (hp : Packing V) (hs : saturated V)
 
   have hnot : ¬ ∀ u0 u1 : V3, u0 ≠ u1 → hminus ≤ hl [u0, u1] →
       hl [u0, u1] ≤ hplus →
-      0 ≤ setSum {X | {u0, u1} ∈ edgeX V X ∧ mcellSet V X} fun X =>
+      0 ≤ setSum {X | {u0, u1} ∈ edgeX V X ∧ X ∈ mcellSet V} fun X =>
         gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X :=
     fun h => hcc (CELL_CLUSTER_ESTIMATE_REDUCE V hp hs h)
   push Not at hnot
@@ -1312,10 +1316,10 @@ theorem pkLeafRankCriticalEdge (V : Set V3) (hp : Packing V) (hs : saturated V)
 
   have hgg := LEAF_RANK_GG_SUM V [u0, u1] w0 n f hn1 hp hs hsize hmemV.1 hmemV.2 hnc hr
   have hgg' : ∑ i ∈ Finset.Icc 0 (n - 1), gg_mcell V f u0 u1 i =
-      setSum {X : Set V3 | mcellSet V X ∧ ({u0, u1} : Set V3) ∈ edgeX V X}
+      setSum {X : Set V3 | X ∈ mcellSet V ∧ ({u0, u1} : Set V3) ∈ edgeX V X}
         (fun X => gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X) := hgg
-  have hseteq : {X : Set V3 | mcellSet V X ∧ ({u0, u1} : Set V3) ∈ edgeX V X}
-      = {X : Set V3 | ({u0, u1} : Set V3) ∈ edgeX V X ∧ mcellSet V X} := by
+  have hseteq : {X : Set V3 | X ∈ mcellSet V ∧ ({u0, u1} : Set V3) ∈ edgeX V X}
+      = {X : Set V3 | ({u0, u1} : Set V3) ∈ edgeX V X ∧ X ∈ mcellSet V} := by
     ext X
     exact and_comm
   have hneg2 : ∑ i ∈ Finset.Icc 0 (n - 1), gg_mcell V f u0 u1 i < 0 := by

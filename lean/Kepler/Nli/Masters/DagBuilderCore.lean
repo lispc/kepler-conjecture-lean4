@@ -3,7 +3,11 @@ Kepler.Nli.Masters.DagBuilderCore — Zero-Mathlib Straight-Line DAG Builder for
 Imports ONLY `Kepler.Nli.Engines.LpCompact.FlatCore` (pure `Init`, zero Mathlib).
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.FlatCore
+module
+
+public import Kepler.Nli.Engines.LpCompact.FlatCore
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters
 

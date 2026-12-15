@@ -6,8 +6,12 @@ theorems using linear-term `dag_step_bind` chains (zero exponential `isDefEq` bl
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Masters.TM1DagPoly
-import Kepler.Nli.Masters.TM1DagSec
+module
+
+public import Kepler.Nli.Masters.TM1DagPoly
+public import Kepler.Nli.Masters.TM1DagSec
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters
 

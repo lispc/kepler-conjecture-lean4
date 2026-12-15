@@ -38,7 +38,11 @@ necessary enabler.  This file proves it.
   (`2·hminus ∈ [2.4635, 2.46352]`), `nb17_two_hminus_lt_two_h0`
   (`2·hminus < 2·h0 = 2.52`: no `lmfun` kink inside the bank box).
 -/
-import Kepler.Nli.Banks.Rest.NliBanks7
+module
+
+public import Kepler.Nli.Banks.Rest.NliBanks7
+
+@[expose] public section
 
 set_option maxHeartbeats 2000000
 

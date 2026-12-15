@@ -13,8 +13,12 @@ Proves:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.CoreL2Plus
-import Kepler.Nli.Engines.LpCompact.CoreSound
+module
+
+public import Kepler.Nli.Engines.LpCompact.CoreL2Plus
+public import Kepler.Nli.Engines.LpCompact.CoreSound
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.LpCompact
 

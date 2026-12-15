@@ -15,10 +15,14 @@
   `Classical.choice`, `Quot.sound`) — zero `sorry`, zero `axiom`, zero
   `native_decide`.
 -/
-import Kepler.Statement
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Kepler.Statement
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 open MeasureTheory Metric Set Filter Topology
 open scoped Pointwise
@@ -33,7 +37,7 @@ structure SpherePacking (d : ℕ) where
   separation_pos : 0 < separation := by positivity
   centers_dist : Pairwise (separation ≤ dist · · : centers → centers → Prop)
 
-abbrev SpherePacking.balls {d : ℕ} (S : SpherePacking d) : Set (EuclideanSpace ℝ (Fin d)) :=
+noncomputable abbrev SpherePacking.balls {d : ℕ} (S : SpherePacking d) : Set (EuclideanSpace ℝ (Fin d)) :=
   ⋃ x : S.centers, Metric.ball (x : EuclideanSpace ℝ (Fin d)) (S.separation / 2)
 
 noncomputable def SpherePacking.finiteDensity {d : ℕ} (S : SpherePacking d) (R : ℝ) : ENNReal :=
@@ -474,7 +478,7 @@ noncomputable def fccBrickHi (a b k : ℤ) : Fin 3 → ℝ
 
 /-- Brick `B(a, b, k) = [√2 a, √2 (a+1)) × [√2 b, √2 (b+1)) × [√2 (2k), √2 (2k+2))`
     of volume `4√2` containing a unique canonical FCC center. -/
-def fccBrick (a b k : ℤ) : Set Kepler.Space3 :=
+noncomputable def fccBrick (a b k : ℤ) : Set Kepler.Space3 :=
   (@WithLp.ofLp 2 (Fin 3 → ℝ)) ⁻¹'
     Set.pi Set.univ (fun i : Fin 3 => Set.Ico (fccBrickLo a b k i) (fccBrickHi a b k i))
 
@@ -927,3 +931,5 @@ theorem leanEval_delta_three_eq (hK : CountingKepler) :
   le_antisymm (leanEval_delta_three_le hK) leanEval_delta_three_ge
 
 end Kepler.DensityBridge
+
+end

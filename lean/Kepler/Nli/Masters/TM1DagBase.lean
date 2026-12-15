@@ -11,10 +11,14 @@ Bridges:
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Masters.RestDagSound
-import Kepler.Nli.Masters.TM1DagCore
-import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
-import Kepler.Text.LocalAuto1
+module
+
+public import Kepler.Nli.Masters.RestDagSound
+public import Kepler.Nli.Masters.TM1DagCore
+public import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
+public import Kepler.Text.Local.LocalAuto1
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters
 
@@ -183,8 +187,12 @@ theorem revWF_mkEulerTaumNodes (aDih c0 : OxI.QR) (cy : Fin 6 → OxI.QR) (sig :
         · rw [← List.append_assoc]
           have hblk : revWF (base ++ [mkc (cy ⟨k, ‹k < 6›⟩), mk2 4 k base.length, mk2 2 accIdx (base.length + 1)]).reverse = true := by
             apply hstep_revWF base _ hb
-            intro i hi; simp at hi
-            interval_cases i <;> simp [dagNodeWF, mkc, mk2] <;> omega
+            intro i hi
+            rcases i with _ | _ | _ | i
+            · simp [dagNodeWF, mkc]
+            · simp [dagNodeWF, mk2]; omega
+            · simp [dagNodeWF, mk2]; omega
+            · simp at hi; omega
           have hlen' : (base ++ [mkc (cy ⟨k, ‹k < 6›⟩), mk2 4 k base.length, mk2 2 accIdx (base.length + 1)]).length = base.length + 3 := by simp
           rw [← hlen']
           exact ih (k + 1) (base.length + 2) _ (by omega) (by omega) hblk

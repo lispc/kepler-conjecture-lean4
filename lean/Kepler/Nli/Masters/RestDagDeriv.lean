@@ -3,7 +3,11 @@ Kepler.Nli.Masters.RestDagDeriv — All-6-Axis `HasDerivAt` & `ContinuousOn` for
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Masters.RestDagSoundExt
+module
+
+public import Kepler.Nli.Masters.RestDagSoundExt
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters
 

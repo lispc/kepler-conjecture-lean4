@@ -17,9 +17,13 @@ Features:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Nli.Engines.BernPoly.Core
-import Kepler.Text.SphereKit
-import Kepler.Text.PackingAuto2
+module
+
+public import Kepler.Nli.Engines.BernPoly.Core
+public import Kepler.Text.Trig.SphereKit
+public import Kepler.Text.Packing.PackingAuto2
+
+@[expose] public section
 
 set_option autoImplicit false
 

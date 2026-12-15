@@ -4,7 +4,11 @@ Kepler.Nli.Masters.RestDagSoundExt — Soundness of `mkGamma4Adapter`, `mkGamma3
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Masters.RestDagSound
+module
+
+public import Kepler.Nli.Masters.RestDagSound
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters
 

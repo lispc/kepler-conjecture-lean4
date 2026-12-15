@@ -12,10 +12,14 @@ Unifies the `2^56` flat fixed-point jet evaluators across all NLI families:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.FlatCore
-import Kepler.Nli.Engines.RestCompact.Flat56Core
-import Kepler.Nli.OxCompact.Masters.WingConcavCore
-import Kepler.Nli.Tier1Diet.W64b5b.LpExtCore
+module
+
+public import Kepler.Nli.Engines.LpCompact.FlatCore
+public import Kepler.Nli.Engines.RestCompact.Flat56Core
+public import Kepler.Nli.Certs.OxCompact.Masters.WingConcavCore
+public import Kepler.Nli.Certs.Tier1Diet.W64b5b.LpExtCore
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.FlatJet56
 

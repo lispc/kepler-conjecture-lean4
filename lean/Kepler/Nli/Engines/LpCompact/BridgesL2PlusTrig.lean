@@ -1,5 +1,9 @@
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusBlocks
-import Kepler.Nli.Engines.LpCompact.BridgesDirty
+module
+
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusBlocks
+public import Kepler.Nli.Engines.LpCompact.BridgesDirty
+
+@[expose] public section
 
 /-!
 # LpCompact L2+ Trig DAG Bridges & Existing Adapter L2+ Wrappers

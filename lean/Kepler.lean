@@ -7,18 +7,18 @@ import Kepler.LP.Cert
 import Kepler.LP.W6Align
 import Kepler.LP.W6AlignRoots
 -- Phase 4: 区间算术证书 checker 试点（二进制有理数端点区间 + soundness，内核 decide 检验）
-import Kepler.Interval.Basic
+import Kepler.Nli.Interval.Basic
 -- Phase 4: 除法/倒数（divFloorQ 显式误差，Option 语义）+ 区间 recip/div
-import Kepler.Interval.Div
+import Kepler.Nli.Interval.Div
 -- Phase 4: 证书式平方根（内核只验证 s²≤n<(s+1)²，Int.sqrt 不可内核归约）
-import Kepler.Interval.Sqrt
+import Kepler.Nli.Interval.Sqrt
 -- Phase 4: 中点半径包装（dyadic 中心+半径，与 DInterval 双向换算）
-import Kepler.Interval.Ball
+import Kepler.Nli.Interval.Ball
 -- Phase 4: 超越层（Leibniz 交替级数界 + sin/cos/arctan 的 Taylor dyadic 区间/球，
 -- π-shift 范围缩减）
-import Kepler.Interval.Trans
+import Kepler.Nli.Interval.Trans
 -- Phase 4: 扩节点表达式层（IExpr 的 div/sqrt/trans 节点 + Option 求值 + checkPos soundness）
-import Kepler.Interval.Expr
+import Kepler.Nli.Interval.Expr
 import Kepler.Geom.Azim
 import Kepler.Geom.Aff
 import Kepler.Geom.AzimLemmas
@@ -32,8 +32,8 @@ import Kepler.Geom.WedgeVolume
 import Kepler.Geom.LuneVolume
 -- Phase 5 体积层：HOL VOLUME_SOLID_TRIANGLE（球∩三棱锥 = (Σ dihV - π)r³/3，flyspeck.ml:5883）
 import Kepler.Geom.SolidAngle
-import Kepler.Text.Fan
-import Kepler.Text.TopologyFan
+import Kepler.Text.Fan.Fan
+import Kepler.Text.Fan.TopologyFan
 -- Phase 5: 文字证明移植 —— planarity.hl（Fan 章的平面性部分）
 import Kepler.Text.Fan.GaussBonnet.VectorBridge
 import Kepler.Text.Fan.GaussBonnet.ConvexComponent
@@ -50,11 +50,11 @@ import Kepler.Text.Fan.GaussBonnet.SplitFanDiag
 -- Phase 5: planarity.hl:11111 起加边/DWWUTKW 段（harness 批次 4）
 -- Phase 5: planarity.hl:11439 起 yfan 连通/边界段（harness 批次 5）
 -- Phase 5: Conforming.hl 顶层定义层（conforming_* / N_FAN / f1_fan）
-import Kepler.Text.PolyAuto7
+import Kepler.Text.Fan.PolyAuto7
 -- Phase 4: 分支定界证书树（二分盒树 + covers/bb_sound，叶为内核 decide 的 checkPos）
-import Kepler.Interval.Cert
+import Kepler.Nli.Interval.Cert
 -- Phase 4 G4: 析取目标证书（bb_sound_disj，覆盖 58 条 disj 案例）
-import Kepler.Interval.CertDisj
+import Kepler.Nli.Interval.CertDisj
 import Kepler.Graphs.ListAux
 import Kepler.Graphs.Rotation
 -- Phase 2 (Route B2 StaticPeel): pure-kernel static planar graph classification

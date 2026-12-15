@@ -306,7 +306,7 @@ CLOSED_KC_AZIM_5735 = (
 )
 # Batch A 收官（`lp-batchA-close-w2`，2026-12-09 落库）：LP 4（8519146937 / 3296257235 /
 # 4652969746_1/_2）+ Kc 8（R0_{4,5,6,7}_0、False_{3_0_3,4_0_2,6_0_1}、Tausum501，
-# 经 `Kepler.Nli.Kc.BatchAPBridge`）；编排者亲跑 12 条 axioms 标准三、根面 589 不变。
+# 经 `Kepler.Nli.Certs.Kc.BatchAPBridge`）；编排者亲跑 12 条 axioms 标准三、根面 589 不变。
 CLOSED_LP_BATCHA = (
     "nliLp_8519146937",
     "nliLp_3296257235",

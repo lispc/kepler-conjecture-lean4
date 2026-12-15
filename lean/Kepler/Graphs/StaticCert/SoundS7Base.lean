@@ -7,9 +7,13 @@
   `SoundMirror`, `SoundFastEq`, `TriCert*`, or `QuadCert*`.
   True Standard Three: ZERO `sorry`, ZERO `admit`, ZERO `axiom`, ZERO `native_decide`.
 -/
-import Kepler.Graphs.StaticCert.CheckerS7
-import Kepler.Graphs.StaticCert.SoundFastEq
-import Kepler.Text.Tame.Static.JordanPeel
+module
+
+public import Kepler.Graphs.StaticCert.CheckerS7
+public import Kepler.Graphs.StaticCert.SoundFastEq
+public import Kepler.Graphs.StaticPeel.JordanPeel
+
+@[expose] public section
 
 set_option maxHeartbeats 4000000
 
@@ -45,7 +49,7 @@ theorem list_perm_filter_partition {α : Type*} (p : α → Bool) (l : List α) 
       simp only [List.filter_cons, hp, Bool.not_false, ↓reduceIte, Bool.false_eq_true]
       exact (ih.cons a).trans List.perm_middle.symm
 
-private noncomputable def isPlacedPred (P : PeelState) (φ : ℕ → ℕ) (F : List ℕ) : Bool :=
+noncomputable def isPlacedPred (P : PeelState) (φ : ℕ → ℕ) (F : List ℕ) : Bool :=
   decide (∃ f ∈ P.finals, cong (f.map φ) F)
 
 private noncomputable def placedFaces (P : PeelState) (φ : ℕ → ℕ) (L : fgraph ℕ) : List (List ℕ) :=

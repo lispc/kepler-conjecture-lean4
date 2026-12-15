@@ -15,10 +15,14 @@
   True Standard Three: `[propext, Classical.choice, Quot.sound]`, ZERO `sorry`,
   ZERO `admit`, ZERO `axiom`, ZERO `native_decide`.
 -/
-import Kepler.TextCapstone
-import Kepler.Text.Tame.Static.AllClassification
-import Kepler.Text.Tame.Tight.VertexStarLP
-import Kepler.LP.StaticBridge.S7FilterFgraph
+module
+
+public import Kepler.Text.Capstone
+public import Kepler.Graphs.StaticPeel.AllClassification
+public import Kepler.Graphs.StaticPeel.Tight.VertexStarLP
+public import Kepler.LP.StaticBridge.S7FilterFgraph
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

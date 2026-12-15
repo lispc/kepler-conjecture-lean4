@@ -19,10 +19,14 @@ Mathlib 对应：`EuclideanSpace ℝ (Fin 3)`（= HOL `real^3`）、
 `Collinear ℝ {v,w,w1}`（`collinear {v,w,w1}`）。
 -/
 
-import Mathlib.LinearAlgebra.CrossProduct
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
+module
+
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+
+@[expose] public section
 
 open Classical
 open Complex

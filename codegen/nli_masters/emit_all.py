@@ -63,6 +63,7 @@ def main() -> int:
     )
     ap.add_argument("--write-manifest", action="store_true")
     ap.add_argument("--verify-only", action="store_true")
+    ap.add_argument("--skip-verify", action="store_true")
     args = ap.parse_args()
 
     out_dir = args.out_dir or (args.repo_root / "lean" / "Kepler" / "Nli" / "Masters" / "Shards")
@@ -98,7 +99,7 @@ def main() -> int:
         n = write_manifest(out_dir, args.manifest, "lean/Kepler/Nli/Masters/Shards/")
         print(f"Wrote {args.manifest} ({n} shard files).")
 
-    if args.manifest.is_file():
+    if not args.skip_verify and args.manifest.is_file():
         checked, errs = verify_manifest(out_dir, args.manifest)
         if errs:
             for e in errs:

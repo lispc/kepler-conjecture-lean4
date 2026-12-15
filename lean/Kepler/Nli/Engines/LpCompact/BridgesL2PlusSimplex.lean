@@ -1,4 +1,8 @@
-import Kepler.Nli.Engines.LpCompact.BridgesL2PlusBlocks
+module
+
+public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusBlocks
+
+@[expose] public section
 
 /-!
 # LpCompact L2+ Simplex Concavity DAG Bridge (`7761782916`)

@@ -29,7 +29,11 @@ Soundness & Mathlib/SphereKit bridges live in `CoreSound.lean` and `Bridges.lean
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.OxCompact.Core
+module
+
+public import Kepler.Nli.Engines.OxCompact.Core
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.LpCompact
 

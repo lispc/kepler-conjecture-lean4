@@ -10,12 +10,16 @@ Proves:
 
 Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 `native_decide`.
 -/
-import Kepler.Nli.Masters.TM1DagSound
-import Kepler.Nli.Masters.BoxConcaveBounds
-import Kepler.Nli.Masters.Shards.TM1_3D_P3D_Tree
-import Kepler.Nli.Masters.Shards.TM1_Q5Slope_Tree
-import Kepler.Nli.Masters.Shards.TM1_SecA
-import Kepler.Nli.Kc.TaumMonoBridge
+module
+
+public import Kepler.Nli.Masters.TM1DagSound
+public import Kepler.Nli.Masters.BoxConcaveBounds
+public import Kepler.Nli.Masters.Shards.TM1_3D_P3D_Tree
+public import Kepler.Nli.Masters.Shards.TM1_Q5Slope_Tree
+public import Kepler.Nli.Masters.Shards.TM1_SecA
+public import Kepler.Nli.Certs.Kc.TaumMonoBridge
+
+@[expose] public section
 
 namespace Kepler.Nli.Masters.TM1_BoxB13
 

@@ -9,8 +9,12 @@ Kernel-reflected Bernstein closure of all 4 open `POLY-ONLY` LP NLI debts:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Nli.Engines.BernPoly.Subbox
-import Kepler.Assembly.LpIneqProps
+module
+
+public import Kepler.Nli.Engines.BernPoly.Subbox
+public import Kepler.LP.StaticBridge.LpIneqProps
+
+@[expose] public section
 
 set_option autoImplicit false
 

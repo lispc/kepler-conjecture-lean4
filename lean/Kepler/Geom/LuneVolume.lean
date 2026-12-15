@@ -9,10 +9,14 @@ Kepler.Geom.LuneVolume — HOL Light Flyspeck "lune" 体积结果
 `Kepler.Text.TopologyFan.arcVFan` 同体，HOL `arcV`）展开。
 -/
 
-import Kepler.Geom.WedgeVolume
-import Kepler.Geom.Aff
-import Kepler.Geom.Coplanar
-import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+module
+
+public import Kepler.Geom.WedgeVolume
+public import Kepler.Geom.Aff
+public import Kepler.Geom.Coplanar
+public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+
+@[expose] public section
 
 open Classical
 open Complex

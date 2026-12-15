@@ -14,11 +14,11 @@ renamed `PA18`/`PA20`/`PA21`-suffixed copies.
 Not wired into the library; compile via the worktree overlay:
   LEAN_PATH=.build/lib:<deps> lean lean/scripts/CoImportProbe.lean
 -/
-import Kepler.Text.SphereKit
-import Kepler.Text.PackingAuto18
-import Kepler.Text.PackingAuto20
-import Kepler.Text.PackingAuto21
-import Kepler.Text.IneqClosureDefs
+import Kepler.Text.Trig.SphereKit
+import Kepler.Text.Packing.PackingAuto18
+import Kepler.Text.Packing.PackingAuto20
+import Kepler.Text.Packing.PackingAuto21
+import Kepler.Nli.Kernels.TextBridges.IneqClosureDefs
 
 open Kepler.Text
 

@@ -19,7 +19,11 @@ Soundness (`CornerGuardSound.lean`) connects `checkCornerGuardB` to landed
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.LpCompact.CoreL2Plus
+module
+
+public import Kepler.Nli.Engines.LpCompact.CoreL2Plus
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.RestCompact
 

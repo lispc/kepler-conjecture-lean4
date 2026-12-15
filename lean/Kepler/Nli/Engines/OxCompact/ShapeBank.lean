@@ -14,7 +14,11 @@ Proves ONCE AND FOR ALL:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Nli.Engines.OxCompact.CoreSound
+module
+
+public import Kepler.Nli.Engines.OxCompact.CoreSound
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.OxCompact
 

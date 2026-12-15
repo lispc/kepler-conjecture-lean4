@@ -47,8 +47,12 @@ general route covers it instead).
 No `sorry`, `axiom`, `native_decide`.  Trust class = standard three.
 -/
 
-import Kepler.Text.SphereKit
-import Kepler.Assembly.LpIneqProps
+module
+
+public import Kepler.Text.Trig.SphereKit
+public import Kepler.LP.StaticBridge.LpIneqProps
+
+@[expose] public section
 
 namespace Kepler.Nli8673686234
 

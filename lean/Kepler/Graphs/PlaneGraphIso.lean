@@ -65,12 +65,16 @@ Skipped (not needed downstream; no obstruction expected):
   `List.range F₂.length`; `compat`/`merge` use `==` (`BEq`) for the
   executable equality tests Isabelle writes with `=`.
 -/
-import Kepler.Graphs.RotationLemmas
-import Kepler.Graphs.QuasiOrder
-import Mathlib.Data.List.Rotate
-import Mathlib.Data.Set.Card
-import Mathlib.Data.Set.Function
-import Mathlib.Data.Set.Lattice
+module
+
+public import Kepler.Graphs.RotationLemmas
+public import Kepler.Graphs.QuasiOrder
+public import Mathlib.Data.List.Rotate
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.Set.Function
+public import Mathlib.Data.Set.Lattice
+
+@[expose] public section
 
 namespace Kepler.Graphs
 

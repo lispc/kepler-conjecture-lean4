@@ -3,7 +3,11 @@ Kepler.Text.Packing.Grutoti.CapWedgeVol — Conic-cap / wedge / affine-hull volu
 identities for `GRUTOTI`.
 -/
 
-import Kepler.Text.Packing.Grutoti.RegionCover
+module
+
+public import Kepler.Text.Packing.Grutoti.RegionCover
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 

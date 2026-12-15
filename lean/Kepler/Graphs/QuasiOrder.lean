@@ -12,7 +12,11 @@ the relation implicitly through a `QuasiOrder` hypothesis is not possible, so
 they are only provided at the `iso_fgraph` instance in `PlaneGraphIso.lean`
 (`∈ₛ`, `⊆ₛ`, `=ₛ`), exactly as Isabelle does via `qle_gr` abbreviations.
 -/
-import Mathlib.Data.Set.Defs
+module
+
+public import Mathlib.Data.Set.Defs
+
+@[expose] public section
 
 namespace Kepler.Graphs
 

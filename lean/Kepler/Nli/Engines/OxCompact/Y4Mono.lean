@@ -7,9 +7,13 @@ Built directly on top of `OxCompact.ShapeBank` + zero-Mathlib `OxCompact.Y4MonoC
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
-import Kepler.Nli.Engines.OxCompact.ShapeBank
-import Kepler.Nli.Engines.OxCompact.Y4MonoCore
-import Kepler.Text.Gamma4Deriv6
+module
+
+public import Kepler.Nli.Engines.OxCompact.ShapeBank
+public import Kepler.Nli.Engines.OxCompact.Y4MonoCore
+public import Kepler.Text.Packing.Gamma4.Gamma4Deriv6
+
+@[expose] public section
 
 namespace Kepler.Nli.Engines.OxCompact
 
@@ -2663,11 +2667,11 @@ theorem oxDebt_wing_slab_7orbits (cfg : OxDebtCfg) (root : CBox6) (cut : OxI.QR)
 
 /-! ## 6. Genuine kernel negative controls (`by decide`) -/
 
-private def negRootBox : CBox6 :=
+def negRootBox : CBox6 :=
   ⟨vec6 ⟨252, 99⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨252, 99⟩ ⟨2, 0⟩ ⟨2, 0⟩,
    vec6 ⟨26508, 9999⟩ ⟨246352, 99999⟩ ⟨246352, 99999⟩ ⟨26508, 9999⟩ ⟨246352, 99999⟩ ⟨246352, 99999⟩⟩
 
-private def negCfg : OxDebtCfg :=
+def negCfg : OxDebtCfg :=
   ⟨true, true, vec6 false true true false true true, ⟨126777, 999999⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩⟩
 
 /-- Negative control 1: `checkPlainTree` strictly rejects `.mirror` nodes. -/

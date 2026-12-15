@@ -12,11 +12,15 @@
   Trust: zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`,
   zero direct imports of `LocalAuto2..38`, `LocalConcl`, `ScsV39`.
 -/
-import Kepler.Text.Local.PentHexDirect.Analytic1A
-import Kepler.Text.Local.PentHexDirect.Analytic1B
-import Kepler.Text.Local.PentHexDirect.Analytic5T1
-import Kepler.Text.Local.PentHexDirect.VarPoly5
-import Kepler.Text.Local.PentHexDirect.TaumMono5
+module
+
+public import Kepler.Text.Local.PentHexDirect.Analytic1A
+public import Kepler.Text.Local.PentHexDirect.Analytic1B
+public import Kepler.Text.Local.PentHexDirect.Analytic5T1
+public import Kepler.Text.Local.PentHexDirect.VarPoly5
+public import Kepler.Text.Local.PentHexDirect.TaumMono5
+
+@[expose] public section
 
 namespace Kepler.Text.Local.PentHexDirect
 

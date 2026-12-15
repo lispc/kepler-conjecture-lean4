@@ -15,8 +15,12 @@ Kepler.Geom.Aff — 仿射半空间词汇（flyspeck 几何章，Lean 移植）
 无限情形 `Affsign` 直接为 False（HOL 为废值，理论不触及）。
 -/
 
-import Kepler.Geom.Azim
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Kepler.Geom.Azim
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 open Classical
 

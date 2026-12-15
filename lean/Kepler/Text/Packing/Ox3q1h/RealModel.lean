@@ -1,7 +1,11 @@
 /-
 Kepler.Text.Packing.Ox3q1h.RealModel — Modular `OXLZLEZ` / 3q1h cell-cluster layer.
 -/
-import Kepler.Text.Packing.Ox3q1h.ZtgSpine
+module
+
+public import Kepler.Text.Packing.Ox3q1h.ZtgSpine
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -372,19 +376,19 @@ theorem real_model_008 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
     (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f)
     (hno4 : ¬ cc_4 V u0 u1 f i) :
-    setSum {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+    setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
         X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
         X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]}
         (fun X => 0.008 * dihX V X (u0, u1)) ≤
-      setSum {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+      setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
         X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
         X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]}
         (fun X => gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X) := by
-  have hfinS : ({X : Set V3 | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+  have hfinS : ({X : Set V3 | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
       X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} : Set (Set V3)).Finite :=
     Set.Finite.subset (FINITE_EDGE_X2 V {u0, u1} u0 u1 hp hs rfl)
       (fun z hz => ⟨hz.1, hz.2.1⟩)
-  have hfinR : ({X : Set V3 | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+  have hfinR : ({X : Set V3 | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
       X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
       X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]} :
       Set (Set V3)).Finite :=
@@ -447,7 +451,7 @@ theorem real_model_cell23 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3
           (ccCell V [u0, u1, f i]) +
       (fun X => gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X)
           (ccCell V [u1, u0, f (i + 1)]) +
-      setSum {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+      setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
           X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
           X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]}
         (fun X => gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X) := by
@@ -457,15 +461,15 @@ theorem real_model_cell23 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3
       hnl hn hp hs hsize h0 h1 hper hno4 hnc hcey hr
 
   have hRnn : 0 ≤
-      setSum {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+      setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
           X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
           X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]}
         (fun X => gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X) := by
-    have hfinS : ({X : Set V3 | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+    have hfinS : ({X : Set V3 | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
         X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} : Set (Set V3)).Finite :=
       Set.Finite.subset (FINITE_EDGE_X2 V {u0, u1} u0 u1 hp hs rfl)
         (fun z hz => ⟨hz.1, hz.2.1⟩)
-    have hfinR : ({X : Set V3 | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+    have hfinR : ({X : Set V3 | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
         X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
         X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]} :
         Set (Set V3)).Finite :=
@@ -562,20 +566,20 @@ theorem real_model_cell23_008 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ �
   have h008 := real_model_008 V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper
     hnc hcey hr hno4
 
-  have hfinS : ({X : Set V3 | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+  have hfinS : ({X : Set V3 | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
       X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} : Set (Set V3)).Finite :=
     Set.Finite.subset (FINITE_EDGE_X2 V {u0, u1} u0 u1 hp hs rfl)
       (fun z hz => ⟨hz.1, hz.2.1⟩)
-  have hfinR : ({X : Set V3 | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+  have hfinR : ({X : Set V3 | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
       X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
       X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]} :
       Set (Set V3)).Finite :=
     Set.Finite.subset hfinS (fun z hz => ⟨hz.1, hz.2.1, hz.2.2.1⟩)
-  have hlin : setSum {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+  have hlin : setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
         X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
         X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]}
         (fun X => 0.008 * dihX V X (u0, u1)) =
-      0.008 * setSum {X | mcellSet V X ∧ {u0, u1} ∈ edgeX V X ∧
+      0.008 * setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
         X ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧
         X ≠ ccCell V [u0, u1, f i] ∧ X ≠ ccCell V [u1, u0, f (i + 1)]}
         (fun X => dihX V X (u0, u1)) := by

@@ -11,9 +11,13 @@ consumed by `LocalAuto16`, `LocalAuto22`, `LocalAuto34`, and `XivphksKit`:
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
-import Kepler.Geom.Aff
-import Kepler.Geom.AzimLemmas
-import Kepler.Geom.LuneVolume
+module
+
+public import Kepler.Geom.Aff
+public import Kepler.Geom.AzimLemmas
+public import Kepler.Geom.LuneVolume
+
+@[expose] public section
 
 namespace Kepler.Text
 

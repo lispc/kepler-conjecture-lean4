@@ -1,7 +1,11 @@
 /-
 Kepler.Text.Packing.Ox3q1h.OxMerge — Modular `OXLZLEZ` / 3q1h cell-cluster layer.
 -/
-import Kepler.Text.Packing.Ox3q1h.CellDomain
+module
+
+public import Kepler.Text.Packing.Ox3q1h.CellDomain
+
+@[expose] public section
 
 set_option maxHeartbeats 5000000
 
@@ -577,7 +581,7 @@ theorem mcell3_dihXb_dih_y (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V
     simp
   have hed : ({u0, u1} : Set V3) ∈ edgeX V (ccCell V [u1, u0, f (i + 1)]) :=
     ⟨u0, u1, rfl, hu0V, hu1V, hu0ne⟩
-  have hms : mcellSet V (ccCell V [u1, u0, f (i + 1)]) := CC_CELL_IN_MCELL_SET hs hp hleafB
+  have hms : ccCell V [u1, u0, f (i + 1)] ∈ mcellSet V := CC_CELL_IN_MCELL_SET hs hp hleafB
   have dSymm := DIHX_SYM V (ccCell V [u1, u0, f (i + 1)]) u0 u1 hp hs hms hed
   have hres := gammaX_gamma3f (V := V) (X := ccCell V [u1, u0, f (i + 1)])
     (ul := ccUh V [u1, u0, f (i + 1)])
