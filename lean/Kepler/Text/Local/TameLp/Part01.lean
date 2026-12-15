@@ -10,13 +10,14 @@ public import Kepler.Text.Fan.Fan
 public import Kepler.Graphs.GoodList.GoodListDefs
 public import Kepler.Text.Fan.TopologyFan
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Local.LocalAuto2
+public import Kepler.Text.Local.LocalFan.Localization
 public import Kepler.Text.Fan.AzimBridge
 public import Kepler.Text.Local.LpMainEstimate
 public import Kepler.Geom.AzimLemmas
 public import Kepler.Text.Fan.GaussBonnet.ConformingBridge
 public import Kepler.Text.Fan.ContraFan
 public import Kepler.Geom.LuneVolume
+public import Mathlib.Analysis.Convex.Deriv
 
 @[expose] public section
 
@@ -34,7 +35,7 @@ over the canonical `instDecidableEqProd` instance. -/
 /-- HOL `hypermap_of_fan (vec 0, V, E)` (`fan_defs.hl`/`fan.hl`), specialized
 at origin `0`. Definitionally equal to `hypermapOfFan 0 V E hfan`. -/
 noncomputable def hypermapOfFanTl (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E) :
-    Hypermap (V3 × V3) :=
+    @Hypermap (V3 × V3) dartDecEq2 :=
   hypermapOfFan 0 V E hfan
 
 /-! ### 0b. Field projection equalities for `hypermapOfFanTl` -/

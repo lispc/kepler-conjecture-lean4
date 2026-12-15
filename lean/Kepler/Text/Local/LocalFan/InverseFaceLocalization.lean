@@ -1,64 +1,19 @@
-/-
-Kepler.Text.LocalAuto10 — port of Flyspeck `local/LVDUCXU.hl` (module
-`Lvducxu`, Nguyen Quang Truong, 2010-05-09; 2311 lines, 0 definitions + 50
-theorem bindings): the "localization preserves the face structure" chapter.
-Its headline `LVDUCXU` feeds the second lemma of the Local Fan chapter:
-under a local fan at the origin, passing from `(V,E)` to the localized
-`(v_prime V FF, e_prime E FF)` preserves faces (`LOCALIZE_PRESERVE_FACE`),
-the fan quantities (`azim_in_fan`, `wedge_in_fan_ge/gt`), and — for faces of
-cardinality `> 2` with a simple localized hypermap — yields a local fan.
-
-Encoding notes (per Kepler/Text/Polytope.lean conventions):
-- HOL `real^3` ↔ `V3`; `vec 0` ↔ `(0 : V3)`; darts are `V3 × V3`;
-  `ITER n f` ↔ `f^[n]`; `POWER n f` collapses likewise.
-- The upstream `_p3` kit of Kepler.Text.LocalAuto3 (source `WRGCVDR.hl`, the
-  direct predecessor `flyspeck_needs`ed by this file) is IMPORTED, not
-  copied: `dartsOfHyp_p3`, `eeOfHyp_p3`, `nnOfHyp_p3`, `ffOfHyp_p3`,
-  `EE_p3`, `ordPairs_p3`, `selfPairs_p3`, `azimCycle_p3`, `ivsAzimCycle_p3`,
-  `vPrime_p3`, `ePrime_p3`, `hasOrders_p3`, `cyclicOn_p3`, `dih2k_p3`,
-  `orbitF_p3`, `permutesF_p3`, `localFan_p3`, `azimInFan_p3`,
-  `wedgeInFanGe_p3`, `wedgeInFanGt_p3` and the theorem layer on top.
-- `hypermap (HYP (x,V,E))` (the 4-tuple constructor) is ABSORBED by the
-  proof-carrying `Hypermap` structure exactly as in LocalAuto2/3: theorems
-  are stated over a carrier `HS : Hypermap (V3 × V3)` satisfying the local
-  predicate `IsHypOn_p10 x V E HS` (dart set + e/n/f maps equal the `HYP`
-  components — the `IsHyp_p2` pattern). Existence of such a carrier under
-  `FAN` is `LocalAuto3.HYP_LEMMA`/`ELMS_OF_HYPERMAP_HYP`; `dart (hypermap …)`
-  in a hypothesis becomes `dartsOfHyp_p3 E V` via `FAN_DART_DARTS` below.
-- HOL `BIJ f S T` ↦ `BIJ_p10 f S T` (InjOn + surjection onto T); HOL `CARD`
-  ↦ `Set.ncard` (junk `∞ ↦ 0` matches only on finite sets; faces of local
-  fans are finite), `dih2k H (CARD FF)` ↦ `dih2k_p3 _ (Set.ncard FF)`
-  following the `localFan_p3` convention; `inverse (face_map H)` on the
-  `Equiv.Perm` maps ↦ `.symm` (`⁻¹` is definitionally `symm`); `permutes`
-  on the structure maps ↦ `PermutesOn` (fields), on plain functions ↦
-  `permutesF_p3`.
-- Shadowed HOL re-bindings of the same name are merged into one Lean
-  theorem: `PROPERTIES_OF_IVS_AZIM_CYCLE2` (source lines 29 alias + 142
-  proved version), `EE_FST_Y_EQ_SET_SET_SNDY` (lines 956 = 1041), and
-  `EDGE_MAP_RESO_INVERSE` (lines 1772 + 1776 conjunction). The two distinct
-  statements of `FAN_FACE_IMP_IVS_F_IN_F` (lines 500 with, 533 without, the
-  dart-membership hypothesis) are kept apart as `FAN_FACE_IMP_IVS_F_IN_F`
-  and `FAN_FACE_IMP_IVS_F_IN_F_DART`. The line-1036 re-binding
-  `W_SUBSET_SINGLETON_IMP_IDE` coincides with the importable
-  `LocalAuto3.W_SUBSET_SINGLETON_IMP_IDE` and is NOT redeclared. Tactic
-  bindings (`ENF_RULE`, `MP_TAC2`, `TR_ENF_TAC`, the local `ge`) have no
-  Lean counterpart; `ENF_RULE`'s two instances are inlined into
-  `EDGE_MAP_RESO_INVERSE`, `TR_ENF_TAC`'s content into `ENF_IMAGE_ITSELF`.
-- All 12 originally unproved giant proofs of the DISCHARGES registry are
-  now discharged; the mechanical/forwarding layer remains alongside them.
-
-DISCHARGES: complete (the LVDUCXU contract registry is fully proved; no
-unfinished proof remains in this file).
--/
-
 module
 
-public import Kepler.Text.Local.LocalAuto3
+public import Kepler.Text.Local.LocalFan.WrgcvdrCizmrrh
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Text.Fan.Fan
-public import Mathlib
 
 @[expose] public section
+
+/-!
+# Inverse Face Localization (`LVDUCXU.hl`)
+
+Port of Flyspeck `local/LVDUCXU.hl` (module `Lvducxu`):
+* Set-composition, dart-set, and `azim_cycle` cyclicity lemmas under localization.
+* Face preservation, `azim_in_fan` / `wedge_in_fan` transport, and `dih2k` preservation
+  for the localized fan hypermap, culminating in `LVDUCXU`.
+-/
 
 set_option maxHeartbeats 5000000
 

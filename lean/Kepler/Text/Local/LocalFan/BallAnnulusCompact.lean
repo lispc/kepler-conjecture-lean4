@@ -1,59 +1,28 @@
-/-
-Port of the HOL Light Flyspeck file `scripts/local/dih2k.hl`
-(module `Dih2k_hypermap`, Local Fan chapter, Hoang Le Truong 2010;
-15 definitions + 95 theorems: the `ball_annulus` / `dih2k` kit).
-
-Encoding (HOL → Lean):
-- HOL `real^N^M` (m×n real matrix, 1-based `row i v`) ↦
-  `FinMat m n = Fin m → Fin n → ℝ` (0-based; `row i v` ↦ `v i`).
-- HOL `(A,B)finite_product` with `dimindex = dimindex(:A) * dimindex(:B)`
-  ↦ `FinVec m n = Fin (m * n) → ℝ` (no new type needed;
-  `finite_product_tybij` ↦ `finProdEquiv` below).
-- `matvec`/`vecmat`/`vecmats` are the 0-based analogues of the HOL
-  1-based `DIV`/`MOD` flattening; the tybij laws
-  `VECMATS_MATVEC_ID`/`MATVEC_VECMATS_ID` hold by plain arithmetic.
-- HOL `norm`/`dot` (Euclidean) ↦ `nrm`/`dotp` below (Mathlib's Pi norm
-  on `Fin k → ℝ` is the sup norm, so explicit Euclidean defs are used).
-- HOL `real^3` ↦ `V3` (Kepler.Geom); rows of `real^3^M` ↦ `Fin m → V3`.
-  `ball_annulus` ↦ `ballAnnulus`, `h0`/`sol0` ↦ `h0`/`Fan.sol0`.
-- HOL `angle a b c = acs((a-b)·(c-b)/(|a-b||c-b|))` ↦ `angle_p4`.
-- External Flyspeck defs used by the hypermap section but not yet ported
-  get private `_p4` copies with `NEEDS` markers (merge note: replace by
-  imports once owned; precedent Kepler/Text/PackingAuto4.lean).
-  `_p4` copies: `azimCycle_p4`, `ivsAzimCycle_p4`, `EE_p4`, `ordPairs_p4`,
-  `selfPairs_p4`, `dartsOfHyp_p4`, `eeOfHyp_p4`, `nnOfHyp_p4`,
-  `ffOfHyp_p4`, `hyp_p4`, `face_p4`, `hasOrders_p4`, `dih2k_p4`,
-  `localFan_p4`, `convexLocalFan_p4`, `azimInFan_p4`, `wedgeGe_p4`,
-  `wedgeInFanGe_p4`.
-- Section F (hypermap of the fan) statements are ported verbatim; their
-  proofs are `sorry` (giants), except a few mechanical ones.
-- FILL LEDGER (proof-fill worker, this wave): the two sorried `_p4`
-  definitions were discharged (48 -> 46 sorries), then a second wave filled
-  the 6 mechanical Section-F SY lemmas (DART_FAN_SY, DART_FAN_SY1,
-  EQ_EDGE_E_SY, EQ_EDGE_E_SY1, SET_OF_EDGE_CARD_EQ2, F_SY_INTER_IMAGE_NN_EMPTY;
-  46 -> 40 sorries). Remaining 40 = the 5 ball-annulus geometry lemmas (3
-  affine-intersection lemmas need the AFF_GT_1_2/AFF_GE_1_1/AFF_GE_2_1
-  explicit forms from Planarity.lean — not imported here to keep the
-  LA15/LA36 downstream closure unchanged; see their NEEDS notes) + the 35
-  azim-cycle/hypermap Section-F giants (no proved blocker in the current
-  tree; they need a fan-level azimCycle/sigmaFan bridge).
-  Filled: azimCycle_p4 (verbatim body copy of LocalAuto3.azimCycle_p3 —
-  needs `projection`, hence the new `import Kepler.Text.PackingAuto5`);
-  hyp_p4 (dite on `FAN x V E`: `hypermapOfFan` (Fan.lean) under the fan,
-  a junk empty-dart hypermap otherwise — every downstream Section-F
-  statement carries the FAN hypothesis and only constrains edge darts, on
-  which `hypermapOfFan`'s maps agree with the `_p4` of-hyp maps).
--/
-
 module
 
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Text.Packing.PackingAuto2
 public import Kepler.Text.Packing.PackingAuto5
 public import Kepler.Text.Fan.Fan
-public import Mathlib
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
 @[expose] public section
+
+/-!
+# Ball-Annulus Compactness and Dihedral Fan Hypermaps (`dih2k.hl`)
+
+Port of Flyspeck `local/dih2k.hl` (module `Dih2k_hypermap`, Local Fan chapter):
+* Finite-product matrix/vector flattening (`FinMat`, `FinVec`, `finProdEquiv`,
+  `matvec`, `vecmat`, `vecmats`) and Euclidean row norm/dot products.
+* `ballAnnulus` compactness, boundedness, and non-parallelism bounds.
+* Continuity and limit lemmas for dihedral/azimuthal maps.
+* Hypermap-of-fan (`hyp_p4`, `dih2k_p4`, `localFan_p4`) dart and edge-set lemmas.
+-/
 
 set_option maxHeartbeats 5000000
 

@@ -1,78 +1,3 @@
-/-
-Kepler.Text.LocalAuto2 — Local Fan chapter: the localization block.
-
-HOL sources (persistent copies under `lean/scripts/local/`):
-- `localization.hl` (1595 ln, 40 defs + 43 theorems): odds and ends from the
-  first part of the Local Fan chapter — the `local_fan` family, the HYP
-  hypermap kit (`darts/ee/nn/ff_of_hyp`), wedge/azim-in-fan vocabulary,
-  `v_prime`/`e_prime`, the slice kit (`slicev/slicee/slicef`), `sol_local`/
-  `tau_fun`/`tauVEF`, and the ear constants.
-- `LDURDPN.hl` (126 ln): `SUBSET_P_HULL`, `IN_HULL_INSERT`,
-  `VECTOR_SCALE_CHANGE`, `AFF_CONV0_IN_AFF_LT`, `LDURDPN` (azim = pi iff
-  coplanar and the open cone meets the affine hull).
-- `LFJCIXP.hl` (64 ln): the `delta`/ball-annulus diameter bound `LFJCIXP`.
-
-Encoding notes.
-- HOL `real^3` ↔ `V3` (Kepler.Geom); `vec 0` ↔ `0`; darts are `V3 × V3`.
-- HOL `ITER i f` ↔ `f^[i]` (`Function.iterate`); `orbit_map` on a plain
-  function ↦ `orbitF_p2` (the `Equiv.Perm` version is `Kepler.Text.orbitMap`).
-- **`local_fan` (localization.hl:66) is the chapter's central structure.**
-  HOL builds `hypermap (HYP (vec 0, V, E))` by applying the 4-tuple
-  constructor; our `Hypermap` is a proof-carrying structure (Finset of darts
-  plus `Equiv.Perm`s), so the constructor application is rendered
-  *existentially*: `localFan_p2` quantifies over the `Hypermap` whose dart
-  set and e/n/f maps are *equal to the components of* `HYP_p2 0 V E`
-  (predicate `IsHyp_p2`), then states `FAN 0 V E`, the face-generation
-  clause, and `dih2k H (CARD FF)` verbatim. Same rendering as the reviewed
-  `localFan_p3` encoding.
-- `rho_node1` is defined TWICE in localization.hl (lines 72 and 115); the
-  later definition overrides the former, so `rhoNode1_p2` ports the line-115
-  version (`FF : real^3#real^3 -> bool`, `(v,w) IN FF`). `rho_fun` and
-  `tau_fun` are likewise re-defined (identically) later in the file.
-- HOL `CARD s` ↔ `Set.ncard` (the `CARD s > 1` finiteness side condition is
-  absorbed by the `ncard`-of-infinite-set-is-0 convention).
-- HOL `sum S f` over a set ↔ `Kepler.Text.setSum` (junk value 0 on infinite
-  sets), the PackingAuto2 convention. Note `&(CARD f - 2)` in `tau_fun` is a
-  cast of *truncated* natural subtraction, while `&2 - &(CARD f)` in
-  `tauVEF` is genuine real subtraction — both ported verbatim.
-- `hypermap (HYP (vec 0, V, E))` as a *hypothesis* of later theorems (e.g.
-  `COMPATIBLE_BW_TWO_LEMMAS2_ALT`) ↦ `IsHyp_p2 0 V E HS`. HOL `graph` ↦ the
-  importable `Kepler.Text.Fan.Graph`; `fan1/fan2/fan6` likewise imported.
-- Parallel lanes own the unsuffixed versions of these declarations
-  (`LocalFan`, `azimInFan`, `rhoFun`, `rho`, `cstab`, `azimCycle`, ... in
-  LocalAuto1/LocalAnchors and the `_p3`/`_p4` copies in LocalAuto3/4);
-  everything here is the `_p2` copy of this lane with `NEEDS` merge markers.
-  Do NOT import the parallel lanes from here.
-- LDURDPN/LFJCIXP-specific vocabulary: `conv0` ↦ `conv0_p2` (affsign sgn_gt
-  at the empty base), `plane` ↦ `plane_p2`, `P hull` ↦ `convexHull ℝ`,
-  `delta` (collect_geom) ↦ the importable `deltaX` (same Cayley–Menger
-  determinant; the historic hub spelling `deltaXf` was renamed away in the
-  atn2-merge wave 3), `packing` ↦ `Kepler.Packing`, `ball_annulus` ↦
-  `Kepler.Text.ballAnnulus`, `sol_y` ↦ `Kepler.Text.solY`.
-- DEDUP (atn2-merge wave 3): the sphere.hl numeric kit this file consumes
-  (`atn2`, `deltaX`, `dihXf`, `dihY`, `solY`, `const1`, …) is single-sourced
-  in `Kepler.Text.SphereKit` (reached transitively via `PackingAuto20`);
-  the hub's `atn2` clash is gone and `LocalAuto1` + `LocalAuto2` are
-  co-importable again (dual-import probe verified 2026-09-18). The
-  localization/dih2k kit (`azimCycle_p2`, `EE_p2`, `rhoNode1_p2`, …,
-  `dih2k_p2`) STAYS here: `SphereKit` defers it until a rendering bridge
-  exists (plan §6).
-- WRGCVDR_BIJ wave (2026-10-08): `WRGCVDR_BIJ` (localization.hl:356) is
-  closed by direct construction — the proved `LocalAuto3` bij kit mirrored
-  as the private `p2_*` block before the giants section (same-`fst` ⟹ same
-  node orbit ⟹ same face orbit ⟹ `Simple`); this adds the acyclic import
-  `Kepler.Text.TopologyFan` (`orbit_eq_setOfEdge`; depends only on `Fan`,
-  downstream interfaces unchanged) and fills `AZIM_CYCLE_EQ_SIGMA_FAN_ALT`
-  via `p2_AZIM_CYCLE_EQ_SIGMA_FAN` + `EE_elim`.
-- WRGCVDR orbit wave (2026-10-08): `WRGCVDR_ORBIT` (localization.hl:365, the
-  orbit half of HOL `WRGCVDR` WRGCVDR.hl:2622) is closed on top of
-  `WRGCVDR_BIJ` — `lemma_face_identity` ↦ `orbitMap_eq_of_mem` gives the
-  common face orbit, `ff_of_hyp` on darts + FST-determinacy gives the
-  `face_map ↔ hro POWER n` correspondence, and both set inclusions read off
-  darts (`p2_IN_DARTS_HYP_IMP_FST_SND_IN_V`); unlocks the LA5
-  `LOCAL_FAN_ORBIT_MAP_V` blocking chain.
--/
-
 module
 
 public import Kepler.Text.Fan.Polytope
@@ -82,9 +7,19 @@ public import Kepler.Text.Packing.PackingAuto2
 public import Kepler.Text.Packing.PackingAuto3
 public import Kepler.Text.Packing.PackingAuto5
 public import Kepler.Text.Packing.PackingAuto20
-public import Mathlib
 
 @[expose] public section
+
+/-!
+# Local Fan Localization (`localization.hl`, `LDURDPN.hl`, `LFJCIXP.hl`)
+
+Port of Flyspeck `local/localization.hl`, `local/LDURDPN.hl`, and `local/LFJCIXP.hl`:
+* The `HYP` hypermap kit (`dartsOfHyp_p2`, `eeOfHyp_p2`, `nnOfHyp_p2`, `ffOfHyp_p2`,
+  `IsHyp_p2`) and the `localFan_p2` structure.
+* `rhoNode1_p2`, wedges, `azimInFan_p2`, `vPrime_p2`/`ePrime_p2`, slice kit,
+  `solLocal_p2`, `tauFun_p2`, `tauVEF_p2`, and `rhoFun_p2`.
+* `WRGCVDR_BIJ`, `WRGCVDR_ORBIT`, `LDURDPN`, and `LFJCIXP`.
+-/
 
 set_option maxHeartbeats 5000000
 

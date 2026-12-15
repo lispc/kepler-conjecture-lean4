@@ -53,8 +53,6 @@ GRANDFATHERED_OVER_2000_LOC: frozenset[str] = frozenset({
     "lean/Kepler/Text/Hypermap/Part01.lean",
     "lean/Kepler/LP/GeoCore/LpModelSatXM2d3.lean",
     "lean/Kepler/Text/Local/LocalAuto1.lean",
-    "lean/Kepler/Text/Local/LocalAuto3.lean",
-    "lean/Kepler/Text/Local/LocalAuto5.lean",
     "lean/Kepler/Text/Packing/QzyzmjcKizhltl.lean",
     "lean/Kepler/Text/Packing/PackingAuto10.lean",
     "lean/Kepler/Text/Packing/PackingAuto12.lean",

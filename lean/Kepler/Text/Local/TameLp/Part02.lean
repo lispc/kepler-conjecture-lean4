@@ -10,7 +10,7 @@ public import Kepler.Text.Fan.Fan
 public import Kepler.Graphs.GoodList.GoodListDefs
 public import Kepler.Text.Fan.TopologyFan
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Local.LocalAuto2
+public import Kepler.Text.Local.LocalFan.Localization
 public import Kepler.Text.Local.LpMainEstimate
 public import Kepler.Geom.AzimLemmas
 public import Kepler.Text.Fan.GaussBonnet.ConformingBridge
