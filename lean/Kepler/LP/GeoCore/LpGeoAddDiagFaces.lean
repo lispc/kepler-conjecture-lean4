@@ -155,6 +155,5 @@ theorem faces_addDiag {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
       · rw [h2]; exact hG_mem
       · exact hf
 
-#print axioms faces_addDiag
 
 end Kepler.Text.LP.GeoCore.SplitFan

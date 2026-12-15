@@ -647,13 +647,5 @@ theorem mSatRX_ineq118_supply (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
     have h2 : b = d.1 := congrArg Prod.snd hq1
     rw [h1, h2]; exact hy4fdist
 
-#print axioms y4pFan_le_4h0
-#print axioms y4pFan_hi
-#print axioms tauqCrossSplitOf
-#print axioms ineq119TauVEF
-#print axioms ineq120TauVEF
-#print axioms mSatRX_ineq118_supply
-#print axioms mSatRX_ineq119_supply
-#print axioms mSatRX_ineq120_supply
 
 end Kepler.Text.LP.GeoCore.Quad

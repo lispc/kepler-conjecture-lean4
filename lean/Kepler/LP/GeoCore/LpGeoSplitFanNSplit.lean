@@ -169,7 +169,6 @@ theorem n_split_fan_face {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     unfold sigmaFan
     rw [hsoe]
 
-#print axioms n_split_fan_face
 
 /-! ## §2 `n_split_fan_face_eq1/eq2` (HOL add_triangle:980/994) -/
 
@@ -277,7 +276,5 @@ theorem n_split_fan_face_eq2 {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
       simpa [splitFanFace_snd] using this
     rw [hE]
 
-#print axioms n_split_fan_face_eq1
-#print axioms n_split_fan_face_eq2
 
 end Kepler.Text.LP.GeoCore.SplitFan

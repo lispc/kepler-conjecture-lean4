@@ -12,7 +12,7 @@
 -/
 module
 
-public import Kepler.LP.Legacy.LpTermBBound
+public import Kepler.LP.Farkas.TermBound
 public import Kepler.LP.GeoCore.LpRealEmitBridge
 
 @[expose] public section
@@ -164,7 +164,5 @@ theorem TermBound.sound_real (T : TermB) (tb : TermBound T)
     (fun e he => rowValidOfReal T.g T.p hp e.1 e.2 P hpos (hpre e he))
     hcols hln hmain
 
-#print axioms TermBound.sound_of_rowSat
-#print axioms TermBound.sound_real
 
 end Kepler.Text.LP.GeoCore.TermReal

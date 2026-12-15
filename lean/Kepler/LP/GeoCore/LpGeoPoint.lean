@@ -24,7 +24,7 @@
 module
 
 public import Kepler.LP.GeoCore.LpIsoBridge
-public import Kepler.LP.Legacy.LpFamIdx
+public import Kepler.LP.Model.FamIndex
 
 @[expose] public section
 
@@ -398,16 +398,5 @@ theorem mainSatX_of_contravening {V : Set V3} {hfan : FAN 0 V (Kepler.Assembly.E
 
 /-! ## §6 Axiom probes -/
 
-#print axioms azimDart_nonneg
-#print axioms lmfun_nonneg
-#print axioms nonnegX_lpGeoPoint
-#print axioms lsumR_map_toFinset
-#print axioms mem_elements
-#print axioms nodup_elements
-#print axioms bijOn_toFinset_transport
-#print axioms lsumR_bijOn
-#print axioms sum_elements_bijOn
-#print axioms lnSumX_geo_eq_scriptL
-#print axioms mainSatX_of_contravening
 
 end Kepler.Text.LP.GeoCore.Point

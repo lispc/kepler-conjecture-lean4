@@ -260,7 +260,6 @@ theorem inv_n_split_fan_face {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
             (nFanPairExt 0 V E d) := (Function.leftInverse_invFun hinj0 d).symm
       _ = Function.invFun (nFanPairExt 0 V E) d := by rw [hτ0]
 
-#print axioms inv_n_split_fan_face
 
 /-! ## §2 `f_split_fan_face` (HOL add_triangle:1015) -/
 
@@ -383,6 +382,5 @@ theorem f_split_fan_face {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
       rw [show d = (d.1, d.2) from rfl, hsnd, hfst])
   exact hinvgen
 
-#print axioms f_split_fan_face
 
 end Kepler.Text.LP.GeoCore.SplitFan

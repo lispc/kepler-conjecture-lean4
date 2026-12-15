@@ -445,19 +445,5 @@ theorem hcert2_implies_refutation {L : fgraph ℕ}
   obtain ⟨t, bc, cg, ht⟩ := h L hL
   exact fun P hP hM hMn => treeWalkR2 bc cg ht P hP hM hMn
 
-#print axioms famGuard2Var_root_true
-#print axioms famGuard2Var_ineq119_true
-#print axioms famGuard2Var_ineq120_true
-#print axioms famGuard2Var_ineq119_box
-#print axioms famGuard2Var_ineq120_box
-#print axioms modelSatR2Var_false_of_true
-#print axioms ModelSatR2.hpre
-#print axioms ModelSatR2.toRowSatXR
-#print axioms mSatRX_y8hi_bound
-#print axioms mSatRX_y9hi_bound
-#print axioms dartStd4Box_hi89_of_modelSatR2
-#print axioms treeWalkR2
-#print axioms lpGraphCertifiedR2_of_treeOKR2
-#print axioms hcert2_implies_refutation
 
 end Kepler.Text.LP.GeoCore.ModelR2

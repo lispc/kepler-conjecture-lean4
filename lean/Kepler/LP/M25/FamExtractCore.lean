@@ -66,9 +66,5 @@ theorem y4pFan_face_diag (ctx : LpGeoCtx) {a b z : ℕ}
   rw [y4pFan_eq_dist_prevDart ctx hab, hprev]
   simp only [ctx.hgdec]
 
-#print axioms fFanPairExt_eq_g_nextDart
-#print axioms y4pFan_eq_dist_prevDart
-#print axioms fFanPairExt_face_step
-#print axioms y4pFan_face_diag
 
 end Kepler.Text.LP.M25.FamExtractCore

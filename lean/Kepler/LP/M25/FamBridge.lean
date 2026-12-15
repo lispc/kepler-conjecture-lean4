@@ -141,9 +141,5 @@ theorem mSatRX_tau5h_of_faceData (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
   mSatRX_tau5h_of_diags ctx hE hmain hi
     (hnonedge5_of_faceData hverts hedges hd1 hd2 hd3 hd4 hd5 hM1 hM2 hM3 hM4 hM5)
 
-#print axioms hnonedge4_of_faceData
-#print axioms hnonedge5_of_faceData
-#print axioms mSatRX_ineq118_of_faceData
-#print axioms mSatRX_tau5h_of_faceData
 
 end Kepler.Text.LP.M25.FamBridge

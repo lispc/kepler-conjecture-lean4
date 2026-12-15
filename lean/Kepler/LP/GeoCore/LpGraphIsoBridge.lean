@@ -390,13 +390,5 @@ theorem g_dk_mem_dartsK (ctx : LpGeoCtx) {k i : Nat}
 
 end LpGeoCtx
 
-#print axioms graphData_nextDart_eq_fList
-#print axioms graphData_prevDart_eq_prevEl
-#print axioms LpGeoCtx.g_nextDart
-#print axioms LpGeoCtx.g_prevDart
-#print axioms LpGeoCtx.face_image_eq
-#print axioms LpGeoCtx.list_face_eq_findFaceDarts
-#print axioms LpGeoCtx.lpFanFace_faceOf_eq
-#print axioms LpGeoCtx.g_dk_mem_dartsK
 
 end Kepler.Text.LP.GeoCore.Bridge

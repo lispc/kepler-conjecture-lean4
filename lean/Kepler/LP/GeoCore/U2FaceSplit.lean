@@ -48,7 +48,7 @@
 -/
 module
 
-public import Kepler.LP.Legacy.LpBridgeFix
+public import Kepler.LP.TreeCoverBridge
 
 @[expose] public section
 
@@ -164,8 +164,5 @@ end ToyChecks
 
 /-! ## §4 Axiom probes -/
 
-#print axioms toySplit13
-#print axioms toyQuadKid0
-#print axioms cgU2
 
 end Kepler.Text.LP.G5

@@ -74,7 +74,6 @@ theorem node_split_fan {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
   · intro hx hx1
     rw [hnodeE1, hnodeE, setOfEdge_splitFanEdge_eq_of_ne hx hx1]
 
-#print axioms node_split_fan
 
 /-! ## §2 `face_split_fan_face_explicit` (HOL add_triangle:1111) -/
 
@@ -443,6 +442,5 @@ theorem face_split_fan_face_explicit {V : Set V3} {E : Set (Set V3)}
     (by rw [← hlast]; exact pow_apply_mem_orbitMap _ _ _),
     hw1w_notF, hw1_ne, hvw_ne, hv_ne_w1⟩
 
-#print axioms face_split_fan_face_explicit
 
 end Kepler.Text.LP.GeoCore.SplitFan

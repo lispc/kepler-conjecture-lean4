@@ -330,18 +330,5 @@ theorem mSatRX_yapex_sup_flat_of_core (ctx : LpGeoCtx) {i : Nat}
   norm_num
   linarith
 
-#print axioms ineq118CoreField
-#print axioms tau5hCoreField
-#print axioms tauB4hCoreField
-#print axioms mSatRX_ineq118_of_y4p
-#print axioms mSatRX_ineq118_of_faceList
-#print axioms mSatRX_tau5h_of_hnonedge
-#print axioms mSatRX_tau5h_of_faceList
-#print axioms mSatRX_ineq118_of_fgQuad
-#print axioms mSatRX_tau5h_of_fgPent
-#print axioms mSatRX_tauB4h_of_core
-#print axioms mSatRX_perimZ_of_core
-#print axioms mSatRX_crossdiag_of_core
-#print axioms mSatRX_yapex_sup_flat_of_core
 
 end Kepler.Text.LP.GeoCore.ModelX.Debt

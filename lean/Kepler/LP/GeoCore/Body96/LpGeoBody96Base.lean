@@ -401,32 +401,5 @@ theorem dart3_tau_fan_eq_taum (ctx : LpGeoCtx) {i : Nat}
   dart3_tauFan_eq_taum ctx.hfan ctx.hlpfan.2.1 ctx.hlpfan.2.2.2.1
     (ctx.g_dk_mem_dartsK hi) htau
 
-#print axioms lpIneq_of_id
-#print axioms dihY_sym23_local
-#print axioms rhazim_sym23_local
-#print axioms swap_dih2Y_dih3Y
-#print axioms swap_dih3Y_dih2Y
-#print axioms swap_dihY_sym
-#print axioms swap_rhazim_sym
-#print axioms swap_rhazim2_rhazim3
-#print axioms bodyBoxToFan
-#print axioms dart3_faceMap_eq
-#print axioms dart3_faceMap_inv
-#print axioms dart3_invFun_faceMap
-#print axioms dart3_azim2_of_dart
-#print axioms dart3_azim3_of_dart
-#print axioms dart3_rhazim2_of_dart
-#print axioms dart3_rhazim3_of_dart
-#print axioms dart3_azim2_eq_dih2Y_at_P
-#print axioms dart3_azim3_eq_dih3Y_at_P
-#print axioms dart3_rhazim2_eq_rhazim2_at_P
-#print axioms dart3_rhazim3_eq_rhazim3_at_P
-#print axioms dart3_azim_fan_eq_dihY
-#print axioms dart3_rhazim_fan_eq_rhazim
-#print axioms dart3_azim2_fan_eq_dih2Y
-#print axioms dart3_azim3_fan_eq_dih3Y
-#print axioms dart3_rhazim2_fan_eq_rhazim2
-#print axioms dart3_rhazim3_fan_eq_rhazim3
-#print axioms dart3_tau_fan_eq_taum
 
 end Kepler.Text.LP.GeoCore.Body96

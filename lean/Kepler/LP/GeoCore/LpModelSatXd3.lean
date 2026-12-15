@@ -233,12 +233,5 @@ theorem dart3_rhazim3_eq_rhazim2_perm_at_P (ctx : LpGeoCtx) {i : Nat}
   unfold rhazim2 rhazim node2Y
   rw [dihY_swap23_p19]
 
-#print axioms dart3_f_eq
-#print axioms dart3_yf_eq
-#print axioms dart3_y_invf_eq
-#print axioms dart3_azim2_eq_dih2Y_at_P
-#print axioms dart3_azim3_eq_dih3Y_at_P
-#print axioms dart3_rhazim2_eq_rhazim2_at_P
-#print axioms dart3_rhazim3_eq_rhazim2_perm_at_P
 
 end Kepler.Text.LP.GeoCore.ModelX.D3

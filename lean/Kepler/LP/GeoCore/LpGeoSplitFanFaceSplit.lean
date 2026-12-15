@@ -166,7 +166,6 @@ theorem f_split_fan_face_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
       simpa [splitFanFace_snd] using this
     rw [hE]
 
-#print axioms f_split_fan_face_eq
 
 /-! ## §4 `face_split_fan_face` (HOL add_triangle:1081) -/
 
@@ -244,6 +243,5 @@ theorem face_split_fan_face {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     orbitMap (hypermapOfFanTl V E hfan).faceMap d
   exact horb
 
-#print axioms face_split_fan_face
 
 end Kepler.Text.LP.GeoCore.SplitFan

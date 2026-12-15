@@ -696,17 +696,5 @@ theorem lpCondTrans2_mainSatX (ctx : LpGeoCtx) {d1 d2 : ℕ × ℕ}
       (lpCondTrans2 ctx hd1 h3_1 hd2 h3_2).P :=
   lpCondTrans1_mainSatX _ hd2 h3_2 (lpCondTrans1_mainSatX ctx hd1 h3_1 hmain)
 
-#print axioms split4_cases
-#print axioms split5_cases
-#print axioms split6_cases
-#print axioms ctx_face_ncard_eq
-#print axioms ctx_g_prevEl_eq_sigma
-#print axioms ctx_h_w1_eq_sigma
-#print axioms ctx_g_prevEl2_eq_sigma
-#print axioms ctx_diag_not_in_listOfDarts
-#print axioms lpCondTrans1
-#print axioms lpCondTrans1_mainSatX
-#print axioms lpCondTrans2
-#print axioms lpCondTrans2_mainSatX
 
 end Kepler.Text.LP.GeoCore.SplitTransport

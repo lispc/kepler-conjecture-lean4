@@ -515,14 +515,5 @@ theorem lpTau_split5_one_diag_of_quad {V : Set V3} {E : Set (Set V3)} (hlpfan : 
   · rw [hadd, tau_split_fan_face_eq hfan hfs hd_fan hf_old hf_ne]
     exact htau f hf_old
 
-#print axioms lpTau_of_root
-#print axioms taum_swap13
-#print axioms taum_nonneg_of_apex_flat
-#print axioms taum_nonneg_of_apex_sup_flat
-#print axioms taum_nonneg_of_apex_A
-#print axioms y4pFan_ge_252_of_lpFan
-#print axioms lpTau_split4
-#print axioms lpTau_split4_extra
-#print axioms lpTau_split5_one_diag_of_quad
 
 end Kepler.Text.LP.GeoCore.SplitTau

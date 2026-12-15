@@ -265,17 +265,5 @@ theorem eq_singleton_of_ncard_le_one {s : Set V3} {v : V3}
   rw [h2] at hle
   exact absurd (le_trans hle h) (by norm_num)
 
-#print axioms azimFan_eq
-#print axioms azimDart_eq
-#print axioms azimDart_eq_of_card
-#print axioms sigmaFan_eq
-#print axioms fanDeleteEdge
-#print axioms fanDeleteEdge_pair
-#print axioms setOfEdge_delete_eq
-#print axioms setOfEdge_delete_insert
-#print axioms ncard_setOfEdge_delete
-#print axioms azim_sum_sigmaFan
-#print axioms sigma_no_two_cycle
-#print axioms eq_singleton_of_ncard_le_one
 
 end Kepler.Text.LP.GeoCore.FanDeleteKit

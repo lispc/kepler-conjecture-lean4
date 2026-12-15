@@ -153,9 +153,5 @@ theorem contraveningLpCondOfFanIso {V : Set V3} (hc : Kepler.Assembly.Contraveni
 
 /-! ## §4 Axiom probes -/
 
-#print axioms mem_darts_hmList
-#print axioms mem_listOfDarts_of_isH
-#print axioms isoCommOfFanIso
-#print axioms contraveningLpCondOfFanIso
 
 end Kepler.Text.LP.GeoCore.Iso

@@ -45,8 +45,7 @@
 -/
 module
 
-public import Kepler.LP.Legacy.LpFamIdx
-public import Kepler.LP.Legacy.LpFamIdxRecon
+public import Kepler.LP.Model.FamIndex
 public import Kepler.LP.LPCoverBridge
 
 @[expose] public section
@@ -232,15 +231,5 @@ theorem wiringShape_of_coverX (geo : LpGeoCoreX) (cert : LpArchiveCertifiedX)
 
 /-! ## §6 Axiom probes (all main theorems; orchestrator re-runs) -/
 
-#print axioms treeWalkX
-#print axioms lpGraphCertifiedX_of_treeOKX
-#print axioms lpCoverBridgeX
-#print axioms lpArchiveCertificates_of_coverX
-#print axioms nonnegX_of_proj
-#print axioms lnSumX_eq_coverLnSum
-#print axioms mainSatX_iff_coverMainSat
-#print axioms lpGeoCoreX_lift
-#print axioms lpCoverBridgeX_of_oldCert
-#print axioms wiringShape_of_coverX
 
 end Kepler.Text.LP.G5

@@ -22,7 +22,7 @@
 module
 
 public import Kepler.LP.GeoCore.LpGeoPoint
-public import Kepler.LP.Legacy.LpSemR
+public import Kepler.LP.Model.RealSem
 
 @[expose] public section
 
@@ -389,15 +389,5 @@ theorem ceil_scale_eq_of_bounds {x : ℝ} {a b q : ℚ} {mul p : Nat}
 
 /-! ## §4 Axiom probes -/
 
-#print axioms trig_taylor_bounds
-#print axioms pi_bounds_d20
-#print axioms arcsin_third_bounds_d18
-#print axioms sol0_bounds_d18
-#print axioms sol0M_lt_sol0
-#print axioms lpConst1_bounds_d18
-#print axioms lpRho218_bounds_d18
-#print axioms sqrt8_bounds_d18
-#print axioms floor_scale_eq_of_bounds
-#print axioms ceil_scale_eq_of_bounds
 
 end Kepler.Text.LP.GeoCore.RealConst

@@ -60,6 +60,5 @@ theorem deltaY_pos_of_Icc_3 {y1 y2 y3 y5 y6 : ℝ}
     mul_nonneg hg hi, mul_nonneg hh hj,
     sq_nonneg (x2 - x6), sq_nonneg (x3 - x5), sq_nonneg (x2 - x3), sq_nonneg (x5 - x6)]
 
-#print axioms deltaY_pos_of_Icc_3
 
 end Kepler.Text.LP.M25

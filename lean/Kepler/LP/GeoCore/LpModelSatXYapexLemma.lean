@@ -361,9 +361,3 @@ theorem yapex_8673686234_plain_p11
 
 end Kepler.Text.LP.GeoCore.ModelX.YapexIvt
 
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.ineq_p11_iff_exists_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.ineq_p11_six_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.deltaY_sym_14_36_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.upsX_sq_pos_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.LEMMA_8673686234_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.yapex_8673686234_plain_p11

@@ -275,19 +275,5 @@ theorem LpArchiveCertifiedR2G.xRefutation {hlpineq : Kepler.Assembly.LpIneqs}
   obtain ⟨t, bc, cg, ht⟩ := hcert L hL
   exact fun P hP hMX hMn => treeWalkX_of_treeOKR2 bc cg ht P hP hMX hMn
 
-#print axioms LpArchiveCertifiedR2G
-#print axioms lpArchiveCertifiedR2G_of_R2
-#print axioms LpArchiveCertifiedR2G.toR2
-#print axioms LpGeoCoreX
-#print axioms LpGeoCoreX.toR2
-#print axioms lpCoverBridgeR2G
-#print axioms lpCoverBridgeXG
-#print axioms lpCoverBridgeR2G_at
-#print axioms lpArchiveCertificates_of_coverXG
-#print axioms lpArchiveCertificates_of_coverR2G
-#print axioms lpArchiveCertificates_of_coverR2G_of_R2
-#print axioms lpArchiveCertificates_of_coverXG_toR2
-#print axioms LpArchiveCertifiedR2G.refutation
-#print axioms LpArchiveCertifiedR2G.xRefutation
 
 end Kepler.Text.LP.GeoCore.GeoCoreR2G

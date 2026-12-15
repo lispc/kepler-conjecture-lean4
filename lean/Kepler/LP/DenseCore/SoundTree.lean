@@ -13,7 +13,11 @@
 module
 
 public import Kepler.LP.DenseCore.Checker
-public import Mathlib.Tactic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -229,7 +233,7 @@ theorem PNTree8.eval_empty (nVars : Nat) (val : Nat → ℝ) :
   unfold PNTree8.eval
   induction List.range nVars with
   | nil => simp
-  | cons a l ih => simp [pnTree8_get3_empty, ih]
+  | cons a l ih => simp only [List.map_cons, List.sum_cons, ih]; simp [pnTree8_get3_empty]
 
 private theorem sum_map_update_range {n k : Nat} (hk : k < n) (f : Nat → ℝ) (delta : ℝ) :
     ((List.range n).map (fun j => if j = k then f j + delta else f j)).sum =

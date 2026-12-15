@@ -163,12 +163,5 @@ theorem dihY_le_azimDart (hfan : FAN 0 V E) {d : V3 × V3}
           (y4pFan V E (v, w)) (y5Fan V E (v, w)) (y6Fan (v, w))
         ≤ 2 * Real.pi := dihY_le_two_pi _ _ _ _ _ _
 
-#print axioms ysFan_eq
-#print axioms ysFan_eq'
-#print axioms atn2_le_pi
-#print axioms dihY_le_three_halves_pi
-#print axioms dihY_le_two_pi
-#print axioms dihV_le_pi
-#print axioms dihY_le_azimDart
 
 end Kepler.Text.LP.GeoCore.FanAzimKit

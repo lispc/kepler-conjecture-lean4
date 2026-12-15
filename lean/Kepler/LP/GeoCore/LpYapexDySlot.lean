@@ -261,10 +261,3 @@ theorem mSatRX_yapex_of_guard2 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
 
 end Kepler.Text.LP.GeoCore.ModelX.YapexIvt
 
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.fFanPairExt_card3
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.invFunFFanPairExt_apply'
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.yapex_d2_slot
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.yapex_deltaY_identity
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.yapex_deltaY_nonneg
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.YapexFanCore_of_guard2
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.mSatRX_yapex_of_guard2

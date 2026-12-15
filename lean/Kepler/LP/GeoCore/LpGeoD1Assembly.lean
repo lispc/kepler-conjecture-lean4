@@ -441,11 +441,5 @@ theorem ineq119TauVEF_uncond {V : Set V3} (hlpfan : LpFan V (ESTD V))
     htauq_f
     (dart4_azim_cross_split hlpfan.1 hlpfan.2.1 hd h4)
 
-#print axioms dart3_tauVEF_eq_taum
-#print axioms dart4_azim2_eq_sum
-#print axioms dart4_azim_cross_split
-#print axioms dart4_tauVEF_eq_tauq
-#print axioms tauq_cross_split
-#print axioms ineq119TauVEF_uncond
 
 end Kepler.Text.LP.GeoCore.SplitFan

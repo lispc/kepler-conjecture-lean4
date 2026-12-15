@@ -77,6 +77,7 @@
 module
 
 public import Kepler.LP.Cert
+public import Mathlib.Data.List.GetD
 
 @[expose] public section
 

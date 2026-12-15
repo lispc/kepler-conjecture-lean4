@@ -350,9 +350,3 @@ theorem IVT_delta_y_full_p11 {y1m y1M y2m y2M y3m y3M y4 y5m y5M y6m y6M : ℝ}
 
 end Kepler.Text.LP.GeoCore.ModelX.YapexIvt
 
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.IVT_delta_x_3_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.IVT_delta_x_5_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.IVT_delta_x_6_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.IVT_delta_x_full_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.forall_bij_square_apply_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.IVT_delta_y_full_p11

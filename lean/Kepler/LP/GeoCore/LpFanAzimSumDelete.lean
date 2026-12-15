@@ -320,9 +320,6 @@ theorem azimDartSumDelete (hfan : FAN 0 V E) {v w : V3}
   azimDartSumDelete_core (w' := sigmaFan 0 V E w v)
     (E2 := E \ {{w, sigmaFan 0 V E w v}}) hfan rfl hvw hcard rfl
 
-#print axioms sigmaFanDelete1
 
-#print axioms sigmaFanDelete1
-#print axioms azimDartSumDelete
 
 end Kepler.Text.LP.GeoCore.FanDeleteKit

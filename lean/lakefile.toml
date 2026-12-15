@@ -20,22 +20,12 @@ roots = ["Kepler.Text.Capstone"]
 name = "Kepler"
 globs = ["Kepler.*"]
 
-# Full end-to-end acceptance target (Kepler.Final, 4,365 modules; Standard Three verified via `scripts/verify.py`)
+# Full end-to-end acceptance target (Kepler.Final, 4,360 modules; Standard Three verified via `scripts/verify.py`)
 [[lean_lib]]
 name = "KeplerAcceptance"
 roots = ["Kepler.Final"]
 
-# Self-contained top-level specification & audit target (Kepler.Spec, 4,366 modules; 9/9 True Standard Three)
+# Self-contained top-level specification & audit target (Kepler.Spec, 4,361 modules; 9/9 True Standard Three)
 [[lean_lib]]
 name = "KeplerSpec"
 roots = ["Kepler.Spec"]
-
-# Consolidated legacy LP roots (moved from top-level lean/Lp*.lean into lean/Kepler/LP/Legacy/ under 5-pillar)
-[[lean_lib]]
-name = "KeplerLegacyRoots"
-roots = [
-  "Kepler.LP.Legacy.LpBridgeFix", "Kepler.LP.Legacy.LpCoreX", "Kepler.LP.Legacy.LpFamIdx", "Kepler.LP.Legacy.LpFamIdxRecon",
-  "Kepler.LP.Legacy.LpLitP3", "Kepler.LP.Legacy.LpLitP4", "Kepler.LP.Legacy.LpLitP5", "Kepler.LP.Legacy.LpLitP6", "Kepler.LP.Legacy.LpLitP7",
-  "Kepler.LP.Legacy.LpPackedCheck", "Kepler.LP.Legacy.LpPackedEq", "Kepler.LP.Legacy.LpSemFamX", "Kepler.LP.Legacy.LpSemKit", "Kepler.LP.Legacy.LpSemKitX",
-  "Kepler.LP.Legacy.LpSemR", "Kepler.LP.Legacy.LpSoundR", "Kepler.LP.Legacy.LpSparseCheck", "Kepler.LP.Legacy.LpTermB", "Kepler.LP.Legacy.LpTermBBound", "Kepler.LP.Legacy.LpU2Asm"
-]

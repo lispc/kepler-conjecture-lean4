@@ -6,7 +6,7 @@ module
 
 public import Kepler.LP.M3.M3CheckCore
 public import Kepler.LP.GeoCore.LpGeoG8Box
-public import Kepler.LP.Legacy.LpTermB
+public import Kepler.LP.Farkas.TermB
 
 @[expose] public section
 

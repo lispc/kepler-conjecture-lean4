@@ -391,9 +391,5 @@ theorem mSatRX_RHBHI_guarded (ctx : LpGeoCtx) {i : Nat} (hi : i ∈ dartIdx ctx.
 
 /-! ## §6 Axiom probes -/
 
-#print axioms mSatRX_uncondHead
-#print axioms mSatRX_stdExactHead
-#print axioms mSatRX_RHBLO_guarded
-#print axioms mSatRX_RHBHI_guarded
 
 end Kepler.Text.LP.GeoCore.HeadSupply

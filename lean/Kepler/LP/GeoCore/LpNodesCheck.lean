@@ -305,16 +305,5 @@ theorem goodListNodesTl_of_nodesB {L : fgraph ℕ} (hL : GoodList L)
 
 /-! ## §7 Axiom probes -/
 
-#print axioms iterNList_add
-#print axioms reachFuel_spec
-#print axioms nList_mem_darts
-#print axioms prevEl_listPairs_snd
-#print axioms nList_fst
-#print axioms iterNList_mem
-#print axioms iterNList_fst
-#print axioms nodeMap_iterate_eq
-#print axioms mem_orbitMap_iff_iterNList
-#print axioms orbitMap_eq_class
-#print axioms goodListNodesTl_of_nodesB
 
 end Kepler.Text.LP.GeoCore.Nodes

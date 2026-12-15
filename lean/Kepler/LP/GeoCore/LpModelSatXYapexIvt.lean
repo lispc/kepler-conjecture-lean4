@@ -252,15 +252,3 @@ theorem IVT_delta_x_p11 {x1m x1M x2m x2M x3 x4 x5 x6 : ℝ}
 
 end Kepler.Text.LP.GeoCore.ModelX.YapexIvt
 
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.upsX_swap12_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.deltaX1f_p11_affine
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.deltaX_diff_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.deltaX_sym_23_56_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.deltaX_sym_26_35_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.deltaX_sym_25_36_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.deltaX1f_sym_26_35_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.deltaY_sym_23_56_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.deltaY_sym_25_36_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.edge2_flatD_x1_delta_lemma2_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.IVT_edge2_flatD_x1_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.IVT_delta_x_p11

@@ -105,7 +105,5 @@ theorem mSatRX_tau5h_of_pentFaceData (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
   exact mSatRX_tau5h_of_faceData ctx hE hmain hi hverts hedges hd1 hd2 hd3 hd4 hd5
     hM1 hM2 hM3 hM4 hM5
 
-#print axioms mSatRX_ineq118_of_quadFaceData
-#print axioms mSatRX_tau5h_of_pentFaceData
 
 end Kepler.Text.LP.M25.FamFg

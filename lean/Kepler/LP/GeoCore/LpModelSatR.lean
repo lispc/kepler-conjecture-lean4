@@ -27,7 +27,7 @@
 -/
 module
 
-public import Kepler.LP.Legacy.LpBridgeFix
+public import Kepler.LP.TreeCoverBridge
 public import Kepler.LP.GeoCore.LpTermBoundReal
 public import Kepler.LP.GeoCore.LpGeoCondTemplate
 
@@ -194,10 +194,5 @@ theorem lpCoverBridgeR (hgeo : LpGeoCoreR) (hcert : LpArchiveCertifiedR)
   obtain ⟨t, bc, cg, htree⟩ := hcert L hL
   exact treeWalkR bc cg htree P hP0 hMs hMn
 
-#print axioms ModelSatR.toRowSatXR
-#print axioms ModelSatR.hpre
-#print axioms modelSatR_of_ctx
-#print axioms treeWalkR
-#print axioms lpCoverBridgeR
 
 end Kepler.Text.LP.GeoCore.ModelR

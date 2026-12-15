@@ -151,12 +151,5 @@ theorem mSatRX_of_guard (g : GraphData) (P : LpPointX) (f : FamX) (i : Nat)
     (hg : mSatRX P (modelOfReal g f i)) :
     mSatRX P (modelOfReal g f i) := hg
 
-#print axioms dart3_box_to_fan
-#print axioms dart3_azim_eq_dihY_at_P
-#print axioms dart3_rhazim_eq_rhazim_at_P
-#print axioms dart3_sol_eq_solY_at_P
-#print axioms dart3_tau_eq_taum_at_P
-#print axioms dart3_cond_of_ineq
-#print axioms mSatRX_of_guard
 
 end Kepler.Text.LP.GeoCore.CondTemplate

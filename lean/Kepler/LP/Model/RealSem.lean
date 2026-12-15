@@ -28,8 +28,10 @@
 -/
 module
 
-public import Kepler.LP.Legacy.LpSemKitX
-public import Kepler.LP.Legacy.LpSemFamX
+public import Kepler.LP.Model.SemKit
+public import Kepler.LP.Model.Families
+public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Data.Rat.Cast.Lemmas
 
 @[expose] public section
 

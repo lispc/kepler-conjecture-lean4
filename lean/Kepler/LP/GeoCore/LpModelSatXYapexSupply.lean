@@ -97,5 +97,3 @@ theorem yapexListCore_of_plain (ctx : LpGeoCtx) {i : Nat}
 
 end Kepler.Text.LP.GeoCore.ModelX.YapexIvt
 
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.mSatRX_yapex_of_plain
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.yapexListCore_of_plain

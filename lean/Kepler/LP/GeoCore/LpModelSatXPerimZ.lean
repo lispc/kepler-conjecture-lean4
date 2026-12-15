@@ -191,7 +191,5 @@ theorem mSatRX_perimZ_guarded (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
   norm_num
   linarith
 
-#print axioms perimZ_numeric_core
-#print axioms mSatRX_perimZ_guarded
 
 end Kepler.Text.LP.GeoCore.ModelX.PerimZ

@@ -38,8 +38,8 @@ EXTERNAL_TOP = {
     "Mathlib", "Init", "Std", "Lean", "Batteries", "Aesop", "Qq",
     "ProofWidgets", "Plausible", "Cli",
 }
-EXPECTED_FINAL_CLOSURE = 4364
-EXPECTED_SPEC_CLOSURE = 4365
+EXPECTED_FINAL_CLOSURE = 4359
+EXPECTED_SPEC_CLOSURE = 4360
 ROOT_PROBE = "the_kepler_conjecture_e2e"
 
 FAILS: list[str] = []
@@ -85,11 +85,10 @@ def main() -> int:
     check("Spec target 名为 KeplerSpec 且 roots = [Kepler.Spec]",
           len(spec_lib) == 1, f"当前 = {spec_lib or '无'}")
     legacy_lib = [lib for lib in libs if lib.get("name") == "KeplerLegacyRoots"]
-    legacy_roots = (legacy_lib[0].get("roots") or []) if len(legacy_lib) == 1 else []
-    stale_legacy = [r for r in legacy_roots if not r.startswith("Kepler.LP.Legacy.")]
-    check("KeplerLegacyRoots 全部为 5-pillar Kepler.LP.Legacy.*（零顶层 Lp*）",
-          len(legacy_lib) == 1 and len(legacy_roots) == 20 and not stale_legacy,
-          f"count={len(legacy_roots)}, stale={stale_legacy}")
+    legacy_dir = os.path.join(repo, "lean", "Kepler", "LP", "Legacy")
+    check("KeplerLegacyRoots 与 Kepler/LP/Legacy/ 已完全退役（零 legacy 根）",
+          len(legacy_lib) == 0 and not os.path.exists(legacy_dir),
+          f"legacy_lib={len(legacy_lib)}, legacy_dir_exists={os.path.exists(legacy_dir)}")
 
     # ---- 3 根文件与探针 ----
     final_path = os.path.join(repo, "lean", "Kepler", "Final.lean")

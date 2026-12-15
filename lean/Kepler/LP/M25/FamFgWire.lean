@@ -117,9 +117,5 @@ theorem mSatRX_tau5h_of_fgPent (ctx : LpGeoCtx) (n : LpSplitNode)
   mSatRX_tau5h_of_pentFaceData ctx hE hmain hi n
     (pentFaceData_of_fgPentData ctx n h hdart)
 
-#print axioms quadFaceData_of_fgQuadData
-#print axioms pentFaceData_of_fgPentData
-#print axioms mSatRX_ineq118_of_fgQuad
-#print axioms mSatRX_tau5h_of_fgPent
 
 end Kepler.Text.LP.M25.FamFgWire

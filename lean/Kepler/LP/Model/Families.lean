@@ -23,7 +23,7 @@
 -/
 module
 
-public import Kepler.LP.Legacy.LpSemKitX
+public import Kepler.LP.Model.SemKit
 
 @[expose] public section
 
@@ -1452,7 +1452,5 @@ theorem rowValidOfDatX (g : GraphData) (p : Nat) (f : FamX) (i : Nat)
 
 /-! ## §7 Axiom audit -/
 
-#print axioms rowValidOfDatX
-#print axioms mSatX_inl
 
 end Kepler.Text.LP.G5

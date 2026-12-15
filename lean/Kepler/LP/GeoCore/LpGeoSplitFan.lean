@@ -296,34 +296,5 @@ theorem fan_split_fan_face {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
       by simpa only [splitFanFace_snd] using hdart',
       by simpa only [splitFanFace_snd] using hFS2⟩
 
-#print axioms splitFanFace
-#print axioms splitFanEdge
-#print axioms addDiag
-#print axioms addDiag_of_mem
-#print axioms addDiag_of_not_mem
-#print axioms fs_diag_not_in_dart
-#print axioms splitFanFace_eq_of_three
-#print axioms fs_face_card_alt
-#print axioms fan_split_fan_face
-#print axioms Kepler.Text.Fan.GaussBonnet.splitFanDiag_suite
-#print axioms Kepler.Text.TameLp.wk_fan3
-#print axioms Kepler.Text.TameLp.CARD_FACE_GE_3_TL
-#print axioms Kepler.Text.TameLp.SURROUNDED_IMP_CARD_SET_OF_EDGE_GE_3_TL
-#print axioms Kepler.Text.p22b_fully_surrounded_imp_fan80
-#print axioms Kepler.Text.p22b_fs_dartOfFan_eq
-#print axioms Kepler.Text.p22b_azimDart_dart1
-#print axioms Kepler.Text.p22a_fs_ncard_gt1
-#print axioms Kepler.Text.PROPERTIES_TRIANGLE_FAN
-#print axioms Kepler.Text.card_orbit_le
-#print axioms Kepler.Text.Fan.inverse_sigma_fan_eq_inverse1
-#print axioms Kepler.Text.dartsLA1
-#print axioms Kepler.Text.Fan.properties_of_setOfEdge_fan
-#print axioms Kepler.Text.Fan.sigma_fan_in_setOfEdge
-#print axioms Kepler.Text.Fan.FAN_in_setOfEdge
-#print axioms Kepler.Text.Fan.fFanPair_mem_dart1
-#print axioms Kepler.Text.Hypermap.mem_face_self
-#print axioms Kepler.Text.Hypermap.faceMap_symm_mem_face
-#print axioms Kepler.Text.apply_mem_orbitMap
-#print axioms Kepler.Text.Hypermap.face_subset_darts
 
 end Kepler.Text.LP.GeoCore.SplitFan

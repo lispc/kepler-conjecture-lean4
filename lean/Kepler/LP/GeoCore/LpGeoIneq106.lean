@@ -364,10 +364,5 @@ theorem mSatRX_ineq120_of_quad (ctx : LpGeoCtx) {i : Nat}
   norm_num
   linarith
 
-#print axioms deltaY_pos_of_Icc_252
-#print axioms y4pFan_ge_252_of_card_gt_3
-#print axioms mSatRX_ineq106_guarded
-#print axioms mSatRX_ineq119_of_quad
-#print axioms mSatRX_ineq120_of_quad
 
 end Kepler.Text.LP.GeoCore.Ineq106

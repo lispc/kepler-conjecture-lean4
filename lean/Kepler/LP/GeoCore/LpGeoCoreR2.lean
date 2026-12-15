@@ -127,10 +127,5 @@ theorem hcert2_refutation_of_archives (hcert : LpArchiveCertifiedR2)
   obtain ⟨t, bc, cg, ht⟩ := hcert L hL
   exact fun P hP hM hMn => treeWalkR2 bc cg ht P hP hM hMn
 
-#print axioms LpGeoCoreR2
-#print axioms LpArchiveCertifiedR2
-#print axioms lpCoverBridgeR2
-#print axioms lpArchiveCertificates_of_coverR2
-#print axioms hcert2_refutation_of_archives
 
 end Kepler.Text.LP.GeoCore.GeoCoreR2

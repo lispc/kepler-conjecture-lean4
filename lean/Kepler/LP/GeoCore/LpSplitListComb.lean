@@ -18,7 +18,7 @@
 -/
 module
 
-public import Kepler.LP.Legacy.LpU2Asm
+public import Kepler.LP.GeoCore.U2FaceSplit
 public import Kepler.LP.GeoCore.LpGraphIsoBridge
 
 @[expose] public section
@@ -874,12 +874,5 @@ theorem u2splitFacesAt_fList {L : fgraph ℕ} (hL : GoodList L) {d : ℕ × ℕ}
     unfold fList
     rw [findFaceDarts_of_mem_good hL' hgL' hxg, findFaceDarts_of_mem_good hL hgL hxg]
 
-#print axioms lsumR_perm
-#print axioms u2splitFacesAt_decomp
-#print axioms u2splitFacesAt_darts_perm
-#print axioms u2splitFacesAt_goodList
-#print axioms u2splitFacesAt_elementsOfList_eq
-#print axioms u2splitFacesAt_elements_perm
-#print axioms u2splitFacesAt_fList
 
 end Kepler.Text.LP.GeoCore.SplitListComb

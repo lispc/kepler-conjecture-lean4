@@ -71,12 +71,12 @@ GRANDFATHERED_OVER_2000_LOC: frozenset[str] = frozenset({
     "lean/Kepler/Text/Local/TameLp/Part02.lean",
     "lean/Kepler/Text/Fan/TopologyFan.lean",
     "lean/Kepler/Text/Capstone.lean",
-    # Consolidated from top-level lean/LpLitP*.lean into lean/Kepler/LP/Legacy/ under 5-pillar
-    "lean/Kepler/LP/Legacy/LpLitP3.lean",
-    "lean/Kepler/LP/Legacy/LpLitP4.lean",
-    "lean/Kepler/LP/Legacy/LpLitP5.lean",
-    "lean/Kepler/LP/Legacy/LpLitP6.lean",
-    "lean/Kepler/LP/Legacy/LpLitP7.lean",
+    # Consolidated from Kepler/LP/Legacy/LpLitP*.lean into Kepler/LP/Tables/LitRowsP*.lean
+    "lean/Kepler/LP/Tables/LitRowsP3.lean",
+    "lean/Kepler/LP/Tables/LitRowsP4.lean",
+    "lean/Kepler/LP/Tables/LitRowsP5.lean",
+    "lean/Kepler/LP/Tables/LitRowsP6.lean",
+    "lean/Kepler/LP/Tables/LitRowsP7.lean",
 })
 
 # Max count of proof blocks with >=3 `all_goals` per grandfathered file (baseline: 24 blocks across 14 files)
@@ -90,12 +90,12 @@ GRANDFATHERED_ALL_GOALS: dict[str, int] = {
     "lean/Kepler/Text/Packing/Gamma4/Gamma4Wide.lean": 1,
     "lean/Kepler/Text/Packing/PackingAuto15.lean": 1,
     "lean/Kepler/Text/Packing/PackingAuto18.lean": 6,
-    # Consolidated from top-level lean/LpLitP*.lean into lean/Kepler/LP/Legacy/ under 5-pillar
-    "lean/Kepler/LP/Legacy/LpLitP3.lean": 2,
-    "lean/Kepler/LP/Legacy/LpLitP4.lean": 2,
-    "lean/Kepler/LP/Legacy/LpLitP5.lean": 2,
-    "lean/Kepler/LP/Legacy/LpLitP6.lean": 2,
-    "lean/Kepler/LP/Legacy/LpLitP7.lean": 2,
+    # Consolidated from Kepler/LP/Legacy/LpLitP*.lean into Kepler/LP/Tables/LitRowsP*.lean
+    "lean/Kepler/LP/Tables/LitRowsP3.lean": 2,
+    "lean/Kepler/LP/Tables/LitRowsP4.lean": 2,
+    "lean/Kepler/LP/Tables/LitRowsP5.lean": 2,
+    "lean/Kepler/LP/Tables/LitRowsP6.lean": 2,
+    "lean/Kepler/LP/Tables/LitRowsP7.lean": 2,
 }
 
 # Grandfathered computable literal archive lists (>= 80 lines without `noncomputable def`)

@@ -87,7 +87,6 @@ theorem splitFanFace_eq_addDiag {V : Set V3} {E : Set (Set V3)} {d : V3 × V3}
   rw [addDiag_of_mem hd]
   rfl
 
-#print axioms splitFanFace_eq_addDiag
 
 /-! ## §2 Orbit facts for the power/inverse lemmas -/
 
@@ -331,7 +330,6 @@ theorem fFanPairExt_power_addDiag {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 
     fFanPairExt_iterate_eq_faceMap (hfan := hfan) hd1 k]
   exact faceMap_pow_w1w hfan hfs hd h3 k hk1 hk2
 
-#print axioms fFanPairExt_power_addDiag
 
 /-- HOL `inverse_f_fan_pair_ext_add_diag` (`lp_ineqs_proofs-compiled.hl:911`). -/
 theorem inverse_fFanPairExt_addDiag {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
@@ -428,6 +426,5 @@ theorem inverse_fFanPairExt_addDiag {V : Set V3} {E : Set (Set V3)} (hfan : FAN 
   rw [hinv0_vw, hinv0_w1v]
   exact hinv1
 
-#print axioms inverse_fFanPairExt_addDiag
 
 end Kepler.Text.LP.GeoCore.SplitFan

@@ -1363,11 +1363,5 @@ end LpCondLayer
 
 /-! ## Axiom probes (main supply pieces; orchestrator re-runs) -/
 
-#print axioms fullySurrounded_of_surroundedNode
-#print axioms contraveningLpFan
-#print axioms lpBijOnNodeOfIso
-#print axioms lpCondAssembly_nf
-#print axioms lpExistsHdecomp
-#print axioms contraveningLpCond
 
 end Kepler.Text.LP.GeoCore.Cond

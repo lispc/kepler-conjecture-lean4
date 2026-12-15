@@ -404,9 +404,5 @@ theorem mSatRX_tau5h_of_faceList (ctx : LpGeoCtx) (n : LpSplitNode)
     (pentFaceData_of_list ctx n hl hlen hdart hfind hsf hnext1 hnext2 hnext3 hnext4
       hprev1 hprev2 hprev3 hprev4 hprev5 hg1 hg2 hg3 hg4 hg5)
 
-#print axioms quadFaceData_of_list
-#print axioms pentFaceData_of_list
-#print axioms mSatRX_ineq118_of_faceList
-#print axioms mSatRX_tau5h_of_faceList
 
 end Kepler.Text.LP.M25.FamExtract

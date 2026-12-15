@@ -35,7 +35,7 @@ module
 
 public import Kepler.LP.GeoCore.LpSplitTau
 public import Kepler.LP.GeoCore.LpGeoCoreXBody
-public import Kepler.LP.Legacy.LpPackedEq
+public import Kepler.LP.Farkas.TermBound
 
 @[expose] public section
 
@@ -774,22 +774,5 @@ theorem lpArchiveCertifiedGeo_of_R2G {hlpineq : LpIneqs} {hmain : lp_main_estima
     LpArchiveCertifiedGeo hlpineq hmain :=
   lpArchiveCertifiedGeo_of_R2 h.toR2 hlpineq hmain
 
-#print axioms TermBound.sound_of_rowSat_perm
-#print axioms TermBound.sound_real_perm
-#print axioms TermBound.sound_packed_real_perm
-#print axioms LpGeoState.exists_of_root
-#print axioms LpGeoState.modelSatR2_of_std
-#print axioms LpGeoState.stepSplit
-#print axioms LpGeoState.stepQuad
-#print axioms treeWalkGeo
-#print axioms TreeOKGeo.ofTreeOKR2
-#print axioms TreeOKGeo.terminal_of_pinPacked
-#print axioms TreeOKGeo.splitQuad
-#print axioms TreeOKGeo.splitPent
-#print axioms not_contravening_of_treeOKGeo
-#print axioms lpCoverBridgeGeo
-#print axioms lpArchiveCertificates_of_coverGeo
-#print axioms lpArchiveCertifiedGeo_of_R2
-#print axioms lpArchiveCertifiedGeo_of_R2G
 
 end Kepler.Text.LP.GeoCore.TreeOKR2F

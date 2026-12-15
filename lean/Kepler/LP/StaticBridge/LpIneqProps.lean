@@ -1685,10 +1685,5 @@ theorem lpIneqProp_eq_of_mem {id : String} (h : id ∈ lpIneqsIds) :
   rw [lpIneqProp_eq_getD_of_mem h, hp]
   simp [hq2]
 
-#print axioms lpIneqLookup_isSome_of_mem_lpIneqsIds
-#print axioms lpIneqProp_eq_getD_of_mem
-#print axioms lpIneqProp_eq_of_mem
-#print axioms lpIneqTable_length
-#print axioms lpIneqIds_eq
 
 end Kepler.Assembly

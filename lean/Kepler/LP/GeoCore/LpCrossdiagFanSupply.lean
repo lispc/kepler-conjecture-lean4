@@ -214,8 +214,5 @@ theorem crossdiagFanCore_of_numCore (ctx : LpGeoCtx) {i : Nat}
   -- §G 线性收口
   linarith
 
-#print axioms eFanPairExt_eq'
-#print axioms fFanPairExt_eq'
-#print axioms crossdiagFanCore_of_numCore
 
 end Kepler.Text.LP.GeoCore.ModelX.GapDict

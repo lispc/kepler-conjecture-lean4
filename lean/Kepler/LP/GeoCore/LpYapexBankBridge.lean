@@ -151,10 +151,3 @@ theorem mSatRX_yapex_of_lpIneqs_guard (ctx : Kepler.Text.LP.GeoCore.Bridge.LpGeo
 
 end Kepler.Text.LP.GeoCore.ModelX.YapexIvt
 
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.deltaX1_bridge
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.ineq_p11_of_guards_p11
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.le_30_of_le_3
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.ge_30_of_ge_3
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.YapexBankEntries_of_lpIneqs
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.YapexFanCore_of_lpIneqs_guard
-#print axioms Kepler.Text.LP.GeoCore.ModelX.YapexIvt.mSatRX_yapex_of_lpIneqs_guard

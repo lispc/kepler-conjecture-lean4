@@ -912,23 +912,5 @@ theorem quad4240815464A (hlpineq : Kepler.Assembly.LpIneqs) :
         · exact absurd h (not_lt.mpr h98)
       exact absurd hlt (hkey hδ4)
 
-#print axioms atan_ge_P3
-#print axioms atan_le_P5
-#print axioms atan_le_P13
-#print axioms atan_le_P21
-#print axioms atan_ratio_split
-#print axioms atn_sqrt_3418
-#print axioms atn_sqrt_38
-#print axioms atn_sqrt_405
-#print axioms atn_sqrt_29
-#print axioms atn_sqrt_1914
-#print axioms atn_sqrt_68158
-#print axioms atn_sqrt_833
-#print axioms dihY_eq_atan_div
-#print axioms dihY_lt_atn_sqrt_iff
-#print axioms quad3862621143Revised
-#print axioms atn_sqrt_39609
-#print axioms quad4240815464A
-#print axioms dihY_imp_deltaY_ne
 
 end Kepler.Text.LP.GeoCore.Quad

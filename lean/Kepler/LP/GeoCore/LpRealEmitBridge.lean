@@ -344,7 +344,5 @@ theorem rowValidOfReal (g : GraphData) (p : Nat) (hp : 3 ≤ p ∧ p ≤ 7)
 
 /-! ## §4 Axiom probes -/
 
-#print axioms emitRowDatXR_real_eq_dat
-#print axioms rowValidOfReal
 
 end Kepler.Text.LP.GeoCore.RealEmit

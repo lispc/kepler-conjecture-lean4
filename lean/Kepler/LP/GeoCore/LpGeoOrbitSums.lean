@@ -436,13 +436,5 @@ theorem lp_tau_estd {V : Set V3} {hfan : FAN 0 V (ESTD V)}
 
 /-! ## §4 Axiom probes -/
 
-#print axioms lsumR_nodeDarts_azim
-#print axioms lsumR_nodeDarts_rhazim
-#print axioms lpsolFan_face_spec
-#print axioms lsumR_pk_azim
-#print axioms lsumR_pk_rhazim
-#print axioms mSatRX_uncondOrbit
-#print axioms mSatRX_tauSums
-#print axioms lp_tau_estd
 
 end Kepler.Text.LP.GeoCore.OrbitSums

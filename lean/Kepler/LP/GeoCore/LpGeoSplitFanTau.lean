@@ -107,7 +107,6 @@ theorem tau_split_fan_face_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
   rw [htau (splitFanEdge V E v w) (orbitMap (hypermapOfFanTl V E hfan).faceMap y),
     htau E (orbitMap (hypermapOfFanTl V E hfan).faceMap y), hcongr]
 
-#print axioms tau_split_fan_face_eq
 
 /-! ## §2 `tau_split_fan_face_add` (HOL add_triangle:1290 / compiled :1404) -/
 
@@ -311,6 +310,5 @@ theorem tau_split_fan_face_add {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E
   rw [hS, hcard_a, hcard_b, hcast]
   ring
 
-#print axioms tau_split_fan_face_add
 
 end Kepler.Text.LP.GeoCore.SplitFan

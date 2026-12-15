@@ -182,8 +182,6 @@ theorem azim_split_fan_face_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E
       simpa [splitFanFace_snd] using this
     rw [hE]
 
-#print axioms SUM_AZIM_DART
-#print axioms azim_split_fan_face_eq
 
 /-! ## §3 `azim_split_fan_face_not_in_face` (HOL add_triangle:1160) -/
 
@@ -205,7 +203,6 @@ theorem azim_split_fan_face_not_in_face {V : Set V3} {E : Set (Set V3)}
     rw [h, ← faceMapTl_apply hd1]
     exact apply_mem_orbitMap _ _
 
-#print axioms azim_split_fan_face_not_in_face
 
 /-! ## §4 `azim_split_fan_face_add` (HOL add_triangle:1173, compiled :1307) -/
 
@@ -414,6 +411,5 @@ theorem azim_split_fan_face_add {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V 
     linarith
   exact ⟨hmain1, hmain2⟩
 
-#print axioms azim_split_fan_face_add
 
 end Kepler.Text.LP.GeoCore.SplitFan

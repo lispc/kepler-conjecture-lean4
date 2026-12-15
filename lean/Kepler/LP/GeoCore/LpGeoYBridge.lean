@@ -296,11 +296,5 @@ theorem dart3_tauFan_eq_taum {V : Set V3} {E : Set (Set V3)}
   have hpi : (Real.pi : ℝ) ≠ 0 := ne_of_gt Real.pi_pos
   push_cast; field_simp [hpi]; ring
 
-#print axioms const1_eq_lpConst1
-#print axioms azimDart_eq_dihY_clean
-#print axioms rhazimFan_eq_rhazim_clean
-#print axioms fan3_cycle
-#print axioms dart3_solFan_eq_solY
-#print axioms dart3_tauFan_eq_taum
 
 end Kepler.Text.LP.GeoCore.YBridge

@@ -15,7 +15,7 @@
 -/
 module
 
-public import Kepler.LP.Legacy.LpSemFamX
+public import Kepler.LP.Model.Families
 
 @[expose] public section
 
@@ -2165,7 +2165,5 @@ theorem litRowP6_spec (f : FamX) (g : GraphData) (i : Nat) :
 
 /-! ## §3 Axiom audit -/
 
-#print axioms litRowFam6_spec
-#print axioms litRowP6_spec
 
 end Kepler.Text.LP.G5

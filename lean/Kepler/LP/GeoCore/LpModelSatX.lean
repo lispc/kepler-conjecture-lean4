@@ -476,11 +476,5 @@ theorem treeWalkX_of_treeOKR2 (bc cg) {g acc t} (h : TreeOKR2 bc cg g acc t) :
     ∀ P, NonnegX P → ModelSatX g P → acc P → False :=
   fun P hP hX hA => treeWalkR2 bc cg h P hP (hX.toModelSatR2) hA
 
-#print axioms famGuardX_eq_famGuard2_of_arm
-#print axioms famGuard2_of_not_arm
-#print axioms ModelSatX.toModelSatR2
-#print axioms ModelSatX.hpre
-#print axioms ModelSatX.toRowSatXR
-#print axioms treeWalkX_of_treeOKR2
 
 end Kepler.Text.LP.GeoCore.ModelX

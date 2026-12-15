@@ -89,7 +89,5 @@ theorem mSatRX_tau5h_of_diags (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
   norm_num at hge ⊢
   linarith
 
-#print axioms mSatRX_ineq118_of_diag3
-#print axioms mSatRX_tau5h_of_diags
 
 end Kepler.Text.LP.M25.FamSupply3

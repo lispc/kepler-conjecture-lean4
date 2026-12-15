@@ -603,19 +603,5 @@ theorem quad_diags_imp {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
 
 /-! ## §3 Axiom probes -/
 
-#print axioms quad_diags_imp
-#print axioms y7Fan_eq_y3Fan_inv
-#print axioms y7_lo
-#print axioms y7_hi
-#print axioms y8_lo
-#print axioms y9_lo
-#print axioms fan4_cycle
-#print axioms inverse_fFanPairExt_power2
-#print axioms y78_eq
-#print axioms y9_eq
-#print axioms dart4_fFanPairExt_power2
-#print axioms dart4_yf_eq
-#print axioms dart4_y_invf_eq
-#print axioms dart4_cross_eq_y4'
 
 end Kepler.Text.LP.GeoCore.Quad

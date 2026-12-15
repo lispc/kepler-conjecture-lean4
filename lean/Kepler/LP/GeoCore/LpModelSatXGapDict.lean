@@ -213,14 +213,5 @@ theorem mSatRX_yapex_of_fanCore (ctx : LpGeoCtx) {i : Nat}
     mSatRX ctx.P (modelOfReal ctx.gdata .yapex_sup_flat i) :=
   mSatRX_yapex_sup_flat_of_core ctx hi (yapexListCore_of_fanCore ctx hi hcore)
 
-#print axioms g_oppDart
-#print axioms oppDart_mem
-#print axioms nextDart_mem
-#print axioms crossdiag_d2
-#print axioms yapex_d2
-#print axioms crossdiagListCore_of_fanCore
-#print axioms yapexListCore_of_fanCore
-#print axioms mSatRX_crossdiag_of_fanCore
-#print axioms mSatRX_yapex_of_fanCore
 
 end Kepler.Text.LP.GeoCore.ModelX.GapDict

@@ -478,7 +478,5 @@ theorem goodListNodesArchiveS7 :
     · exact List.all_eq_true.mp NodesS7.M25Mx.ok_mxAll L h
   exact ⟨hGL, goodListNodesTl_of_nodesWheelB hGL hB⟩
 
-#print axioms goodListNodesTl_of_nodesWheelB
-#print axioms goodListNodesArchiveS7
 
 end Kepler.LP.StaticBridge

@@ -19,7 +19,7 @@
 module
 
 public import Kepler.LP.LPSchema
-public import Kepler.LP.Legacy.LpPackedCheck
+public import Kepler.LP.Farkas.PackedCheck
 
 @[expose] public section
 

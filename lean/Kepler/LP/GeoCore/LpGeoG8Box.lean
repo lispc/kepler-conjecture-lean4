@@ -262,18 +262,5 @@ theorem dartStd4Box_of_ctx (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
     have := y9_hi_std ctx.hfan hE hd1; linarith
   exact ⟨h5, h6, h8, h9⟩
 
-#print axioms dk_mem_darts
-#print axioms exists_dartIdx_eq_of_mem_darts
-#print axioms prevDart_mem_darts
-#print axioms mSatRX_yy10_bound
-#print axioms mSatRX_y6_def_le
-#print axioms mSatRX_y5_def_le
-#print axioms dartStd4Box_hi56_of_modelSatR2
-#print axioms dartStd4Box_of_modelSatR2
-#print axioms famGuard2_ineq119_of_modelSatR2
-#print axioms famGuard2_ineq120_of_modelSatR2
-#print axioms mSatRX_ineq119_of_modelSatR2
-#print axioms mSatRX_ineq120_of_modelSatR2
-#print axioms dartStd4Box_of_ctx
 
 end Kepler.Text.LP.GeoCore.G8Box

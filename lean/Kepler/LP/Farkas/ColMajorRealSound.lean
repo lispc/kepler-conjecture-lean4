@@ -29,6 +29,8 @@ module
 
 public import Kepler.LP.ColMajor
 public import Kepler.LP.LPFarkas
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 

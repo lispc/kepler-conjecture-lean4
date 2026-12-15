@@ -142,9 +142,5 @@ theorem dartStd4Box_of_modelSatX {g : GraphData} {P : LpPointX}
     dartStd4Box g P i :=
   G8Box.dartStd4Box_of_modelSatR2 hM.toModelSatR2 hi
 
-#print axioms mSatRX_ineq119_uncond
-#print axioms mSatRX_ineq120_uncond
-#print axioms modelSatR2_of_ctx
-#print axioms dartStd4Box_of_modelSatX
 
 end Kepler.Text.LP.GeoCore.GeoCoreXBody

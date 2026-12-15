@@ -233,7 +233,5 @@ theorem rowSatXR_rootCore97 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
 
 /-! ## §3 Axiom probes -/
 
-#print axioms mSatRX_stdNonlin14
-#print axioms rowSatXR_rootCore97
 
 end Kepler.Text.LP.GeoCore.StdNonlin

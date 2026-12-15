@@ -3895,9 +3895,5 @@ theorem mSatRX_ineq103_guarded (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
   norm_num
   linarith
 
-#print axioms mSatRX_ineq0_guarded
-#print axioms mSatRX_ineq32_guarded
-#print axioms mSatRX_ineq68_guarded
-#print axioms mSatRX_ineq97_guarded
 
 end Kepler.Text.LP.GeoCore.ModelX.M2D3
