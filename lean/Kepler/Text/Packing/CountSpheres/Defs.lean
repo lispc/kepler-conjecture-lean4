@@ -8,7 +8,7 @@ module
 
 public import Kepler.Text.Packing.PackingAuto2
 public import Kepler.Text.Packing.CellCluster.PeriodicModel
-public import Kepler.Text.Packing.PackingAuto15
+public import Kepler.Text.Packing.MarchalCells.SmallestAngle
 public import Kepler.Nli.Kernels.TextBridges.IneqClosureDefs
 public import Kepler.Geom.LuneVolume
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv

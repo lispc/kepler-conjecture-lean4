@@ -53,8 +53,6 @@ GRANDFATHERED_OVER_2000_LOC: frozenset[str] = frozenset({
     "lean/Kepler/LP/GeoCore/LpModelSatXM2d3.lean",
     "lean/Kepler/Text/Local/LocalAuto1.lean",
     "lean/Kepler/Text/Packing/QzyzmjcKizhltl.lean",
-    "lean/Kepler/Text/Packing/PackingAuto15.lean",
-    "lean/Kepler/Text/Packing/PackingAuto18.lean",
     "lean/Kepler/Text/Packing/PackingAuto2.lean",
     "lean/Kepler/Text/Packing/PackingAuto20.lean",
     "lean/Kepler/Text/Fan/Polytope.lean",
@@ -75,9 +73,6 @@ GRANDFATHERED_ALL_GOALS: dict[str, int] = {
     "lean/Kepler/Nli/Masters/RM1_RestQ6.lean": 1,
     "lean/Kepler/Nli/Certs/RestCompact/CloseW1BPartE.lean": 1,
     "lean/Kepler/Nli/Certs/Tier1Diet/LpTaumClose.lean": 1,
-    "lean/Kepler/Text/Packing/Gamma4/Gamma4Wide.lean": 1,
-    "lean/Kepler/Text/Packing/PackingAuto15.lean": 1,
-    "lean/Kepler/Text/Packing/PackingAuto18.lean": 6,
     # Consolidated from Kepler/LP/Legacy/LpLitP*.lean into Kepler/LP/Tables/LitRowsP*.lean
     "lean/Kepler/LP/Tables/LitRowsP3.lean": 2,
     "lean/Kepler/LP/Tables/LitRowsP4.lean": 2,

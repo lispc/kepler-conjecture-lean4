@@ -10,7 +10,7 @@ public import Kepler.Geom.Coplanar
 public import Kepler.Geom.LuneVolume
 public import Kepler.Text.Fan.Fan
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto18
+public import Kepler.Text.Packing.LeafCell.WedgeSplit
 public import Kepler.Text.Trig.SphereKit
 public import Kepler.Statement
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs

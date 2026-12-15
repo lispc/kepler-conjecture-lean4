@@ -4,7 +4,7 @@ Cohesive submodule `Kepler.Text.Packing.PA21.Defs` (split from `PackingAuto21`).
 module
 
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto15
+public import Kepler.Text.Packing.MarchalCells.DihedralSymmetry
 public import Kepler.Text.Packing.PackingAuto20
 public import Kepler.Text.Trig.SphereKit
 public import Kepler.Nli.Kernels.TextBridges.IneqClosureDefs

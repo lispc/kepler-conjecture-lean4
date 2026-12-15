@@ -57,7 +57,7 @@ public import Kepler.Text.Packing.MarchalCells.VertexIntersection
 public import Kepler.Text.Packing.MarchalCells.CellClosure
 public import Kepler.Text.Packing.MarchalCells.EventuallyRadial
 public import Kepler.Text.Packing.MarchalCells.NullBoundary
-public import Kepler.Text.Packing.PackingAuto15
+public import Kepler.Text.Packing.MarchalCells.GammaXBounds
 public import Kepler.Text.Packing.MarchalCells.CellClearance
 public import Kepler.Text.Local.LocalAuto38Bridge
 public import Kepler.Text.Trig.SphereKit

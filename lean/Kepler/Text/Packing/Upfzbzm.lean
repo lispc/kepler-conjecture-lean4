@@ -7,9 +7,8 @@ module
 
 public import Kepler.Text.Packing.PackingAuto2
 public import Kepler.Text.Packing.MarchalCells.CellClosure
-public import Kepler.Text.Packing.PackingAuto15
 public import Kepler.Text.Packing.QzyzmjcKizhltl
-public import Kepler.Text.Packing.PackingAuto18
+public import Kepler.Text.Packing.LeafCell.SumGammaEstimate
 public import Kepler.Text.Packing.PackingJGXZYGW
 
 @[expose] public section

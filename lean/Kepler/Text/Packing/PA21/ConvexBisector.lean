@@ -16,7 +16,8 @@ public import Kepler.Text.Packing.MarchalCells.CellClosure
 public import Kepler.Text.Packing.MarchalCells.EventuallyRadial
 public import Kepler.Text.Packing.MarchalCells.NullBoundary
 public import Kepler.Text.Packing.MarchalCells.CellClearance
-public import Kepler.Text.Packing.PackingAuto18
+public import Kepler.Text.Packing.LeafCell.ChiMsbCell
+public import Kepler.Text.Packing.LeafCell.WedgeSplit
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Text.Packing.ConicCapVolume
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
