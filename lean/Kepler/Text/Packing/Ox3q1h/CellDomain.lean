@@ -7,6 +7,15 @@ public import Kepler.Text.Packing.Ox3q1h.WedgePrep
 
 @[expose] public section
 
+/-!
+# 4-Cell Domain Bounds and Quarter-Cell Estimates (`Kepler.Text.Packing.Ox3q1h.CellDomain`)
+
+Establishes edge-length and circumradius domain bounds for non-null 4-cells around
+a spine (`MCELL4_DOMAIN`, `radius_le_circumradius_all`), matches dihedral angles
+with `azim_mcell` (`c_4_azim_mcell_dih_y`), and proves the quarter-cell `gg_mcell`
+bounds (`GG_MCELL_QUARTER`, `GG_MCELL_BETA`, `GG_MCELL_NONBETA`, `real_model_gamma_qu`).
+-/
+
 set_option maxHeartbeats 5000000
 
 namespace Kepler.Text

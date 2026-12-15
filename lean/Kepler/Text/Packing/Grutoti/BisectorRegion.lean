@@ -11,15 +11,12 @@ public import Kepler.Text.Packing.PackingAuto6
 public import Kepler.Text.Packing.PackingAuto12
 public import Kepler.Text.Packing.PackingAuto15
 public import Kepler.Text.Packing.PackingAuto17
-public import Mathlib
 
 @[expose] public section
 
 set_option maxHeartbeats 5000000
 
 namespace Kepler.Text
-
-private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
 
 open Kepler.Geom Set Classical MeasureTheory
 

@@ -13,8 +13,6 @@ set_option maxHeartbeats 5000000
 
 namespace Kepler.Text
 
-private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
-
 open Kepler.Geom Set Classical MeasureTheory
 
 /-! ### B5 kit: the truncation family is finite -/

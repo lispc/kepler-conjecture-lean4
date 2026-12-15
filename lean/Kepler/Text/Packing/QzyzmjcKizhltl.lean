@@ -12,17 +12,12 @@ public import Kepler.Text.Packing.PackingAuto12
 public import Kepler.Text.Packing.PackingAuto15
 public import Kepler.Text.Packing.PackingAuto17
 public import Kepler.Text.Packing.Grutoti.Capstone
-public import Mathlib
 
 @[expose] public section
 
 set_option maxHeartbeats 20000000
 
 namespace Kepler.Text
-
--- 4.36: `Set` is a structure, so `s x` no longer elaborates (no `CoeFun (Set α) …`).
--- Restore the 4.32 application reading file-locally (HOL quotes `mcell_set V X`).
-private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
 
 open Kepler.Geom Set Classical MeasureTheory
 
@@ -146,9 +141,8 @@ private theorem p16q_rooted_lists_finite (V : Set V3) (v : V3) (hs : saturated V
     u2, ⟨hV (by simp [setOfList]), hB (by simp [setOfList])⟩,
     u3, ⟨hV (by simp [setOfList]), hB (by simp [setOfList])⟩, rfl⟩
 
-/-- `volume.real` of a ball (localized copy of the later `p16_volume_ball_real`,
-which sits below the consumers of this block). -/
-private theorem p16q_volume_ball_real {c : V3} {q : ℝ} (hq : 0 ≤ q) :
+/-- HOL `VOLUME_BALL` in `volume.real` form (`q ≥ 0`). -/
+private theorem p16_volume_ball_real {c : V3} {q : ℝ} (hq : 0 ≤ q) :
     volume.real (Metric.ball c q) = 4 * Real.pi / 3 * q ^ 3 := by
   rw [Measure.real_def, EuclideanSpace.volume_ball_fin_three, ENNReal.toReal_mul,
     ENNReal.toReal_pow, ENNReal.toReal_ofReal hq,
@@ -329,7 +323,7 @@ private theorem mcellSetNotEmpty (V : Set V3) (v : V3) (hs : saturated V)
       measure_mono_null hsubB1 hnullVC
     have hrealB1 : volume.real (Metric.ball v 1) = 0 := by
       rw [Measure.real_def, hnullB1, ENNReal.toReal_zero]
-    rw [p16q_volume_ball_real (by norm_num : (0:ℝ) ≤ 1)] at hrealB1
+    rw [p16_volume_ball_real (by norm_num : (0:ℝ) ≤ 1)] at hrealB1
     have hpi : (0:ℝ) < Real.pi := Real.pi_pos
     linarith
   · -- Case 2: some candidate sliver is non-null — it is the witness
@@ -729,7 +723,7 @@ theorem QZYZMJC : ∀ (V : Set V3) (v : V3), saturated V → Packing V → v ∈
           ((Set.Finite.mem_toFinset hFfin).mp hb) hne)
       (fun t ht => htopF t ((Set.Finite.mem_toFinset hFfin).mp ht)),
     hunion, Set.inter_eq_right.mpr hcover,
-    p16q_volume_ball_real (le_of_lt hr'pos)]
+    p16_volume_ball_real (le_of_lt hr'pos)]
   field_simp [hr'ne]
 
 /-! ## KIZHLTL (KIZHLTL.hl) -/
@@ -1152,14 +1146,6 @@ private theorem p16_setSumCongr {α : Type*} {s : Set α} {f g : α → ℝ}
       h a ((Set.Finite.mem_toFinset hs0).mp ha)
   · unfold setSum
     rw [dif_neg hs0, dif_neg hs0]
-
-/-- HOL `VOLUME_BALL` in `volume.real` form (`q ≥ 0`). -/
-private theorem p16_volume_ball_real {c : V3} {q : ℝ} (hq : 0 ≤ q) :
-    volume.real (Metric.ball c q) = 4 * Real.pi / 3 * q ^ 3 := by
-  rw [Measure.real_def, EuclideanSpace.volume_ball_fin_three, ENNReal.toReal_mul,
-    ENNReal.toReal_pow, ENNReal.toReal_ofReal hq,
-    ENNReal.toReal_ofReal (by positivity : (0:ℝ) ≤ Real.pi * 4 / 3)]
-  ring
 
 private theorem p16_volume_ball_lt_top {c : V3} {q : ℝ} (hq : 0 ≤ q) :
     volume (Metric.ball c q) < ⊤ := by

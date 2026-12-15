@@ -7,6 +7,15 @@ public import Kepler.Text.Packing.Ox3q1h.OxMerge
 
 @[expose] public section
 
+/-!
+# Symmetry Kit and `ZTG4` Spine Cluster Inequalities (`Kepler.Text.Packing.Ox3q1h.ZtgSpine`)
+
+Provides 6-edge symmetry identities for `rhoX`, `deltaX`, `rad2Y`, `dihY`,
+`beta_bumpA_y`, and `gamma4fgcy`, proves the `GLFVCVK4` / `ZTG4` quarter-spine
+bounds (`ztg4w1_gamma_pos`), and discharges the `real_model_ztg4` and `qx` clauses
+of the real cell-cluster model.
+-/
+
 set_option maxHeartbeats 5000000
 
 namespace Kepler.Text

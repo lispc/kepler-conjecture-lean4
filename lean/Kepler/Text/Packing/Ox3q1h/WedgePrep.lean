@@ -7,6 +7,15 @@ public import Kepler.Text.Packing.Ox3q1h.CellWedge
 
 @[expose] public section
 
+/-!
+# Wedge Geometry and Periodic Cell-Cluster Preparation (`Kepler.Text.Packing.Ox3q1h.WedgePrep`)
+
+Establishes Voronoi 4-simplex circumradius and dihedral bounds along leaf wedges
+(`RAD_PI_IMP_WEDGE4`, `EDGE_LE_2RAD`, `WEDGE3_Y4`), characterizes the 4-cell case
+(`cc_4_cc_ke4`, `cc_4_cc_cell`), and packages the real periodic cell-cluster
+parameters (`real_periodic_data`).
+-/
+
 set_option maxHeartbeats 5000000
 
 namespace Kepler.Text

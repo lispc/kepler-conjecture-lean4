@@ -12,9 +12,18 @@ public import Kepler.Text.Packing.PA21.Tsk034Capstone
 public import Kepler.Text.Packing.Reuhady
 public import Kepler.Text.Trig.SphereKit
 public import Kepler.Statement
-public import Mathlib
 
 @[expose] public section
+
+/-!
+# Cell-Cluster Core Definitions and Combinatorial Kit (`Kepler.Text.Packing.Ox3q1h.Defs`)
+
+Defines the `ox3q1hP25` nonlinear inequality bundle, leaf sets (`s_leaf`),
+cell-cluster energy and azimuth functions (`gg_mcell`, `azim_mcell`), periodic
+cluster data (`cc_data_v8`), and leaf-ranking predicates (`leaf_rank`, `cc_4`)
+for the Flyspeck `OXLZLEZ` / 3q1h proof, along with finite-set sorting and
+periodic indexing lemmas.
+-/
 
 set_option maxHeartbeats 5000000
 

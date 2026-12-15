@@ -7,6 +7,16 @@ public import Kepler.Text.Packing.Ox3q1h.Defs
 
 @[expose] public section
 
+/-!
+# Leaf Ranking Around a Spine Edge (`Kepler.Text.Packing.Ox3q1h.LeafRank`)
+
+Establishes finiteness, boundedness, symmetry, and azimuth-ordered periodic
+enumeration (`LEAF_RANKING_LEMMA`) of the leaf set `s_leaf V [u0, u1]` around a
+packing spine edge, together with wedge containment (`MCELL_IN_WEDGE`), cell
+avoidance (`MCELL_AVOID_LEAVES`), and the `LEAF_RANK_GG_SUM` cluster sum identity
+for Flyspeck `OXLZLEZ`.
+-/
+
 set_option maxHeartbeats 5000000
 
 namespace Kepler.Text

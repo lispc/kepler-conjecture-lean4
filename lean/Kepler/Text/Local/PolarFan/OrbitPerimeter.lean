@@ -19,7 +19,6 @@ public import Kepler.Text.Packing.PackingAuto5
 public import Kepler.Text.Fan.AzimBridge
 public import Kepler.Text.Local.LocalAuto5
 public import Kepler.Text.Local.AzimDihBridge
-public import Mathlib
 
 @[expose] public section
 

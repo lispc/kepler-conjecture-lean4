@@ -60,7 +60,6 @@ public import Kepler.Text.Local.LocalAuto2
 public import Kepler.Text.Local.LocalAuto3
 public import Kepler.Text.Local.LocalAuto4
 public import Kepler.Text.Trig.SphereKit
-public import Mathlib
 
 @[expose] public section
 

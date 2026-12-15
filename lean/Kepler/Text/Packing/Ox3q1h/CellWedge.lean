@@ -7,6 +7,15 @@ public import Kepler.Text.Packing.Ox3q1h.LeafOrder
 
 @[expose] public section
 
+/-!
+# Cell-Wedge Classification and Boolean Model Data (`Kepler.Text.Packing.Ox3q1h.CellWedge`)
+
+Classifies 3-cells and 4-cells occupying consecutive leaf wedges (`K4_CC_WIM`,
+`K3_CC_WIM_ALT`, `NO_4CELL_IMP_K3`), links the spine cluster to `JSPEVYT_EXPLICIT`,
+and proves the boolean model and preparation invariants (`cc_bool_model_data`,
+`cc_prep_model_data`) for the periodic cell-cluster model `cc_data_v8`.
+-/
+
 set_option maxHeartbeats 5000000
 
 namespace Kepler.Text

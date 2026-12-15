@@ -17,6 +17,14 @@ public import Kepler.Geom.Azim
 
 @[expose] public section
 
+/-!
+# Coplanarity in ℝ³ (`Kepler.Geom.Coplanar`)
+
+Ports Flyspeck's `coplanar` predicate (HOL Light `trig2.hl:1548`): a subset `s : Set V3`
+is `Coplanar` iff it is contained in `affineSpan ℝ {u, v, w}` for some `u v w : V3`.
+Provides subset monotonicity and coplanarity of sets of size at most three.
+-/
+
 namespace Kepler.Geom
 
 private theorem mem_affineSpan_coe {p : V3} {s : Set V3} (hp : p ∈ s) :

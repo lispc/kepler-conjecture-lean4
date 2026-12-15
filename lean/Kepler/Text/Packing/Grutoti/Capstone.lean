@@ -13,8 +13,6 @@ set_option maxHeartbeats 5000000
 
 namespace Kepler.Text
 
-private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
-
 open Kepler.Geom Set Classical MeasureTheory
 
 private theorem p23_grutoti_rconeGt_measurable (v w : V3) (a : ℝ) :

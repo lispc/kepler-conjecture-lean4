@@ -7,6 +7,15 @@ public import Kepler.Text.Packing.Ox3q1h.CellDomain
 
 @[expose] public section
 
+/-!
+# 3q1h Inequality Merge and Quarter/3-Cell Bounds (`Kepler.Text.Packing.Ox3q1h.OxMerge`)
+
+Unpacks the `ox3q1hP25` nonlinear inequality bundle onto the real cell-cluster
+model (`real_model_ox3q1h_merge`), bridges 3-cell `gammaX`/`dihX` witnesses to
+`gamma3f`/`dihY`, proves critical-weight bounds (`critical_weight1a`,
+`critical_weight1b`), and derives the `real_model_quqy`/`azim1`/`gaz4`/`gaz6` clauses.
+-/
+
 set_option maxHeartbeats 5000000
 
 namespace Kepler.Text

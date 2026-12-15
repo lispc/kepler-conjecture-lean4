@@ -54,10 +54,6 @@ set_option maxHeartbeats 5000000
 
 namespace Kepler.Text
 
--- 4.36: `Set` is a structure, so `s x` no longer elaborates (no `CoeFun (Set α) …`).
--- Restore the 4.32 application reading file-locally.
-private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
-
 open Kepler.Geom Kepler.Text.Fan Set Classical
 
 /-! ## Local-fan primitives quoted by the appendix conclusions

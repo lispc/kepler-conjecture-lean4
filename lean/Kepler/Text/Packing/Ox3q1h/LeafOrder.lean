@@ -7,6 +7,16 @@ public import Kepler.Text.Packing.Ox3q1h.LeafRank
 
 @[expose] public section
 
+/-!
+# Leaf Cyclic Ordering and 4-Cell Wedge Matching (`Kepler.Text.Packing.Ox3q1h.LeafOrder`)
+
+Proves surjectivity and cardinality properties of the azimuth-ranked leaf sequence
+(`LEAF_RANK_ONTO`, `LEAF_RANK_HAS_SIZE`), shows non-null 4-cells around the spine
+span full consecutive leaf wedges with dihedral angle `< π` (`MCELL4_FULL_WEDGE`,
+`MCELL4_DIHX_AZIM`), and identifies the unique cell-cluster cell in each wedge
+(`CC_CELL_SUBSET_WEDGE`, `WEDGE_UNIQUE_CC_CELL`).
+-/
+
 set_option maxHeartbeats 5000000
 
 namespace Kepler.Text

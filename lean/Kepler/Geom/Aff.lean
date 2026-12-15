@@ -22,6 +22,19 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 @[expose] public section
 
+/-!
+# Affine Cones and Signed Affine Combinations (`Kepler.Geom.Aff`)
+
+Ports Flyspeck's signed affine hull vocabulary (`lin_combo`, `affsign`, `aff_gt`,
+`aff_ge`, `aff_lt`, `aff_le`; HOL Light `Multivariate/flyspeck.ml:685-699`) to
+`V3 = EuclideanSpace ℝ (Fin 3)`.
+
+Finiteness of `s ∪ t` is carried as an explicit `Set.Finite` witness in `Affsign`
+(avoiding HOL Light's unspecified infinite-sum convention), together with basic
+inclusion, monotonicity, and 2-point/3-point half-plane characterizations used by
+the fan and packing chapters.
+-/
+
 open Classical
 
 namespace Kepler.Geom

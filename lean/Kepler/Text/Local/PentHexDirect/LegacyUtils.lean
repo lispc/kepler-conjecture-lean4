@@ -8,7 +8,6 @@
 module
 
 public import Kepler.Text.Local.LocalAuto1
-public import Mathlib
 
 @[expose] public section
 

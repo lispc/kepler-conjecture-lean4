@@ -7,6 +7,15 @@ public import Kepler.Text.Packing.Ox3q1h.ZtgSpine
 
 @[expose] public section
 
+/-!
+# Real Cell-Cluster Model Assembly and `OXLZLEZ` Capstone (`Kepler.Text.Packing.Ox3q1h.RealModel`)
+
+Completes the remaining 2/3-cell and `IXPOTPA`/`TXQTPVC`/`TEWNSCJ` clauses of the
+real cell-cluster model (`cc_real_model_data`), packages the cluster counterexample
+data (`CELL_CLUSTER_ESTIMATE_PROPS`), and proves the Flyspeck `OXLZLEZ` cell-cluster
+inequality (`cellClusterInequality V`) via `GRHIDFA_concl`.
+-/
+
 set_option maxHeartbeats 5000000
 
 namespace Kepler.Text

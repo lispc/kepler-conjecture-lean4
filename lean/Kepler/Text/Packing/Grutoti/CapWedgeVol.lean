@@ -13,8 +13,6 @@ set_option maxHeartbeats 5000000
 
 namespace Kepler.Text
 
-private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
-
 open Kepler.Geom Set Classical MeasureTheory
 
 /-! ## GT-3e lane: SF 项 28/29 arm kit (2026-10-08) -/

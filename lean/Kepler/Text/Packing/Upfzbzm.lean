@@ -11,7 +11,6 @@ public import Kepler.Text.Packing.PackingAuto15
 public import Kepler.Text.Packing.QzyzmjcKizhltl
 public import Kepler.Text.Packing.PackingAuto18
 public import Kepler.Text.Packing.PackingJGXZYGW
-public import Mathlib
 
 @[expose] public section
 
@@ -20,10 +19,6 @@ set_option maxHeartbeats 5000000
 noncomputable section
 
 namespace Kepler.Text
-
--- 4.36: `Set` is a structure, so `s x` no longer elaborates (no `CoeFun (Set α) …`).
--- Restore the 4.32 application reading file-locally (HOL quotes `mcell_set V X`).
-private instance instCoeFunSet436 (α : Type*) : CoeFun (Set α) (fun _ => α → Prop) := ⟨Set.Mem⟩
 
 open Kepler.Geom Set Classical MeasureTheory
 

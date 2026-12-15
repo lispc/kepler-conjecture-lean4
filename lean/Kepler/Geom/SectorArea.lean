@@ -20,6 +20,15 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 @[expose] public section
 
+/-!
+# Circular Sector Area in ℂ (`Kepler.Geom.SectorArea`)
+
+Computes the 2D Lebesgue measure of an open circular sector
+`{z : ℂ | ‖z‖ < ρ ∧ 0 < z.arg ∧ z.arg < θ}` via `Complex.polarCoord` change of
+variables (`sector_area`: `ρ² * θ / 2`), supporting the 3D wedge and lune volume
+formulas in `Kepler.Geom.WedgeVolume` and `Kepler.Geom.LuneVolume`.
+-/
+
 open MeasureTheory Complex
 open scoped Real ENNReal
 
