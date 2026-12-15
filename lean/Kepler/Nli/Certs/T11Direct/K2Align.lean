@@ -34,7 +34,8 @@ open Kepler.Nli.T11Direct.PadeMatan
 open Kepler.Nli.T11Direct.K2Flat56Sound
 open Kepler.Nli.Engines.OxCompact (CBox6 vec6 boxValidB mk2 mkc mks mk7)
 open Kepler.Nli.Engines.LpCompact (mkFlatBox56 pRuleFlat56 pFuseNodesFlat56
-  pEvalRootFlat56 pSlackOk56 FlatJet6)
+  pEvalRootFlat56 pSlackOk56 FlatJet6 Tree4 SJet56 SBox56 sFuseNodes56 sRule56
+  sEvalRoot56 lpLit7S56 flatBox56ToSBox)
 
 /-! ## 1. Real interpretation of `CQR`, `valLit`, `evalPt`, `FoldC` -/
 
@@ -144,29 +145,31 @@ private theorem foldF_append {α β : Type} (step : List β → α → Option β
     | none => simp [h] at h1
     | some v => simp only [h] at h1; exact ih (v :: acc) h1
 
-private theorem pFuse_evalPt_align {d : Nat} (hd : d ≤ 6) (box : Kepler.Nli.Engines.LpCompact.FlatBox56)
+private theorem pFuse_evalPt_align {d : Nat} (hd : d ≤ 6) (sbox : Kepler.Nli.Engines.LpCompact.SBox56)
     (x : Fin d → ℝ) :
-    ∀ (nodes : List CNode) (pre : List FlatJet6)
+    ∀ (nodes : List CNode) (len : Nat) (pre : Tree4 SJet56) (last : Option SJet56)
       (acc : List ((Fin 6 → ℝ) → ℝ)) (prev : List ℝ)
-      (out : List FlatJet6) (outP : List ℝ),
-      pre.length = acc.length →
+      (out : SJet56) (outP : List ℝ),
+      len = acc.length →
       acc.length = prev.length + 2 →
       idxGetF acc 0 = some (fun _ => Real.pi) →
       idxGetF acc 1 = some (fun _ => sol0) →
       (∀ k < prev.length, idxGetC prev k = (idxGetF acc (k + 2)).map (fun f => f (pad6d x))) →
-      pFuseNodesFlat56 box (nodes.map (cNodeToOx6D d)) pre.length pre = some out →
+      sFuseNodes56 false lpLit7S56 sbox (nodes.map (cNodeToOx6D d)) len pre last = some out →
       FoldC (evalPt x) nodes prev = some outP →
       ∃ outF, FoldF evalFlatFunI (nodes.map (cNodeToOx6D d)) acc = some outF ∧
         outF.length = outP.length + 2 ∧
         (∀ k < outP.length, idxGetC outP k = (idxGetF outF (k + 2)).map (fun f => f (pad6d x)))
-  | [], pre, acc, prev, out, outP, _, hl2, _, _, hinv, _, hpt => by
+  | [], _, _, _, acc, prev, _, outP, _, hl2, _, _, hinv, _, hpt => by
       simp only [FoldC, Option.some.injEq] at hpt; subst hpt
       exact ⟨acc, rfl, hl2, hinv⟩
-  | nd :: rest, pre, acc, prev, out, outP, hlen, hl2, h0, h1, hinv, hfuse, hpt => by
-      simp only [List.map_cons, pFuseNodesFlat56] at hfuse
+  | nd :: rest, len, pre, _, acc, prev, out, outP, hlen, hl2, h0, h1, hinv, hfuse, hpt => by
+      simp only [List.map_cons, sFuseNodes56] at hfuse
       split at hfuse
-      · rename_i hkids
-        cases hR : pRuleFlat56 box pre.length pre (cNodeToOx6D d nd) with
+      · rename_i hok
+        simp only [Bool.and_eq_true, decide_eq_true_eq] at hok
+        have hkids := hok.2
+        cases hR : sRule56 false lpLit7S56 sbox pre (cNodeToOx6D d nd) with
         | none => simp [hR] at hfuse
         | some R =>
           simp only [hR] at hfuse
@@ -192,7 +195,7 @@ private theorem pFuse_evalPt_align {d : Nat} (hd : d ≤ 6) (box : Kepler.Nli.En
                   · simp [evalFlatFunI, mk2, ha6]
                   · simp [pad6d, ha]
                 · simp only [ha, ↓reduceIte] at hR
-                  simp [pRuleFlat56, mk7, Kepler.Nli.Engines.LpCompact.lpLit7Flat56] at hR
+                  simp [sRule56, mk7, Kepler.Nli.Engines.LpCompact.lpLit7S56] at hR
               | 2 =>
                 have hka : a < prev.length := by
                   simp [cNodeToOx6D, OxI.pKidsOK, mk2, hlen, hl2] at hkids; omega
@@ -260,7 +263,7 @@ private theorem pFuse_evalPt_align {d : Nat} (hd : d ≤ 6) (box : Kepler.Nli.En
                   simp only [evalPt, show (4 : Nat) < 5 by decide, ↓reduceIte, valLit, Option.some.injEq] at hv; subst hv
                   exact ⟨fun _ => Real.pi / 4, rfl, rfl⟩
                 | _ + 5 =>
-                  simp [cNodeToOx6D, pRuleFlat56, mk7, Kepler.Nli.Engines.LpCompact.lpLit7Flat56] at hR
+                  simp [cNodeToOx6D, sRule56, mk7, Kepler.Nli.Engines.LpCompact.lpLit7S56] at hR
               | 11 =>
                 have hka : a < prev.length := by
                   simp [cNodeToOx6D, OxI.pKidsOK, mk2, hlen, hl2] at hkids; omega
@@ -269,7 +272,7 @@ private theorem pFuse_evalPt_align {d : Nat} (hd : d ≤ 6) (box : Kepler.Nli.En
                 simp only [evalPt, haP, Option.map_some, Option.some.injEq] at hv; subst hv
                 exact ⟨fun z => Real.arctan (fa z), by simp [cNodeToOx6D, evalFlatFunI, mk2, hfa], rfl⟩
               | 8 | 9 | 10 | _ + 12 =>
-                simp [cNodeToOx6D, pRuleFlat56, mk7, Kepler.Nli.Engines.LpCompact.lpLit7Flat56] at hR
+                simp [cNodeToOx6D, sRule56, mk7, Kepler.Nli.Engines.LpCompact.lpLit7S56] at hR
             obtain ⟨fr, hfr, hfrv⟩ := hstep
             have h0' : idxGetF (fr :: acc) 0 = some (fun _ => Real.pi) := by
               rw [idxGetF_cons_lt _ _ (by omega)]; exact h0
@@ -287,9 +290,8 @@ private theorem pFuse_evalPt_align {d : Nat} (hd : d ≤ 6) (box : Kepler.Nli.En
                 rw [idxGetC_cons_lt_aux _ _ hklt, idxGetF_cons_lt _ _ (by omega)]
                 exact hinv k hklt
             obtain ⟨outF, houtF, hlenF, hinvF⟩ :=
-              pFuse_evalPt_align hd box x rest (R :: pre) (fr :: acc) (v :: prev) out outP
-                (by simp [hlen]) (by simp [hl2]) h0' h1' hinv'
-                (by simpa [List.length_cons] using hfuse) hpt
+              pFuse_evalPt_align hd sbox x rest (len + 1) _ (some R) (fr :: acc) (v :: prev) out outP
+                (by simp [hlen]) (by simp [hl2]) h0' h1' hinv' hfuse hpt
             exact ⟨outF, by simp only [List.map_cons, FoldF, hfr]; exact houtF, hlenF, hinvF⟩
       · cases hfuse
 
@@ -311,28 +313,24 @@ theorem coreLeaf_pos {d : Nat} (lo hi : Fin d → CQR) (nodes : List CNode)
   | none => simp [heval] at hbody
   | some root =>
     simp only [heval] at hbody
-    have hwalk : ∃ out, pFuseNodesFlat56 fb (cNodesToOx6 d nodes) 0 [] = some (root :: out) := by
-      unfold pEvalRootFlat56 at heval
-      cases hw : pFuseNodesFlat56 fb (cNodesToOx6 d nodes) 0 [] with
+    have hwalk : ∃ sroot, sFuseNodes56 false lpLit7S56 (flatBox56ToSBox fb) (cNodesToOx6 d nodes) 0 .empty none = some sroot := by
+      unfold pEvalRootFlat56 sEvalRoot56 at heval
+      cases hw : sFuseNodes56 false lpLit7S56 (flatBox56ToSBox fb) (cNodesToOx6 d nodes) 0 .empty none with
       | none => simp [hw] at heval
-      | some l =>
-        cases l with
-        | nil => simp [hw] at heval
-        | cons r0 rs =>
-          simp only [hw, Option.some.injEq] at heval; subst heval; exact ⟨rs, rfl⟩
-    obtain ⟨out, hwalk⟩ := hwalk
-    -- Unroll the 2-node prefix `[mk7 2, mk7 3]` in `pFuseNodesFlat56`
-    have hpre2 : ∃ jPi jSol,
-        pFuseNodesFlat56 fb (nodes.map (cNodeToOx6D d)) 2 [jSol, jPi] = some (root :: out) := by
+      | some sr => exact ⟨sr, rfl⟩
+    obtain ⟨sroot, hwalk⟩ := hwalk
+    -- Unroll the 2-node prefix `[mk7 2, mk7 3]` in `sFuseNodes56`
+    have hpre2 : ∃ pre2 last2,
+        sFuseNodes56 false lpLit7S56 (flatBox56ToSBox fb) (nodes.map (cNodeToOx6D d)) 2 pre2 last2 = some sroot := by
       unfold cNodesToOx6 at hwalk
-      simp only [List.cons_append, List.nil_append, pFuseNodesFlat56, OxI.pKidsOK, mk7,
-        pRuleFlat56, Kepler.Nli.Engines.LpCompact.lpLit7Flat56] at hwalk
+      simp only [List.cons_append, List.nil_append, sFuseNodes56, OxI.pKidsOK, mk7,
+        sRule56, Kepler.Nli.Engines.LpCompact.lpLit7S56] at hwalk
       exact ⟨_, _, hwalk⟩
-    obtain ⟨jPi, jSol, hfuseRest⟩ := hpre2
+    obtain ⟨pre2, last2, hfuseRest⟩ := hpre2
     let acc2 : List ((Fin 6 → ℝ) → ℝ) := [fun _ => sol0, fun _ => Real.pi]
     have hfold2 : FoldF evalFlatFunI [mk7 2, mk7 3] [] = some acc2 := rfl
     obtain ⟨outF, houtF, hlenF, hinvF⟩ :=
-      pFuse_evalPt_align hd fb x nodes [jSol, jPi] acc2 [] (root :: out) (v :: vs)
+      pFuse_evalPt_align hd (flatBox56ToSBox fb) x nodes 2 pre2 last2 acc2 [] sroot (v :: vs)
         rfl rfl rfl rfl (fun k hk => by simp at hk) hfuseRest hpt
     cases outF with
     | nil => simp at hlenF

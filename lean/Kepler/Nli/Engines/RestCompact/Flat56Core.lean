@@ -33,7 +33,7 @@ open Kepler.Nli.Engines.OxCompact (CBox6 boxValidB boxSplitLeft boxSplitRight mk
 open Kepler.Nli.Engines.LpCompact (pS56 FQI FlatBox56 FlatJet6 mkFlatBox56 mkConstFlat6
   fInv fMul fNeg fDbl fVB56 fUnaryJet56 idxGetFlat pRuleFlat56
   fPi2 fPi4 pSlackOk56 pCheckQuadCert56 pCheckDualChol56 pCheckMonoDir56 pCheckConcave56
-  boxPinFace cbox_ext)
+  boxPinFace cbox_ext oxLit7S56 sEvalRoot56 sSlackOk56 mkSBox56 flatBox56ToSBox sJetToFlatJet6)
 
 set_option autoImplicit false
 set_option maxRecDepth 200000
@@ -107,9 +107,9 @@ def pFuseNodesOxFlat56 (box : FlatBox56) :
 
 /-- Evaluate a 6-variable `RestCompact` DAG at `2^56` and return its root `FlatJet6`. -/
 def pEvalOxRootFlat56 (box : FlatBox56) (nodes : List (NNode 6)) : Option FlatJet6 :=
-  match pFuseNodesOxFlat56 box nodes 0 [] with
-  | some (root :: _) => some root
-  | _ => none
+  match sEvalRoot56 true oxLit7S56 (flatBox56ToSBox box) nodes with
+  | some root => some (sJetToFlatJet6 root)
+  | none => none
 
 /-! ## 3. `Flat56` Leaf, MonoPin, ConcaveSplit & Top-Down `checkRestTreeFlat56` -/
 
@@ -118,9 +118,9 @@ def checkRestLeafFlat56 (mkNodes : Nat → List QR → List (NNode 6))
     (cur : CBox6) : RestTree → Bool
   | .k2t tags sqrts =>
       if boxValidB cur.lo cur.hi then
-        let box := mkFlatBox56 cur
-        match pEvalOxRootFlat56 box (mkNodes tags sqrts) with
-        | some root => pSlackOk56 box root
+        let box := mkSBox56 cur
+        match sEvalRoot56 true oxLit7S56 box (mkNodes tags sqrts) with
+        | some root => sSlackOk56 box root
         | none => false
       else false
   | .quad tags sqrts =>

@@ -191,11 +191,11 @@ private theorem fj56_leaf_sound_pred
     · rename_i hv
       split at hchk
       · rename_i r hr
-        have hne : mkNodes tags sqrts ≠ [] := by
-          intro hemp; unfold pEvalRootFlat56 at hr; simp [hemp, pFuseNodesFlat56] at hr
+        have hne : mkNodes tags sqrts ≠ [] := V2Sound.sEvalRoot56_ne_nil hr
         obtain ⟨ff, fs, hfold, hff⟩ := heval tags sqrts hsig hne
-        have hAE := pEvalRootFlat56_sound hv hfold hr
-        rw [← hff x (hsub x hx) hP]; exact pSlackOk56_pos hv hAE hchk x hx
+        rw [foldI_evalLpFunI_eq_foldV2] at hfold
+        have hAE := V2Sound.sEvalRoot56_sound (V2Sound.flatBox56ToSBox_ok hv) lpLit7S56_sound hfold hr
+        rw [← hff x (hsub x hx) hP]; exact V2Sound.sSlackOk56_pos (V2Sound.flatBox56ToSBox_ok hv) hAE hchk x hx
       · cases hchk
     · cases hchk
   | quad tags sqrts =>
@@ -204,8 +204,7 @@ private theorem fj56_leaf_sound_pred
     · rename_i hv
       split at hchk
       · rename_i r hr
-        have hne : mkNodes tags sqrts ≠ [] := by
-          intro hemp; unfold pEvalRootFlat56 at hr; simp [hemp, pFuseNodesFlat56] at hr
+        have hne : mkNodes tags sqrts ≠ [] := pEvalRootFlat56_ne_nil hr
         obtain ⟨ff, fs, hfold, hff⟩ := heval tags sqrts hsig hne
         have hAE := pEvalRootFlat56_sound hv hfold hr
         rw [← hff x (hsub x hx) hP]; exact pCheckQuadCert56_pos hv hAE hchk x hx
@@ -217,8 +216,7 @@ private theorem fj56_leaf_sound_pred
     · rename_i hv
       split at hchk
       · rename_i r hr
-        have hne : mkNodes tags sqrts ≠ [] := by
-          intro hemp; unfold pEvalRootFlat56 at hr; simp [hemp, pFuseNodesFlat56] at hr
+        have hne : mkNodes tags sqrts ≠ [] := pEvalRootFlat56_ne_nil hr
         obtain ⟨ff, fs, hfold, hff⟩ := heval tags sqrts hsig hne
         have hAE := pEvalRootFlat56_sound hv hfold hr
         rw [← hff x (hsub x hx) hP]; exact pCheckDualChol56_pos hv hAE lam hchk x hx
@@ -308,8 +306,7 @@ theorem checkLpTreeFlat56_single_sound_lax
         | none => simp [hr] at hmstep
         | some r =>
           simp only [hr] at hmstep
-          have hne : mkNodes sig sqrts ≠ [] := by
-            intro hemp; unfold pEvalRootFlat56 at hr; simp [hemp, pFuseNodesFlat56] at hr
+          have hne : mkNodes sig sqrts ≠ [] := pEvalRootFlat56_ne_nil hr
           obtain ⟨ff, fs, hfold, hff⟩ := heval sig sqrts hok.1 hne
           have hAE := pEvalRootFlat56_sound hv hfold hr
           have hle := pCheckMonoDir56_sound hv hAE dim toHi hmstep x hx
@@ -341,8 +338,7 @@ theorem checkLpTreeFlat56_single_sound_lax
         | none => simp [hr] at hcstep
         | some r =>
           simp only [hr] at hcstep
-          have hne : mkNodes sig sqrts ≠ [] := by
-            intro hemp; unfold pEvalRootFlat56 at hr; simp [hemp, pFuseNodesFlat56] at hr
+          have hne : mkNodes sig sqrts ≠ [] := pEvalRootFlat56_ne_nil hr
           obtain ⟨ff, fs, hfold, hff⟩ := heval sig sqrts hok.1.1 hne
           have hAE := pEvalRootFlat56_sound hv hfold hr
           have hmin := pCheckConcave56_sound hv hAE dim hcstep x hx
@@ -698,119 +694,83 @@ theorem pEvalRootFlat56_lpDelta_pos {cur : CBox6} (hv : boxValidB cur.lo cur.hi 
     {s0 s1 s2 s3 : OxI.QR} {tail : List (OxI.NNode 6)} {root : FlatJet6}
     (heval : pEvalRootFlat56 (mkFlatBox56 cur) (lpPreludeNodes ++ lpDeltaBlock s0 s1 s2 s3 24 ++ tail) = some root) :
     ∀ x, (tBox cur).mem x → 0 < deltaXY x := by
-  set box := mkFlatBox56 cur
   set allNodes : List (OxI.NNode 6) := lpPreludeNodes ++ lpDeltaBlock s0 s1 s2 s3 24 ++ tail
   set pref45 : List (OxI.NNode 6) := lpPreludeNodes ++ (lpDeltaBlock s0 s1 s2 s3 24).take 21
   have hsplit : allNodes = pref45 ++ (mks 44 s0 s1 s2 s3 :: ((lpDeltaBlock s0 s1 s2 s3 24).drop 22 ++ tail)) := by
     simp [allNodes, pref45, lpDeltaBlock, List.append_assoc]
   unfold pEvalRootFlat56 at heval
-  cases hwalk : pFuseNodesFlat56 box allNodes 0 [] with
-  | none => rw [hwalk] at heval; cases heval
-  | some out =>
-    have hwalk2 : pFuseNodesFlat56 box (pref45 ++ (mks 44 s0 s1 s2 s3 :: ((lpDeltaBlock s0 s1 s2 s3 24).drop 22 ++ tail))) 0 [] = some out := by
-      rwa [← hsplit]
-    obtain ⟨mid, hmid, hstep⟩ := pFuseNodesFlat56_append box pref45 _ 0 [] out hwalk2
-    have hlenMid : mid.length = 45 := by
-      have := pFuseNodesFlat56_length box pref45 0 [] mid hmid
-      simpa [pref45, lpPreludeNodes, lpDeltaBlock] using this
-    have hlenPref : pref45.length = 45 := by simp [pref45, lpPreludeNodes, lpDeltaBlock]
-    rw [Nat.zero_add, hlenPref] at hstep
-    cases mid with
-    | nil => simp at hlenMid
-    | cons r44 rest44 =>
-      simp only [pFuseNodesFlat56] at hstep
-      split at hstep
-      · cases hrule : pRuleFlat56 box 45 (r44 :: rest44) (mks 44 s0 s1 s2 s3) with
-        | none => rw [hrule] at hstep; cases hstep
-        | some r45 =>
-          unfold pRuleFlat56 at hrule
-          have htop : idxGetFlat (r44 :: rest44) 45 44 = some r44 := by
-            simp [idxGetFlat, listGetFlat]
-          simp only [mks, htop] at hrule
-          unfold fSqrtJet56 at hrule
-          dsimp only at hrule
-          split at hrule
-          · rename_i uV uB huV huB
-            split at hrule
-            · rename_i hpos
-              simp only [Bool.and_eq_true, decide_eq_true_eq] at hpos
-              have hvb_pos : 0 < (fVB56 box r44).lo := by
-                have h2 := hpos.2; unfold fDbl at h2; dsimp only at h2; omega
-              have hslack : pSlackOk56 box r44 = true := by
-                unfold pSlackOk56; rw [decide_eq_true_eq]
-                unfold fVB56 at hvb_pos
-                cases hc : r44.isConst
-                · simp only [hc, Bool.false_eq_true, ↓reduceIte] at hvb_pos; omega
-                · simp only [hc, ↓reduceIte] at hvb_pos; simp [fInfl56, hc]; omega
-              have heval45 : pEvalRootFlat56 box pref45 = some r44 := by
-                unfold pEvalRootFlat56; rw [hmid]
-              have hfold45 : ∃ f44 fs45, FoldI evalLpFunI pref45 [] = some (f44 :: fs45) ∧
-                  (∀ x, Real.sqrt (f44 x) = Real.sqrt (deltaXY x)) := by
-                obtain ⟨acc0, hfold0, hlen0, hinv0⟩ := fold_lpPreludeDelta s0 s1 s2 s3
-                have hsplit0 : lpPreludeNodes ++ lpDeltaBlock s0 s1 s2 s3 24 =
-                    pref45 ++ (mks 44 s0 s1 s2 s3 :: (lpDeltaBlock s0 s1 s2 s3 24).drop 22) := by
-                  simp [pref45, lpDeltaBlock, List.append_assoc]
-                rw [hsplit0, fold_append] at hfold0
-                cases hf45 : FoldI evalLpFunI pref45 [] with
-                | none => rw [hf45] at hfold0; cases hfold0
-                | some acc45 =>
-                  rw [hf45] at hfold0
-                  have hlen45 : acc45.length = 45 := by
-                    have hfl : ∀ (ns : List (OxI.NNode 6)) (p o : List ((Fin 6 → ℝ) → ℝ)),
-                        FoldI evalLpFunI ns p = some o → o.length = ns.length + p.length := by
-                      intro ns; induction ns with
-                      | nil => intro p o h; simp only [FoldI, Option.some.injEq] at h; subst h; simp
-                      | cons n r ih =>
-                        intro p o h; simp only [FoldI] at h
-                        cases hs : evalLpFunI p n with
-                        | none => rw [hs] at h; cases h
-                        | some v => rw [hs] at h; have := ih (v :: p) o h; simp only [List.length_cons] at this ⊢; omega
-                    simpa [pref45, lpPreludeNodes, lpDeltaBlock] using hfl pref45 [] acc45 hf45
-                  cases acc45 with
-                  | nil => simp at hlen45
-                  | cons f44 restF =>
-                    simp only [Option.bind_some, FoldI] at hfold0
-                    have htopF : OxI.idxGetG (f44 :: restF) 44 = some f44 := by
-                      rw [show (44 : Nat) = restF.length by simp at hlen45; omega]
-                      exact Kepler.Nli.Engines.OxCompact.idxGetG_cons_top f44 restF
-                    have hs45 : evalLpFunI (f44 :: restF) (mks 44 s0 s1 s2 s3) =
-                        some (fun x => Real.sqrt (f44 x)) := by
-                      simp only [evalLpFunI, evalLpFun, mks]; rw [htopF]
-                    rw [hs45] at hfold0
-                    have hrest : FoldI evalLpFunI ((lpDeltaBlock s0 s1 s2 s3 24).drop 22)
-                        ((fun x => Real.sqrt (f44 x)) :: f44 :: restF) = some acc0 := hfold0
-                    have hsuffix : ∀ (ns : List (OxI.NNode 6)) (p o : List ((Fin 6 → ℝ) → ℝ)),
-                        FoldI evalLpFunI ns p = some o → ∃ m, o = m ++ p := by
-                      intro ns; induction ns with
-                      | nil => intro p o h; simp only [FoldI, Option.some.injEq] at h; subst h; exact ⟨[], rfl⟩
-                      | cons n r ih =>
-                        intro p o h; simp only [FoldI] at h
-                        cases hs : evalLpFunI p n with
-                        | none => rw [hs] at h; cases h
-                        | some v =>
-                          rw [hs] at h; obtain ⟨m, hm⟩ := ih (v :: p) o h
-                          exact ⟨m ++ [v], by simpa [List.append_assoc] using hm⟩
-                    obtain ⟨m, hm⟩ := hsuffix _ _ _ hrest
-                    have hget45 : OxI.idxGetG acc0 45 = some (fun x => Real.sqrt (f44 x)) := by
-                      rw [hm, Kepler.Nli.Engines.OxCompact.idxGetG_append m ((fun x => Real.sqrt (f44 x)) :: f44 :: restF) 45
-                        (by simp at hlen45 ⊢; omega)]
-                      rw [show (45 : Nat) = (f44 :: restF).length by exact hlen45.symm]
-                      exact Kepler.Nli.Engines.OxCompact.idxGetG_cons_top (fun x => Real.sqrt (f44 x)) (f44 :: restF)
-                    have heq45 := hget45.symm.trans hinv0.hsqrtD
-                    injection heq45 with hfn
-                    exact ⟨f44, restF, rfl, fun x => congrFun hfn x⟩
-              obtain ⟨f44, fs45, hf45, hsqrt_eq⟩ := hfold45
-              have hAE44 := pEvalRootFlat56_sound hv hf45 heval45
-              intro x hx
-              have hf44_pos : 0 < f44 x := pSlackOk56_pos hv hAE44 hslack x hx
-              by_contra hle
-              push_neg at hle
-              have h0 : Real.sqrt (deltaXY x) = 0 := Real.sqrt_eq_zero_of_nonpos hle
-              have h1 : 0 < Real.sqrt (f44 x) := Real.sqrt_pos.mpr hf44_pos
-              linarith [hsqrt_eq x]
-            · cases hrule
-          · cases hrule
-      · cases hstep
+  cases hs : sEvalRoot56 false lpLit7S56 (flatBox56ToSBox (mkFlatBox56 cur)) allNodes with
+  | none => rw [hs] at heval; cases heval
+  | some sroot =>
+    rw [hsplit] at hs
+    have hfold45 : ∃ f44 fs45, FoldI evalLpFunI pref45 [] = some (f44 :: fs45) ∧
+        OxI.idxGetG (f44 :: fs45) 44 = some f44 ∧
+        (∀ x, Real.sqrt (f44 x) = Real.sqrt (deltaXY x)) := by
+      obtain ⟨acc0, hfold0, hlen0, hinv0⟩ := fold_lpPreludeDelta s0 s1 s2 s3
+      have hsplit0 : lpPreludeNodes ++ lpDeltaBlock s0 s1 s2 s3 24 =
+          pref45 ++ (mks 44 s0 s1 s2 s3 :: (lpDeltaBlock s0 s1 s2 s3 24).drop 22) := by
+        simp [pref45, lpDeltaBlock, List.append_assoc]
+      rw [hsplit0, fold_append] at hfold0
+      cases hf45 : FoldI evalLpFunI pref45 [] with
+      | none => rw [hf45] at hfold0; cases hfold0
+      | some acc45 =>
+        rw [hf45] at hfold0
+        have hlen45 : acc45.length = 45 := by
+          have hfl : ∀ (ns : List (OxI.NNode 6)) (p o : List ((Fin 6 → ℝ) → ℝ)),
+              FoldI evalLpFunI ns p = some o → o.length = ns.length + p.length := by
+            intro ns; induction ns with
+            | nil => intro p o h; simp only [FoldI, Option.some.injEq] at h; subst h; simp
+            | cons n r ih =>
+              intro p o h; simp only [FoldI] at h
+              cases hs' : evalLpFunI p n with
+              | none => rw [hs'] at h; cases h
+              | some v => rw [hs'] at h; have := ih (v :: p) o h; simp only [List.length_cons] at this ⊢; omega
+          simpa [pref45, lpPreludeNodes, lpDeltaBlock] using hfl pref45 [] acc45 hf45
+        cases acc45 with
+        | nil => simp at hlen45
+        | cons f44 restF =>
+          simp only [Option.bind_some, FoldI] at hfold0
+          have htopF : OxI.idxGetG (f44 :: restF) 44 = some f44 := by
+            rw [show (44 : Nat) = restF.length by simp at hlen45; omega]
+            exact Kepler.Nli.Engines.OxCompact.idxGetG_cons_top f44 restF
+          have hs45 : evalLpFunI (f44 :: restF) (mks 44 s0 s1 s2 s3) =
+              some (fun x => Real.sqrt (f44 x)) := by
+            simp only [evalLpFunI, evalLpFun, mks]; rw [htopF]
+          rw [hs45] at hfold0
+          have hrest : FoldI evalLpFunI ((lpDeltaBlock s0 s1 s2 s3 24).drop 22)
+              ((fun x => Real.sqrt (f44 x)) :: f44 :: restF) = some acc0 := hfold0
+          have hsuffix : ∀ (ns : List (OxI.NNode 6)) (p o : List ((Fin 6 → ℝ) → ℝ)),
+              FoldI evalLpFunI ns p = some o → ∃ m, o = m ++ p := by
+            intro ns; induction ns with
+            | nil => intro p o h; simp only [FoldI, Option.some.injEq] at h; subst h; exact ⟨[], rfl⟩
+            | cons n r ih =>
+              intro p o h; simp only [FoldI] at h
+              cases hs' : evalLpFunI p n with
+              | none => rw [hs'] at h; cases h
+              | some v =>
+                rw [hs'] at h; obtain ⟨m, hm⟩ := ih (v :: p) o h
+                exact ⟨m ++ [v], by simpa [List.append_assoc] using hm⟩
+          obtain ⟨m, hm⟩ := hsuffix _ _ _ hrest
+          have hget45 : OxI.idxGetG acc0 45 = some (fun x => Real.sqrt (f44 x)) := by
+            rw [hm, Kepler.Nli.Engines.OxCompact.idxGetG_append m ((fun x => Real.sqrt (f44 x)) :: f44 :: restF) 45
+              (by simp at hlen45 ⊢; omega)]
+            rw [show (45 : Nat) = (f44 :: restF).length by exact hlen45.symm]
+            exact Kepler.Nli.Engines.OxCompact.idxGetG_cons_top (fun x => Real.sqrt (f44 x)) (f44 :: restF)
+          have heq45 := hget45.symm.trans hinv0.hsqrtD
+          injection heq45 with hfn
+          exact ⟨f44, restF, rfl, htopF, fun x => congrFun hfn x⟩
+    obtain ⟨f44, fs45, hf45, htopF, hsqrt_eq⟩ := hfold45
+    rw [foldI_evalLpFunI_eq_foldV2] at hf45
+    have hpref_ne : pref45 ≠ [] := by simp [pref45, lpPreludeNodes]
+    have hf44_all := V2Sound.sEvalRoot56_prefix_sqrt_pos (V2Sound.flatBox56ToSBox_ok hv)
+      lpLit7S56_sound (nd := mks 44 s0 s1 s2 s3) rfl hpref_ne hf45 htopF hs
+    intro x hx
+    have hf44_pos : 0 < f44 x := hf44_all x hx
+    by_contra hle
+    push_neg at hle
+    have h0 : Real.sqrt (deltaXY x) = 0 := Real.sqrt_eq_zero_of_nonpos hle
+    have h1 : 0 < Real.sqrt (f44 x) := Real.sqrt_pos.mpr hf44_pos
+    linarith [hsqrt_eq x]
 
 private theorem simTagGo56_get (tagOk : Nat → Nat → Bool) :
     ∀ (k : Nat) (ts : List Nat),
@@ -891,11 +851,13 @@ private theorem sim_checkLpLeafFlat56_sound
     · rename_i hv
       split at hchk
       · rename_i r hr
-        have hne : mkNodes tags sqrts ≠ [] := by
-          intro hemp; unfold pEvalRootFlat56 at hr; simp [hemp, pFuseNodesFlat56] at hr
-        obtain ⟨ff, fs, hfold, hff⟩ := heval cur hv tags sqrts r hsub htok hr hne
-        have hAE := pEvalRootFlat56_sound hv hfold hr
-        rw [← hff x hx]; exact pSlackOk56_pos hv hAE hchk x hx
+        have hne : mkNodes tags sqrts ≠ [] := V2Sound.sEvalRoot56_ne_nil hr
+        have hr' : pEvalRootFlat56 (mkFlatBox56 cur) (mkNodes tags sqrts) = some (sJetToFlatJet6 r) := by
+          unfold pEvalRootFlat56; rw [hr]
+        obtain ⟨ff, fs, hfold, hff⟩ := heval cur hv tags sqrts (sJetToFlatJet6 r) hsub htok hr' hne
+        rw [foldI_evalLpFunI_eq_foldV2] at hfold
+        have hAE := V2Sound.sEvalRoot56_sound (V2Sound.flatBox56ToSBox_ok hv) lpLit7S56_sound hfold hr
+        rw [← hff x hx]; exact V2Sound.sSlackOk56_pos (V2Sound.flatBox56ToSBox_ok hv) hAE hchk x hx
       · cases hchk
     · cases hchk
   | quad tags sqrts =>
@@ -904,8 +866,7 @@ private theorem sim_checkLpLeafFlat56_sound
     · rename_i hv
       split at hchk
       · rename_i r hr
-        have hne : mkNodes tags sqrts ≠ [] := by
-          intro hemp; unfold pEvalRootFlat56 at hr; simp [hemp, pFuseNodesFlat56] at hr
+        have hne : mkNodes tags sqrts ≠ [] := pEvalRootFlat56_ne_nil hr
         obtain ⟨ff, fs, hfold, hff⟩ := heval cur hv tags sqrts r hsub htok hr hne
         have hAE := pEvalRootFlat56_sound hv hfold hr
         rw [← hff x hx]; exact pCheckQuadCert56_pos hv hAE hchk x hx
@@ -917,8 +878,7 @@ private theorem sim_checkLpLeafFlat56_sound
     · rename_i hv
       split at hchk
       · rename_i r hr
-        have hne : mkNodes tags sqrts ≠ [] := by
-          intro hemp; unfold pEvalRootFlat56 at hr; simp [hemp, pFuseNodesFlat56] at hr
+        have hne : mkNodes tags sqrts ≠ [] := pEvalRootFlat56_ne_nil hr
         obtain ⟨ff, fs, hfold, hff⟩ := heval cur hv tags sqrts r hsub htok hr hne
         have hAE := pEvalRootFlat56_sound hv hfold hr
         rw [← hff x hx]; exact pCheckDualChol56_pos hv hAE lam hchk x hx
@@ -1053,8 +1013,7 @@ theorem checkSimTreeFlat56_sound
                 | none => simp [hr] at hmstep
                 | some r =>
                   simp only [hr] at hmstep
-                  have hne : mk tags sqrts ≠ [] := by
-                    intro hemp; unfold pEvalRootFlat56 at hr; simp [hemp, pFuseNodesFlat56] at hr
+                  have hne : mk tags sqrts ≠ [] := pEvalRootFlat56_ne_nil hr
                   obtain ⟨ff, fs, hfold, hff⟩ := hev cur hv tags sqrts r hsub htok.1 hr hne
                   have hAE := pEvalRootFlat56_sound hv hfold hr
                   have hle := pCheckMonoDir56_sound hv hAE dim toHi hmstep x hx
@@ -1125,8 +1084,7 @@ theorem checkSimTreeFlat56_sound
         | none => simp [hr] at hmstep
         | some r =>
           simp only [hr] at hmstep
-          have hne : mk t sq ≠ [] := by
-            intro hemp; unfold pEvalRootFlat56 at hr; simp [hemp, pFuseNodesFlat56] at hr
+          have hne : mk t sq ≠ [] := pEvalRootFlat56_ne_nil hr
           obtain ⟨ff, fs, hfold, hff⟩ := hev cur hv t sq r hsub htok_i hr hne
           have hAE := pEvalRootFlat56_sound hv hfold hr
           have hle := pCheckMonoDir56_sound hv hAE dim toHi hmstep x hx
@@ -1159,8 +1117,7 @@ theorem checkSimTreeFlat56_sound
                 | none => simp [hr] at hcstep
                 | some r =>
                   simp only [hr] at hcstep
-                  have hne : mk tags sqrts ≠ [] := by
-                    intro hemp; unfold pEvalRootFlat56 at hr; simp [hemp, pFuseNodesFlat56] at hr
+                  have hne : mk tags sqrts ≠ [] := pEvalRootFlat56_ne_nil hr
                   obtain ⟨ff, fs, hfold, hff⟩ := hev cur hv tags sqrts r hsub htok.1.1 hr hne
                   have hAE := pEvalRootFlat56_sound hv hfold hr
                   have hmin := pCheckConcave56_sound hv hAE dim hcstep x hx

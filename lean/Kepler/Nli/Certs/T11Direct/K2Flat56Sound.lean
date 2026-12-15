@@ -10,6 +10,7 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 module
 
 public import Kepler.Nli.Certs.T11Direct.K2Flat56Arith
+public import Kepler.Nli.Engines.LpCompact.FlatCoreV2Sound
 
 @[expose] public section
 
@@ -1195,6 +1196,88 @@ private theorem pFuseNodesFlat56_sound {b : CBox6} (hv : boxValidB b.lo b.hi = t
               (by simp [hlen]) hpre' (by simpa [List.length_cons] using hout) houtF
       · cases hout
 
+private noncomputable def k2EvalLit7V2 (nd : OxI.NNode 6) : Option ((Fin 6 → ℝ) → ℝ) :=
+  match nd.a with
+  | 0 => some (fun _ => Real.pi / 2)
+  | 1 => some (fun _ => Real.pi / 4)
+  | 2 => some (fun _ => Real.pi)
+  | 3 => some (fun _ => sol0)
+  | 4 => some (fun _ => const1)
+  | 5 => some (fun _ => (25 / 13 : ℝ) * const1)
+  | 6 => some (fun _ => Real.sqrt 8)
+  | _ => none
+
+private theorem nthOptF_eq_nthOptG {α : Type} :
+    ∀ (l : List α) (k : Nat), nthOptF l k = OxI.nthOptG l k
+  | [], _ => rfl
+  | _ :: _, 0 => rfl
+  | _ :: xs, k + 1 => nthOptF_eq_nthOptG xs k
+
+private theorem idxGetF_eq_idxGetG {α : Type} (l : List α) (i : Nat) :
+    idxGetF l i = OxI.idxGetG l i :=
+  nthOptF_eq_nthOptG l (l.length - 1 - i)
+
+private theorem foldF_evalFlatFunI_eq_foldV2 :
+    ∀ (nodes : List (OxI.NNode 6)) (acc : List ((Fin 6 → ℝ) → ℝ)),
+      FoldF evalFlatFunI nodes acc = V2Sound.foldV2 k2EvalLit7V2 nodes acc
+  | [], _ => rfl
+  | nd :: rest, acc => by
+      have hstep : evalFlatFunI acc nd = V2Sound.evalV2Fun k2EvalLit7V2 acc nd := by
+        rcases nd with ⟨op, a, nb, p0, p1, p2, p3⟩
+        match op with
+        | 0 | 1 | 7 | 8 | 9 | 10 | _ + 12 => rfl
+        | 2 | 3 | 4 =>
+          simp only [evalFlatFunI, V2Sound.evalV2Fun, idxGetF_eq_idxGetG]
+          cases OxI.idxGetG acc a <;> cases OxI.idxGetG acc nb <;> rfl
+        | 5 | 6 | 11 =>
+          simp only [evalFlatFunI, V2Sound.evalV2Fun, idxGetF_eq_idxGetG]
+          cases OxI.idxGetG acc a <;> rfl
+      simp only [FoldF, V2Sound.foldV2, hstep]
+      cases V2Sound.evalV2Fun k2EvalLit7V2 acc nd with
+      | none => rfl
+      | some f => exact foldF_evalFlatFunI_eq_foldV2 rest (f :: acc)
+
+private theorem k2_pS56_eq_pSNat56_R : (pS56 : ℝ) = (pSNat56 : ℝ) := by norm_num [pS56, pSNat56]
+
+private theorem k2_fqiMem_of_siMem {I : SI} {v : ℝ} (h : V2Sound.siMem I v) : fqiMem (siToFQI I) v := by
+  have h1 := V2Sound.siMem_iff_fqi.mp h
+  unfold fqiMem; rw [k2_pS56_eq_pSNat56_R]; exact h1
+
+private theorem k2_siMem_pos_of_fqiMem {lo hi : Nat} {v : ℝ} (h : fqiMem ⟨lo, hi⟩ v) :
+    V2Sound.siMem (.pos lo hi) v := by
+  unfold fqiMem at h; rw [k2_pS56_eq_pSNat56_R] at h
+  simpa [V2Sound.siMem] using h
+
+private theorem k2_lpLit7S56_sound {box : SBox56} {b : CBox6}
+    (nd : OxI.NNode 6) (R : SJet56) (fr : (Fin 6 → ℝ) → ℝ)
+    (hR : lpLit7S56 nd = some R) (hF : k2EvalLit7V2 nd = some fr) :
+    V2Sound.SActiveEncl box b fr R := by
+  rcases nd with ⟨op, a, nb, p0, p1, p2, p3⟩
+  unfold lpLit7S56 at hR; unfold k2EvalLit7V2 at hF; dsimp only at hR hF
+  match a with
+  | 0 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact V2Sound.sActiveEncl_const _ (k2_siMem_pos_of_fqiMem fPi2_mem)
+  | 1 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact V2Sound.sActiveEncl_const _ (k2_siMem_pos_of_fqiMem fPi4_mem)
+  | 2 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact V2Sound.sActiveEncl_const _ (k2_siMem_pos_of_fqiMem fPi_mem)
+  | 3 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact V2Sound.sActiveEncl_const _ (k2_siMem_pos_of_fqiMem fSol0_mem)
+  | 4 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact V2Sound.sActiveEncl_const _ (k2_siMem_pos_of_fqiMem fConst1_mem)
+  | 5 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact V2Sound.sActiveEncl_const _ (k2_siMem_pos_of_fqiMem fRhoSlope_mem)
+  | 6 => injection hR with hR; subst hR; injection hF with hF; subst hF; exact V2Sound.sActiveEncl_const _ (k2_siMem_pos_of_fqiMem fSqrt8_mem)
+  | _ + 7 => cases hR
+
+private theorem k2_sActiveEncl_to_activeEncl {b : CBox6} {ff : (Fin 6 → ℝ) → ℝ} {X : SJet56}
+    (h : V2Sound.SActiveEncl (flatBox56ToSBox (mkFlatBox56 b)) b ff X) :
+    ActiveEncl b ff (sJetToFlatJet6 X) where
+  diff2 := fun x hx => h.diff2 x hx
+  v_mem := by rw [V2Sound.sJetToFlatJet6_v]; exact k2_fqiMem_of_siMem h.v_mem
+  g_mem := fun i hi => by
+    have hi' : (flatBox56ToSBox (mkFlatBox56 b)).a.get i = true := by fin_cases i <;> exact hi
+    rw [V2Sound.sJetToFlatJet6_getG]; exact k2_fqiMem_of_siMem (h.g_mem i hi')
+  e_mem := fun i j hi hj ξ hξ => by
+    have hi' : (flatBox56ToSBox (mkFlatBox56 b)).a.get i = true := by fin_cases i <;> exact hi
+    have hj' : (flatBox56ToSBox (mkFlatBox56 b)).a.get j = true := by fin_cases j <;> exact hj
+    rw [V2Sound.sJetToFlatJet6_getE]; exact k2_fqiMem_of_siMem (h.e_mem i j hi' hj' ξ hξ)
+  const_ok := fun hc => by rw [V2Sound.sJetToFlatJet6_isConst] at hc; cases hc
+
 /-- **Master `Flat56` Root Evaluator Soundness**: if `pEvalRootFlat56` returns `some root`
 on a valid box, then `ActiveEncl b ff root` holds for the exact real function `ff`! -/
 theorem k2EvalRootFlat56_sound {b : CBox6} {nodes : List (OxI.NNode 6)} {root : FlatJet6}
@@ -1204,17 +1287,13 @@ theorem k2EvalRootFlat56_sound {b : CBox6} {nodes : List (OxI.NNode 6)} {root : 
     (heval : pEvalRootFlat56 (mkFlatBox56 b) nodes = some root) :
     ActiveEncl b ff root := by
   unfold pEvalRootFlat56 at heval
-  cases hwalk : pFuseNodesFlat56 (mkFlatBox56 b) nodes 0 [] with
-  | none => rw [hwalk] at heval; cases heval
-  | some out =>
-    rw [hwalk] at heval
-    cases out with
-    | nil => cases heval
-    | cons r0 rest =>
-      injection heval with hr; subst hr
-      have ⟨_, hhead⟩ := pFuseNodesFlat56_sound hv nodes [] [] (r0 :: rest) (ff :: fs)
-        rfl (fun i _ _ hA _ => by simp [idxGetFlat] at hA) hwalk hfoldF
-      exact hhead r0 ff rest fs rfl rfl
+  cases hs : sEvalRoot56 false lpLit7S56 (flatBox56ToSBox (mkFlatBox56 b)) nodes with
+  | none => rw [hs] at heval; cases heval
+  | some sroot =>
+    rw [hs] at heval; injection heval with hr; subst hr
+    rw [foldF_evalFlatFunI_eq_foldV2] at hfoldF
+    exact k2_sActiveEncl_to_activeEncl
+      (V2Sound.sEvalRoot56_sound (V2Sound.flatBox56ToSBox_ok hv) k2_lpLit7S56_sound hfoldF hs)
 
 /-! ## 5. Soundness of Leaf Evaluators (`K2T`, `QuadCert`, `DualChol`) at `2^56` -/
 

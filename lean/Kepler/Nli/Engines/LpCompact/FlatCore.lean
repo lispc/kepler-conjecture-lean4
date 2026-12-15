@@ -22,6 +22,7 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 module
 
 public import Kepler.Nli.Engines.LpCompact.CoreL2Plus
+public import Kepler.Nli.Engines.LpCompact.FlatCoreV2
 
 @[expose] public section
 
@@ -64,13 +65,6 @@ def cholTwoPS2_56 : Int := 10384593717069655257060992658440192
 /-- Exact ceiling division `ceil(a / b)` for `b > 0`. -/
 @[inline] def fCeilDiv (a b : Int) : Int := (a + b - 1).ediv b
 
-/-- Unwrapped `2^-56`-scaled integer interval `[lo / 2^56, hi / 2^56]`. -/
-structure FQI where
-  lo : Int
-  hi : Int
-  deriving DecidableEq, Repr
-
-def fqiZero : FQI := ⟨0, 0⟩
 def fqiOne : FQI := ⟨pS56, pS56⟩
 
 @[inline] def fqiIsZero (I : FQI) : Bool := (I.lo == 0) && (I.hi == 0)
@@ -757,10 +751,42 @@ def pFuseNodesFlat56 (box : FlatBox56) :
         | none => none
       else none
 
+def flatBox56ToSBox (box : FlatBox56) : SBox56 :=
+  ⟨⟨fqiToSI box.c0, fqiToSI box.c1, fqiToSI box.c2, fqiToSI box.c3, fqiToSI box.c4, fqiToSI box.c5⟩,
+   ⟨box.w0.toNat, box.w1.toNat, box.w2.toNat, box.w3.toNat, box.w4.toNat, box.w5.toNat⟩,
+   ⟨box.a0, box.a1, box.a2, box.a3, box.a4, box.a5⟩⟩
+
+def sJetToFlatJet6 : SJet56 → FlatJet6
+  | .const v =>
+      ⟨siToFQI v, fqiZero, fqiZero, fqiZero, fqiZero, fqiZero, fqiZero,
+       fqiZero, fqiZero, fqiZero, fqiZero, fqiZero, fqiZero,
+       fqiZero, fqiZero, fqiZero, fqiZero,
+       fqiZero, fqiZero, fqiZero, fqiZero, fqiZero,
+       fqiZero, fqiZero, fqiZero, fqiZero, fqiZero, fqiZero, false⟩
+  | .lin v g =>
+      ⟨siToFQI v,
+       siToFQI g.p0, siToFQI g.p1, siToFQI g.p2, siToFQI g.p3, siToFQI g.p4, siToFQI g.p5,
+       fqiZero, fqiZero, fqiZero, fqiZero, fqiZero, fqiZero,
+       fqiZero, fqiZero, fqiZero, fqiZero,
+       fqiZero, fqiZero, fqiZero, fqiZero, fqiZero,
+       fqiZero, fqiZero, fqiZero, fqiZero, fqiZero, fqiZero, false⟩
+  | .full v g e =>
+      let r3 := e.r3.getD sRow3Zero
+      let r4 := e.r4.getD sRow4Zero
+      let r5 := e.r5.getD sRow5Zero
+      ⟨siToFQI v,
+       siToFQI g.p0, siToFQI g.p1, siToFQI g.p2, siToFQI g.p3, siToFQI g.p4, siToFQI g.p5,
+       siToFQI e.r012.e00, siToFQI e.r012.e10, siToFQI e.r012.e11,
+       siToFQI e.r012.e20, siToFQI e.r012.e21, siToFQI e.r012.e22,
+       siToFQI r3.e30, siToFQI r3.e31, siToFQI r3.e32, siToFQI r3.e33,
+       siToFQI r4.e40, siToFQI r4.e41, siToFQI r4.e42, siToFQI r4.e43, siToFQI r4.e44,
+       siToFQI r5.e50, siToFQI r5.e51, siToFQI r5.e52, siToFQI r5.e53, siToFQI r5.e54, siToFQI r5.e55,
+       false⟩
+
 def pEvalRootFlat56 (box : FlatBox56) (nodes : List (NNode 6)) : Option FlatJet6 :=
-  match pFuseNodesFlat56 box nodes 0 [] with
-  | some (root :: _) => some root
-  | _ => none
+  match sEvalRoot56 false lpLit7S56 (flatBox56ToSBox box) nodes with
+  | some root => some (sJetToFlatJet6 root)
+  | none => none
 
 /-! ## 7. `2^56` Leaf Evaluators (`K2T`, `QuadCert`, `DualChol`, `MonoPin`, `ConcaveSplit`) -/
 
@@ -986,9 +1012,9 @@ def checkLpLeafFlat56 (mkNodes : Nat → List QR → List (NNode 6))
     (cur : CBox6) : LpTreeL2Plus → Bool
   | .k2t tags sqrts =>
       if boxValidB cur.lo cur.hi then
-        let box := mkFlatBox56 cur
-        match pEvalRootFlat56 box (mkNodes tags sqrts) with
-        | some root => pSlackOk56 box root
+        let box := flatBox56ToSBox (mkFlatBox56 cur)
+        match sEvalRoot56 false lpLit7S56 box (mkNodes tags sqrts) with
+        | some root => sSlackOk56 box root
         | none => false
       else false
   | .quad tags sqrts =>
