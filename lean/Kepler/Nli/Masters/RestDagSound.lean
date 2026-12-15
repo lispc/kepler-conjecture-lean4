@@ -41,7 +41,7 @@ theorem oxGenFCfg_eq_sum (cfg : OxDebtCfg) (x : Fin 6 → ℝ) :
       + (-gR * (4 * mm1 / Real.pi - (8 * mm2 / Real.pi) * lmfun (x 5 / 2))) * dihYPerm 5 x
       + (if cfg.hasBump then bump (x 0 / 2) - bump (x 3 / 2) else 0)
       + ((qrToQ cfg.cA : ℝ) * x 0 + (qrToQ cfg.cBb : ℝ) * (x 1 + x 2 + x 4 + x 5) + (qrToQ cfg.cC : ℝ)) := by
-  unfold oxGenFCfg oxGenF gamma4fgcy dihYPerm vol4f solY qrToQ Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ Kepler.OxIslandBridge.tQR
+  unfold oxGenFCfg oxGenF gamma4fgcy dihYPerm vol4f solY; simp only [qrToQ_def]
   have hdih_sym : ∀ a b c d e f : ℝ, dihY a b c d e f = dihY a c b d f e := by
     intro a b c d e f; unfold dihY dihXf
     have ha : deltaX (a*a) (b*b) (c*c) (d*d) (e*e) (f*f) = deltaX (a*a) (c*c) (b*b) (d*d) (f*f) (e*e) := by unfold deltaX; ring
@@ -61,7 +61,6 @@ theorem oxGenFCfg_eq_sum (cfg : OxDebtCfg) (x : Fin 6 → ℝ) :
   have e4b : dihY (x 4) (x 2) (x 3) (x 1) (x 5) (x 0) = dihY (x 4) (x 0) (x 5) (x 1) (x 3) (x 2) := by rw [hdih_opp, hdih_sym]
   have e5 : dihY (x 5) (x 3) (x 1) (x 2) (x 0) (x 4) = dihY (x 5) (x 0) (x 4) (x 2) (x 3) (x 1) := by rw [hdih_opp, hdih_sym]
   rw [e0, e1, e2, e3a, e3b, e4a, e4b, e5]
-  dsimp only
   have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
   cases cfg.gHalf <;> cases cfg.hasBump <;> simp only [ite_true, Bool.false_eq_true, ite_false] <;> field_simp [hpi] <;> ring
 
@@ -85,7 +84,7 @@ def DagStep (d d' : DagB) (idx : Nat) (f : (Fin 6 → ℝ) → ℝ) : Prop :=
 
 theorem qrToQ_mkQR (n : Int) (den : Nat) (hd : 0 < den) :
     (qrToQ (mkQR n den) : ℝ) = (n : ℝ) / (den : ℝ) := by
-  simp only [mkQR, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+  simp only [mkQR, qrToQ_def]
   have h1 : (den - 1 : Nat) + 1 = den := Nat.sub_add_cancel hd
   push_cast
   have h2 : ((den - 1 : Nat) : ℝ) + 1 = (den : ℝ) := by exact_mod_cast h1

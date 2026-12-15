@@ -9,7 +9,7 @@ import Kepler.Nli.Masters.RestDagGamma3f
 namespace Kepler.Nli.Masters
 
 open Kepler.Text
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ FoldI OxDebtCfg oxGenFCfg
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def FoldI OxDebtCfg oxGenFCfg
   dihYPerm deltaXY gchi0R gchi1R oxDerivTarget oxDerivAlg1 oxDerivAlg2 oxDerivAlg4 oxDerivCoef
   dXPartY dXPartY_eq_dX4_0 dXPartY_eq_dX4_1 dXPartY_eq_dX4_2 dXPartY_eq_dX4_3 dXPartY_eq_dX4_4
   dXPartY_eq_dX4_5 oxGenFCfg_hasDerivAt_y1 oxGenFCfg_hasDerivAt_y2 oxGenFCfg_hasDerivAt_y4
@@ -30,7 +30,7 @@ theorem oxGenFCfg_pureHalf (lmMask : Fin 6 → Bool) (x : Fin 6 → ℝ) :
     oxGenFCfg (pureHalfCfg lmMask) x =
       gamma4fgcy (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) lmfun / 2 := by
   unfold oxGenFCfg oxGenF pureHalfCfg
-  simp [qrZero, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  simp [qrZero, qrToQ_def]
   ring
 
 /-- Canonical `S_4` tetrahedral edge permutation sending edge `axis` to slot `0` (for `lm=false`)
@@ -68,8 +68,7 @@ theorem gamma4fgcy_tetPerm (k : Nat) (x : Fin 6 → ℝ) :
   have heq : oxGenFCfg (pureHalfCfg (vec6 false false false false false false)) (fun i => x (restDihPerm k i)) =
       oxGenFCfg (pureHalfCfg (vec6 false false false false false false)) x := by
     rw [oxGenFCfg_eq_sum, oxGenFCfg_eq_sum]
-    simp only [pureHalfCfg, Bool.false_eq_true, ↓reduceIte, qrZero, qrToQ,
-      Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+    simp only [pureHalfCfg, Bool.false_eq_true, ↓reduceIte, qrZero, qrToQ_def,
       Int.cast_zero, Nat.cast_zero, zero_add, zero_div, add_zero]
     rw [hd0, hd1, hd2, hd3, hd4, hd5]
     match k with

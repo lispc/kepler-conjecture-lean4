@@ -23,7 +23,7 @@ namespace Kepler.Nli.Tier1Diet.T11TaumClose
 
 open Kepler.Text
 open Kepler.Nli.Kc
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 deltaXY)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Engines.FlatJet56
 open Kepler.Nli.Tier1Diet.LpDisjExtSound
@@ -37,15 +37,14 @@ private theorem t6762_box_coords {x : Fin 6 → ℝ} (hx : (tBox L2T11_6762.box_
     (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
     (301 / 100 ≤ x 3 ∧ x 3 ≤ 783 / 200) ∧ (x 4 = 2) ∧ (x 5 = 2) := by
   have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-  dsimp [L2T11_6762.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-    Kepler.OxIslandBridge.tQR] at h0 h1 h2 h3 h4 h5
+  dsimp [L2T11_6762.box_MainCert, tBox, vec6] at h0 h1 h2 h3 h4 h5; simp only [qrToQ_def] at h0 h1 h2 h3 h4 h5
   norm_num at h0 h1 h2 h3 h4 h5
   exact ⟨h0, h1, h2, h3, by linarith, by linarith⟩
 
 private theorem t6762_cond :
     LpDeltaCondLax L2T11_6762.box_MainCert (fun x => (qrToQ ⟨(200 : Int), 0⟩ : ℝ) ≤ deltaXY x) := by
   have h200 : (qrToQ ⟨(200 : Int), 0⟩ : ℝ) = 200 := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   refine ⟨fun x hx _ i => ?_, fun x _ hP => by linarith [h200], fun x hx hP => ?_, fun x hx hP => ?_, fun x hx hP => ?_⟩
   · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := t6762_box_coords hx
     match i with | 0 => linarith | 1 => linarith | 2 => linarith | 3 => linarith | 4 => linarith | 5 => linarith
@@ -128,15 +127,14 @@ theorem mainEstimate_6762190381_proved : mainEstimate_6762190381 := by
     intro a b ha hb hab
     have hmem : (tBox L2T11_6762.box_MainCert).mem (vec6 y1 a b y4 2 2) := fun i => by
       fin_cases i <;>
-        (dsimp [L2T11_6762.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR]; norm_num at h4l h4h ⊢; try (constructor <;> linarith))
+        (dsimp [L2T11_6762.box_MainCert, tBox, vec6]; simp only [qrToQ_def]; norm_num at h4l h4h ⊢; try (constructor <;> linarith))
     have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), vec6 y1 a b y4 2 2 p.1 ≤ vec6 y1 a b y4 2 2 p.2 := by
       intro p hp; simp at hp; subst hp; simpa [vec6] using hab
     have hres := hmain (vec6 y1 a b y4 2 2) hmem hsym trivial
     have hq200 : (qrToQ ⟨(200 : Int), 0⟩ : ℝ) = 200 := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+      simp only [qrToQ_def]; norm_num [qrToQ_def]
     have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+      simp only [qrToQ_def]; norm_num [qrToQ_def]
     rcases hres with hlt | hpos
     · left; simpa [deltaXY, deltaY, vec6, hq200] using hlt
     · right
@@ -162,8 +160,7 @@ private theorem t2468_box_coords {x : Fin 6 → ℝ} (hx : (tBox L2T11_2468.box_
     (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
     (301 / 100 ≤ x 3 ∧ x 3 ≤ 181 / 50) ∧ (x 4 = 301 / 100) ∧ (x 5 = 2) := by
   have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-  dsimp [L2T11_2468.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-    Kepler.OxIslandBridge.tQR] at h0 h1 h2 h3 h4 h5
+  dsimp [L2T11_2468.box_MainCert, tBox, vec6] at h0 h1 h2 h3 h4 h5; simp only [qrToQ_def] at h0 h1 h2 h3 h4 h5
   norm_num at h0 h1 h2 h3 h4 h5
   exact ⟨h0, h1, h2, h3, by linarith, by linarith⟩
 
@@ -265,13 +262,12 @@ theorem mainEstimate_2468307358_proved : mainEstimate_2468307358 := by
     t2468_sigs_ok L2T11_2468.cert_MainCert
   have hmem : (tBox L2T11_2468.box_MainCert).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
     fin_cases i <;>
-      (dsimp [L2T11_2468.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-        Kepler.OxIslandBridge.tQR]; norm_num [h0] at h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h ⊢; try (constructor <;> linarith))
+      (dsimp [L2T11_2468.box_MainCert, tBox, vec6]; simp only [qrToQ_def]; norm_num [h0] at h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h ⊢; try (constructor <;> linarith))
   have hpos := hmain (vec6 y1 y2 y3 y4 y5 y6) hmem (by simp) trivial
   have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hqc : (qrToQ ⟨(-513 : Int), 1999⟩ : ℝ) = -(513 / 2000 : ℝ) := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hsum : (∑ i : Fin 6, vec6 y1 y2 y3 y4 y5 y6 i * (qrToQ (vec6 (⟨(0 : Int), 0⟩ : OxI.QR) ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ)) = 0 := by
     rw [Fin.sum_univ_six]; simp [vec6, hq0]
   simp only [eulerTaumTarget, hsum] at hpos; simp only [vec6, hq0, hqc, zero_mul, add_zero] at hpos

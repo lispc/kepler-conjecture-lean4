@@ -11,10 +11,9 @@ import Kepler.Nli.Masters.DagBuilderCore
 namespace Kepler.Nli.Masters
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6 (idxGetG nthOptG)
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ FoldI fold_append idxGetG_cons_old idxGetG_cons_top)
+open OxI (idxGetG nthOptG)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def FoldI fold_append idxGetG_cons_old idxGetG_cons_top)
 open Kepler.Nli.Engines.LpCompact (evalLpFun evalLpFunI lpPreludeNodes)
-open Kepler.OxIslandBridge (tNNode tQR)
 
 set_option autoImplicit false
 set_option maxRecDepth 200000
@@ -125,7 +124,7 @@ theorem idxGetG_of_eq {acc : List ((Fin 6 → ℝ) → ℝ)} {rev : List (OxI.NN
     ∃ f, idxGetG acc k = some f ∧ ∀ x, f x = idxGetR (evalRevR rev x) k :=
   heq k hk
 
-private theorem tQR_toQ_eq (q : OxI.QR) : ((tQR q).toQ : ℝ) = (qrToQ q : ℝ) := by
+private theorem tQR_toQ_eq (q : OxI.QR) : (qrToQ q : ℝ) = (qrToQ q : ℝ) := by
   rfl
 
 /-- Core induction: every well-formed reverse node list folds cleanly under `FoldI evalLpFunI`,
@@ -149,10 +148,10 @@ theorem foldI_of_revWF (rev : List (OxI.NNode 6)) (hwf : revWF rev = true) :
       unfold evalLpFunI evalLpFun evalNodeR
       unfold dagNodeWF at hnd
       rcases nd with ⟨op, a, b, p0, p1, p2, p3, e0, e1, j⟩
-      dsimp [tNNode] at hnd ⊢
+      dsimp [] at hnd ⊢
       match op with
       | 0 =>
-        refine ⟨fun _ => ((tQR p0).toQ : ℝ), rfl, fun x => tQR_toQ_eq p0⟩
+        refine ⟨fun _ => (qrToQ p0 : ℝ), rfl, fun x => tQR_toQ_eq p0⟩
       | 1 =>
         have ha : a < 6 := of_decide_eq_true hnd
         refine ⟨fun x => x ⟨a, ha⟩, by simp [ha], fun x => by simp [ha]⟩
@@ -385,7 +384,7 @@ theorem dagInit_val_consts (sqrts : List OxI.QR) (x : Fin 6 → ℝ) :
     simp [DagB.val, DagB.init, lpPreludeNodes, evalRevR, evalNodeR, idxGetR,
           idxC0, idxC1, idxC2, idxC3, idxC4, idxPi2, idxPi4, idxPi, idxSol0, idxConst1, idxRhoSlope, idxSqrt8,
           Kepler.Nli.Engines.OxCompact.mk2, Kepler.Nli.Engines.OxCompact.mkc, Kepler.Nli.Engines.OxCompact.mk7,
-          qrToQ, tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] <;>
+          qrToQ_def] <;>
     norm_num
 
 /-- Extending any `DagB` whose `nodes = base` ALREADY folds under `FoldI evalLpFunI` (like

@@ -1286,13 +1286,28 @@ private lemma ear56_deltaY_sum_nonpos {y1 y2 y3 : ℝ} (h2 : 2 ≤ y2) :
   have hsq : 0 ≤ (deltaX4 (y2 * y2) (y3 * y3) (y1 * y1) 4 4 ((y2 + y3) * (y2 + y3))) ^ 2 := sq_nonneg _
   nlinarith
 
+theorem atn2_eq_arctan {A B : ℝ} (hA : 0 < A) :
+    atn2 A B = Real.arctan (B / A) := by
+  unfold atn2
+  split_ifs with hb hb2 hb3
+  · rfl
+  · have hBA : 0 < B / A := div_pos hb2 hA
+    have hrec : A / B = (B / A)⁻¹ := by field_simp
+    rw [hrec, Real.arctan_inv_of_pos hBA]; ring
+  · have hBA : B / A < 0 := div_neg_of_neg_of_pos hb3 hA
+    have hrec : A / B = (B / A)⁻¹ := by field_simp
+    rw [hrec, Real.arctan_inv_of_neg hBA]; ring
+  · have hB : B = 0 := le_antisymm (not_lt.mp hb2) (not_lt.mp hb3)
+    have hle : A ≤ |B| := le_of_not_gt hb
+    rw [hB, abs_zero] at hle; linarith
+
 private lemma dihY_pos_of_deltaY_pos {y1 y2 y3 y4 y5 y6 : ℝ}
     (hy1 : 0 < y1) (hD : 0 < deltaY y1 y2 y3 y4 y5 y6) :
     0 < dihY y1 y2 y3 y4 y5 y6 := by
   unfold dihY dihXf deltaY at *
   have hx : 0 < Real.sqrt (4 * (y1 * y1) * deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)) :=
     Real.sqrt_pos.mpr (by positivity)
-  rw [Kepler.Text.TaylorSecond.NLI6.T11Pilot.atn2_eq_arctan hx]
+  rw [atn2_eq_arctan hx]
   linarith [Real.neg_pi_div_two_lt_arctan (-(deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)) /
     Real.sqrt (4 * (y1 * y1) * deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)))]
 
@@ -1413,7 +1428,7 @@ theorem taum_ear_quasiconcave_to_flat {y1 y2 y3 b_d d_lo d d_lb B : ℝ}
         4 * (y1 * y1) * deltaY y1 y2 y3 s 2 2 := by unfold deltaY; ring
     have hdx4_eq : deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (s * s) (2 * 2) (2 * 2) =
         deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (s * s) 4 4 := by norm_num
-    rw [hx4, hdx4_eq, Kepler.Text.TaylorSecond.NLI6.T11Pilot.atn2_eq_arctan hrad_pos]
+    rw [hx4, hdx4_eq, atn2_eq_arctan hrad_pos]
     linarith
   have hdih2_pos : 0 < dihY y2 y3 y1 2 2 s := by
     apply dihY_pos_of_deltaY_pos (by linarith)

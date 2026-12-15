@@ -12,9 +12,7 @@ namespace Kepler.Nli.TskCell3
 
 open OxI
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
-open Kepler.OxIslandBridge (tQR tNNode)
-open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ FoldI gchi1R)
+open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ qrToQ_def qrVal FoldI gchi1R)
 open Kepler.Nli.Engines.LpCompact (wpOfBox pCheckMonoDir_sound)
 open Kepler.Nli.Tier1Diet.W64b5b (evalWtFunI mkMatanCert pEvalRootMatan pEvalRootMatan_sound
   MatanTree checkMatanTree checkMatanTree_sound)
@@ -220,9 +218,7 @@ theorem mkWt2ADivSqrtDeltaNodes_eval (m4 m5 sub016 : Bool) (root : CBox6)
     refine ⟨_, _, rfl, fun y hy => ?_⟩
     obtain ⟨h4, h5, h6⟩ := hpos y hy
     rw [wt2ATargetFun_closed h4 h5 h6]
-    dsimp only [c3SolTerm, c3DihTerm, c3Delta,
-      Kepler.Nli.Engines.OxCompact.mkc, Kepler.Nli.Engines.OxCompact.mk2,
-      Kepler.Nli.Engines.OxCompact.mk7, tNNode, tQR, QR.toQ]
+    dsimp only [c3SolTerm, c3DihTerm, c3Delta, Kepler.Nli.Engines.OxCompact.mkc, Kepler.Nli.Engines.OxCompact.mk2, Kepler.Nli.Engines.OxCompact.mk7, qrVal]; simp only [qrToQ_def]
     norm_num only
     simp only [↓reduceIte, Bool.false_eq_true, add_zero, sub_zero]
     try rfl
@@ -405,7 +401,7 @@ theorem nliCell3QZECFICwt0corner : bank_QZECFICwt0corner := by
   have hpos_box : ∀ y, (tBox box_wt0corner).mem y → 0 < y 3 ∧ 0 < y 4 ∧ 0 < y 5 := by
     intro y hy
     have h3 := (hy 3).1; have h4 := (hy 4).1; have h5 := (hy 5).1
-    simp only [tBox, box_wt0corner, vec6, qrToQ, QR.toQ] at h3 h4 h5
+    simp only [tBox, box_wt0corner, vec6, qrToQ_def] at h3 h4 h5
     norm_num at h3 h4 h5; exact ⟨by linarith, by linarith, by linarith⟩
   obtain ⟨ff, fs, hfold, hff⟩ := mkWt2ADivSqrtDeltaNodes_eval true true false box_wt0corner hpos_box
   have hchk := wt0corner_mono_ok
@@ -417,17 +413,17 @@ theorem nliCell3QZECFICwt0corner : bank_QZECFICwt0corner := by
     | some r =>
       simp only [hr, Bool.and_eq_true] at hchk
       obtain ⟨⟨hd3, hd4⟩, hd5⟩ := hchk
-      obtain ⟨J, hEq, hwf⟩ := pEvalRootMatan_sound hv (mkWt2ADivSqrtDeltaNodes_vocab true true false) hfold hr
-      have hlo3 : (qrToQ (box_wt0corner.lo 3) : ℝ) = 2 := by simp [box_wt0corner, vec6, qrToQ, QR.toQ]
-      have hlo4 : (qrToQ (box_wt0corner.lo 4) : ℝ) = 2 := by simp [box_wt0corner, vec6, qrToQ, QR.toQ]
-      have hlo5 : (qrToQ (box_wt0corner.lo 5) : ℝ) = 2 := by simp [box_wt0corner, vec6, qrToQ, QR.toQ]
+      obtain ⟨hE⟩ := pEvalRootMatan_sound hv (mkWt2ADivSqrtDeltaNodes_vocab true true false) hfold hr
+      have hlo3 : (qrToQ (box_wt0corner.lo 3) : ℝ) = 2 := by simp [box_wt0corner, vec6, qrToQ_def]
+      have hlo4 : (qrToQ (box_wt0corner.lo 4) : ℝ) = 2 := by simp [box_wt0corner, vec6, qrToQ_def]
+      have hlo5 : (qrToQ (box_wt0corner.lo 5) : ℝ) = 2 := by simp [box_wt0corner, vec6, qrToQ_def]
       have hmem : ∀ a b c : ℝ, 2 ≤ a → a ≤ 2.01 → 2 ≤ b → b ≤ 2.01 → 2 ≤ c → c ≤ 2.01 →
           (tBox box_wt0corner).mem (vec6 1 1 1 a b c) := fun a b c ha ha' hb hb' hc hc' i => by
-        fin_cases i <;> simp only [tBox, box_wt0corner, vec6, qrToQ, QR.toQ] <;> norm_num <;>
+        fin_cases i <;> simp only [tBox, box_wt0corner, vec6, qrToQ_def] <;> norm_num <;>
           exact ⟨by linarith, by linarith⟩
-      have s3 := pCheckMonoDir_sound hv J hEq hwf 3 false (by simpa [Kepler.Nli.Engines.LpCompact.pCheckMonoDir] using hd3) (vec6 1 1 1 y4 y5 y6) (hmem y4 y5 y6 h4l h4h h5l h5h h6l h6h)
-      have s4 := pCheckMonoDir_sound hv J hEq hwf 4 false (by simpa [Kepler.Nli.Engines.LpCompact.pCheckMonoDir] using hd4) (vec6 1 1 1 2 y5 y6) (hmem 2 y5 y6 le_rfl (by norm_num) h5l h5h h6l h6h)
-      have s5 := pCheckMonoDir_sound hv J hEq hwf 5 false (by simpa [Kepler.Nli.Engines.LpCompact.pCheckMonoDir] using hd5) (vec6 1 1 1 2 2 y6) (hmem 2 2 y6 le_rfl (by norm_num) le_rfl (by norm_num) h6l h6h)
+      have s3 := pCheckMonoDir_sound hv hE 3 false (by simpa [Kepler.Nli.Engines.LpCompact.pCheckMonoDir] using hd3) (vec6 1 1 1 y4 y5 y6) (hmem y4 y5 y6 h4l h4h h5l h5h h6l h6h)
+      have s4 := pCheckMonoDir_sound hv hE 4 false (by simpa [Kepler.Nli.Engines.LpCompact.pCheckMonoDir] using hd4) (vec6 1 1 1 2 y5 y6) (hmem 2 y5 y6 le_rfl (by norm_num) h5l h5h h6l h6h)
+      have s5 := pCheckMonoDir_sound hv hE 5 false (by simpa [Kepler.Nli.Engines.LpCompact.pCheckMonoDir] using hd5) (vec6 1 1 1 2 2 y6) (hmem 2 2 y6 le_rfl (by norm_num) le_rfl (by norm_num) h6l h6h)
       have u3 : Function.update (vec6 1 1 1 y4 y5 y6) 3 (qrToQ (box_wt0corner.lo 3) : ℝ) = vec6 1 1 1 2 y5 y6 := by
         rw [hlo3]; funext i; fin_cases i <;> rfl
       have u4 : Function.update (vec6 1 1 1 2 y5 y6) 4 (qrToQ (box_wt0corner.lo 4) : ℝ) = vec6 1 1 1 2 2 y6 := by

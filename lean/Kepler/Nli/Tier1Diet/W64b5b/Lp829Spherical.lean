@@ -19,7 +19,6 @@ import Kepler.Nli.Tier1Diet.W64b5b.LpExtSound
 namespace Kepler.Nli.Tier1Diet.W64b5b
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
 open Kepler.Nli.Kc
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
@@ -103,10 +102,8 @@ private theorem rho_bounds_252 {y : ℝ} (hy : 2 ≤ y ∧ y ≤ 63 / 25) :
   rw [rho_eq]
   have hc_pos : 0 < const1 := const1_pos
   have hc_hi : const1 ≤ 18 / 100 := by
-    have hmem : const1 ≤ (qConst1.hi.toQ : ℝ) := mem_qConst1.2
-    have hq : ((qConst1.hi.toQ : ℚ) : ℝ) ≤ 18 / 100 := by
-      dsimp [qConst1, QR.toQ]; norm_num
-    linarith
+    have hmem : const1 ≤ (((175479657 : ℚ) / ((999999999 : ℕ) + 1) : ℚ) : ℝ) := mem_qConst1.2
+    push_cast at hmem; linarith
   constructor
   · nlinarith [hy.1]
   · nlinarith [hy.1, hy.2]

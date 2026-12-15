@@ -9,7 +9,7 @@ import Kepler.Nli.Masters.RestDagSound
 namespace Kepler.Nli.Masters
 
 open Kepler.Text
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ FoldI OxDebtCfg oxGenFCfg
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def FoldI OxDebtCfg oxGenFCfg
   dihYPerm deltaXY gchi0R gchi1R oxDerivTarget oxDerivAlg1 oxDerivAlg2 oxDerivAlg4 oxDerivCoef
   dXPartY dXPartY_eq_dX4_0 dXPartY_eq_dX4_1 dXPartY_eq_dX4_2 dXPartY_eq_dX4_3 dXPartY_eq_dX4_4
   dXPartY_eq_dX4_5 oxGenFCfg_hasDerivAt_y1 oxGenFCfg_hasDerivAt_y2 oxGenFCfg_hasDerivAt_y4
@@ -50,11 +50,10 @@ theorem gamma4fgcy_div_eq_sum (w : Nat) (lmMask : Fin 6 → Bool) (x : Fin 6 →
   have hcfg : oxGenFCfg ⟨false, false, lmMask, qrZero, qrZero, qrZero, qrZero⟩ x =
       gamma4fgcy (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) lmfun := by
     unfold oxGenFCfg oxGenF
-    simp [qrZero, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    simp [qrZero, qrToQ_def]
   have hsum := oxGenFCfg_eq_sum ⟨false, false, lmMask, qrZero, qrZero, qrZero, qrZero⟩ x
   rw [hcfg] at hsum; rw [hsum]
-  simp only [Bool.false_eq_true, ↓reduceIte, one_mul, neg_mul, qrZero, qrToQ,
-    Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+  simp only [Bool.false_eq_true, ↓reduceIte, one_mul, neg_mul, qrZero, qrToQ_def,
     Int.cast_zero, Nat.cast_zero, zero_add, zero_div, add_zero]
   have hw_eq : ∀ k : Fin 6,
       4 * mm1 / Real.pi - 8 * mm2 / Real.pi * lmfun (x k / 2) =
@@ -277,7 +276,7 @@ theorem mkGamma4Adapter_sound (allowHi : Fin 6 → Bool) (w : Nat) (hw : 0 < w)
     · simp only [Bool.not_eq_true] at hcn
       have hc0 : cC.n = 0 := by simpa using hcn
       have hcq0 : (qrToQ cC : ℝ) = 0 := by
-        simp [qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, hc0]
+        simp [qrToQ_def, hc0]
       simp only [hcn, Bool.false_eq_true, ↓reduceIte]
       refine ⟨fLoop, ⟨hokL, hextL, htopL', hnodeL⟩, fun x hx => ?_⟩
       rw [hLoopEq x hx, hfr6, qrToQ_mkQR 1 (12 * w) (by omega), qrToQ_mkQR 1 w hw]

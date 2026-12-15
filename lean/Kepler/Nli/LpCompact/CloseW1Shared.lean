@@ -26,7 +26,7 @@ open OxI
 open Kepler.Text
 open Kepler.Nli.Kc
 open Kepler.Assembly (lpIneqStatement_041 lpIneqStatement_052)
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Engines.FermatPoly
 open Kepler.Nli.LpCompact
@@ -45,14 +45,14 @@ private theorem uy2_c22_pos_on_225 {y1 y2 y3 y4 y5 y6 : ℝ}
     (h4 : 2 ≤ y4 ∧ y4 ≤ 9 / 4) (h5 : 2 ≤ y5 ∧ y5 ≤ 9 / 4) (h6 : 2 ≤ y6 ∧ y6 ≤ 9 / 4) :
     0 < uy2Core (-(11 / 50 : ℝ)) y1 y2 y3 y4 y5 y6 := by
   have hcl : (qrToQ cLin_R3_C1_225_uy2_6d : ℝ) = -(11 / 50 : ℝ) := by
-    dsimp [cLin_R3_C1_225_uy2_6d, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    dsimp [cLin_R3_C1_225_uy2_6d]; simp only [qrToQ_def]; norm_num
   have hord : ∀ a2 a3 a5 a6 : ℝ,
       (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
       (2 ≤ a5 ∧ a5 ≤ 9 / 4) → (2 ≤ a6 ∧ a6 ≤ 9 / 4) → a2 ≤ a3 →
       0 < uy2Core (-(11 / 50 : ℝ)) y1 a2 a3 y4 a5 a6 := by
     intro a2 a3 a5 a6 ha2 ha3 ha5 ha6 h23
     have hmem : (tBox box_R3_C1_225_uy2_6d).mem (vec6 y1 a2 a3 y4 a5 a6) := fun i => by
-      fin_cases i <;> (dsimp [box_R3_C1_225_uy2_6d, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
+      fin_cases i <;> (dsimp [box_R3_C1_225_uy2_6d, tBox, vec6]; simp only [qrToQ_def]; norm_num)
       · exact h1
       · exact ha2
       · exact ha3
@@ -205,7 +205,7 @@ theorem eulerTaum_pos_on_sub252 {c0 : QR} {cy : Fin 6 → QR} {root : CBox6}
     {x : Fin 6 → ℝ} (hx : (tBox root).mem x) (hsp : ∀ p ∈ sp, x p.1 ≤ x p.2) :
     0 < taum (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) + (qrToQ c0 : ℝ) + ∑ i : Fin 6, x i * (qrToQ (cy i) : ℝ) := by
   have h0 : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by
-    dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    simp only [qrToQ_def]; norm_num
   have hp := eulerTaum_pos_of_treeOK ⟨0, 0⟩ c0 cy none root sp tree
     (lpDeltaCond_of_sub252 hsub)
     (fun z hz => upsX_pos_tri (by linarith [(hsub z hz 0).1]) (by linarith [(hsub z hz 1).1]) (by linarith [(hsub z hz 5).1])
@@ -323,17 +323,17 @@ theorem lpW1_4491491732 : lpIneqStatement_052 := by
   have hres := close_s3_225_family (bhi := 109 / 50) (c0_r := 5639 / 2500) (ca_r := -(1631 / 10000)) (cb_r := -(2127 / 10000))
     (c0_q := ⟨5639, 2499⟩) (cy_q := vec6 ⟨-1631, 9999⟩ ⟨-1631, 9999⟩ ⟨-1631, 9999⟩ ⟨-2127, 9999⟩ ⟨-2127, 9999⟩ ⟨-2127, 9999⟩)
     ⟨by norm_num, by norm_num⟩ (by norm_num) (by norm_num)
-    (by dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
-    (fun i => by fin_cases i <;> (dsimp [vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num))
-    (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_LLL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
-    (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_LLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
-    (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_LHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
-    (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_HHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
+    (by simp only [qrToQ_def]; norm_num)
+    (fun i => by fin_cases i <;> (dsimp [vec6]; simp only [qrToQ_def]; norm_num))
+    (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_LLL, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
+    (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_LLH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
+    (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_LHH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
+    (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_HHH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
     (lpCert cert_nliLp_4491491732_face_3d_LLL) (lpCert cert_nliLp_4491491732_face_3d_LLH) (lpCert cert_nliLp_4491491732_face_3d_LHH) (lpCert cert_nliLp_4491491732_face_3d_HHH)
-    (fun a1 a2 a3 h1 h2 h3 i => by fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_LLL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact h1 | exact h2 | exact h3))
-    (fun a1 a2 a3 h1 h2 h3 i => by fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_LLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact h1 | exact h2 | exact h3))
-    (fun a1 a2 a3 h1 h2 h3 i => by fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_LHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact h1 | exact h2 | exact h3))
-    (fun a1 a2 a3 h1 h2 h3 i => by fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_HHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact h1 | exact h2 | exact h3))
+    (fun a1 a2 a3 h1 h2 h3 i => by fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_LLL, tBox, vec6]; simp only [qrToQ_def]; norm_num <;> first | exact h1 | exact h2 | exact h3))
+    (fun a1 a2 a3 h1 h2 h3 i => by fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_LLH, tBox, vec6]; simp only [qrToQ_def]; norm_num <;> first | exact h1 | exact h2 | exact h3))
+    (fun a1 a2 a3 h1 h2 h3 i => by fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_LHH, tBox, vec6]; simp only [qrToQ_def]; norm_num <;> first | exact h1 | exact h2 | exact h3))
+    (fun a1 a2 a3 h1 h2 h3 i => by fin_cases i <;> (dsimp [box_nliLp_4491491732_face_3d_HHH, tBox, vec6]; simp only [qrToQ_def]; norm_num <;> first | exact h1 | exact h2 | exact h3))
     hy1 hy2 hy3 hy4 hy5 hy6
   linarith
 
@@ -344,14 +344,14 @@ private theorem uy2_c171_pos_on_std6 {y1 y2 y3 y4 y5 y6 : ℝ}
     (h4 : 2 ≤ y4 ∧ y4 ≤ 63 / 25) (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
     0 < uy2Core (-(171 / 1000 : ℝ)) y1 y2 y3 y4 y5 y6 := by
   have hcl : (qrToQ cLin_R3_C1_std6_uy2_6d : ℝ) = -(171 / 1000 : ℝ) := by
-    dsimp [cLin_R3_C1_std6_uy2_6d, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    dsimp [cLin_R3_C1_std6_uy2_6d]; simp only [qrToQ_def]; norm_num
   have hord : ∀ a2 a3 a5 a6 : ℝ,
       (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
       (2 ≤ a5 ∧ a5 ≤ 63 / 25) → (2 ≤ a6 ∧ a6 ≤ 63 / 25) → a2 ≤ a3 →
       0 < uy2Core (-(171 / 1000 : ℝ)) y1 a2 a3 y4 a5 a6 := by
     intro a2 a3 a5 a6 ha2 ha3 ha5 ha6 h23
     have hmem : (tBox box_R3_C1_std6_uy2_6d).mem (vec6 y1 a2 a3 y4 a5 a6) := fun i => by
-      fin_cases i <;> (dsimp [box_R3_C1_std6_uy2_6d, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
+      fin_cases i <;> (dsimp [box_R3_C1_std6_uy2_6d, tBox, vec6]; simp only [qrToQ_def]; norm_num)
       · exact h1
       · exact ha2
       · exact ha3
@@ -469,7 +469,7 @@ theorem continuousOn_taum_y456 {c4 c5 c6 K y1 y2 y3 : ℝ}
       · exact ((by unfold deltaX4; fun_prop : Continuous fun p => -deltaX4 (a * a) (b * b) (c * c) (f4 p * f4 p) (f5 p * f5 p) (f6 p * f6 p))).continuousOn
       · exact ((by unfold deltaY deltaX; fun_prop : Continuous fun p => Real.sqrt (4 * (a * a) * deltaY a b c (f4 p) (f5 p) (f6 p)))).continuousOn
       · intro p hp; exact ne_of_gt (Real.sqrt_pos.mpr (mul_pos (by positivity) (hDp p hp)))
-    · intro p hp; exact Kepler.Text.OxAtanBridge.dihY_eq_atn ha (hDp p hp)
+    · intro p hp; exact Kepler.Nli.Engines.OxCompact.dihY_eq_atn ha (hDp p hp)
   have heq : (fun p : (ℝ × ℝ) × ℝ => taum y1 y2 y3 p.1.1 p.1.2 p.2 + c4 * p.1.1 + c5 * p.1.2 + c6 * p.2 + K) =
       (fun p => rho y1 * dihY y1 y2 y3 p.1.1 p.1.2 p.2 + rho y2 * dihY y2 y3 y1 p.1.2 p.2 p.1.1 +
         rho y3 * dihY y3 y1 y2 p.2 p.1.1 p.1.2 - (Real.pi + sol0) + c4 * p.1.1 + c5 * p.1.2 + c6 * p.2 + K) := by
@@ -570,11 +570,11 @@ theorem lpW1_3636849632 : lpIneqStatement_041 := by
   set cyq : Fin 6 → QR := vec6 ⟨-37109, 199999⟩ ⟨-193139, 999999⟩ ⟨-193139, 999999⟩
     ⟨-42537, 249999⟩ ⟨-2639, 19999⟩ ⟨-2639, 19999⟩
   have hc0 : (qrToQ c0q : ℝ) = 20106401 / 10000000 := by
-    dsimp [c0q, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    dsimp [c0q]; simp only [qrToQ_def]; norm_num
   have hcy : (fun i : Fin 6 => (qrToQ (cyq i) : ℝ)) =
       vec6 (-(37109 / 200000)) (-(193139 / 1000000)) (-(193139 / 1000000))
         (-(42537 / 250000)) (-(2639 / 20000)) (-(2639 / 20000)) := by
-    funext i; fin_cases i <;> (dsimp [cyq, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
+    funext i; fin_cases i <;> (dsimp [cyq, vec6]; simp only [qrToQ_def]; norm_num)
   have heval : ∀ {b t sp} (hsub : ∀ x, (tBox b).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63 / 25)
       (hc : CheckLpTreeOK [mkEulerTaumAdapter ⟨0, 0⟩ c0q cyq] none sp b t)
       {a1 a2 a3 a4 a5 a6 : ℝ}, (tBox b).mem (vec6 a1 a2 a3 a4 a5 a6) →
@@ -606,39 +606,39 @@ theorem lpW1_3636849632 : lpIneqStatement_041 := by
         have := heval hsub hc (hmem y3 y2 hy3 hy2) fun p hp => by simp at hp; subst hp; exact le_of_not_ge h23
         linarith
     rcases ha4 with rfl | rfl <;> rcases ha5 with rfl | rfl <;> rcases ha6 with rfl | rfl
-    · exact hwing (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LLL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
+    · exact hwing (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LLL, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
         (lpCert cert_nliLp_3636849632_face_3d_LLL) fun b2 b3 hb2 hb3 i => by
-          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LLL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact hy1 | exact hb2 | exact hb3)
-    · exact heval (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
+          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LLL, tBox, vec6]; simp only [qrToQ_def]; norm_num <;> first | exact hy1 | exact hb2 | exact hb3)
+    · exact heval (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LLH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
         (lpCert cert_nliLp_3636849632_face_3d_LLH) (fun i => by
-          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact hy1 | exact hy2 | exact hy3))
+          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LLH, tBox, vec6]; simp only [qrToQ_def]; norm_num <;> first | exact hy1 | exact hy2 | exact hy3))
         (fun _ h => by cases h)
     · rw [taum_swap23]
       have := heval (a1 := y1) (a2 := y3) (a3 := y2) (a4 := 2) (a5 := 2) (a6 := 63 / 25)
-        (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
+        (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LLH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
         (lpCert cert_nliLp_3636849632_face_3d_LLH) (fun i => by
-          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact hy1 | exact hy3 | exact hy2))
+          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LLH, tBox, vec6]; simp only [qrToQ_def]; norm_num <;> first | exact hy1 | exact hy3 | exact hy2))
         (fun _ h => by cases h)
       linarith
-    · exact hwing (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
+    · exact hwing (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LHH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
         (lpCert cert_nliLp_3636849632_face_3d_LHH) fun b2 b3 hb2 hb3 i => by
-          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact hy1 | exact hb2 | exact hb3)
-    · exact hwing (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HLL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
+          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_LHH, tBox, vec6]; simp only [qrToQ_def]; norm_num <;> first | exact hy1 | exact hb2 | exact hb3)
+    · exact hwing (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HLL, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
         (lpCert cert_nliLp_3636849632_face_3d_HLL) fun b2 b3 hb2 hb3 i => by
-          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HLL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact hy1 | exact hb2 | exact hb3)
-    · exact heval (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
+          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HLL, tBox, vec6]; simp only [qrToQ_def]; norm_num <;> first | exact hy1 | exact hb2 | exact hb3)
+    · exact heval (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HLH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
         (lpCert cert_nliLp_3636849632_face_3d_HLH) (fun i => by
-          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact hy1 | exact hy2 | exact hy3))
+          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HLH, tBox, vec6]; simp only [qrToQ_def]; norm_num <;> first | exact hy1 | exact hy2 | exact hy3))
         (fun _ h => by cases h)
     · rw [taum_swap23]
       have := heval (a1 := y1) (a2 := y3) (a3 := y2) (a4 := 63 / 25) (a5 := 2) (a6 := 63 / 25)
-        (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
+        (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HLH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
         (lpCert cert_nliLp_3636849632_face_3d_HLH) (fun i => by
-          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact hy1 | exact hy3 | exact hy2))
+          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HLH, tBox, vec6]; simp only [qrToQ_def]; norm_num <;> first | exact hy1 | exact hy3 | exact hy2))
         (fun _ h => by cases h)
       linarith
-    · exact hwing (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
+    · exact hwing (fun x hx i => by have hi := hx i; fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HHH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩))
         (lpCert cert_nliLp_3636849632_face_3d_HHH) fun b2 b3 hb2 hb3 i => by
-          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num <;> first | exact hy1 | exact hb2 | exact hb3)
+          fin_cases i <;> (dsimp [box_nliLp_3636849632_face_3d_HHH, tBox, vec6]; simp only [qrToQ_def]; norm_num <;> first | exact hy1 | exact hb2 | exact hb3)
 
 end Kepler.Nli.LpCompact.CloseW1

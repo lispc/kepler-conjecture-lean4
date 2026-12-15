@@ -12,8 +12,7 @@ namespace Kepler.Nli.LpCompact.W3
 open OxI
 open Kepler.Text
 open Kepler.Assembly (lpIneqStatement_058 lpIneqStatement_060 lpIneqStatement_061)
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 deltaXY)
-open Kepler.OxIslandBridge (c_QR_le c_QR_lt)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.LpCompact
 open Kepler.Nli.LpCompact.W2
@@ -86,12 +85,12 @@ theorem boxW3_bounds {b : CBox6} (hb : boxW3_lo12_ok b = true) {x : Fin 6 → �
   unfold boxW3_lo12_ok at hb
   simp only [Bool.and_eq_true] at hb
   have qle : ∀ a c : QR, QR.le a c = true → (qrToQ a : ℝ) ≤ (qrToQ c : ℝ) := fun a c h => by
-    exact_mod_cast (Kepler.Text.TaylorSecond.Wt0Jet.toQ_le (Kepler.OxIslandBridge.tQR a) (Kepler.OxIslandBridge.tQR c)).mp (by simpa only [Kepler.OxIslandBridge.c_QR_le] using h)
-  have h2 : (qrToQ ⟨2, 0⟩ : ℝ) = 2 := by dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
-  have h3 : (qrToQ ⟨3, 0⟩ : ℝ) = 3 := by dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
-  have h252 : (qrToQ ⟨63, 24⟩ : ℝ) = 63 / 25 := by dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le a c).mp (h)
+  have h2 : (qrToQ ⟨2, 0⟩ : ℝ) = 2 := by simp only [qrToQ_def]; norm_num
+  have h3 : (qrToQ ⟨3, 0⟩ : ℝ) = 3 := by simp only [qrToQ_def]; norm_num
+  have h252 : (qrToQ ⟨63, 24⟩ : ℝ) = 63 / 25 := by simp only [qrToQ_def]; norm_num
   have hs8 : (qrToQ ⟨1414213562373, 499999999999⟩ : ℝ) = 1414213562373 / 500000000000 := by
-    dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    simp only [qrToQ_def]; norm_num
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
   · have := qle _ _ hb.1.1.1.1.1.1.1.1.1.1.1; rw [h2] at this; exact le_trans this (hx 0).1
   · have := qle _ _ hb.1.1.1.1.1.1.1.1.1.1.2; rw [h252] at this; exact le_trans (hx 0).2 this
@@ -145,19 +144,19 @@ theorem condW3_hi0_of_box (b : CBox6) (hb : boxW3_5451_LL_ok b = true) :
   unfold boxW3_5451_LL_ok at hb; simp only [Bool.and_eq_true] at hb
   obtain ⟨⟨hpos, hD, hlo, _⟩, hu1, hu2, hu3, hea⟩ := condW3_lo12_of_box b hb.1.1.1
   have qle : ∀ a c : QR, QR.le a c = true → (qrToQ a : ℝ) ≤ (qrToQ c : ℝ) := fun a c h => by
-    exact_mod_cast (Kepler.Text.TaylorSecond.Wt0Jet.toQ_le (Kepler.OxIslandBridge.tQR a) (Kepler.OxIslandBridge.tQR c)).mp (by simpa only [Kepler.OxIslandBridge.c_QR_le] using h)
-  have h2 : (qrToQ ⟨2, 0⟩ : ℝ) = 2 := by dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
-  have h3 : (qrToQ ⟨3, 0⟩ : ℝ) = 3 := by dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le a c).mp (h)
+  have h2 : (qrToQ ⟨2, 0⟩ : ℝ) = 2 := by simp only [qrToQ_def]; norm_num
+  have h3 : (qrToQ ⟨3, 0⟩ : ℝ) = 3 := by simp only [qrToQ_def]; norm_num
   refine ⟨⟨hpos, hD, hlo, ?_⟩, hu1, hu2, hu3, hea⟩
   intro k hk x hx
   have hk' : k = 0 := Fin.ext hk; subst hk'
   obtain ⟨h0, h1, h2b, h3b, h4b, h5b⟩ := boxW3_bounds hb.1.1.1 hx
   have hx3 : x 3 = 3 := by
-    have hlo3 := qle _ _ hb.1.1.2; rw [h3] at hlo3; have h3x := (hx 3).1; dsimp [tBox, qrToQ] at hlo3 h3x; linarith [hlo3, h3x, h3b.2]
+    have hlo3 := qle _ _ hb.1.1.2; rw [h3] at hlo3; have h3x := (hx 3).1; dsimp [tBox] at hlo3 h3x; simp only [qrToQ_def] at hlo3 h3x; linarith [hlo3, h3x, h3b.2]
   have hx4 : x 4 = 2 := by
-    have hhi4 := qle _ _ hb.1.2; rw [h2] at hhi4; have h4x := (hx 4).2; dsimp [tBox, qrToQ] at hhi4 h4x; linarith [hhi4, h4x, h4b.1]
+    have hhi4 := qle _ _ hb.1.2; rw [h2] at hhi4; have h4x := (hx 4).2; dsimp [tBox] at hhi4 h4x; simp only [qrToQ_def] at hhi4 h4x; linarith [hhi4, h4x, h4b.1]
   have hx5 : x 5 = 2 := by
-    have hhi5 := qle _ _ hb.2; rw [h2] at hhi5; have h5x := (hx 5).2; dsimp [tBox, qrToQ] at hhi5 h5x; linarith [hhi5, h5x, h5b.1]
+    have hhi5 := qle _ _ hb.2; rw [h2] at hhi5; have h5x := (hx 5).2; dsimp [tBox] at hhi5 h5x; simp only [qrToQ_def] at hhi5 h5x; linarith [hhi5, h5x, h5b.1]
   dsimp only [cycPerm, Fin.val_zero, Fin.val_one, Fin.val_two]; simp only [show (0 : Nat) < 6 by decide, show (1 : Nat) < 6 by decide, show (2 : Nat) < 6 by decide, show (3 : Nat) < 6 by decide, show (4 : Nat) < 6 by decide, show (5 : Nat) < 6 by decide, ↓reduceDIte, Kepler.Nli.LpCompact.CloseW1.fin6_val]
   have hdn : deltaX4 (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5) < 0 := by
     exact Kepler.Nli.LpCompact.CloseW1.deltaX4_lt_of_corners (S := 10000) (by norm_num) (cI := 0) (m := 51752) (a1 := 40000) (b1 := 63504) (a2 := 40000) (b2 := 63504) (a3 := 40000) (b3 := 63504) (a4 := 90000) (b4 := 90000) (a5 := 40000) (b5 := 40000) (a6 := 40000) (b6 := 40000) (by norm_num) (by decide +kernel) (by push_cast; constructor <;> nlinarith [h0.1, h0.2]) (by push_cast; constructor <;> nlinarith [h1.1, h1.2]) (by push_cast; constructor <;> nlinarith [h2b.1, h2b.2]) (by push_cast; constructor <;> nlinarith [hx3]) (by push_cast; constructor <;> nlinarith [hx4]) (by push_cast; constructor <;> nlinarith [hx5])
@@ -193,7 +192,7 @@ theorem fermat5_slot2_taum_disj_of_tree (cLin c0 : QR) (cy : Fin 6 → QR) (hcne
       0 < muTarget 2 (qrToQ cLin : ℝ) x ∨
       0 < uy2Target 2 (qrToQ cLin : ℝ) x ∨
       0 < eulerTaumTarget 0 (qrToQ c0 : ℝ) (fun i => (qrToQ (cy i) : ℝ)) x := by
-  have h0q : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by unfold qrToQ Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ; norm_num
+  have h0q : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by simp only [qrToQ_def]; norm_num
   have hchk' : CheckLpTreeOK
       [mkCleanDerivLinAdapter 2 false cLin ⟨0, 0⟩,
        mkCleanDerivLinAdapter 2 true cLin ⟨0, 0⟩,
@@ -272,7 +271,7 @@ theorem fermat9_y56_taum_disj_of_tree (cLin c0 : QR) (cy : Fin 6 → QR) (hcne :
        0 < muTarget 2 (qrToQ cLin : ℝ) x ∨
        0 < uy2Target 2 (qrToQ cLin : ℝ) x) ∨
       0 < eulerTaumTarget 0 (qrToQ c0 : ℝ) (fun i => (qrToQ (cy i) : ℝ)) x := by
-  have h0q : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by unfold qrToQ Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ; norm_num
+  have h0q : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by simp only [qrToQ_def]; norm_num
   have hchk' : CheckLpTreeOK
       [mkCleanDerivLinAdapter 1 false cLin ⟨0, 0⟩,
        mkCleanDerivLinAdapter 1 true cLin ⟨0, 0⟩,
@@ -349,16 +348,16 @@ theorem c3_mu0_pos {y1 y2 y3 y4 y5 y6 : ℝ}
     (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25) (h4 : 1414213562373 / 500000000000 ≤ y4 ∧ y4 ≤ 3)
     (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
     0 < muCore 0 y1 y2 y3 y4 y5 y6 := by
-  have h0q : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+  have h0q : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by simp only [qrToQ_def]; norm_num
   by_cases h23 : y2 ≤ y3
   · have hp := mu_pos_of_treeOK 0 ⟨0, 0⟩ none box_C3_s8_30_y4_c3_mu0 [(1, 2)] tree_C3_s8_30_y4_c3_mu0
       (lpCert cert_C3_s8_30_y4_c3_mu0) (vec6 y1 y2 y3 y4 y5 y6) (fun i => by
-        fin_cases i <;> (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact h1; exact h2; exact h3; exact h4; exact h5; exact h6)
+        fin_cases i <;> (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact h1; exact h2; exact h3; exact h4; exact h5; exact h6)
       (fun p hp => by simp at hp; subst hp; exact h23) trivial
     simpa [muTarget, Fin.val_zero, vec6, h0q] using hp
   · have hp := mu_pos_of_treeOK 0 ⟨0, 0⟩ none box_C3_s8_30_y4_c3_mu0 [(1, 2)] tree_C3_s8_30_y4_c3_mu0
       (lpCert cert_C3_s8_30_y4_c3_mu0) (vec6 y1 y3 y2 y4 y6 y5) (fun i => by
-        fin_cases i <;> (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact h1; exact h3; exact h2; exact h4; exact h6; exact h5)
+        fin_cases i <;> (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact h1; exact h3; exact h2; exact h4; exact h6; exact h5)
       (fun p hp => by simp at hp; subst hp; exact le_of_not_ge h23) trivial
     simp only [muTarget, Fin.val_zero, vec6, h0q] at hp
     have heq : muCore 0 y1 y3 y2 y4 y6 y5 = muCore 0 y1 y2 y3 y4 y5 y6 := by
@@ -374,7 +373,7 @@ theorem c3_mu_nonneg_of_pos_c {c y1 y2 y3 y4 y5 y6 : ℝ} (hc : 0 < c)
   have hdm : 0 < Kepler.Nli.LpCompact.CloseW1.dmPoly (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := by
     have h := Kepler.Nli.LpCompact.CloseW1.dmSlotCornersOkB_sound 0 box_C3_s8_30_y4_c3_mu0 (by decide +kernel)
       (vec6 y1 y2 y3 y4 y5 y6) (fun i => by
-        fin_cases i <;> (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact h1; exact h2; exact h3; exact h4; exact h5; exact h6)
+        fin_cases i <;> (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact h1; exact h2; exact h3; exact h4; exact h5; exact h6)
     simpa [Kepler.Nli.LpCompact.CloseW1.dmPolySlot, vec6] using h
   have hD : 0 < deltaY y1 y2 y3 y4 y5 y6 := deltaY_pos_252_30_4 h1 h2 h3 ⟨by linarith [h4.1], h4.2⟩ h5 h6
   have hu : 0 < upsX (y2 * y2) (y3 * y3) (y4 * y4) :=

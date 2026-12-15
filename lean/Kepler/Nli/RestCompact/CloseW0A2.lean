@@ -20,8 +20,6 @@ import Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW7274157868a
 namespace Kepler.Nli.RestCompact.CloseW0A2
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
-open Kepler.OxIslandBridge
 open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
 open Kepler.Nli.Engines.RestCompact
 open Kepler.NliBanks17 (nb17_two_hminus_bounds)
@@ -32,7 +30,7 @@ open Kepler.Nli.RestCompact.CloseW0A1
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxRecDepth 30000
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 800000
 
 /-! ## 6. `nliRestQITNPEA2134082733` -/
 

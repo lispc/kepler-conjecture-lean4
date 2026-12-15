@@ -13,7 +13,7 @@ namespace Kepler.Nli.Masters
 
 open OxI hiding idxGetG
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6 (idxGetG)
+open OxI (idxGetG)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ deltaXY vec6 mk2 mkc FoldI)
 open Kepler.Nli.Engines.LpCompact
 
@@ -22,7 +22,7 @@ set_option maxRecDepth 200000
 set_option maxHeartbeats 2000000
 
 private theorem idxGetG_cons_top {α : Type} (a : α) (l : List α) : idxGetG (a :: l) l.length = some a := by
-  simp [idxGetG, Kepler.Text.TaylorSecond.NLI6.nthOptG]
+  simp [idxGetG, OxI.nthOptG]
 
 private theorem simple_runDag_sound (m : DagM Nat) (F : (Fin 6 → ℝ) → ℝ) (root : CBox6)
     (hm : ∀ sqrts, let r := m (DagB.init sqrts); DagStep (DagB.init sqrts) r.1 r.2 F) :

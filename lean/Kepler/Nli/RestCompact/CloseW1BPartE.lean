@@ -9,8 +9,6 @@ import Kepler.Nli.RestCompact.Shards.nliRestGLFVCVK4
 namespace Kepler.Nli.RestCompact.CloseW1BPartE
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
-open Kepler.OxIslandBridge
 open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
 open Kepler.Nli.Engines.RestCompact
 open Kepler.NliBanks17 (nb17_two_hminus_bounds)
@@ -377,11 +375,11 @@ private theorem partE1_inner_band (b0 : Bool)
       (fun t htl hth => hdH4_box _ (fun i => by
         rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl
         · simpa [tBox, vec6, Function.update] using h1_H4
-        · simp [tBox, vec6, Function.update]; exact ⟨hH4_w.1, hH4_w.2.1⟩
-        · simp [tBox, vec6, Function.update]; exact ⟨hH4_w.2.2.1, hH4_w.2.2.2.1⟩
-        · simp [tBox, vec6, Function.update]; exact ⟨le_trans hH4_w.2.2.2.2.1 htl, le_trans (le_trans hth h4h) hH4_w.2.2.2.2.2.1⟩
-        · simp [tBox, vec6, Function.update]; exact ⟨hH4_w.2.2.2.2.2.2.1, hH4_w.2.2.2.2.2.2.2.1⟩
-        · simp [tBox, vec6, Function.update]; exact ⟨hH4_w.2.2.2.2.2.2.2.2.1, hH4_w.2.2.2.2.2.2.2.2.2⟩))
+        · simp only [vec6, Function.update_of_ne (by decide : (1 : Fin 6) ≠ 3)]; exact ⟨hH4_w.1, hH4_w.2.1⟩
+        · simp only [vec6, Function.update_of_ne (by decide : (2 : Fin 6) ≠ 3)]; exact ⟨hH4_w.2.2.1, hH4_w.2.2.2.1⟩
+        · simp only [vec6, Function.update_self]; exact ⟨le_trans hH4_w.2.2.2.2.1 htl, le_trans (le_trans hth h4h) hH4_w.2.2.2.2.2.1⟩
+        · simp only [vec6, Function.update_of_ne (by decide : (4 : Fin 6) ≠ 3)]; exact ⟨hH4_w.2.2.2.2.2.2.1, hH4_w.2.2.2.2.2.2.2.1⟩
+        · simp only [vec6, Function.update_of_ne (by decide : (5 : Fin 6) ≠ 3)]; exact ⟨hH4_w.2.2.2.2.2.2.2.2.1, hH4_w.2.2.2.2.2.2.2.2.2⟩))
   -- Base 1D evaluation at (y1, 2, 2, 2, 2, 2)
   have h1d_pos : 0 < restGamma4BallTarget cfg (qrToQ ⟨17, 19⟩ : ℝ) (vec6 y1 2 2 2 2 2) :=
     h1D_box (vec6 y1 2 2 2 2 2) (fun i => by

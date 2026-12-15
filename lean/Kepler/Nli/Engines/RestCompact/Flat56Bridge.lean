@@ -17,9 +17,8 @@ import Kepler.Nli.Engines.RestCompact.RestBridge
 namespace Kepler.Nli.Engines.RestCompact
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6
-open Kepler.OxIslandBridge
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ deltaXY FoldI evalOxFunI evalOxFun
+open OxI (idxGetG nthOptG)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def deltaXY FoldI evalOxFunI evalOxFun
   fold_append idxGetG_cons_old idxGetG_cons_top fold_cons_eq mk2 mkc mks mk7)
 
 set_option autoImplicit false
@@ -763,9 +762,9 @@ private theorem fold_append_ballGamma4 (g4 : List (OxI.NNode 6)) (cBall : OxI.QR
     rw [← hlen]; change idxGetG (f0 :: fs0) ((f0 :: fs0).length - 1) = some f0
     simp [idxGetG, nthOptG]
   have hq_hp : (qrToQ ⟨6627, 2499⟩ : ℝ) = 6627 / 2500 := by
-    unfold qrToQ tQR Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ; norm_num
+    simp only [qrToQ_def]; norm_num
   have hq_hm : (qrToQ ⟨15397, 6249⟩ : ℝ) = 15397 / 6250 := by
-    unfold qrToQ tQR Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ; norm_num
+    simp only [qrToQ_def]; norm_num
   have hy_lt : ∀ i : Fin 6, i.val < b := fun i => by have := i.isLt; omega
   have h14_lt : 14 < b := by omega
   have hbm1_lt : b - 1 < b := by omega
@@ -923,7 +922,7 @@ private theorem fold_append_ballDeriv (axis : Fin 6) (d : List (OxI.NNode 6)) (c
       hg3]
     rfl
   have h2c : (qrToQ (cBall.mul ⟨2, 0⟩) : ℝ) = 2 * (qrToQ cBall : ℝ) := by
-    unfold OxI.QR.mul qrToQ tQR Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ
+    unfold OxI.QR.mul; simp only [qrToQ_def]
     simp only [Int.cast_mul, Int.cast_ofNat]
     push_cast
     rw [show (cBall.d + 1) * 1 - 1 = cBall.d from by omega]

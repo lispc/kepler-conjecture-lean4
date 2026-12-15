@@ -28,7 +28,7 @@ open Kepler.Text
 open Kepler.Nli.Kc
 open Kepler.Nli.Slim.DeltaXCorners
 open Kepler.Assembly (lpIneqStatement_021)
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 mk2 mkc mks mk7)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 mk2 mkc mks mk7)
 open Kepler.Nli.Engines.LpCompact
 
 set_option autoImplicit false
@@ -273,8 +273,7 @@ theorem pilot_flat56_nliLp_2390583444 : lpIneqStatement_021 := by
   have hxmem : (tBox negUnsplitRootBox).mem x := by
     intro i
     fin_cases i <;>
-      (dsimp [x, negUnsplitRootBox, tBox, vec6, qrToQ,
-        Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
+      (dsimp [x, negUnsplitRootBox, tBox, vec6]; simp only [qrToQ_def]; norm_num)
     · exact h1
     · exact h2
     · exact h3
@@ -288,16 +287,16 @@ theorem pilot_flat56_nliLp_2390583444 : lpIneqStatement_021 := by
     ⟨(1 : Int), 999999999999⟩
     none negUnsplitRootBox [] p239_tree p239_cert x hxmem (fun _ h => by cases h) trivial
   have hLc_cast : (qrToQ ⟨(32809221 : Int), 39999999⟩ : ℝ) = 32809221 / 40000000 := by
-    dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    simp only [qrToQ_def]; norm_num
   have hRm_cast : (qrToQ ⟨(1 : Int), 999999999999⟩ : ℝ) = 1 / 1000000000000 := by
-    dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    simp only [qrToQ_def]; norm_num
   have hLy_cast : (fun i : Fin 6 => (qrToQ (vec6 ⟨(159149 : Int), 999999⟩ ⟨(-6203 : Int), 31249⟩
       ⟨(-99653 : Int), 499999⟩ ⟨(590083 : Int), 999999⟩ ⟨(-888111 : Int), 9999999⟩ ⟨(-440923 : Int), 4999999⟩ i) : ℝ)) =
       vec6 (159149 / 1000000) (-(6203 / 31250)) (-(99653 / 500000))
            (590083 / 1000000) (-(888111 / 10000000)) (-(440923 / 5000000)) := by
     funext i
     fin_cases i <;>
-      (dsimp [vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
+      (dsimp [vec6]; simp only [qrToQ_def]; norm_num)
   rw [hLc_cast, hLy_cast, hRm_cast] at hpos_cert
   set L : ℝ := 32809221 / 40000000 +
     (y1 * (159149 / 1000000) + y2 * -(6203 / 31250) + y3 * -(99653 / 500000) +

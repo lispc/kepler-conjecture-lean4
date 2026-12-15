@@ -18,9 +18,7 @@ import Kepler.Nli.RestCompact.CloseW0B
 namespace Kepler.Nli.RestCompact.FhbM0
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ toQ_le toQ_lt)
-open Kepler.OxIslandBridge (tQR c_QR_le)
-open Kepler.Nli.Engines.OxCompact (CBox6 vec6 boxValidB boxSplitLeft boxSplitRight tBox qrToQ
+open Kepler.Nli.Engines.OxCompact (CBox6 vec6 boxValidB boxSplitLeft boxSplitRight tBox qrToQ qrToQ_def
   cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
 open Kepler.Nli.Engines.RestCompact
 open Kepler.NliBanks17 (nb17_two_hminus_bounds)
@@ -96,11 +94,11 @@ theorem checkEta126LtAt_sound (y1Hi : OxI.QR) (cur : CBox6) (x : Fin 6 → ℝ)
   set xb := (QNorm.ofQR (cur.hi 1)).sqMin8
   set xc := (QNorm.ofQR (cur.hi 5)).sqMin8
   have hxa : xa.toR = min 8 ((qrToQ y1Hi : ℝ) * (qrToQ y1Hi : ℝ)) := by
-    rw [QNorm.sqMin8_toR, QNorm.ofQR_toR]
+    rw [QNorm.sqMin8_toR, QNorm.ofQR_toR]; rfl
   have hxb : xb.toR = min 8 ((qrToQ (cur.hi 1) : ℝ) * (qrToQ (cur.hi 1) : ℝ)) := by
-    rw [QNorm.sqMin8_toR, QNorm.ofQR_toR]
+    rw [QNorm.sqMin8_toR, QNorm.ofQR_toR]; rfl
   have hxc : xc.toR = min 8 ((qrToQ (cur.hi 5) : ℝ) * (qrToQ (cur.hi 5) : ℝ)) := by
-    rw [QNorm.sqMin8_toR, QNorm.ofQR_toR]
+    rw [QNorm.sqMin8_toR, QNorm.ofQR_toR]; rfl
   have hle_a : (qrToQ y1Hi : ℝ) * (qrToQ y1Hi : ℝ) ≤ xa.toR := by
     rw [hxa]; exact le_min hx0h le_rfl
   have hx1_hi : x 1 ≤ (qrToQ (cur.hi 1) : ℝ) := (hx 1).2
@@ -132,9 +130,9 @@ theorem checkInnerSkip_sound (cut : OxI.QR) (cur : CBox6) (x : Fin 6 → ℝ)
   unfold checkInnerSkip at hchk
   rw [Bool.and_eq_true] at hchk
   have h1 : (qrToQ (cur.hi 1) : ℝ) ≤ (qrToQ cut : ℝ) := by
-    exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hchk.1)
+    exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (hchk.1)
   have h5 : (qrToQ (cur.hi 5) : ℝ) ≤ (qrToQ cut : ℝ) := by
-    exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hchk.2)
+    exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (hchk.2)
   exact ⟨le_trans (hx 1).2 h1, le_trans (hx 5).2 h5⟩
 
 /-! ## 2. Private Box-Split Helpers (Mirroring `Flat56Sound` without Modifying Engine Files) -/
@@ -143,9 +141,9 @@ private theorem qrEqB_toR' {a b : OxI.QR} (h : qrEqB a b = true) :
     (qrToQ a : ℝ) = (qrToQ b : ℝ) := by
   unfold qrEqB at h; rw [Bool.and_eq_true] at h
   have h1 : (qrToQ a : ℝ) ≤ (qrToQ b : ℝ) := by
-    exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using h.1)
+    exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (h.1)
   have h2 : (qrToQ b : ℝ) ≤ (qrToQ a : ℝ) := by
-    exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using h.2)
+    exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (h.2)
   linarith
 
 private theorem boxPermSymB_mem' {p : Fin 6 → Fin 6} {b : CBox6}
@@ -163,7 +161,7 @@ private theorem boxPermSymB_mem' {p : Fin 6 → Fin 6} {b : CBox6}
 
 private theorem boxValidB_le' {b : CBox6} (hv : boxValidB b.lo b.hi = true) (i : Fin 6) :
     (qrToQ (b.lo i) : ℝ) ≤ (qrToQ (b.hi i) : ℝ) := by
-  exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using List.all_eq_true.mp hv i (List.mem_finRange i))
+  exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (List.all_eq_true.mp hv i (List.mem_finRange i))
 
 private theorem qrMidRed_toR' (a b : OxI.QR) :
     (qrToQ (qrMidRed a b) : ℝ) = ((qrToQ a : ℝ) + (qrToQ b : ℝ)) / 2 := by
@@ -176,8 +174,8 @@ private theorem qrMidRed_toR' (a b : OxI.QR) :
       (QNorm.mkRed (a.n * ↑(b.d + 1) + b.n * ↑(a.d + 1)) (2 * (a.d + 1) * (b.d + 1))).d⟩ : ℝ) =
       (((QNorm.mkRed (a.n * ↑(b.d + 1) + b.n * ↑(a.d + 1)) (2 * (a.d + 1) * (b.d + 1))).n : ℝ) /
        (((QNorm.mkRed (a.n * ↑(b.d + 1) + b.n * ↑(a.d + 1)) (2 * (a.d + 1) * (b.d + 1))).d + 1 : Nat) : ℝ)) := by
-    unfold qrToQ QR.toQ tQR; push_cast; rfl
-  rw [hlhs, hmk]; unfold qrToQ QR.toQ tQR
+    simp only [qrToQ_def]; push_cast; rfl
+  rw [hlhs, hmk]; simp only [qrToQ_def]
   have ha : ((a.d + 1 : Nat) : ℝ) ≠ 0 := by positivity
   have hb : ((b.d + 1 : Nat) : ℝ) ≠ 0 := by positivity
   push_cast; field_simp [ha, hb]
@@ -373,9 +371,9 @@ theorem eval_fhbM0_tree (cfg : RestFormulaCfg) (S : Finset (Fin 6))
     unfold checkFhbM0Tree at hchk; simp only [Bool.and_eq_true] at hchk
     obtain ⟨⟨⟨hlo_c, hc_hi⟩, hchkL⟩, hchkR⟩ := hchk
     have hlo_cR : (qrToQ (cur.lo dim) : ℝ) ≤ (qrToQ cut : ℝ) := by
-      exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hlo_c)
+      exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (hlo_c)
     have hc_hiR : (qrToQ cut : ℝ) ≤ (qrToQ (cur.hi dim) : ℝ) := by
-      exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hc_hi)
+      exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (hc_hi)
     by_cases hle : z dim ≤ (qrToQ cut : ℝ)
     · refine ihl (boxSplitLeft cur dim cut) (fun y hy => hsub y (fun i => by
         have hyi := hy i; dsimp only [boxSplitLeft, tBox] at hyi; dsimp only [tBox]

@@ -24,12 +24,11 @@ import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
 namespace Kepler.Nli.Engines.LpCompact
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6 (idxGetG nthOptG)
+open OxI (idxGetG nthOptG)
 open Kepler.Nli.Kc
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ FoldI fold_append idxGetG_append
   idxGetG_cons_old idxGetG_cons_top fold_cons_eq fold_append_chain sumX deltaXY euler_deltaX_eq)
 open Kepler.Nli.Engines.OxCompact (mk2 mkc mks mk7)
-open Kepler.OxIslandBridge (tNNode tQR)
 open Filter
 open scoped Topology
 

@@ -28,6 +28,7 @@ set_option maxHeartbeats 4000000
 
 namespace Kepler.Nli.Masters.RM2_RestHQB0
 
+
 open OxI Kepler.Text
 open Kepler.Nli.Engines.OxCompact
 open Kepler.Nli.Engines.LpCompact (checkLpTreeFlat56 checkLpTreeFlat56_sound)
@@ -684,7 +685,7 @@ private theorem rm2_5400b_g3f_ord (y1 y2 y6 : ℝ)
         intro idx mk F hmk hF
         match idx with
         | 0 => simp at hmk hF; subst hmk; subst hF; exact mkEta126GtAdapter_sound rm2_5400b_g3f_L_box
-        | 1 => simp at hmk hF; subst hmk; subst hF; exact mkGamma3fAdapter_sound true (mkQR (-9) 1000) rm2_5400b_g3f_L_box hcond.1 hcond.2.1 hcond.2.2
+        | 1 => cases hmk; cases hF; exact mkGamma3fAdapter_sound true (mkQR (-9) 1000) rm2_5400b_g3f_L_box hcond.1 hcond.2.1 hcond.2.2
         | n + 2 => simp at hmk)
       rm2_5400b_g3f_L_tree [(1, 5)] rm2_5400b_g3f_L_box (fun _ h => h) rm2_5400b_g3f_L_ok
     have hxmem : (tBox rm2_5400b_g3f_L_box).mem x := by
@@ -711,7 +712,7 @@ private theorem rm2_5400b_g3f_ord (y1 y2 y6 : ℝ)
         intro idx mk F hmk hF
         match idx with
         | 0 => simp at hmk hF; subst hmk; subst hF; exact mkEta126GtAdapter_sound rm2_5400b_g3f_H_box
-        | 1 => simp at hmk hF; subst hmk; subst hF; exact mkGamma3fAdapter_sound false (mkQR (-9) 1000) rm2_5400b_g3f_H_box hcond.1 hcond.2.1 hcond.2.2
+        | 1 => cases hmk; cases hF; exact mkGamma3fAdapter_sound false (mkQR (-9) 1000) rm2_5400b_g3f_H_box hcond.1 hcond.2.1 hcond.2.2
         | n + 2 => simp at hmk)
       rm2_5400b_g3f_H_tree [(1, 5)] rm2_5400b_g3f_H_box (fun _ h => h) rm2_5400b_g3f_H_ok
     have hxmem : (tBox rm2_5400b_g3f_H_box).mem x := by

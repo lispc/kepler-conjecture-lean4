@@ -17,9 +17,7 @@ import Kepler.Nli.Rqwuddu.Close
 namespace Kepler.Nli.RestCompact.CloseW2
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
-open Kepler.OxIslandBridge
-open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
+open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ qrToQ_def cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
 open Kepler.Nli.Engines.RestCompact
 open Kepler.NliBanks17 (nb17_two_hminus_bounds)
 open Kepler.Nli.RestCompact.SharedW0
@@ -175,10 +173,10 @@ private theorem dihY_gt_222_mid2008 (x : Fin 6 → ℝ)
   have hr := eval_cosDih_gt_tree 2.22 (by norm_num) (by linarith [Real.pi_gt_three])
     ⟨(-12091045421159 : Int), 19999999999999⟩ hthr [.rad2Lt2] .v4
     cos_dih_gt_222_box cos_dih_gt_222_tree cos_dih_gt_222_ok_any
-    (by unfold cos_dih_gt_222_box vec6 qrToQ tQR QR.toQ; norm_num)
-    (by unfold cos_dih_gt_222_box vec6 qrToQ tQR QR.toQ; norm_num)
-    (fun i => by fin_cases i <;> unfold cos_dih_gt_222_box vec6 qrToQ tQR QR.toQ <;> norm_num)
-    (fun i => by fin_cases i <;> unfold cos_dih_gt_222_box vec6 qrToQ tQR QR.toQ <;> norm_num)
+    (by unfold cos_dih_gt_222_box vec6; simp only [qrToQ_def]; norm_num)
+    (by unfold cos_dih_gt_222_box vec6; simp only [qrToQ_def]; norm_num)
+    (fun i => by fin_cases i <;> (unfold cos_dih_gt_222_box vec6; simp only [qrToQ_def]) <;> norm_num)
+    (fun i => by fin_cases i <;> (unfold cos_dih_gt_222_box vec6; simp only [qrToQ_def]) <;> norm_num)
     ⟨hsym_p cOxIdx1 (Or.inl rfl), hsym_p cOxIdx2 (Or.inr (Or.inl rfl)), hsym_p cOxIdx3 (Or.inr (Or.inr rfl))⟩
     x hx (fun _ => hdom)
   rcases hr with hd | ⟨cg, hcg, hcgp⟩
@@ -252,39 +250,39 @@ private theorem pem_g3_ge208 (y1 y2 y6 : ℝ)
   open Kepler.Nli.RestCompact.Shards.nliRestPEMKWU in
   have hdom := mk3D_dom_w2 y1 y2 y6 (by linarith [two_hminus_lo_rat]) (by linarith [two_hplus_eq])
     (by linarith) (by linarith [Kepler.Nli.Engines.RestCompact.sqrt8_bounds.1]) h6l (by linarith [Kepler.Nli.Engines.RestCompact.sqrt8_bounds.1])
-  have hc : (qrToQ ⟨(-19 : Int), 1999⟩ : ℝ) = -0.0095 := by unfold qrToQ tQR QR.toQ; norm_num
+  have hc : (qrToQ ⟨(-19 : Int), 1999⟩ : ℝ) = -0.0095 := by simp only [qrToQ_def]; norm_num
   by_cases hm : y1 ≤ 2 * h0
   · have hx : (tBox pem_g3_ge208_m1_box).mem (vec6 y1 y2 2 2 2 y6) := fun i => by
       fin_cases i <;> simp only [pem_g3_ge208_m1_box,
         vec6, tBox, qrToQ_toR] <;> constructor <;> linarith [two_hminus_lo_rat, two_h0_eq]
     have hr := eval_g3fun_tree true ⟨(-19 : Int), 1999⟩ .id (Or.inl rfl)
       pem_g3_ge208_m1_box pem_g3_ge208_m1_tree pem_g3_ge208_m1_ok_any
-      (by unfold pem_g3_ge208_m1_box vec6 qrToQ tQR QR.toQ; norm_num)
-      (by unfold pem_g3_ge208_m1_box vec6 qrToQ tQR QR.toQ; norm_num)
-      (fun i => by fin_cases i <;> unfold pem_g3_ge208_m1_box vec6 qrToQ tQR QR.toQ <;> norm_num)
-      (fun i => by fin_cases i <;> unfold pem_g3_ge208_m1_box vec6 qrToQ tQR QR.toQ <;> norm_num)
+      (by unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]; norm_num)
+      (by unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]; norm_num)
+      (fun i => by fin_cases i <;> (unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]) <;> norm_num)
+      (fun i => by fin_cases i <;> (unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]) <;> norm_num)
       (fun y hy => by have := (hy 0).2; simp only [tBox, pem_g3_ge208_m1_box, vec6, tQR_toQ_toR] at this; norm_num at this; simp only [Bool.false_eq_true, ↓reduceIte]; linarith [two_h0_eq])
-      (by unfold pem_g3_ge208_m1_box vec6 qrToQ tQR QR.toQ; linarith [two_h0_eq])
-      (by unfold pem_g3_ge208_m1_box vec6 qrToQ tQR QR.toQ; linarith [two_h0_eq])
+      (by unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
+      (by unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
     rcases hr with hp | he
-    · left; simp only [vec6] at hp; linarith
+    · left; simp only [vec6] at hp; norm_num at hp; linarith
     · right; exact he
   · have hge : 2 * h0 ≤ y1 := le_of_not_ge hm
     have hx : (tBox pem_g3_ge208_m0_box).mem (vec6 y1 y2 2 2 2 y6) := fun i => by
       fin_cases i <;> simp only [pem_g3_ge208_m0_box, vec6, tBox, qrToQ_toR] <;> constructor <;> linarith [two_h0_eq, two_hplus_eq]
     have hr := eval_g3fun_tree false ⟨(-19 : Int), 1999⟩ .id (Or.inl rfl)
       pem_g3_ge208_m0_box pem_g3_ge208_m0_tree pem_g3_ge208_m0_ok_any
-      (by unfold pem_g3_ge208_m0_box vec6 qrToQ tQR QR.toQ; norm_num)
-      (by unfold pem_g3_ge208_m0_box vec6 qrToQ tQR QR.toQ; norm_num)
-      (fun i => by fin_cases i <;> unfold pem_g3_ge208_m0_box vec6 qrToQ tQR QR.toQ <;> norm_num)
-      (fun i => by fin_cases i <;> unfold pem_g3_ge208_m0_box vec6 qrToQ tQR QR.toQ <;> norm_num)
+      (by unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]; norm_num)
+      (by unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]; norm_num)
+      (fun i => by fin_cases i <;> (unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]) <;> norm_num)
+      (fun i => by fin_cases i <;> (unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]) <;> norm_num)
       (fun y hy => by have := (hy 0).1; simp only [tBox, pem_g3_ge208_m0_box, vec6, tQR_toQ_toR] at this; norm_num at this; simp only [Bool.false_eq_true, ↓reduceIte]; linarith [two_h0_eq])
-      (by unfold pem_g3_ge208_m0_box vec6 qrToQ tQR QR.toQ; linarith [two_h0_eq])
-      (by unfold pem_g3_ge208_m0_box vec6 qrToQ tQR QR.toQ; linarith [two_h0_eq])
+      (by unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
+      (by unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
     rcases hr with hp | he
-    · left; simp only [vec6] at hp; linarith
+    · left; simp only [vec6] at hp; norm_num at hp; linarith
     · right; exact he
 
 private theorem pem_g3_ge215 (y1 y2 y6 : ℝ)
@@ -294,38 +292,38 @@ private theorem pem_g3_ge215 (y1 y2 y6 : ℝ)
   open Kepler.Nli.RestCompact.Shards.nliRestPEMKWU in
   have hdom := mk3D_dom_w2 y1 y2 y6 (by linarith [two_hminus_lo_rat]) (by linarith [two_hplus_eq])
     (by linarith) (le_trans h2h two_hminus_le_sqrt8) h6l (le_trans h6h two_hminus_le_sqrt8)
-  have hc : (qrToQ ⟨(-161 : Int), 9999⟩ : ℝ) = -0.0161 := by unfold qrToQ tQR QR.toQ; norm_num
+  have hc : (qrToQ ⟨(-161 : Int), 9999⟩ : ℝ) = -0.0161 := by simp only [qrToQ_def]; norm_num
   by_cases hm : y1 ≤ 2 * h0
   · have hx : (tBox pem_g3_ge215_m1_box).mem (vec6 y1 y2 2 2 2 y6) := fun i => by
       fin_cases i <;> simp only [pem_g3_ge215_m1_box, vec6, tBox, qrToQ_toR] <;> constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_eq]
     have hr := eval_g3fun_tree true ⟨(-161 : Int), 9999⟩ .id (Or.inl rfl)
       pem_g3_ge215_m1_box pem_g3_ge215_m1_tree pem_g3_ge215_m1_ok_any
-      (by unfold pem_g3_ge215_m1_box vec6 qrToQ tQR QR.toQ; norm_num)
-      (by unfold pem_g3_ge215_m1_box vec6 qrToQ tQR QR.toQ; norm_num)
-      (fun i => by fin_cases i <;> unfold pem_g3_ge215_m1_box vec6 qrToQ tQR QR.toQ <;> norm_num)
-      (fun i => by fin_cases i <;> unfold pem_g3_ge215_m1_box vec6 qrToQ tQR QR.toQ <;> norm_num)
+      (by unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]; norm_num)
+      (by unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]; norm_num)
+      (fun i => by fin_cases i <;> (unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]) <;> norm_num)
+      (fun i => by fin_cases i <;> (unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]) <;> norm_num)
       (fun y hy => by have := (hy 0).2; simp only [tBox, pem_g3_ge215_m1_box, vec6, tQR_toQ_toR] at this; norm_num at this; simp only [Bool.false_eq_true, ↓reduceIte]; linarith [two_h0_eq])
-      (by unfold pem_g3_ge215_m1_box vec6 qrToQ tQR QR.toQ; linarith [two_h0_eq])
-      (by unfold pem_g3_ge215_m1_box vec6 qrToQ tQR QR.toQ; linarith [two_h0_eq])
+      (by unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
+      (by unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
     rcases hr with hp | he
-    · left; simp only [vec6] at hp; linarith
+    · left; simp only [vec6] at hp; norm_num at hp; linarith
     · right; exact he
   · have hge : 2 * h0 ≤ y1 := le_of_not_ge hm
     have hx : (tBox pem_g3_ge215_m0_box).mem (vec6 y1 y2 2 2 2 y6) := fun i => by
       fin_cases i <;> simp only [pem_g3_ge215_m0_box, vec6, tBox, qrToQ_toR] <;> constructor <;> linarith [two_hminus_hi_rat, two_h0_eq, two_hplus_eq]
     have hr := eval_g3fun_tree false ⟨(-161 : Int), 9999⟩ .id (Or.inl rfl)
       pem_g3_ge215_m0_box pem_g3_ge215_m0_tree pem_g3_ge215_m0_ok_any
-      (by unfold pem_g3_ge215_m0_box vec6 qrToQ tQR QR.toQ; norm_num)
-      (by unfold pem_g3_ge215_m0_box vec6 qrToQ tQR QR.toQ; norm_num)
-      (fun i => by fin_cases i <;> unfold pem_g3_ge215_m0_box vec6 qrToQ tQR QR.toQ <;> norm_num)
-      (fun i => by fin_cases i <;> unfold pem_g3_ge215_m0_box vec6 qrToQ tQR QR.toQ <;> norm_num)
+      (by unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]; norm_num)
+      (by unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]; norm_num)
+      (fun i => by fin_cases i <;> (unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]) <;> norm_num)
+      (fun i => by fin_cases i <;> (unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]) <;> norm_num)
       (fun y hy => by have := (hy 0).1; simp only [tBox, pem_g3_ge215_m0_box, vec6, tQR_toQ_toR] at this; norm_num at this; simp only [Bool.false_eq_true, ↓reduceIte]; linarith [two_h0_eq])
-      (by unfold pem_g3_ge215_m0_box vec6 qrToQ tQR QR.toQ; linarith [two_h0_eq])
-      (by unfold pem_g3_ge215_m0_box vec6 qrToQ tQR QR.toQ; linarith [two_h0_eq])
+      (by unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
+      (by unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
     rcases hr with hp | he
-    · left; simp only [vec6] at hp; linarith
+    · left; simp only [vec6] at hp; norm_num at hp; linarith
     · right; exact he
 
 private theorem pem_eval_cos (ang : ℝ) (hang0 : 0 ≤ ang) (hangpi : ang ≤ Real.pi)
@@ -419,10 +417,10 @@ private theorem pemkwu_ordered (y1 y2 y3 y4 y5 y6 : ℝ)
       rcases pem_eval_cos 1.066 (by norm_num) (by linarith [Real.pi_gt_three])
           ⟨(4836291807001 : Int), 9999999999999⟩ hthr .z2_15_24 (Or.inr rfl)
           pem_cos_bandA_box pem_cos_bandA_tree pem_cos_bandA_ok_any
-          (by unfold pem_cos_bandA_box vec6 qrToQ tQR QR.toQ; norm_num)
-          (by unfold pem_cos_bandA_box vec6 qrToQ tQR QR.toQ; norm_num)
-          (fun i => by fin_cases i <;> unfold pem_cos_bandA_box vec6 qrToQ tQR QR.toQ <;> norm_num)
-          (fun i => by fin_cases i <;> unfold pem_cos_bandA_box vec6 qrToQ tQR QR.toQ <;> norm_num)
+          (by unfold pem_cos_bandA_box vec6; simp only [qrToQ_def]; norm_num)
+          (by unfold pem_cos_bandA_box vec6; simp only [qrToQ_def]; norm_num)
+          (fun i => by fin_cases i <;> (unfold pem_cos_bandA_box vec6; simp only [qrToQ_def]) <;> norm_num)
+          (fun i => by fin_cases i <;> (unfold pem_cos_bandA_box vec6; simp only [qrToQ_def]) <;> norm_num)
           (vec6 y1 y2 y3 y4 y5 y6) hx hdom with hd | hr | he1 | he2 | he3
       · left; simp only [vec6] at *; rw [gamma23Keep135_eq_g3Fun]; unfold aSpine5 bSpine5; linarith
       · exact Or.inr (Or.inl hr)
@@ -443,10 +441,10 @@ private theorem pemkwu_ordered (y1 y2 y3 y4 y5 y6 : ℝ)
         rcases pem_eval_cos 1.0165 (by norm_num) (by linarith [Real.pi_gt_three])
             ⟨(421076094101 : Int), 799999999999⟩ hthr .id (Or.inl rfl)
             pem_cos_bandB_box pem_cos_bandB_tree pem_cos_bandB_ok_any
-            (by unfold pem_cos_bandB_box vec6 qrToQ tQR QR.toQ; norm_num)
-            (by unfold pem_cos_bandB_box vec6 qrToQ tQR QR.toQ; norm_num)
-            (fun i => by fin_cases i <;> unfold pem_cos_bandB_box vec6 qrToQ tQR QR.toQ <;> norm_num)
-            (fun i => by fin_cases i <;> unfold pem_cos_bandB_box vec6 qrToQ tQR QR.toQ <;> norm_num)
+            (by unfold pem_cos_bandB_box vec6; simp only [qrToQ_def]; norm_num)
+            (by unfold pem_cos_bandB_box vec6; simp only [qrToQ_def]; norm_num)
+            (fun i => by fin_cases i <;> (unfold pem_cos_bandB_box vec6; simp only [qrToQ_def]) <;> norm_num)
+            (fun i => by fin_cases i <;> (unfold pem_cos_bandB_box vec6; simp only [qrToQ_def]) <;> norm_num)
             (vec6 y1 y2 y3 y4 y5 y6) hx hdom with hd | hr | he1 | he2 | he3
         · left; simp only [vec6] at *; rw [gamma23Keep135_eq_g3Fun]; unfold aSpine5 bSpine5; linarith
         · exact Or.inr (Or.inl hr)
@@ -467,10 +465,10 @@ private theorem pemkwu_ordered (y1 y2 y3 y4 y5 y6 : ℝ)
           rcases pem_eval_cos 0.885 (by norm_num) (by linarith [Real.pi_gt_three])
               ⟨(63328950148839 : Int), 99999999999999⟩ hthr .id (Or.inl rfl)
               pem_cos_bandC_box pem_cos_bandC_tree pem_cos_bandC_ok_any
-              (by unfold pem_cos_bandC_box vec6 qrToQ tQR QR.toQ; norm_num)
-              (by unfold pem_cos_bandC_box vec6 qrToQ tQR QR.toQ; norm_num)
-              (fun i => by fin_cases i <;> unfold pem_cos_bandC_box vec6 qrToQ tQR QR.toQ <;> norm_num)
-              (fun i => by fin_cases i <;> unfold pem_cos_bandC_box vec6 qrToQ tQR QR.toQ <;> norm_num)
+              (by unfold pem_cos_bandC_box vec6; simp only [qrToQ_def]; norm_num)
+              (by unfold pem_cos_bandC_box vec6; simp only [qrToQ_def]; norm_num)
+              (fun i => by fin_cases i <;> (unfold pem_cos_bandC_box vec6; simp only [qrToQ_def]) <;> norm_num)
+              (fun i => by fin_cases i <;> (unfold pem_cos_bandC_box vec6; simp only [qrToQ_def]) <;> norm_num)
               (vec6 y1 y2 y3 y4 y5 y6) hx hdom with hd | hr | he1 | he2 | he3
           · left; simp only [vec6] at *; rw [gamma23Keep135_eq_g3Fun]; unfold aSpine5 bSpine5; linarith
           · exact Or.inr (Or.inl hr)

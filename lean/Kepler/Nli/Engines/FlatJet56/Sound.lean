@@ -26,11 +26,8 @@ namespace Kepler.Nli.Engines.FlatJet56
 
 open OxI
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6 (idxGetG)
-open Kepler.Text.TaylorSecond.Wt0Jet (toQ_le toQ_lt)
-open Kepler.OxIslandBridge (tQR c_QR_le c_QR_lt)
 open Kepler.Assembly (delta234X)
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ FoldI fold_append boxValidB boxSubB boxSubB_mem
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrVal_le qrVal_lt FoldI fold_append boxValidB boxSubB boxSubB_mem
   boxSplitLeft boxSplitRight deltaXY OxDebtCfg OxDerivMode CompactLeaf mkOxDerivNodes
   oxDerivTarget checkPlainTree checkPlainTree_sound_gen DerivRootCond DerivD2Cond
   derivRootCond_of_checkDerivRootB mkOxDerivNodes_eval mks)
@@ -49,32 +46,8 @@ set_option maxHeartbeats 2000000
 /-! ## 1. `Ox4M` Wing Concavity (`d2`) & Derivative (`d4Full`/`d2`) `Flat56` Soundness -/
 
 private theorem evalOxFun6I_eq_evalOxFunI :
-    OxCompact.evalOxFun6I = OxCompact.evalOxFunI := by
-  funext prev nd
-  have hnth : ∀ (l : List ((Fin 6 → ℝ) → ℝ)) (k : Nat),
-      OxI.nthOptG l k = Kepler.Text.TaylorSecond.NLI6.nthOptG l k := by
-    intro l; induction l with
-    | nil => intro k; rfl
-    | cons a t ih => intro k; cases k with | zero => rfl | succ k' => exact ih k'
-  have hidx : ∀ (k : Nat), OxI.idxGetG prev k = Kepler.Text.TaylorSecond.NLI6.idxGetG prev k := fun k => by
-    unfold OxI.idxGetG Kepler.Text.TaylorSecond.NLI6.idxGetG
-    exact hnth prev _
-  rcases nd with ⟨op, a, b, p0, p1, p2, p3, n0, n1, lit⟩
-  match op with
-  | 0 | 1 => rfl
-  | 2 | 3 | 4 =>
-    simp only [OxCompact.evalOxFun6I, OxCompact.evalNodeFunI, OxCompact.evalOxFunI,
-      OxCompact.evalOxFun, Kepler.OxIslandBridge.tNNode, hidx]
-    cases Kepler.Text.TaylorSecond.NLI6.idxGetG prev a <;>
-      cases Kepler.Text.TaylorSecond.NLI6.idxGetG prev b <;> rfl
-  | 5 | 6 | 11 =>
-    simp only [OxCompact.evalOxFun6I, OxCompact.evalNodeFunI, OxCompact.evalOxFunI,
-      OxCompact.evalOxFun, Kepler.OxIslandBridge.tNNode, hidx]
-    cases Kepler.Text.TaylorSecond.NLI6.idxGetG prev a <;> rfl
-  | 7 =>
-    match a with
-    | 0 | 1 | 2 | 3 | 4 | 5 | _ + 6 => rfl
-  | 8 | 9 | 10 | _ + 12 => rfl
+    OxCompact.evalOxFun6I = OxCompact.evalOxFunI :=
+  OxCompact.evalOxFunI_eq_evalOxFun6I.symm
 
 theorem checkD2WingLeafFlat56_sound {cfg : OxDebtCfg} {root : CBox6} {lf : LeafD2}
     (hchk : checkD2WingLeafFlat56 cfg root lf = true) :
@@ -152,10 +125,10 @@ theorem oxDeriv_pos_of_flat56 (mode : OxDerivMode) (cfg : OxDebtCfg) (root : CBo
 /-! ## 2. Shared Private Helpers for `Flat56` Cover Trees -/
 
 private theorem fj56_qr_le_R {a b : OxI.QR} (h : a.le b = true) : (qrToQ a : ℝ) ≤ (qrToQ b : ℝ) := by
-  exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using h)
+  exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (h)
 
 private theorem fj56_qr_lt_R {a b : OxI.QR} (h : a.lt b = true) : (qrToQ a : ℝ) < (qrToQ b : ℝ) := by
-  exact_mod_cast (toQ_lt _ _).mp (by simpa only [c_QR_lt] using h)
+  exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_lt _ _).mp (h)
 
 private theorem fj56_boxPinFace_mem {b : CBox6} {x : Fin 6 → ℝ} (hx : (tBox b).mem x)
     (d : Fin 6) (toHi : Bool) :
@@ -793,12 +766,12 @@ theorem pEvalRootFlat56_lpDelta_pos {cur : CBox6} (hv : boxValidB cur.lo cur.hi 
                   | nil => simp at hlen45
                   | cons f44 restF =>
                     simp only [Option.bind_some, FoldI] at hfold0
-                    have htopF : Kepler.Text.TaylorSecond.NLI6.idxGetG (f44 :: restF) 44 = some f44 := by
+                    have htopF : OxI.idxGetG (f44 :: restF) 44 = some f44 := by
                       rw [show (44 : Nat) = restF.length by simp at hlen45; omega]
                       exact Kepler.Nli.Engines.OxCompact.idxGetG_cons_top f44 restF
                     have hs45 : evalLpFunI (f44 :: restF) (mks 44 s0 s1 s2 s3) =
                         some (fun x => Real.sqrt (f44 x)) := by
-                      simp only [evalLpFunI, evalLpFun, Kepler.OxIslandBridge.tNNode, mks]; rw [htopF]
+                      simp only [evalLpFunI, evalLpFun, mks]; rw [htopF]
                     rw [hs45] at hfold0
                     have hrest : FoldI evalLpFunI ((lpDeltaBlock s0 s1 s2 s3 24).drop 22)
                         ((fun x => Real.sqrt (f44 x)) :: f44 :: restF) = some acc0 := hfold0
@@ -814,7 +787,7 @@ theorem pEvalRootFlat56_lpDelta_pos {cur : CBox6} (hv : boxValidB cur.lo cur.hi 
                           rw [hs] at h; obtain ⟨m, hm⟩ := ih (v :: p) o h
                           exact ⟨m ++ [v], by simpa [List.append_assoc] using hm⟩
                     obtain ⟨m, hm⟩ := hsuffix _ _ _ hrest
-                    have hget45 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc0 45 = some (fun x => Real.sqrt (f44 x)) := by
+                    have hget45 : OxI.idxGetG acc0 45 = some (fun x => Real.sqrt (f44 x)) := by
                       rw [hm, Kepler.Nli.Engines.OxCompact.idxGetG_append m ((fun x => Real.sqrt (f44 x)) :: f44 :: restF) 45
                         (by simp at hlen45 ⊢; omega)]
                       rw [show (45 : Nat) = (f44 :: restF).length by exact hlen45.symm]
@@ -1108,7 +1081,7 @@ theorem checkSimTreeFlat56_sound
         have hFnil : Fs = [] := List.eq_nil_of_length_eq_zero (by simpa using hlen.symm)
         subst hFnil
         have hv : boxValidB cur.lo cur.hi = true := List.all_eq_true.mpr fun i _ => by
-          rw [c_QR_le, toQ_le]; exact_mod_cast le_trans (hx i).1 (hx i).2
+          rw [Kepler.Nli.Engines.OxCompact.qrVal_le]; exact_mod_cast le_trans (hx i).1 (hx i).2
         set x' := Function.update x dim (if toHi then (qrToQ (cur.hi dim) : ℝ) else (qrToQ (cur.lo dim) : ℝ))
         have hx' := fj56_boxPinFace_mem hx dim toHi
         have hsub' : ∀ y, (tBox (boxPinFace cur dim toHi)).mem y → (tBox root).mem y :=

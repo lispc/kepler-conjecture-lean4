@@ -21,10 +21,9 @@ import Kepler.Nli.RestCompact.Shards.SH_GAMMA3F_0090
 
 namespace Kepler.Nli.RestCompact.SharedW0
 
+open OxI (QR)
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
-open Kepler.OxIslandBridge
-open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
+open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ qrToQ_def cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
 open Kepler.Nli.Engines.RestCompact
 open Kepler.NliBanks17 (nb17_two_hminus_bounds)
 
@@ -38,20 +37,20 @@ set_option maxHeartbeats 400000
 theorem fin6_cases (i : Fin 6) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by
   fin_cases i <;> simp
 
-@[simp] theorem wt0QR_toQ_toR (n : Int) (d : Nat) :
-    (({ n := n, d := d } : QR).toQ : ℝ) = (n : ℝ) / ((d + 1 : Nat) : ℝ) := by
-  unfold QR.toQ; push_cast; rfl
+theorem wt0QR_toQ_toR (n : Int) (d : Nat) :
+    (qrToQ { n := n, d := d } : ℝ) = (n : ℝ) / ((d + 1 : Nat) : ℝ) := by
+  simp only [qrToQ_def]; push_cast; rfl
 
-@[simp] theorem tQR_toQ_eq_qrToQ (q : OxI.QR) :
-    (tQR q).toQ = qrToQ q := rfl
+theorem tQR_toQ_eq_qrToQ (q : OxI.QR) :
+    qrToQ q = qrToQ q := rfl
 
 @[simp] theorem qrToQ_toR (n : Int) (d : Nat) :
     (qrToQ ⟨n, d⟩ : ℝ) = (n : ℝ) / ((d + 1 : Nat) : ℝ) := by
-  unfold qrToQ tQR QR.toQ; push_cast; rfl
+  simp only [qrToQ_def]; push_cast; rfl
 
 @[simp] theorem tQR_toQ_toR (n : Int) (d : Nat) :
-    ((tQR ⟨n, d⟩).toQ : ℝ) = (n : ℝ) / ((d + 1 : Nat) : ℝ) := by
-  unfold tQR QR.toQ; push_cast; rfl
+    (qrToQ ⟨n, d⟩ : ℝ) = (n : ℝ) / ((d + 1 : Nat) : ℝ) := by
+  simp only [qrToQ_def]; push_cast; rfl
 
 theorem permAct_cOxIdx1_vec6 (a b c d e f : ℝ) :
     permAct cOxIdx1 (vec6 a b c d e f) = vec6 a c b d f e := by

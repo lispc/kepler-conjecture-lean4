@@ -20,7 +20,7 @@ namespace Kepler.Nli.Tier1Diet.IntervalOmkClose
 
 open Kepler.Text
 open Kepler.Nli.Kc
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 deltaXY)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Tier1Diet.LpDisjExtSound
 open Kepler.Nli.Tier1Diet.L2Omk
@@ -30,8 +30,7 @@ private theorem omk_box_sub252 :
   intro x hx i
   have hi := hx i
   fin_cases i <;>
-    (dsimp [box_OmkCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-       Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; constructor <;> linarith)
+    (dsimp [box_OmkCert, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; constructor <;> linarith)
 
 private theorem taum_y1_ge_2 {y1 y2 y3 : ℝ}
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25) :
@@ -39,7 +38,7 @@ private theorem taum_y1_ge_2 {y1 y2 y3 : ℝ}
   have hderiv := dirtyDeriv_pos_of_treeL2Plus 0 false ⟨(0 : Int), 0⟩ none box_OmkCert [(1, 2)] tree_OmkCert
     (lpDeltaCond_of_sub252 omk_box_sub252) cert_OmkCert
   have ha0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hmono_ord : ∀ {a b : ℝ}, (2 ≤ a ∧ a ≤ 63 / 25) → (2 ≤ b ∧ b ≤ 63 / 25) → a ≤ b →
       taum 2 a b 2 2 2 ≤ taum y1 a b 2 2 2 := by
     intro a b ha hb hab
@@ -50,8 +49,7 @@ private theorem taum_y1_ge_2 {y1 y2 y3 : ℝ}
       (fun c hc => by
         have hmem : (tBox box_OmkCert).mem (vec6 c a b 2 2 2) := fun i => by
           fin_cases i <;>
-            (dsimp [box_OmkCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-              Kepler.OxIslandBridge.tQR]; norm_num;
+            (dsimp [box_OmkCert, tBox, vec6]; simp only [qrToQ_def]; norm_num;
              try (first | exact hc | exact ha | exact hb | exact ⟨by linarith, by linarith⟩))
         have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), vec6 c a b 2 2 2 p.1 ≤ vec6 c a b 2 2 2 p.2 := by
           intro p hp; simp at hp; subst hp; simpa [vec6] using hab

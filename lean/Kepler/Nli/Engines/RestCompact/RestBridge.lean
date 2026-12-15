@@ -26,11 +26,8 @@ import Kepler.Nli.Banks.Rest.NliBanks3
 namespace Kepler.Nli.Engines.RestCompact
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond
-open Kepler.Text.TaylorSecond.NLI6
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
-open Kepler.OxIslandBridge
-open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ FoldI evalOxFunI gchi0R gchi1R
+open OxI (idxGetG nthOptG)
+open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ qrToQ_def FoldI evalOxFunI gchi0R gchi1R
   deltaXY dihYPerm dXPartY cOxIdx1 cOxIdx2 cOxIdx3
   dXPartY_eq_dX4_0 dXPartY_eq_dX4_1 dXPartY_eq_dX4_2
   dXPartY_eq_dX4_3 dXPartY_eq_dX4_4 dXPartY_eq_dX4_5)
@@ -284,7 +281,7 @@ private theorem dihY_continuousOn_set {S : Set (Fin 6 → ℝ)}
   have heq : ∀ x ∈ S, dihY (f0 x) (f1 x) (f2 x) (f3 x) (f4 x) (f5 x) =
       Real.pi / 2 + Real.arctan (-(deltaX4 (f0 x * f0 x) (f1 x * f1 x) (f2 x * f2 x) (f3 x * f3 x) (f4 x * f4 x) (f5 x * f5 x)) *
         (Real.sqrt (4 * (f0 x * f0 x) * deltaX (f0 x * f0 x) (f1 x * f1 x) (f2 x * f2 x) (f3 x * f3 x) (f4 x * f4 x) (f5 x * f5 x)))⁻¹) :=
-    fun x hx => Kepler.Text.OxAtanBridge.dihY_eq_atn (hpos x hx) (hdel x hx)
+    fun x hx => Kepler.Nli.Engines.OxCompact.dihY_eq_atn (hpos x hx) (hdel x hx)
   refine ContinuousOn.congr ?_ heq
   have hsq0 := hc0.mul hc0; have hsq1 := hc1.mul hc1; have hsq2 := hc2.mul hc2
   have hsq3 := hc3.mul hc3; have hsq4 := hc4.mul hc4; have hsq5 := hc5.mul hc5
@@ -1320,7 +1317,7 @@ theorem dihY_lt_23_of_cosDih_pos {x : Fin 6 → ℝ}
     (hpos : 0 < cosDihCmpTarget (qrToQ ⟨(-3331380106399 : Int), 4999999999999⟩ : ℝ) false x) :
     dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) < 2.3 := by
   have hthr : (qrToQ ⟨(-3331380106399 : Int), 4999999999999⟩ : ℝ) = (-3331380106399 : ℝ) / 5000000000000 := by
-    unfold qrToQ tQR QR.toQ; norm_num
+    simp only [qrToQ_def]; norm_num
   rw [hthr] at hpos
   exact dihY_lt_of_cosDihCmp_pos (by norm_num) (by linarith [Real.pi_gt_three]) cos_23_le_thr h0 hd hu1 hu2 hpos
 

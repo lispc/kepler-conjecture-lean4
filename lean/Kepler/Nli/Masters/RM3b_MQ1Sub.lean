@@ -19,7 +19,7 @@ import Kepler.Text.PackingAuto21
 namespace Kepler.Nli.Masters.RM3b_MQ1Sub
 
 open OxI Kepler.Text
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ deltaXY vec6 oxGenFCfg dihYPerm)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def deltaXY vec6 oxGenFCfg dihYPerm)
 open Kepler.Nli.Engines.LpCompact (checkLpTreeFlat56 checkLpTreeFlat56_sound LpTreeL2Plus)
 open Kepler.Nli.Masters
 open Kepler.Nli.Masters.Shards
@@ -47,12 +47,12 @@ private theorem rm3b_sub_bounds {b : CBox6} {x : Fin 6 → ℝ}
   have hsub : ∀ i : Fin 6, (qrToQ (rm3b_delta_pos_box.lo i) : ℝ) ≤ x i ∧ x i ≤ (qrToQ (rm3b_delta_pos_box.hi i) : ℝ) := fun i =>
     ⟨le_trans (hb i).1 (hx i).1, le_trans (hx i).2 (hb i).2⟩
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · have h := hsub 0; simp only [rm3b_delta_pos_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; exact ⟨by linarith, by linarith⟩
-  · have h := hsub 1; simp only [rm3b_delta_pos_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; exact ⟨by linarith, by linarith⟩
-  · have h := hsub 2; simp only [rm3b_delta_pos_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; exact ⟨by linarith, by linarith⟩
-  · have h := hsub 3; simp only [rm3b_delta_pos_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; exact ⟨by linarith, by linarith⟩
-  · have h := hsub 4; simp only [rm3b_delta_pos_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; exact ⟨by linarith, by linarith⟩
-  · have h := hsub 5; simp only [rm3b_delta_pos_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; exact ⟨by linarith, by linarith⟩
+  · have h := hsub 0; simp only [rm3b_delta_pos_box, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by linarith, by linarith⟩
+  · have h := hsub 1; simp only [rm3b_delta_pos_box, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by linarith, by linarith⟩
+  · have h := hsub 2; simp only [rm3b_delta_pos_box, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by linarith, by linarith⟩
+  · have h := hsub 3; simp only [rm3b_delta_pos_box, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by linarith, by linarith⟩
+  · have h := hsub 4; simp only [rm3b_delta_pos_box, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by linarith, by linarith⟩
+  · have h := hsub 5; simp only [rm3b_delta_pos_box, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by linarith, by linarith⟩
 
 /-- General 1D downward-Fermat step on any sub-box of RM3b! -/
 private theorem rm3b_fermat_step
@@ -93,7 +93,7 @@ private theorem rm3b_fermat_step
           exact mkSchlafliAdapter_sound axis lmMask root
             (fun x hx => (hcond x hx).1) (fun x hx => (hcond x hx).2.1) (fun _ x hx => (hcond x hx).2.2 axis)
         | 2 =>
-          simp at hmk hF; subst hmk; subst hF
+          cases hmk; cases hF
           exact mkGamma4Adapter_sound (vec6 false false false false false false) 2 (by omega) lmMask (mkQR (-57) 10000) root
             (fun x hx => (hcond x hx).1) (fun x hx => (hcond x hx).2.1) hlm
             (fun x hx k => by have := (hcond x hx).2.2 k; fin_cases k <;> exact this)
@@ -112,8 +112,8 @@ private theorem rm3b_fermat_step
   have hupd_mem : ∀ t ∈ Set.Icc lo (x axis), (tBox root).mem (Function.update x axis t) := by
     intro t ht i
     by_cases hi : i = axis
-    · subst hi; simp [Function.update]; exact ⟨ht.1, le_trans ht.2 (hx i).2⟩
-    · simp [Function.update, hi]; exact hx i
+    · subst hi; simp only [Function.update_self]; exact ⟨ht.1, le_trans ht.2 (hx i).2⟩
+    · simp only [Function.update_of_ne hi]; exact hx i
   have hge2 : ∀ i : Fin 6, 2 ≤ x i := by
     obtain ⟨h0, h1, h2, h3, h4, h5⟩ := rm3b_sub_bounds hsub hx
     intro i; match i with | 0 | 1 | 2 | 3 | 4 | 5 => linarith
@@ -170,13 +170,11 @@ private theorem rm3b_m1_m1_2D_proved :
       (qrToQ (rm3b_delta_pos_box.lo i) : ℝ) ≤ (qrToQ (rm3b_m1_m1_2D_box.lo i) : ℝ) ∧
       (qrToQ (rm3b_m1_m1_2D_box.hi i) : ℝ) ≤ (qrToQ (rm3b_delta_pos_box.hi i) : ℝ) := by
     intro i; fin_cases i <;>
-      (simp [rm3b_delta_pos_box, rm3b_m1_m1_2D_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR,
-        Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; try norm_num)
+      (simp [rm3b_delta_pos_box, rm3b_m1_m1_2D_box, vec6, qrToQ_def]; try norm_num)
   have hlm : ∀ x, (tBox rm3b_m1_m1_2D_box).mem x → ∀ i : Fin 6,
       if vec6 true true true true true true i then x i ≤ 2 * h0 else 2 * h0 ≤ x i := by
     intro x hx i; have hi := hx i; fin_cases i <;>
-      (simp [tBox, rm3b_m1_m1_2D_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR,
-        Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, h0] at hi ⊢; norm_num at hi ⊢; linarith)
+      (simp [tBox, rm3b_m1_m1_2D_box, vec6, qrToQ_def, h0] at hi ⊢; norm_num at hi ⊢; linarith)
   have hcond : ∀ x, (tBox rm3b_m1_m1_2D_box).mem x →
       (∀ i : Fin 6, 0 < x i) ∧ 0 < deltaXY x ∧ (∀ k : Fin 6, dihRatio k x < 1) := by
     intro x hx
@@ -192,7 +190,7 @@ private theorem rm3b_m1_m1_2D_proved :
       match idx with
       | 0 => simp at hmk hF; subst hmk; subst hF; exact mkRad2Gt2Adapter_sound rm3b_m1_m1_2D_box
       | 1 =>
-        simp at hmk hF; subst hmk; subst hF
+        cases hmk; cases hF
         exact mkGamma4Adapter_sound (vec6 false false false false false false) 2 (by omega)
           (vec6 true true true true true true) (mkQR (-57) 10000) rm3b_m1_m1_2D_box
           (fun x hx => (hcond x hx).1) (fun x hx => (hcond x hx).2.1) hlm
@@ -210,81 +208,81 @@ private theorem rm3b_m1_m1_d6_proved :
     ∀ x, (tBox rm3b_m1_m1_d6_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
   refine rm3b_fermat_step 5 (vec6 true true true true true true) rm3b_m1_m1_d6_box rm3b_m1_m1_d6_tree ?_ ?_ rm3b_m1_m1_d6_ok ?_
-  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m1_m1_d6_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; try norm_num)
-  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d6_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, h0] at hi ⊢; norm_num at hi ⊢; linarith)
+  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m1_m1_d6_box, vec6, qrToQ_def]; try norm_num)
+  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d6_box, vec6, qrToQ_def, h0] at hi ⊢; norm_num at hi ⊢; linarith)
   · intro x hx _; apply rm3b_m1_m1_2D_proved
-    intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_2D_box, rm3b_m1_m1_d6_box, Function.update, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
+    intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_2D_box, rm3b_m1_m1_d6_box, Function.update, vec6, qrToQ_def] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
 
 private theorem rm3b_m1_m1_d5_proved :
     ∀ x, (tBox rm3b_m1_m1_d5_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
   refine rm3b_fermat_step 4 (vec6 true true true true true true) rm3b_m1_m1_d5_box rm3b_m1_m1_d5_tree ?_ ?_ rm3b_m1_m1_d5_ok ?_
-  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m1_m1_d5_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; try norm_num)
-  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d5_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, h0] at hi ⊢; norm_num at hi ⊢; linarith)
+  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m1_m1_d5_box, vec6, qrToQ_def]; try norm_num)
+  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d5_box, vec6, qrToQ_def, h0] at hi ⊢; norm_num at hi ⊢; linarith)
   · intro x hx hx8; apply rm3b_m1_m1_d6_proved
-    · intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d6_box, rm3b_m1_m1_d5_box, Function.update, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
+    · intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d6_box, rm3b_m1_m1_d5_box, Function.update, vec6, qrToQ_def] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
     · intro i; by_cases hi : i = 4
-      · subst hi; simp [Function.update]; exact le_trans (hx 4).1 (hx8 4)
+      · subst hi; simp only [Function.update_self]; exact le_trans (hx 4).1 (hx8 4)
       · simp [Function.update, hi]; exact hx8 i
 
 private theorem rm3b_m1_m1_d2_proved :
     ∀ x, (tBox rm3b_m1_m1_d2_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
   refine rm3b_fermat_step 1 (vec6 true true true true true true) rm3b_m1_m1_d2_box rm3b_m1_m1_d2_tree ?_ ?_ rm3b_m1_m1_d2_ok ?_
-  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m1_m1_d2_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; try norm_num)
-  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d2_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, h0] at hi ⊢; norm_num at hi ⊢; linarith)
+  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m1_m1_d2_box, vec6, qrToQ_def]; try norm_num)
+  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d2_box, vec6, qrToQ_def, h0] at hi ⊢; norm_num at hi ⊢; linarith)
   · intro x hx hx8; apply rm3b_m1_m1_d5_proved
-    · intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d5_box, rm3b_m1_m1_d2_box, Function.update, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
+    · intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d5_box, rm3b_m1_m1_d2_box, Function.update, vec6, qrToQ_def] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
     · intro i; by_cases hi : i = 1
-      · subst hi; simp [Function.update]; exact le_trans (hx 1).1 (hx8 1)
+      · subst hi; simp only [Function.update_self]; exact le_trans (hx 1).1 (hx8 1)
       · simp [Function.update, hi]; exact hx8 i
 
 private theorem rm3b_m1_m1_d4_proved :
     ∀ x, (tBox rm3b_m1_m1_d4_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
   refine rm3b_fermat_step 3 (vec6 true true true true true true) rm3b_m1_m1_d4_box rm3b_m1_m1_d4_tree ?_ ?_ rm3b_m1_m1_d4_ok ?_
-  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m1_m1_d4_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; try norm_num)
-  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d4_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, h0] at hi ⊢; norm_num at hi ⊢; linarith)
+  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m1_m1_d4_box, vec6, qrToQ_def]; try norm_num)
+  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d4_box, vec6, qrToQ_def, h0] at hi ⊢; norm_num at hi ⊢; linarith)
   · intro x hx hx8; apply rm3b_m1_m1_d2_proved
-    · intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d2_box, rm3b_m1_m1_d4_box, Function.update, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
+    · intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d2_box, rm3b_m1_m1_d4_box, Function.update, vec6, qrToQ_def] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
     · intro i; by_cases hi : i = 3
-      · subst hi; simp [Function.update]; exact le_trans (hx 3).1 (hx8 3)
+      · subst hi; simp only [Function.update_self]; exact le_trans (hx 3).1 (hx8 3)
       · simp [Function.update, hi]; exact hx8 i
 
 private theorem rm3b_m1_m0L_d3_proved :
     ∀ x, (tBox rm3b_m1_m0L_d3_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
   refine rm3b_fermat_step 2 (vec6 true true false true true true) rm3b_m1_m0L_d3_box rm3b_m1_m0L_d3_tree ?_ ?_ rm3b_m1_m0L_d3_ok ?_
-  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m1_m0L_d3_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; try norm_num)
-  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m0L_d3_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, h0] at hi ⊢; norm_num at hi ⊢; linarith)
+  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m1_m0L_d3_box, vec6, qrToQ_def]; try norm_num)
+  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m0L_d3_box, vec6, qrToQ_def, h0] at hi ⊢; norm_num at hi ⊢; linarith)
   · intro x hx hx8; apply rm3b_m1_m1_d4_proved
-    · intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d4_box, rm3b_m1_m0L_d3_box, Function.update, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
+    · intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d4_box, rm3b_m1_m0L_d3_box, Function.update, vec6, qrToQ_def] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
     · intro i; by_cases hi : i = 2
-      · subst hi; simp [Function.update]; exact le_trans (hx 2).1 (hx8 2)
+      · subst hi; simp only [Function.update_self]; exact le_trans (hx 2).1 (hx8 2)
       · simp [Function.update, hi]; exact hx8 i
 
 private theorem rm3b_m0_m1_d1_proved :
     ∀ x, (tBox rm3b_m0_m1_d1_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
   refine rm3b_fermat_step 0 (vec6 false true true true true true) rm3b_m0_m1_d1_box rm3b_m0_m1_d1_tree ?_ ?_ rm3b_m0_m1_d1_ok ?_
-  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m0_m1_d1_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; try norm_num)
-  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m0_m1_d1_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, h0] at hi ⊢; norm_num at hi ⊢; linarith)
+  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m0_m1_d1_box, vec6, qrToQ_def]; try norm_num)
+  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m0_m1_d1_box, vec6, qrToQ_def, h0] at hi ⊢; norm_num at hi ⊢; linarith)
   · intro x hx hx8; apply rm3b_m1_m1_d4_proved
-    · intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d4_box, rm3b_m0_m1_d1_box, Function.update, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
+    · intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m1_d4_box, rm3b_m0_m1_d1_box, Function.update, vec6, qrToQ_def] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
     · intro i; by_cases hi : i = 0
-      · subst hi; simp [Function.update]; exact le_trans (hx 0).1 (hx8 0)
+      · subst hi; simp only [Function.update_self]; exact le_trans (hx 0).1 (hx8 0)
       · simp [Function.update, hi]; exact hx8 i
 
 private theorem rm3b_m0_m0L_d1_proved :
     ∀ x, (tBox rm3b_m0_m0L_d1_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
   refine rm3b_fermat_step 0 (vec6 false true false true true true) rm3b_m0_m0L_d1_box rm3b_m0_m0L_d1_tree ?_ ?_ rm3b_m0_m0L_d1_ok ?_
-  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m0_m0L_d1_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; try norm_num)
-  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m0_m0L_d1_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, h0] at hi ⊢; norm_num at hi ⊢; linarith)
+  · intro i; fin_cases i <;> (simp [rm3b_delta_pos_box, rm3b_m0_m0L_d1_box, vec6, qrToQ_def]; try norm_num)
+  · intro x hx i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m0_m0L_d1_box, vec6, qrToQ_def, h0] at hi ⊢; norm_num at hi ⊢; linarith)
   · intro x hx hx8; apply rm3b_m1_m0L_d3_proved
-    · intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m0L_d3_box, rm3b_m0_m0L_d1_box, Function.update, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
+    · intro i; have hi := hx i; fin_cases i <;> (simp [tBox, rm3b_m1_m0L_d3_box, rm3b_m0_m0L_d1_box, Function.update, vec6, qrToQ_def] at hi ⊢; try (norm_num at hi ⊢); try (constructor <;> linarith))
     · intro i; by_cases hi : i = 0
-      · subst hi; simp [Function.update]; exact le_trans (hx 0).1 (hx8 0)
+      · subst hi; simp only [Function.update_self]; exact le_trans (hx 0).1 (hx8 0)
       · simp [Function.update, hi]; exact hx8 i
 
 /-- Master RM3b theorem (`M_Q1_SUB`): continuous `y3 ∈ [2h⁻, √8]`, `w = 2`, 0-`atan` Fermat! -/
@@ -324,17 +322,17 @@ theorem m_q1_sub_master :
     · by_cases hy3 : y3 ≤ 63 / 25
       · apply rm3b_m1_m1_d4_proved x _ hx8
         intro i; fin_cases i <;>
-          (simp only [x, tBox, rm3b_m1_m1_d4_box, vec6, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; norm_num; constructor <;> linarith [hmn.1, hmn.2, hp, h8])
+          (simp only [x, tBox, rm3b_m1_m1_d4_box, vec6, qrToQ_def]; norm_num; constructor <;> linarith [hmn.1, hmn.2, hp, h8])
       · apply rm3b_m1_m0L_d3_proved x _ hx8
         intro i; fin_cases i <;>
-          (simp only [x, tBox, rm3b_m1_m0L_d3_box, vec6, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; norm_num; constructor <;> linarith [hmn.1, hmn.2, hp, h8])
+          (simp only [x, tBox, rm3b_m1_m0L_d3_box, vec6, qrToQ_def]; norm_num; constructor <;> linarith [hmn.1, hmn.2, hp, h8])
     · by_cases hy3 : y3 ≤ 63 / 25
       · apply rm3b_m0_m1_d1_proved x _ hx8
         intro i; fin_cases i <;>
-          (simp only [x, tBox, rm3b_m0_m1_d1_box, vec6, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; norm_num; constructor <;> linarith [hmn.1, hmn.2, hp, h8])
+          (simp only [x, tBox, rm3b_m0_m1_d1_box, vec6, qrToQ_def]; norm_num; constructor <;> linarith [hmn.1, hmn.2, hp, h8])
       · apply rm3b_m0_m0L_d1_proved x _ hx8
         intro i; fin_cases i <;>
-          (simp only [x, tBox, rm3b_m0_m0L_d1_box, vec6, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; norm_num; constructor <;> linarith [hmn.1, hmn.2, hp, h8])
+          (simp only [x, tBox, rm3b_m0_m0L_d1_box, vec6, qrToQ_def]; norm_num; constructor <;> linarith [hmn.1, hmn.2, hp, h8])
   rcases hdisj with hrad | hgam
   · right
     unfold yOfX rad2X
@@ -365,8 +363,7 @@ private theorem gamma4fgcy_swap23_56 (y1 y2 y3 y4 y5 y6 : ℝ) :
     unfold volY volXf; congr 2; unfold deltaX; ring
   have heq : gamma4fgcy y1 y3 y2 y4 y6 y5 lmfun / 2 = gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 := by
     rw [h1, h2]
-    simp only [pureHalfCfg, Bool.false_eq_true, ↓reduceIte, qrZero, qrToQ,
-      Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
+    simp only [pureHalfCfg, Bool.false_eq_true, ↓reduceIte, qrZero, qrToQ_def,
       Int.cast_zero, Nat.cast_zero, zero_add, zero_div, zero_mul, add_zero, vec6, dihYPerm]
     have hdih4 : dihY y4 y2 y6 y1 y5 y3 = dihY y4 y3 y5 y1 y6 y2 := by
       unfold dihY dihXf

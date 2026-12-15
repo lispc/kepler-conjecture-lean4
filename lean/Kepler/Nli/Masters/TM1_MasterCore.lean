@@ -20,7 +20,7 @@ import Kepler.Nli.Kc.TaumMonoBridge
 namespace Kepler.Nli.Masters.TM1_BoxB13
 
 open OxI Kepler.Text
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ deltaXY vec6)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def deltaXY vec6)
 open Kepler.Nli.Engines.LpCompact (checkLpTreeFlat56 checkLpTreeFlat56_sound twoEulerAY twoEulerAY_eq)
 open Kepler.Nli.Masters
 open Kepler.Nli.Masters.Shards
@@ -146,7 +146,7 @@ theorem boxB_mem_vec6 {b : CBox6}
     (h5 : 301 / 100 ≤ y5 ∧ y5 ≤ 3237 / 1000) (h6 : 301 / 100 ≤ y6 ∧ y6 ≤ 3237 / 1000) :
     (tBox b).mem (vec6 y1 y2 y3 2 y5 y6) := by
   subst hb; intro i
-  fin_cases i <;> (dsimp [tBox, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; norm_num; first | done | (constructor <;> linarith))
+  fin_cases i <;> (dsimp [tBox, vec6]; simp only [qrToQ_def]; norm_num; first | done | (constructor <;> linarith))
 
 /-! ## 3. Core Master Lemmas: `Q5 < ∂taum/∂y5`, `0 < Q5`, `P_3D < taum_3D`, `evalTaumLb ≤ taum` -/
 
@@ -289,12 +289,12 @@ theorem tm1_p3d_proved {y1 y2 y3 : ℝ}
     have hb : (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
         (2 ≤ x 3 ∧ x 3 ≤ 2) ∧ (301 / 100 ≤ x 4 ∧ x 4 ≤ 3237 / 1000) ∧ (301 / 100 ≤ x 5 ∧ x 5 ≤ 3237 / 1000) := by
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-      · have h := hx 0; dsimp [tBox, tm1_p3d_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; constructor <;> linarith
-      · have h := hx 1; dsimp [tBox, tm1_p3d_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; constructor <;> linarith
-      · have h := hx 2; dsimp [tBox, tm1_p3d_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; constructor <;> linarith
-      · have h := hx 3; dsimp [tBox, tm1_p3d_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; constructor <;> linarith
-      · have h := hx 4; dsimp [tBox, tm1_p3d_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; constructor <;> linarith
-      · have h := hx 5; dsimp [tBox, tm1_p3d_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; constructor <;> linarith
+      · have h := hx 0; dsimp [tBox, tm1_p3d_box, vec6] at h; simp only [qrToQ_def] at h; norm_num at h; constructor <;> linarith
+      · have h := hx 1; dsimp [tBox, tm1_p3d_box, vec6] at h; simp only [qrToQ_def] at h; norm_num at h; constructor <;> linarith
+      · have h := hx 2; dsimp [tBox, tm1_p3d_box, vec6] at h; simp only [qrToQ_def] at h; norm_num at h; constructor <;> linarith
+      · have h := hx 3; dsimp [tBox, tm1_p3d_box, vec6] at h; simp only [qrToQ_def] at h; norm_num at h; constructor <;> linarith
+      · have h := hx 4; dsimp [tBox, tm1_p3d_box, vec6] at h; simp only [qrToQ_def] at h; norm_num at h; constructor <;> linarith
+      · have h := hx 5; dsimp [tBox, tm1_p3d_box, vec6] at h; simp only [qrToQ_def] at h; norm_num at h; constructor <;> linarith
     have g := tm1_boxB_geom x hb.1 hb.2.1 hb.2.2.1 hb.2.2.2.1 hb.2.2.2.2.1 hb.2.2.2.2.2
     exact ⟨g.1, by linarith [g.2.1], g.2.2.2.2.2.2, g.2.2.1, g.2.2.2.1, g.2.2.2.2.1, g.2.2.2.2.2.1⟩
   have hsound := checkLpTreeFlat56_sound [mkTm1_TaumMinusP3DAdapter tm1Mono3]
@@ -313,7 +313,7 @@ theorem tm1_p3d_proved {y1 y2 y3 : ℝ}
     intro a b c ha hb hc hbc
     have hx : (tBox tm1_p3d_box).mem (vec6 a b c 2 (301 / 100) (301 / 100)) := by
       intro i; fin_cases i <;>
-        (dsimp [tBox, tm1_p3d_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; norm_num; first | done | (constructor <;> linarith))
+        (dsimp [tBox, tm1_p3d_box, vec6]; simp only [qrToQ_def]; norm_num; first | done | (constructor <;> linarith))
     obtain ⟨F, hFm, hFp⟩ := hsound (vec6 a b c 2 (301 / 100) (301 / 100)) hx (by simp [vec6, hbc]) trivial
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hFm
     subst hFm; dsimp [vec6] at hFp; linarith

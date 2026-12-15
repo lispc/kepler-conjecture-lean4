@@ -21,7 +21,6 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
 import Kepler.Nli.Has140.Has140BernPrereqs
 import Kepler.Nli.Has140.Has1MonoBase
-import Kepler.Text.TaylorSecond.NLI6.Has1Family.Has1MonoKit -- thin compat bridge for DO-NOT-TOUCH T11Direct.K2Align (drop when Taylor-W5Tail lands)
 import Kepler.Nli.Slim.T11_7823243247S3
 
 set_option autoImplicit false

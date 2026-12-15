@@ -29,11 +29,9 @@ namespace Kepler.Nli.Engines.FermatPoly
 open OxI
 open Kepler.Text
 open Kepler.Nli.Kc (rho_eq)
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 boxSplitLeft boxSplitRight)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrVal_le qrVal_lt vec6 boxSplitLeft boxSplitRight)
 open Kepler.Nli.Engines.LpCompact (uy2Core uy2Target mPolyCore mpPolyCore
-  mem_qRhoSlope qRhoSlope qrToQ_eq_real)
-open Kepler.OxIslandBridge (c_QR_le c_QR_lt)
-open Kepler.Text.TaylorSecond.Wt0Jet (toQ_le toQ_lt)
+  mem_qConst1 qrToQ_eq_real)
 
 set_option autoImplicit false
 set_option maxRecDepth 200000
@@ -111,12 +109,10 @@ private theorem iqMem_qr (q : QR) : iqMem (iqQR q) (qrToQ q : ℝ) := by
   simpa [iqQR] using h
 
 private theorem iqRhoSlope_mem : iqMem iqRhoSlope ((25 / 13 : ℝ) * const1) := by
-  obtain ⟨hm1, hm2⟩ := mem_qRhoSlope
-  have h1 : (iqRhoSlope.lo : ℝ) / (pS32 : ℝ) ≤ (qRhoSlope.lo.toQ : ℝ) := by
-    norm_num [iqRhoSlope, pS32, qRhoSlope, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-  have h2 : (qRhoSlope.hi.toQ : ℝ) ≤ (iqRhoSlope.hi : ℝ) / (pS32 : ℝ) := by
-    norm_num [iqRhoSlope, pS32, qRhoSlope, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-  exact ⟨le_trans h1 hm1, le_trans hm2 h2⟩
+  have hm1 : (((35095931 : ℚ) / ((199999999 : ℕ) + 1) : ℚ) : ℝ) ≤ const1 := mem_qConst1.1
+  have hm2 : const1 ≤ (((175479657 : ℚ) / ((999999999 : ℕ) + 1) : ℚ) : ℝ) := mem_qConst1.2
+  push_cast at hm1 hm2
+  exact ⟨by norm_num [iqRhoSlope, pS32]; linarith, by norm_num [iqRhoSlope, pS32]; linarith⟩
 
 private theorem iqR0_mem : iqMem iqR0 (1 - 2 * ((25 / 13 : ℝ) * const1)) := by
   have hrs := iqRhoSlope_mem
@@ -2384,14 +2380,14 @@ private theorem qrPosIccB_sound {a b : QR} (h : qrPosIccB a b = true) :
   have ha_pos : (0 : ℝ) < (qrToQ a : ℝ) := by
     rw [qrToQ_eq_div]; exact div_pos (Int.cast_pos.mpr h.1) hda
   have hab : (qrToQ a : ℝ) ≤ (qrToQ b : ℝ) := by
-    exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using h.2)
+    exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (h.2)
   exact ⟨h.1, ha_pos, hab⟩
 
 private theorem qr_le_real {a b : QR} (h : a.le b = true) : (qrToQ a : ℝ) ≤ (qrToQ b : ℝ) := by
-  exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using h)
+  exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (h)
 
 private theorem qr_lt_real {a b : QR} (h : a.lt b = true) : (qrToQ a : ℝ) < (qrToQ b : ℝ) := by
-  exact_mod_cast (toQ_lt _ _).mp (by simpa only [c_QR_lt] using h)
+  exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_lt _ _).mp (h)
 
 private theorem diffSqNonnegB_sound {a2 b2 a3 b3 a4 : QR}
     (h : diffSqNonnegB a2 b2 a3 b3 a4 = true)
@@ -2690,7 +2686,7 @@ private theorem boxEY_sound {a b : QR} (hab : qrPosIccB a b = true) {y : ℝ}
     ((1 - 2 * rs) * cy - (iqMid (boxEY a b).1 : ℝ) / (pS32 : ℝ))
     (((1 - 2 * rs) * (1 / ((qrToQ a : ℝ) + (qrToQ b : ℝ))) + rs -
       (iqMid (boxEY a b).2 : ℝ) / (pS32 : ℝ)) * (y * y))
-  push_cast; rw [add_div]
+  rw [Int.cast_add, add_div]
   linarith
 
 private theorem coarseAbsC123_sound {i1 i2 i3 i4 i5 i6 : IQ} {x1 x2 x3 x4 x5 x6 : ℝ}
@@ -3045,13 +3041,13 @@ theorem checkFermatTree_sound (slot : Fin 3) (cLin : QR) (symPairs : List (Fin 6
       · refine ihl (boxSplitLeft root dim cut) hL x (fun i => ?_) hsym hd
         unfold tBox boxSplitLeft
         by_cases hi : i = dim
-        · subst hi; simp; exact ⟨(hx i).1, hle⟩
-        · simp [hi]; exact hx i
+        · subst hi; simp only [↓reduceIte]; exact ⟨(hx i).1, hle⟩
+        · simp only [if_neg hi]; exact hx i
       · refine ihr (boxSplitRight root dim cut) hR x (fun i => ?_) hsym hd
         unfold tBox boxSplitRight
         by_cases hi : i = dim
-        · subst hi; simp; exact ⟨le_of_not_ge hle, (hx i).2⟩
-        · simp [hi]; exact hx i
+        · subst hi; simp only [↓reduceIte]; exact ⟨le_of_not_ge hle, (hx i).2⟩
+        · simp only [if_neg hi]; exact hx i
   | symPrune a b =>
       intro x hx hsym _
       simp only [checkFermatTree, Bool.and_eq_true] at hchk
@@ -3062,9 +3058,8 @@ theorem checkFermatTree_sound (slot : Fin 3) (cLin : QR) (symPairs : List (Fin 6
         rcases p with ⟨p1, p2⟩; dsimp only at heq; obtain ⟨he1, he2⟩ := heq; subst he1; subst he2; exact hp
       have hle : x a ≤ x b := hsym (a, b) hmem
       have hlt : (qrToQ (root.hi b) : ℝ) < (qrToQ (root.lo a) : ℝ) := qr_lt_real hchk.2
-      have hxa := (hx a).1
-      have hxb := (hx b).2
-      dsimp only [tBox] at hxa hxb
+      have hxa : (qrToQ (root.lo a) : ℝ) ≤ x a := (hx a).1
+      have hxb : x b ≤ (qrToQ (root.hi b) : ℝ) := (hx b).2
       linarith
 
 /-- Simultaneous `(y2, y5) ↔ (y3, y6)` symmetry of `uy2Core` (for symmetric boxes with `symPairs = [(1, 2)]`). -/
@@ -3204,7 +3199,7 @@ private theorem boxEYAdd_sound {aAdd a b : QR} (hab : qrPosIccB a b = true) {y :
     ((((1 - 2 * rs) + (qrToQ aAdd : ℝ)) * cy) - (iqMid (boxEYAdd aAdd a b).1 : ℝ) / (pS32 : ℝ))
     (((((1 - 2 * rs) + (qrToQ aAdd : ℝ)) * (1 / ((qrToQ a : ℝ) + (qrToQ b : ℝ))) + rs) -
       (iqMid (boxEYAdd aAdd a b).2 : ℝ) / (pS32 : ℝ)) * (y * y))
-  push_cast; rw [add_div]
+  rw [Int.cast_add, add_div]
   linarith
 
 private theorem uy2CoreE_algebra (e1 e2 e3 cLin y1 y2 y3 y4 y5 y6 : ℝ)
@@ -3266,7 +3261,7 @@ private theorem uy2TargetADih_eq_perm (slot : Fin 3) (aDih cLin : QR) (x : Fin 6
         (x p.1) (x p.2.1) (x p.2.2.1) (x p.2.2.2.1) (x p.2.2.2.2.1) (x p.2.2.2.2.2) := by
   fin_cases slot <;> simp [uy2TargetADih, fCycPerm, qrToQ_zero_eq]
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 4000000 in
 /-- **1-Parameter `aDih` leaf soundness**: `checkUy2LeafADih = true` implies
 `0 < uy2TargetADih slot aDih cLin x` on `tBox b` whenever `0 < deltaY`. -/
 theorem checkUy2LeafADih_sound (slot : Fin 3) (aDih cLin s0 : QR) (useQuad : Bool) (b : CBox6)
@@ -3495,7 +3490,7 @@ theorem checkUy2LeafADih_sound (slot : Fin 3) (aDih cLin s0 : QR) (useQuad : Boo
       rw [hRsh_val] at hgt
       have hL4P_pos : 0 < L4 * Ptrue + Qamgm := by
         have hlow := (abs_le.mp hLPdiff).1
-        linarith
+        linarith only [hgt, hlow]
       have hD_pos : 0 < D := hd_perm
       have hamgm : Real.sqrt D ≤ ((qrToQ s0 : ℝ) + D / (qrToQ s0 : ℝ)) / 2 :=
         sqrt_le_amgm hD_pos hs0_r
@@ -3542,13 +3537,13 @@ theorem checkFermatTreeADih_sound (slot : Fin 3) (aDih cLin : QR) (symPairs : Li
       · refine ihl (boxSplitLeft root dim cut) hL x (fun i => ?_) hsym hd
         unfold tBox boxSplitLeft
         by_cases hi : i = dim
-        · subst hi; simp; exact ⟨(hx i).1, hle⟩
-        · simp [hi]; exact hx i
+        · subst hi; simp only [↓reduceIte]; exact ⟨(hx i).1, hle⟩
+        · simp only [if_neg hi]; exact hx i
       · refine ihr (boxSplitRight root dim cut) hR x (fun i => ?_) hsym hd
         unfold tBox boxSplitRight
         by_cases hi : i = dim
-        · subst hi; simp; exact ⟨le_of_not_ge hle, (hx i).2⟩
-        · simp [hi]; exact hx i
+        · subst hi; simp only [↓reduceIte]; exact ⟨le_of_not_ge hle, (hx i).2⟩
+        · simp only [if_neg hi]; exact hx i
   | symPrune a b =>
       intro x hx hsym _
       simp only [checkFermatTreeADih, Bool.and_eq_true] at hchk
@@ -3559,9 +3554,8 @@ theorem checkFermatTreeADih_sound (slot : Fin 3) (aDih cLin : QR) (symPairs : Li
         rcases p with ⟨p1, p2⟩; dsimp only at heq; obtain ⟨he1, he2⟩ := heq; subst he1; subst he2; exact hp
       have hle : x a ≤ x b := hsym (a, b) hmem
       have hlt : (qrToQ (root.hi b) : ℝ) < (qrToQ (root.lo a) : ℝ) := qr_lt_real hchk.2
-      have hxa := (hx a).1
-      have hxb := (hx b).2
-      dsimp only [tBox] at hxa hxb
+      have hxa : (qrToQ (root.lo a) : ℝ) ≤ x a := (hx a).1
+      have hxb : x b ≤ (qrToQ (root.hi b) : ℝ) := (hx b).2
       linarith
 
 /-- General weighted `u/y4^2` derivative identity for arbitrary constant weights `(e1, e2, e3)`. -/

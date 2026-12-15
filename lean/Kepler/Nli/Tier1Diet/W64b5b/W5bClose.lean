@@ -32,9 +32,8 @@ import Kepler.Nli.Tier1Diet.W64b5b.W5b2608Mono
 namespace Kepler.Nli.Tier1Diet.W64b5b
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
 open Kepler.Nli.Kc
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 FoldI deltaXY boxValidB)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 FoldI deltaXY boxValidB)
 open Kepler.Assembly (x1DeltaY delta4SquaredY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Engines.FlatJet56
@@ -503,9 +502,9 @@ private theorem shared_d4Ext_pos :
         have hi := (hx' i).1
         match i with
         | 0 | 1 | 2 | 3 | 4 | 5 =>
-          simp only [tBox, Shards.box_W5b_SharedD4_d4Ext, vec6, QR.toQ, Kepler.OxIslandBridge.tQR] at hi
+          simp only [tBox, Shards.box_W5b_SharedD4_d4Ext, vec6, qrToQ_def] at hi
           norm_num at hi; linarith
-      have h0 : (qrToQ (⟨0, 0⟩ : OxI.QR) : ℝ) = 0 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+      have h0 : (qrToQ (⟨0, 0⟩ : OxI.QR) : ℝ) = 0 := by norm_num [qrToQ_def]
       rw [hff x hpos, h0]
     · simp [Shards.dags_W5b_SharedD4_d4Ext] at hmk
 
@@ -597,7 +596,7 @@ private theorem close_lp829_core
       (fun c hc => by
         have hm : (tBox Shards.box_W5b_SharedD4_d4Ext).mem (vec6 y1 y2 y3 c y5 y6) := by
           intro i; fin_cases i <;>
-            simp only [tBox, Shards.box_W5b_SharedD4_d4Ext, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] <;>
+            simp only [tBox, Shards.box_W5b_SharedD4_d4Ext, vec6, qrToQ_def] <;>
             norm_num <;> try (constructor <;> linarith [hb1.1, hb1.2, hb2.1, hb2.2, hb3.1, hb3.2, hc.1, hc.2, hb4.2, hb5.1, hb5.2, hb6.1, hb6.2])
         simpa [cleanDerivTarget, vec6] using shared_d4Ext_pos _ hm)
     have hle := hmono ⟨le_rfl, hb4.1⟩ ⟨hb4.1, le_rfl⟩ hb4.1
@@ -638,7 +637,7 @@ private theorem close_lp829_core
       (fun c hc => by
         have hm : (tBox Shards.box_W5b_SharedD4_d4Ext).mem (vec6 y1 y2 y3 c y5 y6) := by
           intro i; fin_cases i <;>
-            simp only [tBox, Shards.box_W5b_SharedD4_d4Ext, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] <;>
+            simp only [tBox, Shards.box_W5b_SharedD4_d4Ext, vec6, qrToQ_def] <;>
             norm_num <;> try (constructor <;> linarith [hb1.1, hb1.2, hb2.1, hb2.2, hb3.1, hb3.2, hc.1, hc.2, hb4.2, hb5.1, hb5.2, hb6.1, hb6.2])
         simpa [cleanDerivTarget, vec6] using shared_d4Ext_pos _ hm)
     have hle := hmono ⟨le_rfl, hy4s_le⟩ ⟨hy4s_le, le_rfl⟩ hy4s_le
@@ -691,7 +690,7 @@ private theorem mem_b829_5d_of {y1 y2 y3 y5 y6 : ℝ}
              vec6 ⟨63, 24⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨2, 0⟩ ⟨39, 9⟩ ⟨63, 24⟩⟩ →
       (tBox box).mem (vec6 y1 y2 y3 2 y5 y6) := by
   intro box hbox; subst hbox; intro i
-  fin_cases i <;> simp only [tBox, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] <;> norm_num <;>
+  fin_cases i <;> simp only [tBox, vec6, qrToQ_def] <;> norm_num <;>
     first | exact hb1 | exact hb2 | exact hb3 | exact hb5 | exact hb6
 
 private theorem b829_5d_bounds {box : CBox6}
@@ -702,7 +701,7 @@ private theorem b829_5d_bounds {box : CBox6}
       (301 / 100 ≤ x 4 ∧ x 4 ≤ 39 / 10) ∧ (2 ≤ x 5 ∧ x 5 ≤ 63 / 25) := by
   subst hbox; intro x hx
   have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h4 := hx 4; have h5 := hx 5
-  simp only [tBox, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] at h0 h1 h2 h4 h5
+  simp only [tBox, vec6, qrToQ_def] at h0 h1 h2 h4 h5
   norm_num at h0 h1 h2 h4 h5
   exact ⟨h0, h1, h2, h4, h5⟩
 
@@ -726,7 +725,7 @@ private theorem mem_b829_3d_of {y1 y2 y3 : ℝ}
              vec6 ⟨63, 24⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨2, 0⟩ ⟨301, 99⟩ ⟨2, 0⟩⟩ →
       (tBox box).mem (vec6 y1 y2 y3 2 (301 / 100) 2) := by
   intro box hbox; subst hbox; intro i
-  fin_cases i <;> simp only [tBox, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] <;> norm_num <;>
+  fin_cases i <;> simp only [tBox, vec6, qrToQ_def] <;> norm_num <;>
     first | exact hb1 | exact hb2 | exact hb3
 
 private theorem b829_3d_bounds {box : CBox6}
@@ -737,7 +736,7 @@ private theorem b829_3d_bounds {box : CBox6}
       (301 / 100 ≤ x 4 ∧ x 4 ≤ 39 / 10) ∧ (2 ≤ x 5 ∧ x 5 ≤ 63 / 25) := by
   subst hbox; intro x hx
   have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h4 := hx 4; have h5 := hx 5
-  simp only [tBox, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] at h0 h1 h2 h4 h5
+  simp only [tBox, vec6, qrToQ_def] at h0 h1 h2 h4 h5
   norm_num at h0 h1 h2 h4 h5
   exact ⟨h0, h1, h2, ⟨h4.1, by linarith⟩, ⟨h5.1, by linarith⟩⟩
 
@@ -749,7 +748,7 @@ private theorem mem_b829_4d_of {y1 y2 y3 y5 : ℝ}
              vec6 ⟨63, 24⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨2, 0⟩ ⟨39, 9⟩ ⟨2, 0⟩⟩ →
       (tBox box).mem (vec6 y1 y2 y3 2 y5 2) := by
   intro box hbox; subst hbox; intro i
-  fin_cases i <;> simp only [tBox, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] <;> norm_num <;>
+  fin_cases i <;> simp only [tBox, vec6, qrToQ_def] <;> norm_num <;>
     first | exact hb1 | exact hb2 | exact hb3 | exact hb5
 
 private theorem b829_4d_bounds {box : CBox6}
@@ -760,7 +759,7 @@ private theorem b829_4d_bounds {box : CBox6}
       (301 / 100 ≤ x 4 ∧ x 4 ≤ 39 / 10) ∧ (2 ≤ x 5 ∧ x 5 ≤ 63 / 25) := by
   subst hbox; intro x hx
   have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h4 := hx 4; have h5 := hx 5
-  simp only [tBox, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] at h0 h1 h2 h4 h5
+  simp only [tBox, vec6, qrToQ_def] at h0 h1 h2 h4 h5
   norm_num at h0 h1 h2 h4 h5
   exact ⟨h0, h1, h2, h4, ⟨h5.1, by linarith⟩⟩
 
@@ -784,8 +783,8 @@ private theorem lp829_shared_x4lb {cTan y1 y2 y3 y5 y6 : ℝ} (hc : 833 / 1000 �
     Shards.tree_W5b_8293089898_x4StarLb [] Shards.box_W5b_8293089898_x4StarLb
     (fun _ h => h) htok Shards.cert_W5b_8293089898_x4StarLb _ hmem (by simp) trivial
   obtain ⟨F, hF, hpos⟩ := hs; simp only [List.mem_singleton] at hF; subst hF
-  have hq1 : (qrToQ (⟨1000, 1832⟩ : OxI.QR) : ℝ) = 1 / (1 + 833 / 1000) := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
-  have hq2 : (qrToQ (⟨5041, 2499⟩ : OxI.QR) : ℝ) = 5041 / 2500 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+  have hq1 : (qrToQ (⟨1000, 1832⟩ : OxI.QR) : ℝ) = 1 / (1 + 833 / 1000) := by norm_num [qrToQ_def]
+  have hq2 : (qrToQ (⟨5041, 2499⟩ : OxI.QR) : ℝ) = 5041 / 2500 := by norm_num [qrToQ_def]
   rw [hq1, hq2] at hpos
   exact x4StarGtVal_mono_cTan (by norm_num) hc hpos
 
@@ -816,13 +815,13 @@ theorem lpStmt_8293089898 : Kepler.Assembly.lpIneqStatement_099 := by
           rcases idx with _ | idx
           · simp only [Shards.dags_W5b_8293089898_scout3d, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
             subst hmk; subst hF
-            exact scout_tagOk_spec _ _ _ _ (by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]) (b829_3d_bounds rfl)
+            exact scout_tagOk_spec _ _ _ _ (by norm_num [qrToQ_def]) (b829_3d_bounds rfl)
           · simp [Shards.dags_W5b_8293089898_scout3d] at hmk)
         Shards.tree_W5b_8293089898_scout3d [] Shards.box_W5b_8293089898_scout3d
         (fun _ h => h) htok Shards.cert_W5b_8293089898_scout3d _ hmem3 (by simp) trivial
       obtain ⟨F, hF, hpos⟩ := hs; simp only [List.mem_singleton] at hF; subst hF
-      have hq1 : (qrToQ (⟨833, 999⟩ : OxI.QR) : ℝ) = 833 / 1000 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
-      have hq2 : (qrToQ (⟨-13, 499⟩ : OxI.QR) : ℝ) = -13 / 500 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+      have hq1 : (qrToQ (⟨833, 999⟩ : OxI.QR) : ℝ) = 833 / 1000 := by norm_num [qrToQ_def]
+      have hq2 : (qrToQ (⟨-13, 499⟩ : OxI.QR) : ℝ) = -13 / 500 := by norm_num [qrToQ_def]
       rwa [hq1, hq2] at hpos
     have hscout := lt_of_lt_of_le hscout3 (scoutTaumVal_ge_3d (by norm_num) hb1 hb2 hb3 hb5 hb6
       (fun t5 t6 ht5 ht6 => lp829_shared_x4lb le_rfl hb1 hb2 hb3 ht5 ht6))
@@ -863,13 +862,13 @@ theorem lpStmt_2513405547 : Kepler.Assembly.lpIneqStatement_100 := by
           rcases idx with _ | idx
           · simp only [Shards.dags_W5b_2513405547_scout3d, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
             subst hmk; subst hF
-            exact scout_tagOk_spec _ _ _ _ (by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]) (b829_3d_bounds rfl)
+            exact scout_tagOk_spec _ _ _ _ (by norm_num [qrToQ_def]) (b829_3d_bounds rfl)
           · simp [Shards.dags_W5b_2513405547_scout3d] at hmk)
         Shards.tree_W5b_2513405547_scout3d [] Shards.box_W5b_2513405547_scout3d
         (fun _ h => h) htok Shards.cert_W5b_2513405547_scout3d _ hmem3 (by simp) trivial
       obtain ⟨F, hF, hpos⟩ := hs; simp only [List.mem_singleton] at hF; subst hF
-      have hq1 : (qrToQ (⟨34079, 4999⟩ : OxI.QR) : ℝ) = 34079 / 5000 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
-      have hq2 : (qrToQ (⟨79, 249⟩ : OxI.QR) : ℝ) = 79 / 250 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+      have hq1 : (qrToQ (⟨34079, 4999⟩ : OxI.QR) : ℝ) = 34079 / 5000 := by norm_num [qrToQ_def]
+      have hq2 : (qrToQ (⟨79, 249⟩ : OxI.QR) : ℝ) = 79 / 250 := by norm_num [qrToQ_def]
       rwa [hq1, hq2] at hpos
     have hscout := lt_of_lt_of_le hscout3 (scoutTaumVal_ge_3d (by norm_num) hb1 hb2 hb3 hb5 hb6
       (fun t5 t6 ht5 ht6 => lp829_shared_x4lb (by norm_num) hb1 hb2 hb3 ht5 ht6))
@@ -916,7 +915,7 @@ theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := by
             subst hmk; subst hF; exact x4StarLt_spec _ _ _
           · simp only [Shards.dags_W5b_6404645741_scout3d, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
             subst hmk; subst hF
-            exact scout_tagOk_spec _ _ _ _ (by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]) (b829_3d_bounds rfl)
+            exact scout_tagOk_spec _ _ _ _ (by norm_num [qrToQ_def]) (b829_3d_bounds rfl)
           · simp [Shards.dags_W5b_6404645741_scout3d] at hmk)
         Shards.tree_W5b_6404645741_scout3d [] Shards.box_W5b_6404645741_scout3d
         (fun _ h => h) htok Shards.cert_W5b_6404645741_scout3d _ hmem3 (by simp) trivial
@@ -924,12 +923,12 @@ theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hF
       rcases hF with rfl | rfl
       · left
-        have hq1 : (qrToQ (⟨500, 1456⟩ : OxI.QR) : ℝ) = 1 / (1 + 957 / 500) := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
-        have hq2 : (qrToQ (⟨4, 0⟩ : OxI.QR) : ℝ) = 4 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+        have hq1 : (qrToQ (⟨500, 1456⟩ : OxI.QR) : ℝ) = 1 / (1 + 957 / 500) := by norm_num [qrToQ_def]
+        have hq2 : (qrToQ (⟨4, 0⟩ : OxI.QR) : ℝ) = 4 := by norm_num [qrToQ_def]
         simpa only [hq1, hq2] using hpos
       · right
-        have hq1 : (qrToQ (⟨957, 499⟩ : OxI.QR) : ℝ) = 957 / 500 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
-        have hq2 : (qrToQ (⟨31, 199⟩ : OxI.QR) : ℝ) = 31 / 200 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+        have hq1 : (qrToQ (⟨957, 499⟩ : OxI.QR) : ℝ) = 957 / 500 := by norm_num [qrToQ_def]
+        have hq2 : (qrToQ (⟨31, 199⟩ : OxI.QR) : ℝ) = 31 / 200 := by norm_num [qrToQ_def]
         rwa [hq1, hq2] at hpos
     -- 2. 4D slice at (y4=2, y6=2): x4* > 4 ∨ (deltaXY > 0 ∧ taum - 31/200 > 0)
     have hy42_4d : ∀ t5, (301 / 100 ≤ t5 ∧ t5 ≤ 39 / 10) →
@@ -969,7 +968,7 @@ theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := by
               have hxr := hsub x hx
               have ⟨hx1, hx2, hx3, hx5, hx6⟩ := b829_4d_bounds rfl x hxr
               have hx4 : x 3 = 2 := by
-                have h3 := hxr 3; simp only [tBox, Shards.box_W5b_6404645741_y42_4d, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] at h3
+                have h3 := hxr 3; simp only [tBox, Shards.box_W5b_6404645741_y42_4d, vec6, qrToQ_def] at h3
                 norm_num at h3; linarith
               have hd := hdel x hx
               have hpos : ∀ i : Fin 6, 0 < x i := fun i => by
@@ -1020,8 +1019,8 @@ theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := by
               rw [heq]
               dsimp only [F1]; rw [if_pos hd]
               unfold eulerTaumTarget
-              have hq0 : (qrToQ (⟨0, 0⟩ : OxI.QR) : ℝ) = 0 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
-              have qc0 : (qrToQ (⟨-31, 199⟩ : OxI.QR) : ℝ) = -31 / 200 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+              have hq0 : (qrToQ (⟨0, 0⟩ : OxI.QR) : ℝ) = 0 := by norm_num [qrToQ_def]
+              have qc0 : (qrToQ (⟨-31, 199⟩ : OxI.QR) : ℝ) = -31 / 200 := by norm_num [qrToQ_def]
               have hcy : ∀ i : Fin 6, (qrToQ (vec6 (⟨0, 0⟩ : OxI.QR) ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ) = 0 := fun i => by
                 fin_cases i <;> simp [vec6, hq0]
               simp only [hq0, qc0, hcy]
@@ -1035,8 +1034,8 @@ theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hF
       rcases hF with rfl | rfl
       · left
-        have hq1 : (qrToQ (⟨500, 1456⟩ : OxI.QR) : ℝ) = 1 / (1 + 957 / 500) := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
-        have hq2 : (qrToQ (⟨4, 0⟩ : OxI.QR) : ℝ) = 4 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+        have hq1 : (qrToQ (⟨500, 1456⟩ : OxI.QR) : ℝ) = 1 / (1 + 957 / 500) := by norm_num [qrToQ_def]
+        have hq2 : (qrToQ (⟨4, 0⟩ : OxI.QR) : ℝ) = 4 := by norm_num [qrToQ_def]
         rwa [hq1, hq2] at hpos
       · right
         dsimp only [F1] at hpos
@@ -1064,9 +1063,9 @@ theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := by
               have hi := (hx' i).1
               match i with
               | 0 | 1 | 2 | 3 | 4 | 5 =>
-                simp only [tBox, Shards.box_W5b_6404645741_d6y42, vec6, QR.toQ, Kepler.OxIslandBridge.tQR] at hi
+                simp only [tBox, Shards.box_W5b_6404645741_d6y42, vec6, qrToQ_def] at hi
                 norm_num at hi; linarith
-            have h0 : (qrToQ (⟨0, 0⟩ : OxI.QR) : ℝ) = 0 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+            have h0 : (qrToQ (⟨0, 0⟩ : OxI.QR) : ℝ) = 0 := by norm_num [qrToQ_def]
             rw [hff x hpos, h0]
           · simp [Shards.dags_W5b_6404645741_d6y42] at hmk)
         Shards.tree_W5b_6404645741_d6y42 [] Shards.box_W5b_6404645741_d6y42
@@ -1122,13 +1121,13 @@ theorem lpStmt_1968758929 : Kepler.Assembly.lpIneqStatement_102 := by
           rcases idx with _ | idx
           · simp only [Shards.dags_W5b_1968758929_scout3d, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
             subst hmk; subst hF
-            exact scout_tagOk_spec _ _ _ _ (by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]) (b829_3d_bounds rfl)
+            exact scout_tagOk_spec _ _ _ _ (by norm_num [qrToQ_def]) (b829_3d_bounds rfl)
           · simp [Shards.dags_W5b_1968758929_scout3d] at hmk)
         Shards.tree_W5b_1968758929_scout3d [] Shards.box_W5b_1968758929_scout3d
         (fun _ h => h) htok Shards.cert_W5b_1968758929_scout3d _ hmem3 (by simp) trivial
       obtain ⟨F, hF, hpos⟩ := hs; simp only [List.mem_singleton] at hF; subst hF
-      have hq1 : (qrToQ (⟨29, 9⟩ : OxI.QR) : ℝ) = 29 / 10 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
-      have hq2 : (qrToQ (⟨21, 99⟩ : OxI.QR) : ℝ) = 21 / 100 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+      have hq1 : (qrToQ (⟨29, 9⟩ : OxI.QR) : ℝ) = 29 / 10 := by norm_num [qrToQ_def]
+      have hq2 : (qrToQ (⟨21, 99⟩ : OxI.QR) : ℝ) = 21 / 100 := by norm_num [qrToQ_def]
       rwa [hq1, hq2] at hpos
     have hscout := lt_of_lt_of_le hscout3 (scoutTaumVal_ge_3d (by norm_num) hb1 hb2 hb3 hb5 hb6
       (fun t5 t6 ht5 ht6 => lp829_shared_x4lb (by norm_num) hb1 hb2 hb3 ht5 ht6))
@@ -1169,13 +1168,13 @@ theorem lpStmt_6723997360 : Kepler.Assembly.lpIneqStatement_103 := by
           rcases idx with _ | idx
           · simp only [Shards.dags_W5b_6723997360_scout3d, List.getElem?_cons_zero, Option.some.injEq] at hmk hF
             subst hmk; subst hF
-            exact scout_tagOk_spec _ _ _ _ (by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]) (b829_3d_bounds rfl)
+            exact scout_tagOk_spec _ _ _ _ (by norm_num [qrToQ_def]) (b829_3d_bounds rfl)
           · simp [Shards.dags_W5b_6723997360_scout3d] at hmk)
         Shards.tree_W5b_6723997360_scout3d [] Shards.box_W5b_6723997360_scout3d
         (fun _ h => h) htok Shards.cert_W5b_6723997360_scout3d _ hmem3 (by simp) trivial
       obtain ⟨F, hF, hpos⟩ := hs; simp only [List.mem_singleton] at hF; subst hF
-      have hq1 : (qrToQ (⟨81, 19⟩ : OxI.QR) : ℝ) = 81 / 20 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
-      have hq2 : (qrToQ (⟨501, 1999⟩ : OxI.QR) : ℝ) = 501 / 2000 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+      have hq1 : (qrToQ (⟨81, 19⟩ : OxI.QR) : ℝ) = 81 / 20 := by norm_num [qrToQ_def]
+      have hq2 : (qrToQ (⟨501, 1999⟩ : OxI.QR) : ℝ) = 501 / 2000 := by norm_num [qrToQ_def]
       rwa [hq1, hq2] at hpos
     have hscout := lt_of_lt_of_le hscout3 (scoutTaumVal_ge_3d (by norm_num) hb1 hb2 hb3 hb5 hb6
       (fun t5 t6 ht5 ht6 => lp829_shared_x4lb (by norm_num) hb1 hb2 hb3 ht5 ht6))
@@ -1255,16 +1254,16 @@ theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := by
               have hi := (hsub x hx i).1
               match i with
               | 0 | 1 | 2 | 3 | 4 | 5 =>
-                simp only [tBox, Shards.box_W5b_2608321088x_d4Pin, vec6, QR.toQ, Kepler.OxIslandBridge.tQR] at hi
+                simp only [tBox, Shards.box_W5b_2608321088x_d4Pin, vec6, qrToQ_def] at hi
                 norm_num at hi; linarith)⟩
           · simp [Shards.dags_W5b_2608321088x_d4Pin] at hmk)
         Shards.tree_W5b_2608321088x_d4Pin [(2, 1)] Shards.box_W5b_2608321088x_d4Pin
         (fun _ h => h) htok Shards.cert_W5b_2608321088x_d4Pin (vec6 y1 y2 y3 c y5 y6)
-        (by intro i; fin_cases i <;> simp only [tBox, Shards.box_W5b_2608321088x_d4Pin, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] <;>
+        (by intro i; fin_cases i <;> simp only [tBox, Shards.box_W5b_2608321088x_d4Pin, vec6, qrToQ_def] <;>
             norm_num <;> first | exact hb1 | exact hb2 | exact hb3 | exact ⟨hc1, hc2⟩ | exact hb5 | exact hb6)
         (by intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h32) trivial
       obtain ⟨F, hF, hpos⟩ := hs; simp only [List.mem_singleton] at hF; subst hF
-      have hq : (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ) = 7573 / 10000 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+      have hq : (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ) = 7573 / 10000 := by norm_num [qrToQ_def]
       rwa [hq] at hpos
     have hmono := taumCombo_monoOn_y4 (7573 / 10000) y1 y2 y3 (63 / 25) y4 y5 y6
       (by linarith [hb1.1]) (by linarith [hb2.1]) (by linarith [hb3.1]) (by norm_num) hb4.1
@@ -1303,7 +1302,7 @@ theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := by
             refine ⟨ff, fs, hf, fun x hx => ?_⟩
             have hxr := hsub x hx
             have h0 := hxr 0; have h1' := hxr 1; have h2' := hxr 2; have h3' := hxr 3; have h4' := hxr 4; have h5' := hxr 5
-            simp only [tBox, Shards.box_W5b_2608321088x_main4d, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] at h0 h1' h2' h3' h4' h5'
+            simp only [tBox, Shards.box_W5b_2608321088x_main4d, vec6, qrToQ_def] at h0 h1' h2' h3' h4' h5'
             norm_num at h0 h1' h2' h3' h4' h5'
             have h0b : 2 ≤ x 0 ∧ x 0 ≤ 63 / 25 := ⟨h0.1, by linarith⟩
             have hx3eq : x 3 = 63 / 25 := le_antisymm h3'.2 h3'.1
@@ -1380,13 +1379,13 @@ theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := by
         · simp [Shards.dags_W5b_2608321088x_main4d] at hmk)
       Shards.tree_W5b_2608321088x_main4d [(2, 1)] Shards.box_W5b_2608321088x_main4d
       (fun _ h => h) htok Shards.cert_W5b_2608321088x_main4d (vec6 2 y2 y3 (63 / 25) y5 y6)
-      (by intro i; fin_cases i <;> simp only [tBox, Shards.box_W5b_2608321088x_main4d, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] <;>
+      (by intro i; fin_cases i <;> simp only [tBox, Shards.box_W5b_2608321088x_main4d, vec6, qrToQ_def] <;>
           norm_num <;> first | exact hb2 | exact hb3 | exact hb5 | exact hb6)
       (by intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h32) trivial
     obtain ⟨F, hF, hpos⟩ := hs; simp only [List.mem_singleton] at hF; subst hF
     unfold eulerTaumTarget at hpos
     rw [Fin.sum_univ_six] at hpos
-    simp only [vec6, cy260, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] at hpos
+    simp only [vec6, cy260, qrToQ_def] at hpos
     norm_num at hpos ⊢
     linarith [hstep1, hstep2]
 
@@ -1459,7 +1458,7 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
       intro root
       refine ⟨vocab_mkD234LtNodes ⟨98, 0⟩, fun b _ tags sqrts _ _ _ _ _ => ?_⟩
       obtain ⟨ff, fs, hf, hff⟩ := fold_mkD234LtNodes ⟨98, 0⟩ tags sqrts
-      have h98 : (qrToQ (⟨98, 0⟩ : OxI.QR) : ℝ) = 98 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+      have h98 : (qrToQ (⟨98, 0⟩ : OxI.QR) : ℝ) = 98 := by norm_num [qrToQ_def]
       exact ⟨ff, fs, hf, fun x _ => by rw [hff x, h98]⟩
     -- Step 1: Pin y4 ↓ 301/100 via cert_W5b_3508342905_d4Pin + taumCombo_monoOn_y4
     have hd4Pin : ∀ c, 301 / 100 ≤ c → c ≤ y4 →
@@ -1482,19 +1481,19 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
               have hi := (hsub x hx i).1
               match i with
               | 0 | 1 | 2 | 3 | 4 | 5 =>
-                simp only [tBox, Shards.box_W5b_3508342905_d4Pin, vec6, QR.toQ, Kepler.OxIslandBridge.tQR] at hi
+                simp only [tBox, Shards.box_W5b_3508342905_d4Pin, vec6, qrToQ_def] at hi
                 norm_num at hi; linarith)⟩
           · simp [Shards.dags_W5b_3508342905_d4Pin] at hmk)
         Shards.tree_W5b_3508342905_d4Pin [(1, 2)] Shards.box_W5b_3508342905_d4Pin
         (fun _ h => h) htok Shards.cert_W5b_3508342905_d4Pin (vec6 y1 y2 y3 c y5 y6)
-        (by intro i; fin_cases i <;> simp only [tBox, Shards.box_W5b_3508342905_d4Pin, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] <;>
+        (by intro i; fin_cases i <;> simp only [tBox, Shards.box_W5b_3508342905_d4Pin, vec6, qrToQ_def] <;>
             norm_num <;> first | exact hb1 | exact hb2 | exact hb3 | exact ⟨hc1, le_trans hc2 hb4.2⟩ | exact hb5 | exact hb6)
         (by intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h23) trivial
       obtain ⟨F, hF, hpos⟩ := hs
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hF
       rcases hF with rfl | rfl
       · simp only [vec6] at hpos; linarith [hP_seg c hc1 hc2]
-      · have hq : (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ) = 7573 / 10000 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+      · have hq : (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ) = 7573 / 10000 := by norm_num [qrToQ_def]
         rwa [hq] at hpos
     have hmono4 := taumCombo_monoOn_y4 (7573 / 10000) y1 y2 y3 (301 / 100) y4 y5 y6
       (by linarith [hb1.1]) (by linarith [hb2.1]) (by linarith [hb3.1]) (by norm_num) hb4.1
@@ -1540,7 +1539,7 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
               refine ⟨ff, fs, hf, fun x hx => ?_⟩
               have hxr := hsub x hx
               have h0 := hxr 0; have h1' := hxr 1; have h2' := hxr 2; have h3' := hxr 3; have h4' := hxr 4; have h5' := hxr 5
-              simp only [tBox, Shards.box_W5b_3508342905_d1Pin, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] at h0 h1' h2' h3' h4' h5'
+              simp only [tBox, Shards.box_W5b_3508342905_d1Pin, vec6, qrToQ_def] at h0 h1' h2' h3' h4' h5'
               norm_num at h0 h1' h2' h3' h4' h5'
               have hd := hdel x hx
               have hpos : ∀ i : Fin 6, 0 < x i := fun i => by
@@ -1582,13 +1581,13 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
                   nlinarith
               have heq := hff x hpos hd (fun h1'' => by omega) (fun _ _ => ht0_gt)
               rw [heq]; dsimp only [F1]; rw [if_pos hd]
-              have hq : (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ) = 7573 / 10000 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+              have hq : (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ) = 7573 / 10000 := by norm_num [qrToQ_def]
               rw [hq]
             | [] | [_] | [_, _] | [_, _, _] | _ :: _ :: _ :: _ :: _ :: _ => exact absurd rfl hne
           · simp [Shards.dags_W5b_3508342905_d1Pin] at hmk)
         Shards.tree_W5b_3508342905_d1Pin [(1, 2)] Shards.box_W5b_3508342905_d1Pin
         (fun _ h => h) htok Shards.cert_W5b_3508342905_d1Pin (vec6 c y2 y3 (301 / 100) y5 y6)
-        (by intro i; fin_cases i <;> simp only [tBox, Shards.box_W5b_3508342905_d1Pin, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] <;>
+        (by intro i; fin_cases i <;> simp only [tBox, Shards.box_W5b_3508342905_d1Pin, vec6, qrToQ_def] <;>
             norm_num <;> first | exact ⟨hc1, hc2⟩ | exact hb2 | exact hb3 | exact hb5 | exact hb6)
         (by intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h23) trivial
       obtain ⟨F, hF, hpos⟩ := hs
@@ -1644,7 +1643,7 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
             refine ⟨ff, fs, hf, fun x hx => ?_⟩
             have hxr := hsub x hx
             have h0 := hxr 0; have h1' := hxr 1; have h2' := hxr 2; have h3' := hxr 3; have h4' := hxr 4; have h5' := hxr 5
-            simp only [tBox, Shards.box_W5b_3508342905_main4d, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] at h0 h1' h2' h3' h4' h5'
+            simp only [tBox, Shards.box_W5b_3508342905_main4d, vec6, qrToQ_def] at h0 h1' h2' h3' h4' h5'
             norm_num at h0 h1' h2' h3' h4' h5'
             have hx0eq : x 0 = 2 := le_antisymm h0.2 h0.1
             have hx3eq : x 3 = 301 / 100 := le_antisymm h3'.2 h3'.1
@@ -1712,9 +1711,9 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
               (fun _ => ht2) (fun h0' h1'' => by omega)
             rw [heq]; dsimp only [F4d]; rw [if_pos hd]
             unfold eulerTaumTarget
-            have hq0 : (qrToQ (⟨0, 0⟩ : OxI.QR) : ℝ) = 0 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
-            have qa : (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ) = 7573 / 10000 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
-            have qc0 : (qrToQ (⟨-1503, 999⟩ : OxI.QR) : ℝ) = -1503 / 1000 := by norm_num [qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR]
+            have hq0 : (qrToQ (⟨0, 0⟩ : OxI.QR) : ℝ) = 0 := by norm_num [qrToQ_def]
+            have qa : (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ) = 7573 / 10000 := by norm_num [qrToQ_def]
+            have qc0 : (qrToQ (⟨-1503, 999⟩ : OxI.QR) : ℝ) = -1503 / 1000 := by norm_num [qrToQ_def]
             have hcy : ∀ i : Fin 6, (qrToQ (vec6 (⟨0, 0⟩ : OxI.QR) ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ) = 0 := fun i => by
               fin_cases i <;> simp [vec6, hq0]
             simp only [qa, qc0, hcy]
@@ -1722,7 +1721,7 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
         · simp [Shards.dags_W5b_3508342905_main4d] at hmk)
       Shards.tree_W5b_3508342905_main4d [(1, 2)] Shards.box_W5b_3508342905_main4d
       (fun _ h => h) htok4 Shards.cert_W5b_3508342905_main4d (vec6 2 y2 y3 (301 / 100) y5 y6)
-      (by intro i; fin_cases i <;> simp only [tBox, Shards.box_W5b_3508342905_main4d, vec6, qrToQ, QR.toQ, Kepler.OxIslandBridge.tQR] <;>
+      (by intro i; fin_cases i <;> simp only [tBox, Shards.box_W5b_3508342905_main4d, vec6, qrToQ_def] <;>
           norm_num <;> first | exact hb2 | exact hb3 | exact hb5 | exact hb6)
       (by intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h23) trivial
     obtain ⟨F, hF, hpos⟩ := hs4

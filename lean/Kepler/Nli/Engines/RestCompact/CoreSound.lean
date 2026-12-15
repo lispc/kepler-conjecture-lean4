@@ -20,21 +20,16 @@ import Kepler.Nli.Engines.LpCompact.Bridges
 
 namespace Kepler.Nli.Engines.RestCompact
 
+open OxI (idxGetG nthOptG)
 open Kepler.Text
-open Kepler.Text.TaylorSecond
-open Kepler.Text.TaylorSecond.NLI6
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QI QR.toQ toQ_le toQ_lt)
-open Kepler.Text.TaylorCert.Packed
-open Kepler.Text.TaylorCert.NliKit
-open Kepler.OxIslandBridge
-open Kepler.Nli.Engines.OxCompact (CBox6 boxValidB boxSplitLeft boxSplitRight tBox qrToQ
-  qrMid qrMid_toQ FoldI evalOxFun evalOxFunI fold_evalOxFun_map oxLit7P oxLit7PL c_oxLit7P
-  c_pFuseNodesSymK2S pFuseNodesSymK2SL pFuseNodesSymK2SL_sound semTraceOx
-  fold_append idxGetG_append idxGetG_cons_old idxGetG_cons_top fold_cons_eq
-  fold_append_chain sumX deltaXY mk2 mkc mks mk7 cOxIdx1 cOxIdx2 cOxIdx3)
-open Kepler.Nli.Engines.LpCompact (wpOfBox mkLpCert mkLpCtx lp_wp_le lp_wq_nonneg
-  pSlackOk_pos pCheckQuadCert_pos pCheckDualChol_pos pCheckMonoDir_sound pCheckConcave_sound
-  boxPinFace arctan_shift_hi opaque_fn)
+open Kepler.Nli.Engines.OxCompact (CBox6 boxValidB boxSplitLeft boxSplitRight tBox qrToQ qrToQ_def qrVal
+  qrVal_le qrVal_lt qrMid qrMid_toQ FoldI evalOxFun evalOxFunI evalOxFunI_eq_evalOxFun6I
+  oxLit7P isOxTag_of_le7_or_11 fold_append idxGetG_append idxGetG_cons_old idxGetG_cons_top
+  fold_cons_eq fold_append_chain sumX deltaXY mk2 mkc mks mk7 cOxIdx1 cOxIdx2 cOxIdx3)
+open Kepler.Nli.Engines.OxCompact.PJet96 (JetEncl96 StackEncl pFuseNodesSymK2S_sound lit7Sound_oxLit7P)
+open Kepler.Nli.Engines.LpCompact (wpOfBox mkLpCert boxMidR boxRadR boxRadR_nonneg boxRadR_le_wp
+  inBox_iff_tBox_mem pSlackOk_pos pCheckQuadCert_pos pCheckDualChol_pos pCheckMonoDir_sound
+  pCheckConcave_sound boxPinFace arctan_shift_hi opaque_fn)
 
 set_option autoImplicit false
 set_option maxRecDepth 300000
@@ -45,21 +40,6 @@ set_option maxHeartbeats 4000000
 /-- Unconditional positivity of all `inv` (`op = 5`) node inputs in a folded real trace. -/
 def InvPosCond (nodes : List (OxI.NNode 6)) (outF : List ((Fin 6 → ℝ) → ℝ)) (x : Fin 6 → ℝ) : Prop :=
   ∀ nd ∈ nodes, nd.op = 5 → ∀ f, idxGetG outF nd.a = some f → 0 < f x
-
-private theorem pFuseNodesSymK2SL_len {cert : NLICert 6} {wp : Fin 6 → PInt} :
-    ∀ (nodes : List (NNode 6)) (pre out : List (PJet 6)),
-      pFuseNodesSymK2SL oxLit7PL wp cert nodes pre = some out →
-      out.length = pre.length + nodes.length
-  | [], pre, out, h => by
-      simp only [pFuseNodesSymK2SL, Option.some.injEq] at h; subst h; simp
-  | nd :: rest, pre, out, h => by
-      simp only [pFuseNodesSymK2SL] at h
-      split at h
-      · split at h
-        · have ih := pFuseNodesSymK2SL_len rest (_ :: pre) out h
-          simp only [List.length_cons] at ih ⊢; omega
-        · cases h
-      · cases h
 
 private theorem pAllInvPosAux_mem {wp : Fin 6 → OxI.PInt} {l : List (OxI.PJet 6)} :
     ∀ {ns : List (OxI.NNode 6)}, pAllInvPosAux wp l ns = true →
@@ -77,26 +57,6 @@ private theorem pAllInvPosAux_mem {wp : Fin 6 → OxI.PInt} {l : List (OxI.PJet 
           exact ⟨A, rfl, by simpa using h.1⟩
       · exact pAllInvPosAux_mem h.2 m hrest hop
 
-private theorem nthOptG_map {α β : Type} (g : α → β) :
-    ∀ (m : List α) (j : Nat), nthOptG (m.map g) j = (nthOptG m j).map g
-  | [], _ => by rfl
-  | _ :: _, 0 => rfl
-  | _ :: xs, j + 1 => nthOptG_map g xs j
-
-private theorem idxGetG_map_eq {α β : Type} (g : α → β) (l : List α) (k : Nat) :
-    idxGetG (l.map g) k = (idxGetG l k).map g := by
-  simp only [idxGetG, List.length_map, nthOptG_map]
-
-private theorem nthOptG_mem {α : Type} :
-    ∀ {m : List α} {j : Nat} {a : α}, nthOptG m j = some a → a ∈ m
-  | [], _, _, h => by cases h
-  | x :: _, 0, _, h => by simp only [nthOptG, Option.some.injEq] at h; subst h; simp
-  | _ :: xs, j + 1, _, h => List.mem_cons_of_mem _ (nthOptG_mem h)
-
-private theorem idxGetG_mem {α : Type} {l : List α} {k : Nat} {a : α}
-    (h : idxGetG l k = some a) : a ∈ l :=
-  nthOptG_mem h
-
 private theorem pSlackOk_of_pVB_lo_pos {wp : Fin 6 → OxI.PInt} {A : OxI.PJet 6}
     (h : 0 < (OxI.pVB wp A).lo.n) : OxI.pSlackOk wp A = true := by
   unfold OxI.pSlackOk OxI.PInt.lt
@@ -105,116 +65,48 @@ private theorem pSlackOk_of_pVB_lo_pos {wp : Fin 6 → OxI.PInt} {A : OxI.PJet 6
   simp only [decide_eq_true_eq]
   omega
 
-private theorem oxI_idxGetG_eq_map {α : Type} (l : List α) (k : Nat) :
-    OxI.idxGetG l k = idxGetG l k := by
-  unfold OxI.idxGetG idxGetG
-  suffices ∀ (m : List α) (j : Nat), OxI.nthOptG m j = nthOptG m j from this l (l.length - 1 - k)
-  intro m
-  induction m with
-  | nil => intro j; cases j <;> rfl
-  | cons x xs ih => intro j; cases j with | zero => rfl | succ j' => exact ih j'
-
-/-- **Unified `oxLit7P` Root Soundness** (with unconditional `InvPosCond`):
-If `pEvalOxRoot (wpOfBox b) (mkLpCert b nodes) = some root` on a valid box `b`, then
-`ff` has a certified `HOL2JetN` matching `(tPJet root).toJet`, `wfP (tPJet root)`, AND
-every `inv` (`op = 5`) node input in `nodes` is strictly positive on `ctx.D`. -/
+/-- **Unified `oxLit7P` Root Soundness** (with unconditional `InvPosCond`). -/
 theorem pEvalOxRoot_sound {b : CBox6} {nodes : List (OxI.NNode 6)} {root : OxI.PJet 6}
     {ff : (Fin 6 → ℝ) → ℝ} {fs : List ((Fin 6 → ℝ) → ℝ)}
     (hv : boxValidB b.lo b.hi = true)
     (hvocab : ∀ nd ∈ nodes, nd.op ≤ 7 ∨ nd.op = 11)
     (hfoldF : FoldI evalOxFunI nodes [] = some (ff :: fs))
     (heval : pEvalOxRoot (wpOfBox b) (mkLpCert b nodes) = some root) :
-    let ctx := mkLpCtx b nodes hv
-    (∃ J : HOL2JetN ctx.D ctx.c ctx.wQ ff,
-      JetEqN J (tPJet root).toJet ∧ wfP (tPJet root)) ∧
-    (∀ x ∈ ctx.D, InvPosCond nodes (ff :: fs) x) := by
-  intro ctx
-  have h12 : ∀ nd ∈ nodes, nd.op ≠ 12 := fun nd hnd => by
-    rcases hvocab nd hnd with h | h <;> omega
+    Nonempty (JetEncl96 (boxMidR b) (boxRadR b) ff root) ∧
+    (∀ x, (tBox b).mem x → InvPosCond nodes (ff :: fs) x) := by
   unfold pEvalOxRoot at heval
   cases hwalk : OxCompact.SymK2.pFuseNodesSymK2S oxLit7P (wpOfBox b) (mkLpCert b nodes)
       (mkLpCert b nodes).nodes [] with
   | none => rw [hwalk] at heval; cases heval
-  | some l =>
+  | some outP =>
     rw [hwalk] at heval
-    cases l with
+    cases outP with
     | nil => cases heval
-    | cons r0 rest =>
+    | cons r0 restP =>
       dsimp only at heval
       split at heval
       · rename_i hinvpos
         injection heval with heq; subst heq
-        have hwalk' : OxCompact.SymK2.pFuseNodesSymK2S oxLit7P (wpOfBox b) (mkLpCert b nodes) nodes [] =
-            some (r0 :: rest) := hwalk
-        have hmap := c_pFuseNodesSymK2S oxLit7P oxLit7PL c_oxLit7P (wpOfBox b) (mkLpCert b nodes) nodes [] h12
-        rw [hwalk'] at hmap
-        simp only [Option.map_some, List.map_cons, List.map_nil] at hmap
-        have hwalkL : pFuseNodesSymK2SL oxLit7PL (tWP (wpOfBox b)) (tNLICert (mkLpCert b nodes))
-            (tNLICert (mkLpCert b nodes)).nodes [] = some (tPJet r0 :: rest.map tPJet) := by
-          simpa only [tNLICert_nodes, mkLpCert] using hmap.symm
-        have hvocL : ∀ nd ∈ (tNLICert (mkLpCert b nodes)).nodes, nd.op ≤ 7 ∨ nd.op = 11 := by
-          intro nd hnd; obtain ⟨nd0, hnd0, rfl⟩ := List.mem_map.mp hnd; exact hvocab nd0 hnd0
-        obtain ⟨zs, hout, hwfAll, htrace⟩ :=
-          pFuseNodesSymK2SL_sound (tNLICert (mkLpCert b nodes)) (tWP (wpOfBox b))
-            (lp_wp_le b nodes) (lp_wq_nonneg b nodes hv)
-            (tNLICert (mkLpCert b nodes)).nodes [] (tPJet r0 :: rest.map tPJet) hvocL
-            (fun _ h => by simp at h) hwalkL
-        have hlenL : (tPJet r0 :: rest.map tPJet).length = (tNLICert (mkLpCert b nodes)).nodes.length := by
-          simpa using pFuseNodesSymK2SL_len (tNLICert (mkLpCert b nodes)).nodes [] _ hwalkL
-        have hlenZs : (zs.map PJet.toJet).length = (tNLICert (mkLpCert b nodes)).nodes.length := by
-          have h1 : (tPJet r0 :: rest.map tPJet).length = zs.length := by rw [hout]; simp
-          simp [← h1, hlenL]
-        obtain ⟨out, outF, hlenOut, hmapX, hmapF, hfoldEv⟩ :=
-          semTraceOx (tNLICert (mkLpCert b nodes)) ctx (tNLICert (mkLpCert b nodes)).nodes
-            (zs.map PJet.toJet) [] [] hlenZs rfl hvocL htrace
-        have hfoldL : Fold evalOxFun (tNLICert (mkLpCert b nodes)).nodes [] = some (ff :: fs) := by
-          rw [tNLICert_nodes, fold_evalOxFun_map]; exact hfoldF
-        have houtF_eq : outF = ff :: fs := by
-          rw [hfoldL, Option.some.injEq] at hfoldEv; exact hfoldEv.symm
-        have hmapX' : out.map (·.X) = ((r0 :: rest).map tPJet).map PJet.toJet := by
-          have hz : zs.reverse = (r0 :: rest).map tPJet := by simpa using hout.symm
-          rw [hmapX, List.map_nil, List.append_nil, ← List.map_reverse, hz]
-        have hroot : ∃ J : HOL2JetN ctx.D ctx.c ctx.wQ ff,
-            JetEqN J (tPJet r0).toJet ∧ wfP (tPJet r0) := by
-          cases out with
-          | nil =>
-            simp only [List.length_nil, Nat.zero_add] at hlenOut
-            simp only [List.length_cons] at hlenL; omega
-          | cons Sroot restS =>
-            have hSrootX : Sroot.X = (tPJet r0).toJet := by
-              simp only [List.map_cons] at hmapX'
-              exact (List.cons.inj hmapX').1
-            have hS1 : Kepler.Text.TaylorCert.S1Trace.S1Encl ctx.D ctx.c ctx.wQ Sroot.f (tPJet r0).toJet := by
-              rw [← hSrootX]; exact Kepler.Text.TaylorCert.QitnpeaTerm.SJet.s1encl Sroot
-            have hff : Sroot.f = ff := by
-              rw [houtF_eq, List.map_cons] at hmapF
-              exact (List.cons.inj hmapF).1
-            rw [hff] at hS1
-            exact ⟨hS1.toJetN ctx.hc, hS1.jetEqN ctx.hc, hwfAll (tPJet r0) (by simp)⟩
-        refine ⟨hroot, ?_⟩
+        have hS0 : StackEncl (boxMidR b) (boxRadR b) [] [] :=
+          ⟨rfl, fun _ _ _ hf => by simp [OxI.idxGetG, OxI.nthOptG] at hf⟩
+        obtain ⟨outF, hfold', hSout⟩ := pFuseNodesSymK2S_sound
+          (c := boxMidR b) (wR := boxRadR b) (wp := wpOfBox b)
+          (boxRadR_nonneg hv) (boxRadR_le_wp b) lit7Sound_oxLit7P
+          (fun i => rfl) nodes (fun nd hnd => isOxTag_of_le7_or_11 (hvocab nd hnd))
+          hS0 hwalk
+        change FoldI OxCompact.evalOxFun6I nodes [] = some outF at hfold'
+        rw [← evalOxFunI_eq_evalOxFun6I, hfoldF] at hfold'
+        cases hfold'
+        have hlen : fs.length = restP.length := by
+          have := hSout.1; simp at this; exact this
+        have htopF : OxI.idxGetG (ff :: fs) fs.length = some ff := idxGetG_cons_top ff fs
+        have htopP : OxI.idxGetG (r0 :: restP) fs.length = some r0 := by
+          rw [hlen]; exact idxGetG_cons_top r0 restP
+        refine ⟨hSout.2 fs.length ff r0 htopF htopP, ?_⟩
         intro x hx nd hnd hop f hf
         obtain ⟨A, hA_get, hA_pos⟩ := pAllInvPosAux_mem hinvpos nd hnd hop
-        rw [oxI_idxGetG_eq_map] at hA_get
-        -- Find the corresponding `SJet` in `out` at index `nd.a`
-        have hgetF : idxGetG (out.map (·.f)) nd.a = some f := by rw [hmapF, houtF_eq]; exact hf
-        rw [idxGetG_map_eq] at hgetF
-        cases hS_get : idxGetG out nd.a with
-        | none => rw [hS_get] at hgetF; cases hgetF
-        | some Sa =>
-          rw [hS_get] at hgetF; simp only [Option.map_some, Option.some.injEq] at hgetF
-          have hX_get : idxGetG (out.map (·.X)) nd.a = some Sa.X := by rw [idxGetG_map_eq, hS_get]; rfl
-          rw [hmapX', idxGetG_map_eq, idxGetG_map_eq, hA_get] at hX_get
-          simp only [Option.map_some, Option.some.injEq] at hX_get
-          have hwfA : wfP (tPJet A) := by
-            have hAmem : A ∈ r0 :: rest := idxGetG_mem hA_get
-            exact hwfAll (tPJet A) (by
-              have : tPJet A ∈ (r0 :: rest).map tPJet := List.mem_map_of_mem hAmem
-              simpa only [List.map_cons] using this)
-          have hS1a : Kepler.Text.TaylorCert.S1Trace.S1Encl ctx.D ctx.c ctx.wQ Sa.f (tPJet A).toJet := by
-            rw [hX_get]; exact Kepler.Text.TaylorCert.QitnpeaTerm.SJet.s1encl Sa
-          rw [hgetF] at hS1a
-          exact pSlackOk_pos hv (hS1a.toJetN ctx.hc) (hS1a.jetEqN ctx.hc) hwfA
-            (pSlackOk_of_pVB_lo_pos hA_pos) x hx
+        obtain ⟨hEA⟩ := hSout.2 nd.a f A hf hA_get
+        exact pSlackOk_pos hv hEA (pSlackOk_of_pVB_lo_pos hA_pos) x hx
       · cases heval
 
 /-! ## 2. Master Soundness of `checkRestTree` (`checkRestTree_sound`) -/
@@ -261,9 +153,9 @@ private theorem qrEqB_toR {a b : OxI.QR} (h : qrEqB a b = true) :
     (qrToQ a : ℝ) = (qrToQ b : ℝ) := by
   unfold qrEqB at h; rw [Bool.and_eq_true] at h
   have h1 : (qrToQ a : ℝ) ≤ (qrToQ b : ℝ) := by
-    exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using h.1)
+    exact_mod_cast (qrVal_le _ _).mp h.1
   have h2 : (qrToQ b : ℝ) ≤ (qrToQ a : ℝ) := by
-    exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using h.2)
+    exact_mod_cast (qrVal_le _ _).mp h.2
   linarith
 
 private theorem boxPermSymB_mem {p : Fin 6 → Fin 6} {b : CBox6}
@@ -281,7 +173,7 @@ private theorem boxPermSymB_mem {p : Fin 6 → Fin 6} {b : CBox6}
 
 private theorem boxValidB_le {b : CBox6} (hv : boxValidB b.lo b.hi = true) (i : Fin 6) :
     (qrToQ (b.lo i) : ℝ) ≤ (qrToQ (b.hi i) : ℝ) := by
-  exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using List.all_eq_true.mp hv i (List.mem_finRange i))
+  exact_mod_cast (qrVal_le _ _).mp (List.all_eq_true.mp hv i (List.mem_finRange i))
 
 private theorem qrMidRed_toR (a b : OxI.QR) :
     (qrToQ (qrMidRed a b) : ℝ) = ((qrToQ a : ℝ) + (qrToQ b : ℝ)) / 2 := by
@@ -295,9 +187,9 @@ private theorem qrMidRed_toR (a b : OxI.QR) :
       (QNorm.mkRed (a.n * ↑(b.d + 1) + b.n * ↑(a.d + 1)) (2 * (a.d + 1) * (b.d + 1))).d⟩ : ℝ) =
       (((QNorm.mkRed (a.n * ↑(b.d + 1) + b.n * ↑(a.d + 1)) (2 * (a.d + 1) * (b.d + 1))).n : ℝ) /
        (((QNorm.mkRed (a.n * ↑(b.d + 1) + b.n * ↑(a.d + 1)) (2 * (a.d + 1) * (b.d + 1))).d + 1 : Nat) : ℝ)) := by
-    unfold qrToQ QR.toQ tQR; push_cast; rfl
+    simp only [qrToQ_def]; push_cast; rfl
   rw [hlhs, hmk]
-  unfold qrToQ QR.toQ tQR
+  simp only [qrToQ_def]
   have ha : ((a.d + 1 : Nat) : ℝ) ≠ 0 := by positivity
   have hb : ((b.d + 1 : Nat) : ℝ) ≠ 0 := by positivity
   push_cast
@@ -429,8 +321,8 @@ private theorem checkRestLeaf_sound
         have hne : mkNodes tags sqrts ≠ [] := by
           intro hemp; unfold pEvalOxRoot at hr; simp [mkLpCert, hemp, OxCompact.SymK2.pFuseNodesSymK2S] at hr
         obtain ⟨ff, fs, hfold, hff⟩ := heval tags sqrts hne
-        obtain ⟨⟨J, hEq, hwf⟩, hinv⟩ := pEvalOxRoot_sound hv (hvocab tags sqrts) hfold hr
-        have hpos := pSlackOk_pos hv J hEq hwf hchk x hx
+        obtain ⟨⟨hE⟩, hinv⟩ := pEvalOxRoot_sound hv (hvocab tags sqrts) hfold hr
+        have hpos := pSlackOk_pos hv hE hchk x hx
         rw [← hff x (hsub x hx) hact (hinv x hx)]; exact hpos
       · cases hchk
     · cases hchk
@@ -443,8 +335,8 @@ private theorem checkRestLeaf_sound
         have hne : mkNodes tags sqrts ≠ [] := by
           intro hemp; unfold pEvalOxRoot at hr; simp [mkLpCert, hemp, OxCompact.SymK2.pFuseNodesSymK2S] at hr
         obtain ⟨ff, fs, hfold, hff⟩ := heval tags sqrts hne
-        obtain ⟨⟨J, hEq, _⟩, hinv⟩ := pEvalOxRoot_sound hv (hvocab tags sqrts) hfold hr
-        have hpos := pCheckQuadCert_pos hv J hEq hchk x hx
+        obtain ⟨⟨hE⟩, hinv⟩ := pEvalOxRoot_sound hv (hvocab tags sqrts) hfold hr
+        have hpos := pCheckQuadCert_pos hv hE hchk x hx
         rw [← hff x (hsub x hx) hact (hinv x hx)]; exact hpos
       · cases hchk
     · cases hchk
@@ -457,8 +349,8 @@ private theorem checkRestLeaf_sound
         have hne : mkNodes tags sqrts ≠ [] := by
           intro hemp; unfold pEvalOxRoot at hr; simp [mkLpCert, hemp, OxCompact.SymK2.pFuseNodesSymK2S] at hr
         obtain ⟨ff, fs, hfold, hff⟩ := heval tags sqrts hne
-        obtain ⟨⟨J, hEq, _⟩, hinv⟩ := pEvalOxRoot_sound hv (hvocab tags sqrts) hfold hr
-        have hpos := pCheckDualChol_pos hv J hEq lam hchk x hx
+        obtain ⟨⟨hE⟩, hinv⟩ := pEvalOxRoot_sound hv (hvocab tags sqrts) hfold hr
+        have hpos := pCheckDualChol_pos hv hE lam hchk x hx
         rw [← hff x (hsub x hx) hact (hinv x hx)]; exact hpos
       · cases hchk
     · cases hchk
@@ -470,7 +362,7 @@ private theorem boxPinFace_mem_r {b : CBox6} {x : Fin 6 → ℝ} (hx : (tBox b).
       (Function.update x d (if toHi then (qrToQ (b.hi d) : ℝ) else (qrToQ (b.lo d) : ℝ))) := by
   intro i; unfold boxPinFace tBox
   by_cases h : i = d
-  · subst h; cases toHi <;> simp [Function.update_self, qrToQ]
+  · subst h; cases toHi <;> (simp only [Function.update_self, ↓reduceIte, Bool.false_eq_true]; exact ⟨le_rfl, le_rfl⟩)
   · simp only [if_neg h, Function.update_of_ne h]; exact hx i
 
 private theorem boxPinFace_sub_r {b : CBox6} (hv : boxValidB b.lo b.hi = true) (d : Fin 6) (toHi : Bool) :
@@ -646,9 +538,9 @@ theorem checkRestTree_sound_goal_ex
     simp only [Bool.and_eq_true] at hchk
     obtain ⟨⟨⟨hlo_c, hc_hi⟩, hchkL⟩, hchkR⟩ := hchk
     have hlo_cR : (qrToQ (cur.lo dim) : ℝ) ≤ (qrToQ cut : ℝ) := by
-      exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hlo_c)
+      exact_mod_cast (qrVal_le _ _).mp hlo_c
     have hc_hiR : (qrToQ cut : ℝ) ≤ (qrToQ (cur.hi dim) : ℝ) := by
-      exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hc_hi)
+      exact_mod_cast (qrVal_le _ _).mp hc_hi
     by_cases hle : x dim ≤ (qrToQ cut : ℝ)
     · have hsubL : ∀ y, (tBox (boxSplitLeft cur dim cut)).mem y → (tBox root).mem y := by
         intro y hy; apply hsub; intro i; have hyi := hy i
@@ -855,8 +747,8 @@ theorem checkRestTree_sound_goal_ex
                       have hne : mk tags sqrts ≠ [] := by
                         intro hemp; unfold pEvalOxRoot at hr; simp [mkLpCert, hemp, OxCompact.SymK2.pFuseNodesSymK2S] at hr
                       obtain ⟨ff, fs, hfold, hff⟩ := hev tags sqrts hne
-                      obtain ⟨⟨J, hEq, hwf⟩, hinv⟩ := pEvalOxRoot_sound hv (hvoc tags sqrts) hfold hr
-                      have hle := pCheckMonoDir_sound hv J hEq hwf dim toHi hmstep x hx
+                      obtain ⟨⟨hE⟩, hinv⟩ := pEvalOxRoot_sound hv (hvoc tags sqrts) hfold hr
+                      have hle := pCheckMonoDir_sound hv hE dim toHi hmstep x hx
                       set x' := Function.update x dim (if toHi then (qrToQ (cur.hi dim) : ℝ) else (qrToQ (cur.lo dim) : ℝ))
                       have hx' : (tBox (boxPinFace cur dim toHi)).mem x' := boxPinFace_mem_r hx dim toHi
                       obtain ⟨hsubP, hloP⟩ := boxPinFace_sub_r hv dim toHi
@@ -907,8 +799,8 @@ theorem checkRestTree_sound_goal_ex
                       have hne : mk tags sqrts ≠ [] := by
                         intro hemp; unfold pEvalOxRoot at hr; simp [mkLpCert, hemp, OxCompact.SymK2.pFuseNodesSymK2S] at hr
                       obtain ⟨ff, fs, hfold, hff⟩ := hev tags sqrts hne
-                      obtain ⟨⟨J, hEq, _⟩, hinv⟩ := pEvalOxRoot_sound hv (hvoc tags sqrts) hfold hr
-                      have hmin := pCheckConcave_sound hv J hEq dim hcstep x hx
+                      obtain ⟨⟨hE⟩, hinv⟩ := pEvalOxRoot_sound hv (hvoc tags sqrts) hfold hr
+                      have hmin := pCheckConcave_sound hv hE dim hcstep x hx
                       set xLo := Function.update x dim (qrToQ (cur.lo dim) : ℝ)
                       set xHi := Function.update x dim (qrToQ (cur.hi dim) : ℝ)
                       have hxLo : (tBox (boxPinFace cur dim false)).mem xLo := boxPinFace_mem_r hx dim false
@@ -1092,33 +984,33 @@ theorem fold_restDx4Block (acc : List ((Fin 6 → ℝ) → ℝ))
   have go : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (idx : Nat), idx < base →
       idxGetG (m ++ acc) idx = idxGetG acc idx := fun m idx hi => idxGetG_append m acc idx hi
   have s0 : evalOxFunI acc (mk2 3 x5 x3) = some n0 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [h5, h3, h0]
+    simp only [evalOxFunI, evalOxFun, mk2]; rw [h5, h3, h0]
   have s1 : evalOxFunI ([n0] ++ acc) (mk2 3 x2 x6) = some n1 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [go _ x2 hl2, h2, go _ x6 hl6, h6, h1']
+    simp only [evalOxFunI, evalOxFun, mk2]; rw [go _ x2 hl2, h2, go _ x6 hl6, h6, h1']
   have s2 : evalOxFunI ([n1, n0] ++ acc) (mk2 4 base (base + 1)) = some n2 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+    simp only [evalOxFunI, evalOxFun, mk2]
     rw [show base + 1 = acc.length + [n0].length from by simp [base], get_head_ox n1 [n0] acc,
         show base = acc.length + [].length from by simp [base], get_in_m_ox [n1] [] acc n0, h2']
   have s3 : evalOxFunI ([n2, n1, n0] ++ acc) (mk2 4 x1 c2Idx) = some n3 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [go _ x1 hl1, h1, go _ c2Idx hlc2, hc2, h3']
+    simp only [evalOxFunI, evalOxFun, mk2]; rw [go _ x1 hl1, h1, go _ c2Idx hlc2, hc2, h3']
   have s4 : evalOxFunI ([n3, n2, n1, n0] ++ acc) (mk2 3 sIdx (base + 3)) = some n4 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+    simp only [evalOxFunI, evalOxFun, mk2]
     rw [go _ sIdx hlS, hS, show base + 3 = acc.length + [n2, n1, n0].length from by simp [base],
         get_head_ox n3 _ acc, h4']
   have s5 : evalOxFunI ([n4, n3, n2, n1, n0] ++ acc) (mk2 4 x4 c3Idx) = some n5 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [go _ x4 hl4, h4, go _ c3Idx hlc3, hc3, h5']
+    simp only [evalOxFunI, evalOxFun, mk2]; rw [go _ x4 hl4, h4, go _ c3Idx hlc3, hc3, h5']
   have s6 : evalOxFunI ([n5, n4, n3, n2, n1, n0] ++ acc) (mk2 3 (base + 4) (base + 5)) = some n6 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+    simp only [evalOxFunI, evalOxFun, mk2]
     rw [show base + 4 = acc.length + [n3, n2, n1, n0].length from by simp [base],
         get_in_m_ox [n5] [n3, n2, n1, n0] acc n4,
         show base + 5 = acc.length + [n4, n3, n2, n1, n0].length from by simp [base],
         get_head_ox n5 _ acc, h6']
   have s7 : evalOxFunI ([n6, n5, n4, n3, n2, n1, n0] ++ acc) (mk2 4 x1 (base + 6)) = some n7 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+    simp only [evalOxFunI, evalOxFun, mk2]
     rw [go _ x1 hl1, h1, show base + 6 = acc.length + [n5, n4, n3, n2, n1, n0].length from by simp [base],
         get_head_ox n6 _ acc, h7']
   have s8 : evalOxFunI ([n7, n6, n5, n4, n3, n2, n1, n0] ++ acc) (mk2 2 (base + 2) (base + 7)) = some n8 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+    simp only [evalOxFunI, evalOxFun, mk2]
     rw [show base + 2 = acc.length + [n1, n0].length from by simp [base],
         get_in_m_ox [n7, n6, n5, n4, n3] [n1, n0] acc n2,
         show base + 7 = acc.length + [n6, n5, n4, n3, n2, n1, n0].length from by simp [base],
@@ -1164,14 +1056,14 @@ theorem fold_restDihFromDx4Block (acc : List ((Fin 6 → ℝ) → ℝ))
       [mk2 3 c0 dx4Idx, mk2 4 yEdge twoSD, mk2 5 (base + 1) 0, mk2 4 base (base + 2)] acc =
       some (coreOut ++ acc) := by
     have s0 : evalOxFunI acc (mk2 3 c0 dx4Idx) = some n0 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hc0, hDx, h0]
+      simp only [evalOxFunI, evalOxFun, mk2]; rw [hc0, hDx, h0]
     have s1 : evalOxFunI ([n0] ++ acc) (mk2 4 yEdge twoSD) = some n1 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [go _ yEdge hlY, hY, go _ twoSD hl2SD, h2SD, h1]
+      simp only [evalOxFunI, evalOxFun, mk2]; rw [go _ yEdge hlY, hY, go _ twoSD hl2SD, h2SD, h1]
     have s2 : evalOxFunI ([n1, n0] ++ acc) (mk2 5 (base + 1) 0) = some n2 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [show base + 1 = acc.length + [n0].length from by simp [base], get_head_ox n1 _ acc, h2]
     have s3 : evalOxFunI ([n2, n1, n0] ++ acc) (mk2 4 base (base + 2)) = some n3 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [show base + 2 = acc.length + [n1, n0].length from by simp [base], get_head_ox n2 _ acc,
           show base = acc.length + [].length from by simp [base], get_in_m_ox [n2, n1] [] acc n0, h3]
     exact fold_cons_eq s0 (fold_cons_eq s1 (fold_cons_eq s2 (fold_cons_eq s3 rfl)))
@@ -1186,9 +1078,9 @@ theorem fold_restDihFromDx4Block (acc : List ((Fin 6 → ℝ) → ℝ))
     obtain ⟨n4, h4⟩ := opaque_fn (fun x => Real.arctan (n3 x))
     obtain ⟨n5, h5⟩ := opaque_fn (fun x => Real.pi / 2 + n4 x)
     have s4 : evalOxFunI (coreOut ++ acc) (mk2 11 (base + 3) 0) = some n4 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [get_n3, h4]
+      simp only [evalOxFunI, evalOxFun, mk2]; rw [get_n3, h4]
     have s5 : evalOxFunI ((n4 :: coreOut) ++ acc) (mk2 2 pPi2 (base + 4)) = some n5 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [go _ pPi2 hlPi2, hPi2, show base + 4 = acc.length + coreOut.length from by simp [base, coreOut],
           get_head_ox n4 coreOut acc, h5]
     refine ⟨n5, n4 :: coreOut, fold_cons_eq s4 (fold_cons_eq s5 rfl), rfl, fun _ x _ => ?_⟩
@@ -1203,26 +1095,26 @@ theorem fold_restDihFromDx4Block (acc : List ((Fin 6 → ℝ) → ℝ))
       obtain ⟨n8, h8⟩ := opaque_fn (fun x => Real.arctan (n7 x))
       obtain ⟨n9, h9⟩ := opaque_fn (fun x => Real.pi / 4 + n8 x)
       have s4 : evalOxFunI (coreOut ++ acc) (mk2 2 (base + 3) c1) = some n4 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [get_n3, go _ c1 hlc1, hc1, h4]
+        simp only [evalOxFunI, evalOxFun, mk2]; rw [get_n3, go _ c1 hlc1, hc1, h4]
       have s5 : evalOxFunI ((n4 :: coreOut) ++ acc) (mk2 3 c1 (base + 3)) = some n5 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [go _ c1 hlc1, hc1, List.cons_append, idxGetG_cons_old _ _ _ (by simp [coreOut, base]), get_n3, h5]
       have s6 : evalOxFunI (([n5, n4] ++ coreOut) ++ acc) (mk2 5 (base + 5) 0) = some n6 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [show base + 5 = acc.length + (n4 :: coreOut).length from by simp [base, coreOut],
             get_head_ox n5 _ acc, h6]
       have s7 : evalOxFunI (([n6, n5, n4] ++ coreOut) ++ acc) (mk2 4 (base + 4) (base + 6)) = some n7 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [show base + 4 = acc.length + coreOut.length from by simp [base, coreOut],
             get_in_m_ox [n6, n5] coreOut acc n4,
             show base + 6 = acc.length + ([n5, n4] ++ coreOut).length from by simp [base, coreOut],
             get_head_ox n6 _ acc, h7]
       have s8 : evalOxFunI (([n7, n6, n5, n4] ++ coreOut) ++ acc) (mk2 11 (base + 7) 0) = some n8 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [show base + 7 = acc.length + ([n6, n5, n4] ++ coreOut).length from by simp [base, coreOut],
             get_head_ox n7 _ acc, h8]
       have s9 : evalOxFunI (([n8, n7, n6, n5, n4] ++ coreOut) ++ acc) (mk2 2 pPi4 (base + 8)) = some n9 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [go _ pPi4 hlPi4, hPi4,
             show base + 8 = acc.length + ([n7, n6, n5, n4] ++ coreOut).length from by simp [base, coreOut],
             get_head_ox n8 _ acc, h9]
@@ -1247,30 +1139,30 @@ theorem fold_restDihFromDx4Block (acc : List ((Fin 6 → ℝ) → ℝ))
       obtain ⟨n9, h9⟩ := opaque_fn (fun _ : Fin 6 → ℝ => Real.pi / 2 + Real.pi / 4)
       obtain ⟨n10, h10⟩ := opaque_fn (fun x => n9 x + n8 x)
       have s4 : evalOxFunI (coreOut ++ acc) (mk2 3 (base + 3) c1) = some n4 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [get_n3, go _ c1 hlc1, hc1, h4]
+        simp only [evalOxFunI, evalOxFun, mk2]; rw [get_n3, go _ c1 hlc1, hc1, h4]
       have s5 : evalOxFunI ((n4 :: coreOut) ++ acc) (mk2 2 (base + 3) c1) = some n5 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [List.cons_append, idxGetG_cons_old _ _ _ (by simp [coreOut, base]), get_n3,
             ← List.cons_append, go _ c1 hlc1, hc1, h5]
       have s6 : evalOxFunI (([n5, n4] ++ coreOut) ++ acc) (mk2 5 (base + 5) 0) = some n6 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [show base + 5 = acc.length + (n4 :: coreOut).length from by simp [base, coreOut],
             get_head_ox n5 _ acc, h6]
       have s7 : evalOxFunI (([n6, n5, n4] ++ coreOut) ++ acc) (mk2 4 (base + 4) (base + 6)) = some n7 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [show base + 4 = acc.length + coreOut.length from by simp [base, coreOut],
             get_in_m_ox [n6, n5] coreOut acc n4,
             show base + 6 = acc.length + ([n5, n4] ++ coreOut).length from by simp [base, coreOut],
             get_head_ox n6 _ acc, h7]
       have s8 : evalOxFunI (([n7, n6, n5, n4] ++ coreOut) ++ acc) (mk2 11 (base + 7) 0) = some n8 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [show base + 7 = acc.length + ([n6, n5, n4] ++ coreOut).length from by simp [base, coreOut],
             get_head_ox n7 _ acc, h8]
       have s9 : evalOxFunI (([n8, n7, n6, n5, n4] ++ coreOut) ++ acc) (mk2 2 pPi2 pPi4) = some n9 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [go _ pPi2 hlPi2, hPi2, go _ pPi4 hlPi4, hPi4, h9]
       have s10 : evalOxFunI (([n9, n8, n7, n6, n5, n4] ++ coreOut) ++ acc) (mk2 2 (base + 9) (base + 8)) = some n10 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [show base + 9 = acc.length + ([n8, n7, n6, n5, n4] ++ coreOut).length from by simp [base, coreOut],
             get_head_ox n9 _ acc,
             show base + 8 = acc.length + ([n7, n6, n5, n4] ++ coreOut).length from by simp [base, coreOut],
@@ -1308,20 +1200,20 @@ theorem fold_restUpsBlock (acc : List ((Fin 6 → ℝ) → ℝ))
   have go : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (idx : Nat), idx < base →
       idxGetG (m ++ acc) idx = idxGetG acc idx := fun m idx hi => idxGetG_append m acc idx hi
   have s0 : evalOxFunI acc (mk2 2 xa xb) = some n0 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [ha, hb, h0]
+    simp only [evalOxFunI, evalOxFun, mk2]; rw [ha, hb, h0]
   have s1 : evalOxFunI ([n0] ++ acc) (mk2 3 base xc) = some n1 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+    simp only [evalOxFunI, evalOxFun, mk2]
     rw [show base = acc.length + [].length from by simp [base], get_head_ox n0 [] acc, go _ xc hlc, hc, h1]
   have s2 : evalOxFunI ([n1, n0] ++ acc) (mk2 4 xa xb) = some n2 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [go _ xa hla, ha, go _ xb hlb, hb, h2]
+    simp only [evalOxFunI, evalOxFun, mk2]; rw [go _ xa hla, ha, go _ xb hlb, hb, h2]
   have s3 : evalOxFunI ([n2, n1, n0] ++ acc) (mk2 4 (base + 2) c4) = some n3 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+    simp only [evalOxFunI, evalOxFun, mk2]
     rw [show base + 2 = acc.length + [n1, n0].length from by simp [base], get_head_ox n2 _ acc, go _ c4 hl4, hc4, h3]
   have s4 : evalOxFunI ([n3, n2, n1, n0] ++ acc) (mk2 4 (base + 1) (base + 1)) = some n4 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+    simp only [evalOxFunI, evalOxFun, mk2]
     rw [show base + 1 = acc.length + [n0].length from by simp [base], get_in_m_ox [n3, n2] [n0] acc n1, h4]
   have s5 : evalOxFunI ([n4, n3, n2, n1, n0] ++ acc) (mk2 3 (base + 3) (base + 4)) = some n5 := by
-    simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+    simp only [evalOxFunI, evalOxFun, mk2]
     rw [show base + 3 = acc.length + [n2, n1, n0].length from by simp [base], get_in_m_ox [n4] [n2, n1, n0] acc n3,
         show base + 4 = acc.length + [n3, n2, n1, n0].length from by simp [base], get_head_ox n4 _ acc, h5]
   refine ⟨n5, [n4, n3, n2, n1, n0],
@@ -1372,10 +1264,10 @@ theorem fold_mkCosDihCmpNodes (cCos : OxI.QR) (greater : Bool) (sqrts : List OxI
        mk2 4 0 0, mk2 4 1 1, mk2 4 2 2, mk2 4 3 3, mk2 4 4 4, mk2 4 5 5,
        mkc ⟨2, 0⟩, mkc ⟨3, 0⟩, mkc ⟨4, 0⟩,
        mk2 2 6 7, mk2 2 15 8, mk2 2 9 10, mk2 2 17 11, mk2 2 16 18] [] = some acc0 := by
-    have c2 : ((tQR ⟨2, 0⟩).toQ : ℝ) = 2 := by unfold tQR QR.toQ; norm_num
-    have c3 : ((tQR ⟨3, 0⟩).toQ : ℝ) = 3 := by unfold tQR QR.toQ; norm_num
-    have c4 : ((tQR ⟨4, 0⟩).toQ : ℝ) = 4 := by unfold tQR QR.toQ; norm_num
-    simp only [FoldI, evalOxFunI, evalOxFun, tNNode, mk2, mkc, idxGetG, nthOptG, List.length_cons,
+    have c2 : (qrToQ ⟨2, 0⟩ : ℝ) = 2 := by simp only [qrToQ_def]; norm_num
+    have c3 : (qrToQ ⟨3, 0⟩ : ℝ) = 3 := by simp only [qrToQ_def]; norm_num
+    have c4 : (qrToQ ⟨4, 0⟩ : ℝ) = 4 := by simp only [qrToQ_def]; norm_num
+    simp only [FoldI, evalOxFunI, evalOxFun, mk2, mkc, idxGetG, nthOptG, List.length_cons,
       List.length_nil, c2, c3, c4, x_f, y_f, h15, h16, h17, h18, h19, acc0]
     rfl
   have hlen0 : acc0.length = 20 := rfl
@@ -1429,23 +1321,23 @@ theorem fold_mkCosDihCmpNodes (cCos : OxI.QR) (greater : Bool) (sqrts : List OxI
     have go3 : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (idx : Nat), idx < 41 →
         idxGetG (m ++ acc3) idx = idxGetG acc3 idx := fun m idx hi => idxGetG_append m acc3 idx (by omega)
     have s41 : evalOxFunI acc3 (mk2 4 34 40) = some n41 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget34, hget40, h41]
+      simp only [evalOxFunI, evalOxFun, mk2]; rw [hget34, hget40, h41]
     have s42 : evalOxFunI ([n41] ++ acc3) (mks 41 s.1 s.2.1 s.2.2.1 s.2.2.2) = some n42 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mks]
+      simp only [evalOxFunI, evalOxFun, mks]
       rw [show (41 : Nat) = acc3.length + [].length from by simp [hlen3], get_head_ox n41 [] acc3, h42]
     have s43 : evalOxFunI ([n42, n41] ++ acc3) (mkc cCos) = some n43 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mkc, qrToQ, h43]
+      simp only [evalOxFunI, evalOxFun, mkc, qrToQ_def, h43]
     have s44 : evalOxFunI ([n43, n42, n41] ++ acc3) (mk2 4 43 42) = some n44 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [show (43 : Nat) = acc3.length + [n42, n41].length from by simp [hlen3], get_head_ox n43 _ acc3,
           show (42 : Nat) = acc3.length + [n41].length from by simp [hlen3], get_in_m_ox [n43] [n41] acc3 n42, h44]
     have s45 : evalOxFunI ([n44, n43, n42, n41] ++ acc3)
         (if greater then mk2 3 44 28 else mk2 3 28 44) = some n45 := by
       cases greater
-      · simp only [Bool.false_eq_true, ↓reduceIte, evalOxFunI, evalOxFun, tNNode, mk2]
+      · simp only [Bool.false_eq_true, ↓reduceIte, evalOxFunI, evalOxFun, mk2]
         rw [go3 _ 28 (by omega), hget28, show (44 : Nat) = acc3.length + [n43, n42, n41].length from by simp [hlen3],
             get_head_ox n44 _ acc3, h45]; simp
-      · simp only [↓reduceIte, evalOxFunI, evalOxFun, tNNode, mk2]
+      · simp only [↓reduceIte, evalOxFunI, evalOxFun, mk2]
         rw [show (44 : Nat) = acc3.length + [n43, n42, n41].length from by simp [hlen3], get_head_ox n44 _ acc3,
             go3 _ 28 (by omega), hget28, h45]; simp
     exact fold_cons_eq s41 (fold_cons_eq s42 (fold_cons_eq s43 (fold_cons_eq s44 (fold_cons_eq s45 rfl))))
@@ -1471,7 +1363,7 @@ theorem dihY_lt_of_cosDihCmp_pos {c cCos : ℝ} {x : Fin 6 → ℝ}
   set su := Real.sqrt (upsX x0 x1 x5 * upsX x0 x2 x4)
   have hsu_pos : 0 < su := Real.sqrt_pos.mpr (mul_pos hu1 hu2)
   have hcos_dih : Real.cos (dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)) = dx4 / su := by
-    have hdih := Kepler.Text.OxAtanBridge.dihY_eq_atn hy0 hdel
+    have hdih := Kepler.Nli.Engines.OxCompact.dihY_eq_atn hy0 hdel
     set den := Real.sqrt (4 * x0 * deltaX x0 x1 x2 x3 x4 x5)
     have hden_pos : 0 < den := Real.sqrt_pos.mpr (mul_pos (by positivity) hdel)
     have hid : 4 * x0 * deltaX x0 x1 x2 x3 x4 x5 + dx4 ^ 2 = upsX x0 x1 x5 * upsX x0 x2 x4 := by
@@ -1486,7 +1378,7 @@ theorem dihY_lt_of_cosDihCmp_pos {c cCos : ℝ} {x : Fin 6 → ℝ}
     dsimp only [dx4, x0, x1, x2, x3, x4, x5]; simp only [sq]
   have hdih_rng : 0 ≤ dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) ∧
       dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) ≤ Real.pi := by
-    rw [Kepler.Text.OxAtanBridge.dihY_eq_atn hy0 hdel]
+    rw [Kepler.Nli.Engines.OxCompact.dihY_eq_atn hy0 hdel]
     have h1 := Real.neg_pi_div_two_lt_arctan (-(dx4) * (Real.sqrt (4 * x0 * deltaX x0 x1 x2 x3 x4 x5))⁻¹)
     have h2 := Real.arctan_lt_pi_div_two (-(dx4) * (Real.sqrt (4 * x0 * deltaX x0 x1 x2 x3 x4 x5))⁻¹)
     exact ⟨by linarith, by linarith⟩
@@ -1514,7 +1406,7 @@ theorem dihY_gt_of_cosDihCmp_pos {c cCos : ℝ} {x : Fin 6 → ℝ}
   set su := Real.sqrt (upsX x0 x1 x5 * upsX x0 x2 x4)
   have hsu_pos : 0 < su := Real.sqrt_pos.mpr (mul_pos hu1 hu2)
   have hcos_dih : Real.cos (dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)) = dx4 / su := by
-    have hdih := Kepler.Text.OxAtanBridge.dihY_eq_atn hy0 hdel
+    have hdih := Kepler.Nli.Engines.OxCompact.dihY_eq_atn hy0 hdel
     set den := Real.sqrt (4 * x0 * deltaX x0 x1 x2 x3 x4 x5)
     have hden_pos : 0 < den := Real.sqrt_pos.mpr (mul_pos (by positivity) hdel)
     have hid : 4 * x0 * deltaX x0 x1 x2 x3 x4 x5 + dx4 ^ 2 = upsX x0 x1 x5 * upsX x0 x2 x4 := by
@@ -1529,7 +1421,7 @@ theorem dihY_gt_of_cosDihCmp_pos {c cCos : ℝ} {x : Fin 6 → ℝ}
     dsimp only [dx4, x0, x1, x2, x3, x4, x5]; simp only [sq]
   have hdih_rng : 0 ≤ dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) ∧
       dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) ≤ Real.pi := by
-    rw [Kepler.Text.OxAtanBridge.dihY_eq_atn hy0 hdel]
+    rw [Kepler.Nli.Engines.OxCompact.dihY_eq_atn hy0 hdel]
     have h1 := Real.neg_pi_div_two_lt_arctan (-(dx4) * (Real.sqrt (4 * x0 * deltaX x0 x1 x2 x3 x4 x5))⁻¹)
     have h2 := Real.arctan_lt_pi_div_two (-(dx4) * (Real.sqrt (4 * x0 * deltaX x0 x1 x2 x3 x4 x5))⁻¹)
     exact ⟨by linarith, by linarith⟩

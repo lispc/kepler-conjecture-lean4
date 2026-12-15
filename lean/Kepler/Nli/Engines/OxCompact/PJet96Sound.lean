@@ -896,16 +896,26 @@ def InBox {n : Nat} (c wR : Fin n → ℝ) (x : Fin n → ℝ) : Prop :=
 theorem inBox_center {n : Nat} {c wR : Fin n → ℝ} (hw : ∀ i, 0 ≤ wR i) : InBox c wR c := by
   intro i; simp [hw i]
 
+theorem inBox_seg2 {n : Nat} {c wR a b : Fin n → ℝ} (ha : InBox c wR a) (hb : InBox c wR b)
+    {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+    InBox c wR (fun k => a k + t * (b k - a k)) := by
+  intro k
+  have h1 : (a k + t * (b k - a k)) - c k = (1 - t) * (a k - c k) + t * (b k - c k) := by ring
+  rw [h1]
+  have h2 := abs_add_le ((1 - t) * (a k - c k)) (t * (b k - c k))
+  have h1mt : |1 - t| = 1 - t := abs_of_nonneg (by linarith [ht.2])
+  have ht1 : |t| = t := abs_of_nonneg ht.1
+  rw [abs_mul, abs_mul, h1mt, ht1] at h2
+  have h3 : (1 - t) * |a k - c k| ≤ (1 - t) * wR k := mul_le_mul_of_nonneg_left (ha k) (by linarith [ht.2])
+  have h4 : t * |b k - c k| ≤ t * wR k := mul_le_mul_of_nonneg_left (hb k) ht.1
+  linarith
+
 theorem inBox_seg {n : Nat} {c wR x : Fin n → ℝ} (hx : InBox c wR x)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
-    InBox c wR (fun k => c k + t * (x k - c k)) := by
-  intro k
-  have h1 : (c k + t * (x k - c k)) - c k = t * (x k - c k) := by ring
-  rw [h1, abs_mul, abs_of_nonneg ht.1]
-  have h2 : t * |x k - c k| ≤ 1 * |x k - c k| := mul_le_mul_of_nonneg_right ht.2 (abs_nonneg _)
-  linarith [hx k]
+    InBox c wR (fun k => c k + t * (x k - c k)) :=
+  inBox_seg2 (fun i => by simp; exact le_trans (abs_nonneg _) (hx i)) hx ht
 
-/-- Second-order `2^-96` jet enclosure along every radial segment from `c` in `InBox c wR`. -/
+/-- Second-order `2^-96` jet enclosure along every affine line segment in `InBox c wR`. -/
 structure JetEncl96 {n : Nat} (c wR : Fin n → ℝ) (f : (Fin n → ℝ) → ℝ) (X : PJet n) : Type where
   g : (Fin n → ℝ) → Fin n → ℝ
   h : (Fin n → ℝ) → Fin n → Fin n → ℝ
@@ -913,12 +923,12 @@ structure JetEncl96 {n : Nat} (c wR : Fin n → ℝ) (f : (Fin n → ℝ) → �
   hgc : ∀ i, pqiMem (X.g i) (g c i)
   hh : ∀ x, InBox c wR x → ∀ i j, pqiMem (X.eL i j) (h x i j)
   hsym : ∀ x, InBox c wR x → ∀ i j, h x i j = h x j i
-  hd1 : ∀ x, InBox c wR x → ∀ t ∈ Set.Icc (0 : ℝ) 1,
-    HasDerivAt (fun s => f (fun k => c k + s * (x k - c k)))
-      (∑ i, g (fun k => c k + t * (x k - c k)) i * (x i - c i)) t
-  hd2 : ∀ x, InBox c wR x → ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ i,
-    HasDerivAt (fun s => g (fun k => c k + s * (x k - c k)) i)
-      (∑ j, h (fun k => c k + t * (x k - c k)) i j * (x j - c j)) t
+  hd1 : ∀ a b, InBox c wR a → InBox c wR b → ∀ t ∈ Set.Icc (0 : ℝ) 1,
+    HasDerivAt (fun s => f (fun k => a k + s * (b k - a k)))
+      (∑ i, g (fun k => a k + t * (b k - a k)) i * (b i - a i)) t
+  hd2 : ∀ a b, InBox c wR a → InBox c wR b → ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ i,
+    HasDerivAt (fun s => g (fun k => a k + s * (b k - a k)) i)
+      (∑ j, h (fun k => a k + t * (b k - a k)) i j * (b j - a j)) t
 
 -- Sum-over-`List.finRange` foldl helpers for `pSum2`, `pErr`, `pPB`
 private theorem foldl_add_pintR {α : Type} (l : List α) (f : α → PInt) (init : PInt) :
@@ -953,7 +963,8 @@ theorem pPB_mem {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
     pqiMem (pPB wp X i) (hE.g x i) := by
   let φ : ℝ → ℝ := fun s => hE.g (fun k => c k + s * (x k - c k)) i
   let φ' : ℝ → ℝ := fun s => ∑ j : Fin n, hE.h (fun k => c k + s * (x k - c k)) i j * (x j - c j)
-  have hderiv : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt φ (φ' t) t := fun t ht => hE.hd2 x hx t ht i
+  have hderiv : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt φ (φ' t) t := fun t ht =>
+    hE.hd2 c x (inBox_center hw0) hx t ht i
   have hcont : ContinuousOn φ (Set.Icc 0 1) := fun t ht => (hderiv t ht).continuousAt.continuousWithinAt
   obtain ⟨ξ, hξ_mem, hslope⟩ := exists_hasDerivAt_eq_slope φ φ' (by norm_num : (0 : ℝ) < 1)
     hcont (fun t ht => hderiv t ⟨le_of_lt ht.1, le_of_lt ht.2⟩)
@@ -999,6 +1010,36 @@ private theorem taylor2_unit {φ φ' φ'' : ℝ → ℝ}
   have hR : 2 * R - φ'' ξ = 0 := (mul_eq_zero.mp h0).resolve_left h1mξ
   exact ⟨ξ, hξ, by linarith⟩
 
+/-- Exact 2nd-order Taylor identity at any point `x ∈ InBox c wR` for `JetEncl96`. -/
+theorem taylor2_exact {n : Nat} {c wR : Fin n → ℝ}
+    {f : (Fin n → ℝ) → ℝ} {X : PJet n} (hE : JetEncl96 c wR f X)
+    {x : Fin n → ℝ} (hx : InBox c wR x) :
+    ∃ ξ, InBox c wR ξ ∧
+      f x = f c + (∑ i : Fin n, (x i - c i) * hE.g c i) +
+        (1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n, (x i - c i) * (x j - c j) * hE.h ξ i j := by
+  have hc : InBox c wR c := fun i => by simp; exact le_trans (abs_nonneg _) (hx i)
+  let φ : ℝ → ℝ := fun s => f (fun k => c k + s * (x k - c k))
+  let φ' : ℝ → ℝ := fun s => ∑ i : Fin n, hE.g (fun k => c k + s * (x k - c k)) i * (x i - c i)
+  let φ'' : ℝ → ℝ := fun s => ∑ i : Fin n, (∑ j : Fin n, hE.h (fun k => c k + s * (x k - c k)) i j * (x j - c j)) * (x i - c i)
+  have hd1 : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt φ (φ' t) t := hE.hd1 c x hc hx
+  have hd2 : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt φ' (φ'' t) t := fun t ht =>
+    HasDerivAt.fun_sum fun i _ => (hE.hd2 c x hc hx t ht i).mul_const (x i - c i)
+  obtain ⟨ξ, hξ, htay⟩ := taylor2_unit hd1 hd2
+  have hφ0 : φ 0 = f c := by simp [φ]
+  have hφ1 : φ 1 = f x := by simp [φ]
+  have hφ'0 : φ' 0 = ∑ i : Fin n, hE.g c i * (x i - c i) := by simp [φ']
+  refine ⟨fun k => c k + ξ * (x k - c k), inBox_seg hx ⟨le_of_lt hξ.1, le_of_lt hξ.2⟩, ?_⟩
+  rw [hφ1, hφ0, hφ'0] at htay
+  have hlin : (∑ i : Fin n, hE.g c i * (x i - c i)) = ∑ i : Fin n, (x i - c i) * hE.g c i :=
+    Finset.sum_congr rfl fun i _ => by ring
+  have hquad : φ'' ξ = ∑ i : Fin n, ∑ j : Fin n, (x i - c i) * (x j - c j) * hE.h (fun k => c k + ξ * (x k - c k)) i j := by
+    dsimp only [φ'']
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun j _ => by ring
+  rw [hlin, hquad] at htay
+  exact htay
+
 theorem pInfl_bound {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
     (hw0 : ∀ i, 0 ≤ wR i) (hwp : ∀ i, wR i ≤ pintR (wp i))
     {f : (Fin n → ℝ) → ℝ} {X : PJet n} (hE : JetEncl96 c wR f X)
@@ -1007,9 +1048,9 @@ theorem pInfl_bound {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
   let φ : ℝ → ℝ := fun s => f (fun k => c k + s * (x k - c k))
   let φ' : ℝ → ℝ := fun s => ∑ i : Fin n, hE.g (fun k => c k + s * (x k - c k)) i * (x i - c i)
   let φ'' : ℝ → ℝ := fun s => ∑ i : Fin n, (∑ j : Fin n, hE.h (fun k => c k + s * (x k - c k)) i j * (x j - c j)) * (x i - c i)
-  have hd1 : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt φ (φ' t) t := hE.hd1 x hx
+  have hd1 : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt φ (φ' t) t := hE.hd1 c x (inBox_center hw0) hx
   have hd2 : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt φ' (φ'' t) t := fun t ht =>
-    HasDerivAt.fun_sum fun i _ => (hE.hd2 x hx t ht i).mul_const (x i - c i)
+    HasDerivAt.fun_sum fun i _ => (hE.hd2 c x (inBox_center hw0) hx t ht i).mul_const (x i - c i)
   obtain ⟨ξ, hξ, htay⟩ := taylor2_unit hd1 hd2
   have hφ0 : φ 0 = f c := by simp [φ]
   have hφ1 : φ 1 = f x := by simp [φ]
@@ -1070,8 +1111,8 @@ noncomputable def jetEncl_const {n : Nat} {c wR : Fin n → ℝ} {v : ℝ} {X : 
     hgc := hg
     hh := fun _ _ i j => he i j
     hsym := fun _ _ _ _ => rfl
-    hd1 := fun _ _ t _ => by simpa using hasDerivAt_const t v
-    hd2 := fun _ _ t _ _ => by simpa using hasDerivAt_const t (0 : ℝ) }
+    hd1 := fun _ _ _ _ t _ => by simpa using hasDerivAt_const t v
+    hd2 := fun _ _ _ _ t _ _ => by simpa using hasDerivAt_const t (0 : ℝ) }
 
 noncomputable def jetEncl_dRat {n : Nat} {c wR : Fin n → ℝ} (q : QR) :
     JetEncl96 c wR (fun _ => (qrVal q : ℝ)) (packJet (dRat (n := n) q)) := by
@@ -1103,12 +1144,12 @@ noncomputable def jetEncl_coord {n : Nat} {c wR : Fin n → ℝ} (cq : QR) (a : 
           simp [hi, hne, h0]
       hh := fun _ _ i j => by unfold PJet.eL; split_ifs <;> exact h0
       hsym := fun _ _ _ _ => rfl
-      hd1 := fun x _ t _ => by
-        have hsum : (∑ i : Fin n, (if i = a then (1 : ℝ) else 0) * (x i - c i)) = x a - c a := by
+      hd1 := fun p q _ _ t _ => by
+        have hsum : (∑ i : Fin n, (if i = a then (1 : ℝ) else 0) * (q i - p i)) = q a - p a := by
           simp
         rw [hsum]
-        simpa using ((hasDerivAt_id t).mul_const (x a - c a)).const_add (c a)
-      hd2 := fun _ _ t _ i => by simpa using hasDerivAt_const t (if i = a then (1 : ℝ) else 0) }
+        simpa using ((hasDerivAt_id t).mul_const (q a - p a)).const_add (p a)
+      hd2 := fun _ _ _ _ t _ i => by simpa using hasDerivAt_const t (if i = a then (1 : ℝ) else 0) }
 
 noncomputable def jetEncl_add {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
     (hA : JetEncl96 c wR fA A) (hB : JetEncl96 c wR fB B) :
@@ -1121,11 +1162,11 @@ noncomputable def jetEncl_add {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n �
       have ha := hA.hh x hx i j; have hb := hB.hh x hx i j
       unfold PJet.eL at ha hb ⊢; unfold pAddJet; split_ifs at ha hb ⊢ <;> exact pqiMem_add ha hb
     hsym := fun x hx i j => by rw [hA.hsym x hx i j, hB.hsym x hx i j]
-    hd1 := fun x hx t ht => by
-      have h := (hA.hd1 x hx t ht).add (hB.hd1 x hx t ht)
+    hd1 := fun a b ha hb t ht => by
+      have h := (hA.hd1 a b ha hb t ht).add (hB.hd1 a b ha hb t ht)
       exact h.congr_deriv (by simp only [← Finset.sum_add_distrib, add_mul])
-    hd2 := fun x hx t ht i => by
-      have h := (hA.hd2 x hx t ht i).add (hB.hd2 x hx t ht i)
+    hd2 := fun a b ha hb t ht i => by
+      have h := (hA.hd2 a b ha hb t ht i).add (hB.hd2 a b ha hb t ht i)
       exact h.congr_deriv (by simp only [← Finset.sum_add_distrib, add_mul]) }
 
 noncomputable def jetEncl_sub {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
@@ -1139,11 +1180,11 @@ noncomputable def jetEncl_sub {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n �
       have ha := hA.hh x hx i j; have hb := hB.hh x hx i j
       unfold PJet.eL at ha hb ⊢; unfold pSubJet; split_ifs at ha hb ⊢ <;> exact pqiMem_sub ha hb
     hsym := fun x hx i j => by rw [hA.hsym x hx i j, hB.hsym x hx i j]
-    hd1 := fun x hx t ht => by
-      have h := (hA.hd1 x hx t ht).sub (hB.hd1 x hx t ht)
+    hd1 := fun a b ha hb t ht => by
+      have h := (hA.hd1 a b ha hb t ht).sub (hB.hd1 a b ha hb t ht)
       exact h.congr_deriv (by simp only [← Finset.sum_sub_distrib, sub_mul])
-    hd2 := fun x hx t ht i => by
-      have h := (hA.hd2 x hx t ht i).sub (hB.hd2 x hx t ht i)
+    hd2 := fun a b ha hb t ht i => by
+      have h := (hA.hd2 a b ha hb t ht i).sub (hB.hd2 a b ha hb t ht i)
       exact h.congr_deriv (by simp only [← Finset.sum_sub_distrib, sub_mul]) }
 
 private theorem const_of_pjConstB {n : Nat} {c wR : Fin n → ℝ} {f : (Fin n → ℝ) → ℝ} {X : PJet n}
@@ -1163,9 +1204,10 @@ private theorem const_of_pjConstB {n : Nat} {c wR : Fin n → ℝ} {f : (Fin n �
     exact pqiMem_eq_zero_of_pqiZeroB hz (hE.hh x hx i j)
   have hg_all : ∀ x, InBox c wR x → ∀ i, hE.g x i = 0 := by
     intro x hx i
+    have hc : InBox c wR c := fun k => by simp; exact le_trans (abs_nonneg _) (hx k)
     let φ : ℝ → ℝ := fun s => hE.g (fun k => c k + s * (x k - c k)) i
     have hd : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt φ 0 t := fun t ht => by
-      have h := hE.hd2 x hx t ht i
+      have h := hE.hd2 c x hc hx t ht i
       have hz : (∑ j : Fin n, hE.h (fun k => c k + t * (x k - c k)) i j * (x j - c j)) = 0 :=
         Finset.sum_eq_zero fun j _ => by rw [hh0 _ (inBox_seg hx ht) i j, zero_mul]
       rwa [hz] at h
@@ -1177,9 +1219,10 @@ private theorem const_of_pjConstB {n : Nat} {c wR : Fin n → ℝ} {f : (Fin n �
     rw [h1, h0] at hslope; linarith
   have hf_all : ∀ x, InBox c wR x → f x = f c := by
     intro x hx
+    have hc : InBox c wR c := fun k => by simp; exact le_trans (abs_nonneg _) (hx k)
     let φ : ℝ → ℝ := fun s => f (fun k => c k + s * (x k - c k))
     have hd : ∀ t ∈ Set.Icc (0 : ℝ) 1, HasDerivAt φ 0 t := fun t ht => by
-      have h := hE.hd1 x hx t ht
+      have h := hE.hd1 c x hc hx t ht
       have hz : (∑ i : Fin n, hE.g (fun k => c k + t * (x k - c k)) i * (x i - c i)) = 0 :=
         Finset.sum_eq_zero fun i _ => by rw [hg_all _ (inBox_seg hx ht) i, zero_mul]
       rwa [hz] at h
@@ -1212,16 +1255,16 @@ noncomputable def jetEncl_mulK {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n 
           rw [if_pos hij]
           exact pqiMem_pMulS hB.hval ha
       hsym := fun x hx i j => by rw [hA.hsym x hx i j]
-      hd1 := fun x hx t ht => by
-        have hseg := inBox_seg hx ht
-        have h := (hA.hd1 x hx t ht).mul (hB.hd1 x hx t ht)
+      hd1 := fun a b ha hb t ht => by
+        have hseg := inBox_seg2 ha hb ht
+        have h := (hA.hd1 a b ha hb t ht).mul (hB.hd1 a b ha hb t ht)
         refine h.congr_deriv ?_
-        have hzB : (∑ i : Fin n, hB.g (fun k => c k + t * (x k - c k)) i * (x i - c i)) = 0 :=
+        have hzB : (∑ i : Fin n, hB.g (fun k => a k + t * (b k - a k)) i * (b i - a i)) = 0 :=
           Finset.sum_eq_zero fun i _ => by rw [hBg _ hseg i, zero_mul]
         rw [hzB, mul_zero, add_zero, hBf _ hseg, Finset.sum_mul]
         refine Finset.sum_congr rfl fun i _ => by ring
-      hd2 := fun x hx t ht i => by
-        have h := (hA.hd2 x hx t ht i).const_mul (fB c)
+      hd2 := fun a b ha hb t ht i => by
+        have h := (hA.hd2 a b ha hb t ht i).const_mul (fB c)
         exact h.congr_deriv (by rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => by ring) }
 
 noncomputable def jetEncl_mulS {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
@@ -1255,14 +1298,14 @@ noncomputable def jetEncl_mulS {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → 
           (pqiMem_add (pqiMem_pMulS hVB hAe) (pqiMem_pMulS hPAj hPBi))
         convert hstep using 1; ring
     hsym := fun x hx i j => by rw [hA.hsym x hx i j, hB.hsym x hx i j]; ring
-    hd1 := fun x hx t ht => by
-      have h := (hA.hd1 x hx t ht).mul (hB.hd1 x hx t ht)
+    hd1 := fun a b ha hb t ht => by
+      have h := (hA.hd1 a b ha hb t ht).mul (hB.hd1 a b ha hb t ht)
       refine h.congr_deriv ?_
       rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun i _ => by ring
-    hd2 := fun x hx t ht i => by
-      have h1 := (hA.hd1 x hx t ht).mul (hB.hd2 x hx t ht i)
-      have h2 := (hB.hd1 x hx t ht).mul (hA.hd2 x hx t ht i)
+    hd2 := fun a b ha hb t ht i => by
+      have h1 := (hA.hd1 a b ha hb t ht).mul (hB.hd2 a b ha hb t ht i)
+      have h2 := (hB.hd1 a b ha hb t ht).mul (hA.hd2 a b ha hb t ht i)
       refine (h1.add h2).congr_deriv ?_
       rw [Finset.sum_mul, Finset.mul_sum, Finset.sum_mul, Finset.mul_sum,
           ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
@@ -1286,16 +1329,16 @@ noncomputable def jetEncl_comp_unary {n : Nat} {c wR : Fin n → ℝ}
     hgc := hg
     hh := he
     hsym := fun x hx i j => by rw [hA.hsym x hx i j]; ring
-    hd1 := fun x hx t ht => by
-      have hseg := inBox_seg hx ht
-      have h := (hdψ _ hseg).comp t (hA.hd1 x hx t ht)
+    hd1 := fun a b ha hb t ht => by
+      have hseg := inBox_seg2 ha hb ht
+      have h := (hdψ _ hseg).comp t (hA.hd1 a b ha hb t ht)
       refine h.congr_deriv ?_
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => by ring
-    hd2 := fun x hx t ht i => by
-      have hseg := inBox_seg hx ht
-      have h1 := (hdψ' _ hseg).comp t (hA.hd1 x hx t ht)
-      have h2 := h1.mul (hA.hd2 x hx t ht i)
+    hd2 := fun a b ha hb t ht i => by
+      have hseg := inBox_seg2 ha hb ht
+      have h1 := (hdψ' _ hseg).comp t (hA.hd1 a b ha hb t ht)
+      have h2 := h1.mul (hA.hd2 a b ha hb t ht i)
       refine h2.congr_deriv ?_
       dsimp only [Function.comp_apply]
       rw [Finset.mul_sum, Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]

@@ -20,11 +20,8 @@ import Kepler.Nli.Engines.RestCompact.CoreSound
 namespace Kepler.Nli.Engines.RestCompact
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond
-open Kepler.Text.TaylorSecond.NLI6
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
-open Kepler.OxIslandBridge
-open Kepler.Nli.Engines.OxCompact (qrToQ FoldI evalOxFun evalOxFunI gchi0R gchi1R
+open OxI (idxGetG nthOptG)
+open Kepler.Nli.Engines.OxCompact (qrToQ qrToQ_def FoldI evalOxFun evalOxFunI gchi0R gchi1R
   fold_append idxGetG_append idxGetG_cons_old idxGetG_cons_top fold_cons_eq
   fold_append_chain mk2 mkc mks mk7)
 open Kepler.Nli.Engines.LpCompact (opaque_fn)
@@ -220,7 +217,7 @@ private theorem dihY_of_arctan {y1 y2 y3 y4 y5 y6 : ℝ}
     Real.pi / 2 + Real.arctan (-(deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)) *
       (y1 * (Real.sqrt (deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)) * 2))⁻¹) =
       dihY y1 y2 y3 y4 y5 y6 := by
-  rw [Kepler.Text.OxAtanBridge.dihY_eq_atn hy1 hdel]
+  rw [Kepler.Nli.Engines.OxCompact.dihY_eq_atn hy1 hdel]
   have hsq : Real.sqrt (4 * (y1 * y1) * deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)) =
       y1 * (Real.sqrt (deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)) * 2) := by
     rw [sqrt_4_mul_sq_mul hy1 (le_of_lt hdel)]; ring
@@ -352,18 +349,18 @@ theorem fold_mkGamma3fNodes (lmY1 : Bool) (cSubDih cC : OxI.QR) (sig3 : Nat) (sq
        mk2 4 25 25, mk2 4 5 35, mk2 3 34 36,
        mk2 4 23 24, mk2 4 38 25, mk2 2 37 39,
        mks 40 s.1 s.2.1 s.2.2.1 s.2.2.2, mk2 4 41 5] [] = some acc0 := by
-    have c0 : ((tQR ⟨0, 0⟩).toQ : ℝ) = 0 := by unfold tQR QR.toQ; norm_num
-    have c1 : ((tQR ⟨1, 0⟩).toQ : ℝ) = 1 := by unfold tQR QR.toQ; norm_num
-    have c2 : ((tQR ⟨2, 0⟩).toQ : ℝ) = 2 := by unfold tQR QR.toQ; norm_num
-    have c3 : ((tQR ⟨3, 0⟩).toQ : ℝ) = 3 := by unfold tQR QR.toQ; norm_num
-    have c4 : ((tQR ⟨4, 0⟩).toQ : ℝ) = 4 := by unfold tQR QR.toQ; norm_num
+    have c0 : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by simp only [qrToQ_def]; norm_num
+    have c1 : (qrToQ ⟨1, 0⟩ : ℝ) = 1 := by simp only [qrToQ_def]; norm_num
+    have c2 : (qrToQ ⟨2, 0⟩ : ℝ) = 2 := by simp only [qrToQ_def]; norm_num
+    have c3 : (qrToQ ⟨3, 0⟩ : ℝ) = 3 := by simp only [qrToQ_def]; norm_num
+    have c4 : (qrToQ ⟨4, 0⟩ : ℝ) = 4 := by simp only [qrToQ_def]; norm_num
     have hb0 : FoldI evalOxFunI
         [mk2 1 0 0, mk2 1 1 0, mk2 1 5 0,
          mkc ⟨0, 0⟩, mkc ⟨1, 0⟩, mkc ⟨2, 0⟩, mkc ⟨3, 0⟩, mkc ⟨4, 0⟩,
          mk7 0, mk7 1, mk7 2, mk7 3, mk7 4, mk7 5,
          mk2 4 0 0, mk2 4 1 1, mk2 4 2 2,
          mks 5 sqrt2LoQR sqrt2HiQR sqrt2LoQR sqrt2HiQR] [] = some base0 := by
-      simp only [FoldI, evalOxFunI, evalOxFun, tNNode, mk2, mkc, mks, mk7, idxGetG, nthOptG,
+      simp only [FoldI, evalOxFunI, evalOxFun, mk2, mkc, mks, mk7, idxGetG, nthOptG,
         List.length_cons, List.length_nil, c0, c1, c2, c3, c4, fy0, fy1, fy5, fxa, fxb, fxc, fyr, base0]
       rfl
     have hstep : FoldI evalOxFunI
@@ -377,31 +374,31 @@ theorem fold_mkGamma3fNodes (lmY1 : Bool) (cSubDih cC : OxI.QR) (sig3 : Nat) (sq
          mks 40 s.1 s.2.1 s.2.2.1 s.2.2.2, mk2 4 41 5] base0 = some acc0 := by
       have step1 := fun {nd : OxI.NNode 6} {a : List ((Fin 6 → ℝ) → ℝ)} {v : (Fin 6 → ℝ) → ℝ} {ns : List (OxI.NNode 6)} {out}
         (hs : evalOxFunI a nd = some v) (hr : FoldI evalOxFunI ns (v :: a) = some out) => fold_cons_eq hs hr
-      refine step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h18.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h19.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h20.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h21.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h22.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h23.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h24.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h25.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h26.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h27.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h28.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h29.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h30.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h31.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h32.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h33.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h34.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h35.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h36.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h37.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h38.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h39.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h40.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mks, idxGetG, nthOptG, base0]; exact congrArg some h41.symm)
-        (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, base0]; exact congrArg some h42.symm)
+      refine step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h18.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h19.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h20.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h21.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h22.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h23.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h24.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h25.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h26.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h27.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h28.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h29.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h30.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h31.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h32.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h33.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h34.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h35.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h36.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h37.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h38.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h39.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h40.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mks, idxGetG, nthOptG, base0]; exact congrArg some h41.symm)
+        (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, base0]; exact congrArg some h42.symm)
           rfl))))))))))))))))))))))))
     exact fold_append_chain hb0 hstep
   have hlen0 : acc0.length = 43 := rfl
@@ -607,53 +604,53 @@ theorem fold_mkGamma3fNodes (lmY1 : Bool) (cSubDih cC : OxI.QR) (sig3 : Nat) (sq
        mk2 2 (t + 4) (t + 9), mkc ⟨-1, 0⟩] acc6 = some (mHead ++ acc6) := by
     have go6 : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) idx, idx < t → idxGetG (m ++ acc6) idx = idxGetG acc6 idx :=
       fun m idx hi => idxGetG_append m acc6 idx (by omega)
-    have c112 : ((tQR ⟨1, 11⟩).toQ : ℝ) = 1 / 12 := by unfold tQR QR.toQ; norm_num
-    have c34 : ((tQR ⟨3, 3⟩).toQ : ℝ) = 3 / 4 := by unfold tQR QR.toQ; norm_num
-    have cm12 : ((tQR ⟨-1, 1⟩).toQ : ℝ) = -1 / 2 := by unfold tQR QR.toQ; norm_num
-    have cm1 : ((tQR ⟨-1, 0⟩).toQ : ℝ) = -1 := by unfold tQR QR.toQ; norm_num
-    have s0 : evalOxFunI acc6 (mkc ⟨1, 11⟩) = some ht0 := by simp only [evalOxFunI, evalOxFun, tNNode, mkc, c112, hht0]
+    have c112 : (qrToQ ⟨1, 11⟩ : ℝ) = 1 / 12 := by simp only [qrToQ_def]; norm_num
+    have c34 : (qrToQ ⟨3, 3⟩ : ℝ) = 3 / 4 := by simp only [qrToQ_def]; norm_num
+    have cm12 : (qrToQ ⟨-1, 1⟩ : ℝ) = -1 / 2 := by simp only [qrToQ_def]; norm_num
+    have cm1 : (qrToQ ⟨-1, 0⟩ : ℝ) = -1 := by simp only [qrToQ_def]; norm_num
+    have s0 : evalOxFunI acc6 (mkc ⟨1, 11⟩) = some ht0 := by simp only [evalOxFunI, evalOxFun, mkc, c112, hht0]
     have s1 : evalOxFunI ([ht0] ++ acc6) (mk2 4 41 t) = some ht1 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [go6 _ 41 (by omega), g6 41 (by decide), show t = acc6.length + [].length from by rw [hl6]; rfl,
           get_head_ox ht0 [] acc6, hht1]; rfl
     have s2 : evalOxFunI ([ht1, ht0] ++ acc6) (mkc ⟨3, 3⟩) = some ht2 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mkc, c34, hht2]
+      simp only [evalOxFunI, evalOxFun, mkc, c34, hht2]
     have s3 : evalOxFunI ([ht2, ht1, ht0] ++ acc6) (mk2 4 10 (t + 2)) = some ht3 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [go6 _ 10 (by omega), g6 10 (by decide), show t + 2 = acc6.length + [ht1, ht0].length from by rw [hl6]; rfl,
           get_head_ox ht2 _ acc6, hht3]; rfl
     have s4 : evalOxFunI ([ht3, ht2, ht1, ht0] ++ acc6) (mk2 2 (t + 1) (t + 3)) = some ht4 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [show t + 1 = acc6.length + [ht0].length from by rw [hl6]; rfl, get_in_m_ox [ht3, ht2] [ht0] acc6 ht1,
           show t + 3 = acc6.length + [ht2, ht1, ht0].length from by rw [hl6]; rfl, get_head_ox ht3 _ acc6, hht4]
     have s5 : evalOxFunI ([ht4, ht3, ht2, ht1, ht0] ++ acc6) (mk2 2 d0 d1) = some ht5 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [go6 _ d0 hlt_d0, hget_d0, go6 _ d1 hlt_d1, hget_d1, hht5]
     have s6 : evalOxFunI ([ht5, ht4, ht3, ht2, ht1, ht0] ++ acc6) (mk2 2 (t + 5) d2) = some ht6 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [show t + 5 = acc6.length + [ht4, ht3, ht2, ht1, ht0].length from by rw [hl6]; rfl, get_head_ox ht5 _ acc6,
           go6 _ d2 hlt_d2, hget_d2, hht6]
     have s7 : evalOxFunI ([ht6, ht5, ht4, ht3, ht2, ht1, ht0] ++ acc6) (mkc ⟨-1, 1⟩) = some ht7 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mkc, cm12, hht7]
+      simp only [evalOxFunI, evalOxFun, mkc, cm12, hht7]
     have s8 : evalOxFunI ([ht7, ht6, ht5, ht4, ht3, ht2, ht1, ht0] ++ acc6) (mk2 4 11 (t + 7)) = some ht8 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [go6 _ 11 (by omega), g6 11 (by decide),
           show t + 7 = acc6.length + [ht6, ht5, ht4, ht3, ht2, ht1, ht0].length from by rw [hl6]; rfl,
           get_head_ox ht7 _ acc6, hht8]; rfl
     have s9 : evalOxFunI ([ht8, ht7, ht6, ht5, ht4, ht3, ht2, ht1, ht0] ++ acc6) (mk2 4 (t + 6) (t + 8)) = some ht9 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [show t + 6 = acc6.length + [ht5, ht4, ht3, ht2, ht1, ht0].length from by rw [hl6]; rfl,
           get_in_m_ox [ht8, ht7] _ acc6 ht6,
           show t + 8 = acc6.length + [ht7, ht6, ht5, ht4, ht3, ht2, ht1, ht0].length from by rw [hl6]; rfl,
           get_head_ox ht8 _ acc6, hht9]
     have s10 : evalOxFunI ([ht9, ht8, ht7, ht6, ht5, ht4, ht3, ht2, ht1, ht0] ++ acc6) (mk2 2 (t + 4) (t + 9)) = some ht10 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [show t + 4 = acc6.length + [ht3, ht2, ht1, ht0].length from by rw [hl6]; rfl,
           get_in_m_ox [ht9, ht8, ht7, ht6, ht5] _ acc6 ht4,
           show t + 9 = acc6.length + [ht8, ht7, ht6, ht5, ht4, ht3, ht2, ht1, ht0].length from by rw [hl6]; rfl,
           get_head_ox ht9 _ acc6, hht10]
     have s11 : evalOxFunI ([ht10, ht9, ht8, ht7, ht6, ht5, ht4, ht3, ht2, ht1, ht0] ++ acc6) (mkc ⟨-1, 0⟩) = some ht11 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mkc, cm1, hht11]
+      simp only [evalOxFunI, evalOxFun, mkc, cm1, hht11]
     exact fold_cons_eq s0 (fold_cons_eq s1 (fold_cons_eq s2 (fold_cons_eq s3 (fold_cons_eq s4
       (fold_cons_eq s5 (fold_cons_eq s6 (fold_cons_eq s7 (fold_cons_eq s8 (fold_cons_eq s9
         (fold_cons_eq s10 (fold_cons_eq s11 rfl)))))))))))
@@ -678,7 +675,7 @@ theorem fold_mkGamma3fNodes (lmY1 : Bool) (cSubDih cC : OxI.QR) (sig3 : Nat) (sq
     · simp only [w3BaseN, Bool.not_false, ↓reduceIte, Bool.false_eq_true]
       obtain ⟨w0, hw0⟩ := opaque_fn (fun x => (4 * mm1 / Real.pi) * ht11 x)
       have s0 : evalOxFunI acc7 (mk2 4 11 (t + 11)) = some w0 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [g7 11 (by omega), g6 11 (by decide), hgetNeg1, hw0]; rfl
       refine ⟨w0, [], fold_cons_eq s0 rfl, rfl, fun x => by simp [hw0, hht11]⟩
     · simp only [w3BaseN, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
@@ -686,14 +683,14 @@ theorem fold_mkGamma3fNodes (lmY1 : Bool) (cSubDih cC : OxI.QR) (sig3 : Nat) (sq
       obtain ⟨w1, hw1⟩ := opaque_fn (fun x => gchi0R + w0 x)
       obtain ⟨w2, hw2⟩ := opaque_fn (fun x => w1 x * ht11 x)
       have s0 : evalOxFunI acc7 (mk2 4 0 13) = some w0 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [g7 0 (by omega), g6 0 (by decide), g7 13 (by omega), g6 13 (by decide), hw0]; rfl
       have s1 : evalOxFunI ([w0] ++ acc7) (mk2 2 12 (t + 12)) = some w1 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [idxGetG_append [w0] acc7 12 (by omega), g7 12 (by omega), g6 12 (by decide),
             show t + 12 = acc7.length + [].length from by rw [hl7]; rfl, get_head_ox w0 [] acc7, hw1]; rfl
       have s2 : evalOxFunI ([w1, w0] ++ acc7) (mk2 4 (t + 12 + 1) (t + 11)) = some w2 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [show t + 12 + 1 = acc7.length + [w0].length from by rw [hl7]; rfl, get_head_ox w1 [w0] acc7,
             idxGetG_append [w1, w0] acc7 (t + 11) (by omega), hgetNeg1, hw2]
       refine ⟨w2, [w1, w0], fold_cons_eq s0 (fold_cons_eq s1 (fold_cons_eq s2 rfl)), rfl,
@@ -718,19 +715,19 @@ theorem fold_mkGamma3fNodes (lmY1 : Bool) (cSubDih cC : OxI.QR) (sig3 : Nat) (sq
       (∀ x, fw3 x = fw3b x - (qrToQ cSubDih : ℝ)) := by
     by_cases hc : (cSubDih.n == 0) = true
     · have hn0 : cSubDih.n = 0 := by simpa using hc
-      have hq0 : (qrToQ cSubDih : ℝ) = 0 := by unfold qrToQ tQR QR.toQ; simp [hn0]
+      have hq0 : (qrToQ cSubDih : ℝ) = 0 := by simp only [qrToQ_def]; simp [hn0]
       refine ⟨fw3b, [], by simp [w3SubN, hc, FoldI], by simp [w3SubN, hc], ?_, fun x => by simp [hq0]⟩
       simpa [hc] using hgetW3b
     · simp only [w3SubN, hc, if_neg]
       obtain ⟨ws0, hws0⟩ := opaque_fn (fun _ : Fin 6 → ℝ => -(qrToQ cSubDih : ℝ))
       obtain ⟨ws1, hws1⟩ := opaque_fn (fun x => fw3b x + ws0 x)
-      have hneg : ((tQR (OxI.QR.neg cSubDih)).toQ : ℝ) = -(qrToQ cSubDih : ℝ) := by
-        unfold qrToQ tQR QR.toQ OxI.QR.neg; simp [neg_div]
+      have hneg : (qrToQ (OxI.QR.neg cSubDih) : ℝ) = -(qrToQ cSubDih : ℝ) := by
+        unfold OxI.QR.neg; simp only [qrToQ_def]; simp [neg_div]
       have s0 : evalOxFunI acc8 (mkc (OxI.QR.neg cSubDih)) = some ws0 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mkc, hneg, hws0]
+        simp only [evalOxFunI, evalOxFun, mkc, hneg, hws0]
       have s1 : evalOxFunI ([ws0] ++ acc8) (mk2 2 (t + 12 + w3BaseN.length - 1) bW3Sub) = some ws1 := by
         have hpos : 0 < w3BaseN.length := by cases lmY1 <;> simp [w3BaseN]
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [idxGetG_append [ws0] acc8 _ (by omega), hgetW3b,
             show bW3Sub = acc8.length + [].length from by rw [hl8]; rfl, get_head_ox ws0 [] acc8, hws1]
       refine ⟨ws1, [ws1, ws0], fold_cons_eq s0 (fold_cons_eq s1 rfl), rfl, ?_, fun x => by simp [hws1, hws0]; ring⟩
@@ -766,52 +763,52 @@ theorem fold_mkGamma3fNodes (lmY1 : Bool) (cSubDih cC : OxI.QR) (sig3 : Nat) (sq
     have go9 : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) idx, idx < u → idxGetG (m ++ acc9) idx = idxGetG acc9 idx :=
       fun m idx hi => idxGetG_append m acc9 idx (by omega)
     have s0 : evalOxFunI acc9 (mk2 4 d3 idxW3) = some tr0 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [g9_6 d3 hlt_d3, hget_d3, hgetW3, htr0]
     have s1 : evalOxFunI ([tr0] ++ acc9) (mk2 2 (t + 10) u) = some tr1 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [go9 _ (t + 10) (by omega), g9_7 (t + 10) (by omega), hgetAcc1,
           show u = acc9.length + [].length from by rw [hl9]; rfl, get_head_ox tr0 [] acc9, htr1]
     have s2 : evalOxFunI ([tr1, tr0] ++ acc9) (mk2 4 1 13) = some tr2 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [go9 _ 1 (by omega), g9_6 1 (by omega), g6 1 (by decide),
           go9 _ 13 (by omega), g9_6 13 (by omega), g6 13 (by decide), htr2]; rfl
     have s3 : evalOxFunI ([tr2, tr1, tr0] ++ acc9) (mk2 2 12 (u + 2)) = some tr3 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [go9 _ 12 (by omega), g9_6 12 (by omega), g6 12 (by decide),
           show u + 2 = acc9.length + [tr1, tr0].length from by rw [hl9]; rfl, get_head_ox tr2 _ acc9, htr3]; rfl
     have s4 : evalOxFunI ([tr3, tr2, tr1, tr0] ++ acc9) (mk2 4 (u + 3) (t + 11)) = some tr4 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [show u + 3 = acc9.length + [tr2, tr1, tr0].length from by rw [hl9]; rfl, get_head_ox tr3 _ acc9,
           go9 _ (t + 11) (by omega), g9_7 (t + 11) (by omega), hgetNeg1, htr4]
     have s5 : evalOxFunI ([tr4, tr3, tr2, tr1, tr0] ++ acc9) (mk2 4 d4 (u + 4)) = some tr5 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [go9 _ d4 (by omega), g9_6 d4 hlt_d4, hget_d4,
           show u + 4 = acc9.length + [tr3, tr2, tr1, tr0].length from by rw [hl9]; rfl, get_head_ox tr4 _ acc9, htr5]
     have s6 : evalOxFunI ([tr5, tr4, tr3, tr2, tr1, tr0] ++ acc9) (mk2 2 (u + 1) (u + 5)) = some tr6 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [show u + 1 = acc9.length + [tr0].length from by rw [hl9]; rfl, get_in_m_ox [tr5, tr4, tr3, tr2] _ acc9 tr1,
           show u + 5 = acc9.length + [tr4, tr3, tr2, tr1, tr0].length from by rw [hl9]; rfl, get_head_ox tr5 _ acc9, htr6]
     have s7 : evalOxFunI ([tr6, tr5, tr4, tr3, tr2, tr1, tr0] ++ acc9) (mk2 4 2 13) = some tr7 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [go9 _ 2 (by omega), g9_6 2 (by omega), g6 2 (by decide),
           go9 _ 13 (by omega), g9_6 13 (by omega), g6 13 (by decide), htr7]; rfl
     have s8 : evalOxFunI ([tr7, tr6, tr5, tr4, tr3, tr2, tr1, tr0] ++ acc9) (mk2 2 12 (u + 7)) = some tr8 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [go9 _ 12 (by omega), g9_6 12 (by omega), g6 12 (by decide),
           show u + 7 = acc9.length + [tr6, tr5, tr4, tr3, tr2, tr1, tr0].length from by rw [hl9]; rfl,
           get_head_ox tr7 _ acc9, htr8]; rfl
     have s9 : evalOxFunI ([tr8, tr7, tr6, tr5, tr4, tr3, tr2, tr1, tr0] ++ acc9) (mk2 4 (u + 8) (t + 11)) = some tr9 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [show u + 8 = acc9.length + [tr7, tr6, tr5, tr4, tr3, tr2, tr1, tr0].length from by rw [hl9]; rfl,
           get_head_ox tr8 _ acc9, go9 _ (t + 11) (by omega), g9_7 (t + 11) (by omega), hgetNeg1, htr9]
     have s10 : evalOxFunI ([tr9, tr8, tr7, tr6, tr5, tr4, tr3, tr2, tr1, tr0] ++ acc9) (mk2 4 d5 (u + 9)) = some tr10 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [go9 _ d5 (by omega), g9_6 d5 hlt_d5, hget_d5,
           show u + 9 = acc9.length + [tr8, tr7, tr6, tr5, tr4, tr3, tr2, tr1, tr0].length from by rw [hl9]; rfl,
           get_head_ox tr9 _ acc9, htr10]
     have s11 : evalOxFunI ([tr10, tr9, tr8, tr7, tr6, tr5, tr4, tr3, tr2, tr1, tr0] ++ acc9) (mk2 2 (u + 6) (u + 10)) = some tr11 := by
-      simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      simp only [evalOxFunI, evalOxFun, mk2]
       rw [show u + 6 = acc9.length + [tr5, tr4, tr3, tr2, tr1, tr0].length from by rw [hl9]; rfl,
           get_in_m_ox [tr10, tr9, tr8, tr7] _ acc9 tr6,
           show u + 10 = acc9.length + [tr9, tr8, tr7, tr6, tr5, tr4, tr3, tr2, tr1, tr0].length from by rw [hl9]; rfl,
@@ -829,16 +826,16 @@ theorem fold_mkGamma3fNodes (lmY1 : Bool) (cSubDih cC : OxI.QR) (sig3 : Nat) (sq
       (∀ x, ff x = tr11 x + (qrToQ cC : ℝ)) := by
     by_cases hc : (cC.n == 0) = true
     · have hn0 : cC.n = 0 := by simpa using hc
-      have hq0 : (qrToQ cC : ℝ) = 0 := by unfold qrToQ tQR QR.toQ; simp [hn0]
+      have hq0 : (qrToQ cC : ℝ) = 0 := by simp only [qrToQ_def]; simp [hn0]
       refine ⟨tr11, [tr10, tr9, tr8, tr7, tr6, tr5, tr4, tr3, tr2, tr1, tr0] ++ acc9,
         by simp [cTailN, hc, FoldI, acc10, mTail], ⟨[], by simp [acc10, mTail]⟩, fun x => by simp [hq0]⟩
     · simp only [cTailN, hc, if_neg]
       obtain ⟨fc0, hfc0⟩ := opaque_fn (fun _ : Fin 6 → ℝ => (qrToQ cC : ℝ))
       obtain ⟨fc1, hfc1⟩ := opaque_fn (fun x => tr11 x + fc0 x)
       have s0 : evalOxFunI acc10 (mkc cC) = some fc0 := by
-        simp [evalOxFunI, evalOxFun, tNNode, mkc, qrToQ, hfc0]
+        simp [evalOxFunI, evalOxFun, mkc, qrToQ_def, hfc0]
       have s1 : evalOxFunI ([fc0] ++ acc10) (mk2 2 (u + 11) (u + 12)) = some fc1 := by
-        simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        simp only [evalOxFunI, evalOxFun, mk2]
         rw [idxGetG_append [fc0] acc10 (u + 11) (by omega),
             show u + 11 = acc9.length + [tr10, tr9, tr8, tr7, tr6, tr5, tr4, tr3, tr2, tr1, tr0].length from by rw [hl9]; rfl,
             get_head_ox tr11 _ acc9,

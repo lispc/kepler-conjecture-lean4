@@ -20,7 +20,7 @@ set_option autoImplicit false
 namespace Kepler.Nli.T11Direct.CloseA2c
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox (sol0_gt_5512 sol0_lt_5513)
+open Kepler.Nli.Engines.BernPoly.Subbox (sol0_gt_5512 sol0_lt_5513)
 open Kepler.Nli.T11Direct.BernBoxCore
 open Kepler.Nli.T11Direct.BernBoxSound
 

@@ -21,8 +21,7 @@ namespace Kepler.Nli.LpCompact.W3
 open OxI
 open Kepler.Text
 open Kepler.Assembly (lpIneqStatement_058 lpIneqStatement_060 lpIneqStatement_061)
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 deltaXY)
-open Kepler.OxIslandBridge (c_QR_le c_QR_lt)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Engines.FermatPoly
 open Kepler.Nli.LpCompact
@@ -41,9 +40,9 @@ private theorem uy2_78_slot1_y6le226 {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb5 : (2 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) (hb6 : (2 : ℝ) ≤ y6 ∧ y6 ≤ (113 / 50 : ℝ)) :
     0 < uy2Core (-(381 / 1000 : ℝ)) y2 y3 y1 y5 y6 y4 := by
   have hcl : (qrToQ cLin_R3_7863_5d_y6le226 : ℝ) = -(381 / 1000 : ℝ) := by
-    dsimp [cLin_R3_7863_5d_y6le226, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    dsimp [cLin_R3_7863_5d_y6le226]; simp only [qrToQ_def]; norm_num
   have hmem : (tBox box_R3_7863_5d_y6le226).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
-    fin_cases i <;> (dsimp [box_R3_7863_5d_y6le226, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
+    fin_cases i <;> (dsimp [box_R3_7863_5d_y6le226, tBox, vec6]; simp only [qrToQ_def]; norm_num)
     · exact hb1
     · exact hb2
     · exact hb3
@@ -64,9 +63,9 @@ private theorem uy2_78_slot1_y2ge226_y6ge226 {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb5 : (2 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) (hb6 : (113 / 50 : ℝ) ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ)) :
     0 < uy2Core (-(381 / 1000 : ℝ)) y2 y3 y1 y5 y6 y4 := by
   have hcl : (qrToQ cLin_R3_7863_5d_y2ge226_y6ge226 : ℝ) = -(381 / 1000 : ℝ) := by
-    dsimp [cLin_R3_7863_5d_y2ge226_y6ge226, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+    dsimp [cLin_R3_7863_5d_y2ge226_y6ge226]; simp only [qrToQ_def]; norm_num
   have hmem : (tBox box_R3_7863_5d_y2ge226_y6ge226).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
-    fin_cases i <;> (dsimp [box_R3_7863_5d_y2ge226_y6ge226, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num)
+    fin_cases i <;> (dsimp [box_R3_7863_5d_y2ge226_y6ge226, tBox, vec6]; simp only [qrToQ_def]; norm_num)
     · exact hb1
     · exact hb2
     · exact hb3
@@ -102,7 +101,7 @@ private theorem s_78_fermat_5d_y56 {y1 y2 y3 y4 y5 y6 : ℝ}
       · by_cases h3le : y3 ≤ (113 / 50 : ℝ)
         · -- Residual low-(y2,y3), high-(y5,y6) corner: reuse ONLY existing `S3` (y1≤2.26) & `S11` (y1≥2.26)!
           set x : Fin 6 → ℝ := vec6 y1 y2 y3 y4 y5 y6
-          have hcl : (qrToQ ⟨(-381 : Int), 999⟩ : ℝ) = (-(381 / 1000 : ℝ)) := by dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+          have hcl : (qrToQ ⟨(-381 : Int), 999⟩ : ℝ) = (-(381 / 1000 : ℝ)) := by simp only [qrToQ_def]; norm_num
           have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), (boxW3_lo12_ok b && treeTagsOkAt 8 okW3_lo12 t) = true →
               CheckLpTreeOK [mkCleanDerivLinAdapter 1 false ⟨(-381 : Int), 999⟩ ⟨0, 0⟩, mkCleanDerivLinAdapter 1 true ⟨(-381 : Int), 999⟩ ⟨0, 0⟩, mkMuAdapter 1 ⟨(-381 : Int), 999⟩, mkUy2Adapter 1 ⟨(-381 : Int), 999⟩, mkCleanDerivLinAdapter 2 false ⟨(-381 : Int), 999⟩ ⟨0, 0⟩, mkCleanDerivLinAdapter 2 true ⟨(-381 : Int), 999⟩ ⟨0, 0⟩, mkMuAdapter 2 ⟨(-381 : Int), 999⟩, mkUy2Adapter 2 ⟨(-381 : Int), 999⟩, mkEulerTaumAdapter ⟨0, 0⟩ ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩)] none [(1, 2)] b t →
               (tBox b).mem x →
@@ -121,12 +120,12 @@ private theorem s_78_fermat_5d_y56 {y1 y2 y3 y4 y5 y6 : ℝ}
             rcases hp with h | h | h
             · left; simpa [cleanDerivLinTarget, muTarget, uy2Target, Fin.val_zero, Fin.val_one, Fin.val_two, vec6, x, hcl] using h
             · right; left; simpa [cleanDerivLinTarget, muTarget, uy2Target, Fin.val_zero, Fin.val_one, Fin.val_two, vec6, x, hcl] using h
-            · right; right; unfold eulerTaumTarget at h; simp only [Fin.sum_univ_six, vec6, x, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at h; unfold F78s8; norm_num at h ⊢; linarith
+            · right; right; unfold eulerTaumTarget at h; simp only [Fin.sum_univ_six, vec6, x, qrToQ_def] at h; unfold F78s8; norm_num at h ⊢; linarith
           by_cases h1le : y1 ≤ (113 / 50 : ℝ)
           · exact hrun box_nliLp_7863247282_fermat_5d_y56_s3 tree_nliLp_7863247282_fermat_5d_y56_s3 (by decide +kernel) (lpCert cert_nliLp_7863247282_fermat_5d_y56_s3) fun i => by
-              fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_5d_y56_s3, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨hb1.1, h1le⟩; exact ⟨hb2.1, h2le⟩; exact ⟨hb3.1, h3le⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨le_of_not_ge h5le, hb5.2⟩; exact ⟨le_of_not_ge h6le, hb6.2⟩
+              fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_5d_y56_s3, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact ⟨hb1.1, h1le⟩; exact ⟨hb2.1, h2le⟩; exact ⟨hb3.1, h3le⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨le_of_not_ge h5le, hb5.2⟩; exact ⟨le_of_not_ge h6le, hb6.2⟩
           · exact hrun box_nliLp_7863247282_fermat_5d_y56_s11 tree_nliLp_7863247282_fermat_5d_y56_s11 (by decide +kernel) (lpCert cert_nliLp_7863247282_fermat_5d_y56_s11) fun i => by
-              fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_5d_y56_s11, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨le_of_not_ge h1le, hb1.2⟩; exact ⟨hb2.1, h2le⟩; exact ⟨hb3.1, h3le⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨le_of_not_ge h5le, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+              fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_5d_y56_s11, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact ⟨le_of_not_ge h1le, hb1.2⟩; exact ⟨hb2.1, h2le⟩; exact ⟨hb3.1, h3le⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨le_of_not_ge h5le, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
         · right; left; right; right; right
           rw [← uy2Core_swap2356]
           exact uy2_78_slot1_y2ge226_y6ge226 hb1 ⟨le_of_not_ge h3le, hb3.2⟩ hb2 hb4 hb6 ⟨le_of_not_ge h5le, hb5.2⟩
@@ -152,7 +151,7 @@ private theorem s_78_fermat_4d_y5hi {y1 y2 y3 y4 y5 y6 : ℝ}
     0 < uy2Core (-(381 / 1000 : ℝ)) y3 y1 y2 y6 y4 y5 ∨
     0 < F78s8 y1 y2 y3 y4 y5 y6 := by
   set x : Fin 6 → ℝ := vec6 y1 y2 y3 y4 y5 y6
-  have hcl : (qrToQ ⟨(-381 : Int), 999⟩ : ℝ) = (-(381 / 1000 : ℝ)) := by dsimp [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+  have hcl : (qrToQ ⟨(-381 : Int), 999⟩ : ℝ) = (-(381 / 1000 : ℝ)) := by simp only [qrToQ_def]; norm_num
   have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), (boxW3_lo12_ok b && treeTagsOkAt 4 okW3_lo12 t) = true →
       CheckLpTreeOK [mkCleanDerivLinAdapter 2 false ⟨(-381 : Int), 999⟩ ⟨0, 0⟩, mkCleanDerivLinAdapter 2 true ⟨(-381 : Int), 999⟩ ⟨0, 0⟩, mkMuAdapter 2 ⟨(-381 : Int), 999⟩, mkUy2Adapter 2 ⟨(-381 : Int), 999⟩, mkEulerTaumAdapter ⟨0, 0⟩ ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩)] none [] b t →
       (tBox b).mem x → (0 < cleanDerivLinCore (-(381 / 1000 : ℝ)) (rho y3) (rho y1) (rho y2) y3 y1 y2 y6 y4 y5 ∨ 0 < -cleanDerivLinCore (-(381 / 1000 : ℝ)) (rho y3) (rho y1) (rho y2) y3 y1 y2 y6 y4 y5 ∨ 0 < muCore (-(381 / 1000 : ℝ)) y3 y1 y2 y6 y4 y5 ∨ 0 < uy2Core (-(381 / 1000 : ℝ)) y3 y1 y2 y6 y4 y5 ∨ 0 < F78s8 y1 y2 y3 y4 y5 y6) := fun b t hok hchk hmem => by
@@ -164,21 +163,21 @@ private theorem s_78_fermat_4d_y5hi {y1 y2 y3 y4 y5 y6 : ℝ}
     · right; left; simpa [cleanDerivLinTarget, Fin.val_zero, Fin.val_one, Fin.val_two, vec6, x, hcl] using h
     · right; right; left; simpa [muTarget, Fin.val_zero, Fin.val_one, Fin.val_two, vec6, x, hcl] using h
     · right; right; right; left; simpa [uy2Target, Fin.val_zero, Fin.val_one, Fin.val_two, vec6, x, hcl] using h
-    · right; right; right; right; unfold eulerTaumTarget at h; simp only [Fin.sum_univ_six, vec6, x, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at h; unfold F78s8; norm_num at h ⊢; linarith
+    · right; right; right; right; unfold eulerTaumTarget at h; simp only [Fin.sum_univ_six, vec6, x, qrToQ_def] at h; unfold F78s8; norm_num at h ⊢; linarith
   by_cases hc_0_4625 : y1 ≤ (113 / 50 : ℝ)
   · by_cases hc_1_5379 : y2 ≤ (113 / 50 : ℝ)
     · exact hrun box_nliLp_7863247282_fermat_4d_y5hi_s0 tree_nliLp_7863247282_fermat_4d_y5hi_s0 (by decide +kernel) (lpCert cert_nliLp_7863247282_fermat_4d_y5hi_s0) fun i => by
-        fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨hb1.1, hc_0_4625⟩; exact ⟨hb2.1, hc_1_5379⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+        fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s0, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact ⟨hb1.1, hc_0_4625⟩; exact ⟨hb2.1, hc_1_5379⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
     · exact hrun box_nliLp_7863247282_fermat_4d_y5hi_s1 tree_nliLp_7863247282_fermat_4d_y5hi_s1 (by decide +kernel) (lpCert cert_nliLp_7863247282_fermat_4d_y5hi_s1) fun i => by
-        fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨hb1.1, hc_0_4625⟩; exact ⟨le_of_not_ge hc_1_5379, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+        fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s1, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact ⟨hb1.1, hc_0_4625⟩; exact ⟨le_of_not_ge hc_1_5379, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
   · by_cases hc_1_5379 : y2 ≤ (113 / 50 : ℝ)
     · by_cases hc_5_3185 : y6 ≤ (113 / 50 : ℝ)
       · exact hrun box_nliLp_7863247282_fermat_4d_y5hi_s2 tree_nliLp_7863247282_fermat_4d_y5hi_s2 (by decide +kernel) (lpCert cert_nliLp_7863247282_fermat_4d_y5hi_s2) fun i => by
-          fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s2, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩; exact ⟨hb2.1, hc_1_5379⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hc_5_3185⟩
+          fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s2, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩; exact ⟨hb2.1, hc_1_5379⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hc_5_3185⟩
       · exact hrun box_nliLp_7863247282_fermat_4d_y5hi_s3 tree_nliLp_7863247282_fermat_4d_y5hi_s3 (by decide +kernel) (lpCert cert_nliLp_7863247282_fermat_4d_y5hi_s3) fun i => by
-          fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s3, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩; exact ⟨hb2.1, hc_1_5379⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨le_of_not_ge hc_5_3185, hb6.2⟩
+          fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s3, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩; exact ⟨hb2.1, hc_1_5379⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨le_of_not_ge hc_5_3185, hb6.2⟩
     · exact hrun box_nliLp_7863247282_fermat_4d_y5hi_s4 tree_nliLp_7863247282_fermat_4d_y5hi_s4 (by decide +kernel) (lpCert cert_nliLp_7863247282_fermat_4d_y5hi_s4) fun i => by
-        fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s4, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩; exact ⟨le_of_not_ge hc_1_5379, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+        fin_cases i <;> (dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s4, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩; exact ⟨le_of_not_ge hc_1_5379, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
 
 private theorem s_78_face_3d_LL {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb1 : (2 : ℝ) ≤ y1 ∧ y1 ≤ (63 / 25 : ℝ)) (hb2 : (2 : ℝ) ≤ y2 ∧ y2 ≤ (63 / 25 : ℝ)) (hb3 : (2 : ℝ) ≤ y3 ∧ y3 ≤ (63 / 25 : ℝ)) (hb4 : (1414213562373 / 500000000000 : ℝ) ≤ y4 ∧ y4 ≤ (2828427124747 / 1000000000000 : ℝ)) (hb5 : (2 : ℝ) ≤ y5 ∧ y5 ≤ (2 : ℝ)) (hb6 : (2 : ℝ) ≤ y6 ∧ y6 ≤ (2 : ℝ)) (h23 : y2 ≤ y3) :
@@ -190,9 +189,9 @@ private theorem s_78_face_3d_LL {y1 y2 y3 y4 y5 y6 : ℝ}
     simp only [Bool.and_eq_true] at hok
     obtain ⟨hc, hu1, hu2, hu3, hea⟩ := condW3_lo12_of_box b hok.1
     have hp := eulerTaum_pos_of_treeL2Plus_tagged ⟨0, 0⟩ ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩) okW3_lo12 (fun k => k.val = 1 ∨ k.val = 2) (fun _ => False) none b [(1, 2)] t hc hokW3_lo12 hu1 hu2 hu3 hea hok.2 hchk x hmem (fun p hp => by simp at hp; subst hp; exact h23) trivial
-    unfold eulerTaumTarget at hp; simp only [Fin.sum_univ_six, vec6, x, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hp; unfold F78s8; norm_num at hp ⊢; linarith
+    unfold eulerTaumTarget at hp; simp only [Fin.sum_univ_six, vec6, x, qrToQ_def] at hp; unfold F78s8; norm_num at hp ⊢; linarith
   exact hrun box_nliLp_7863247282_face_3d_LL tree_nliLp_7863247282_face_3d_LL (by decide +kernel) (lpCert cert_nliLp_7863247282_face_3d_LL) fun i => by
-    fin_cases i <;> (dsimp [x, box_nliLp_7863247282_face_3d_LL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨hb1.1, hb1.2⟩; exact ⟨hb2.1, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+    fin_cases i <;> (dsimp [x, box_nliLp_7863247282_face_3d_LL, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact ⟨hb1.1, hb1.2⟩; exact ⟨hb2.1, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
 
 private theorem s_78_face_3d_LH {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb1 : (2 : ℝ) ≤ y1 ∧ y1 ≤ (63 / 25 : ℝ)) (hb2 : (2 : ℝ) ≤ y2 ∧ y2 ≤ (63 / 25 : ℝ)) (hb3 : (2 : ℝ) ≤ y3 ∧ y3 ≤ (63 / 25 : ℝ)) (hb4 : (1414213562373 / 500000000000 : ℝ) ≤ y4 ∧ y4 ≤ (2828427124747 / 1000000000000 : ℝ)) (hb5 : (2 : ℝ) ≤ y5 ∧ y5 ≤ (2 : ℝ)) (hb6 : (63 / 25 : ℝ) ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ)) :
@@ -204,9 +203,9 @@ private theorem s_78_face_3d_LH {y1 y2 y3 y4 y5 y6 : ℝ}
     simp only [Bool.and_eq_true] at hok
     obtain ⟨hc, hu1, hu2, hu3, hea⟩ := condW3_lo12_of_box b hok.1
     have hp := eulerTaum_pos_of_treeL2Plus_tagged ⟨0, 0⟩ ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩) okW3_lo12 (fun k => k.val = 1 ∨ k.val = 2) (fun _ => False) none b [] t hc hokW3_lo12 hu1 hu2 hu3 hea hok.2 hchk x hmem (fun _ h => by cases h) trivial
-    unfold eulerTaumTarget at hp; simp only [Fin.sum_univ_six, vec6, x, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hp; unfold F78s8; norm_num at hp ⊢; linarith
+    unfold eulerTaumTarget at hp; simp only [Fin.sum_univ_six, vec6, x, qrToQ_def] at hp; unfold F78s8; norm_num at hp ⊢; linarith
   exact hrun box_nliLp_7863247282_face_3d_LH tree_nliLp_7863247282_face_3d_LH (by decide +kernel) (lpCert cert_nliLp_7863247282_face_3d_LH) fun i => by
-    fin_cases i <;> (dsimp [x, box_nliLp_7863247282_face_3d_LH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨hb1.1, hb1.2⟩; exact ⟨hb2.1, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+    fin_cases i <;> (dsimp [x, box_nliLp_7863247282_face_3d_LH, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact ⟨hb1.1, hb1.2⟩; exact ⟨hb2.1, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
 
 private theorem s_78_face_3d_HH {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb1 : (2 : ℝ) ≤ y1 ∧ y1 ≤ (63 / 25 : ℝ)) (hb2 : (2 : ℝ) ≤ y2 ∧ y2 ≤ (63 / 25 : ℝ)) (hb3 : (2 : ℝ) ≤ y3 ∧ y3 ≤ (63 / 25 : ℝ)) (hb4 : (1414213562373 / 500000000000 : ℝ) ≤ y4 ∧ y4 ≤ (2828427124747 / 1000000000000 : ℝ)) (hb5 : (63 / 25 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) (hb6 : (63 / 25 : ℝ) ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ)) (h23 : y2 ≤ y3) :
@@ -218,9 +217,9 @@ private theorem s_78_face_3d_HH {y1 y2 y3 y4 y5 y6 : ℝ}
     simp only [Bool.and_eq_true] at hok
     obtain ⟨hc, hu1, hu2, hu3, hea⟩ := condW3_lo12_of_box b hok.1
     have hp := eulerTaum_pos_of_treeL2Plus_tagged ⟨0, 0⟩ ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩) okW3_lo12 (fun k => k.val = 1 ∨ k.val = 2) (fun _ => False) none b [(1, 2)] t hc hokW3_lo12 hu1 hu2 hu3 hea hok.2 hchk x hmem (fun p hp => by simp at hp; subst hp; exact h23) trivial
-    unfold eulerTaumTarget at hp; simp only [Fin.sum_univ_six, vec6, x, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR] at hp; unfold F78s8; norm_num at hp ⊢; linarith
+    unfold eulerTaumTarget at hp; simp only [Fin.sum_univ_six, vec6, x, qrToQ_def] at hp; unfold F78s8; norm_num at hp ⊢; linarith
   exact hrun box_nliLp_7863247282_face_3d_HH tree_nliLp_7863247282_face_3d_HH (by decide +kernel) (lpCert cert_nliLp_7863247282_face_3d_HH) fun i => by
-    fin_cases i <;> (dsimp [x, box_nliLp_7863247282_face_3d_HH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num); exact ⟨hb1.1, hb1.2⟩; exact ⟨hb2.1, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
+    fin_cases i <;> (dsimp [x, box_nliLp_7863247282_face_3d_HH, tBox, vec6]; simp only [qrToQ_def]; norm_num); exact ⟨hb1.1, hb1.2⟩; exact ⟨hb2.1, hb2.2⟩; exact ⟨hb3.1, hb3.2⟩; exact ⟨hb4.1, hb4.2⟩; exact ⟨hb5.1, hb5.2⟩; exact ⟨hb6.1, hb6.2⟩
 
 
 theorem F78s8_pos_at_sqrt8 {y1 y2 y3 y5 y6 : ℝ}

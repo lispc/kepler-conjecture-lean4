@@ -14,9 +14,7 @@ open OxI
 open Kepler.Text
 open Kepler.Nli.Kc
 open Kepler.Nli.Slim.DeltaXCorners
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ FoldI vec6 deltaXY boxSplitLeft boxSplitRight mk2 mkc mks)
-open Kepler.Text.TaylorSecond.Wt0Jet (toQ_le toQ_lt)
-open Kepler.OxIslandBridge (c_QR_le c_QR_lt)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def FoldI vec6 deltaXY boxSplitLeft boxSplitRight mk2 mkc mks)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.LpCompact
 open Filter
@@ -539,16 +537,15 @@ theorem dmSlotCornersOkB_sound (slot : Fin 3) (b : CBox6) (hok : dmSlotCornersOk
       dmPoly (a1 : ℝ) (a2 : ℝ) (a3 : ℝ) (a4 : ℝ) (a5 : ℝ) (a6 : ℝ) := fun _ _ _ _ _ _ => by
     unfold dmPolyQ dmPoly; push_cast; ring
   have hq0 : ∀ q : QR, QR.le ⟨0, 0⟩ q = true → (0 : ℝ) ≤ (qrToQ q : ℝ) := fun q h => by
-    have hq : qrToQ ⟨0, 0⟩ ≤ qrToQ q := (toQ_le _ _).mp (by simpa only [c_QR_le] using h)
-    have hz : qrToQ ⟨0, 0⟩ = 0 := by unfold qrToQ Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ Kepler.OxIslandBridge.tQR; norm_num
+    have hq : qrToQ ⟨0, 0⟩ ≤ qrToQ q := (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (h)
+    have hz : qrToQ ⟨0, 0⟩ = 0 := by simp only [qrToQ_def]; norm_num
     rw [hz] at hq; exact_mod_cast hq
   have hsq : ∀ (i : Fin 6), QR.le ⟨0, 0⟩ (b.lo i) = true →
       ((qrToQ (b.lo i) * qrToQ (b.lo i) : ℚ) : ℝ) ≤ x i * x i ∧
       x i * x i ≤ ((qrToQ (b.hi i) * qrToQ (b.hi i) : ℚ) : ℝ) := fun i hnn => by
     have h0 := hq0 (b.lo i) hnn
-    have hm := hx i
-    dsimp only [tBox] at hm
-    push_cast
+    have hm : (qrToQ (b.lo i) : ℝ) ≤ x i ∧ x i ≤ (qrToQ (b.hi i) : ℝ) := hx i
+    rw [Rat.cast_mul, Rat.cast_mul]
     constructor <;> nlinarith [hm.1, hm.2, h0]
   have hstep : ∀ (i1 i2 i3 i4 i5 i6 : Fin 6),
       (QR.le ⟨0, 0⟩ (b.lo i1) && QR.le ⟨0, 0⟩ (b.lo i2) && QR.le ⟨0, 0⟩ (b.lo i3) &&
@@ -652,9 +649,9 @@ theorem checkLpTreeFlat56_sound_muDm
     simp only [checkLpTreeFlat56, Bool.and_eq_true] at hchk
     simp only [checkTreeMuDmPos, Bool.and_eq_true] at hdm
     have hcl : (qrToQ (cur.lo dim) : ℝ) ≤ (qrToQ cut : ℝ) := by
-      exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hchk.1.1.1)
+      exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (hchk.1.1.1)
     have hcr : (qrToQ cut : ℝ) ≤ (qrToQ (cur.hi dim) : ℝ) := by
-      exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hchk.1.1.2)
+      exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le _ _).mp (hchk.1.1.2)
     have hsubL : ∀ z, (tBox (boxSplitLeft cur dim cut)).mem z → (tBox root).mem z := fun z hz =>
       hsub z fun i => by
         have hi := hz i
@@ -680,7 +677,7 @@ theorem checkLpTreeFlat56_sound_muDm
     intro sp cur _ hchk _ x hx hsp
     simp only [checkLpTreeFlat56, Bool.and_eq_true] at hchk
     have hlt : (qrToQ (cur.hi b) : ℝ) < (qrToQ (cur.lo a) : ℝ) := by
-      exact_mod_cast (toQ_lt _ _).mp (by simpa only [c_QR_lt] using hchk.2)
+      exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_lt _ _).mp (hchk.2)
     obtain ⟨p, hp_mem, hp_eq⟩ := List.any_eq_true.mp hchk.1
     rw [Bool.and_eq_true] at hp_eq
     have ha : p.1 = a := by simpa using hp_eq.1
@@ -1019,7 +1016,7 @@ private theorem hasDerivAt_dihY_chain {a b c t f4' f5' f6' : ℝ} {f4 f5 f6 : �
       (fun s => Real.pi / 2 + Real.arctan (-deltaX4 x1 x2 x3 (f4 s * f4 s) (f5 s * f5 s) (f6 s * f6 s) *
         (2 * a * Real.sqrt (deltaY a b c (f4 s) (f5 s) (f6 s)))⁻¹)) := by
     filter_upwards [hD_ev] with s hs
-    rw [Kepler.Text.OxAtanBridge.dihY_eq_atn ha hs]
+    rw [Kepler.Nli.Engines.OxCompact.dihY_eq_atn ha hs]
     congr 2; congr 1; congr 1
     unfold deltaY
     rw [show 4 * (a * a) * deltaX (a * a) (b * b) (c * c) (f4 s * f4 s) (f5 s * f5 s) (f6 s * f6 s) =

@@ -16,8 +16,6 @@ import Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_1_0_0
 namespace Kepler.Nli.RestCompact.CloseW0C1
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
-open Kepler.OxIslandBridge
 open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
 open Kepler.Nli.Engines.RestCompact
 open Kepler.NliBanks17 (nb17_two_hminus_bounds)

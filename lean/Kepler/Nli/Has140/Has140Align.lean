@@ -17,6 +17,7 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 import Kepler.Nli.Has140.Has140Core
 import Kepler.Nli.Has140.Has140MonoKit
 import Kepler.Nli.Engines.LpCompact.FlatCoreSound
+import Kepler.Nli.Kc.TaumMonoBridge
 
 set_option autoImplicit false
 set_option maxRecDepth 400000
@@ -26,8 +27,7 @@ namespace Kepler.Nli.Has140
 
 open Kepler.Text
 open Kepler.Nli.Has140.Core
-open Kepler.Nli.Engines.OxCompact (CBox6 vec6 boxValidB tBox FoldI mk2 mkc mks mk7)
-open Kepler.OxIslandBridge (tQR tNNode)
+open Kepler.Nli.Engines.OxCompact (CBox6 vec6 boxValidB tBox qrToQ qrToQ_def FoldI mk2 mkc mks mk7)
 open Kepler.Nli.Engines.LpCompact (mkFlatBox56 pEvalRootFlat56 pSlackOk56 pCheckQuadCert56
   pCheckDualChol56 vec6Nat evalLpFun evalLpFunI pEvalRootFlat56_sound pSlackOk56_pos
   pCheckQuadCert56_pos pCheckDualChol56_pos)
@@ -39,8 +39,9 @@ noncomputable def cqrToR (x : CQR) : ℝ :=
   (x.n : ℝ) / ((x.d : ℝ) + 1)
 
 private theorem cqrToR_eq_tQR_toQ (x : CQR) :
-    ((tQR (cqrToOxQR x)).toQ : ℝ) = cqrToR x := by
-  unfold cqrToR cqrToOxQR tQR Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ
+    (Kepler.Nli.Engines.OxCompact.qrToQ (cqrToOxQR x) : ℝ) = cqrToR x := by
+  unfold cqrToR cqrToOxQR
+  rw [Kepler.Nli.Engines.OxCompact.qrToQ_def]
   push_cast
   rfl
 
@@ -85,18 +86,18 @@ private theorem mem_cBox3To6 {b : CBox3} {y1 y2 y3 : ℝ}
   simp only [CBox3.loFn, CBox3.hiFn, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val] at h0 h1 h2
   fin_cases i
-  · change ((tQR (cqrToOxQR b.lo0)).toQ : ℝ) ≤ y1 ∧ y1 ≤ ((tQR (cqrToOxQR b.hi0)).toQ : ℝ)
+  · change (Kepler.Nli.Engines.OxCompact.qrToQ (cqrToOxQR b.lo0) : ℝ) ≤ y1 ∧ y1 ≤ (Kepler.Nli.Engines.OxCompact.qrToQ (cqrToOxQR b.hi0) : ℝ)
     rw [cqrToR_eq_tQR_toQ, cqrToR_eq_tQR_toQ]; exact h0
-  · change ((tQR (cqrToOxQR b.lo1)).toQ : ℝ) ≤ y2 ∧ y2 ≤ ((tQR (cqrToOxQR b.hi1)).toQ : ℝ)
+  · change (Kepler.Nli.Engines.OxCompact.qrToQ (cqrToOxQR b.lo1) : ℝ) ≤ y2 ∧ y2 ≤ (Kepler.Nli.Engines.OxCompact.qrToQ (cqrToOxQR b.hi1) : ℝ)
     rw [cqrToR_eq_tQR_toQ, cqrToR_eq_tQR_toQ]; exact h1
-  · change ((tQR (cqrToOxQR b.lo2)).toQ : ℝ) ≤ y3 ∧ y3 ≤ ((tQR (cqrToOxQR b.hi2)).toQ : ℝ)
+  · change (Kepler.Nli.Engines.OxCompact.qrToQ (cqrToOxQR b.lo2) : ℝ) ≤ y3 ∧ y3 ≤ (Kepler.Nli.Engines.OxCompact.qrToQ (cqrToOxQR b.hi2) : ℝ)
     rw [cqrToR_eq_tQR_toQ, cqrToR_eq_tQR_toQ]; exact h2
-  · change ((tQR OxI.dZero).toQ : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ ((tQR OxI.dZero).toQ : ℝ)
-    norm_num [tQR, OxI.dZero, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-  · change ((tQR OxI.dZero).toQ : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ ((tQR OxI.dZero).toQ : ℝ)
-    norm_num [tQR, OxI.dZero, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-  · change ((tQR OxI.dZero).toQ : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ ((tQR OxI.dZero).toQ : ℝ)
-    norm_num [tQR, OxI.dZero, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  · change (qrToQ OxI.dZero : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ (qrToQ OxI.dZero : ℝ)
+    norm_num [OxI.dZero, qrToQ_def]
+  · change (qrToQ OxI.dZero : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ (qrToQ OxI.dZero : ℝ)
+    norm_num [OxI.dZero, qrToQ_def]
+  · change (qrToQ OxI.dZero : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ (qrToQ OxI.dZero : ℝ)
+    norm_num [OxI.dZero, qrToQ_def]
 
 /-! ## 2. Chunked `FoldI evalLpFunI` alignment helpers -/
 
@@ -118,17 +119,17 @@ private theorem foldI_append {α : Type} {n : Nat}
 
 private theorem idxGetG_cons_self {α : Type} {v : α} {xs : List α} {k : Nat}
     (h1 : xs.length ≤ k) (h2 : k ≤ xs.length) :
-    Kepler.Text.TaylorSecond.NLI6.idxGetG (v :: xs) k = some v := by
+    OxI.idxGetG (v :: xs) k = some v := by
   have hk : k = xs.length := Nat.le_antisymm h2 h1
   subst hk
-  simp [Kepler.Text.TaylorSecond.NLI6.idxGetG, Kepler.Text.TaylorSecond.NLI6.nthOptG]
+  simp [OxI.idxGetG, OxI.nthOptG]
 
 private theorem idxGetG_cons_of_lt {α : Type} {v : α} {xs : List α} {k : Nat}
     (hk : k < xs.length) :
-    Kepler.Text.TaylorSecond.NLI6.idxGetG (v :: xs) k =
-      Kepler.Text.TaylorSecond.NLI6.idxGetG xs k := by
+    OxI.idxGetG (v :: xs) k =
+      OxI.idxGetG xs k := by
   have hsub : (v :: xs).length - 1 - k = (xs.length - 1 - k) + 1 := by simp; omega
-  simp only [Kepler.Text.TaylorSecond.NLI6.idxGetG, hsub]
+  simp only [OxI.idxGetG, hsub]
   rfl
 
 private theorem evalLpFunI_mk1_0 (acc : List ((Fin 6 → ℝ) → ℝ)) :
@@ -139,44 +140,44 @@ private theorem evalLpFunI_mk1_2 (acc : List ((Fin 6 → ℝ) → ℝ)) :
     evalLpFunI acc (mk2 1 2 0) = some (fun x => x 2) := rfl
 
 private theorem evalLpFunI_mkc (acc : List ((Fin 6 → ℝ) → ℝ)) (q : OxI.QR) :
-    evalLpFunI acc (mkc q) = some (fun _ => ((tQR q).toQ : ℝ)) := rfl
+    evalLpFunI acc (mkc q) = some (fun _ => (qrToQ q : ℝ)) := rfl
 
 private theorem evalLpFunI_add (acc : List ((Fin 6 → ℝ) → ℝ)) (a b : Nat) :
     evalLpFunI acc (mk2 2 a b) =
-      match Kepler.Text.TaylorSecond.NLI6.idxGetG acc a,
-            Kepler.Text.TaylorSecond.NLI6.idxGetG acc b with
+      match OxI.idxGetG acc a,
+            OxI.idxGetG acc b with
       | some A, some B => some (fun x => A x + B x)
       | _, _ => none := rfl
 
 private theorem evalLpFunI_sub (acc : List ((Fin 6 → ℝ) → ℝ)) (a b : Nat) :
     evalLpFunI acc (mk2 3 a b) =
-      match Kepler.Text.TaylorSecond.NLI6.idxGetG acc a,
-            Kepler.Text.TaylorSecond.NLI6.idxGetG acc b with
+      match OxI.idxGetG acc a,
+            OxI.idxGetG acc b with
       | some A, some B => some (fun x => A x - B x)
       | _, _ => none := rfl
 
 private theorem evalLpFunI_mul (acc : List ((Fin 6 → ℝ) → ℝ)) (a b : Nat) :
     evalLpFunI acc (mk2 4 a b) =
-      match Kepler.Text.TaylorSecond.NLI6.idxGetG acc a,
-            Kepler.Text.TaylorSecond.NLI6.idxGetG acc b with
+      match OxI.idxGetG acc a,
+            OxI.idxGetG acc b with
       | some A, some B => some (fun x => A x * B x)
       | _, _ => none := rfl
 
 private theorem evalLpFunI_inv (acc : List ((Fin 6 → ℝ) → ℝ)) (a : Nat) :
     evalLpFunI acc (mk2 5 a 0) =
-      match Kepler.Text.TaylorSecond.NLI6.idxGetG acc a with
+      match OxI.idxGetG acc a with
       | some A => some (fun x => (A x)⁻¹)
       | none => none := rfl
 
 private theorem evalLpFunI_sqrt (acc : List ((Fin 6 → ℝ) → ℝ)) (a : Nat) (p0 p1 p2 p3 : OxI.QR) :
     evalLpFunI acc (mks a p0 p1 p2 p3) =
-      match Kepler.Text.TaylorSecond.NLI6.idxGetG acc a with
+      match OxI.idxGetG acc a with
       | some A => some (fun x => Real.sqrt (A x))
       | none => none := rfl
 
 private theorem evalLpFunI_atan (acc : List ((Fin 6 → ℝ) → ℝ)) (a : Nat) :
     evalLpFunI acc (mk2 11 a 0) =
-      match Kepler.Text.TaylorSecond.NLI6.idxGetG acc a with
+      match OxI.idxGetG acc a with
       | some A => some (fun x => Real.arctan (A x))
       | none => none := rfl
 
@@ -189,18 +190,18 @@ private theorem evalLpFunI_mk7_3 (acc : List ((Fin 6 → ℝ) → ℝ)) :
 private theorem evalLpFunI_mk7_5 (acc : List ((Fin 6 → ℝ) → ℝ)) :
     evalLpFunI acc (mk7 5) = some (fun _ => (25 / 13 : ℝ) * const1) := rfl
 
-private theorem tQR_dZero_R : ((tQR OxI.dZero).toQ : ℝ) = (0 : ℝ) := by
-  norm_num [tQR, OxI.dZero, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-private theorem tQR_dOne_R : ((tQR OxI.dOne).toQ : ℝ) = (1 : ℝ) := by
-  norm_num [tQR, OxI.dOne, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-private theorem tQR_dTwo_R : ((tQR OxI.dTwo).toQ : ℝ) = (2 : ℝ) := by
-  norm_num [tQR, OxI.dTwo, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-private theorem tQR_half_R : ((tQR ⟨1, 1⟩).toQ : ℝ) = (1 / 2 : ℝ) := by
-  norm_num [tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-private theorem tQR_mu1_R : ((tQR ⟨247, 2499⟩).toQ : ℝ) = (247 / 2500 : ℝ) := by
-  norm_num [tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-private theorem tQR_mu2_R : ((tQR ⟨1, 99⟩).toQ : ℝ) = (1 / 100 : ℝ) := by
-  norm_num [tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+private theorem tQR_dZero_R : (qrToQ OxI.dZero : ℝ) = (0 : ℝ) := by
+  norm_num [OxI.dZero, qrToQ_def]
+private theorem tQR_dOne_R : (qrToQ OxI.dOne : ℝ) = (1 : ℝ) := by
+  norm_num [OxI.dOne, qrToQ_def]
+private theorem tQR_dTwo_R : (qrToQ OxI.dTwo : ℝ) = (2 : ℝ) := by
+  norm_num [OxI.dTwo, qrToQ_def]
+private theorem tQR_half_R : (qrToQ ⟨1, 1⟩ : ℝ) = (1 / 2 : ℝ) := by
+  norm_num [qrToQ_def]
+private theorem tQR_mu1_R : (qrToQ ⟨247, 2499⟩ : ℝ) = (247 / 2500 : ℝ) := by
+  norm_num [qrToQ_def]
+private theorem tQR_mu2_R : (qrToQ ⟨1, 99⟩ : ℝ) = (1 / 100 : ℝ) := by
+  norm_num [qrToQ_def]
 
 private theorem muY_t11_eq' (a b : ℝ) :
     muY_t11 2 a b = (247 / 2500 : ℝ) - (1 / 100 : ℝ) * (a + b) := by
@@ -216,20 +217,20 @@ private theorem eval_prefix_flat6 (p : StripParams) :
     ∃ acc24 : List ((Fin 6 → ℝ) → ℝ),
       FoldI evalLpFunI (mkPrefixDagFlat6 p) [] = some acc24 ∧
       acc24.length = 24 ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 0 = some (fun x => x 0) ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 1 = some (fun x => x 1) ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 2 = some (fun x => x 2) ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 3 = some (fun x => x 1 + x 2) ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 8 = some (fun x => x 0 + x 1) ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 13 = some (fun x => x 0 + x 2) ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 18 = some (fun x => x 0 * x 0) ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 19 = some (fun x => x 1 * x 1) ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 20 = some (fun x => x 2 * x 2) ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 21 =
+      OxI.idxGetG acc24 0 = some (fun x => x 0) ∧
+      OxI.idxGetG acc24 1 = some (fun x => x 1) ∧
+      OxI.idxGetG acc24 2 = some (fun x => x 2) ∧
+      OxI.idxGetG acc24 3 = some (fun x => x 1 + x 2) ∧
+      OxI.idxGetG acc24 8 = some (fun x => x 0 + x 1) ∧
+      OxI.idxGetG acc24 13 = some (fun x => x 0 + x 2) ∧
+      OxI.idxGetG acc24 18 = some (fun x => x 0 * x 0) ∧
+      OxI.idxGetG acc24 19 = some (fun x => x 1 * x 1) ∧
+      OxI.idxGetG acc24 20 = some (fun x => x 2 * x 2) ∧
+      OxI.idxGetG acc24 21 =
         some (fun x => slotY p.st234 (x 1) (x 2) * slotY p.st234 (x 1) (x 2)) ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 22 =
+      OxI.idxGetG acc24 22 =
         some (fun x => slotY p.st135 (x 0) (x 2) * slotY p.st135 (x 0) (x 2)) ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 23 =
+      OxI.idxGetG acc24 23 =
         some (fun x => slotY p.st126 (x 0) (x 1) * slotY p.st126 (x 0) (x 1)) := by
   unfold mkPrefixDagFlat6
   simp (discharger := simp only [List.length_cons, List.length_nil]; omega) only
@@ -302,10 +303,10 @@ private theorem eval_mkMainFlat6 (p : StripParams) (sq0 sq1 sq2 sq3 : CQR) :
   -- Chunk 1: mkDeltaDagFlat6 (35 nodes -> acc59)
   have h59 : ∃ acc59, FoldI evalLpFunI mkDeltaDagFlat6 acc24 = some acc59 ∧
       acc59.length = 59 ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc59 58 = some fD ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc59 29 = some (fun _ => (2 : ℝ)) ∧
-      (∀ i < 24, Kepler.Text.TaylorSecond.NLI6.idxGetG acc59 i =
-        Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 i) := by
+      OxI.idxGetG acc59 58 = some fD ∧
+      OxI.idxGetG acc59 29 = some (fun _ => (2 : ℝ)) ∧
+      (∀ i < 24, OxI.idxGetG acc59 i =
+        OxI.idxGetG acc24 i) := by
     unfold mkDeltaDagFlat6
     simp (discharger := simp only [List.length_cons, hlen24]; omega) only
       [FoldI, evalLpFunI_mkc, evalLpFunI_add, evalLpFunI_sub, evalLpFunI_mul,
@@ -325,30 +326,30 @@ private theorem eval_mkMainFlat6 (p : StripParams) (sq0 sq1 sq2 sq3 : CQR) :
     simp only [FoldI, evalLpFunI_sqrt, g58]; rfl
   let acc60 := fsD :: acc59
   have hlen60 : acc60.length = 60 := by simp [acc60, hlen59]
-  have g_from60_24 : ∀ i < 24, Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 i =
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc24 i := fun i hi => by
+  have g_from60_24 : ∀ i < 24, OxI.idxGetG acc60 i =
+      OxI.idxGetG acc24 i := fun i hi => by
     rw [idxGetG_cons_of_lt (by omega), g_from59_24 i hi]
-  have g0 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 0 = some (fun x => x 0) := by rw [g_from60_24 0 (by omega)]; exact a0
-  have g1 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 1 = some (fun x => x 1) := by rw [g_from60_24 1 (by omega)]; exact a1
-  have g2 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 2 = some (fun x => x 2) := by rw [g_from60_24 2 (by omega)]; exact a2
-  have g3 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 3 = some (fun x => x 1 + x 2) := by rw [g_from60_24 3 (by omega)]; exact a3
-  have g8 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 8 = some (fun x => x 0 + x 1) := by rw [g_from60_24 8 (by omega)]; exact a8
-  have g13 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 13 = some (fun x => x 0 + x 2) := by rw [g_from60_24 13 (by omega)]; exact a13
-  have g18 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 18 = some fx1 := by rw [g_from60_24 18 (by omega)]; exact a18
-  have g19 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 19 = some fx2 := by rw [g_from60_24 19 (by omega)]; exact a19
-  have g20 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 20 = some fx3 := by rw [g_from60_24 20 (by omega)]; exact a20
-  have g21 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 21 = some fx4 := by rw [g_from60_24 21 (by omega)]; exact a21
-  have g22 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 22 = some fx5 := by rw [g_from60_24 22 (by omega)]; exact a22
-  have g23 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 23 = some fx6 := by rw [g_from60_24 23 (by omega)]; exact a23
-  have g29 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 29 = some (fun _ => (2 : ℝ)) := by
+  have g0 : OxI.idxGetG acc60 0 = some (fun x => x 0) := by rw [g_from60_24 0 (by omega)]; exact a0
+  have g1 : OxI.idxGetG acc60 1 = some (fun x => x 1) := by rw [g_from60_24 1 (by omega)]; exact a1
+  have g2 : OxI.idxGetG acc60 2 = some (fun x => x 2) := by rw [g_from60_24 2 (by omega)]; exact a2
+  have g3 : OxI.idxGetG acc60 3 = some (fun x => x 1 + x 2) := by rw [g_from60_24 3 (by omega)]; exact a3
+  have g8 : OxI.idxGetG acc60 8 = some (fun x => x 0 + x 1) := by rw [g_from60_24 8 (by omega)]; exact a8
+  have g13 : OxI.idxGetG acc60 13 = some (fun x => x 0 + x 2) := by rw [g_from60_24 13 (by omega)]; exact a13
+  have g18 : OxI.idxGetG acc60 18 = some fx1 := by rw [g_from60_24 18 (by omega)]; exact a18
+  have g19 : OxI.idxGetG acc60 19 = some fx2 := by rw [g_from60_24 19 (by omega)]; exact a19
+  have g20 : OxI.idxGetG acc60 20 = some fx3 := by rw [g_from60_24 20 (by omega)]; exact a20
+  have g21 : OxI.idxGetG acc60 21 = some fx4 := by rw [g_from60_24 21 (by omega)]; exact a21
+  have g22 : OxI.idxGetG acc60 22 = some fx5 := by rw [g_from60_24 22 (by omega)]; exact a22
+  have g23 : OxI.idxGetG acc60 23 = some fx6 := by rw [g_from60_24 23 (by omega)]; exact a23
+  have g29 : OxI.idxGetG acc60 29 = some (fun _ => (2 : ℝ)) := by
     rw [idxGetG_cons_of_lt (by omega)]; exact g29_59
-  have g59 : Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 59 = some fsD :=
+  have g59 : OxI.idxGetG acc60 59 = some fsD :=
     idxGetG_cons_self (by omega) (by omega)
   -- Chunk 3: d4 (15 nodes -> acc75)
   have h75 : ∃ acc75, FoldI evalLpFunI mkD4DagFlat6 acc60 = some acc75 ∧
-      acc75.length = 75 ∧ Kepler.Text.TaylorSecond.NLI6.idxGetG acc75 74 = some fd4 ∧
-      (∀ i < 60, Kepler.Text.TaylorSecond.NLI6.idxGetG acc75 i =
-        Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 i) := by
+      acc75.length = 75 ∧ OxI.idxGetG acc75 74 = some fd4 ∧
+      (∀ i < 60, OxI.idxGetG acc75 i =
+        OxI.idxGetG acc60 i) := by
     unfold mkD4DagFlat6
     simp (discharger := simp only [List.length_cons, hlen60]; omega) only
       [FoldI, evalLpFunI_add, evalLpFunI_sub, evalLpFunI_mul,
@@ -361,9 +362,9 @@ private theorem eval_mkMainFlat6 (p : StripParams) (sq0 sq1 sq2 sq3 : CQR) :
   rcases h75 with ⟨acc75, hf75, hlen75, g74, g_from75⟩
   -- Chunk 4: d5 (15 nodes -> acc90)
   have h90 : ∃ acc90, FoldI evalLpFunI mkD5DagFlat6 acc75 = some acc90 ∧
-      acc90.length = 90 ∧ Kepler.Text.TaylorSecond.NLI6.idxGetG acc90 89 = some fd5 ∧
-      (∀ i < 75, Kepler.Text.TaylorSecond.NLI6.idxGetG acc90 i =
-        Kepler.Text.TaylorSecond.NLI6.idxGetG acc75 i) := by
+      acc90.length = 90 ∧ OxI.idxGetG acc90 89 = some fd5 ∧
+      (∀ i < 75, OxI.idxGetG acc90 i =
+        OxI.idxGetG acc75 i) := by
     unfold mkD5DagFlat6
     simp (discharger := first | omega | (simp only [List.length_cons, hlen75]; omega)) only
       [FoldI, evalLpFunI_add, evalLpFunI_sub, evalLpFunI_mul,
@@ -376,9 +377,9 @@ private theorem eval_mkMainFlat6 (p : StripParams) (sq0 sq1 sq2 sq3 : CQR) :
   rcases h90 with ⟨acc90, hf90, hlen90, g89, g_from90⟩
   -- Chunk 5: d6 (15 nodes -> acc105)
   have h105 : ∃ acc105, FoldI evalLpFunI mkD6DagFlat6 acc90 = some acc105 ∧
-      acc105.length = 105 ∧ Kepler.Text.TaylorSecond.NLI6.idxGetG acc105 104 = some fd6 ∧
-      (∀ i < 90, Kepler.Text.TaylorSecond.NLI6.idxGetG acc105 i =
-        Kepler.Text.TaylorSecond.NLI6.idxGetG acc90 i) := by
+      acc105.length = 105 ∧ OxI.idxGetG acc105 104 = some fd6 ∧
+      (∀ i < 90, OxI.idxGetG acc105 i =
+        OxI.idxGetG acc90 i) := by
     unfold mkD6DagFlat6
     simp (discharger := first | omega | (simp only [List.length_cons, hlen90]; omega)) only
       [FoldI, evalLpFunI_add, evalLpFunI_sub, evalLpFunI_mul,
@@ -397,10 +398,10 @@ private theorem eval_mkMainFlat6 (p : StripParams) (sq0 sq1 sq2 sq3 : CQR) :
     (Real.pi + sol0)
   have h148 : ∃ acc148, FoldI evalLpFunI mkTaumDagFlat6 acc105 = some acc148 ∧
       acc148.length = 148 ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc148 144 = some (fun _ => sol0) ∧
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc148 147 = some ftaum ∧
-      (∀ i < 105, Kepler.Text.TaylorSecond.NLI6.idxGetG acc148 i =
-        Kepler.Text.TaylorSecond.NLI6.idxGetG acc105 i) ∧
+      OxI.idxGetG acc148 144 = some (fun _ => sol0) ∧
+      OxI.idxGetG acc148 147 = some ftaum ∧
+      (∀ i < 105, OxI.idxGetG acc148 i =
+        OxI.idxGetG acc105 i) ∧
       (∀ x : Fin 6 → ℝ, 0 < x 0 → 0 < x 1 → 0 < x 2 → 0 < fD x →
         ftaum x = taum (x 0) (x 1) (x 2)
           (slotY p.st234 (x 1) (x 2)) (slotY p.st135 (x 0) (x 2)) (slotY p.st126 (x 0) (x 1))) := by
@@ -443,8 +444,8 @@ private theorem eval_mkMainFlat6 (p : StripParams) (sq0 sq1 sq2 sq3 : CQR) :
       simp only [div_eq_mul_inv, zero_sub]
       ring
   rcases h148 with ⟨acc148, hf148, hlen148, g144, g147, g_from148, hftaum⟩
-  have g_from148_60 : ∀ i < 60, Kepler.Text.TaylorSecond.NLI6.idxGetG acc148 i =
-      Kepler.Text.TaylorSecond.NLI6.idxGetG acc60 i := fun i hi => by
+  have g_from148_60 : ∀ i < 60, OxI.idxGetG acc148 i =
+      OxI.idxGetG acc60 i := fun i hi => by
     rw [g_from148 i (by omega), g_from105 i (by omega), g_from90 i (by omega), g_from75 i hi]
   -- Chunk 7: slots + root (37 nodes -> acc185)
   have h185 : ∃ ff fs, FoldI evalLpFunI (mkSlotsRootDagFlat6 p) acc148 = some (ff :: fs) ∧

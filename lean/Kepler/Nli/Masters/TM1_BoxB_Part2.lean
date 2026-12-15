@@ -15,7 +15,7 @@ import Kepler.Nli.Masters.Shards.TM1_SecB
 namespace Kepler.Nli.Masters.TM1_BoxB13
 
 open OxI Kepler.Text
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ deltaXY vec6)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def deltaXY vec6)
 open Kepler.Nli.Engines.LpCompact (checkLpTreeFlat56 checkLpTreeFlat56_sound twoEulerAY)
 open Kepler.Nli.Masters
 open Kepler.Nli.Masters.Shards
@@ -187,12 +187,12 @@ theorem mainEstimate_1586903463_proved : mainEstimate_1586903463 := by
     have hb : (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
         (2 ≤ x 3 ∧ x 3 ≤ 2) ∧ (301 / 100 ≤ x 4 ∧ x 4 ≤ 3237 / 1000) ∧ (301 / 100 ≤ x 5 ∧ x 5 ≤ 3237 / 1000) := by
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-      · have h := hx 0; dsimp [tBox, tm1_b1586_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; constructor <;> linarith
-      · have h := hx 1; dsimp [tBox, tm1_b1586_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; constructor <;> linarith
-      · have h := hx 2; dsimp [tBox, tm1_b1586_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; constructor <;> linarith
-      · have h := hx 3; dsimp [tBox, tm1_b1586_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; constructor <;> linarith
-      · have h := hx 4; dsimp [tBox, tm1_b1586_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; constructor <;> linarith
-      · have h := hx 5; dsimp [tBox, tm1_b1586_box, vec6, qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h; norm_num at h; constructor <;> linarith
+      · have h := hx 0; dsimp [tBox, tm1_b1586_box, vec6] at h; simp only [qrToQ_def] at h; norm_num at h; constructor <;> linarith
+      · have h := hx 1; dsimp [tBox, tm1_b1586_box, vec6] at h; simp only [qrToQ_def] at h; norm_num at h; constructor <;> linarith
+      · have h := hx 2; dsimp [tBox, tm1_b1586_box, vec6] at h; simp only [qrToQ_def] at h; norm_num at h; constructor <;> linarith
+      · have h := hx 3; dsimp [tBox, tm1_b1586_box, vec6] at h; simp only [qrToQ_def] at h; norm_num at h; constructor <;> linarith
+      · have h := hx 4; dsimp [tBox, tm1_b1586_box, vec6] at h; simp only [qrToQ_def] at h; norm_num at h; constructor <;> linarith
+      · have h := hx 5; dsimp [tBox, tm1_b1586_box, vec6] at h; simp only [qrToQ_def] at h; norm_num at h; constructor <;> linarith
     have g := tm1_boxB_geom x hb.1 hb.2.1 hb.2.2.1 hb.2.2.2.1 hb.2.2.2.2.1 hb.2.2.2.2.2
     exact ⟨g.1, by linarith [g.2.1], g.2.2.2.2.2.2, g.2.2.1, g.2.2.2.1, g.2.2.2.2.1, g.2.2.2.2.2.1⟩
   have hsound := checkLpTreeFlat56_sound

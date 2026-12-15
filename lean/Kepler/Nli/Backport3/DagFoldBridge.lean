@@ -15,11 +15,10 @@ import Kepler.Nli.Engines.LpCompact.FlatCoreSound
 
 namespace Kepler.Nli.Backport3.DagFoldBridge
 
+open OxI (idxGetG nthOptG)
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6 (idxGetG nthOptG idxGetG_map)
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox FoldI)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ FoldI)
 open Kepler.Nli.Engines.LpCompact
-open Kepler.OxIslandBridge (tNNode tQR)
 
 set_option autoImplicit false
 set_option maxRecDepth 200000
@@ -57,7 +56,7 @@ theorem vocab_of_dagWf :
 /-- Pointwise real-valued evaluator matching `evalLpFunI`. -/
 noncomputable def evalNodeR (x : Fin 6 → ℝ) (prev : List ℝ) (nd : OxI.NNode 6) : Option ℝ :=
   match nd.op with
-  | 0 => some ((tQR nd.p0).toQ : ℝ)
+  | 0 => some (qrToQ nd.p0 : ℝ)
   | 1 => if h : nd.a < 6 then some (x ⟨nd.a, h⟩) else none
   | 2 => match idxGetG prev nd.a, idxGetG prev nd.b with
          | some a, some b => some (a + b)
@@ -110,6 +109,16 @@ private theorem idxGetG_some_of_lt {α : Type} (l : List α) (i : Nat) (hi : i <
     ∃ v, idxGetG l i = some v :=
   nthOptG_some_of_lt l (l.length - 1 - i) (by omega)
 
+private theorem nthOptG_map {α β : Type} (f : α → β) :
+    ∀ (l : List α) (k : Nat), nthOptG (l.map f) k = (nthOptG l k).map f
+  | [], _ => rfl
+  | _ :: _, 0 => rfl
+  | _ :: xs, k + 1 => nthOptG_map f xs k
+
+private theorem idxGetG_map {α β : Type} (f : α → β) (l : List α) (i : Nat) :
+    idxGetG (l.map f) i = (idxGetG l i).map f := by
+  unfold idxGetG; rw [List.length_map]; exact nthOptG_map f l _
+
 private theorem evalLpFunI_step_of_ok
     (acc : List ((Fin 6 → ℝ) → ℝ)) (nd : OxI.NNode 6)
     (hok : (match nd.op with
@@ -122,13 +131,8 @@ private theorem evalLpFunI_step_of_ok
     ∃ f, evalLpFunI acc nd = some f ∧
       ∀ x, evalNodeR x (acc.map (fun g => g x)) nd = some (f x) := by
   unfold evalLpFunI evalLpFun evalNodeR
-  have hop : (tNNode nd).op = nd.op := rfl
-  have ha : (tNNode nd).a = nd.a := rfl
-  have hb : (tNNode nd).b = nd.b := rfl
-  have hp0 : (tNNode nd).p0 = tQR nd.p0 := rfl
-  rw [hop, ha, hb, hp0]
   match h : nd.op with
-  | 0 => exact ⟨fun _ => ((tQR nd.p0).toQ : ℝ), rfl, fun _ => rfl⟩
+  | 0 => exact ⟨fun _ => (qrToQ nd.p0 : ℝ), rfl, fun _ => rfl⟩
   | 1 =>
     simp only [h, decide_eq_true_eq] at hok
     exact ⟨fun x => x ⟨nd.a, hok⟩, by simp [hok], fun x => by simp [hok]⟩

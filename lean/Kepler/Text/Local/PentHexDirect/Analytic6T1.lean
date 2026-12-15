@@ -472,7 +472,7 @@ private lemma tendsto_dihY_at_deltaY_zero {g : ℝ → ℝ} {a b c d5 d6 q : ℝ
     unfold dihY dihXf
     have hrad_pos : 0 < Real.sqrt (4 * (a * a) * deltaY a b c (g s) d5 d6) := Real.sqrt_pos.mpr (by positivity)
     rw [← div_eq_mul_inv]
-    exact congrArg (Real.pi / 2 + ·) (Kepler.Text.TaylorSecond.NLI6.T11Pilot.atn2_eq_arctan hrad_pos).symm
+    exact congrArg (Real.pi / 2 + ·) (atn2_eq_arctan hrad_pos).symm
   · -- `deltaX4 > 0`: `-deltaX4 < 0`, limit = `π/2 - π/2 = 0`!
     have hval : dihY a b c q d5 d6 = 0 := by
       unfold dihY dihXf
@@ -504,7 +504,7 @@ private lemma tendsto_dihY_at_deltaY_zero {g : ℝ → ℝ} {a b c d5 d6 q : ℝ
     unfold dihY dihXf
     have hrad_pos : 0 < Real.sqrt (4 * (a * a) * deltaY a b c (g s) d5 d6) := Real.sqrt_pos.mpr (by positivity)
     rw [← div_eq_mul_inv]
-    exact congrArg (Real.pi / 2 + ·) (Kepler.Text.TaylorSecond.NLI6.T11Pilot.atn2_eq_arctan hrad_pos).symm
+    exact congrArg (Real.pi / 2 + ·) (atn2_eq_arctan hrad_pos).symm
 
 /-- Single-axis collapse `d4 → d4_lo` on the `6T1` middle triangle, even when `deltaY = 0` at `d4`! -/
 theorem ph_6T1_mid_collapse_y4 {y0 y1 y2 d4_lo d4 d5 d6 : ℝ}
@@ -585,7 +585,7 @@ theorem ph_6T1_mid_collapse_y4 {y0 y1 y2 d4_lo d4 d5 d6 : ℝ}
           unfold dihY dihXf
           have hrad : 0 < Real.sqrt (4 * (y1 * y1) * deltaY y1 y2 y0 d5 d6 s) := by rw [hΔeq s]; exact Real.sqrt_pos.mpr (by positivity)
           rw [← div_eq_mul_inv]
-          exact congrArg (Real.pi / 2 + ·) (Kepler.Text.TaylorSecond.NLI6.T11Pilot.atn2_eq_arctan hrad).symm
+          exact congrArg (Real.pi / 2 + ·) (atn2_eq_arctan hrad).symm
         · have hval : dihY y1 y2 y0 d5 d6 d4 = 0 := by
             unfold dihY dihXf
             have hΔ : deltaX (y1 * y1) (y2 * y2) (y0 * y0) (d5 * d5) (d6 * d6) (d4 * d4) = 0 := by
@@ -606,7 +606,7 @@ theorem ph_6T1_mid_collapse_y4 {y0 y1 y2 d4_lo d4 d5 d6 : ℝ}
           unfold dihY dihXf
           have hrad : 0 < Real.sqrt (4 * (y1 * y1) * deltaY y1 y2 y0 d5 d6 s) := by rw [hΔeq s]; exact Real.sqrt_pos.mpr (by positivity)
           rw [← div_eq_mul_inv]
-          exact congrArg (Real.pi / 2 + ·) (Kepler.Text.TaylorSecond.NLI6.T11Pilot.atn2_eq_arctan hrad).symm
+          exact congrArg (Real.pi / 2 + ·) (atn2_eq_arctan hrad).symm
       have h3_t : Filter.Tendsto (fun s => dihY y2 y0 y1 d6 s d5) (nhdsWithin d4 (Set.Iio d4))
           (nhds (dihY y2 y0 y1 d6 d4 d5)) := by
         have hy2p : 0 < y2 := by linarith
@@ -655,7 +655,7 @@ theorem ph_6T1_mid_collapse_y4 {y0 y1 y2 d4_lo d4 d5 d6 : ℝ}
           unfold dihY dihXf
           have hrad : 0 < Real.sqrt (4 * (y2 * y2) * deltaY y2 y1 y0 d6 d5 s) := by rw [hΔeq s]; exact Real.sqrt_pos.mpr (by positivity)
           rw [← div_eq_mul_inv]
-          exact congrArg (Real.pi / 2 + ·) (Kepler.Text.TaylorSecond.NLI6.T11Pilot.atn2_eq_arctan hrad).symm
+          exact congrArg (Real.pi / 2 + ·) (atn2_eq_arctan hrad).symm
         · have hval : dihY y2 y1 y0 d6 d5 d4 = 0 := by
             unfold dihY dihXf
             have hΔ : deltaX (y2 * y2) (y1 * y1) (y0 * y0) (d6 * d6) (d5 * d5) (d4 * d4) = 0 := by
@@ -676,7 +676,7 @@ theorem ph_6T1_mid_collapse_y4 {y0 y1 y2 d4_lo d4 d5 d6 : ℝ}
           unfold dihY dihXf
           have hrad : 0 < Real.sqrt (4 * (y2 * y2) * deltaY y2 y1 y0 d6 d5 s) := by rw [hΔeq s]; exact Real.sqrt_pos.mpr (by positivity)
           rw [← div_eq_mul_inv]
-          exact congrArg (Real.pi / 2 + ·) (Kepler.Text.TaylorSecond.NLI6.T11Pilot.atn2_eq_arctan hrad).symm
+          exact congrArg (Real.pi / 2 + ·) (atn2_eq_arctan hrad).symm
       have htau_t : Filter.Tendsto (fun s => taum y0 y1 y2 s d5 d6) (nhdsWithin d4 (Set.Iio d4))
           (nhds (taum y0 y1 y2 d4 d5 d6)) := by
         simp_rw [taum_eq_rho_dihY]

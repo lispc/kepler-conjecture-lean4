@@ -9,7 +9,7 @@ import Kepler.Nli.Masters.RestDagGamma4
 namespace Kepler.Nli.Masters
 
 open Kepler.Text
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ FoldI OxDebtCfg oxGenFCfg
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def FoldI OxDebtCfg oxGenFCfg
   dihYPerm deltaXY gchi0R gchi1R oxDerivTarget oxDerivAlg1 oxDerivAlg2 oxDerivAlg4 oxDerivCoef
   dXPartY dXPartY_eq_dX4_0 dXPartY_eq_dX4_1 dXPartY_eq_dX4_2 dXPartY_eq_dX4_3 dXPartY_eq_dX4_4
   dXPartY_eq_dX4_5 oxGenFCfg_hasDerivAt_y1 oxGenFCfg_hasDerivAt_y2 oxGenFCfg_hasDerivAt_y4
@@ -387,7 +387,7 @@ theorem mkGamma3fAdapter_sound (lm1 : Bool) (cC : OxI.QR) (root : CBox6)
       · simp only [Bool.not_eq_true] at hcn
         have hc0 : cC.n = 0 := by simpa using hcn
         have hcq0 : (qrToQ cC : ℝ) = 0 := by
-          simp [qrToQ, Kepler.OxIslandBridge.tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, hc0]
+          simp [qrToQ_def, hc0]
         simp only [hcn, Bool.false_eq_true, ↓reduceIte]
         dsimp only [Pure.pure, Applicative.toPure, Monad.toApplicative]
         refine ⟨_, ⟨okg3f, DagExt.refl dg3f, htopg3f, hg3f⟩, fun x hx => ?_⟩

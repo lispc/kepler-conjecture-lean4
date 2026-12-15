@@ -68,7 +68,7 @@ private theorem close_111_noC56 {y1 y2 y3 y4 y5 y6 : ℝ}
     linarith
   -- Step 3: split on C4 for y4
   by_cases hC4 : 2.34 ≤ y1 ∧ y2 ≤ 2.26 ∧ y3 ≤ 2.26
-  · rcases le_or_gt (0 : ℝ) (Kepler.Text.TaylorSecond.NLI6.LP829Family.targetP3d (y4 * y4) ((3.01 : ℝ) * 3.01) ((3.01 : ℝ) * 3.01) ![y1, y2, y3]) with hP4 | hP4
+  · rcases le_or_gt (0 : ℝ) (Kepler.Nli.Has140.targetP3d (y4 * y4) ((3.01 : ℝ) * 3.01) ((3.01 : ℝ) * 3.01) ![y1, y2, y3]) with hP4 | hP4
     · obtain ⟨ht4, he4⟩ := flatten_slot1_y4_of_nonnegP h1 h2 h3 h4 h5 h6 h7 h8
         (le_rfl : (3.01 : ℝ) ≤ 3.01) (by norm_num) (le_rfl : (3.01 : ℝ) ≤ 3.01) (by norm_num) he5 hP4
       exact close_all_lo ht4 he4

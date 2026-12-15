@@ -10,12 +10,11 @@ Modular sub-module of `BridgesL2Plus`: `mkMOnlyNodes`, `mkMuNodes`, `mkUy2Nodes`
 namespace Kepler.Nli.Engines.LpCompact
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6 (idxGetG nthOptG)
+open OxI (idxGetG nthOptG)
 open Kepler.Nli.Kc
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ FoldI fold_append idxGetG_append
   idxGetG_cons_old idxGetG_cons_top fold_cons_eq fold_append_chain sumX deltaXY euler_deltaX_eq)
 open Kepler.Nli.Engines.OxCompact (mk2 mkc mks mk7)
-open Kepler.OxIslandBridge (tNNode tQR)
 open Filter
 open scoped Topology BigOperators
 
@@ -92,17 +91,17 @@ theorem fold_mkMOnlyNodes (slot : Fin 3) :
       have gx : ∀ m (j : Fin 6), idxGetG (m ++ acc0) (6 + j.val) = some (fun x => x j * x j) := fun m j => by rw [idxGetG_append m acc0 (6 + j.val) (by omega)]; exact hinv0.hx j
       refine fold_cons_start ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
         (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ rfl))))))))))
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hinv0.hx i2, hinv0.hx i3]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (24:Nat) = 24 + [].length from rfl, lp_hd acc0 hl0 n24 [], gx _ i4]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [gx _ i1, gx _ i3]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (26:Nat) = 24 + [n25, n24].length from rfl, lp_hd acc0 hl0 n26 _, gx _ i5]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [gx _ i1, gx _ i2]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (28:Nat) = 24 + [n27, n26, n25, n24].length from rfl, lp_hd acc0 hl0 n28 _, gx _ i6]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [gx _ i1, gx _ i2]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (30:Nat) = 24 + [n29, n28, n27, n26, n25, n24].length from rfl, lp_hd acc0 hl0 n30 _, gx _ i3]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [gx _ i4, gx _ i5]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (32:Nat) = 24 + [n31, n30, n29, n28, n27, n26, n25, n24].length from rfl, lp_hd acc0 hl0 n32 _, gx _ i6]; try rfl
-      · rw [← hn34]; simp only [evalLpFunI, evalLpFun, tNNode, mk2]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [hinv0.hx i2, hinv0.hx i3]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (24:Nat) = 24 + [].length from rfl, lp_hd acc0 hl0 n24 [], gx _ i4]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [gx _ i1, gx _ i3]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (26:Nat) = 24 + [n25, n24].length from rfl, lp_hd acc0 hl0 n26 _, gx _ i5]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [gx _ i1, gx _ i2]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (28:Nat) = 24 + [n27, n26, n25, n24].length from rfl, lp_hd acc0 hl0 n28 _, gx _ i6]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [gx _ i1, gx _ i2]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (30:Nat) = 24 + [n29, n28, n27, n26, n25, n24].length from rfl, lp_hd acc0 hl0 n30 _, gx _ i3]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [gx _ i4, gx _ i5]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (32:Nat) = 24 + [n31, n30, n29, n28, n27, n26, n25, n24].length from rfl, lp_hd acc0 hl0 n32 _, gx _ i6]; try rfl
+      · rw [← hn34]; simp only [evalLpFunI, evalLpFun, mk2]
         rw [show (31:Nat) = 24 + [n30, n29, n28, n27, n26, n25, n24].length from rfl, lp_st acc0 hl0 n31 [n33, n32] _,
             show (33:Nat) = 24 + [n32, n31, n30, n29, n28, n27, n26, n25, n24].length from rfl, lp_hd acc0 hl0 n33 _]; try rfl
     set accH := mH ++ acc0
@@ -130,7 +129,7 @@ theorem fold_mkMOnlyNodes (slot : Fin 3) :
     set fUp : (Fin 6 → ℝ) → ℝ := fun x => 2 * n25 x
     have hfUp : FoldI evalLpFunI [mk2 4 14 25] acc43 = some ([fUp] ++ acc43) := by
       refine fold_cons_eq ?_ rfl
-      simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hinv43.hc2, hg25_43]; try rfl
+      simp only [evalLpFunI, evalLpFun, mk2]; rw [hinv43.hc2, hg25_43]; try rfl
     set accUp := [fUp] ++ acc43
     have hinvUp : LpPreludeInv accUp := hinv43.append _
     have hlUp : accUp.length = 54 := by simp [accUp, hl43]
@@ -206,22 +205,22 @@ theorem fold_mkMOnlyNodes (slot : Fin 3) :
         (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
         (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
         (fold_cons_app ?_ rfl)))))))))))))))
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hinvR3.hy i2, hinvR3.hy i3, h_t0]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [go _ i1.val (by omega), hinvR3.hy i1, show (63:Nat) = 63 + [].length from rfl, lp_hd accR3 hlR3 t0 [], h_t1]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [go _ 56 (by omega), hg56, show (64:Nat) = 63 + [t0].length from rfl, lp_hd accR3 hlR3 t1 _, h_t2]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [go _ 14 (by omega), hinvR3.hc2, show (65:Nat) = 63 + [t1, t0].length from rfl, lp_hd accR3 hlR3 t2 _, h_t3]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (66:Nat) = 63 + [t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t3 _, go _ 53 (by omega), hg53, h_t4]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [go _ 59 (by omega), hg59, go _ i3.val (by omega), hinvR3.hy i3, h_t5]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [go _ 29 (by omega), hg29, go _ 25 (by omega), hg25, h_t6]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (69:Nat) = 63 + [t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t6 _, go _ 43 (by omega), hg43, h_t7]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (68:Nat) = 63 + [t4, t3, t2, t1, t0].length from rfl, lp_st accR3 hlR3 t5 [t7, t6] _, show (70:Nat) = 63 + [t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t7 _, h_t8]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (67:Nat) = 63 + [t3, t2, t1, t0].length from rfl, lp_st accR3 hlR3 t4 [t8, t7, t6, t5] _, show (71:Nat) = 63 + [t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t8 _, h_t9]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [go _ 62 (by omega), hg62, go _ i2.val (by omega), hinvR3.hy i2, h_t10]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [go _ 27 (by omega), hg27, go _ 25 (by omega), hg25, h_t11]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (74:Nat) = 63 + [t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t11 _, go _ 52 (by omega), hg52, h_t12]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (73:Nat) = 63 + [t9, t8, t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_st accR3 hlR3 t10 [t12, t11] _, show (75:Nat) = 63 + [t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t12 _, h_t13]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (72:Nat) = 63 + [t8, t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_st accR3 hlR3 t9 [t13, t12, t11, t10] _, show (76:Nat) = 63 + [t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t13 _, h_t14]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [go _ 12 (by omega), hinvR3.hc0, show (77:Nat) = 63 + [t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t14 _, h_t15]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [hinvR3.hy i2, hinvR3.hy i3, h_t0]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [go _ i1.val (by omega), hinvR3.hy i1, show (63:Nat) = 63 + [].length from rfl, lp_hd accR3 hlR3 t0 [], h_t1]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [go _ 56 (by omega), hg56, show (64:Nat) = 63 + [t0].length from rfl, lp_hd accR3 hlR3 t1 _, h_t2]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [go _ 14 (by omega), hinvR3.hc2, show (65:Nat) = 63 + [t1, t0].length from rfl, lp_hd accR3 hlR3 t2 _, h_t3]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (66:Nat) = 63 + [t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t3 _, go _ 53 (by omega), hg53, h_t4]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [go _ 59 (by omega), hg59, go _ i3.val (by omega), hinvR3.hy i3, h_t5]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [go _ 29 (by omega), hg29, go _ 25 (by omega), hg25, h_t6]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (69:Nat) = 63 + [t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t6 _, go _ 43 (by omega), hg43, h_t7]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (68:Nat) = 63 + [t4, t3, t2, t1, t0].length from rfl, lp_st accR3 hlR3 t5 [t7, t6] _, show (70:Nat) = 63 + [t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t7 _, h_t8]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (67:Nat) = 63 + [t3, t2, t1, t0].length from rfl, lp_st accR3 hlR3 t4 [t8, t7, t6, t5] _, show (71:Nat) = 63 + [t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t8 _, h_t9]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [go _ 62 (by omega), hg62, go _ i2.val (by omega), hinvR3.hy i2, h_t10]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [go _ 27 (by omega), hg27, go _ 25 (by omega), hg25, h_t11]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (74:Nat) = 63 + [t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t11 _, go _ 52 (by omega), hg52, h_t12]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (73:Nat) = 63 + [t9, t8, t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_st accR3 hlR3 t10 [t12, t11] _, show (75:Nat) = 63 + [t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t12 _, h_t13]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show (72:Nat) = 63 + [t8, t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_st accR3 hlR3 t9 [t13, t12, t11, t10] _, show (76:Nat) = 63 + [t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t13 _, h_t14]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [go _ 12 (by omega), hinvR3.hc0, show (77:Nat) = 63 + [t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accR3 hlR3 t14 _, h_t15]
     refine ⟨t15, [t14, t13, t12, t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0] ++ accR3, ?_, fun x => ?_⟩
     · have hall := fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain
         (fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain hf0 hfH) hfd42) hfd43) hfUp) hfr1) hfr2) hfr3) hfT
@@ -312,9 +311,9 @@ theorem fold_mkMuNodes (slot : Fin 3) (cLin s0 s1 s2 s3 : OxI.QR) :
     have hfMu : FoldI evalLpFunI [mk2 4 m.idxM m.up, mk2 4 m.idxMp m.u, mk2 3 b (b+1)] accM =
         some (n2 :: [n1, n0] ++ accM) := by
       refine fold_cons_start ?_ (fold_cons_app ?_ (fold_cons_app ?_ rfl))
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hinv.hM, hinv.hup]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [idxGetG_append [n0] accM m.idxMp (by omega), hinv.hMp, idxGetG_append [n0] accM m.u (by omega), hinv.hu]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [hinv.hM, hinv.hup]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [idxGetG_append [n0] accM m.idxMp (by omega), hinv.hMp, idxGetG_append [n0] accM m.u (by omega), hinv.hu]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]
         rw [show b+1 = accM.length + [n0].length from by simp [hlM], get_head_lp n1 [n0] accM,
             show b = accM.length + [].length from by simp [hlM], get_in_m_lp [n1] [] accM n0]; try rfl
     by_cases hz : (cLin.n == 0) = true
@@ -398,21 +397,21 @@ theorem fold_mkMuNodes (slot : Fin 3) (cLin s0 s1 s2 s3 : OxI.QR) :
         refine fold_cons_start ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
           (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
           (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ rfl))))))))))))))
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hinvD.hx i2, hinvD.hx i3, h_d0]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD _ (6+i2.val) (by omega), hinv.hx i2, goMD _ (6+i3.val) (by omega), hinv.hx i3, h_d1]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD _ (6+i4.val) (by omega), hinv.hx i4, h_d2]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2 = b2 + [].length from rfl, lp_st accD hlD d0 [d2, d1] [], h_d3]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+2 = b2 + [d1, d0].length from rfl, lp_st accD hlD d2 [d3] _, show b2+3 = b2 + [d2, d1, d0].length from rfl, lp_hd accD hlD d3 _, h_d4]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD _ (6+i1.val) (by omega), hinv.hx i1, show b2+4 = b2 + [d3, d2, d1, d0].length from rfl, lp_hd accD hlD d4 _, h_d5]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD _ m.a2 ha2l, hinv.ha2, h_d6]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD _ (6+i2.val) (by omega), hinv.hx i2, show b2+6 = b2 + [d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d6 _, h_d7]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+5 = b2 + [d4, d3, d2, d1, d0].length from rfl, lp_st accD hlD d5 [d7, d6] _, show b2+7 = b2 + [d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d7 _, h_d8]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD _ m.a3 ha3l, hinv.ha3, h_d9]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD _ (6+i3.val) (by omega), hinv.hx i3, show b2+9 = b2 + [d8, d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d9 _, h_d10]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+8 = b2 + [d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_st accD hlD d8 [d10, d9] _, show b2+10 = b2 + [d9, d8, d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d10 _, h_d11]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD _ m.a2 ha2l, hinv.ha2, goMD _ m.a3 ha3l, hinv.ha3, h_d12]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+1 = b2 + [d0].length from rfl, lp_st accD hlD d1 [d12, d11, d10, d9, d8, d7, d6, d5, d4, d3, d2] _, show b2+12 = b2 + [d11, d10, d9, d8, d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d12 _, h_d13]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+11 = b2 + [d10, d9, d8, d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_st accD hlD d11 [d13, d12] _, show b2+13 = b2 + [d12, d11, d10, d9, d8, d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d13 _, h_d14]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [hinvD.hx i2, hinvD.hx i3, h_d0]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD _ (6+i2.val) (by omega), hinv.hx i2, goMD _ (6+i3.val) (by omega), hinv.hx i3, h_d1]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD _ (6+i4.val) (by omega), hinv.hx i4, h_d2]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2 = b2 + [].length from rfl, lp_st accD hlD d0 [d2, d1] [], h_d3]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+2 = b2 + [d1, d0].length from rfl, lp_st accD hlD d2 [d3] _, show b2+3 = b2 + [d2, d1, d0].length from rfl, lp_hd accD hlD d3 _, h_d4]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD _ (6+i1.val) (by omega), hinv.hx i1, show b2+4 = b2 + [d3, d2, d1, d0].length from rfl, lp_hd accD hlD d4 _, h_d5]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD _ m.a2 ha2l, hinv.ha2, h_d6]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD _ (6+i2.val) (by omega), hinv.hx i2, show b2+6 = b2 + [d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d6 _, h_d7]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+5 = b2 + [d4, d3, d2, d1, d0].length from rfl, lp_st accD hlD d5 [d7, d6] _, show b2+7 = b2 + [d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d7 _, h_d8]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD _ m.a3 ha3l, hinv.ha3, h_d9]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD _ (6+i3.val) (by omega), hinv.hx i3, show b2+9 = b2 + [d8, d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d9 _, h_d10]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+8 = b2 + [d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_st accD hlD d8 [d10, d9] _, show b2+10 = b2 + [d9, d8, d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d10 _, h_d11]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD _ m.a2 ha2l, hinv.ha2, goMD _ m.a3 ha3l, hinv.ha3, h_d12]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+1 = b2 + [d0].length from rfl, lp_st accD hlD d1 [d12, d11, d10, d9, d8, d7, d6, d5, d4, d3, d2] _, show b2+12 = b2 + [d11, d10, d9, d8, d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d12 _, h_d13]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+11 = b2 + [d10, d9, d8, d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_st accD hlD d11 [d13, d12] _, show b2+13 = b2 + [d12, d11, d10, d9, d8, d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d13 _, h_d14]
       set accDm1 := mDm1 ++ accD
       have hlDm1 : accDm1.length = b2 + 15 := by simp [accDm1, mDm1, hlD, b2]
       have goMD1 : ∀ m idx, idx < b → idxGetG (m ++ accDm1) idx = idxGetG accM idx := fun m idx h => by
@@ -423,20 +422,20 @@ theorem fold_mkMuNodes (slot : Fin 3) (cLin s0 s1 s2 s3 : OxI.QR) :
            mk2 5 (b2+22) 0, mk2 4 (b2+14) (b2+23), mk2 4 (b2+21) (b2+24)] accDm1 = some (mDm2 ++ accDm1) := by
         refine fold_cons_start ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
           (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ rfl))))))))))
-        · simp only [evalLpFunI, evalLpFun, tNNode, mks]; rw [hgDelD mDm1, h_d15]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD1 _ i4.val (by omega), hinv.hy i4, goMD1 _ (6+i4.val) (by omega), hinv.hx i4, h_d16]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]
+        · simp only [evalLpFunI, evalLpFun, mks]; rw [hgDelD mDm1, h_d15]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD1 _ i4.val (by omega), hinv.hy i4, goMD1 _ (6+i4.val) (by omega), hinv.hx i4, h_d16]
+        · simp only [evalLpFunI, evalLpFun, mk2]
           rw [goMD1 _ 14 (by omega), hinv.hc2, show [d16, d15] ++ accDm1 = ([d16, d15] ++ mDm1) ++ accD by simp [accDm1], hgn2D _, h_d17]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD1 _ m.u hul, hinv.hu, h_d18]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+17 = b2 + 15 + [d16, d15].length from by simp, lp_st accDm1 hlDm1 d17 [d18] _, show b2+18 = b2 + 15 + [d17, d16, d15].length from by simp, lp_hd accDm1 hlDm1 d18 _, h_d19]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD1 _ i2.val (by omega), hinv.hy i2, goMD1 _ i3.val (by omega), hinv.hy i3, h_d20]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+20 = b2 + 15 + [d19, d18, d17, d16, d15].length from by simp, lp_hd accDm1 hlDm1 d20 _, goMD1 _ m.u hul, hinv.hu, h_d21]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+16 = b2 + 15 + [d15].length from by simp, lp_st accDm1 hlDm1 d16 [d21, d20, d19, d18, d17] _, show b2+15 = b2 + 15 + [].length from by simp, lp_st accDm1 hlDm1 d15 [d21, d20, d19, d18, d17, d16] [], h_d22]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+22 = b2 + 15 + [d21, d20, d19, d18, d17, d16, d15].length from by simp, lp_hd accDm1 hlDm1 d22 _, h_d23]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD1 _ m.u hul, hinv.hu, h_d18]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+17 = b2 + 15 + [d16, d15].length from by simp, lp_st accDm1 hlDm1 d17 [d18] _, show b2+18 = b2 + 15 + [d17, d16, d15].length from by simp, lp_hd accDm1 hlDm1 d18 _, h_d19]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD1 _ i2.val (by omega), hinv.hy i2, goMD1 _ i3.val (by omega), hinv.hy i3, h_d20]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+20 = b2 + 15 + [d19, d18, d17, d16, d15].length from by simp, lp_hd accDm1 hlDm1 d20 _, goMD1 _ m.u hul, hinv.hu, h_d21]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+16 = b2 + 15 + [d15].length from by simp, lp_st accDm1 hlDm1 d16 [d21, d20, d19, d18, d17] _, show b2+15 = b2 + 15 + [].length from by simp, lp_st accDm1 hlDm1 d15 [d21, d20, d19, d18, d17, d16] [], h_d22]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+22 = b2 + 15 + [d21, d20, d19, d18, d17, d16, d15].length from by simp, lp_hd accDm1 hlDm1 d22 _, h_d23]
+        · simp only [evalLpFunI, evalLpFun, mk2]
           rw [idxGetG_append _ accDm1 (b2+14) (by omega), show b2+14 = b2 + [d13, d12, d11, d10, d9, d8, d7, d6, d5, d4, d3, d2, d1, d0].length from rfl, lp_hd accD hlD d14 _,
               show b2+23 = b2 + 15 + [d22, d21, d20, d19, d18, d17, d16, d15].length from by simp, lp_hd accDm1 hlDm1 d23 _, h_d24]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]
+        · simp only [evalLpFunI, evalLpFun, mk2]
           rw [show b2+21 = b2 + 15 + [d20, d19, d18, d17, d16, d15].length from by simp, lp_st accDm1 hlDm1 d21 [d24, d23, d22] _,
               show b2+24 = b2 + 15 + [d23, d22, d21, d20, d19, d18, d17, d16, d15].length from by simp, lp_hd accDm1 hlDm1 d24 _, h_d25]
       set accDm := mDm2 ++ accDm1
@@ -453,7 +452,7 @@ theorem fold_mkMuNodes (slot : Fin 3) (cLin s0 s1 s2 s3 : OxI.QR) :
       set fOut : (Fin 6 → ℝ) → ℝ := fun x => d19 x + fRhs x
       have hfOut : FoldI evalLpFunI [mk2 2 (b2+19) (scaleIdx cLin (b2+25) (b2+26))] accSc = some (fOut :: accSc) := by
         refine fold_cons_eq ?_ rfl
-        simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgLhsSc, hgRhs]; try rfl
+        simp only [evalLpFunI, evalLpFun, mk2]; rw [hgLhsSc, hgRhs]; try rfl
       refine ⟨fOut, accSc, ?_, fun x => ?_⟩
       · have hall := fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain hfMu hfDel) hfDm1) hfDm2) hfSc) hfOut
         simp only [List.append_assoc] at hall ⊢; exact hall
@@ -635,14 +634,14 @@ theorem fold_mkUy2Nodes (slot : Fin 3) (cLin s0 s1 s2 s3 : OxI.QR) :
         some (mCore ++ accDp) := by
       refine fold_cons_start ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
         (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ rfl)))))))
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show accDp = [] ++ accDp from rfl, hgDel [], h_c0]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgDp _, show b2 = b2 + [].length from rfl, lp_hd accDp hlDp_eq c0 [], h_c1]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goM _ (6+i4.val) (by omega), hinv.hx i4, show b2+1 = b2 + [c0].length from rfl, lp_hd accDp hlDp_eq c1 _, h_c2]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goM _ 13 (by omega), hinv.hc1, show b2+2 = b2 + [c1, c0].length from rfl, lp_hd accDp hlDp_eq c2 _, h_c3]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goM _ m.idxM hMl, hinv.hM, show b2+3 = b2 + [c2, c1, c0].length from rfl, lp_hd accDp hlDp_eq c3 _, h_c4]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goM _ 14 (by omega), hinv.hc2, goM _ (6+i4.val) (by omega), hinv.hx i4, h_c5]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+5 = b2 + [c4, c3, c2, c1, c0].length from rfl, lp_hd accDp hlDp_eq c5 _, goM _ m.idxMp hMpl, hinv.hMp, h_c6]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+4 = b2 + [c3, c2, c1, c0].length from rfl, lp_st accDp hlDp_eq c4 [c6, c5] _, show b2+6 = b2 + [c5, c4, c3, c2, c1, c0].length from rfl, lp_hd accDp hlDp_eq c6 _, h_c7]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show accDp = [] ++ accDp from rfl, hgDel [], h_c0]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [hgDp _, show b2 = b2 + [].length from rfl, lp_hd accDp hlDp_eq c0 [], h_c1]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [goM _ (6+i4.val) (by omega), hinv.hx i4, show b2+1 = b2 + [c0].length from rfl, lp_hd accDp hlDp_eq c1 _, h_c2]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [goM _ 13 (by omega), hinv.hc1, show b2+2 = b2 + [c1, c0].length from rfl, lp_hd accDp hlDp_eq c2 _, h_c3]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [goM _ m.idxM hMl, hinv.hM, show b2+3 = b2 + [c2, c1, c0].length from rfl, lp_hd accDp hlDp_eq c3 _, h_c4]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [goM _ 14 (by omega), hinv.hc2, goM _ (6+i4.val) (by omega), hinv.hx i4, h_c5]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+5 = b2 + [c4, c3, c2, c1, c0].length from rfl, lp_hd accDp hlDp_eq c5 _, goM _ m.idxMp hMpl, hinv.hMp, h_c6]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+4 = b2 + [c3, c2, c1, c0].length from rfl, lp_st accDp hlDp_eq c4 [c6, c5] _, show b2+6 = b2 + [c5, c4, c3, c2, c1, c0].length from rfl, lp_hd accDp hlDp_eq c6 _, h_c7]
     by_cases hz : (cLin.n == 0) = true
     · simp only [hz, ↓reduceIte]
       have hc0 : (qrToQ cLin : ℝ) = 0 := by
@@ -682,17 +681,17 @@ theorem fold_mkUy2Nodes (slot : Fin 3) (cLin s0 s1 s2 s3 : OxI.QR) :
            mk2 4 (b3+5) (b3+7), mk2 4 (b3+8) (b3+4)] accC = some (mCT ++ accC) := by
         refine fold_cons_start ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
           (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ rfl)))))))))
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hinvC.hx i2, hinvC.hx i3, h_t0]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMC _ (6+i4.val) (by omega), hinv.hx i4, h_t1]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b3 = b3 + [].length from rfl, lp_st accC hlC t0 [t1] [], h_t2]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b3+1 = b3 + [t0].length from rfl, lp_st accC hlC t1 [t2] _, show b3+2 = b3 + [t1, t0].length from rfl, lp_hd accC hlC t2 _, h_t3]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mks]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [hinvC.hx i2, hinvC.hx i3, h_t0]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMC _ (6+i4.val) (by omega), hinv.hx i4, h_t1]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b3 = b3 + [].length from rfl, lp_st accC hlC t0 [t1] [], h_t2]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b3+1 = b3 + [t0].length from rfl, lp_st accC hlC t1 [t2] _, show b3+2 = b3 + [t1, t0].length from rfl, lp_hd accC hlC t2 _, h_t3]
+        · simp only [evalLpFunI, evalLpFun, mks]
           rw [show [t3, t2, t1, t0] ++ accC = ([t3, t2, t1, t0] ++ mCore) ++ accDp by simp [accC], hgDel _, h_t4]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMC _ i2.val (by omega), hinv.hy i2, goMC _ i3.val (by omega), hinv.hy i3, h_t5]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMC _ i4.val (by omega), hinv.hy i4, h_t6]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b3+3 = b3 + [t2, t1, t0].length from rfl, lp_st accC hlC t3 [t6, t5, t4] _, show b3+6 = b3 + [t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accC hlC t6 _, h_t7]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b3+5 = b3 + [t4, t3, t2, t1, t0].length from rfl, lp_st accC hlC t5 [t7, t6] _, show b3+7 = b3 + [t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accC hlC t7 _, h_t8]
-        · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b3+8 = b3 + [t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accC hlC t8 _, show b3+4 = b3 + [t3, t2, t1, t0].length from rfl, lp_st accC hlC t4 [t8, t7, t6, t5] _, h_t9]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMC _ i2.val (by omega), hinv.hy i2, goMC _ i3.val (by omega), hinv.hy i3, h_t5]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMC _ i4.val (by omega), hinv.hy i4, h_t6]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b3+3 = b3 + [t2, t1, t0].length from rfl, lp_st accC hlC t3 [t6, t5, t4] _, show b3+6 = b3 + [t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accC hlC t6 _, h_t7]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b3+5 = b3 + [t4, t3, t2, t1, t0].length from rfl, lp_st accC hlC t5 [t7, t6] _, show b3+7 = b3 + [t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accC hlC t7 _, h_t8]
+        · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b3+8 = b3 + [t7, t6, t5, t4, t3, t2, t1, t0].length from rfl, lp_hd accC hlC t8 _, show b3+4 = b3 + [t3, t2, t1, t0].length from rfl, lp_st accC hlC t4 [t8, t7, t6, t5] _, h_t9]
       set accCT := mCT ++ accC
       have hinvCT : LpPreludeInv accCT := hinvC.append mCT
       have hlCT : accCT.length = b3 + 10 := by simp [accCT, mCT, hlC, b3]
@@ -709,7 +708,7 @@ theorem fold_mkUy2Nodes (slot : Fin 3) (cLin s0 s1 s2 s3 : OxI.QR) :
       set fOut : (Fin 6 → ℝ) → ℝ := fun x => c7 x + fSc x
       have hfOut : FoldI evalLpFunI [mk2 2 (b2+7) (scaleIdx twoCLin (b3+9) (b3+10))] accSc = some (fOut :: accSc) := by
         refine fold_cons_eq ?_ rfl
-        simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgc7, hgSc]; try rfl
+        simp only [evalLpFunI, evalLpFun, mk2]; rw [hgc7, hgSc]; try rfl
       refine ⟨fOut, accSc, ?_, fun x => ?_⟩
       · have hall := fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain hfDel hfDp) hfCore) hfCT) hfSc) hfOut
         simp only [List.append_assoc] at hall ⊢; exact hall
@@ -875,11 +874,11 @@ theorem fold_mkCleanDerivLinNodes (slot : Fin 3) (negate : Bool) (cLin aDih s0 s
         [mks (b+14) s0 s1 s2 s3, mk2 4 i4.val m.idxM, mk2 4 i2.val i3.val, mk2 4 (b1+2) m.u, mk2 4 (b1+3) b1] accD =
         some (mMid ++ accD) := by
       refine fold_cons_start ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ rfl))))
-      · simp only [evalLpFunI, evalLpFun, tNNode, mks]; rw [hgDel]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD _ i4.val (by omega), hinv.hy i4, goMD _ m.idxM hMl, hinv.hM]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goMD _ i2.val (by omega), hinv.hy i2, goMD _ i3.val (by omega), hinv.hy i3]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b1+2 = accD.length + [k1, k0].length from by simp [hlD, b1], get_head_lp k2 _ accD, goMD _ m.u hul, hinv.hu]; try rfl
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b1+3 = accD.length + [k2, k1, k0].length from by simp [hlD, b1], get_head_lp k3 _ accD, show b1 = accD.length + [].length from by simp [hlD, b1], get_in_m_lp [k3, k2, k1] [] accD k0]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mks]; rw [hgDel]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD _ i4.val (by omega), hinv.hy i4, goMD _ m.idxM hMl, hinv.hM]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [goMD _ i2.val (by omega), hinv.hy i2, goMD _ i3.val (by omega), hinv.hy i3]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b1+2 = accD.length + [k1, k0].length from by simp [hlD, b1], get_head_lp k2 _ accD, goMD _ m.u hul, hinv.hu]; try rfl
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b1+3 = accD.length + [k2, k1, k0].length from by simp [hlD, b1], get_head_lp k3 _ accD, show b1 = accD.length + [].length from by simp [hlD, b1], get_in_m_lp [k3, k2, k1] [] accD k0]; try rfl
     set accMid := mMid ++ accD
     have hinvMid : LpPreludeInv accMid := hinvD.append mMid
     have hlMid : accMid.length = b1 + 5 := by simp [accMid, mMid, hlD, b1]
@@ -892,7 +891,7 @@ theorem fold_mkCleanDerivLinNodes (slot : Fin 3) (negate : Bool) (cLin aDih s0 s
     have hgk1Sc : idxGetG accSc (b1 + 1) = some k1 := by rw [idxGetG_append mSc accMid (b1 + 1) (by omega), hgk1]
     set fAdd : (Fin 6 → ℝ) → ℝ := fun x => k1 x + fSc x
     have hfAdd : FoldI evalLpFunI [mk2 2 (b1+1) (scaleIdx cLin (b1+4) (b1+5))] accSc = some (fAdd :: accSc) := by
-      refine fold_cons_eq ?_ rfl; simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgk1Sc, hgSc]; try rfl
+      refine fold_cons_eq ?_ rfl; simp only [evalLpFunI, evalLpFun, mk2]; rw [hgk1Sc, hgSc]; try rfl
     have hfAdd_eq : ∀ x, fAdd x = cleanDerivLinCore (qrToQ cLin : ℝ) (e1 x) (e2 x) (e3 x) (x i1) (x i2) (x i3) (x i4) (x i5) (x i6) := by
       intro x; simp only [cleanDerivLinCore, hcRne, ↓reduceIte, fAdd, k1, hfSc_eq x, k4, k3, k2, k0, hfDel_clean x, hu_eq x, fM]
     cases negate
@@ -905,7 +904,7 @@ theorem fold_mkCleanDerivLinNodes (slot : Fin 3) (negate : Bool) (cLin aDih s0 s
       have hinvAdd : LpPreludeInv (fAdd :: accSc) := (hinvMid.append mSc).append [fAdd]
       have hfNeg : FoldI evalLpFunI [mk2 3 12 (b1 + 5 + (scaleBlock cLin (b1 + 4) (b1 + 5)).length)] (fAdd :: accSc) =
           some (fNeg :: fAdd :: accSc) := by
-        refine fold_cons_eq ?_ rfl; simp only [evalLpFunI, evalLpFun, tNNode, mk2]
+        refine fold_cons_eq ?_ rfl; simp only [evalLpFunI, evalLpFun, mk2]
         rw [hinvAdd.hc0, ← hlSc_eq, idxGetG_cons_top fAdd accSc]; try rfl
       refine ⟨fNeg, fAdd :: accSc, ?_, fun x => by simp [fNeg, hfAdd_eq x]⟩
       have hall := fold_append_chain (fold_append_chain (fold_append_chain (fold_append_chain hfDel hfMid) hfSc) hfAdd) hfNeg
@@ -1059,18 +1058,18 @@ theorem fold_mkPureConcNodes (slot : Fin 3) :
       refine fold_cons_start ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
         (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_ (fold_cons_app ?_
         (fold_cons_app ?_ (fold_cons_app ?_ rfl)))))))))))
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show accDp = [] ++ accDp from rfl, goM [] 14 (by omega), hinv.hc2, goM [] m.up hupl, hinv.hup, h_p0]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goM _ m.u hul, hinv.hu, h_p1]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+1 = b2 + [p0].length from rfl, lp_hd accDp hlDp_eq p1 _, show b2 = b2 + [].length from rfl, lp_st accDp hlDp_eq p0 [p1] [], h_p2]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgDel _, h_p3]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgDp _, show b2+3 = b2 + [p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p3 _, h_p4]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+2 = b2 + [p1, p0].length from rfl, lp_st accDp hlDp_eq p2 [p4, p3] _, show b2+4 = b2 + [p3, p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p4 _, h_p5]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goM _ (6+i4.val) (by omega), hinv.hx i4, show b2+5 = b2 + [p4, p3, p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p5 _, h_p6]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+6 = b2 + [p5, p4, p3, p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p6 _, goM _ 13 (by omega), hinv.hc1, h_p7]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goM _ m.idxM hMl, hinv.hM, show b2+7 = b2 + [p6, p5, p4, p3, p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p7 _, h_p8]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [goM _ 14 (by omega), hinv.hc2, goM _ (6+i4.val) (by omega), hinv.hx i4, h_p9]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+9 = b2 + [p8, p7, p6, p5, p4, p3, p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p9 _, goM _ m.idxMp hMpl, hinv.hMp, h_p10]
-      · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show b2+8 = b2 + [p7, p6, p5, p4, p3, p2, p1, p0].length from rfl, lp_st accDp hlDp_eq p8 [p10, p9] _, show b2+10 = b2 + [p9, p8, p7, p6, p5, p4, p3, p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p10 _, h_p11]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show accDp = [] ++ accDp from rfl, goM [] 14 (by omega), hinv.hc2, goM [] m.up hupl, hinv.hup, h_p0]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [goM _ m.u hul, hinv.hu, h_p1]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+1 = b2 + [p0].length from rfl, lp_hd accDp hlDp_eq p1 _, show b2 = b2 + [].length from rfl, lp_st accDp hlDp_eq p0 [p1] [], h_p2]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [hgDel _, h_p3]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [hgDp _, show b2+3 = b2 + [p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p3 _, h_p4]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+2 = b2 + [p1, p0].length from rfl, lp_st accDp hlDp_eq p2 [p4, p3] _, show b2+4 = b2 + [p3, p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p4 _, h_p5]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [goM _ (6+i4.val) (by omega), hinv.hx i4, show b2+5 = b2 + [p4, p3, p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p5 _, h_p6]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+6 = b2 + [p5, p4, p3, p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p6 _, goM _ 13 (by omega), hinv.hc1, h_p7]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [goM _ m.idxM hMl, hinv.hM, show b2+7 = b2 + [p6, p5, p4, p3, p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p7 _, h_p8]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [goM _ 14 (by omega), hinv.hc2, goM _ (6+i4.val) (by omega), hinv.hx i4, h_p9]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+9 = b2 + [p8, p7, p6, p5, p4, p3, p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p9 _, goM _ m.idxMp hMpl, hinv.hMp, h_p10]
+      · simp only [evalLpFunI, evalLpFun, mk2]; rw [show b2+8 = b2 + [p7, p6, p5, p4, p3, p2, p1, p0].length from rfl, lp_st accDp hlDp_eq p8 [p10, p9] _, show b2+10 = b2 + [p9, p8, p7, p6, p5, p4, p3, p2, p1, p0].length from rfl, lp_hd accDp hlDp_eq p10 _, h_p11]
     refine ⟨p11, [p10, p9, p8, p7, p6, p5, p4, p3, p2, p1, p0] ++ accDp, ?_, fun x => ?_⟩
     · have hall := fold_append_chain (fold_append_chain hfDel hfDp) hfT
       simp only [List.append_assoc] at hall ⊢; exact hall

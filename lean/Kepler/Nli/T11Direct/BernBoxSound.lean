@@ -8,13 +8,13 @@ short-circuit + single-leaf `checkLeaf`) to `BernPoly.evalPoly`.
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
 import Kepler.Nli.T11Direct.BernBoxCore
-import Kepler.Text.TaylorSecond.NLI6.BernP1.BernSubbox
+import Kepler.Nli.Engines.BernPoly.Subbox
 
 set_option autoImplicit false
 
 namespace Kepler.Nli.T11Direct.BernBoxSound
 
-open Kepler.Text.TaylorSecond.NLI6.BernPoly (evalListPoly evalListUB)
+open Kepler.Nli.Engines.BernPoly (evalListPoly evalListUB)
 open Kepler.Nli.T11Direct.BernBoxCore
 
 /-- Horner evaluation of `BernBoxCore.Poly n` at `x : Fin n → ℝ`. -/

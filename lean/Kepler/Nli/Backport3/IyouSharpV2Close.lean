@@ -15,7 +15,7 @@ namespace Kepler.Nli.Backport3.IyouSharpV2Close
 
 open Kepler.Text
 open Kepler.NliBanks17 (nb17_two_hminus_bounds)
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6)
 open Kepler.Nli.Backport3.IyouSharpV2Core
 open Kepler.Nli.Backport3.IyouSharpV2Cert
 open Kepler.Nli.Backport3.IyouSharpV2Fold
@@ -44,11 +44,8 @@ private theorem tau0_pos : (0 : ℝ) < tau0 := by
   have hpi : (3.14159 : ℝ) < Real.pi := by
     have := Real.pi_gt_d6; linarith
   have hsol : sol0 < (0.552 : ℝ) := by
-    rcases Kepler.Nli.Engines.LpCompact.mem_qSol0 with ⟨_, hhi⟩
-    have hhi' : (Kepler.Nli.Engines.LpCompact.qSol0.toQI.hi : ℝ) < (0.552 : ℝ) := by
-      norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QI.toQI,
-        Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.Nli.Engines.LpCompact.qSol0]
-    linarith
+    have hhi := Kepler.Nli.Engines.OxCompact.sol0_bounds_real.2
+    push_cast at hhi; linarith
   unfold tau0
   linarith
 
@@ -56,11 +53,8 @@ private theorem mm2_pos : (0 : ℝ) < mm2 := by
   have hpi : Real.pi < (3.1416 : ℝ) := by
     have := Real.pi_lt_d6; linarith
   have hsol : (0.551 : ℝ) < sol0 := by
-    rcases Kepler.Nli.Engines.LpCompact.mem_qSol0 with ⟨hlo, _⟩
-    have hlo' : (0.551 : ℝ) < (Kepler.Nli.Engines.LpCompact.qSol0.toQI.lo : ℝ) := by
-      norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QI.toQI,
-        Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.Nli.Engines.LpCompact.qSol0]
-    linarith
+    have hlo := Kepler.Nli.Engines.OxCompact.sol0_bounds_real.1
+    push_cast at hlo; linarith
   unfold mm2
   exact div_pos (mul_pos (by linarith) (Real.sqrt_pos.mpr (by norm_num))) (by linarith [tau0_pos])
 
@@ -175,7 +169,7 @@ private theorem box_mem_mk6 {box : CBox6} {y1 y2 y3 y4 y5 y6 : ℝ}
     (h5 : (qrToQ (box.lo 5) : ℝ) ≤ y6 ∧ y6 ≤ (qrToQ (box.hi 5) : ℝ)) :
     (tBox box).mem ![y1, y2, y3, y4, y5, y6] := by
   intro i
-  fin_cases i <;> simpa [tBox, Kepler.OxIslandBridge.tQR]
+  fin_cases i <;> assumption
 
 /-! ## 2. Slice Identity (`hL1` and `hL23`) -/
 
@@ -329,7 +323,7 @@ private theorem slot_hL1 :
   rw [gamma4_slice_eq h1 h1s8 h4 h4m]
   refine pos_hL1 ![y1, 2, 2, y4, 2, 2] ?_
   refine box_mem_mk6 ?_ ?_ ?_ ?_ ?_ ?_
-  all_goals simp only [box_hL1, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  all_goals simp only [box_hL1, vec6, qrToQ_def]
   all_goals constructor <;> norm_num <;> linarith
 
 private theorem slot_hL23 :
@@ -342,7 +336,7 @@ private theorem slot_hL23 :
   rw [gamma4_slice_eq h1 h1' (by linarith) h4']
   refine pos_hL23 ![y1, 2, 2, y4, 2, 2] ?_
   refine box_mem_mk6 ?_ ?_ ?_ ?_ ?_ ?_
-  all_goals simp only [box_hL23, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  all_goals simp only [box_hL23, vec6, qrToQ_def]
   all_goals constructor <;> norm_num <;> linarith
 
 /-! ## 3. Corner-Zone Derivative Slots (`hS1` and `hS4`) -/
@@ -368,7 +362,7 @@ private theorem slot_hS1 :
   have hpos : 0 < target_hS1 ![y1, 2, 2, y4, 2, 2] := by
     refine pos_hS1 ![y1, 2, 2, y4, 2, 2] ?_
     refine box_mem_mk6 ?_ ?_ ?_ ?_ ?_ ?_
-    all_goals simp only [box_hS1, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    all_goals simp only [box_hS1, vec6, qrToQ_def]
     all_goals constructor <;> norm_num <;> linarith
   -- Exact rational identity: `((16 - x1) * sq) * (g4dDVolY1 - g4dDVol4f1) = -target_hS1`
   have hident : (16 - x1) * sq * (g4dDVolY1 y1 2 2 y4 2 2 - g4dDVol4f1 y1 2 2 y4 2 2 0) =
@@ -474,7 +468,7 @@ private theorem slot_hS4 :
   have hpos : 0 < target_hS4 ![2, 2, 2, y4, 2, 2] := by
     refine pos_hS4 ![2, 2, 2, y4, 2, 2] ?_
     refine box_mem_mk6 ?_ ?_ ?_ ?_ ?_ ?_
-    all_goals simp only [box_hS4, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    all_goals simp only [box_hS4, vec6, qrToQ_def]
     all_goals constructor <;> norm_num <;> linarith
   -- Exact rational identity relating `g4dDVolY4 - g4dDVol4f4` to `target_hS4` + `dih4` slack
   have hident : (16 - x4) * sq *
@@ -617,7 +611,7 @@ private theorem slot_hS2 :
   have hpos : 0 < target_hS2 ![y1, y2, y3, y4, y5, y6] := by
     refine pos_hS2 ![y1, y2, y3, y4, y5, y6] ?_
     refine box_mem_mk6 ?_ ?_ ?_ ?_ ?_ ?_
-    all_goals simp only [box_hS2, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    all_goals simp only [box_hS2, vec6, qrToQ_def]
     all_goals constructor <;> norm_num <;> linarith
   -- Exact identity: `sqD * (g4dDVolY2 - g4dDVol4f2) = target_hS2 + c2*(25/13)*(pi/2 - dihY2)*sqD`
   have hident : sqD * (g4dDVolY2 y1 y2 y3 y4 y5 y6 - g4dDVol4f2 y1 y2 y3 y4 y5 y6 (-1 / (h0 - 1))) =

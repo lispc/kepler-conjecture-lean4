@@ -26,20 +26,10 @@ export Kepler.Nli.Core
   (lkB_hasDerivAt_artanh lkB_matan_neg_eq lkB_matan_zero
    lkB_matanD_monotoneOn lkB_matanDD_antitoneOn lkB_matanDD_continuousAt_zero)
 
+open OxI (pS)
 open Kepler.Text
-open Kepler.Text.TaylorSecond
-open Kepler.Text.TaylorSecond.NLI6
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QI QR.toQ toQ_le toQ_lt)
-open Kepler.Text.TaylorCert.Packed
-open Kepler.Text.TaylorCert.NliKit
-open Kepler.Text.TaylorCert.S1Trace
-open Kepler.OxIslandBridge
-open Kepler.Nli.Engines.OxCompact (CBox6 boxValidB boxSplitLeft boxSplitRight tBox qrToQ FoldI
-  oxLit7PL oxLit7E oxLit7_guard oxLit7_wf mem_qPi2 mem_qPi4 mem_q8Mm1 mem_q4Mm1Pi mem_qGchi0 mem_qGchi1
-  evalOxFunI pCst6L)
-open Kepler.Nli.Engines.LpCompact (pFloorDiv pCeilDiv pCheckDualChol wpOfBox
-  boxPinFace memSymPair mkLpCtx mkLpCert lp_wp_le lp_wq_nonneg
-  pCheckDualChol_pos pCheckMonoDir_sound)
+open Kepler.Nli.Engines.OxCompact (CBox6 boxValidB boxSplitLeft boxSplitRight tBox qrToQ FoldI pqiMem)
+open Kepler.Nli.Engines.LpCompact (pFloorDiv pCeilDiv)
 
 set_option autoImplicit false
 set_option maxRecDepth 300000
@@ -49,7 +39,6 @@ set_option maxHeartbeats 4000000
 
 theorem ms_pS_pos_R : (0 : ℝ) < (pS : ℝ) := by norm_num [pS]
 theorem ms_pS_pos_I : (0 : Int) < (pS : Int) := by decide
-theorem ms_pD_add_one : ((pD : ℝ) + 1) = (pS : ℝ) := by norm_num [pD, pS]
 theorem ms_oxI_pS : (OxI.pS : Int) = (pS : Int) := rfl
 
 theorem ms_pFloorDiv_le (a b : Int) (hb : 0 < b) :
@@ -91,17 +80,13 @@ theorem ms_div_le_pCeil (a : Int) :
   linarith
 
 theorem ms_pqi_mem_iff {lo hi : Int} {v : ℝ} :
-    (tPQI ⟨⟨lo⟩, ⟨hi⟩⟩).toQI.toQI.mem v ↔
-      (lo : ℝ) / (pS : ℝ) ≤ v ∧ v ≤ (hi : ℝ) / (pS : ℝ) := by
-  simp only [QInterval.mem, PQI.toQI, QI.toQI, PInt.toQR, tPQI_lo, tPQI_hi, tPInt_n, QR.toQ,
-    Rat.cast_div, Rat.cast_intCast, Rat.cast_add, Rat.cast_natCast, Rat.cast_one, ms_pD_add_one]
+    pqiMem ⟨⟨lo⟩, ⟨hi⟩⟩ v ↔
+      (lo : ℝ) / (pS : ℝ) ≤ v ∧ v ≤ (hi : ℝ) / (pS : ℝ) := Iff.rfl
 
-theorem ms_pqi_bounds {I : OxI.PQI} {v : ℝ} (h : (tPQI I).toQI.toQI.mem v) :
-    (I.lo.n : ℝ) / (pS : ℝ) ≤ v ∧ v ≤ (I.hi.n : ℝ) / (pS : ℝ) := by
-  rcases I with ⟨⟨lo⟩, ⟨hi⟩⟩
-  exact ms_pqi_mem_iff.mp h
+theorem ms_pqi_bounds {I : OxI.PQI} {v : ℝ} (h : pqiMem I v) :
+    (I.lo.n : ℝ) / (pS : ℝ) ≤ v ∧ v ≤ (I.hi.n : ℝ) / (pS : ℝ) := h
 
-theorem pSqrt2_mem : (tPQI pSqrt2).toQI.toQI.mem (Real.sqrt 2) := by
+theorem pSqrt2_mem : pqiMem pSqrt2 (Real.sqrt 2) := by
   unfold pSqrt2
   rw [ms_pqi_mem_iff]
   have hpS : (0 : ℝ) < (pS : ℝ) := ms_pS_pos_R

@@ -14,7 +14,7 @@ import Kepler.Nli.RestCompact.Shards.FhbM0
 namespace Kepler.Nli.RestCompact.FhbM0
 
 open Kepler.Text
-open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
+open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ qrToQ_def cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
 open Kepler.Nli.Engines.RestCompact
 open Kepler.NliBanks17 (nb17_two_hminus_bounds)
 open Kepler.Nli.RestCompact.SharedW0
@@ -235,7 +235,7 @@ private theorem run_face_4 (cfg : RestFormulaCfg)
       · exact Or.inl hF
       · cases h
       · exact Or.inr (Or.inl hR)
-      · exact Or.inr (Or.inr (by simpa [fhbEtaProp, vec6, qrToQ_toR, two_hplus_rat] using hE))
+      · exact Or.inr (Or.inr (by simp only [fhbEtaProp, vec6, ← two_hplus_rat] at hE ⊢; norm_num at hE ⊢; exact hE))
       · exact False.elim (hSkip c2 c6 hPc hI))
     (fun c2 c4 c6 h2l h2h h4l h4h h6l h6h hPc => by
       rcases eval_fhbM0_tree cfg {3} true (some ⟨6627, 2499⟩) innerCut hy1Hi_bounds
@@ -247,7 +247,7 @@ private theorem run_face_4 (cfg : RestFormulaCfg)
       · exact Or.inl hF
       · simp at hk; subst hk; exact Or.inr (Or.inl hD)
       · exact Or.inr (Or.inr (Or.inl hR))
-      · exact Or.inr (Or.inr (Or.inr (by simpa [fhbEtaProp, vec6, qrToQ_toR, two_hplus_rat] using hE)))
+      · exact Or.inr (Or.inr (Or.inr (by simp only [fhbEtaProp, vec6, ← two_hplus_rat] at hE ⊢; norm_num at hE ⊢; exact hE)))
       · exact False.elim (hSkip c2 c6 hPc hI))
     (fun c2 c5 c6 h2l h2h h5l h5h h6l h6h hPc => by
       rcases eval_fhbM0_tree cfg {4} true (some ⟨6627, 2499⟩) innerCut hy1Hi_bounds
@@ -259,7 +259,7 @@ private theorem run_face_4 (cfg : RestFormulaCfg)
       · exact Or.inl hF
       · simp at hk; subst hk; exact Or.inr (Or.inl hD)
       · exact Or.inr (Or.inr (Or.inl hR))
-      · exact Or.inr (Or.inr (Or.inr (by simpa [fhbEtaProp, vec6, qrToQ_toR, two_hplus_rat] using hE)))
+      · exact Or.inr (Or.inr (Or.inr (by simp only [fhbEtaProp, vec6, ← two_hplus_rat] at hE ⊢; norm_num at hE ⊢; exact hE)))
       · exact False.elim (hSkip c2 c6 hPc hI))
     (fun c3 c5 h3l h3h h5l h5h => by
       rcases eval_fhbM0_tree cfg {2, 4} true (some ⟨6627, 2499⟩) innerCut hy1Hi_bounds
@@ -271,7 +271,7 @@ private theorem run_face_4 (cfg : RestFormulaCfg)
       · exact Or.inl hF
       · exact Or.inr (Or.inl hD)
       · exact Or.inr (Or.inr (Or.inl hR))
-      · exact Or.inr (Or.inr (Or.inr (by simpa [fhbEtaProp, vec6, qrToQ_toR, two_hplus_rat] using hE)))
+      · exact Or.inr (Or.inr (Or.inr (by simp only [fhbEtaProp, vec6, ← two_hplus_rat] at hE ⊢; norm_num at hE ⊢; exact hE)))
       · exact False.elim (hSkip a2 a6 hPa hI))
 
 /-! ## 3. `fhb_m0_close` (Replaces All 18 Heavy `m0` Shards of `nliRestFHBVYXZv2a`) -/
@@ -339,7 +339,7 @@ theorem fhb_m0_close (a1 a2 a3 a4 a5 a6 : ℝ)
         yOfX rad2X (2 * h0) a2 a3 a4 a5 a6 > 2 ∨ eta_y (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 :=
       run_face_4 cfgFhbM0 rfl rfl rfl rfl (fun i => by fin_cases i <;> rfl)
         (fun x y => ¬ (x ≤ 421 / 200 ∧ y ≤ 421 / 200)) (fun _ _ h h' => h ⟨h'.2, h'.1⟩)
-        (some ⟨421, 199⟩) (fun _ _ h h' => h (by simpa [qrToQ_toR] using h'))
+        (some ⟨421, 199⟩) (fun _ _ h h' => h (by norm_num [qrToQ_def] at h'; exact h'))
         (2 * h0) 2 (by linarith [two_h0_rat]) (by linarith [two_h0_rat]) le_rfl
         [.deriv 2 cfgFhbM0, .deriv 4 cfgFhbM0, .gamma4 cfgFhbM0]
         [.deriv 4 cfgFhbM0, .gamma4 cfgFhbM0] [.deriv 3 cfgFhbM0, .gamma4 cfgFhbM0]
@@ -436,7 +436,7 @@ private theorem run_5400_L_face (P : ℝ → ℝ → Prop) (hP_sym : ∀ a2 a6, 
       · exact Or.inl hF
       · simp at hk; subst hk; exact Or.inr (Or.inl hD)
       · exact Or.inr (Or.inr (Or.inl hR))
-      · exact Or.inr (Or.inr (Or.inr (by simpa [fhbEtaProp, vec6, qrToQ_toR, two_hplus_rat] using hE)))
+      · exact Or.inr (Or.inr (Or.inr (by simp only [fhbEtaProp, vec6, ← two_hplus_rat] at hE ⊢; norm_num at hE ⊢; exact hE)))
       · exact False.elim (hSkip c2 c6 hPc hI))
     (fun c2 c5 c6 h2l' h2h' h5l' h5h' h6l' h6h' hPc => by
       rcases eval_fhbM0_tree (cfg54M0 false) {4} true (some ⟨6627, 2499⟩) innerCut hy1Hi_bounds
@@ -449,7 +449,7 @@ private theorem run_5400_L_face (P : ℝ → ℝ → Prop) (hP_sym : ∀ a2 a6, 
       · exact Or.inl hF
       · simp at hk; subst hk; exact Or.inr (Or.inl hD)
       · exact Or.inr (Or.inr (Or.inl hR))
-      · exact Or.inr (Or.inr (Or.inr (by simpa [fhbEtaProp, vec6, qrToQ_toR, two_hplus_rat] using hE)))
+      · exact Or.inr (Or.inr (Or.inr (by simp only [fhbEtaProp, vec6, ← two_hplus_rat] at hE ⊢; norm_num at hE ⊢; exact hE)))
       · exact False.elim (hSkip c2 c6 hPc hI))
     (fun c3 c5 h3l' h3h' h5l' h5h' => by
       rcases eval_fhbM0_tree (cfg54M0 false) {2, 4} true (some ⟨6627, 2499⟩) innerCut hy1Hi_bounds
@@ -462,7 +462,7 @@ private theorem run_5400_L_face (P : ℝ → ℝ → Prop) (hP_sym : ∀ a2 a6, 
       · exact Or.inl hF
       · exact Or.inr (Or.inl hD)
       · exact Or.inr (Or.inr (Or.inl hR))
-      · exact Or.inr (Or.inr (Or.inr (by simpa [fhbEtaProp, vec6, qrToQ_toR, two_hplus_rat] using hE)))
+      · exact Or.inr (Or.inr (Or.inr (by simp only [fhbEtaProp, vec6, ← two_hplus_rat] at hE ⊢; norm_num at hE ⊢; exact hE)))
       · exact False.elim (hSkip y2 y6 hPy hI))
 
 theorem q5400_m0_close (y1 y2 y3 y4 y5 y6 : ℝ)
@@ -571,7 +571,7 @@ theorem q5400_m0_close (y1 y2 y3 y4 y5 y6 : ℝ)
       intro a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h ha4l ha4h ha5l ha5h ha6l ha6h hPa
       exact run_face_4 (cfg54M0 true) rfl rfl rfl rfl (fun i => by fin_cases i <;> rfl)
         (fun x y => ¬ (x ≤ 421 / 200 ∧ y ≤ 421 / 200)) (fun _ _ h h' => h ⟨h'.2, h'.1⟩)
-        (some ⟨421, 199⟩) (fun _ _ h h' => h (by simpa [qrToQ_toR] using h'))
+        (some ⟨421, 199⟩) (fun _ _ h h' => h (by norm_num [qrToQ_def] at h'; exact h'))
         (2 * h0) (4927 / 2000) (by linarith [two_h0_rat]) (by linarith [two_h0_rat]) (by norm_num)
         [.deriv 2 (cfg54M0 true), .deriv 4 (cfg54M0 true)]
         [.deriv 4 (cfg54M0 true)] [.deriv 3 (cfg54M0 true), .gamma4 (cfg54M0 true)]
@@ -609,7 +609,7 @@ theorem q5400_m0_close (y1 y2 y3 y4 y5 y6 : ℝ)
       · exact Or.inr (Or.inl hR)
       · exact Or.inr (Or.inr hE)
     · have hfaceL := run_5400_L_face (fun x y => ¬ (x ≤ 421 / 200 ∧ y ≤ 421 / 200)) (fun _ _ h h' => h ⟨h'.2, h'.1⟩)
-        (some ⟨421, 199⟩) (fun _ _ h h' => h (by simpa [qrToQ_toR] using h'))
+        (some ⟨421, 199⟩) (fun _ _ h h' => h (by norm_num [qrToQ_def] at h'; exact h'))
         (2 * h0) (by linarith [two_h0_rat]) (by linarith [two_h0_rat]) le_rfl
         l54_out_s1_box l54_out_s2_box l54_out_s3_box l54_out_s1_tree l54_out_s2_tree l54_out_s3_tree
         l54_out_s1_ok l54_out_s2_ok l54_out_s3_ok

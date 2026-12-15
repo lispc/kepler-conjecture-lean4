@@ -23,8 +23,7 @@ namespace Kepler.Nli.Engines.RestCompact.NegCtlFlat56
 
 open OxI
 open Kepler.Text
-open Kepler.OxIslandBridge
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 cOxIdx1 cOxIdx2 cOxIdx3 deltaXY)
 open Kepler.Nli.Engines.LpCompact (FlatJet6 mkFlatBox56 mkConstFlat6 verifyDualCholWitness56
   cholSL56 pS56 vec6Nat)
 open Kepler.Nli.Engines.RestCompact
@@ -159,13 +158,17 @@ private theorem cosDih_v4_inv (p : Fin 6 → Fin 6) (hp : p = cOxIdx1 ∨ p = cO
 theorem pilot_restFlat56_dihY_lt_23_m1 (x : Fin 6 → ℝ) (hx : (tBox pilotM1Box).mem x) :
     dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) < 2.3 := by
   have hlo : ∀ i : Fin 6, (2 : ℝ) ≤ (((tBox pilotM1Box).lo i).toQ : ℝ) := fun i => by
-    fin_cases i <;> unfold pilotM1Box tBox vec6 tQR Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ <;> norm_num
+    change (2 : ℝ) ≤ (qrToQ (pilotM1Box.lo i) : ℝ)
+    fin_cases i <;> norm_num [pilotM1Box, vec6, qrToQ_def]
   have hhi : ∀ i : Fin 6, (((tBox pilotM1Box).hi i).toQ : ℝ) ≤ 22627417 / 8000000 := fun i => by
-    fin_cases i <;> unfold pilotM1Box tBox vec6 tQR Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ <;> norm_num
+    change (qrToQ (pilotM1Box.hi i) : ℝ) ≤ 22627417 / 8000000
+    fin_cases i <;> norm_num [pilotM1Box, vec6, qrToQ_def]
   have h0l : (2.4635 : ℝ) ≤ (((tBox pilotM1Box).lo 0).toQ : ℝ) := by
-    unfold pilotM1Box tBox vec6 tQR Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ; norm_num
+    change (2.4635 : ℝ) ≤ (qrToQ (pilotM1Box.lo 0) : ℝ)
+    norm_num [pilotM1Box, vec6, qrToQ_def]
   have h0h : (((tBox pilotM1Box).hi 0).toQ : ℝ) ≤ 2.6508 := by
-    unfold pilotM1Box tBox vec6 tQR Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ; norm_num
+    change (qrToQ (pilotM1Box.hi 0) : ℝ) ≤ 2.6508
+    norm_num [pilotM1Box, vec6, qrToQ_def]
   have hsym_p : ∀ p : Fin 6 → Fin 6, (p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) →
       ∀ z, RestTreeGoal ([RestDagSpec.cosDih pilotCosThr false].map RestDagSpec.target) [] [] (permAct p z) →
         RestTreeGoal ([RestDagSpec.cosDih pilotCosThr false].map RestDagSpec.target) [] [] z := by

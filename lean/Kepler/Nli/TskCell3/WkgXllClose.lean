@@ -20,10 +20,8 @@ import Kepler.Text.PackingAuto21
 namespace Kepler.Nli.TskCell3
 
 open Kepler.Text
-open Kepler.Text.TaylorSecond.NLI6
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
-open Kepler.OxIslandBridge
-open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ FoldI evalOxFun evalOxFunI
+open OxI (idxGetG nthOptG)
+open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ qrToQ_def FoldI evalOxFun evalOxFunI
   gchi0R gchi1R mem_qGchi1 qGchi1
   fold_append idxGetG_append idxGetG_cons_old idxGetG_cons_top fold_cons_eq
   fold_append_chain sumX deltaXY mk2 mkc mks mk7 dXPartY dihYPerm
@@ -85,11 +83,9 @@ private theorem arctan_le_pade32 {t : ℝ} (ht : 0 ≤ t) :
   linarith
 
 private theorem gchi1R_pos : 0 < gchi1R := by
-  have h := mem_qGchi1.1
-  simp only [Kepler.Text.TaylorSecond.Wt0Jet.QI.toQI] at h
-  have hq : (0 : ℝ) < (qGchi1.lo.toQ : ℝ) := by
-    unfold qGchi1 QR.toQ; norm_num
-  linarith
+  have hm2 := Kepler.Nli.Engines.OxCompact.mm2_bounds_real.1
+  unfold gchi1R
+  exact div_pos (mul_pos (by norm_num) (div_pos (by linarith) Real.pi_pos)) (by norm_num)
 
 private theorem sqrt_mul_dihYPerm1_le_pade {x : Fin 6 → ℝ}
     (hy1 : 0 < x 1) (hD : 0 < deltaXY x) (hd5 : 0 < dXPartY 4 x) :
@@ -105,7 +101,7 @@ private theorem sqrt_mul_dihYPerm1_le_pade {x : Fin 6 → ℝ}
     dXPartY_eq_dX4_4 x
   have hdih : dihYPerm 1 x = Real.arctan (2 * x 1 * Real.sqrt D / d5) := by
     change dihY (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) = _
-    rw [Kepler.Text.OxAtanBridge.dihY_eq_atn hy1 (by rwa [hD_perm]), hD_perm, hd4_perm]
+    rw [Kepler.Nli.Engines.OxCompact.dihY_eq_atn hy1 (by rwa [hD_perm]), hD_perm, hd4_perm]
     have hsq : Real.sqrt (4 * (x 1 * x 1) * D) = 2 * x 1 * Real.sqrt D := by
       rw [show 4 * (x 1 * x 1) * D = (2 * x 1) ^ 2 * D by ring,
           Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
@@ -172,7 +168,7 @@ theorem qPadeCFTarget_le_restDerivTarget {x : Fin 6 → ℝ}
   have hf3 : fin6Of 3 = 3 := rfl
   have hf4 : fin6Of 4 = 4 := rfl
   have hf5 : fin6Of 5 = 5 := rfl
-  have hgQ : (qrToQ cfgXll.gQ : ℝ) = 1 := by unfold cfgXll qrToQ tQR QR.toQ; norm_num
+  have hgQ : (qrToQ cfgXll.gQ : ℝ) = 1 := by unfold cfgXll; simp only [qrToQ_def]; norm_num
   have hlm1 : cfgXll.lmMask 1 = true := rfl
   have hhb : cfgXll.hasBump = false := rfl
   unfold qPadeCFTarget restDerivTarget
@@ -253,13 +249,13 @@ private theorem fold_qPadePrelude :
   set mDel : List ((Fin 6 → ℝ) → ℝ) :=
     [n47, n46, n45, n44, n43, n42, n41, n40, n39, n38, n37, n36, n35, n34, n33, n32, n31, n30, n29, n28]
   set acc0 : List ((Fin 6 → ℝ) → ℝ) := [fun _ => (0 : ℝ), fun _ => (0 : ℝ)] ++ (mDel ++ headAcc)
-  have c0 : ((tQR ⟨0, 0⟩).toQ : ℝ) = 0 := by unfold tQR QR.toQ; norm_num
-  have c1 : ((tQR ⟨1, 0⟩).toQ : ℝ) = 1 := by unfold tQR QR.toQ; norm_num
-  have c2 : ((tQR ⟨2, 0⟩).toQ : ℝ) = 2 := by unfold tQR QR.toQ; norm_num
-  have c3 : ((tQR ⟨3, 0⟩).toQ : ℝ) = 3 := by unfold tQR QR.toQ; norm_num
-  have c4 : ((tQR ⟨4, 0⟩).toQ : ℝ) = 4 := by unfold tQR QR.toQ; norm_num
+  have c0 : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by simp only [qrToQ_def]; norm_num
+  have c1 : (qrToQ ⟨1, 0⟩ : ℝ) = 1 := by simp only [qrToQ_def]; norm_num
+  have c2 : (qrToQ ⟨2, 0⟩ : ℝ) = 2 := by simp only [qrToQ_def]; norm_num
+  have c3 : (qrToQ ⟨3, 0⟩ : ℝ) = 3 := by simp only [qrToQ_def]; norm_num
+  have c4 : (qrToQ ⟨4, 0⟩ : ℝ) = 4 := by simp only [qrToQ_def]; norm_num
   have hhead : FoldI evalOxFunI (qPadePreludeNodes.take 28) [] = some headAcc := by
-    simp only [qPadePreludeNodes, List.take, FoldI, evalOxFunI, evalOxFun, tNNode, mk2, mkc, mk7,
+    simp only [qPadePreludeNodes, List.take, FoldI, evalOxFunI, evalOxFun, mk2, mkc, mk7,
       idxGetG, nthOptG, List.length_cons, List.length_nil, c0, c1, c2, c3, c4, yf, xf,
       h23, h24, h25, h26, h27, headAcc]
     rfl
@@ -268,30 +264,30 @@ private theorem fold_qPadePrelude :
       {ns : List (OxI.NNode 6)} {out}
       (hs : evalOxFunI a nd = some v) (hr : FoldI evalOxFunI ns (v :: a) = some out) => fold_cons_eq hs hr
     dsimp only [qPadePreludeNodes, List.drop, List.take]
-    refine step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h28.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h29.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h30.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h31.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h32.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h33.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h34.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h35.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h36.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h37.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h38.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h39.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h40.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h41.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h42.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h43.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h44.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h45.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h46.symm)
-      (step1 (by dsimp [evalOxFunI, evalOxFun, tNNode, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h47.symm)
+    refine step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h28.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h29.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h30.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h31.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h32.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h33.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h34.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h35.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h36.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h37.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h38.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h39.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h40.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h41.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h42.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h43.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h44.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h45.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h46.symm)
+      (step1 (by dsimp [evalOxFunI, evalOxFun, mk2, idxGetG, nthOptG, headAcc]; exact congrArg some h47.symm)
         rfl)))))))))))))))))))
   have htail : FoldI evalOxFunI (qPadePreludeNodes.drop 48) (mDel ++ headAcc) = some acc0 := by
     dsimp only [qPadePreludeNodes, List.drop]
-    simp only [FoldI, evalOxFunI, evalOxFun, tNNode, mkc, c0, acc0]; rfl
+    simp only [FoldI, evalOxFunI, evalOxFun, mkc, c0, acc0]; rfl
   have hsplit : qPadePreludeNodes =
       qPadePreludeNodes.take 28 ++ ((qPadePreludeNodes.drop 28).take 20 ++ qPadePreludeNodes.drop 48) := by
     rfl
@@ -422,14 +418,14 @@ theorem fold_mkQPadeCFNodes (tags : Nat) (sqrts : List OxI.QR) :
     have : 103 = a5.length + m5.length := by simp at hl5; omega
     rw [this]; exact get_head_ox fdx5 m5 a5
   -- Fold csts (104..107) + 5 diffC blocks (108..130) = 27 concrete nodes
-  have hq1 : ((tQR ⟨1, 0⟩).toQ : ℝ) = 1 := by unfold tQR QR.toQ; norm_num
-  have hq63 : ((tQR ⟨63, 24⟩).toQ : ℝ) = 63 / 25 := by unfold tQR QR.toQ; norm_num
-  have hq0 : ((tQR ⟨0, 0⟩).toQ : ℝ) = 0 := by unfold tQR QR.toQ; norm_num
-  have hq12 : ((tQR ⟨1, 11⟩).toQ : ℝ) = 1 / 12 := by unfold tQR QR.toQ; norm_num
-  have hq5 : ((tQR ⟨5, 0⟩).toQ : ℝ) = 5 := by unfold tQR QR.toQ; norm_num
-  have hq12i : ((tQR ⟨12, 0⟩).toQ : ℝ) = 12 := by unfold tQR QR.toQ; norm_num
-  have hq89 : ((tQR ⟨8, 8⟩).toQ : ℝ) = 8 / 9 := by unfold tQR QR.toQ; norm_num
-  have hq509 : ((tQR ⟨50, 8⟩).toQ : ℝ) = 50 / 9 := by unfold tQR QR.toQ; norm_num
+  have hq1 : (qrToQ ⟨1, 0⟩ : ℝ) = 1 := by simp only [qrToQ_def]; norm_num
+  have hq63 : (qrToQ ⟨63, 24⟩ : ℝ) = 63 / 25 := by simp only [qrToQ_def]; norm_num
+  have hq0 : (qrToQ ⟨0, 0⟩ : ℝ) = 0 := by simp only [qrToQ_def]; norm_num
+  have hq12 : (qrToQ ⟨1, 11⟩ : ℝ) = 1 / 12 := by simp only [qrToQ_def]; norm_num
+  have hq5 : (qrToQ ⟨5, 0⟩ : ℝ) = 5 := by simp only [qrToQ_def]; norm_num
+  have hq12i : (qrToQ ⟨12, 0⟩ : ℝ) = 12 := by simp only [qrToQ_def]; norm_num
+  have hq89 : (qrToQ ⟨8, 8⟩ : ℝ) = 8 / 9 := by simp only [qrToQ_def]; norm_num
+  have hq509 : (qrToQ ⟨50, 8⟩ : ℝ) = 50 / 9 := by simp only [qrToQ_def]; norm_num
   -- Use `opaque_fn` for the 5 diffC outputs and fold midBlock (27 nodes) cleanly
   let midNodes : List (OxI.NNode 6) :=
     [mkc ⟨1, 0⟩, mkc ⟨63, 24⟩, mkc ⟨0, 0⟩, mkc ⟨1, 11⟩] ++
@@ -513,55 +509,55 @@ theorem fold_mkQPadeCFNodes (tags : Nat) (sqrts : List OxI.QR) :
         not_true_eq_false, Bool.and_false]
       rw [show a = [] ++ a from rfl]
       -- Step through all 27 nodes
-      refine step (by simp [evalOxFunI, evalOxFun, tNNode, mkc, c104])
-        (step (by simp [evalOxFunI, evalOxFun, tNNode, mkc, c105])
-        (step (by simp [evalOxFunI, evalOxFun, tNNode, mkc, c106])
-        (step (by simp [evalOxFunI, evalOxFun, tNNode, mkc, c107])
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+      refine step (by simp [evalOxFunI, evalOxFun, mkc, c104])
+        (step (by simp only [evalOxFunI, evalOxFun, mkc, c105]; congr 1; funext _; norm_num [qrToQ_def])
+        (step (by simp [evalOxFunI, evalOxFun, mkc, c106])
+        (step (by simp only [evalOxFunI, evalOxFun, mkc, c107]; congr 1; funext _; norm_num [qrToQ_def])
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx _ 21 (by decide), h21a, hget _ 104 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx_fin _ 4, hidx_fin _ 1])
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hget _ 108 (by decide) (by simp), hget _ 109 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx_fin _ 0, hidx_fin _ 1])
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx _ 21 (by decide), h21a, hget _ 111 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx _ 22 (by decide), h22a, hidx_fin _ 1])
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx_fin _ 0, hget _ 105 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hget _ 113 (by decide) (by simp), hget _ 114 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hget _ 112 (by decide) (by simp), hget _ 115 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hget _ 104 (by decide) (by simp), hget _ 116 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx _ 21 (by decide), h21a, hget _ 104 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx_fin _ 5, hidx_fin _ 1])
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hget _ 118 (by decide) (by simp), hget _ 119 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx _ 21 (by decide), h21a, hget _ 104 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx_fin _ 2, hidx_fin _ 1])
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hget _ 121 (by decide) (by simp), hget _ 122 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx_fin _ 3, hidx_fin _ 1])
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx _ 21 (by decide), h21a, hget _ 124 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx _ 22 (by decide), h22a, hidx_fin _ 1])
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hidx_fin _ 3, hget _ 105 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hget _ 126 (by decide) (by simp), hget _ 127 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hget _ 125 (by decide) (by simp), hget _ 128 (by decide) (by simp)]; rfl)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]
                   rw [hget _ 104 (by decide) (by simp), hget _ 129 (by decide) (by simp)]; rfl)
           rfl))))))))))))))))))))))))))
     refine ⟨mMid, n110, n117, n120, n123, n130, hfold, rfl,
@@ -716,49 +712,49 @@ theorem fold_mkQPadeCFNodes (tags : Nat) (sqrts : List OxI.QR) :
       n156, n155, n154, n153, n152, n151, n150, n149, n148, n147, n146, n145, n144, n143], ?_, ?_⟩
     · dsimp only [tailNodes]
       rw [show a9 = [] ++ a9 from rfl]
-      refine step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2, List.nil_append]; rw [gy1, gd1]; exact congrArg some h143.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 143 (by decide) (by simp), hidx _ 107 (by decide), g107']; exact congrArg some h144.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hidx _ 110 (by decide), g110', hidx _ 4 (by decide), gy4]; exact congrArg some h145.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 145 (by decide) (by simp), hidx _ 14 (by decide), g14]; exact congrArg some h146.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 144 (by decide) (by simp), hget _ 146 (by decide) (by simp)]; exact congrArg some h147.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hidx _ 117 (by decide), g117', hidx _ 0 (by decide), gy0]; exact congrArg some h148.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 148 (by decide) (by simp), hidx _ 76 (by decide), gd2]; exact congrArg some h149.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hidx _ 120 (by decide), g120', hidx _ 5 (by decide), gy5]; exact congrArg some h150.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 150 (by decide) (by simp), hidx _ 85 (by decide), gd3]; exact congrArg some h151.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 149 (by decide) (by simp), hget _ 151 (by decide) (by simp)]; exact congrArg some h152.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hidx _ 136 (by decide), guA]; exact congrArg some h153.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 152 (by decide) (by simp), hget _ 153 (by decide) (by simp)]; exact congrArg some h154.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 154 (by decide) (by simp), hidx _ 14 (by decide), g14]; exact congrArg some h155.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 147 (by decide) (by simp), hget _ 155 (by decide) (by simp)]; exact congrArg some h156.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hidx _ 123 (by decide), g123', hidx _ 2 (by decide), gy2]; exact congrArg some h157.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 157 (by decide) (by simp), hidx _ 58 (by decide), gd0]; exact congrArg some h158.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hidx _ 130 (by decide), g130', hidx _ 3 (by decide), gy3]; exact congrArg some h159.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 159 (by decide) (by simp), hidx _ 103 (by decide), gd5]; exact congrArg some h160.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 158 (by decide) (by simp), hget _ 160 (by decide) (by simp)]; exact congrArg some h161.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hidx _ 142 (by decide), guB]; exact congrArg some h162.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 161 (by decide) (by simp), hget _ 162 (by decide) (by simp)]; exact congrArg some h163.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 163 (by decide) (by simp), hidx _ 14 (by decide), g14]; exact congrArg some h164.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 156 (by decide) (by simp), hget _ 164 (by decide) (by simp)]; exact congrArg some h165.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hidx _ 94 (by decide), gd4]; exact congrArg some h166.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hidx _ 94 (by decide), gd4]; exact congrArg some h167.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mkc, hq5]; exact congrArg some h168.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 168 (by decide) (by simp), hget _ 167 (by decide) (by simp)]; exact congrArg some h169.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hidx _ 7 (by decide), gx1, hidx _ 47 (by decide), g47]; exact congrArg some h170.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mkc, hq12i]; exact congrArg some h171.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 171 (by decide) (by simp), hget _ 170 (by decide) (by simp)]; exact congrArg some h172.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 169 (by decide) (by simp), hget _ 172 (by decide) (by simp)]; exact congrArg some h173.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 173 (by decide) (by simp)]; exact congrArg some h174.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hidx _ 1 (by decide), gy1, hidx _ 47 (by decide), g47]; exact congrArg some h175.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 175 (by decide) (by simp), hget _ 166 (by decide) (by simp)]; exact congrArg some h176.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mkc, hq89]; exact congrArg some h177.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 177 (by decide) (by simp), hget _ 176 (by decide) (by simp)]; exact congrArg some h178.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 175 (by decide) (by simp), hidx _ 94 (by decide), gd4]; exact congrArg some h179.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 179 (by decide) (by simp), hget _ 174 (by decide) (by simp)]; exact congrArg some h180.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mkc, hq509]; exact congrArg some h181.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 181 (by decide) (by simp), hget _ 180 (by decide) (by simp)]; exact congrArg some h182.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 178 (by decide) (by simp), hget _ 182 (by decide) (by simp)]; exact congrArg some h183.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hidx _ 22 (by decide), g22, hget _ 183 (by decide) (by simp)]; exact congrArg some h184.symm)
-        (step (by simp only [evalOxFunI, evalOxFun, tNNode, mk2]; rw [hget _ 165 (by decide) (by simp), hget _ 184 (by decide) (by simp)]; exact congrArg some h185.symm)
+      refine step (by simp only [evalOxFunI, evalOxFun, mk2, List.nil_append]; rw [gy1, gd1]; exact congrArg some h143.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 143 (by decide) (by simp), hidx _ 107 (by decide), g107']; exact congrArg some h144.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hidx _ 110 (by decide), g110', hidx _ 4 (by decide), gy4]; exact congrArg some h145.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 145 (by decide) (by simp), hidx _ 14 (by decide), g14]; exact congrArg some h146.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 144 (by decide) (by simp), hget _ 146 (by decide) (by simp)]; exact congrArg some h147.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hidx _ 117 (by decide), g117', hidx _ 0 (by decide), gy0]; exact congrArg some h148.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 148 (by decide) (by simp), hidx _ 76 (by decide), gd2]; exact congrArg some h149.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hidx _ 120 (by decide), g120', hidx _ 5 (by decide), gy5]; exact congrArg some h150.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 150 (by decide) (by simp), hidx _ 85 (by decide), gd3]; exact congrArg some h151.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 149 (by decide) (by simp), hget _ 151 (by decide) (by simp)]; exact congrArg some h152.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hidx _ 136 (by decide), guA]; exact congrArg some h153.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 152 (by decide) (by simp), hget _ 153 (by decide) (by simp)]; exact congrArg some h154.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 154 (by decide) (by simp), hidx _ 14 (by decide), g14]; exact congrArg some h155.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 147 (by decide) (by simp), hget _ 155 (by decide) (by simp)]; exact congrArg some h156.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hidx _ 123 (by decide), g123', hidx _ 2 (by decide), gy2]; exact congrArg some h157.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 157 (by decide) (by simp), hidx _ 58 (by decide), gd0]; exact congrArg some h158.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hidx _ 130 (by decide), g130', hidx _ 3 (by decide), gy3]; exact congrArg some h159.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 159 (by decide) (by simp), hidx _ 103 (by decide), gd5]; exact congrArg some h160.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 158 (by decide) (by simp), hget _ 160 (by decide) (by simp)]; exact congrArg some h161.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hidx _ 142 (by decide), guB]; exact congrArg some h162.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 161 (by decide) (by simp), hget _ 162 (by decide) (by simp)]; exact congrArg some h163.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 163 (by decide) (by simp), hidx _ 14 (by decide), g14]; exact congrArg some h164.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 156 (by decide) (by simp), hget _ 164 (by decide) (by simp)]; exact congrArg some h165.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hidx _ 94 (by decide), gd4]; exact congrArg some h166.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hidx _ 94 (by decide), gd4]; exact congrArg some h167.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mkc, hq5]; exact congrArg some h168.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 168 (by decide) (by simp), hget _ 167 (by decide) (by simp)]; exact congrArg some h169.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hidx _ 7 (by decide), gx1, hidx _ 47 (by decide), g47]; exact congrArg some h170.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mkc, hq12i]; exact congrArg some h171.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 171 (by decide) (by simp), hget _ 170 (by decide) (by simp)]; exact congrArg some h172.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 169 (by decide) (by simp), hget _ 172 (by decide) (by simp)]; exact congrArg some h173.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 173 (by decide) (by simp)]; exact congrArg some h174.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hidx _ 1 (by decide), gy1, hidx _ 47 (by decide), g47]; exact congrArg some h175.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 175 (by decide) (by simp), hget _ 166 (by decide) (by simp)]; exact congrArg some h176.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mkc, hq89]; exact congrArg some h177.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 177 (by decide) (by simp), hget _ 176 (by decide) (by simp)]; exact congrArg some h178.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 175 (by decide) (by simp), hidx _ 94 (by decide), gd4]; exact congrArg some h179.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 179 (by decide) (by simp), hget _ 174 (by decide) (by simp)]; exact congrArg some h180.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mkc, hq509]; exact congrArg some h181.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 181 (by decide) (by simp), hget _ 180 (by decide) (by simp)]; exact congrArg some h182.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 178 (by decide) (by simp), hget _ 182 (by decide) (by simp)]; exact congrArg some h183.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hidx _ 22 (by decide), g22, hget _ 183 (by decide) (by simp)]; exact congrArg some h184.symm)
+        (step (by simp only [evalOxFunI, evalOxFun, mk2]; rw [hget _ 165 (by decide) (by simp), hget _ 184 (by decide) (by simp)]; exact congrArg some h185.symm)
           rfl))))))))))))))))))))))))))))))))))))))))))
     · intro x
       simp only [h185, h184, h183, h182, h181, h180, h179, h178, h177, h176, h175, h174, h173,
@@ -802,8 +798,8 @@ theorem fold_mkQPadeCFNodes (tags : Nat) (sqrts : List OxI.QR) :
   rw [e0, e1, e2, e3, e4, e5]
   have h4mm1 : 4 * mm1 / Real.pi = gchi0R + (63 / 25 : ℝ) * gchi1R := by
     unfold gchi0R gchi1R; ring
-  have h1q : (qrToQ cfgXll.gQ : ℝ) = 1 := by unfold cfgXll qrToQ tQR QR.toQ; norm_num
-  have h0B : (qrToQ cfgXll.cB : ℝ) = 0 := by unfold cfgXll qrToQ tQR QR.toQ; norm_num
+  have h1q : (qrToQ cfgXll.gQ : ℝ) = 1 := by unfold cfgXll; simp only [qrToQ_def]; norm_num
+  have h0B : (qrToQ cfgXll.cB : ℝ) = 0 := by unfold cfgXll; simp only [qrToQ_def]; norm_num
   unfold qPadeCFTarget restDerivCoef
   rw [h1q, h0B]
   dsimp only
@@ -972,12 +968,12 @@ theorem qpade_pos_6d {x : Fin 6 → ℝ}
     tree_QPadeAll box_QPadeAll (fun _ h => h) (fun h => absurd rfl h) ok_QPadeAll x
     (fun i => by
       fin_cases i
-      · change _ ≤ x 0 ∧ x 0 ≤ _; simp only [tBox, box_QPadeAll, box_QPadeAll_n0, vec6, QR.toQ]; norm_num; exact ⟨by linarith, by linarith⟩
-      · change _ ≤ x 1 ∧ x 1 ≤ _; simp only [tBox, box_QPadeAll, box_QPadeAll_n0, vec6, QR.toQ]; norm_num; exact ⟨by linarith, by linarith⟩
-      · change _ ≤ x 2 ∧ x 2 ≤ _; simp only [tBox, box_QPadeAll, box_QPadeAll_n0, vec6, QR.toQ]; norm_num; exact ⟨by linarith, by linarith⟩
-      · change _ ≤ x 3 ∧ x 3 ≤ _; simp only [tBox, box_QPadeAll, box_QPadeAll_n0, vec6, QR.toQ]; norm_num; exact ⟨by linarith, by linarith⟩
-      · change _ ≤ x 4 ∧ x 4 ≤ _; simp only [tBox, box_QPadeAll, box_QPadeAll_n0, vec6, QR.toQ]; norm_num; exact ⟨by linarith, by linarith⟩
-      · change _ ≤ x 5 ∧ x 5 ≤ _; simp only [tBox, box_QPadeAll, box_QPadeAll_n0, vec6, QR.toQ]; norm_num; exact ⟨by linarith, by linarith⟩)
+      · change _ ≤ x 0 ∧ x 0 ≤ _; simp only [tBox, box_QPadeAll, box_QPadeAll_n0, vec6]; norm_num; exact ⟨by linarith, by linarith⟩
+      · change _ ≤ x 1 ∧ x 1 ≤ _; simp only [tBox, box_QPadeAll, box_QPadeAll_n0, vec6]; norm_num; exact ⟨by linarith, by linarith⟩
+      · change _ ≤ x 2 ∧ x 2 ≤ _; simp only [tBox, box_QPadeAll, box_QPadeAll_n0, vec6]; norm_num; exact ⟨by linarith, by linarith⟩
+      · change _ ≤ x 3 ∧ x 3 ≤ _; simp only [tBox, box_QPadeAll, box_QPadeAll_n0, vec6]; norm_num; exact ⟨by linarith, by linarith⟩
+      · change _ ≤ x 4 ∧ x 4 ≤ _; simp only [tBox, box_QPadeAll, box_QPadeAll_n0, vec6]; norm_num; exact ⟨by linarith, by linarith⟩
+      · change _ ≤ x 5 ∧ x 5 ≤ _; simp only [tBox, box_QPadeAll, box_QPadeAll_n0, vec6]; norm_num; exact ⟨by linarith, by linarith⟩)
     (fun h => absurd rfl h)
   rcases hgoal with ⟨F, hF, hpos⟩ | ⟨_, hcg, _⟩ | ⟨_, hp, _⟩
   · simp only [List.mem_singleton] at hF; subst hF; exact hpos
@@ -1028,7 +1024,7 @@ theorem wing_deriv_pos_6d (k : Fin 6) (hk : k = 1 ∨ k = 2 ∨ k = 4 ∨ k = 5)
 private theorem restGamma4F_cfgXll_eq (x : Fin 6 → ℝ) :
     restGamma4F cfgXll x = gamma4fgcy (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) lmfun := by
   unfold restGamma4F cfgXll
-  simp only [Bool.false_eq_true, ↓reduceIte, qrToQ, QR.toQ]
+  simp only [Bool.false_eq_true, ↓reduceIte, qrToQ_def]
   norm_num
 
 /-! ## 4. Closure of `nliTskXLLIPLS` (143 2D leaves) & `nliTskWKGUESBsym` (208 2D leaves) -/
@@ -1045,27 +1041,27 @@ theorem nliTskXLLIPLS : bank_TSKAJXYXLLIPLS := by
     have hgoal := restGamma4_tree_sound_flat56 cfgXll [] [] .id box_Xll2DAll tree_Xll2DAll ok_Xll2DAll
       (fun h => absurd rfl h)
       (tBox_pos_of_ge2 (fun i => by
-        fin_cases i <;> simp only [box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] <;> norm_num))
+        fin_cases i <;> simp only [box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] <;> norm_num))
       (fun z hz => dX_pos_xll
-        (by have := (hz 0).1; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 0).2; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 1).1; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 1).2; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 2).1; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 2).2; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 3).1; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 3).2; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 4).1; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 4).2; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 5).1; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 5).2; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith))
+        (by have := (hz 0).1; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 0).2; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 1).1; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 1).2; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 2).1; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 2).2; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 3).1; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 3).2; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 4).1; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 4).2; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 5).1; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 5).2; simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith))
       (fun z hz i => by
         have hzi := hz i
         fin_cases i <;>
-          (simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, cfgXll, vec6, qrToQ, QR.toQ, Bool.false_eq_true, ↓reduceIte] at hzi ⊢; norm_num at hzi ⊢; linarith))
+          (simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, cfgXll, vec6, qrToQ_def, Bool.false_eq_true, ↓reduceIte] at hzi ⊢; norm_num at hzi ⊢; linarith))
       (by trivial) (vec6 y1 2 2 y4 2 2)
       (fun i => by
-        fin_cases i <;> simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ, QR.toQ] <;> norm_num <;>
+        fin_cases i <;> simp only [tBox, box_Xll2DAll, box_Xll2DAll_n0, box_Xll2DS00, vec6, qrToQ_def] <;> norm_num <;>
           exact ⟨by linarith, by linarith⟩)
       (fun h => absurd rfl h)
     rcases hgoal with ⟨F, hF, hpos⟩ | ⟨_, hcg, _⟩ | ⟨_, hp, _⟩
@@ -1184,27 +1180,27 @@ theorem nliTskWKGUESBsym : bank_TSKAJXYWKGUESBsym := by
       box_Wkg2DAll tree_Wkg2DAll ok_Wkg2DAll
       (fun h => absurd rfl h)
       (tBox_pos_of_ge2 (fun i => by
-        fin_cases i <;> simp only [box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] <;> norm_num))
+        fin_cases i <;> simp only [box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] <;> norm_num))
       (fun z hz => dX_pos_wkg
-        (by have := (hz 0).1; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 0).2; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 1).1; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 1).2; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 2).1; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 2).2; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 3).1; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 3).2; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 4).1; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 4).2; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 5).1; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith)
-        (by have := (hz 5).2; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] at this; norm_num at this; linarith))
+        (by have := (hz 0).1; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 0).2; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 1).1; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 1).2; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 2).1; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 2).2; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 3).1; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 3).2; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 4).1; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 4).2; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 5).1; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith)
+        (by have := (hz 5).2; simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] at this; norm_num at this; linarith))
       (fun z hz i => by
         have hzi := hz i
         fin_cases i <;>
-          (simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, cfgXll, vec6, qrToQ, QR.toQ, Bool.false_eq_true, ↓reduceIte] at hzi ⊢; norm_num at hzi ⊢; linarith))
+          (simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, cfgXll, vec6, qrToQ_def, Bool.false_eq_true, ↓reduceIte] at hzi ⊢; norm_num at hzi ⊢; linarith))
       (by trivial) (vec6 y1 2.01 2 y4 2 2)
       (fun i => by
-        fin_cases i <;> simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ, QR.toQ] <;> norm_num <;>
+        fin_cases i <;> simp only [tBox, box_Wkg2DAll, box_Wkg2DAll_n0, box_Wkg2DS00, vec6, qrToQ_def] <;> norm_num <;>
           exact ⟨by linarith, by linarith⟩)
       (fun h => absurd rfl h)
     rcases hgoal with ⟨F, hF, hpos⟩ | ⟨_, hcg, _⟩ | ⟨p, hp, hlt⟩

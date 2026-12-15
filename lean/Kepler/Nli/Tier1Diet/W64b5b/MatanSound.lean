@@ -2,19 +2,15 @@ import Kepler.Nli.Tier1Diet.W64b5b.MatanSeries
 
 namespace Kepler.Nli.Tier1Diet.W64b5b
 
+open OxI (pS)
 open Kepler.Text
-open Kepler.Text.TaylorSecond
-open Kepler.Text.TaylorSecond.NLI6
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QI QR.toQ toQ_le toQ_lt toQI_mul)
-open Kepler.Text.TaylorCert.Packed
-open Kepler.Text.TaylorCert.NliKit
-open Kepler.Text.TaylorCert.S1Trace
-open Kepler.OxIslandBridge
-open Kepler.Nli.Engines.OxCompact (CBox6 boxValidB boxSplitLeft boxSplitRight tBox qrToQ FoldI
-  oxLit7PL oxLit7E oxLit7_guard oxLit7_wf mem_qPi2 mem_qPi4 mem_q8Mm1 mem_q4Mm1Pi mem_qGchi0 mem_qGchi1
-  evalOxFunI pCst6L)
+open Kepler.Nli.Engines.OxCompact (CBox6 boxValidB boxSplitLeft boxSplitRight tBox qrToQ qrVal qrVal_le qrVal_lt FoldI
+  evalOxFunI evalOxFun6I evalOxFunI_eq_evalOxFun6I evalNodeFunI pqiMem oxLit7R)
+open Kepler.Nli.Engines.OxCompact.PJet96 (pintR InBox JetEncl96 StackEncl Lit7Sound
+  pqiMem_add pqiMem_pMulS pPB_mem pVB_mem pAtanLoPoly_le_arctan arctan_le_pAtanHiPoly
+  jetEncl_comp_unary pRuleSymK2_sound lit7Sound_oxLit7P)
 open Kepler.Nli.Engines.LpCompact (pFloorDiv pCeilDiv pCheckDualChol wpOfBox
-  boxPinFace memSymPair mkLpCtx mkLpCert lp_wp_le lp_wq_nonneg
+  boxMidR boxRadR boxRadR_nonneg boxRadR_le_wp boxPinFace memSymPair
   pSlackOk_pos pCheckDualChol_pos pCheckMonoDir_sound)
 
 set_option autoImplicit false
@@ -278,9 +274,9 @@ theorem pMatanPt_sound {x : Int} {F Fp Fpp : OxI.PQI}
     (h : pMatanPt x = some (F, Fp, Fpp)) :
     let xr : ℝ := (x : ℝ) / (pS : ℝ)
     (-3 / 4 : ℝ) < xr ∧
-    (tPQI F).toQI.toQI.mem (matan xr) ∧
-    (tPQI Fp).toQI.toQI.mem (matanD xr) ∧
-    (tPQI Fpp).toQI.toQI.mem (matanDD xr) := by
+    pqiMem F (matan xr) ∧
+    pqiMem Fp (matanD xr) ∧
+    pqiMem Fpp (matanDD xr) := by
   have hpS := ms_pS_pos_R
   unfold pMatanPt at h
   by_cases hlow : x ≤ -mThreeQuarter
@@ -337,7 +333,7 @@ theorem pMatanPt_sound {x : Int} {F Fp Fpp : OxI.PQI}
             (∑ j ∈ Finset.range 41, (-1 : ℝ) ^ (0 + j) * (((0 + j : ℕ) : ℝ) + 2) * (((0 + j : ℕ) : ℝ) + 1) * ((x : ℝ) / (pS : ℝ)) ^ (0 + j) / (2 * ((0 + j : ℕ) : ℝ) + 5)) := by
           simp
         refine ⟨hxr_gt, ?_, ?_, ?_⟩
-        · rw [ms_pqi_mem_iff, hres_eq, show (2 * Int.ofNat (40 + 1) + 1 : Int) = 83 from rfl, hsub_div]
+        · rw [ms_pqi_mem_iff, show (2 * Int.ofNat (40 + 1) + 1 : Int) = 83 from rfl, hsub_div]
           have ht0 : ((x : ℝ) / (pS : ℝ)) ^ 41 / (83 : ℝ) ≤ (pCeilDiv res.2.2.2 83 : ℝ) / (pS : ℝ) := by
             simpa using ms_term_le_pCeilDiv (p := res.2.2.2) (m := 1) (d := 83) (by decide) (by decide) hphi
           have h0l := hinv.1.1; have h0h := hinv.1.2
@@ -345,7 +341,7 @@ theorem pMatanPt_sound {x : Int} {F Fp Fpp : OxI.PQI}
           have hs0l := hser.1.1; have hs0h := hser.1.2
           rw [hS0_eq] at hs0l hs0h; norm_num at hs0l hs0h
           exact ⟨by linarith, by linarith⟩
-        · rw [ms_pqi_mem_iff, hres_eq, show (Int.ofNat (40 + 1) + 1 : Int) = 42 from rfl,
+        · rw [ms_pqi_mem_iff, show (Int.ofNat (40 + 1) + 1 : Int) = 42 from rfl,
               show (2 * Int.ofNat (40 + 1) + 3 : Int) = 85 from rfl, hadd_div]
           have ht1 : (42 : ℝ) * ((x : ℝ) / (pS : ℝ)) ^ 41 / (85 : ℝ) ≤ (pCeilDiv (res.2.2.2 * 42) 85 : ℝ) / (pS : ℝ) := by
             simpa using ms_term_le_pCeilDiv (p := res.2.2.2) (m := 42) (d := 85) (by decide) (by decide) hphi
@@ -354,7 +350,7 @@ theorem pMatanPt_sound {x : Int} {F Fp Fpp : OxI.PQI}
           have hs1l := hser.2.1.1; have hs1h := hser.2.1.2
           rw [hS1_eq] at hs1l hs1h; norm_num at hs1l hs1h
           exact ⟨by linarith, by linarith⟩
-        · rw [ms_pqi_mem_iff, hres_eq, show (Int.ofNat (40 + 1) + 2 : Int) = 43 from rfl,
+        · rw [ms_pqi_mem_iff, show (Int.ofNat (40 + 1) + 2 : Int) = 43 from rfl,
               show (Int.ofNat (40 + 1) + 1 : Int) = 42 from rfl,
               show (2 * Int.ofNat (40 + 1) + 5 : Int) = 87 from rfl, hsub_div]
           have ht2 : (43 : ℝ) * (42 : ℝ) * ((x : ℝ) / (pS : ℝ)) ^ 41 / (87 : ℝ) ≤ (pCeilDiv (res.2.2.2 * 43 * 42) 87 : ℝ) / (pS : ℝ) := by
@@ -506,36 +502,17 @@ theorem pMatanPt_sound {x : Int} {F Fp Fpp : OxI.PQI}
                   exact_mod_cast h2
                 obtain ⟨hulo_pos, hat_lo, hat_hi⟩ := halfAngle4_sound hh4 hslo_le hle_shi hs_pos
                 -- Link pAtanLoPoly / pAtanHiPoly to Real.arctan
-                have hulo_nn : 0 ≤ (tPInt ⟨ulo⟩).toQ := by
-                  simp only [PInt.toQ, tPInt_n, PInt.toQR, QR.toQ]
-                  exact div_nonneg (by exact_mod_cast hulo_pos.le) (by positivity)
-                have huhi_nn : 0 ≤ (tPInt ⟨uhi⟩).toQ := by
+                have huloR_nn : (0 : ℝ) ≤ (ulo : ℝ) / (pS : ℝ) :=
+                  div_nonneg (by exact_mod_cast hulo_pos.le) hpS.le
+                have huhiR_nn : (0 : ℝ) ≤ (uhi : ℝ) / (pS : ℝ) := by
                   have hle : (ulo : ℝ) / (pS : ℝ) ≤ (uhi : ℝ) / (pS : ℝ) := by
                     have : Real.arctan ((ulo : ℝ) / (pS : ℝ)) ≤ Real.arctan ((uhi : ℝ) / (pS : ℝ)) := by linarith
                     exact (Real.arctan_strictMono.le_iff_le).mp this
-                  have huhi_pos : (0 : ℝ) ≤ (uhi : ℝ) := by
-                    have h0 : (0 : ℝ) ≤ (uhi : ℝ) / (pS : ℝ) :=
-                      le_trans (div_nonneg (by exact_mod_cast hulo_pos.le) hpS.le) hle
-                    have hmul : (uhi : ℝ) = ((uhi : ℝ) / (pS : ℝ)) * (pS : ℝ) := (div_mul_cancel₀ _ (ne_of_gt hpS)).symm
-                    rw [hmul]; exact mul_nonneg h0 hpS.le
-                  simp only [PInt.toQ, tPInt_n, PInt.toQR, QR.toQ]
-                  exact div_nonneg (by exact_mod_cast huhi_pos) (by positivity)
-                have hpt_toQ : ∀ z : Int, ((tPInt ⟨z⟩).toQ : ℝ) = (z : ℝ) / (pS : ℝ) := by
-                  intro z; simp [PInt.toQ, tPInt_n, PInt.toQR, QR.toQ, ms_pD_add_one]
-                have hatlo_le : ((OxI.pAtanLoPoly ⟨ulo⟩).n : ℝ) / (pS : ℝ) ≤ Real.arctan ((ulo : ℝ) / (pS : ℝ)) := by
-                  have h1 := pAtanLoPoly_le (tPInt ⟨ulo⟩) hulo_nn
-                  have h1R : ((pAtanLoPoly (tPInt ⟨ulo⟩)).toQ : ℝ) ≤ (atanNLoQ' (tPInt ⟨ulo⟩).toQ : ℝ) := by exact_mod_cast h1
-                  rw [← c_pAtanLoPoly, atanNLoQ'_cast, hpt_toQ, hpt_toQ] at h1R
-                  have huloR_nn : (0 : ℝ) ≤ (ulo : ℝ) / (pS : ℝ) := div_nonneg (by exact_mod_cast hulo_pos.le) hpS.le
-                  have h2 := atanNLo_le_arctan huloR_nn
-                  linarith
-                have hathi_ge : Real.arctan ((uhi : ℝ) / (pS : ℝ)) ≤ ((OxI.pAtanHiPoly ⟨uhi⟩).n : ℝ) / (pS : ℝ) := by
-                  have h1 := pAtanHiPoly_ge (tPInt ⟨uhi⟩) huhi_nn
-                  have h1R : (atanNHiQ' (tPInt ⟨uhi⟩).toQ : ℝ) ≤ ((pAtanHiPoly (tPInt ⟨uhi⟩)).toQ : ℝ) := by exact_mod_cast h1
-                  rw [← c_pAtanHiPoly, atanNHiQ'_cast, hpt_toQ, hpt_toQ] at h1R
-                  have huhiR_nn : (0 : ℝ) ≤ (uhi : ℝ) / (pS : ℝ) := by rw [← hpt_toQ]; exact_mod_cast huhi_nn
-                  have h2 := arctan_le_atanNHi huhiR_nn
-                  linarith
+                  exact le_trans huloR_nn hle
+                have hatlo_le : ((OxI.pAtanLoPoly ⟨ulo⟩).n : ℝ) / (pS : ℝ) ≤ Real.arctan ((ulo : ℝ) / (pS : ℝ)) :=
+                  pAtanLoPoly_le_arctan (s := ⟨ulo⟩) huloR_nn
+                have hathi_ge : Real.arctan ((uhi : ℝ) / (pS : ℝ)) ≤ ((OxI.pAtanHiPoly ⟨uhi⟩).n : ℝ) / (pS : ℝ) :=
+                  arctan_le_pAtanHiPoly (s := ⟨uhi⟩) huhiR_nn
                 set atlo := (OxI.pAtanLoPoly ⟨ulo⟩).n * 16
                 set athi := (OxI.pAtanHiPoly ⟨uhi⟩).n * 16
                 have hatlo_R : (atlo : ℝ) / (pS : ℝ) ≤ Real.arctan (Real.sqrt xr) := by
@@ -752,10 +729,10 @@ theorem pMatanPt_sound {x : Int} {F Fp Fpp : OxI.PQI}
 theorem pMatanInterval_sound {V F Fp Fpp : OxI.PQI}
     (h : pMatanInterval V = some (F, Fp, Fpp)) :
     (-3 / 4 : ℝ) < (V.lo.n : ℝ) / (pS : ℝ) ∧
-    (∀ t : ℝ, (tPQI V).toQI.toQI.mem t →
-      (tPQI F).toQI.toQI.mem (matan t) ∧
-      (tPQI Fp).toQI.toQI.mem (matanD t) ∧
-      (tPQI Fpp).toQI.toQI.mem (matanDD t)) := by
+    (∀ t : ℝ, pqiMem V t →
+      pqiMem F (matan t) ∧
+      pqiMem Fp (matanD t) ∧
+      pqiMem Fpp (matanDD t)) := by
   unfold pMatanInterval at h
   by_cases hord : V.hi.n < V.lo.n
   · simp [hord] at h
@@ -800,122 +777,50 @@ theorem pMatanInterval_sound {V F Fp Fpp : OxI.PQI}
           obtain ⟨_, hfppa2⟩ := ms_pqi_bounds hfppa
           exact ms_pqi_mem_iff.mpr ⟨le_trans hfppb1 hm1, le_trans hm2 hfppa2⟩
 
-/-! ## 5. `C^2` Regularity of `matan` on `(-1, ∞)` & `pMatanJet` Soundness -/
+/-! ## 5. `pMatanJet` Soundness via `JetEncl96` -/
 
-private theorem ms_continuousAt_matanDD_of_ne {t : ℝ} (ht1 : -1 < t) (ht0 : t ≠ 0) :
-    ContinuousAt matanDD t := by
-  have h1t : 1 + t ≠ 0 := by linarith
-  have hcont : ContinuousAt
-      (fun y : ℝ => -((3 : ℝ) / (4 * y ^ 2)) * (1 / (1 + y) - matan y) - 1 / (2 * y * (1 + y) ^ 2)) t := by
-    have hA : ContinuousAt (fun y : ℝ => -((3 : ℝ) / (4 * y ^ 2))) t :=
-      (continuousAt_const.div (continuousAt_const.mul (continuousAt_id.pow 2))
-        (mul_ne_zero (by norm_num) (pow_ne_zero 2 ht0))).neg
-    have hB1 : ContinuousAt (fun y : ℝ => 1 / (1 + y)) t :=
-      continuousAt_const.div (continuousAt_const.add continuousAt_id) h1t
-    have hB2 : ContinuousAt matan t := (matan_hasDerivAt ht1).continuousAt
-    have hC : ContinuousAt (fun y : ℝ => 1 / (2 * y * (1 + y) ^ 2)) t :=
-      continuousAt_const.div
-        ((continuousAt_const.mul continuousAt_id).mul ((continuousAt_const.add continuousAt_id).pow 2))
-        (mul_ne_zero (mul_ne_zero two_ne_zero ht0) (pow_ne_zero 2 h1t))
-    exact (hA.mul (hB1.sub hB2)).sub hC
-  refine ContinuousAt.congr hcont ?_
-  filter_upwards [isOpen_compl_singleton.mem_nhds (by simpa using ht0)] with y hy
-  exact (matanDD_of_ne hy).symm
-
-private theorem ms_continuousOn_matanDD : ContinuousOn matanDD (Set.Ioi (-1)) := by
-  intro t ht
-  by_cases h0 : t = 0
-  · subst h0; exact lkB_matanDD_continuousAt_zero.continuousWithinAt
-  · exact (ms_continuousAt_matanDD_of_ne ht h0).continuousWithinAt
-
-theorem ms_contDiffOn_matanD_gt : ContDiffOn ℝ 1 matanD (Set.Ioi (-1)) := by
-  have hderiv : ContDiffOn ℝ 0 (deriv matanD) (Set.Ioi (-1)) := by
-    rw [contDiffOn_zero]
-    exact ms_continuousOn_matanDD.congr (fun t ht => (matanD_hasDerivAt ht).deriv)
-  rw [show (1 : WithTop ℕ∞) = 0 + 1 by rfl, contDiffOn_succ_iff_deriv_of_isOpen isOpen_Ioi]
-  exact ⟨fun t ht => (matanD_hasDerivAt ht).differentiableAt.differentiableWithinAt, by norm_num, hderiv⟩
-
-theorem ms_contDiffOn_matan_gt2 : ContDiffOn ℝ 2 matan (Set.Ioi (-1)) := by
-  have hderiv : ContDiffOn ℝ 1 (deriv matan) (Set.Ioi (-1)) :=
-    ms_contDiffOn_matanD_gt.congr (fun t ht => (matan_hasDerivAt ht).deriv)
-  rw [show (2 : WithTop ℕ∞) = 1 + 1 by rfl, contDiffOn_succ_iff_deriv_of_isOpen isOpen_Ioi]
-  exact ⟨fun t ht => (matan_hasDerivAt ht).differentiableAt.differentiableWithinAt, by norm_num, hderiv⟩
-
-theorem ms_contDiffAt_matan_gt2 {t : ℝ} (ht : -1 < t) : ContDiffAt ℝ 2 matan t :=
-  (ms_contDiffOn_matan_gt2 t (Set.mem_Ioi.mpr ht)).contDiffAt (isOpen_Ioi.mem_nhds ht)
-
-private theorem ms_deriv_deriv_matan {t : ℝ} (ht : -1 < t) : deriv (deriv matan) t = matanDD t := by
-  have he : deriv matan =ᶠ[nhds t] matanD := by
-    filter_upwards [Ioi_mem_nhds ht] with y hy
-    exact (matan_hasDerivAt hy).deriv
-  rw [he.deriv_eq]; exact (matanD_hasDerivAt ht).deriv
-
-private noncomputable def matanUnaryBoxOfPQI {V F Fp Fpp : OxI.PQI}
-    (h : pMatanInterval V = some (F, Fp, Fpp)) :
-    UnaryBox matan (tPQI V).toQI.toQI where
-  firstFun := matanD
-  secondFun := matanDD
-  value := (tPQI F).toQI.toQI
-  first := (tPQI Fp).toQI.toQI
-  second := (tPQI Fpp).toQI.toQI
-  smooth := fun t ht => by
-    have ⟨hgt, _⟩ := pMatanInterval_sound h
-    have ⟨hlo, _⟩ := ms_pqi_bounds ht
-    exact ms_contDiffAt_matan_gt2 (by linarith)
-  value_mem := fun t ht => (pMatanInterval_sound h).2 t ht |>.1
-  first_eq := fun t ht => by
-    have ⟨hgt, _⟩ := pMatanInterval_sound h
-    have ⟨hlo, _⟩ := ms_pqi_bounds ht
-    exact (matan_hasDerivAt (by linarith)).deriv
-  first_mem := fun t ht => (pMatanInterval_sound h).2 t ht |>.2.1
-  second_eq := fun t ht => by
-    have ⟨hgt, _⟩ := pMatanInterval_sound h
-    have ⟨hlo, _⟩ := ms_pqi_bounds ht
-    exact ms_deriv_deriv_matan (by linarith)
-  second_mem := fun t ht => (pMatanInterval_sound h).2 t ht |>.2.2
-
-private theorem ms_covers_mem {A B : QI} (hc : Kepler.Text.TaylorCert.covers A B = true)
-    {v : ℝ} (hv : B.toQI.mem v) : A.toQI.mem v := by
-  unfold Kepler.Text.TaylorCert.covers at hc
-  rw [Bool.and_eq_true] at hc
-  have hlo : (A.lo.toQ : ℝ) ≤ (B.lo.toQ : ℝ) := by exact_mod_cast (toQ_le _ _).mp hc.1
-  have hhi : (B.hi.toQ : ℝ) ≤ (A.hi.toQ : ℝ) := by exact_mod_cast (toQ_le _ _).mp hc.2
-  exact ⟨le_trans hlo hv.1, le_trans hv.2 hhi⟩
-
-private theorem ms_nthOptG_getElem {α : Type} : ∀ (l : List α) (j : Nat) (h : j < l.length),
-    OxI.nthOptG l j = some l[j]
-  | [], _, h => absurd h (Nat.not_lt_zero _)
-  | _ :: _, 0, _ => rfl
-  | _ :: t, j + 1, h => ms_nthOptG_getElem t j (Nat.lt_of_succ_lt_succ h)
-
-private theorem ms_pMulS_mem {A B : OxI.PQI} {a b : ℝ}
-    (ha : (tPQI A).toQI.toQI.mem a) (hb : (tPQI B).toQI.toQI.mem b) :
-    (tPQI (Kepler.Nli.Engines.OxCompact.SymK2.pMulS A B)).toQI.toQI.mem (a * b) := by
-  have hwfA : wfI (tPQI A) := by
-    obtain ⟨h1, h2⟩ := ms_pqi_bounds ha
-    rw [wfI, PInt.toQ_le_iff]; exact_mod_cast (show (A.lo.n : ℝ) ≤ (A.hi.n : ℝ) by
-      have hpS := ms_pS_pos_R; rw [div_le_iff₀ hpS] at h1; rw [le_div_iff₀ hpS] at h2; linarith)
-  have hwfB : wfI (tPQI B) := by
-    obtain ⟨h1, h2⟩ := ms_pqi_bounds hb
-    rw [wfI, PInt.toQ_le_iff]; exact_mod_cast (show (B.lo.n : ℝ) ≤ (B.hi.n : ℝ) by
-      have hpS := ms_pS_pos_R; rw [div_le_iff₀ hpS] at h1; rw [le_div_iff₀ hpS] at h2; linarith)
-  have hcov := PQI.covers_mulS (covers_refl (tPQI A).toQI) (covers_refl (tPQI B).toQI)
-    (wfI_toQI hwfA) (wfI_toQI hwfB)
-  have h1 := QInterval.mem_mul ha hb
-  rw [← toQI_mul] at h1
-  rw [Kepler.Nli.Engines.OxCompact.c_pMulS]
-  exact ms_covers_mem hcov h1
-
-private theorem ms_pqi_add_mem {A B : OxI.PQI} {a b : ℝ}
-    (ha : (tPQI A).toQI.toQI.mem a) (hb : (tPQI B).toQI.toQI.mem b) :
-    (tPQI (A.add B)).toQI.toQI.mem (a + b) := by
-  obtain ⟨ha1, ha2⟩ := ms_pqi_bounds ha
-  obtain ⟨hb1, hb2⟩ := ms_pqi_bounds hb
-  have : (tPQI (A.add B)).toQI.toQI.mem (a + b) ↔
-      ((A.lo.n + B.lo.n : Int) : ℝ) / (pS : ℝ) ≤ a + b ∧
-      a + b ≤ ((A.hi.n + B.hi.n : Int) : ℝ) / (pS : ℝ) := by
-    exact ms_pqi_mem_iff
-  rw [this]; push_cast; rw [add_div, add_div]; exact ⟨by linarith, by linarith⟩
+private theorem pMatanJet_sound {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → OxI.PInt}
+    (hw0 : ∀ i, 0 ≤ wR i) (hwp : ∀ i, wR i ≤ pintR (wp i))
+    {A R : OxI.PJet n} {fa : (Fin n → ℝ) → ℝ}
+    (hA : JetEncl96 c wR fa A)
+    (hR : pMatanJet wp A = some R) :
+    Nonempty (JetEncl96 c wR (fun x => matan (fa x)) R) := by
+  unfold pMatanJet at hR
+  dsimp only at hR
+  cases h1 : pMatanInterval A.v with
+  | none => rw [h1] at hR; cases hR
+  | some p1 =>
+    rcases p1 with ⟨Fv, Fpv, Fppv⟩; simp only [h1] at hR
+    cases h2 : pMatanInterval (OxI.pVB wp A) with
+    | none => simp only [h2] at hR; cases hR
+    | some p2 =>
+      rcases p2 with ⟨Fb, Fpb, Fppb⟩; simp only [h2] at hR
+      injection hR with hReq; subst hReq
+      obtain ⟨_, hmem1⟩ := pMatanInterval_sound h1
+      obtain ⟨hgt2, hmem2⟩ := pMatanInterval_sound h2
+      obtain ⟨hFv, hFpv, _⟩ := hmem1 (fa c) hA.hval
+      refine ⟨jetEncl_comp_unary hA matan matanD matanDD ?_ ?_ hFv ?_ ?_⟩
+      · intro x hx
+        have hlo := (pVB_mem hw0 hwp hA hx).1
+        exact matan_hasDerivAt (by linarith)
+      · intro x hx
+        have hlo := (pVB_mem hw0 hwp hA hx).1
+        exact matanD_hasDerivAt (by linarith)
+      · intro i
+        exact pqiMem_pMulS hFpv (hA.hgc i)
+      · intro x hx i j
+        have hVB := pVB_mem hw0 hwp hA hx
+        obtain ⟨_, hFpb, hFppb⟩ := hmem2 (fa x) hVB
+        have hPAi := pPB_mem hw0 hwp hA hx i
+        have hPAj := pPB_mem hw0 hwp hA hx j
+        have hAe := hA.hh x hx i j
+        unfold OxI.PJet.eL at hAe ⊢
+        split_ifs at hAe ⊢ with hji
+        · dsimp only
+          exact pqiMem_add (pqiMem_pMulS (pqiMem_pMulS hFppb hPAj) hPAi) (pqiMem_pMulS hFpb hAe)
+        · dsimp only
+          have hstep := pqiMem_add (pqiMem_pMulS (pqiMem_pMulS hFppb hPAi) hPAj) (pqiMem_pMulS hFpb hAe)
+          convert hstep using 1; ring
 
 /-! ## 6. Semantic Step & `pEvalRootMatan_sound` / `checkMatanTree_sound` -/
 
@@ -931,214 +836,99 @@ noncomputable def evalWtFunI (pre : List ((Fin 6 → ℝ) → ℝ)) (nd : OxI.NN
   else
     evalOxFunI pre nd
 
-private def wtLit7PL (nd : NNode 6) : Option (PJet 6) :=
-  if nd.a == 6 then some (pCst6L (tPQI pSqrt2)) else oxLit7PL nd
+private noncomputable def wtLit7R (a : Nat) : Option ℝ :=
+  if a == 6 then some (Real.sqrt 2) else oxLit7R a
 
-private def wtLit7E (nd : NNode 6) : Option (Jet 6) :=
-  if nd.a == 6 then some (dCst (n := 6) (tPQI pSqrt2).toQI) else oxLit7E nd
-
-private theorem c_wtLit7P (nd : OxI.NNode 6) :
-    (wtLit7P nd).map tPJet = wtLit7PL (tNNode nd) := by
-  unfold wtLit7P wtLit7PL
-  simp only [tNNode_a]
+private theorem lit7Sound_wtLit7P : Lit7Sound wtLit7P wtLit7R := by
+  intro nd h7 R hR
+  unfold wtLit7P at hR
+  unfold wtLit7R
   by_cases h6 : (nd.a == 6) = true
-  · simp [h6, pCst6L, Kepler.Nli.Engines.OxCompact.pCst6, tPJet, tPQI, tPInt]
-  · simp only [h6, Bool.false_eq_true, ↓reduceIte]
-    exact Kepler.Nli.Engines.OxCompact.c_oxLit7P nd
+  · simp only [h6, ↓reduceIte, Option.some.injEq] at hR ⊢
+    subst hR
+    refine ⟨Real.sqrt 2, rfl, pSqrt2_mem, ?_, ?_⟩
+    · intro i; exact ⟨by simp [Kepler.Nli.Engines.OxCompact.pCst6, OxI.pZero], by simp [Kepler.Nli.Engines.OxCompact.pCst6, OxI.pZero]⟩
+    · intro i j; unfold OxI.PJet.eL; split_ifs <;>
+        exact ⟨by simp [Kepler.Nli.Engines.OxCompact.pCst6, OxI.pZero], by simp [Kepler.Nli.Engines.OxCompact.pCst6, OxI.pZero]⟩
+  · simp only [h6, Bool.false_eq_true, ↓reduceIte] at hR ⊢
+    exact lit7Sound_oxLit7P nd h7 R hR
 
-private theorem wtLit7_guard (nd : NNode 6) (P : PJet 6) (h : wtLit7PL nd = some P) :
-    ∃ E, wtLit7E nd = some E ∧ coversJet P.toJet E = true := by
-  unfold wtLit7PL at h
-  unfold wtLit7E
-  by_cases h6 : (nd.a == 6) = true
-  · simp only [h6, ↓reduceIte, Option.some.injEq] at h ⊢
-    subst h
-    refine ⟨dCst (n := 6) (tPQI pSqrt2).toQI, rfl, ?_⟩
-    decide +kernel
-  · simp only [h6, Bool.false_eq_true, ↓reduceIte] at h ⊢
-    exact oxLit7_guard nd P h
+private theorem evalWtFunI_eq_evalNodeFunI (pre : List ((Fin 6 → ℝ) → ℝ)) (nd : OxI.NNode 6)
+    (h12 : nd.op ≠ 12) :
+    evalWtFunI pre nd = evalNodeFunI wtLit7R pre nd := by
+  unfold evalWtFunI
+  simp only [h12, ↓reduceIte]
+  by_cases h7 : nd.op = 7
+  · by_cases h6 : (nd.a == 6) = true
+    · simp only [h7, h6, decide_true, Bool.and_self, ↓reduceIte]
+      unfold evalNodeFunI wtLit7R; simp [h7, h6]
+    · simp only [h7, h6, decide_true, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+      rw [evalOxFunI_eq_evalOxFun6I]
+      unfold evalOxFun6I evalNodeFunI wtLit7R; simp [h7, h6]
+  · simp only [h7, decide_false, Bool.false_and, Bool.false_eq_true, ↓reduceIte]
+    rw [evalOxFunI_eq_evalOxFun6I]
+    rcases nd with ⟨op, a, b, p0, p1, p2, p3, n0, n1, lit⟩
+    dsimp only at h7
+    match op with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 11 => rfl
+    | 7 => exact absurd rfl h7
+    | 8 | 9 | 10 | _ + 12 => rfl
 
-private theorem wtLit7_wf (nd : NNode 6) (P : PJet 6) (h : wtLit7PL nd = some P) : wfP P := by
-  unfold wtLit7PL at h
-  by_cases h6 : (nd.a == 6) = true
-  · simp only [h6, ↓reduceIte, Option.some.injEq] at h
-    subst h
-    refine ⟨by unfold wfI pCst6L pSqrt2; rw [PInt.toQ_le_iff]; decide,
-            fun _ => by simp [wfI, pCst6L, PInt.le],
-            fun _ _ => by simp [wfI, pCst6L, PInt.le]⟩
-  · simp only [h6, Bool.false_eq_true, ↓reduceIte] at h
-    exact oxLit7_wf nd P h
+private theorem ms_idxGetG_cons_lt {α : Type} (a : α) (l : List α) {k : Nat} (hk : k < l.length) :
+    OxI.idxGetG (a :: l) k = OxI.idxGetG l k := by
+  unfold OxI.idxGetG
+  have heq : (a :: l).length - 1 - k = (l.length - 1 - k) + 1 := by
+    simp only [List.length_cons]; omega
+  rw [heq]; rfl
 
-private theorem wtLit7_encl {b : CBox6} {nodes : List (OxI.NNode 6)} (hv : boxValidB b.lo b.hi = true)
-    (nd : OxI.NNode 6) (h7 : nd.op = 7) {P : OxI.PJet 6} {f : (Fin 6 → ℝ) → ℝ}
-    (hP : wtLit7P nd = some P) (hf : evalWtFunI [] nd = some f) :
-    let ctx := mkLpCtx b nodes hv
-    S1Encl ctx.D ctx.c ctx.wQ f (tPJet P).toJet ∧ wfP (tPJet P) := by
-  intro ctx
-  have hwf : wfP (tPJet P) := wtLit7_wf (tNNode nd) (tPJet P) (by rw [← c_wtLit7P, hP]; rfl)
-  have hconst_encl : ∀ (I : OxI.PQI) (v : ℝ), (tPQI I).toQI.toQI.mem v →
-      S1Encl ctx.D ctx.c ctx.wQ (fun _ => v) (tPJet (Kepler.Nli.Engines.OxCompact.pCst6 I)).toJet := by
-    intro I v hvmem
-    refine ⟨fun x _ => contDiffAt_const, ?_, ?_, ?_⟩
-    · simpa [Kepler.Nli.Engines.OxCompact.pCst6, PJet.toJet] using hvmem
-    · intro i
-      have hp0 : partial1 i (fun _ : Fin 6 → ℝ => v) ctx.c = 0 := by
-        unfold partial1; simp
-      rw [hp0]; simp [Kepler.Nli.Engines.OxCompact.pCst6, PJet.toJet, QInterval.mem, PQI.toQI, QI.toQI, PInt.toQR, QR.toQ]
-    · intro x _ i j _
-      have hp0 : partial2 j i (fun _ : Fin 6 → ℝ => v) x = 0 := by
-        unfold partial2 partial1; simp
-      rw [hp0]; simp [Kepler.Nli.Engines.OxCompact.pCst6, PJet.toJet, QInterval.mem, PQI.toQI, QI.toQI, PInt.toQR, QR.toQ]
-  unfold wtLit7P at hP; unfold evalWtFunI at hf
-  have h12 : nd.op ≠ 12 := by omega
-  simp only [h12, ↓reduceIte] at hf
-  by_cases h6 : (nd.a == 6) = true
-  · simp only [h6, ↓reduceIte, Option.some.injEq] at hP
-    simp only [h7, decide_true, h6, Bool.and_self, ↓reduceIte, Option.some.injEq] at hf
-    subst hP; subst hf
-    exact ⟨hconst_encl pSqrt2 (Real.sqrt 2) pSqrt2_mem, hwf⟩
-  · simp only [h6, Bool.false_eq_true, ↓reduceIte] at hP
-    simp only [h6, Bool.and_false, Bool.false_eq_true, ↓reduceIte] at hf
-    unfold Kepler.Nli.Engines.OxCompact.oxLit7P at hP; unfold evalOxFunI Kepler.Nli.Engines.OxCompact.evalOxFun at hf
-    simp only [tNNode_op, tNNode_a, h7] at hf
-    have hcov_mem : ∀ (I : OxI.PQI) (q : QI) (v : ℝ),
-        Kepler.Text.TaylorCert.covers (tPQI I).toQI q = true → q.toQI.mem v →
-        (tPQI I).toQI.toQI.mem v := fun I q v hc hm => ms_covers_mem hc hm
-    match ha : nd.a with
-    | 0 => simp [ha] at hP hf; subst hP; subst hf; exact ⟨hconst_encl Kepler.Nli.Engines.OxCompact.pPi2 _ (hcov_mem _ Kepler.Nli.Engines.OxCompact.qPi2 _ (by decide +kernel) mem_qPi2), hwf⟩
-    | 1 => simp [ha] at hP hf; subst hP; subst hf; exact ⟨hconst_encl Kepler.Nli.Engines.OxCompact.pPi4 _ (hcov_mem _ Kepler.Nli.Engines.OxCompact.qPi4 _ (by decide +kernel) mem_qPi4), hwf⟩
-    | 2 => simp [ha] at hP hf; subst hP; subst hf; exact ⟨hconst_encl Kepler.Nli.Engines.OxCompact.p8Mm1 _ (hcov_mem _ Kepler.Nli.Engines.OxCompact.q8Mm1 _ (by decide +kernel) mem_q8Mm1), hwf⟩
-    | 3 => simp [ha] at hP hf; subst hP; subst hf; exact ⟨hconst_encl Kepler.Nli.Engines.OxCompact.p4Mm1Pi _ (hcov_mem _ Kepler.Nli.Engines.OxCompact.q4Mm1Pi _ (by decide +kernel) mem_q4Mm1Pi), hwf⟩
-    | 4 => simp [ha] at hP hf; subst hP; subst hf; exact ⟨hconst_encl Kepler.Nli.Engines.OxCompact.pGchi0 _ (hcov_mem _ Kepler.Nli.Engines.OxCompact.qGchi0 _ (by decide +kernel) mem_qGchi0), hwf⟩
-    | 5 => simp [ha] at hP hf; subst hP; subst hf; exact ⟨hconst_encl Kepler.Nli.Engines.OxCompact.pGchi1 _ (hcov_mem _ Kepler.Nli.Engines.OxCompact.qGchi1 _ (by decide +kernel) mem_qGchi1), hwf⟩
-    | _ + 6 => simp [ha] at hP
+private theorem ms_idxGetG_cons_top {α : Type} (a : α) (l : List α) :
+    OxI.idxGetG (a :: l) l.length = some a := by
+  unfold OxI.idxGetG
+  have heq : (a :: l).length - 1 - l.length = 0 := by simp
+  rw [heq]; rfl
 
-private theorem pMatanJet_sound {b : CBox6} {nodes : List (OxI.NNode 6)} (hv : boxValidB b.lo b.hi = true)
-    {A R : OxI.PJet 6} {fa : (Fin 6 → ℝ) → ℝ}
-    (hA : S1Encl (mkLpCtx b nodes hv).D (mkLpCtx b nodes hv).c (mkLpCtx b nodes hv).wQ fa (tPJet A).toJet)
-    (hwfA : wfP (tPJet A))
-    (hR : pMatanJet (wpOfBox b) A = some R) :
-    S1Encl (mkLpCtx b nodes hv).D (mkLpCtx b nodes hv).c (mkLpCtx b nodes hv).wQ (fun x => matan (fa x)) (tPJet R).toJet ∧
-      wfP (tPJet R) := by
-  set ctx := mkLpCtx b nodes hv
-  unfold pMatanJet at hR
-  dsimp only at hR
-  cases h1 : pMatanInterval A.v with
-  | none => rw [h1] at hR; cases hR
-  | some p1 =>
-    rcases p1 with ⟨Fv, Fpv, Fppv⟩; simp only [h1] at hR
-    cases h2 : pMatanInterval (OxI.pVB (wpOfBox b) A) with
-    | none => simp only [h2] at hR; cases hR
-    | some p2 =>
-      rcases p2 with ⟨Fb, Fpb, Fppb⟩; simp only [h2] at hR
-      injection hR with hReq; subst hReq
-      -- First prove VB / PB covers & membership, then wfP (tPJet R)
-      let Ja := hA.toJetN ctx.hc
-      have hVB_cov : Kepler.Text.TaylorCert.covers (tPQI (OxI.pVB (wpOfBox b) A)).toQI (NLI6.dVB (tNLICert (mkLpCert b nodes)).wq (tPJet A).toJet) = true := by
-        rw [c_pVB]
-        exact covers_pVB_dom (tNLICert (mkLpCert b nodes)).wq (tWP (wpOfBox b)) (tPJet A)
-          (lp_wp_le b nodes) (lp_wq_nonneg b nodes hv) hwfA
-      have hPB_cov : ∀ i, Kepler.Text.TaylorCert.covers (tPQI (OxI.pPB (wpOfBox b) A i)).toQI
-          (NLI6.dPB (tNLICert (mkLpCert b nodes)).wq (tPJet A).toJet i) = true := fun i => by
-        rw [c_pPB]
-        exact covers_pPB_dom (tNLICert (mkLpCert b nodes)).wq (tWP (wpOfBox b)) (tPJet A)
-          (lp_wp_le b nodes) (lp_wq_nonneg b nodes hv) hwfA i
-      have hVB_mem : ∀ x ∈ ctx.D, (tPQI (OxI.pVB (wpOfBox b) A)).toQI.toQI.mem (fa x) := by
-        intro x hx
-        have hm := mem_VBqN Ja ctx.hconv ctx.hw hx
-        have heq : VBqN Ja = (NLI6.dVB (tNLICert (mkLpCert b nodes)).wq (tPJet A).toJet).toQI :=
-          VBq_eqN (hA.jetEqN ctx.hc) ctx.hW
-        rw [heq] at hm
-        exact ms_covers_mem hVB_cov hm
-      have hPB_mem : ∀ x ∈ ctx.D, ∀ i, (tPQI (OxI.pPB (wpOfBox b) A i)).toQI.toQI.mem (partial1 i fa x) := by
-        intro x hx i
-        have hm := mem_PBQN Ja ctx.hconv ctx.hw hx i
-        have heq : PBqN Ja i = (NLI6.dPB (tNLICert (mkLpCert b nodes)).wq (tPJet A).toJet i).toQI :=
-          PBq_eqN (hA.jetEqN ctx.hc) ctx.hW i
-        rw [heq] at hm
-        exact ms_covers_mem (hPB_cov i) hm
-      have hwfOf : ∀ {I : OxI.PQI} {v : ℝ}, (tPQI I).toQI.toQI.mem v → wfI (tPQI I) := by
-        intro I v hvI
-        obtain ⟨hl, hh⟩ := ms_pqi_bounds hvI
-        have hleR : (I.lo.n : ℝ) ≤ (I.hi.n : ℝ) :=
-          (div_le_div_iff_of_pos_right ms_pS_pos_R).mp (le_trans hl hh)
-        have hleI : I.lo.n ≤ I.hi.n := by exact_mod_cast hleR
-        rw [wfI, PInt.toQ_le_iff]; exact hleI
-      have hwf_pqi : ∀ {V X Y Z : OxI.PQI}, pMatanInterval V = some (X, Y, Z) →
-          wfI (tPQI X) ∧ wfI (tPQI Y) ∧ wfI (tPQI Z) := by
-        intro V X Y Z hm
-        obtain ⟨_, hmem⟩ := pMatanInterval_sound hm
-        unfold pMatanInterval at hm
-        by_cases hord : V.hi.n < V.lo.n
-        · simp [hord] at hm
-        · push Not at hord
-          have hmem_lo : (tPQI V).toQI.toQI.mem ((V.lo.n : ℝ) / (pS : ℝ)) := by
-            rw [ms_pqi_mem_iff]; exact ⟨le_refl _, div_le_div_of_nonneg_right (by exact_mod_cast hord) ms_pS_pos_R.le⟩
-          obtain ⟨hX, hY, hZ⟩ := hmem _ hmem_lo
-          exact ⟨hwfOf hX, hwfOf hY, hwfOf hZ⟩
-      obtain ⟨hwfFv, hwfFpv, _⟩ := hwf_pqi h1
-      obtain ⟨_, hwfFpb, hwfFppb⟩ := hwf_pqi h2
-      have hwfPA : ∀ i, wfI (tPQI (OxI.pPB (wpOfBox b) A i)) := fun i => hwfOf (hPB_mem ctx.c ctx.hc i)
-      have hwfR : wfP (tPJet {
-          v := Fv
-          g := fun i => Kepler.Nli.Engines.OxCompact.SymK2.pMulS Fpv (A.g i)
-          e := fun i j => (Kepler.Nli.Engines.OxCompact.SymK2.pMulS (Kepler.Nli.Engines.OxCompact.SymK2.pMulS Fppb (OxI.pPB (wpOfBox b) A j))
-            (OxI.pPB (wpOfBox b) A i)).add (Kepler.Nli.Engines.OxCompact.SymK2.pMulS Fpb (A.e i j)) }) := by
-        refine ⟨hwfFv, fun i => ?_, fun i j => ?_⟩
-        · simpa [Kepler.Nli.Engines.OxCompact.c_pMulS] using PQI.wfI_mulS hwfFpv (hwfA.2.1 i)
-        · have hadd : ∀ X Y : OxI.PQI, tPQI (X.add Y) = (tPQI X).add (tPQI Y) := fun _ _ => rfl
-          simp only [tPJet_e, hadd, Kepler.Nli.Engines.OxCompact.c_pMulS]
-          exact wfI_add
-            (PQI.wfI_mulS (PQI.wfI_mulS hwfFppb (hwfPA j)) (hwfPA i))
-            (PQI.wfI_mulS hwfFpb (hwfA.2.2 i j))
-      let hU := matanUnaryBoxOfPQI h1
-      let hUB := matanUnaryBoxOfPQI h2
-      refine ⟨⟨?_, ?_, ?_, ?_⟩, hwfR⟩
-      · intro x hx
-        exact (hUB.smooth (fa x) (hVB_mem x hx)).comp x (hA.diff2 x hx)
-      · exact hU.value_mem (fa ctx.c) hA.v_mem
-      · intro i
-        have huc : ContDiffAt ℝ 1 matan (fa ctx.c) := (hU.smooth (fa ctx.c) hA.v_mem).of_le (by norm_num)
-        have hfc : ContDiffAt ℝ 1 fa ctx.c := (hA.diff2 ctx.c ctx.hc).of_le (by norm_num)
-        have hcomp : partial1 i (fun x => matan (fa x)) ctx.c = deriv matan (fa ctx.c) * partial1 i fa ctx.c :=
-          partial1_comp huc hfc i
-        rw [hcomp, hU.first_eq (fa ctx.c) hA.v_mem]
-        exact ms_pMulS_mem (hU.first_mem (fa ctx.c) hA.v_mem) (hA.g_mem i)
-      · intro x hx i j hij
-        have hfx := hVB_mem x hx
-        have hux := hUB.smooth (fa x) hfx
-        have hcomp2 : partial2 j i (fun x => matan (fa x)) x =
-            deriv (deriv matan) (fa x) * partial1 j fa x * partial1 i fa x +
-            deriv matan (fa x) * partial2 j i fa x := partial2_comp hux (hA.diff2 x hx) j i
-        rw [hcomp2, hUB.first_eq (fa x) hfx, hUB.second_eq (fa x) hfx]
-        exact ms_pqi_add_mem
-          (ms_pMulS_mem (ms_pMulS_mem (hUB.second_mem (fa x) hfx) (hPB_mem x hx j)) (hPB_mem x hx i))
-          (ms_pMulS_mem (hUB.first_mem (fa x) hfx) (hA.e_mem x hx i j hij))
+private theorem ms_stackEncl_cons {n : Nat} {c wR : Fin n → ℝ}
+    {fs : List ((Fin n → ℝ) → ℝ)} {ps : List (OxI.PJet n)}
+    (hS : StackEncl c wR fs ps) {f : (Fin n → ℝ) → ℝ} {P : OxI.PJet n}
+    (hE : Nonempty (JetEncl96 c wR f P)) :
+    StackEncl c wR (f :: fs) (P :: ps) := by
+  refine ⟨by simp [hS.1], fun k f' P' hf' hP' => ?_⟩
+  by_cases hlt : k < fs.length
+  · have hltP : k < ps.length := by rw [← hS.1]; exact hlt
+    rw [ms_idxGetG_cons_lt f fs hlt] at hf'
+    rw [ms_idxGetG_cons_lt P ps hltP] at hP'
+    exact hS.2 k f' P' hf' hP'
+  · by_cases heq : k = fs.length
+    · subst heq
+      rw [ms_idxGetG_cons_top] at hf'
+      rw [hS.1, ms_idxGetG_cons_top] at hP'
+      cases hf'; cases hP'; exact hE
+    · have hgt : fs.length < k := by omega
+      have hgtP : ps.length < k := by rw [← hS.1]; exact hgt
+      have h0f : (f :: fs).length - 1 - k = 0 := by simp; omega
+      have h0P : (P :: ps).length - 1 - k = 0 := by simp; omega
+      unfold OxI.idxGetG at hf' hP'
+      rw [h0f] at hf'; rw [h0P] at hP'
+      simp [OxI.nthOptG] at hf' hP'
+      cases hf'; cases hP'; exact hE
 
 private theorem pFuseNodesMatan_sound {b : CBox6} {allNodes : List (OxI.NNode 6)}
     (hv : boxValidB b.lo b.hi = true) :
     ∀ (nodes : List (OxI.NNode 6)) (preP : List (OxI.PJet 6)) (preF : List ((Fin 6 → ℝ) → ℝ))
       (outP : List (OxI.PJet 6)) (outF : List ((Fin 6 → ℝ) → ℝ)),
       (∀ nd ∈ nodes, nd.op ≤ 5 ∨ nd.op = 7 ∨ nd.op = 12) →
-      preP.length = preF.length →
-      (∀ k, k < preP.length → ∀ (P : OxI.PJet 6) (f : (Fin 6 → ℝ) → ℝ),
-        OxI.idxGetG preP k = some P → OxI.idxGetG preF k = some f →
-        S1Encl (mkLpCtx b allNodes hv).D (mkLpCtx b allNodes hv).c (mkLpCtx b allNodes hv).wQ f (tPJet P).toJet ∧ wfP (tPJet P)) →
+      StackEncl (boxMidR b) (boxRadR b) preF preP →
       pFuseNodesMatan wtLit7P (wpOfBox b) (mkMatanCert b allNodes) nodes preP = some outP →
       FoldI evalWtFunI nodes preF = some outF →
-      outP.length = outF.length ∧
-      (∀ k, k < outP.length → ∀ (P : OxI.PJet 6) (f : (Fin 6 → ℝ) → ℝ),
-        OxI.idxGetG outP k = some P → OxI.idxGetG outF k = some f →
-        S1Encl (mkLpCtx b allNodes hv).D (mkLpCtx b allNodes hv).c (mkLpCtx b allNodes hv).wQ f (tPJet P).toJet ∧ wfP (tPJet P)) := by
+      StackEncl (boxMidR b) (boxRadR b) outF outP := by
   intro nodes
   induction nodes with
   | nil =>
-    intro preP preF outP outF _ hlen hpre hp hf
+    intro preP preF outP outF _ hS hp hf
     simp only [pFuseNodesMatan, FoldI, Option.some.injEq] at hp hf
-    subst hp; subst hf; exact ⟨hlen, hpre⟩
+    subst hp; subst hf; exact hS
   | cons nd rest ih =>
-    intro preP preF outP outF hvoc hlen hpre hp hf
-    set ctx := mkLpCtx b allNodes hv
+    intro preP preF outP outF hvoc hS hp hf
     simp only [pFuseNodesMatan] at hp
     split at hp
     · rename_i hkids
@@ -1151,15 +941,10 @@ private theorem pFuseNodesMatan_sound {b : CBox6} {allNodes : List (OxI.NNode 6)
         | none => rw [hfn] at hf; cases hf
         | some fn =>
           rw [hfn] at hf
-          have hstep : S1Encl ctx.D ctx.c ctx.wQ fn (tPJet Rp).toJet ∧ wfP (tPJet Rp) := by
-            have hvnd := hvoc nd (by simp)
+          have hstep : Nonempty (JetEncl96 (boxMidR b) (boxRadR b) fn Rp) := by
             by_cases h12 : nd.op = 12
             · unfold pRuleMatan at hrule; simp only [h12, ↓reduceIte] at hrule
               unfold evalWtFunI at hfn; simp only [h12, ↓reduceIte] at hfn
-              have ha_lt : nd.a < preP.length := by
-                unfold OxI.pKidsOK at hkids
-                simp [h12] at hkids
-                exact hkids.1
               cases hA : OxI.idxGetG preP nd.a with
               | none => rw [hA] at hrule; cases hrule
               | some A =>
@@ -1168,160 +953,33 @@ private theorem pFuseNodesMatan_sound {b : CBox6} {allNodes : List (OxI.NNode 6)
                 | none => rw [hfA] at hfn; cases hfn
                 | some fa =>
                   rw [hfA] at hfn; injection hfn with hfn_eq; subst hfn_eq
-                  obtain ⟨hEA, hwfA⟩ := hpre nd.a ha_lt A fa hA hfA
-                  exact pMatanJet_sound hv hEA hwfA hrule
-            · by_cases h7 : nd.op = 7
-              · unfold pRuleMatan at hrule
-                have hnot11 : nd.op ≠ 11 := by omega
-                have hnot4 : nd.op ≠ 4 := by omega
-                have hnot5 : nd.op ≠ 5 := by omega
-                have hnot6 : nd.op ≠ 6 := by omega
-                simp only [h12, hnot11, hnot4, hnot5, hnot6, ↓reduceIte] at hrule
-                unfold OxI.pRuleXWith OxI.pRuleWith at hrule
-                simp only [h7, ↓reduceIte] at hrule
-                have hfn0 : evalWtFunI [] nd = some fn := by
-                  unfold evalWtFunI at hfn ⊢; simp only [h12, ↓reduceIte] at hfn ⊢
-                  by_cases h6 : (nd.a == 6) = true
-                  · simp [h7, h6] at hfn ⊢; exact hfn
-                  · simp only [h6, Bool.and_false, Bool.false_eq_true, ↓reduceIte] at hfn ⊢
-                    unfold evalOxFunI Kepler.Nli.Engines.OxCompact.evalOxFun at hfn ⊢
-                    simp only [tNNode_op, h7] at hfn ⊢; exact hfn
-                exact wtLit7_encl hv nd h7 hrule hfn0
-              · have hle5 : nd.op ≤ 5 := by rcases hvnd with h | h | h <;> omega
-                have hpre_wf : ∀ A ∈ preP.map tPJet, wfP A := by
-                  intro A hAmem
-                  obtain ⟨P0, hP0mem, rfl⟩ := List.mem_map.mp hAmem
-                  obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hP0mem
-                  set idx := preP.length - 1 - j
-                  have hidx_lt : idx < preP.length := by omega
-                  have hget : OxI.idxGetG preP idx = some preP[j] := by
-                    unfold OxI.idxGetG
-                    rw [show preP.length - 1 - idx = j by omega]
-                    exact ms_nthOptG_getElem preP j hj
-                  have hf0 : OxI.idxGetG preF idx = some (preF[j]'(by omega)) := by
-                    unfold OxI.idxGetG
-                    rw [show preF.length - 1 - idx = j by omega]
-                    exact ms_nthOptG_getElem preF j (by omega)
-                  exact (hpre idx hidx_lt preP[j] (preF[j]'(by omega)) hget hf0).2
-                have hruleSym : Kepler.Nli.Engines.OxCompact.SymK2.pRuleSymK2 wtLit7P (wpOfBox b) (mkMatanCert b allNodes) preP nd = some Rp := by
-                  unfold pRuleMatan at hrule; simp only [h12, ↓reduceIte] at hrule; exact hrule
-                have hmapR := Kepler.Nli.Engines.OxCompact.c_pRuleSymK2 wtLit7P wtLit7PL c_wtLit7P (wpOfBox b) (mkMatanCert b allNodes) preP nd h12
-                rw [hruleSym] at hmapR
-                have hruleL : pRuleSymK2 wtLit7PL (tWP (wpOfBox b)) (tNLICert (mkLpCert b allNodes))
-                    (preP.map tPJet) (tNNode nd) = some (tPJet Rp) := by
-                  simpa [mkMatanCert, mkLpCert] using hmapR.symm
-                have hs1tag : s1TagOK (tNNode nd) = true := by
-                  unfold s1TagOK; simp only [tNNode_op]
-                  have hle6 : nd.op ≤ 6 := by omega
-                  simp [hle6]
-                have hvocX2 : s1TagOK (tNNode nd) = true ∨ (tNNode nd).op = 7 ∨ (tNNode nd).op = 11 ∨ (tNNode nd).op = 12 :=
-                  Or.inl hs1tag
-                have hwfF : pWfNeed (tNNode nd) = false := by
-                  unfold pWfNeed; simp only [tNNode_op]
-                  match hop : nd.op with
-                  | 0 | 1 | 2 | 3 | 4 | 5 => rfl
-                  | n + 6 => omega
-                obtain ⟨Re, hRe, hcov, hwfRp⟩ :=
-                  pRuleSymK2_sound wtLit7PL wtLit7E wtLit7_guard wtLit7_wf
-                    (tNLICert (mkLpCert b allNodes)) (tWP (wpOfBox b))
-                    (lp_wp_le b allNodes) (lp_wq_nonneg b allNodes hv)
-                    (preP.map tPJet) hpre_wf (tNNode nd) hruleL (fun h => by rw [hwfF] at h; cases h) hvocX2
-                have hpreSJ : ∃ preSJ : List (SJet ctx.D ctx.c ctx.wQ),
-                    preSJ.map (fun s => s.X) = (preP.map tPJet).map PJet.toJet ∧
-                    preSJ.map (fun s => s.f) = preF := by
-                  have haux : ∀ (lP : List (OxI.PJet 6)) (lF : List ((Fin 6 → ℝ) → ℝ)),
-                      lP.length = lF.length →
-                      (∀ j (h1 : j < lP.length) (h2 : j < lF.length),
-                        S1Encl ctx.D ctx.c ctx.wQ lF[j] (tPJet lP[j]).toJet) →
-                      ∃ lS : List (SJet ctx.D ctx.c ctx.wQ),
-                        lS.map (fun s => s.X) = (lP.map tPJet).map PJet.toJet ∧
-                        lS.map (fun s => s.f) = lF := by
-                    intro lP
-                    induction lP with
-                    | nil => intro lF hl _; cases lF with | nil => exact ⟨[], rfl, rfl⟩ | cons _ _ => simp at hl
-                    | cons p ps ihL =>
-                      intro lF hl hE
-                      cases lF with
-                      | nil => simp at hl
-                      | cons f fs =>
-                        have h0 := hE 0 (by simp) (by simp)
-                        obtain ⟨restS, hX, hF⟩ := ihL fs (by simpa using hl) (fun j h1 h2 => hE (j + 1) (by simpa using h1) (by simpa using h2))
-                        let s0 : SJet ctx.D ctx.c ctx.wQ :=
-                          ⟨f, h0.toJetN ctx.hc, (tPJet p).toJet, h0.jetEqN ctx.hc⟩
-                        exact ⟨s0 :: restS, by simp [s0, hX], by simp [s0, hF]⟩
-                  refine haux preP preF hlen (fun j h1 h2 => ?_)
-                  have hi : preP.length - 1 - j < preP.length := by omega
-                  have hgP : OxI.idxGetG preP (preP.length - 1 - j) = some preP[j] := by
-                    unfold OxI.idxGetG
-                    rw [show preP.length - 1 - (preP.length - 1 - j) = j by omega]
-                    exact ms_nthOptG_getElem preP j h1
-                  have hgF : OxI.idxGetG preF (preP.length - 1 - j) = some preF[j] := by
-                    unfold OxI.idxGetG
-                    rw [show preF.length - 1 - (preP.length - 1 - j) = j by omega]
-                    exact ms_nthOptG_getElem preF j h2
-                  exact (hpre _ hi _ _ hgP hgF).1
-                obtain ⟨preSJ, hSJX, hSJF⟩ := hpreSJ
-                have h7' : (tNNode nd).op ≠ 7 := by simp [h7]
-                have hRe1 : evalStep (tNLICert (mkLpCert b allNodes)) (preSJ.map (fun s => s.X)) (tNNode nd) = some Re := by
-                  rw [hSJX]
-                  unfold nliRuleWithX2 at hRe
-                  have hs1X2 : s1TagOKX2 (tNNode nd) = true := by
-                    rcases nd with ⟨op, _, _, _, _, _, _, _, _, _⟩
-                    simp only [tNNode_op] at hle5 ⊢
-                    rcases (show op = 0 ∨ op = 1 ∨ op = 2 ∨ op = 3 ∨ op = 4 ∨ op = 5 by omega) with rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
-                  rw [if_neg h7', if_pos hs1X2] at hRe
-                  exact hRe
-                obtain ⟨Snew, hStepS, hSX⟩ := Kepler.Text.TaylorCert.QitnpeaTerm.sStepOf_exists_of_evalStep
-                  (tNLICert (mkLpCert b allNodes)) ctx hs1tag h7' hRe1
-                have hfn_eq : Snew.f = fn := by
-                  have hev_eq : evalWtFunI preF nd = evalOxFunI preF nd := by
-                    unfold evalWtFunI; simp [h12, h7]
-                  rw [hev_eq] at hfn
-                  obtain ⟨sf, hsf, hSf⟩ := Kepler.Text.TaylorSecond.NLI6.T11Pilot.sStepOf_f
-                    (tNLICert (mkLpCert b allNodes)) ctx preSJ preF (tNNode nd) hSJF Snew hStepS
-                  have hbridge : evalOxFunI preF nd = some sf := by
-                    unfold evalOxFunI Kepler.Nli.Engines.OxCompact.evalOxFun
-                    rcases nd with ⟨op, a, bb, p0, p1, p2, p3, n0, n1, lit⟩
-                    simp only [tNNode] at hsf hle5 ⊢
-                    rcases (show op = 0 ∨ op = 1 ∨ op = 2 ∨ op = 3 ∨ op = 4 ∨ op = 5 by omega) with rfl | rfl | rfl | rfl | rfl | rfl
-                    · simpa [Kepler.Text.TaylorSecond.NLI6.T11Pilot.fStepS, Kepler.Text.TaylorSecond.NLI6.T11Pilot.nodeShape, QR.toQ] using hsf
-                    · exact hsf
-                    · exact hsf
-                    · exact hsf
-                    · exact hsf
-                    · exact hsf
-                  rw [hfn, Option.some.injEq] at hbridge
-                  rw [hSf, hbridge]
-                have hS1 : S1Encl ctx.D ctx.c ctx.wQ Snew.f (tPJet Rp).toJet :=
-                  Kepler.Text.TaylorCert.S1Trace.S1Encl.mono
-                    (Kepler.Text.TaylorCert.QitnpeaTerm.SJet.s1encl Snew)
-                    (by rw [hSX]; exact hcov)
-                rw [hfn_eq] at hS1
-                exact ⟨hS1, hwfRp⟩
-          refine ih (Rp :: preP) (fn :: preF) outP outF (fun x hx => hvoc x (List.mem_cons_of_mem nd hx))
-            (by simp [hlen]) ?_ hp hf
-          intro k hk P f hP hF
-          simp only [List.length_cons] at hk
-          by_cases htop : k = preP.length
-          · subst htop
-            have hP' : P = Rp := by
-              unfold OxI.idxGetG at hP; simp only [List.length_cons, Nat.add_sub_cancel, Nat.sub_self, OxI.nthOptG] at hP
-              exact Option.some.inj hP.symm
-            have hF' : f = fn := by
-              unfold OxI.idxGetG at hF
-              simp only [List.length_cons, Nat.add_sub_cancel, ← hlen, Nat.sub_self, OxI.nthOptG] at hF
-              exact Option.some.inj hF.symm
-            subst hP'; subst hF'; exact hstep
-          · have hlt : k < preP.length := by omega
-            have hP' : OxI.idxGetG preP k = some P := by
-              unfold OxI.idxGetG at hP ⊢
-              rw [show (Rp :: preP).length - 1 - k = (preP.length - 1 - k) + 1 by simp; omega] at hP
-              exact hP
-            have hF' : OxI.idxGetG preF k = some f := by
-              unfold OxI.idxGetG at hF ⊢
-              rw [show (fn :: preF).length - 1 - k = (preF.length - 1 - k) + 1 by simp; omega] at hF
-              exact hF
-            exact hpre k hlt P f hP' hF'
+                  obtain ⟨hEA⟩ := hS.2 nd.a fa A hfA hA
+                  exact pMatanJet_sound (boxRadR_nonneg hv) (boxRadR_le_wp b) hEA hrule
+            · have hruleSym : Kepler.Nli.Engines.OxCompact.SymK2.pRuleSymK2 wtLit7P (wpOfBox b) (mkMatanCert b allNodes) preP nd = some Rp := by
+                unfold pRuleMatan at hrule; simp only [h12, ↓reduceIte] at hrule; exact hrule
+              have htag : Kepler.Nli.Engines.OxCompact.PJet96.isOxTag nd.op := by
+                have hnd := hvoc nd (by simp)
+                unfold Kepler.Nli.Engines.OxCompact.PJet96.isOxTag
+                rcases hnd with hle5 | h7 | h12'
+                · rcases (show nd.op = 0 ∨ nd.op = 1 ∨ nd.op = 2 ∨ nd.op = 3 ∨ nd.op = 4 ∨ nd.op = 5 by omega) with
+                    h | h | h | h | h | h
+                  · exact Or.inl h
+                  · exact Or.inr (Or.inl h)
+                  · exact Or.inr (Or.inr (Or.inl h))
+                  · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+                  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
+                  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))
+                · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h7)))))))
+                · exact absurd h12' h12
+              have hc : ∀ i : Fin 6, boxMidR b i = (qrVal ((mkMatanCert b allNodes).cq i) : ℝ) :=
+                fun _ => rfl
+              obtain ⟨f', hf', hE'⟩ := pRuleSymK2_sound (boxRadR_nonneg hv) (boxRadR_le_wp b)
+                lit7Sound_wtLit7P hc hS htag hkids hruleSym
+              rw [evalWtFunI_eq_evalNodeFunI preF nd h12, hf', Option.some.injEq] at hfn
+              subst hfn; exact hE'
+          exact ih (Rp :: preP) (fn :: preF) outP outF
+            (fun x hx => hvoc x (List.mem_cons_of_mem nd hx))
+            (ms_stackEncl_cons hS hstep) hp hf
     · cases hp
 
 theorem pEvalRootMatan_sound {b : CBox6} {nodes : List (OxI.NNode 6)} {root : OxI.PJet 6}
@@ -1330,10 +988,7 @@ theorem pEvalRootMatan_sound {b : CBox6} {nodes : List (OxI.NNode 6)} {root : Ox
     (hvocab : ∀ nd ∈ nodes, nd.op ≤ 5 ∨ nd.op = 7 ∨ nd.op = 12)
     (hfoldF : FoldI evalWtFunI nodes [] = some (ff :: fs))
     (heval : pEvalRootMatan (wpOfBox b) (mkMatanCert b nodes) = some root) :
-    let ctx := mkLpCtx b nodes hv
-    ∃ J : HOL2JetN ctx.D ctx.c ctx.wQ ff,
-      JetEqN J (tPJet root).toJet ∧ wfP (tPJet root) := by
-  intro ctx
+    Nonempty (JetEncl96 (boxMidR b) (boxRadR b) ff root) := by
   unfold pEvalRootMatan at heval
   cases hwalk : pFuseNodesMatan wtLit7P (wpOfBox b) (mkMatanCert b nodes) (mkMatanCert b nodes).nodes [] with
   | none => rw [hwalk] at heval; cases heval
@@ -1343,17 +998,19 @@ theorem pEvalRootMatan_sound {b : CBox6} {nodes : List (OxI.NNode 6)} {root : Ox
     | nil => cases heval
     | cons r0 restP =>
       injection heval with hr; subst hr
-      have hres := pFuseNodesMatan_sound (b := b) (allNodes := nodes) hv nodes [] [] (r0 :: restP) (ff :: fs)
-        hvocab rfl (fun k hk => by simp at hk) hwalk hfoldF
-      have hlen : (r0 :: restP).length = (ff :: fs).length := hres.1
-      have htopP : OxI.idxGetG (r0 :: restP) restP.length = some r0 := by
-        unfold OxI.idxGetG; simp [OxI.nthOptG]
+      have hS0 : StackEncl (boxMidR b) (boxRadR b) [] [] :=
+        ⟨rfl, fun _ _ _ hf => by simp [OxI.idxGetG, OxI.nthOptG] at hf⟩
+      have hS := pFuseNodesMatan_sound (b := b) (allNodes := nodes) hv nodes [] [] (r0 :: restP) (ff :: fs)
+        hvocab hS0 hwalk hfoldF
+      have hlen : (ff :: fs).length = (r0 :: restP).length := hS.1
+      have htopP : OxI.idxGetG (r0 :: restP) restP.length = some r0 :=
+        ms_idxGetG_cons_top r0 restP
       have htopF : OxI.idxGetG (ff :: fs) restP.length = some ff := by
         unfold OxI.idxGetG
-        have heq : (ff :: fs).length - 1 - restP.length = 0 := by simp only [List.length_cons] at hlen ⊢; omega
+        have heq : (ff :: fs).length - 1 - restP.length = 0 := by
+          simp only [List.length_cons] at hlen ⊢; omega
         rw [heq]; rfl
-      obtain ⟨hS1, hwf⟩ := hres.2 restP.length (by simp) r0 ff htopP htopF
-      exact ⟨hS1.toJetN ctx.hc, hS1.jetEqN ctx.hc, hwf⟩
+      exact hS.2 restP.length ff r0 htopF htopP
 
 /-! ## 7. `checkMatanTree_sound` Master Cover-Tree Soundness -/
 
@@ -1363,17 +1020,24 @@ private theorem ms_boxPinFace_mem {b : CBox6} {x : Fin 6 → ℝ} (hx : (tBox b)
       (Function.update x d (if toHi then (qrToQ (b.hi d) : ℝ) else (qrToQ (b.lo d) : ℝ))) := by
   intro i
   by_cases hi : i = d
-  · subst hi; cases toHi <;> simp [tBox, boxPinFace]
-  · simp [tBox, boxPinFace, hi]; exact hx i
+  · subst hi; cases toHi <;> (simp only [tBox, boxPinFace, Function.update_self, ↓reduceIte, Bool.false_eq_true]; exact ⟨le_rfl, le_rfl⟩)
+  · simp only [tBox, boxPinFace, if_neg hi, Function.update_of_ne hi]; exact hx i
 
 private theorem ms_boxPinFace_sub {b : CBox6} (hv : boxValidB b.lo b.hi = true) (d : Fin 6) (toHi : Bool) :
     ∀ x, (tBox (boxPinFace b d toHi)).mem x → (tBox b).mem x := by
   intro x hx i
   have hle : (qrToQ (b.lo d) : ℝ) ≤ (qrToQ (b.hi d) : ℝ) := by
-    exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using List.all_eq_true.mp hv d (List.mem_finRange d))
+    exact_mod_cast (qrVal_le _ _).mp (List.all_eq_true.mp hv d (List.mem_finRange d))
+  have hxd := hx i
+  dsimp only [tBox, boxPinFace] at hxd; dsimp only [tBox]
   by_cases hi : i = d
-  · subst hi; have hxd := hx i; cases toHi <;> simp [tBox, boxPinFace] at hxd ⊢ <;> constructor <;> linarith
-  · have hxi := hx i; simpa [tBox, boxPinFace, hi] using hxi
+  · subst hi
+    cases toHi
+    · simp only [↓reduceIte, Bool.false_eq_true] at hxd
+      exact ⟨hxd.1, le_trans hxd.2 hle⟩
+    · simp only [↓reduceIte] at hxd
+      exact ⟨le_trans hle hxd.1, hxd.2⟩
+  · simp only [if_neg hi] at hxd; exact hxd
 
 private theorem ms_symPairs_update_lo {symPairs : List (Fin 6 × Fin 6)} {x : Fin 6 → ℝ}
     (hsym : ∀ p ∈ symPairs, x p.1 ≤ x p.2) (d : Fin 6) {v : ℝ} (hv : v ≤ x d) :
@@ -1416,8 +1080,8 @@ theorem checkMatanTree_sound (nodes : List (OxI.NNode 6)) (F : (Fin 6 → ℝ) �
       | none => simp [hr] at hchk
       | some r =>
         simp only [hr] at hchk
-        obtain ⟨J, hEq, hwf⟩ := pEvalRootMatan_sound hv hvocab hfold hr
-        have hpos := pSlackOk_pos hv J hEq hwf hchk x hx
+        obtain ⟨hE⟩ := pEvalRootMatan_sound hv hvocab hfold hr
+        have hpos := pSlackOk_pos hv hE hchk x hx
         rwa [← hff x (hsub x hx)]
     · cases hchk
   | dualChol lam =>
@@ -1429,8 +1093,8 @@ theorem checkMatanTree_sound (nodes : List (OxI.NNode 6)) (F : (Fin 6 → ℝ) �
       | none => simp [hr] at hchk
       | some r =>
         simp only [hr] at hchk
-        obtain ⟨J, hEq, _⟩ := pEvalRootMatan_sound hv hvocab hfold hr
-        have hpos := pCheckDualChol_pos hv J hEq lam hchk x hx
+        obtain ⟨hE⟩ := pEvalRootMatan_sound hv hvocab hfold hr
+        have hpos := pCheckDualChol_pos hv hE lam hchk x hx
         rwa [← hff x (hsub x hx)]
     · cases hchk
   | bisect dim cut l r ihl ihr =>
@@ -1440,27 +1104,33 @@ theorem checkMatanTree_sound (nodes : List (OxI.NNode 6)) (F : (Fin 6 → ℝ) �
     obtain ⟨⟨⟨hlo, hhi⟩, hl⟩, hr⟩ := hchk
     have hsubL : ∀ y, (tBox (boxSplitLeft cur dim cut)).mem y → (tBox root).mem y := fun y hy => by
       refine hsub y (fun i => ?_)
+      have hyi := hy i
+      dsimp only [tBox, boxSplitLeft] at hyi; dsimp only [tBox]
       by_cases hid : i = dim
-      · subst hid; have := hy i; simp [tBox, boxSplitLeft] at this ⊢
-        have hcut : (qrToQ cut : ℝ) ≤ (qrToQ (cur.hi i) : ℝ) := by exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hhi)
-        exact ⟨this.1, le_trans this.2 hcut⟩
-      · have := hy i; simpa [tBox, boxSplitLeft, hid] using this
+      · subst hid; simp only [↓reduceIte] at hyi
+        have hcut : (qrToQ cut : ℝ) ≤ (qrToQ (cur.hi i) : ℝ) := by exact_mod_cast (qrVal_le _ _).mp hhi
+        exact ⟨hyi.1, le_trans hyi.2 hcut⟩
+      · simp only [if_neg hid] at hyi; exact hyi
     have hsubR : ∀ y, (tBox (boxSplitRight cur dim cut)).mem y → (tBox root).mem y := fun y hy => by
       refine hsub y (fun i => ?_)
+      have hyi := hy i
+      dsimp only [tBox, boxSplitRight] at hyi; dsimp only [tBox]
       by_cases hid : i = dim
-      · subst hid; have := hy i; simp [tBox, boxSplitRight] at this ⊢
-        have hcut : (qrToQ (cur.lo i) : ℝ) ≤ (qrToQ cut : ℝ) := by exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hlo)
-        exact ⟨le_trans hcut this.1, this.2⟩
-      · have := hy i; simpa [tBox, boxSplitRight, hid] using this
+      · subst hid; simp only [↓reduceIte] at hyi
+        have hcut : (qrToQ (cur.lo i) : ℝ) ≤ (qrToQ cut : ℝ) := by exact_mod_cast (qrVal_le _ _).mp hlo
+        exact ⟨le_trans hcut hyi.1, hyi.2⟩
+      · simp only [if_neg hid] at hyi; exact hyi
     rcases le_total (x dim) (qrToQ cut : ℝ) with hle | hge
     · refine ihl symPairs (boxSplitLeft cur dim cut) hsubL hl x (fun i => ?_) hsym
+      dsimp only [tBox, boxSplitLeft]
       by_cases hid : i = dim
-      · subst hid; simp [tBox, boxSplitLeft]; exact ⟨(hx i).1, hle⟩
-      · simp [tBox, boxSplitLeft, hid]; exact hx i
+      · subst hid; simp only [↓reduceIte]; exact ⟨(hx i).1, hle⟩
+      · simp only [if_neg hid]; exact hx i
     · refine ihr symPairs (boxSplitRight cur dim cut) hsubR hr x (fun i => ?_) hsym
+      dsimp only [tBox, boxSplitRight]
       by_cases hid : i = dim
-      · subst hid; simp [tBox, boxSplitRight]; exact ⟨hge, (hx i).2⟩
-      · simp [tBox, boxSplitRight, hid]; exact hx i
+      · subst hid; simp only [↓reduceIte]; exact ⟨hge, (hx i).2⟩
+      · simp only [if_neg hid]; exact hx i
   | monoPin dim toHi child ih =>
     intro symPairs cur hsub hchk x hx hsym
     unfold checkMatanTree at hchk
@@ -1473,8 +1143,8 @@ theorem checkMatanTree_sound (nodes : List (OxI.NNode 6)) (F : (Fin 6 → ℝ) �
         | none => simp [hr] at hmstep
         | some r =>
           simp only [hr] at hmstep
-          obtain ⟨J, hEq, hwf⟩ := pEvalRootMatan_sound hv hvocab hfold hr
-          have hle := pCheckMonoDir_sound hv J hEq hwf dim toHi hmstep x hx
+          obtain ⟨hE⟩ := pEvalRootMatan_sound hv hvocab hfold hr
+          have hle := pCheckMonoDir_sound hv hE dim toHi hmstep x hx
           set x' := Function.update x dim (if toHi then (qrToQ (cur.hi dim) : ℝ) else (qrToQ (cur.lo dim) : ℝ))
           have hx' := ms_boxPinFace_mem hx dim toHi
           have hsub' : ∀ y, (tBox (boxPinFace cur dim toHi)).mem y → (tBox root).mem y :=
@@ -1502,7 +1172,7 @@ theorem checkMatanTree_sound (nodes : List (OxI.NNode 6)) (F : (Fin 6 → ℝ) �
     have hb : p.2 = b := by simpa using hp_eq.2
     have hxy : x a ≤ x b := by rw [← ha, ← hb]; exact hsym p hp_mem
     have hltR : (qrToQ (cur.hi b) : ℝ) < (qrToQ (cur.lo a) : ℝ) := by
-      exact_mod_cast (toQ_lt _ _).mp (by simpa only [c_QR_lt] using hlt)
+      exact_mod_cast (qrVal_lt _ _).mp hlt
     have hxa : (qrToQ (cur.lo a) : ℝ) ≤ x a := (hx a).1
     have hxb : x b ≤ (qrToQ (cur.hi b) : ℝ) := (hx b).2
     linarith

@@ -13,8 +13,7 @@ namespace Kepler.Nli.TskCell3
 
 open OxI
 open Kepler.Text
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QR.toQ)
-open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ)
+open Kepler.Nli.Engines.OxCompact (CBox6 vec6 tBox qrToQ qrToQ_def)
 open Kepler.Nli.Tier1Diet.W64b5b (checkMatanTree_sound)
 open Kepler.Nli.RestCompact.SharedW0 (two_hminus_lo_rat two_hminus_hi_rat two_h0_rat two_hplus_rat sqrt8_le_rat)
 open Kepler.Nli.TskCell3.Shards
@@ -58,9 +57,9 @@ theorem nliCell3QZECFICwt0sqrt8 : bank_QZECFICwt0sqrt8 := by
   have hhm := two_hminus_hi_rat
   have hs8 := sqrt8_le_rat
   have hpos : ∀ y, (tBox box_wt0sqrt8).mem y → 0 < y 3 ∧ 0 < y 4 ∧ 0 < y 5 :=
-    c3_pos_box (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ]; norm_num)
-      (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ])
-      (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ])
+    c3_pos_box (by simp [box_wt0sqrt8, vec6, qrToQ_def]; norm_num)
+      (by simp [box_wt0sqrt8, vec6, qrToQ_def])
+      (by simp [box_wt0sqrt8, vec6, qrToQ_def])
   have hcert := checkMatanTree_sound (mkWt2ADivSqrtDeltaNodes false true false)
     (wt2ATargetFun false true false) box_wt0sqrt8
     (mkWt2ADivSqrtDeltaNodes_vocab false true false)
@@ -69,15 +68,15 @@ theorem nliCell3QZECFICwt0sqrt8 : bank_QZECFICwt0sqrt8 := by
   have hmem_of : ∀ a b : ℝ, 2 ≤ a → a ≤ 2 * hminus → 2 ≤ b → b ≤ 2 * hminus →
       (tBox box_wt0sqrt8).mem (vec6 1 1 1 y4 a b) := fun a b ha ha' hb hb' =>
     c3_mem_box
-      (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ]) (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ])
-      (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ]) (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ])
-      (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ]) (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ])
-      (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-      (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-      (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-      (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-      (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-      (by simp [box_wt0sqrt8, vec6, qrToQ, QR.toQ]; norm_num; linarith)
+      (by simp [box_wt0sqrt8, vec6, qrToQ_def]) (by simp [box_wt0sqrt8, vec6, qrToQ_def])
+      (by simp [box_wt0sqrt8, vec6, qrToQ_def]) (by simp [box_wt0sqrt8, vec6, qrToQ_def])
+      (by simp [box_wt0sqrt8, vec6, qrToQ_def]) (by simp [box_wt0sqrt8, vec6, qrToQ_def])
+      (by simp [box_wt0sqrt8, vec6, qrToQ_def]; norm_num; linarith)
+      (by simp [box_wt0sqrt8, vec6, qrToQ_def]; norm_num; linarith)
+      (by simp [box_wt0sqrt8, vec6, qrToQ_def]; norm_num; linarith)
+      (by simp [box_wt0sqrt8, vec6, qrToQ_def]; norm_num; linarith)
+      (by simp [box_wt0sqrt8, vec6, qrToQ_def]; norm_num; linarith)
+      (by simp [box_wt0sqrt8, vec6, qrToQ_def]; norm_num; linarith)
   have hwt : 0 < wt2ATargetFun false true false (vec6 1 1 1 y4 y5 y6) := by
     rcases le_total y5 y6 with h56 | h65
     · exact hcert (vec6 1 1 1 y4 y5 y6) (hmem_of y5 y6 h5l h5h h6l h6h)
@@ -124,24 +123,24 @@ theorem nliCell3QZECFICwt2A : bank_QZECFICwt2A := by
   · -- Case (1, 1): [4927/2000, 63/25]^2 × [2, 15397/6250] (2 leaves)
     left
     have hpos : ∀ y, (tBox box_wt2A_11).mem y → 0 < y 3 ∧ 0 < y 4 ∧ 0 < y 5 :=
-      c3_pos_box (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ]; norm_num)
-        (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ]; norm_num)
-        (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ])
+      c3_pos_box (by simp [box_wt2A_11, vec6, qrToQ_def]; norm_num)
+        (by simp [box_wt2A_11, vec6, qrToQ_def]; norm_num)
+        (by simp [box_wt2A_11, vec6, qrToQ_def])
     have hcert := checkMatanTree_sound (mkWt2ADivSqrtDeltaNodes true true true)
       (wt2ATargetFun true true true) box_wt2A_11
       (mkWt2ADivSqrtDeltaNodes_vocab true true true)
       (mkWt2ADivSqrtDeltaNodes_eval true true true box_wt2A_11 hpos)
       tree_wt2A_11 [] box_wt2A_11 (fun _ h => h) ok_wt2A_11
     have hmem := c3_mem_box (b := box_wt2A_11) (y4 := y4) (y5 := y5) (y6 := y6)
-      (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ]) (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ])
-      (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ]) (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ])
-      (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ]) (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ])
-      (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-      (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-      (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-      (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-      (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-      (by simp [box_wt2A_11, vec6, qrToQ, QR.toQ]; norm_num; linarith)
+      (by simp [box_wt2A_11, vec6, qrToQ_def]) (by simp [box_wt2A_11, vec6, qrToQ_def])
+      (by simp [box_wt2A_11, vec6, qrToQ_def]) (by simp [box_wt2A_11, vec6, qrToQ_def])
+      (by simp [box_wt2A_11, vec6, qrToQ_def]) (by simp [box_wt2A_11, vec6, qrToQ_def])
+      (by simp [box_wt2A_11, vec6, qrToQ_def]; norm_num; linarith)
+      (by simp [box_wt2A_11, vec6, qrToQ_def]; norm_num; linarith)
+      (by simp [box_wt2A_11, vec6, qrToQ_def]; norm_num; linarith)
+      (by simp [box_wt2A_11, vec6, qrToQ_def]; norm_num; linarith)
+      (by simp [box_wt2A_11, vec6, qrToQ_def]; norm_num; linarith)
+      (by simp [box_wt2A_11, vec6, qrToQ_def]; norm_num; linarith)
     exact wt2A_from_target (by simp [h0cut, hc4]) (by simp [h0cut, hc5])
       (hcert (vec6 1 1 1 y4 y5 y6) hmem (fun _ h => nomatch h))
   · -- Case (1, 0): corner cuts y5 ≥ 273/100 or y6 ≥ 59/25, else 4-leaf MatanCore tree
@@ -157,24 +156,24 @@ theorem nliCell3QZECFICwt2A : bank_QZECFICwt2A := by
           (by unfold upsX; norm_num)
       · left
         have hpos : ∀ y, (tBox box_wt2A_10).mem y → 0 < y 3 ∧ 0 < y 4 ∧ 0 < y 5 :=
-          c3_pos_box (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ]; norm_num)
-            (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ]; norm_num)
-            (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ])
+          c3_pos_box (by simp [box_wt2A_10, vec6, qrToQ_def]; norm_num)
+            (by simp [box_wt2A_10, vec6, qrToQ_def]; norm_num)
+            (by simp [box_wt2A_10, vec6, qrToQ_def])
         have hcert := checkMatanTree_sound (mkWt2ADivSqrtDeltaNodes true false true)
           (wt2ATargetFun true false true) box_wt2A_10
           (mkWt2ADivSqrtDeltaNodes_vocab true false true)
           (mkWt2ADivSqrtDeltaNodes_eval true false true box_wt2A_10 hpos)
           tree_wt2A_10 [] box_wt2A_10 (fun _ h => h) ok_wt2A_10
         have hmem := c3_mem_box (b := box_wt2A_10) (y4 := y4) (y5 := y5) (y6 := y6)
-          (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ]) (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ])
-          (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ]) (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ])
-          (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ]) (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ])
-          (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-          (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-          (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-          (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-          (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-          (by simp [box_wt2A_10, vec6, qrToQ, QR.toQ]; norm_num; linarith)
+          (by simp [box_wt2A_10, vec6, qrToQ_def]) (by simp [box_wt2A_10, vec6, qrToQ_def])
+          (by simp [box_wt2A_10, vec6, qrToQ_def]) (by simp [box_wt2A_10, vec6, qrToQ_def])
+          (by simp [box_wt2A_10, vec6, qrToQ_def]) (by simp [box_wt2A_10, vec6, qrToQ_def])
+          (by simp [box_wt2A_10, vec6, qrToQ_def]; norm_num; linarith)
+          (by simp [box_wt2A_10, vec6, qrToQ_def]; norm_num; linarith)
+          (by simp [box_wt2A_10, vec6, qrToQ_def]; norm_num; linarith)
+          (by simp [box_wt2A_10, vec6, qrToQ_def]; norm_num; linarith)
+          (by simp [box_wt2A_10, vec6, qrToQ_def]; norm_num; linarith)
+          (by simp [box_wt2A_10, vec6, qrToQ_def]; norm_num; linarith)
         exact wt2A_from_target (by simp [h0cut, hc4]) (by simp [h0cut, hc5])
           (hcert (vec6 1 1 1 y4 y5 y6) hmem (fun _ h => nomatch h))
   · -- Case (0, 1): corner cuts y4 ≥ 273/100 or y6 ≥ 59/25, else 9-leaf MatanCore tree
@@ -190,24 +189,24 @@ theorem nliCell3QZECFICwt2A : bank_QZECFICwt2A := by
           (by unfold upsX; norm_num)
       · left
         have hpos : ∀ y, (tBox box_wt2A_01).mem y → 0 < y 3 ∧ 0 < y 4 ∧ 0 < y 5 :=
-          c3_pos_box (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ]; norm_num)
-            (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ]; norm_num)
-            (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ])
+          c3_pos_box (by simp [box_wt2A_01, vec6, qrToQ_def]; norm_num)
+            (by simp [box_wt2A_01, vec6, qrToQ_def]; norm_num)
+            (by simp [box_wt2A_01, vec6, qrToQ_def])
         have hcert := checkMatanTree_sound (mkWt2ADivSqrtDeltaNodes false true true)
           (wt2ATargetFun false true true) box_wt2A_01
           (mkWt2ADivSqrtDeltaNodes_vocab false true true)
           (mkWt2ADivSqrtDeltaNodes_eval false true true box_wt2A_01 hpos)
           tree_wt2A_01 [] box_wt2A_01 (fun _ h => h) ok_wt2A_01
         have hmem := c3_mem_box (b := box_wt2A_01) (y4 := y4) (y5 := y5) (y6 := y6)
-          (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ]) (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ])
-          (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ]) (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ])
-          (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ]) (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ])
-          (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-          (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-          (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-          (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-          (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-          (by simp [box_wt2A_01, vec6, qrToQ, QR.toQ]; norm_num; linarith)
+          (by simp [box_wt2A_01, vec6, qrToQ_def]) (by simp [box_wt2A_01, vec6, qrToQ_def])
+          (by simp [box_wt2A_01, vec6, qrToQ_def]) (by simp [box_wt2A_01, vec6, qrToQ_def])
+          (by simp [box_wt2A_01, vec6, qrToQ_def]) (by simp [box_wt2A_01, vec6, qrToQ_def])
+          (by simp [box_wt2A_01, vec6, qrToQ_def]; norm_num; linarith)
+          (by simp [box_wt2A_01, vec6, qrToQ_def]; norm_num; linarith)
+          (by simp [box_wt2A_01, vec6, qrToQ_def]; norm_num; linarith)
+          (by simp [box_wt2A_01, vec6, qrToQ_def]; norm_num; linarith)
+          (by simp [box_wt2A_01, vec6, qrToQ_def]; norm_num; linarith)
+          (by simp [box_wt2A_01, vec6, qrToQ_def]; norm_num; linarith)
         exact wt2A_from_target (by simp [h0cut, hc4]) (by simp [h0cut, hc5])
           (hcert (vec6 1 1 1 y4 y5 y6) hmem (fun _ h => nomatch h))
   · -- Case (0, 0): corner cuts y4 ≥ 27/10 or y5 ≥ 27/10 or y6 ≥ 229/100, else 12-leaf MatanCore tree
@@ -228,24 +227,24 @@ theorem nliCell3QZECFICwt2A : bank_QZECFICwt2A := by
             (by unfold upsX; norm_num)
         · left
           have hpos : ∀ y, (tBox box_wt2A_00).mem y → 0 < y 3 ∧ 0 < y 4 ∧ 0 < y 5 :=
-            c3_pos_box (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ]; norm_num)
-              (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ]; norm_num)
-              (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ])
+            c3_pos_box (by simp [box_wt2A_00, vec6, qrToQ_def]; norm_num)
+              (by simp [box_wt2A_00, vec6, qrToQ_def]; norm_num)
+              (by simp [box_wt2A_00, vec6, qrToQ_def])
           have hcert := checkMatanTree_sound (mkWt2ADivSqrtDeltaNodes false false true)
             (wt2ATargetFun false false true) box_wt2A_00
             (mkWt2ADivSqrtDeltaNodes_vocab false false true)
             (mkWt2ADivSqrtDeltaNodes_eval false false true box_wt2A_00 hpos)
             tree_wt2A_00 [] box_wt2A_00 (fun _ h => h) ok_wt2A_00
           have hmem := c3_mem_box (b := box_wt2A_00) (y4 := y4) (y5 := y5) (y6 := y6)
-            (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ]) (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ])
-            (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ]) (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ])
-            (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ]) (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ])
-            (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-            (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-            (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-            (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-            (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ]; norm_num; linarith)
-            (by simp [box_wt2A_00, vec6, qrToQ, QR.toQ]; norm_num; linarith)
+            (by simp [box_wt2A_00, vec6, qrToQ_def]) (by simp [box_wt2A_00, vec6, qrToQ_def])
+            (by simp [box_wt2A_00, vec6, qrToQ_def]) (by simp [box_wt2A_00, vec6, qrToQ_def])
+            (by simp [box_wt2A_00, vec6, qrToQ_def]) (by simp [box_wt2A_00, vec6, qrToQ_def])
+            (by simp [box_wt2A_00, vec6, qrToQ_def]; norm_num; linarith)
+            (by simp [box_wt2A_00, vec6, qrToQ_def]; norm_num; linarith)
+            (by simp [box_wt2A_00, vec6, qrToQ_def]; norm_num; linarith)
+            (by simp [box_wt2A_00, vec6, qrToQ_def]; norm_num; linarith)
+            (by simp [box_wt2A_00, vec6, qrToQ_def]; norm_num; linarith)
+            (by simp [box_wt2A_00, vec6, qrToQ_def]; norm_num; linarith)
           exact wt2A_from_target (by simp [h0cut, hc4]) (by simp [h0cut, hc5])
             (hcert (vec6 1 1 1 y4 y5 y6) hmem (fun _ h => nomatch h))
 

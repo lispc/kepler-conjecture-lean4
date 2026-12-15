@@ -23,16 +23,14 @@ import Kepler.Nli.Engines.LpCompact.FlatCoreSound
 
 namespace Kepler.Nli.Engines.RestCompact
 
+open OxI (idxGetG nthOptG)
 open Kepler.Text
-open Kepler.Text.TaylorSecond
-open Kepler.Text.TaylorSecond.NLI6
-open Kepler.Text.TaylorSecond.Wt0Jet (QR QI QR.toQ toQ_le toQ_lt)
-open Kepler.Text.TaylorCert.Packed (atanPolyQ atanCoefQ atanNLoQ'_eq_poly atanNHiQ'_eq_poly)
-open Kepler.OxIslandBridge
 open Kepler.Nli.Engines.OxCompact (CBox6 qrMid qrRad boxValidB boxSplitLeft boxSplitRight
-  tBox qrToQ qPi2 qPi4 mem_qPi2 mem_qPi4 mem_q8Mm1 mem_q4Mm1Pi mem_qGchi0 mem_qGchi1
-  q8Mm1 q4Mm1Pi qGchi0 qGchi1 gchi0R gchi1R
-  qrMid_toQ qrRad_toQ FoldI evalOxFun evalOxFunI cOxIdx1 cOxIdx2 cOxIdx3)
+  tBox qrToQ qrToQ_def qrVal qrVal_le qrVal_lt gchi0R gchi1R
+  qrMid_toQ qrRad_toQ FoldI evalOxFun evalOxFunI cOxIdx1 cOxIdx2 cOxIdx3
+  atanPolyQ atanCoefQ atanPolyQ_cast atanPoly10_le_arctan arctan_le_atanPoly9
+  pi_bounds_real mm1_bounds_real mm2_bounds_real)
+open Kepler.Nli.Engines.OxCompact.Partial2
 open Kepler.Nli.Engines.LpCompact
 open Filter
 open scoped Topology
@@ -123,7 +121,7 @@ private theorem fqiMem_packQR56 (q : OxI.QR) : fqiMem (fPackQR56 q) (qrToQ q : �
   have hdenR : (0 : ℝ) < ((q.d : ℝ) + 1) := by exact_mod_cast hdenI
   have hpS := f56_pS_pos_R
   have hqR : (qrToQ q : ℝ) = (q.n : ℝ) / ((q.d : ℝ) + 1) := by
-    unfold qrToQ QR.toQ tQR; push_cast; rfl
+    simp only [qrToQ_def]; push_cast; rfl
   have hlo := f56_ediv_le (q.n * pS56) ((q.d : Int) + 1) hdenI
   have hhi := f56_div_le_neg_ediv (q.n * pS56) ((q.d : Int) + 1) hdenI
   push_cast at hlo hhi
@@ -442,9 +440,9 @@ private theorem fAtanLoPoly_le {s : Int} (hs : 0 ≤ s) :
     rw [Rat.cast_mul]; exact fqiMem_mul hS hS
   have hP := fAtanPoly_mem 10 0 (fMul ⟨s, s⟩ ⟨s, s⟩) (q * q) (by omega) hU
   have hM := fqiMem_mul hS hP
-  rw [← Rat.cast_mul, ← atanNLoQ'_eq_poly, atanNLoQ'_cast, hqR] at hM
+  rw [atanPolyQ_cast, Rat.cast_mul, hqR] at hM
   have hsR : 0 ≤ (s : ℝ) / (pS56 : ℝ) := div_nonneg (by exact_mod_cast hs) (le_of_lt f56_pS_pos_R)
-  exact le_trans hM.1 (atanNLo_le_arctan hsR)
+  exact le_trans hM.1 (atanPoly10_le_arctan hsR)
 
 private theorem fAtanHiPoly_ge {s : Int} (hs : 0 ≤ s) :
     Real.arctan ((s : ℝ) / (pS56 : ℝ)) ≤ ((fAtanHiPoly s : Int) : ℝ) / (pS56 : ℝ) := by
@@ -455,19 +453,15 @@ private theorem fAtanHiPoly_ge {s : Int} (hs : 0 ≤ s) :
     rw [Rat.cast_mul]; exact fqiMem_mul hS hS
   have hP := fAtanPoly_mem 9 0 (fMul ⟨s, s⟩ ⟨s, s⟩) (q * q) (by omega) hU
   have hM := fqiMem_mul hS hP
-  rw [← Rat.cast_mul, ← atanNHiQ'_eq_poly, atanNHiQ'_cast, hqR] at hM
+  rw [atanPolyQ_cast, Rat.cast_mul, hqR] at hM
   have hsR : 0 ≤ (s : ℝ) / (pS56 : ℝ) := div_nonneg (by exact_mod_cast hs) (le_of_lt f56_pS_pos_R)
-  exact le_trans (arctan_le_atanNHi hsR) hM.2
+  exact le_trans (arctan_le_atanPoly9 hsR) hM.2
 
 private theorem fHalfPi_bounds :
     (fHalfPiLo : ℝ) / (pS56 : ℝ) ≤ Real.pi / 2 ∧ Real.pi / 2 ≤ (fHalfPiHi : ℝ) / (pS56 : ℝ) := by
-  have hm := mem_qPi2
-  simp only [QInterval.mem, QI.toQI] at hm
-  have h1 : (fHalfPiLo : ℝ) / (pS56 : ℝ) ≤ (qPi2.lo.toQ : ℝ) := by
-    norm_num [fHalfPiLo, pS56, qPi2, QR.toQ]
-  have h2 : (qPi2.hi.toQ : ℝ) ≤ (fHalfPiHi : ℝ) / (pS56 : ℝ) := by
-    norm_num [fHalfPiHi, pS56, qPi2, QR.toQ]
-  exact ⟨le_trans h1 hm.1, le_trans hm.2 h2⟩
+  obtain ⟨h1, h2⟩ := pi_bounds_real
+  push_cast at h1 h2
+  exact ⟨by norm_num [fHalfPiLo, pS56]; linarith, by norm_num [fHalfPiHi, pS56]; linarith⟩
 
 private theorem fAtanLoPt_le (q : Int) :
     ((fAtanLoPt q : Int) : ℝ) / (pS56 : ℝ) ≤ Real.arctan ((q : ℝ) / (pS56 : ℝ)) := by
@@ -822,45 +816,60 @@ private theorem fCapTight_sound {VB : FQI} {v : ℝ} (hv : fqiMem VB v) :
 /-! ### Ox Tag-7 Constant Membership (`fPi2`, `fPi4`, `f8Mm1`, `f4Mm1Pi`, `fGchi0`, `fGchi1`) -/
 
 private theorem fPi2_mem : fqiMem fPi2 (Real.pi / 2) := by
-  have hm := mem_qPi2; simp only [QInterval.mem, QI.toQI] at hm
-  have h1 : (fPi2.lo : ℝ) / (pS56 : ℝ) ≤ (qPi2.lo.toQ : ℝ) := by norm_num [fPi2, pS56, qPi2, QR.toQ]
-  have h2 : (qPi2.hi.toQ : ℝ) ≤ (fPi2.hi : ℝ) / (pS56 : ℝ) := by norm_num [fPi2, pS56, qPi2, QR.toQ]
-  exact ⟨le_trans h1 hm.1, le_trans hm.2 h2⟩
+  obtain ⟨hm1, hm2⟩ := pi_bounds_real
+  push_cast at hm1 hm2
+  exact ⟨by norm_num [fPi2, pS56]; linarith, by norm_num [fPi2, pS56]; linarith⟩
 
 private theorem fPi4_mem : fqiMem fPi4 (Real.pi / 4) := by
-  have hm := mem_qPi4; simp only [QInterval.mem, QI.toQI] at hm
-  have h1 : (fPi4.lo : ℝ) / (pS56 : ℝ) ≤ (qPi4.lo.toQ : ℝ) := by norm_num [fPi4, pS56, qPi4, QR.toQ]
-  have h2 : (qPi4.hi.toQ : ℝ) ≤ (fPi4.hi : ℝ) / (pS56 : ℝ) := by norm_num [fPi4, pS56, qPi4, QR.toQ]
-  exact ⟨le_trans h1 hm.1, le_trans hm.2 h2⟩
+  obtain ⟨hm1, hm2⟩ := pi_bounds_real
+  push_cast at hm1 hm2
+  exact ⟨by norm_num [fPi4, pS56]; linarith, by norm_num [fPi4, pS56]; linarith⟩
 
 private theorem f8Mm1_mem : fqiMem f8Mm1 (8 * mm1) := by
-  have hm := mem_q8Mm1; simp only [QInterval.mem, QI.toQI] at hm
-  have h1 : (f8Mm1.lo : ℝ) / (pS56 : ℝ) ≤ (q8Mm1.lo.toQ : ℝ) := by norm_num [f8Mm1, pS56, q8Mm1, QR.toQ]
-  have h2 : (q8Mm1.hi.toQ : ℝ) ≤ (f8Mm1.hi : ℝ) / (pS56 : ℝ) := by norm_num [f8Mm1, pS56, q8Mm1, QR.toQ]
-  exact ⟨le_trans h1 hm.1, le_trans hm.2 h2⟩
+  obtain ⟨hm1, hm2⟩ := mm1_bounds_real
+  exact ⟨by norm_num [f8Mm1, pS56]; linarith, by norm_num [f8Mm1, pS56]; linarith⟩
 
 private theorem f4Mm1Pi_mem : fqiMem f4Mm1Pi (4 * mm1 / Real.pi) := by
-  have hm := mem_q4Mm1Pi; simp only [QInterval.mem, QI.toQI] at hm
-  have h1 : (f4Mm1Pi.lo : ℝ) / (pS56 : ℝ) ≤ (q4Mm1Pi.lo.toQ : ℝ) := by norm_num [f4Mm1Pi, pS56, q4Mm1Pi, QR.toQ]
-  have h2 : (q4Mm1Pi.hi.toQ : ℝ) ≤ (f4Mm1Pi.hi : ℝ) / (pS56 : ℝ) := by norm_num [f4Mm1Pi, pS56, q4Mm1Pi, QR.toQ]
-  exact ⟨le_trans h1 hm.1, le_trans hm.2 h2⟩
+  obtain ⟨h1, h2⟩ := mm1_bounds_real
+  obtain ⟨hp1, hp2⟩ := pi_bounds_real
+  push_cast at hp1 hp2
+  have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+  constructor
+  · rw [le_div_iff₀ hpi]; norm_num [f4Mm1Pi, pS56]; nlinarith
+  · rw [div_le_iff₀ hpi]; norm_num [f4Mm1Pi, pS56]; nlinarith
 
 private theorem fGchi0_mem : fqiMem fGchi0 gchi0R := by
-  have hm := mem_qGchi0; simp only [QInterval.mem, QI.toQI] at hm
-  have h1 : (fGchi0.lo : ℝ) / (pS56 : ℝ) ≤ (qGchi0.lo.toQ : ℝ) := by norm_num [fGchi0, pS56, qGchi0, QR.toQ]
-  have h2 : (qGchi0.hi.toQ : ℝ) ≤ (fGchi0.hi : ℝ) / (pS56 : ℝ) := by norm_num [fGchi0, pS56, qGchi0, QR.toQ]
-  exact ⟨le_trans h1 hm.1, le_trans hm.2 h2⟩
+  obtain ⟨hm1a, hm1b⟩ := mm1_bounds_real
+  obtain ⟨hm2a, hm2b⟩ := mm2_bounds_real
+  obtain ⟨hp1, hp2⟩ := pi_bounds_real
+  push_cast at hp1 hp2
+  have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+  have h4a : 4 * (2024161663 / 2000000000 : ℝ) / (314159265358979323847 / 100000000000000000000) ≤ 4 * mm1 / Real.pi := by
+    rw [div_le_div_iff₀ (by norm_num) hpi]; nlinarith
+  have h4b : 4 * mm1 / Real.pi ≤ 4 * (5060404461 / 5000000000 : ℝ) / (157079632679489661923 / 50000000000000000000) := by
+    rw [div_le_div_iff₀ hpi (by norm_num)]; nlinarith
+  have hm2pa : (127072521 / 5000000000 : ℝ) / (314159265358979323847 / 100000000000000000000) ≤ mm2 / Real.pi := by
+    rw [div_le_div_iff₀ (by norm_num) hpi]; nlinarith
+  have hm2pb : mm2 / Real.pi ≤ (254145093 / 10000000000 : ℝ) / (157079632679489661923 / 50000000000000000000) := by
+    rw [div_le_div_iff₀ hpi (by norm_num)]; nlinarith
+  unfold gchi0R
+  exact ⟨by norm_num [fGchi0, pS56] at h4a hm2pb ⊢; linarith,
+         by norm_num [fGchi0, pS56] at h4b hm2pa ⊢; linarith⟩
 
 private theorem fGchi1_mem : fqiMem fGchi1 gchi1R := by
-  have hm := mem_qGchi1; simp only [QInterval.mem, QI.toQI] at hm
-  have h1 : (fGchi1.lo : ℝ) / (pS56 : ℝ) ≤ (qGchi1.lo.toQ : ℝ) := by norm_num [fGchi1, pS56, qGchi1, QR.toQ]
-  have h2 : (qGchi1.hi.toQ : ℝ) ≤ (fGchi1.hi : ℝ) / (pS56 : ℝ) := by norm_num [fGchi1, pS56, qGchi1, QR.toQ]
-  exact ⟨le_trans h1 hm.1, le_trans hm.2 h2⟩
+  obtain ⟨hm2a, hm2b⟩ := mm2_bounds_real
+  obtain ⟨hp1, hp2⟩ := pi_bounds_real
+  push_cast at hp1 hp2
+  have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+  have hm2pa : (127072521 / 5000000000 : ℝ) / (314159265358979323847 / 100000000000000000000) ≤ mm2 / Real.pi := by
+    rw [div_le_div_iff₀ (by norm_num) hpi]; nlinarith
+  have hm2pb : mm2 / Real.pi ≤ (254145093 / 10000000000 : ℝ) / (157079632679489661923 / 50000000000000000000) := by
+    rw [div_le_div_iff₀ hpi (by norm_num)]; nlinarith
+  unfold gchi1R
+  exact ⟨by norm_num [fGchi1, pS56] at hm2pa ⊢; linarith,
+         by norm_num [fGchi1, pS56] at hm2pb ⊢; linarith⟩
 
 /-! ## 2. Box Geometry & `ActiveEncl` -/
-
-private noncomputable def boxMidR (b : CBox6) : Fin 6 → ℝ :=
-  fun i => (qrToQ (qrMid (b.lo i) (b.hi i)) : ℝ)
 
 private structure RActiveEncl (b : CBox6) (f : (Fin 6 → ℝ) → ℝ) (X : FlatJet6) : Prop where
   diff2 : ∀ x, (tBox b).mem x → ContDiffAt ℝ 2 f x
@@ -876,14 +885,15 @@ private theorem RActiveEncl.toLp {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {X : 
 
 private theorem boxValid_le {b : CBox6} (hv : boxValidB b.lo b.hi = true) (i : Fin 6) :
     (qrToQ (b.lo i) : ℝ) ≤ (qrToQ (b.hi i) : ℝ) := by
-  exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using List.all_eq_true.mp hv i (List.mem_finRange i))
+  exact_mod_cast (qrVal_le _ _).mp (List.all_eq_true.mp hv i (List.mem_finRange i))
 
 private theorem boxMidR_mem {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     (tBox b).mem (boxMidR b) := by
   intro i
   have hle := boxValid_le hv i
   have hmid : boxMidR b i = ((qrToQ (b.lo i) : ℝ) + (qrToQ (b.hi i) : ℝ)) / 2 := by
-    unfold boxMidR; rw [qrMid_toQ]; push_cast; ring
+    change (qrToQ (qrMid (b.lo i) (b.hi i)) : ℝ) = _
+    rw [qrMid_toQ]; push_cast; ring
   change (qrToQ (b.lo i) : ℝ) ≤ boxMidR b i ∧ boxMidR b i ≤ (qrToQ (b.hi i) : ℝ)
   rw [hmid]; exact ⟨by linarith, by linarith⟩
 
@@ -908,7 +918,8 @@ private theorem flatBox_delta_bound {b : CBox6} (_hv : boxValidB b.lo b.hi = tru
     {x : Fin 6 → ℝ} (hx : (tBox b).mem x) (i : Fin 6) :
     |x i - boxMidR b i| ≤ ((mkFlatBox56 b).getW i : ℝ) / (pS56 : ℝ) := by
   have hmid : boxMidR b i = ((qrToQ (b.lo i) : ℝ) + (qrToQ (b.hi i) : ℝ)) / 2 := by
-    unfold boxMidR; rw [qrMid_toQ]; push_cast; ring
+    change (qrToQ (qrMid (b.lo i) (b.hi i)) : ℝ) = _
+    rw [qrMid_toQ]; push_cast; ring
   have hrad : (qrToQ (qrRad (b.lo i) (b.hi i)) : ℝ) =
       ((qrToQ (b.hi i) : ℝ) - (qrToQ (b.lo i) : ℝ)) / 2 := by
     rw [qrRad_toQ]; push_cast; ring
@@ -1740,7 +1751,6 @@ private theorem pRuleOxFlat56_sound {b : CBox6} (hv : boxValidB b.lo b.hi = true
   rcases nd with ⟨op, a, bIdx, p0, p1, p2, p3, n0, n1, lit⟩
   unfold pRuleOxFlat56 at hR
   unfold evalOxFunI evalOxFun at hF
-  simp only [tNNode_op, tNNode_a, tNNode_b, tNNode_p0] at hF
   match op with
   | 0 =>
       simp only [pRuleFlat56, Option.some.injEq] at hR hF; subst hR; subst hF
@@ -2117,9 +2127,9 @@ private theorem qrEqB_toR {a b : OxI.QR} (h : qrEqB a b = true) :
     (qrToQ a : ℝ) = (qrToQ b : ℝ) := by
   unfold qrEqB at h; rw [Bool.and_eq_true] at h
   have h1 : (qrToQ a : ℝ) ≤ (qrToQ b : ℝ) := by
-    exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using h.1)
+    exact_mod_cast (qrVal_le _ _).mp (h.1)
   have h2 : (qrToQ b : ℝ) ≤ (qrToQ a : ℝ) := by
-    exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using h.2)
+    exact_mod_cast (qrVal_le _ _).mp (h.2)
   linarith
 
 private theorem boxPermSymB_mem {p : Fin 6 → Fin 6} {b : CBox6}
@@ -2137,7 +2147,7 @@ private theorem boxPermSymB_mem {p : Fin 6 → Fin 6} {b : CBox6}
 
 private theorem boxValidB_le {b : CBox6} (hv : boxValidB b.lo b.hi = true) (i : Fin 6) :
     (qrToQ (b.lo i) : ℝ) ≤ (qrToQ (b.hi i) : ℝ) := by
-  exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using List.all_eq_true.mp hv i (List.mem_finRange i))
+  exact_mod_cast (qrVal_le _ _).mp (List.all_eq_true.mp hv i (List.mem_finRange i))
 
 private theorem qrMidRed_toR (a b : OxI.QR) :
     (qrToQ (qrMidRed a b) : ℝ) = ((qrToQ a : ℝ) + (qrToQ b : ℝ)) / 2 := by
@@ -2151,9 +2161,9 @@ private theorem qrMidRed_toR (a b : OxI.QR) :
       (QNorm.mkRed (a.n * ↑(b.d + 1) + b.n * ↑(a.d + 1)) (2 * (a.d + 1) * (b.d + 1))).d⟩ : ℝ) =
       (((QNorm.mkRed (a.n * ↑(b.d + 1) + b.n * ↑(a.d + 1)) (2 * (a.d + 1) * (b.d + 1))).n : ℝ) /
        (((QNorm.mkRed (a.n * ↑(b.d + 1) + b.n * ↑(a.d + 1)) (2 * (a.d + 1) * (b.d + 1))).d + 1 : Nat) : ℝ)) := by
-    unfold qrToQ QR.toQ tQR; push_cast; rfl
+    simp only [qrToQ_def]; push_cast; rfl
   rw [hlhs, hmk]
-  unfold qrToQ QR.toQ tQR
+  simp only [qrToQ_def]
   have ha : ((a.d + 1 : Nat) : ℝ) ≠ 0 := by positivity
   have hb : ((b.d + 1 : Nat) : ℝ) ≠ 0 := by positivity
   push_cast
@@ -2270,7 +2280,7 @@ private theorem boxPinFace_mem_r {b : CBox6} {x : Fin 6 → ℝ} (hx : (tBox b).
       (Function.update x d (if toHi then (qrToQ (b.hi d) : ℝ) else (qrToQ (b.lo d) : ℝ))) := by
   intro i; unfold boxPinFace tBox
   by_cases h : i = d
-  · subst h; cases toHi <;> simp [Function.update_self, qrToQ]
+  · subst h; cases toHi <;> (simp only [Function.update_self, ↓reduceIte, Bool.false_eq_true]; exact ⟨le_rfl, le_rfl⟩)
   · simp only [if_neg h, Function.update_of_ne h]; exact hx i
 
 private theorem boxPinFace_sub_r {b : CBox6} (hv : boxValidB b.lo b.hi = true) (d : Fin 6) (toHi : Bool) :
@@ -2482,9 +2492,9 @@ theorem checkRestTreeFlat56_sound_goal_ex
     simp only [Bool.and_eq_true] at hchk
     obtain ⟨⟨⟨hlo_c, hc_hi⟩, hchkL⟩, hchkR⟩ := hchk
     have hlo_cR : (qrToQ (cur.lo dim) : ℝ) ≤ (qrToQ cut : ℝ) := by
-      exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hlo_c)
+      exact_mod_cast (qrVal_le _ _).mp (hlo_c)
     have hc_hiR : (qrToQ cut : ℝ) ≤ (qrToQ (cur.hi dim) : ℝ) := by
-      exact_mod_cast (toQ_le _ _).mp (by simpa only [c_QR_le] using hc_hi)
+      exact_mod_cast (qrVal_le _ _).mp (hc_hi)
     by_cases hle : x dim ≤ (qrToQ cut : ℝ)
     · have hsubL : ∀ y, (tBox (boxSplitLeft cur dim cut)).mem y → (tBox root).mem y := by
         intro y hy; apply hsub; intro i; have hyi := hy i

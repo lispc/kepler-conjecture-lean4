@@ -51,7 +51,7 @@ open Kepler.Text
 open Kepler.Nli.Kc
 open Kepler.Assembly (delta234X lpIneqStatement_087 lpIneqStatement_088 lpIneqStatement_109
   lpIneqStatement_112 lpIneqStatement_124 lpIneqStatement_125)
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 deltaXY)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Engines.FlatJet56
 open Kepler.Nli.Engines.FermatPoly
@@ -87,8 +87,7 @@ private theorem lp1611_faceLo_coords {x : Fin 6 → ℝ} (hx : (tBox L2Lp_1611.b
     (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
     (63 / 25 ≤ x 3 ∧ x 3 ≤ 301 / 100) ∧ (x 4 = 2) ∧ (x 5 = 2) := by
   have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-  dsimp [L2Lp_1611.box_FaceLo, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-    Kepler.OxIslandBridge.tQR] at h0 h1 h2 h3 h4 h5
+  dsimp [L2Lp_1611.box_FaceLo, tBox, vec6] at h0 h1 h2 h3 h4 h5; simp only [qrToQ_def] at h0 h1 h2 h3 h4 h5
   norm_num at h0 h1 h2 h3 h4 h5
   exact ⟨h0, h1, h2, ⟨h3.1, by linarith⟩, by linarith, by linarith⟩
 
@@ -96,8 +95,7 @@ private theorem lp1611_faceHi_coords {x : Fin 6 → ℝ} (hx : (tBox L2Lp_1611.b
     (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
     (63 / 25 ≤ x 3 ∧ x 3 ≤ 301 / 100) ∧ (x 4 = 2) ∧ (x 5 = 2) := by
   have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-  dsimp [L2Lp_1611.box_FaceHi, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-    Kepler.OxIslandBridge.tQR] at h0 h1 h2 h3 h4 h5
+  dsimp [L2Lp_1611.box_FaceHi, tBox, vec6] at h0 h1 h2 h3 h4 h5; simp only [qrToQ_def] at h0 h1 h2 h3 h4 h5
   norm_num at h0 h1 h2 h3 h4 h5
   exact ⟨h0, h1, h2, ⟨by linarith, h3.2⟩, by linarith, by linarith⟩
 
@@ -193,13 +191,13 @@ private theorem lp1611_face_eval (box : CBox6) (tree : LpTreeL2Plus)
     intro p hp; simp at hp; subst hp; simpa [vec6] using h32
   have hpos := hmain (vec6 y1 y2 y3 y4 2 2) hmem hsym trivial
   have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hqc : (qrToQ ⟨(4011 : Int), 9999⟩ : ℝ) = 4011 / 10000 := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hqy1 : (qrToQ ⟨(-27 : Int), 199⟩ : ℝ) = -(27 / 200 : ℝ) := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hqy2 : (qrToQ ⟨(-23 : Int), 199⟩ : ℝ) = -(23 / 200 : ℝ) := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hsum : (∑ i : Fin 6, vec6 y1 y2 y3 y4 2 2 i *
       (qrToQ (vec6 (⟨(0 : Int), 0⟩ : OxI.QR) ⟨(-27 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ)) =
       y2 * (-(27 / 200 : ℝ)) + y3 * (-(23 / 200 : ℝ)) := by
@@ -222,13 +220,12 @@ theorem LP1611600345x_proved : lpIneqStatement_109 := by
     have h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25 := ⟨h5l, h5h⟩
     have h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25 := ⟨h6l, h6h⟩
     have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+      simp only [qrToQ_def]; norm_num [qrToQ_def]
     -- Pin y5 -> 2
     have hp0 := cleanDeriv_pos_of_treeFlat56 1 false ⟨(0 : Int), 0⟩ none L2Lp_1611.box_Pin0 [] L2Lp_1611.tree_Pin0
       (fun x hx i => by
         have hi := hx i; fin_cases i <;>
-          (dsimp [L2Lp_1611.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; linarith))
+          (dsimp [L2Lp_1611.box_Pin0, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; linarith))
       L2Lp_1611.cert_Pin0
     have hmono5 := taumCombo_monoOn_y5 0 y1 y2 y3 y4 2 (63 / 25) y6
       (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
@@ -237,8 +234,7 @@ theorem LP1611600345x_proved : lpIneqStatement_109 := by
       (fun c hc => by
         have hmem : (tBox L2Lp_1611.box_Pin0).mem (vec6 y1 y2 y3 y4 c y6) := fun i => by
           fin_cases i <;>
-            (dsimp [L2Lp_1611.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-              Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
+            (dsimp [L2Lp_1611.box_Pin0, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
         simpa [cleanDerivTarget, hq0, vec6] using hp0 (vec6 y1 y2 y3 y4 c y6) hmem (by simp) trivial)
     have hstep5 : taum y1 y2 y3 y4 2 y6 ≤ taum y1 y2 y3 y4 y5 y6 := by
       simpa using hmono5 ⟨by norm_num, by norm_num⟩ h5 h5.1
@@ -246,8 +242,7 @@ theorem LP1611600345x_proved : lpIneqStatement_109 := by
     have hp1 := cleanDeriv_pos_of_treeFlat56 2 false ⟨(0 : Int), 0⟩ none L2Lp_1611.box_Pin1 [] L2Lp_1611.tree_Pin1
       (fun x hx i => by
         have hi := hx i; fin_cases i <;>
-          (dsimp [L2Lp_1611.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; linarith))
+          (dsimp [L2Lp_1611.box_Pin1, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; linarith))
       L2Lp_1611.cert_Pin1
     have hmono6 := taumCombo_monoOn_y6 0 y1 y2 y3 y4 2 2 (63 / 25)
       (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
@@ -256,8 +251,7 @@ theorem LP1611600345x_proved : lpIneqStatement_109 := by
       (fun c hc => by
         have hmem : (tBox L2Lp_1611.box_Pin1).mem (vec6 y1 y2 y3 y4 2 c) := fun i => by
           fin_cases i <;>
-            (dsimp [L2Lp_1611.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-              Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
+            (dsimp [L2Lp_1611.box_Pin1, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
         simpa [cleanDerivTarget, hq0, vec6] using hp1 (vec6 y1 y2 y3 y4 2 c) hmem (by simp) trivial)
     have hstep6 : taum y1 y2 y3 y4 2 2 ≤ taum y1 y2 y3 y4 2 y6 := by
       simpa using hmono6 ⟨by norm_num, by norm_num⟩ h6 h6.1
@@ -306,8 +300,7 @@ theorem LP1611600345x_proved : lpIneqStatement_109 := by
         dsimp only [W]; positivity
       have hmem_uy : (tBox L2Lp_1611.box_R3_1611_uy2_y4).mem (vec6 y1 y2 y3 t 2 2) := fun i => by
         fin_cases i <;>
-          (dsimp [L2Lp_1611.box_R3_1611_uy2_y4, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))
+          (dsimp [L2Lp_1611.box_R3_1611_uy2_y4, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith))
       have hsym_uy : ∀ p ∈ L2Lp_1611.sym_R3_1611_uy2_y4,
           vec6 y1 y2 y3 t 2 2 p.1 ≤ vec6 y1 y2 y3 t 2 2 p.2 := by
         intro p hp; simp only [L2Lp_1611.sym_R3_1611_uy2_y4, List.mem_cons, List.not_mem_nil, or_false] at hp
@@ -316,9 +309,9 @@ theorem LP1611600345x_proved : lpIneqStatement_109 := by
         L2Lp_1611.sym_R3_1611_uy2_y4 L2Lp_1611.box_R3_1611_uy2_y4 L2Lp_1611.tree_R3_1611_uy2_y4
         L2Lp_1611.cert_R3_1611_uy2_y4 (vec6 y1 y2 y3 t 2 2) hmem_uy hsym_uy (by simpa [vec6] using hDt)
       have ha0 : (qrToQ L2Lp_1611.aDih_R3_1611_uy2_y4 : ℝ) = 0 := by
-        dsimp [L2Lp_1611.aDih_R3_1611_uy2_y4, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+        dsimp [L2Lp_1611.aDih_R3_1611_uy2_y4]; simp only [qrToQ_def]; norm_num
       have hc0 : (qrToQ L2Lp_1611.cLin_R3_1611_uy2_y4 : ℝ) = 0 := by
-        dsimp [L2Lp_1611.cLin_R3_1611_uy2_y4, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+        dsimp [L2Lp_1611.cLin_R3_1611_uy2_y4]; simp only [qrToQ_def]; norm_num
       have huy : 0 < uy2CoreE (rho y1 + 0) (rho y2) (rho y3) 0 y1 y2 y3 t 2 2 := by
         simpa [uy2TargetADih, vec6, ha0, hc0] using huy_raw
       have hneg : -(1 / (t * t * Real.sqrt (deltaY y1 y2 y3 t 2 2))) *
@@ -332,12 +325,10 @@ theorem LP1611600345x_proved : lpIneqStatement_109 := by
       rcases hbd with rfl | rfl
       · exact lp1611_face_eval L2Lp_1611.box_FaceLo L2Lp_1611.tree_FaceLo lp1611_faceLo_coords
           lp1611_faceLo_sigs_ok L2Lp_1611.cert_FaceLo (fun i => by
-            fin_cases i <;> (dsimp [L2Lp_1611.box_FaceLo, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-              Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))) h32
+            fin_cases i <;> (dsimp [L2Lp_1611.box_FaceLo, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith))) h32
       · exact lp1611_face_eval L2Lp_1611.box_FaceHi L2Lp_1611.tree_FaceHi lp1611_faceHi_coords
           lp1611_faceHi_sigs_ok L2Lp_1611.cert_FaceHi (fun i => by
-            fin_cases i <;> (dsimp [L2Lp_1611.box_FaceHi, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-              Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))) h32
+            fin_cases i <;> (dsimp [L2Lp_1611.box_FaceHi, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith))) h32
     dsimp only [g] at hmin_le
     norm_num; linarith
 
@@ -434,16 +425,15 @@ private theorem lp3296_y5_min_endpoints {y1 a b e f : ℝ}
       dsimp only [W]; positivity
     have hmem_uy : (tBox L2Lp_3296.box_R3_3296_uy2_y5).mem (vec6 y1 a b 2 t f) := fun i => by
       fin_cases i <;>
-        (dsimp [L2Lp_3296.box_R3_3296_uy2_y5, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))
+        (dsimp [L2Lp_3296.box_R3_3296_uy2_y5, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith))
     have huy_raw := checkFermatTreeADih_sound 1 L2Lp_3296.aDih_R3_3296_uy2_y5 L2Lp_3296.cLin_R3_3296_uy2_y5
       L2Lp_3296.sym_R3_3296_uy2_y5 L2Lp_3296.box_R3_3296_uy2_y5 L2Lp_3296.tree_R3_3296_uy2_y5
       L2Lp_3296.cert_R3_3296_uy2_y5 (vec6 y1 a b 2 t f) hmem_uy (by simp [L2Lp_3296.sym_R3_3296_uy2_y5])
       (by simpa [vec6] using hDt)
     have ha313 : (qrToQ L2Lp_3296.aDih_R3_3296_uy2_y5 : ℝ) = 313 / 500 := by
-      dsimp [L2Lp_3296.aDih_R3_3296_uy2_y5, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+      dsimp [L2Lp_3296.aDih_R3_3296_uy2_y5]; simp only [qrToQ_def]; norm_num
     have hc0 : (qrToQ L2Lp_3296.cLin_R3_3296_uy2_y5 : ℝ) = 0 := by
-      dsimp [L2Lp_3296.cLin_R3_3296_uy2_y5, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]; norm_num
+      dsimp [L2Lp_3296.cLin_R3_3296_uy2_y5]; simp only [qrToQ_def]; norm_num
     have huy : 0 < uy2CoreE (rho a) (rho b) (rho y1 + 313 / 500) 0 a b y1 t f 2 := by
       simpa [uy2TargetADih, vec6, ha313, hc0] using huy_raw
     have hneg : -(1 / (t * t * Real.sqrt (deltaY a b y1 t f 2))) *
@@ -466,7 +456,7 @@ private theorem lp3296_corner_eval (box : CBox6) (sp : List (Fin 6 × Fin 6)) (t
     (hsym : ∀ p ∈ sp, vec6 y1 a b 2 e f p.1 ≤ vec6 y1 a b 2 e f p.2) :
     77 / 100 < taum y1 a b 2 e f + (313 / 500) * dihY y1 a b 2 e f := by
   have ha : (qrToQ ⟨(313 : Int), 499⟩ : ℝ) = 313 / 500 := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hmain := eulerTaum_pos_of_treeFlat56 ⟨(313 : Int), 499⟩ ⟨(-77 : Int), 99⟩
     (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)
     none box sp tree (lpDeltaCond_of_sub252 hsub)
@@ -477,9 +467,9 @@ private theorem lp3296_corner_eval (box : CBox6) (sp : List (Fin 6 × Fin 6)) (t
     hcert
   have hpos := hmain (vec6 y1 a b 2 e f) hmem hsym trivial
   have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hqc : (qrToQ ⟨(-77 : Int), 99⟩ : ℝ) = -(77 / 100 : ℝ) := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hsum : (∑ i : Fin 6, vec6 y1 a b 2 e f i * (qrToQ (vec6 (⟨(0 : Int), 0⟩ : OxI.QR) ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ)) = 0 := by
     rw [Fin.sum_univ_six]; simp [vec6, hq0]
   simp only [eulerTaumTarget, hsum] at hpos; simp only [vec6, ha, hqc, add_zero] at hpos
@@ -494,13 +484,12 @@ theorem LP3296257235_proved : lpIneqStatement_088 := by
   have h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25 := ⟨by norm_num [h0] at h5l; linarith, by norm_num [h0] at h5h; linarith⟩
   have h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25 := ⟨by norm_num [h0] at h6l; linarith, by norm_num [h0] at h6h; linarith⟩
   have ha : (qrToQ ⟨(313 : Int), 499⟩ : ℝ) = 313 / 500 := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   -- Pin y4 -> 2
   have hp0 := cleanDeriv_pos_of_treeFlat56 0 false ⟨(313 : Int), 499⟩ none L2Lp_3296.box_Pin0 [] L2Lp_3296.tree_Pin0
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
-        (dsimp [L2Lp_3296.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; linarith))
+        (dsimp [L2Lp_3296.box_Pin0, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; linarith))
     L2Lp_3296.cert_Pin0
   have hmono4 := taumCombo_monoOn_y4 (313 / 500) y1 y2 y3 2 (63 / 25) y5 y6
     (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
@@ -509,8 +498,7 @@ theorem LP3296257235_proved : lpIneqStatement_088 := by
     (fun c hc => by
       have hmem : (tBox L2Lp_3296.box_Pin0).mem (vec6 y1 y2 y3 c y5 y6) := fun i => by
         fin_cases i <;>
-          (dsimp [L2Lp_3296.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
+          (dsimp [L2Lp_3296.box_Pin0, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
       simpa [cleanDerivTarget, ha, vec6] using hp0 (vec6 y1 y2 y3 c y5 y6) hmem (by simp) trivial)
   have hstep4 : taum y1 y2 y3 2 y5 y6 + (313 / 500) * dihY y1 y2 y3 2 y5 y6 ≤
       taum y1 y2 y3 y4 y5 y6 + (313 / 500) * dihY y1 y2 y3 y4 y5 y6 := hmono4 ⟨by norm_num, by norm_num⟩ h4 h4.1
@@ -521,12 +509,10 @@ theorem LP3296257235_proved : lpIneqStatement_088 := by
       lp3296_corner_eval L2Lp_3296.box_CornerLL [(1, 2)] L2Lp_3296.tree_CornerLL
         (fun x hx i => by
           have hi := hx i; fin_cases i <;>
-            (dsimp [L2Lp_3296.box_CornerLL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-              Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; try (constructor <;> linarith)))
+            (dsimp [L2Lp_3296.box_CornerLL, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; try (constructor <;> linarith)))
         L2Lp_3296.cert_CornerLL
         (fun i => by
-          fin_cases i <;> (dsimp [L2Lp_3296.box_CornerLL, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith)))
+          fin_cases i <;> (dsimp [L2Lp_3296.box_CornerLL, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith)))
         (fun p hp => by simp at hp; subst hp; simpa [vec6] using hab)
     by_cases h23 : y2 ≤ y3
     · exact hrun y2 y3 h2 h3 h23
@@ -536,12 +522,10 @@ theorem LP3296257235_proved : lpIneqStatement_088 := by
     lp3296_corner_eval L2Lp_3296.box_CornerLH [] L2Lp_3296.tree_CornerLH
       (fun x hx i => by
         have hi := hx i; fin_cases i <;>
-          (dsimp [L2Lp_3296.box_CornerLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; try (constructor <;> linarith)))
+          (dsimp [L2Lp_3296.box_CornerLH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; try (constructor <;> linarith)))
       L2Lp_3296.cert_CornerLH
       (fun i => by
-        fin_cases i <;> (dsimp [L2Lp_3296.box_CornerLH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith)))
+        fin_cases i <;> (dsimp [L2Lp_3296.box_CornerLH, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith)))
       (by simp)
   have hHL : 77 / 100 < taum y1 y2 y3 2 (63 / 25) 2 + (313 / 500) * dihY y1 y2 y3 2 (63 / 25) 2 := by
     rw [taumCombo_wing (313 / 500) y1 y2 y3 2 (63 / 25) 2]; exact hLH y3 y2 h3 h2
@@ -551,12 +535,10 @@ theorem LP3296257235_proved : lpIneqStatement_088 := by
       lp3296_corner_eval L2Lp_3296.box_CornerHH [(1, 2)] L2Lp_3296.tree_CornerHH
         (fun x hx i => by
           have hi := hx i; fin_cases i <;>
-            (dsimp [L2Lp_3296.box_CornerHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-              Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; try (constructor <;> linarith)))
+            (dsimp [L2Lp_3296.box_CornerHH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; try (constructor <;> linarith)))
         L2Lp_3296.cert_CornerHH
         (fun i => by
-          fin_cases i <;> (dsimp [L2Lp_3296.box_CornerHH, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith)))
+          fin_cases i <;> (dsimp [L2Lp_3296.box_CornerHH, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith)))
         (fun p hp => by simp at hp; subst hp; simpa [vec6] using hab)
     by_cases h23 : y2 ≤ y3
     · exact hrun y2 y3 h2 h3 h23
@@ -885,11 +867,8 @@ private theorem lp5429_arctan_ge_67 {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 7 / 5
         norm_num at this; exact this
       have h57 := lp5429_arctan_le_poly5 (x := (5 / 7 : ℝ)) (by norm_num)
       have hpi : (314159 / 100000 : ℝ) ≤ Real.pi := by
-        have hm := mem_qPi.1
-        dsimp [Kepler.Text.TaylorSecond.Wt0Jet.QI.toQI] at hm
-        have hlo : (qPi.lo.toQ : ℝ) = (157079632679489661923 : ℝ) / 50000000000000000000 := by
-          norm_num [qPi, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-        linarith
+        have hm := Kepler.Nli.Engines.OxCompact.pi_bounds_real.1
+        push_cast at hm; linarith
       simp only [g] at hge; norm_num at h57; linarith
 
 private theorem vocab_mkD1NoDelta5429Nodes :
@@ -915,9 +894,8 @@ private theorem vocab_mkD1NoDelta5429Nodes :
       List.mem_cons, List.not_mem_nil, or_false] at h
     repeat' (rcases h with rfl | h; simp)
 
-open Kepler.Text.TaylorSecond.NLI6 (idxGetG) in
+open OxI (idxGetG) in
 open Kepler.Nli.Engines.OxCompact (mk2 mkc FoldI fold_cons_eq fold_append_chain idxGetG_append idxGetG_cons_old idxGetG_cons_top sumX) in
-open Kepler.OxIslandBridge (tNNode tQR) in
 private theorem fold_mkD1NoDelta5429Nodes :
     ∃ ff fs, FoldI evalLpFunI L2Lp_5429.mkD1NoDelta5429Nodes [] = some (ff :: fs) ∧
       (∀ x : Fin 6 → ℝ,
@@ -945,21 +923,21 @@ private theorem fold_mkD1NoDelta5429Nodes :
   have hfS : FoldI evalLpFunI [mk2 2 6 7, mk2 2 24 8, mk2 2 9 10, mk2 2 26 11, mk2 2 25 27] acc0 =
       some ([s4, s3, s2, s1, s0] ++ acc0) := by
     have c0 : evalLpFunI acc0 (mk2 2 6 7) = some s0 := by
-      simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hx0_at 0 6 rfl, hx0_at 1 7 rfl, hs0]
+      simp only [evalLpFunI, evalLpFun, mk2]; rw [hx0_at 0 6 rfl, hx0_at 1 7 rfl, hs0]
     have c1 : evalLpFunI ([s0] ++ acc0) (mk2 2 24 8) = some s1 := by
-      simp only [evalLpFunI, evalLpFun, tNNode, mk2]
+      simp only [evalLpFunI, evalLpFun, mk2]
       rw [show (24 : Nat) = acc0.length + [].length from by rw [hlen0]; rfl, get_head_lp s0 [] acc0,
           idxGetG_append [s0] acc0 8 (by rw [hlen0]; omega), hx0_at 2 8 rfl, hs1]
     have c2 : evalLpFunI ([s1, s0] ++ acc0) (mk2 2 9 10) = some s2 := by
-      simp only [evalLpFunI, evalLpFun, tNNode, mk2]
+      simp only [evalLpFunI, evalLpFun, mk2]
       rw [idxGetG_append [s1, s0] acc0 9 (by rw [hlen0]; omega), hx0_at 3 9 rfl,
           idxGetG_append [s1, s0] acc0 10 (by rw [hlen0]; omega), hx0_at 4 10 rfl, hs2]
     have c3 : evalLpFunI ([s2, s1, s0] ++ acc0) (mk2 2 26 11) = some s3 := by
-      simp only [evalLpFunI, evalLpFun, tNNode, mk2]
+      simp only [evalLpFunI, evalLpFun, mk2]
       rw [show (26 : Nat) = acc0.length + [s1, s0].length from by rw [hlen0]; rfl, get_head_lp s2 _ acc0,
           idxGetG_append _ acc0 11 (by rw [hlen0]; omega), hx0_at 5 11 rfl, hs3]
     have c4 : evalLpFunI ([s3, s2, s1, s0] ++ acc0) (mk2 2 25 27) = some s4 := by
-      simp only [evalLpFunI, evalLpFun, tNNode, mk2]
+      simp only [evalLpFunI, evalLpFun, mk2]
       rw [show (25 : Nat) = acc0.length + [s0].length from by rw [hlen0]; rfl, get_in_m_lp [s3, s2] [s0] acc0 s1,
           show (27 : Nat) = acc0.length + [s2, s1, s0].length from by rw [hlen0]; rfl, get_head_lp s3 _ acc0, hs4]
     exact fold_cons_eq c0 (fold_cons_eq c1 (fold_cons_eq c2 (fold_cons_eq c3 (fold_cons_eq c4 rfl))))
@@ -994,8 +972,8 @@ private theorem fold_mkD1NoDelta5429Nodes :
     rw [show (40 : Nat) = accU1.length + mu2.length from by rw [hlenU1, hlu2], get_head_lp fu2 mu2 accU1]
   have hfinv : FoldI evalLpFunI [mk2 5 34 0, mk2 5 40 0] accU2 = some (finv2 :: finv1 :: accU2) := by
     refine fold_cons_eq ?_ (fold_cons_eq ?_ rfl)
-    · simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgu1]
-    · simp only [evalLpFunI, evalLpFun, tNNode, mk2]
+    · simp only [evalLpFunI, evalLpFun, mk2]; rw [hgu1]
+    · simp only [evalLpFunI, evalLpFun, mk2]
       rw [idxGetG_cons_old _ _ _ (by rw [hlenU2]; omega), hgu2]
   set accInv := finv2 :: finv1 :: accU2
   have hinvInv : LpPreludeInv accInv := hinvU2.append [finv2, finv1]
@@ -1120,36 +1098,36 @@ private theorem fold_mkD1NoDelta5429Nodes :
         (hm : m = f :: q := by rfl) →
         idxGetG (m ++ accD43) (70 + q.length) = some f := fun f q _ hm => by
       rw [← hlenD43]; exact get_head_lp f q accD43 hm
-    have c0 : evalLpFunI accD43 (mk2 4 6 15) = some g0 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show idxGetG accD43 6 = some X1 from hinvD43.hx 0, hinvD43.hc3, h_g0]
-    have c1 : evalLpFunI ([g0] ++ accD43) (mk2 4 9 15) = some g1 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgx _ 3 9 rfl, hgo _ 15 (by omega), hinvD43.hc3, h_g1]
-    have c2 : evalLpFunI ([g1, g0] ++ accD43) (mk2 3 28 70) = some g2 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgo _ 28 (by omega), hgetS_d43, show (70 : Nat) = 70 + [].length from rfl, step g0 [g1] [], h_g2]
-    have c3 : evalLpFunI ([g2, g1, g0] ++ accD43) (mk2 3 72 71) = some g3 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (72 : Nat) = 70 + [g1, g0].length from rfl, hd g2 _, show (71 : Nat) = 70 + [g0].length from rfl, step g1 [g2] [g0], h_g3]
-    have c4 : evalLpFunI ([g3, g2, g1, g0] ++ accD43) (mk2 3 12 73) = some g4 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgo _ 12 (by omega), hinvD43.hc0, show (73 : Nat) = 70 + [g2, g1, g0].length from rfl, hd g3 _, h_g4]
-    have c5 : evalLpFunI ([g4, g3, g2, g1, g0] ++ accD43) (mk2 2 7 11) = some g5 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgx _ 1 7 rfl, hgx _ 5 11 rfl, h_g5]
-    have c6 : evalLpFunI ([g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 75 6) = some g6 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (75 : Nat) = 70 + [g4, g3, g2, g1, g0].length from rfl, hd g5 _, hgx _ 0 6 rfl, h_g6]
-    have c7 : evalLpFunI ([g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 76 41) = some g7 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (76 : Nat) = 70 + [g5, g4, g3, g2, g1, g0].length from rfl, hd g6 _, hgo _ 41 (by omega), hget_inv1, h_g7]
-    have c8 : evalLpFunI ([g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 8 10) = some g8 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgx _ 2 8 rfl, hgx _ 4 10 rfl, h_g8]
-    have c9 : evalLpFunI ([g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 78 6) = some g9 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (78 : Nat) = 70 + [g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g8 _, hgx _ 0 6 rfl, h_g9]
-    have c10 : evalLpFunI ([g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 79 42) = some g10 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (79 : Nat) = 70 + [g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g9 _, hgo _ 42 (by omega), hget_inv2, h_g10]
-    have c11 : evalLpFunI ([g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 77 80) = some g11 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (77 : Nat) = 70 + [g6, g5, g4, g3, g2, g1, g0].length from rfl, step g7 [g10, g9, g8] _, show (80 : Nat) = 70 + [g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g10 _, h_g11]
-    have c12 : evalLpFunI ([g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 51 81) = some g12 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgo _ 51 (by omega), hget_d41, show (81 : Nat) = 70 + [g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g11 _, h_g12]
-    have c13 : evalLpFunI ([g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 74 82) = some g13 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (74 : Nat) = 70 + [g3, g2, g1, g0].length from rfl, step g4 [g12, g11, g10, g9, g8, g7, g6, g5] _, show (82 : Nat) = 70 + [g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g12 _, h_g13]
-    have c14 : evalLpFunI ([g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 5 1 0) = some g14 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgy _ 1 1 rfl, h_g14]
-    have c15 : evalLpFunI ([g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 0 84) = some g15 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgy _ 0 0 rfl, show (84 : Nat) = 70 + [g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g14 _, h_g15]
-    have c16 : evalLpFunI ([g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 7 8) = some g16 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgx _ 1 7 rfl, hgx _ 2 8 rfl, h_g16]
-    have c17 : evalLpFunI ([g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 86 9) = some g17 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (86 : Nat) = 70 + [g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g16 _, hgx _ 3 9 rfl, h_g17]
-    have c18 : evalLpFunI ([g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 12 87) = some g18 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgo _ 12 (by omega), hinvD43.hc0, show (87 : Nat) = 70 + [g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g17 _, h_g18]
-    have c19 : evalLpFunI ([g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 60 77) = some g19 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgo _ 60 (by omega), hget_d42, show (77 : Nat) = 70 + [g6, g5, g4, g3, g2, g1, g0].length from rfl, step g7 [g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8] _, h_g19]
-    have c20 : evalLpFunI ([g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 88 89) = some g20 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (88 : Nat) = 70 + [g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, step g18 [g19] _, show (89 : Nat) = 70 + [g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g19 _, h_g20]
-    have c21 : evalLpFunI ([g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 85 90) = some g21 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (85 : Nat) = 70 + [g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, step g15 [g20, g19, g18, g17, g16] _, show (90 : Nat) = 70 + [g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g20 _, h_g21]
-    have c22 : evalLpFunI ([g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 5 2 0) = some g22 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgy _ 2 2 rfl, h_g22]
-    have c23 : evalLpFunI ([g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 0 92) = some g23 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgy _ 0 0 rfl, show (92 : Nat) = 70 + [g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g22 _, h_g23]
-    have c24 : evalLpFunI ([g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 8 7) = some g24 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgx _ 2 8 rfl, hgx _ 1 7 rfl, h_g24]
-    have c25 : evalLpFunI ([g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 94 9) = some g25 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (94 : Nat) = 70 + [g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g24 _, hgx _ 3 9 rfl, h_g25]
-    have c26 : evalLpFunI ([g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 12 95) = some g26 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgo _ 12 (by omega), hinvD43.hc0, show (95 : Nat) = 70 + [g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g25 _, h_g26]
-    have c27 : evalLpFunI ([g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 69 80) = some g27 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hgo _ 69 (by omega), hget_d43, show (80 : Nat) = 70 + [g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, step g10 [g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11] _, h_g27]
-    have c28 : evalLpFunI ([g27, g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 96 97) = some g28 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (96 : Nat) = 70 + [g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, step g26 [g27] _, show (97 : Nat) = 70 + [g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g27 _, h_g28]
-    have c29 : evalLpFunI ([g28, g27, g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 93 98) = some g29 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (93 : Nat) = 70 + [g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, step g23 [g28, g27, g26, g25, g24] _, show (98 : Nat) = 70 + [g27, g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g28 _, h_g29]
+    have c0 : evalLpFunI accD43 (mk2 4 6 15) = some g0 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show idxGetG accD43 6 = some X1 from hinvD43.hx 0, hinvD43.hc3, h_g0]
+    have c1 : evalLpFunI ([g0] ++ accD43) (mk2 4 9 15) = some g1 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgx _ 3 9 rfl, hgo _ 15 (by omega), hinvD43.hc3, h_g1]
+    have c2 : evalLpFunI ([g1, g0] ++ accD43) (mk2 3 28 70) = some g2 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgo _ 28 (by omega), hgetS_d43, show (70 : Nat) = 70 + [].length from rfl, step g0 [g1] [], h_g2]
+    have c3 : evalLpFunI ([g2, g1, g0] ++ accD43) (mk2 3 72 71) = some g3 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (72 : Nat) = 70 + [g1, g0].length from rfl, hd g2 _, show (71 : Nat) = 70 + [g0].length from rfl, step g1 [g2] [g0], h_g3]
+    have c4 : evalLpFunI ([g3, g2, g1, g0] ++ accD43) (mk2 3 12 73) = some g4 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgo _ 12 (by omega), hinvD43.hc0, show (73 : Nat) = 70 + [g2, g1, g0].length from rfl, hd g3 _, h_g4]
+    have c5 : evalLpFunI ([g4, g3, g2, g1, g0] ++ accD43) (mk2 2 7 11) = some g5 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgx _ 1 7 rfl, hgx _ 5 11 rfl, h_g5]
+    have c6 : evalLpFunI ([g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 75 6) = some g6 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (75 : Nat) = 70 + [g4, g3, g2, g1, g0].length from rfl, hd g5 _, hgx _ 0 6 rfl, h_g6]
+    have c7 : evalLpFunI ([g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 76 41) = some g7 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (76 : Nat) = 70 + [g5, g4, g3, g2, g1, g0].length from rfl, hd g6 _, hgo _ 41 (by omega), hget_inv1, h_g7]
+    have c8 : evalLpFunI ([g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 8 10) = some g8 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgx _ 2 8 rfl, hgx _ 4 10 rfl, h_g8]
+    have c9 : evalLpFunI ([g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 78 6) = some g9 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (78 : Nat) = 70 + [g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g8 _, hgx _ 0 6 rfl, h_g9]
+    have c10 : evalLpFunI ([g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 79 42) = some g10 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (79 : Nat) = 70 + [g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g9 _, hgo _ 42 (by omega), hget_inv2, h_g10]
+    have c11 : evalLpFunI ([g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 77 80) = some g11 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (77 : Nat) = 70 + [g6, g5, g4, g3, g2, g1, g0].length from rfl, step g7 [g10, g9, g8] _, show (80 : Nat) = 70 + [g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g10 _, h_g11]
+    have c12 : evalLpFunI ([g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 51 81) = some g12 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgo _ 51 (by omega), hget_d41, show (81 : Nat) = 70 + [g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g11 _, h_g12]
+    have c13 : evalLpFunI ([g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 74 82) = some g13 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (74 : Nat) = 70 + [g3, g2, g1, g0].length from rfl, step g4 [g12, g11, g10, g9, g8, g7, g6, g5] _, show (82 : Nat) = 70 + [g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g12 _, h_g13]
+    have c14 : evalLpFunI ([g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 5 1 0) = some g14 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgy _ 1 1 rfl, h_g14]
+    have c15 : evalLpFunI ([g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 0 84) = some g15 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgy _ 0 0 rfl, show (84 : Nat) = 70 + [g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g14 _, h_g15]
+    have c16 : evalLpFunI ([g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 7 8) = some g16 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgx _ 1 7 rfl, hgx _ 2 8 rfl, h_g16]
+    have c17 : evalLpFunI ([g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 86 9) = some g17 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (86 : Nat) = 70 + [g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g16 _, hgx _ 3 9 rfl, h_g17]
+    have c18 : evalLpFunI ([g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 12 87) = some g18 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgo _ 12 (by omega), hinvD43.hc0, show (87 : Nat) = 70 + [g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g17 _, h_g18]
+    have c19 : evalLpFunI ([g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 60 77) = some g19 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgo _ 60 (by omega), hget_d42, show (77 : Nat) = 70 + [g6, g5, g4, g3, g2, g1, g0].length from rfl, step g7 [g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8] _, h_g19]
+    have c20 : evalLpFunI ([g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 88 89) = some g20 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (88 : Nat) = 70 + [g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, step g18 [g19] _, show (89 : Nat) = 70 + [g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g19 _, h_g20]
+    have c21 : evalLpFunI ([g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 85 90) = some g21 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (85 : Nat) = 70 + [g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, step g15 [g20, g19, g18, g17, g16] _, show (90 : Nat) = 70 + [g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g20 _, h_g21]
+    have c22 : evalLpFunI ([g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 5 2 0) = some g22 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgy _ 2 2 rfl, h_g22]
+    have c23 : evalLpFunI ([g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 0 92) = some g23 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgy _ 0 0 rfl, show (92 : Nat) = 70 + [g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g22 _, h_g23]
+    have c24 : evalLpFunI ([g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 8 7) = some g24 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgx _ 2 8 rfl, hgx _ 1 7 rfl, h_g24]
+    have c25 : evalLpFunI ([g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 94 9) = some g25 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (94 : Nat) = 70 + [g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g24 _, hgx _ 3 9 rfl, h_g25]
+    have c26 : evalLpFunI ([g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 3 12 95) = some g26 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgo _ 12 (by omega), hinvD43.hc0, show (95 : Nat) = 70 + [g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g25 _, h_g26]
+    have c27 : evalLpFunI ([g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 69 80) = some g27 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hgo _ 69 (by omega), hget_d43, show (80 : Nat) = 70 + [g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, step g10 [g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11] _, h_g27]
+    have c28 : evalLpFunI ([g27, g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 2 96 97) = some g28 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (96 : Nat) = 70 + [g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, step g26 [g27] _, show (97 : Nat) = 70 + [g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g27 _, h_g28]
+    have c29 : evalLpFunI ([g28, g27, g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) (mk2 4 93 98) = some g29 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (93 : Nat) = 70 + [g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, step g23 [g28, g27, g26, g25, g24] _, show (98 : Nat) = 70 + [g27, g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g28 _, h_g29]
     exact fold_cons_eq c0 (fold_cons_eq c1 (fold_cons_eq c2 (fold_cons_eq c3 (fold_cons_eq c4
       (fold_cons_eq c5 (fold_cons_eq c6 (fold_cons_eq c7 (fold_cons_eq c8 (fold_cons_eq c9
       (fold_cons_eq c10 (fold_cons_eq c11 (fold_cons_eq c12 (fold_cons_eq c13 (fold_cons_eq c14
@@ -1239,20 +1217,20 @@ private theorem fold_mkD1NoDelta5429Nodes :
         (hm : m = f :: q := by rfl) →
         idxGetG (m ++ accR3) (109 + q.length) = some f := fun f q _ hm => by
       rw [← hlenR3]; exact get_head_lp f q accR3 hm
-    have d0 : evalLpFunI accR3 (mk2 4 102 83) = some f0 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hget_r1, hget_g13, h_f0]
-    have d1 : evalLpFunI ([f0] ++ accR3) (mk2 4 105 91) = some f1 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hR3o _ 105 (by omega), hget_r2, hR3o _ 91 (by omega), hget_g21, h_f1]
-    have d2 : evalLpFunI ([f1, f0] ++ accR3) (mk2 2 109 110) = some f2 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (109 : Nat) = 109 + [].length from rfl, step f0 [f1] [], show (110 : Nat) = 109 + [f0].length from rfl, hd f1 _, h_f2]
-    have d3 : evalLpFunI ([f2, f1, f0] ++ accR3) (mk2 4 108 99) = some f3 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hR3o _ 108 (by omega), hget_r3, hR3o _ 99 (by omega), hget_g29, h_f3]
-    have d4 : evalLpFunI ([f3, f2, f1, f0] ++ accR3) (mk2 2 111 112) = some f4 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (111 : Nat) = 109 + [f1, f0].length from rfl, step f2 [f3] _, show (112 : Nat) = 109 + [f2, f1, f0].length from rfl, hd f3 _, h_f4]
-    have d5 : evalLpFunI ([f4, f3, f2, f1, f0] ++ accR3) (mkc ⟨(131 : Int), 24⟩) = some f5 := by simp only [evalLpFunI, evalLpFun, tNNode, mkc, qrToQ] at h_f5 ⊢; rw [h_f5]
-    have d6 : evalLpFunI ([f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 2 113 114) = some f6 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (113 : Nat) = 109 + [f3, f2, f1, f0].length from rfl, step f4 [f5] _, show (114 : Nat) = 109 + [f4, f3, f2, f1, f0].length from rfl, hd f5 _, h_f6]
-    have d7 : evalLpFunI ([f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 4 0 14) = some f7 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hR3o _ 0 (by omega), show idxGetG accR3 0 = some (fun x => x 0) from hinvR3.hy 0, hR3o _ 14 (by omega), hinvR3.hc2, h_f7]
-    have d8 : evalLpFunI ([f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 5 116 0) = some f8 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (116 : Nat) = 109 + [f6, f5, f4, f3, f2, f1, f0].length from rfl, hd f7 _, h_f8]
-    have d9 : evalLpFunI ([f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mkc ⟨(113 : Int), 499⟩) = some f9 := by simp only [evalLpFunI, evalLpFun, tNNode, mkc, qrToQ] at h_f9 ⊢; rw [h_f9]
-    have d10 : evalLpFunI ([f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 3 12 51) = some f10 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [hR3o _ 12 (by omega), hinvR3.hc0, hR3o _ 51 (by omega), hget_d41_R3, h_f10]
-    have d11 : evalLpFunI ([f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 4 119 118) = some f11 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (119 : Nat) = 109 + [f9, f8, f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, hd f10 _, show (118 : Nat) = 109 + [f8, f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, step f9 [f10] _, h_f11]
-    have d12 : evalLpFunI ([f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 4 120 117) = some f12 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (120 : Nat) = 109 + [f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, hd f11 _, show (117 : Nat) = 109 + [f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, step f8 [f11, f10, f9] _, h_f12]
-    have d13 : evalLpFunI ([f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 2 115 121) = some f13 := by simp only [evalLpFunI, evalLpFun, tNNode, mk2]; rw [show (115 : Nat) = 109 + [f5, f4, f3, f2, f1, f0].length from rfl, step f6 [f12, f11, f10, f9, f8, f7] _, show (121 : Nat) = 109 + [f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, hd f12 _, h_f13]
+    have d0 : evalLpFunI accR3 (mk2 4 102 83) = some f0 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hget_r1, hget_g13, h_f0]
+    have d1 : evalLpFunI ([f0] ++ accR3) (mk2 4 105 91) = some f1 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hR3o _ 105 (by omega), hget_r2, hR3o _ 91 (by omega), hget_g21, h_f1]
+    have d2 : evalLpFunI ([f1, f0] ++ accR3) (mk2 2 109 110) = some f2 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (109 : Nat) = 109 + [].length from rfl, step f0 [f1] [], show (110 : Nat) = 109 + [f0].length from rfl, hd f1 _, h_f2]
+    have d3 : evalLpFunI ([f2, f1, f0] ++ accR3) (mk2 4 108 99) = some f3 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hR3o _ 108 (by omega), hget_r3, hR3o _ 99 (by omega), hget_g29, h_f3]
+    have d4 : evalLpFunI ([f3, f2, f1, f0] ++ accR3) (mk2 2 111 112) = some f4 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (111 : Nat) = 109 + [f1, f0].length from rfl, step f2 [f3] _, show (112 : Nat) = 109 + [f2, f1, f0].length from rfl, hd f3 _, h_f4]
+    have d5 : evalLpFunI ([f4, f3, f2, f1, f0] ++ accR3) (mkc ⟨(131 : Int), 24⟩) = some f5 := by simp only [evalLpFunI, evalLpFun, mkc, qrToQ_def] at h_f5 ⊢; rw [h_f5]
+    have d6 : evalLpFunI ([f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 2 113 114) = some f6 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (113 : Nat) = 109 + [f3, f2, f1, f0].length from rfl, step f4 [f5] _, show (114 : Nat) = 109 + [f4, f3, f2, f1, f0].length from rfl, hd f5 _, h_f6]
+    have d7 : evalLpFunI ([f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 4 0 14) = some f7 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hR3o _ 0 (by omega), show idxGetG accR3 0 = some (fun x => x 0) from hinvR3.hy 0, hR3o _ 14 (by omega), hinvR3.hc2, h_f7]
+    have d8 : evalLpFunI ([f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 5 116 0) = some f8 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (116 : Nat) = 109 + [f6, f5, f4, f3, f2, f1, f0].length from rfl, hd f7 _, h_f8]
+    have d9 : evalLpFunI ([f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mkc ⟨(113 : Int), 499⟩) = some f9 := by simp only [evalLpFunI, evalLpFun, mkc, qrToQ_def] at h_f9 ⊢; rw [h_f9]
+    have d10 : evalLpFunI ([f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 3 12 51) = some f10 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [hR3o _ 12 (by omega), hinvR3.hc0, hR3o _ 51 (by omega), hget_d41_R3, h_f10]
+    have d11 : evalLpFunI ([f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 4 119 118) = some f11 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (119 : Nat) = 109 + [f9, f8, f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, hd f10 _, show (118 : Nat) = 109 + [f8, f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, step f9 [f10] _, h_f11]
+    have d12 : evalLpFunI ([f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 4 120 117) = some f12 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (120 : Nat) = 109 + [f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, hd f11 _, show (117 : Nat) = 109 + [f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, step f8 [f11, f10, f9] _, h_f12]
+    have d13 : evalLpFunI ([f12, f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0] ++ accR3) (mk2 2 115 121) = some f13 := by simp only [evalLpFunI, evalLpFun, mk2]; rw [show (115 : Nat) = 109 + [f5, f4, f3, f2, f1, f0].length from rfl, step f6 [f12, f11, f10, f9, f8, f7] _, show (121 : Nat) = 109 + [f11, f10, f9, f8, f7, f6, f5, f4, f3, f2, f1, f0].length from rfl, hd f12 _, h_f13]
     exact fold_cons_eq d0 (fold_cons_eq d1 (fold_cons_eq d2 (fold_cons_eq d3 (fold_cons_eq d4
       (fold_cons_eq d5 (fold_cons_eq d6 (fold_cons_eq d7 (fold_cons_eq d8 (fold_cons_eq d9
       (fold_cons_eq d10 (fold_cons_eq d11 (fold_cons_eq d12 (fold_cons_eq d13 rfl)))))))))))))
@@ -1265,9 +1243,9 @@ private theorem fold_mkD1NoDelta5429Nodes :
       hfold0 hfS) hfu1) hfu2) hfinv) hfd41) hfd42) hfd43) hfG) hfr1) hfr2) hfr3) hfF
   refine ⟨f13, _, hfull, fun x => ?_⟩
   have hq131 : (qrToQ (⟨(131 : Int), 24⟩ : OxI.QR) : ℝ) = 131 / 25 := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hq113 : (qrToQ (⟨(113 : Int), 499⟩ : OxI.QR) : ℝ) = 113 / 500 := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hg13_eq : g13 x = -(-2 * (x 0 * x 0) + x 1 * x 1 + x 2 * x 2 - 2 * (x 3 * x 3) + x 4 * x 4 + x 5 * x 5) +
       fd41 x * ((x 1 * x 1 + x 5 * x 5 - x 0 * x 0) * finv1 x + (x 2 * x 2 + x 4 * x 4 - x 0 * x 0) * finv2 x) := by
     simp only [h_g13, h_g12, h_g11, h_g10, h_g9, h_g8, h_g7, h_g6, h_g5, h_g4, h_g3, h_g2, h_g1, h_g0,
@@ -1324,8 +1302,7 @@ private theorem lp5429_d1_pos {y1 y2 y3 y4 : ℝ}
     (vec6 y1 y2 y3 y4 2 2)
     (fun i => by
       fin_cases i <;>
-        (dsimp [L2Lp_5429.box_Pin2, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith)))
+        (dsimp [L2Lp_5429.box_Pin2, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith)))
     (fun p hp => by simp at hp; subst hp; simpa [vec6] using h23) trivial
   obtain ⟨F, hF, hFpos⟩ := hcert
   simp only [List.mem_singleton] at hF; subst hF
@@ -1366,20 +1343,14 @@ private theorem lp5429_d1_pos {y1 y2 y3 y4 : ℝ}
       unfold deltaY
       rw [Real.sqrt_mul (by nlinarith : (0 : ℝ) ≤ 4 * (y1 * y1)),
           show (4 : ℝ) * (y1 * y1) = (2 * y1) ^ 2 by ring, Real.sqrt_sq (by linarith)]
-    rw [Kepler.Text.OxAtanBridge.dihY_eq_atn hy1_pos hΔpos, hsq]
+    rw [Kepler.Nli.Engines.OxCompact.dihY_eq_atn hy1_pos hΔpos, hsq]
   -- Bounds on rhoSlope and pi
   have hrho : (2699687 / 8000000 : ℝ) ≤ (25 / 13 : ℝ) * const1 := by
-    have hm := mem_qRhoSlope.1
-    dsimp [Kepler.Text.TaylorSecond.Wt0Jet.QI.toQI] at hm
-    have hlo : (qRhoSlope.lo.toQ : ℝ) = (2699687 : ℝ) / 8000000 := by
-      norm_num [qRhoSlope, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-    linarith
+    have hm1 : (((35095931 : ℚ) / ((199999999 : ℕ) + 1) : ℚ) : ℝ) ≤ const1 := mem_qConst1.1
+    push_cast at hm1; linarith
   have hpi : (314159 / 100000 : ℝ) ≤ Real.pi := by
-    have hm := mem_qPi.1
-    dsimp [Kepler.Text.TaylorSecond.Wt0Jet.QI.toQI] at hm
-    have hlo : (qPi.lo.toQ : ℝ) = (157079632679489661923 : ℝ) / 50000000000000000000 := by
-      norm_num [qPi, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-    linarith
+    have hm := Kepler.Nli.Engines.OxCompact.pi_bounds_real.1
+    push_cast at hm; linarith
   have hterm1 : (131 / 25 : ℝ) ≤ Real.pi / 2 * ((25 / 13 : ℝ) * const1) * Real.sqrt (deltaY y1 y2 y3 y4 2 2) := by
     have h1' : (53 / 100 : ℝ) ≤ Real.pi / 2 * ((25 / 13 : ℝ) * const1) := by nlinarith
     nlinarith
@@ -1427,8 +1398,7 @@ private theorem lp5429_main_coords {x : Fin 6 → ℝ} (hx : (tBox L2Lp_5429.box
     (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
     (301 / 100 ≤ x 3 ∧ x 3 ≤ 84 / 25) ∧ (x 4 = 2) ∧ (x 5 = 2) := by
   have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-  dsimp [L2Lp_5429.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-    Kepler.OxIslandBridge.tQR] at h0 h1 h2 h3 h4 h5
+  dsimp [L2Lp_5429.box_MainCert, tBox, vec6] at h0 h1 h2 h3 h4 h5; simp only [qrToQ_def] at h0 h1 h2 h3 h4 h5
   norm_num at h0 h1 h2 h3 h4 h5
   exact ⟨⟨h0.1, by linarith⟩, h1, h2, h3, by linarith, by linarith⟩
 
@@ -1443,7 +1413,7 @@ private theorem lp5429_cond :
     LpDeltaCondLax L2Lp_5429.box_MainCert (fun x =>
       (qrToQ ⟨(98 : Int), 0⟩ : ℝ) ≤ yOfX (delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)) := by
   have h98 : (qrToQ ⟨(98 : Int), 0⟩ : ℝ) = 98 := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hdel : ∀ x, (tBox L2Lp_5429.box_MainCert).mem x →
       (qrToQ ⟨(98 : Int), 0⟩ : ℝ) ≤ yOfX (delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) →
       0 < deltaXY x := fun x hx hP => by
@@ -1516,7 +1486,7 @@ theorem LP5429228381_proved : lpIneqStatement_112 := by
     have h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25 := ⟨h5l, h5h⟩
     have h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25 := ⟨h6l, h6h⟩
     have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+      simp only [qrToQ_def]; norm_num [qrToQ_def]
     -- Notice d234 is independent of y1, y5, y6!
     have hd234_indep : ∀ s t : ℝ, yOfX (delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) y1 y2 y3 y4 s t =
         yOfX (delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) y1 y2 y3 y4 y5 y6 := fun _ _ => rfl
@@ -1524,8 +1494,7 @@ theorem LP5429228381_proved : lpIneqStatement_112 := by
     have hp0 := cleanDeriv_pos_of_treeFlat56 1 false ⟨(0 : Int), 0⟩ none L2Lp_5429.box_Pin0 [] L2Lp_5429.tree_Pin0
       (fun x hx i => by
         have hi := hx i; fin_cases i <;>
-          (dsimp [L2Lp_5429.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; linarith))
+          (dsimp [L2Lp_5429.box_Pin0, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; linarith))
       L2Lp_5429.cert_Pin0
     have hmono5 := taumCombo_monoOn_y5 0 y1 y2 y3 y4 2 (63 / 25) y6
       (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
@@ -1534,8 +1503,7 @@ theorem LP5429228381_proved : lpIneqStatement_112 := by
       (fun c hc => by
         have hmem : (tBox L2Lp_5429.box_Pin0).mem (vec6 y1 y2 y3 y4 c y6) := fun i => by
           fin_cases i <;>
-            (dsimp [L2Lp_5429.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-              Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
+            (dsimp [L2Lp_5429.box_Pin0, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
         simpa [cleanDerivTarget, hq0, vec6] using hp0 (vec6 y1 y2 y3 y4 c y6) hmem (by simp) trivial)
     have hstep5 : taum y1 y2 y3 y4 2 y6 ≤ taum y1 y2 y3 y4 y5 y6 := by
       simpa using hmono5 ⟨by norm_num, by norm_num⟩ h5 h5.1
@@ -1543,8 +1511,7 @@ theorem LP5429228381_proved : lpIneqStatement_112 := by
     have hp1 := cleanDeriv_pos_of_treeFlat56 2 false ⟨(0 : Int), 0⟩ none L2Lp_5429.box_Pin1 [] L2Lp_5429.tree_Pin1
       (fun x hx i => by
         have hi := hx i; fin_cases i <;>
-          (dsimp [L2Lp_5429.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; linarith))
+          (dsimp [L2Lp_5429.box_Pin1, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; linarith))
       L2Lp_5429.cert_Pin1
     have hmono6 := taumCombo_monoOn_y6 0 y1 y2 y3 y4 2 2 (63 / 25)
       (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
@@ -1553,8 +1520,7 @@ theorem LP5429228381_proved : lpIneqStatement_112 := by
       (fun c hc => by
         have hmem : (tBox L2Lp_5429.box_Pin1).mem (vec6 y1 y2 y3 y4 2 c) := fun i => by
           fin_cases i <;>
-            (dsimp [L2Lp_5429.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-              Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
+            (dsimp [L2Lp_5429.box_Pin1, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
         simpa [cleanDerivTarget, hq0, vec6] using hp1 (vec6 y1 y2 y3 y4 2 c) hmem (by simp) trivial)
     have hstep6 : taum y1 y2 y3 y4 2 2 ≤ taum y1 y2 y3 y4 2 y6 := by
       simpa using hmono6 ⟨by norm_num, by norm_num⟩ h6 h6.1
@@ -1594,15 +1560,14 @@ theorem LP5429228381_proved : lpIneqStatement_112 := by
         simpa using hmono1 ⟨by norm_num, by norm_num⟩ h1 h1.1
       have hmem : (tBox L2Lp_5429.box_MainCert).mem (vec6 2 a b y4 2 2) := fun i => by
         fin_cases i <;>
-          (dsimp [L2Lp_5429.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))
+          (dsimp [L2Lp_5429.box_MainCert, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith))
       have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), vec6 2 a b y4 2 2 p.1 ≤ vec6 2 a b y4 2 2 p.2 := by
         intro p hp; simp at hp; subst hp; simpa [vec6] using hab
       have hres := hmain (vec6 2 a b y4 2 2) hmem hsym trivial
       have hq98 : (qrToQ ⟨(98 : Int), 0⟩ : ℝ) = 98 := by
-        unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+        simp only [qrToQ_def]; norm_num [qrToQ_def]
       have hqc : (qrToQ ⟨(7 : Int), 99⟩ : ℝ) = 7 / 100 := by
-        unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+        simp only [qrToQ_def]; norm_num [qrToQ_def]
       rcases hres with hlt | hpos
       · exfalso; simp only [vec6, hq98] at hlt
         change 98 ≤ yOfX (delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) 2 a b y4 2 2 at hda
@@ -1628,8 +1593,7 @@ private theorem lp8519_main_sub252 :
     ∀ x, (tBox L2Lp_8519.box_MainCert).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63 / 25 := by
   intro x hx i; have hi := hx i
   fin_cases i <;>
-    (dsimp [L2Lp_8519.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-      Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; try (constructor <;> linarith))
+    (dsimp [L2Lp_8519.box_MainCert, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; try (constructor <;> linarith))
 
 theorem LP8519146937_proved : lpIneqStatement_087 := by
   intro y1 y2 y3 y4 y5 y6 ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h4l, h4h⟩ ⟨h5l, h5h⟩ ⟨h6l, h6h⟩
@@ -1640,13 +1604,12 @@ theorem LP8519146937_proved : lpIneqStatement_087 := by
   have h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25 := ⟨by norm_num [h0] at h5l; linarith, by norm_num [h0] at h5h; linarith⟩
   have h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25 := ⟨by norm_num [h0] at h6l; linarith, by norm_num [h0] at h6h; linarith⟩
   have ha : (qrToQ ⟨(-259 : Int), 999⟩ : ℝ) = -(259 / 1000 : ℝ) := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   -- Pin y5 -> 2
   have hp0 := cleanDeriv_pos_of_treeFlat56 1 false ⟨(-259 : Int), 999⟩ none L2Lp_8519.box_Pin0 [] L2Lp_8519.tree_Pin0
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
-        (dsimp [L2Lp_8519.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; linarith))
+        (dsimp [L2Lp_8519.box_Pin0, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; linarith))
     L2Lp_8519.cert_Pin0
   have hmono5 := taumCombo_monoOn_y5 (-(259 / 1000 : ℝ)) y1 y2 y3 y4 2 (63 / 25) y6
     (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
@@ -1655,16 +1618,14 @@ theorem LP8519146937_proved : lpIneqStatement_087 := by
     (fun c hc => by
       have hmem : (tBox L2Lp_8519.box_Pin0).mem (vec6 y1 y2 y3 y4 c y6) := fun i => by
         fin_cases i <;>
-          (dsimp [L2Lp_8519.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
+          (dsimp [L2Lp_8519.box_Pin0, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
       simpa [cleanDerivTarget, ha, vec6] using hp0 (vec6 y1 y2 y3 y4 c y6) hmem (by simp) trivial)
   have hstep5 := hmono5 ⟨by norm_num, by norm_num⟩ h5 h5.1
   -- Pin y6 -> 2
   have hp1 := cleanDeriv_pos_of_treeFlat56 2 false ⟨(-259 : Int), 999⟩ none L2Lp_8519.box_Pin1 [] L2Lp_8519.tree_Pin1
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
-        (dsimp [L2Lp_8519.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; linarith))
+        (dsimp [L2Lp_8519.box_Pin1, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; linarith))
     L2Lp_8519.cert_Pin1
   have hmono6 := taumCombo_monoOn_y6 (-(259 / 1000 : ℝ)) y1 y2 y3 y4 2 2 (63 / 25)
     (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
@@ -1673,8 +1634,7 @@ theorem LP8519146937_proved : lpIneqStatement_087 := by
     (fun c hc => by
       have hmem : (tBox L2Lp_8519.box_Pin1).mem (vec6 y1 y2 y3 y4 2 c) := fun i => by
         fin_cases i <;>
-          (dsimp [L2Lp_8519.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
+          (dsimp [L2Lp_8519.box_Pin1, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
       simpa [cleanDerivTarget, ha, vec6] using hp1 (vec6 y1 y2 y3 y4 2 c) hmem (by simp) trivial)
   have hstep6 := hmono6 ⟨by norm_num, by norm_num⟩ h6 h6.1
   -- MainCert on y5=y6=2 with (y2 <= y3) wing symmetry
@@ -1691,15 +1651,14 @@ theorem LP8519146937_proved : lpIneqStatement_087 := by
     intro a b ha' hb' hab
     have hmem : (tBox L2Lp_8519.box_MainCert).mem (vec6 y1 a b y4 2 2) := fun i => by
       fin_cases i <;>
-        (dsimp [L2Lp_8519.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))
+        (dsimp [L2Lp_8519.box_MainCert, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith))
     have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), vec6 y1 a b y4 2 2 p.1 ≤ vec6 y1 a b y4 2 2 p.2 := by
       intro p hp; simp at hp; subst hp; simpa [vec6] using hab
     have hpos := hmain (vec6 y1 a b y4 2 2) hmem hsym trivial
     have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+      simp only [qrToQ_def]; norm_num [qrToQ_def]
     have hqc : (qrToQ ⟨(8 : Int), 24⟩ : ℝ) = 8 / 25 := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+      simp only [qrToQ_def]; norm_num [qrToQ_def]
     have hsum : (∑ i : Fin 6, vec6 y1 a b y4 2 2 i * (qrToQ (vec6 (⟨(0 : Int), 0⟩ : OxI.QR) ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ)) = 0 := by
       rw [Fin.sum_univ_six]; simp [vec6, hq0]
     simp only [eulerTaumTarget, hsum] at hpos; simp only [vec6, ha, hqc, add_zero] at hpos
@@ -1717,8 +1676,7 @@ private theorem lp4652_1_main_sub252 :
     ∀ x, (tBox L2Lp_4652_1.box_MainCert).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63 / 25 := by
   intro x hx i; have hi := hx i
   fin_cases i <;>
-    (dsimp [L2Lp_4652_1.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-      Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; try (constructor <;> linarith))
+    (dsimp [L2Lp_4652_1.box_MainCert, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; try (constructor <;> linarith))
 
 theorem LP4652969746_1_proved : lpIneqStatement_125 := by
   intro y1 y2 y3 y4 y5 y6 ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h4l, h4h⟩ ⟨h5l, h5h⟩ ⟨h6l, h6h⟩
@@ -1729,13 +1687,12 @@ theorem LP4652969746_1_proved : lpIneqStatement_125 := by
   have h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25 := ⟨h5l, by norm_num [h0] at h5h; linarith⟩
   have h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25 := ⟨h6l, by norm_num [h0] at h6h; linarith⟩
   have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   -- Pin y4 -> 21771/10000
   have hp0 := cleanDeriv_pos_of_treeFlat56 0 false ⟨(0 : Int), 0⟩ none L2Lp_4652_1.box_Pin0 [] L2Lp_4652_1.tree_Pin0
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
-        (dsimp [L2Lp_4652_1.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; linarith))
+        (dsimp [L2Lp_4652_1.box_Pin0, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; linarith))
     L2Lp_4652_1.cert_Pin0
   have hmono4 := taumCombo_monoOn_y4 0 y1 y2 y3 (21771 / 10000) (63 / 25) y5 y6
     (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
@@ -1744,8 +1701,7 @@ theorem LP4652969746_1_proved : lpIneqStatement_125 := by
     (fun c hc => by
       have hmem : (tBox L2Lp_4652_1.box_Pin0).mem (vec6 y1 y2 y3 c y5 y6) := fun i => by
         fin_cases i <;>
-          (dsimp [L2Lp_4652_1.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
+          (dsimp [L2Lp_4652_1.box_Pin0, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
       simpa [cleanDerivTarget, hq0, vec6] using hp0 (vec6 y1 y2 y3 c y5 y6) hmem (by simp) trivial)
   have hstep4 : taum y1 y2 y3 (21771 / 10000) y5 y6 ≤ taum y1 y2 y3 y4 y5 y6 := by
     simpa using hmono4 ⟨by norm_num, by norm_num⟩ h4 h4.1
@@ -1753,8 +1709,7 @@ theorem LP4652969746_1_proved : lpIneqStatement_125 := by
   have hp1 := cleanDeriv_pos_of_treeFlat56 1 false ⟨(0 : Int), 0⟩ none L2Lp_4652_1.box_Pin1 [] L2Lp_4652_1.tree_Pin1
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
-        (dsimp [L2Lp_4652_1.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; linarith))
+        (dsimp [L2Lp_4652_1.box_Pin1, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; linarith))
     L2Lp_4652_1.cert_Pin1
   have hmono5 := taumCombo_monoOn_y5 0 y1 y2 y3 (21771 / 10000) 2 (63 / 25) y6
     (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
@@ -1763,8 +1718,7 @@ theorem LP4652969746_1_proved : lpIneqStatement_125 := by
     (fun c hc => by
       have hmem : (tBox L2Lp_4652_1.box_Pin1).mem (vec6 y1 y2 y3 (21771 / 10000) c y6) := fun i => by
         fin_cases i <;>
-          (dsimp [L2Lp_4652_1.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
+          (dsimp [L2Lp_4652_1.box_Pin1, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
       simpa [cleanDerivTarget, hq0, vec6] using hp1 (vec6 y1 y2 y3 (21771 / 10000) c y6) hmem (by simp) trivial)
   have hstep5 : taum y1 y2 y3 (21771 / 10000) 2 y6 ≤ taum y1 y2 y3 (21771 / 10000) y5 y6 := by
     simpa using hmono5 ⟨by norm_num, by norm_num⟩ h5 h5.1
@@ -1772,8 +1726,7 @@ theorem LP4652969746_1_proved : lpIneqStatement_125 := by
   have hp2 := cleanDeriv_pos_of_treeFlat56 2 false ⟨(0 : Int), 0⟩ none L2Lp_4652_1.box_Pin2 [] L2Lp_4652_1.tree_Pin2
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
-        (dsimp [L2Lp_4652_1.box_Pin2, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; linarith))
+        (dsimp [L2Lp_4652_1.box_Pin2, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; linarith))
     L2Lp_4652_1.cert_Pin2
   have hmono6 := taumCombo_monoOn_y6 0 y1 y2 y3 (21771 / 10000) 2 2 (63 / 25)
     (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
@@ -1782,8 +1735,7 @@ theorem LP4652969746_1_proved : lpIneqStatement_125 := by
     (fun c hc => by
       have hmem : (tBox L2Lp_4652_1.box_Pin2).mem (vec6 y1 y2 y3 (21771 / 10000) 2 c) := fun i => by
         fin_cases i <;>
-          (dsimp [L2Lp_4652_1.box_Pin2, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
+          (dsimp [L2Lp_4652_1.box_Pin2, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
       simpa [cleanDerivTarget, hq0, vec6] using hp2 (vec6 y1 y2 y3 (21771 / 10000) 2 c) hmem (by simp) trivial)
   have hstep6 : taum y1 y2 y3 (21771 / 10000) 2 2 ≤ taum y1 y2 y3 (21771 / 10000) 2 y6 := by
     simpa using hmono6 ⟨by norm_num, by norm_num⟩ h6 h6.1
@@ -1801,13 +1753,12 @@ theorem LP4652969746_1_proved : lpIneqStatement_125 := by
     intro a b ha' hb' hab
     have hmem : (tBox L2Lp_4652_1.box_MainCert).mem (vec6 y1 a b (21771 / 10000) 2 2) := fun i => by
       fin_cases i <;>
-        (dsimp [L2Lp_4652_1.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))
+        (dsimp [L2Lp_4652_1.box_MainCert, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith))
     have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), vec6 y1 a b (21771 / 10000) 2 2 p.1 ≤ vec6 y1 a b (21771 / 10000) 2 2 p.2 := by
       intro p hp; simp at hp; subst hp; simpa [vec6] using hab
     have hpos := hmain (vec6 y1 a b (21771 / 10000) 2 2) hmem hsym trivial
     have hqc : (qrToQ ⟨(-1 : Int), 24⟩ : ℝ) = -(1 / 25 : ℝ) := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+      simp only [qrToQ_def]; norm_num [qrToQ_def]
     have hsum : (∑ i : Fin 6, vec6 y1 a b (21771 / 10000) 2 2 i * (qrToQ (vec6 (⟨(0 : Int), 0⟩ : OxI.QR) ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ)) = 0 := by
       rw [Fin.sum_univ_six]; simp [vec6, hq0]
     simp only [eulerTaumTarget, hsum] at hpos; simp only [vec6, hq0, hqc, zero_mul, add_zero] at hpos
@@ -1826,8 +1777,7 @@ private theorem lp4652_2_main_sub252 :
     ∀ x, (tBox L2Lp_4652_2.box_MainCert).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63 / 25 := by
   intro x hx i; have hi := hx i
   fin_cases i <;>
-    (dsimp [L2Lp_4652_2.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-      Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; try (constructor <;> linarith))
+    (dsimp [L2Lp_4652_2.box_MainCert, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; try (constructor <;> linarith))
 
 theorem LP4652969746_2_proved : lpIneqStatement_124 := by
   intro y1 y2 y3 y4 y5 y6 ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h4l, h4h⟩ ⟨h5l, h5h⟩ ⟨h6l, h6h⟩
@@ -1839,13 +1789,12 @@ theorem LP4652969746_2_proved : lpIneqStatement_124 := by
   have h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25 := ⟨h5l, by norm_num [h0] at h5h; linarith⟩
   have h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25 := ⟨h6l, by norm_num [h0] at h6h; linarith⟩
   have ha : (qrToQ ⟨(-39 : Int), 124⟩ : ℝ) = -(39 / 125 : ℝ) := by
-    unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+    simp only [qrToQ_def]; norm_num [qrToQ_def]
   -- Pin y5 -> 2
   have hp0 := cleanDeriv_pos_of_treeFlat56 1 false ⟨(-39 : Int), 124⟩ none L2Lp_4652_2.box_Pin0 [] L2Lp_4652_2.tree_Pin0
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
-        (dsimp [L2Lp_4652_2.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; linarith))
+        (dsimp [L2Lp_4652_2.box_Pin0, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; linarith))
     L2Lp_4652_2.cert_Pin0
   have hmono5 := taumCombo_monoOn_y5 (-(39 / 125 : ℝ)) y1 y2 y3 y4 2 (63 / 25) y6
     (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
@@ -1854,16 +1803,14 @@ theorem LP4652969746_2_proved : lpIneqStatement_124 := by
     (fun c hc => by
       have hmem : (tBox L2Lp_4652_2.box_Pin0).mem (vec6 y1 y2 y3 y4 c y6) := fun i => by
         fin_cases i <;>
-          (dsimp [L2Lp_4652_2.box_Pin0, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
+          (dsimp [L2Lp_4652_2.box_Pin0, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
       simpa [cleanDerivTarget, ha, vec6] using hp0 (vec6 y1 y2 y3 y4 c y6) hmem (by simp) trivial)
   have hstep5 := hmono5 ⟨by norm_num, by norm_num⟩ h5 h5.1
   -- Pin y6 -> 2
   have hp1 := cleanDeriv_pos_of_treeFlat56 2 false ⟨(-39 : Int), 124⟩ none L2Lp_4652_2.box_Pin1 [] L2Lp_4652_2.tree_Pin1
     (fun x hx i => by
       have hi := hx i; fin_cases i <;>
-        (dsimp [L2Lp_4652_2.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR] at hi ⊢; norm_num at hi; linarith))
+        (dsimp [L2Lp_4652_2.box_Pin1, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢; norm_num at hi; linarith))
     L2Lp_4652_2.cert_Pin1
   have hmono6 := taumCombo_monoOn_y6 (-(39 / 125 : ℝ)) y1 y2 y3 y4 2 2 (63 / 25)
     (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
@@ -1872,8 +1819,7 @@ theorem LP4652969746_2_proved : lpIneqStatement_124 := by
     (fun c hc => by
       have hmem : (tBox L2Lp_4652_2.box_Pin1).mem (vec6 y1 y2 y3 y4 2 c) := fun i => by
         fin_cases i <;>
-          (dsimp [L2Lp_4652_2.box_Pin1, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-            Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
+          (dsimp [L2Lp_4652_2.box_Pin1, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith [hc.1, hc.2]))
       simpa [cleanDerivTarget, ha, vec6] using hp1 (vec6 y1 y2 y3 y4 2 c) hmem (by simp) trivial)
   have hstep6 := hmono6 ⟨by norm_num, by norm_num⟩ h6 h6.1
   -- MainCert on y5=y6=2 with wing symmetry (y2 <= y3)
@@ -1890,15 +1836,14 @@ theorem LP4652969746_2_proved : lpIneqStatement_124 := by
     intro a b ha' hb' hab
     have hmem : (tBox L2Lp_4652_2.box_MainCert).mem (vec6 y1 a b y4 2 2) := fun i => by
       fin_cases i <;>
-        (dsimp [L2Lp_4652_2.box_MainCert, tBox, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ,
-          Kepler.OxIslandBridge.tQR]; norm_num; try (constructor <;> linarith))
+        (dsimp [L2Lp_4652_2.box_MainCert, tBox, vec6]; simp only [qrToQ_def]; norm_num; try (constructor <;> linarith))
     have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), vec6 y1 a b y4 2 2 p.1 ≤ vec6 y1 a b y4 2 2 p.2 := by
       intro p hp; simp at hp; subst hp; simpa [vec6] using hab
     have hpos := hmain (vec6 y1 a b y4 2 2) hmem hsym trivial
     have hq0 : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+      simp only [qrToQ_def]; norm_num [qrToQ_def]
     have hqc : (qrToQ ⟨(38407 : Int), 99999⟩ : ℝ) = 38407 / 100000 := by
-      unfold qrToQ; norm_num [Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ, Kepler.OxIslandBridge.tQR]
+      simp only [qrToQ_def]; norm_num [qrToQ_def]
     have hsum : (∑ i : Fin 6, vec6 y1 a b y4 2 2 i * (qrToQ (vec6 (⟨(0 : Int), 0⟩ : OxI.QR) ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ)) = 0 := by
       rw [Fin.sum_univ_six]; simp [vec6, hq0]
     simp only [eulerTaumTarget, hsum] at hpos; simp only [vec6, ha, hqc, add_zero] at hpos

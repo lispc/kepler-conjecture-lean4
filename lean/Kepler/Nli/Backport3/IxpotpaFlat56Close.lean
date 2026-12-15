@@ -17,8 +17,7 @@ namespace Kepler.Nli.Backport3.IxpotpaFlat56Close
 
 open Kepler.Text
 open Kepler.NliBanks17 (nb17_two_hminus_bounds)
-open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6)
-open Kepler.OxIslandBridge (tQR)
+open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6)
 open Kepler.Nli.Backport3.IxpotpaFlat56Core
 open Kepler.Nli.Backport3.IxpotpaFlat56Cert
 open Kepler.Nli.Backport3.IxpotpaFlat56Fold
@@ -419,7 +418,7 @@ private theorem box_mem_3d {box : CBox6} {y1 a b : ℝ}
     (h4 : (qrToQ (box.lo 4) : ℝ) ≤ 2 ∧ (2 : ℝ) ≤ (qrToQ (box.hi 4) : ℝ))
     (h5 : (qrToQ (box.lo 5) : ℝ) ≤ 2 ∧ (2 : ℝ) ≤ (qrToQ (box.hi 5) : ℝ)) :
     (tBox box).mem ![y1, a, b, 2, 2, 2] := by
-  intro i; fin_cases i <;> simpa [tBox, tQR]
+  intro i; fin_cases i <;> assumption
 
 private theorem eta_of_ixEtaTarget {y1 a b : ℝ}
     (hups : 0 < upsX (y1 * y1) (a * a) (b * b))
@@ -458,13 +457,13 @@ private theorem g3_m1_z0 {y1 a b : ℝ}
   have hups := upsX_pos_slab y1 u v h1l (by linarith) hul (by linarith) hvl (by linarith)
   have hmem : (tBox box_m1_z0).mem ![y1, u, v, 2, 2, 2] := by
     refine box_mem_3d ?_ ?_ ?_ ?_ ?_ ?_
-    all_goals simp only [box_m1_z0, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    all_goals simp only [box_m1_z0, vec6, qrToQ_def]
     all_goals constructor <;> norm_num <;> linarith
   rcases zone_disj_m1_z0 ![y1, u, v, 2, 2, 2] hmem hle with hg | he
   · right
     rw [ixG3Core_eq_g3Fun true y1 u v] at hg
-    have hc : ((tQR cTgt_m1_z0).toQ : ℝ) = (-10 / 10000 : ℝ) := by
-      simp only [cTgt_m1_z0, tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; norm_num
+    have hc : (qrToQ cTgt_m1_z0 : ℝ) = (-10 / 10000 : ℝ) := by
+      simp only [cTgt_m1_z0, qrToQ_def]; norm_num
     simp only [↓reduceIte] at hg; linarith
   · exact Or.inl (eta_of_ixEtaTarget hups he)
 
@@ -478,13 +477,13 @@ private theorem g3_m1_z1 {y1 a b : ℝ}
   have hups := upsX_pos_slab y1 u v h1l (by linarith) hul huh (by linarith) hvh
   have hmem : (tBox box_m1_z1).mem ![y1, u, v, 2, 2, 2] := by
     refine box_mem_3d ?_ ?_ ?_ ?_ ?_ ?_
-    all_goals simp only [box_m1_z1, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    all_goals simp only [box_m1_z1, vec6, qrToQ_def]
     all_goals constructor <;> norm_num <;> linarith
   rcases zone_disj_m1_z1 ![y1, u, v, 2, 2, 2] hmem hle with hg | he
   · right
     rw [ixG3Core_eq_g3Fun true y1 u v] at hg
-    have hc : ((tQR cTgt_m1_z1).toQ : ℝ) = (26 / 10000 : ℝ) := by
-      simp only [cTgt_m1_z1, tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; norm_num
+    have hc : (qrToQ cTgt_m1_z1 : ℝ) = (26 / 10000 : ℝ) := by
+      simp only [cTgt_m1_z1, qrToQ_def]; norm_num
     simp only [↓reduceIte] at hg; linarith
   · exact Or.inl (eta_of_ixEtaTarget hups he)
 
@@ -497,13 +496,13 @@ private theorem g3_m0_z0 {y1 a b : ℝ}
   have hups := upsX_pos_slab y1 u v (by linarith) h1h hul (by linarith) hvl (by linarith)
   have hmem : (tBox box_m0_z0).mem ![y1, u, v, 2, 2, 2] := by
     refine box_mem_3d ?_ ?_ ?_ ?_ ?_ ?_
-    all_goals simp only [box_m0_z0, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    all_goals simp only [box_m0_z0, vec6, qrToQ_def]
     all_goals constructor <;> norm_num <;> linarith
   rcases zone_disj_m0_z0 ![y1, u, v, 2, 2, 2] hmem hle with hg | he
   · right
     rw [ixG3Core_eq_g3Fun false y1 u v] at hg
-    have hc : ((tQR cTgt_m0_z0).toQ : ℝ) = (-35 / 10000 : ℝ) := by
-      simp only [cTgt_m0_z0, tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; norm_num
+    have hc : (qrToQ cTgt_m0_z0 : ℝ) = (-35 / 10000 : ℝ) := by
+      simp only [cTgt_m0_z0, qrToQ_def]; norm_num
     simp only [Bool.false_eq_true, ↓reduceIte] at hg; linarith
   · exact Or.inl (eta_of_ixEtaTarget hups he)
 
@@ -517,13 +516,13 @@ private theorem g3_m0_z1 {y1 a b : ℝ}
   have hups := upsX_pos_slab y1 u v (by linarith) h1h hul huh (by linarith) hvh
   have hmem : (tBox box_m0_z1).mem ![y1, u, v, 2, 2, 2] := by
     refine box_mem_3d ?_ ?_ ?_ ?_ ?_ ?_
-    all_goals simp only [box_m0_z1, vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    all_goals simp only [box_m0_z1, vec6, qrToQ_def]
     all_goals constructor <;> norm_num <;> linarith
   rcases zone_disj_m0_z1 ![y1, u, v, 2, 2, 2] hmem hle with hg | he
   · right
     rw [ixG3Core_eq_g3Fun false y1 u v] at hg
-    have hc : ((tQR cTgt_m0_z1).toQ : ℝ) = (51 / 10000 : ℝ) := by
-      simp only [cTgt_m0_z1, tQR, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; norm_num
+    have hc : (qrToQ cTgt_m0_z1 : ℝ) = (51 / 10000 : ℝ) := by
+      simp only [cTgt_m0_z1, qrToQ_def]; norm_num
     simp only [Bool.false_eq_true, ↓reduceIte] at hg; linarith
   · exact Or.inl (eta_of_ixEtaTarget hups he)
 
