@@ -347,18 +347,4 @@ theorem g4v_mm2_bounds :
       norm_num
     nlinarith [hNum, hDen, hNum2]
 
-/-! ## Axiom audit -/
-
-#print axioms g4v_pi_bounds
-#print axioms g4v_pi_bounds_d8
-#print axioms g4v_arcsin_third_bounds
-#print axioms g4v_arccos_third_bounds
-#print axioms g4v_arccos_eq_two_arctan
-#print axioms g4v_sqrt8_bounds
-#print axioms g4v_sqrt2_bounds
-#print axioms g4v_sol0_bounds
-#print axioms g4v_tau0_bounds
-#print axioms g4v_mm1_bounds
-#print axioms g4v_mm2_bounds
-
 end Kepler.Text

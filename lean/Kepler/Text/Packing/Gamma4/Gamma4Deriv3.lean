@@ -360,15 +360,4 @@ theorem volY_hasDerivAt_y6 (y1 y2 y3 y4 y5 y6 : ℝ)
     field_simp
     ring
 
-/-! ## Axiom audit -/
-
-#print axioms g4d_deltaX_p231564
-#print axioms g4d_deltaY_p435162
-#print axioms volY_hasDerivAt_y1
-#print axioms volY_hasDerivAt_y2
-#print axioms volY_hasDerivAt_y3
-#print axioms volY_hasDerivAt_y4
-#print axioms volY_hasDerivAt_y5
-#print axioms volY_hasDerivAt_y6
-
 end Kepler.Text

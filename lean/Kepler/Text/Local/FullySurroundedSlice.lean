@@ -165,7 +165,6 @@ theorem p22a_fully_surrounded_imp_conforming {V : Set V3} {E : Set (Set V3)}
     conformingFan 0 V E hfan :=
   PIIJBJK 0 V E hfan ⟨hfan, p22a_fs_ncard_gt1 hfan hfs, h80⟩
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22a
 
 section Slice_LocalAuto7W22b
@@ -276,7 +275,6 @@ theorem p22b_fully_surrounded_imp_fan80 {V : Set V3} {E : Set (Set V3)}
   rw [← heq]
   exact ⟨p22b_azimDart_pos hfan (v, u) hd, hfs (v, u) hd⟩
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22b
 
 section Slice_LocalAuto7W22c
@@ -310,7 +308,6 @@ theorem p22c_azimDart_eq_azimInFan {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0
       AZIM_CYCLE_EQ_SIGMA_FAN_ALT hfan hmem]
   · rw [if_neg hc, if_neg hc]
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22c
 
 section Slice_LocalAuto7W22cii
@@ -323,7 +320,6 @@ theorem p22c2_face_subset_darts {α : Type*} [DecidableEq α] (H : Hypermap α)
     H.face x ⊆ ↑H.darts :=
   orbitMap_subset_of_permutesOn H.faceMap_permutes hx
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22cii
 
 section Slice_LocalAuto7W22ciib
@@ -391,7 +387,6 @@ theorem p22c2_f_surr_localization_cond {V : Set V3} {E : Set (Set V3)}
   · intro y hy
     exact (hazimWedge y hy).2.1
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22ciib
 
 section Slice_LocalAuto7W22c3b
@@ -446,7 +441,6 @@ theorem p22c2_f_surr_localization_cond_noHcard {V : Set V3} {E : Set (Set V3)}
   p22c2_f_surr_localization_cond hfan h1 hx hFF h2 hfs
     (p22c3_hcard_bridge hfan h1 hx hFF hfs) hsimple hno
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22c3b
 
 section Slice_LocalAuto7W22ciino
@@ -516,7 +510,6 @@ theorem p22c2_noSlot_slice {V : Set V3} {E : Set (Set V3)}
   exact hno_of_no_isolated
     (noIsolated_of_hsub_slice hfan' (p22c2_vPrime_subset_sUnion h1 hx hFF hfs))
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22ciino
 
 section Slice_LocalAuto7W22dA
@@ -540,7 +533,6 @@ theorem p22d_dart1NotCollinear2 {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V 
     (properties_of_setOfEdge_fan 0 V E v (sigmaFan 0 V E v w) hfan).mpr hσ
   exact hfan.2.2.2.2.1 {v, sigmaFan 0 V E v w} hEσ
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22dA
 
 section Slice_LocalAuto7W22dC
@@ -557,10 +549,6 @@ theorem p22d_isHypOn_maps_eq {V : Set V3} {E : Set (Set V3)}
   ⟨Finset.coe_injective (h1.1.trans h2.1.symm), h1.2.1.trans h2.2.1.symm,
     h1.2.2.1.trans h2.2.2.1.symm, h1.2.2.2.trans h2.2.2.2.symm⟩
 
-
-
-
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22dC
 
 section Slice_LocalAuto7W22dD
@@ -589,7 +577,6 @@ theorem p22d_simple_of_isHypOn {V : Set V3} {E : Set (Set V3)}
   have hf' : H1.faceMap = H2.faceMap := Equiv.ext (fun x => congrFun hf x)
   exact p22d_simple_congr hn' hf' hd hs
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22dD
 
 section Slice_LocalAuto7W22dE
@@ -617,7 +604,6 @@ theorem p22d_slice_azimDart_lt_pi {V : Set V3} {E : Set (Set V3)}
   have hyE : {y.1, y.2} ∈ E := p22c2_dartsOfHyp_subset hfs hyDarts
   exact hfs y (Or.inr hyE)
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22dE
 
 section Slice_LocalAuto7W22dF
@@ -630,7 +616,6 @@ theorem p22d_simple_expand {α : Type*} [DecidableEq α] (H : Hypermap α) :
       orbitMap H.nodeMap x ∩ orbitMap H.faceMap x = ({x} : Set α) := by
   simp only [Hypermap.Simple, Hypermap.node, Hypermap.face]
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22dF
 
 section Slice_LocalAuto7W22dG
@@ -919,7 +904,6 @@ theorem p22d_locSimple_hypermap {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V 
     rw [hy]
     exact ⟨H2.mem_node_self z, H2.mem_face_self z⟩
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22dG
 
 section Slice_LocalAuto7W22dI
@@ -1109,7 +1093,6 @@ theorem p22d_closedWedge (u0 u1 u2 u3 : V3) (h2 : ¬Collinear3 u0 u1 u2)
     rw [hsplit]
     exact (closedWedgeEqPi hazim).union (closedWedgeLtPi hwcol h3 hlt2)
 
-/-! ## `#print axioms` 探针（编译即执行；预期标准三、零 sorryAx） -/
 end Slice_LocalAuto7W22dI
 
 section Slice_LocalAuto7W22dwedge
@@ -1144,7 +1127,6 @@ theorem p22d_wedgeInFanGt_eq_wDartFan {V : Set V3} {E : Set (Set V3)}
     ext y
     simp [Set.mem_sdiff]
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22dwedge
 
 section Slice_LocalAuto7W22dJ
@@ -1324,7 +1306,6 @@ theorem p22dJ_convexLocalFan_p2 {V : Set V3} {E : Set (Set V3)}
     ConvexLocalFan (vPrime_p2 V FF) (ePrime_p2 E FF) FF :=
   p22dJ_convexLocalFan (V := V) (E := E) hfan h1 hx hFF h2 hfs hsimple hclosed
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22dJ
 
 section Slice_LocalAuto7W22dK
@@ -1394,7 +1375,6 @@ theorem p22c2_f_surr_localization_cond_full {V : Set V3} {E : Set (Set V3)}
   exact p22c2_f_surr_localization_cond hfan h1 hx hFF h2 hfs hcard hsimple
     (p22c2_noSlot_slice hfan h1 hx hFF hfs)
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22dK
 
 section Slice_LocalAuto7W22dM
@@ -1470,11 +1450,6 @@ theorem p21_hL_of_fullySurrounded {V : Set V3} {E : Set (Set V3)}
       (p22dK_H1_simple hfan hfs h1)
   exact p22dJ_convexLocalFan_p2 hfan h1 hx hFF h2 hfs hsimple p22d_closedWedge
 
-/-! ## `#print axioms` 探针（落库闸直接读编译输出） -/
 end Slice_LocalAuto7W22dM
 
 end Kepler.Text
-
-#print axioms Kepler.Text.p21_hL_of_fullySurrounded
-#print axioms Kepler.Text.p22c2_f_surr_localization_cond_full
-#print axioms Kepler.Text.p22b_fully_surrounded_imp_fan80

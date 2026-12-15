@@ -1,20 +1,21 @@
 /-
-  Kepler.TextCapstone — narrow Text-only entry (2026-11-27 split).
+  Kepler.Text.Capstone — narrow Text-only entry (`KeplerText` target).
 
-  Root: Kepler.Assembly.textCapstone. The declarations below were moved
-  verbatim from Kepler/Assembly.lean (same namespace, statements and proofs)
+  Root: `Kepler.Assembly.textCapstone`. The declarations below were moved
+  verbatim from `Kepler/Assembly.lean` (same namespace, statements, and proofs)
   so that the Text-only entry compiles without the NLI/LP/tame-graph assembly
   spine. The `copied from Assembly.lean:a-b` markers refer to the pre-split
   file.
 
-  Assembly.lean imports this module. The full root is unchanged:
-  `the_kepler_conjecture_e2e` = 589 = 585 native + standard three + sorryAx;
-  `#print axioms Kepler.Assembly.textCapstone` = standard three, no sorryAx.
+  `Kepler/Assembly.lean` imports this module. Under Lean v4.36.0 + 5-pillar
+  layout, both `Kepler.Assembly.textCapstone` and the full end-to-end theorem
+  `Kepler.the_kepler_conjecture_e2e` satisfy True Standard Three:
+  `[propext, Classical.choice, Quot.sound]` (zero `sorryAx`, zero `native_decide`).
 -/
 module
 
 public import Kepler.Text.Local.JejtvgbDirect
-public import Kepler.Text.Packing.PackingAuto22
+public import Kepler.Text.Packing.CountSpheres.Assembly
 public import Kepler.Text.Packing.PackConcl
 public import Kepler.Text.Local.TameLp.Root
 public import Kepler.LP.StaticBridge.LpIneqProps

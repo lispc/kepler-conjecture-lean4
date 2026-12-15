@@ -1635,12 +1635,3 @@ theorem AZIM_EQ_0_PI_IMP_COPLANAR (v0 v1 w1 w2 : V3)
             (by rw [show p = v0 + (p - v0) from by abel, hkey]; abel)
 
 end Kepler.Text
-/-! ## §7 公开件公理体检 -/
-
-#print axioms Kepler.Text.volumeConicCap
-#print axioms Kepler.Text.volumeConicCapPos
-#print axioms Kepler.Text.measurableConicCap
-#print axioms Kepler.Text.boundedConicCap
-#print axioms Kepler.Text.measurableConicCapWedge
-#print axioms Kepler.Text.volumeConicCapWedgeFormula
-#print axioms Kepler.Text.volumeConicCapWedge

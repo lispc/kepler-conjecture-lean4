@@ -410,21 +410,6 @@ theorem p21h_cell3_branch {V X : Set V3} (hs : saturated V) (hp : Packing V)
     · -- empty branch: the if-condition failed, so mcell 3 V ul is empty
       exact absurd rfl hne3
 
-/- Axiom audit of the W2 block (house style, cf. the `#print axioms`
-checks noted in the file header): the two private helpers and the three
-consumed W1 helpers sit on the standard three axioms; the capstone carries
-one extra inherited axiom whose sole entry path is the PA20 key
-`gammaX_gamma3f` (documented band at the PA20 giant's docstring: the
-omega-tower base, live residue the PA2 `RVFXZBU` concl shims) - no taint
-is introduced by this wave's own code. -/
-#print axioms TSKAJXY034W2.p21h_radv_sqrt
-#print axioms TSKAJXY034W2.p21h_eta_bridge
-#print axioms TSKAJXY034W2.p21h_cell3_branch
-#print axioms TSKAJXY034W1.p21g_null_branch
-#print axioms TSKAJXY034W1.p21g_barV_distinct
-#print axioms TSKAJXY034W1.p21g_ne_empty
-#print axioms Kepler.Text.gammaX_gamma3f
-
 end TSKAJXY034W2
 
 namespace TSKAJXY034W3
@@ -666,20 +651,6 @@ private theorem p21i_gamma4fgcy_sym03 (y1 y2 y3 y4 y5 y6 : ℝ) (f : ℝ → ℝ
     p21i_dihY_symC y5 y1 y6 y2 y4 y3, p21i_dihY_symA y6 y1 y5 y3 y4 y2]
   ring
 
-/- Axiom audit of the W3 block (house style, cf. the file header): the
-capstone is pure first-order plumbing over the explicit `cell4_from_ineq`
-slot, and the symmetry kit is ring-level, so everything here must sit on
-the standard three axioms — no inherited band may enter. -/
-#print axioms TSKAJXY034W3.p21i_derived4
-#print axioms TSKAJXY034W3.cell4_from_ineq
-#print axioms TSKAJXY034W3.p21i_not_critEdgeY_dichotomy
-#print axioms TSKAJXY034W3.p21i_critEdge_glue
-#print axioms TSKAJXY034W3.p21i_gamma4fgcy_sym12
-#print axioms TSKAJXY034W3.p21i_gamma4fgcy_sym23
-#print axioms TSKAJXY034W3.p21i_gamma4fgcy_sym03
-#print axioms TSKAJXY034W3.p21i_rad2X_sym23
-#print axioms TSKAJXY034W3.p21i_deltaY_sym03
-
 end TSKAJXY034W3
 
 /-! ## TSKAJXY034W4: the `TSKAJXY_034` final assembly (three branches)
@@ -749,16 +720,6 @@ theorem p21j_tskajxy034 (hyp : tsk_hyp_new)
       · -- —— the `i = 1` / `i = 2` arms are excluded by the hypothesis
         exact absurd (⟨i, ul, hb, by omega, hX⟩ : ∃ i ul, barV V 3 ul ∧
           (i = 1 ∨ i = 2) ∧ X = mcell i V ul) h12
-
-/- Axiom audit of the W4 block (house style, cf. the file header): the
-capstone consumes the W2 capstone (whose audit face is the PA20
-`gammaX_gamma3f` band recorded in the W2 delivery) and the W1 split (PA20
-`gammaX_gamm4fgcy`); the probes pin the assembled faces into the build log
-so the residual band of the future flip is readable from it. -/
-#print axioms TSKAJXY034W4.p21j_tskajxy034
-#print axioms Kepler.Text.gammaX_gamm4fgcy
-#print axioms Kepler.Text.TSKAJXY034W1.p21g_cell0_branch
-#print axioms Kepler.Text.TSKAJXY034W1.p21g_cell4_split
 
 end TSKAJXY034W4
 
@@ -1489,15 +1450,6 @@ theorem p21k_cell4_from_ineq_of_euler (hE : p21k_euler_anchor) (hg : p21k_glsa_c
       p21k_ordered_core hE hg bank a b c d e g hcb heb hgb hba hca hda hea hga
         q1 q2 q3 q4 q5 q6 q1' q2' q3' q4' q5' q6' j1 j2 j4 hd' hr')
     y1 y2 y3 y4 y5 y6 o1 o1' o2 o2' o3 o3' o4 o4' o5 o5' o6 o6' k1 k2 k3 k4 k5 k6 hdel hrad
-
-/- Axiom audit of the W5 block (house style): everything under the two
-explicit premises must sit on the standard three — no new debt enters the
-analytic chain. -/
-#print axioms TSKAJXY034W5.p21k_cell4_from_ineq_of_euler
-#print axioms TSKAJXY034W5.p21k_gamma4fgcy_div_sqrtdelta
-#print axioms TSKAJXY034W5.p21k_tsk_lemma1
-#print axioms TSKAJXY034W5.p21k_dih_bridge
-#print axioms TSKAJXY034W5.p21k_wlog
 
 end TSKAJXY034W5
 

@@ -1598,6 +1598,3 @@ theorem FAN_PERIMETER_LE_2PI {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3
   · exact FAN_PERIMETER_LE_2PI_OF_LUNAR hcl hedge hlun
 
 end Kepler.Text.Local
-
-#print axioms Kepler.Text.Local.polar_polygon_perimeter_le_two_pi
-#print axioms Kepler.Text.Local.FAN_PERIMETER_LE_2PI

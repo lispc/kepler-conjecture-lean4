@@ -62,7 +62,6 @@ noncomputable def g4dDVol4f6 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ) : ℝ :=
      + lmfun (y6 / 2) * g4dDDihY1 y6 y1 y5 y3 y4 y2
      + (L / 2) * dihY y6 y1 y5 y3 y4 y2)
 
-
 theorem vol4f_hasDerivAt_y4 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ)
     (hy1 : 0 < y1) (hy2 : 0 < y2) (hy3 : 0 < y3) (hy4 : 0 < y4)
     (hy5 : 0 < y5) (hy6 : 0 < y6) (hd : 0 < deltaY y1 y2 y3 y4 y5 y6)
@@ -149,11 +148,5 @@ theorem vol4f_hasDerivAt_y6 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ)
   rw [g4dDVol4f6]
   convert h using 1
   all_goals first | rfl | ring
-
-/-! ## Axiom audit -/
-
-#print axioms vol4f_hasDerivAt_y4
-#print axioms vol4f_hasDerivAt_y5
-#print axioms vol4f_hasDerivAt_y6
 
 end Kepler.Text

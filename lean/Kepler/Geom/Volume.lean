@@ -10,7 +10,7 @@ Kepler.Geom.Volume — 体积层基础设施（HOL Light Flyspeck `vol1.hl` / `f
 选择见证半径（HOL 的 `@`/`new_specification` 对应），规格的良定义性由
 `lemma_r_r'` 的标度不变性保证。
 
-来源副本：`/dev/shm/kepler-ref/flyspeck/text_formalization/volume/vol1.hl`。
+来源副本：`reference/flyspeck/text_formalization/volume/vol1.hl`。
 -/
 
 module

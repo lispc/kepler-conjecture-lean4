@@ -1,6 +1,6 @@
 /-
-Kepler.Text.PackingAuto6 — Rogers simplex chapter, part A (statement-
-faithful skeleton; geometric/measure giants `sorry`ed).
+Kepler.Text.PackingAuto6 — Rogers simplex chapter, part A (complete,
+zero `sorry`).
 
 HOL source: `scripts/packing/Rogers.hl` (10872 lines, 111 theorems, 0 defs;
 Alexey Solovyev 2010, chapter "Packing/Rogers simplex").
@@ -1669,7 +1669,6 @@ theorem ROGERS_AFF_DIM_FULL (V : Set V3) (ul : List V3) (hbar : barV V 3 ul)
     exact hdim
   linarith
 
-set_option maxHeartbeats 1000000 in
 /-- Rogers.hl:1657 `AFF_DIM_FINITE_UNION_LE`. -/
 theorem AFF_DIM_FINITE_UNION_LE (s t : Set V3) (hs : s.Finite) :
     affDim (s ∪ t) ≤ (Nat.card s : ℤ) + affDim t := by

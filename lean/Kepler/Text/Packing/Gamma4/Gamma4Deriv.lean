@@ -433,13 +433,4 @@ theorem dihXf_hasDerivAt_x1 (x1 x2 x3 x4 x5 x6 : ℝ) (hx1 : 0 < x1)
   rw [hA2]
   ring
 
-/-! ## Axiom audit (part 1) -/
-
-#print axioms g4d_ups_delta
-#print axioms g4d_delta_ident_x2
-#print axioms g4d_delta_ident_x3
-#print axioms g4d_delta_ident_x5
-#print axioms g4d_delta_ident_x6
-#print axioms dihXf_hasDerivAt_x1
-
 end Kepler.Text

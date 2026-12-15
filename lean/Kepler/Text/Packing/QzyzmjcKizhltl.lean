@@ -11,12 +11,11 @@ public import Kepler.Text.Packing.PackingAuto10
 public import Kepler.Text.Packing.PackingAuto12
 public import Kepler.Text.Packing.PackingAuto15
 public import Kepler.Text.Packing.PackingAuto17
-public import Kepler.Text.Packing.PackingAuto23
+public import Kepler.Text.Packing.Grutoti.Capstone
 public import Mathlib
 
 @[expose] public section
 
-set_option maxHeartbeats 5000000
 set_option maxHeartbeats 20000000
 
 namespace Kepler.Text

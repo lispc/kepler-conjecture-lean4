@@ -127,13 +127,4 @@ theorem dihY_hasDerivAt_y6 (a1 a2 a3 a4 a5 a6 : ℝ) (ha1 : 0 < a1)
   · funext t; simp only [dihY]
   · ring
 
-/-! ## Axiom audit -/
-
-#print axioms dihY_hasDerivAt_y1
-#print axioms dihY_hasDerivAt_y2
-#print axioms dihY_hasDerivAt_y3
-#print axioms dihY_hasDerivAt_y4
-#print axioms dihY_hasDerivAt_y5
-#print axioms dihY_hasDerivAt_y6
-
 end Kepler.Text

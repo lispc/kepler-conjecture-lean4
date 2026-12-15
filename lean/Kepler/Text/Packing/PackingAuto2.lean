@@ -1,6 +1,6 @@
 /-
   Port of the HOL Light Flyspeck Packing chapter, definition layer:
-  HOL provenance: /dev/shm/kepler-ref/flyspeck/text_formalization/general/sphere.hl, general/sphere.hl, pack1.hl, pack_concl.hl, pack_defs.hl, scripts/packing/pack_concl.hl (+2 more)
+  HOL provenance: reference/flyspeck/text_formalization/general/sphere.hl, pack1.hl, pack_concl.hl, pack_defs.hl, scripts/packing/pack_concl.hl (+2 more)
 -/
 
 module
@@ -2802,8 +2802,6 @@ private theorem p2g_rogers_window (V : Set V3) (vl : List V3) (hbar : barV V 3 v
       · exact Or.inl ⟨x, Finset.mem_Icc.2 ⟨by omega, by omega⟩, rfl⟩
   rw [hcell, himg]
   rw [rogers, hlen]
-
-set_option maxHeartbeats 1000000 in
 
 /-! ### §6.6 DUUNHOR 维度/凸包 kit（本波自证；PA6 侧同形件为 sorry，正本落地后可反向收口） -/
 

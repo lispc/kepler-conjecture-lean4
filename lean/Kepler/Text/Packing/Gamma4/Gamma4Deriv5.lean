@@ -148,13 +148,4 @@ theorem solY_hasDerivAt_y6 (y1 y2 y3 y4 y5 y6 : ℝ) (hy1 : 0 < y1) (hy2 : 0 < y
   rw [g4dDSolY6]
   convert h using 1 <;> rfl
 
-/-! ## Axiom audit -/
-
-#print axioms solY_hasDerivAt_y1
-#print axioms solY_hasDerivAt_y2
-#print axioms solY_hasDerivAt_y3
-#print axioms solY_hasDerivAt_y4
-#print axioms solY_hasDerivAt_y5
-#print axioms solY_hasDerivAt_y6
-
 end Kepler.Text

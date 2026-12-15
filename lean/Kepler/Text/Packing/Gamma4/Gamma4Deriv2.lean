@@ -354,19 +354,4 @@ theorem g4d_dihXf_x6_neg {x1 x2 x3 x4 x5 x6 : ℝ} (hb : g4dInBox x1 x2 x3 x4 x5
   convert hneg using 1
   ring
 
-/-! ## Axiom audit -/
-
-#print axioms g4d_ups_delta
-#print axioms dihXf_hasDerivAt_x1
-#print axioms dihXf_hasDerivAt_x2
-#print axioms dihXf_hasDerivAt_x3
-#print axioms dihXf_hasDerivAt_x4
-#print axioms dihXf_hasDerivAt_x5
-#print axioms dihXf_hasDerivAt_x6
-#print axioms g4d_dihXf_x2_neg
-#print axioms g4d_dihXf_x3_neg
-#print axioms g4d_dihXf_x4_pos
-#print axioms g4d_dihXf_x5_neg
-#print axioms g4d_dihXf_x6_neg
-
 end Kepler.Text

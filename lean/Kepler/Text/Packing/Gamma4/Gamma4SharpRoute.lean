@@ -96,9 +96,4 @@ theorem bank_TSKAJXYIYOUOBFsharpv2_of_reduce
       ⟨h2, h2', h3, h3', h5, h5', h6, h6'⟩ h2 h3 h5 h6
   exact le_trans s0 s1
 
-/-! ## Axiom audit (house style) -/
-
-#print axioms Kepler.Text.bank_TSKAJXYRIBCYXUsharp_of_mono
-#print axioms Kepler.Text.bank_TSKAJXYIYOUOBFsharpv2_of_reduce
-
 end Kepler.Text

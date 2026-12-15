@@ -58,7 +58,6 @@ theorem g4d_hasDerivAt_lmfun_div2 {L x : ℝ} (hf : HasDerivAt lmfun L (x / 2)) 
     hf hdiv
   convert h using 1 <;> rfl
 
-
 noncomputable def g4dDVol4f1 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ) : ℝ :=
   (2 * mm1 / Real.pi) *
     (g4dDSolY1 y1 y2 y3 y4 y5 y6
@@ -190,11 +189,5 @@ theorem vol4f_hasDerivAt_y3 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ)
   rw [g4dDVol4f3]
   convert h using 1
   all_goals first | rfl | ring
-
-/-! ## Axiom audit -/
-
-#print axioms vol4f_hasDerivAt_y1
-#print axioms vol4f_hasDerivAt_y2
-#print axioms vol4f_hasDerivAt_y3
 
 end Kepler.Text

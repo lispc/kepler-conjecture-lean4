@@ -365,14 +365,4 @@ theorem g4dDihX6_bounds {x1 x2 x3 x4 x5 x6 : ℝ}
     rw [this]
     linarith
 
-
-/-! ## Axiom audit (house style) -/
-
-#print axioms g4dDihX1_bounds
-#print axioms g4dDihX2_bounds
-#print axioms g4dDihX3_bounds
-#print axioms g4dDihX4_bounds
-#print axioms g4dDihX5_bounds
-#print axioms g4dDihX6_bounds
-
 end Kepler.Text

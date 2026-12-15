@@ -26,7 +26,6 @@ namespace Kepler.Text
 `∂volY/∂yᵢ = yᵢ·Δᵢ / (12·√Δ)` (definitionally the values of
 `volY_hasDerivAt_y1..y6`). -/
 
-
 noncomputable def g4dDVolY1 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   y1 * g4dDX1 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
     / (12 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))
@@ -118,14 +117,5 @@ theorem gamma4fgcy_hasDerivAt_y6 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ)
   have hw := vol4f_hasDerivAt_y6 y1 y2 y3 y4 y5 y6 L hy1 hy2 hy3 hy4 hy5 hy6 hd hf
   have h := hv.sub hw
   convert h using 1 <;> rfl
-
-/-! ## Axiom audit -/
-
-#print axioms gamma4fgcy_hasDerivAt_y1
-#print axioms gamma4fgcy_hasDerivAt_y2
-#print axioms gamma4fgcy_hasDerivAt_y3
-#print axioms gamma4fgcy_hasDerivAt_y4
-#print axioms gamma4fgcy_hasDerivAt_y5
-#print axioms gamma4fgcy_hasDerivAt_y6
 
 end Kepler.Text

@@ -25,7 +25,7 @@ Contents (all standard-three, no certificate data):
 -/
 module
 
-public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Text.Packing.PA21.Tsk034Capstone
 
 @[expose] public section
 
@@ -414,11 +414,5 @@ theorem gamma4_at_sqrt8 : gamma4fgcy (Real.sqrt 8) 2 2 2 2 2 lmfun = 0 := by
   rw [hvY, g4s_vol4f_sqrt8, g4s_key_sqrt8, g4s_sqrt8]
   field_simp
   ring
-
-/-! ## Axiom audit (house style) -/
-
-#print axioms Kepler.Text.gamma4_at_regular
-#print axioms Kepler.Text.gamma4_at_sqrt8
-#print axioms Kepler.Text.lmfun_sqrt8_div_two
 
 end Kepler.Text

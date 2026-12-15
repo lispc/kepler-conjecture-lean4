@@ -173,14 +173,4 @@ theorem g4d_mm2_bounds : (0.0248 : ℝ) ≤ mm2 ∧ mm2 ≤ 0.02557 := by
       norm_num
     nlinarith [hNum, hDen, hNum2]
 
-/-! ## Axiom audit (house style) -/
-
-#print axioms g4d_pi_bounds
-#print axioms g4d_arccos_third_le
-#print axioms g4d_arcsin_third_le
-#print axioms g4d_sol0_bounds
-#print axioms g4d_tau0_bounds
-#print axioms g4d_mm1_bounds
-#print axioms g4d_mm2_bounds
-
 end Kepler.Text

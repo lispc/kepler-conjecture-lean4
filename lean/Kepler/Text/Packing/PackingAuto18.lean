@@ -10,8 +10,8 @@ HOL sources (flyspeck text_formalization / packing):
   Marchal cells attached to a leaf stem `{EL 0 ul, EL 1 ul}` (coplanarity,
   azimuth/wedge splitting, cell-compatibility `BDXKHTW`/`EWYBJUA`, `CFFONNL`).
 - `sum_gamma.hl` (1465 ln): `TSKAJXY_statement` (already encoded in
-  PackingAuto2) and the giant estimate `SUM_GAMMAX_LMFUN_ESTIMATE`
-  (ported `sorry`; its HL proof is a 1400-line lemma chain over
+  PackingAuto2) and the estimate `SUM_GAMMAX_LMFUN_ESTIMATE`
+  (complete, zero `sorry`; its HL proof is a 1400-line lemma chain over
   `mcell_set`, `gammaX`, `beta_bump_v1` bounds and the cluster sum).
 - `YSSKQOY.hl` (551 ln): `selectd`, `normalize`, complex-argument helpers and
   the arclength monotonicity chain ending in `YSSKQOY`.
@@ -25,7 +25,7 @@ Encoding notes:
   subtraction and scalar multiplication commute with it by `rfl`, as used in
   TopologyFan).
 - `cc_pe1`/`cc_pe2`/`cc_uh` are HOL `new_specification` (Skolem) constants;
-  they are rendered by `Classical.choose` over the (sorry'd) existence
+  they are rendered by `Classical.choose` over the proved existence
   theorems `cc_pe_exists` / `cc_uh_exists`, mirroring `SKOLEM_THM`.
 - `re_eqvl` (trig2.hl:4238), `conv0` (sphere.hl:294) and `arclength`
   (sphere.hl:258) are ported here because the ported lemmas quantify over

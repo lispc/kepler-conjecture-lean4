@@ -282,19 +282,4 @@ theorem g4d_deltaX_bounds {x1 x2 x3 x4 x5 x6 : ℝ}
     rw [hrepr, div_le_iff₀ hx4pos]
     nlinarith [hAsq_hi, h1]
 
-
-/-! ## Axiom audit (house style) -/
-
-#print axioms g4d_deltaX4_bounds
-#print axioms g4d_deltaX5_bounds
-#print axioms g4d_DX1_bounds
-#print axioms g4d_DX2_bounds
-#print axioms g4d_DX3_bounds
-#print axioms g4d_DX6_bounds
-#print axioms g4d_u126_bounds
-#print axioms g4d_u135_bounds
-#print axioms g4d_Llin_bounds
-#print axioms g4d_A_bounds
-#print axioms g4d_deltaX_bounds
-
 end Kepler.Text
