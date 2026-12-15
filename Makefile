@@ -30,6 +30,7 @@
 #   make compute                   —— 重跑不受信任的生成器/求解器（Phase 2+ 填充）
 
 .PHONY: build check reprove compute cache acceptance-check gen-wt1 check-wt1 \
+	check-codegen check-antipatterns materialize \
 	build-legacy-unsafe check-legacy-unsafe
 
 export PATH := $(HOME)/.elan/bin:$(PATH)
@@ -80,6 +81,14 @@ check-wt1:
 # Codegen 静态治理闸（零编译）：校验 codegen/REGISTRY.tsv 与 codegen/lib/emit.py 自检。
 check-codegen:
 	python3 scripts/check_codegen.py
+
+# 静态反模式与信任卫生闸（零编译）：零 sorry/axiom/native_decide/unsafe、零 -/ 雷区、基线守卫。
+check-antipatterns:
+	python3 scripts/check_antipatterns.py
+
+# 从紧凑入仓种子一键物化全部 24 族 Kepler.Final 证书分片并做 100% SHA-256 校验。
+materialize:
+	python3 scripts/materialize_certs.py --all --verify
 
 cache:
 	cd lean && lake exe cache get

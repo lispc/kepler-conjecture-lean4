@@ -417,7 +417,13 @@ def shard_header(imports: list[str], extra_open: str = "") -> str:
     )
 
 
-def emit_target(seed_path: Path, out_dir: Path, max_shard_evals: int, max_batch_evals: int) -> list[str]:
+def emit_target(
+    seed_path: Path,
+    out_dir: Path,
+    max_shard_evals: int,
+    max_batch_evals: int,
+    inline_evals: int = 30,
+) -> list[str]:
     raw = seed_path.read_bytes()
     seed_sha = hashlib.sha256(raw).hexdigest()
     data = json.loads(raw.decode("utf-8"))
@@ -478,7 +484,7 @@ def emit_target(seed_path: Path, out_dir: Path, max_shard_evals: int, max_batch_
 
         if ev <= max_shard_evals:
             # Emit this smaller companion tree (e.g. x4StarLb, d4Pin) in a dedicated sub-shard or directly in root!
-            if ev <= 30:
+            if ev <= inline_evals:
                 root_parts.append(f"abbrev {dname} : List (Nat → List OxI.QR → List (OxI.NNode 6)) :=\n  {dags_expr_s}\n\n")
                 decls = emit_batched_sim_section(t_prefix, dname, box, sp, t["tree"], max_batch_evals=max_batch_evals, use_flat56=use_flat56)
                 root_parts.append("\n\n".join(decls) + "\n\n")
@@ -640,12 +646,21 @@ def emit_target(seed_path: Path, out_dir: Path, max_shard_evals: int, max_batch_
     return written_modules
 
 
+# Exact per-target sharding/batching defaults matching `manifest_tier1_w64b5b.sha256`
+TARGET_SHARD_DEFAULTS: dict[str, tuple[int, int, int]] = {
+    "w5b_2608321088x": (70, 15, 30),
+    "w5b_3508342905": (220, 6, 100),
+}
+DEFAULT_SHARD_PARAMS: tuple[int, int, int] = (65, 6, 30)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Emit Waves W4b & W5b zero-Mathlib Lean 4 shards.")
     ap.add_argument("--seeds-dir", type=Path, default=SCRIPT_DIR / "seeds")
     ap.add_argument("--out-dir", type=Path, default=REPO_ROOT / "lean/Kepler/Nli/Tier1Diet/W64b5b/Shards")
-    ap.add_argument("--max-shard-evals", type=int, default=220)
-    ap.add_argument("--max-batch-evals", type=int, default=6)
+    ap.add_argument("--max-shard-evals", type=int, default=None)
+    ap.add_argument("--max-batch-evals", type=int, default=None)
+    ap.add_argument("--inline-evals", type=int, default=None)
     ap.add_argument("--targets", nargs="*", default=None, help="Subset of seed basenames (default: all 13)")
     args = ap.parse_args()
 
@@ -655,8 +670,12 @@ def main() -> int:
         sp = args.seeds_dir / f"{name}.json"
         if not sp.is_file():
             raise FileNotFoundError(f"Missing seed file: {sp}")
+        d_mse, d_mbe, d_inl = TARGET_SHARD_DEFAULTS.get(name, DEFAULT_SHARD_PARAMS)
+        mse = args.max_shard_evals if args.max_shard_evals is not None else d_mse
+        mbe = args.max_batch_evals if args.max_batch_evals is not None else d_mbe
+        inl = args.inline_evals if args.inline_evals is not None else d_inl
         print(f"=== Emitting {name} ===")
-        mods = emit_target(sp, args.out_dir, args.max_shard_evals, args.max_batch_evals)
+        mods = emit_target(sp, args.out_dir, mse, mbe, inline_evals=inl)
         all_mods.extend(mods)
     print(f"\nDone: emitted {len(all_mods)} zero-Mathlib shard modules for {len(targets)} targets.")
     return 0

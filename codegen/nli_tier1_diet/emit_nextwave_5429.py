@@ -81,7 +81,7 @@ def main() -> int:
     in_sha = emit.sha256_file(args.seed)
     data = json.loads(args.seed.read_text(encoding="utf-8"))
     ediet.GENERATOR_ID = GENERATOR_ID
-    out_dir = REPO_ROOT / "lean" / "Kepler" / "Nli" / "Tier1Diet" / "L2Lp_5429"
+    out_dir = ediet.OUT_SRC / "L2Lp_5429"
     ns = f"{PKG_ROOT}.L2Lp_5429"
 
     # 1. Emit Pin2 (0-sqrt 0-atan d1Alg_nodelta)

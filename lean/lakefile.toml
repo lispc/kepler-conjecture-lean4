@@ -8,7 +8,7 @@ defaultTargets = ["KeplerText"]
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"   # 4.36 环境（2026-11-14 master+46）
+rev = "v4.32.2"                                  # Pinned v4.32.2 (rev 905b95818eb32af7874a58b427f50c1711a5e96c in lake-manifest.json)
 
 # 默认构建 target（defaultTargets 的唯一成员）：root = Kepler.TextCapstone，
 # 闭包 885 模块（2026-11-28 重构后口径）—— 这是 4.36 下唯一允许的常规构建面。
@@ -40,3 +40,12 @@ globs = ["Kepler.*"]
 [[lean_lib]]
 name = "KeplerAcceptance"
 roots = ["Kepler.Final"]
+
+[[lean_lib]]
+name = "KeplerLegacyRoots"
+roots = [
+  "LpBridgeFix", "LpCoreX", "LpFamIdx", "LpFamIdxRecon",
+  "LpLitP3", "LpLitP4", "LpLitP5", "LpLitP6", "LpLitP7",
+  "LpPackedCheck", "LpPackedEq", "LpSemFamX", "LpSemKit", "LpSemKitX",
+  "LpSemR", "LpSoundR", "LpSparseCheck", "LpTermB", "LpTermBBound", "LpU2Asm"
+]

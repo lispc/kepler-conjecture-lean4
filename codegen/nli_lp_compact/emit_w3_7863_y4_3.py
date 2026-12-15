@@ -184,7 +184,7 @@ def main() -> int:
             print(f"[WROTE] {rel} ({len(p.read_text().splitlines())} lines)")
 
     args.manifest.write_text("\n".join(rows) + "\n", encoding="utf-8")
-    print(f"Wrote {args.manifest.relative_to(REPO_ROOT)} ({len(rows)} entries)")
+    print(f"Wrote {args.manifest} ({len(rows)} entries)")
     return 0
 
 

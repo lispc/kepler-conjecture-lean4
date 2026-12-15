@@ -41,7 +41,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 STD3_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 FORBIDDEN_AXIOMS = {"sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"}
 
-IMPORT_RE = re.compile(r"^\s*(?:public\s+|private\s+)?import\s+([A-Za-z0-9_.']+)")
+IMPORT_RE = re.compile(
+    r"^\s*(?:public\s+|private\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.']+)"
+)
 LAKE_PKGS = (
     "mathlib",
     "batteries",
@@ -115,11 +117,26 @@ def mod_to_olean(olean_root: Path, mod: str) -> Path:
     return olean_root / (mod.replace(".", "/") + ".olean")
 
 
+def discover_local_modules(lean_dir: Path) -> set[str]:
+    mods: set[str] = set()
+    for dirpath, dirnames, filenames in os.walk(lean_dir):
+        dirnames[:] = [
+            d for d in dirnames
+            if not d.startswith(".lake") and d not in (".git", "_distfiles", "legacy")
+        ]
+        for fn in filenames:
+            if fn.endswith(".lean"):
+                rel = os.path.relpath(os.path.join(dirpath, fn), lean_dir)
+                mods.add(rel[:-5].replace(os.sep, "."))
+    return mods
+
+
 def build_import_dag(lean_dir: Path, roots: list[str]) -> tuple[dict[str, list[str]], list[str], list[str]]:
-    """Walk local `Kepler.*` imports reachable from `roots`.
+    """Walk ALL local imports (`Kepler.*` and top-level `lean/*.lean`) reachable from `roots`.
 
     Returns `(deps_map, topo_order, missing_local_modules)`.
     """
+    all_local = discover_local_modules(lean_dir)
     deps: dict[str, list[str]] = {}
     missing: list[str] = []
     seen: set[str] = set()
@@ -137,7 +154,7 @@ def build_import_dag(lean_dir: Path, roots: list[str]) -> tuple[dict[str, list[s
             continue
         local_deps: list[str] = []
         for imp in parse_imports(src):
-            if imp == "Kepler" or imp.startswith("Kepler."):
+            if imp in all_local or imp == "Kepler" or imp.startswith("Kepler."):
                 local_deps.append(imp)
                 if imp not in seen:
                     q.append(imp)

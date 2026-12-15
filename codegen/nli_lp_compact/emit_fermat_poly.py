@@ -378,7 +378,7 @@ def main() -> int:
 
     if not args.only:
         args.manifest.write_text("\n".join(manifest_rows) + "\n", encoding="utf-8")
-        print(f"Wrote manifest {args.manifest.resolve().relative_to(REPO_ROOT)} ({len(manifest_rows)} entries)")
+        print(f"Wrote manifest {args.manifest} ({len(manifest_rows)} entries)")
     return 0
 
 

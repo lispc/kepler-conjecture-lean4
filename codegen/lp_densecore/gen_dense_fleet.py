@@ -1058,6 +1058,12 @@ def main() -> None:
         return v
     GF.EV.floor = _ff
     GF.EV.ceil = _fc_fn
+    bundled_body_mod = args.seeds_dir / "body.mod"
+    if bundled_body_mod.is_file():
+        GF.BODY_MOD = bundled_body_mod
+    bundled_zero_txt = args.seeds_dir / "000.txt"
+    if bundled_zero_txt.is_file():
+        GF.ZERO_TXT = bundled_zero_txt
 
     print("1. Loading archive & computing S7 survivors...")
     tri = load_archive_part(repo, "Tri")

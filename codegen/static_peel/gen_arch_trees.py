@@ -11,11 +11,10 @@ import pathlib
 import sys
 
 
-def parse_archive_lean(path: pathlib.Path):
-    text = path.read_text(encoding="utf-8")
+def _parse_archive_text(text: str, label: str):
     pos = text.find(":= [")
     if pos < 0:
-        raise ValueError(f"Missing ':= [' in {path}")
+        raise ValueError(f"Missing ':= [' in {label}")
     pos += 3
     graphs = []
     depth = 0
@@ -44,6 +43,23 @@ def parse_archive_lean(path: pathlib.Path):
                 if depth == 0:
                     break
     return graphs
+
+
+def parse_archive_lean(path: pathlib.Path):
+    text = path.read_text(encoding="utf-8")
+    if ":= [" in text:
+        return _parse_archive_text(text, str(path)), hashlib.sha256(path.read_bytes()).hexdigest()
+    chunk_dir = path.parent / f"{path.stem}Chunks"
+    chunks = sorted(chunk_dir.glob("Chunk*.lean")) if chunk_dir.is_dir() else []
+    if not chunks:
+        raise ValueError(f"Missing ':= [' in {path} and no {chunk_dir}/Chunk*.lean found")
+    h = hashlib.sha256()
+    h.update(path.read_bytes())
+    graphs = []
+    for cp in chunks:
+        h.update(cp.read_bytes())
+        graphs.extend(_parse_archive_text(cp.read_text(encoding="utf-8"), str(cp)))
+    return graphs, h.hexdigest()
 
 
 def fmt_graph(g):
@@ -84,8 +100,7 @@ def emit_family(family: str, archive_path: pathlib.Path, out_dir: pathlib.Path):
     else:
         raise ValueError(f"Unsupported family: {family}")
 
-    sha = hashlib.sha256(archive_path.read_bytes()).hexdigest()
-    graphs = parse_archive_lean(archive_path)
+    graphs, sha = parse_archive_lean(archive_path)
     assert len(graphs) <= (1 << depth), f"{len(graphs)} > 2^{depth}"
     out_dir.mkdir(parents=True, exist_ok=True)
 

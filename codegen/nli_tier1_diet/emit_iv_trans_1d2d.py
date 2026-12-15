@@ -1,4 +1,3 @@
-import os
 #!/usr/bin/env python3
 """Wave D2 Transcendental 1D/2D Emitter (`codegen/nli_tier1_diet/emit_iv_trans_1d2d.py`):
 Replaces 3 transcendental `Interval/Cases` targets (22 files / 31.7 MiB, incl. BIEFJHU `CertTM`!):
@@ -15,13 +14,15 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import sys
 from fractions import Fraction as F
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WORK_ROOT = Path(os.environ.get("TIER1_DIET_WORK_ROOT", str(REPO_ROOT)))
-CERTS_DIR = WORK_ROOT / "certs_json/interval_trans"
+CERTS_ROOT = Path(os.environ.get("TIER1_DIET_CERTS_DIR", str(WORK_ROOT / "certs_json")))
+CERTS_DIR = CERTS_ROOT / "interval_trans"
 OUT_SRC = WORK_ROOT / "lean/Kepler/Nli/Tier1Diet"
 
 sys.path.insert(0, str(REPO_ROOT))

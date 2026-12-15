@@ -1172,13 +1172,27 @@ def emit_cert_pack(
         emitted_rel.append(str(out_path.relative_to(lean_root)))
 
     # 4. Zero-Mathlib per-cert aggregator `<CertId>.lean` exporting `_box`, `_tree`, `_ok`, `_ok_any`
+    # Note: R5-PartB2 (`FhbM0Core`, `manifest_fhb_m0.sha256`) retired the 6D `m0_*` trees for
+    # `nliRestFHBVYXZv2a` and `nliRestQITNPEA5400790175a`; keep their umbrella imports & glue aligned.
+    fhb_m0_retired = {"nliRestFHBVYXZv2a", "nliRestQITNPEA5400790175a"}
+    active_tree_specs = [
+        spec for spec in tree_specs
+        if not (cert_id in fhb_m0_retired and spec[2].startswith("m0_"))
+    ]
+    used_shard_fqns = {
+        ref_lookup[(t_id, sub["id"])][0].rsplit(".", 1)[0]
+        for _, _, t_id, _, subs in active_tree_specs
+        for sub in subs
+    }
     top_fqn = f"{ns_prefix}.Shards.{cert_mod}"
     top_lines: list[str] = [
         emit.make_header(GENERATOR_ID, in_sha, note=f"Zero-Mathlib aggregator for {cert_id}").rstrip("\n"),
         f"import {defs_fqn}",
     ]
     for s_mod in shard_mods:
-        top_lines.append(f"import {ns_prefix}.Shards.{s_mod}")
+        s_fqn = f"{ns_prefix}.Shards.{s_mod}"
+        if s_fqn in used_shard_fqns:
+            top_lines.append(f"import {s_fqn}")
     top_lines.extend([
         "",
         f"namespace {top_fqn}",
@@ -1194,7 +1208,7 @@ def emit_cert_pack(
         "set_option maxHeartbeats 4000000",
         "",
     ])
-    for tr, ctx, t_id, disp, subs in tree_specs:
+    for tr, ctx, t_id, disp, subs in active_tree_specs:
         dags_nm, cgs_s, ords_s, sym_s = tree_meta[t_id]
         rmap = {sub["id"]: ref_lookup[(t_id, sub["id"])] for sub in subs}
         dlines, b_top, t_top, h_top = emit_dispatch_tree(ctx, disp, t_id, dags_nm, cgs_s, ords_s, sym_s, rmap)

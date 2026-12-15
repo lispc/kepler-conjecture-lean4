@@ -10,9 +10,16 @@
 > 不剥夺以后从 WIP 重启的资格。只有明确反例、可信结构否证或信任约束冲突，才能对
 > **某一条具体路线**写 NO-GO；这不等于对应定理为假或其它路线不可行。
 >
-> **北极限（2026-12-10 裁决升级为真·标准三）**：`#print axioms Kepler.the_kepler_conjecture_e2e`（`lean/Kepler/Final.lean:22`）
-> = **`[propext, Classical.choice, Quot.sound]`**（**零 `sorryAx`、零 `native_decide`**；当前过渡基座已由 585 → 488 → **198** 条 `native_decide`，`9eba19a86`，Tri/Quad/Hex 已全部清零，仅剩 Pent 198！）。
-> 终局口径与禁造边见 `AGENTS.md` §1–§2。
+> **北极限（2026-12-10 裁决升级为真·标准三；2026-12-14 `bd14a8c26` 已达成；2026-12-15 `fd0610885` 完成全遗留清零）**：
+> `#print axioms Kepler.the_kepler_conjecture_e2e`（`lean/Kepler/Final.lean`）=
+> **`[propext, Classical.choice, Quot.sound]`**（**`SORRIED = 0`**、**`native_decide = 0`**、**`sorryAx = 0`**；Text `0` / Assembly `0`）。
+>
+> **Post-Extinction 实时基线（`HEAD = fd0610885`，2026-12-15 实测）**：
+> - **Tracked `lean/Kepler*.lean`**：**`802` 文件 / `478,464` LOC**（`0` `TaylorSecond`、`0` `TaylorCert`、`0` `LocalConcl`、`0` `LocalAuto11..38`、`0` `CellSound`、`0` `M05/T*`）。
+> - **`Kepler.Final` 验收闭包**：**`4,367` 模块** = **`792` tracked**（`484,411` LOC，含 `20` 顶层 `lean/Lp*.lean`）+ **`3,575` generated**（`1,356,735` LOC）= **`1,841,146` 总 LOC**（critical depth `86`）；`KeplerText` 闭包 `615` 模块。
+> - **`.olean` 磁盘占用（不含 Mathlib）**：**`3.61 GiB`**（`Kepler/**/*.olean`，`4,375` 文件；含顶层 `Lp*.olean` 共 `3.78 GiB` / `4,470` 文件）。
+> - **Codegen & Clean-Clone 复现（Stage 2）**：`codegen/REGISTRY.tsv` **`58` 族**（`check_codegen.py` PASS）；**`24` 活跃证书族**全部由 `39.3 MiB` 入仓紧凑种子在干净 `git clone` 下 **`165.0s`（`2m 45s`）** 100% 比特精确物化（`3,593 / 3,593` SHA-256 PASS，`0` 缺失，`0` 脏文件）；`check_antipatterns.py` `0` 违规；`run_leanchecker.py --max-workers 6` 预检通过（`4,367` 模块、`5` 前缀碰撞自动独占隔离），完整重放见 [`docs/AUDIT.md`](AUDIT.md)。
+> - 终局口径与禁造边见 `AGENTS.md` §1–§2；以下历史段落保留作审计轨迹（不删改）。
 >
 > **2026-11-18 重组**：J 战役后路线图、Text 旧估算/闭包矩阵、旧排产与续990–1242
 > 全文日志已移至 [`archive/priority-queue-2026-11-18-pre-nli-math.md`](archive/priority-queue-2026-11-18-pre-nli-math.md)。

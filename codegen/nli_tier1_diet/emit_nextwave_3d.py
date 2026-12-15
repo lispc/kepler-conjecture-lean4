@@ -55,7 +55,7 @@ def main() -> int:
         euler_expr = f"mkEulerTaumAdapter {elp.qr_lit(a_dih)} {elp.qr_lit(c0)} ({cy_lit})"
         dags_name = f"{stage}_dags"
         ddecls = [f"noncomputable def {dags_name} : List (Nat → List QR → List (NNode 6)) := [{euler_expr}]"]
-        out_dir = REPO_ROOT / "lean" / "Kepler" / "Nli" / "Tier1Diet" / subpkg
+        out_dir = ediet.OUT_SRC / subpkg
         ns = f"{PKG_ROOT}.{subpkg}"
         mods = ediet.emit_stage_sharded(
             out_dir, ns, stage, in_sha, ddecls, dags_name, box, sp, t["tree"],

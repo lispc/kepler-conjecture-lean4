@@ -19,6 +19,7 @@
 #include <unordered_map>
 #include <set>
 #include <unordered_set>
+#include <filesystem>
 #include <glpk.h>
 
 using namespace std;
@@ -730,15 +731,11 @@ static bool build_iso_witness(const vector<vector<int>>& F1, const vector<vector
     return match_faces(F1, F2, fmF) && match_faces(H1, H2, fmH);
 }
 
-// ---- Parse `ArchiveData/{Tri,Quad}.lean` directly ----
-static vector<vector<vector<int>>> parse_archive_lean(const string& path) {
-    ifstream in(path);
-    if (!in) { fprintf(stderr, "ERROR: cannot open archive %s\n", path.c_str()); exit(1); }
-    string s((istreambuf_iterator<char>(in)), istreambuf_iterator<char>());
+// ---- Parse `ArchiveData/{Tri,Quad,Hex,Pent}.lean` (including `<Fam>Chunks/Chunk*.lean`) ----
+static void parse_archive_text(const string& s, const string& label, vector<vector<vector<int>>>& arch) {
     size_t pos = s.find(":= [");
-    if (pos == string::npos) { fprintf(stderr, "ERROR: missing ':= [' in %s\n", path.c_str()); exit(1); }
+    if (pos == string::npos) { fprintf(stderr, "ERROR: missing ':= [' in %s\n", label.c_str()); exit(1); }
     pos += 3;
-    vector<vector<vector<int>>> arch;
     int depth = 0;
     vector<vector<int>> curG;
     vector<int> curF;
@@ -761,6 +758,45 @@ static vector<vector<vector<int>>> parse_archive_lean(const string& path) {
                 if (depth == 0) break;
             }
         }
+    }
+}
+
+static vector<vector<vector<int>>> parse_archive_lean(const string& path) {
+    ifstream in(path);
+    if (!in) { fprintf(stderr, "ERROR: cannot open archive %s\n", path.c_str()); exit(1); }
+    string s((istreambuf_iterator<char>(in)), istreambuf_iterator<char>());
+    vector<vector<vector<int>>> arch;
+    if (s.find(":= [") != string::npos) {
+        parse_archive_text(s, path, arch);
+        return arch;
+    }
+    // Chunked archive support (e.g. `Pent.lean` delegating to `PentChunks/Chunk00..15.lean`)
+    namespace fs = std::filesystem;
+    fs::path p(path);
+    fs::path chunk_dir = p.parent_path() / (p.stem().string() + "Chunks");
+    if (!fs::is_directory(chunk_dir)) {
+        fprintf(stderr, "ERROR: missing ':= [' in %s and no chunk dir %s\n",
+                path.c_str(), chunk_dir.string().c_str());
+        exit(1);
+    }
+    vector<fs::path> chunks;
+    for (const auto& entry : fs::directory_iterator(chunk_dir)) {
+        if (!entry.is_regular_file()) continue;
+        string fn = entry.path().filename().string();
+        if (fn.rfind("Chunk", 0) == 0 && entry.path().extension() == ".lean") {
+            chunks.push_back(entry.path());
+        }
+    }
+    sort(chunks.begin(), chunks.end());
+    if (chunks.empty()) {
+        fprintf(stderr, "ERROR: no Chunk*.lean files found in %s\n", chunk_dir.string().c_str());
+        exit(1);
+    }
+    for (const auto& cp : chunks) {
+        ifstream cin_f(cp);
+        if (!cin_f) { fprintf(stderr, "ERROR: cannot open chunk %s\n", cp.string().c_str()); exit(1); }
+        string cs((istreambuf_iterator<char>(cin_f)), istreambuf_iterator<char>());
+        parse_archive_text(cs, cp.string(), arch);
     }
     return arch;
 }
@@ -1316,8 +1352,9 @@ static void write_subdag_lean_files(const string& out_dir, const string& family,
         out << "open Kepler.Graphs.StaticCert." << famCap << "Roots\n";
         if (maxFace >= 5) {
             out << "open Kepler.Graphs.StaticCert." << famCap << "ArchTree\n";
+            out << "set_option maxRecDepth 8192\n";
         }
-        out << "set_option maxRecDepth 8192\n\n";
+        out << "\n";
         string archList = (family == "tri") ? "Kepler.Graphs.TriData"
                         : (family == "quad") ? "Kepler.Graphs.QuadData"
                         : (family == "pent") ? "Kepler.Graphs.PentData"

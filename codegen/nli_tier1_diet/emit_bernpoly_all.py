@@ -1,4 +1,3 @@
-import os
 #!/usr/bin/env python3
 """Unified Zero-Mathlib BernPoly Emitter for Waves D2, D3, D4:
   - Wave D2 (`IntervalPolyCore` + `IntervalPolyClose`): ALL 25 polynomial Interval/Cases targets (26 leaves)
@@ -15,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import sys
 from fractions import Fraction as F
 from functools import reduce
@@ -23,7 +23,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WORK_ROOT = Path(os.environ.get("TIER1_DIET_WORK_ROOT", str(REPO_ROOT)))
-CERTS_DIR = WORK_ROOT / "certs_json/bernpoly"
+CERTS_ROOT = Path(os.environ.get("TIER1_DIET_CERTS_DIR", str(WORK_ROOT / "certs_json")))
+CERTS_DIR = CERTS_ROOT / "bernpoly"
 OUT_SRC = WORK_ROOT / "lean/Kepler/Nli/Tier1Diet"
 
 sys.path.insert(0, str(REPO_ROOT))
