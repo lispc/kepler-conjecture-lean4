@@ -35,7 +35,7 @@ open Kepler.Geom
 
 variable {x y v u w : V3} {V : Set V3} {E : Set (Set V3)}
 
-/-! ## fan 公理（fan_defs.hl:36–52） -/
+/-! ## Fan Axioms (`fan_defs.hl:36-52`) -/
 
 /-- HOL `graph E`：每条边恰含两点（HAS_SIZE 2 的显式有限版）。 -/
 def Graph (E : Set (Set V3)) : Prop :=
@@ -60,7 +60,7 @@ def fan7 (x : V3) (V : Set V3) (E : Set (Set V3)) : Prop :=
 def FAN (x : V3) (V : Set V3) (E : Set (Set V3)) : Prop :=
   (⋃₀ E) ⊆ V ∧ Graph E ∧ fan1 x V E ∧ fan2 x V E ∧ fan6 x V E ∧ fan7 x V E
 
-/-! ## 邻边与 σ 映射（fan_defs.hl:55–85） -/
+/-! ## Incident Edges and the `sigmaFan` Map (`fan_defs.hl:55-85`) -/
 
 /-- HOL `set_of_edge v V E`：`v` 的邻居集。 -/
 def setOfEdge (v : V3) (V : Set V3) (E : Set (Set V3)) : Set V3 :=
@@ -84,7 +84,7 @@ noncomputable def inverseSigmaFan (x : V3) (V : Set V3) (E : Set (Set V3))
     (v : V3) : V3 → V3 :=
   Function.invFun (extensionSigmaFan x V E v)
 
-/-! ## fan 的 dart（fan_defs.hl:88–128） -/
+/-! ## Fan Darts (`fan_defs.hl:88-128`) -/
 
 /-- HOL `dart1_of_fan (V,E)`：真 dart（有边的对）。 -/
 def dart1OfFan (V : Set V3) (E : Set (Set V3)) : Set (V3 × V3) :=
@@ -107,7 +107,7 @@ noncomputable def extendedDart (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
 /-- HOL `contracted_dart`。 -/
 def contractedDart (p : V3 × V3 × V3 × V3) : V3 × V3 := (p.2.1, p.2.2.1)
 
-/-! ## e/n/f 映射（fan_defs.hl:131–150） -/
+/-! ## Edge, Node, and Face Maps `e`/`n`/`f` (`fan_defs.hl:131-150`) -/
 
 /-- HOL `e_fan_pair (V,E) (v,w) = (w,v)`。 -/
 def eFanPair (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : V3 × V3 :=
@@ -152,7 +152,7 @@ theorem nFanPairExt_eq (x : V3) (V : Set V3) (E : Set (Set V3)) :
 theorem fFanPairExt_eq (x : V3) (V : Set V3) (E : Set (Set V3)) :
     fFanPairExt x V E = res (fFanPair x V E) (dart1OfFan V E) := rfl
 
-/-! ## x/y 区域与楔形（fan_defs.hl:155–234） -/
+/-! ## `xfan`/`yfan` Regions and Wedges (`fan_defs.hl:155-234`) -/
 
 /-- HOL `xfan (x,V,E)`：被边锥覆盖的区域。 -/
 def xfan (x : V3) (V : Set V3) (E : Set (Set V3)) : Set V3 :=
@@ -197,7 +197,7 @@ noncomputable def rwDartFan (x : V3) (V : Set V3) (E : Set (Set V3))
     (p : V3 × V3 × V3 × V3) (h : ℝ) : Set V3 :=
   wDartFan x V E p ∩ rconeFan x p.2.1 h
 
-/-! ## 拓扑分量与引导（fan_defs.hl:244–275） -/
+/-! ## Topological Components and `dartLeadsInto` (`fan_defs.hl:244-275`) -/
 
 /-- HOL `topological_component_yfan (x,V,E)`。 -/
 def topologicalComponentYfan (x : V3) (V : Set V3) (E : Set (Set V3)) :
@@ -233,12 +233,10 @@ def fan80 (x : V3) (V : Set V3) (E : Set (Set V3)) : Prop :=
     0 < azim x v u (sigmaFan x V E v u) ∧ azim x v u (sigmaFan x V E v u) < Real.pi
 
 
-/-! ## fan_misc.hl（155 行）的可独立部分
+/-! ## Standalone Lemmas from `fan_misc.hl`
 
-其余三引理（`INVERSE_SIGMA_FAN`、`EXTENSION_SIGMA_FAN_INJECTIVE`、
-`INVERSE_SIGMA_FAN_EQ_INVERSE1_SIGMA_FAN`）依赖 fan.hl 的
-`permutes_sigma_fan`/`INVERSE1_SIGMA_FAN`（σ-置换理论，进而依赖
-flyspeck.ml 的 azim 基础引理层 AZIM_REFL/AZIM_SYMM 等）——排入 F3。 -/
+Covers the independent lemmas from `fan_misc.hl`; the permutation-dependent
+inverse-sigma lemmas follow the `sigmaFan` permutation development below. -/
 
 /-- HOL fan_misc `inverse1_sigma_fan`（ε-形式的三条件逆）。 -/
 noncomputable def inverse1SigmaFan (x : V3) (V : Set V3) (E : Set (Set V3))
@@ -275,7 +273,7 @@ theorem FAN_in_setOfEdge (x : V3) (V : Set V3) (E : Set (Set V3)) (v w : V3)
   in_setOfEdge V E v w hfan.1 he
 
 
-/-! ## σ-链起步：SIGMA_FAN spec 与集隶属（fan.hl:324/330/552/565） -/
+/-! ## `sigmaFan` Specification and Set Membership (`fan.hl:324-565`) -/
 
 /-- HOL fan.hl:324 `remark_finite_fan1`。 -/
 theorem remark_finite_fan1 (v : V3) (V : Set V3) (E : Set (Set V3))
@@ -340,7 +338,7 @@ theorem properties_of_setOfEdge_fan (x : V3) (V : Set V3) (E : Set (Set V3)) (v 
   properties_of_setOfEdge v V E u hfan.1
 
 
-/-! ## 唯一性与角加法（fan.hl:612/634/711/726/1646） -/
+/-! ## Uniqueness and Azimuth Additivity (`fan.hl:612-1646`) -/
 
 /-- 边与原点不共线（fan6 的直接推论）。 -/
 theorem fan_not_collinear (hfan : FAN x V E) (he : {v, u} ∈ E) :
@@ -578,7 +576,7 @@ theorem sum2_azim_fan (hfan : FAN x V E)
 
 
 
-/-! ## σ 的单射性与置换性（fan.hl:1974 `permutes_sigma_fan`） -/
+/-! ## Injectivity and Permutation Property of `sigmaFan` (`fan.hl:1974`) -/
 
 set_option maxHeartbeats 800000 in
 /-- 邻集内 σ 的单射性（HOL `mono_sigma_fan` 的实质）。 -/
@@ -792,7 +790,7 @@ theorem extension_sigma_fan_injective (hfan : FAN x V E)
     _ = inverseSigmaFan x V E v (extensionSigmaFan x V E v w2) := by rw [heq]
     _ = w2 := hinv w2
 
-/-! ## INVERSE1_SIGMA_FAN 的 ε-spec（fan.hl:2052 / fan_misc.hl:60） -/
+/-! ## Specification of `inverse1SigmaFan` (`fan.hl:2052`, `fan_misc.hl:60`) -/
 
 /-- 满足三条件的 σ-逆之存在性（`sigma_bijOn` 的 choose 见证）。 -/
 theorem exists_inverse1_sigma_fan (hfan : FAN x V E) :
@@ -865,10 +863,10 @@ theorem inverse_sigma_fan_eq_inverse1 (hfan : FAN x V E) (hw : {v, w} ∈ E) :
     congrFun (inverse_sigma_fan_comp hfan hwS).2 w
   exact extension_sigma_fan_injective hfan hwS _ _ (hg1.trans hg2.symm)
 
-/-! ## Phase 5 Fan F6：hypermap 构造（fan.hl:2088–2890）
+/-! ## Hypermap Construction of a Fan (`fan.hl:2088-2890`)
 
-关键路径：dart1 有限 → e/n/f 保持 dart1 + 单射 + 满射 →
-Equiv.Perm（有限支撑双射）→ PermutesOn + comp_eq_one → Hypermap。 -/
+Shows `dart1OfFan` is finite, proves `e`/`n`/`f` are bijections preserving
+`dart1OfFan`, lifts them to `Equiv.Perm`, and constructs `hypermapOfFan`. -/
 
 /-- HOL fan.hl `set_edges_is_finite_fan`：FAN(x,V,E) → FINITE E。
     证明路线：UNIONS E ⊆ V → E ⊆ 𝒫(V)；V.Finite → 𝒫(V).Finite。 -/
@@ -1057,7 +1055,7 @@ theorem f_fan_no_fix (hfan : FAN x V E) :
     simpa using hd'
   exact hfan6 {a} he (collinear_pair ℝ x a)
 
-/-! ## n-迭代与 distinct nodes（fan.hl:2247–2294） -/
+/-! ## Node Iteration and Distinct Nodes (`fan.hl:2247-2294`) -/
 
 /-- HOL fan.hl:423 `remark1_fan` 的互异性分量：`{v,w} ∈ E → v ≠ w`。 -/
 theorem edge_ne_of_fan (hfan : FAN x V E) (he : {v, w} ∈ E) : v ≠ w := by

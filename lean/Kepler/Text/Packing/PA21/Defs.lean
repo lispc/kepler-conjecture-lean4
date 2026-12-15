@@ -283,21 +283,11 @@ def tsk_bank : Prop :=
 (`add_hyp` order, merge_ineq.hl:3795). -/
 def grk_bank : Prop := bank_GRKIBMPAV2 ∧ bank_GRKIBMPBV2
 
-/-! ## bank rest: the other 62 entries of the 81-entry registry
-`packNonlinearNonOx3q1hIds` (IdLists.lean:43-126) — A11 车道 2026-10-08
-GIANT 诚实收窄（MERGE-INEQ wave 0 后继）。
+/-! ## Remaining 62 Entries of the 81-Entry `packNonlinearNonOx3q1hIds` Registry
 
-原形是单叶 `def pack_nonlinear_rest : Prop := sorry`——语句本身未定形的
-unknown-Prop（比 sorried 定理更不诚实：消费方免费获得 62 条未知不等式）。
-本波按 19 条消费切片同款 arrow 形逐条显式定形（HOL `Sphere.ineq` 盒子
-展开，章程 §6.2）：字面 40 条直录 ineq.hl（行号经 ineqs.json g4e 独立
-解析交叉验证），生成 22 条（ZTGIJCF4 ×16、QITNPEA1 ×6）按 make_F4 /
-add_QITNPEA1 循环的模板参数化转录。命名 `bank_` + idv 挤压；合取顺序 =
-IdLists 注册序（去 19 条消费切片；章程 §4.3 item 8 的既有重排注记继续
-有效）。**证明债逐条落在各 `bank_*` 陈述上**：证书不在库（deferred-
-compute，G4 主案章程 §2.2/附则1；在库两案 `QITNPEA 3725403817`（内核
-闭合 2026-09-18）与 `1965189142 34`（Cases.C1965189142x34）的粘合入
-§2a 查表 = 量产接线波，本波不动）。 -/
+Explicit box-inequality definitions (40 literal entries from `ineq.hl` plus
+22 generated entries: 16 `ZTGIJCF4` and 6 `QITNPEA1`) in arrow form matching
+the 19-entry consumer slice of `pack_nonlinear_non_ox3q1h`. -/
 
 /-- HOL ineq entry `6096597438 b` (ineq.hl:1661).  Box [3,64]×[1,1]⁵. -/
 def bank_6096597438b : Prop :=
@@ -532,17 +522,10 @@ def bank_QITNPEA2134082733 : Prop :=
         0.119482 * dihY y1 y2 y3 y4 y5 y6 > 0 ∨
       yOfX rad2X y1 y2 y3 y4 y5 y6 > 2
 
-/-! ### QITNPEA1 生成族（6 条；ineq.hl:827-845 `mk_QITNPEA1` 模板 +
-:845-862 `add_QITNPEA1` 循环 i3∈{1,2}, i4∈{0,1,2}）
+/-! ### `QITNPEA1` Generated Family (6 Entries; `ineq.hl:827-862`)
 
-边界 x i = nth [2; 2*hmin; 2*hplus; √8] i，X i = x (i+1)：
-(x 0, X 0) = (2, 2*hmin)，(x 1, X 1) = (2*hmin, 2*hplus)，
-(x 2, X 2) = (2*hplus, √8)；w = 1 + 子临界计数（i=1 记 1）。
-转录注记（registered reconciliation, 章程 §4.3）：源文模板体 ineq.hl:835
-在 `lmfun / &w` 后有残段 `// + &m *beta_bump_lb`（其中 `m` 的 let 绑定在该
-模板内被注释；2012-12-01 doc 注记「Removed beta_bump_lb」），本形按删除
-断言转录（γ/w 项）；beta 项的衔接见 merge_ineq.hl:2037-2056
-`ineq_approxA_ztg4`（`&m * beta_bump_lb ≤ beta_bumpA_y` 桥）。 -/
+Parameterized over `i3 ∈ {1, 2}`, `i4 ∈ {0, 1, 2}` with box endpoints from
+`[2, 2*hmin, 2*hplus, √8]` and weight `w = 1 + subcritical_count`. -/
 
 /-- QITNPEA1 模板下界：i=0 ↦ 2，i=1 ↦ 2*hmin，i=2 ↦ 2*hplus. -/
 noncomputable def bank_QITNPEA1lo : ℕ → ℝ :=
@@ -710,13 +693,11 @@ def bank_MKFKQWU : Prop :=
     2 * hminus ≤ y6 → y6 ≤ Real.sqrt 8 →
     yOfX rad2X y1 y2 y3 y4 y5 y6 > 2
 
-/-! ### ZTGIJCF4 生成族（16 条；ineq.hl:456-466 `template_F4` 模板 +
-:468-476 `mk_ineq_F4` + :486-499 `make_F4` 循环 i3,i4,i5,i6∈{0,1}）
+/-! ### `ZTGIJCF4` Generated Family (16 Entries; `ineq.hl:456-499`)
 
-边界 x i = nth [2; 2*hmin; √8] i（i∈{0,1}），X i = x (i+1)：
-(x 0, X 0) = (2, 2*hmin)，(x 1, X 1) = (2*hmin, √8)；
-w = 1 + 子临界计数；m = 1 当且仅当恰一子临界且其在 y4（HOL
-`if (w = 2) && (i4 = 1) then 1 else 0`）. -/
+Parameterized over `i3, i4, i5, i6 ∈ {0, 1}` with box endpoints from
+`[2, 2*hmin, √8]`, weight `w = 1 + subcritical_count`, and bump indicator
+`m = 1` iff `w = 2 ∧ i4 = 1`. -/
 
 /-- ZTGIJCF4 模板下界：i=0 ↦ 2，i=1 ↦ 2*hmin. -/
 noncomputable def bank_ZTGIJCF4lo : ℕ → ℝ := fun i => if i = 0 then 2 else 2 * hminus

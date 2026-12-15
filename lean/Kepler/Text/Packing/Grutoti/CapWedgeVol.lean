@@ -15,7 +15,7 @@ namespace Kepler.Text
 
 open Kepler.Geom Set Classical MeasureTheory
 
-/-! ## GT-3e lane: SF 项 28/29 arm kit (2026-10-08) -/
+/-! ## Conic-Cap Wedge Arm Kit (HOL `GRUTOTI` Volume Positivity) -/
 
 /-- SF 项 28/29 (GT-3e): `truncateSimplex 1` of a list that begins with the
 edge `[u0,u1]` is the edge itself. The `cellParamsD` witnesses carry

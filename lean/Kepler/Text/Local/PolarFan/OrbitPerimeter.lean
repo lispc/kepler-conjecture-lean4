@@ -21,6 +21,15 @@ public import Kepler.Text.Local.LocalFan.LunarAngleMono
 public import Kepler.Text.Local.AzimDihBridge
 public import Mathlib.Geometry.Euclidean.Triangle
 
+/-!
+# Kepler.Text.Local.PolarFan.OrbitPerimeter
+
+Local-fan orbit cycle, `fanPerimeter` invariance, azimuth-angle collinearity
+lemmas, and `GENERIC_LOCAL_FAN_STRAIGHT_AFF_GE`.
+
+HOL provenance: `local/polar_fan.hl`.
+-/
+
 @[expose] public section
 
 set_option maxHeartbeats 5000000
@@ -248,6 +257,7 @@ theorem AZIM_ARCV {e u v w : V3} (h1 : (e - u) ⬝ᵥ (v - u) = 0)
   rw [← DIHV_ARCV h1 h2 hne]
   exact AZIM_DIHV_SAME_STRONG h3 h4 hπ
 
+/-- HOL `COLLINEAR_AZIM_0_OR_PI`: if `{u, v, w}` is collinear, then `azim u e v w` is either `0` or `π`. -/
 theorem COLLINEAR_AZIM_0_OR_PI (u e v w : V3) (hcol : Collinear ℝ ({u, v, w} : Set V3)) :
     azim u e v w = 0 ∨ azim u e v w = Real.pi := by
   by_cases h1 : Collinear3 u e v
@@ -635,6 +645,7 @@ private theorem affGe_1_2_0_mem {v w y : V3} (hv : v ≠ (0:V3)) (hw : w ≠ (0:
     · rw [htf, Finset.sum_insert hnot0, Finset.sum_insert hnotv, Finset.sum_singleton]
       simp [Ne.symm hv, Ne.symm hw, Ne.symm hvw]
 
+/-- HOL `GENERIC_LOCAL_FAN_STRAIGHT_AFF_GE`: straight azimuth `azim 0 v w u = π` and ray disjointness imply `v ∈ affGe {0} {u, w}`. -/
 theorem GENERIC_LOCAL_FAN_STRAIGHT_AFF_GE (u v w : V3)
     (h1 : ¬ Collinear3 (0 : V3) v u) (h2 : ¬ Collinear3 (0 : V3) v w)
     (hπ : azim (0 : V3) v w u = Real.pi)

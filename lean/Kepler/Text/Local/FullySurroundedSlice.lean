@@ -17,6 +17,14 @@ public import Kepler.Text.Local.LocalFan.LunarAngleMono
 public import Kepler.Text.Packing.PackDefs.Defs
 public import Kepler.Text.Local.TameLp.Root
 
+/-!
+# Kepler.Text.Local.FullySurroundedSlice
+
+Consolidated `FullySurrounded → ConvexLocalFan` face-slice localization module,
+providing `p21_hL_of_fullySurrounded`, `p20_face_representation`, and
+face-orbit / angle helpers for LP split-fan estimates.
+-/
+
 @[expose] public section
 
 set_option maxHeartbeats 4000000
@@ -225,7 +233,7 @@ theorem p22b_fs_azimDart_eq {V : Set V3} {E : Set (Set V3)} {d : V3 × V3}
     hfan.1 (Set.mem_sUnion_of_mem (Set.mem_insert d.1 {d.2}) hd1)
   exact p22b_azimDart_dart1 hfan hd1 (p22a_fs_ncard_gt1 hfan hfs d.1 hd1V)
 
-/-! ## 5. `AZIM_DART_POS`：`0 < azimDart` -/
+/-! ## `AZIM_DART_POS`: Positivity `0 < azimDart` -/
 
 /-- **HOL `AZIM_DART_POS`**（hypermap_and_fan.hl:2627）：`FAN` + `d ∈ dartOfFan`
 ⇒ `0 < azimDart`。**不需要度前提**（1 价/孤立走 `2π` 分支，见文件头探针）；

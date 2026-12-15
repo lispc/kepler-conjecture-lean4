@@ -1306,6 +1306,7 @@ theorem MCELL3_DOMAIN (V : Set V3) (ul : List V3) (hs : saturated V) (hp : Packi
   · exact hab2
   · rw [← RADV_ETAY a b c hnc]; exact hrad
 
+/-- HOL `TSKAJXY_3`: nonnegativity `gammaX V X lmfun ≥ 0` on non-null 3-cells `mcell3 V ul`. -/
 theorem TSKAJXY_3 (V : Set V3) (X : Set V3) (ul : List V3)
     (hnl : pack_nonlinear_non_ox3q1h) (hs : saturated V) (hp : Packing V)
     (hb : barV V 3 ul) (hX : X = mcell3 V ul) (hn : ¬ nullSet X) :

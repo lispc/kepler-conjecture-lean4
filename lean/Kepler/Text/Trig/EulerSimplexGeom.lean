@@ -41,7 +41,7 @@ noncomputable section
 
 namespace Kepler.Text
 
-/-! ## 私有 kit：V3 / Pi 点积与 coe 运算 -/
+/-! ## Private Kit: `V3` Dot-Product and Coordinate Coercion Helpers -/
 
 private theorem ea2_coe_smul (t : ℝ) (a : V3) :
     ((t • a : V3) : Fin 3 → ℝ) = t • (a : Fin 3 → ℝ) := rfl
@@ -117,7 +117,7 @@ private theorem ea2_dmix (f g : Fin 3 → ℝ) :
   rw [sub_dotProduct, dotProduct_sub, dotProduct_sub, dotProduct_comm f g]
   ring
 
-/-! ## 私有 kit：标量原子恒等式（ups/delta_x 家族的 Gram 形） -/
+/-! ## Private Kit: Gram-Form Scalar Identities (`upsX` / `deltaX`) -/
 
 private theorem ea2_ups_atoms (A B C D : ℝ) :
     upsX C A (A + C - 2 * D) = 4 * (C * A - D * D) := by
@@ -161,7 +161,7 @@ private theorem ea2_norm_cross_sq (a b : Fin 3 → ℝ) :
     Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
   ring
 
-/-! ## 私有 kit：共线 ⇔ 叉积为零 -/
+/-! ## Private Kit: Collinearity via Vanishing Cross Product -/
 
 private theorem ea2_collinear3_iff_cross (v w w1 : V3) :
     Collinear3 v w w1 ↔ crossProduct ((w - v : V3) : Fin 3 → ℝ) ((w1 - v : V3) : Fin 3 → ℝ) = 0 := by
@@ -196,7 +196,7 @@ private theorem ea2_collinear3_iff_cross (v w w1 : V3) :
       obtain ⟨a, ha⟩ := hnel'
       exact ⟨a, WithLp.ofLp_injective (p := 2) (by simpa only [ea2_coe_smul] using ha.symm)⟩
 
-/-! ## 主干一件：Δ = 4·det² -/
+/-! ## Cayley–Menger Determinant Identity (`deltaX = 4 * det²`) -/
 
 /-- `chi`（有向体积三重积）等于行行列式的循环置换
 `Matrix.det ![v3−v0, v1−v0, v2−v0]`（Mathlib `triple_product_eq_det`；
@@ -245,7 +245,7 @@ theorem ea2_delta_eq_four_det_sq (v0 v1 v2 v3 : V3) :
     ea2_chi_sq_atoms a b c, dotProduct_comm c a, dotProduct_comm b a]
   ring
 
-/-! ## 主干二件：Δ > 0 ⇒ 三非共线 -/
+/-! ## Positive `deltaX` Implies Non-Collinearity -/
 
 /-- **DELTA_X_LT_0_COLLINEAR**（delta_x.hl:141-230）：`Δ > 0` 时三组
 `{v0,v1,v2}`、`{v0,v1,v3}`、`{v0,v3,v2}` 全部非共线。 -/
@@ -334,10 +334,7 @@ theorem ea2_upsX_pos_iff (a b c : V3) :
       exact pow_pos (norm_pos_iff.mpr hvne) 2
     exact mul_pos (by norm_num) hpos
 
-/-! ## 私有 kit：atn2 三件（SphereKit.atn2 展开分支）
-
-W2a 的 `mi_p21e_atn2` 族在 PA21 内（勿 import），此处按 8 前提锚的
-需要自带泛型版。 -/
+/-! ## Private Kit: `SphereKit.atn2` Branch Lemmas -/
 
 private theorem ea2_atn2_pos_compat {x y a : ℝ} (ha : 0 < a) :
     atn2 x y = atn2 (a * x) (a * y) := by
@@ -530,7 +527,7 @@ private theorem ea2_arccos_eq_pi2_sub_atn2 {y : ℝ} (hy1 : -1 ≤ y) (hy2 : y �
         ring
 
 
-/-! ## 主干三件：六棱定四面体（simplex_exists） -/
+/-! ## Realizing a Tetrahedron from Six Edge Lengths (`simplex_exists`) -/
 
 /-- **simplex_exists**（merge_ineq.hl:746-768，显式坐标构造来自
 `vector_of_simplex_edge_lemma` :720，强化为严格 `0 < Δ`）：六条棱长平方
@@ -730,7 +727,7 @@ theorem ea2_simplex_exists_y (y1 y2 y3 y4 y5 y6 : ℝ)
     rwa [sq_eq_sq₀ hnn hy6.le] at h6
 
 
-/-! ## 私有：dihV 桥的算术核（arccos ↔ atn2） -/
+/-! ## Private Arithmetic Core for the `dihV` Bridge (`arccos ↔ atn2`) -/
 
 /-- 纯算术核：给定 `ups1 = upsX x01 x02 x12`、`ups2 = upsX x01 x03 x13`、
 `d4 = deltaX4 …`、`dl = deltaX …` 全为抽象标量，且 `4·x01·dl = ups1·ups2 − d4²`
@@ -801,7 +798,7 @@ private theorem ea2_dihv_arith_core (x01 dl ups1 ups2 d4 : ℝ)
   · rw [ea2_atn2_rneg (Or.inl hd4)]
     ring
 
-/-! ## 主干四件：dihV 桥（dih_y / dih_x / 重标不变 / √Δ 重标） -/
+/-! ## Dihedral Angle Bridge (`dihY`, `dihX`, and Rescaling Invariance) -/
 
 -- 投影向量点积的代数展开（抽象标量版，避免 ofLp 包裹失配）。
 private theorem ea2_dot_subsmul {va vb vc : Fin 3 → ℝ} (X Y Z : ℝ) :

@@ -720,6 +720,7 @@ private theorem ozq_affCombo_of_azim_0_or_pi {v a b : V3}
       module
     exact (smul_right_injective (M := V3) hr1ne) hmul.symm
 
+/-- HOL `OZQVSFF`: a plane passing through `0, u, v, w` separating `u, w` across line `0v` forces `interiorAngle1_p2 0 FF v = π`. -/
 theorem OZQVSFF (h : convexLocalFan_p2 V E FF) {u v w : V3} {P : Set V3}
     (hsub : ({u, v, w} : Set V3) ⊆ V) (hP : plane_p2 P)
     (hsub2 : ({0, u, v, w} : Set V3) ⊆ P)

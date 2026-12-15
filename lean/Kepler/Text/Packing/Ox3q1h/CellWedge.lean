@@ -606,6 +606,7 @@ theorem NO_4CELL_IMP_K3 (V : Set V3) (W : Set V3) (ul : List V3) (w0 : V3) (n : 
     rw [hset]
     exact collinear_pair _ (elV ul 1) w0
 
+/-- HOL `JSPEVYT`: a non-collinear triangle with `hl ≤ 1.34`, `dist u0 u1 ≥ 2*hminus`, and `dist u0 u2 ≥ 2` satisfies `dist u1 u2 < 2*hminus`. -/
 theorem JSPEVYT_EXPLICIT (u0 u1 u2 : V3) (hnl : pack_nonlinear_non_ox3q1h)
     (hnc : ¬ Collinear3 u0 u1 u2) (hhl : hl [u0, u1, u2] ≤ 1.34)
     (h1 : 2 * hminus ≤ dist u0 u1) (h2 : 2 ≤ dist u0 u2) :

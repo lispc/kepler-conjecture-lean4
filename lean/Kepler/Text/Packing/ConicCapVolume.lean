@@ -1,52 +1,7 @@
 /-
-Kepler.Text.ConicCapVolume — 锥帽体积套件（GT-1 三链共享银行：
-GRUTOTI §D/§F/§I + PA24 REUHADY `volumeConicCapWedgeGeVsConicCap` +
-TSKAJXY3 STRONG 版）。
-
-HOL 源：`scripts/flyspeck_multivariate.ml`（本仓副本！非 reference 树）：
-- `conic_cap`（:4832）/ `wedge`（:3714）/ `MEASURABLE_CONIC_CAP`（:4847）/
-  `BOUNDED_CONIC_CAP`（:4842）/ `CONIC_CAP_DEGENERATE`（:4836）/
-  `VOLUME_CONIC_CAP`（:5057）/ `VOLUME_CONIC_CAP_WEDGE_WEAK`（:6147）/
-  `AZIM_EQ_0_PI_IMP_COPLANAR`（:2771）。
-
-**依赖隔离说明（重要）**：本模块只 import `Kepler.Geom.*`（Azim/AzimLemmas/
-SectorArea/Volume/WedgeVolume/Coplanar 全零 sorry 子树），**不 import 任何
-Kepler.Text 文件**。原因：PA15 正本 `conicCap` 经 PA15←PA6 传递依赖，而
-PackingAuto6.lean 正被并行 lane 在制（工作副本暂不编译），build 会连带失败。
-故 `conic_cap` 以 `ccvConicCap` 私拷落地——与 PA15:109 `conicCap`、
-PA24:93 `conicCapP24`、PA23:65 `grutotiConicCap` 逐字节同体
-（`Metric.closedBall v0 r ∩ rconeGt v0 v1 a`，rconeGt 按 PA2:258 展开），
-桥接在任何消费 lane 里是一行：
-`example : conicCapP24 v0 v1 r a = ccvConicCap v0 v1 r a := rfl`（或
-`conicCap`/`grutotiConicCap` 同理）。合并时按 playbook §5.3 以 PA15 正本
-改名收敛，删除 `ccvConicCap`。
-
-公开件与使用点形状对齐：
-- `volumeConicCap` / `volumeConicCapPos`：HOL `VOLUME_CONIC_CAP`（:5057，
-  前提 `0 < a`；`measurable(conic_cap) ∧ measure = if v1 = v0 ∨ 1 ≤ a ∨
-  r < 0 then 0 else 2/3·π·(1−a)·r³`）。使用点：GRUTOTI.hl:3356-3358/7983-7985
-  （§I 正性；PA23:315 `grutoti_volD_pos` 按 PA23:307-314 注记补 `hne`）、
-  PA24:422-433（REUHADY）、TSKAJXY3.hl:1959（STRONG 版另配 bounded/convex；
-  bounded 见 `boundedConicCap`，凸性未做）。
-- `volumeConicCapWedge`（vol·azim/2π 形）/ `volumeConicCapWedgeFormula`
-  （azim/3·(1−a)·r³ 形）：HOL `VOLUME_CONIC_CAP_WEDGE_WEAK`（:6147）。
-  使用点：GRUTOTI §D/§F（HL:3208/3516/4767/5154/6544/6928）、PA24:428。
-- `measurableConicCapWedge`：HOL `MEASURABLE_CONIC_CAP_WEDGE`（:6365）。
-- `AZIM_EQ_0_PI_IMP_COPLANAR`：同名片（:2771），GRUTOTI §F AZIM_COMPL 前提。
-
-范围注记（诚实边界）：本波给 `0 < a` 的 WEAK 版（GRUTOTI/PA24 使用点均为
-0 < a ∈ (0,1)）。HOL :6511 全量版（a < 0 经 VOLUME_CONIC_CAP_COMPL 反射
-配账、`max a (--1)` 分支）与 STRONG 的 convex 分量留给后续波。
-
-路线（Geom/WedgeVolume.lean 零 sorry 先例的柱坐标改造）：
-1. 平移到原点（`volume_real_add_left` + 私拷 `ccv_azim_sub_self`）；
-2. 轴上右手 ON 标架（`exists_on3_eq_smul`）+ 保测投影
-   `x ↦ (x⬝e3, zOf e1 e2 x)`（`measurePreserving_proj`）把锥帽变成 ℝ×ℂ
-   模型集 `{p | p.1²+‖p.2‖² ≤ r² ∧ a·√(p.1²+‖p.2‖²) < p.1}`；
-3. Fubini 轴高切片：`0 < a < 1` 时切片是两圆盘取小（lens disc），
-   体积 = π·min(r²−t², s²t²)（s² = (1−a²)/a²）；楔形切片再乘扇形角 θ/2
-   （复用 `volume_sector_rot` + ℂ 球面零测）；
-4. 两段多项式积分 ∫₀^{ar} s²t² + ∫_{ar}^r (r²−t²) = 2(1−a)r³/3。
+Kepler.Text.Packing.ConicCapVolume — Conic-cap and conic-cap-wedge volume suite
+(HOL `VOLUME_CONIC_CAP`, `VOLUME_CONIC_CAP_WEDGE_WEAK`, `MEASURABLE_CONIC_CAP_WEDGE`,
+and `AZIM_EQ_0_PI_IMP_COPLANAR`), depending only on `Kepler.Geom.*`.
 -/
 
 module
@@ -84,6 +39,17 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.Analysis.Convex.Measure
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
+/-!
+# Kepler.Text.Packing.ConicCapVolume
+
+Measurability, boundedness, and exact Lebesgue volume formulas for conic caps
+(`VOLUME_CONIC_CAP`) and conic-cap wedges (`VOLUME_CONIC_CAP_WEDGE_WEAK`) in
+`ℝ³`, plus `AZIM_EQ_0_PI_IMP_COPLANAR`.
+
+HOL provenance: `flyspeck_multivariate.ml` (`conic_cap`, `VOLUME_CONIC_CAP`,
+`VOLUME_CONIC_CAP_WEDGE_WEAK`, `MEASURABLE_CONIC_CAP_WEDGE`).
+-/
+
 @[expose] public section
 
 set_option maxHeartbeats 5000000
@@ -93,7 +59,7 @@ namespace Kepler.Text
 
 open Kepler.Geom Set Classical MeasureTheory
 
-/-! ## §0 定义私拷与平移私件（`ccv_` 前缀）-/
+/-! ## Local Definitions and Translation Helpers (`ccv_` Prefix) -/
 
 /-- HOL `conic_cap`（flyspeck_multivariate.ml:4832）私拷；与 PA15:109
 `conicCap` / PA24:93 `conicCapP24` / PA23:65 `grutotiConicCap` 同体
@@ -217,7 +183,7 @@ private theorem ccv_cone_empty_of_ge (v0 w : V3) (a : ℝ) (ha : 1 ≤ a) :
   rw [h4, h5] at hx
   linarith
 
-/-! ## §1 可测性与有界性 -/
+/-! ## Measurability and Boundedness of Conic Caps -/
 
 /-- HOL `MEASURABLE_CONIC_CAP`（flyspeck_multivariate.ml:4847）。 -/
 theorem measurableConicCap (v0 v1 : V3) (r a : ℝ) :
@@ -244,7 +210,7 @@ theorem boundedConicCap (v0 v1 : V3) (r a : ℝ) :
     Bornology.IsBounded (ccvConicCap v0 v1 r a) :=
   Bornology.IsBounded.subset Metric.isBounded_closedBall Set.inter_subset_left
 
-/-! ## §2 平移归约与标架投影模型 -/
+/-! ## Translation Reduction and Orthonormal Frame Projection Model -/
 
 /-- 锥帽平移到原点。 -/
 private theorem ccv_conicCap_add_left (v0 v1 : V3) (r a : ℝ) :
@@ -372,7 +338,7 @@ private theorem ccv_preimage_capProj (r a : ℝ) (t : ℝ) :
   ext ζ
   simp only [Set.mem_preimage, ccvCapProj, Set.mem_setOf_eq]
 
-/-! ## §3 切片体积：两圆盘取小（lens disc）-/
+/-! ## Slice Area: Minimum of Two Discs -/
 
 private theorem ccv_cone_sq_lt {t a ζ2 : ℝ} (ha : 0 < a) (ha1 : a < 1) (ht : 0 < t)
     (h : a * Real.sqrt (t ^ 2 + ζ2) < t) :
@@ -557,7 +523,7 @@ private theorem ccv_volume_sectorClosed {u : ℂ} (hu : u ≠ 0) (R θ : ℝ) (h
     rw [heq]
     exact hopen
 
-/-! ## §4 核心积分：两段多项式 = 2(1−a)r³/3 -/
+/-! ## Core Radial Integral: Piecewise Polynomial Equals `2(1 - a)r³ / 3` -/
 
 /-- ∫⁻ in Ioo x y, ofReal(C·(s·t²)) = ofReal(C·(s·(y³−x³)/3))。 -/
 private theorem ccv_lintegral_sq_Ioo (C s x y : ℝ) (hC : 0 ≤ C) (hs : 0 ≤ s)
@@ -859,7 +825,7 @@ private theorem ccv_lintegral_core (r a C : ℝ) (hr : 0 < r) (ha : 0 < a) (ha1 
     exact hfin
   rw [hI1, hI2]
 
-/-! ## §5 原点锥帽体积与公开件 -/
+/-! ## Origin Conic-Cap Volume and Public Theorems -/
 
 /-- 原点锥帽体积主 kernel（`0 < a < 1`、`0 < r`、轴非退化）。 -/
 private theorem ccv_volume_conicCap_zero {w : V3} (r a : ℝ) (ha : 0 < a) (ha1 : a < 1)
@@ -998,7 +964,7 @@ theorem volumeConicCapPos {v0 v1 : V3} {r d : ℝ} (hr : 0 < r) (hd : 0 < d) (hd
   rw [h.2, if_neg hnc]
   positivity
 
-/-! ## §6 楔形（HOL `VOLUME_CONIC_CAP_WEDGE_WEAK`，flyspeck_multivariate.ml:6147）-/
+/-! ## Conic-Cap Wedges (`VOLUME_CONIC_CAP_WEDGE_WEAK`, `flyspeck_multivariate.ml:6147`) -/
 
 /-- 楔形投影模型集（原点锥帽 ∩ 楔的标架投影像）。 -/
 private def ccvWedgeProj (r a θ : ℝ) (u : ℂ) : Set (ℝ × ℂ) :=
