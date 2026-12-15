@@ -160,7 +160,7 @@ public import Kepler.Text.Packing.PackingAuto4
 public import Kepler.Text.Trig.SphereKit
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Text.Fan.TopologyFan
-public import Kepler.Text.Fan.PolyAuto7
+public import Kepler.Text.Fan.PolytopeEdges
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Analysis.Complex.Exponential
@@ -554,7 +554,7 @@ private theorem p18cc_pa18_facet_segment {a b : V3} (hne : a ≠ b) {f : Set V3}
 /-- HOL `p18cc_YBZFUPO` (leaf_cell.hl:360-423). Discharged 2026-10-23: a leaf
 Voronoi list is a 1-dimensional polytope (`AFF_DIM_VORONOI_LIST` +
 `POLYTOPE_VORONOI_LIST_BARV` + `CONVEX_VORONOI_LIST`), hence a segment by
-`EXPAND_EDGE_POLYTOPE` (PolyAuto7, proved); facets of a nondegenerate segment
+`EXPAND_EDGE_POLYTOPE` (`PolytopeEdges`, proved); facets of a nondegenerate segment
 are its endpoints (`p18cc_pa18_facet_segment`). -/
 private theorem p18cc_YBZFUPO {V : Set V3} {ul : List V3} (hp : Packing V) (hs : saturated V)
     (hl' : leaf V ul) :
@@ -569,7 +569,7 @@ private theorem p18cc_YBZFUPO {V : Set V3} {ul : List V3} (hp : Packing V) (hs :
   obtain ⟨F, hFfin, hFconv⟩ := POLYTOPE_VORONOI_LIST_BARV V ul 2 hp hs hbar
   have hp7 : ∃ t : Set V3, t.Finite ∧ voronoiList V ul = convexHull ℝ t :=
     ⟨F, hFfin, hFconv.symm⟩
-  -- `FaceOf` (public) and `FaceOf_p7` (PolyAuto7 copy) have identical bodies
+  -- `FaceOf` (public) and `FaceOf_p7` (`PolytopeEdges` alias) have identical bodies
   have hface : FaceOf (voronoiList V ul) (voronoiList V ul) :=
     FaceOf.refl (CONVEX_VORONOI_LIST V ul)
   have hf7 : FaceOf_p7 (voronoiList V ul) (voronoiList V ul) :=
@@ -2210,7 +2210,7 @@ private theorem pa18_facet_segment {a b : V3} (hne : a ≠ b) {f : Set V3}
 /-- HOL `YBZFUPO` (leaf_cell.hl:360-423). Discharged 2026-10-23: a leaf
 Voronoi list is a 1-dimensional polytope (`AFF_DIM_VORONOI_LIST` +
 `POLYTOPE_VORONOI_LIST_BARV` + `CONVEX_VORONOI_LIST`), hence a segment by
-`EXPAND_EDGE_POLYTOPE` (PolyAuto7, proved); facets of a nondegenerate segment
+`EXPAND_EDGE_POLYTOPE` (`PolytopeEdges`, proved); facets of a nondegenerate segment
 are its endpoints (`pa18_facet_segment`). -/
 theorem YBZFUPO {V : Set V3} {ul : List V3} (hp : Packing V) (hs : saturated V)
     (hl' : leaf V ul) :
@@ -2225,7 +2225,7 @@ theorem YBZFUPO {V : Set V3} {ul : List V3} (hp : Packing V) (hs : saturated V)
   obtain ⟨F, hFfin, hFconv⟩ := POLYTOPE_VORONOI_LIST_BARV V ul 2 hp hs hbar
   have hp7 : ∃ t : Set V3, t.Finite ∧ voronoiList V ul = convexHull ℝ t :=
     ⟨F, hFfin, hFconv.symm⟩
-  -- `FaceOf` (public) and `FaceOf_p7` (PolyAuto7 copy) have identical bodies
+  -- `FaceOf` (public) and `FaceOf_p7` (`PolytopeEdges` alias) have identical bodies
   have hface : FaceOf (voronoiList V ul) (voronoiList V ul) :=
     FaceOf.refl (CONVEX_VORONOI_LIST V ul)
   have hf7 : FaceOf_p7 (voronoiList V ul) (voronoiList V ul) :=

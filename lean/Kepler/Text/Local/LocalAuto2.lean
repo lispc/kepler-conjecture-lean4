@@ -96,8 +96,11 @@ variable {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
 
 /-! ## Support instances and plain-function iteration kit -/
 
-/-- Darts are `V3 × V3`; classical decidability for `Hypermap (V3 × V3)`. -/
-noncomputable instance dartDecEq2 : DecidableEq (V3 × V3) := Classical.decEq _
+/-- Compatibility alias for the canonical `DecidableEq (V3 × V3)` instance
+(`instDecidableEqProd` under `open Classical`), lowered to priority 0 so
+typeclass synthesis always resolves to `instDecidableEqProd` without clashing. -/
+noncomputable instance (priority := 0) dartDecEq2 : DecidableEq (V3 × V3) :=
+  fun a b => instDecidableEqProd a b
 
 /-- HOL `orbit_map f x` (hypermap.hl:49) on a plain function. NEEDS: merge
 with the hypermap layer's plain-function `orbit_map` (cf. `orbitF_p3`). -/

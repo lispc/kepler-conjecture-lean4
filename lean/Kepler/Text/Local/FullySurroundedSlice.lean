@@ -178,7 +178,7 @@ theorem p22b_inE_imp_in_dart {V : Set V3} {E : Set (Set V3)} {v u : V3}
     (h : {v, u} ∈ E) : (v, u) ∈ dartOfFan V E :=
   Set.mem_union_right _ h
 
-/-! ## 2. `azimDart` 在 dart1 上等于 `azim 0 v u (sigmaFan …)` -/
+/-! ## 2. `azimDart` Equals `azim 0 v u (sigmaFan …)` on `dart1` -/
 
 /-- `d ∈ dart1OfFan` 且 `1 < ncard` ⇒ `azimDart` 展开为 `azim 0 d.1 d.2 (sigmaFan …)`
 （HOL `azim_dart1_eq_azim`）。 -/
@@ -190,7 +190,7 @@ theorem p22b_azimDart_dart1 {V : Set V3} {E : Set (Set V3)} {d : V3 × V3}
   unfold Fan.azimDart Fan.azimFan
   rw [if_neg hne, if_pos hcard]
 
-/-! ## 3. `FullySurrounded ⇒ dartOfFan = dart1OfFan`（无孤立点） -/
+/-! ## 3. `FullySurrounded` Implies `dartOfFan = dart1OfFan` (No Isolated Nodes) -/
 
 /-- HOL `fully_surrounded_dart_of_fan_eq`：`FullySurrounded` 排除孤立点，
 故 `dartOfFan` 的自环部分为空。 -/
@@ -211,7 +211,7 @@ theorem p22b_fs_dartOfFan_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
   unfold dartOfFan
   rw [hempty, Set.empty_union]
 
-/-! ## 4. `FullySurrounded` 下 `azimDart` 的 `azim` 形 -/
+/-! ## 4. `azim` Form of `azimDart` Under `FullySurrounded` -/
 
 /-- HOL `fully_surrounded_azim_dart_eq_azim`：`d ∈ dartOfFan` 时
 `azimDart = azim 0 d.1 d.2 (sigmaFan …)`。 -/
@@ -263,7 +263,7 @@ theorem p22b_azimDart_pos {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E) :
     · rw [if_neg hcard]
       linarith [Real.pi_pos]
 
-/-! ## 6. 装配：`fully_surrounded_imp_fan80` -/
+/-! ## 6. Assembly: `fully_surrounded_imp_fan80` -/
 
 /-- **HOL `fully_surrounded_imp_fan80`**：`FAN` + `FullySurrounded` ⇒ `fan80 0 V E`
 （`0 <` 半 = 件 5，`< π` 半 = `FullySurrounded` 本身，桥 = 件 4）。 -/
@@ -280,7 +280,7 @@ end Slice_LocalAuto7W22b
 section Slice_LocalAuto7W22c
 open Kepler.Geom Kepler.Text.Fan Set Classical
 
-/-! ## 1. LA2:1616 的下游重证：`azimDart = azimInFan_p3` -/
+/-! ## 1. Downstream Reproof of `azimDart = azimInFan_p3` -/
 
 /-- **HOL `azim_dart_azim_in_fan`**（树内 LA2:1616 是未证桩）：`{x.1,x.2} ∈ E` 时
 `azimDart V E x = azimInFan_p3 x E`。
@@ -326,7 +326,7 @@ section Slice_LocalAuto7W22ciib
 open Kepler.Geom Kepler.Text.Fan Set Classical
 open Kepler.Text.TameLp
 
-/-! ## 1. `dartsOfHyp_p3` 的边成员性（`FullySurrounded` 下无自环） -/
+/-! ## 1. Edge Membership in `dartsOfHyp_p3` (No Self-Loops Under `FullySurrounded`) -/
 
 /-- **`FullySurrounded V E → dartsOfHyp_p3 E V ⊆ {d | {d.1,d.2} ∈ E}`**：
 `dartsOfHyp_p3 = ordPairs_p3 ∪ selfPairs_p3`，前者定义即边，后者在 `FullySurrounded`
@@ -556,7 +556,7 @@ open Kepler.Geom Kepler.Text.Fan Set Classical
 
 /-- **`Simple` 沿映射相等传输**（`iso_simple_imp` 的 Lean 坍缩形）：
 `nodeMap`/`faceMap` 相等 + `darts` 相等 ⇒ `Simple` 传输。 -/
-theorem p22d_simple_congr {α : Type*} {H1 H2 : Hypermap α}
+theorem p22d_simple_congr {α : Type*} [DecidableEq α] {H1 H2 : Hypermap α}
     (hn : H1.nodeMap = H2.nodeMap) (hf : H1.faceMap = H2.faceMap)
     (hd : H1.darts = H2.darts) (hs : H1.Simple) : H2.Simple := by
   intro x hx
@@ -909,7 +909,7 @@ end Slice_LocalAuto7W22dG
 section Slice_LocalAuto7W22dI
 open Kepler.Geom Kepler.Text.Fan Set Classical
 
-/-! ## §0 私件：AZIM_BASE_SHIFT_LE + WEDGE_GE_SPLIT（PA18 std3 件本地移植） -/
+/-! ## §0 Local Helpers: `AZIM_BASE_SHIFT_LE` and `WEDGE_GE_SPLIT` -/
 
 /-- HOL `AZIM_BASE_SHIFT_LE`（leaf_cell.hl:3529-3547；PA18:7649 std3）：
 两次 `sum4_azim_fan` + 线性算术。 -/
@@ -985,7 +985,7 @@ private theorem wedgeGeSplit (u0 u1 u2 u3 w : V3)
             refine ⟨azim_nonneg u0 u1 u2 x, ?_⟩
             linarith
 
-/-! ## §1 三支 -/
+/-! ## §1 Three-Way Wedge Case Split -/
 
 /-- `azim < π` 支（HOL `CLOSED_WEDGE_LT_PI`）：`wedgeGe = affGe 2+2`，`affGe 2+2` 闭。 -/
 private theorem closedWedgeLtPi {u0 u1 u2 u3 : V3}
@@ -1079,7 +1079,7 @@ private theorem azimSplitPoint (u0 u1 u2 u3 : V3)
     have hr := (AZIM_RANGE u0 u1 u2 u3).2
     linarith
 
-/-! ## §2 HOL `CLOSED_WEDGE`（PA18:7871 逐字形） -/
+/-! ## §2 HOL `CLOSED_WEDGE` -/
 
 /-- **HOL `CLOSED_WEDGE`**（leaf_cell.hl:3686-3709；PA18:7871 陈述逐字）：
 闭楔形在两条非共线前提下闭。 -/
@@ -1133,7 +1133,7 @@ section Slice_LocalAuto7W22dJ
 open Kepler.Geom Kepler.Text.Fan Set Classical
 open Kepler.Text.TameLp
 
-/-! ## 1. `WEDGE_SUBSET_WEDGE_GE` 本地内联（PackingAuto18 禁 import） -/
+/-! ## 1. Local Inlining of `WEDGE_SUBSET_WEDGE_GE` -/
 
 /-- HOL `Leaf_cell.WEDGE_SUBSET_WEDGE_GE`（PackingAuto18:8172 的证明体，逐字）。 -/
 private theorem p22dJ_wedgeSubsetWedgeGe (u0 u1 u2 u3 : V3) :
@@ -1141,7 +1141,7 @@ private theorem p22dJ_wedgeSubsetWedgeGe (u0 u1 u2 u3 : V3) :
   intro y hy
   exact ⟨le_of_lt hy.2.1, le_of_lt hy.2.2⟩
 
-/-! ## 2. 六步 4–6：`v_prime ⊆ wedge_in_fan_ge`（切片扇词面） -/
+/-! ## 2. Steps 4–6: `v_prime ⊆ wedge_in_fan_ge` on Slice Fans -/
 
 /-- **HOL `f_surr_localization_convex_local` 的 wedge 半**（`RNSYJXM.vhl:303-336`）：
 `z ∈ v_prime` 取面内出边 `(z,w)`；`z ∈ closure(affGt {0} {z,w})`（`POINT_IN_CLOSURE_AFF_GT_1_2`）
@@ -1193,14 +1193,7 @@ theorem p22dJ_vPrime_subset_wedgeInFanGe {V : Set V3} {E : Set (Set V3)}
     rw [hFFface]
     exact (@Hypermap.mem_darts_iff_face_mem (V3 × V3) (fun a b => instDecidableEqProd a b)
       (hypermapOfFan 0 V E hfan) x0).mp hx1'
-  have hFFmemTl : FF ∈ (@Hypermap.faceSet (V3 × V3) dartDecEq2
-      (hypermapOfFanTl V E hfan)) := by
-    have hset : (@Hypermap.faceSet (V3 × V3) dartDecEq2 (hypermapOfFanTl V E hfan))
-        = (@Hypermap.faceSet (V3 × V3) (fun a b => instDecidableEqProd a b)
-            (hypermapOfFan 0 V E hfan)) := by
-      unfold Hypermap.faceSet
-      rw [dartsTl_eq, faceMapTl_eq]
-    rwa [hset]
+  have hFFmemTl : FF ∈ (hypermapOfFanTl V E hfan).faceSet := hFFmem
   have hnc2 : ¬ Collinear3 (0 : V3) x.1 x.2 := (p22d_dart1NotCollinear2 hfan hx1).1
   have hncσ : ¬ Collinear3 (0 : V3) x.1 (sigmaFan 0 V E x.1 x.2) :=
     (p22d_dart1NotCollinear2 hfan hx1).2
@@ -1254,7 +1247,7 @@ theorem p22dJ_vPrime_subset_wedgeInFanGe {V : Set V3} {E : Set (Set V3)}
   · rw [if_neg hbr]
     exact Set.mem_univ z
 
-/-! ## 3. 装配：`ConvexLocalFan`（p3 词面） -/
+/-! ## 3. Assembly: `ConvexLocalFan` -/
 
 /-- **HOL `f_surr_localization_convex_local`**（`RNSYJXM.vhl:279-337`）：
 切片扇 `(v_prime V f, e_prime E f, f)` 凸（LA1 `ConvexLocalFan` 形）。
@@ -1381,25 +1374,19 @@ section Slice_LocalAuto7W22dM
 open Kepler.Geom Kepler.Text.Fan Set Classical
 open Kepler.Text.TameLp
 
-/-- **`hypermapOfFan`（重标到 `dartDecEq3`）满足 `IsHypOn_p10`**：
-`darts` 用 `toDart_darts` + `dartsLA1` + `hno`；四映射用 `AzimBridge` 的
-`@`-显式桥（`fanHyp` 定义体即 `hypermap_toDart (hypermapOfFan …)`，此处不命名它）。 -/
+/-- `hypermapOfFan` satisfies `IsHypOn_p10` when `dartsOfHyp_p3 E V = dart1OfFan V E`. -/
 theorem p22dK_isHypOn_dart {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     (hno : dartsOfHyp_p3 E V = dart1OfFan V E) :
     IsHypOn_p10 0 V E (hypermap_toDart (hypermapOfFan 0 V E hfan)) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · show ((@Hypermap.darts (V3 × V3) dartDecEq3
-      (hypermap_toDart (hypermapOfFan 0 V E hfan))) : Set (V3 × V3)) = dartsOfHyp_p3 E V
+  · show ((hypermap_toDart (hypermapOfFan 0 V E hfan)).darts : Set (V3 × V3)) = dartsOfHyp_p3 E V
     rw [toDart_darts]
     exact (dartsLA1 0 V E hfan).trans hno.symm
-  · show ((@Hypermap.edgeMap (V3 × V3) dartDecEq3
-      (hypermap_toDart (hypermapOfFan 0 V E hfan))) : V3 × V3 → V3 × V3) = eeOfHyp_p3 0 V E
+  · show ((hypermap_toDart (hypermapOfFan 0 V E hfan)).edgeMap : V3 × V3 → V3 × V3) = eeOfHyp_p3 0 V E
     exact (eeOfHyp_p3_eq_edgeMap_fun hfan).symm
-  · show ((@Hypermap.nodeMap (V3 × V3) dartDecEq3
-      (hypermap_toDart (hypermapOfFan 0 V E hfan))) : V3 × V3 → V3 × V3) = nnOfHyp_p3 0 V E
+  · show ((hypermap_toDart (hypermapOfFan 0 V E hfan)).nodeMap : V3 × V3 → V3 × V3) = nnOfHyp_p3 0 V E
     exact (nnOfHyp_p3_eq_nodeMap_fun hfan).symm
-  · show ((@Hypermap.faceMap (V3 × V3) dartDecEq3
-      (hypermap_toDart (hypermapOfFan 0 V E hfan))) : V3 × V3 → V3 × V3) = ffOfHyp_p3 0 V E
+  · show ((hypermap_toDart (hypermapOfFan 0 V E hfan)).faceMap : V3 × V3 → V3 × V3) = ffOfHyp_p3 0 V E
     exact (ffOfHyp_p3_eq_faceMap_fun hfan).symm
 
 /-- **W21 `hL` 槽**（`LocalAuto7W21.lean:66-70` 逐字）：`FullySurrounded` + `FAN`
@@ -1427,11 +1414,8 @@ theorem p21_hL_of_fullySurrounded {V : Set V3} {E : Set (Set V3)}
     rw [hno0]
     rw [dartsLA1 0 V E hfan] at hd1set
     exact hd1set
-  -- Tl 与 `H1` 的 face 对具体项一致（两者 faceMap 均 `rfl` 到 `hypermapOfFan`）
-  have hFF : FF = H1.face d := by
-    show @Hypermap.face (V3 × V3) dartDecEq2 (hypermapOfFanTl V E hfan) d =
-      @Hypermap.face (V3 × V3) dartDecEq3 H1 d
-    rfl
+  -- `hypermapOfFanTl` and `H1` are definitionally equal to `hypermapOfFan`.
+  have hFF : FF = H1.face d := rfl
   have hxH1 : d ∈ (↑H1.darts : Set (V3 × V3)) := h1.1.symm ▸ hx
   -- 切片扇与切片 `IsHypOn`（`hno` 由 `p22c2_noSlot_slice` 供给）
   have hfan' : FAN 0 (vPrime_p3 V FF) (ePrime_p3 E FF) :=

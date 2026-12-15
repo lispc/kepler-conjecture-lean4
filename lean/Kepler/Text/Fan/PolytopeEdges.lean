@@ -1,9 +1,3 @@
-/-
-Kepler.Text.PolyAuto7 — Minimal live export slice (`affDim_p7`, `FaceOf_p7`,
-`EXPAND_EDGE_POLYTOPE`) needed by `PackingAuto18.lean`.
-All legacy `FAN`/`fchanged`/`FLVNSME`/`WBLARHH` machinery was superseded by
-`Kepler.Text.Packing.CountSpheres.*`.
--/
 module
 
 public import Kepler.Text.Fan.Polytope
@@ -15,6 +9,17 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 @[expose] public section
 
+/-!
+# Polytope Edges (`EXPAND_EDGE_POLYTOPE`)
+
+This module proves Flyspeck `EXPAND_EDGE_POLYTOPE` (`polyhedron.hl:1893`):
+every 1-dimensional face of a polytope in `ℝ³` is a closed line segment.
+
+Absorbed from the legacy `Kepler.Text.Fan.PolyAuto7` slice; `affDim_p7` and
+`FaceOf_p7` are retained as definitional aliases of `affDim` and `FaceOf`
+for backwards compatibility with `Kepler.Text.Packing.PackingAuto18`.
+-/
+
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 
@@ -22,11 +27,11 @@ namespace Kepler.Text
 
 open Kepler.Geom Classical
 
-/-- HOL `aff_dim` copy (defeq to `Kepler.Text.affDim`). -/
+/-- HOL `aff_dim` alias (definitionally equal to `Kepler.Text.affDim`). -/
 noncomputable def affDim_p7 (s : Set V3) : ℤ :=
   if s = ∅ then -1 else (Module.finrank ℝ (vectorSpan ℝ s) : ℤ)
 
-/-- HOL `t face_of s` copy (defeq to `Kepler.Text.FaceOf`). -/
+/-- HOL `t face_of s` alias (definitionally equal to `Kepler.Text.FaceOf`). -/
 def FaceOf_p7 (t s : Set V3) : Prop :=
   t ⊆ s ∧ Convex ℝ t ∧
     ∀ a b x : V3, a ∈ s → b ∈ s → x ∈ t → x ∈ openSegment ℝ a b → a ∈ t ∧ b ∈ t

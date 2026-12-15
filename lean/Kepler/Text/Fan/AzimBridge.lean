@@ -69,41 +69,21 @@ namespace Kepler.Text
 
 open Kepler.Geom Kepler.Text.Fan Set Classical
 
--- NOTE on instances: `dartDecEq3` (LA3's global `DecidableEq (V3 × V3)`
--- instance) is the instance synthesis prefers in this file, and it agrees
--- with the `dartDecEq3`-typed `fanHyp` terms; `hypermapOfFan`-typed terms
--- (baked to Mathlib's `instDecidableEqProd`) must never be DOT-projected
--- here — use the `@`-explicit forms of `dartsLA1`/`ffOfHyp_p3_eq_faceMapLA1_fun`
--- instead.
-
-/-- The `Hypermap` structure fields never mention `DecidableEq`, so a
-hypermap can be re-tagged from the `instProd` instance (the one
-`Kepler.Text.Fan` bakes into `hypermapOfFan`'s result type) into LA3's
-global `dartDecEq3` instance, losslessly.  Only `dartDecEq3`-typed terms
-can be projected while LA3's instance sits in the synthesis table, so
-this re-tagging is what makes the whole bridge elaborable. -/
+/-- Identity transport on `Hypermap (V3 × V3)` (retained for backwards
+compatibility now that `LocalAuto2`/`LocalAuto3` unify on `instDecidableEqProd`). -/
 noncomputable def hypermap_toDart
-    (H : @Hypermap (V3 × V3) (fun a b => instDecidableEqProd a b)) :
-    @Hypermap (V3 × V3) dartDecEq3 :=
-  @Hypermap.mk (V3 × V3) dartDecEq3
-    (@Hypermap.darts (V3 × V3) (fun a b => instDecidableEqProd a b) H)
-    (@Hypermap.edgeMap (V3 × V3) (fun a b => instDecidableEqProd a b) H)
-    (@Hypermap.nodeMap (V3 × V3) (fun a b => instDecidableEqProd a b) H)
-    (@Hypermap.faceMap (V3 × V3) (fun a b => instDecidableEqProd a b) H)
-    (@Hypermap.edgeMap_permutes (V3 × V3) (fun a b => instDecidableEqProd a b) H)
-    (@Hypermap.nodeMap_permutes (V3 × V3) (fun a b => instDecidableEqProd a b) H)
-    (@Hypermap.faceMap_permutes (V3 × V3) (fun a b => instDecidableEqProd a b) H)
-    (@Hypermap.comp_eq_one (V3 × V3) (fun a b => instDecidableEqProd a b) H)
+    (H : Hypermap (V3 × V3)) :
+    Hypermap (V3 × V3) :=
+  H
 
-/-- `hypermapOfFan` transported to LA3's `dartDecEq3` instance. -/
+/-- Shorthand for `hypermapOfFan x V E hfan`. -/
 noncomputable def fanHyp {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) :
-    @Hypermap (V3 × V3) dartDecEq3 :=
+    Hypermap (V3 × V3) :=
   hypermap_toDart (hypermapOfFan x V E hfan)
 
-theorem toDart_darts (H : @Hypermap (V3 × V3) (fun a b => instDecidableEqProd a b)) :
-    @Hypermap.darts (V3 × V3) dartDecEq3 (hypermap_toDart H) =
-      @Hypermap.darts (V3 × V3) (fun a b => instDecidableEqProd a b) H := rfl
+theorem toDart_darts (H : Hypermap (V3 × V3)) :
+    (hypermap_toDart H).darts = H.darts := rfl
 
 /-- Orbit congruence under pointwise-equal permutations. -/
 theorem orbitMap_congr {f g : Equiv.Perm (V3 × V3)}
@@ -114,14 +94,12 @@ theorem orbitMap_congr {f g : Equiv.Perm (V3 × V3)}
   refine exists_congr fun n => ?_
   rw [Equiv.Perm.coe_pow, Equiv.Perm.coe_pow, h]
 
-/-- LA1's `Dih2k` is instance-invariant: transporting a hypermap to
-`dartDecEq3` preserves the dih2k data verbatim. -/
-theorem Dih2k_toDart (H : @Hypermap (V3 × V3) (fun a b => instDecidableEqProd a b)) {k : ℕ}
-    (h : @Dih2k (V3 × V3) (fun a b => instDecidableEqProd a b) H k) :
+/-- `Dih2k` is preserved by `hypermap_toDart` (definitionally). -/
+theorem Dih2k_toDart (H : Hypermap (V3 × V3)) {k : ℕ}
+    (h : Dih2k H k) :
     Dih2k (hypermap_toDart H) k := by
   obtain ⟨hcard, horb, hof, hoe, hon⟩ := h
-  have hdart : @Hypermap.darts (V3 × V3) dartDecEq3 (hypermap_toDart H) =
-      @Hypermap.darts (V3 × V3) (fun a b => instDecidableEqProd a b) H :=
+  have hdart : (hypermap_toDart H).darts = H.darts :=
     toDart_darts H
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [hdart]; exact hcard
@@ -577,7 +555,7 @@ theorem comp_of_hyp_eq_id {x : V3} {V : Set V3} {E : Set (Set V3)}
 the raw of-hyp maps (the `FAN`-part of LA3's `HYP_LEMMA`). -/
 theorem exists_hypHyp_of_fan {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) :
-    ∃ H : @Hypermap (V3 × V3) dartDecEq3,
+    ∃ H : Hypermap (V3 × V3),
       (↑H.darts : Set (V3 × V3)) = dartsOfHyp_p3 E V ∧
       (H.edgeMap : V3 × V3 → V3 × V3) = eeOfHyp_p3 x V E ∧
       (H.nodeMap : V3 × V3 → V3 × V3) = nnOfHyp_p3 x V E ∧
@@ -946,11 +924,8 @@ theorem localFan_data {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     rw [hFF, orbitMap_LA1faceMap_eq_orbitF hfan x]
   have hsub : FF ⊆ dart1OfFan V E := by
     rw [hFF]
-    -- NOTE: the projection must stay `@`-explicit here: a dot-projection on a
-    -- `hypermapOfFan`-typed term synthesizes LA3's `dartDecEq3` (§0 note).
     exact Set.Subset.trans (orbitMap_subset_of_permutesOn
-      (@Hypermap.faceMap_permutes (V3 × V3) (fun a b => instDecidableEqProd a b)
-        (hypermapOfFan 0 V E hfan)) hx) (dartsLA1 0 V E hfan).subset
+      (hypermapOfFan 0 V E hfan).faceMap_permutes hx) (dartsLA1 0 V E hfan).subset
   have hfin : FF.Finite := (finite_dart1_fan hfan).subset hsub
   refine ⟨hfan, x, hx1, hfaceOrb, hFF, hsub, hfin, ?_, ?_, ?_, ?_, ?_⟩
   · rw [← dartsLA1 0 V E hfan, Set.ncard_coe_finset]
@@ -969,19 +944,15 @@ theorem localFan_data {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     exact horb y hy2
 
 /-- `Dih2k` transports along component-function equalities between two
-`dartDecEq3` hypermaps: LA3's `dih2k_p3` rendering gives LA1's `Dih2k`
-rendering. -/
+hypermaps: LA3's `dih2k_p3` rendering gives LA1's `Dih2k` rendering. -/
 theorem Dih2k_of_dih2k_p3 {k : ℕ}
-    {H : @Hypermap (V3 × V3) (fun a b => instDecidableEqProd a b)}
-    {H2 : @Hypermap (V3 × V3) dartDecEq3}
-    (hdart : ((@Hypermap.darts (V3 × V3) (fun a b => instDecidableEqProd a b) H)) = H2.darts)
-    (hface : ((H2.faceMap : V3 × V3 → V3 × V3)) =
-      ⇑(@Hypermap.faceMap (V3 × V3) (fun a b => instDecidableEqProd a b) H))
-    (hnode : ((H2.nodeMap : V3 × V3 → V3 × V3)) =
-      ⇑(@Hypermap.nodeMap (V3 × V3) (fun a b => instDecidableEqProd a b) H))
-    (hedge : ((H2.edgeMap : V3 × V3 → V3 × V3)) =
-      ⇑(@Hypermap.edgeMap (V3 × V3) (fun a b => instDecidableEqProd a b) H))
-    (h : @Dih2k (V3 × V3) (fun a b => instDecidableEqProd a b) H k) : Dih2k H2 k := by
+    {H : Hypermap (V3 × V3)}
+    {H2 : Hypermap (V3 × V3)}
+    (hdart : H.darts = H2.darts)
+    (hface : ((H2.faceMap : V3 × V3 → V3 × V3)) = ⇑H.faceMap)
+    (hnode : ((H2.nodeMap : V3 × V3 → V3 × V3)) = ⇑H.nodeMap)
+    (hedge : ((H2.edgeMap : V3 × V3 → V3 × V3)) = ⇑H.edgeMap)
+    (h : Dih2k H k) : Dih2k H2 k := by
   obtain ⟨hcard, horb, hof, hoe, hon⟩ := h
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [← hdart]; exact hcard
@@ -999,7 +970,7 @@ theorem Dih2k_of_dih2k_p3 {k : ℕ}
 
 /-- The mirror direction: LA1's `Dih2k` rendering gives LA3's `dih2k_p3`
 rendering. -/
-theorem dih2k_p3_of_Dih2k {H H' : @Hypermap (V3 × V3) dartDecEq3} {k : ℕ}
+theorem dih2k_p3_of_Dih2k {H H' : Hypermap (V3 × V3)} {k : ℕ}
     (hdart : H.darts = H'.darts)
     (hface : ((H.faceMap : V3 × V3 → V3 × V3)) = ⇑H'.faceMap)
     (hnode : ((H.nodeMap : V3 × V3 → V3 × V3)) = ⇑H'.nodeMap)
@@ -1022,12 +993,7 @@ theorem dih2k_p3_of_Dih2k {H H' : @Hypermap (V3 × V3) dartDecEq3} {k : ℕ}
 
 /-- **MASTER (converse, no-isolated shape)**: LA3's `localFan_p3` gives
 LA1's `LocalFan` provided the isolated self-pair darts are absent
-(`dartsOfHyp_p3 E V = dart1OfFan V E`, e.g. `V = ⋃₀ E`).
-REMAINING (instance-juggling, not data gaps): all component-level bridges
-are proved below — the orbit/`dih2k` transports need the `hypermapOfFan`
-component projections (`⇑(hypermapOfFan 0 V E hfan).faceMap` etc.)
-re-expressed in `@`-explicit form to dodge the `dartDecEq3`-vs-instProd
-instance clash; the proofs are mechanical funext-congruence chains. -/
+(`dartsOfHyp_p3 E V = dart1OfFan V E`, e.g. `V = ⋃₀ E`). -/
 theorem LocalFan.of_localFan_p3 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     (h : localFan_p3 V E FF) (hno : dartsOfHyp_p3 E V = dart1OfFan V E) :
     LocalFan V E FF := by
@@ -1042,8 +1008,7 @@ theorem LocalFan.of_localFan_p3 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 ×
   have c4 := hdih.2.2.2.1
   have c5 := hdih.2.2.2.2
   -- Fun-level bridges from the abstract `localFan_p3` hypermap `H`
-  -- (`dartDecEq3`-world) to the `@`-explicit instProd-baked `hypermapOfFan`
-  -- projections: the of-hyp data passes through `ff/nn/eeOfHyp_p3`.
+  -- to the `hypermapOfFan` projections via `ff/nn/eeOfHyp_p3`.
   have hcoF : (H.faceMap : V3 × V3 → V3 × V3) =
       ⇑(@Hypermap.faceMap (V3 × V3) (fun a b => instDecidableEqProd a b)
         (hypermapOfFan 0 V E hfan)) :=
@@ -1094,9 +1059,8 @@ theorem LocalFan.of_localFan_p3 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 ×
 /-! ## REMAINING notes
 
 The §7 LA4-consumer corollaries (azimCycle_p4/ivsAzimCycle_p4/nnOfHyp_p4/
-ffOfHyp_p4 data, dih2k_p4 ↔ Dih2k, localFan_p4 ↔ LocalFan) were deferred
-pending the dartDecEq3-vs-instProd instance clash (see §0).  DISCHARGED
-(B12) in §9 below: `face_p4_eq_orbitMap`, `dih2k_p4_iff_Dih2k`,
+ffOfHyp_p4 data, dih2k_p4 ↔ Dih2k, localFan_p4 ↔ LocalFan) are discharged
+in §9 below: `face_p4_eq_orbitMap`, `dih2k_p4_iff_Dih2k`,
 `hyp_p4_of_fan`, `localFan_p4_of_LocalFan` (registry → `_p4`).  The reverse
 `localFan_p4 → LocalFan` is NOT closable from `_p4` data alone (the
 `LocalFan` 2-regular conjunct is invisible to `hyp_p4`, whose dart layer
@@ -1222,10 +1186,8 @@ theorem localFan_p3.of_LocalFan {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 ×
     · rw [hedge]; exact hofe
     · rw [hnode]; exact honn
 
-/-- LA2's `localFan_p2` and LA3's `localFan_p3` are the same proposition:
-the two encodings quantify over `Hypermap (V3 × V3)` at `dartDecEq2` resp.
-`dartDecEq3`, which both unfold to `Classical.decEq _`, so the existentials
-are definitionally equal. -/
+/-- LA2's `localFan_p2` and LA3's `localFan_p3` are definitionally the same
+proposition (`Hypermap (V3 × V3)` over the canonical `instDecidableEqProd`). -/
 theorem localFan_p2_iff_localFan_p3 {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)} :
     localFan_p2 V E FF ↔ localFan_p3 V E FF := Iff.rfl
 
@@ -1295,14 +1257,10 @@ theorem localFanEquiv_p35 :
       · exact fun h => Or.inl h
     exact LocalFan.of_localFan_p3 h3 hno
 
-/-! ## §9 `_p4`-consumer corollaries at the instProd instance (B12)
+/-! ## §9 `_p4`-consumer corollaries at the canonical `instDecidableEqProd` instance
 
-LocalAuto4 does not import LocalAuto3, so `hyp_p4`/`face_p4`/`dih2k_p4`
-and `Fan.hypermapOfFan` are all elaborated at Mathlib's
-`instDecidableEqProd` (the instance is baked into the definitions, not a
-parameter).  `Hypermap` *projections* still need `@`-explicit instance
-pinning in this file (synthesis prefers `dartDecEq3`, cf. §0); the
-`_p4`-definitions themselves are applied plainly. -/
+`LocalAuto4` elaborates `hyp_p4`/`face_p4`/`dih2k_p4` and `Fan.hypermapOfFan`
+at Mathlib's canonical `instDecidableEqProd`. -/
 
 /-- `face_p4` is the `faceMap` orbit on the dart set (HOL `face H x =
 orbit_map (face_map H) x`); the `y ∈ dart H` conjunct of `face_p4` is

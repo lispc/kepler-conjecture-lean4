@@ -542,9 +542,7 @@ W4·W1 主件（Lane AA 2026-10-23）；证明链见 §9g 头注。
 面成员取边技巧照抄
 PlanarityComponent.dartset_leads_into_is_topological_component_yfan
 （faceSet → darts = dart1OfFan → {e.1, e.2} ∈ E）。
-实例注记：本模块闭包内 dartDecEq2 抢占 Hypermap 投影的实例合成
-（§0a 陷阱），投影一律 `@`-显式钉 instProd 味（与 DARTSET_LEADS_INTO_FAN
-陈述的 PlanarityComponent 烤定味一致）。 -/
+Using the canonical `instDecidableEqProd` instance matching `DARTSET_LEADS_INTO_FAN`. -/
 theorem AFF_GT_SUBSET_CLOSURE_DARTSET_LEADS_INTO_FAN
     (x : V3) (V : Set V3) (E : Set (Set V3)) (f : Set (V3 × V3)) (e : V3 × V3)
     (hfan : FAN x V E) (hcard : ∀ z : V3, z ∈ V → 1 < (setOfEdge z V E).ncard)
@@ -620,9 +618,7 @@ theorem AFF_GT_SUBSET_CLOSURE_DARTSET_LEADS_INTO_FAN
     _ = closure (dartsetLeadsIntoFan x V E f) := by
         rw [DARTSET_LEADS_INTO_FAN hfan hcard hfan80 hf e he]
 
-/-- W4·W1 主件的 Tl 接口版：面成员改走 `hypermapOfFanTl` 的 faceSet
-（TameLp 章 `faceSetOfFan` 惯例，dartDecEq2 味）。faceSet 作为集合经
-§0b 字段级 rfl 桥对实例参数不敏感（setOfOrbits 的数据不含实例）。 -/
+/-- `hypermapOfFanTl`-indexed variant of `AFF_GT_SUBSET_CLOSURE_DARTSET_LEADS_INTO_FAN`. -/
 theorem AFF_GT_SUBSET_CLOSURE_DARTSET_LEADS_INTO_FAN_tl
     (V : Set V3) (E : Set (Set V3)) (f : Set (V3 × V3)) (e : V3 × V3)
     (hfan : FAN 0 V E) (hcard : ∀ z : V3, z ∈ V → 1 < (setOfEdge z V E).ncard)
@@ -3909,8 +3905,7 @@ SIGMA_FAN 极小性两次 + 三邻方位矛盾（w1_azim3 逐字副本）。
 （LA1:90 同形定义）；nnOfHyp_p3/azimCycle_p3 桥 ↦ nFanPair/sigmaFan 直读
 （AZIM_CYCLE_EQ_SIGMA_FAN 桥消失）；dartsOfHyp_p3 = ordPairs ⊔ selfPairs
 的 self-pair 排除分支 ↦ dart1OfFan 直读（消失）；hypermapOfFan 投影一律
-@instDecidableEqProd 标签（裸投影被 instance synthesis 重标 dartDecEq3
-而失配——本块 yk10sdarts/yk10snn 缩写承载）。 -/
+`yk10sdarts`/`yk10snn` shorthand for `hypermapOfFan` projections. -/
 
 /-- 切片（或任意）扇超映射的 dart 集，instDec 标签（= yk9/yk10 逐字拼写）。 -/
 private noncomputable def yk10sdarts (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E) :

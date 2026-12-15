@@ -26,56 +26,33 @@ open Kepler.Geom
 open Kepler.Text.Fan
 open Classical
 
-/-! ### 0a. `hypermapOfFan` 的 dartDecEq2 重标（AzimBridge.hypermap_toDart 同构；
-AzimBridge.lean:64-72 实例注记：`hypermapOfFan` 结果类型被烤定为
-`instDecidableEqProd` 实例，而 import 链带入的全局实例 `dartDecEq2`
-（LocalAuto2.lean:81）为 instance synthesis 所偏好——点投影必须发生在
-重标后的项上。重标无损（Hypermap 结构字段不含实例）。 -/
+/-! ### 0a. Fan hypermap shorthand (`hypermapOfFanTl`)
 
-/-- HOL `hypermap_of_fan (vec 0, V, E)`（fan_defs.hl/fan.hl）在本模块的
-标准形态：`hypermapOfFan` 的 dartDecEq2 重标版。本文件所有桥定理的
-`hypermap_of_fan` 均指此项；与 Assembly §2c 直接使用的裸
-`hypermapOfFan 0 V (ESTD V) hfan` 为同一超映射（仅实例标签不同）。 -/
+`hypermapOfFanTl` is a definitional shorthand for `hypermapOfFan 0 V E hfan`
+over the canonical `instDecidableEqProd` instance. -/
+
+/-- HOL `hypermap_of_fan (vec 0, V, E)` (`fan_defs.hl`/`fan.hl`), specialized
+at origin `0`. Definitionally equal to `hypermapOfFan 0 V E hfan`. -/
 noncomputable def hypermapOfFanTl (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E) :
     Hypermap (V3 × V3) :=
-  @Hypermap.mk (V3 × V3) dartDecEq2
-    (@Hypermap.darts (V3 × V3) (fun a b => instDecidableEqProd a b) (hypermapOfFan 0 V E hfan))
-    (@Hypermap.edgeMap (V3 × V3) (fun a b => instDecidableEqProd a b) (hypermapOfFan 0 V E hfan))
-    (@Hypermap.nodeMap (V3 × V3) (fun a b => instDecidableEqProd a b) (hypermapOfFan 0 V E hfan))
-    (@Hypermap.faceMap (V3 × V3) (fun a b => instDecidableEqProd a b) (hypermapOfFan 0 V E hfan))
-    (@Hypermap.edgeMap_permutes (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan))
-    (@Hypermap.nodeMap_permutes (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan))
-    (@Hypermap.faceMap_permutes (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan))
-    (@Hypermap.comp_eq_one (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan))
+  hypermapOfFan 0 V E hfan
 
-/-! ### 0b. 重标转移（AzimBridge.hypermap_toDart 同型）：`hypermapOfFanTl`
-与 `hypermapOfFan` 的结构字段逐项相同；`Planar`/`Connected`/`Simple` 等
-谓词仅经字段投影定义，但 dot 投影的实例合成在两侧分别烤定为 `dartDecEq2` /
-`instDecidableEqProd`（AzimBridge.lean:64-72 注记），故转移经显式实例
-congruence 完成。 -/
+/-! ### 0b. Field projection equalities for `hypermapOfFanTl` -/
 section RelabelCongr
 variable {V : Set V3} {E : Set (Set V3)} {hfan : FAN 0 V E}
 
-/-- 字段级 rfl 桥（AzimBridge.toDart_darts 同型）。 -/
-theorem dartsTl_eq : @Hypermap.darts (V3 × V3) dartDecEq2 (hypermapOfFanTl V E hfan) =
-    @Hypermap.darts (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := rfl
+/-- Definitional field equality for `darts`. -/
+theorem dartsTl_eq : (hypermapOfFanTl V E hfan).darts =
+    (hypermapOfFan 0 V E hfan).darts := rfl
 
-theorem edgeMapTl_eq : @Hypermap.edgeMap (V3 × V3) dartDecEq2 (hypermapOfFanTl V E hfan) =
-    @Hypermap.edgeMap (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := rfl
+theorem edgeMapTl_eq : (hypermapOfFanTl V E hfan).edgeMap =
+    (hypermapOfFan 0 V E hfan).edgeMap := rfl
 
-theorem nodeMapTl_eq : @Hypermap.nodeMap (V3 × V3) dartDecEq2 (hypermapOfFanTl V E hfan) =
-    @Hypermap.nodeMap (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := rfl
+theorem nodeMapTl_eq : (hypermapOfFanTl V E hfan).nodeMap =
+    (hypermapOfFan 0 V E hfan).nodeMap := rfl
 
-theorem faceMapTl_eq : @Hypermap.faceMap (V3 × V3) dartDecEq2 (hypermapOfFanTl V E hfan) =
-    @Hypermap.faceMap (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := rfl
+theorem faceMapTl_eq : (hypermapOfFanTl V E hfan).faceMap =
+    (hypermapOfFan 0 V E hfan).faceMap := rfl
 
 end RelabelCongr
 
@@ -237,26 +214,20 @@ theorem Simple_congr_inst
 
 end InstCongr
 
-/-- `hypermapOfFan` 上的 Simple 转 `hypermapOfFanTl`（实例 congruence）。 -/
+/-- Transfer `Simple` from `hypermapOfFan` to `hypermapOfFanTl`. -/
 theorem SimpleTl {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
-    (h : @Hypermap.Simple (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan)) :
-    @Hypermap.Simple (V3 × V3) dartDecEq2 (hypermapOfFanTl V E hfan) :=
-  (Simple_congr_inst dartsTl_eq edgeMapTl_eq nodeMapTl_eq faceMapTl_eq).mpr h
+    (h : (hypermapOfFan 0 V E hfan).Simple) :
+    (hypermapOfFanTl V E hfan).Simple := h
 
-/-- `hypermapOfFan` 上的 Planar 转 `hypermapOfFanTl`（实例 congruence）。 -/
+/-- Transfer `Planar` from `hypermapOfFan` to `hypermapOfFanTl`. -/
 theorem PlanarTl {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
-    (h : @Hypermap.Planar (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan)) :
-    @Hypermap.Planar (V3 × V3) dartDecEq2 (hypermapOfFanTl V E hfan) :=
-  (Planar_congr_inst dartsTl_eq edgeMapTl_eq nodeMapTl_eq faceMapTl_eq).mpr h
+    (h : (hypermapOfFan 0 V E hfan).Planar) :
+    (hypermapOfFanTl V E hfan).Planar := h
 
-/-- `hypermapOfFan` 上的 Connected 转 `hypermapOfFanTl`（实例 congruence）。 -/
+/-- Transfer `Connected` from `hypermapOfFan` to `hypermapOfFanTl`. -/
 theorem ConnectedTl {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
-    (h : @Hypermap.Connected (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan)) :
-    @Hypermap.Connected (V3 × V3) dartDecEq2 (hypermapOfFanTl V E hfan) :=
-  (Connected_congr_inst dartsTl_eq edgeMapTl_eq nodeMapTl_eq faceMapTl_eq).mpr h
+    (h : (hypermapOfFan 0 V E hfan).Connected) :
+    (hypermapOfFanTl V E hfan).Connected := h
 
 /-- HOL `SIMPLE_HYPERMAP_IMP_FACE_INJ`（hypermap_and_fan.hl:1823）：
 Simple 超映射中同一 node 轨道上 face 单射。HOL 证明展开 simple_hypermap
@@ -1126,13 +1097,10 @@ private theorem p6g_face_tauVEF (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V 
     rw [← hface]
     exact H.face_finite d
   refine ⟨hfin, ?_⟩
-  -- hypermapOfFan 的结果实例烤定为 instDecidableEqProd（TameLp 的合成偏好是
-  -- dartDecEq2，点投影会实例失配），凡裸 hypermapOfFan 的 faceSet 一律 @ 显式。
+  -- `hypermapOfFanTl` is definitionally equal to `hypermapOfFan 0 V E hfan`.
   have hfeq2 : (hypermapOfFanTl V E hfan).faceSet
-      = @Hypermap.faceSet (V3 × V3) (fun a b => instDecidableEqProd a b)
-          (hypermapOfFan 0 V E hfan) := rfl
-  have hfeq : f ∈ @Hypermap.faceSet (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 V E hfan) := by
+      = (hypermapOfFan 0 V E hfan).faceSet := rfl
+  have hfeq : f ∈ (hypermapOfFan 0 V E hfan).faceSet := by
     rw [← hfeq2]; exact hf0
   -- f 的元素都是 dart
   have hdartmem : ∀ y ∈ f, y ∈ dartOfFan V E := by

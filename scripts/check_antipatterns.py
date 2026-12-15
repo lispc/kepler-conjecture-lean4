@@ -70,7 +70,6 @@ GRANDFATHERED_OVER_2000_LOC: frozenset[str] = frozenset({
     "lean/Kepler/Text/Local/TameLp/Part01.lean",
     "lean/Kepler/Text/Local/TameLp/Part02.lean",
     "lean/Kepler/Text/Fan/TopologyFan.lean",
-    "lean/Kepler/Text/Capstone.lean",
     # Consolidated from Kepler/LP/Legacy/LpLitP*.lean into Kepler/LP/Tables/LitRowsP*.lean
     "lean/Kepler/LP/Tables/LitRowsP3.lean",
     "lean/Kepler/LP/Tables/LitRowsP4.lean",

@@ -95,9 +95,11 @@ open Kepler.Geom Kepler.Text.Fan Set Classical
 
 /-! ## Local instances and plain-function orbit (`orbit_map`) -/
 
-/-- Darts are `V3 × V3` (HOL `real^3#real^3`); classical decidability for
-`Hypermap (V3 × V3)`. -/
-noncomputable instance dartDecEq3 : DecidableEq (V3 × V3) := Classical.decEq _
+/-- Compatibility alias for the canonical `DecidableEq (V3 × V3)` instance
+(`instDecidableEqProd` under `open Classical`), lowered to priority 0 so
+typeclass synthesis always resolves to `instDecidableEqProd` without clashing. -/
+noncomputable instance (priority := 0) dartDecEq3 : DecidableEq (V3 × V3) :=
+  fun a b => instDecidableEqProd a b
 
 /-- HOL `orbit_map f x` (hypermap.hl:49) on a plain function; the
 `Equiv.Perm` version is `Kepler.Text.orbitMap`. NEEDS: merge with the
