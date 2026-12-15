@@ -5,6 +5,7 @@
 import Kepler.Geom.Aff
 import Kepler.Text.PackingAuto2
 import Kepler.Text.IneqClosureDefs  -- W3a：etaY/etaX 真体（upsX 经 SphereKit 传递可见；无环已核）
+import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 
 set_option maxHeartbeats 800000
 

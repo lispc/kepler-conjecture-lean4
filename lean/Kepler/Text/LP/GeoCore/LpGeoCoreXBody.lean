@@ -1,8 +1,8 @@
 /-
   Kepler.Text.LP.GeoCore.LpGeoCoreXBody — Phase H1a assembly of the
-  unconditional `LpGeoCoreR2` body AND the 222/226 `LpGeoCoreX` body
-  (lane `hlp-h1a-g8-geocorex-w1`, 2026-12-10; PURE ADDITION, zero edits to
-  frozen files).
+  unconditional `LpGeoCoreR2` body (lane `hlp-h1a-g8-geocorex-w1`,
+  2026-12-10; dead §3 `ModelSatX` bundle retired post-`b20fd0369` R2
+  104-cut pruning).
 
   ## Summary of results
 
@@ -14,27 +14,12 @@
   2. **100% UNCONDITIONAL closure of `ModelSatR2`**:
      `modelSatR2_of_ctx` closes the entire R2 geometric core at `ctx.P` from
      ONLY `(hlpineq, hmain)`.
-  3. **222 / 226 UNCONDITIONAL closure of `ModelSatX` + exact 4-family
-     DEF-FIX diagnosis**:
-     `modelSatX_222_of_ctx` unconditionally closes ALL 222 non-buggy `FamX`
-     constructors of `ModelSatX` (all 116 M1 arms incl. `ineq119`/`ineq120`,
-     `.main`, all 99 `dart3`/`dart3Big` M2 arms from `LpModelSatXM2d3`, all
-     5 `.splitRow` arms, and `.perimZ` via `Box4PerimZ.lo1 = 3 > 2.52`).
-     The ONLY 4 remaining arms (`ineq73`, `ineq74`, `ineq104`, `ineq105`) are
-     genuinely unprovable on standard fans under the frozen `LpModelSatX.lean:350-353`
-     because `shapeOf` omitted their non-`LpVarX` diagonal guard `y4'_fan ≥ √8`
-     / `≥ 3` (contradicting `LpModelSatX.lean`'s own header `:25-35` and
-     `shapeOf` docstring `:310-312`, and HOL `lp_ineqs_proofs2.vhl:837,882,927,983`).
-     `modelSatX_of_ctx_of_split4` pins those exact 4
-     residual hypotheses via `LpModelSatXM2split`.
 
   Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Text.LP.GeoCore.LpGeoG8Box
 import Kepler.Text.LP.GeoCore.LpGeoCoreR2G
 import Kepler.Text.LP.GeoCore.LpGeoD1Assembly
-import Kepler.Text.LP.GeoCore.LpModelSatXM2d3
-import Kepler.Text.LP.GeoCore.LpModelSatXM2split
 
 set_option maxHeartbeats 4000000
 
@@ -153,225 +138,9 @@ theorem dartStd4Box_of_modelSatX {g : GraphData} {P : LpPointX}
     dartStd4Box g P i :=
   G8Box.dartStd4Box_of_modelSatR2 hM.toModelSatR2 hi
 
-/-! ## §3 222 / 226 Unconditional closure of `ModelSatX` + exact 4-family residual -/
-
-/-- The 4 split-only families whose `shapeOf` arm in `LpModelSatX.lean:350-353`
-omits the non-`LpVarX` diagonal guard `y4'_fan ≥ √8` / `≥ 3` (contradicting
-`LpModelSatX.lean:25-35, 310-312` and HOL `lp_ineqs_proofs2.vhl:837,882,927,983`). -/
-def isSplit4ResidualFam (f : FamX) : Bool :=
-  match f with
-  | .ineq73 | .ineq74 | .ineq104 | .ineq105 => true
-  | _ => false
-
-/-- **222 / 226 Unconditional closure of `ModelSatX`**: every `FamX` family
-outside the 4 buggy split-only arms (`ineq73`, `ineq74`, `ineq104`, `ineq105`)
-holds unconditionally at `ctx.P` on any standard contravening fan. -/
-theorem modelSatX_222_of_ctx (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
-    (hc : Kepler.Assembly.Contravening ctx.V)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
-    ∀ f : FamX, isSplit4ResidualFam f = false →
-      ∀ i ∈ famIndicesX ctx.gdata f,
-        famGuardX ctx.gdata true f ctx.P i →
-        mSatRX ctx.P (modelOfReal ctx.gdata f i) := by
-  intro f hnot4 i hi hg
-  by_cases harm : isM1TrueGuardArm f = true
-  · rw [famGuardX_eq_famGuard2_of_arm harm] at hg
-    exact modelSatR2_of_ctx ctx hE hc hlpineq hmain f i hi hg
-  · have hfalse : isM1TrueGuardArm f = false := by
-      cases hb : isM1TrueGuardArm f with
-      | false => rfl
-      | true => exact absurd hb harm
-    unfold famGuardX at hg
-    rw [if_neg harm] at hg
-    unfold guardOfShape at hg
-    have htau3 : ∀ {j : Nat}, j ∈ dartKIdx ctx.gdata 3 →
-        0 ≤ tauVEF_p2 ctx.V ctx.E
-          ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 3 j))) := by
-      intro j hj
-      have hd3 := ctx.g_dk_mem_dartsK hj
-      rcases ctx with ⟨V, E, hfan, L, hL, hnodes, g, h, hlpfan, hgBij, hcomm, hbijH, hgdec, hiff⟩
-      dsimp only at hE hd3 ⊢; subst hE
-      exact ineq_tau3_tauVEF_std V hlpfan hmain.2.1 _ hd3
-    cases f with
-    | inl f0 =>
-      rw [isM1TrueGuardArm_inl] at hfalse; exact absurd hfalse (by decide)
-    | main => cases hi
-    | crossdiag | yapex_sup_flat | tau5h | tauB4h | ineq118 =>
-      dsimp only [shapeOf] at hg; exact hg
-    | perimZ =>
-      exfalso
-      dsimp only [shapeOf, Dart4BoxSat, Box4PerimZ, LpGeoCtx.P, lpGeoPoint] at hg
-      have hd1 := ctx.g_mem_dart1 (ctx.dk_mem_darts hi)
-      have hy1hi := y1_hi ctx.hfan ctx.hlpfan.2.2.2.1 hd1
-      have hh0 : (2 : ℝ) * h0 = 2.52 := by show (2 : ℝ) * 1.26 = 2.52; norm_num
-      linarith [hg.2.1.1]
-    | ineq73 | ineq74 | ineq104 | ineq105 =>
-      simp [isSplit4ResidualFam] at hnot4
-    | ineq0 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq0_guarded ctx hE hlpineq hi hg.2
-    | ineq1 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq1_guarded ctx hE hlpineq hi hg.2
-    | ineq2 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq2_guarded ctx hE hlpineq hi hg.2
-    | ineq3 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq3_guarded ctx hE hlpineq hi hg.2
-    | ineq4 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq4_guarded ctx hE hlpineq hi hg.2
-    | ineq5 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq5_guarded ctx hE hlpineq hi hg.2
-    | ineq6 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq6_guarded ctx hE hlpineq hi hg.2
-    | ineq7 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq7_guarded ctx hE hlpineq hi hg.2
-    | ineq8 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq8_guarded ctx hE hlpineq hi hg.2
-    | ineq9 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq9_guarded ctx hE hlpineq hi hg.2
-    | ineq10 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq10_guarded ctx hE hlpineq hi hg.2
-    | ineq11 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq11_guarded ctx hE hlpineq hi hg.2
-    | ineq12 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq12_guarded ctx hE hlpineq hi hg.2
-    | ineq13 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq13_guarded ctx hE hlpineq hi hg.2
-    | ineq14 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq14_guarded ctx hE hlpineq hi hg.2
-    | ineq15 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq15_guarded ctx hE hlpineq hi hg.2
-    | ineq16 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq16_guarded ctx hE hlpineq hi hg.2
-    | ineq17 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq17_guarded ctx hE hlpineq hi hg.2
-    | ineq18 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq18_guarded ctx hE hlpineq hi hg.2
-    | ineq19 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq19_guarded ctx hE hlpineq hi hg.2
-    | ineq20 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq20_guarded ctx hE hlpineq hi hg.2
-    | ineq21 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq21_guarded ctx hE hlpineq hi hg.2
-    | ineq22 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq22_guarded ctx hE hlpineq hi hg.2
-    | ineq23 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq23_guarded ctx hE hlpineq hi hg.2
-    | ineq24 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq24_guarded ctx hE hlpineq hi hg.2
-    | ineq25 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq25_guarded ctx hE hlpineq hi hg.2
-    | ineq26 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq26_guarded ctx hE hlpineq hi hg.2
-    | ineq27 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq27_guarded ctx hE hlpineq hi hg.2
-    | ineq28 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq28_guarded ctx hE hlpineq hi hg.2
-    | ineq29 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq29_guarded ctx hE hlpineq hi hg.2
-    | ineq30 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq30_guarded ctx hE hlpineq hi hg.2
-    | ineq31 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq31_guarded ctx hE hlpineq hi hg.2
-    | ineq32 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq32_guarded ctx hE hlpineq hi hg.2
-    | ineq33 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq33_guarded ctx hE hlpineq hi hg.2
-    | ineq34 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq34_guarded ctx hE hlpineq hi hg.2
-    | ineq35 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq35_guarded ctx hE hlpineq hi hg.2
-    | ineq36 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq36_guarded ctx hE hlpineq hi hg.2
-    | ineq37 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq37_guarded ctx hE hlpineq hi hg.2
-    | ineq38 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq38_guarded ctx hE hlpineq hi hg.2
-    | ineq39 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq39_guarded ctx hE hlpineq hi hg.2
-    | ineq40 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq40_guarded ctx hE hlpineq hi hg.2
-    | ineq41 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq41_guarded ctx hE hlpineq hi hg.2
-    | ineq42 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq42_guarded ctx hE hlpineq hi hg.2
-    | ineq43 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq43_guarded ctx hE hlpineq hi hg.2
-    | ineq44 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq44_guarded ctx hE hlpineq hi hg.2
-    | ineq45 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq45_guarded ctx hE hlpineq hi hg.2
-    | ineq46 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq46_guarded ctx hE hlpineq hi hg.2
-    | ineq47 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq47_guarded ctx hE hlpineq hi hg.2
-    | ineq48 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq48_guarded ctx hE hlpineq hi hg.2
-    | ineq49 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq49_guarded ctx hE hlpineq hi hg.2
-    | ineq50 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq50_guarded ctx hE hlpineq hi hg.2
-    | ineq51 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq51_guarded ctx hE hlpineq hi hg.2
-    | ineq52 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq52_guarded ctx hE hlpineq hi hg.2
-    | ineq53 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq53_guarded ctx hE hlpineq hi hg.2
-    | ineq54 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq54_guarded ctx hE hlpineq hi hg.2
-    | ineq55 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq55_guarded ctx hE hlpineq hi hg.2
-    | ineq56 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq56_guarded ctx hE hlpineq hi hg.2
-    | ineq57 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq57_guarded ctx hE hlpineq hi hg.2
-    | ineq58 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq58_guarded ctx hE hlpineq hi hg.2
-    | ineq59 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq59_guarded ctx hE hlpineq hi hg.2
-    | ineq60 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq60_guarded ctx hE hlpineq hi hg.2
-    | ineq61 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq61_guarded ctx hE hlpineq hi hg.2
-    | ineq62 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq62_guarded ctx hE hlpineq hi hg.2
-    | ineq63 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq63_guarded ctx hE hlpineq hi hg.2
-    | ineq64 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq64_guarded ctx hE hlpineq hi hg.2
-    | ineq65 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq65_guarded ctx hE hlpineq hi hg.2
-    | ineq66 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq66_guarded ctx hE hlpineq hi hg.2
-    | ineq67 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq67_guarded ctx hE hlpineq hi hg.2
-    | ineq68 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq68_guarded ctx hE hlpineq hi hg.2 (htau3 hi)
-    | ineq69 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq69_guarded ctx hE hlpineq hi hg.2
-    | ineq70 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq70_guarded ctx hE hlpineq hi hg.2
-    | ineq75 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq75_guarded ctx hE hlpineq hi hg.2
-    | ineq76 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq76_guarded ctx hE hlpineq hi hg.2
-    | ineq77 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq77_guarded ctx hE hlpineq hi hg.2.1 hg.2.2
-    | ineq78 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq78_guarded ctx hE hlpineq hi hg.2 (htau3 hi)
-    | ineq79 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq79_guarded ctx hE hlpineq hi hg.2 (htau3 hi)
-    | ineq80 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq80_guarded ctx hE hlpineq hi hg.2
-    | ineq81 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq81_guarded ctx hE hlpineq hi hg.2
-    | ineq82 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq82_guarded ctx hE hlpineq hi hg.2
-    | ineq83 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq83_guarded ctx hE hlpineq hi hg.2
-    | ineq84 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq84_guarded ctx hE hlpineq hi hg.2
-    | ineq85 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq85_guarded ctx hE hlpineq hi hg.2 (htau3 hi)
-    | ineq86 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq86_guarded ctx hE hlpineq hi hg.2 (htau3 hi)
-    | ineq88 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq88_guarded ctx hE hlpineq hi hg.2 (htau3 hi)
-    | ineq89 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq89_guarded ctx hE hlpineq hi hg.2.1 hg.2.2
-    | ineq90 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq90_guarded ctx hE hlpineq hi hg.2.1 (htau3 hi) hg.2.2
-    | ineq91 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq91_guarded ctx hE hlpineq hi hg.2
-    | ineq92 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq92_guarded ctx hE hlpineq hi hg.2 (htau3 hi)
-    | ineq93 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq93_guarded ctx hE hlpineq hi hg.2 (htau3 hi)
-    | ineq94 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq94_guarded ctx hE hlpineq hi hg.2
-    | ineq95 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq95_guarded ctx hE hlpineq hi hg.2
-    | ineq96 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq96_guarded ctx hE hlpineq hi hg.2 (htau3 hi)
-    | ineq97 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq97_guarded ctx hE hlpineq hi hg.2
-    | ineq98 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq98_guarded ctx hE hlpineq hi hg.2
-    | ineq99 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq99_guarded ctx hE hlpineq hi hg.2
-    | ineq100 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq100_guarded ctx hE hlpineq hi hg.2
-    | ineq101 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq101_guarded ctx hE hlpineq hi hg.2
-    | ineq102 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq102_guarded ctx hE hlpineq hi hg.2 (htau3 hi)
-    | ineq103 => dsimp only [shapeOf] at hg; exact M2D3.mSatRX_ineq103_guarded ctx hE hlpineq hi hg.2 (htau3 hi)
-    | _ =>
-      simp [isM1TrueGuardArm, isClosedRootFam97, isUncondHeadFam, isStdExactHeadFam,
-        isUncondOrbitFam, isTauSumFam, isStdNonlin14] at hfalse
-
-/-- Exact 4-family split-diagonal residual hypothesis for the frozen
-`LpModelSatX.lean:350-353` definition (vanishes completely once a 4-line
-DEF-FIX aligns `shapeOf` on `ineq73/74/104/105` with `.splitRow`). -/
-def Split4DiagHyp (ctx : LpGeoCtx) : Prop :=
-  (∀ i ∈ famIndicesX ctx.gdata .ineq73,
-    Dart4BoxSat ctx.gdata ctx.P i Box4Apexff4 →
-    y4pFan ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)) = sqrt8) ∧
-  (∀ i ∈ famIndicesX ctx.gdata .ineq74,
-    Dart4BoxSat ctx.gdata ctx.P i Box4Apexf4 →
-    y4pFan ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)) = sqrt8) ∧
-  (∀ i ∈ famIndicesX ctx.gdata .ineq104,
-    Dart4BoxSat ctx.gdata ctx.P i Box4Dart4Diag3 →
-    y4pFan ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)) = 3) ∧
-  (∀ i ∈ famIndicesX ctx.gdata .ineq105,
-    DartBoxSat ctx.gdata ctx.P i BoxDDartY →
-    y4pFan ctx.V ctx.E (ctx.g (dr ctx.gdata i)) = sqrt8)
-
-/-- Full `ModelSatX` at `ctx.P` conditional ONLY on `Split4DiagHyp ctx`. -/
-theorem modelSatX_of_ctx_of_split4 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
-    (hc : Kepler.Assembly.Contravening ctx.V)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate)
-    (hsplit4 : Split4DiagHyp ctx) :
-    ModelX.ModelSatX ctx.gdata ctx.P := by
-  intro f i hi hg
-  by_cases h73 : f = .ineq73
-  · subst h73
-    unfold famGuardX at hg
-    rw [if_neg (by decide)] at hg
-    dsimp only [guardOfShape, shapeOf] at hg
-    exact M2Split.mSatRX_ineq73_guarded ctx hE hlpineq hi hg.2 (hsplit4.1 i hi hg.2)
-  · by_cases h74 : f = .ineq74
-    · subst h74
-      unfold famGuardX at hg
-      rw [if_neg (by decide)] at hg
-      dsimp only [guardOfShape, shapeOf] at hg
-      exact M2Split.mSatRX_ineq74_guarded ctx hE hlpineq hi hg.2 (hsplit4.2.1 i hi hg.2)
-    · by_cases h104 : f = .ineq104
-      · subst h104
-        unfold famGuardX at hg
-        rw [if_neg (by decide)] at hg
-        dsimp only [guardOfShape, shapeOf] at hg
-        exact M2Split.mSatRX_ineq104_guarded ctx hE hlpineq hi hg.2 (hsplit4.2.2.1 i hi hg.2)
-      · by_cases h105 : f = .ineq105
-        · subst h105
-          unfold famGuardX at hg
-          rw [if_neg (by decide)] at hg
-          dsimp only [guardOfShape, shapeOf] at hg
-          exact M2Split.mSatRX_ineq105_guarded ctx hE hlpineq hi hg.2 (hsplit4.2.2.2 i hi hg.2)
-        · refine modelSatX_222_of_ctx ctx hE hc hlpineq hmain f ?_ i hi hg
-          unfold isSplit4ResidualFam
-          split
-          · exact absurd rfl h73
-          · exact absurd rfl h74
-          · exact absurd rfl h104
-          · exact absurd rfl h105
-          · rfl
-
 #print axioms mSatRX_ineq119_uncond
 #print axioms mSatRX_ineq120_uncond
 #print axioms modelSatR2_of_ctx
 #print axioms dartStd4Box_of_modelSatX
-#print axioms modelSatX_222_of_ctx
-#print axioms modelSatX_of_ctx_of_split4
 
 end Kepler.Text.LP.GeoCore.GeoCoreXBody

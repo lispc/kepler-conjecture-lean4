@@ -168,13 +168,13 @@ theorem rho_rho_fun (y : ℝ) : rhoFun y = rho y := by
 
 /-- HOL `cstab` (appendix.hl:78) — canonical copy (LocalAnchors carries the
 bridge alias `cstabAnchor`). -/
-def cstab : ℝ := 3.01
+noncomputable def cstab : ℝ := 3.01
 
 /-- HOL `tgt` (appendix.hl:106). -/
-def tgt : ℝ := 1.541
+noncomputable def tgt : ℝ := 1.541
 
 /-- HOL `d_tame` (appendix.hl:108). -/
-def dTame (n : ℕ) : ℝ :=
+noncomputable def dTame (n : ℕ) : ℝ :=
   if n = 3 then 0 else
     if n = 4 then 0.206 else
       if n = 5 then 0.4819 else
@@ -844,7 +844,7 @@ noncomputable def delta4SquaredX_t11 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   deltaX4 x1 x2 x3 x4 x5 x6 ^ 2
 
 /-- HOL `tame_table_d` (sphere.hl:803-805). -/
-def tameTableD_t11 (r s : ℕ) : ℝ :=
+noncomputable def tameTableD_t11 (r s : ℕ) : ℝ :=
   if r + 2 * s > 3 then
     0.103 * (2 - (s : ℝ)) + 0.2759 * ((r : ℝ) + 2 * (s : ℝ) - 4)
   else 0

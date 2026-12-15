@@ -9,6 +9,7 @@ import Kepler.Text.PackingAuto3
 import Kepler.Text.PackingAuto15
 import Kepler.Text.IneqClosureDefs
 import Kepler.Geom.LuneVolume
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
 set_option maxHeartbeats 2000000
 

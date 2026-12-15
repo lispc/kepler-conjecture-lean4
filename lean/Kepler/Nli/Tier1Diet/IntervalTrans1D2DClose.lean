@@ -16,6 +16,7 @@ import Kepler.Nli.Tier1Diet.BernPolyHelpersSound
 import Kepler.Text.PackingAuto21
 import Kepler.Text.PackingAuto22
 import Kepler.Nli.Core.Monotone
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

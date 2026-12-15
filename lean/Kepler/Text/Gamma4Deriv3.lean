@@ -188,7 +188,7 @@ theorem g4d_deltaY_p516243 (y1 y2 y3 y4 y5 y6 : ℝ) :
 /-! ## Elementary composition helpers -/
 
 /-- Derivative of a quadratic in the `a*(q*q) + (b*q+c)` normal form. -/
-private theorem hasDerivAt_quad (a b c x : ℝ) :
+private theorem g4d3_hasDerivAt_quad (a b c x : ℝ) :
     HasDerivAt (fun q : ℝ => a * (q * q) + (b * q + c)) (a * (x + x) + b) x := by
   have h1 : HasDerivAt (fun q : ℝ => q * q) (x + x) x := by
     exact HasDerivAt.congr_deriv
@@ -200,7 +200,7 @@ private theorem hasDerivAt_quad (a b c x : ℝ) :
 /-- `∂deltaX/∂x1` (the w2 kit keeps this one private). -/
 theorem g4d3_hasDerivAt_deltaX_x1 (x1 x2 x3 x4 x5 x6 : ℝ) :
     HasDerivAt (fun t => deltaX t x2 x3 x4 x5 x6) (g4dDX1 x1 x2 x3 x4 x5 x6) x1 := by
-  have h := hasDerivAt_quad (-x4)
+  have h := g4d3_hasDerivAt_quad (-x4)
     (x4 * (x2 + x3 - x4 + x5 + x6) + x2 * x5 + x3 * x6 - x3 * x5 - x2 * x6)
     (x2 * x5 * (-x2 + x3 + x4 - x5 + x6) + x3 * x6 * (x2 - x3 + x4 + x5 - x6)
       - x2 * x3 * x4 - x4 * x5 * x6) x1
@@ -214,7 +214,7 @@ theorem g4d3_hasDerivAt_deltaX_x1 (x1 x2 x3 x4 x5 x6 : ℝ) :
 
 /-- `t ↦ t*t`. -/
 theorem g4d_hasDerivAt_sq (x : ℝ) : HasDerivAt (fun t : ℝ => t * t) (2 * x) x := by
-  have h := hasDerivAt_quad 1 0 0 x
+  have h := g4d3_hasDerivAt_quad 1 0 0 x
   have he : (fun t : ℝ => t * t) = fun q : ℝ => 1 * (q * q) + (0 * q + 0) := by
     funext q; ring
   rw [he]

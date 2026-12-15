@@ -43,6 +43,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.CharZero.Defs
 import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Analysis.Convex.Basic
+import Mathlib.Analysis.Convex.Join
 import Mathlib.Analysis.InnerProductSpace.Orthogonal
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.Normed.Group.Real
@@ -55,6 +56,7 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Defs
 import Mathlib.Data.Finset.NAry
 import Mathlib.Data.Fintype.Card
+import Mathlib.Data.List.GetD
 import Mathlib.Data.Nat.Cast.Order.Basic
 import Mathlib.Data.Nat.Init
 import Mathlib.Data.Real.Basic
@@ -64,13 +66,16 @@ import Mathlib.Data.Set.Insert
 import Mathlib.Data.Set.Lattice
 import Mathlib.Data.Set.Operations
 import Mathlib.Data.SetLike.Basic
+import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Logic.Equiv.Set
+import Mathlib.Order.CompletePartialOrder
 import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Order.SetNotation
 import Mathlib.SetTheory.Cardinal.Finite
@@ -2092,15 +2097,6 @@ theorem UNIQUE_SOLUTION_AFFINE_INDEPENDENT (S : Set V3) (b : V3 → ℝ)
     have hfin := hquniq (p' -ᵥ s0) ⟨hq'mem, hq'cb⟩
     rw [vsub_eq_sub, sub_eq_iff_eq_add] at hfin
     rw [hfin, add_comm]
-
-/-- Rogers.hl:3732 `QXSKIIT`: unique interpolation on the affine hull. -/
-theorem QXSKIIT {A : Type} (vf : A → V3) (b : A → ℝ)
-    (h1 : (vf '' (Set.univ : Set A)).Finite)
-    (h2 : ¬affineDependent (vf '' (Set.univ : Set A)))
-    (h3 : ∀ i j : A, vf i = vf j → b i = b j) :
-    ∃! p : V3, p ∈ (affineSpan ℝ (vf '' (Set.univ : Set A)) : Set V3) ∧
-      ∀ i j : A, p ⬝ᵥ (vf i - vf j) = b i - b j :=
-  QXSKIIT_concl vf b h1 h2 h3
 
 /-- Rogers.hl:3802 `CIRCUMCENTER_lemma`. -/
 theorem CIRCUMCENTER_lemma (S : Set V3) (h1 : S ≠ ∅) (h2 : ¬affineDependent S) :

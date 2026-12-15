@@ -9,6 +9,7 @@ import Kepler.Text.PackingJGXZYGW
 import Kepler.Statement
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.Ring.Hom.Defs
+import Mathlib.Analysis.Convex.Join
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Analysis.Normed.Lp.WithLp
 import Mathlib.Analysis.Normed.Module.Basic
@@ -31,11 +32,14 @@ import Mathlib.Data.Set.Insert
 import Mathlib.Data.Set.Lattice
 import Mathlib.Data.Set.Operations
 import Mathlib.Data.SetLike.Basic
+import Mathlib.Geometry.Euclidean.Circumcenter
 import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Logic.Equiv.Defs
 import Mathlib.Order.BooleanAlgebra.Set
+import Mathlib.Order.CompletePartialOrder
 import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Order.SetNotation
 import Mathlib.SetTheory.Cardinal.Finite

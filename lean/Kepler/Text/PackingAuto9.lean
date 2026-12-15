@@ -62,6 +62,7 @@ import Kepler.Text.PackingAuto7
 import Kepler.Text.PackingAuto8
 import Kepler.Text.Polytope
 import Mathlib.Analysis.Convex.Basic
+import Mathlib.Analysis.InnerProductSpace.Convex
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.EquivFin
@@ -119,7 +120,9 @@ theorem EMNWUUS1 (V : Set V3) (ul : List V3) (_hs : saturated V) (_hP : Packing 
   by_cases hlt : hl ul < Real.sqrt 2
   · rw [if_pos hlt]
     refine iff_of_true hlt ?_
-    have hmem : hdV ul ∈ setOfList ul := BARV_IMP_HD_IN_SET_OF_LIST V 3 ul _hbar
+    have hmem : hdV ul ∈ setOfList ul := by
+      obtain ⟨u0, u1, u2, u3, hul4⟩ := BARV_3_EXPLICIT V ul _hbar
+      rw [hul4]; simp [hdV, setOfList]
     intro hcon
     have h2 : hdV ul ∈ (∅ : Set V3) := by
       rw [← hcon]

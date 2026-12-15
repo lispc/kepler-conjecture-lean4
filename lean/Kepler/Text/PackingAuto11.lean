@@ -75,6 +75,7 @@ import Kepler.Text.PackingAuto7
 import Kepler.Text.PackingAuto8
 import Kepler.Text.Polytope
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Analysis.InnerProductSpace.Convex
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Analysis.Real.Sqrt
@@ -841,16 +842,139 @@ private theorem p11_hull_pair (a b : V3) :
     exact hconv (subset_convexHull ℝ _ (by simp)) (subset_convexHull ℝ _ (by simp))
       hu hw huw
 
-/-- GIANT (marchal2.hl:2516 `MXI_EXPLICIT`): under the `mcell3` regime the
+private theorem p11_segment_inter_cball (x : V3) (r : ℝ) (a b : V3)
+    (h1 : dist x a ≤ r) (h2 : r ≤ dist x b) :
+    ∃ c : V3, c ∈ segment ℝ a b ∧ dist x c = r := by
+  have hcont : ContinuousOn (fun t : ℝ => dist x (AffineMap.lineMap a b t))
+      (uIcc (0:ℝ) 1) :=
+    (Continuous.dist continuous_const AffineMap.lineMap_continuous).continuousOn
+  have h0 : dist x (AffineMap.lineMap a b (0:ℝ)) = dist x a := by
+    simp [AffineMap.lineMap_apply]
+  have h1v : dist x (AffineMap.lineMap a b (1:ℝ)) = dist x b := by
+    simp [AffineMap.lineMap_apply]
+  have key : r ∈ uIcc (dist x (AffineMap.lineMap a b (0:ℝ)))
+      (dist x (AffineMap.lineMap a b (1:ℝ))) := by
+    rw [h0, h1v]
+    exact mem_uIcc_of_le h1 h2
+  obtain ⟨t, ht, hval⟩ := intermediate_value_uIcc hcont key
+  have hI : t ∈ Icc (0:ℝ) 1 := by
+    rwa [Set.uIcc_of_le (by norm_num : (0:ℝ) ≤ 1)] at ht
+  exact ⟨AffineMap.lineMap a b t, lineMap_mem_segment ℝ a b hI, hval⟩
+
+private theorem p11_affDim_eq_zero (S : Set V3) (h : affDim S = 0) :
+    ∃ a : V3, S = {a} := by
+  have hne : S ≠ ∅ := by
+    intro he
+    rw [he, affDim_empty] at h
+    norm_num at h
+  obtain ⟨a, ha⟩ := Set.nonempty_iff_ne_empty.mpr hne
+  refine ⟨a, ?_⟩
+  have hd : affDim S = ((Module.finrank ℝ (vectorSpan ℝ S) : ℕ) : ℤ) := if_neg hne
+  have hfr : (Module.finrank ℝ (vectorSpan ℝ S) : ℕ) = 0 := by omega
+  have hbot : vectorSpan ℝ S = ⊥ := (Submodule.finrank_eq_zero).mp hfr
+  ext b
+  simp only [Set.mem_singleton_iff]
+  constructor
+  · intro hb
+    have hdir : (b - a : V3) ∈ vectorSpan ℝ S := by
+      rw [vectorSpan_def]
+      exact Submodule.subset_span (Set.mem_vsub.2 ⟨b, hb, a, ha, rfl⟩)
+    rw [hbot] at hdir
+    have h0 : (b - a : V3) = 0 := Submodule.mem_bot ℝ |>.mp hdir
+    exact sub_eq_zero.mp h0
+  · intro hb
+    rw [hb]
+    exact ha
+
+private theorem p11_aff_indep_barv (V : Set V3) (ul : List V3)
+    (_hp : Packing V) (_hs : saturated V) (_hb : barV V 3 ul) :
+    ¬affineDependent (setOfList ul) := by
+  have hE : (setOfList ul : Set V3) = (ul.toFinset : Set V3) := by ext x; simp [setOfList]
+  have hfin : (setOfList ul).Finite := by rw [hE]; exact ul.toFinset.finite_toSet
+  have hcard : ((Nat.card (setOfList ul) : ℕ) : ℤ) ≤ 4 := by
+    have h2 : Nat.card (setOfList ul) = ul.toFinset.card := by
+      rw [hE, Nat.card_coe_set_eq, ncard_coe_finset]
+    have h3 : ul.toFinset.card ≤ ul.length := List.toFinset_card_le ul
+    have h4 : ul.length = 4 := _hb.1
+    omega
+  have hdim : affDim (setOfList ul) = 3 := MHFTTZN1 V ul 3 _hp _hb
+  exact p6_affdep_of_dim (setOfList ul) hfin (by omega)
+
+private theorem p11_voronoi_list_3_singleton (V : Set V3) (ul : List V3)
+    (_hp : Packing V) (_hs : saturated V) (_hb : barV V 3 ul) :
+    ∃ a, voronoiList V ul = {a} ∧ a = circumcenter (setOfList ul) ∧
+      hl ul = dist (hdV ul) a := by
+  obtain ⟨u0, u1, u2, u3, hul⟩ := BARV_3_EXPLICIT V ul _hb
+  subst hul
+  have hinit : initialSublist [u0, u1, u2, u3] [u0, u1, u2, u3] :=
+    ⟨[], (List.append_nil _).symm⟩
+  have hvn : voronoiNondg V [u0, u1, u2, u3] := _hb.2 [u0, u1, u2, u3] ⟨hinit, by simp⟩
+  have hsubV : setOfList [u0, u1, u2, u3] ⊆ V := hvn.2.1
+  have hd0 : affDim (voronoiList V [u0, u1, u2, u3])
+      + ((([u0, u1, u2, u3] : List V3).length : ℕ) : ℤ) = 4 := hvn.2.2
+  have hdim0 : affDim (voronoiList V [u0, u1, u2, u3]) = 0 := by norm_num at hd0; omega
+  obtain ⟨a, ha⟩ := p11_affDim_eq_zero _ hdim0
+  have hamem : a ∈ voronoiList V [u0, u1, u2, u3] := ha ▸ rfl
+  have hcell : ∀ u ∈ setOfList [u0, u1, u2, u3], ∀ w ∈ V, dist a u ≤ dist a w := by
+    intro u hu w hw
+    have h1 : a ∈ ⋂₀ {voronoiClosed V v | v ∈ setOfList [u0, u1, u2, u3]} := by
+      rw [voronoiList, voronoiSet] at hamem
+      exact hamem
+    rw [Set.mem_sInter] at h1
+    exact h1 (voronoiClosed V u) ⟨u, hu, rfl⟩ w hw
+  have hu0 : u0 ∈ setOfList [u0, u1, u2, u3] := by simp [setOfList]
+  have hcell' : ∀ u ∈ setOfList [u0, u1, u2, u3], dist a u = dist a u0 := by
+    intro u hu
+    exact le_antisymm (hcell u hu u0 (hsubV hu0)) (hcell u0 hu0 u (hsubV hu))
+  have hdep : ¬affineDependent (setOfList [u0, u1, u2, u3]) :=
+    p11_aff_indep_barv V [u0, u1, u2, u3] _hp _hs _hb
+  have hSne : (setOfList [u0, u1, u2, u3]).Nonempty := ⟨u0, hu0⟩
+  have hne : setOfList [u0, u1, u2, u3] ≠ ∅ := Set.nonempty_iff_ne_empty.mp hSne
+  have hdim3 : affDim (setOfList [u0, u1, u2, u3]) = 3 :=
+    MHFTTZN1 V [u0, u1, u2, u3] 3 _hp _hb
+  have hfr3 : Module.finrank ℝ (vectorSpan ℝ (setOfList [u0, u1, u2, u3]))
+      = Module.finrank ℝ V3 := by
+    have hkey : affDim (setOfList [u0, u1, u2, u3])
+        = ((Module.finrank ℝ (vectorSpan ℝ (setOfList [u0, u1, u2, u3])) : ℕ) : ℤ) := if_neg hne
+    rw [hdim3] at hkey
+    rw [finrank_euclideanSpace_fin]
+    omega
+  have hdir : vectorSpan ℝ (setOfList [u0, u1, u2, u3]) = ⊤ :=
+    Submodule.eq_top_of_finrank_eq hfr3
+  have hspanmem : ∀ p : V3, p ∈ (affineSpan ℝ (setOfList [u0, u1, u2, u3]) : Set V3) := by
+    intro p
+    have hq : u0 ∈ (affineSpan ℝ (setOfList [u0, u1, u2, u3]) : Set V3) :=
+      subset_affineSpan ℝ _ hu0
+    have hdir2 : (p - u0 : V3) ∈ (affineSpan ℝ (setOfList [u0, u1, u2, u3])).direction := by
+      rw [direction_affineSpan]
+      rw [hdir]
+      simp
+    have hpv : (p : V3) = (p - u0) +ᵥ u0 := by
+      rw [vadd_eq_add]
+      abel
+    rw [hpv]
+    exact AffineSubspace.vadd_mem_of_mem_direction hdir2 hq
+  have hac : a = circumcenter (setOfList [u0, u1, u2, u3]) :=
+    OAPVION3 (setOfList [u0, u1, u2, u3]) hdep a (hspanmem a) ⟨dist a u0, hcell'⟩
+  refine ⟨a, ha, hac, ?_⟩
+  have hO2 := OAPVION2 (setOfList [u0, u1, u2, u3]) hdep u0 hu0
+  show radV (setOfList [u0, u1, u2, u3]) = dist (hdV [u0, u1, u2, u3]) a
+  rw [hO2, ← hac, dist_comm]
+  rfl
+
+private theorem p11_closest_point_sing (a b : V3) : closestPoint {a} b = a := by
+  have hP : (Classical.epsilon fun y : V3 => y ∈ ({a} : Set V3) ∧
+      ∀ z ∈ ({a} : Set V3), dist b y ≤ dist b z) = a := by
+    have h := Classical.epsilon_spec (p := fun y : V3 => y ∈ ({a} : Set V3) ∧
+      ∀ z ∈ ({a} : Set V3), dist b y ≤ dist b z)
+      ⟨a, by simp, by intro z hz; simp at hz; subst hz; exact le_refl _⟩
+    exact Set.mem_singleton_iff.1 h.1
+  rw [closestPoint, hP]
+
+/-- HOL `MXI_EXPLICIT` (marchal2.hl:2516): under the `mcell3` regime the
 `mxi` point is realized on the segment from `omega_list_n V ul 2` to
 `omega_list_n V ul 3` at distance `sqrt 2` from `u0`.
-
-FULLY ASSEMBLED (2026-10-08) by consuming the pack_concl bank leaf
-`MXI_EXISTS_concl` (PackingAuto2, the DISCHARGES-convention interface; the
-identical assembly is PackingAuto12.MXI_EXPLICIT): the existence half
-(HL SEGMENT_INTER_CBALL_LEMMA) and the `mxi` identification live behind that
-interface; here only the two-point hull = segment reading and the
-`hdV`/`dist`-comm bookkeeping are discharged. -/
+Direct proof matching `PackingAuto12.MXI_EXPLICIT` (zero `MXI_EXISTS_concl` shim). -/
 private theorem mxiExplicit (V : Set V3) (u0 u1 u2 u3 : V3)
     (hp : Packing V) (hs : saturated V) (hb : barV V 3 [u0, u1, u2, u3])
     (hc1 : hl (truncateSimplex 2 [u0, u1, u2, u3]) < Real.sqrt 2)
@@ -858,13 +982,60 @@ private theorem mxiExplicit (V : Set V3) (u0 u1 u2 u3 : V3)
     ∃ s : V3, s ∈ segment ℝ (omegaListN V [u0, u1, u2, u3] 2)
         (omegaListN V [u0, u1, u2, u3] 3) ∧
       dist u0 s = Real.sqrt 2 ∧ mxi V [u0, u1, u2, u3] = s := by
-  have hm := MXI_EXISTS_concl V [u0, u1, u2, u3] hs hp hb hc1 hc2
-  rw [show hdV [u0, u1, u2, u3] = u0 from rfl] at hm
+  have hTR2 : truncateSimplex 2 [u0, u1, u2, u3] = [u0, u1, u2] :=
+    (TRUNCATE_SIMPLEX_EXPLICIT_2 u0 u1 u2 u3).2
+  have hbar2 : barV V 2 [u0, u1, u2] := by
+    have h := TRUNCATE_SIMPLEX_BARV V 2 3 [u0, u1, u2, u3] hb (by omega)
+    rw [hTR2] at h
+    exact h
+  have hl2' : hl [u0, u1, u2] < Real.sqrt 2 := by rw [← hTR2]; exact hc1
+  have hcc2 : omegaListN V [u0, u1, u2, u3] 2 = circumcenter (setOfList [u0, u1, u2]) := by
+    rw [OMEGA_LIST_TRUNCATE_2 V u0 u1 u2 u3,
+      XNHPWAB1 V [u0, u1, u2] 2 hp hbar2 hl2']
+  have hd0 : dist u0 (omegaListN V [u0, u1, u2, u3] 2)
+      = hl (truncateSimplex 2 [u0, u1, u2, u3]) := by
+    rw [hTR2, hcc2, HL_EQ_DIST0 V 2 [u0, u1, u2] hp hbar2]
+    have hhd : hdV [u0, u1, u2] = u0 := rfl
+    rw [hhd, dist_comm]
+  have hlt2 : dist u0 (omegaListN V [u0, u1, u2, u3] 2) < Real.sqrt 2 := by
+    rw [hd0]; exact hc1
+  obtain ⟨a, ha1, _, ha3⟩ :=
+    p11_voronoi_list_3_singleton V [u0, u1, u2, u3] hp hs hb
+  have hw3e : omegaListN V [u0, u1, u2, u3] 3 = a := by
+    show closestPoint (voronoiList V (truncateSimplex 3 [u0, u1, u2, u3]))
+      (closestPoint (voronoiList V (truncateSimplex 2 [u0, u1, u2, u3]))
+        (closestPoint (voronoiList V (truncateSimplex 1 [u0, u1, u2, u3]))
+          (hdV [u0, u1, u2, u3]))) = a
+    rw [(TRUNCATE_SIMPLEX_EXPLICIT_3 u0 u1 u2 u3),
+      (TRUNCATE_SIMPLEX_EXPLICIT_2 u0 u1 u2 u3).2,
+      (TRUNCATE_SIMPLEX_EXPLICIT_1 u0 u1 u2 u3).2.2, ha1]
+    exact p11_closest_point_sing a _
+  have hge3 : Real.sqrt 2 ≤ dist u0 (omegaListN V [u0, u1, u2, u3] 3) := by
+    rw [hw3e]
+    have ha3' : hl [u0, u1, u2, u3] = dist u0 a := by
+      have hhd : hdV [u0, u1, u2, u3] = u0 := rfl
+      rw [ha3, hhd]
+    rw [← ha3']
+    exact hc2
+  obtain ⟨c, hcseg, hcdist⟩ := p11_segment_inter_cball u0 (Real.sqrt 2)
+    (omegaListN V [u0, u1, u2, u3] 2) (omegaListN V [u0, u1, u2, u3] 3)
+    (le_of_lt hlt2) hge3
+  have hnotle : ¬(Real.sqrt 2 ≤ hl (truncateSimplex 2 [u0, u1, u2, u3])) :=
+    not_le.mpr hc1
+  have hmxiP : (mxi V [u0, u1, u2, u3] ∈ convexHull ℝ
+        {omegaListN V [u0, u1, u2, u3] 2, omegaListN V [u0, u1, u2, u3] 3} ∧
+      dist (mxi V [u0, u1, u2, u3]) (hdV [u0, u1, u2, u3]) = Real.sqrt 2) := by
+    unfold mxi
+    rw [if_neg hnotle]
+    exact Classical.epsilon_spec
+      (show ∃ y : V3, y ∈ convexHull ℝ
+          {omegaListN V [u0, u1, u2, u3] 2, omegaListN V [u0, u1, u2, u3] 3} ∧
+        dist y (hdV [u0, u1, u2, u3]) = Real.sqrt 2 from
+        ⟨c, by rw [p11_hull_pair]; exact hcseg, by rw [dist_comm]; exact hcdist⟩)
   refine ⟨mxi V [u0, u1, u2, u3], ?_, ?_, rfl⟩
   · rw [← p11_hull_pair]
-    exact hm.1
-  · rw [dist_comm]
-    exact hm.2
+    exact hmxiP.1
+  · exact (dist_comm _ _).trans hmxiP.2
 
 /-! ## The two LEPJBDJ conclusions -/
 

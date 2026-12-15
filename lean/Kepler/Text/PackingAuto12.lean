@@ -99,6 +99,7 @@ import Kepler.Text.PackingAuto10
 import Kepler.Text.PackingAuto11
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.Module.Submodule.Bilinear
+import Mathlib.Analysis.Convex.StrictCombination
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Analysis.Normed.Lp.WithLp
 import Mathlib.Analysis.Normed.Module.Basic
