@@ -407,9 +407,7 @@ theorem denseRowStepM3_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     (p : Nat) (hp : 3 ≤ p ∧ p ≤ 7) (fam : DenseFamM3)
     (i mult : Nat) (t : PNTree8) (gp gn : Nat) (t' : PNTree8) (gp' gn' : Nat)
     (hstep : denseRowStepM3 dgc dps p fam i mult t gp gn = some (t', gp', gn')) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   cases fam with
   | RHA =>
     refine denseRowStep_align_RHA hcv dps p hp i mult t gp gn t' gp' gn' hstep (fun hi => ?_)
@@ -566,9 +564,7 @@ theorem denseRowStepM2_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     (p : Nat) (hp : 3 ≤ p ∧ p ≤ 7) (fam : DenseFamM2)
     (i mult : Nat) (t : PNTree8) (gp gn : Nat) (t' : PNTree8) (gp' gn' : Nat)
     (hstep : denseRowStepM2 dgc dps p fam i mult t gp gn = some (t', gp', gn')) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   cases fam with
   | crossdiag =>
     refine denseRowStep_align_crossdiag hcv dps p hp i mult t gp gn t' gp' gn' hstep (fun hi hc => ?_)
@@ -934,9 +930,7 @@ theorem denseRowStep_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     (p : Nat) (hp : 3 ≤ p ∧ p ≤ 7) (fam : DenseFam)
     (i mult : Nat) (t : PNTree8) (gp gn : Nat) (t' : PNTree8) (gp' gn' : Nat)
     (hstep : denseRowStep dgc dps p fam i mult t gp gn = some (t', gp', gn')) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   cases fam with
   | m3 f => exact denseRowStepM3_sound (dps := dps) hlpineq hmain hpv hcv p hp f i mult t gp gn t' gp' gn' hstep
   | m2 f => exact denseRowStepM2_sound (dps := dps) hlpineq hmain hpv hcv p hp f i mult t gp gn t' gp' gn' hstep
@@ -951,17 +945,20 @@ theorem runDenseRows_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     (hcv : DenseCacheValid st fs dgc) (hdv : DenseDynValid st dgc dps)
     (p : Nat) (hp : 3 ≤ p ∧ p ≤ 7) :
     ∀ (rows : List Nat) (t t' : PNTree8) (gp0 gn0 gp1 gn1 : Nat),
-      (10 : ℝ) ^ p * PNTree8.eval dgc.nVars (denseVal st dgc) t ≤ (gp0 : ℝ) - (gn0 : ℝ) →
       runDenseRows dgc dps p rows t gp0 gn0 = some (t', gp1, gn1) →
-      (10 : ℝ) ^ p * PNTree8.eval dgc.nVars (denseVal st dgc) t' ≤ (gp1 : ℝ) - (gn1 : ℝ) := by
+      (t.totP ≤ t'.totP ∧ t.totN ≤ t'.totN) ∧
+      (PNTree8.Wf t → t'.totP < PN_LIMIT ∧ t'.totN < PN_LIMIT →
+        (10 : ℝ) ^ p * PNTree8.eval dgc.nVars (denseVal st dgc) t ≤ (gp0 : ℝ) - (gn0 : ℝ) →
+        PNTree8.Wf t' ∧ (10 : ℝ) ^ p * PNTree8.eval dgc.nVars (denseVal st dgc) t' ≤ (gp1 : ℝ) - (gn1 : ℝ)) := by
   intro rows
   induction rows with
   | nil =>
-    intro t t' gp0 gn0 gp1 gn1 hle hrun
+    intro t t' gp0 gn0 gp1 gn1 hrun
     simp only [runDenseRows, Option.some.injEq, Prod.mk.injEq] at hrun
-    obtain ⟨rfl, rfl, rfl⟩ := hrun; exact hle
+    obtain ⟨rfl, rfl, rfl⟩ := hrun
+    exact ⟨⟨Nat.le_refl _, Nat.le_refl _⟩, fun hwt _ hle => ⟨hwt, hle⟩⟩
   | cons w rest ih =>
-    intro t t' gp0 gn0 gp1 gn1 hle hrun
+    intro t t' gp0 gn0 gp1 gn1 hrun
     unfold runDenseRows at hrun; dsimp only at hrun
     cases hfam : decodeDenseFam (Nat.land w 255) with
     | none => rw [hfam] at hrun; cases hrun
@@ -972,9 +969,13 @@ theorem runDenseRows_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
       | some pr =>
         rcases pr with ⟨t1, gpm, gnm⟩
         rw [hst] at hrun
-        have hstep := denseRowStep_sound hlpineq hmain hpv hcv hdv p hp fam _ _ t gp0 gn0 t1 gpm gnm hst
+        obtain ⟨hmono1, hstep⟩ := denseRowStep_sound hlpineq hmain hpv hcv hdv p hp fam _ _ t gp0 gn0 t1 gpm gnm hst
+        obtain ⟨hmono2, hih⟩ := ih t1 t' gpm gnm gp1 gn1 hrun
+        refine ⟨⟨Nat.le_trans hmono1.1 hmono2.1, Nat.le_trans hmono1.2 hmono2.2⟩, fun hwt hlim' hle => ?_⟩
+        have hlim1 : t1.totP < PN_LIMIT ∧ t1.totN < PN_LIMIT := ⟨by omega, by omega⟩
+        obtain ⟨hwt1, hdiff⟩ := hstep hwt hlim1
         have hle1 : (10 : ℝ) ^ p * PNTree8.eval dgc.nVars (denseVal st dgc) t1 ≤ (gpm : ℝ) - (gnm : ℝ) := by linarith
-        exact ih t1 t' gpm gnm gp1 gn1 hle1 hrun
+        exact hih hwt1 hlim' hle1
 
 private theorem lsumR_eq_sum' (l : List ℝ) : lsumR l = l.sum := by
   induction l with
@@ -1023,49 +1024,46 @@ theorem checkDenseLeaf_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     | some pr =>
       rcases pr with ⟨t1, gp1, gn1⟩
       rw [hrun] at hchk; dsimp only at hchk
-      have hle1 := runDenseRows_sound hlpineq hmain hpv hcv hdv p hp rows PNTree8.e t1 0 0 gp1 gn1
-        (by rw [PNTree8.eval_empty]; simp) hrun
-      cases infeas with
-      | true =>
-        simp only [↓reduceIte] at hchk
-        have hclose := autoCloseBounds_geo_sound hpv hcv hdv p hp t1 gp1 gn1
-        rcases hcb : autoCloseBounds dgc dps p t1 gp1 gn1 with ⟨gp2, gn2⟩
-        rw [hcb] at hchk hclose; dsimp only at hchk hclose
-        rw [Nat.blt_eq] at hchk
-        have hlt : (gp2 : ℝ) < (gn2 : ℝ) := by exact_mod_cast hchk
-        linarith
-      | false =>
-        simp only [Bool.false_eq_true, ↓reduceIte] at hchk
-        set sRow := selP p 1000000 100000000 10000000000 1000000000000 100000000000000
-        set D := selP p 1000000000 1000000000000 1000000000000000 1000000000000000000 1000000000000000000000
-        set t2 := subLnRange dgc.baseLn sRow dgc.nE t1
-        have hclose := autoCloseBounds_geo_sound hpv hcv hdv p hp t2 gp1 gn1
-        rcases hcb : autoCloseBounds dgc dps p t2 gp1 gn1 with ⟨gp2, gn2⟩
-        rw [hcb] at hchk hclose; dsimp only at hchk hclose
-        rw [Nat.blt_eq] at hchk
-        have hlt : (gp2 : ℝ) < (gn2 : ℝ) + 12 * (D : ℝ) := by
-          have h : (gp2 : ℝ) < ((Nat.add gn2 (Nat.mul 12 D) : Nat) : ℝ) := by exact_mod_cast hchk
-          simp only [Sound.nat_add_eq, Sound.nat_mul_eq] at h; push_cast at h; exact h
-        have hbase_le : dgc.baseLn + dgc.nE ≤ dgc.nVars := by
-          rw [hcv.nVars_eq, hcv.baseRh_eq, hcv.baseAz_eq, hcv.baseTau_eq, hcv.baseSol_eq,
-              hcv.baseYe_eq, hcv.baseRho_eq, hcv.baseLn_eq]; omega
-        have hev2 := PNTree8.eval_subLnRange hcv.nVars_le (denseVal st dgc) dgc.baseLn sRow dgc.nE t1 hbase_le
-        rw [sum_range_ln_eq hcv] at hev2
-        have hmain12 : (12 : ℝ) ≤ lsumR (st.ctx.gdata.elements.map (fun v => st.ctx.P (.inl (.ln v)))) := st.hmain_sat
-        have hscale : (10 : ℝ) ^ p * (sRow : ℝ) = (D : ℝ) := by
-          have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
-          rcases hp5 with rfl | rfl | rfl | rfl | rfl <;>
-            (dsimp only [sRow, D, selP]; norm_num)
-        have hDpos : (0 : ℝ) ≤ (D : ℝ) := Nat.cast_nonneg D
-        have h12D : 12 * (D : ℝ) ≤ (D : ℝ) * lsumR (st.ctx.gdata.elements.map (fun v => st.ctx.P (.inl (.ln v)))) := by
-          nlinarith
-        have hsub : (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t1 -
-            PNTree8.eval dgc.nVars (denseVal st dgc) t2) =
-            (D : ℝ) * lsumR (st.ctx.gdata.elements.map (fun v => st.ctx.P (.inl (.ln v)))) := by
-          change (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t1 -
-            PNTree8.eval dgc.nVars (denseVal st dgc) (subLnRange dgc.baseLn sRow dgc.nE t1)) = _
-          rw [hev2]; rw [← hscale]; ring
-        linarith
+      by_cases hlimB : (Nat.blt t1.totP PN_LIMIT && Nat.blt t1.totN PN_LIMIT) = true
+      · rw [if_pos hlimB] at hchk
+        simp only [Bool.and_eq_true, Nat.blt_eq] at hlimB
+        have ⟨_, hle1⟩ := (runDenseRows_sound hlpineq hmain hpv hcv hdv p hp rows PNTree8.e t1 0 0 gp1 gn1 hrun).2
+          PNTree8.wf_empty hlimB (by rw [PNTree8.eval_empty]; simp)
+        cases infeas with
+        | true =>
+          simp only [↓reduceIte] at hchk
+          have hclose := autoCloseBounds_geo_sound hpv hcv hdv p hp 0 t1 gp1 gn1
+          rcases hcb : autoCloseBounds dgc dps p 0 t1 gp1 gn1 with ⟨gp2, gn2⟩
+          rw [hcb] at hchk hclose; dsimp only at hchk hclose
+          simp only [Nat.cast_zero, zero_mul, sub_zero] at hclose
+          rw [Nat.blt_eq] at hchk
+          have hlt : (gp2 : ℝ) < (gn2 : ℝ) := by exact_mod_cast hchk
+          linarith
+        | false =>
+          simp only [Bool.false_eq_true, ↓reduceIte] at hchk
+          set sRow := selP p 1000000 100000000 10000000000 1000000000000 100000000000000
+          set D := selP p 1000000000 1000000000000 1000000000000000 1000000000000000000 1000000000000000000000
+          have hclose := autoCloseBounds_geo_sound hpv hcv hdv p hp sRow t1 gp1 gn1
+          rcases hcb : autoCloseBounds dgc dps p sRow t1 gp1 gn1 with ⟨gp2, gn2⟩
+          rw [hcb] at hchk hclose; dsimp only at hchk hclose
+          rw [Nat.blt_eq] at hchk
+          have hlt : (gp2 : ℝ) < (gn2 : ℝ) + 12 * (D : ℝ) := by
+            have h : (gp2 : ℝ) < ((Nat.add gn2 (Nat.mul 12 D) : Nat) : ℝ) := by exact_mod_cast hchk
+            simp only [Sound.nat_add_eq, Sound.nat_mul_eq] at h; push_cast at h; exact h
+          rw [sum_range_ln_eq hcv] at hclose
+          have hmain12 : (12 : ℝ) ≤ lsumR (st.ctx.gdata.elements.map (fun v => st.ctx.P (.inl (.ln v)))) := st.hmain_sat
+          have hscale : (10 : ℝ) ^ p * (sRow : ℝ) = (D : ℝ) := by
+            have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
+            rcases hp5 with rfl | rfl | rfl | rfl | rfl <;>
+              (dsimp only [sRow, D, selP]; norm_num)
+          have hDpos : (0 : ℝ) ≤ (D : ℝ) := Nat.cast_nonneg D
+          have h12D : 12 * (D : ℝ) ≤ (D : ℝ) * lsumR (st.ctx.gdata.elements.map (fun v => st.ctx.P (.inl (.ln v)))) := by
+            nlinarith
+          have hmul : (10 : ℝ) ^ p * ((sRow : ℝ) * lsumR (st.ctx.gdata.elements.map (fun v => st.ctx.P (.inl (.ln v))))) =
+              (D : ℝ) * lsumR (st.ctx.gdata.elements.map (fun v => st.ctx.P (.inl (.ln v)))) := by
+            rw [← mul_assoc, hscale]
+          linarith
+      · rw [if_neg hlimB] at hchk; cases hchk
 
 /-! ## §4 Direct Structural Induction on `DenseTreeCert` (`checkDenseTreeAux_false`) -/
 

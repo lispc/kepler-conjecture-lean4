@@ -48,9 +48,7 @@ theorem denseRowStep_align_ineq5
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynLe218 d3.v1 && bitTest dps.ynGe218 d3.v2 && bitTest dps.ynGe218 d3.v3 && Nat.beq d3.e4Cls 0 && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq5) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -64,13 +62,15 @@ theorem denseRowStep_align_ineq5
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq5) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq5) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq5) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_az1_lt, h3_az1]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addN h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addN h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addN h3_az1_lt ?_; rw [h3_az1]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -115,9 +115,7 @@ theorem denseRowStep_align_ineq50
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe236 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeGe225 d3.e4i && Nat.beq d3.e4Cls 0 && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq50) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -131,13 +129,15 @@ theorem denseRowStep_align_ineq50
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq50) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq50) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq50) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_az2_lt, h3_az2]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addN h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addN h3_az2_lt ?_; rw [h3_az2]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -182,9 +182,7 @@ theorem denseRowStep_align_ineq54
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe236 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeGe225 d3.e4i && Nat.beq d3.e4Cls 0 && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq54) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -198,13 +196,15 @@ theorem denseRowStep_align_ineq54
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq54) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq54) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq54) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_az2_lt, h3_az2]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addN h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addN h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addN h3_az2_lt ?_; rw [h3_az2]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -249,9 +249,7 @@ theorem denseRowStep_align_ineq55
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe236 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeLe225 d3.e4i && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq55) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -265,13 +263,15 @@ theorem denseRowStep_align_ineq55
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq55) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq55) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq55) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_az2_lt, h3_az2]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addN h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addN h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addN h3_az2_lt ?_; rw [h3_az2]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -316,9 +316,7 @@ theorem denseRowStep_align_ineq56
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe236 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeLe225 d3.e4i && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq56) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -332,13 +330,15 @@ theorem denseRowStep_align_ineq56
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq56) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq56) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq56) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_az2_lt, h3_az2]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addN h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addN h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addN h3_az2_lt ?_; rw [h3_az2]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -383,9 +383,7 @@ theorem denseRowStep_align_ineq57
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe236 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeGe225 d3.e4i && Nat.beq d3.e4Cls 0 && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq57) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -399,13 +397,15 @@ theorem denseRowStep_align_ineq57
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq57) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq57) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq57) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_az2_lt, h3_az2]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addN h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addN h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addN h3_az2_lt ?_; rw [h3_az2]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -450,9 +450,7 @@ theorem denseRowStep_align_ineq60
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe236 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeLe225 d3.e4i && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq60) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -466,13 +464,15 @@ theorem denseRowStep_align_ineq60
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq60) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq60) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq60) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_az1_lt, h3_az1]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addP h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addP h3_az1_lt ?_; rw [h3_az1]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -517,9 +517,7 @@ theorem denseRowStep_align_ineq61
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe236 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeGe225 d3.e4i && Nat.beq d3.e4Cls 0 && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq61) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -533,13 +531,15 @@ theorem denseRowStep_align_ineq61
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq61) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq61) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq61) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_az1_lt, h3_az1]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addP h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addP h3_az1_lt ?_; rw [h3_az1]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -584,9 +584,7 @@ theorem denseRowStep_align_ineq62
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeLe225 d3.e4i && bitTest dps.yeLe225 d3.e5i && bitTest dps.yeLe225 d3.e6i) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq62) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -600,13 +598,15 @@ theorem denseRowStep_align_ineq62
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq62) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq62) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq62) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_az2_lt, h3_az2]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addN h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addP h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addP h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addN h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addP h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addP h3_az2_lt ?_; rw [h3_az2]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -651,9 +651,7 @@ theorem denseRowStep_align_ineq63
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeLe225 d3.e4i && bitTest dps.yeLe225 d3.e5i && bitTest dps.yeLe225 d3.e6i) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq63) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -667,13 +665,15 @@ theorem denseRowStep_align_ineq63
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq63) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq63) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq63) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_az2_lt, h3_az2]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addN h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addN h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addN h3_az2_lt ?_; rw [h3_az2]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -718,9 +718,7 @@ theorem denseRowStep_align_ineq64
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeLe225 d3.e4i && bitTest dps.yeLe225 d3.e5i && bitTest dps.yeLe225 d3.e6i) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq64) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -734,13 +732,15 @@ theorem denseRowStep_align_ineq64
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq64) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq64) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq64) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_az1_lt, h3_az1]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addP h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addP h3_az1_lt ?_; rw [h3_az1]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -785,9 +785,7 @@ theorem denseRowStep_align_ineq66
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && Nat.beq d3.e4Cls 0 && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq66) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -801,13 +799,15 @@ theorem denseRowStep_align_ineq66
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq66) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq66) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq66) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_az2_lt, h3_az2]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addN h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addP h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addP h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addN h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addP h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addP h3_az2_lt ?_; rw [h3_az2]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -852,9 +852,7 @@ theorem denseRowStep_align_ineq67
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && Nat.beq d3.e4Cls 0 && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq67) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -868,13 +866,15 @@ theorem denseRowStep_align_ineq67
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq67) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq67) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq67) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_az2_lt, h3_az2]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addN h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addN h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addN h3_az2_lt ?_; rw [h3_az2]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -919,9 +919,7 @@ theorem denseRowStep_align_ineq68
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && Nat.beq d3.e4Cls 0 && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq68) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -935,13 +933,15 @@ theorem denseRowStep_align_ineq68
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq68) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq68) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq68) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_tau_lt, h3_tau]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addP h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addP h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addP h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addN h3_tau_lt ?_; rw [h3_tau]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -986,9 +986,7 @@ theorem denseRowStep_align_ineq69
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && Nat.beq d3.e4Cls 0 && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq69) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -1002,13 +1000,15 @@ theorem denseRowStep_align_ineq69
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq69) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq69) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq69) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_az1_lt, h3_az1]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addP h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addP h3_az1_lt ?_; rw [h3_az1]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -1053,9 +1053,7 @@ theorem denseRowStep_align_ineq79
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynLe218 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeLe225 d3.e4i && bitTest dps.yeLe225 d3.e5i && bitTest dps.yeLe225 d3.e6i) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq79) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -1069,13 +1067,15 @@ theorem denseRowStep_align_ineq79
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq79) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq79) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq79) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_tau_lt, h3_tau]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addP h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addP h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addP h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addN h3_tau_lt ?_; rw [h3_tau]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -1120,9 +1120,7 @@ theorem denseRowStep_align_ineq8
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe236 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeLe225 d3.e4i && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq8) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -1136,13 +1134,15 @@ theorem denseRowStep_align_ineq8
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq8) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq8) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq8) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_az3_lt, h3_az3]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addN h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addN h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addP h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addN h3_az3_lt ?_; rw [h3_az3]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -1187,9 +1187,7 @@ theorem denseRowStep_align_ineq80
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynLe218 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeLe225 d3.e4i && bitTest dps.yeLe225 d3.e5i && bitTest dps.yeLe225 d3.e6i) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq80) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -1203,13 +1201,15 @@ theorem denseRowStep_align_ineq80
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq80) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq80) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq80) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_az1_lt, h3_az1]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addP h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addP h3_az1_lt ?_; rw [h3_az1]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -1254,9 +1254,7 @@ theorem denseRowStep_align_ineq81
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynLe218 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeLe225 d3.e4i && bitTest dps.yeLe225 d3.e5i && bitTest dps.yeLe225 d3.e6i) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq81) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -1270,13 +1268,15 @@ theorem denseRowStep_align_ineq81
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq81) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq81) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq81) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_az1_lt, h3_az1]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addN h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addN h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addP h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addN h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addN h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addP h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addN h3_az1_lt ?_; rw [h3_az1]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -1321,9 +1321,7 @@ theorem denseRowStep_align_ineq9
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.ynGe218 d3.v1 && bitTest dps.ynLe236 d3.v1 && bitTest dps.ynLe218 d3.v2 && bitTest dps.ynLe218 d3.v3 && bitTest dps.yeLe225 d3.e4i && Nat.beq d3.e5Cls 0 && Nat.beq d3.e6Cls 0) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.ineq9) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -1337,13 +1335,15 @@ theorem denseRowStep_align_ineq9
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.ineq9) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.ineq9) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.ineq9) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y2_lt, h3_y2]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y3_lt, h3_y3]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y1_lt, h3_y1]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_az1_lt, h3_az1]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.peel_addP h3_y2_lt ?_; rw [h3_y2]
+      refine PNTree8.peel_addP h3_y3_lt ?_; rw [h3_y3]
+      refine PNTree8.peel_addN h3_y1_lt ?_; rw [h3_y1]
+      refine PNTree8.peel_addP h3_az1_lt ?_; rw [h3_az1]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -1388,9 +1388,7 @@ theorem denseRowStep_align_yy1
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.triBig d3.fi) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.yy1) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -1404,9 +1402,11 @@ theorem denseRowStep_align_yy1
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.yy1) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.yy1) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.yy1) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addN hcv.nVars_le _ _ h3_y4_lt, h3_y4]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addN h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addN h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addN h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
@@ -1451,9 +1451,7 @@ theorem denseRowStep_align_yy2
     (hreal : ∀ (hi : i < dgc.nD3),
       let d3 := dgc.dk3Tree.getD 3 i defaultD3Info
       (bitTest dps.triSmall d3.fi) = true → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (FamX.yy2) i)) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   dsimp only [denseRowStepMX] at hstep
   by_cases hi : i < dgc.nD3
@@ -1467,9 +1465,11 @@ theorem denseRowStep_align_yy2
       have hsat : rowSatXR st.ctx.P (TermB.litRowB p (FamX.yy2) st.ctx.gdata i) := by
         rw [TermB.litRowB_spec p (FamX.yy2) st.ctx.gdata i hp.1 hp.2]
         exact rowValidOfReal st.ctx.gdata p hp (FamX.yy2) i st.ctx.P st.ctx.nonnegP (hreal hi hgrd)
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y6_lt, h3_y6]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y5_lt, h3_y5]
-      rw [PNTree8.eval_addP hcv.nVars_le _ _ h3_y4_lt, h3_y4]
+      refine PNTree8.stepBound_start ?_
+      refine PNTree8.peel_addP h3_y6_lt ?_; rw [h3_y6]
+      refine PNTree8.peel_addP h3_y5_lt ?_; rw [h3_y5]
+      refine PNTree8.peel_addP h3_y4_lt ?_; rw [h3_y4]
+      refine PNTree8.stepBound_finish ?_
       rcases hp5 with rfl | rfl | rfl | rfl | rfl
       · dsimp only [rowSatXR, TermB.litRowB, litRowP3, litRowFam3, liftRow] at hsat
         simp only [selP_3, nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,

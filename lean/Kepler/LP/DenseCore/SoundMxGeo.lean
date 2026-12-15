@@ -713,9 +713,7 @@ theorem denseRowStepMX_sound (hlpineq : LpIneqs)
     (p : Nat) (hp : 3 ≤ p ∧ p ≤ 7) (fam : DenseFamMX)
     (i mult : Nat) (t : PNTree8) (gp gn : Nat) (t' : PNTree8) (gp' gn' : Nat)
     (hstep : denseRowStepMX dgc dps p fam i mult t gp gn = some (t', gp', gn')) :
-    (10 : ℝ) ^ p * (PNTree8.eval dgc.nVars (denseVal st dgc) t' -
-                    PNTree8.eval dgc.nVars (denseVal st dgc) t) ≤
-    ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)) := by
+    PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   cases fam with
   | RHBHI =>
     refine denseRowStep_align_RHBHI hcv dps p hp i mult t gp gn t' gp' gn' hstep (fun hi hc => ?_)
