@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import math
 import sys
 from pathlib import Path
 # Pure-stdlib 4-variable ZZ polynomial ring (eliminates external `sympy` dependency).
@@ -173,6 +174,35 @@ TREE_687 = (
         ("leaf", [(1, 1)])))))
 )
 
+DEGS_134 = [(7, 7, 7, 4), (6, 6, 6, 2), (8, 8, 8, 4)]
+DEGS_687 = [(4, 4, 4, 2), (7, 7, 7, 4), (6, 6, 6, 2), (8, 8, 8, 4)]
+
+def rescale_tree_weights(tree, degs, box=None):
+    """Convert per-poly Bernstein-scaled weights into equivalent reduced power-basis weights."""
+    if box is None:
+        box = ((0, 1), (0, 1), (0, 1), (0, 1))
+    if tree[0] == "leaf":
+        ws = tree[1]
+        if len(ws) <= 1:
+            return ("leaf", [(idx, 1) for idx, _ in ws])
+        d_min = [min(degs[idx][r] for idx, _ in ws) for r in range(4)]
+        scaled = []
+        for idx, w in ws:
+            mul = 1
+            for r in range(4):
+                mul *= box[r][1] ** (degs[idx][r] - d_min[r])
+            scaled.append((idx, w * mul))
+        g = math.gcd(*(w for _, w in scaled))
+        return ("leaf", [(idx, w // g) for idx, w in scaled])
+    _, axis, l, r = tree
+    a, m = box[axis]
+    bl = list(box); bl[axis] = (2 * a, 2 * m)
+    br = list(box); br[axis] = (2 * a + 1, 2 * m)
+    return ("split", axis, rescale_tree_weights(l, degs, tuple(bl)), rescale_tree_weights(r, degs, tuple(br)))
+
+TREE_134_FAST = rescale_tree_weights(TREE_134, DEGS_134)
+TREE_687_FAST = rescale_tree_weights(TREE_687, DEGS_687)
+
 def collect_leaves(tree, box=None):
     if box is None:
         box = ((0, 1), (0, 1), (0, 1), (0, 1))
@@ -245,7 +275,7 @@ def main():
 
     taud134_polys_src = (
         emit.make_header(gen_name, src_sha, "Batch A2c Taud134 zero-Mathlib polynomials")
-        + f"""import Kepler.Nli.T11Direct.BernBoxCore
+        + f"""import Kepler.Nli.T11Direct.CertTaud687Core
 
 set_option autoImplicit false
 
@@ -269,8 +299,8 @@ def pD_lit : Poly 4 :=
 def pD1_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(D1_s, t))}
 
-theorem pD_lit_eq : pTrim pD = pD_lit := by decide
-theorem pD1_lit_eq : pTrim pD1 = pD1_lit := by decide
+theorem pD_lit_eq : pTrim pD = pD_lit := by decide +kernel
+theorem pD1_lit_eq : pTrim pD1 = pD1_lit := by decide +kernel
 
 def pDP : Poly 4 := pMul (pConst 2) (pMul pD1_lit pY1)
 def pDPP : Poly 4 := pAdd (pMul (pConst (-8)) (pMul (pSq pY1) pX4)) (pMul (pConst 2) pD1_lit)
@@ -281,8 +311,8 @@ def pDP_lit : Poly 4 :=
 def pDPP_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(DPP_s, t))}
 
-theorem pDP_lit_eq : pTrim pDP = pDP_lit := by decide
-theorem pDPP_lit_eq : pTrim pDPP = pDPP_lit := by decide
+theorem pDP_lit_eq : pTrim pDP = pDP_lit := by decide +kernel
+theorem pDPP_lit_eq : pTrim pDPP = pDPP_lit := by decide +kernel
 
 def pNegTD2 : Poly 4 :=
   pSub (pAdd (pMul (pConst 28) (pMul pD_lit pDP_lit)) (pMul pMU (pSq pDP_lit)))
@@ -291,8 +321,7 @@ def pNegTD2 : Poly 4 :=
 def pNegTD2_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(negTD2_s, t))}
 
-set_option maxHeartbeats 8000000 in
-theorem pNegTD2_lit_eq : pTrim pNegTD2 = pNegTD2_lit := by decide
+theorem pNegTD2_lit_eq : pTrim pNegTD2 = pNegTD2_lit := by decide +kernel
 
 def pTau134 : Poly 4 :=
   let lhs := pMul (pSq (pMul (pConst 52) pMU)) pD_lit
@@ -302,15 +331,14 @@ def pTau134 : Poly 4 :=
 def pTau134_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(tau_s, t))}
 
-set_option maxHeartbeats 8000000 in
-theorem pTau134_lit_eq : pTrim pTau134 = pTau134_lit := by decide
+theorem pTau134_lit_eq : pTrim pTau134 = pTau134_lit := by decide +kernel
 
 def pA134 : Poly 4 := pSub (pMul pMU pDP_lit) (pMul (pConst 14) pD_lit)
 
 def pA134_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(A_s, t))}
 
-theorem pA134_lit_eq : pTrim pA134 = pA134_lit := by decide
+theorem pA134_lit_eq : pTrim pA134 = pA134_lit := by decide +kernel
 
 def pD1Pos134 : Poly 4 :=
   pSub (pMul (pConst (44944 * 1000 ^ 6)) pD_lit) (pSq pA134_lit)
@@ -318,19 +346,18 @@ def pD1Pos134 : Poly 4 :=
 def pD1Pos134_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(d1pos_s, t))}
 
-set_option maxHeartbeats 8000000 in
-theorem pD1Pos134_lit_eq : pTrim pD1Pos134 = pD1Pos134_lit := by decide
+theorem pD1Pos134_lit_eq : pTrim pD1Pos134 = pD1Pos134_lit := by decide +kernel
 
 def ps134 : List (Poly 4) := [pNegTD2_lit, pTau134_lit, pD1Pos134_lit]
 def degs134 : List (Fin 4 → Nat) := [fin4 7 7 7 4, fin4 6 6 6 2, fin4 8 8 8 4]
 
 def tree134 : BernTree 4 :=
-  {fmt_tree(TREE_134)}
+  {fmt_tree(TREE_134_FAST)}
 
-theorem p134_degs_ok : allDegsOK ps134 degs134 = true := by decide
+theorem p134_degs_ok : allDegsOK ps134 degs134 = true := by decide +kernel
 
 /-- Negative control: unsplit root box with weight `[(0, 1)]` must fail. -/
-theorem nc_134_unsplit : checkLeaf ps134 degs134 (unitBox 4) [(0, 1)] = false := by decide
+theorem nc_134_unsplit : checkLeafFast4 ps134 degs134 (unitBox 4) [(0, 1)] = false := by decide +kernel
 
 end Kepler.Nli.T11Direct.Taud134Polys
 """
@@ -353,7 +380,7 @@ end Kepler.Nli.T11Direct.Taud134Polys
 
     taud687_polys_src = (
         emit.make_header(gen_name, src_sha, "Batch A2c Taud687 zero-Mathlib polynomials")
-        + f"""import Kepler.Nli.T11Direct.BernBoxCore
+        + f"""import Kepler.Nli.T11Direct.CertTaud687Core
 
 set_option autoImplicit false
 
@@ -377,8 +404,8 @@ def pD_lit : Poly 4 :=
 def pD1_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(D1_b, t))}
 
-theorem pD_lit_eq : pTrim pD = pD_lit := by decide
-theorem pD1_lit_eq : pTrim pD1 = pD1_lit := by decide
+theorem pD_lit_eq : pTrim pD = pD_lit := by decide +kernel
+theorem pD1_lit_eq : pTrim pD1 = pD1_lit := by decide +kernel
 
 def pDP : Poly 4 := pMul (pConst 2) (pMul pD1_lit pY1)
 def pDPP : Poly 4 := pAdd (pMul (pConst (-8)) (pMul (pSq pY1) pX4)) (pMul (pConst 2) pD1_lit)
@@ -389,13 +416,13 @@ def pDP_lit : Poly 4 :=
 def pDPP_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(DPP_b, t))}
 
-theorem pDP_lit_eq : pTrim pDP = pDP_lit := by decide
-theorem pDPP_lit_eq : pTrim pDPP = pDPP_lit := by decide
+theorem pDP_lit_eq : pTrim pDP = pDP_lit := by decide +kernel
+theorem pDPP_lit_eq : pTrim pDPP = pDPP_lit := by decide +kernel
 
 def pDLt15_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(dLt15_b, t))}
 
-theorem pDLt15_lit_eq : pTrim (pSub (pConst (15 * 64000000000000)) pD_lit) = pDLt15_lit := by decide
+theorem pDLt15_lit_eq : pTrim (pSub (pConst (15 * 64000000000000)) pD_lit) = pDLt15_lit := by decide +kernel
 
 def pNegTD2 : Poly 4 :=
   pSub (pAdd (pMul (pConst 28) (pMul pD_lit pDP_lit)) (pMul pMU (pSq pDP_lit)))
@@ -404,8 +431,7 @@ def pNegTD2 : Poly 4 :=
 def pNegTD2_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(negTD2_b, t))}
 
-set_option maxHeartbeats 8000000 in
-theorem pNegTD2_lit_eq : pTrim pNegTD2 = pNegTD2_lit := by decide
+theorem pNegTD2_lit_eq : pTrim pNegTD2 = pNegTD2_lit := by decide +kernel
 
 def pTau687 : Poly 4 :=
   let lhs := pMul (pSq (pMul (pConst 13) pMU)) pD_lit
@@ -415,15 +441,14 @@ def pTau687 : Poly 4 :=
 def pTau687_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(tau_b, t))}
 
-set_option maxHeartbeats 8000000 in
-theorem pTau687_lit_eq : pTrim pTau687 = pTau687_lit := by decide
+theorem pTau687_lit_eq : pTrim pTau687 = pTau687_lit := by decide +kernel
 
 def pA687 : Poly 4 := pSub (pMul pMU pDP_lit) (pMul (pConst 14) pD_lit)
 
 def pA687_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(A_b, t))}
 
-theorem pA687_lit_eq : pTrim pA687 = pA687_lit := by decide
+theorem pA687_lit_eq : pTrim pA687 = pA687_lit := by decide +kernel
 
 def pD1Pos687 : Poly 4 :=
   pSub (pMul (pConst (44944 * 200 ^ 6)) pD_lit) (pSq pA687_lit)
@@ -431,19 +456,18 @@ def pD1Pos687 : Poly 4 :=
 def pD1Pos687_lit : Poly 4 :=
   {fmt_poly(expr_to_poly4(d1pos_b, t))}
 
-set_option maxHeartbeats 8000000 in
-theorem pD1Pos687_lit_eq : pTrim pD1Pos687 = pD1Pos687_lit := by decide
+theorem pD1Pos687_lit_eq : pTrim pD1Pos687 = pD1Pos687_lit := by decide +kernel
 
 def ps687 : List (Poly 4) := [pDLt15_lit, pNegTD2_lit, pTau687_lit, pD1Pos687_lit]
 def degs687 : List (Fin 4 → Nat) := [fin4 4 4 4 2, fin4 7 7 7 4, fin4 6 6 6 2, fin4 8 8 8 4]
 
 def tree687 : BernTree 4 :=
-  {fmt_tree(TREE_687)}
+  {fmt_tree(TREE_687_FAST)}
 
-theorem p687_degs_ok : allDegsOK ps687 degs687 = true := by decide
+theorem p687_degs_ok : allDegsOK ps687 degs687 = true := by decide +kernel
 
 /-- Negative control: unsplit root box with weight `[(1, 2560), (3, 1)]` must fail. -/
-theorem nc_687_unsplit : checkLeaf ps687 degs687 (unitBox 4) [(1, 2560), (3, 1)] = false := by decide
+theorem nc_687_unsplit : checkLeafFast4 ps687 degs687 (unitBox 4) [(1, 2560), (3, 1)] = false := by decide +kernel
 
 end Kepler.Nli.T11Direct.Taud687Polys
 """
@@ -478,6 +502,7 @@ end Kepler.Nli.T11Direct.Taud687Polys
             lines = [
                 emit.make_header(gen_name, src_sha, f"Batch A2c Taud{tag} shard {s_idx}"),
                 f"import Kepler.Nli.T11Direct.{poly_mod}",
+                "import Kepler.Nli.T11Direct.CertTaud687Core",
                 "",
                 "set_option autoImplicit false",
                 "",
@@ -490,16 +515,144 @@ end Kepler.Nli.T11Direct.Taud687Polys
             for k, (box, ws) in grp:
                 lname = f"leaf_{k}"
                 leaf_full_names[k] = f"Kepler.Nli.T11Direct.{mod_short}.{lname}"
-                lines.append("set_option maxHeartbeats 16000000 in")
-                lines.append(f"theorem {lname} : checkLeaf {ps_name} {degs_name} ({fmt_box_fin4(box)}) {fmt_ws(ws)} = true := by decide")
+                lines.append(f"theorem {lname} : checkLeafFast4 {ps_name} {degs_name} ({fmt_box_fin4(box)}) {fmt_ws(ws)} = true := by decide +kernel")
                 lines.append("")
             lines.append(f"end Kepler.Nli.T11Direct.{mod_short}\n")
             emit.write_lean_file(out_dir / f"{mod_short}.lean", "\n".join(lines), forbid_heavy_imports=True)
         assert all(x is not None for x in leaf_full_names)
         return shard_mods, leaf_full_names, len(leaves)
 
-    shards134, leaves134, n134 = emit_shards("134", "Taud134Polys", "ps134", "degs134", TREE_134, heavy_idx=2)
-    shards687, leaves687, n687 = emit_shards("687", "Taud687Polys", "ps687", "degs687", TREE_687, heavy_idx=3)
+    # ---- 3b. Emit zero-Mathlib fast 4D Bernstein matrix-dot checker CertTaud687Core.lean ----
+    core_src = (
+        emit.make_header(gen_name, src_sha, "Fast specialized outside-in 4D Bernstein matrix-dot checker")
+        + """import Kepler.Nli.T11Direct.BernBoxCore
+
+set_option autoImplicit false
+
+namespace Kepler.Nli.T11Direct.BernBoxCore
+
+noncomputable def mulLin1D (a b : Int) : List Int → List Int
+  | [] => []
+  | x :: xs =>
+    let rec go (prev : Int) : List Int → List Int
+      | [] => [b * prev]
+      | y :: ys => (a * y + b * prev) :: go y ys
+    (a * x) :: go x xs
+
+noncomputable def powLin (a b : Int) : Nat → List Int → List Int
+  | 0, acc => acc
+  | n + 1, acc => powLin a b n (mulLin1D a b acc)
+
+noncomputable def bernBasisRow (a m d k : Nat) : List Int :=
+  let r1 := powLin (a : Int) ((a + 1 : Nat) : Int) k [(m ^ (d - k) : Int)]
+  powLin 1 1 (d - k) r1
+
+noncomputable def transposeMat : Nat → List (List Int) → List (List Int)
+  | 0, _ => []
+  | n + 1, rows =>
+    let heads := rows.map (fun r => match r with | h :: _ => h | [] => 0)
+    let tails := rows.map (fun r => match r with | _ :: t => t | [] => [])
+    heads :: transposeMat n tails
+
+noncomputable def bernMatT (a m d : Nat) : List (List Int) :=
+  transposeMat (d + 1) ((List.range (d + 1)).map (bernBasisRow a m d))
+
+noncomputable def sc1 (c : Int) : List Int → List Int
+  | [] => []
+  | x :: xs => c * x :: sc1 c xs
+
+noncomputable def addSc1 (c : Int) : List Int → List Int → List Int
+  | [], ys => ys
+  | xs, [] => sc1 c xs
+  | x :: xs, y :: ys => (y + c * x) :: addSc1 c xs ys
+
+noncomputable def sc2 (c : Int) : List (List Int) → List (List Int)
+  | [] => []
+  | x :: xs => sc1 c x :: sc2 c xs
+
+noncomputable def addSc2 (c : Int) : List (List Int) → List (List Int) → List (List Int)
+  | [], ys => ys
+  | xs, [] => sc2 c xs
+  | x :: xs, y :: ys => addSc1 c x y :: addSc2 c xs ys
+
+noncomputable def sc3 (c : Int) : List (List (List Int)) → List (List (List Int))
+  | [] => []
+  | x :: xs => sc2 c x :: sc3 c xs
+
+noncomputable def addSc3 (c : Int) : List (List (List Int)) → List (List (List Int)) → List (List (List Int))
+  | [], ys => ys
+  | xs, [] => sc3 c xs
+  | x :: xs, y :: ys => addSc2 c x y :: addSc3 c xs ys
+
+noncomputable def lc1 (acc : List Int) : List Int → List (List Int) → List Int
+  | [], _ => acc
+  | _, [] => acc
+  | c :: cs, p :: ps => if c == 0 then lc1 acc cs ps else lc1 (addSc1 c p acc) cs ps
+
+noncomputable def lc2 (acc : List (List Int)) : List Int → List (List (List Int)) → List (List Int)
+  | [], _ => acc
+  | _, [] => acc
+  | c :: cs, p :: ps => if c == 0 then lc2 acc cs ps else lc2 (addSc2 c p acc) cs ps
+
+noncomputable def lc3 (acc : List (List (List Int))) : List Int → List (List (List (List Int))) → List (List (List Int))
+  | [], _ => acc
+  | _, [] => acc
+  | c :: cs, p :: ps => if c == 0 then lc3 acc cs ps else lc3 (addSc3 c p acc) cs ps
+
+noncomputable def dotGo (acc : Int) : List Int → List Int → Int
+  | [], _ => acc
+  | _, [] => acc
+  | a :: as, b :: bs => dotGo (if a == 0 then acc else acc + a * b) as bs
+
+noncomputable def check4Spec (a0 m0 d0 a1 m1 d1 a2 m2 d2 a3 m3 d3 : Nat) (p : Poly 4) : Bool :=
+  let mt0 := bernMatT a0 m0 d0
+  let mt1 := bernMatT a1 m1 d1
+  let mt2 := bernMatT a2 m2 d2
+  let mt3 := bernMatT a3 m3 d3
+  mt0.all fun c0 =>
+    let s3 := lc3 [] c0 p
+    mt1.all fun c1 =>
+      let s2 := lc2 [] c1 s3
+      mt2.all fun c2 =>
+        let s1 := lc1 [] c2 s2
+        mt3.all fun c3 => decide (0 < dotGo 0 c3 s1)
+
+noncomputable def pComb4 (ps : List (Poly 4)) : List (Nat × Nat) → Poly 4
+  | [] => pZero (n := 4)
+  | (idx, w) :: rest =>
+    match ps[idx]? with
+    | some p => pAdd (if w == 1 then p else pScale w p) (pComb4 ps rest)
+    | none => pComb4 ps rest
+
+noncomputable def checkLeafFast4 (ps : List (Poly 4)) (degs : List (Fin 4 → Nat))
+    (box : Fin 4 → Nat × Nat) (ws : List (Nat × Nat)) : Bool :=
+  let (a0, m0) := box 0
+  let (a1, m1) := box 1
+  let (a2, m2) := box 2
+  let (a3, m3) := box 3
+  let d0 := ws.foldl (fun acc p => max acc ((degs[p.1]?.getD (fun _ => 0)) 0)) 0
+  let d1 := ws.foldl (fun acc p => max acc ((degs[p.1]?.getD (fun _ => 0)) 1)) 0
+  let d2 := ws.foldl (fun acc p => max acc ((degs[p.1]?.getD (fun _ => 0)) 2)) 0
+  let d3 := ws.foldl (fun acc p => max acc ((degs[p.1]?.getD (fun _ => 0)) 3)) 0
+  let q := pComb4 ps ws
+  decide (0 < m0) && decide (0 < m1) && decide (0 < m2) && decide (0 < m3) &&
+  pDegsOK (fin4 d0 d1 d2 d3) q &&
+  check4Spec a0 m0 d0 a1 m1 d1 a2 m2 d2 a3 m3 d3 q
+
+noncomputable def checkBoxTreeFast4 (ps : List (Poly 4)) (degs : List (Fin 4 → Nat))
+    (box : Fin 4 → Nat × Nat) : BernTree 4 → Bool
+  | .leaf ws => checkLeafFast4 ps degs box ws
+  | .split axis l r =>
+    checkBoxTreeFast4 ps degs (boxLeft box axis) l &&
+    checkBoxTreeFast4 ps degs (boxRight box axis) r
+
+end Kepler.Nli.T11Direct.BernBoxCore
+"""
+    )
+    emit.write_lean_file(out_dir / "CertTaud687Core.lean", core_src, forbid_heavy_imports=True)
+
+    shards134, leaves134, n134 = emit_shards("134", "Taud134Polys", "ps134", "degs134", TREE_134_FAST, heavy_idx=2)
+    shards687, leaves687, n687 = emit_shards("687", "Taud687Polys", "ps687", "degs687", TREE_687_FAST, heavy_idx=3)
     print(f"Emitted Taud134Polys + {len(shards134)} shards ({n134} leaves), Taud687Polys + {len(shards687)} shards ({n687} leaves).")
 
     # ---- 4. Emit zero-Mathlib tree-assembly files CertTaud134All.lean & CertTaud687All.lean ----
@@ -530,8 +683,8 @@ namespace Kepler.Nli.T11Direct.CertTaud{tag}All
 open Kepler.Nli.T11Direct.BernBoxCore
 open Kepler.Nli.T11Direct.{poly_mod}
 
-theorem p{tag}_box_ok : checkBoxTree {ps_name} {degs_name} (unitBox 4) {tree_name} = true := by
-  dsimp only [{tree_name}, checkBoxTree]
+theorem p{tag}_box_ok : checkBoxTreeFast4 {ps_name} {degs_name} (unitBox 4) {tree_name} = true := by
+  dsimp only [{tree_name}, checkBoxTreeFast4]
   simp only [Bool.and_eq_true]
   exact {body}
 
@@ -540,8 +693,8 @@ end Kepler.Nli.T11Direct.CertTaud{tag}All
         )
         emit.write_lean_file(out_dir / f"CertTaud{tag}All.lean", src, forbid_heavy_imports=True)
 
-    emit_tree_asm("134", "Taud134Polys", "ps134", "degs134", "tree134", TREE_134, shards134, leaves134)
-    emit_tree_asm("687", "Taud687Polys", "ps687", "degs687", "tree687", TREE_687, shards687, leaves687)
+    emit_tree_asm("134", "Taud134Polys", "ps134", "degs134", "tree134", TREE_134_FAST, shards134, leaves134)
+    emit_tree_asm("687", "Taud687Polys", "ps687", "degs687", "tree687", TREE_687_FAST, shards687, leaves687)
     print("Emitted CertTaud134All.lean & CertTaud687All.lean.")
 
 if __name__ == "__main__":

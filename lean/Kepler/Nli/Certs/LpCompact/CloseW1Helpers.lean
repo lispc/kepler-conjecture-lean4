@@ -67,8 +67,8 @@ theorem deltaY_pos_252_30_4 {y1 y2 y3 y4 y5 y6 : ℝ}
   unfold deltaY
   refine deltaX_pos_of_allCornersDeltaXZ 10000
     40000 63504 40000 63504 40000 63504 40000 90000 40000 63504 40000 63504
-    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    (by decide) ?_ ?_ ?_ ?_ ?_ ?_
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) ?_ ?_ ?_ ?_ ?_ ?_
   all_goals constructor <;> (try norm_num) <;> nlinarith
 
 /-- `deltaY > 0` on `[2, 2.52]^3 × [√8, 3.01] × [2, 2.52]^2`. -/
@@ -82,8 +82,8 @@ theorem deltaY_pos_252_301_4 {y1 y2 y3 y4 y5 y6 : ℝ}
   unfold deltaY
   refine deltaX_pos_of_allCornersDeltaXZ 10000
     40000 63504 40000 63504 40000 63504 80000 90601 40000 63504 40000 63504
-    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    (by decide) ?_ ?_ ?_ ?_ ?_ ?_
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) ?_ ?_ ?_ ?_ ?_ ?_
   all_goals constructor <;> (try norm_num) <;> nlinarith
 
 /-- `deltaY > 0` on `[2, 2.52]^4 × [2, 2828427124747/10^12]^2` (covers `y5, y6 ≤ SQRT8_HI`). -/
@@ -96,8 +96,8 @@ theorem deltaY_pos_252_s8_56 {y1 y2 y3 y4 y5 y6 : ℝ}
   unfold deltaY
   refine deltaX_pos_of_allCornersDeltaXZ 10000
     40000 63504 40000 63504 40000 63504 40000 63504 40000 80001 40000 80001
-    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-    (by decide) ?_ ?_ ?_ ?_ ?_ ?_
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) ?_ ?_ ?_ ?_ ?_ ?_
   all_goals constructor <;> (try norm_num) <;> nlinarith
 
 theorem twoEulerAY_pos_wide {y1 y2 y3 y4 y5 y6 : ℝ}
@@ -137,17 +137,17 @@ theorem abs_t_lt_one_252 {y1 y2 y3 y4 y5 y6 : ℝ}
   have hu1_eq : u1 = 2 * x1 * (x2 + x6) - x1 * x1 - (x2 - x6) * (x2 - x6) := by unfold u1 upsX; ring
   have hu2_eq : u2 = 2 * x1 * (x3 + x5) - x1 * x1 - (x3 - x5) * (x3 - x5) := by unfold u2 upsX; ring
   have hsq26 : (x2 - x6) * (x2 - x6) ≤ (23504 / 10000 : ℝ) * ((x2 - 4) + (x6 - 4)) := by
-    by_cases h : 0 ≤ x2 - x6 <;> nlinarith
+    by_cases h : 0 ≤ x2 - x6 <;> nlinarith only [h, hx2.1, hx2.2, hx6.1, hx6.2]
   have hsq35 : (x3 - x5) * (x3 - x5) ≤ (23504 / 10000 : ℝ) * ((x3 - 4) + (x5 - 4)) := by
-    by_cases h : 0 ≤ x3 - x5 <;> nlinarith
-  have hu1_lo : 16 * x1 - x1 * x1 ≤ u1 := by nlinarith [hu1_eq, hsq26]
-  have hu2_lo : 16 * x1 - x1 * x1 ≤ u2 := by nlinarith [hu2_eq, hsq35]
-  have hu1_hi : u1 ≤ (254016 / 10000 : ℝ) * x1 - x1 * x1 := by nlinarith [hu1_eq, sq_nonneg (x2 - x6)]
-  have hu2_hi : u2 ≤ (254016 / 10000 : ℝ) * x1 - x1 * x1 := by nlinarith [hu2_eq, sq_nonneg (x3 - x5)]
+    by_cases h : 0 ≤ x3 - x5 <;> nlinarith only [h, hx3.1, hx3.2, hx5.1, hx5.2]
+  have hu1_lo : 16 * x1 - x1 * x1 ≤ u1 := by nlinarith only [hu1_eq, hsq26, hx1.1, hx2.1, hx6.1]
+  have hu2_lo : 16 * x1 - x1 * x1 ≤ u2 := by nlinarith only [hu2_eq, hsq35, hx1.1, hx3.1, hx5.1]
+  have hu1_hi : u1 ≤ (254016 / 10000 : ℝ) * x1 - x1 * x1 := by nlinarith only [hu1_eq, sq_nonneg (x2 - x6), hx1.1, hx2.2, hx6.2]
+  have hu2_hi : u2 ≤ (254016 / 10000 : ℝ) * x1 - x1 * x1 := by nlinarith only [hu2_eq, sq_nonneg (x3 - x5), hx1.1, hx3.2, hx5.2]
   have hdiff_sq : 9 * (u1 - u2) ^ 2 < (u1 + u2) ^ 2 := by
-    have h1a : 3 * (u1 - u2) < u1 + u2 := by nlinarith
-    have h1b : 3 * (u2 - u1) < u1 + u2 := by nlinarith
-    nlinarith
+    have h1a : 3 * (u1 - u2) < u1 + u2 := by nlinarith only [hu1_hi, hu2_lo, hx1.1, hx1.2]
+    have h1b : 3 * (u2 - u1) < u1 + u2 := by nlinarith only [hu2_hi, hu1_lo, hx1.1, hx1.2]
+    nlinarith only [h1a, h1b]
   have hd4_ub : 3 * d4 < u1 + u2 := by
     set s26 : ℝ := (63504 / 10000 - x2) + (63504 / 10000 - x6)
     set s35 : ℝ := (63504 / 10000 - x3) + (63504 / 10000 - x5)
@@ -176,7 +176,7 @@ theorem abs_t_lt_one_252 {y1 y2 y3 y4 y5 y6 : ℝ}
   have hd4_eq : d4 = (x5 - x3) * (x2 - x6) + x1 * (x2 + x3 + x5 + x6 - x1 - 2 * x4) := by unfold d4 deltaX4; ring
   have hd4_lb : -25 < d4 := by
     have hcr : -(23504 / 10000 : ℝ) * (23504 / 10000) ≤ (x5 - x3) * (x2 - x6) := by
-      by_cases h : 0 ≤ x5 - x3 <;> nlinarith
+      by_cases h : 0 ≤ x5 - x3 <;> nlinarith only [h, hx5.1, hx5.2, hx3.1, hx3.2, hx2.1, hx2.2, hx6.1, hx6.2]
     nlinarith only [hd4_eq, hcr, hx1.1, hx1.2, hx2.1, hx3.1, hx4.2, hx5.1, hx6.1]
   have hd4_sq : 9 * d4 ^ 2 < (u1 + u2) ^ 2 := by
     have hd4_lb2 : -(u1 + u2) < 3 * d4 := by nlinarith only [hu1_lo, hu2_lo, hx1.1, hx1.2, hd4_lb]
@@ -1304,11 +1304,48 @@ private theorem hasDerivAt_taum_simplex_second_deriv {y1 y2 y3 y6 t : ℝ}
   have hU5_ne : U5 ≠ 0 := ne_of_gt hu5'
   have hD_ne : D ≠ 0 := ne_of_gt hd
   have hsD_ne : sD ≠ 0 := ne_of_gt hsD_pos
-  -- Key symmetry: mixed partial `t45 = t54`!
+  -- Key symmetry: mixed partial `t45 = t54`, factored by `(rho y1, rho y2, rho y3)` in `x_i = y_i^2`!
   have hsym45 : (2 * y4 * t) * (dM4_dx5 - mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6 * (d42 * D⁻¹) * (1 / 2)) / (y2 * U4) =
       (2 * y4 * t) * (dM5_dx4 - mPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 t y6 y4 * (d41 * D⁻¹) * (1 / 2)) / (y1 * U5) := by
+    rw [mul_div_assoc, mul_div_assoc]
+    congr 1
     field_simp [ne_of_gt hy1, ne_of_gt hy2, hU4_ne, hU5_ne, hD_ne]
-    unfold dM4_dx5 dM5_dx4 mPolyCore d41 d42 U4 U5 D deltaY deltaX deltaX4 upsX; ring
+    set x1 := y1 * y1; set x2 := y2 * y2; set x3 := y3 * y3
+    set x4 := y4 * y4; set x5 := t * t; set x6 := y6 * y6
+    set d43 := deltaX4 x3 x1 x2 x6 x4 x5
+    have hD_x : D = deltaX x1 x2 x3 x4 x5 x6 := rfl
+    have hU4_x : U4 = upsX x2 x3 x4 := rfl
+    have hU5_x : U5 = upsX x3 x1 x5 := rfl
+    have hM4_x : mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6 =
+        2 * (rho y1 * (y1 * (y2 * y3))) * U4 +
+        (rho y2 * y3) * (d42 * (x2 + x3 - x4) - (x1 + x2 - x6) * U4) +
+        (rho y3 * y2) * (d43 * (x2 + x3 - x4) - (x1 + x3 - x5) * U4) := by
+      unfold mPolyCore; dsimp only; rw [hU4_eq]; ring
+    have hM5_x : mPolyCore (rho y2) (rho y3) (rho y1) y2 y3 y1 t y6 y4 =
+        2 * (rho y2 * (y2 * (y3 * y1))) * U5 +
+        (rho y3 * y1) * (d43 * (x3 + x1 - x5) - (x2 + x3 - x4) * U5) +
+        (rho y1 * y3) * (d41 * (x3 + x1 - x5) - (x2 + x1 - x6) * U5) := by
+      unfold mPolyCore; dsimp only; rw [hU5_eq2]; ring
+    have hdM4_x : dM4_dx5 = 2 * (x2 * y3) * (2 * (rho y3 * (y2 * y3)) - rho y2 * (x2 + x3 - x4)) := rfl
+    have hdM5_x : dM5_dx4 = 2 * (x1 * y3) * (2 * (rho y3 * (y1 * y3)) - rho y1 * (x3 + x1 - x5)) := rfl
+    have hr1 : -2 * x1 * U5 * d42 =
+        -4 * x1 * D * (x3 + x1 - x5) - d41 * (d41 * (x3 + x1 - x5) - (x2 + x1 - x6) * U5) := by
+      rw [hD_x, hU5_x]; unfold d41 d42 deltaX deltaX4 upsX; ring
+    have hr2 : -4 * x2 * D * (x2 + x3 - x4) - d42 * (d42 * (x2 + x3 - x4) - (x1 + x2 - x6) * U4) =
+        -2 * x2 * U4 * d41 := by
+      rw [hD_x, hU4_x]; unfold d41 d42 deltaX deltaX4 upsX; ring
+    have hr3 : U5 * (8 * D * x2 * x3 - d42 * (d43 * (x2 + x3 - x4) - (x1 + x3 - x5) * U4)) =
+        U4 * (8 * D * x1 * x3 - d41 * (d43 * (x3 + x1 - x5) - (x2 + x3 - x4) * U5)) := by
+      rw [hD_x, hU4_x, hU5_x]; unfold d41 d42 d43 deltaX deltaX4 upsX; ring
+    have hx1 : y1 * y1 = x1 := rfl
+    have hx2 : y2 * y2 = x2 := rfl
+    have hx3 : y3 * y3 = x3 := rfl
+    rw [hM4_x, hM5_x, hdM4_x, hdM5_x]
+    linear_combination (rho y1 * y2 * y3 * U4) * hr1 + (rho y2 * y1 * y3 * U5) * hr2 +
+      (rho y3 * y1 * y2) * hr3 +
+      (rho y1 * y2 * y3 * U4 * (-2 * U5 * d42)) * hx1 +
+      (rho y2 * y1 * y3 * U5 * (2 * U4 * d41)) * hx2 +
+      (rho y3 * y1 * y2 * (8 * D * (U5 * x2 - U4 * x1))) * hx3
   have hpart4 : -(((-1 * mPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6 +
         y4 * (-2 * y4 * mpPolyCore (rho y1) (rho y2) (rho y3) y1 y2 y3 y4 t y6 + 2 * t * dM4_dx5)) *
       (y2 * y3 * U4 * sD) -

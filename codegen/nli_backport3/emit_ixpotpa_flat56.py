@@ -301,20 +301,40 @@ def main() -> None:
     )
     print(f"Emitted IxpotpaFlat56Core.lean ({len(core_src.splitlines())} lines)")
 
-    # 2. IxpotpaFlat56Cert.lean
+    # 2. IxpotpaFlat56Cert.lean (micro-batched `decide +kernel`, <= 6 leaves/batch -> < 1.5 GiB RSS)
+    def count_eval_leaves(t: dict) -> int:
+        k = t["kind"]
+        if k == "bisect":
+            return count_eval_leaves(t["l"]) + count_eval_leaves(t["r"])
+        if k == "symPrune":
+            return 0
+        return 1
+
     cert_parts = [
         header,
         "import Kepler.Nli.Backport3.IxpotpaFlat56Core\n",
         "namespace Kepler.Nli.Backport3.IxpotpaFlat56Cert\n",
         "open OxI",
-        "open Kepler.Nli.Engines.OxCompact (vec6 CBox6)",
+        "open Kepler.Nli.Engines.OxCompact (vec6 CBox6 boxSplitLeft boxSplitRight)",
         "open Kepler.Nli.Engines.LpCompact",
         "open Kepler.Nli.Backport3.IxpotpaFlat56Core\n",
         "set_option autoImplicit false",
         "set_option maxRecDepth 200000",
         "set_option maxHeartbeats 16000000\n",
         "def ixSymPairs : List (Fin 6 × Fin 6) := [(1, 2)]\n",
+        """private theorem check_bisect
+    {mkDags : List (Nat → List QR → List (NNode 6))}
+    {symPairs : List (Fin 6 × Fin 6)} {cur : CBox6}
+    {dim : Fin 6} {cut : QR} {l r : LpTreeL2Plus}
+    (hc : ((cur.lo dim).le cut && cut.le (cur.hi dim)) = true)
+    (hl : checkLpTreeFlat56 mkDags none symPairs (boxSplitLeft cur dim cut) l = true)
+    (hr : checkLpTreeFlat56 mkDags none symPairs (boxSplitRight cur dim cut) r = true) :
+    checkLpTreeFlat56 mkDags none symPairs cur (.bisect dim cut l r) = true := by
+  simp only [checkLpTreeFlat56, Bool.and_eq_true]
+  exact ⟨⟨(Bool.and_eq_true _ _).mp hc, hl⟩, hr⟩
+""",
     ]
+    MAX_BATCH_LEAVES = 6
     for zname, zinfo in data["certs"].items():
         m_val = zinfo["m"]
         c_tgt = F(zinfo["c_tgt"])
@@ -322,9 +342,43 @@ def main() -> None:
         box = [(F(a), F(b)) for a, b in zinfo["box"]]
         cert_parts.append(f"def cTgt_{zname} : QR := {qr_lit(c_tgt)}")
         cert_parts.append(f"noncomputable def box_{zname} : CBox6 := {box_lit(box)}")
-        cert_parts.append(f"noncomputable def tree_{zname} : LpTreeL2Plus :=\n  {emit_tree_expr(zinfo['tree'])}")
+
+        batch_defs: list[str] = []
+        batch_thms: list[str] = []
+        batch_counter = [0]
+
+        def build_batched(node: dict, box_expr: str) -> tuple[str, str]:
+            """Return `(tree_expr, proof_expr)` splitting bisects until <= MAX_BATCH_LEAVES."""
+            if node["kind"] != "bisect" or count_eval_leaves(node) <= MAX_BATCH_LEAVES:
+                idx = batch_counter[0]
+                batch_counter[0] += 1
+                tname = f"tree_{zname}_b{idx}"
+                pname = f"cert_{zname}_b{idx}"
+                batch_defs.append(
+                    f"noncomputable def {tname} : LpTreeL2Plus :=\n  {emit_tree_expr(node)}"
+                )
+                batch_thms.append(
+                    f"private theorem {pname} : checkLpTreeFlat56 [{mk_g3}, mk_eta] none ixSymPairs "
+                    f"{box_expr} {tname} = true := by decide +kernel"
+                )
+                return tname, pname
+            dim = node["dim"]
+            cut_s = qr_lit(F(node["cut"]))
+            l_box = f"(boxSplitLeft {box_expr} {dim} {cut_s})"
+            r_box = f"(boxSplitRight {box_expr} {dim} {cut_s})"
+            l_tree, l_pf = build_batched(node["l"], l_box)
+            r_tree, r_pf = build_batched(node["r"], r_box)
+            t_expr = f"(.bisect {dim} {cut_s} {l_tree} {r_tree})"
+            p_expr = f"(check_bisect (by decide +kernel) {l_pf} {r_pf})"
+            return t_expr, p_expr
+
+        root_tree_expr, root_pf_expr = build_batched(zinfo["tree"], f"box_{zname}")
+        cert_parts.extend(batch_defs)
+        cert_parts.append(f"noncomputable def tree_{zname} : LpTreeL2Plus :=\n  {root_tree_expr}")
+        cert_parts.extend(batch_thms)
         cert_parts.append(
-            f"theorem cert_{zname} : checkLpTreeFlat56 [{mk_g3}, mk_eta] none ixSymPairs box_{zname} tree_{zname} = true := by decide\n"
+            f"theorem cert_{zname} : checkLpTreeFlat56 [{mk_g3}, mk_eta] none ixSymPairs "
+            f"box_{zname} tree_{zname} = true :=\n  {root_pf_expr}\n"
         )
     cert_parts.append("end Kepler.Nli.Backport3.IxpotpaFlat56Cert\n")
     cert_src = "\n".join(cert_parts)
