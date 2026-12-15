@@ -7,8 +7,8 @@ module
 
 public import Kepler.Text.Packing.PackingAuto2
 public import Kepler.Text.Packing.ConicCapVolume
-public import Kepler.Text.Packing.PackingAuto6
-public import Kepler.Text.Packing.PackingAuto12
+public import Kepler.Text.Packing.Rogers.VoronoiAffDim
+public import Kepler.Text.Packing.MarchalCells.CellClosure
 public import Kepler.Text.Packing.PackingAuto15
 public import Kepler.Text.Packing.MarchalCells.CellClearance
 

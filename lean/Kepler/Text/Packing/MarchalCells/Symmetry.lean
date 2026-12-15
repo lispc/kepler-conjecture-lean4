@@ -2,7 +2,7 @@ module
 
 public import Kepler.Text.Packing.PackingAuto2
 public import Kepler.Text.Packing.Voronoi.OmegaList
-public import Kepler.Text.Packing.PackingAuto6
+public import Kepler.Text.Packing.Rogers.VoronoiAffDim
 public import Kepler.Text.Packing.Rogers.PermutationInvariance
 public import Kepler.Text.Packing.MarchalCells.TruncationBridge
 public import Kepler.Text.Packing.MarchalCells.VertexIntersection

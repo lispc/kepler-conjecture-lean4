@@ -2,10 +2,10 @@ module
 
 public import Kepler.Text.Packing.PackingAuto2
 public import Kepler.Text.Packing.Voronoi.OmegaList
-public import Kepler.Text.Packing.PackingAuto6
+public import Kepler.Text.Packing.Rogers.VoronoiAffDim
 public import Kepler.Text.Packing.Rogers.PermutationInvariance
 public import Kepler.Text.Packing.MarchalCells.TruncationBridge
-public import Kepler.Text.Packing.PackingAuto12
+public import Kepler.Text.Packing.MarchalCells.CellClosure
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Text.Packing.MarchalCells.QzksykgPerm
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs

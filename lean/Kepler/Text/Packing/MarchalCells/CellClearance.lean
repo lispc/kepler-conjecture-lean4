@@ -7,8 +7,9 @@ public import Kepler.Text.Packing.MarchalCells.TruncationBridge
 public import Kepler.Text.Packing.MarchalCells.Symmetry
 public import Kepler.Text.Packing.MarchalCells.Measurability
 public import Kepler.Text.Packing.MarchalCells.VertexIntersection
-public import Kepler.Text.Packing.PackingAuto12
-public import Kepler.Text.Packing.PackingAuto13
+public import Kepler.Text.Packing.MarchalCells.CellClosure
+public import Kepler.Text.Packing.MarchalCells.EventuallyRadial
+public import Kepler.Text.Packing.MarchalCells.NullBoundary
 public import Kepler.Text.Packing.MarchalCells.QzksykgCover
 public import Kepler.Text.Fan.Polytope
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs

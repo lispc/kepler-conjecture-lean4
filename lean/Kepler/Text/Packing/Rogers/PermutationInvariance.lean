@@ -2,7 +2,7 @@ module
 
 public import Kepler.Text.Packing.PackingAuto2
 public import Kepler.Text.Packing.Voronoi.OmegaList
-public import Kepler.Text.Packing.PackingAuto6
+public import Kepler.Text.Packing.Rogers.VoronoiAffDim
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Text.Packing.Rogers.CircumcenterProjection
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs

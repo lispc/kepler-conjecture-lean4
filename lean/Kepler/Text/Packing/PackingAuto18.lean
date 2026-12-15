@@ -153,7 +153,8 @@ re-dispatched on the original-order equality; CFFONNL is sorryAx-clean.
 
 module
 
-public import Kepler.Text.Packing.PackingAuto13
+public import Kepler.Text.Packing.MarchalCells.EventuallyRadial
+public import Kepler.Text.Packing.MarchalCells.NullBoundary
 public import Kepler.Text.Packing.MarchalCells.CellClearance
 public import Kepler.Text.Packing.PackingAuto15
 public import Kepler.Text.Packing.MarchalCells.BetaBump
