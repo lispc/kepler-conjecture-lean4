@@ -4,7 +4,7 @@ Kepler.Text.Packing.Ox3q1h.Defs — Modular `OXLZLEZ` / 3q1h cell-cluster layer.
 module
 
 public import Kepler.Text.Fan.Polytope
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.DuunhorOapvion
 public import Kepler.Text.Packing.CellCluster.PeriodicModel
 public import Kepler.Text.Packing.MarchalCells.BetaBump
 public import Kepler.Text.Packing.LeafCell.EdgeFirst4

@@ -5,7 +5,7 @@
 module
 
 public import Kepler.Text.Fan.Fan
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.Defs
 public import Kepler.Geom.Aff
 public import Kepler.Text.Fan.ContraFanDeep  -- W4：cf4_LEMMA_4_POINTS_FINAL 终件真身所在模块（其闭包 {Geom.Aff, PackingAuto2, IneqClosureDefs} 均不 import 本模块，无环）
 

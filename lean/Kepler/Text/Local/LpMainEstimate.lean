@@ -8,7 +8,7 @@ shards into `TameLp`.
 -/
 module
 
-public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Local.Scs.MainEstimate
 
 @[expose] public section
 

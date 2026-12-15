@@ -1,6 +1,6 @@
 module
 
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.Defs
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Analysis.Normed.Module.Basic

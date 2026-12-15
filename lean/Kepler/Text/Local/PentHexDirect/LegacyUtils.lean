@@ -7,7 +7,7 @@
 
 module
 
-public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Local.Scs.ConcreteSystems
 
 @[expose] public section
 

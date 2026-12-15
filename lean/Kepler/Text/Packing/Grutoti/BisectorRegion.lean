@@ -5,7 +5,7 @@ critical radius, and interface cone lemmas for `GRUTOTI`.
 
 module
 
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.Defs
 public import Kepler.Text.Packing.ConicCapVolume
 public import Kepler.Text.Packing.Rogers.VoronoiAffDim
 public import Kepler.Text.Packing.MarchalCells.CellClosure

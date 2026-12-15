@@ -1,6 +1,6 @@
 module
 
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.DuunhorOapvion
 public import Kepler.Text.Packing.Voronoi.OmegaList
 public import Kepler.Text.Fan.Polytope
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs

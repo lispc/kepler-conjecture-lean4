@@ -22,7 +22,7 @@ public import Kepler.Geom.Azim
 public import Kepler.Geom.Coplanar
 public import Kepler.Geom.LuneVolume
 public import Kepler.Text.Fan.Fan
-public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Local.Scs.Defs
 public import Kepler.Text.Trig.SphereKit
 
 @[expose] public section

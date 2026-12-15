@@ -55,7 +55,7 @@ REMAINING (precise gaps left for the giant family):
 
 module
 
-public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Local.Scs.Defs
 public import Kepler.Text.Local.LocalFan.Localization
 public import Kepler.Text.Local.LocalFan.WrgcvdrCizmrrh
 public import Kepler.Text.Local.LocalFan.BallAnnulusCompact

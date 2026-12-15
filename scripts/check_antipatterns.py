@@ -51,10 +51,7 @@ GRANDFATHERED_OVER_2000_LOC: frozenset[str] = frozenset({
     "lean/Kepler/Nli/Engines/RestCompact/Flat56Sound.lean",
     "lean/Kepler/Text/Fan/ContraFanDeep.lean",
     "lean/Kepler/LP/GeoCore/LpModelSatXM2d3.lean",
-    "lean/Kepler/Text/Local/LocalAuto1.lean",
     "lean/Kepler/Text/Packing/QzyzmjcKizhltl.lean",
-    "lean/Kepler/Text/Packing/PackingAuto2.lean",
-    "lean/Kepler/Text/Packing/PackingAuto20.lean",
     "lean/Kepler/Text/Fan/Polytope.lean",
     "lean/Kepler/Text/Fan/TopologyFan.lean",
     # Consolidated from Kepler/LP/Legacy/LpLitP*.lean into Kepler/LP/Tables/LitRowsP*.lean

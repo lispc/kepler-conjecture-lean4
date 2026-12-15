@@ -4,7 +4,7 @@ Cohesive submodule `Kepler.Text.Packing.PA21.Mcell2VolSol` (split from `PackingA
 module
 
 public import Kepler.Text.Packing.PA21.WedgeClosedForm
-public import Kepler.Text.Local.LocalAuto38Bridge
+public import Kepler.Text.Local.DihedralBridge
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Complex.Norm

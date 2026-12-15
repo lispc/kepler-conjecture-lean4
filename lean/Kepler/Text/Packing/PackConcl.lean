@@ -11,7 +11,7 @@ Tier-1/2 B6a cleanup: pruned 58 unused `*_concl_discharged` forwarding shims and
 
 module
 
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.Defs
 public import Kepler.Text.Packing.Upfzbzm
 public import Kepler.Text.Packing.PA21.Tsk034Capstone
 public import Kepler.Text.Packing.Ox3q1h.RealModel

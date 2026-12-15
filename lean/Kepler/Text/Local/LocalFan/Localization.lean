@@ -3,10 +3,10 @@ module
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Text.Fan.Fan
 public import Kepler.Text.Fan.TopologyFan
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.Defs
 public import Kepler.Text.Packing.CellCluster.PeriodicModel
 public import Kepler.Text.Packing.Voronoi.OmegaList
-public import Kepler.Text.Packing.PackingAuto20
+public import Kepler.Text.Packing.Tskajxy.SolidTriangle
 
 @[expose] public section
 

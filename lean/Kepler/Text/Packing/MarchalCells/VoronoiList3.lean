@@ -1,6 +1,6 @@
 module
 
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.PolytopeGltvhum
 public import Kepler.Text.Packing.Voronoi.OmegaList
 public import Kepler.Text.Packing.Rogers.VoronoiAffDim
 public import Kepler.Text.Packing.Rogers.PermutationInvariance

@@ -5,7 +5,7 @@
 module
 
 public import Kepler.Geom.Aff
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.Defs
 public import Kepler.Nli.Kernels.TextBridges.IneqClosureDefs  -- W3a：etaY/etaX 真体（upsX 经 SphereKit 传递可见；无环已核）
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 

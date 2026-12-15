@@ -14,7 +14,7 @@ public import Kepler.Text.Fan.AzimBridge
 public import Kepler.Text.Fan.GaussBonnet.ConformingBridge
 public import Kepler.Text.Local.LocalFan.InverseFaceLocalization
 public import Kepler.Text.Local.LocalFan.LunarAngleMono
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.Defs
 public import Kepler.Text.Local.TameLp.Root
 
 @[expose] public section

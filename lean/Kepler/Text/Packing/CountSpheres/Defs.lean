@@ -6,7 +6,7 @@ and spherical-disk separation (`YSSKQOY_VECTOR`, `YSSKQOY_VECTOR2_ALT`,
 -/
 module
 
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.Defs
 public import Kepler.Text.Packing.CellCluster.PeriodicModel
 public import Kepler.Text.Packing.MarchalCells.SmallestAngle
 public import Kepler.Nli.Kernels.TextBridges.IneqClosureDefs
