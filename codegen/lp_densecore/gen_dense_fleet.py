@@ -1128,33 +1128,88 @@ def main() -> None:
         return sha
 
     # ------------------------------------------------------------------
-    # 3. Emit M3 S7 Core batches (`M3B00..M3B53`, 50 graphs/batch)
+    # 3. Emit M3 S7 Core batches (`M3B00..M3B53`, 50 graphs/batch,
+    #    8-graph WHNF-reset micro-batches + un-exposed Tier-2 payloads)
     # ------------------------------------------------------------------
     m3_batch_mods: list[tuple[str, list[int]]] = []
     M3_CHUNK = 50
+    M3_SUB = 8
     for bi in range(0, len(m3_items), M3_CHUNK):
         chunk = m3_items[bi : bi + M3_CHUNK]
         mod_nm = f"M3B{bi // M3_CHUNK:02d}"
-        entries = []
-        for aidx, p, words in chunk:
-            entries.append(f"  ({fmt_faces(arch[aidx])}, {p}, {fmt_words_hex(words)})")
-        body = (
-            "import Kepler.Text.LP.DenseCore.Checker\n\n"
-            "set_option Elab.async false\n"
-            "set_option maxRecDepth 2000000\n"
-            "set_option maxHeartbeats 0\n\n"
-            f"namespace Kepler.Text.LP.DenseCore.Fleet.{mod_nm}\n\n"
-            "open Kepler.Text.LP.DenseCore.Core\n\n"
-            "noncomputable def batch : List (List (List Nat) × Nat × List Nat) := [\n"
-            + ",\n".join(entries) + "\n]\n\n"
-            "noncomputable def graphs : List (List (List Nat)) := batch.map Prod.fst\n\n"
-            "theorem ok : checkDenseM3Batch batch = true := by decide +kernel\n\n"
-            f"end Kepler.Text.LP.DenseCore.Fleet.{mod_nm}\n"
+        sub_chunks = [chunk[si : si + M3_SUB] for si in range(0, len(chunk), M3_SUB)]
+        mlines = [
+            "module",
+            "",
+            "public import Kepler.Text.LP.DenseCore.Checker",
+            "",
+            "public section",
+            "",
+            "set_option Elab.async false",
+            "set_option maxRecDepth 2000000",
+            "set_option maxHeartbeats 0",
+            "",
+            f"namespace Kepler.Text.LP.DenseCore.Fleet.{mod_nm}",
+            "",
+            "open Kepler.Text.LP.DenseCore.Core",
+            "",
+        ]
+        for si, sch in enumerate(sub_chunks):
+            entries = [
+                f"  ({fmt_faces(arch[aidx])}, {p}, {fmt_words_hex(words)})"
+                for aidx, p, words in sch
+            ]
+            mlines.append(
+                f"private noncomputable def b{si} : List (List (List Nat) × Nat × List Nat) := [\n"
+                + ",\n".join(entries)
+                + "\n]"
+            )
+            mlines.append("")
+        if len(sub_chunks) == 1:
+            batch_expr = "b0"
+        else:
+            batch_expr = f"b{len(sub_chunks) - 1}"
+            for si in range(len(sub_chunks) - 2, -1, -1):
+                batch_expr = f"b{si} ++ ({batch_expr})"
+        mlines.append(f"noncomputable def batch : List (List (List Nat) × Nat × List Nat) := {batch_expr}")
+        mlines.append("")
+        face_entries = [f"  {fmt_faces(arch[aidx])}" for aidx, _, _ in chunk]
+        mlines.append(
+            "@[expose] noncomputable def graphs : List (List (List Nat)) := [\n"
+            + ",\n".join(face_entries)
+            + "\n]"
         )
+        mlines.append("")
+        mlines.append("theorem graphs_eq_map : graphs = batch.map Prod.fst := by rfl")
+        mlines.append("")
+        if len(sub_chunks) == 1:
+            mlines.append("theorem ok : checkDenseM3Batch batch = true := by decide +kernel")
+        else:
+            mlines.extend([
+                "private theorem batch_append (xs ys : List (List (List Nat) × Nat × List Nat))",
+                "    (hx : checkDenseM3Batch xs = true) (hy : checkDenseM3Batch ys = true) :",
+                "    checkDenseM3Batch (xs ++ ys) = true := by",
+                "  induction xs with",
+                "  | nil => exact hy",
+                "  | cons x xs ih =>",
+                "    simp only [List.cons_append, checkDenseM3Batch, Bool.and_eq_true] at hx ⊢",
+                "    exact ⟨hx.1, ih hx.2⟩",
+                "",
+            ])
+            for si in range(len(sub_chunks)):
+                mlines.append(f"private theorem ok_{si} : checkDenseM3Batch b{si} = true := by decide +kernel")
+            mlines.append("")
+            ok_term = f"ok_{len(sub_chunks) - 1}"
+            for si in range(len(sub_chunks) - 2, -1, -1):
+                ok_term = f"batch_append b{si} _ ok_{si} ({ok_term})"
+            mlines.append(f"theorem ok : checkDenseM3Batch batch = true :=\n  {ok_term}")
+        mlines.append("")
+        mlines.append(f"end Kepler.Text.LP.DenseCore.Fleet.{mod_nm}")
+        body = "\n".join(mlines) + "\n"
         hdr = E.make_header(
             generator="codegen/lp_densecore/gen_dense_fleet.py",
             input_sha256=in_sha,
-            note=f"Zero-Mathlib DenseCore M3 S7 batch {mod_nm} ({len(chunk)} graphs)",
+            note=f"Zero-Mathlib DenseCore M3 S7 batch {mod_nm} ({len(chunk)} graphs, <= {M3_SUB}/decide)",
         )
         write_fleet_file(fleet_dir / f"{mod_nm}.lean", hdr + body, forbid_heavy=True)
         m3_batch_mods.append((mod_nm, [x[0] for x in chunk]))
@@ -1173,6 +1228,8 @@ def main() -> None:
         small_leaves = 0
         bidx = 0
 
+        MICRO_LEAF_CAP = 8
+
         def flush_small():
             nonlocal small_cur, small_leaves, bidx
             if not small_cur:
@@ -1180,7 +1237,11 @@ def main() -> None:
             mod_nm = f"{prefix_tag}B{bidx:02d}"
             bidx += 1
             lines = [
-                "import Kepler.Text.LP.DenseCore.Checker",
+                "module",
+                "",
+                "public import Kepler.Text.LP.DenseCore.Checker",
+                "",
+                "public section",
                 "",
                 "set_option Elab.async false",
                 "set_option maxRecDepth 2000000",
@@ -1191,23 +1252,146 @@ def main() -> None:
                 "open Kepler.Text.LP.DenseCore.Core",
                 "",
             ]
+            # Emit face combinators only when at least one graph in this batch splits
+            need_quad = False
+            need_pent = False
+
+            def scan_split_kinds(nd: dict) -> None:
+                nonlocal need_quad, need_pent
+                if count_leaves(nd) <= MICRO_LEAF_CAP or nd["kind"] == "leaf":
+                    return
+                if nd["kind"] == "quad":
+                    need_quad = True
+                    for c in nd["kids"]:
+                        scan_split_kinds(c)
+                elif nd["kind"] == "pent":
+                    need_pent = True
+                    for c in nd["kids"]:
+                        scan_split_kinds(c)
+
+            for _, _, _, ast in small_cur:
+                scan_split_kinds(ast)
+
+            if need_quad:
+                lines.extend([
+                    "private theorem face_quad_ok (fs : DenseFaceState) (v0 v1 v2 v3 : Nat)",
+                    "    (k0 k1 k2 k3 k4 : DenseTreeCert)",
+                    "    (hgc : (buildDenseCache fs).isSome = true)",
+                    "    (hn : checkQuadNode fs v0 v1 v2 v3 = true)",
+                    "    (h0 : checkDenseFace (fs.stepQuad v0 v1 v2 v3 0) k0 = true)",
+                    "    (h1 : checkDenseFace (fs.stepQuad v0 v1 v2 v3 1) k1 = true)",
+                    "    (h2 : checkDenseFace (fs.stepQuad v0 v1 v2 v3 2) k2 = true)",
+                    "    (h3 : checkDenseFace (fs.stepQuad v0 v1 v2 v3 3) k3 = true)",
+                    "    (h4 : checkDenseFace (fs.stepQuad v0 v1 v2 v3 4) k4 = true) :",
+                    "    checkDenseFace fs (.quad v0 v1 v2 v3 k0 k1 k2 k3 k4) = true := by",
+                    "  cases hc : buildDenseCache fs with",
+                    "  | none => rw [hc] at hgc; cases hgc",
+                    "  | some dgc => exact checkDenseFace_quad fs dgc v0 v1 v2 v3 k0 k1 k2 k3 k4 hc hn h0 h1 h2 h3 h4",
+                    "",
+                ])
+            if need_pent:
+                lines.extend([
+                    "private theorem face_pent_ok (fs : DenseFaceState) (v0 v1 v2 v3 v4 : Nat)",
+                    "    (k0 k1 k2 k3 k4 k5 k6 k7 k8 k9 k10 : DenseTreeCert)",
+                    "    (hgc : (buildDenseCache fs).isSome = true)",
+                    "    (hn : checkPentNode fs v0 v1 v2 v3 v4 = true)",
+                    "    (h0 : checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 0) k0 = true)",
+                    "    (h1 : checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 1) k1 = true)",
+                    "    (h2 : checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 2) k2 = true)",
+                    "    (h3 : checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 3) k3 = true)",
+                    "    (h4 : checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 4) k4 = true)",
+                    "    (h5 : checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 5) k5 = true)",
+                    "    (h6 : checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 6) k6 = true)",
+                    "    (h7 : checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 7) k7 = true)",
+                    "    (h8 : checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 8) k8 = true)",
+                    "    (h9 : checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 9) k9 = true)",
+                    "    (h10 : checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 10) k10 = true) :",
+                    "    checkDenseFace fs (.pent v0 v1 v2 v3 v4 k0 k1 k2 k3 k4 k5 k6 k7 k8 k9 k10) = true := by",
+                    "  cases hc : buildDenseCache fs with",
+                    "  | none => rw [hc] at hgc; cases hgc",
+                    "  | some dgc => exact checkDenseFace_pent fs dgc v0 v1 v2 v3 v4 k0 k1 k2 k3 k4 k5 k6 k7 k8 k9 k10 hc hn h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10",
+                    "",
+                ])
+
             glist = []
             for aidx, gname, faces0, ast in small_cur:
-                leaf_defs: list[str] = []
-                texpr = emit_tree_expr(ast, leaf_defs, gname)
-                lines.append(f"noncomputable def L_{gname} : List (List Nat) := {fmt_faces(faces0)}")
-                lines.extend(leaf_defs)
-                lines.append(f"noncomputable def cert_{gname} : DenseTreeCert := {texpr}")
-                lines.append(f"theorem ok_{gname} : checkDenseTree L_{gname} cert_{gname} = true := by decide +kernel")
-                lines.append("")
+                lines.append(f"@[expose] noncomputable def L_{gname} : List (List Nat) := {fmt_faces(faces0)}")
+                if count_leaves(ast) <= MICRO_LEAF_CAP:
+                    leaf_defs: list[str] = []
+                    texpr = emit_tree_expr(ast, leaf_defs, gname)
+                    lines.extend(leaf_defs)
+                    lines.append(f"noncomputable def cert_{gname} : DenseTreeCert := {texpr}")
+                    lines.append(f"theorem ok_{gname} : checkDenseTree L_{gname} cert_{gname} = true := by decide +kernel")
+                    lines.append("")
+                else:
+                    leaf_defs = []
+                    sub_lines: list[str] = []
+                    sub_ctr = [0]
+
+                    def emit_micro(nd: dict, fs_expr: str) -> tuple[str, str]:
+                        if count_leaves(nd) <= MICRO_LEAF_CAP or nd["kind"] == "leaf":
+                            sid = sub_ctr[0]
+                            sub_ctr[0] += 1
+                            ce = emit_tree_expr(nd, leaf_defs, gname)
+                            if nd["kind"] == "leaf":
+                                # `ce` is already a leaf def `lf_<gname>_<i>`; no extra wrapper needed
+                                sub_lines.append(
+                                    f"private theorem sp_{gname}_{sid} : checkDenseFace {fs_expr} {ce} = true := by decide +kernel"
+                                )
+                                return ce, f"sp_{gname}_{sid}"
+                            scn = f"sc_{gname}_{sid}"
+                            spn = f"sp_{gname}_{sid}"
+                            sub_lines.append(f"private noncomputable def {scn} : DenseTreeCert := {ce}")
+                            sub_lines.append(
+                                f"private theorem {spn} : checkDenseFace {fs_expr} {scn} = true := by decide +kernel"
+                            )
+                            return scn, spn
+                        if nd["kind"] == "quad":
+                            v0, v1, v2, v3 = nd["sf"]
+                            kres = [
+                                emit_micro(kn, f"({fs_expr}.stepQuad {v0} {v1} {v2} {v3} {ki})")
+                                for ki, kn in enumerate(nd["kids"])
+                            ]
+                            c_expr = f"(.quad {v0} {v1} {v2} {v3} " + " ".join(x[0] for x in kres) + ")"
+                            p_expr = (
+                                f"(face_quad_ok {fs_expr} {v0} {v1} {v2} {v3} "
+                                + " ".join(x[0] for x in kres)
+                                + " (by decide +kernel) (by decide +kernel) "
+                                + " ".join(x[1] for x in kres)
+                                + ")"
+                            )
+                            return c_expr, p_expr
+                        if nd["kind"] == "pent":
+                            v0, v1, v2, v3, v4 = nd["sf"]
+                            kres = [
+                                emit_micro(kn, f"({fs_expr}.stepPent {v0} {v1} {v2} {v3} {v4} {ki})")
+                                for ki, kn in enumerate(nd["kids"])
+                            ]
+                            c_expr = f"(.pent {v0} {v1} {v2} {v3} {v4} " + " ".join(x[0] for x in kres) + ")"
+                            p_expr = (
+                                f"(face_pent_ok {fs_expr} {v0} {v1} {v2} {v3} {v4} "
+                                + " ".join(x[0] for x in kres)
+                                + " (by decide +kernel) (by decide +kernel) "
+                                + " ".join(x[1] for x in kres)
+                                + ")"
+                            )
+                            return c_expr, p_expr
+                        raise ValueError(f"Unexpected non-face split kind in flush_small: {nd['kind']}")
+
+                    c_root, p_root = emit_micro(ast, f"(DenseFaceState.root L_{gname})")
+                    lines.extend(leaf_defs)
+                    lines.extend(sub_lines)
+                    lines.append(f"noncomputable def cert_{gname} : DenseTreeCert := {c_root}")
+                    lines.append(f"theorem ok_{gname} : checkDenseTree L_{gname} cert_{gname} = true := {p_root}")
+                    lines.append("")
                 glist.append((gname, aidx))
-            lines.append("noncomputable def graphs : List (List (List Nat)) := [" + ", ".join(f"L_{gn}" for gn, _ in glist) + "]")
+            lines.append("@[expose] noncomputable def graphs : List (List (List Nat)) := [" + ", ".join(f"L_{gn}" for gn, _ in glist) + "]")
             lines.append("")
             lines.append(f"end Kepler.Text.LP.DenseCore.Fleet.{mod_nm}")
             hdr = E.make_header(
                 generator="codegen/lp_densecore/gen_dense_fleet.py",
                 input_sha256=in_sha,
-                note=f"Zero-Mathlib DenseCore {prefix_tag} S7 batch {mod_nm} ({len(glist)} graphs, {small_leaves} leaves)",
+                note=f"Zero-Mathlib DenseCore {prefix_tag} S7 batch {mod_nm} ({len(glist)} graphs, {small_leaves} leaves, <= {MICRO_LEAF_CAP}/decide)",
             )
             write_fleet_file(fleet_dir / f"{mod_nm}.lean", hdr + "\n".join(lines) + "\n", forbid_heavy=True)
             batch_mods.append((mod_nm, glist))
@@ -2407,7 +2591,8 @@ end Kepler.Text.LP.DenseCore.Fleet.S7CoverCheck
         rcases_vars = " | ".join(f"h{k}" for k in range(len(seg)))
         rcases_arms = "\n".join(
             f"  · exact not_contravening_of_checkDenseM3Batch hlpineq hmain "
-            f"Kepler.Text.LP.DenseCore.Fleet.{nm}.batch Kepler.Text.LP.DenseCore.Fleet.{nm}.ok L h{k} hL' hnodes"
+            f"Kepler.Text.LP.DenseCore.Fleet.{nm}.batch Kepler.Text.LP.DenseCore.Fleet.{nm}.ok L "
+            f"(Kepler.Text.LP.DenseCore.Fleet.{nm}.graphs_eq_map ▸ h{k}) hL' hnodes"
             for k, (nm, _) in enumerate(seg)
         )
         wbody = "\n".join(imps) + f"""
