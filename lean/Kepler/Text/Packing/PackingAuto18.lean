@@ -154,9 +154,9 @@ re-dispatched on the original-order equality; CFFONNL is sorryAx-clean.
 module
 
 public import Kepler.Text.Packing.PackingAuto13
-public import Kepler.Text.Packing.PackingAuto17
+public import Kepler.Text.Packing.MarchalCells.CellClearance
 public import Kepler.Text.Packing.PackingAuto15
-public import Kepler.Text.Packing.PackingAuto4
+public import Kepler.Text.Packing.MarchalCells.BetaBump
 public import Kepler.Text.Trig.SphereKit
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Text.Fan.TopologyFan

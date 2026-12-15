@@ -1,14 +1,15 @@
 module
 
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto5
-public import Kepler.Text.Packing.PackingAuto7
-public import Kepler.Text.Packing.PackingAuto8
-public import Kepler.Text.Packing.PackingAuto10
-public import Kepler.Text.Packing.PackingAuto11
+public import Kepler.Text.Packing.Voronoi.OmegaList
+public import Kepler.Text.Packing.Rogers.PermutationInvariance
+public import Kepler.Text.Packing.MarchalCells.TruncationBridge
+public import Kepler.Text.Packing.MarchalCells.Symmetry
+public import Kepler.Text.Packing.MarchalCells.Measurability
+public import Kepler.Text.Packing.MarchalCells.VertexIntersection
 public import Kepler.Text.Packing.PackingAuto12
 public import Kepler.Text.Packing.PackingAuto13
-public import Kepler.Text.Packing.PackingAuto14
+public import Kepler.Text.Packing.MarchalCells.QzksykgCover
 public import Kepler.Text.Fan.Polytope
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Real.Basic
@@ -30,74 +31,15 @@ public import Mathlib.Tactic.Push
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 @[expose] public section
+
 /-!
-Packing chapter, Marchal-cells lane: cell clearance `URRPHBZ3` and the
-distinct-cell theorem `AJRIPQN`.
+# Marchal-Cell Clearance and Positive-Measure Uniqueness (`URRPHBZ3`, `AJRIPQN`)
 
-HOL sources (VU KHAC KY, chapter "Packing"):
-- `scripts/packing/URRPHBZ3.hl` (71 lines, 0 defs): the chapter capstone —
-  away from the packing vertices a non-null Marchal cell keeps its distance:
-  for `v` a packing point outside `VX V (mcell k V ul)` there is `t > 0`
-  with `t < dist p v` for all `p` in the cell. HL proof: rewrite `VX` by
-  `HDTFNFZ`, note `(V DIFF X)` is open (`CLOSED_MCELL`), take a `cball`
-  around `v` inside it (`OPEN_CONTAINS_CBALL`), halve the radius.
-- `scripts/packing/AJRIPQN.hl` (1051 lines, 4 `prove` items): two Marchal
-  cells `mcell i V ul`, `mcell j V vl` (`i,j ∈ {0..4}`) whose intersection
-  has positive volume must coincide (`i = j` and the cells are equal).
-  The HL proof is a five-stage covering argument: (1) the intersection `S`
-  is measurable/bounded and covered by finitely many closed-Voronoi pieces
-  (`TIWWFYQ`, `DRUQUFE`, `KIUMVTC`, `BOUNDED_MCELL`), one of positive
-  measure; (2) each closed Voronoi cell is covered by finitely many Rogers
-  simplices rooted at `v` (`GLTVHUM`, `BARV_3_EXPLICIT`,
-  `OMEGA_LIST_IN_VORONOI_LIST`, `BARV_SUBSET`), one piece `S2 ⊆ rogers V wl`
-  of positive measure; (3) `S2` is trimmed to `S3` avoiding every *other*
-  Rogers simplex meeting it (`DUUNHOR` kills the pairwise intersections,
-  `MEASURE_NEGLIGIBLE_SYMDIFF` keeps the volume); (4) `S3` is covered by
-  the five `mcell k V wl` (`SLTSTLO1`), one `S4` of positive measure; (5)
-  off the null set of `SLTSTLO2` the cell index is unique, giving `S5`
-  with `S5 ∩ mcell h V wl = ∅` for `h ≠ k`; a point `x ∈ S5` lies in
-  `mcell i V ul ⊆ ⋃ rogers V (left_action_list p ul)` (`QZKSYKG2`), forces
-  `rogers V kl = rogers V wl`, hence `mcell i V ul = mcell i V wl` by
-  `RVFXZBU` + `DDZUPHJ`, and likewise `mcell j V vl = mcell j V wl`;
-  uniqueness of the index at `x` gives `i = j = k`.
-
-Encoding: HOL `real^3` ↔ `V3` (Kepler.Geom); `dist (a,b)` ↔ `dist a b`;
-`ball`/`cball` ↔ `Metric.ball`/`Metric.closedBall`; `measurable` ↔
-`MeasurableSet`; `vol`/`measure` ↔ `MeasureTheory.volume`; `NULLSET` ↔
-`nullSet` (`volume X = 0`, PackingAuto2); `negligible` ↔ null/volume-zero
-arguments; `aff_dim` ↔ `affDim` (Polytope, `∅ ↦ -1`); `bounded` ↔
-`Bornology.IsBounded`; `left_action_list` ↔ `leftActionList`;
-`permutes` ↔ the pointwise `PackingAuto2.permutes` (see the Auto10 caveat);
-`truncate_simplex`/`omega_list`/`set_of_list` ↔ `truncateSimplex`/
-`omegaListN`/`setOfList`.
-
-Assembly status.
-- `URRPHBZ3` is assembled honestly from Auto11's `LEPJBDJ`/`LEPJBDJ_0`
-  (the private `hdtfnfz_p17` re-proves Auto10's sorried `HDTFNFZ`, whose
-  missing ingredient landed in Auto11) plus Auto12's `CLOSED_MCELL`.
-  DISCHARGES: PackingAuto2.URRPHBZ3_concl.
-- `AJRIPQN`: the supporting lemmas `volPosLtAffDim3_p17`
-  (`VOL_POS_LT_AFF_DIM_3`, via Mathlib `addHaar_affineSubspace`),
-  `upTo4KyLemma_p17` (`UP_TO_4_KY_LEMMA`) and `finiteSetListLemma_p17`
-  (`FINITE_SET_LIST_LEMMA`) are proved; the capstone `AJRIPQN` is stated
-  faithfully and `sorry`ed (DISCHARGES: none — it has no `pack_concl`
-  interface); see its docstring for the precise missing pieces.
-- `qzksykg1_p17`/`qzksykg2_p17`: SHIMMED (2026-09-19) to the
-  parallel-owned `PackingAuto14.QZKSYKG1`/`QZKSYKG2` via the new import
-  (those remain `sorry`ed upstream in Auto14); delete the `_p17` copies at
-  merge into Auto14's results.
-- Imports: `Kepler.Text.PackingAuto2` (defs + pack_concl interfaces),
-  `Kepler.Text.PackingAuto5` (KIUMVTC/TIWWFYQ/DRUQUFE/VORONOI_BALL2/
-  BARV_SUBSET), `Kepler.Text.PackingAuto7` (Rogers kit),
-  `Kepler.Text.PackingAuto8` (`BARV_3_EXPLICIT`),
-  `Kepler.Text.PackingAuto10` (`MEASURABLE_MCELL`, `URRPHBZ1`,
-  `BOUNDED_MCELL`, `RVFXZBU`), `Kepler.Text.PackingAuto11`
-  (`LEPJBDJ`/`LEPJBDJ_0`), `Kepler.Text.PackingAuto12`
-  (`MEASURABLE_ROGERS`, `CLOSED_MCELL`, `MCELL_EXPLICIT`),
-  `Kepler.Text.PackingAuto13` (`SLTSTLO1`, `SLTSTLO2`, `DDZUPHJ`),
-  `Kepler.Text.Polytope` (`affDim`), `Mathlib`.
+Port of Flyspeck `packing/URRPHBZ3.hl` and `packing/AJRIPQN.hl`:
+* `URRPHBZ3`: a vertex `v ∈ V` outside `mcell k V ul` has positive clearance from the cell.
+* `AJRIPQN`: any two Marchal cells of indices `i, j ∈ {0, 1, 2, 3, 4}` whose intersection
+  is non-null must be equal, proved via a five-stage measure pigeonhole argument.
 -/
-
 
 set_option maxHeartbeats 5000000
 
@@ -244,16 +186,8 @@ private theorem finiteSetListLemma_p17 {s : Set V3} (hs : s.Finite) :
 
 /-! ## QZKSYKG kit (`_p17` copies; originals are parallel-owned) -/
 
-/-- HOL `QZKSYKG1` (QZKSYKG.hl:244-253): a left action of a permutation of
-`0..k-1` on a `barV V 3` list keeps it `barV`, provided `mcell k V ul ≠ ∅`.
-
-SHIM (2026-09-19): the parallel-owned PackingAuto14 olean HAS landed in this
-checkout, so the verbatim `_p17` copy discharges to
-`Kepler.Text.PackingAuto14.QZKSYKG1` (still `sorry`ed upstream there — a
-documented transitive shim, deleting the statement duplication; delete the
-copy at merge when Auto14's giants land).
-STATEMENT-FIX 项 20 (2026-09-30): 上游 `QZKSYKG1` 补 tail-fixedness `hfix`
-前提（弱 permutes 编码下原陈述为假），本 shim 同步透传。 -/
+/-- Local wrapper around `QZKSYKG1` (`MarchalCells.Mcell2RogersCover`): a tail-fixed
+permutation of `0..k-1` preserves `barV V 3` whenever `mcell k V ul ≠ ∅`. -/
 private theorem qzksykg1_p17 {V : Set V3} {ul vl : List V3} {k : ℕ} {p : Equiv.Perm ℕ}
     (hsat : saturated V) (hpack : Packing V) (hbar : barV V 3 ul)
     (hk : k ∈ ({0, 1, 2, 3, 4} : Set ℕ)) (hne : mcell k V ul ≠ ∅)
@@ -262,21 +196,8 @@ private theorem qzksykg1_p17 {V : Set V3} {ul vl : List V3} {k : ℕ} {p : Equiv
     barV V 3 vl :=
   QZKSYKG1 hsat hpack hbar hk hne hperm hfix hvl
 
-/-- HOL `QZKSYKG2` (QZKSYKG.hl:255-262): `mcell k V ul` is covered by the
-union of the Rogers simplices of all left-action permutations of `ul` over
-`0..k-1` (giant, ~1900 HL lines).
-
-SHIM (2026-09-19): the parallel-owned PackingAuto14 olean HAS landed in this
-checkout, so the verbatim `_p17` copy discharges to
-`Kepler.Text.PackingAuto14.QZKSYKG2` (still `sorry`ed upstream there — a
-documented transitive shim, deleting the statement duplication; delete the
-copy at merge when Auto14's giants land).
-STATEMENT-FIX 项 38 (2026-10-12): 上游 `QZKSYKG2` comprehension 补
-tail-fixed 合取项 `∧ ∀ n, k ≤ n → p n = n`（HOL `permutes` 为
-complement-fixing，azure/hol-light-nat/Library/permutations.ml:9；弱式并集
-含 junk simplex，`p17_ajripqn_of_tailfix` 的 `hQ2` 无法从弱式供给），本
-shim 同步透传（项 20 `qzksykg1_p17` 先例；全树无本 shim 代码调用点，同步
-零波及）。 -/
+/-- Local wrapper around `QZKSYKG2` (`MarchalCells.QzksykgCover`): `mcell k V ul`
+is covered by the union of Rogers simplices over all tail-fixed permutations of `0..k-1`. -/
 private theorem qzksykg2_p17 {V : Set V3} {ul : List V3} {k : ℕ}
     (hsat : saturated V) (hpack : Packing V) (hbar : barV V 3 ul)
     (hk : k ∈ ({0, 1, 2, 3, 4} : Set ℕ)) :
@@ -873,82 +794,11 @@ private theorem p17_ajripqn_of_tailfix (V : Set V3) (ul vl : List V3) (i j : ℕ
 
 /-! ## AJRIPQN.hl: main theorem -/
 
-/- UPDATE 2026-10-12 (AJRIPQN wave). The five-stage covering assembly is now
-proved in this file, as `p17_ajripqn_of_pieces` above: stages 1-4 (measure
-pigeonhole over Voronoi cells; over rooted Rogers simplices; the DUUNHOR trim;
-the SLTSTLO1 cell-index pinning) are unconditional, and stage 5 plus the final
-identification are parameterized over the five upstream statements. Closing
-the capstone = one application of `p17_ajripqn_of_pieces` with
-
-- `hvol` := `(measurePosIff_p17 ((MEASURABLE_MCELL V ul i hs hp hb1).inter
-  (MEASURABLE_MCELL V vl j hs hp hb2))).2 hvol`,
-- `hi`/`hj` := `(upTo4KyLemma_p17 i).1` / `(upTo4KyLemma_p17 j).1`,
-- `hSLT2` := per-`w` destructure of `SLTSTLO2 V w` (PA13; statement as-is),
-- `hQ1` := `QZKSYKG1` (PA14; statement as-is),
-- `hRV` := `RVFXZBU_p14` (PA14; B2 landing, statement as-is),
-- `hDD` := `DDZUPHJ` (PA13; statement as-is),
-- `hQ2` := PA14 `QZKSYKG2` **in the tail-fixed (HOL-faithful) form** - the
-  frozen weak-`permutes` comprehension does NOT suffice (a junk tail cannot be
-  handed to `QZKSYKG1`, whose `hfix` is already part of its frozen statement);
-  this is a STATEMENT-FIX candidate mirroring SF-20. -/
-
-
-/-- HOL `AJRIPQN` (AJRIPQN.hl:32-37, proof 89-1048): two Marchal cells of
-index `≤ 4` whose intersection has positive volume are equal.
-
-capstone CLOSED 2026-10-12 (五阶段装配 `p17_ajripqn_of_pieces` + SF-38
-tail-fixed `QZKSYKG2`; it has NO `pack_concl` interface; DISCHARGES: none).
-The supporting chain proved in this file: `measurePosIff_p17`
-(`MEASURABLE_MEASURE_POS_LT` interface), `volPosLtAffDim3_p17`
-(`VOL_POS_LT_AFF_DIM_3`, feeds `DDZUPHJ`'s `affDim = 3` side condition),
-`upTo4KyLemma_p17` (`UP_TO_4_KY_LEMMA`), `finiteSetListLemma_p17`
-(`FINITE_SET_LIST_LEMMA`), `qzksykg1_p17`/`qzksykg2_p17` (Auto14 copies).
-
-Missing pieces (all statements importable; internal `sorry` upstream):
-- `TIWWFYQ` (PackingAuto5:581, sorry): every point lies in a closed Voronoi
-  cell — stage 1 covering.
-- CLOSED (2026-10-08): `GLTVHUM_concl` is term-proved in place
-  (PackingAuto2:3458; twin `PackingAuto6.GLTVHUM`): closed Voronoi cell =
-  union of Rogers simplices rooted at `u0` — stage 2 covering.
-- CLOSED (2026-10-08): `DUUNHOR_concl` is term-proved in place
-  (PackingAuto2:3500 r2 form; twin `PackingAuto6.DUUNHOR`); the
-  `Coplanar`-implies-null bridge remains open — distinct Rogers simplices
-  meet in a null set — stage 3 trimming
-  (with `MEASURE_NEGLIGIBLE_SYMDIFF`, HL:646-732).
-- `SLTSTLO1` (PackingAuto13: `p13_sltstlo1_exists`): Rogers simplex covered
-  by `mcell 0..4 V wl` — stage 4 covering (proved).
-- `SLTSTLO2` (PackingAuto13, **proved 2026-10-23**, B8f `cb268b64`): the
-  unique-cell null set `Z` — stage 5 refinement `S5 = S4 \ Z`.
-- `RVFXZBU_p14` (PackingAuto14:1102, **proved 2026-10-22**, B2 `51a72e2c`,
-  `hfix` form): `mcell i V kl = mcell i V ul` for `kl = left_action_list p ul`.
-  (The old PA10 `RVFXZBU` is off-path; PA17 has consumed `RVFXZBU_p14` since B2.)
-- `DDZUPHJ` (PackingAuto13, **proved 2026-10-23**, B7 `c8b43895`): same
-  Rogers simplex + positive dimension ⇒ `mcell i V kl = mcell i V wl`.
-- `qzksykg1_p17`/`qzksykg2_p17` (above, Auto14 forwarding copies; QZKSYKG1/
-  QZKSYKG2 themselves proved in B3/B4).
-
-Proved and consumed as-is: `MEASURABLE_MCELL`/`URRPHBZ1`/`BOUNDED_MCELL`
-(PackingAuto10), `MEASURABLE_ROGERS`/`CLOSED_MCELL`/`MCELL_EXPLICIT`
-(PackingAuto12), `DRUQUFE`/`VORONOI_BALL2`/`KIUMVTC`/`BARV_SUBSET`/
-`OMEGA_LIST_IN_VORONOI_LIST` (PackingAuto5), `BARV_3_EXPLICIT`
-(PackingAuto8), `BARV_IMP_LENGTH_EQ_CARD` (PackingAuto7).
-
-Remaining obligation once the pieces land: the five-stage covering
-assembly itself (HL:100-1048): (1) `S = mcell i V ul ∩ mcell j V vl` is
-measurable and bounded (`MEASURABLE_MCELL`, `BOUNDED_MCELL`), so
-`S ⊆ ball 0 a` and the vertex set `{v ∈ V | voronoiClosed V v ∩ S ≠ ∅}` is
-finite inside `V ∩ ball 0 (a+2)` (`KIUMVTC`, `VORONOI_BALL2`);
-(2) per `v ∈ V`, `x ∈ voronoiClosed V v` splits `x ∈ rogers V wl`,
-`truncateSimplex 0 wl = [v]` over the finitely many lists with entries in
-`{u ∈ V | dist (u, v) ≤ 4}` (`BARV_3_EXPLICIT`,
-`OMEGA_LIST_IN_VORONOI_LIST`, `BARV_SUBSET`, `saturated`); (3) trim by the
-other Rogers simplices meeting `S2` (finite, bound 12 via
-`GLTVHUM_concl` + `saturated`; `DUUNHOR_concl` + null-set union); (4)
-`SLTSTLO1` gives `k ≤ 4` with `mcell k V wl ∩ S3` of positive measure;
-(5) `SLTSTLO2`'s `Z` is null, `S5 = S4 \ Z` keeps positive measure and
-avoids `mcell h V wl` for `h ≠ k`; a point `x ∈ S5` (via `qzksykg2_p17`,
-`qzksykg1_p17`, `RVFXZBU`, `DDZUPHJ` + `volPosLtAffDim3_p17`) forces
-`mcell i V ul = mcell i V wl = mcell j V vl` and `i = j = k`. -/
+/-- Flyspeck `AJRIPQN` (`AJRIPQN.hl:32-37`): two Marchal cells of index `≤ 4`
+whose intersection has positive Lebesgue measure are equal (assembled via the
+five-stage measure pigeonhole `p17_ajripqn_of_pieces` over Voronoi cells, rooted
+Rogers simplices, `DUUNHOR` null trimming, `SLTSTLO1`/`SLTSTLO2`, `QZKSYKG1`/`QZKSYKG2`,
+`RVFXZBU_p14`, and `DDZUPHJ`). -/
 theorem AJRIPQN (V : Set V3) (ul vl : List V3) (i j : ℕ)
     (hs : saturated V) (hp : Packing V) (hb1 : barV V 3 ul) (hb2 : barV V 3 vl)
     (hi : i ∈ ({0, 1, 2, 3, 4} : Set ℕ)) (hj : j ∈ ({0, 1, 2, 3, 4} : Set ℕ))

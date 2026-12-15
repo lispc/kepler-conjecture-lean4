@@ -1,67 +1,10 @@
-/-
-Packing chapter, Marchal-cells capstones: EMNWUUS, NJIUTIU, TEZFFSK.
-
-HOL sources: Flyspeck `scripts/packing/EMNWUUS.hl` (525 lines, theorems
-`EMNWUUS1`/`EMNWUUS2`), `scripts/packing/NJIUTIU.hl` (581 lines; supporting
-lemmas `CLOSEST_POINT_SUBSET_lemma`, `AFF_DEPENDENT_AFF_DIM_4`, main theorem
-`NJIUTIU`), `scripts/packing/TEZFFSK.hl` (586 lines, theorem `TEZFFSK`).
-All by VU KHAC KY, chapter "Packing (Marchal Cells)", 2010. These prove the
-pack_concl capstone interfaces: `EMNWUUS1`/`EMNWUUS2` discharge the
-sorry'd `EMNWUUS1_concl`/`EMNWUUS2_concl` of PackingAuto2 (statement-identical
-delegation `:= EMNWUUS1_concl` is forbidden — the proofs are re-ported here);
-`NJIUTIU`/`TEZFFSK` have no pack_concl interfaces and are stated from the
-inline `NJIUTIU_concl`/`TEZFFSK_concl` of their HL modules.
-
-Proof status.
-- `EMNWUUS1`, `EMNWUUS2`: FULLY PROVED (no `sorry`), following the HL
-  refinement scripts. `EMNWUUS2` forward: `mcell1..3` are empty because their
-  guards demand `sqrt 2 <= hl ul`; `mcell0` is empty because every hull point
-  `omega_list_n V ul i` sits at circumradius distance
-  `hl (truncate_simplex i ul) <= hl ul < sqrt 2` from `HD ul`
-  (BALL_CONVEX_HULL_LEMMA). Backward: for `sqrt 2 <= hl ul` the omega point
-  lies in `rogers \ ball(HD ul, sqrt 2)` (WAUFCHE1), so `mcell0 != {}`.
-- `CLOSEST_POINT_SUBSET_lemma`, `AFF_DEPENDENT_AFF_DIM_4` (NJIUTIU supports):
-  FULLY PROVED (no `sorry`). The former by metric-projection existence on the
-  closed set (compactness) plus uniqueness on the convex subset via the
-  strict-convexity midpoint argument (`norm_midpoint_lt_iff`); the latter via
-  Mathlib's `finrank_vectorSpan_le_iff_not_affineIndependent` bridge on the
-  coerced 4-point family (card ≤ 4 splits).
-- `NJIUTIU`, `TEZFFSK`: stated faithfully, the tractable reductions
-  discharged (omega points pairwise distinct via `ROGERS_AFF_DIM_FULL`;
-  TEZFFSK's `hl`-monotone propagation via `HL_DECREASE`) and the geometric
-  cores `sorry`'d (see the per-theorem NEEDS notes).
-
-Encoding notes (following PackingAuto2/8 conventions).
-- HOL `real^3` ↔ `V3 = EuclideanSpace ℝ (Fin 3)` (Kepler.Geom);
-  `truncate_simplex`/`omega_list_n`/`omega_list`/`barV`/`hl`/`saturated`/
-  `set_of_list`/`rogers`/`mcell i` ↔ the Kepler.Text.PackingAuto2 defs;
-  `initial_sublist` ↔ `initialSublist`; `aff_dim` ↔ `affDim` (Polytope);
-  `affine_dependent` ↔ `affineDependent` (PackingAuto2, family indexed by
-  `↥S`); `circumcenter`/`radV` on `Set V3` (HOL `{a,b}` ↔ `{a, b}`).
-- HOL `dist (x,y)` ↔ `dist x y`; `ball (x,r)` ↔ `Metric.ball x r`;
-  `sqrt (&2)` ↔ `Real.sqrt 2`; `HD ul` ↔ `hdV ul`.
-- HL Rogers helpers used below are the PackingAuto6/7 ports (`OAPVION2`,
-  `XNHPWAB4`, `WAUFCHE1`, `BARV_AFFINE_INDEPENDENT`,
-  `ROGERS_AFF_DIM_FULL`, `HL_DECREASE`); the `set_of_list = {a,b,...}`
-  set-literal identifications are discharged by the private
-  `setOfList_pair/three/four` and `not_affineDependent_subset` helpers.
-- `truncate_simplex k ul` on a 4-point `barV V 3` list ↔ the explicit
-  prefixes of PackingAuto8 `TRUNCATE_SIMPLEX_EXPLICIT_{0..3}`; the omega
-  points reduce to circumcenters via PackingAuto8 `OMEGA_LIST_i_EXPLICIT`
-  (whose own Rogers dependencies travel through the pack_concl interfaces).
-- Imports: `Kepler.Text.PackingAuto2` (defs + concl interfaces),
-  `Kepler.Text.PackingAuto5` (truncation/initial-sublist kit),
-  `Kepler.Text.PackingAuto6/7` (Rogers ports), `Kepler.Text.PackingAuto8`
-  (marchal1 truncation bridge), `Kepler.Text.Polytope` (`affDim`), `Mathlib`.
--/
-
 module
 
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto5
+public import Kepler.Text.Packing.Voronoi.OmegaList
 public import Kepler.Text.Packing.PackingAuto6
-public import Kepler.Text.Packing.PackingAuto7
-public import Kepler.Text.Packing.PackingAuto8
+public import Kepler.Text.Packing.Rogers.PermutationInvariance
+public import Kepler.Text.Packing.MarchalCells.TruncationBridge
 public import Kepler.Text.Fan.Polytope
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.InnerProductSpace.Convex
@@ -84,6 +27,16 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 @[expose] public section
+
+/-!
+# Marchal-Cell Boundary and Closest-Point Capstones (`EMNWUUS`, `NJIUTIU`, `TEZFFSK`)
+
+Port of Flyspeck `packing/EMNWUUS.hl`, `packing/NJIUTIU.hl`, and `packing/TEZFFSK.hl`:
+* `EMNWUUS1` and `EMNWUUS2`: explicit boundary/simplex decompositions of Marchal cells.
+* `CLOSEST_POINT_SUBSET_lemma`, `AFF_DEPENDENT_AFF_DIM_4`, and `NJIUTIU`: closest-point
+  and affine-dependence constraints on `barV` prefixes.
+* `TEZFFSK`: Marchal-cell separation and closest-point capstone.
+-/
 
 set_option maxHeartbeats 5000000
 

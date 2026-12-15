@@ -3,7 +3,7 @@ module
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Text.Fan.Fan
 public import Kepler.Text.Fan.TopologyFan
-public import Kepler.Text.Packing.PackingAuto5
+public import Kepler.Text.Packing.Voronoi.OmegaList
 
 @[expose] public section
 

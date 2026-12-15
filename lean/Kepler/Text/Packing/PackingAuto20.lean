@@ -47,16 +47,17 @@ ENCODING NOTES
 module
 
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto5
+public import Kepler.Text.Packing.Voronoi.OmegaList
 public import Kepler.Text.Packing.PackingAuto6
-public import Kepler.Text.Packing.PackingAuto7
-public import Kepler.Text.Packing.PackingAuto8
-public import Kepler.Text.Packing.PackingAuto10
-public import Kepler.Text.Packing.PackingAuto11
+public import Kepler.Text.Packing.Rogers.PermutationInvariance
+public import Kepler.Text.Packing.MarchalCells.TruncationBridge
+public import Kepler.Text.Packing.MarchalCells.Symmetry
+public import Kepler.Text.Packing.MarchalCells.Measurability
+public import Kepler.Text.Packing.MarchalCells.VertexIntersection
 public import Kepler.Text.Packing.PackingAuto12
 public import Kepler.Text.Packing.PackingAuto13
 public import Kepler.Text.Packing.PackingAuto15
-public import Kepler.Text.Packing.PackingAuto17
+public import Kepler.Text.Packing.MarchalCells.CellClearance
 public import Kepler.Text.Local.LocalAuto38Bridge
 public import Kepler.Text.Trig.SphereKit
 public import Kepler.Text.Fan.Polytope

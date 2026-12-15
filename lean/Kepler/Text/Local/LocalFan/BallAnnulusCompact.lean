@@ -2,7 +2,7 @@ module
 
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto5
+public import Kepler.Text.Packing.Voronoi.OmegaList
 public import Kepler.Text.Fan.Fan
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.Matrix.Basic

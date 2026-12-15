@@ -1,8 +1,3 @@
-/-
-  Packing chapter, part 3: the `omega_list` / truncation calculus over Marchal
-  HOL provenance: scripts/packing/pack3.hl, sphere.hl
--/
-
 module
 
 public import Kepler.Text.Packing.PackingAuto2
@@ -36,6 +31,19 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 @[expose] public section
+
+/-!
+# Voronoi Lists, Bisector Halfspaces, and `omega_list` Calculus (`pack3.hl`)
+
+Port of Flyspeck `packing/pack3.hl` and `sphere.hl` support lemmas:
+* Discreteness, finiteness, and covering of closed Voronoi cells (`KIUMVTC`, `TIWWFYQ`,
+  `DRUQUFE`, `VORONOI_BALL2`).
+* Bisector hyperplanes, affine-hull intersections, and `barV` monotonicity
+  (`BIS_EQ_HYPERPLANE`, `AFFINE_BIS`, `AFFINE_HULL_INTERS_BIS`, `BARV_SUBSET`).
+* `truncateSimplex`, `omegaListN`, and `omegaList` properties, including boundedness,
+  closedness, and polytopality of `voronoiList` (`POLYTOPE_VORONOI_LIST`,
+  `OMEGA_LIST_IN_VORONOI_LIST`).
+-/
 
 set_option maxHeartbeats 5000000
 
@@ -1348,23 +1356,19 @@ theorem POLYHEDRON_VORONOI_LIST (V : Set V3) (ul : List V3) (hV : Packing V)
     rintro T ⟨u, hu, rfl⟩
     exact p5_polyhedron_bisLe u h
 
-/-! ### polytope kit: compact polyhedra are polytopes (pack3.hl:2341背后的通用件)
+/-! ### Compact polyhedra are polytopes (`pack3.hl:2341`)
 
-NEEDS (通用正本): 仓库尚无 `POLYTOPE_EQ_BOUNDED_POLYHEDRON`（bounded 多面体 =
-polytope；HOL polytope.ml:531，经 Krein–Milman / 极点有限性）。本波以私件
-`p5_polytope_of_compact_polyhedron`（对 `affDim` 的强归纳 + 面/棱维数递降 +
-`p5_mem_hull_insert_facet` 射线极大点）补位；Polytope.lean 立通用件后整体替换。
-`p5_sSup_mem_closed` / `p5_mem_hull_insert_facet` 为 PA6 私件链复制（同 PA2
-p2g kit），PA6 正本落地后同样机械替换。 -/
+Proves `p5_polytope_of_compact_polyhedron` by strong induction on `affDim`
+using facet dimension drop and ray maxima (`p5_mem_hull_insert_facet`). -/
 
-/-- 非空集合的 `affDim ≥ 0`（`affDim = -1 ↔ s = ∅` 的另一半）。 -/
+/-- A nonempty set in `V3` has `0 ≤ affDim s`. -/
 private theorem p5_affDim_of_nonempty {s : Set V3} (hs : s ≠ ∅) : 0 ≤ affDim s := by
   by_cases h0 : s = ∅
   · exact absurd h0 hs
   · rw [affDim, if_neg h0]
     exact Nat.cast_nonneg _
 
-/-- 非空有上界闭集的上确界属于该集（PA6 私件 `p6_sSup_mem_closed` 链复制）。 -/
+/-- The supremum of a nonempty closed bounded-above set in `ℝ` belongs to the set. -/
 private theorem p5_sSup_mem_closed (I : Set ℝ) (hne : I.Nonempty) (hbdd : BddAbove I)
     (hcl : IsClosed I) : sSup I ∈ I := by
   by_contra hnot
@@ -1385,8 +1389,7 @@ private theorem p5_sSup_mem_closed (I : Set ℝ) (hne : I.Nonempty) (hbdd : BddA
   have hsup := csSup_le hne hbound
   linarith
 
-/-- 边界点引理（PA6 私件 `p6_mem_hull_insert_facet`，HOL Rogers.hl:694 背后）：
-紧多面体的点在 `p0` 与某个面的壳的并里（或是 `p0` 本身）。 -/
+/-- Boundary-ray lemma: every point of a compact polyhedron lies in `convexHull ℝ (insert p0 F)` for some proper face `F` (or equals `p0`). -/
 private theorem p5_mem_hull_insert_facet (s : Set V3) (p0 v : V3)
     (hsp : polyhedron s) (hcomp : _root_.IsCompact s) (hp0 : p0 ∈ s) (hv : v ∈ s) :
     v = p0 ∨ ∃ f : Set V3, FacetOf f s ∧ v ∈ convexHull ℝ (insert p0 f) := by
@@ -1490,7 +1493,7 @@ private theorem p5_mem_hull_insert_facet (s : Set V3) (p0 v : V3)
     · subst hz
       exact Set.mem_insert_of_mem _ hwf
 
-/-- `hull (A ∪ hull B) = hull (A ∪ B)`（PA6 私件 `p6_convexHull_union_hull` 链复制）。 -/
+/-- Convex hull idempotence: `convexHull ℝ (A ∪ convexHull ℝ B) = convexHull ℝ (A ∪ B)`. -/
 private theorem p5_convexHull_union_hull (A B : Set V3) :
     convexHull ℝ (A ∪ convexHull ℝ B) = convexHull ℝ (A ∪ B) := by
   refine subset_antisymm ?_ ?_
@@ -1507,9 +1510,7 @@ private theorem p5_convexHull_union_hull (A B : Set V3) :
     · exact Set.mem_union_left _ hy
     · exact Set.mem_union_right _ (subset_convexHull ℝ B hy)
 
-/-- 紧多面体是多胞形：对 `affDim` 的强归纳。基例为单点；归纳步用
-`p5_mem_hull_insert_facet` 把每个点压进 `p₀` 与某张面的壳，面是低一维的
-紧多面体（`FACE_OF_POLYHEDRON_POLYHEDRON` + 闭有界），面的壳由归纳有限。 -/
+/-- Strong induction on `affDim`: every compact polyhedron is a polytope. -/
 private theorem p5_polytope_of_compact_polyhedron_aux :
     ∀ (d : ℕ) (s : Set V3), polyhedron s → _root_.IsCompact s → affDim s ≤ (d : ℤ) →
       polytope s := by
@@ -1589,7 +1590,7 @@ private theorem p5_polytope_of_compact_polyhedron_aux :
           · exact Set.mem_insert_of_mem _
               (Set.mem_sUnion.2 ⟨Gfam f, ⟨f, hf, rfl⟩, hz⟩)
 
-/-- 紧多面体是多胞形。 -/
+/-- Every compact polyhedron is a polytope. -/
 private theorem p5_polytope_of_compact_polyhedron {s : Set V3} (hsp : polyhedron s)
     (hcomp : _root_.IsCompact s) : polytope s := by
   by_cases hs0 : s = ∅
@@ -1599,9 +1600,7 @@ private theorem p5_polytope_of_compact_polyhedron {s : Set V3} (hsp : polyhedron
     have hdm : affDim s = ((affDim s).toNat : ℤ) := (Int.toNat_of_nonneg hd0).symm
     exact p5_polytope_of_compact_polyhedron_aux (affDim s).toNat s hsp hcomp (le_of_eq hdm)
 
-/-- `closed (voronoi_list V ul)` 的提前副本：`CLOSED_VORONOI_LIST` 在本文件
-更靠后（pack3.hl:2370），`POLYTOPE_VORONOI_LIST` 需要先行使用。
-NEEDS: 合并波删除本私件、把 `CLOSED_VORONOI_LIST` 上移。 -/
+/-- Local closedness helper for `voronoiList V ul` used by `POLYTOPE_VORONOI_LIST`. -/
 private theorem p5_isClosed_voronoiList (V : Set V3) (ul : List V3) :
     IsClosed (voronoiList V ul) := by
   rw [voronoiList, voronoiSet]
@@ -1609,9 +1608,7 @@ private theorem p5_isClosed_voronoiList (V : Set V3) (ul : List V3) :
   rintro t ⟨w, -, rfl⟩
   exact CLOSED_VORONOI_CLOSED V w
 
-/-- `BOUNDED_VORONOI_LIST` 的无 `barV` 变体（只需 `1 ≤ LENGTH ul`；
-`BOUNDED_VORONOI_LIST` 上方已冻结为 `barV` 形状，不能改假设）。
-NEEDS: 合并波可改为给 `BOUNDED_VORONOI_LIST` 加泛化私件。 -/
+/-- Boundedness of `voronoiList V ul` assuming only `1 ≤ ul.length`. -/
 private theorem p5_bounded_voronoiList_of_len (V : Set V3) (ul : List V3) (hs : saturated V)
     (hlen : 1 ≤ ul.length) : Bornology.IsBounded (voronoiList V ul) := by
   refine (Metric.isBounded_ball (x := hdV ul) (r := (2 : ℕ))).subset fun x hx => ?_
@@ -1745,8 +1742,7 @@ theorem OMEGA_LIST_N_IN_VORONOI_LIST (V : Set V3) (ul : List V3) (k i : ℕ)
       (CLOSED_VORONOI_LIST V (truncateSimplex (n + 1) ul)).isComplete
     obtain ⟨y, hyK, hynorm⟩ := exists_norm_eq_iInf_of_complete_convex hKne hKcomp hKconv
       (omegaListN V ul n)
-    -- bound-variable 形状调 ciInf_le（Mathlib Projection 文件 δ_le 同法；对
-    -- 构造项 `⟨z, hz⟩` 直接展开会触发 isDefEq 死循环）
+    -- Invoke `ciInf_le` in bound-variable form to avoid `isDefEq` unfolding of `⟨z, hz⟩`
     have hstep : ∀ w : ↥(voronoiList V (truncateSimplex (n + 1) ul)),
         ‖omegaListN V ul n - y‖ ≤ ‖omegaListN V ul n - ↑w‖ := by
       intro w

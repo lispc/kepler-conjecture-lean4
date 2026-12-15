@@ -6,11 +6,12 @@
 module
 
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto5
-public import Kepler.Text.Packing.PackingAuto10
+public import Kepler.Text.Packing.Voronoi.OmegaList
+public import Kepler.Text.Packing.MarchalCells.Symmetry
+public import Kepler.Text.Packing.MarchalCells.Measurability
 public import Kepler.Text.Packing.PackingAuto12
 public import Kepler.Text.Packing.PackingAuto15
-public import Kepler.Text.Packing.PackingAuto17
+public import Kepler.Text.Packing.MarchalCells.CellClearance
 public import Kepler.Text.Packing.Grutoti.Capstone
 
 @[expose] public section

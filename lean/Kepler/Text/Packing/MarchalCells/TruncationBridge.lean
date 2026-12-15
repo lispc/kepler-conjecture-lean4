@@ -1,45 +1,8 @@
-/-
-Packing chapter, marchal1 lane: the Marchal-cell truncation bridge.
-
-HOL source: Flyspeck `scripts/packing/marchal1.hl` (module `Marchal_cells`,
-VU KHAC KY, 2010-10-03; 541 lines, 17 `prove_by_refinement` items). This file
-supports the marchal-cells measure work: explicit computations of
-`truncate_simplex` at levels 0..3, the reduction of `omega_list_n` on a
-4-point `barV V 3` list to `omega_list` on its truncations, and small
-dimension/convexity utilities.
-
-Encoding notes.
-- HOL `real^3` ↔ `V3` (Kepler.Geom); generic `real^N` list/set lemmas are
-  instantiated at `V3` (the only downstream instance), matching the
-  V3-specialized defs of PackingAuto2.
-- HOL `truncate_simplex`/`omega_list_n`/`omega_list`/`barV`/`hl`/
-  `saturated`/`set_of_list` ↔ `truncateSimplex`/`omegaListN`/`omegaList`/
-  `barV`/`hl`/`saturated`/`setOfList` (Kepler.Text.PackingAuto2);
-  `initial_sublist` ↔ `initialSublist` (`∃ yl, zl = xl ++ yl`);
-  `aff_dim` ↔ `affDim` (Kepler.Text.Polytope); `circumcenter` ↔ `circumcenter`
-  on `Set V3` (so HOL `{a,b}` ↔ `{a, b}`, the inserted 2-element set).
-- HOL `convex hull` ↔ `convexHull ℝ`; `dist (s,x)` ↔ `dist s x`;
-  `ball (s,r)` ↔ `Metric.ball s r`.
-- Rogers dependency: HL `OMEGA_LIST_{1,2,3}_EXPLICIT` cite Rogers.hl
-  `XNHPWAB1` (HL:319/364/411) and `XNHPWAB4` (HL:342/387) via the Rogers
-  real items (PackingAuto7; 十发波换接 2026-10-20, formerly the
-  `open Rogers;;` (marchal1.hl:34). Those Rogers lanes (PackingAuto6/7) are
-  NOT importable yet, so the three proofs are discharged here through the
-  statement-identical pack_concl interfaces `XNHPWAB1_concl`/`XNHPWAB4_concl`).
-  of PackingAuto2 (which carry the Rogers `sorry`s at this stage). Delete
-  this note when Auto6/7 land and those interfaces get proved.
-- The two `AFF_DIM_LE_LENGTH`/`BALL_CONVEX_HULL_LEMMA` statements are
-  `real^N`-generic in HOL; ported at `V3`.
-- Imports: `Kepler.Text.PackingAuto2` (defs + the pack_concl interfaces),
-  `Kepler.Text.PackingAuto5` (initial-sublist/truncation kit),
-  `Kepler.Text.Polytope` (`affDim`), `Mathlib`.
--/
-
 module
 
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto5
-public import Kepler.Text.Packing.PackingAuto7
+public import Kepler.Text.Packing.Voronoi.OmegaList
+public import Kepler.Text.Packing.Rogers.PermutationInvariance
 public import Kepler.Text.Fan.Polytope
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Analysis.Real.Sqrt
@@ -49,6 +12,17 @@ public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 @[expose] public section
+
+/-!
+# Marchal-Cell Truncation Bridge (`marchal1.hl`)
+
+Port of Flyspeck `packing/marchal1.hl` (VU KHAC KY, `Marchal_cells`):
+* Explicit computations of `truncateSimplex` at levels `0..3`
+  (`TRUNCATE_SIMPLEX_EXPLICIT_0..3`).
+* Reduction of `omegaListN` on a 4-point `barV V 3` list to `omegaList` on its
+  truncations (`OMEGA_LIST_0..3_EXPLICIT`, `BARV_3_EXPLICIT`).
+* Auxiliary dimension and convexity utilities supporting Marchal-cell measure theory.
+-/
 
 set_option maxHeartbeats 5000000
 
@@ -155,7 +129,7 @@ theorem OMEGA_LIST_0_EXPLICIT (a b c d : V3) (V : Set V3) (ul : List V3)
 
 /-- HOL `OMEGA_LIST_1_EXPLICIT` (marchal1.hl:306): on a `sqrt 2`-small
 `barV V 3` list, the first omega point is the circumcenter of `{a,b}`.
-DISCHARGED (2026-10-20 PA8 十发波换接): consumes the Rogers real items
+Proved directly from the Rogers circumcenter projection theorems
 `XNHPWAB4` (PackingAuto7, HL:7691) / `XNHPWAB1` (PackingAuto7, HL:7194)
 directly; the statement-identical PackingAuto2 interfaces
 `XNHPWAB4_concl`/`XNHPWAB1_concl` are no longer used here. -/
@@ -178,7 +152,7 @@ theorem OMEGA_LIST_1_EXPLICIT (a b c d : V3) (V : Set V3) (ul : List V3)
 
 /-- HOL `OMEGA_LIST_2_EXPLICIT` (marchal1.hl:351): the second omega point is
 the circumcenter of `{a,b,c}`.
-DISCHARGED (2026-10-20 PA8 十发波换接): consumes the Rogers real items
+Proved directly from the Rogers circumcenter projection theorems
 `XNHPWAB4`/`XNHPWAB1` (PackingAuto7) directly. -/
 theorem OMEGA_LIST_2_EXPLICIT (a b c d : V3) (V : Set V3) (ul : List V3)
     (_hsat : saturated V) (_hpack : Packing V) (hbar : barV V 3 ul)
@@ -199,7 +173,7 @@ theorem OMEGA_LIST_2_EXPLICIT (a b c d : V3) (V : Set V3) (ul : List V3)
 
 /-- HOL `OMEGA_LIST_3_EXPLICIT` (marchal1.hl:398): the last omega point is
 the circumcenter of the whole list.
-DISCHARGED (2026-10-20 PA8 十发波换接): consumes the Rogers real item
+Proved directly from the Rogers circumcenter projection theorem
 `XNHPWAB1` (PackingAuto7) directly. -/
 theorem OMEGA_LIST_3_EXPLICIT (a b c d : V3) (V : Set V3) (ul : List V3)
     (_hsat : saturated V) (_hpack : Packing V) (hbar : barV V 3 ul)

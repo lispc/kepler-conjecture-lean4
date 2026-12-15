@@ -1,11 +1,7 @@
-/-
-Kepler.Text.PackingAuto4 — Live `betaBump` and Marchal-cell edge/vertex kit
-(from `scripts/packing/bump.hl`), pruned of all dead `OXLZLEZ2` `_p4` duplicates.
--/
 module
 
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto11
+public import Kepler.Text.Packing.MarchalCells.VertexIntersection
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Statement
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -26,6 +22,18 @@ public import Mathlib.Tactic.NormNum.RealSqrt
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
+
+/-!
+# Marchal-Cell Edge Kit and Beta-Bump Potential (`bump.hl`)
+
+Port of Flyspeck `packing/bump.hl`:
+* `betaBump` and Marchal-cell vertex/edge characterizations (`RIJRIED`, `HDTFNFZ_ALT`,
+  `MCELL2_VERTEX`, `MCELL2_EDGE`, `MCELL_EDGE`, `DIFF_EDGEX`).
+* Critical-edge complement involution (`BETA_BUMP_INVOLUTION`,
+  `BETA_BUMP_INVOLUTION_CRITICAL`, `BETA_BUMP_INVOLUTION_NEG`).
+* Cancellation (`SUM_BETA_BUMP_LEMMA`) and uniform bounds (`CRITICAL_EDGEX_BOUND`,
+  `BOUND_BETA_BUMP`).
+-/
 
 set_option maxHeartbeats 5000000
 
@@ -260,6 +268,7 @@ theorem set_of_list4_explicit {α : Type} (a b c d : α) :
   ext x
   simp [setOfList]
 
+/-- Explicit vertex set of the 1-truncation of a list of length at least 2 (Flyspeck `bump.hl`). -/
 theorem SET_OF_LIST_TRUNCATE_1 (ul : List V3) (h : 2 ≤ ul.length) :
     setOfList (truncateSimplex 1 ul) = {elV ul 0, elV ul 1} := by
   cases ul with
@@ -293,6 +302,7 @@ theorem SET_OF_LIST_TRUNCATE_1 (ul : List V3) (h : 2 ≤ ul.length) :
       ext x
       simp [setOfList, elV]
 
+/-- Explicit vertex set of the 2-truncation of a list of length at least 3 (Flyspeck `bump.hl`). -/
 theorem SET_OF_LIST_TRUNCATE_2 (ul : List V3) (h : 3 ≤ ul.length) :
     setOfList (truncateSimplex 2 ul) = {elV ul 0, elV ul 1, elV ul 2} := by
   cases ul with
@@ -334,11 +344,13 @@ theorem VX_EMPTY (V : Set V3) (vl : List V3) (k : ℕ) (h : nullSet (mcell k V v
     VX V (mcell k V vl) = ∅ := by
   simp [VX, h]
 
+/-- Flyspeck `RIJRIED` (`bump.hl`): a null Marchal cell has no edges (`edgeX V X = ∅`). -/
 theorem RIJRIED (V : Set V3) (vl : List V3) (k : ℕ) (h : nullSet (mcell k V vl)) :
     edgeX V (mcell k V vl) = ∅ := by
   have := VX_EMPTY V vl k h
   simp [edgeX, this]
 
+/-- Flyspeck `HDTFNFZ_ALT` (`bump.hl`): the vertex set of a non-null Marchal cell `X` is `V ∩ X`. -/
 theorem HDTFNFZ_ALT (V : Set V3) (ul : List V3) (k : ℕ) (X : Set V3)
     (_hs : saturated V) (_hp : Packing V) (_hb : barV V 3 ul)
     (_hX : X = mcell k V ul) (_hn : ¬nullSet X) :
@@ -609,6 +621,7 @@ theorem MCELL_BUMP_0 (V : Set V3) (ul : List V3) (e : Set V3) (k : ℕ)
       obtain ⟨u, v, -, hxe, -, -⟩ := hc
       exact he hxe)]
 
+/-- Flyspeck `BETA_BUMP_INVOLUTION` (`bump.hl`): complementing a critical edge inside `VX V X` is an involution. -/
 theorem BETA_BUMP_INVOLUTION (V : Set V3) (X : Set V3) (r : Set V3 → Set V3)
     (e : Set V3) (_hs : saturated V) (_hp : Packing V) (_hm : X ∈ mcellSet V)
     (_he : e ∈ criticalEdgeX V X) (hr : (fun e => VX V X \ e) = r) :
@@ -642,6 +655,7 @@ theorem BETA_BUMP_INVOLUTION (V : Set V3) (X : Set V3) (r : Set V3 → Set V3)
     intro hcon
     exact hcon.2 hx
 
+/-- Flyspeck `BETA_BUMP_INVOLUTION_CRITICAL` (`bump.hl`): when `betaBump V e X ≠ 0`, the complementary edge is also critical. -/
 theorem BETA_BUMP_INVOLUTION_CRITICAL (V : Set V3) (X : Set V3)
     (r : Set V3 → Set V3) (e : Set V3) (_hs : saturated V) (_hp : Packing V)
     (_hm : X ∈ mcellSet V) (_he : e ∈ criticalEdgeX V X)
@@ -653,6 +667,7 @@ theorem BETA_BUMP_INVOLUTION_CRITICAL (V : Set V3) (X : Set V3)
   rw [if_neg (fun hconj => hcon (by rw [hr']; exact hconj.2.2.2.1))] at _hb
   exact _hb rfl
 
+/-- Flyspeck `BETA_BUMP_INVOLUTION_NEG` (`bump.hl`): `betaBump` is odd under complementary-edge involution. -/
 theorem BETA_BUMP_INVOLUTION_NEG (V : Set V3) (X : Set V3) (r : Set V3 → Set V3)
     (e : Set V3) (_hs : saturated V) (_hp : Packing V) (_hm : X ∈ mcellSet V)
     (_he : e ∈ criticalEdgeX V X) (_hb : betaBump V e X ≠ 0)
@@ -790,6 +805,7 @@ theorem SUM_BETA_BUMP_LEMMA (V : Set V3) (X : Set V3) (_hs : saturated V)
     linarith [hre, hFI, hpairS]
   rw [setSum, dif_pos hfin, hsplit, hFsum]
 
+/-- Flyspeck `CRITICAL_EDGEX_BOUND` (`bump.hl`): uniform bound on `|radV e - h0|` over critical edges. -/
 theorem CRITICAL_EDGEX_BOUND :
     ∃ c1 : ℝ, ∀ (V : Set V3) (X : Set V3) (e : Set V3),
       e ∈ criticalEdgeX V X → abs (radV e - h0) ≤ c1 := by

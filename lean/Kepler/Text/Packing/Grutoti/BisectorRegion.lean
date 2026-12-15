@@ -10,7 +10,7 @@ public import Kepler.Text.Packing.ConicCapVolume
 public import Kepler.Text.Packing.PackingAuto6
 public import Kepler.Text.Packing.PackingAuto12
 public import Kepler.Text.Packing.PackingAuto15
-public import Kepler.Text.Packing.PackingAuto17
+public import Kepler.Text.Packing.MarchalCells.CellClearance
 
 @[expose] public section
 

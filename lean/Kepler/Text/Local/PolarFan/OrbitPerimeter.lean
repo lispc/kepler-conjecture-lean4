@@ -15,7 +15,7 @@ public import Kepler.Geom.Aff
 public import Kepler.Geom.LuneVolume
 public import Kepler.Text.Fan.Fan
 public import Kepler.Text.Local.LocalAuto1
-public import Kepler.Text.Packing.PackingAuto5
+public import Kepler.Text.Packing.Voronoi.OmegaList
 public import Kepler.Text.Fan.AzimBridge
 public import Kepler.Text.Local.LocalFan.LunarAngleMono
 public import Kepler.Text.Local.AzimDihBridge

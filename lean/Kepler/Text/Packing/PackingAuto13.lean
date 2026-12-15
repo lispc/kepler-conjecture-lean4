@@ -73,11 +73,11 @@ HOL sources (Flyspeck `scripts/packing/`, module authors VU KHAC KY):
 module
 
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto5
+public import Kepler.Text.Packing.Voronoi.OmegaList
 public import Kepler.Text.Packing.PackingAuto6
-public import Kepler.Text.Packing.PackingAuto7
-public import Kepler.Text.Packing.PackingAuto8
-public import Kepler.Text.Packing.PackingAuto9
+public import Kepler.Text.Packing.Rogers.PermutationInvariance
+public import Kepler.Text.Packing.MarchalCells.TruncationBridge
+public import Kepler.Text.Packing.MarchalCells.ClosestPointCapstones
 public import Kepler.Text.Packing.PackingAuto12
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Analysis.Convex.Basic

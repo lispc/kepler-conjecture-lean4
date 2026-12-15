@@ -4,16 +4,17 @@ Cohesive submodule `Kepler.Text.Packing.PA21.ConvexBisector` (split from `Packin
 module
 
 public import Kepler.Text.Packing.PA21.EulerGamma3
-public import Kepler.Text.Packing.PackingAuto4
-public import Kepler.Text.Packing.PackingAuto5
+public import Kepler.Text.Packing.MarchalCells.BetaBump
+public import Kepler.Text.Packing.Voronoi.OmegaList
 public import Kepler.Text.Packing.PackingAuto6
-public import Kepler.Text.Packing.PackingAuto7
-public import Kepler.Text.Packing.PackingAuto8
-public import Kepler.Text.Packing.PackingAuto10
-public import Kepler.Text.Packing.PackingAuto11
+public import Kepler.Text.Packing.Rogers.PermutationInvariance
+public import Kepler.Text.Packing.MarchalCells.TruncationBridge
+public import Kepler.Text.Packing.MarchalCells.Symmetry
+public import Kepler.Text.Packing.MarchalCells.Measurability
+public import Kepler.Text.Packing.MarchalCells.VertexIntersection
 public import Kepler.Text.Packing.PackingAuto12
 public import Kepler.Text.Packing.PackingAuto13
-public import Kepler.Text.Packing.PackingAuto17
+public import Kepler.Text.Packing.MarchalCells.CellClearance
 public import Kepler.Text.Packing.PackingAuto18
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Text.Packing.ConicCapVolume

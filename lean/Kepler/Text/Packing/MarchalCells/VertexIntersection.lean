@@ -1,80 +1,10 @@
-/-
-Packing chapter, LEPJBDJ lane: a Marchal cell meets the packing exactly in
-the vertices of its truncation simplex.
-
-HOL source: Flyspeck `scripts/packing/LEPJBDJ.hl` (module `Lepjbdj`, VU KHAC
-KY, Book lemma LEPJBDJ, chapter Packing / Marchal cells; 927 lines, 2
-`prove_by_refinement` items, needs `marchal_cells_2.hl`). The two
-conclusions:
-- `LEPJBDJ` (concl HL:29-32, proof HL:43-907): for a saturated packing `V`,
-  a `barV V 3` list `ul`, `1 <= k <= 4` with `mcell k V ul <> {}`,
-  `V INTER mcell k V ul = set_of_list (truncate_simplex (k-1) ul)`.
-- `LEPJBDJ_0` (concl HL:34-39, proof HL:913-925): under the same `V`, `ul`
-  hypotheses, `V INTER mcell 0 V ul = {}` — the radial sliver `mcell0` is
-  the Rogers simplex minus the `sqrt 2`-ball around `HD ul`, and `V` meets
-  the Rogers simplex only in `HD ul`.
-
-DISCHARGES convention: both conclusions are stated — with `sorry` bodies —
-as the pack_concl interfaces `LEPJBDJ_concl` / `LEPJBDJ_0_concl` of
-Kepler.Text.PackingAuto2 (PackingAuto2.lean:764-772). The theorems below
-carry the identical statements; at merge time the `sorry` bodies of the
-PackingAuto2 interfaces are replaced by `exact LEPJBDJ` / `exact LEPJBDJ_0`
-and the interface docstrings deleted.
-
-Role in the eventually-radial/limit machinery: the Marchal-cell measure
-work (URRPHBZ1-3) needs each cell to be `EventuallyRadial` at its packing
-points — in a small ball around `v ∈ V` the cell is a cone over finitely
-many tangent directions. LEPJBDJ is the combinatorial input: it pins down
-exactly WHICH packing points lie in a given cell (precisely the first `k`
-truncation vertices; none for the `k = 0` sliver), so the radial
-directions at a cell's packing points are finite data, and the "limit"
-expression of the cell near `v` reduces to finitely many `rcone`/wedge
-conditions. LEPJBDJ_0 kills the `mcell 0` annular sliver, which has no
-packing points at all.
-
-Encoding notes.
-- HOL `real^3` ↔ `V3` (Kepler.Geom); HOL `packing` ↔ `Packing`
-  (Kepler.Statement: any two distinct centers are at distance `≥ 2`).
-- HOL `saturated`/`barV`/`truncate_simplex`/`omega_list_n`/`omega_list`/
-  `set_of_list`/`voronoi_closed`/`voronoi_list`/`hl`/`rogers`/`mcell`/
-  `mcell{0..4}`/`mxi`/`rcone_ge`/`rcone_gt` ↔ the same-name defs of
-  Kepler.Text.PackingAuto2 (`hdV` = HOL `HD` on `real^3` lists).
-- HOL `between s (a,b)` ↔ `s ∈ segment ℝ a b` (Mathlib CLOSED segment,
-  endpoints allowed; the azure-tree `segment[a;b]` of Polytope.lean is the
-  OPEN segment and is NOT what `between` means).
-- HOL `cball`/`ball` ↔ `Metric.closedBall`/`Metric.ball`; `dist (u,v)` ↔
-  `dist u v`; `norm` ↔ `‖·‖`.
-- `mcell 0/1/2/3` unfold by `rfl`, `mcell k` for `k ≥ 4` via `mcellExplicit`
-  below (HOL `MCELL_EXPLICIT`, marchal2.hl:262).
-
-Private-lemma accounting (the supporting chain of LEPJBDJ.hl). Proved here
-(in full): `mcellExplicit` (marchal2.hl:262 `MCELL_EXPLICIT`),
-`hlPair` (LEPJBDJ.hl:131-142: `hl` of a pair, via Rogers `HL_EQ_DIST0` +
-`CIRCUMCENTER_2`), `k1Case` (HL:66-123), `mcell4Nonempty` (HL:713-722),
-`k4Sup` (HL:668-669), `k4Subset` (HL:674-712, incl. `simplexFurthestLt2`),
-`mcell3Nonempty` + `k3Sup` (HL:728-738) and the `k3Case` assembly. The
-giant `simplexFurthestLt2` (marchal2.hl:2393 `SIMPLEX_FURTHEST_LT_2`) is
-also FULLY PROVED here (strict convexity of closed balls + finset induction
-on the hull), and `mxiExplicit` (marchal2.hl:2516 `MXI_EXPLICIT`) is fully
-assembled via the pack_concl bank leaf `MXI_EXISTS_concl` (PackingAuto2;
-identical to PackingAuto12.MXI_EXPLICIT); that public interface still has a
-placeholder body, but `LEPJBDJ` no longer consumes `mxiExplicit`.
-The three former giants are now proved with the standard three dependency
-basis:
-`rogersInterVLemma` (marchal2.hl:626 `ROGERS_INTER_V_LEMMA`, via the clean
-`GLTVHUM` cover), `k2Case` (LEPJBDJ.hl:126-656: projection-free
-`rcone_ge`/packing metric argument, core `p11_k2_core`) and `k3Subset`
-(LEPJBDJ.hl:740-906: the `mxi`-Voronoi exclusion argument). Both main
-theorems are assembled from these pieces.
--/
-
 module
 
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto5
+public import Kepler.Text.Packing.Voronoi.OmegaList
 public import Kepler.Text.Packing.PackingAuto6
-public import Kepler.Text.Packing.PackingAuto7
-public import Kepler.Text.Packing.PackingAuto8
+public import Kepler.Text.Packing.Rogers.PermutationInvariance
+public import Kepler.Text.Packing.MarchalCells.TruncationBridge
 public import Kepler.Text.Fan.Polytope
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Analysis.InnerProductSpace.Convex
@@ -98,6 +28,15 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 @[expose] public section
+
+/-!
+# Marchal-Cell Vertex Intersection (`LEPJBDJ`, `LEPJBDJ_0`)
+
+Port of Flyspeck `packing/LEPJBDJ.hl` (VU KHAC KY):
+* `LEPJBDJ`: for a saturated packing `V`, a `barV V 3` list `ul`, and `1 ≤ k ≤ 4` with
+  `mcell k V ul ≠ ∅`, `V ∩ mcell k V ul = setOfList (truncateSimplex (k - 1) ul)`.
+* `LEPJBDJ_0`: under the same hypotheses, `V ∩ mcell 0 V ul = ∅`.
+-/
 
 set_option maxHeartbeats 5000000
 

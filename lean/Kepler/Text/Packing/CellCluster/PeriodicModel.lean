@@ -1,8 +1,3 @@
-/-
-Kepler.Text.PackingAuto3 — Periodic cell-cluster model (`CcV11`), periodicity
-toolkit (`periodic`, `periodic_mod`, `MOD_INJ1_ALT`, `periodic_sum`),
-`weakly_saturated`, and direct lean proof of `GRHIDFA_concl` (HOL `OXLZLEZ2`).
--/
 module
 
 public import Kepler.Text.Fan.Polytope
@@ -18,6 +13,14 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
+
+/-!
+# Periodic Cell-Cluster Model (`TARJJUW`, `OXLZLEZ1`, `OXLZLEZ2`)
+
+Defines the periodic cell-cluster model `CcV11` and `weakly_saturated`, proves the
+periodicity toolkit (`periodic_nk`, `periodic_mod`, `MOD_INJ1_ALT`, `periodic_sum`),
+and establishes the main estimate `GRHIDFA_concl` (Flyspeck `OXLZLEZ2`).
+-/
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

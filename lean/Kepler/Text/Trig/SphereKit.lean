@@ -22,7 +22,7 @@ carries the CORRECTED 6-term body below (LocalAuto1.lean:772 was a mis-port).
 module
 
 public import Kepler.Geom.Azim
-public import Kepler.Text.Packing.PackingAuto5
+public import Kepler.Text.Packing.Voronoi.OmegaList
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan

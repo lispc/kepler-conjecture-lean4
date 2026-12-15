@@ -5,8 +5,8 @@ module
 
 public import Kepler.Text.Fan.Polytope
 public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto3
-public import Kepler.Text.Packing.PackingAuto4
+public import Kepler.Text.Packing.CellCluster.PeriodicModel
+public import Kepler.Text.Packing.MarchalCells.BetaBump
 public import Kepler.Text.Packing.PackingAuto18
 public import Kepler.Text.Packing.PA21.Tsk034Capstone
 public import Kepler.Text.Packing.Reuhady
