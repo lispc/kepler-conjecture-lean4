@@ -50,7 +50,6 @@ GRANDFATHERED_OVER_2000_LOC: frozenset[str] = frozenset({
     "lean/Kepler/Nli/Engines/RestCompact/DagSound.lean",
     "lean/Kepler/Nli/Engines/RestCompact/Flat56Sound.lean",
     "lean/Kepler/Text/Fan/ContraFanDeep.lean",
-    "lean/Kepler/Text/Hypermap/Part01.lean",
     "lean/Kepler/LP/GeoCore/LpModelSatXM2d3.lean",
     "lean/Kepler/Text/Local/LocalAuto1.lean",
     "lean/Kepler/Text/Packing/QzyzmjcKizhltl.lean",
@@ -65,8 +64,6 @@ GRANDFATHERED_OVER_2000_LOC: frozenset[str] = frozenset({
     "lean/Kepler/Text/Packing/PackingAuto6.lean",
     "lean/Kepler/Text/Packing/PackingAuto7.lean",
     "lean/Kepler/Text/Fan/Polytope.lean",
-    "lean/Kepler/Text/Local/TameLp/Part01.lean",
-    "lean/Kepler/Text/Local/TameLp/Part02.lean",
     "lean/Kepler/Text/Fan/TopologyFan.lean",
     # Consolidated from Kepler/LP/Legacy/LpLitP*.lean into Kepler/LP/Tables/LitRowsP*.lean
     "lean/Kepler/LP/Tables/LitRowsP3.lean",
