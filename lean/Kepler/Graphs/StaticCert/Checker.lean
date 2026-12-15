@@ -185,6 +185,19 @@ def faceHasEdgeFast (f : List Nat) (u v : Nat) : Bool :=
     (Nat.beq b u && (Nat.beq a v || Nat.beq c v)) ||
     (Nat.beq c u && (Nat.beq b v || Nat.beq d v)) ||
     (Nat.beq d u && (Nat.beq c v || Nat.beq a v))
+  | [a, b, c, d, e] =>
+    (Nat.beq a u && (Nat.beq b v || Nat.beq e v)) ||
+    (Nat.beq b u && (Nat.beq a v || Nat.beq c v)) ||
+    (Nat.beq c u && (Nat.beq b v || Nat.beq d v)) ||
+    (Nat.beq d u && (Nat.beq c v || Nat.beq e v)) ||
+    (Nat.beq e u && (Nat.beq d v || Nat.beq a v))
+  | [a, b, c, d, e, g] =>
+    (Nat.beq a u && (Nat.beq b v || Nat.beq g v)) ||
+    (Nat.beq b u && (Nat.beq a v || Nat.beq c v)) ||
+    (Nat.beq c u && (Nat.beq b v || Nat.beq d v)) ||
+    (Nat.beq d u && (Nat.beq c v || Nat.beq e v)) ||
+    (Nat.beq e u && (Nat.beq d v || Nat.beq g v)) ||
+    (Nat.beq g u && (Nat.beq e v || Nat.beq a v))
   | [] => false
   | a :: _ => faceHasEdgeAux a u v f
 
@@ -298,6 +311,113 @@ def validPeelSpecsFast (maxFace maxVerts : Nat) (P : PeelState) (C : List Nat) (
       else tail1
     else tail1
 
+def pow16v : Nat → Nat
+  | 0 => 1
+  | 1 => 65536
+  | 2 => 4294967296
+  | 3 => 281474976710656
+  | 4 => 18446744073709551616
+  | 5 => 1208925819614629174706176
+  | 6 => 79228162514264337593543950336
+  | 7 => 5192296858534827628530496329220096
+  | 8 => 340282366920938463463374607431768211456
+  | 9 => 22300745198530623141535718272648361505980416
+  | 10 => 1461501637330902918203684832716283019655932542976
+  | 11 => 95780971304118053647396689196894323976171195136475136
+  | 12 => 6277101735386680763835789423207666416102355444464034512896
+  | 13 => 411376139330301510538742295639337626245683966408394965837152256
+  | 14 => 26959946667150639794667015087019630673637144422540572481103610249216
+  | 15 => 1766847064778384329583297500742918515827483896875618958121606201292619776
+  | n => Nat.pow 65536 n
+
+def pow4v : Nat → Nat
+  | 0 => 1 | 1 => 16 | 2 => 256 | 3 => 4096 | 4 => 65536
+  | 5 => 1048576 | 6 => 16777216 | 7 => 268435456 | 8 => 4294967296
+  | 9 => 68719476736 | 10 => 1099511627776 | 11 => 17592186044416
+  | 12 => 281474976710656 | 13 => 4503599627370496 | 14 => 72057594037927936
+  | 15 => 1152921504606846976 | 16 => 18446744073709551616
+  | n => Nat.pow 16 n
+
+def pow2_256 (u v : Nat) : Nat := Nat.pow 2 (16 * u + v)
+
+def buildAdjGmp : List (List Nat) → Nat → Nat
+  | [], m => m
+  | [a, b, c] :: fs, m =>
+    buildAdjGmp fs (Nat.lor m (Nat.lor (pow2_256 a b) (Nat.lor (pow2_256 b a)
+      (Nat.lor (pow2_256 b c) (Nat.lor (pow2_256 c b) (Nat.lor (pow2_256 c a) (pow2_256 a c)))))))
+  | [a, b, c, d] :: fs, m =>
+    buildAdjGmp fs (Nat.lor m (Nat.lor (pow2_256 a b) (Nat.lor (pow2_256 b a)
+      (Nat.lor (pow2_256 b c) (Nat.lor (pow2_256 c b)
+      (Nat.lor (pow2_256 c d) (Nat.lor (pow2_256 d c) (Nat.lor (pow2_256 d a) (pow2_256 a d)))))))))
+  | [a, b, c, d, e] :: fs, m =>
+    buildAdjGmp fs (Nat.lor m (Nat.lor (pow2_256 a b) (Nat.lor (pow2_256 b a)
+      (Nat.lor (pow2_256 b c) (Nat.lor (pow2_256 c b)
+      (Nat.lor (pow2_256 c d) (Nat.lor (pow2_256 d c)
+      (Nat.lor (pow2_256 d e) (Nat.lor (pow2_256 e d) (Nat.lor (pow2_256 e a) (pow2_256 a e)))))))))))
+  | [a, b, c, d, e, g] :: fs, m =>
+    buildAdjGmp fs (Nat.lor m (Nat.lor (pow2_256 a b) (Nat.lor (pow2_256 b a)
+      (Nat.lor (pow2_256 b c) (Nat.lor (pow2_256 c b)
+      (Nat.lor (pow2_256 c d) (Nat.lor (pow2_256 d c)
+      (Nat.lor (pow2_256 d e) (Nat.lor (pow2_256 e d)
+      (Nat.lor (pow2_256 e g) (Nat.lor (pow2_256 g e) (Nat.lor (pow2_256 g a) (pow2_256 a g)))))))))))))
+  | _ :: fs, m => buildAdjGmp fs m
+
+def hasEdgeGmp (adj u v : Nat) : Bool :=
+  Nat.testBit adj (16 * u + v)
+
+def closeLoopGmp (adj : Nat) (C : List Nat) (m lastCi : Nat) :
+    Nat → Nat → List PeelSpec → List PeelSpec
+  | 0, _, acc => acc
+  | count + 1, p, acc =>
+    let tail := closeLoopGmp adj C m lastCi count (p + 1) acc
+    if Nat.beq p 0 && Nat.blt (lastCi + 1) m && hasEdgeGmp adj (natGet C lastCi) (natGet C 0) then
+      tail
+    else
+      ⟨[], p⟩ :: tail
+
+def contPLoopGmp (adj : Nat) (C : List Nat) (lastCi nextCi curLen curFresh : Nat)
+    (rec : Nat → Nat → Nat → List PeelSpec → List PeelSpec) :
+    Nat → Nat → List PeelSpec → List PeelSpec
+  | 0, _, tail => tail
+  | count + 1, p, tail =>
+    let tail1 := contPLoopGmp adj C lastCi nextCi curLen curFresh rec count (p + 1) tail
+    if Nat.beq p 0 && Nat.blt (lastCi + 1) nextCi && hasEdgeGmp adj (natGet C lastCi) (natGet C nextCi) then
+      tail1
+    else
+      let subs := rec nextCi (curLen + p + 1) (curFresh + p) []
+      prependContact (nextCi, p) subs tail1
+
+def contCiLoopGmp (adj : Nat) (C : List Nat) (lastCi curLen curFresh maxP2 : Nat)
+    (rec : Nat → Nat → Nat → List PeelSpec → List PeelSpec) :
+    Nat → Nat → List PeelSpec → List PeelSpec
+  | 0, _, tail => tail
+  | count + 1, nextCi, tail =>
+    let tail1 := contCiLoopGmp adj C lastCi curLen curFresh maxP2 rec count (nextCi + 1) tail
+    contPLoopGmp adj C lastCi nextCi curLen curFresh rec (maxP2 + 1) 0 tail1
+
+def validSpecsGmp (maxFace maxVerts nv adj : Nat) (C : List Nat) (m : Nat) :
+    Nat → Nat → Nat → Nat → List PeelSpec → List PeelSpec
+  | 0, _, _, _, tail => tail
+  | fuel + 1, lastCi, curLen, curFresh, tail =>
+    let tail1 :=
+      if Nat.ble (curLen + 1) maxFace && Nat.ble (nv + curFresh) maxVerts && Nat.blt (lastCi + 1) m then
+        let remF2 := maxFace - (curLen + 1)
+        let remV2 := maxVerts - (nv + curFresh)
+        let maxP2 := natMin remF2 remV2
+        contCiLoopGmp adj C lastCi curLen curFresh maxP2
+          (validSpecsGmp maxFace maxVerts nv adj C m fuel)
+          (m - (lastCi + 1)) (lastCi + 1) tail
+      else tail
+    if Nat.ble curLen maxFace && Nat.ble (nv + curFresh) maxVerts then
+      let minP := if Nat.blt curLen 3 then 3 - curLen else 0
+      let remF := maxFace - curLen
+      let remV := maxVerts - (nv + curFresh)
+      let maxP := natMin remF remV
+      if Nat.ble minP maxP then
+        closeLoopGmp adj C m lastCi (maxP - minP + 1) minP tail1
+      else tail1
+    else tail1
+
 def mapApplyPeelFastC (P : PeelState) (C : List Nat) (m : Nat) (holesRest : List (List Nat))
     (c0 c1 : Nat) : List PeelSpec → List PeelState
   | [] => []
@@ -313,13 +433,20 @@ def staticPeelSuccsFast (maxFace maxVerts : Nat) (P : PeelState) (holeIdx rot : 
 
 /-! ## §3 Fast Permutation, Rotation & Isomorphism Checkers -/
 
+def pow2_16 : Nat → Nat
+  | 0 => 1 | 1 => 2 | 2 => 4 | 3 => 8
+  | 4 => 16 | 5 => 32 | 6 => 64 | 7 => 128
+  | 8 => 256 | 9 => 512 | 10 => 1024 | 11 => 2048
+  | 12 => 4096 | 13 => 8192 | 14 => 16384 | 15 => 32768
+  | n => Nat.pow 2 n
+
 /-- Single-pass GMP bitmask check: every `x ∈ xs` satisfies `x < bound` and `xs.Nodup`. -/
 def natNodupMaskLt (bound mask : Nat) : List Nat → Bool
   | [] => true
   | x :: xs =>
     if Nat.ble bound x then false
     else
-      let b := Nat.pow 2 x
+      let b := pow2_16 x
       if Nat.beq (Nat.mod (Nat.div mask b) 2) 1 then false
       else natNodupMaskLt bound (mask + b) xs
 
@@ -366,6 +493,78 @@ def isRotEq (a b : List Nat) : Bool :=
   if Nat.beq la (listLenAux b 0) then
     if Nat.beq la 0 then true else isRotEqAux a b la
   else false
+
+/-- Zero-allocation direct cyclic rotation check for 3/4/5/6-gons, falling back to `isRotEq`. -/
+def isRotEqFast : List Nat → List Nat → Bool
+  | [a, b, c], [x, y, z] =>
+    (Nat.beq a x && Nat.beq b y && Nat.beq c z) ||
+    (Nat.beq a y && Nat.beq b z && Nat.beq c x) ||
+    (Nat.beq a z && Nat.beq b x && Nat.beq c y)
+  | [a, b, c, d], [x, y, z, w] =>
+    (Nat.beq a x && Nat.beq b y && Nat.beq c z && Nat.beq d w) ||
+    (Nat.beq a y && Nat.beq b z && Nat.beq c w && Nat.beq d x) ||
+    (Nat.beq a z && Nat.beq b w && Nat.beq c x && Nat.beq d y) ||
+    (Nat.beq a w && Nat.beq b x && Nat.beq c y && Nat.beq d z)
+  | [a, b, c, d, e], [x, y, z, w, u] =>
+    (Nat.beq a x && Nat.beq b y && Nat.beq c z && Nat.beq d w && Nat.beq e u) ||
+    (Nat.beq a y && Nat.beq b z && Nat.beq c w && Nat.beq d u && Nat.beq e x) ||
+    (Nat.beq a z && Nat.beq b w && Nat.beq c u && Nat.beq d x && Nat.beq e y) ||
+    (Nat.beq a w && Nat.beq b u && Nat.beq c x && Nat.beq d y && Nat.beq e z) ||
+    (Nat.beq a u && Nat.beq b x && Nat.beq c y && Nat.beq d z && Nat.beq e w)
+  | [a, b, c, d, e, g], [x, y, z, w, u, q] =>
+    (Nat.beq a x && Nat.beq b y && Nat.beq c z && Nat.beq d w && Nat.beq e u && Nat.beq g q) ||
+    (Nat.beq a y && Nat.beq b z && Nat.beq c w && Nat.beq d u && Nat.beq e q && Nat.beq g x) ||
+    (Nat.beq a z && Nat.beq b w && Nat.beq c u && Nat.beq d q && Nat.beq e x && Nat.beq g y) ||
+    (Nat.beq a w && Nat.beq b u && Nat.beq c q && Nat.beq d x && Nat.beq e y && Nat.beq g z) ||
+    (Nat.beq a u && Nat.beq b q && Nat.beq c x && Nat.beq d y && Nat.beq e z && Nat.beq g w) ||
+    (Nat.beq a q && Nat.beq b x && Nat.beq c y && Nat.beq d z && Nat.beq e w && Nat.beq g u)
+  | a, b => isRotEq a b
+
+def permBitsGet (permBits v : Nat) : Nat :=
+  Nat.mod (Nat.div permBits (pow4v v)) 16
+
+def isPermBitsAux (bound mask : Nat) : Nat → Nat → Bool
+  | 0, _ => true
+  | n + 1, code =>
+    let x := Nat.mod code 16
+    if Nat.ble bound x then false
+    else
+      let b := pow2_16 x
+      if Nat.beq (Nat.mod (Nat.div mask b) 2) 1 then false
+      else isPermBitsAux bound (mask + b) n (Nat.div code 16)
+
+def mapPermBits (permBits : Nat) : List Nat → List Nat
+  | [a, b, c] => [permBitsGet permBits a, permBitsGet permBits b, permBitsGet permBits c]
+  | [a, b, c, d] => [permBitsGet permBits a, permBitsGet permBits b, permBitsGet permBits c, permBitsGet permBits d]
+  | [a, b, c, d, e] => [permBitsGet permBits a, permBitsGet permBits b, permBitsGet permBits c, permBitsGet permBits d, permBitsGet permBits e]
+  | [a, b, c, d, e, g] => [permBitsGet permBits a, permBitsGet permBits b, permBitsGet permBits c, permBitsGet permBits d, permBitsGet permBits e, permBitsGet permBits g]
+  | [] => []
+  | v :: vs => permBitsGet permBits v :: mapPermBits permBits vs
+
+def checkFacesMapBits (permBits : Nat) (fs₂ : List (List Nat)) (mir : Bool) :
+    List (List Nat) → List Nat → Bool
+  | [], [] => true
+  | f₁ :: rest₁, idx :: restIdx =>
+    match listGetOpt fs₂ idx with
+    | none => false
+    | some f₂ =>
+      let target := if mir then revFast f₂ else f₂
+      if isRotEqFast (mapPermBits permBits f₁) target then
+        checkFacesMapBits permBits fs₂ mir rest₁ restIdx
+      else false
+  | _, _ => false
+
+def checkPeelIsoBits (P₁ P₂ : PeelState) (permBits : Nat) (fmF fmH : List Nat) (mir : Bool) : Bool :=
+  let nf := listLenAux P₁.finals 0
+  let nh := listLenAux P₁.holes 0
+  Nat.beq P₁.nv P₂.nv &&
+  isPermBitsAux P₁.nv 0 P₁.nv permBits &&
+  Nat.beq nf (listLenAux P₂.finals 0) &&
+  isPermOfRange fmF nf &&
+  Nat.beq nh (listLenAux P₂.holes 0) &&
+  isPermOfRange fmH nh &&
+  checkFacesMapBits permBits P₂.finals mir P₁.finals fmF &&
+  checkFacesMapBits permBits P₂.holes mir P₁.holes fmH
 
 def mapNatGet (perm : List Nat) : List Nat → List Nat
   | [] => []
@@ -469,6 +668,8 @@ def faceSqSumAux : List (List Nat) → Nat → Nat
   | [], acc => acc
   | [_, _, _] :: fs, acc => faceSqSumAux fs acc
   | [_, _, _, _] :: fs, acc => faceSqSumAux fs (acc + 2058)
+  | [_, _, _, _, _] :: fs, acc => faceSqSumAux fs (acc + 4819)
+  | [_, _, _, _, _, _] :: fs, acc => faceSqSumAux fs (acc + 7120)
   | f :: fs, acc => faceSqSumAux fs (acc + squanderFaceFast (listLenAux f 0))
 
 def faceSqSum (fs : List (List Nat)) : Nat := faceSqSumAux fs 0
@@ -481,6 +682,22 @@ structure VCountP where
 
 def vCountFinalsAux (v : Nat) : List (List Nat) → Nat → Nat → Nat → Nat → VCountP
   | [], t, q, r5, r6 => ⟨t, q, r5, r6⟩
+  | [a, b, c] :: fs, t, q, r5, r6 =>
+    if Nat.beq v a || Nat.beq v b || Nat.beq v c then
+      vCountFinalsAux v fs (t + 1) q r5 r6
+    else vCountFinalsAux v fs t q r5 r6
+  | [a, b, c, d] :: fs, t, q, r5, r6 =>
+    if Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d then
+      vCountFinalsAux v fs t (q + 1) r5 r6
+    else vCountFinalsAux v fs t q r5 r6
+  | [a, b, c, d, e] :: fs, t, q, r5, r6 =>
+    if Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d || Nat.beq v e then
+      vCountFinalsAux v fs t q (r5 + 1) r6
+    else vCountFinalsAux v fs t q r5 r6
+  | [a, b, c, d, e, g] :: fs, t, q, r5, r6 =>
+    if Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d || Nat.beq v e || Nat.beq v g then
+      vCountFinalsAux v fs t q r5 (r6 + 1)
+    else vCountFinalsAux v fs t q r5 r6
   | f :: fs, t, q, r5, r6 =>
     if natContains v f then
       match listLenAux f 0 with
@@ -496,6 +713,18 @@ def vCountFinals (P : PeelState) (v : Nat) : VCountP :=
 
 def vCountHolesAux (v : Nat) : List (List Nat) → Nat → Nat
   | [], acc => acc
+  | [a, b, c] :: hs, acc =>
+    if Nat.beq v a || Nat.beq v b || Nat.beq v c then vCountHolesAux v hs (acc + 1)
+    else vCountHolesAux v hs acc
+  | [a, b, c, d] :: hs, acc =>
+    if Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d then vCountHolesAux v hs (acc + 1)
+    else vCountHolesAux v hs acc
+  | [a, b, c, d, e] :: hs, acc =>
+    if Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d || Nat.beq v e then vCountHolesAux v hs (acc + 1)
+    else vCountHolesAux v hs acc
+  | [a, b, c, d, e, g] :: hs, acc =>
+    if Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d || Nat.beq v e || Nat.beq v g then vCountHolesAux v hs (acc + 1)
+    else vCountHolesAux v hs acc
   | h :: hs, acc =>
     if natContains v h then vCountHolesAux v hs (acc + 1)
     else vCountHolesAux v hs acc
@@ -567,17 +796,22 @@ def minVWeightLoopR6 (t q r5 minDeg qMax r5Max : Nat) : Nat → Nat → Nat → 
       else best
     minVWeightLoopR6 t q r5 minDeg qMax r5Max fuel (r6' + 1) best'
 
+/-- O(1) lookup table for `minVWeightTQ_T` / `minVWeightTQ_Q` (`r5 = r6 = 0, hOcc > 0, minDeg ≤ 7`). -/
+def minVWeightTQFast (q minDeg : Nat) : Nat :=
+  match q with
+  | 0 => if Nat.ble minDeg 5 then 395 else if Nat.beq minDeg 6 then 6854 else 14493
+  | 1 => if Nat.ble minDeg 4 then 3106 else if Nat.beq minDeg 5 then 3655 else if Nat.beq minDeg 6 then 11354 else 15410
+  | 2 => if Nat.ble minDeg 4 then 4116 else if Nat.beq minDeg 5 then 8165 else 15410
+  | 3 => if Nat.ble minDeg 4 then 6176 else if Nat.beq minDeg 5 then 12846 else 15410
+  | _ => 15410
+
 def minVertexWeight (maxFace : Nat) (c : VCountP) (hOcc : Nat) (noMoreQuads : Bool) : Nat :=
   let deg0 := c.t + c.q + c.r5 + c.r6
   if Nat.blt 7 (deg0 + hOcc) then squanderTarget
   else if Nat.beq hOcc 0 then
     squanderVertexS7Fast c.t c.q c.r5 c.r6
   else if Nat.ble maxFace 4 && Nat.beq c.r5 0 && Nat.beq c.r6 0 then
-    let minDeg := deg0 + hOcc
-    if noMoreQuads || Nat.blt maxFace 4 then
-      minVWeightTQ_T c.q minDeg (8 - deg0) c.t squanderTarget
-    else
-      minVWeightTQ_Q c.t minDeg (8 - deg0) c.q squanderTarget
+    minVWeightTQFast c.q (deg0 + hOcc)
   else if noMoreQuads then
     let minDeg := deg0 + hOcc
     minVWeightLoopT c.q c.r5 c.r6 minDeg (8 - deg0) c.t squanderTarget
@@ -600,6 +834,14 @@ def singleVScanFinals (v : Nat) : List (List Nat) → Nat → Nat → Nat → Na
     if Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d then
       singleVScanFinals v fs (fsq + 2058) t (q + 1) r5 r6
     else singleVScanFinals v fs (fsq + 2058) t q r5 r6
+  | [a, b, c, d, e] :: fs, fsq, t, q, r5, r6 =>
+    if Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d || Nat.beq v e then
+      singleVScanFinals v fs (fsq + 4819) t q (r5 + 1) r6
+    else singleVScanFinals v fs (fsq + 4819) t q r5 r6
+  | [a, b, c, d, e, g] :: fs, fsq, t, q, r5, r6 =>
+    if Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d || Nat.beq v e || Nat.beq v g then
+      singleVScanFinals v fs (fsq + 7120) t q r5 (r6 + 1)
+    else singleVScanFinals v fs (fsq + 7120) t q r5 r6
   | f :: fs, fsq, t, q, r5, r6 =>
     let k := listLenAux f 0
     let fsq' := fsq + squanderFaceFast k
@@ -611,6 +853,43 @@ def singleVScanFinals (v : Nat) : List (List Nat) → Nat → Nat → Nat → Na
       | 6 => singleVScanFinals v fs fsq' t q r5 (r6 + 1)
       | _ => singleVScanFinals v fs fsq' t q r5 r6
     else singleVScanFinals v fs fsq' t q r5 r6
+
+/-- Single-pass accumulation of `(fsq, cnt_u, cnt_v)` over `P.finals` for fused `tag 1` pruning! -/
+def twoVScanFinals (u v : Nat) :
+    List (List Nat) → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat →
+    (Nat × VCountP × VCountP)
+  | [], fsq, tu, qu, r5u, r6u, tv, qv, r5v, r6v =>
+    (fsq, ⟨tu, qu, r5u, r6u⟩, ⟨tv, qv, r5v, r6v⟩)
+  | [a, b, c] :: fs, fsq, tu, qu, r5u, r6u, tv, qv, r5v, r6v =>
+    let tu' := if Nat.beq u a || Nat.beq u b || Nat.beq u c then tu + 1 else tu
+    let tv' := if Nat.beq v a || Nat.beq v b || Nat.beq v c then tv + 1 else tv
+    twoVScanFinals u v fs fsq tu' qu r5u r6u tv' qv r5v r6v
+  | [a, b, c, d] :: fs, fsq, tu, qu, r5u, r6u, tv, qv, r5v, r6v =>
+    let qu' := if Nat.beq u a || Nat.beq u b || Nat.beq u c || Nat.beq u d then qu + 1 else qu
+    let qv' := if Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d then qv + 1 else qv
+    twoVScanFinals u v fs (fsq + 2058) tu qu' r5u r6u tv qv' r5v r6v
+  | [a, b, c, d, e] :: fs, fsq, tu, qu, r5u, r6u, tv, qv, r5v, r6v =>
+    let r5u' := if Nat.beq u a || Nat.beq u b || Nat.beq u c || Nat.beq u d || Nat.beq u e then r5u + 1 else r5u
+    let r5v' := if Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d || Nat.beq v e then r5v + 1 else r5v
+    twoVScanFinals u v fs (fsq + 4819) tu qu r5u' r6u tv qv r5v' r6v
+  | [a, b, c, d, e, g] :: fs, fsq, tu, qu, r5u, r6u, tv, qv, r5v, r6v =>
+    let r6u' := if Nat.beq u a || Nat.beq u b || Nat.beq u c || Nat.beq u d || Nat.beq u e || Nat.beq u g then r6u + 1 else r6u
+    let r6v' := if Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d || Nat.beq v e || Nat.beq v g then r6v + 1 else r6v
+    twoVScanFinals u v fs (fsq + 7120) tu qu r5u r6u' tv qv r5v r6v'
+  | f :: fs, fsq, tu, qu, r5u, r6u, tv, qv, r5v, r6v =>
+    let k := listLenAux f 0
+    let fsq' := fsq + squanderFaceFast k
+    let bu := natContains u f
+    let bv := natContains v f
+    let tu' := if bu && Nat.beq k 3 then tu + 1 else tu
+    let qu' := if bu && Nat.beq k 4 then qu + 1 else qu
+    let r5u' := if bu && Nat.beq k 5 then r5u + 1 else r5u
+    let r6u' := if bu && Nat.beq k 6 then r6u + 1 else r6u
+    let tv' := if bv && Nat.beq k 3 then tv + 1 else tv
+    let qv' := if bv && Nat.beq k 4 then qv + 1 else qv
+    let r5v' := if bv && Nat.beq k 5 then r5v + 1 else r5v
+    let r6v' := if bv && Nat.beq k 6 then r6v + 1 else r6v
+    twoVScanFinals u v fs fsq' tu' qu' r5u' r6u' tv' qv' r5v' r6v'
 
 def pruneSingleV (maxFace : Nat) (P : PeelState) (v : Nat) : Bool :=
   if Nat.ble P.nv v then false
@@ -648,6 +927,20 @@ def pairVScanFinals (u v : Nat) :
     else if hu then pairVScanFinals u v fs (fsq + 2058) tu (qu + 1) r5u r6u tv qv r5v r6v
     else if hv then pairVScanFinals u v fs (fsq + 2058) tu qu r5u r6u tv (qv + 1) r5v r6v
     else pairVScanFinals u v fs (fsq + 2058) tu qu r5u r6u tv qv r5v r6v
+  | [a, b, c, d, e] :: fs, fsq, tu, qu, r5u, r6u, tv, qv, r5v, r6v =>
+    let hu := Nat.beq u a || Nat.beq u b || Nat.beq u c || Nat.beq u d || Nat.beq u e
+    let hv := Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d || Nat.beq v e
+    if hu && hv then none
+    else if hu then pairVScanFinals u v fs (fsq + 4819) tu qu (r5u + 1) r6u tv qv r5v r6v
+    else if hv then pairVScanFinals u v fs (fsq + 4819) tu qu r5u r6u tv qv (r5v + 1) r6v
+    else pairVScanFinals u v fs (fsq + 4819) tu qu r5u r6u tv qv r5v r6v
+  | [a, b, c, d, e, g] :: fs, fsq, tu, qu, r5u, r6u, tv, qv, r5v, r6v =>
+    let hu := Nat.beq u a || Nat.beq u b || Nat.beq u c || Nat.beq u d || Nat.beq u e || Nat.beq u g
+    let hv := Nat.beq v a || Nat.beq v b || Nat.beq v c || Nat.beq v d || Nat.beq v e || Nat.beq v g
+    if hu && hv then none
+    else if hu then pairVScanFinals u v fs (fsq + 7120) tu qu r5u (r6u + 1) tv qv r5v r6v
+    else if hv then pairVScanFinals u v fs (fsq + 7120) tu qu r5u r6u tv qv r5v (r6v + 1)
+    else pairVScanFinals u v fs (fsq + 7120) tu qu r5u r6u tv qv r5v r6v
   | f :: fs, fsq, tu, qu, r5u, r6u, tv, qv, r5v, r6v =>
     let hu := natContains u f
     let hv := natContains v f
@@ -870,6 +1163,112 @@ def checkPackedStaticChunk (maxFace : Nat) (arch : ArchTree) (archDepth : Nat) :
     | none => none
     | some state' => checkPackedStaticChunk maxFace arch archDepth ws state'
 
+def scanFinalsGmp : List (List Nat) → Nat → Nat → Nat × Nat
+  | [], fsq, acc => (fsq, acc)
+  | [a, b, c] :: fs, fsq, acc =>
+    scanFinalsGmp fs fsq (acc + pow16v a + pow16v b + pow16v c)
+  | [a, b, c, d] :: fs, fsq, acc =>
+    scanFinalsGmp fs (fsq + 2058) (acc + 16 * (pow16v a + pow16v b + pow16v c + pow16v d))
+  | [a, b, c, d, e] :: fs, fsq, acc =>
+    scanFinalsGmp fs (fsq + 4819) (acc + 256 * (pow16v a + pow16v b + pow16v c + pow16v d + pow16v e))
+  | [a, b, c, d, e, g] :: fs, fsq, acc =>
+    scanFinalsGmp fs (fsq + 7120) (acc + 4096 * (pow16v a + pow16v b + pow16v c + pow16v d + pow16v e + pow16v g))
+  | f :: fs, fsq, acc =>
+    scanFinalsGmp fs (fsq + squanderFaceFast (listLenAux f 0)) acc
+
+def getVCGmp (acc v : Nat) : VCountP :=
+  let x := Nat.mod (Nat.div acc (pow16v v)) 65536
+  ⟨Nat.mod x 16, Nat.mod (Nat.div x 16) 16, Nat.mod (Nat.div x 256) 16, Nat.div x 4096⟩
+
+def getDual16 (tbl v : Nat) : Nat :=
+  Nat.mod (Nat.div tbl (pow16v v)) 65536
+
+def buildDualGmpTQ : List (Nat × Nat) → Nat → Nat
+  | [], yA => yA
+  | (v, y) :: rest, yA => buildDualGmpTQ rest (yA + y * pow16v v)
+
+def checkFinalsDualGmpTQ (D yA : Nat) : List (List Nat) → Nat → Option Nat
+  | [], acc => some acc
+  | [a, b, c] :: fs, acc =>
+    let cs := getDual16 yA a + getDual16 yA b + getDual16 yA c
+    if Nat.blt D cs then none else checkFinalsDualGmpTQ D yA fs acc
+  | [a, b, c, d] :: fs, acc =>
+    let cs := getDual16 yA a + getDual16 yA b + getDual16 yA c + getDual16 yA d
+    if Nat.blt D cs then none else checkFinalsDualGmpTQ D yA fs (acc + (D - cs) * 2058)
+  | f :: fs, acc =>
+    let flen := listLenAux f 0
+    let cs := dualSumOnList f [] 0
+    if Nat.blt D cs then none else checkFinalsDualGmpTQ D yA fs (acc + (D - cs) * squanderFaceFast flen)
+
+def sumDualRhsGmpTQ (maxFace : Nat) (P : PeelState) (noMoreQuads : Bool) (vc : Nat) :
+    List (Nat × Nat) → Nat → Option Nat
+  | [], acc => some acc
+  | (v, y) :: rest, acc =>
+    if Nat.ble P.nv v then none
+    else
+      let wv := minVertexWeight maxFace (getVCGmp vc v) (vCountHoles P v) noMoreQuads
+      sumDualRhsGmpTQ maxFace P noMoreQuads vc rest (acc + y * wv)
+
+def pruneFarkasGmpTQ (maxFace : Nat) (P : PeelState) (D : Nat) (duals : List (Nat × Nat)) : Bool :=
+  if Nat.beq D 0 then false
+  else
+    let (fsq, vc) := scanFinalsGmp P.finals 0 0
+    let noMoreQuads := Nat.ble squanderTarget (fsq + 2058)
+    match sumDualRhsGmpTQ maxFace P noMoreQuads vc duals 0 with
+    | none => false
+    | some rhs0 =>
+      let yA := buildDualGmpTQ duals 0
+      match checkFinalsDualGmpTQ D yA P.finals rhs0 with
+      | none => false
+      | some rhs =>
+        if checkHolesDual D duals P.holes then
+          Nat.ble (squanderTarget * D) rhs
+        else false
+
+def specInfo : List (Nat × Nat) → Nat → Nat → Nat × Nat
+  | [], lastCi, acc => (lastCi, acc)
+  | (ci, p) :: rest, _, acc => specInfo rest ci (acc + p + 1)
+
+def specC1Open (m : Nat) (sp : PeelSpec) : Bool :=
+  match sp.contacts with
+  | (2, 0) :: _ => false
+  | [] => !(Nat.beq sp.pClose 0 && Nat.beq m 2)
+  | _ => true
+
+def checkPruneKnown (maxFace fsq : Nat) (c : VCountP) (hOcc : Nat) : Bool :=
+  let noMoreQuads := Nat.ble squanderTarget (fsq + 2058)
+  let minW := minVertexWeight maxFace c hOcc noMoreQuads
+  Nat.ble (squanderTarget + placedFaceSq c) (fsq + minW)
+
+def pushSpecsPrePruned (P : PeelState) (C : List Nat) (m : Nat)
+    (holesRest : List (List Nat)) (c0 c1 : Nat)
+    (k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o : Bool) :
+    List PeelSpec → List StaticDagFrame → List StaticDagFrame
+  | [], st => st
+  | sp :: sps, st =>
+    let (lastCi, extraLen) := specInfo sp.contacts 1 0
+    let k := 2 + extraLen + sp.pClose
+    let c0Open := !(Nat.beq sp.pClose 0 && Nat.beq m (lastCi + 1))
+    let c1Open := specC1Open m sp
+    let killed :=
+      match k with
+      | 3 => (if c0Open then k3_0o else k3_0c) || (if c1Open then k3_1o else k3_1c)
+      | 4 => (if c0Open then k4_0o else k4_0c) || (if c1Open then k4_1o else k4_1c)
+      | _ => false
+    if killed then
+      pushSpecsPrePruned P C m holesRest c0 c1 k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o sps st
+    else
+      let child := applyPeelSpecFastC P C m holesRest c0 c1 sp
+      let closedBad :=
+        match child.holes with
+        | [] => Nat.blt child.nv 13 || Nat.blt 15 child.nv
+        | _ => false
+      if closedBad then
+        pushSpecsPrePruned P C m holesRest c0 c1 k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o sps st
+      else
+        StaticDagFrame.todo child ::
+          pushSpecsPrePruned P C m holesRest c0 c1 k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o sps st
+
 def checkPackedStaticStep (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     (w : Nat) (P : PeelState) (rest : List StaticDagFrame) (tbl : StaticCertMap)
     (cont : List StaticDagFrame → StaticCertMap → Bool) : Bool :=
@@ -886,7 +1285,39 @@ def checkPackedStaticStep (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     let rot := Nat.mod (Nat.div body 16) 16
     let slot := Nat.div body 256
     if Nat.blt holeIdx (listLenAux P.holes 0) then
-      cont (pushTodos (staticPeelSuccsFast (effSplitMaxFace maxFace P) 15 P holeIdx rot) (.commit slot P :: rest)) tbl
+      let h0 := match listGetOpt P.holes holeIdx with | some h => h | none => []
+      let C := rotateFast h0 rot
+      let m := listLenAux C 0
+      let c0 := natGet C 0
+      let c1 := natGet C 1
+      let holesRest := eraseIdxFast P.holes holeIdx
+      let (fsqP, cnt0, cnt1) := twoVScanFinals c0 c1 P.finals 0 0 0 0 0 0 0 0 0
+      let effMaxF := if Nat.ble 4 maxFace && Nat.ble squanderTarget (fsqP + 2058) then 3 else maxFace
+      let c0Ok := Nat.blt c0 P.nv
+      let c1Ok := Nat.blt c1 P.nv
+      let hRest0 := vCountHolesAux c0 holesRest 0
+      let hRest1 := vCountHolesAux c1 holesRest 0
+      let k3_0c := c0Ok && checkPruneKnown maxFace fsqP ⟨cnt0.t + 1, cnt0.q, cnt0.r5, cnt0.r6⟩ hRest0
+      let k3_0o := c0Ok && checkPruneKnown maxFace fsqP ⟨cnt0.t + 1, cnt0.q, cnt0.r5, cnt0.r6⟩ (hRest0 + 1)
+      let k3_1c := c1Ok && checkPruneKnown maxFace fsqP ⟨cnt1.t + 1, cnt1.q, cnt1.r5, cnt1.r6⟩ hRest1
+      let k3_1o := c1Ok && checkPruneKnown maxFace fsqP ⟨cnt1.t + 1, cnt1.q, cnt1.r5, cnt1.r6⟩ (hRest1 + 1)
+      let (k4_0c, k4_0o, k4_1c, k4_1o) :=
+        if Nat.ble 4 effMaxF then
+          let fsq4 := fsqP + 2058
+          (c0Ok && checkPruneKnown maxFace fsq4 ⟨cnt0.t, cnt0.q + 1, cnt0.r5, cnt0.r6⟩ hRest0,
+           c0Ok && checkPruneKnown maxFace fsq4 ⟨cnt0.t, cnt0.q + 1, cnt0.r5, cnt0.r6⟩ (hRest0 + 1),
+           c1Ok && checkPruneKnown maxFace fsq4 ⟨cnt1.t, cnt1.q + 1, cnt1.r5, cnt1.r6⟩ hRest1,
+           c1Ok && checkPruneKnown maxFace fsq4 ⟨cnt1.t, cnt1.q + 1, cnt1.r5, cnt1.r6⟩ (hRest1 + 1))
+        else (false, false, false, false)
+      let kill4All := (k4_0c && k4_0o) || (k4_1c && k4_1o)
+      let effMaxF2 := if Nat.beq effMaxF 4 && kill4All then 3 else effMaxF
+      if Nat.beq effMaxF2 3 && ((k3_0c && k3_0o) || (k3_1c && k3_1o)) then
+        cont (.commit slot P :: rest) tbl
+      else
+        let adj := buildAdjGmp P.finals 0
+        let specs := validSpecsGmp effMaxF2 15 P.nv adj C m effMaxF2 1 2 0 []
+        cont (pushSpecsPrePruned P C m holesRest c0 c1
+          k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o specs (.commit slot P :: rest)) tbl
     else false
   else if Nat.beq tag 2 then
     let sub := Nat.mod body 4
@@ -902,9 +1333,9 @@ def checkPackedStaticStep (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     else
       if prunePairV maxFace P (Nat.mod r 16) (Nat.mod (Nat.div r 16) 16) then cont rest tbl else false
   else if Nat.beq tag 3 then
-    if pruneFarkas maxFace P 1 (unpackMaskDuals 0 16 body) then cont rest tbl else false
+    if pruneFarkasGmpTQ maxFace P 1 (unpackMaskDuals 0 16 body) then cont rest tbl else false
   else if Nat.beq tag 4 then
-    if pruneFarkas maxFace P (Nat.mod body 64) (unpackSmallDuals 16 (Nat.div body 64)) then cont rest tbl else false
+    if pruneFarkasGmpTQ maxFace P (Nat.mod body 64) (unpackSmallDuals 16 (Nat.div body 64)) then cont rest tbl else false
   else if Nat.beq tag 5 then
     if pruneFarkas maxFace P (Nat.mod body 4294967296) (unpackLargeDuals 16 (Nat.div body 4294967296)) then
       cont rest tbl
@@ -916,20 +1347,20 @@ def checkPackedStaticStep (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     | none => false
     | some target =>
       let r0 := Nat.div body 2097152
-      let powPerm := Nat.pow 16 P.nv
-      let perm := unpackNibbles4 P.nv (Nat.mod r0 powPerm)
+      let powPerm := pow4v P.nv
+      let permBits := Nat.mod r0 powPerm
       let r1 := Nat.div r0 powPerm
       let nh := listLenAux P.holes 0
-      let powH := Nat.pow 16 nh
+      let powH := pow4v nh
       let fmH := unpackNibbles4 nh (Nat.mod r1 powH)
       let r2 := Nat.div r1 powH
       let fmF := unpackBits5 (listLenAux P.finals 0) r2
-      if checkPeelIso P target perm fmF fmH mir then cont rest tbl else false
+      if checkPeelIsoBits P target permBits fmF fmH mir then cont rest tbl else false
   else
     let mir := Nat.beq (Nat.mod body 2) 1
     let archIdx := Nat.mod (Nat.div body 2) 4096
     let r0 := Nat.div body 8192
-    let powPerm := Nat.pow 16 P.nv
+    let powPerm := pow4v P.nv
     let perm := unpackNibbles4 P.nv (Nat.mod r0 powPerm)
     let r1 := Nat.div r0 powPerm
     let fmF := unpackBits5 (listLenAux P.finals 0) r1

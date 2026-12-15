@@ -920,14 +920,18 @@ theorem natNodupMaskLt_sound {n mask : ℕ} {xs : List ℕ}
           by_contra hge
           have hble : Nat.ble n x = true := Nat.ble_eq.mpr (by omega)
           exact hlt hble
+        have hpow_eq : pow2_16 x = 2 ^ x := by
+          match x with
+          | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 => norm_num [pow2_16]
+          | k + 16 => simp [pow2_16]
         have hx0 : (mask / 2 ^ x) % 2 = 0 := by
           have hne1 : (mask / 2 ^ x) % 2 ≠ 1 := fun h1 => hbit (by
-            have hpow_eq : Nat.pow 2 x = 2 ^ x := rfl
-            show Nat.beq (Nat.mod (Nat.div mask (Nat.pow 2 x)) 2) 1 = true
+            show Nat.beq (Nat.mod (Nat.div mask (pow2_16 x)) 2) 1 = true
             rw [hpow_eq]; exact Nat.beq_eq.mpr h1)
           have hlt2 : (mask / 2 ^ x) % 2 < 2 := Nat.mod_lt _ (by omega)
           omega
-        have hih_arg : natNodupMaskLt n (mask + 2 ^ x) rest = true := h
+        have hih_arg : natNodupMaskLt n (mask + 2 ^ x) rest = true := by
+          rw [← hpow_eq]; exact h
         obtain ⟨hrest, hnd⟩ := ih hih_arg
         refine ⟨fun y hy => ?_, List.nodup_cons.mpr ⟨fun hx_in => ?_, hnd⟩⟩
         · rcases List.mem_cons.mp hy with rfl | hyr

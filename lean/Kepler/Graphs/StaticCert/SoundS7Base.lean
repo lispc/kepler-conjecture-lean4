@@ -10,7 +10,7 @@
 module
 
 public import Kepler.Graphs.StaticCert.CheckerS7
-public import Kepler.Graphs.StaticCert.SoundFastEq
+public import Kepler.Graphs.StaticCert.SoundPrePrune
 public import Kepler.Graphs.StaticPeel.JordanPeel
 
 @[expose] public section
@@ -1137,6 +1137,96 @@ private theorem count_len_le_of_w {L : fgraph ℕ} {w : List ℕ → ℕ}
     have hle := hsub_le (fun f => f.contains u && Nat.beq f.length 6)
     rw [← hfilt] at hle; unfold squanderTarget at hw_lt; omega
 
+private theorem minVertexWeightS7_eq_loop_fin :
+    ∀ eff ∈ ([3, 4, 5, 6] : List ℕ),
+      ∀ t ∈ List.range 7,
+        ∀ q ∈ List.range (7 - t),
+          ∀ r5 ∈ List.range (7 - t - q),
+            ∀ r6 ∈ List.range (7 - t - q - r5),
+              ∀ h0 ∈ List.range (7 - (t + q + r5 + r6)),
+                minVertexWeightS7 eff ⟨t, q, r5, r6⟩ (h0 + 1) =
+                  minVertexWeightS7Loop eff ⟨t, q, r5, r6⟩ (h0 + 1) := by
+  decide +kernel
+
+private theorem minVWeightS7Open_le3 (eff t q r5 r6 m : ℕ) (h : eff ≤ 3) :
+    minVWeightS7Open eff t q r5 r6 m = minVWeightS7Open 3 t q r5 r6 m := by
+  have h4 : Nat.ble 4 eff = false := by cases hb : Nat.ble 4 eff; rfl; exact absurd (Nat.ble_eq.mp hb) (by omega)
+  have h5 : Nat.ble 5 eff = false := by cases hb : Nat.ble 5 eff; rfl; exact absurd (Nat.ble_eq.mp hb) (by omega)
+  unfold minVWeightS7Open; simp [h4, h5]
+
+private theorem minVWeightS7Open_ge6 (eff t q r5 r6 m : ℕ) (h : 6 ≤ eff) :
+    minVWeightS7Open eff t q r5 r6 m = minVWeightS7Open 6 t q r5 r6 m := by
+  have h4 : Nat.ble 4 eff = true := Nat.ble_eq.mpr (by omega)
+  have h5 : Nat.ble 5 eff = true := Nat.ble_eq.mpr (by omega)
+  unfold minVWeightS7Open; simp [h4, h5]
+
+theorem minVertexWeightS7_eq_loop (eff : ℕ) (c : VCountP) (hOcc : ℕ) :
+    minVertexWeightS7 eff c hOcc = minVertexWeightS7Loop eff c hOcc := by
+  rcases c with ⟨t, q, r5, r6⟩
+  unfold minVertexWeightS7 minVertexWeightS7Loop
+  dsimp only
+  by_cases hgt7 : 7 < t + q + r5 + r6 + hOcc
+  · simp only [Nat.blt_eq.mpr hgt7, ↓reduceIte]
+  · have hnb7 : Nat.blt 7 (t + q + r5 + r6 + hOcc) = false := by
+      cases hb : Nat.blt 7 _; rfl; exact absurd (Nat.blt_eq.mp hb) hgt7
+    simp only [hnb7, Bool.false_eq_true, ↓reduceIte]
+    by_cases hexc : (Nat.blt 0 (r5 + r6) && Nat.blt 6 (t + q + r5 + r6 + hOcc)) = true
+    · simp only [hexc, ↓reduceIte]
+    · have hexcf : (Nat.blt 0 (r5 + r6) && Nat.blt 6 (t + q + r5 + r6 + hOcc)) = false := Bool.eq_false_iff.mpr hexc
+      simp only [hexcf, Bool.false_eq_true, ↓reduceIte]
+      by_cases hh0 : hOcc = 0
+      · simp only [Nat.beq_eq.mpr hh0, ↓reduceIte]
+      · have hhb : Nat.beq hOcc 0 = false := by
+          cases hb : Nat.beq hOcc 0; rfl; exact absurd (Nat.eq_of_beq_eq_true hb) hh0
+        simp only [hhb, Bool.false_eq_true, ↓reduceIte]
+        cases hOcc with
+        | zero => exact absurd rfl hh0
+        | succ h0 =>
+          have hfin : ∀ e ∈ ([3, 4, 5, 6] : List ℕ),
+              minVWeightS7Open e t q r5 r6 (t + q + r5 + r6 + (h0 + 1)) =
+                (if Nat.ble e 3 then
+                  minVWeightS7_T q r5 r6 (t + q + r5 + r6 + (h0 + 1)) (8 - (t + q + r5 + r6)) t squanderTarget
+                 else if Nat.ble e 4 then
+                   if Nat.beq r5 0 && Nat.beq r6 0 then
+                     minVWeightTQ_Q t (t + q + r5 + r6 + (h0 + 1)) (8 - (t + q + r5 + r6)) q squanderTarget
+                   else
+                     minVWeightS7_Q t r5 r6 (t + q + r5 + r6 + (h0 + 1)) (8 - (t + q + r5 + r6)) q squanderTarget
+                 else
+                   let r5Max := if Nat.ble 5 e then 3 else r5
+                   let r6Max := if Nat.ble 6 e then 2 else r6
+                   if Nat.blt r6Max r6 || Nat.blt r5Max r5 then squanderTarget
+                   else minVWeightS7_R6 t q r5 (t + q + r5 + r6 + (h0 + 1)) 7 r5Max
+                     (natMin (7 - (t + q + r5 + r6)) (r6Max - r6) + 1) r6 squanderTarget) := by
+            intro e he
+            have h := minVertexWeightS7_eq_loop_fin e he
+              t (List.mem_range.mpr (by omega))
+              q (List.mem_range.mpr (by omega))
+              r5 (List.mem_range.mpr (by omega))
+              r6 (List.mem_range.mpr (by omega))
+              h0 (List.mem_range.mpr (by omega))
+            unfold minVertexWeightS7 minVertexWeightS7Loop at h
+            dsimp only at h
+            simp only [hnb7, hexcf, hhb, Bool.false_eq_true, ↓reduceIte] at h
+            exact h
+          by_cases he3 : eff ≤ 3
+          · rw [minVWeightS7Open_le3 eff _ _ _ _ _ he3, if_pos (Nat.ble_eq.mpr he3)]
+            simpa using hfin 3 (by simp)
+          · have he3f : Nat.ble eff 3 = false := by
+              cases hb : Nat.ble eff 3; rfl; exact absurd (Nat.ble_eq.mp hb) he3
+            rw [if_neg (by rw [he3f]; simp)]
+            by_cases he4 : eff = 4
+            · subst he4; simpa using hfin 4 (by simp)
+            · have he4f : Nat.ble eff 4 = false := by
+                cases hb : Nat.ble eff 4; rfl; exact absurd (Nat.ble_eq.mp hb) (by omega)
+              rw [if_neg (by rw [he4f]; simp)]
+              by_cases he5 : eff = 5
+              · subst he5; simpa using hfin 5 (by simp)
+              · have hge6 : 6 ≤ eff := by omega
+                rw [minVWeightS7Open_ge6 eff _ _ _ _ _ hge6]
+                have h5t : Nat.ble 5 eff = true := Nat.ble_eq.mpr (by omega)
+                have h6t : Nat.ble 6 eff = true := Nat.ble_eq.mpr hge6
+                simpa [h5t, h6t] using hfin 6 (by simp)
+
 /-- **Core `S7` Lower Bound (`minVertexWeightS7_le_facesAt`)**:
 Works for ALL `maxFace ≤ 6` (`Tri`, `Quad`, `Pent`, `Hex`) using `admissibleTotS7F` +
 `effSplitMaxFaceS7` + `tame12oF`! -/
@@ -1149,6 +1239,7 @@ theorem minVertexWeightS7_le_facesAt
     {v : ℕ} (hv : v < P.nv) :
     minVertexWeightS7 (effSplitMaxFaceS7 maxFace (faceSqSum P.finals)) (vCountFinals P v) (vCountHoles P v) ≤
       ((facesAtF L (φ v)).map w).sum := by
+  rw [minVertexWeightS7_eq_loop]
   set effMaxF := effSplitMaxFaceS7 maxFace (faceSqSum P.finals)
   set c := vCountFinals P v
   set hOcc := vCountHoles P v
@@ -1212,7 +1303,7 @@ theorem minVertexWeightS7_le_facesAt
     have hle := hU_eff F hFU; omega
   refine le_trans ?_ hadmTot
   rw [← squanderVertexS7Exact_eq]
-  unfold minVertexWeightS7
+  unfold minVertexWeightS7Loop
   dsimp only
   have hdeg0_le : c.t + c.q + c.r5 + c.r6 + hOcc ≤ 7 := by omega
   have hnot_gt7 : Nat.blt 7 (c.t + c.q + c.r5 + c.r6 + hOcc) = false := by
@@ -1298,6 +1389,351 @@ theorem minVertexWeightS7_le_facesAt
           (triF L (φ v)) (quadF L (φ v)) (pentF L (φ v)) (hexF L (φ v))
           (by omega) (by omega) (by omega) (by omega) hr5Max_ge (by omega) hr6fuel
           hdeg3 hdeg7 (by omega)
+
+private theorem minVWeightS7Open_le_target (eff t q r5 r6 d : ℕ) :
+    minVWeightS7Open eff t q r5 r6 d ≤ squanderTarget := by
+  have htq : ∀ q' d', minVWeightTQFast q' d' ≤ 15410 := by
+    intro q' d'
+    match q' with
+    | 0 | 1 | 2 | 3 => simp only [minVWeightTQFast]; repeat (split <;> try omega)
+    | _ + 4 => simp [minVWeightTQFast]
+  match r5, r6 with
+  | 0, 0 =>
+    simp only [minVWeightS7Open, squanderTarget]
+    split
+    · omega
+    · exact htq q d
+  | 1, 0 =>
+    match q with
+    | 0 | 1 | 2 | 3 => simp only [minVWeightS7Open, squanderTarget]; repeat (split <;> try omega)
+    | _ + 4 => simp [minVWeightS7Open, squanderTarget]
+  | 0, 1 =>
+    match q with
+    | 0 | 1 | 2 | 3 => simp only [minVWeightS7Open, squanderTarget]; repeat (split <;> try omega)
+    | _ + 4 => simp [minVWeightS7Open, squanderTarget]
+  | 2, 0 =>
+    match q with
+    | 0 | 1 | 2 => simp only [minVWeightS7Open, squanderTarget]; repeat (split <;> try omega)
+    | _ + 3 => simp [minVWeightS7Open, squanderTarget]
+  | 1, 1 =>
+    match q with
+    | 0 | 1 => simp only [minVWeightS7Open, squanderTarget]; repeat (split <;> try omega)
+    | _ + 2 => simp [minVWeightS7Open, squanderTarget]
+  | 0, 2 => simp only [minVWeightS7Open, squanderTarget]; split <;> omega
+  | 3, 0 => simp only [minVWeightS7Open, squanderTarget]; split <;> omega
+  | 0, _ + 3 | 1, _ + 2 | 2, _ + 1 | 3, _ + 1 | _ + 4, _ => simp [minVWeightS7Open, squanderTarget]
+
+private theorem minVWeightS7Open_eff_eq (eff t q r5 r6 d : ℕ) :
+    minVWeightS7Open eff t q r5 r6 d = minVWeightS7Open (min eff 5) t q r5 r6 d := by
+  have h4 : Nat.ble 4 eff = Nat.ble 4 (min eff 5) :=
+    Bool.eq_iff_iff.mpr (by simp [Nat.ble_eq])
+  have h5 : Nat.ble 5 eff = Nat.ble 5 (min eff 5) :=
+    Bool.eq_iff_iff.mpr (by simp [Nat.ble_eq])
+  match r5, r6 with
+  | 0, 0 => simp only [minVWeightS7Open, h5]
+  | 1, 0 => match q with | 0 | 1 => rfl | 2 | 3 => simp only [minVWeightS7Open, h4] | _ + 4 => rfl
+  | 0, 1 => match q with | 0 | 1 | 2 => rfl | 3 => simp only [minVWeightS7Open, h4] | _ + 4 => rfl
+  | 2, 0 => match q with | 0 => rfl | 1 => simp only [minVWeightS7Open, h4] | 2 | _ + 3 => rfl
+  | 1, 1 => rfl
+  | 0, 2 => rfl
+  | 3, 0 => rfl
+  | 0, _ + 3 | 1, _ + 2 | 2, _ + 1 | 3, _ + 1 | _ + 4, _ => rfl
+
+private def checkMonoS7Table : Bool :=
+  (List.range 6).all fun eff =>
+  (List.range 8).all fun t =>
+  (List.range (8 - t)).all fun q =>
+  (List.range (min 4 (8 - t - q))).all fun r5 =>
+  (List.range (min 3 (8 - t - q - r5))).all fun r6 =>
+  let deg0 := t + q + r5 + r6
+  (List.range (8 - deg0)).all fun h1 =>
+  (List.range (8 - deg0)).all fun h2 =>
+    if 1 ≤ h1 && h1 ≤ h2 then
+      Nat.ble (minVertexWeightS7 eff ⟨t, q, r5, r6⟩ h1) (minVertexWeightS7 eff ⟨t, q, r5, r6⟩ h2)
+    else true
+
+private theorem checkMonoS7Table_ok : checkMonoS7Table = true := by decide +kernel
+
+theorem minVertexWeightS7_mono_hOcc (effMaxF : ℕ) (c : VCountP) {h1 h2 : ℕ}
+    (hpos : 1 ≤ h1) (hle : h1 ≤ h2) :
+    minVertexWeightS7 effMaxF c h1 ≤ minVertexWeightS7 effMaxF c h2 := by
+  have hle_tgt : minVertexWeightS7 effMaxF c h1 ≤ squanderTarget := by
+    unfold minVertexWeightS7; dsimp only
+    split
+    · exact le_refl _
+    · split
+      · exact le_refl _
+      · split
+        · rename_i h0; have := Nat.eq_of_beq_eq_true h0; omega
+        · exact minVWeightS7Open_le_target _ _ _ _ _ _
+  by_cases hgt7 : 7 < c.t + c.q + c.r5 + c.r6 + h2
+  · have h2eq : minVertexWeightS7 effMaxF c h2 = squanderTarget := by
+      unfold minVertexWeightS7; dsimp only; rw [if_pos (Nat.blt_eq.mpr hgt7)]
+    rw [h2eq]; exact hle_tgt
+  · by_cases hexc : 0 < c.r5 + c.r6 ∧ 6 < c.t + c.q + c.r5 + c.r6 + h2
+    · have h2eq : minVertexWeightS7 effMaxF c h2 = squanderTarget := by
+        unfold minVertexWeightS7; dsimp only
+        have h7f : Nat.blt 7 (c.t + c.q + c.r5 + c.r6 + h2) = false := by
+          cases hb : Nat.blt 7 _; rfl; exact absurd (Nat.blt_eq.mp hb) hgt7
+        rw [if_neg (by simp [h7f]), if_pos (by simp [Nat.blt_eq, hexc.1, hexc.2])]
+      rw [h2eq]; exact hle_tgt
+    · by_cases hr_oob : 4 ≤ c.r5 ∨ 3 ≤ c.r6
+      · have h2eq : minVertexWeightS7 effMaxF c h2 = squanderTarget := by
+          unfold minVertexWeightS7; dsimp only
+          split
+          · rfl
+          · split
+            · rfl
+            · split
+              · rename_i h0; have := Nat.eq_of_beq_eq_true h0; omega
+              · rcases hr_oob with hr5 | hr6
+                · obtain ⟨k, hk⟩ : ∃ k, c.r5 = k + 4 := ⟨c.r5 - 4, by omega⟩
+                  rw [hk]; rfl
+                · obtain ⟨k, hk⟩ : ∃ k, c.r6 = k + 3 := ⟨c.r6 - 3, by omega⟩
+                  rw [hk]; match c.r5 with | 0 | 1 | 2 | 3 | _ + 4 => rfl
+        rw [h2eq]; exact hle_tgt
+      · have heff_eq : ∀ h, 1 ≤ h → minVertexWeightS7 effMaxF c h = minVertexWeightS7 (min effMaxF 5) c h := by
+          intro h hh
+          unfold minVertexWeightS7; dsimp only
+          split
+          · rfl
+          · split
+            · rfl
+            · split
+              · rfl
+              · exact minVWeightS7Open_eff_eq _ _ _ _ _ _
+        rw [heff_eq h1 hpos, heff_eq h2 (by omega)]
+        have htab := checkMonoS7Table_ok
+        unfold checkMonoS7Table at htab
+        simp only [List.all_eq_true, List.mem_range] at htab
+        have hres := htab (min effMaxF 5) (by omega) c.t (by omega) c.q (by omega)
+          c.r5 (by omega) c.r6 (by omega) h1 (by omega) h2 (by omega)
+        simp only [decide_eq_true_eq, Bool.and_eq_true, hpos, hle, and_self, ↓reduceIte, Nat.ble_eq] at hres
+        exact hres
+
+/-! ### GMP Farkas S7 Soundness (`pruneFarkasGmpS7_sound`) -/
+
+def sumDual3 (duals : List (ℕ × ℕ × ℕ)) (v : ℕ) : ℕ :=
+  ((duals.filter fun e => decide (e.2.1 = v)).map fun e => e.2.2).sum
+
+def sumDual4 (duals : List (ℕ × ℕ × ℕ)) (v : ℕ) : ℕ :=
+  ((duals.filter fun e => decide (e.1 ≠ 1 ∧ e.2.1 = v)).map fun e => e.2.2).sum
+
+def sumDualA (duals : List (ℕ × ℕ × ℕ)) (v : ℕ) : ℕ :=
+  ((duals.filter fun e => decide (e.1 = 0 ∧ e.2.1 = v)).map fun e => e.2.2).sum
+
+theorem buildDualGmpS7_eq_pack (duals : List (ℕ × ℕ × ℕ)) (y3 y4 yA : ℕ)
+    (hduals : ∀ e ∈ duals, e.2.1 < 16) :
+    buildDualGmpS7 duals y3 y4 yA =
+      (y3 + pack16Val (sumDual3 duals) 16,
+       y4 + pack16Val (sumDual4 duals) 16,
+       yA + pack16Val (sumDualA duals) 16) := by
+  induction duals generalizing y3 y4 yA with
+  | nil =>
+    have hp0 : pack16Val (fun _ => 0) 16 = 0 := by decide
+    have h3 : sumDual3 [] = fun _ => 0 := by funext _; simp [sumDual3]
+    have h4 : sumDual4 [] = fun _ => 0 := by funext _; simp [sumDual4]
+    have hA : sumDualA [] = fun _ => 0 := by funext _; simp [sumDualA]
+    simp [buildDualGmpS7, h3, h4, hA, hp0]
+  | cons e rest ih =>
+    rcases e with ⟨kind, v, y⟩
+    have hv16 : v < 16 := hduals (kind, v, y) List.mem_cons_self
+    have hrest := fun x hx => hduals x (List.mem_cons_of_mem _ hx)
+    have h3_cons : sumDual3 ((kind, v, y) :: rest) =
+        fun w => if w = v then sumDual3 rest w + y else sumDual3 rest w := by
+      funext w; unfold sumDual3
+      by_cases hvw : w = v
+      · subst hvw; simp; omega
+      · have hne : v ≠ w := Ne.symm hvw; simp [hvw, hne]
+    simp only [buildDualGmpS7]
+    by_cases hk0 : Nat.beq kind 0 = true
+    · have hk0' : kind = 0 := Nat.eq_of_beq_eq_true hk0
+      rw [if_pos hk0, ih _ _ _ hrest, pow16v_eq]
+      have h4_cons : sumDual4 ((kind, v, y) :: rest) =
+          fun w => if w = v then sumDual4 rest w + y else sumDual4 rest w := by
+        funext w; unfold sumDual4
+        by_cases hvw : w = v
+        · subst hvw; simp [hk0']; omega
+        · have hne : v ≠ w := Ne.symm hvw; simp [hk0', hvw, hne]
+      have hA_cons : sumDualA ((kind, v, y) :: rest) =
+          fun w => if w = v then sumDualA rest w + y else sumDualA rest w := by
+        funext w; unfold sumDualA
+        by_cases hvw : w = v
+        · subst hvw; simp [hk0']; omega
+        · have hne : v ≠ w := Ne.symm hvw; simp [hk0', hvw, hne]
+      rw [h3_cons, h4_cons, hA_cons,
+          pack16Val_add_single hv16, pack16Val_add_single hv16, pack16Val_add_single hv16]
+      refine Prod.ext (by ring) (Prod.ext (by ring) (by ring))
+    · have hk0' : kind ≠ 0 := fun h => hk0 (by simp [h])
+      rw [if_neg hk0]
+      have hA_same : sumDualA ((kind, v, y) :: rest) = sumDualA rest := by
+        funext w; unfold sumDualA; simp [hk0']
+      by_cases hk1 : Nat.beq kind 1 = true
+      · have hk1' : kind = 1 := Nat.eq_of_beq_eq_true hk1
+        rw [if_pos hk1, ih _ _ _ hrest, pow16v_eq]
+        have h4_same : sumDual4 ((kind, v, y) :: rest) = sumDual4 rest := by
+          funext w; unfold sumDual4; simp [hk1']
+        rw [h3_cons, h4_same, hA_same, pack16Val_add_single hv16]
+        refine Prod.ext (by ring) (Prod.ext rfl rfl)
+      · have hk1' : kind ≠ 1 := fun h => hk1 (by simp [h])
+        rw [if_neg hk1, ih _ _ _ hrest, pow16v_eq]
+        have h4_cons : sumDual4 ((kind, v, y) :: rest) =
+            fun w => if w = v then sumDual4 rest w + y else sumDual4 rest w := by
+          funext w; unfold sumDual4
+          by_cases hvw : w = v
+          · subst hvw; simp [hk1']; omega
+          · have hne : v ≠ w := Ne.symm hvw; simp [hk1', hvw, hne]
+        rw [h3_cons, h4_cons, hA_same, pack16Val_add_single hv16, pack16Val_add_single hv16]
+        refine Prod.ext (by ring) (Prod.ext (by ring) rfl)
+
+theorem dualSumOnFaceS7_eq_sum_nodup {f : List ℕ} (hnd : f.Nodup) {flen : ℕ}
+    (hflen : flen = 3 ∨ flen = 4 ∨ flen = 5 ∨ flen = 6)
+    (duals : List (ℕ × ℕ × ℕ)) (acc : ℕ) :
+    dualSumOnFaceS7 f flen duals acc =
+      acc + (f.map fun w => if flen = 3 then sumDual3 duals w
+                    else if flen = 4 then sumDual4 duals w
+                    else sumDualA duals w).sum := by
+  induction duals generalizing acc with
+  | nil =>
+    have h0 : ∀ l : List ℕ, (l.map fun _ => 0).sum = 0 := fun l => by induction l <;> simp [*]
+    have h3 : ∀ w, sumDual3 [] w = 0 := fun _ => rfl
+    have h4 : ∀ w, sumDual4 [] w = 0 := fun _ => rfl
+    have hA : ∀ w, sumDualA [] w = 0 := fun _ => rfl
+    simp [dualSumOnFaceS7, h3, h4, hA, h0]
+  | cons e rest ih =>
+    rcases e with ⟨kind, v, y⟩
+    simp only [dualSumOnFaceS7]
+    set pred : ℕ → Prop := if flen = 3 then fun _ => True else if flen = 4 then fun k => k ≠ 1 else fun k => k = 0
+    have hact_iff :
+        (if Nat.beq kind 0 = true then true else if Nat.beq kind 1 = true then Nat.beq flen 3 else Nat.ble flen 4) = true ↔
+        pred kind := by
+      rcases hflen with rfl | rfl | rfl | rfl
+      · dsimp only [pred]
+        by_cases h0 : kind = 0 <;> by_cases h1 : kind = 1 <;> simp [Nat.beq_eq, Nat.ble_eq, h0, h1]
+      · dsimp only [pred]
+        by_cases h0 : kind = 0 <;> by_cases h1 : kind = 1 <;> simp [Nat.beq_eq, Nat.ble_eq, h0, h1]
+      · dsimp only [pred]
+        by_cases h0 : kind = 0 <;> by_cases h1 : kind = 1 <;> simp [Nat.beq_eq, Nat.ble_eq, h0, h1]
+      · dsimp only [pred]
+        by_cases h0 : kind = 0 <;> by_cases h1 : kind = 1 <;> simp [Nat.beq_eq, Nat.ble_eq, h0, h1]
+    have hfn_cons :
+        (fun w => if flen = 3 then sumDual3 ((kind, v, y) :: rest) w
+         else if flen = 4 then sumDual4 ((kind, v, y) :: rest) w
+         else sumDualA ((kind, v, y) :: rest) w) =
+        fun w =>
+          (if flen = 3 then sumDual3 rest w else if flen = 4 then sumDual4 rest w else sumDualA rest w) +
+          (if pred kind ∧ v = w then y else 0) := by
+      funext w
+      rcases hflen with rfl | rfl | rfl | rfl
+      · dsimp only [pred]; unfold sumDual3
+        by_cases hvw : v = w <;> simp [hvw] <;> omega
+      · dsimp only [pred]; unfold sumDual4
+        by_cases hk1 : kind = 1 <;> by_cases hvw : v = w <;> simp [hk1, hvw] <;> omega
+      · dsimp only [pred]; unfold sumDualA
+        by_cases hk0 : kind = 0 <;> by_cases hvw : v = w <;> simp [hk0, hvw] <;> omega
+      · dsimp only [pred]; unfold sumDualA
+        by_cases hk0 : kind = 0 <;> by_cases hvw : v = w <;> simp [hk0, hvw] <;> omega
+    have hmap_add : ∀ (l : List ℕ), l.Nodup →
+        (l.map fun w =>
+          (if flen = 3 then sumDual3 rest w else if flen = 4 then sumDual4 rest w else sumDualA rest w) +
+          (if pred kind ∧ v = w then y else 0)).sum =
+        (l.map fun w =>
+          if flen = 3 then sumDual3 rest w else if flen = 4 then sumDual4 rest w else sumDualA rest w).sum +
+        (if pred kind ∧ v ∈ l then y else 0) := by
+      intro l hl; induction l with
+      | nil => simp
+      | cons a tl ihtl =>
+        rw [List.nodup_cons] at hl
+        rw [List.map_cons, List.sum_cons, ihtl hl.2, List.map_cons, List.sum_cons]
+        by_cases hpk : pred kind
+        · by_cases hva : v = a
+          · subst hva
+            have hmem : v ∈ v :: tl := List.mem_cons_self
+            simp [hpk, hmem, hl.1]; omega
+          · by_cases hvtl : v ∈ tl
+            · have hmem : v ∈ a :: tl := List.mem_cons_of_mem _ hvtl
+              simp [hpk, hva, hvtl, hmem]; omega
+            · have hnc : v ∉ a :: tl := fun h => by rcases List.mem_cons.mp h with rfl | h2; exact hva rfl; exact hvtl h2
+              simp [hpk, hva, hvtl, hnc]
+        · simp [hpk]
+    have hsplit_cond :
+        ((if Nat.beq kind 0 = true then true else if Nat.beq kind 1 = true then Nat.beq flen 3 else Nat.ble flen 4) &&
+          natContains v f) = true ↔ pred kind ∧ v ∈ f := by
+      rw [Bool.and_eq_true, hact_iff, natContains_eq]
+    by_cases hc : pred kind ∧ v ∈ f
+    · have ht : ((if Nat.beq kind 0 = true then true else if Nat.beq kind 1 = true then Nat.beq flen 3 else Nat.ble flen 4) &&
+          natContains v f) = true := hsplit_cond.mpr hc
+      simp only [ht, ↓reduceIte]
+      rw [ih, hfn_cons, hmap_add f hnd, if_pos hc]; omega
+    · have hcf : ((if Nat.beq kind 0 = true then true else if Nat.beq kind 1 = true then Nat.beq flen 3 else Nat.ble flen 4) &&
+          natContains v f) = false := by
+        cases hb : ((if Nat.beq kind 0 = true then true else if Nat.beq kind 1 = true then Nat.beq flen 3 else Nat.ble flen 4) &&
+          natContains v f); rfl; exact absurd (hsplit_cond.mp hb) hc
+      simp only [hcf, Bool.false_eq_true, ↓reduceIte]
+      rw [ih, hfn_cons, hmap_add f hnd, if_neg hc]; omega
+
+theorem unpackMaskDualsS7_bounds (v0 fuel mask : ℕ) :
+    (unpackMaskDualsS7 v0 fuel mask).length ≤ fuel ∧
+    ∀ e ∈ unpackMaskDualsS7 v0 fuel mask, v0 ≤ e.2.1 ∧ e.2.1 < v0 + fuel ∧ e.2.2 = 1 := by
+  induction fuel generalizing v0 mask with
+  | zero => simp [unpackMaskDualsS7]
+  | succ k ih =>
+    simp only [unpackMaskDualsS7]
+    split
+    · simp
+    · split
+      · obtain ⟨hl, hall⟩ := ih (v0 + 1) (Nat.div mask 2)
+        refine ⟨by simp; omega, fun e he => ?_⟩
+        rcases List.mem_cons.mp he with rfl | hr
+        · exact ⟨le_refl _, by dsimp; omega, rfl⟩
+        · have := hall e hr; exact ⟨by omega, by omega, this.2.2⟩
+      · obtain ⟨hl, hall⟩ := ih (v0 + 1) (Nat.div mask 2)
+        exact ⟨by omega, fun e he => by have := hall e he; exact ⟨by omega, by omega, this.2.2⟩⟩
+
+theorem unpackSmallDualsS7_bounds (fuel code : ℕ) :
+    (unpackSmallDualsS7 fuel code).length ≤ fuel ∧
+    ∀ e ∈ unpackSmallDualsS7 fuel code, e.2.1 < 16 ∧ e.2.2 < 256 := by
+  induction fuel generalizing code with
+  | zero => simp [unpackSmallDualsS7]
+  | succ k ih =>
+    simp only [unpackSmallDualsS7]
+    split
+    · simp
+    · obtain ⟨hl, hall⟩ := ih (Nat.div code 16384)
+      refine ⟨by simp; omega, fun e he => ?_⟩
+      rcases List.mem_cons.mp he with rfl | hr
+      · constructor
+        · change ((code % 16384) % 64) % 16 < 16; omega
+        · change (code % 16384) / 64 < 256; omega
+      · exact hall e hr
+
+theorem sum_filter_s7_le {duals : List (ℕ × ℕ × ℕ)} {B : ℕ}
+    (hb : ∀ e ∈ duals, e.2.2 ≤ B) (p : (ℕ × ℕ × ℕ) → Bool) :
+    ((duals.filter p).map fun e => e.2.2).sum ≤ duals.length * B := by
+  induction duals with
+  | nil => simp
+  | cons e rest ih =>
+    have hre := ih (fun x hx => hb x (List.mem_cons_of_mem _ hx))
+    have he := hb e List.mem_cons_self
+    simp only [List.filter_cons, List.length_cons]
+    split <;> simp <;> nlinarith
+
+
+theorem tag1_tuple_norm {α : Type*}
+    (b4 b5 b6 : Bool)
+    (a4 b4' c4 d4 a5 b5' c5 d5 a6 b6' c6 d6 : Bool)
+    (f : Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → α) :
+    (let p4 := if b4 = true then (a4, b4', c4, d4) else (false, false, false, false)
+     let p5 := if b5 = true then (a5, b5', c5, d5) else (false, false, false, false)
+     let p6 := if b6 = true then (a6, b6', c6, d6) else (false, false, false, false)
+     f p4.1 p4.2.1 p4.2.2.1 p4.2.2.2 p5.1 p5.2.1 p5.2.2.1 p5.2.2.2 p6.1 p6.2.1 p6.2.2.1 p6.2.2.2) =
+    f (if b4 = true then a4 else false) (if b4 = true then b4' else false)
+      (if b4 = true then c4 else false) (if b4 = true then d4 else false)
+      (if b5 = true then a5 else false) (if b5 = true then b5' else false)
+      (if b5 = true then c5 else false) (if b5 = true then d5 else false)
+      (if b6 = true then a6 else false) (if b6 = true then b6' else false)
+      (if b6 = true then c6 else false) (if b6 = true then d6 else false) := by
+  cases b4 <;> cases b5 <;> cases b6 <;> rfl
 
 
 end Kepler.Graphs.StaticCert

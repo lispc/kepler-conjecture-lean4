@@ -254,6 +254,16 @@ static bool verify_farkas(const PeelState& P, const VStats& st, int D, const vec
     return rhs >= (uint64_t)TGT * (uint64_t)D;
 }
 
+// Exact mirror of Lean's v3 pre-build `c0`/`c1` pruning (`pushSpecsPrePruned` / `pushSpecsPrePrunedS7`):
+// computes `(fsqP, cnt0, cnt1)` and `(hRest0, hRest1)` once per split, precomputes `k_kill` booleans
+// for `c0`/`c1` closed/open across `k ∈ {3..maxFace}`, and skips `apply_peel_spec` for doomed specs!
+static inline bool check_prune_known(int maxFace, int fsq, int t, int q, int r5, int r6, int hOcc) {
+    int eff = eff_split_max_face_s7(maxFace, fsq);
+    int minW = min_vertex_weight(eff, t, q, r5, r6, hOcc);
+    int placed = 2058 * q + 4819 * r5 + 7120 * r6;
+    return fsq + minW >= TGT + placed;
+}
+
 // Try to produce a valid prune word (tag 2/3/4/5), or return empty string if state survives!
 static string try_prune_word(const PeelState& P, int maxFace, bool is_complete) {
     VStats st = compute_stats(P, maxFace);
@@ -585,14 +595,98 @@ static PeelState apply_peel_spec(const PeelState& P, int holeIdx, int rot, const
     return ch;
 }
 
-static vector<PeelState> static_peel_succs(int maxFace, const PeelState& P, int holeIdx, int rot) {
+static vector<PeelState> static_peel_succs_prepruned(int maxFace, const PeelState& P, int holeIdx, int rot,
+                                                     int& raw_spec_count) {
     vector<int> C = rotate_vec(P.holes[holeIdx], rot);
+    int m = (int)C.size();
+    int c0 = (m > 0) ? C[0] : 0;
+    int c1 = (m > 1) ? C[1] : 0;
+
+    // Exact match to `twoVScanFinals c0 c1 P.finals`
+    int fsqP = 0;
+    int t0 = 0, q0 = 0, r50 = 0, r60 = 0;
+    int t1 = 0, q1 = 0, r51 = 0, r61 = 0;
+    for (const auto& f : P.finals) {
+        int k = (int)f.size();
+        fsqP += faceW(k);
+        bool b0 = (find(f.begin(), f.end(), c0) != f.end());
+        bool b1 = (find(f.begin(), f.end(), c1) != f.end());
+        if (k == 3) { if (b0) t0++; if (b1) t1++; }
+        else if (k == 4) { if (b0) q0++; if (b1) q1++; }
+        else if (k == 5) { if (b0) r50++; if (b1) r51++; }
+        else if (k == 6) { if (b0) r60++; if (b1) r61++; }
+    }
+    int effMaxF = eff_split_max_face_s7(maxFace, fsqP);
+
+    bool c0Ok = (c0 < P.nv);
+    bool c1Ok = (c1 < P.nv);
+    int hRest0 = 0, hRest1 = 0;
+    for (int hi = 0; hi < (int)P.holes.size(); ++hi) {
+        if (hi == holeIdx) continue;
+        const auto& h = P.holes[hi];
+        if (find(h.begin(), h.end(), c0) != h.end()) hRest0++;
+        if (find(h.begin(), h.end(), c1) != h.end()) hRest1++;
+    }
+
+    // Precompute kill booleans guarded by effMaxF (exact match to v3.1 Lean)
+    bool k_kill[7][2][2] = {{{false}}};
+    int kCap = min(effMaxF, (maxFace >= 5) ? 6 : 4);
+    for (int k = 3; k <= kCap; ++k) {
+        int fsqk = fsqP + faceW(k);
+        int nt0 = t0 + (k == 3), nq0 = q0 + (k == 4), nr50 = r50 + (k == 5), nr60 = r60 + (k == 6);
+        int nt1 = t1 + (k == 3), nq1 = q1 + (k == 4), nr51 = r51 + (k == 5), nr61 = r61 + (k == 6);
+        k_kill[k][0][0] = c0Ok && check_prune_known(maxFace, fsqk, nt0, nq0, nr50, nr60, hRest0);
+        k_kill[k][0][1] = c0Ok && check_prune_known(maxFace, fsqk, nt0, nq0, nr50, nr60, hRest0 + 1);
+        k_kill[k][1][0] = c1Ok && check_prune_known(maxFace, fsqk, nt1, nq1, nr51, nr61, hRest1);
+        k_kill[k][1][1] = c1Ok && check_prune_known(maxFace, fsqk, nt1, nq1, nr51, nr61, hRest1 + 1);
+    }
+
+    auto killAll = [&](int k) {
+        return (k_kill[k][0][0] && k_kill[k][0][1]) || (k_kill[k][1][0] && k_kill[k][1][1]);
+    };
+    int effClamped = effMaxF;
+    if (maxFace >= 5) {
+        if (effClamped == 6 && killAll(6)) effClamped = 5;
+        if (effClamped == 5 && killAll(5)) effClamped = 4;
+        if (effClamped == 4 && killAll(4)) effClamped = 3;
+    } else {
+        if (effClamped == 4 && killAll(4)) effClamped = 3;
+    }
+    if (effClamped == 3 && killAll(3)) {
+        raw_spec_count = 0;
+        return {};
+    }
+
     vector<pair<int, int>> tmp;
     vector<PeelSpec> specs;
-    gen_specs_aux(maxFace, 15, P, C, (int)C.size(), maxFace, 1, 2, 0, tmp, specs);
+    gen_specs_aux(effClamped, 15, P, C, m, effClamped, 1, 2, 0, tmp, specs);
+    raw_spec_count = (int)specs.size();
+
     vector<PeelState> res;
     res.reserve(specs.size());
-    for (const auto& sp : specs) res.push_back(apply_peel_spec(P, holeIdx, rot, sp));
+    for (const auto& sp : specs) {
+        int lastCi = 1, extraLen = 0;
+        for (auto [ci, p] : sp.contacts) {
+            lastCi = ci;
+            extraLen += p + 1;
+        }
+        int k = 2 + extraLen + sp.pClose;
+        bool c0Open = !(sp.pClose == 0 && m == lastCi + 1);
+        bool c1Open = true;
+        if (!sp.contacts.empty()) {
+            if (sp.contacts[0].first == 2 && sp.contacts[0].second == 0) c1Open = false;
+        } else {
+            c1Open = !(sp.pClose == 0 && m == 2);
+        }
+        bool killed = false;
+        if (k >= 3 && k <= kCap) {
+            killed = k_kill[k][0][c0Open ? 1 : 0] || k_kill[k][1][c1Open ? 1 : 0];
+        }
+        if (killed) continue;
+        PeelState child = apply_peel_spec(P, holeIdx, rot, sp);
+        if (child.holes.empty() && (child.nv < 13 || child.nv > 15)) continue;
+        res.push_back(std::move(child));
+    }
     return res;
 }
 
@@ -822,7 +916,9 @@ static pair<int, int> choose_hole_rot(const PeelState& P, int maxFace = 4) {
                 int dmax = max(deg[v0], deg[v1]);
                 int dsum = deg[v0] + deg[v1];
                 int hsum = P.height[v0] + P.height[v1];
-                int sc = hm * 10000 - (exc[v0] + exc[v1]) * 1000 - dmax * 200 - dsum * 30 + hsum * 10;
+                int sc = (maxFace == 6)
+                    ? (hm * 10000 - dmax * 1000 - (exc[v0] + exc[v1]) * 400 - dsum * 50 + hsum * 10)
+                    : (hm * 10000 - (exc[v0] + exc[v1]) * 1000 - dmax * 200 - dsum * 30 + hsum * 10);
                 if (sc < best_score) { best_score = sc; best_hi = hi; best_rot = pos; }
             }
         }
@@ -896,6 +992,7 @@ struct Pass1Node {
     int merge_target = -1; // Pass-1 node ID if merged
     int merge_refs = 0;    // How many later nodes merge into this node
     long long raw_words = 1;
+    long long self_work = 1; // Unfused kernel work weight for RSS-capped cutting
     bool cut = false;
 };
 
@@ -914,11 +1011,15 @@ struct Pass1Graph {
         if (!pw.empty()) {
             prunes++;
             nodes[id].raw_words = 1;
+            // Weight Farkas words (tag 3/4/5) at 2, simple tag 2 prunes at 1
+            int last_digit = pw.back() - '0';
+            nodes[id].self_work = ((last_digit & 1) == 0 && pw.size() <= 4) ? 1 : 2;
             return id;
         }
         if (P.holes.empty()) {
             leaves++;
             nodes[id].raw_words = 1;
+            nodes[id].self_work = 2;
             return id;
         }
         CanonInfo c = compute_canon(P.finals, P.holes, P.nv);
@@ -935,6 +1036,7 @@ struct Pass1Graph {
                 nodes[id].merge_target = tgt;
                 nodes[tgt].merge_refs++;
                 nodes[id].raw_words = 1;
+                nodes[id].self_work = 2;
                 return id;
             }
         }
@@ -943,8 +1045,10 @@ struct Pass1Graph {
         auto [hi, rot] = choose_hole_rot(P, maxFace);
         nodes[id].hi = hi;
         nodes[id].rot = rot;
-        int effMaxF = eff_split_max_face(maxFace, P);
-        vector<PeelState> ch = static_peel_succs(effMaxF, P, hi, rot);
+        int raw_specs = 0;
+        vector<PeelState> ch = static_peel_succs_prepruned(maxFace, P, hi, rot, raw_specs);
+        int killed_specs = max(0, raw_specs - (int)ch.size());
+        nodes[id].self_work = 2 + killed_specs;
         long long w = 1;
         vector<int> cids;
         cids.reserve(ch.size());
@@ -959,22 +1063,23 @@ struct Pass1Graph {
         return id;
     }
 
-    // Exact fixed-point bottom-up cutting:
-    // 1. Cut subtrees so every theorem has <= max_thm_words words.
+    // Exact fixed-point bottom-up cutting (work-weighted so every `theorem ok_i` stays <= 1.8 GiB RSS!):
+    // 1. Cut subtrees so every theorem has <= work_cap kernel work units.
     // 2. Promote any Pass-1 merge target `tgt` referenced from OUTSIDE its own cut-theorem!
     // Repeat until 0 cross-theorem un-cut targets remain -> guarantees Pass 2 == Pass 1 EXACTLY!
     void mark_cuts(int max_thm_words, int /*min_hub_words*/, vector<int>& cut_postorder) {
         int N = (int)nodes.size();
+        int work_cap = (maxFace == 6) ? min(max_thm_words, 320) : min(max_thm_words, 450);
         for (int iter = 0; iter < 16; ++iter) {
             vector<long long> rem(N, 1);
             auto cut_size = [&](auto& self, int u) -> void {
-                if (!nodes[u].is_split) { rem[u] = 1; return; }
+                if (!nodes[u].is_split) { rem[u] = nodes[u].self_work; return; }
                 for (int c : nodes[u].children) self(self, c);
-                long long sum = 1;
-                for (int c : nodes[u].children) sum += nodes[c].cut ? 1 : rem[c];
-                while (sum > max_thm_words) {
+                long long sum = nodes[u].self_work;
+                for (int c : nodes[u].children) sum += nodes[c].cut ? 2 : rem[c];
+                while (sum > work_cap) {
                     int best_c = -1;
-                    long long best_w = 1;
+                    long long best_w = 2;
                     for (int c : nodes[u].children) {
                         if (nodes[c].is_split && !nodes[c].cut && rem[c] > best_w) {
                             best_w = rem[c];
@@ -983,7 +1088,7 @@ struct Pass1Graph {
                     }
                     if (best_c < 0) break;
                     nodes[best_c].cut = true;
-                    sum -= (best_w - 1);
+                    sum -= (best_w - 2);
                 }
                 rem[u] = sum;
             };
@@ -1146,9 +1251,11 @@ struct SubDagEmitter {
             PendingWord sw;
             sw.kind = 1; sw.hi = hi; sw.rot = rot; sw.slot = lslot;
             pwords.push_back(std::move(sw));
-            int effMaxF = eff_split_max_face(maxFace, P);
-            vector<PeelState> ch = static_peel_succs(effMaxF, P, hi, rot);
-            for (const auto& child : ch) self(self, child, false);
+            int raw_specs = 0;
+            vector<PeelState> ch = static_peel_succs_prepruned(maxFace, P, hi, rot, raw_specs);
+            for (const auto& child : ch) {
+                self(self, child, false);
+            }
             local_committed[c.key] = {lslot, P, c};
         };
 
@@ -1213,8 +1320,8 @@ static void write_subdag_lean_files(const string& out_dir, const string& family,
                                     int maxFace, const string& archName, const string& archDepthName,
                                     const vector<SubThm>& thms, int maxShardWords) {
     int M = (int)thms.size();
-    // 1. Emit Roots files (<= 600 roots per file so every file is <= 700 LOC!)
-    const int ROOTS_PER_FILE = 600;
+    // 1. Emit Roots files (<= 1200 roots per file so every file is <= 1,220 LOC!)
+    const int ROOTS_PER_FILE = 1200;
     int nRootFiles = (M + ROOTS_PER_FILE - 1) / ROOTS_PER_FILE;
     auto rootModOf = [&](int id) {
         char buf[64];
@@ -1237,17 +1344,20 @@ static void write_subdag_lean_files(const string& out_dir, const string& family,
         out << "\nend Kepler.Graphs.StaticCert." << famCap << "Roots\n";
     }
 
-    // 2. Pack SubThms into Shard files (each shard <= maxShardWords total words AND <= 1,400 LOC!)
+    // 2. Pack SubThms into ~4x coarser Shard files (each `ok_i` is RSS-capped independently,
+    // so packing up to `effShardWords` words & <= 1,900 LOC per shard cuts module count ~4x
+    // without raising per-theorem peak RSS!)
+    long long effShardWords = (long long)maxShardWords * 3 / 2;
     vector<pair<int, int>> shardRanges; // [lo, hi)
     int cur = 0;
     while (cur < M) {
         int lo = cur;
         long long sw = 0;
-        int lines = 20;
+        int lines = 25;
         while (cur < M) {
             long long tw = (long long)thms[cur].words.size();
-            int tlines = 10 + (int)((tw + 11) / 12) + (int)(thms[cur].seeds.size() / 6 + 1);
-            if (cur > lo && (sw + tw > maxShardWords || lines + tlines > 1400)) break;
+            int tlines = 8 + (int)((tw + 15) / 16) + (int)(thms[cur].seeds.size() / 8 + 1);
+            if (cur > lo && (sw + tw > effShardWords || lines + tlines > 1900)) break;
             sw += tw;
             lines += tlines;
             cur++;
@@ -1304,9 +1414,9 @@ static void write_subdag_lean_files(const string& out_dir, const string& family,
             out << "]\n";
             out << "private noncomputable def words_" << i << " : List Nat := [\n";
             for (size_t k = 0; k < t.words.size(); ++k) {
-                if (k % 12 == 0) out << "  ";
+                if (k % 16 == 0) out << "  ";
                 out << t.words[k];
-                if (k + 1 < t.words.size()) out << ((k % 12 == 11) ? ",\n" : ", ");
+                if (k + 1 < t.words.size()) out << ((k % 16 == 15) ? ",\n" : ", ");
                 else out << "\n";
             }
             out << "]\n";
@@ -1319,8 +1429,8 @@ static void write_subdag_lean_files(const string& out_dir, const string& family,
     }
 
     // 3. Emit term-mode Chain file(s) combining all `ok_0 .. ok_{M-1}` via `checkPackedStaticDag_sound_arch`!
-    // Each theorem is 1 line, so CHAIN_BLOCK = 1000 keeps every file <= 1,100 LOC and compiles in ~1s!
-    const int CHAIN_BLOCK = 1000;
+    // Each theorem is 1 line, so CHAIN_BLOCK = 1500 keeps every file <= 1,600 LOC!
+    const int CHAIN_BLOCK = 1500;
     int nChainBlocks = (M + CHAIN_BLOCK - 1) / CHAIN_BLOCK;
     for (int cb = 0; cb < nChainBlocks; ++cb) {
         int lo = cb * CHAIN_BLOCK, hi = min(M, lo + CHAIN_BLOCK);

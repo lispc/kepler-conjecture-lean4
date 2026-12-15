@@ -122,7 +122,7 @@ def minVWeightS7_R6 (t q r5 minDeg qMax r5Max : Nat) : Nat → Nat → Nat → N
       else best
     minVWeightS7_R6 t q r5 minDeg qMax r5Max fuel (r6' + 1) best'
 
-def minVertexWeightS7 (effMaxFace : Nat) (c : VCountP) (hOcc : Nat) : Nat :=
+def minVertexWeightS7Loop (effMaxFace : Nat) (c : VCountP) (hOcc : Nat) : Nat :=
   let deg0 := c.t + c.q + c.r5 + c.r6
   if Nat.blt 7 (deg0 + hOcc) then squanderTarget
   else if Nat.blt 0 (c.r5 + c.r6) && Nat.blt 6 (deg0 + hOcc) then squanderTarget
@@ -142,6 +142,54 @@ def minVertexWeightS7 (effMaxFace : Nat) (c : VCountP) (hOcc : Nat) : Nat :=
       let r6Max := if Nat.ble 6 effMaxFace then 2 else c.r6
       if Nat.blt r6Max c.r6 || Nat.blt r5Max c.r5 then squanderTarget
       else minVWeightS7_R6 c.t c.q c.r5 minDeg 7 r5Max (natMin (7 - deg0) (r6Max - c.r6) + 1) c.r6 squanderTarget
+
+/-- O(1) exact lookup table for `minVertexWeightS7` when `hOcc > 0` and `minDeg ≤ 7` (`≤ 6` if `r5 + r6 > 0`).
+Proved bit-for-bit equal to `minVertexWeightS7Loop` in `SoundS7Base.lean` via `by decide +kernel`. -/
+def minVWeightS7Open (effMaxFace t q r5 r6 minDeg : Nat) : Nat :=
+  match r5, r6 with
+  | 0, 0 =>
+    if Nat.beq q 4 && Nat.beq t 0 && Nat.beq minDeg 5 && Nat.ble 5 effMaxFace then 13051
+    else minVWeightTQFast q minDeg
+  | 1, 0 =>
+    match q with
+    | 0 => if Nat.ble minDeg 4 then 4819 else if Nat.beq minDeg 5 then 5915 else 12160
+    | 1 => if Nat.ble minDeg 4 then 6877 else if Nat.beq minDeg 5 then 8963 else 15410
+    | 2 => if Nat.ble minDeg 4 then 8935 else if Nat.beq minDeg 5 then (if Nat.beq t 0 && Nat.ble 4 effMaxFace then 13051 else 13466) else 15410
+    | 3 => if Nat.beq minDeg 5 && Nat.ble 4 effMaxFace then 13051 else 15410
+    | _ => 15410
+  | 0, 1 =>
+    match q with
+    | 0 => if Nat.ble minDeg 4 then 7120 else if Nat.beq minDeg 5 then 7655 else 13415
+    | 1 => if Nat.ble minDeg 4 then 9178 else if Nat.beq minDeg 5 then 10284 else 15410
+    | 2 => if Nat.ble minDeg 4 then 11236 else if Nat.beq minDeg 5 then 14787 else 15410
+    | 3 => if Nat.beq minDeg 5 && Nat.ble 4 effMaxFace then 15352 else 15410
+    | _ => 15410
+  | 2, 0 =>
+    match q with
+    | 0 => if Nat.ble minDeg 3 then 9638 else if Nat.beq minDeg 4 then 9916 else if Nat.beq minDeg 5 then 11819 else 15410
+    | 1 => if Nat.ble minDeg 4 then 11696 else if Nat.beq minDeg 5 then (if Nat.ble 4 effMaxFace then 13754 else 14392) else 15410
+    | 2 => if Nat.beq minDeg 5 then 13754 else 15410
+    | _ => 15410
+  | 1, 1 =>
+    match q with
+    | 0 => if Nat.ble minDeg 4 then 11939 else if Nat.beq minDeg 5 then 12714 else 15410
+    | 1 => if Nat.ble minDeg 4 then 13997 else 15410
+    | _ => 15410
+  | 0, 2 =>
+    if Nat.beq q 0 && Nat.ble minDeg 5 then 14240 else 15410
+  | 3, 0 =>
+    if Nat.beq q 0 && Nat.ble minDeg 4 then 14457 else 15410
+  | _, _ => 15410
+
+def minVertexWeightS7 (effMaxFace : Nat) (c : VCountP) (hOcc : Nat) : Nat :=
+  let deg0 := c.t + c.q + c.r5 + c.r6
+  let minDeg := deg0 + hOcc
+  if Nat.blt 7 minDeg then squanderTarget
+  else if Nat.blt 0 (c.r5 + c.r6) && Nat.blt 6 minDeg then squanderTarget
+  else if Nat.beq hOcc 0 then
+    squanderVertexS7Exact c.t c.q c.r5 c.r6
+  else
+    minVWeightS7Open effMaxFace c.t c.q c.r5 c.r6 minDeg
 
 /-! ## §3 `S7` Single-Vertex, Disjoint-Pair, and Multi-Kind Farkas LP Pruners -/
 
@@ -269,6 +317,107 @@ def unpackLargeDualsS7 : Nat → Nat → List (Nat × Nat × Nat)
       let y := Nat.div e 64
       (Nat.div vk 16, Nat.mod vk 16, y) :: unpackLargeDualsS7 fuel (Nat.div code 274877906944)
 
+def buildDualGmpS7 : List (Nat × Nat × Nat) → Nat → Nat → Nat → Nat × Nat × Nat
+  | [], y3, y4, yA => (y3, y4, yA)
+  | (kind, v, y) :: rest, y3, y4, yA =>
+    let dy := y * pow16v v
+    if Nat.beq kind 0 then buildDualGmpS7 rest (y3 + dy) (y4 + dy) (yA + dy)
+    else if Nat.beq kind 1 then buildDualGmpS7 rest (y3 + dy) y4 yA
+    else buildDualGmpS7 rest (y3 + dy) (y4 + dy) yA
+
+def checkFinalsDualGmpS7 (D y3 y4 yA : Nat) : List (List Nat) → Nat → Option Nat
+  | [], acc => some acc
+  | [a, b, c] :: fs, acc =>
+    let cs := getDual16 y3 a + getDual16 y3 b + getDual16 y3 c
+    if Nat.blt D cs then none else checkFinalsDualGmpS7 D y3 y4 yA fs acc
+  | [a, b, c, d] :: fs, acc =>
+    let cs := getDual16 y4 a + getDual16 y4 b + getDual16 y4 c + getDual16 y4 d
+    if Nat.blt D cs then none else checkFinalsDualGmpS7 D y3 y4 yA fs (acc + (D - cs) * 2058)
+  | [a, b, c, d, e] :: fs, acc =>
+    let cs := getDual16 yA a + getDual16 yA b + getDual16 yA c + getDual16 yA d + getDual16 yA e
+    if Nat.blt D cs then none else checkFinalsDualGmpS7 D y3 y4 yA fs (acc + (D - cs) * 4819)
+  | [a, b, c, d, e, g] :: fs, acc =>
+    let cs := getDual16 yA a + getDual16 yA b + getDual16 yA c + getDual16 yA d + getDual16 yA e + getDual16 yA g
+    if Nat.blt D cs then none else checkFinalsDualGmpS7 D y3 y4 yA fs (acc + (D - cs) * 7120)
+  | f :: fs, acc =>
+    let flen := listLenAux f 0
+    let cs := dualSumOnFaceS7 f flen [] 0
+    if Nat.blt D cs then none else checkFinalsDualGmpS7 D y3 y4 yA fs (acc + (D - cs) * squanderFaceFast flen)
+
+def sumDualRhsGmpS7 (effMaxF : Nat) (P : PeelState) (vc : Nat) :
+    List (Nat × Nat × Nat) → Nat → Option Nat
+  | [], acc => some acc
+  | (kind, v, y) :: rest, acc =>
+    if Nat.ble P.nv v then none
+    else
+      let c := getVCGmp vc v
+      let h := vCountHoles P v
+      if Nat.beq kind 0 then
+        sumDualRhsGmpS7 effMaxF P vc rest (acc + y * minVertexWeightS7 effMaxF c h)
+      else if Nat.beq kind 1 then
+        if Nat.beq h 0 then sumDualRhsGmpS7 effMaxF P vc rest (acc + y * triExcessS7 c) else none
+      else if Nat.beq kind 2 then
+        if Nat.beq h 0 then sumDualRhsGmpS7 effMaxF P vc rest (acc + y * tqExcessS7 c) else none
+      else none
+
+def pruneFarkasGmpS7 (maxFace : Nat) (P : PeelState) (D : Nat) (duals : List (Nat × Nat × Nat)) : Bool :=
+  if Nat.beq D 0 then false
+  else
+    let (fsq, vc) := scanFinalsGmp P.finals 0 0
+    let effMaxF := effSplitMaxFaceS7 maxFace fsq
+    match sumDualRhsGmpS7 effMaxF P vc duals 0 with
+    | none => false
+    | some rhs0 =>
+      let (y3, y4, yA) := buildDualGmpS7 duals 0 0 0
+      match checkFinalsDualGmpS7 D y3 y4 yA P.finals rhs0 with
+      | none => false
+      | some rhs =>
+        if checkHolesDualS7 D duals P.holes then
+          Nat.ble (squanderTarget * D) rhs
+        else false
+
+def checkPruneKnownS7 (effMaxF fsq : Nat) (c : VCountP) (hOcc : Nat) : Bool :=
+  let minW := minVertexWeightS7 effMaxF c hOcc
+  Nat.ble (squanderTarget + placedFaceSq c) (fsq + minW)
+
+def pushSpecsPrePrunedS7 (P : PeelState) (C : List Nat) (m : Nat)
+    (holesRest : List (List Nat)) (c0 c1 : Nat)
+    (k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o
+     k5_0c k5_0o k5_1c k5_1o k6_0c k6_0o k6_1c k6_1o : Bool) :
+    List PeelSpec → List StaticDagFrame → List StaticDagFrame
+  | [], st => st
+  | sp :: sps, st =>
+    let (lastCi, extraLen) := specInfo sp.contacts 1 0
+    let k := 2 + extraLen + sp.pClose
+    let c0Open := !(Nat.beq sp.pClose 0 && Nat.beq m (lastCi + 1))
+    let c1Open := specC1Open m sp
+    let killed :=
+      match k with
+      | 3 => (if c0Open then k3_0o else k3_0c) || (if c1Open then k3_1o else k3_1c)
+      | 4 => (if c0Open then k4_0o else k4_0c) || (if c1Open then k4_1o else k4_1c)
+      | 5 => (if c0Open then k5_0o else k5_0c) || (if c1Open then k5_1o else k5_1c)
+      | 6 => (if c0Open then k6_0o else k6_0c) || (if c1Open then k6_1o else k6_1c)
+      | _ => false
+    if killed then
+      pushSpecsPrePrunedS7 P C m holesRest c0 c1
+        k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o
+        k5_0c k5_0o k5_1c k5_1o k6_0c k6_0o k6_1c k6_1o sps st
+    else
+      let child := applyPeelSpecFastC P C m holesRest c0 c1 sp
+      let closedBad :=
+        match child.holes with
+        | [] => Nat.blt child.nv 13 || Nat.blt 15 child.nv
+        | _ => false
+      if closedBad then
+        pushSpecsPrePrunedS7 P C m holesRest c0 c1
+          k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o
+          k5_0c k5_0o k5_1c k5_1o k6_0c k6_0o k6_1c k6_1o sps st
+      else
+        StaticDagFrame.todo child ::
+          pushSpecsPrePrunedS7 P C m holesRest c0 c1
+            k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o
+            k5_0c k5_0o k5_1c k5_1o k6_0c k6_0o k6_1c k6_1o sps st
+
 def checkPackedStaticStepS7 (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     (w : Nat) (P : PeelState) (rest : List StaticDagFrame) (tbl : StaticCertMap)
     (cont : List StaticDagFrame → StaticCertMap → Bool) : Bool :=
@@ -286,8 +435,60 @@ def checkPackedStaticStepS7 (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     let rot := Nat.mod (Nat.div body 16) 16
     let slot := Nat.div body 256
     if Nat.blt holeIdx (listLenAux P.holes 0) then
-      let effMaxF := effSplitMaxFaceS7 maxFace (faceSqSum P.finals)
-      cont (pushTodos (staticPeelSuccsFast effMaxF 15 P holeIdx rot) (.commit slot P :: rest)) tbl
+      let h0 := match listGetOpt P.holes holeIdx with | some h => h | none => []
+      let C := rotateFast h0 rot
+      let m := listLenAux C 0
+      let c0 := natGet C 0
+      let c1 := natGet C 1
+      let holesRest := eraseIdxFast P.holes holeIdx
+      let (fsqP, cnt0, cnt1) := twoVScanFinals c0 c1 P.finals 0 0 0 0 0 0 0 0 0
+      let effMaxF := effSplitMaxFaceS7 maxFace fsqP
+      let c0Ok := Nat.blt c0 P.nv
+      let c1Ok := Nat.blt c1 P.nv
+      let hRest0 := vCountHolesAux c0 holesRest 0
+      let hRest1 := vCountHolesAux c1 holesRest 0
+      let k3_0c := c0Ok && checkPruneKnownS7 effMaxF fsqP ⟨cnt0.t + 1, cnt0.q, cnt0.r5, cnt0.r6⟩ hRest0
+      let k3_0o := c0Ok && checkPruneKnownS7 effMaxF fsqP ⟨cnt0.t + 1, cnt0.q, cnt0.r5, cnt0.r6⟩ (hRest0 + 1)
+      let k3_1c := c1Ok && checkPruneKnownS7 effMaxF fsqP ⟨cnt1.t + 1, cnt1.q, cnt1.r5, cnt1.r6⟩ hRest1
+      let k3_1o := c1Ok && checkPruneKnownS7 effMaxF fsqP ⟨cnt1.t + 1, cnt1.q, cnt1.r5, cnt1.r6⟩ (hRest1 + 1)
+      let (k4_0c, k4_0o, k4_1c, k4_1o) :=
+        if Nat.ble 4 effMaxF then
+          let fsq4 := fsqP + 2058
+          let eff4 := effSplitMaxFaceS7 maxFace fsq4
+          (c0Ok && checkPruneKnownS7 eff4 fsq4 ⟨cnt0.t, cnt0.q + 1, cnt0.r5, cnt0.r6⟩ hRest0,
+           c0Ok && checkPruneKnownS7 eff4 fsq4 ⟨cnt0.t, cnt0.q + 1, cnt0.r5, cnt0.r6⟩ (hRest0 + 1),
+           c1Ok && checkPruneKnownS7 eff4 fsq4 ⟨cnt1.t, cnt1.q + 1, cnt1.r5, cnt1.r6⟩ hRest1,
+           c1Ok && checkPruneKnownS7 eff4 fsq4 ⟨cnt1.t, cnt1.q + 1, cnt1.r5, cnt1.r6⟩ (hRest1 + 1))
+        else (false, false, false, false)
+      let (k5_0c, k5_0o, k5_1c, k5_1o) :=
+        if Nat.ble 5 effMaxF then
+          let fsq5 := fsqP + 4819
+          let eff5 := effSplitMaxFaceS7 maxFace fsq5
+          (c0Ok && checkPruneKnownS7 eff5 fsq5 ⟨cnt0.t, cnt0.q, cnt0.r5 + 1, cnt0.r6⟩ hRest0,
+           c0Ok && checkPruneKnownS7 eff5 fsq5 ⟨cnt0.t, cnt0.q, cnt0.r5 + 1, cnt0.r6⟩ (hRest0 + 1),
+           c1Ok && checkPruneKnownS7 eff5 fsq5 ⟨cnt1.t, cnt1.q, cnt1.r5 + 1, cnt1.r6⟩ hRest1,
+           c1Ok && checkPruneKnownS7 eff5 fsq5 ⟨cnt1.t, cnt1.q, cnt1.r5 + 1, cnt1.r6⟩ (hRest1 + 1))
+        else (false, false, false, false)
+      let (k6_0c, k6_0o, k6_1c, k6_1o) :=
+        if Nat.ble 6 effMaxF then
+          let fsq6 := fsqP + 7120
+          let eff6 := effSplitMaxFaceS7 maxFace fsq6
+          (c0Ok && checkPruneKnownS7 eff6 fsq6 ⟨cnt0.t, cnt0.q, cnt0.r5, cnt0.r6 + 1⟩ hRest0,
+           c0Ok && checkPruneKnownS7 eff6 fsq6 ⟨cnt0.t, cnt0.q, cnt0.r5, cnt0.r6 + 1⟩ (hRest0 + 1),
+           c1Ok && checkPruneKnownS7 eff6 fsq6 ⟨cnt1.t, cnt1.q, cnt1.r5, cnt1.r6 + 1⟩ hRest1,
+           c1Ok && checkPruneKnownS7 eff6 fsq6 ⟨cnt1.t, cnt1.q, cnt1.r5, cnt1.r6 + 1⟩ (hRest1 + 1))
+        else (false, false, false, false)
+      let eff1 := if Nat.beq effMaxF 6 && ((k6_0c && k6_0o) || (k6_1c && k6_1o)) then 5 else effMaxF
+      let eff2 := if Nat.beq eff1 5 && ((k5_0c && k5_0o) || (k5_1c && k5_1o)) then 4 else eff1
+      let eff3 := if Nat.beq eff2 4 && ((k4_0c && k4_0o) || (k4_1c && k4_1o)) then 3 else eff2
+      if Nat.beq eff3 3 && ((k3_0c && k3_0o) || (k3_1c && k3_1o)) then
+        cont (.commit slot P :: rest) tbl
+      else
+        let adj := buildAdjGmp P.finals 0
+        let specs := validSpecsGmp eff3 15 P.nv adj C m eff3 1 2 0 []
+        cont (pushSpecsPrePrunedS7 P C m holesRest c0 c1
+          k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o
+          k5_0c k5_0o k5_1c k5_1o k6_0c k6_0o k6_1c k6_1o specs (.commit slot P :: rest)) tbl
     else false
   else if Nat.beq tag 2 then
     let sub := Nat.mod body 4
@@ -303,9 +504,9 @@ def checkPackedStaticStepS7 (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     else
       if prunePairVS7 maxFace P (Nat.mod r 16) (Nat.mod (Nat.div r 16) 16) then cont rest tbl else false
   else if Nat.beq tag 3 then
-    if pruneFarkasS7 maxFace P 1 (unpackMaskDualsS7 0 16 body) then cont rest tbl else false
+    if pruneFarkasGmpS7 maxFace P 1 (unpackMaskDualsS7 0 16 body) then cont rest tbl else false
   else if Nat.beq tag 4 then
-    if pruneFarkasS7 maxFace P (Nat.mod body 64) (unpackSmallDualsS7 32 (Nat.div body 64)) then cont rest tbl else false
+    if pruneFarkasGmpS7 maxFace P (Nat.mod body 64) (unpackSmallDualsS7 32 (Nat.div body 64)) then cont rest tbl else false
   else if Nat.beq tag 5 then
     if pruneFarkasS7 maxFace P (Nat.mod body 4294967296) (unpackLargeDualsS7 32 (Nat.div body 4294967296)) then
       cont rest tbl
@@ -317,20 +518,20 @@ def checkPackedStaticStepS7 (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     | none => false
     | some target =>
       let r0 := Nat.div body 2097152
-      let powPerm := Nat.pow 16 P.nv
-      let perm := unpackNibbles4 P.nv (Nat.mod r0 powPerm)
+      let powPerm := pow4v P.nv
+      let permBits := Nat.mod r0 powPerm
       let r1 := Nat.div r0 powPerm
       let nh := listLenAux P.holes 0
-      let powH := Nat.pow 16 nh
+      let powH := pow4v nh
       let fmH := unpackNibbles4 nh (Nat.mod r1 powH)
       let r2 := Nat.div r1 powH
       let fmF := unpackBits5 (listLenAux P.finals 0) r2
-      if checkPeelIso P target perm fmF fmH mir then cont rest tbl else false
+      if checkPeelIsoBits P target permBits fmF fmH mir then cont rest tbl else false
   else
     let mir := Nat.beq (Nat.mod body 2) 1
     let archIdx := Nat.mod (Nat.div body 2) 16384
     let r0 := Nat.div body 32768
-    let powPerm := Nat.pow 16 P.nv
+    let powPerm := pow4v P.nv
     let perm := unpackNibbles4 P.nv (Nat.mod r0 powPerm)
     let r1 := Nat.div r0 powPerm
     let fmF := unpackBits5 (listLenAux P.finals 0) r1
