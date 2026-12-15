@@ -8,12 +8,13 @@ rebuilt from the ground up with a certificate-based computation paradigm:
 > The supremum of the density of congruent sphere packings in Euclidean 3-space
 > is **π / √18 ≈ 0.74048**.
 
-**Milestone (2026-12-14 `bd14a8c26` → 2026-12-15 `fd0610885`): True Standard Three + 100% Legacy Extinction + Clean-Clone Reproducibility!**
+**Milestone (`v1.0-std3`, `c749be94c`): True Standard Three + 100% Legacy Extinction + Clean-Clone Reproducibility!**
 The full end-to-end theorem `Kepler.the_kepler_conjecture_e2e` (`lean/Kepler/Final.lean`)
-has been verified in Lean 4's kernel with **zero `sorryAx`**, **zero `native_decide`**,
-and **zero custom axioms** (`802` tracked `lean/Kepler*.lean` files / `478,464` LOC;
-`4,367`-module `Kepler.Final` closure = `792` tracked + `3,575` generated; `3.61 GiB`
-`.olean` footprint; `0` `TaylorSecond`/`TaylorCert`/`LocalConcl`/`LocalAuto11..38`):
+and standalone specification entrypoint [`lean/Kepler/Spec.lean`](lean/Kepler/Spec.lean)
+have been verified in Lean 4's kernel with **zero `sorryAx`**, **zero `native_decide`**,
+and **zero custom axioms** (`791` tracked live Lean files / `479,649` LOC;
+`4,367`-module `Kepler.Final` closure + `Kepler.Spec` = `791` tracked + `3,575` materialized shards;
+`3.61 GiB` `.olean` footprint; `0` `TaylorSecond`/`TaylorCert`/`LocalConcl`/`LocalAuto11..38`):
 
 ```lean
 #print axioms Kepler.the_kepler_conjecture_e2e
@@ -32,12 +33,13 @@ single Lean 4 kernel; no external generator, solver, or second proof assistant i
 |---|---|---|
 | **Proof Assistant & Architecture** | Split across **two** provers: **HOL Light** (text, LP, NLI) + **Isabelle/HOL** (tame graph enumeration `Flyspeck-Tame`) | **Single unified prover (Lean 4 + Mathlib)** covering all 4 pillars (Text, Graphs, LP, NLI) + 3-in-1 external statement bridges |
 | **Soundness / TCB Assumptions** | • HOL Light OCaml kernel + Isabelle/HOL kernel<br>• **Cross-prover interface assumption**: Isabelle's tame-graph classification is imported into HOL Light as an external assumption (`import_tame_classification`)<br>• Isabelle archive checking relies on reflection / SML code evaluation | • **Single Lean 4 kernel** (`[propext, Classical.choice, Quot.sound]`)<br>• **Zero `sorryAx`**, **zero `native_decide` (`Lean.ofReduceBool`)**, **zero custom or cross-prover axioms**<br>• Planned Stage 5 triple-kernel audit (`leanchecker` C++ + `nanoda` Rust + `lean4lean`) |
-| **Total Verification Speed (Cold Build)** | **~5,000+ CPU·hours** (primarily nonlinear inequalities on Microsoft Azure cloud cluster) | **~30–38 CPU·hours** *(Stage 1–2 post-polish target, excl. Mathlib; ~3–5 h wall on 8–12 cores — **>130× faster**)* |
+| **Codebase Size (LOC)** | • **~701.6k LOC** hand-written formal proof (`~686.4k` LOC HOL Light `.hl` across `403` core files: `text_formalization` `620.0k` + `formal_ineqs` `43.3k` + `formal_lp` `21.2k` + `formal_graph` `1.9k`; plus `15.1k` LOC Isabelle/HOL `Flyspeck-Tame` `.thy` across `35` files)<br>• Plus `~586.7k` LOC `.ml` archive/cloud glue (`formal_graph` `404.8k`, `azure` `178.4k`) & external C++/GLPK scripts | • **479.6k LOC** tracked Lean 4 proof (`791` live files in `Kepler.Spec` / `Kepler.Final` closure — **`~32%` smaller** than Flyspeck's hand-written formal code)<br>• Plus **47.1k LOC** untrusted certificate generators (`75` files in `codegen/` + `39.3 MiB` seeds)<br>• Materializes **1.36M LOC** (`3,575` gitignored zero-Mathlib certificate shards) in `2m 45s` on a clean clone |
+| **Total Verification Speed (Cold Build)** | **~5,000+ CPU·hours** (primarily nonlinear inequalities on Microsoft Azure cloud cluster) | **~23–28 CPU·hours** *(excl. prebuilt Mathlib; ~4–6 h wall on 6–12 cores — **>180× faster**)* |
 | **Phase 2: Tame Graph Enumeration** | Bauer–Nipkow `PlaneGraphs` executable generator in Isabelle/HOL (`19,715` tame graphs; `23,509` pre-symmetry) | • Pure-kernel Route B2 **`StaticPeel`** Iso-DAG + **`TameTight S7`** tighter admissibility filter (**`19,715 → 3,129` graphs, `6.3×` fewer**; `1,953` zero-Mathlib shards across Tri/Quad/Hex/Pent), 0 `native_decide`, 0 `PlaneGraphs`/`JCAJYDU` imports |
 | **Phase 3: Linear Programming (`hLP`)** | ~50,000 GLPK-generated LPs verified in HOL Light over `19,715` tame graphs (~30–100+ CPU·h) | Zero-Mathlib **`DenseCore`** exact integer Farkas dual checker + Strong Branching (`Mixed16` Track 2A): all **`3,129` `S7` graphs / `8,603` leaves** verified in **`2.87 CPU·h`** (0 `native_decide`) |
 | **Phase 4: Nonlinear Inequalities (`NLI`)** | Uniform **1st-order affine Taylor intervals** (`m_taylor_interval`) with full-box Hessian bounds in HOL Light (~985 inequalities, millions of subdivision leaves, ~5,000 CPU·h) | **Multi-paradigm certificate stack** tuned to mathematical structure:<br>• **`BernPoly`**: 0-leaf exact integer multivariate Bernstein tensor positivity<br>• **`FlatCore (flat56)`**: 56-bit fixed-point flat-array kernel Taylor evaluator (`4×–18×` faster than 96-bit rationals)<br>• **Parametric Master Theorems**: collapse `230` `OXLZLEZ` debts → **`4` masters** (`48×` smaller), `31` `Rest+T11` debts → `7` masters (`34×` smaller)<br>• **Dimension reduction / Schläfli / Möbius / `Has140` / `K2T`** |
 | **Representative NLI Head-to-Head** | • `8293089898`: `598.3 CPU·h` / `2.79M` leaves<br>• `WKGUESB`: `383.3 CPU·h` / `636,861` leaves<br>• `OXLZLEZ` (230 cases): `1.60M` leaves<br>• `QITNPEA3725403817`: `1.17M` leaves | • `8293089898`: **`23.8 min`** / `1,356` leaves (**`1,500×` faster**)<br>• `WKGUESB`: **`44.6 s`** / `330` leaves (**`30,900×` faster**)<br>• `OXLZLEZ`: **4 parametric masters** (`55.8 MiB` `.olean`)<br>• `QITNPEA3725403817` + `FWGKMBZ`: **`2` `BernPoly` leaves** |
-| **Top-Level Statement Coverage** | Flyspeck counting inequality (`the_kepler_conjecture`) | **3-in-1**: Flyspeck `the_kepler_conjecture_e2e` + **SAIR / `Sphere-Packing-Lean`** (`SpherePackingConstant 3 = ENNReal.ofReal (π / √18)`, with unconditional FCC lower bound) + **`lean-eval`** (`Δ 3 = π / √18`) |
+| **Top-Level Statement Coverage** | Flyspeck counting inequality (`the_kepler_conjecture`) | **3-in-1** ([`lean/Kepler/Spec.lean`](lean/Kepler/Spec.lean)): Flyspeck `the_kepler_conjecture_e2e` + **SAIR / `Sphere-Packing-Lean`** (`SpherePackingConstant 3 = ENNReal.ofReal (π / √18)`, with unconditional FCC lower bound) + **`lean-eval`** (`Δ 3 = π / √18`) |
 
 ## Design principles
 
@@ -74,6 +76,7 @@ kepler-conjecture-lean4/
 ├── lean/                     # Lean 4 project (default toolchain v4.32.2; 4.36 Text pool archived in .lake-436/)
 │   ├── Kepler/Statement.lean       # Phase 1: Flyspeck-aligned statement
 │   ├── Kepler/DensityBridge.lean   # 3-in-1 bridge to SAIR / Sphere-Packing-Lean & lean-eval + FCC lower bound
+│   ├── Kepler/Spec.lean            # Standalone single-page human-auditable specification & rfl bridges
 │   ├── Kepler/TextCapstone.lean    # Pure-Text entry (`textCapstone`: Standard Three, 0 sorryAx)
 │   ├── Kepler/Assembly.lean        # Phase 6: assembly spine
 │   ├── Kepler/Final.lean           # Phase 6: end-to-end root `the_kepler_conjecture_e2e`
@@ -147,14 +150,14 @@ True Standard Three** (`bd14a8c26`). Its sole objective meter is:
 [`docs/polishing-roadmap.md`](docs/polishing-roadmap.md) and
 [`docs/priority-queue.md`](docs/priority-queue.md).**
 
-| Phase | Scope | Status (`fd0610885`) |
+| Phase | Scope | Status (`v1.0-std3` / `c749be94c`) |
 |---|---|---|
-| 1 | Statement & external bridges | ✅ Flyspeck-aligned `Statement.lean` + Standard-Three `DensityBridge.lean` (SAIR + `lean-eval` + unconditional FCC lower bound) |
+| 1 | Statement & external bridges | ✅ Flyspeck-aligned `Statement.lean` + Standard-Three `DensityBridge.lean` + standalone [`Spec.lean`](lean/Kepler/Spec.lean) (SAIR + `lean-eval` + unconditional FCC lower bound) |
 | 2 | Tame plane graph enumeration | ✅ **True Standard Three (0 `native_decide`)** — pure-kernel Route B2 `StaticPeel` Iso-DAG + `TameTight S7` (`3,129` graphs, `1,953` shards, `0` `PlaneGraphs`/`JCAJYDU`) |
 | 3 | Linear programming (`hLP`) | ✅ **True Standard Three (0 `sorryAx`)** — zero-Mathlib `DenseCore` + `Mixed16` Track 2A covering all `3,129` `S7` graphs in `2.87 CPU·h` (`282` shards) |
 | 4 | Nonlinear inequalities (`nli*`) | ✅ **True Standard Three (0 `sorryAx`)** — `BernPoly` + `FlatCore`/`FlatJet56` + `FermatPoly` + `FhbM0Core` + `Ox4M`/Masters + `Has140` + `TskCell3` (`0` `TaylorSecond`/`TaylorCert`) |
 | 5 | Text proof formalization | ✅ **True Standard Three (0 `sorryAx`)** — `Kepler.Assembly.textCapstoneTight` + `QuadDirect`/`PentHexDirect` (`0` `LocalConcl`/`LocalAuto11..38`) |
-| 6 | Integration & reproducibility | ✅ **True Standard Three (`4,367` modules, `3.61 GiB` `.olean`s)** — 100% clean-clone `materialize_certs.py --all --verify` (`3,593/3,593` in `165.0s`), `lean/lake-manifest.json` pinned, [`docs/AUDIT.md`](docs/AUDIT.md) |
+| 6 | Integration & reproducibility | ✅ **True Standard Three (`4,367` modules + `Spec`, `479.6k` tracked LOC, `3.61 GiB` `.olean`s)** — 100% clean-clone `materialize_certs.py --all --verify` (`3,593/3,593` in `165.0s`), `lean/lake-manifest.json` pinned, [`docs/AUDIT.md`](docs/AUDIT.md) |
 
 ## References
 
