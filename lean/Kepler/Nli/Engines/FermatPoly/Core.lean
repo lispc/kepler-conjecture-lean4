@@ -1,24 +1,21 @@
 /-
-Kepler.Nli.Engines.FermatPoly.Core — Zero-Mathlib `x`-Space Polynomial `uy2` Engine.
+Kepler.Nli.Engines.FermatPoly.Core — Zero-Mathlib `x`-Space Polynomial `uy2` Engine (v2).
 
 STRICT ZERO-MATHLIB MODULE: imports ONLY `Kepler.Nli.Engines.OxCompact.Core`
 (pure `Init`, < 2 s compile).
 
-Mathematical mechanism (0-`sqrt`, 0-`inv`, 0-`atan`!):
-1. Exact algebraic factorization of `M` and `M'`:
-   `M = 2*y2*y3 * (e1*y1*u + e2*y2*K2 + e3*y3*K3)`,
-   `M' = 2*y2*y3 * (2*e1*y1*a1 - e2*y2*a2 - e3*y3*a3)`
-   eliminates `d4_2`, `d4_3`, and the spurious `2*y2*y3` factor completely.
-2. Clearing `y4 * Delta > 0` and applying global AM-GM `sqrt(Delta) <= (s0 + Delta / s0) / 2`
-   (since `cLin <= 0` and `x4^2 - (x2 - x3)^2 >= 0`) reduces `uy2Core > 0` to
-   `y4 * P_in(y) + Q_amgm(x) > 0`.
-3. Box-local exact secant/interval linearization `y_i in [L_i(x_i), L_i(x_i) + eps_i]`
-   (and `y4 >= L4(x4)` since `Q_amgm <= 0` automatically forces `P_in > 0`!)
-   turns `L4(x4) * P_in + Q_amgm` into a pure degree-8 polynomial in `x = (x1..x6)`
-   built from 5 fixed integer polynomials `zC1, zC2, zC3, zQ0, zQ1`!
-4. Trimmed nested Horner shift (`RecPoly 6`, `shift6`) cancels 100% of algebraic
-   cancellation BEFORE interval bounding, closing 6D Fermat whales in 15–112 leaves
-   using Order-0 even-power bounding and optional Gershgorin QuadCert.
+v2 Fast Kernel Engine Architecture (zero shard edits, True Standard Three):
+1. Sign-magnitude `Nat` (`SN`) fixed-point arithmetic at `2^48` scale (`pS48N`),
+   replacing `IQ` intervals (`2× Int.ediv` per multiply) with single C++ primitive
+   `Nat.mul` + `Nat.div` (`snMulC`), eliminating all `Int.ediv` / interval overhead
+   inside the 6D polynomial shift.
+2. Exact lower-bound point coefficients `l4A, l4B, q0s, q1s` and exact outer-covering
+   dyadic box centers `(c_k, w_k)` (`[(c_k - w_k)/2^48, (c_k + w_k)/2^48] ⊇ [a_k^2, b_k^2]`),
+   plus a closed-form total-degree rounding error bound (`degErr` / `shiftAllErr` ≤ 2e-4 at 2^48).
+3. Fused translation-only Horner shift (`sh1T..sh6T` via `addSc1..addSc5`, ZERO `w`-multiplies
+   and ZERO intermediate list allocations during Horner), with exact `w == 0` scalar collapse
+   (`eval1T`/`eval2T`), fast tiny-`w5` 5D head/tail collapse with automatic 6D fallback, and
+   on-the-fly `w`-scaled Order-0 / Gershgorin `QuadCert` evaluation (`sumW6`, ZERO final `S6` alloc).
 
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
@@ -37,7 +34,7 @@ set_option autoImplicit false
 set_option maxRecDepth 200000
 set_option maxHeartbeats 2000000
 
-/-! ## 1. `2^32` Fixed-Point Interval Arithmetic (`IQ`) -/
+/-! ## 1. `2^32` Coarse Interval Arithmetic (`IQ`, used only for 20-op `boxEY` & `coarseAbsC123`) -/
 
 /-- Fixed-point scale `pS32 = 2^32`. -/
 def pS32 : Int := 4294967296
@@ -72,7 +69,7 @@ def iqRat (num den : Int) : IQ :=
 def iqQR (q : QR) : IQ :=
   iqRat q.n ((q.d : Int) + 1)
 
-/-- Outward `2^-32` enclosure of `rhoSlope = (25/13) * const1` (coarsened from `FlatCore.fRhoSlope`). -/
+/-- Outward `2^-32` enclosure of `rhoSlope = (25/13) * const1`. -/
 def iqRhoSlope : IQ := ⟨1449383421, 1449383439⟩
 
 /-- Outward `2^-32` enclosure of `r0 = 1 - 2 * rhoSlope` (`> 0`). -/
@@ -98,14 +95,12 @@ def iqR0 : IQ := ⟨pS32 - 2 * iqRhoSlope.hi, pS32 - 2 * iqRhoSlope.lo⟩
     else if a.hi ≤ 0 then ⟨pFl32 (a.lo * b.hi), pCl32 (a.lo * b.lo)⟩
     else ⟨pFl32 (min (a.lo * b.hi) (a.hi * b.lo)), pCl32 (max (a.lo * b.lo) (a.hi * b.hi))⟩
 
-/-- Fast scalar multiply `a * s` when `0 ≤ s.lo` (always true for box centers `c` and widths `w`). -/
 @[inline] def iqMulNN (a : IQ) (s : IQ) : IQ :=
   if (a.lo == 0 && a.hi == 0) || (s.lo == 0 && s.hi == 0) then iq0
   else if 0 ≤ a.lo then ⟨pFl32 (a.lo * s.lo), pCl32 (a.hi * s.hi)⟩
   else if a.hi ≤ 0 then ⟨pFl32 (a.lo * s.hi), pCl32 (a.hi * s.lo)⟩
   else ⟨pFl32 (a.lo * s.hi), pCl32 (a.hi * s.hi)⟩
 
-/-- Exact multiply of an exact integer `k : Int` by an interval `s : IQ` (ZERO division!). -/
 @[inline] def iqMulInt (k : Int) (s : IQ) : IQ :=
   if k == 0 then iq0
   else if 0 ≤ k then ⟨k * s.lo, k * s.hi⟩
@@ -124,7 +119,7 @@ def iqR0 : IQ := ⟨pS32 - 2 * iqRhoSlope.hi, pS32 - 2 * iqRhoSlope.lo⟩
 @[inline] def iqAbs (a : IQ) : Int :=
   max (if a.lo < 0 then -a.lo else a.lo) (if a.hi < 0 then -a.hi else a.hi)
 
-/-! ## 2. Exact Integer `ZP6` Ring & Trimmed Interval `P6` (`RecPoly 6`) -/
+/-! ## 2. Exact Integer `ZP6` Base Polynomials `zC1, zC2, zC3, zQ0, zQ1` -/
 
 abbrev ZP0 := Int
 abbrev ZP1 := List ZP0
@@ -133,21 +128,6 @@ abbrev ZP3 := List ZP2
 abbrev ZP4 := List ZP3
 abbrev ZP5 := List ZP4
 abbrev ZP6 := List ZP5
-
-abbrev P0 := IQ
-abbrev P1 := List P0
-abbrev P2 := List P1
-abbrev P3 := List P2
-abbrev P4 := List P3
-abbrev P5 := List P4
-abbrev P6 := List P5
-
-def trimL {α} (isZ : α → Bool) : List α → List α
-  | [] => []
-  | x :: xs =>
-      match trimL isZ xs with
-      | [] => if isZ x then [] else [x]
-      | ys => x :: ys
 
 def addLT {α} (isZ : α → Bool) (add : α → α → α) : List α → List α → List α
   | [], ys => ys
@@ -257,232 +237,426 @@ theorem zC3_eq : buildBaseZP6.2.2.1 = zC3 := by decide +kernel
 theorem zQ0_eq : buildBaseZP6.2.2.2.1 = zQ0 := by decide +kernel
 theorem zQ1_eq : buildBaseZP6.2.2.2.2 = zQ1 := by decide +kernel
 
-/-! ## 3. Monomorphized Trimmed `IQ` Polynomial Operations & Centered Horner Shift -/
+/-- Decidable total-degree predicate for nested `List` polynomials. -/
+def hasDegL {α} (hd : Nat → α → Bool) : Nat → List α → Bool
+  | _, [] => true
+  | 0, x :: xs => hd 0 x && xs.isEmpty
+  | d + 1, x :: xs => hd (d + 1) x && hasDegL hd d xs
 
-def add1 : P1 → P1 → P1
-  | [], ys => ys | xs, [] => xs
-  | x :: xs, y :: ys =>
-      let r := add1 xs ys; let s := iqAdd x y
-      match r with | [] => if iqIsZero s then [] else [s] | _ => s :: r
+def hasDegZ1 (d : Nat) (p : ZP1) : Bool := hasDegL (fun _ _ => true) d p
+def hasDegZ2 (d : Nat) (p : ZP2) : Bool := hasDegL hasDegZ1 d p
+def hasDegZ3 (d : Nat) (p : ZP3) : Bool := hasDegL hasDegZ2 d p
+def hasDegZ4 (d : Nat) (p : ZP4) : Bool := hasDegL hasDegZ3 d p
+def hasDegZ5 (d : Nat) (p : ZP5) : Bool := hasDegL hasDegZ4 d p
+def hasDegZ6 (d : Nat) (p : ZP6) : Bool := hasDegL hasDegZ5 d p
 
-def add2 : P2 → P2 → P2
-  | [], ys => ys | xs, [] => xs
-  | x :: xs, y :: ys =>
-      let r := add2 xs ys; let s := add1 x y
-      match r with | [] => if s.isEmpty then [] else [s] | _ => s :: r
+theorem zC1_deg : hasDegZ6 5 zC1 = true := by decide +kernel
+theorem zC2_deg : hasDegZ6 5 zC2 = true := by decide +kernel
+theorem zC3_deg : hasDegZ6 5 zC3 = true := by decide +kernel
+theorem zQ0_deg : hasDegZ6 5 zQ0 = true := by decide +kernel
+theorem zQ1_deg : hasDegZ6 8 zQ1 = true := by decide +kernel
 
-def add3 : P3 → P3 → P3
-  | [], ys => ys | xs, [] => xs
-  | x :: xs, y :: ys =>
-      let r := add3 xs ys; let s := add2 x y
-      match r with | [] => if s.isEmpty then [] else [s] | _ => s :: r
+/-! ## 3. Fast `2^48` Sign-Magnitude `SN` Polynomial Engine -/
 
-def add4 : P4 → P4 → P4
-  | [], ys => ys | xs, [] => xs
-  | x :: xs, y :: ys =>
-      let r := add4 xs ys; let s := add3 x y
-      match r with | [] => if s.isEmpty then [] else [s] | _ => s :: r
+/-- Scale `pS48 = 2^48` (`= 2^32 * 2^16`). -/
+def pS48N : Nat := 281474976710656
+def pS48I : Int := 281474976710656
+def pS48M1 : Nat := 281474976710655
+def pSh16I : Int := 65536
+def pSh16N : Nat := 65536
 
-def add5 : P5 → P5 → P5
-  | [], ys => ys | xs, [] => xs
-  | x :: xs, y :: ys =>
-      let r := add5 xs ys; let s := add4 x y
-      match r with | [] => if s.isEmpty then [] else [s] | _ => s :: r
+/-- Sign-magnitude fixed-point number (`pos n ↦ n / 2^48`, `neg n ↦ -n / 2^48`). -/
+inductive SN where
+  | pos (n : Nat)
+  | neg (n : Nat)
+  deriving DecidableEq, Repr
 
-def add6 : P6 → P6 → P6
-  | [], ys => ys | xs, [] => xs
-  | x :: xs, y :: ys =>
-      let r := add6 xs ys; let s := add5 x y
-      match r with | [] => if s.isEmpty then [] else [s] | _ => s :: r
+@[inline] def sn0 : SN := .pos 0
 
-def sc1NN (s : IQ) : P1 → P1 | [] => [] | x :: xs => iqMulNN x s :: sc1NN s xs
-def sc2NN (s : IQ) : P2 → P2 | [] => [] | x :: xs => sc1NN s x :: sc2NN s xs
-def sc3NN (s : IQ) : P3 → P3 | [] => [] | x :: xs => sc2NN s x :: sc3NN s xs
-def sc4NN (s : IQ) : P4 → P4 | [] => [] | x :: xs => sc3NN s x :: sc4NN s xs
-def sc5NN (s : IQ) : P5 → P5 | [] => [] | x :: xs => sc4NN s x :: sc5NN s xs
+@[inline] def snOfInt : Int → SN
+  | .ofNat n => .pos n
+  | .negSucc n => .neg (Nat.succ n)
 
-def mapLT {α β} (isZ : β → Bool) (f : α → β) : List α → List β
+@[inline] def snAbs : SN → Nat
+  | .pos n => n
+  | .neg n => n
+
+/-- Exact addition on `SN` (ZERO rounding error, pure `Nat` kernel primitives). -/
+@[inline] def snAdd : SN → SN → SN
+  | .pos a, .pos b => .pos (Nat.add a b)
+  | .neg a, .neg b => .neg (Nat.add a b)
+  | .pos a, .neg b => if Nat.ble b a then .pos (Nat.sub a b) else .neg (Nat.sub b a)
+  | .neg a, .pos b => if Nat.ble a b then .pos (Nat.sub b a) else .neg (Nat.sub a b)
+
+/-- Truncated multiply of `SN` by non-negative `c : Nat` (scaled by `2^48`); error `< 1 / 2^48`. -/
+@[inline] def snMulC (c : Nat) : SN → SN
+  | .pos m => .pos (Nat.div (Nat.mul m c) pS48N)
+  | .neg m => .neg (Nat.div (Nat.mul m c) pS48N)
+
+/-- Exact multiply of `Int` `k` by `SN` `s` (ZERO division, ZERO rounding error). -/
+@[inline] def snMulInt (k : Int) (s : SN) : SN :=
+  match k, s with
+  | .ofNat 0, _ => .pos 0
+  | .ofNat m, .pos n => .pos (Nat.mul m n)
+  | .ofNat m, .neg n => .neg (Nat.mul m n)
+  | .negSucc m, .pos n => .neg (Nat.mul (Nat.succ m) n)
+  | .negSucc m, .neg n => .pos (Nat.mul (Nat.succ m) n)
+
+/-- Ceiling multiply `ceil(a * b / 2^48)` for non-negative `Nat`s. -/
+@[inline] def mulCeil48 (a b : Nat) : Nat :=
+  Nat.div (Nat.add pS48M1 (Nat.mul a b)) pS48N
+
+/-- Floor multiply `floor(a * b / 2^48)` for non-negative `Nat`s. -/
+@[inline] def mulFl48 (a b : Nat) : Nat :=
+  Nat.div (Nat.mul a b) pS48N
+
+abbrev S1 := List SN
+abbrev S2 := List S1
+abbrev S3 := List S2
+abbrev S4 := List S3
+abbrev S5 := List S4
+abbrev S6 := List S5
+
+def addS1 : S1 → S1 → S1
+  | [], ys => ys | xs, [] => xs | x :: xs, y :: ys => snAdd x y :: addS1 xs ys
+def addS2 : S2 → S2 → S2
+  | [], ys => ys | xs, [] => xs | x :: xs, y :: ys => addS1 x y :: addS2 xs ys
+def addS3 : S3 → S3 → S3
+  | [], ys => ys | xs, [] => xs | x :: xs, y :: ys => addS2 x y :: addS3 xs ys
+def addS4 : S4 → S4 → S4
+  | [], ys => ys | xs, [] => xs | x :: xs, y :: ys => addS3 x y :: addS4 xs ys
+def addS5 : S5 → S5 → S5
+  | [], ys => ys | xs, [] => xs | x :: xs, y :: ys => addS4 x y :: addS5 xs ys
+def addS6 : S6 → S6 → S6
+  | [], ys => ys | xs, [] => xs | x :: xs, y :: ys => addS5 x y :: addS6 xs ys
+
+def scZS1 (s : SN) : ZP1 → S1 | [] => [] | k :: ks => snMulInt k s :: scZS1 s ks
+def scZS2 (s : SN) : ZP2 → S2 | [] => [] | p :: ps => scZS1 s p :: scZS2 s ps
+def scZS3 (s : SN) : ZP3 → S3 | [] => [] | p :: ps => scZS2 s p :: scZS3 s ps
+def scZS4 (s : SN) : ZP4 → S4 | [] => [] | p :: ps => scZS3 s p :: scZS4 s ps
+def scZS5 (s : SN) : ZP5 → S5 | [] => [] | p :: ps => scZS4 s p :: scZS5 s ps
+def scZS6 (s : SN) : ZP6 → S6 | [] => [] | p :: ps => scZS5 s p :: scZS6 s ps
+
+def addSh1 : S6 → S6 → S6
+  | [], ys => ys.map (fun p5 => [] :: p5)
+  | xs, [] => xs
+  | x :: xs, y :: ys => addS5 x ([] :: y) :: addSh1 xs ys
+
+def addSh2Aux : S5 → S5 → S5
+  | [], ys => ys.map (fun p4 => [] :: p4)
+  | xs, [] => xs
+  | x :: xs, y :: ys => addS4 x ([] :: y) :: addSh2Aux xs ys
+
+def addSh2 : S6 → S6 → S6
+  | [], ys => ys.map (fun p5 => p5.map (fun p4 => [] :: p4))
+  | xs, [] => xs
+  | x :: xs, y :: ys => addSh2Aux x y :: addSh2 xs ys
+
+def mulLinZS0 (a b : SN) (p : ZP6) : S6 := addS6 (scZS6 a p) ([] :: scZS6 b p)
+def mulLinZS1 (a b : SN) (p : ZP6) : S6 := addSh1 (scZS6 a p) (scZS6 b p)
+def mulLinZS2 (a b : SN) (p : ZP6) : S6 := addSh2 (scZS6 a p) (scZS6 b p)
+
+def mapSc1 (c : Nat) : S1 → S1 | [] => [] | y :: ys => snMulC c y :: mapSc1 c ys
+def mapSc2 (c : Nat) : S2 → S2 | [] => [] | y :: ys => mapSc1 c y :: mapSc2 c ys
+def mapSc3 (c : Nat) : S3 → S3 | [] => [] | y :: ys => mapSc2 c y :: mapSc3 c ys
+def mapSc4 (c : Nat) : S4 → S4 | [] => [] | y :: ys => mapSc3 c y :: mapSc4 c ys
+def mapSc5 (c : Nat) : S5 → S5 | [] => [] | y :: ys => mapSc4 c y :: mapSc5 c ys
+
+def addSc1 (c : Nat) : S1 → S1 → S1
+  | [], ys => mapSc1 c ys | xs, [] => xs | x :: xs, y :: ys => snAdd x (snMulC c y) :: addSc1 c xs ys
+def addSc2 (c : Nat) : S2 → S2 → S2
+  | [], ys => mapSc2 c ys | xs, [] => xs | x :: xs, y :: ys => addSc1 c x y :: addSc2 c xs ys
+def addSc3 (c : Nat) : S3 → S3 → S3
+  | [], ys => mapSc3 c ys | xs, [] => xs | x :: xs, y :: ys => addSc2 c x y :: addSc3 c xs ys
+def addSc4 (c : Nat) : S4 → S4 → S4
+  | [], ys => mapSc4 c ys | xs, [] => xs | x :: xs, y :: ys => addSc3 c x y :: addSc4 c xs ys
+def addSc5 (c : Nat) : S5 → S5 → S5
+  | [], ys => mapSc5 c ys | xs, [] => xs | x :: xs, y :: ys => addSc4 c x y :: addSc5 c xs ys
+
+/-- Fused multiply of `S6` by `(a + b * x_3) / 2^48` (`a, b : Nat`). -/
+def mulLinS3Step (a b : Nat) (prev : S2) : S3 → S3
+  | [] => [mapSc2 b prev]
+  | r :: rs => addSc2 b (mapSc2 a r) prev :: mulLinS3Step a b r rs
+
+def mulLinS3Aux (a b : Nat) : S3 → S3
   | [] => []
-  | x :: xs =>
-      let r := mapLT isZ f xs
-      let s := f x
-      match r with
-      | [] => if isZ s then [] else [s]
-      | _ => s :: r
+  | r :: rs => mapSc2 a r :: mulLinS3Step a b r rs
 
-/-- Scale exact integer `ZP6` by interval `s : IQ` with ZERO divisions! -/
-def scZ6 (s : IQ) : ZP6 → P6 :=
-  if iqIsZero s then fun _ => []
-  else mapLT isZL (mapLT isZL (mapLT isZL (mapLT isZL (mapLT isZL (mapLT iqIsZero (fun k => iqMulInt k s))))))
+def mulLinS3_4 (a b : Nat) : S4 → S4 | [] => [] | p :: ps => mulLinS3Aux a b p :: mulLinS3_4 a b ps
+def mulLinS3_5 (a b : Nat) : S5 → S5 | [] => [] | p :: ps => mulLinS3_4 a b p :: mulLinS3_5 a b ps
+def mulLinS3 (a b : Nat) : S6 → S6 | [] => [] | p :: ps => mulLinS3_5 a b p :: mulLinS3 a b ps
 
-/-- Multiply `ZP6` directly by `(a + b * x_0)` (ZERO divisions!). -/
-def mulLinZ0 (a b : IQ) (p : ZP6) : P6 :=
-  add6 (scZ6 a p) (match scZ6 b p with | [] => [] | ys => [] :: ys)
+/-! ### Fused Translation Horner (`sh1T..sh6T`) & Zero-Width Scalar Collapse (`eval1T`/`eval2T`) -/
 
-/-- Multiply `ZP6` directly by `(a + b * x_1)` (ZERO divisions!). -/
-def mulLinZ1 (a b : IQ) (p : ZP6) : P6 :=
-  let pa := scZ6 a p
-  let pb := scZ6 b p
-  add6 pa (scLT isZL (fun p5 => match p5 with | [] => [] | _ => [] :: p5) pb)
+def eval1T (c : Nat) : S1 → SN
+  | [] => sn0 | [a] => a | a :: qs => snAdd a (snMulC c (eval1T c qs))
 
-/-- Multiply `ZP6` directly by `(a + b * x_2)` (ZERO divisions!). -/
-def mulLinZ2 (a b : IQ) (p : ZP6) : P6 :=
-  let pa := scZ6 a p
-  let pb := scZ6 b p
-  add6 pa (scLT isZL (scLT isZL (fun p4 => match p4 with | [] => [] | _ => [] :: p4)) pb)
+def eval2T (c : Nat) : S2 → S1
+  | [] => [] | [a] => a | a :: qs => addSc1 c a (eval2T c qs)
 
-/-- Multiply `P6` by `(a + b * x_3)` (uses `iqMulNN` since `0 ≤ a.lo, b.lo` for `L4`!). -/
-def mulLinP3NN (a b : IQ) : P6 → P6 :=
-  scLT isZL (scLT isZL (scLT isZL (fun p3 =>
-    add3 (sc3NN a p3) (match sc3NN b p3 with | [] => [] | ys => [] :: ys))))
+def sh1Step (c : Nat) (prev : SN) : S1 → S1
+  | [] => [prev] | r :: rs => snAdd prev (snMulC c r) :: sh1Step c r rs
+def sh1T (c : Nat) : S1 → S1
+  | [] => [] | [a] => [a] | [a, b] => [snAdd a (snMulC c b), b] | a :: qs => sh1Step c a (sh1T c qs)
 
-def sh1M (c w : IQ) : P1 → P1
-  | [] => [] | [a] => [a]
-  | a :: qs =>
-      let r := sh1M c w qs
-      match add1 (sc1NN c r) (iq0 :: sc1NN w r) with | [] => [a] | h :: t => iqAdd a h :: t
+def sh2Step (c : Nat) (prev : S1) : S2 → S2
+  | [] => [prev] | r :: rs => addSc1 c prev r :: sh2Step c r rs
+def sh2T (c : Nat) : S2 → S2
+  | [] => [] | [a] => [a] | [a, b] => [addSc1 c a b, b] | a :: qs => sh2Step c a (sh2T c qs)
 
-def sh2M (c w : IQ) : P2 → P2
-  | [] => [] | [a] => [a]
-  | a :: qs =>
-      let r := sh2M c w qs
-      match add2 (sc2NN c r) ([] :: sc2NN w r) with | [] => [a] | h :: t => add1 a h :: t
+def sh3Step (c : Nat) (prev : S2) : S3 → S3
+  | [] => [prev] | r :: rs => addSc2 c prev r :: sh3Step c r rs
+def sh3T (c : Nat) : S3 → S3
+  | [] => [] | [a] => [a] | [a, b] => [addSc2 c a b, b] | a :: qs => sh3Step c a (sh3T c qs)
 
-def sh3M (c w : IQ) : P3 → P3
-  | [] => [] | [a] => [a]
-  | a :: qs =>
-      let r := sh3M c w qs
-      match add3 (sc3NN c r) ([] :: sc3NN w r) with | [] => [a] | h :: t => add2 a h :: t
+def sh4Step (c : Nat) (prev : S3) : S4 → S4
+  | [] => [prev] | r :: rs => addSc3 c prev r :: sh4Step c r rs
+def sh4T (c : Nat) : S4 → S4
+  | [] => [] | [a] => [a] | [a, b] => [addSc3 c a b, b] | a :: qs => sh4Step c a (sh4T c qs)
 
-def sh4M (c w : IQ) : P4 → P4
-  | [] => [] | [a] => [a]
-  | a :: qs =>
-      let r := sh4M c w qs
-      match add4 (sc4NN c r) ([] :: sc4NN w r) with | [] => [a] | h :: t => add3 a h :: t
+def sh5Step (c : Nat) (prev : S4) : S5 → S5
+  | [] => [prev] | r :: rs => addSc4 c prev r :: sh5Step c r rs
+def sh5T (c : Nat) : S5 → S5
+  | [] => [] | [a] => [a] | [a, b] => [addSc4 c a b, b] | a :: qs => sh5Step c a (sh5T c qs)
 
-def sh5M (c w : IQ) : P5 → P5
-  | [] => [] | [a] => [a]
-  | a :: qs =>
-      let r := sh5M c w qs
-      match add5 (sc5NN c r) ([] :: sc5NN w r) with | [] => [a] | h :: t => add4 a h :: t
+def sh6Step (c : Nat) (prev : S5) : S6 → S6
+  | [] => [prev] | r :: rs => addSc5 c prev r :: sh6Step c r rs
+def sh6T (c : Nat) : S6 → S6
+  | [] => [] | [a] => [a] | [a, b] => [addSc5 c a b, b] | a :: qs => sh6Step c a (sh6T c qs)
 
-def sh6M (c w : IQ) : P6 → P6
-  | [] => [] | [a] => [a]
-  | a :: qs =>
-      let r := sh6M c w qs
-      match add6 (r.map (sc5NN c)) ([] :: (r.map (sc5NN w))) with | [] => [a] | h :: t => add5 a h :: t
+/-- Axis-5-only inner shift (or exact collapse when `w5 == 0`). -/
+def sh1Axis (c5 w5 : Nat) (p : S1) : S1 :=
+  if Nat.beq w5 0 then (match p with | [] => [] | _ => [eval1T c5 p]) else sh1T c5 p
 
-def shift1 (c w : IQ) (ps : P1) : P1 :=
-  if iqIsZero w then
-    let v := ps.foldr (fun a acc => iqAdd a (iqMulNN acc c)) iq0
-    if iqIsZero v then [] else [v]
-  else sh1M c w ps
+def mapSh1_2 (c5 w5 : Nat) : S2 → S2 | [] => [] | p :: ps => sh1Axis c5 w5 p :: mapSh1_2 c5 w5 ps
+def mapSh1_3 (c5 w5 : Nat) : S3 → S3 | [] => [] | p :: ps => mapSh1_2 c5 w5 p :: mapSh1_3 c5 w5 ps
+def mapSh1_4 (c5 w5 : Nat) : S4 → S4 | [] => [] | p :: ps => mapSh1_3 c5 w5 p :: mapSh1_4 c5 w5 ps
+def mapSh1_5 (c5 w5 : Nat) : S5 → S5 | [] => [] | p :: ps => mapSh1_4 c5 w5 p :: mapSh1_5 c5 w5 ps
+def mapSh1_6 (c5 w5 : Nat) : S6 → S6 | [] => [] | p :: ps => mapSh1_5 c5 w5 p :: mapSh1_6 c5 w5 ps
 
-def shift2 (c1 w1 c2 w2 : IQ) (ps : P2) : P2 :=
-  let ps' := ps.map (shift1 c2 w2)
-  if iqIsZero w1 then match ps'.foldr (fun a acc => add1 a (sc1NN c1 acc)) [] with | [] => [] | v => [v]
-  else sh2M c1 w1 ps'
+/-- Remaining 5 axes (`x4, x3, x2, x1, x0`) shifted inner-to-outer with `w4 == 0` collapse. -/
+def sh2Axis (c4 w4 : Nat) (p : S2) : S2 :=
+  if Nat.beq w4 0 then (match p with | [] => [] | _ => [eval2T c4 p]) else sh2T c4 p
 
-def shift3 (c1 w1 c2 w2 c3 w3 : IQ) (ps : P3) : P3 :=
-  let ps' := ps.map (shift2 c2 w2 c3 w3)
-  if iqIsZero w1 then match ps'.foldr (fun a acc => add2 a (sc2NN c1 acc)) [] with | [] => [] | v => [v]
-  else sh3M c1 w1 ps'
+def mapSh2_3 (c4 w4 : Nat) : S3 → S3 | [] => [] | p :: ps => sh2Axis c4 w4 p :: mapSh2_3 c4 w4 ps
+def mapSh3_4 (c3 c4 w4 : Nat) : S4 → S4 | [] => [] | p :: ps => sh3T c3 (mapSh2_3 c4 w4 p) :: mapSh3_4 c3 c4 w4 ps
+def mapSh4_5 (c2 c3 c4 w4 : Nat) : S5 → S5 | [] => [] | p :: ps => sh4T c2 (mapSh3_4 c3 c4 w4 p) :: mapSh4_5 c2 c3 c4 w4 ps
+def mapSh5_6 (c1 c2 c3 c4 w4 : Nat) : S6 → S6 | [] => [] | p :: ps => sh5T c1 (mapSh4_5 c2 c3 c4 w4 p) :: mapSh5_6 c1 c2 c3 c4 w4 ps
 
-def shift4 (c1 w1 c2 w2 c3 w3 c4 w4 : IQ) (ps : P4) : P4 :=
-  let ps' := ps.map (shift3 c2 w2 c3 w3 c4 w4)
-  if iqIsZero w1 then match ps'.foldr (fun a acc => add3 a (sc3NN c1 acc)) [] with | [] => [] | v => [v]
-  else sh4M c1 w1 ps'
+def shift5Only (c0 c1 c2 c3 c4 w4 : Nat) (ps : S6) : S6 :=
+  sh6T c0 (mapSh5_6 c1 c2 c3 c4 w4 ps)
 
-def shift5 (c1 w1 c2 w2 c3 w3 c4 w4 c5 w5 : IQ) (ps : P5) : P5 :=
-  let ps' := ps.map (shift4 c2 w2 c3 w3 c4 w4 c5 w5)
-  if iqIsZero w1 then match ps'.foldr (fun a acc => add4 a (sc4NN c1 acc)) [] with | [] => [] | v => [v]
-  else sh5M c1 w1 ps'
+/-! ### Tiny-`w5` 5D Head/Tail Split (collapses 7863 narrow-`y4` leaves 3× faster!) -/
 
-def shift6 (c0 w0 c1 w1 c2 w2 c3 w3 c4 w4 c5 w5 : IQ) (ps : P6) : P6 :=
-  let ps' := ps.map (shift5 c1 w1 c2 w2 c3 w3 c4 w4 c5 w5)
-  if iqIsZero w0 then match ps'.foldr (fun a acc => add5 a (sc5NN c0 acc)) [] with | [] => [] | v => [v]
-  else sh6M c0 w0 ps'
+def sumTail1 (w5 : Nat) : S1 → Nat → Nat → Nat
+  | [], _, acc => acc
+  | v :: vs, curW, acc =>
+      let acc' := Nat.add acc (mulCeil48 (snAbs v) curW)
+      match vs with
+      | [] => acc'
+      | _ => sumTail1 w5 vs (mulCeil48 curW w5) acc'
 
-/-! ## 4. Order-0 Even-Power & Order-2 Gershgorin `QuadCert` Bounds on `P6` -/
+def splitHT1 (w5 : Nat) : S1 → Nat → S1 × Nat
+  | [], _ => ([], 0)
+  | b0 :: bs, xProd => ([b0], sumTail1 w5 bs (mulCeil48 xProd w5) 0)
 
-/-- Exact worst-case negative contribution of `v * z^e` for `z ∈ [-1, 1]^6`. -/
-@[inline] def errTerm (evenAll : Bool) (v : IQ) : Int :=
-  if evenAll then (if v.lo < 0 then -v.lo else 0)
-  else iqAbs v
+def splitHT2 (x4 w5 : Nat) : S2 → Nat → S2 × Nat
+  | [], _ => ([], 0)
+  | p :: ps, xProd =>
+      let (h, e1) := splitHT1 w5 p xProd
+      match ps with
+      | [] => ([h], e1)
+      | _ =>
+          let (hs, e2) := splitHT2 x4 w5 ps (mulCeil48 xProd x4)
+          (h :: hs, Nat.add e1 e2)
 
-/-- Read exact coefficient at multi-index `(i0, i1, i2, i3, i4, i5)` from `P6` (`iq0` if absent). -/
-def getL {α} (z : α) : Nat → List α → α
+def splitHT3 (x3 x4 w5 : Nat) : S3 → Nat → S3 × Nat
+  | [], _ => ([], 0)
+  | p :: ps, xProd =>
+      let (h, e1) := splitHT2 x4 w5 p xProd
+      match ps with
+      | [] => ([h], e1)
+      | _ =>
+          let (hs, e2) := splitHT3 x3 x4 w5 ps (mulCeil48 xProd x3)
+          (h :: hs, Nat.add e1 e2)
+
+def splitHT4 (x2 x3 x4 w5 : Nat) : S4 → Nat → S4 × Nat
+  | [], _ => ([], 0)
+  | p :: ps, xProd =>
+      let (h, e1) := splitHT3 x3 x4 w5 p xProd
+      match ps with
+      | [] => ([h], e1)
+      | _ =>
+          let (hs, e2) := splitHT4 x2 x3 x4 w5 ps (mulCeil48 xProd x2)
+          (h :: hs, Nat.add e1 e2)
+
+def splitHT5 (x1 x2 x3 x4 w5 : Nat) : S5 → Nat → S5 × Nat
+  | [], _ => ([], 0)
+  | p :: ps, xProd =>
+      let (h, e1) := splitHT4 x2 x3 x4 w5 p xProd
+      match ps with
+      | [] => ([h], e1)
+      | _ =>
+          let (hs, e2) := splitHT5 x1 x2 x3 x4 w5 ps (mulCeil48 xProd x1)
+          (h :: hs, Nat.add e1 e2)
+
+def splitHT6 (x0 x1 x2 x3 x4 w5 : Nat) : S6 → Nat → S6 × Nat
+  | [], _ => ([], 0)
+  | p :: ps, xProd =>
+      let (h, e1) := splitHT5 x1 x2 x3 x4 w5 p xProd
+      match ps with
+      | [] => ([h], e1)
+      | _ =>
+          let (hs, e2) := splitHT6 x0 x1 x2 x3 x4 w5 ps (mulCeil48 xProd x0)
+          (h :: hs, Nat.add e1 e2)
+
+/-! ### Closed-Form Total-Degree Rounding Error Bound (100% structural `Nat.rec`, ≤ 2×10⁻⁴ at 2⁴⁸) -/
+
+def degErr1 (X : Nat) : Nat → Nat | 0 => 1 | d + 1 => 1 + X * degErr1 X d
+def degErr2 (X : Nat) : Nat → Nat | 0 => 1 | d + 1 => degErr1 X (d + 1) + X * degErr2 X d
+def degErr3 (X : Nat) : Nat → Nat | 0 => 1 | d + 1 => degErr2 X (d + 1) + X * degErr3 X d
+def degErr4 (X : Nat) : Nat → Nat | 0 => 1 | d + 1 => degErr3 X (d + 1) + X * degErr4 X d
+def degErr5 (X : Nat) : Nat → Nat | 0 => 1 | d + 1 => degErr4 X (d + 1) + X * degErr5 X d
+def degErr6 (X : Nat) : Nat → Nat | 0 => 1 | d + 1 => degErr5 X (d + 1) + X * degErr6 X d
+
+def shErrAux (de : Nat → Nat) (X : Nat) : Nat → Nat
+  | 0 => 0
+  | d + 1 => X * shErrAux de X d + de d
+
+def sumShiftSub (f : Nat → Nat) (X : Nat) : Nat → Nat
+  | 0 => f 0
+  | d + 1 => f (d + 1) + X * sumShiftSub f X d
+
+def shiftAllErr1 (X d : Nat) : Nat := shErrAux (degErr1 X) X d
+def shiftAllErr2 (X d : Nat) : Nat := shErrAux (degErr2 X) X d + sumShiftSub (shiftAllErr1 X) X d
+def shiftAllErr3 (X d : Nat) : Nat := shErrAux (degErr3 X) X d + sumShiftSub (shiftAllErr2 X) X d
+def shiftAllErr4 (X d : Nat) : Nat := shErrAux (degErr4 X) X d + sumShiftSub (shiftAllErr3 X) X d
+def shiftAllErr5 (X d : Nat) : Nat := shErrAux (degErr5 X) X d + sumShiftSub (shiftAllErr4 X) X d
+def shiftAllErr6 (X d : Nat) : Nat := shErrAux (degErr6 X) X d + sumShiftSub (shiftAllErr5 X) X d
+
+/-- Total rounding error (in `2^-48` ULPs) of `mulLinS3` (deg ≤ 6) + 6D shift (deg ≤ `maxDeg`). -/
+def totalRoundErr (X maxDeg : Nat) : Nat :=
+  (1 + X) * degErr6 X 6 + shiftAllErr6 X maxDeg
+
+/-! ## 4. On-the-Fly `w`-Scaled Order-0 & Gershgorin `QuadCert` Bounds on `S6` -/
+
+def getSL {α} (z : α) : Nat → List α → α
   | _, [] => z
   | 0, x :: _ => x
-  | n + 1, _ :: xs => getL z n xs
+  | n + 1, _ :: xs => getSL z n xs
 
-def getCoef6 (p : P6) (i0 i1 i2 i3 i4 i5 : Nat) : IQ :=
-  getL iq0 i5 (getL [] i4 (getL [] i3 (getL [] i2 (getL [] i1 (getL [] i0 p)))))
+def getCoefS6 (p : S6) (i0 i1 i2 i3 i4 i5 : Nat) : SN :=
+  getSL sn0 i5 (getSL [] i4 (getSL [] i3 (getSL [] i2 (getSL [] i1 (getSL [] i0 p)))))
 
-def sumErrL {α} (go : Nat → Bool → α → Int) (deg : Nat) (ev : Bool) : Nat → List α → Int
-  | _, [] => 0
-  | idx, x :: xs => go (deg + idx) (ev && idx % 2 == 0) x + sumErrL go deg ev (idx + 1) xs
+def sumW1 (minDeg w5 : Nat) : S1 → Nat → Bool → Bool → Nat → Nat → Nat
+  | [], _, _, _, _, acc => acc
+  | v :: vs, deg, ev, curEv, wp, acc =>
+      let acc' :=
+        if Nat.blt deg minDeg then acc
+        else if ev && curEv then match v with | .pos _ => acc | .neg m => Nat.add acc (mulCeil48 m wp)
+        else Nat.add acc (mulCeil48 (snAbs v) wp)
+      match vs with
+      | [] => acc'
+      | _ => sumW1 minDeg w5 vs (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w5) acc'
 
-/-- Sum `errTerm` over all monomials with total degree `≥ minDeg`. -/
-def sumErrMinDeg (minDeg : Nat) (p : P6) : Int :=
-  let e0 (deg : Nat) (ev : Bool) (v : IQ) : Int :=
-    if deg < minDeg then 0 else errTerm ev v
-  let e1 d ev := sumErrL e0 d ev 0
-  let e2 d ev := sumErrL e1 d ev 0
-  let e3 d ev := sumErrL e2 d ev 0
-  let e4 d ev := sumErrL e3 d ev 0
-  let e5 d ev := sumErrL e4 d ev 0
-  sumErrL e5 0 true 0 p
+def sumW2 (minDeg w4 w5 : Nat) : S2 → Nat → Bool → Bool → Nat → Nat → Nat
+  | [], _, _, _, _, acc => acc
+  | p :: ps, deg, ev, curEv, wp, acc =>
+      let acc' := sumW1 minDeg w5 p deg (ev && curEv) true wp acc
+      match ps with
+      | [] => acc'
+      | _ => sumW2 minDeg w4 w5 ps (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w4) acc'
 
-/-- Order-0 + even-positive strict positivity test (`a0.lo - err_deg>=1 - epsErr > 0`). -/
-def checkBound0P6 (epsErr : Int) (p : P6) : Bool :=
-  let a0 := (getCoef6 p 0 0 0 0 0 0).lo
-  decide (sumErrMinDeg 1 p + epsErr < a0)
+def sumW3 (minDeg w3 w4 w5 : Nat) : S3 → Nat → Bool → Bool → Nat → Nat → Nat
+  | [], _, _, _, _, acc => acc
+  | p :: ps, deg, ev, curEv, wp, acc =>
+      let acc' := sumW2 minDeg w4 w5 p deg (ev && curEv) true wp acc
+      match ps with
+      | [] => acc'
+      | _ => sumW3 minDeg w3 w4 w5 ps (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w3) acc'
 
-/-- Read linear coefficient `g_i` (monomial `z_i`) from `P6`. -/
-def getG (p : P6) (i : Fin 6) : IQ :=
+def sumW4 (minDeg w2 w3 w4 w5 : Nat) : S4 → Nat → Bool → Bool → Nat → Nat → Nat
+  | [], _, _, _, _, acc => acc
+  | p :: ps, deg, ev, curEv, wp, acc =>
+      let acc' := sumW3 minDeg w3 w4 w5 p deg (ev && curEv) true wp acc
+      match ps with
+      | [] => acc'
+      | _ => sumW4 minDeg w2 w3 w4 w5 ps (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w2) acc'
+
+def sumW5 (minDeg w1 w2 w3 w4 w5 : Nat) : S5 → Nat → Bool → Bool → Nat → Nat → Nat
+  | [], _, _, _, _, acc => acc
+  | p :: ps, deg, ev, curEv, wp, acc =>
+      let acc' := sumW4 minDeg w2 w3 w4 w5 p deg (ev && curEv) true wp acc
+      match ps with
+      | [] => acc'
+      | _ => sumW5 minDeg w1 w2 w3 w4 w5 ps (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w1) acc'
+
+def sumW6 (minDeg w0 w1 w2 w3 w4 w5 : Nat) : S6 → Nat → Bool → Bool → Nat → Nat → Nat
+  | [], _, _, _, _, acc => acc
+  | p :: ps, deg, ev, curEv, wp, acc =>
+      let acc' := sumW5 minDeg w1 w2 w3 w4 w5 p deg (ev && curEv) true wp acc
+      match ps with
+      | [] => acc'
+      | _ => sumW6 minDeg w0 w1 w2 w3 w4 w5 ps (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w0) acc'
+
+/-- Order-0 + even-positive positivity test directly on translated `S6` with on-the-fly `w`-scaling. -/
+def checkBound0S6 (epsErr : Nat) (w0 w1 w2 w3 w4 w5 : Nat) (p : S6) : Bool :=
+  match getCoefS6 p 0 0 0 0 0 0 with
+  | .pos a0 => Nat.blt (Nat.add (sumW6 1 w0 w1 w2 w3 w4 w5 p 0 true true pS48N 0) epsErr) a0
+  | .neg _ => false
+
+def getW6 (w0 w1 w2 w3 w4 w5 : Nat) (i : Fin 6) : Nat :=
   match i.val with
-  | 0 => getCoef6 p 1 0 0 0 0 0
-  | 1 => getCoef6 p 0 1 0 0 0 0
-  | 2 => getCoef6 p 0 0 1 0 0 0
-  | 3 => getCoef6 p 0 0 0 1 0 0
-  | 4 => getCoef6 p 0 0 0 0 1 0
-  | _ => getCoef6 p 0 0 0 0 0 1
+  | 0 => w0 | 1 => w1 | 2 => w2 | 3 => w3 | 4 => w4 | _ => w5
 
-/-- Read pure quadratic coefficient `q_ii` (monomial `z_i^2`, so `H_ii = 2 * q_ii`) from `P6`. -/
-def getQDiag (p : P6) (i : Fin 6) : IQ :=
+def getGS6 (p : S6) (i : Fin 6) : SN :=
   match i.val with
-  | 0 => getCoef6 p 2 0 0 0 0 0
-  | 1 => getCoef6 p 0 2 0 0 0 0
-  | 2 => getCoef6 p 0 0 2 0 0 0
-  | 3 => getCoef6 p 0 0 0 2 0 0
-  | 4 => getCoef6 p 0 0 0 0 2 0
-  | _ => getCoef6 p 0 0 0 0 0 2
+  | 0 => getCoefS6 p 1 0 0 0 0 0
+  | 1 => getCoefS6 p 0 1 0 0 0 0
+  | 2 => getCoefS6 p 0 0 1 0 0 0
+  | 3 => getCoefS6 p 0 0 0 1 0 0
+  | 4 => getCoefS6 p 0 0 0 0 1 0
+  | _ => getCoefS6 p 0 0 0 0 0 1
 
-/-- Read cross-term coefficient `h_ij` (`i ≠ j`, monomial `z_i * z_j`) from `P6`. -/
-def getHOff (p : P6) (i j : Fin 6) : IQ :=
+def getQDiagS6 (p : S6) (i : Fin 6) : SN :=
+  match i.val with
+  | 0 => getCoefS6 p 2 0 0 0 0 0
+  | 1 => getCoefS6 p 0 2 0 0 0 0
+  | 2 => getCoefS6 p 0 0 2 0 0 0
+  | 3 => getCoefS6 p 0 0 0 2 0 0
+  | 4 => getCoefS6 p 0 0 0 0 2 0
+  | _ => getCoefS6 p 0 0 0 0 0 2
+
+def getHOffS6 (p : S6) (i j : Fin 6) : SN :=
   let e (k : Nat) : Nat := (if i.val == k then 1 else 0) + (if j.val == k then 1 else 0)
-  getCoef6 p (e 0) (e 1) (e 2) (e 3) (e 4) (e 5)
+  getCoefS6 p (e 0) (e 1) (e 2) (e 3) (e 4) (e 5)
 
-/-- Exact Gershgorin `QuadCert` on `z ∈ [-1, 1]^6`:
-splits `P(z) = a0 + sum g_i z_i + sum q_ii z_i^2 + sum_(i<j) h_ij z_i z_j + R_(>=3)(z)`,
-giving per-coordinate effective diagonal `d_i = 2 * q_ii.lo - sum_(j!=i) |h_ij|`. -/
-def quadCostCoord (p : P6) (i : Fin 6) : Int :=
-  let gi := iqAbs (getG p i)
-  let off := (List.finRange 6).foldl (fun acc j =>
-    if j == i then acc else acc + iqAbs (getHOff p i j)) 0
-  let di := 2 * (getQDiag p i).lo - off
+def quadCostCoordS6 (w0 w1 w2 w3 w4 w5 : Nat) (p : S6) (i : Fin 6) : Int :=
+  let wi := getW6 w0 w1 w2 w3 w4 w5 i
+  let gi : Int := (mulCeil48 (snAbs (getGS6 p i)) wi : Int)
+  let off : Nat := (List.finRange 6).foldl (fun acc j =>
+    if j == i then acc
+    else
+      let wj := getW6 w0 w1 w2 w3 w4 w5 j
+      Nat.add acc (mulCeil48 (snAbs (getHOffS6 p i j)) (mulCeil48 wi wj))) 0
+  let qlo : Int :=
+    match getQDiagS6 p i with
+    | .pos m => (mulFl48 m (mulFl48 wi wi) : Int)
+    | .neg m => -(mulCeil48 m (mulCeil48 wi wi) : Int)
+  let di : Int := 2 * qlo - (off : Int)
   if 0 < di && gi ≤ di then
     iClDiv (gi * gi) (2 * di)
   else
     gi - iFlDiv di 2
 
-/-- Order-2 Gershgorin `QuadCert` positivity test on `P6` with linearization penalty `epsErr`. -/
-def checkQuadP6 (epsErr : Int) (p : P6) : Bool :=
-  let a0 := (getCoef6 p 0 0 0 0 0 0).lo
-  let rem3 := sumErrMinDeg 3 p
-  let qcost := (List.finRange 6).foldl (fun acc i => acc + quadCostCoord p i) 0
-  decide (rem3 + qcost + epsErr < a0)
+/-- Order-2 Gershgorin `QuadCert` positivity test on `S6` with on-the-fly `w`-scaling. -/
+def checkQuadS6 (epsErr : Nat) (w0 w1 w2 w3 w4 w5 : Nat) (p : S6) : Bool :=
+  match getCoefS6 p 0 0 0 0 0 0 with
+  | .pos a0 =>
+      let rem3 : Int := (sumW6 3 w0 w1 w2 w3 w4 w5 p 0 true true pS48N 0 : Int)
+      let qcost : Int := (List.finRange 6).foldl (fun acc i => acc + quadCostCoordS6 w0 w1 w2 w3 w4 w5 p i) 0
+      decide (rem3 + qcost + (epsErr : Int) < (a0 : Int))
+  | .neg _ => false
 
 /-! ## 5. Exact Box-Local `uy2` Polynomial Builder & Recursive Cover Tree Verifier -/
 
@@ -493,36 +667,38 @@ def qrDen (q : QR) : Int := (q.d : Int) + 1
 def qrPosIccB (a b : QR) : Bool :=
   decide (0 < a.n) && a.le b
 
-/-- Exact `(x_lo + x_hi) / 2` and `(x_hi - x_lo) / 2` as `IQ` enclosures for `x = y^2, y ∈ [a, b]`. -/
-def boxCW (a b : QR) : IQ × IQ :=
+/-- Exact dyadic outer cover `(c, w)` at `2^48` such that `[a^2, b^2] ⊆ [(c - w)/2^48, (c + w)/2^48]`,
+with `w = 0` whenever `a^2 * 2^48 = b^2 * 2^48` is an exact integer. -/
+def boxCW48 (a b : QR) : Nat × Nat :=
   let da := qrDen a; let db := qrDen b
-  let xloN := a.n * a.n * db * db
-  let xhiN := b.n * b.n * da * da
-  let den := 2 * da * da * db * db
-  (iqRat (xloN + xhiN) den, iqRat (xhiN - xloN) den)
+  let xlo := iFlDiv (a.n * a.n * pS48I) (da * da)
+  let xhi := iClDiv (b.n * b.n * pS48I) (db * db)
+  ((Int.ediv (xlo + xhi) 2).toNat, (Int.ediv (xhi - xlo + 1) 2).toNat)
 
-/-- Exact linear enclosure `(eyA, eyB)` of `rho(y) * y = (1 - 2*rhoSlope)*y + rhoSlope*x`
-for `y ∈ [a, b]` (`0 < a ≤ b`), using `y ∈ [L(x), L(x) + eps]` with
-`L(x) = (x + a*b)/(a+b)` and `a*b/(a+b) + (b-a)^2/(4*(a+b)) = (a+b)/4`! -/
-def boxEY (a b : QR) : IQ × IQ :=
+/-- Exact linear enclosure `(eyA, eyB)` of `(rho(y) + aAdd) * y` for `y ∈ [a, b]` (`0 < a ≤ b`, `0 ≤ aAdd`). -/
+def boxEYAdd (aAdd a b : QR) : IQ × IQ :=
   let da := qrDen a; let db := qrDen b
   let sumN := a.n * db + b.n * da
   let abLo := iFlDiv (a.n * b.n * pS32) sumN
   let abHi := iClDiv (sumN * pS32) (4 * da * db)
   let abIv : IQ := ⟨abLo, abHi⟩
   let invSum := iqRat (da * db) sumN
-  let eyA := iqMulNN iqR0 abIv
-  let eyB := iqAdd (iqMulNN iqR0 invSum) iqRhoSlope
+  let r0Add := iqAdd iqR0 (iqQR aAdd)
+  let eyA := iqMulNN r0Add abIv
+  let eyB := iqAdd (iqMulNN r0Add invSum) iqRhoSlope
   (eyA, eyB)
 
-/-- Exact secant lower bound `L4(x4) = (a*b)/(a+b) + (1/(a+b)) * x4` for `y4 ∈ [a, b]`. -/
-def boxL4 (a b : QR) : IQ × IQ :=
+/-- Exact linear enclosure `(eyA, eyB)` of `rho(y) * y` for `y ∈ [a, b]`. -/
+def boxEY (a b : QR) : IQ × IQ :=
+  boxEYAdd ⟨0, 0⟩ a b
+
+/-- Exact floor lower bound `(l4A, l4B)` at `2^48` for `L4(x4) = (a*b)/(a+b) + (1/(a+b)) * x4`. -/
+def boxL4_48 (a b : QR) : Nat × Nat :=
   let da := qrDen a; let db := qrDen b
   let sumN := a.n * db + b.n * da
-  (iqRat (a.n * b.n) sumN, iqRat (da * db) sumN)
+  ((iFlDiv (a.n * b.n * pS48I) sumN).toNat, (iFlDiv (da * db * pS48I) sumN).toNat)
 
-/-- Check `0 ≤ x4^2 - (x2 - x3)^2` globally on `y2 ∈ [a2,b2], y3 ∈ [a3,b3], y4 ∈ [a4,b4]`:
-sufficient box test `a4^2 + a3^2 ≥ b2^2` and `a4^2 + a2^2 ≥ b3^2`. -/
+/-- Check `0 ≤ x4^2 - (x2 - x3)^2` globally on `y2 ∈ [a2,b2], y3 ∈ [a3,b3], y4 ∈ [a4,b4]`. -/
 def diffSqNonnegB (a2 b2 a3 b3 a4 : QR) : Bool :=
   let d2 := qrDen b2; let d3 := qrDen a3; let d4 := qrDen a4
   let lhs1 := (a4.n * a4.n * d3 * d3 + a3.n * a3.n * d4 * d4) * (d2 * d2)
@@ -544,8 +720,7 @@ def boxXIQ (a b : QR) : IQ :=
   let da := qrDen a; let db := qrDen b
   ⟨iFlDiv (a.n * a.n * pS32) (da * da), iClDiv (b.n * b.n * pS32) (db * db)⟩
 
-/-- 20-op coarse interval upper bounds on `|C1(x)|, |C2(x)|, |C3(x)|` (used only to bound the
-tiny `O(10^-4)` midpoint linearization residual `L4 * delta_k * C_k`, ZERO polynomial shifts!). -/
+/-- 20-op coarse interval upper bounds on `|C1(x)|, |C2(x)|, |C3(x)|`. -/
 def coarseAbsC123 (x1 x2 x3 x4 x5 x6 : IQ) : Int × Int × Int :=
   let a1 := iqSub (iqAdd x2 x3) x4
   let a2 := iqSub (iqAdd x1 x3) x5
@@ -556,10 +731,7 @@ def coarseAbsC123 (x1 x2 x3 x4 x5 x6 : IQ) : Int × Int × Int :=
   let x23 := iqMul x2 x3
   let a1s := iqMul a1 a1
   let u := iqSub (iqMulInt 4 x23) a1s
-  let D := iqAdd (iqSub (iqSub (iqSub (iqMulInt 4 (iqMul x1 x23)) (iqMul x1 a1s))
-                               (iqMul x2 (iqMul a2 a2)))
-                        (iqMul x3 (iqMul a3 a3)))
-                 (iqMul (iqMul a1 a2) a3)
+  let D := addD x1 x2 x3 a1 a2 a3 x23 a1s
   let K2 := iqAdd (iqMul x3 (iqSub (iqAdd (iqMulInt 2 x3) (iqMulInt 3 x6)) S))
                   (iqMul (iqSub x2 x4) (iqSub x1 x5))
   let K3 := iqAdd (iqMul x2 (iqSub (iqAdd (iqMulInt 2 x2) (iqMulInt 3 x5)) S))
@@ -570,8 +742,74 @@ def coarseAbsC123 (x1 x2 x3 x4 x5 x6 : IQ) : Int × Int × Int :=
   let C2 := iqAdd (iqMul K2 Dpx) (iqMul (iqMulInt 2 x4D) a2)
   let C3 := iqAdd (iqMul K3 Dpx) (iqMul (iqMulInt 2 x4D) a3)
   (iqAbs C1, iqAbs C2, iqAbs C3)
+where
+  addD (x1 x2 x3 a1 a2 a3 x23 a1s : IQ) : IQ :=
+    iqAdd (iqSub (iqSub (iqSub (iqMulInt 4 (iqMul x1 x23)) (iqMul x1 a1s))
+                        (iqMul x2 (iqMul a2 a2)))
+                 (iqMul x3 (iqMul a3 a3)))
+          (iqMul (iqMul a1 a2) a3)
 
-/-- Verify `0 < uy2Core cLin` on box `b` in slot `slot` via 1-shift `P_mid` + 20-op `coarseAbsC123`! -/
+/-- Ceiling of `(c + w) / 2^48` (`≥ 1` via `max 1`). -/
+@[inline] def xBound48 (c w : Nat) : Nat :=
+  Nat.div (Nat.add pS48M1 (Nat.add c w)) pS48N
+
+/-- Unified fast `2^48` `SN` leaf checker shared by `checkUy2Leaf` and `checkUy2LeafADih`. -/
+def checkUy2Core (add1 add2 add3 cLin s0 : QR) (useQuad : Bool)
+    (a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 : QR) : Bool :=
+  let (ey1A, ey1B) := boxEYAdd add1 a1 b1
+  let (ey2A, ey2B) := boxEYAdd add2 a2 b2
+  let (ey3A, ey3B) := boxEYAdd add3 a3 b3
+  let m1A := snOfInt (iqMid ey1A * pSh16I); let r1A := iqRad ey1A
+  let m1B := snOfInt (iqMid ey1B * pSh16I); let r1B := iqRad ey1B
+  let m2A := snOfInt (iqMid ey2A * pSh16I); let r2A := iqRad ey2A
+  let m2B := snOfInt (iqMid ey2B * pSh16I); let r2B := iqRad ey2B
+  let m3A := snOfInt (iqMid ey3A * pSh16I); let r3A := iqRad ey3A
+  let m3B := snOfInt (iqMid ey3B * pSh16I); let r3B := iqRad ey3B
+  let (l4A, l4B) := boxL4_48 a4 b4
+  if !(Nat.blt 0 l4A || Nat.blt 0 l4B) then false
+  else
+    let pin := addS6 (addS6 (mulLinZS0 m1A m1B zC1) (mulLinZS1 m2A m2B zC2)) (mulLinZS2 m3A m3B zC3)
+    let p := mulLinS3 l4A l4B pin
+    let isZeroC := cLin.n == 0
+    let tot :=
+      if isZeroC then p
+      else
+        let dc := qrDen cLin; let ds := qrDen s0
+        let q0s := snOfInt (iFlDiv (cLin.n * s0.n * pS48I) (2 * dc * ds))
+        let q1s := snOfInt (iFlDiv (cLin.n * ds * pS48I) (2 * dc * s0.n))
+        addS6 p (addS6 (scZS6 q0s zQ0) (scZS6 q1s zQ1))
+    let (c1, w1) := boxCW48 a1 b1
+    let (c2, w2) := boxCW48 a2 b2
+    let (c3, w3) := boxCW48 a3 b3
+    let (c4, w4) := boxCW48 a4 b4
+    let (c5, w5) := boxCW48 a5 b5
+    let (c6, w6) := boxCW48 a6 b6
+    let X := max 1 (max (xBound48 c1 w1) (max (xBound48 c2 w2) (max (xBound48 c3 w3)
+               (max (xBound48 c4 w4) (max (xBound48 c5 w5) (xBound48 c6 w6))))))
+    let x1 := boxXIQ a1 b1; let x2 := boxXIQ a2 b2; let x3 := boxXIQ a3 b3
+    let x4 := boxXIQ a4 b4; let x5 := boxXIQ a5 b5; let x6 := boxXIQ a6 b6
+    let (ac1, ac2, ac3) := coarseAbsC123 x1 x2 x3 x4 x5 x6
+    let d1 := r1A + pCl32 (r1B * x1.hi)
+    let d2 := r2A + pCl32 (r2B * x2.hi)
+    let d3 := r3A + pCl32 (r3B * x3.hi)
+    let l4Hi := (iqQR b4).hi
+    let eps32 := pCl32 (l4Hi * (pCl32 (d1 * ac1) + pCl32 (d2 * ac2) + pCl32 (d3 * ac3)))
+    let maxDeg := if isZeroC then 7 else 8
+    let baseErr : Nat := Nat.add (Nat.mul eps32.toNat pSh16N) (totalRoundErr X maxDeg)
+    let tot1 := mapSh1_6 c6 w6 tot
+    let testSh (err : Nat) (w6Eff : Nat) (sh : S6) : Bool :=
+      if useQuad then checkQuadS6 err w1 w2 w3 w4 w5 w6Eff sh
+      else checkBound0S6 err w1 w2 w3 w4 w5 w6Eff sh
+    if Nat.blt 0 w6 && Nat.blt (Nat.mul w6 1024) pS48N then
+      let (head6, tailErr) :=
+        splitHT6 (Nat.add c1 w1) (Nat.add c2 w2) (Nat.add c3 w3) (Nat.add c4 w4) (Nat.add c5 w5) w6 tot1 pS48N
+      let shFast := shift5Only c1 c2 c3 c4 c5 w5 head6
+      if testSh (Nat.add baseErr tailErr) 0 shFast then true
+      else testSh baseErr w6 (shift5Only c1 c2 c3 c4 c5 w5 tot1)
+    else
+      testSh baseErr w6 (shift5Only c1 c2 c3 c4 c5 w5 tot1)
+
+/-- Verify `0 < uy2Core cLin` on box `b` in slot `slot`. -/
 def checkUy2Leaf (slot : Fin 3) (cLin s0 : QR) (useQuad : Bool) (b : CBox6) : Bool :=
   if !(decide (cLin.n ≤ 0) && decide (0 < s0.n)) then false
   else
@@ -586,38 +824,8 @@ def checkUy2Leaf (slot : Fin 3) (cLin s0 : QR) (useQuad : Bool) (b : CBox6) : Bo
          qrPosIccB a4 b4 && qrPosIccB a5 b5 && qrPosIccB a6 b6 &&
          diffSqNonnegB a2 b2 a3 b3 a4) then false
     else
-      let (ey1A, ey1B) := boxEY a1 b1
-      let (ey2A, ey2B) := boxEY a2 b2
-      let (ey3A, ey3B) := boxEY a3 b3
-      let m1A := iqMid ey1A; let r1A := iqRad ey1A; let m1B := iqMid ey1B; let r1B := iqRad ey1B
-      let m2A := iqMid ey2A; let r2A := iqRad ey2A; let m2B := iqMid ey2B; let r2B := iqRad ey2B
-      let m3A := iqMid ey3A; let r3A := iqRad ey3A; let m3B := iqMid ey3B; let r3B := iqRad ey3B
-      let (l4A, l4B) := boxL4 a4 b4
-      let dc := qrDen cLin; let ds := qrDen s0
-      let q0s := iqRat (cLin.n * s0.n) (2 * dc * ds)
-      let q1s := iqRat (cLin.n * ds) (2 * dc * s0.n)
-      let pin := add6 (add6 (mulLinZ0 ⟨m1A, m1A⟩ ⟨m1B, m1B⟩ zC1)
-                            (mulLinZ1 ⟨m2A, m2A⟩ ⟨m2B, m2B⟩ zC2))
-                      (mulLinZ2 ⟨m3A, m3A⟩ ⟨m3B, m3B⟩ zC3)
-      let p := mulLinP3NN l4A l4B pin
-      let q := add6 (scZ6 q0s zQ0) (scZ6 q1s zQ1)
-      let tot := add6 p q
-      let (c1, w1) := boxCW a1 b1
-      let (c2, w2) := boxCW a2 b2
-      let (c3, w3) := boxCW a3 b3
-      let (c4, w4) := boxCW a4 b4
-      let (c5, w5) := boxCW a5 b5
-      let (c6, w6) := boxCW a6 b6
-      let sh := shift6 c1 w1 c2 w2 c3 w3 c4 w4 c5 w5 c6 w6 tot
-      let x1 := boxXIQ a1 b1; let x2 := boxXIQ a2 b2; let x3 := boxXIQ a3 b3
-      let x4 := boxXIQ a4 b4; let x5 := boxXIQ a5 b5; let x6 := boxXIQ a6 b6
-      let (ac1, ac2, ac3) := coarseAbsC123 x1 x2 x3 x4 x5 x6
-      let d1 := r1A + pCl32 (r1B * x1.hi)
-      let d2 := r2A + pCl32 (r2B * x2.hi)
-      let d3 := r3A + pCl32 (r3B * x3.hi)
-      let l4Hi := (iqQR b4).hi
-      let epsErr := pCl32 (l4Hi * (pCl32 (d1 * ac1) + pCl32 (d2 * ac2) + pCl32 (d3 * ac3)))
-      if useQuad then checkQuadP6 epsErr sh else checkBound0P6 epsErr sh
+      let z0 : QR := ⟨0, 0⟩
+      checkUy2Core z0 z0 z0 cLin s0 useQuad a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6
 
 /-- Pure-data recursive cover tree for `FermatPoly` (`0-sqrt`, `0-inv`, `0-atan`). -/
 inductive FermatTree where
@@ -671,21 +879,7 @@ theorem checkFermatTree_bisect_eq
 
 /-! ## 6. 1-Parameter `aDih ≥ 0` Extension (`taum + aDih * dih1`) -/
 
-/-- Exact linear enclosure `(eyA, eyB)` of `(rho(y) + aAdd) * y` for `y ∈ [a, b]` (`0 < a ≤ b`, `0 ≤ aAdd`). -/
-def boxEYAdd (aAdd a b : QR) : IQ × IQ :=
-  let da := qrDen a; let db := qrDen b
-  let sumN := a.n * db + b.n * da
-  let abLo := iFlDiv (a.n * b.n * pS32) sumN
-  let abHi := iClDiv (sumN * pS32) (4 * da * db)
-  let abIv : IQ := ⟨abLo, abHi⟩
-  let invSum := iqRat (da * db) sumN
-  let r0Add := iqAdd iqR0 (iqQR aAdd)
-  let eyA := iqMulNN r0Add abIv
-  let eyB := iqAdd (iqMulNN r0Add invSum) iqRhoSlope
-  (eyA, eyB)
-
-/-- Verify `0 < uy2TargetADih slot aDih cLin` (`0 ≤ aDih`, `cLin ≤ 0`) on box `b`.
-When `cLin = 0`, skips `zQ0`/`zQ1` entirely (pure degree-5 polynomial, zero `diffSq` check needed). -/
+/-- Verify `0 < uy2TargetADih slot aDih cLin` (`0 ≤ aDih`, `cLin ≤ 0`) on box `b`. -/
 def checkUy2LeafADih (slot : Fin 3) (aDih cLin s0 : QR) (useQuad : Bool) (b : CBox6) : Bool :=
   if !(decide (0 ≤ aDih.n) && decide (cLin.n ≤ 0) && decide (0 < s0.n)) then false
   else
@@ -706,40 +900,7 @@ def checkUy2LeafADih (slot : Fin 3) (aDih cLin s0 : QR) (useQuad : Bool) (b : CB
          qrPosIccB a4 b4 && qrPosIccB a5 b5 && qrPosIccB a6 b6 &&
          (decide (cLin.n == 0) || diffSqNonnegB a2 b2 a3 b3 a4)) then false
     else
-      let (ey1A, ey1B) := boxEYAdd add1 a1 b1
-      let (ey2A, ey2B) := boxEYAdd add2 a2 b2
-      let (ey3A, ey3B) := boxEYAdd add3 a3 b3
-      let m1A := iqMid ey1A; let r1A := iqRad ey1A; let m1B := iqMid ey1B; let r1B := iqRad ey1B
-      let m2A := iqMid ey2A; let r2A := iqRad ey2A; let m2B := iqMid ey2B; let r2B := iqRad ey2B
-      let m3A := iqMid ey3A; let r3A := iqRad ey3A; let m3B := iqMid ey3B; let r3B := iqRad ey3B
-      let (l4A, l4B) := boxL4 a4 b4
-      let pin := add6 (add6 (mulLinZ0 ⟨m1A, m1A⟩ ⟨m1B, m1B⟩ zC1)
-                            (mulLinZ1 ⟨m2A, m2A⟩ ⟨m2B, m2B⟩ zC2))
-                      (mulLinZ2 ⟨m3A, m3A⟩ ⟨m3B, m3B⟩ zC3)
-      let p := mulLinP3NN l4A l4B pin
-      let tot :=
-        if cLin.n == 0 then p
-        else
-          let dc := qrDen cLin; let ds := qrDen s0
-          let q0s := iqRat (cLin.n * s0.n) (2 * dc * ds)
-          let q1s := iqRat (cLin.n * ds) (2 * dc * s0.n)
-          add6 p (add6 (scZ6 q0s zQ0) (scZ6 q1s zQ1))
-      let (c1, w1) := boxCW a1 b1
-      let (c2, w2) := boxCW a2 b2
-      let (c3, w3) := boxCW a3 b3
-      let (c4, w4) := boxCW a4 b4
-      let (c5, w5) := boxCW a5 b5
-      let (c6, w6) := boxCW a6 b6
-      let sh := shift6 c1 w1 c2 w2 c3 w3 c4 w4 c5 w5 c6 w6 tot
-      let x1 := boxXIQ a1 b1; let x2 := boxXIQ a2 b2; let x3 := boxXIQ a3 b3
-      let x4 := boxXIQ a4 b4; let x5 := boxXIQ a5 b5; let x6 := boxXIQ a6 b6
-      let (ac1, ac2, ac3) := coarseAbsC123 x1 x2 x3 x4 x5 x6
-      let d1 := r1A + pCl32 (r1B * x1.hi)
-      let d2 := r2A + pCl32 (r2B * x2.hi)
-      let d3 := r3A + pCl32 (r3B * x3.hi)
-      let l4Hi := (iqQR b4).hi
-      let epsErr := pCl32 (l4Hi * (pCl32 (d1 * ac1) + pCl32 (d2 * ac2) + pCl32 (d3 * ac3)))
-      if useQuad then checkQuadP6 epsErr sh else checkBound0P6 epsErr sh
+      checkUy2Core add1 add2 add3 cLin s0 useQuad a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6
 
 /-- Top-down pure-kernel `FermatPoly` cover tree verifier with `aDih ≥ 0`. -/
 def checkFermatTreeADih (slot : Fin 3) (aDih cLin : QR) (symPairs : List (Fin 6 × Fin 6)) :

@@ -43,7 +43,6 @@ LOCAL_PATH_NEEDLES = ("/Us" + "ers/", "c17_" + "backup")
 GRANDFATHERED_OVER_2000_LOC: frozenset[str] = frozenset({
     "lean/Kepler/Graphs/ArchiveData/Hex.lean",
     "lean/Kepler/Nli/Interval/Trans.lean",
-    "lean/Kepler/Nli/Engines/FermatPoly/Sound.lean",
     "lean/Kepler/Nli/Engines/LpCompact/Bridges.lean",
     "lean/Kepler/Nli/Engines/LpCompact/FlatCoreSound.lean",
     "lean/Kepler/Nli/Engines/OxCompact/Y4Mono.lean",

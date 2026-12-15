@@ -26,27 +26,19 @@ Provenance (HOL originals under `reference/flyspeck/text_formalization/`):
   * `ea3_euler_triangle_convex` : euler_complement.hl:685
                                   EULER_TRIANGLE_REAL_INTERVAL — HOL
                                   `is_realinterval` renders as `Convex ℝ`.
-  * point value                 : HOL derives it from a second
-                                  constant-derivative argument routed through
-                                  DERIVATIVE_WRT_C1; here we evaluate directly
-                                  at `a0`, rewriting `√d0 = r·s/2` with
-                                  `r = √(b(4-b))`, `s = √(c(4-c))`, and proving
+  * point value                 : evaluated directly at `a0`, rewriting
+                                  `√d0 = r·s/2` with `r = √(b(4-b))`,
+                                  `s = √(c(4-c))`, and proving
                                   `2·arctan γ = π/2 + arctan α + arctan β` via
                                   cosine injectivity on `(0, π)`
-                                  (`Real.strictAntiOn_cos`) — no case analysis
-                                  on arctan branches anywhere.  The two algebra
-                                  engines (squared-cosine identity and the sign
-                                  lemma `(1-γ²)(α+β) ≤ 0`) were verified
-                                  symbolically (sympy, modulo `r² = b(4-b)`,
-                                  `s² = c(4-c)`), and numerically at
-                                  `(b,c) ∈ {(1,1), (2,3), (1,3)}`.
+                                  (`Real.strictAntiOn_cos`) using the exact
+                                  factorization `(1+α²)(1+β²) = (PQ/(4rs))²`.
 
 Method (per acceptance prescription): all derivative work is `HasDerivAt` +
 `Real.deriv_arctan` (composed form `HasDerivAt.arctan`); "derivative 0 on a
 convex interval ⇒ constant" is the glue
 `Convex.norm_image_sub_le_of_norm_hasDerivWithin_le` with bound `0`.
-No incomplete-proof or kernel-shortcut tokens anywhere.  W3 does not import
-PackingAuto18/21/25 and touches no existing file.
+No incomplete-proof or kernel-shortcut tokens anywhere.
 -/
 
 module
@@ -113,6 +105,45 @@ private theorem ea3_hasDerivAt_poly (m k x : ℝ) :
     · linarith
   rwa [add_zero] at h
 
+/-- Generic derivative of `y ↦ arctan(L(y) / (2 * √(D(y))))` in abstract atoms
+(avoids expanding `b, c, x` polynomials inside `field_simp`/`ring`). -/
+private theorem ea3_hasDerivAt_arctan_div_two_sqrt {L D : ℝ → ℝ} {L' D' x : ℝ}
+    (hL : HasDerivAt L L' x) (hD : HasDerivAt D D' x) (hd : 0 < D x) :
+    HasDerivAt (fun y => Real.arctan (L y / (2 * Real.sqrt (D y))))
+      ((2 * L' * D x - L x * D') / (Real.sqrt (D x) * (4 * D x + (L x) ^ 2))) x := by
+  have hs0 : Real.sqrt (D x) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hd)
+  have hs20 : (2:ℝ) * Real.sqrt (D x) ≠ 0 := mul_ne_zero two_ne_zero hs0
+  have hG := (hD.sqrt (ne_of_gt hd)).const_mul 2
+  have hq := (hL.div hG hs20).arctan
+  refine hq.congr_deriv ?_
+  simp only [Pi.div_apply]
+  set s : ℝ := Real.sqrt (D x)
+  set l : ℝ := L x
+  have hs2 : D x = s ^ 2 := (Real.sq_sqrt hd.le).symm
+  rw [hs2]
+  have hM : (0:ℝ) < 1 + (l / (2 * s)) ^ 2 := by linarith [sq_nonneg (l / (2 * s))]
+  have hE : (0:ℝ) < 4 * s ^ 2 + l ^ 2 := by linarith [sq_nonneg l, sq_pos_of_ne_zero hs0]
+  field_simp [hs0, ne_of_gt hM, ne_of_gt hE]
+  ring
+
+/-- Generic derivative of `y ↦ arctan(L(y) / √(D(y)))` in abstract atoms. -/
+private theorem ea3_hasDerivAt_arctan_div_sqrt {L D : ℝ → ℝ} {L' D' x : ℝ}
+    (hL : HasDerivAt L L' x) (hD : HasDerivAt D D' x) (hd : 0 < D x) :
+    HasDerivAt (fun y => Real.arctan (L y / Real.sqrt (D y)))
+      ((2 * L' * D x - L x * D') / (2 * Real.sqrt (D x) * (D x + (L x) ^ 2))) x := by
+  have hs0 : Real.sqrt (D x) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hd)
+  have hG := hD.sqrt (ne_of_gt hd)
+  have hq := (hL.div hG hs0).arctan
+  refine hq.congr_deriv ?_
+  simp only [Pi.div_apply]
+  set s : ℝ := Real.sqrt (D x)
+  set l : ℝ := L x
+  have hs2 : D x = s ^ 2 := (Real.sq_sqrt hd.le).symm
+  rw [hs2]
+  have hM : (0:ℝ) < 1 + (l / s) ^ 2 := by linarith [sq_nonneg (l / s)]
+  have hE : (0:ℝ) < s ^ 2 + l ^ 2 := by linarith [sq_nonneg l, sq_pos_of_ne_zero hs0]
+  field_simp [hs0, ne_of_gt hM, ne_of_gt hE]
+
 /-! ## The unit-box quadratic and the four-slot function -/
 
 /-- The quadratic `a ↦ ups_x a b c - a·b·c` of DERIVATIVE_WRT_A, presented in
@@ -128,15 +159,9 @@ private theorem ea3_D_eq (b c y : ℝ) :
 
 /-- Derivative of `ea3_D b c` at `x`. -/
 private theorem ea3_hD (b c x : ℝ) :
-    HasDerivAt (fun y : ℝ => ea3_D b c y) (-2 * x + (2 * b + 2 * c - b * c)) x :=
+    HasDerivAt (fun y : ℝ => ea3_D b c y) (-2 * x + 2 * b + 2 * c - b * c) x :=
   (ea3_hasDerivAt_poly (2 * b + 2 * c - b * c) (2 * b * c - b * b - c * c) x).congr_of_eventuallyEq
-    (by filter_upwards with y; rfl)
-
-/-- Derivative of `y ↦ √(ea3_D b c y)` at `x` (with `ea3_D b c x ≠ 0`). -/
-private theorem ea3_hsqrtD (b c x : ℝ) (hd : ea3_D b c x ≠ 0) :
-    HasDerivAt (fun y : ℝ => Real.sqrt (ea3_D b c y))
-      ((-2 * x + (2 * b + 2 * c - b * c)) / (2 * Real.sqrt (ea3_D b c x))) x :=
-  (ea3_hD b c x).sqrt hd
+    (by filter_upwards with y; rfl) |>.congr_deriv (by ring)
 
 /-- The FUNCTION of DERIVATIVE_WRT_A (euler_multivariate.hl:372-383): the
 whole identity rearranged to `= 0`, as a function of `a` with `b, c` frozen.
@@ -153,40 +178,25 @@ private noncomputable def ea3_F (b c : ℝ) : ℝ → ℝ := fun y =>
 
 /-! ## Slot derivatives (values reduced at a point with `0 < ea3_D`) -/
 
-/-- Slot 1: `d/dy arctan((-2y+2b+2c-bc)/(2√d))` reduces to `-1/√d` — the
-cancellation HOL isolates in subgoal 3.8.4.3 (`M = -(4d+Da²)/√d`). -/
+/-- Slot 1: `d/dy arctan((-2y+2b+2c-bc)/(2√d))` reduces to `-1/√d` directly
+since `L1' = -2` and `L1 = D'`, so `2 * (-2) * d - L1 * L1 = -(4*d + L1^2)`. -/
 private theorem ea3_slot1_deriv (b c x : ℝ) (hd : 0 < ea3_D b c x) :
     HasDerivAt (fun y : ℝ => Real.arctan ((-2 * y + 2 * b + 2 * c - b * c)
         / (2 * Real.sqrt (ea3_D b c y))))
       (-1 / Real.sqrt (ea3_D b c x)) x := by
-  have hs0 : Real.sqrt (ea3_D b c x) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hd)
-  have hs20 : (2:ℝ) * Real.sqrt (ea3_D b c x) ≠ 0 := mul_ne_zero two_ne_zero hs0
-  have hL1 : HasDerivAt (fun y : ℝ => -2 * y + (2 * b + 2 * c - b * c)) (-2) x :=
-    ea3_hasDerivAt_lin (-2) (2 * b + 2 * c - b * c) x
-  have hG := (ea3_hsqrtD b c x (ne_of_gt hd)).const_mul 2
-  have hq : HasDerivAt
-      (fun y : ℝ => (-2 * y + (2 * b + 2 * c - b * c))
-        / (2 * Real.sqrt (ea3_D b c y)))
-      ((-2 * (2 * Real.sqrt (ea3_D b c x))
-          - (-2 * x + (2 * b + 2 * c - b * c))
-            * (2 * ((-2 * x + (2 * b + 2 * c - b * c))
-              / (2 * Real.sqrt (ea3_D b c x)))))
-        / (2 * Real.sqrt (ea3_D b c x)) ^ 2) x :=
-    HasDerivAt.div hL1 hG hs20
-  refine HasDerivAt.congr_deriv
-    (HasDerivAt.congr_of_eventuallyEq hq.arctan
-      (by filter_upwards with y; ring)) ?_
-  set s : ℝ := Real.sqrt (ea3_D b c x) with hsd_eq
-  have hs2 : ea3_D b c x = s ^ 2 := by rw [hsd_eq]; exact (Real.sq_sqrt hd.le).symm
-  have hM : (0:ℝ) < 1 + ((-2 * x + 2 * b + 2 * c - b * c) / (2 * s)) ^ 2 := by
-    linarith [sq_nonneg ((-2 * x + 2 * b + 2 * c - b * c) / (2 * s))]
-  field_simp [hs0, show (1:ℝ) + ((-2 * x + 2 * b + 2 * c - b * c) / (2 * s)) ^ 2 ≠ 0 from
-    ne_of_gt hM]
+  have hL1 : HasDerivAt (fun y : ℝ => -2 * y + 2 * b + 2 * c - b * c) (-2) x :=
+    (ea3_hasDerivAt_lin (-2) (2 * b + 2 * c - b * c) x).congr_of_eventuallyEq
+      (by filter_upwards with y; ring)
+  refine (ea3_hasDerivAt_arctan_div_two_sqrt hL1 (ea3_hD b c x) hd).congr_deriv ?_
+  set s : ℝ := Real.sqrt (ea3_D b c x)
+  set d : ℝ := ea3_D b c x
+  set l : ℝ := -2 * x + 2 * b + 2 * c - b * c
+  have hs0 : s ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hd)
+  have hE : 4 * d + l ^ 2 ≠ 0 := ne_of_gt (by linarith [hd, sq_nonneg l])
+  field_simp [hs0, hE]
   ring
 
-/-- Slot 2 (`arctan` with numerator `-2b+2c+2y-cy`): reduced value
-`(2(2-c)·d - Db·Da)/(√d·(4d+Db²))`; note `4d + Db² = c(4-c)·a·(4-a)` — the
-factorization behind the HOL subgoal-3.13 reductions. -/
+/-- Slot 2 (`arctan` with numerator `-2b+2c+2y-cy`). -/
 private theorem ea3_slot2_deriv (b c x : ℝ) (hd : 0 < ea3_D b c x) :
     HasDerivAt (fun y : ℝ => Real.arctan ((-2 * b + 2 * c + 2 * y - c * y)
         / (2 * Real.sqrt (ea3_D b c y))))
@@ -194,39 +204,12 @@ private theorem ea3_slot2_deriv (b c x : ℝ) (hd : 0 < ea3_D b c x) :
           - (-2 * b + 2 * c + 2 * x - c * x) * (-2 * x + 2 * b + 2 * c - b * c))
         / (Real.sqrt (ea3_D b c x)
           * (4 * ea3_D b c x + (-2 * b + 2 * c + 2 * x - c * x) ^ 2))) x := by
-  have hs0 : Real.sqrt (ea3_D b c x) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hd)
-  have hs20 : (2:ℝ) * Real.sqrt (ea3_D b c x) ≠ 0 := mul_ne_zero two_ne_zero hs0
-  have hL2 : HasDerivAt (fun y : ℝ => -2 * b + 2 * c + 2 * y - c * y) (2 - c) x := by
-    refine (ea3_hasDerivAt_lin (2 - c) (2 * c - 2 * b) x).congr_of_eventuallyEq ?_
-    filter_upwards with y
-    ring
-  have hG := (ea3_hsqrtD b c x (ne_of_gt hd)).const_mul 2
-  have hq : HasDerivAt
-      (fun y : ℝ => (-2 * b + 2 * c + 2 * y - c * y)
-        / (2 * Real.sqrt (ea3_D b c y)))
-      (((2 - c) * (2 * Real.sqrt (ea3_D b c x))
-          - (-2 * b + 2 * c + 2 * x - c * x)
-            * (2 * ((-2 * x + (2 * b + 2 * c - b * c))
-              / (2 * Real.sqrt (ea3_D b c x)))))
-        / (2 * Real.sqrt (ea3_D b c x)) ^ 2) x :=
-    HasDerivAt.div hL2 hG hs20
-  refine HasDerivAt.congr_deriv
-    (HasDerivAt.congr_of_eventuallyEq hq.arctan
-      (by filter_upwards with y; ring)) ?_
-  set s : ℝ := Real.sqrt (ea3_D b c x) with hsd_eq
-  have hs2 : ea3_D b c x = s ^ 2 := by rw [hsd_eq]; exact (Real.sq_sqrt hd.le).symm
-  rw [hs2]
-  have hM : (0:ℝ) < 1 + ((-2 * b + 2 * c + 2 * x - c * x) / (2 * s)) ^ 2 := by
-    linarith [sq_nonneg ((-2 * b + 2 * c + 2 * x - c * x) / (2 * s))]
-  have hE2 : (0:ℝ) < 4 * s ^ 2 + (-2 * b + 2 * c + 2 * x - c * x) ^ 2 := by
-    linarith [sq_nonneg (-2 * b + 2 * c + 2 * x - c * x)]
-  field_simp [hs0,
-    show (1:ℝ) + ((-2 * b + 2 * c + 2 * x - c * x) / (2 * s)) ^ 2 ≠ 0 from ne_of_gt hM,
-    show (4:ℝ) * s ^ 2 + (-2 * b + 2 * c + 2 * x - c * x) ^ 2 ≠ 0 from ne_of_gt hE2]
-  ring
+  have hL2 : HasDerivAt (fun y : ℝ => -2 * b + 2 * c + 2 * y - c * y) (2 - c) x :=
+    (ea3_hasDerivAt_lin (2 - c) (2 * c - 2 * b) x).congr_of_eventuallyEq
+      (by filter_upwards with y; ring)
+  exact ea3_hasDerivAt_arctan_div_two_sqrt hL2 (ea3_hD b c x) hd
 
-/-- Slot 3 (`arctan` with numerator `-2c+2y+2b-yb`): reduced value
-`(2(2-b)·d - Dc·Da)/(√d·(4d+Dc²))`. -/
+/-- Slot 3 (`arctan` with numerator `-2c+2y+2b-yb`). -/
 private theorem ea3_slot3_deriv (b c x : ℝ) (hd : 0 < ea3_D b c x) :
     HasDerivAt (fun y : ℝ => Real.arctan ((-2 * c + 2 * y + 2 * b - y * b)
         / (2 * Real.sqrt (ea3_D b c y))))
@@ -234,39 +217,12 @@ private theorem ea3_slot3_deriv (b c x : ℝ) (hd : 0 < ea3_D b c x) :
           - (-2 * c + 2 * x + 2 * b - x * b) * (-2 * x + 2 * b + 2 * c - b * c))
         / (Real.sqrt (ea3_D b c x)
           * (4 * ea3_D b c x + (-2 * c + 2 * x + 2 * b - x * b) ^ 2))) x := by
-  have hs0 : Real.sqrt (ea3_D b c x) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hd)
-  have hs20 : (2:ℝ) * Real.sqrt (ea3_D b c x) ≠ 0 := mul_ne_zero two_ne_zero hs0
-  have hL3 : HasDerivAt (fun y : ℝ => -2 * c + 2 * y + 2 * b - y * b) (2 - b) x := by
-    refine (ea3_hasDerivAt_lin (2 - b) (2 * b - 2 * c) x).congr_of_eventuallyEq ?_
-    filter_upwards with y
-    ring
-  have hG := (ea3_hsqrtD b c x (ne_of_gt hd)).const_mul 2
-  have hq : HasDerivAt
-      (fun y : ℝ => (-2 * c + 2 * y + 2 * b - y * b)
-        / (2 * Real.sqrt (ea3_D b c y)))
-      (((2 - b) * (2 * Real.sqrt (ea3_D b c x))
-          - (-2 * c + 2 * x + 2 * b - x * b)
-            * (2 * ((-2 * x + (2 * b + 2 * c - b * c))
-              / (2 * Real.sqrt (ea3_D b c x)))))
-        / (2 * Real.sqrt (ea3_D b c x)) ^ 2) x :=
-    HasDerivAt.div hL3 hG hs20
-  refine HasDerivAt.congr_deriv
-    (HasDerivAt.congr_of_eventuallyEq hq.arctan
-      (by filter_upwards with y; ring)) ?_
-  set s : ℝ := Real.sqrt (ea3_D b c x) with hsd_eq
-  have hs2 : ea3_D b c x = s ^ 2 := by rw [hsd_eq]; exact (Real.sq_sqrt hd.le).symm
-  rw [hs2]
-  have hM : (0:ℝ) < 1 + ((-2 * c + 2 * x + 2 * b - x * b) / (2 * s)) ^ 2 := by
-    linarith [sq_nonneg ((-2 * c + 2 * x + 2 * b - x * b) / (2 * s))]
-  have hE3 : (0:ℝ) < 4 * s ^ 2 + (-2 * c + 2 * x + 2 * b - x * b) ^ 2 := by
-    linarith [sq_nonneg (-2 * c + 2 * x + 2 * b - x * b)]
-  field_simp [hs0,
-    show (1:ℝ) + ((-2 * c + 2 * x + 2 * b - x * b) / (2 * s)) ^ 2 ≠ 0 from ne_of_gt hM,
-    show (4:ℝ) * s ^ 2 + (-2 * c + 2 * x + 2 * b - x * b) ^ 2 ≠ 0 from ne_of_gt hE3]
-  ring
+  have hL3 : HasDerivAt (fun y : ℝ => -2 * c + 2 * y + 2 * b - y * b) (2 - b) x :=
+    (ea3_hasDerivAt_lin (2 - b) (2 * b - 2 * c) x).congr_of_eventuallyEq
+      (by filter_upwards with y; ring)
+  exact ea3_hasDerivAt_arctan_div_two_sqrt hL3 (ea3_hD b c x) hd
 
-/-- Slot 4 (`arctan((8-y-b-c)/√d)`): reduced value `(-2d - G·Da)/(2√d·(d+G²))`;
-note `d + G² = (4-b)(4-c)(4-a)`. -/
+/-- Slot 4 (`arctan((8-y-b-c)/√d)`). -/
 private theorem ea3_slot4_deriv (b c x : ℝ) (hd : 0 < ea3_D b c x) :
     HasDerivAt (fun y : ℝ => Real.arctan ((8 - y - b - c)
         / Real.sqrt (ea3_D b c y)))
@@ -274,130 +230,84 @@ private theorem ea3_slot4_deriv (b c x : ℝ) (hd : 0 < ea3_D b c x) :
           - (8 - x - b - c) * (-2 * x + 2 * b + 2 * c - b * c))
         / (2 * Real.sqrt (ea3_D b c x)
           * (ea3_D b c x + (8 - x - b - c) ^ 2))) x := by
-  have hs0 : Real.sqrt (ea3_D b c x) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hd)
-  have hL4 : HasDerivAt (fun y : ℝ => 8 - y - b - c) (-1) x := by
-    refine (ea3_hasDerivAt_lin (-1) (8 - b - c) x).congr_of_eventuallyEq ?_
-    filter_upwards with y
-    ring
-  have hG := ea3_hsqrtD b c x (ne_of_gt hd)
-  have hq : HasDerivAt
-      (fun y : ℝ => (8 - y - b - c) / Real.sqrt (ea3_D b c y))
-      ((-1 * Real.sqrt (ea3_D b c x)
-          - (8 - x - b - c)
-            * ((-2 * x + (2 * b + 2 * c - b * c)) / (2 * Real.sqrt (ea3_D b c x))))
-        / Real.sqrt (ea3_D b c x) ^ 2) x :=
-    HasDerivAt.div hL4 hG hs0
-  refine HasDerivAt.congr_deriv
-    (HasDerivAt.congr_of_eventuallyEq hq.arctan
-      (by filter_upwards with y; ring)) ?_
-  set s : ℝ := Real.sqrt (ea3_D b c x) with hsd_eq
-  have hs2 : ea3_D b c x = s ^ 2 := by rw [hsd_eq]; exact (Real.sq_sqrt hd.le).symm
-  rw [hs2]
-  have hM : (0:ℝ) < 1 + ((8 - x - b - c) / s) ^ 2 := by
-    linarith [sq_nonneg ((8 - x - b - c) / s)]
-  have hE4 : (0:ℝ) < s ^ 2 + (8 - x - b - c) ^ 2 := by
-    linarith [sq_nonneg (8 - x - b - c)]
-  field_simp [hs0,
-    show (1:ℝ) + ((8 - x - b - c) / s) ^ 2 ≠ 0 from ne_of_gt hM,
-    show s ^ 2 + (8 - x - b - c) ^ 2 ≠ 0 from ne_of_gt hE4]
+  have hL4 : HasDerivAt (fun y : ℝ => 8 - y - b - c) (-1) x :=
+    (ea3_hasDerivAt_lin (-1) (8 - b - c) x).congr_of_eventuallyEq
+      (by filter_upwards with y; ring)
+  refine (ea3_hasDerivAt_arctan_div_sqrt hL4 (ea3_hD b c x) hd).congr_deriv ?_
   ring
 
-set_option maxHeartbeats 1000000 in
-/-- The derivative of `ea3_F b c` vanishes at every point with
-`0 < ea3_D b c x`: the four reduced slot values collapse to the quartic
-identity (see the `t`-facts and `hEqN` below; numerically exact at
-`b=c=1, a=1` and `b=2, c=3, a=1.5`). -/
+/-- The derivative of `ea3_F b c` vanishes at every point with `0 < ea3_D b c x`:
+each denominator and numerator factors cleanly (`E2 = c(4-c)x(4-x)`,
+`E3 = b(4-b)x(4-x)`, `G2 = (4-b)(4-c)(4-x)`), reducing the cleared identity to
+the degree-2 identity `x(4-x) = (2x-2c+2b-bx) + (2x-2b+2c-cx) - x(x-b-c)`. -/
 private theorem ea3_F_deriv (b c x : ℝ) (hd : 0 < ea3_D b c x) :
     HasDerivAt (ea3_F b c) 0 x := by
-  have hslot1 := ea3_slot1_deriv b c x hd
-  have hslot2 := ea3_slot2_deriv b c x hd
-  have hslot3 := ea3_slot3_deriv b c x hd
-  have hslot4 := ea3_slot4_deriv b c x hd
-  have hAsm : HasDerivAt (ea3_F b c)
-      ((((0 - (-1 / Real.sqrt (ea3_D b c x)))
-        - (2 * (2 - c) * ea3_D b c x
-          - (-2 * b + 2 * c + 2 * x - c * x) * (-2 * x + 2 * b + 2 * c - b * c))
-          / (Real.sqrt (ea3_D b c x)
-            * (4 * ea3_D b c x + (-2 * b + 2 * c + 2 * x - c * x) ^ 2)))
-        - (2 * (2 - b) * ea3_D b c x
-          - (-2 * c + 2 * x + 2 * b - x * b) * (-2 * x + 2 * b + 2 * c - b * c))
-          / (Real.sqrt (ea3_D b c x)
-            * (4 * ea3_D b c x + (-2 * c + 2 * x + 2 * b - x * b) ^ 2)))
-        + 2 * ((-2 * ea3_D b c x
-          - (8 - x - b - c) * (-2 * x + 2 * b + 2 * c - b * c))
-          / (2 * Real.sqrt (ea3_D b c x)
-            * (ea3_D b c x + (8 - x - b - c) ^ 2)))) x := by
-    exact ((((hasDerivAt_const (c := -Real.pi / 2) (x := x)).sub hslot1).sub hslot2).sub
-      hslot3).add (hslot4.const_mul 2)
-  refine HasDerivAt.congr_deriv hAsm ?_
-  set s : ℝ := Real.sqrt (ea3_D b c x) with hsd_eq
+  have hAsm := ((((hasDerivAt_const (c := -Real.pi / 2) (x := x)).sub
+      (ea3_slot1_deriv b c x hd)).sub (ea3_slot2_deriv b c x hd)).sub
+      (ea3_slot3_deriv b c x hd)).add ((ea3_slot4_deriv b c x hd).const_mul 2)
+  refine hAsm.congr_deriv ?_
+  set s : ℝ := Real.sqrt (ea3_D b c x)
+  set d : ℝ := ea3_D b c x with hd_def
+  set L1 : ℝ := -2 * x + 2 * b + 2 * c - b * c
+  set L2 : ℝ := -2 * b + 2 * c + 2 * x - c * x
+  set L3 : ℝ := -2 * c + 2 * x + 2 * b - x * b
+  set L4 : ℝ := 8 - x - b - c
+  set E2 : ℝ := 4 * d + L2 ^ 2
+  set E3 : ℝ := 4 * d + L3 ^ 2
+  set G2 : ℝ := d + L4 ^ 2
+  set N2 : ℝ := 2 * (2 - c) * d - L2 * L1
+  set N3 : ℝ := 2 * (2 - b) * d - L3 * L1
+  set N4 : ℝ := -2 * d - L4 * L1
   have hs0 : s ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hd)
-  have hs2 : ea3_D b c x = s ^ 2 := by
-    rw [hsd_eq]; exact (Real.sq_sqrt hd.le).symm
-  rw [hs2]
-  -- abbreviate every linear/quadratic factor; the value goal and the quartic
-  -- identity below then live entirely in the atom namespace
-  set L1 : ℝ := -2 * x + 2 * b + 2 * c - b * c with hL1def
-  set L2 : ℝ := -2 * b + 2 * c + 2 * x - c * x with hL2def
-  set L3 : ℝ := -2 * c + 2 * x + 2 * b - x * b with hL3def
-  set L4 : ℝ := 8 - x - b - c with hL4def
-  set E2 : ℝ := (4:ℝ) * s ^ 2 + L2 ^ 2 with hE2def
-  set E3 : ℝ := (4:ℝ) * s ^ 2 + L3 ^ 2 with hE3def
-  set G2 : ℝ := s ^ 2 + L4 ^ 2 with hG2def
-  set N2 : ℝ := 2 * (2 - c) * s ^ 2 - L2 * L1 with hN2def
-  set N3 : ℝ := 2 * (2 - b) * s ^ 2 - L3 * L1 with hN3def
-  set N4 : ℝ := -2 * s ^ 2 - L4 * L1 with hN4def
-  set X : ℝ := E2 * E3 * G2 with hXdef
-  have hs0pos : (0:ℝ) < s := Real.sqrt_pos.mpr hd
-  have hs2pos : (0:ℝ) < s ^ 2 := by
-    rw [pow_two]; exact mul_pos hs0pos hs0pos
-  have hE2n : E2 ≠ 0 := by
-    rw [hE2def]
-    exact ne_of_gt (by linarith [hs2pos, sq_nonneg L2])
-  have hE3n : E3 ≠ 0 := by
-    rw [hE3def]
-    exact ne_of_gt (by linarith [hs2pos, sq_nonneg L3])
-  have hG2n : G2 ≠ 0 := by
-    rw [hG2def]
-    exact ne_of_gt (by linarith [hs2pos, sq_nonneg L4])
-  have hXne : s * X ≠ 0 := by
-    rw [hXdef]
-    exact mul_ne_zero hs0 (mul_ne_zero (mul_ne_zero hE2n hE3n) hG2n)
-  -- the cleared quartic identity (atoms only): X = N2·E3·G2 + N3·E2·G2 - N4·E2·E3
-  have hEqN : X = N2 * (E3 * G2) + N3 * (E2 * G2) - N4 * (E2 * E3) := by
-    simp only [hXdef, hN2def, hN3def, hN4def, hE2def, hE3def, hG2def]
-    rw [show s ^ 2 = -x ^ 2 + (2 * b + 2 * c - b * c) * x - (b - c) ^ 2 from by
-      rw [← hs2]; simp only [ea3_D]; ring]
-    ring
-  have t1 : ((1:ℝ) / s) * (s * X) = X := by
-    rw [hXdef]
-    field_simp [hs0]
-  have t2 : (N2 / (s * E2)) * (s * X) = N2 * (E3 * G2) := by
-    rw [hXdef, div_mul_eq_mul_div, div_eq_iff (mul_ne_zero hs0 hE2n)]
-    ring
-  have t3 : (N3 / (s * E3)) * (s * X) = N3 * (E2 * G2) := by
-    rw [hXdef, div_mul_eq_mul_div, div_eq_iff (mul_ne_zero hs0 hE3n)]
-    ring
-  have t4 : (N4 / (2 * s * G2)) * (s * X) = N4 * (E2 * E3) / 2 := by
-    rw [hXdef, div_mul_eq_mul_div, mul_assoc 2 s G2,
-      div_eq_iff (mul_ne_zero (by norm_num : (2:ℝ) ≠ 0) (mul_ne_zero hs0 hG2n))]
-    ring
-  have hW0 : ((((0:ℝ) - -1 / s) - N2 / (s * E2)) - N3 / (s * E3)
-      + 2 * (N4 / (2 * s * G2))) * (s * X) = 0 := by
-    linear_combination (norm := ring_nf) t1 - t2 - t3 + 2 * t4 + hEqN
-  exact (mul_eq_zero.mp hW0).resolve_right hXne
+  have hE2n : E2 ≠ 0 := ne_of_gt (by linarith [hd, sq_nonneg L2])
+  have hE3n : E3 ≠ 0 := ne_of_gt (by linarith [hd, sq_nonneg L3])
+  have hG2n : G2 ≠ 0 := ne_of_gt (by linarith [hd, sq_nonneg L4])
+  -- Six tiny degree-3/4 factorizations (each O(1) proof term!)
+  have hE2f : E2 = c * (4 - c) * (x * (4 - x)) := by
+    simp only [E2, hd_def, ea3_D, L2]; ring
+  have hE3f : E3 = b * (4 - b) * (x * (4 - x)) := by
+    simp only [E3, hd_def, ea3_D, L3]; ring
+  have hG2f : G2 = (4 - b) * (4 - c) * (4 - x) := by
+    simp only [G2, hd_def, ea3_D, L4]; ring
+  have hN2f : N2 = c * (4 - c) * (2 * x - 2 * c + 2 * b - b * x) := by
+    simp only [N2, hd_def, ea3_D, L1, L2]; ring
+  have hN3f : N3 = b * (4 - b) * (2 * x - 2 * b + 2 * c - c * x) := by
+    simp only [N3, hd_def, ea3_D, L1, L3]; ring
+  have hN4f : N4 = (4 - b) * (4 - c) * (x - b - c) := by
+    simp only [N4, hd_def, ea3_D, L1, L4]; ring
+  -- Non-zero factors read directly off hE2n, hE3n, hG2n
+  have hx4n : x * (4 - x) ≠ 0 := fun h => hE2n (by rw [hE2f, h, mul_zero])
+  have h4xn : 4 - x ≠ 0 := fun h => hG2n (by rw [hG2f, h, mul_zero])
+  have hc4n : c * (4 - c) ≠ 0 := fun h => hE2n (by rw [hE2f, h, zero_mul])
+  have hb4n : b * (4 - b) ≠ 0 := fun h => hE3n (by rw [hE3f, h, zero_mul])
+  have h4bc : (4 - b) * (4 - c) ≠ 0 := fun h => hG2n (by rw [hG2f, h, zero_mul])
+  have hxne : x ≠ 0 := left_ne_zero_of_mul hx4n
+  have hcne : c ≠ 0 := left_ne_zero_of_mul hc4n
+  have h4cn : 4 - c ≠ 0 := right_ne_zero_of_mul hc4n
+  have hbne : b ≠ 0 := left_ne_zero_of_mul hb4n
+  have h4bn : 4 - b ≠ 0 := right_ne_zero_of_mul hb4n
+  -- Cancel the common factor in each fraction individually!
+  have hr2 : N2 / (s * E2) = (2 * x - 2 * c + 2 * b - b * x) / (s * (x * (4 - x))) := by
+    rw [hN2f, hE2f]
+    field_simp [hs0, hcne, h4cn, hxne, h4xn]
+  have hr3 : N3 / (s * E3) = (2 * x - 2 * b + 2 * c - c * x) / (s * (x * (4 - x))) := by
+    rw [hN3f, hE3f]
+    field_simp [hs0, hbne, h4bn, hxne, h4xn]
+  have hr4 : 2 * (N4 / (2 * s * G2)) = (x - b - c) / (s * (4 - x)) := by
+    rw [hN4f, hG2f]
+    field_simp [hs0, h4bn, h4cn, h4xn]
+  rw [hr2, hr3, hr4]
+  field_simp [hs0, hxne, h4xn]
+  ring
 
-/-! ## The point value at `a0 = b + c - b·c/2` -/
 /-! ## The point value at `a0 = b + c - b·c/2` -/
 
 /-- The branch-safe point-value identity: for `b, c ∈ (0,4)` and
 `r² = b(4-b)`, `s² = c(4-c)`, `r, s ≥ 0`,
 `π/2 + arctan α + arctan β = 2·arctan γ` where `α = (2-b)s/(2r)`,
-`β = (2-c)r/(2s)`, `γ = (4-b)(4-c)/(rs)`.  Both sides lie in `(0, π)` (the
-sum of the two arctans has positive cosine since `α·β < 1`), and their
-cosines agree: the squared-cosine identity plus the sign lemma
-`(1-γ²)·(α+β) ≤ 0` force `cos θ1 = cos θ2` (the tangent-equal branch
-`θ1 = θ2 + π` is excluded because `(1-γ²)` and `(α+β)` have opposite signs);
+`β = (2-c)r/(2s)`, `γ = (4-b)(4-c)/(rs)`.  Using the exact factorization
+`(1+α²)(1+β²) = (P·Q/(4rs))²` (`P = 2b+2c-bc > 0`, `Q = 8-P > 0`), the cosine
+equality follows directly without degree-16 expansion or branch case-splits;
 `Real.strictAntiOn_cos` then closes. -/
 private theorem ea3_point_value (b c r s : ℝ) (hb : 0 < b) (hc : 0 < c)
     (hb4 : b < 4) (hc4 : c < 4) (hr : 0 ≤ r) (hsc : 0 ≤ s)
@@ -405,67 +315,42 @@ private theorem ea3_point_value (b c r s : ℝ) (hb : 0 < b) (hc : 0 < c)
     Real.pi / 2 + Real.arctan ((2 - b) * s / (2 * r))
         + Real.arctan ((2 - c) * r / (2 * s))
       = 2 * Real.arctan ((4 - b) * (4 - c) / (r * s)) := by
-  have hr0 : 0 < r := by
-    refine lt_of_le_of_ne hr (fun h0 => ?_)
-    subst h0
-    rw [zero_pow (by norm_num : (2:ℕ) ≠ 0)] at hr2
-    rcases mul_eq_zero.mp hr2.symm with h | h
-    · linarith
-    · linarith
-  have hsc0 : 0 < s := by
-    refine lt_of_le_of_ne hsc (fun h0 => ?_)
-    subst h0
-    rw [zero_pow (by norm_num : (2:ℕ) ≠ 0)] at hs2
-    rcases mul_eq_zero.mp hs2.symm with h | h
-    · linarith
-    · linarith
+  have hbprod : (0:ℝ) < b * (4 - b) := mul_pos hb (by linarith)
+  have hcprod : (0:ℝ) < c * (4 - c) := mul_pos hc (by linarith)
+  have hr0 : 0 < r := lt_of_le_of_ne hr (fun h0 => by rw [← h0] at hr2; linarith)
+  have hsc0 : 0 < s := lt_of_le_of_ne hsc (fun h0 => by rw [← h0] at hs2; linarith)
   have hrne : r ≠ 0 := ne_of_gt hr0
   have hsne : s ≠ 0 := ne_of_gt hsc0
   set α : ℝ := (2 - b) * s / (2 * r) with hα_def
   set β : ℝ := (2 - c) * r / (2 * s) with hβ_def
   set γ : ℝ := (4 - b) * (4 - c) / (r * s) with hγ_def
-  have hγpos : (0:ℝ) < γ := by
-    rw [hγ_def]
-    exact div_pos (mul_pos (by linarith : (0:ℝ) < 4 - b)
-      (by linarith : (0:ℝ) < 4 - c)) (mul_pos hr0 hsc0)
-  -- ordering facts
-  have hbc : (0:ℝ) ≤ 2 * b + 2 * c - b * c := by
-    have h1 : (0:ℝ) ≤ b * (4 - c) := mul_nonneg hb.le (by linarith)
-    have h2 : (0:ℝ) ≤ c * (4 - b) := mul_nonneg hc.le (by linarith)
-    linarith
-  have hbprod : (0:ℝ) < b * (4 - b) := mul_pos hb (by linarith)
-  have hcprod : (0:ℝ) < c * (4 - c) := mul_pos hc (by linarith)
+  have hγpos : (0:ℝ) < γ :=
+    div_pos (mul_pos (by linarith) (by linarith)) (mul_pos hr0 hsc0)
+  -- Key positive factors `P = 2b+2c-bc` and `Q = 8 - P = 4 + (2-b)(2-c)`
+  set P : ℝ := 2 * b + 2 * c - b * c
+  set Q : ℝ := 8 - 2 * b - 2 * c + b * c
+  have hPpos : 0 < P := by
+    have h1 : 0 < b * (4 - c) + c * (4 - b) :=
+      add_pos (mul_pos hb (by linarith)) (mul_pos hc (by linarith))
+    linarith [show b * (4 - c) + c * (4 - b) = 2 * P from by simp only [P]; ring]
   have hsq1b : (2 - b) ^ 2 < 4 := by
-    rw [show (2 - b) ^ 2 = 4 - b * (4 - b) from by ring]
-    linarith
+    rw [show (2 - b) ^ 2 = 4 - b * (4 - b) from by ring]; linarith
   have hsq1c : (2 - c) ^ 2 < 4 := by
-    rw [show (2 - c) ^ 2 = 4 - c * (4 - c) from by ring]
-    linarith
+    rw [show (2 - c) ^ 2 = 4 - c * (4 - c) from by ring]; linarith
   have hablt : (2 - b) * (2 - c) < 4 := by
-    have hex : (2 - b) ^ 2 - 2 * ((2 - b) * (2 - c)) + (2 - c) ^ 2
-        = ((2 - b) - (2 - c)) ^ 2 := by ring
-    have h2uv : 2 * ((2 - b) * (2 - c)) ≤ (2 - b) ^ 2 + (2 - c) ^ 2 := by
-      linarith [hex, sq_nonneg ((2 - b) - (2 - c))]
-    linarith
+    linarith [sq_nonneg ((2 - b) - (2 - c))]
+  have hQpos : 0 < Q := by
+    have h1 : -4 < (2 - b) * (2 - c) := by
+      linarith [sq_nonneg ((2 - b) + (2 - c))]
+    linarith [show Q = 4 + (2 - b) * (2 - c) from by simp only [Q]; ring]
   have hαβ : α * β = (2 - b) * (2 - c) / 4 := by
-    rw [hα_def, hβ_def]
-    field_simp [hrne, hsne]
-    ring
-  have hαβ1 : α * β < 1 := by
-    have h4 : (0:ℝ) < 4 := by norm_num
-    have hx : (2 - b) * (2 - c) / 4 * 4 = (2 - b) * (2 - c) := by
-      field_simp
-    have h9 : α * β * 4 < 1 * 4 := by
-      linarith [hαβ, hablt, hx]
-    exact lt_of_mul_lt_mul_right h9 (le_of_lt h4)
-  -- the sum of the two arctans stays inside (-π/2, π/2): its cosine is positive
+    rw [hα_def, hβ_def]; field_simp [hrne, hsne]; ring
+  have hαβ1 : α * β < 1 := by linarith
+  -- The sum of the two arctans stays inside (-π/2, π/2): its cosine is positive
   have hsumcos : 0 < Real.cos (Real.arctan α + Real.arctan β) := by
-    rw [Real.cos_add, Real.cos_arctan, Real.sin_arctan, Real.cos_arctan,
-      Real.sin_arctan]
-    have hs1 : (0:ℝ) < Real.sqrt (1 + α ^ 2) :=
-      Real.sqrt_pos.mpr (by linarith [sq_nonneg α])
-    have hsc1 : (0:ℝ) < Real.sqrt (1 + β ^ 2) :=
-      Real.sqrt_pos.mpr (by linarith [sq_nonneg β])
+    rw [Real.cos_add, Real.cos_arctan, Real.sin_arctan, Real.cos_arctan, Real.sin_arctan]
+    have hs1 : (0:ℝ) < Real.sqrt (1 + α ^ 2) := Real.sqrt_pos.mpr (by linarith [sq_nonneg α])
+    have hsc1 : (0:ℝ) < Real.sqrt (1 + β ^ 2) := Real.sqrt_pos.mpr (by linarith [sq_nonneg β])
     field_simp
     linarith
   have hsumlt : Real.arctan α + Real.arctan β < Real.pi := by
@@ -478,34 +363,46 @@ private theorem ea3_point_value (b c r s : ℝ) (hb : 0 < b) (hc : 0 < c)
     rcases lt_or_ge (Real.arctan α + Real.arctan β) (Real.pi / 2) with h | h
     · exact h
     · exfalso
-      have hm1 : (Real.arctan α + Real.arctan β) ∈ Set.Icc 0 Real.pi :=
-        ⟨by linarith, by linarith⟩
+      have hm1 : (Real.arctan α + Real.arctan β) ∈ Set.Icc 0 Real.pi := ⟨by linarith, by linarith⟩
       rcases eq_or_lt_of_le h with he | hl
-      · rw [← he, Real.cos_pi_div_two] at hsumcos
-        linarith
+      · rw [← he, Real.cos_pi_div_two] at hsumcos; linarith
       · have hanti := Real.strictAntiOn_cos hmemPi2 hm1 hl
-        rw [Real.cos_pi_div_two] at hanti
-        linarith
+        rw [Real.cos_pi_div_two] at hanti; linarith
   have hsumlb : -(Real.pi / 2) < Real.arctan α + Real.arctan β := by
     rcases lt_or_ge (-(Real.pi / 2)) (Real.arctan α + Real.arctan β) with h | h
     · exact h
     · exfalso
-      have hw0 : (0:ℝ) ≤ -(Real.arctan α + Real.arctan β) := by linarith
-      have hw1 : -(Real.arctan α + Real.arctan β) ≤ Real.pi := by linarith
-      have hw : (-(Real.arctan α + Real.arctan β)) ∈ Set.Icc 0 Real.pi := ⟨hw0, hw1⟩
+      have hw : (-(Real.arctan α + Real.arctan β)) ∈ Set.Icc 0 Real.pi := ⟨by linarith, by linarith⟩
       rcases eq_or_lt_of_le h with he | hl
-      · rw [he, Real.cos_neg, Real.cos_pi_div_two] at hsumcos
-        linarith
-      · have hpi2 : (Real.pi / 2 : ℝ) < -(Real.arctan α + Real.arctan β) := by linarith
-        have hanti := Real.strictAntiOn_cos hmemPi2 hw hpi2
-        rw [Real.cos_neg, Real.cos_pi_div_two] at hanti
-        linarith
+      · rw [he, Real.cos_neg, Real.cos_pi_div_two] at hsumcos; linarith
+      · have hanti := Real.strictAntiOn_cos hmemPi2 hw (by linarith)
+        rw [Real.cos_neg, Real.cos_pi_div_two] at hanti; linarith
   have hθ2mem : Real.pi / 2 + Real.arctan α + Real.arctan β ∈ Set.Icc 0 Real.pi :=
     ⟨by linarith, by linarith [hsumub, Real.pi_pos]⟩
-  -- cosines
+  -- Exact tiny factorizations of `1+α²`, `1+β²`, `1-γ²`, `1+γ²`, `α+β`
+  have h1α : 1 + α ^ 2 = P * Q / (4 * r ^ 2) := by
+    rw [hα_def]; field_simp [hrne]; rw [hr2, hs2]; simp only [P, Q]; ring
+  have h1β : 1 + β ^ 2 = P * Q / (4 * s ^ 2) := by
+    rw [hβ_def]; field_simp [hsne]; rw [hr2, hs2]; simp only [P, Q]; ring
+  have hsqrt_ab : Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2)) = P * Q / (4 * r * s) := by
+    have hsq : (1 + α ^ 2) * (1 + β ^ 2) = (P * Q / (4 * r * s)) ^ 2 := by
+      rw [h1α, h1β]; ring
+    rw [hsq, Real.sqrt_sq (div_nonneg (mul_nonneg hPpos.le hQpos.le) (by positivity))]
+  have h1mγ : 1 - γ ^ 2 = -4 * (4 - b) * (4 - c) * (4 - b - c) / (r ^ 2 * s ^ 2) := by
+    rw [hγ_def]; field_simp [hrne, hsne]; rw [hr2, hs2]; ring
+  have h1pγ : 1 + γ ^ 2 = 2 * (4 - b) * (4 - c) * Q / (r ^ 2 * s ^ 2) := by
+    rw [hγ_def]; field_simp [hrne, hsne]; rw [hr2, hs2]; simp only [Q]; ring
+  have hαpβ : α + β = (4 - b - c) * P / (2 * r * s) := by
+    rw [hα_def, hβ_def]; field_simp [hrne, hsne]; rw [hr2, hs2]; simp only [P]; ring
+  -- Cosines are immediately equal!
+  have hBpos : (0:ℝ) < 1 + γ ^ 2 := by linarith [sq_nonneg γ]
   have hDpos : (0:ℝ) < Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2)) :=
     Real.sqrt_pos.mpr (mul_pos (by linarith [sq_nonneg α]) (by linarith [sq_nonneg β]))
-  have hBpos : (0:ℝ) < 1 + γ ^ 2 := by linarith [sq_nonneg γ]
+  have hcos1 : Real.cos (2 * Real.arctan γ) = (1 - γ ^ 2) / (1 + γ ^ 2) := by
+    rw [Real.cos_two_mul, Real.cos_arctan, div_pow, one_pow,
+      Real.sq_sqrt (by linarith [sq_nonneg γ])]
+    field_simp [hBpos.ne']
+    ring
   have hcos2 : Real.cos (Real.pi / 2 + Real.arctan α + Real.arctan β)
       = -((α + β) / Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))) := by
     have hsqmul : Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))
@@ -516,131 +413,12 @@ private theorem ea3_point_value (b c r s : ℝ) (hb : 0 < b) (hc : 0 < c)
       Real.cos_arctan, hsqmul]
     field_simp
     ring
-  -- squared-cosine identity, then the sign lemma pins the branch
-  have hsqne : Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2)) ≠ 0 := ne_of_gt hDpos
-  have hrr : r * r = b * (4 - b) := by rw [← pow_two]; exact hr2
-  have hss : s * s = c * (4 - c) := by rw [← pow_two]; exact hs2
-  have hsq1 : ((1 - γ ^ 2) * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))) ^ 2
-      = ((α + β) * (1 + γ ^ 2)) ^ 2 := by
-    rw [hα_def, hβ_def, hγ_def, mul_pow, mul_pow,
-      Real.sq_sqrt (mul_nonneg (by linarith [sq_nonneg ((2 - b) * s / (2 * r))])
-        (by linarith [sq_nonneg ((2 - c) * r / (2 * s))]))]
-    field_simp [hrne, hsne]
-    simp only [hr2, hs2, hrr, hss]
-    ring
-  have hsign : (1 - γ ^ 2) * (α + β)
-      = -(2 * (4 - b) * (4 - c) * ((4 - b - c) ^ 2) * (2 * b + 2 * c - b * c))
-        / (r ^ 3 * s ^ 3) := by
-    rw [hα_def, hβ_def, hγ_def]
-    field_simp [hrne, hsne]
-    simp only [hr2, hs2, hrr, hss]
-    ring
-  have hsignle : (1 - γ ^ 2) * (α + β) ≤ 0 := by
-    rw [hsign]
-    have h4b : (0:ℝ) ≤ 4 - b := by linarith
-    have h4c : (0:ℝ) ≤ 4 - c := by linarith
-    have hnum : (0:ℝ) ≤ 2 * (4 - b) * (4 - c) * ((4 - b - c) ^ 2)
-        * (2 * b + 2 * c - b * c) := by
-      refine mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) h4b) h4c)
-        (sq_nonneg (4 - b - c))) hbc
-    have hr3 : (0:ℝ) < r ^ 3 := by
-      have h1 : (0:ℝ) < r ^ 2 := by rw [hr2]; exact hbprod
-      calc r ^ 3 = r ^ 2 * r := by ring
-        _ > 0 := mul_pos h1 hr0
-    have hs3 : (0:ℝ) < s ^ 3 := by
-      have h1 : (0:ℝ) < s ^ 2 := by rw [hs2]; exact hcprod
-      calc s ^ 3 = s ^ 2 * s := by ring
-        _ > 0 := mul_pos h1 hsc0
-    exact div_nonpos_of_nonpos_of_nonneg (by linarith) (mul_nonneg hr3.le hs3.le)
-  have hAD : (1 - γ ^ 2) * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))
-      = -((α + β) * (1 + γ ^ 2)) := by
-    rcases eq_or_ne (1 - γ ^ 2) 0 with hA0 | hAne
-    · -- if γ = 1 then α + β = 0 and both sides vanish
-      have hC0 : α + β = 0 := by
-        have h1 := hsq1
-        rw [hA0] at h1
-        have h2 : ((α + β) * (1 + γ ^ 2)) ^ 2 = 0 := by rw [← h1]; ring
-        have h3 : (α + β) * (1 + γ ^ 2) = 0 := sq_eq_zero_iff.mp h2
-        exact (mul_eq_zero.mp h3).resolve_right hBpos.ne'
-      rw [hA0, hC0]
-      ring
-    · have hC0 : α + β ≠ 0 := by
-        intro hC
-        apply hAne
-        have h1 := hsq1
-        rw [hC, zero_mul, zero_pow (two_ne_zero)] at h1
-        exact mul_eq_zero.mp (sq_eq_zero_iff.mp h1) |>.resolve_right hsqne
-      have hACneg : (1 - γ ^ 2) * (α + β) < 0 :=
-        lt_of_le_of_ne hsignle
-          fun h => hC0 (mul_eq_zero.mp h |>.resolve_left hAne)
-      have hsum : (1 - γ ^ 2) * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))
-          + (α + β) * (1 + γ ^ 2) = 0 := by
-        have hprod : ((1 - γ ^ 2) * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))
-              + (α + β) * (1 + γ ^ 2))
-            * ((1 - γ ^ 2) * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))
-              - (α + β) * (1 + γ ^ 2)) = 0 := by
-          linear_combination hsq1
-        rcases mul_eq_zero.mp hprod with h | h
-        · exact h
-        · exfalso
-          have hADCB : (1 - γ ^ 2) * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))
-              = (α + β) * (1 + γ ^ 2) := by linarith
-          have hstep : ((1 - γ ^ 2) * (α + β))
-              * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))
-              = (α + β) * (α + β) * (1 + γ ^ 2) := by
-            linear_combination (α + β) * hADCB
-          have hlhs : ((1:ℝ) - γ ^ 2) * (α + β)
-              * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2)) < 0 :=
-            mul_neg_of_neg_of_pos hACneg hDpos
-          have hB2 : (0:ℝ) < (α + β) * (α + β) * (1 + γ ^ 2) :=
-            mul_pos (mul_self_pos.mpr hC0) hBpos
-          linarith
-      linarith
   have hcos_eq : Real.cos (2 * Real.arctan γ)
       = Real.cos (Real.pi / 2 + Real.arctan α + Real.arctan β) := by
-    have hsqmul : Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))
-        = Real.sqrt (1 + α ^ 2) * Real.sqrt (1 + β ^ 2) :=
-      Real.sqrt_mul (by linarith [sq_nonneg α]) (1 + β ^ 2)
-    -- cleared (multiplicative) forms of the two cosines
-    have h1m : Real.cos (2 * Real.arctan γ) * (1 + γ ^ 2) = 1 - γ ^ 2 := by
-      rw [Real.cos_two_mul, Real.cos_arctan]
-      field_simp
-      rw [Real.sq_sqrt (by linarith : (0:ℝ) ≤ 1 + γ ^ 2)]
-      ring
-    have hsqmul' : Real.sqrt (1 + α ^ 2 + α ^ 2 * β ^ 2 + β ^ 2)
-        = Real.sqrt (1 + α ^ 2) * Real.sqrt (1 + β ^ 2) := by
-      rw [show (1:ℝ) + α ^ 2 + α ^ 2 * β ^ 2 + β ^ 2 = (1 + α ^ 2) * (1 + β ^ 2) from by ring]
-      exact Real.sqrt_mul (by linarith [sq_nonneg α]) (1 + β ^ 2)
-    have h2m : Real.cos (Real.pi / 2 + Real.arctan α + Real.arctan β)
-        * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2)) = -(α + β) := by
-      have h2c : Real.cos (Real.pi / 2 + Real.arctan α + Real.arctan β)
-          = -((α + β) / Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))) := by
-        rw [Real.cos_add, Real.cos_add, Real.sin_add, Real.cos_pi_div_two,
-          Real.sin_pi_div_two, Real.sin_arctan, Real.cos_arctan, Real.sin_arctan,
-          Real.cos_arctan, hsqmul]
-        field_simp [hsqmul']
-        ring
-      have hdm : ((α + β) / Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2)))
-          * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2)) = (α + β) := by
-        field_simp [hsqne]
-      rw [h2c, neg_mul, hdm]
-    have hBDne : ((1:ℝ) + γ ^ 2) * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2)) ≠ 0 :=
-      mul_ne_zero hBpos.ne' hsqne
-    have heq : Real.cos (2 * Real.arctan γ)
-        * ((1 + γ ^ 2) * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2)))
-        = Real.cos (Real.pi / 2 + Real.arctan α + Real.arctan β)
-          * ((1 + γ ^ 2) * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))) := by
-      rw [show (Real.cos (2 * Real.arctan γ)
-          * ((1 + γ ^ 2) * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))))
-        = (Real.cos (2 * Real.arctan γ) * (1 + γ ^ 2))
-          * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2)) from by ring, h1m,
-        show (Real.cos (Real.pi / 2 + Real.arctan α + Real.arctan β)
-          * ((1 + γ ^ 2) * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))))
-        = (Real.cos (Real.pi / 2 + Real.arctan α + Real.arctan β)
-          * Real.sqrt ((1 + α ^ 2) * (1 + β ^ 2))) * (1 + γ ^ 2) from by ring, h2m,
-        hAD]
-      ring
-    exact mul_right_cancel₀ hBDne heq
+    rw [hcos1, hcos2, h1mγ, h1pγ, hαpβ, hsqrt_ab]
+    have h4bne : (4:ℝ) - b ≠ 0 := by linarith
+    have h4cne : (4:ℝ) - c ≠ 0 := by linarith
+    field_simp [hrne, hsne, h4bne, h4cne, hPpos.ne', hQpos.ne']
   have hθ1mem : 2 * Real.arctan γ ∈ Set.Icc 0 Real.pi :=
     ⟨by linarith [Real.arctan_pos.mpr hγpos],
       by linarith [Real.arctan_lt_pi_div_two γ]⟩
@@ -669,8 +447,7 @@ private theorem ea3_c1_deriv (x : ℝ) (hx : x ≠ 0) :
       (hA2.const_mul 2)) ?_
   have hM1 : (0:ℝ) < 1 + (1 - x / 2) ^ 2 := by linarith [sq_nonneg (1 - x / 2)]
   have hM2 : (0:ℝ) < 1 + ((4 - x) / x) ^ 2 := by linarith [sq_nonneg ((4 - x) / x)]
-  field_simp [hx, show (1:ℝ) + (1 - x / 2) ^ 2 ≠ 0 from ne_of_gt hM1,
-    show (1:ℝ) + ((4 - x) / x) ^ 2 ≠ 0 from ne_of_gt hM2]
+  field_simp [hx, ne_of_gt hM1, ne_of_gt hM2]
   ring
 
 /-- HOL `DERIVATIVE_WRT_C1_Euler_lemma` (euler_multivariate.hl:109).  For any
@@ -748,17 +525,14 @@ private theorem ea3_point_zero (b c : ℝ) (hb : 0 < b) (hc : 0 < c) (hb4 : b < 
     Real.sq_sqrt (mul_nonneg hb.le (by linarith))
   have hs2 : Real.sqrt (c * (4 - c)) ^ 2 = c * (4 - c) :=
     Real.sq_sqrt (mul_nonneg hc.le (by linarith))
-  set R : ℝ := Real.sqrt (b * (4 - b)) with hR_eq
-  set S : ℝ := Real.sqrt (c * (4 - c)) with hS_eq
-  have hSS' : S * S = c * (4 - c) := by rw [← pow_two]; exact hs2
-  have hRR' : R * R = b * (4 - b) := by rw [← pow_two]; exact hr2
+  set R : ℝ := Real.sqrt (b * (4 - b))
+  set S : ℝ := Real.sqrt (c * (4 - c))
   have hsqrtD : Real.sqrt (ea3_D b c (b + c - b * c / 2)) = R * S / 2 := by
     have hd0sq : ea3_D b c (b + c - b * c / 2) = (R * S / 2) ^ 2 := by
       rw [show (R * S / 2) ^ 2 = R ^ 2 * S ^ 2 / 4 from by ring, hr2, hs2]
       simp only [ea3_D]
       ring
-    rw [hd0sq, Real.sqrt_sq_eq_abs,
-      abs_of_nonneg (div_nonneg (mul_nonneg hr hsc) (by norm_num))]
+    rw [hd0sq, Real.sqrt_sq (div_nonneg (mul_nonneg hr hsc) (by norm_num))]
   have hL1a0 : -2 * (b + c - b * c / 2) + 2 * b + 2 * c - b * c = 0 := by ring
   have hL2a0 : -2 * b + 2 * c + 2 * (b + c - b * c / 2)
       - c * (b + c - b * c / 2) = c * (2 - b) * (4 - c) / 2 := by ring
@@ -766,18 +540,15 @@ private theorem ea3_point_zero (b c : ℝ) (hb : 0 < b) (hc : 0 < c) (hb4 : b < 
       - (b + c - b * c / 2) * b = b * (2 - c) * (4 - b) / 2 := by ring
   have hL4a0 : 8 - (b + c - b * c / 2) - b - c = (4 - b) * (4 - c) / 2 := by ring
   have hden : (2:ℝ) * (R * S / 2) = R * S := by ring
-  have hα : (c * (2 - b) * (4 - c) / 2) / (R * S)
-      = (2 - b) * S / (2 * R) := by
-    field_simp [hrne, hsne, hSS', hRR']
-    rw [hs2]
+  have hα : (c * (2 - b) * (4 - c) / 2) / (R * S) = (2 - b) * S / (2 * R) := by
+    field_simp [hrne, hsne]
+    rw [show S ^ 2 = c * (4 - c) from hs2]
     ring
-  have hβ : (b * (2 - c) * (4 - b) / 2) / (R * S)
-      = (2 - c) * R / (2 * S) := by
-    field_simp [hrne, hsne, hSS', hRR']
-    rw [hr2]
+  have hβ : (b * (2 - c) * (4 - b) / 2) / (R * S) = (2 - c) * R / (2 * S) := by
+    field_simp [hrne, hsne]
+    rw [show R ^ 2 = b * (4 - b) from hr2]
     ring
-  have hγ : ((4 - b) * (4 - c) / 2) / (R * S / 2)
-      = (4 - b) * (4 - c) / (R * S) := by
+  have hγ : ((4 - b) * (4 - c) / 2) / (R * S / 2) = (4 - b) * (4 - c) / (R * S) := by
     field_simp [hrne, hsne]
   have hident := ea3_point_value b c R S hb hc hb4 hc4 hr hsc hr2 hs2
   simp only [ea3_F]
