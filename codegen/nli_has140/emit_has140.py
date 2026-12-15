@@ -7,10 +7,10 @@ Features:
   `write_manifest`, `verify_manifest`, `check_git_policy`).
 - Emits zero-Mathlib batched `Cert<ijk>.lean` files (`import Kepler.Nli.Has140.Has140Core` ONLY),
   using `noncomputable def` for certificate trees.
-- **W0 RSS Chunking Rule**: any strip with `> max_chunk_main` (default `40`, strictly `<= 45`)
-  main leaves is recursively split into `<= max_chunk_main`-main-leaf subtree `by decide`
+- **W0 RSS Chunking Rule**: any strip with `> max_chunk_main` (default `8`, strictly `<= 45`)
+  main leaves is recursively split into `<= max_chunk_main`-main-leaf subtree `by decide +kernel`
   theorems (`chunk<tag><suf>_c<m>`) recombined via `checkTreeRec_node_eq` + `checkStripTree_of_rec`
-  in O(1) time, keeping every `Cert*.lean` at `<= 6.5 GB` Peak RSS and `<= 2,000` lines/file.
+  in O(1) time, keeping every `Cert*.lean` at `< 2.5 GiB` Peak RSS and `<= 2,000` lines/file.
 - Re-runs exact bit-identical 2^-96 PackedFuseSymK2 verification on our unified 184-node
   `mkMainDag3D` / 44-node `mkEulerDag3D` using the 4 formally-proved `Has140Core` LIT7
   constants (`litPi2`, `litSol0`, `litCLy`, `litOnePlusC1Pi`) and exact `Fraction` guillotine
@@ -414,7 +414,7 @@ def emit_debt_cert(
     out_path: Path,
     *,
     with_neg_controls: bool = False,
-    max_chunk_main: int = 40,
+    max_chunk_main: int = 8,
     results_cache: dict | None = None,
 ):
     assert 1 <= max_chunk_main <= 45, f"max_chunk_main must be <= 45, got {max_chunk_main}"
@@ -634,7 +634,7 @@ def main():
     ap.add_argument("--seeds-json", type=Path, default=DEFAULT_SEEDS_JSON, help="Compact seeds JSON (default codegen/nli_has140/seeds_all19.json)")
     ap.add_argument("--manifest", help="Optional manifest_has140.sha256 output path (for --all18)")
     ap.add_argument("--meta-json", help="Optional metadata JSON output path (for --all18)")
-    ap.add_argument("--max-chunk-main", type=int, default=40, help="Max main leaves per decide (<=45)")
+    ap.add_argument("--max-chunk-main", type=int, default=8, help="Max main leaves per decide (<=45)")
     ap.add_argument("--neg-controls", action="store_true")
     args = ap.parse_args()
 

@@ -32,6 +32,8 @@ OUT_DIR = ROOT / "lean/Kepler/Nli/TskCell3/Shards"
 MANIFEST_PATH = ROOT / "codegen/nli_tsk_cell3/manifest_tsk_cell3.sha256"
 GEN_NAME = "codegen/nli_tsk_cell3/emit_tsk_cell3.py"
 MAX_SHARD_LEAVES = 72
+MAX_DECIDE_LEAVES_QPADE = 5
+MAX_DECIDE_LEAVES_G4 = 8
 
 
 def f_of(pair: list[int]) -> F:
@@ -249,6 +251,7 @@ def emit_rest_family(
     ann = annotate_boxes(item["tree"], lo, hi)
     disp, shards = split_for_shards(ann, MAX_SHARD_LEAVES)
 
+    max_decide = MAX_DECIDE_LEAVES_QPADE if kind == "qpade" else MAX_DECIDE_LEAVES_G4
     emitted: list[str] = []
     shard_mods: list[str] = []
     for idx, sh in enumerate(shards):
@@ -256,31 +259,127 @@ def emit_rest_family(
         shard_mods.append(sh_mod)
         slo, shi = sh["box"]
         nleaves = count_leaves(sh)
-        lines = [
-            make_header(GEN_NAME, input_sha, f"{item['name']} shard {idx} ({nleaves} leaves)").rstrip(),
-            "import Kepler.Nli.TskCell3.WkgXllCore",
-            "",
-            "namespace Kepler.Nli.TskCell3.Shards",
-            "",
-            "open OxI",
-            "open Kepler.Nli.Engines.OxCompact (CBox6 vec6)",
-            "open Kepler.Nli.Engines.RestCompact (RestTree mkRestGamma4Nodes checkRestTreeFlat56)",
-            "open Kepler.Nli.TskCell3 (cfgXll mkQPadeCFNodes)",
-            "",
-            "set_option autoImplicit false",
-            "set_option maxRecDepth 200000",
-            "set_option maxHeartbeats 8000000",
-            "",
-            f"noncomputable def box_{sh_mod} : CBox6 :=",
-            f"  {box_lit(slo, shi)}",
-            f"noncomputable def tree_{sh_mod} : RestTree :=",
-            format_rest_tree(sh, kind, indent=2),
-            f"theorem ok_{sh_mod} : checkRestTreeFlat56 [{dag_expr}] [] {ords_s} .id box_{sh_mod} tree_{sh_mod} = true := by",
-            "  decide +kernel",
-            "",
-            "end Kepler.Nli.TskCell3.Shards",
-            "",
-        ]
+        if nleaves <= max_decide:
+            lines = [
+                make_header(GEN_NAME, input_sha, f"{item['name']} shard {idx} ({nleaves} leaves)").rstrip(),
+                "import Kepler.Nli.TskCell3.WkgXllCore",
+                "",
+                "namespace Kepler.Nli.TskCell3.Shards",
+                "",
+                "open OxI",
+                "open Kepler.Nli.Engines.OxCompact (CBox6 vec6)",
+                "open Kepler.Nli.Engines.RestCompact (RestTree mkRestGamma4Nodes checkRestTreeFlat56)",
+                "open Kepler.Nli.TskCell3 (cfgXll mkQPadeCFNodes)",
+                "",
+                "set_option autoImplicit false",
+                "set_option maxRecDepth 200000",
+                "set_option maxHeartbeats 8000000",
+                "",
+                f"noncomputable def box_{sh_mod} : CBox6 :=",
+                f"  {box_lit(slo, shi)}",
+                f"noncomputable def tree_{sh_mod} : RestTree :=",
+                format_rest_tree(sh, kind, indent=2),
+                f"theorem ok_{sh_mod} : checkRestTreeFlat56 [{dag_expr}] [] {ords_s} .id box_{sh_mod} tree_{sh_mod} = true := by",
+                "  decide +kernel",
+                "",
+                "end Kepler.Nli.TskCell3.Shards",
+                "",
+            ]
+        else:
+            sub_disp, sub_chunks = split_for_shards(sh, max_decide)
+            lines = [
+                make_header(
+                    GEN_NAME,
+                    input_sha,
+                    f"{item['name']} shard {idx} ({nleaves} leaves, {len(sub_chunks)} micro-batches <= {max_decide}L)",
+                ).rstrip(),
+                "import Kepler.Nli.TskCell3.WkgXllCore",
+                "",
+                "namespace Kepler.Nli.TskCell3.Shards",
+                "",
+                "open OxI",
+                "open Kepler.Nli.Engines.OxCompact (CBox6 vec6)",
+                "open Kepler.Nli.Engines.RestCompact (RestTree mkRestGamma4Nodes checkRestTreeFlat56",
+                "  checkRestTreeFlat56_bisect_eq checkRestTreeFlat56_monoPin_eq checkRestTreeFlat56_concaveSplit_eq)",
+                "open Kepler.Nli.TskCell3 (cfgXll mkQPadeCFNodes)",
+                "",
+                "set_option autoImplicit false",
+                "set_option maxRecDepth 200000",
+                "set_option maxHeartbeats 8000000",
+                "",
+            ]
+            for cidx, ch in enumerate(sub_chunks):
+                clo, chi = ch["box"]
+                c_tag = f"{sh_mod}_c{cidx:02d}"
+                lines.extend([
+                    f"noncomputable def box_{c_tag} : CBox6 :=",
+                    f"  {box_lit(clo, chi)}",
+                    f"noncomputable def tree_{c_tag} : RestTree :=",
+                    format_rest_tree(ch, kind, indent=2),
+                    f"private theorem ok_{c_tag} : checkRestTreeFlat56 [{dag_expr}] [] {ords_s} .id box_{c_tag} tree_{c_tag} = true := by",
+                    "  decide +kernel",
+                    "",
+                ])
+            sctr = [0]
+
+            def emit_sub_disp(n: dict) -> tuple[str, str, str]:
+                if n["k"] == "ref":
+                    c_tag = f"{sh_mod}_c{n['idx']:02d}"
+                    return f"box_{c_tag}", f"tree_{c_tag}", f"ok_{c_tag}"
+                cid = sctr[0]
+                sctr[0] += 1
+                b_nm = f"box_{sh_mod}_n{cid}"
+                t_nm = f"tree_{sh_mod}_n{cid}"
+                h_nm = f"ok_{sh_mod}_n{cid}"
+                nlo, nhi = n["box"]
+                lines.append(f"noncomputable def {b_nm} : CBox6 := {box_lit(nlo, nhi)}")
+                k = n["k"]
+                if k == "bisect":
+                    cut = f_of(n["cut"])
+                    bL, tL, hL = emit_sub_disp(n["l"])
+                    bR, tR, hR = emit_sub_disp(n["r"])
+                    lines.append(f"noncomputable def {t_nm} : RestTree := .bisect {n['d']} {qr_lit(cut)} {tL} {tR}")
+                    lines.append(
+                        f"private theorem {h_nm} : checkRestTreeFlat56 [{dag_expr}] [] {ords_s} .id {b_nm} {t_nm} = true :=\n"
+                        f"  checkRestTreeFlat56_bisect_eq {bL} {bR} (by decide +kernel) {hL} {hR}"
+                    )
+                    return b_nm, t_nm, h_nm
+                if k == "monoPin":
+                    tags, sqrts = step_tags_sqrts(kind, nlo, nhi)
+                    th = "true" if n["hi"] else "false"
+                    bC, tC, hC = emit_sub_disp(n["c"])
+                    lines.append(
+                        f"noncomputable def {t_nm} : RestTree := .monoPin {n['d']} {th} {tags} {sqrt_list_lit(sqrts)} {tC}"
+                    )
+                    lines.append(
+                        f"private theorem {h_nm} : checkRestTreeFlat56 [{dag_expr}] [] {ords_s} .id {b_nm} {t_nm} = true :=\n"
+                        f"  checkRestTreeFlat56_monoPin_eq {bC} (by decide +kernel) {hC}"
+                    )
+                    return b_nm, t_nm, h_nm
+                if k == "concaveSplit":
+                    tags, sqrts = step_tags_sqrts(kind, nlo, nhi)
+                    bL, tL, hL = emit_sub_disp(n["l"])
+                    bR, tR, hR = emit_sub_disp(n["r"])
+                    lines.append(
+                        f"noncomputable def {t_nm} : RestTree := .concaveSplit {n['d']} {tags} {sqrt_list_lit(sqrts)} {tL} {tR}"
+                    )
+                    lines.append(
+                        f"private theorem {h_nm} : checkRestTreeFlat56 [{dag_expr}] [] {ords_s} .id {b_nm} {t_nm} = true :=\n"
+                        f"  checkRestTreeFlat56_concaveSplit_eq {bL} {bR} (by decide +kernel) {hL} {hR}"
+                    )
+                    return b_nm, t_nm, h_nm
+                raise ValueError(f"Unknown sub_disp kind: {k}")
+
+            sb_top, st_top, sh_top = emit_sub_disp(sub_disp)
+            lines.extend([
+                f"noncomputable def box_{sh_mod} : CBox6 := {sb_top}",
+                f"noncomputable def tree_{sh_mod} : RestTree := {st_top}",
+                f"theorem ok_{sh_mod} : checkRestTreeFlat56 [{dag_expr}] [] {ords_s} .id box_{sh_mod} tree_{sh_mod} = true :=",
+                f"  {sh_top}",
+                "",
+                "end Kepler.Nli.TskCell3.Shards",
+                "",
+            ])
         rel = f"lean/Kepler/Nli/TskCell3/Shards/{sh_mod}.lean"
         write_lean_file(ROOT / rel, "\n".join(lines), forbid_heavy_imports=True)
         emitted.append(rel)

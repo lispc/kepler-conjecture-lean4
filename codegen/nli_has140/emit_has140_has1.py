@@ -3,7 +3,7 @@
 
 Reuses `codegen/nli_has140/emit_has140.py` and `codegen/lib/emit.py`:
 - Emits zero-Mathlib batched `Cert<tag>.lean` files (`import Kepler.Nli.Has140.Has140Core` ONLY),
-  using `noncomputable def` for certificate trees and W0 RSS chunking (`<= 40` main leaves/decide).
+  using `noncomputable def` for certificate trees and W0 RSS chunking (`<= 8` main leaves/decide).
 - Covers ALL 14 open `T11-has1` debts (`1_4_4`, `1_3_4`, `1_3_3`, `1_2_4`, `1_2_3`, `1_2_2`,
   `1_1_4`, `1_1_3`, `1_1_2`, `0_1_4`, `0_1_3`, `0_1_2`, `0_1_1`, `0_0_1`) in 1,448 total 3D leaves
   (1,393 main / 0 euler / 55 sym), plus the 29-leaf `2_2_2` (`T11Pilot755`) replacement cert.
@@ -169,7 +169,7 @@ def emit_debt_cert(
     out_path: Path,
     *,
     with_neg_controls: bool = False,
-    max_chunk_main: int = 40,
+    max_chunk_main: int = 8,
 ):
     assert 1 <= max_chunk_main <= 45
     tag = debt_key.replace("_", "")
@@ -427,7 +427,7 @@ def main():
     ap.add_argument("--out-dir", default=str(REPO_ROOT / "lean" / "Kepler" / "Nli" / "Has140"), help="Output directory for Cert*.lean")
     ap.add_argument("--manifest", help="Optional manifest_has140_has1.sha256 output path")
     ap.add_argument("--meta-json", help="Optional cert_meta_has1.json output path")
-    ap.add_argument("--max-chunk-main", type=int, default=40)
+    ap.add_argument("--max-chunk-main", type=int, default=8)
     ap.add_argument("--include-222", action="store_true", default=True)
     args = ap.parse_args()
 
