@@ -87,14 +87,15 @@ def format_matan_tree(node: dict, indent: int = 2) -> str:
 def emit_cell3_certs(seed_path: Path, input_sha: str) -> str:
     items = json.loads(seed_path.read_text(encoding="utf-8"))
     lines = [
-        make_header(GEN_NAME, input_sha, "Cell3 wt0sqrt8 (10L) + wt2A (27L) MatanCore certs").rstrip(),
+        make_header(GEN_NAME, input_sha, "Cell3 wt0sqrt8 (10L) + wt2A (27L) MatanCore certs (1-leaf micro-batched)").rstrip(),
         "import Kepler.Nli.TskCell3.Cell3Core",
         "",
         "namespace Kepler.Nli.TskCell3.Shards",
         "",
         "open OxI",
         "open Kepler.Nli.Engines.OxCompact (CBox6 vec6)",
-        "open Kepler.Nli.Tier1Diet.W64b5b (MatanTree checkMatanTree)",
+        "open Kepler.Nli.Engines.LpCompact (cbox_ext)",
+        "open Kepler.Nli.Tier1Diet.W64b5b (MatanTree checkMatanTree checkMatanTree_bisect_eq)",
         "open Kepler.Nli.TskCell3 (mkWt2ADivSqrtDeltaNodes)",
         "",
         "set_option autoImplicit false",
@@ -110,15 +111,49 @@ def emit_cell3_certs(seed_path: Path, input_sha: str) -> str:
         sym_pairs = "[(⟨4, by decide⟩, ⟨5, by decide⟩)]" if it["sym45"] else "[]"
         lo = [F(1), F(1), F(1)] + [f_of(p) for p in it["lo"]]
         hi = [F(1), F(1), F(1)] + [f_of(p) for p in it["hi"]]
+        dag_s = f"(mkWt2ADivSqrtDeltaNodes {m4} {m5} {sub016})"
         lines.append(f"noncomputable def box_{nm} : CBox6 :=")
         lines.append(f"  {box_lit(lo, hi)}")
         lines.append(f"noncomputable def tree_{nm} : MatanTree :=")
         lines.append(format_matan_tree(it["tree"], indent=2))
+
+        leaf_ctr = [0]
+
+        def emit_matan_rec(nd: dict, nlo: list[F], nhi: list[F]) -> str:
+            k = nd["k"]
+            if k in ("k2t", "symPrune"):
+                li = leaf_ctr[0]
+                leaf_ctr[0] += 1
+                leaf_tree = ".k2t" if k == "k2t" else f"(.symPrune {nd['a']} {nd['b']})"
+                lines.append(
+                    f"private theorem ok_{nm}_L{li:02d} : checkMatanTree {dag_s} "
+                    f"{sym_pairs} {box_lit(nlo, nhi)} {leaf_tree} = true := by"
+                )
+                lines.append("  decide +kernel")
+                return f"ok_{nm}_L{li:02d}"
+            if k == "bisect":
+                d = int(nd["dim"])
+                cut = f_of(nd["cut"])
+                loL, hiL = list(nlo), list(nhi)
+                hiL[d] = cut
+                loR, hiR = list(nlo), list(nhi)
+                loR[d] = cut
+                pL = emit_matan_rec(nd["l"], loL, hiL)
+                pR = emit_matan_rec(nd["r"], loR, hiR)
+                return (
+                    f"(checkMatanTree_bisect_eq (cur := {box_lit(nlo, nhi)}) "
+                    f"(dim := {d}) (cut := {qr_lit(cut)}) "
+                    f"{box_lit(loL, hiL)} {box_lit(loR, hiR)} "
+                    f"(by decide +kernel) {pL} {pR})"
+                )
+            raise ValueError(f"Unknown MatanTree kind: {k}")
+
+        proof_e = emit_matan_rec(it["tree"], lo, hi)
         lines.append(
-            f"theorem ok_{nm} : checkMatanTree (mkWt2ADivSqrtDeltaNodes {m4} {m5} {sub016}) "
-            f"{sym_pairs} box_{nm} tree_{nm} = true := by"
+            f"theorem ok_{nm} : checkMatanTree {dag_s} "
+            f"{sym_pairs} box_{nm} tree_{nm} = true :="
         )
-        lines.append("  decide +kernel")
+        lines.append(f"  {proof_e}")
         lines.append("")
     lines.append("end Kepler.Nli.TskCell3.Shards")
     lines.append("")

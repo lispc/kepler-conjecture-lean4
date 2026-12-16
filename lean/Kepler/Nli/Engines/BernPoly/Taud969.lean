@@ -75,8 +75,8 @@ def pD1_lit : Poly 4 :=
   [[[-60304025600, -41713984000]]],
   [[[-7839523328, -5422817920]]]]
 
-theorem pD_lit_eq : pTrim pD = pD_lit := by decide
-theorem pD1_lit_eq : pTrim pD1 = pD1_lit := by decide
+theorem pD_lit_eq : pTrim pD = pD_lit := by decide +kernel
+theorem pD1_lit_eq : pTrim pD1 = pD1_lit := by decide +kernel
 
 def pDP : Poly 4 := pMul (pConst 2) (pMul pD1_lit pY1)
 def pDPP : Poly 4 := pAdd (pMul (pConst (-8)) (pMul (pSq pY1) pX4)) (pMul (pConst 2) pD1_lit)
@@ -106,8 +106,8 @@ def pDPP_lit : Poly 4 :=
   [[[-361824153600, -250283904000]]],
   [[[-47037139968, -32536907520]]]]
 
-theorem pDP_lit_eq : pTrim pDP = pDP_lit := by decide
-theorem pDPP_lit_eq : pTrim pDPP = pDPP_lit := by decide
+theorem pDP_lit_eq : pTrim pDP = pDP_lit := by decide +kernel
+theorem pDPP_lit_eq : pTrim pDPP = pDPP_lit := by decide +kernel
 
 /-- `-400 * 200^11 * taudD2numX`. -/
 def pNegTD2 : Poly 4 :=
@@ -263,8 +263,7 @@ def pNegTD2_lit : Poly 4 :=
     [[138264066912801650378801152, 191282257447686458897858560, 66157648243773909709619200]]],
   [[[2903545405168834657954824192, 4016927406401415636855029760, 1389310613119252103902003200]]]]
 
-set_option maxHeartbeats 4000000 in
-theorem pNegTD2_lit_eq : pTrim pNegTD2 = pNegTD2_lit := by decide
+theorem pNegTD2_lit_eq : pTrim pNegTD2 = pNegTD2_lit := by decide +kernel
 
 /-- `200^6 * (deltaY - 15)`. -/
 def pDGt15_lit : Poly 4 :=
@@ -298,7 +297,7 @@ def pDGt15_lit : Poly 4 :=
   [[[-42396142157824, -29326599311360]]]]
 
 theorem pDGt15_lit_eq : pTrim (pSub pD_lit (pConst (15 * 64000000000000))) = pDGt15_lit := by
-  decide
+  decide +kernel
 
 /-! ## Shared evaluation lemmas -/
 
@@ -387,70 +386,706 @@ theorem mkCtx (y1 y2 y3 y4 : ℝ) :
     (simp only [pY1, pY2, pY3, pX4, evalPoly_pLin, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val]; push_cast; ring)
 
-/-! ## `mainEstimate_9692636487` (**8 leaves via flat `BernBox.checkBoxTree`!**) -/
+/-! ## `mainEstimate_9692636487` (**8 leaves via fast separable tensor-contraction Bernstein kernel!**) -/
 
-private def degs969 : List (Fin 4 → ℕ) := [![7, 7, 7, 4], ![4, 4, 4, 2]]
+private def elev1D (u : List ℤ) : List ℤ :=
+  List.zipWith (· + ·) (u ++ [0]) (0 :: u)
 
-private def tree969 : BernTree 4 :=
-  .split 3
-    (.split 3 (.leaf [(0, 1), (1, 26725959461124540)]) (.leaf [(0, 1), (1, 36007055923828378)]))
-    (.split 0
-      (.leaf [(0, 1), (1, 20491040374820788)])
-      (.split 1
-        (.leaf [(0, 1), (1, 333935222943348582)])
-        (.split 2
-          (.leaf [(0, 1), (1, 2671481783546788651)])
-          (.split 3
-            (.split 3 (.leaf [(0, 1), (1, 70405586697111506569)]) (.leaf [(0, 1), (1, 68279889745213710147)]))
-            (.leaf [(0, 1)])))))
+private def elev1DN : ℕ → List ℤ → List ℤ
+  | 0, u => u
+  | k + 1, u => elev1DN k (elev1D u)
 
-private theorem p969_degs_ok : allDegsOK [pNegTD2_lit, pDGt15_lit] degs969 = true := by decide
+private def mulAff1DGo (a : ℤ) (prev : ℤ) : List ℤ → List ℤ
+  | [] => [(a + 1) * prev]
+  | x :: xs => (a * x + (a + 1) * prev) :: mulAff1DGo a x xs
 
-private def ps969 : List (Poly 4) := [pNegTD2_lit, pDGt15_lit]
+private def mulAff1D (a : ℤ) : List ℤ → List ℤ
+  | [] => []
+  | x :: xs => (a * x) :: mulAff1DGo a x xs
 
-set_option maxHeartbeats 2000000 in
-private theorem p969_leaf1 :
-    allPos (ubBoxComb ps969 degs969 (Function.update (Function.update (unitBox 4) 3 (0, 2)) 3 (0, 4))
-      [(0, 1), (1, 26725959461124540)]) = true := by decide
-set_option maxHeartbeats 2000000 in
-private theorem p969_leaf2 :
-    allPos (ubBoxComb ps969 degs969 (Function.update (Function.update (unitBox 4) 3 (0, 2)) 3 (1, 4))
-      [(0, 1), (1, 36007055923828378)]) = true := by decide
-set_option maxHeartbeats 2000000 in
-private theorem p969_leaf3 :
-    allPos (ubBoxComb ps969 degs969 (Function.update (Function.update (unitBox 4) 3 (1, 2)) 0 (0, 2))
-      [(0, 1), (1, 20491040374820788)]) = true := by decide
-set_option maxHeartbeats 2000000 in
-private theorem p969_leaf4 :
-    allPos (ubBoxComb ps969 degs969
-      (Function.update (Function.update (Function.update (unitBox 4) 3 (1, 2)) 0 (1, 2)) 1 (0, 2))
-      [(0, 1), (1, 333935222943348582)]) = true := by decide
-set_option maxHeartbeats 2000000 in
-private theorem p969_leaf5 :
-    allPos (ubBoxComb ps969 degs969
-      (Function.update (Function.update (Function.update (Function.update (unitBox 4) 3 (1, 2)) 0 (1, 2)) 1 (1, 2)) 2 (0, 2))
-      [(0, 1), (1, 2671481783546788651)]) = true := by decide
-set_option maxHeartbeats 2000000 in
-private theorem p969_leaf6 :
-    allPos (ubBoxComb ps969 degs969
-      (Function.update (Function.update (Function.update (Function.update (Function.update (Function.update (unitBox 4) 3 (1, 2)) 0 (1, 2)) 1 (1, 2)) 2 (1, 2)) 3 (2, 4)) 3 (4, 8))
-      [(0, 1), (1, 70405586697111506569)]) = true := by decide
-set_option maxHeartbeats 2000000 in
-private theorem p969_leaf7 :
-    allPos (ubBoxComb ps969 degs969
-      (Function.update (Function.update (Function.update (Function.update (Function.update (Function.update (unitBox 4) 3 (1, 2)) 0 (1, 2)) 1 (1, 2)) 2 (1, 2)) 3 (2, 4)) 3 (5, 8))
-      [(0, 1), (1, 68279889745213710147)]) = true := by decide
-set_option maxHeartbeats 2000000 in
-private theorem p969_leaf8 :
-    allPos (ubBoxComb ps969 degs969
-      (Function.update (Function.update (Function.update (Function.update (Function.update (unitBox 4) 3 (1, 2)) 0 (1, 2)) 1 (1, 2)) 2 (1, 2)) 3 (3, 4))
-      [(0, 1)]) = true := by decide
+private def mulAff1DN (a : ℤ) : ℕ → List ℤ → List ℤ
+  | 0, u => u
+  | k + 1, u => mulAff1DN a k (mulAff1D a u)
 
-private theorem p969_box_ok :
-    checkBoxTree [pNegTD2_lit, pDGt15_lit] degs969 (unitBox 4) tree969 = true := by
-  change checkBoxTree ps969 degs969 (unitBox 4) tree969 = true
-  simp only [tree969, checkBoxTree, Bool.and_eq_true]
-  exact ⟨⟨p969_leaf1, p969_leaf2⟩, ⟨p969_leaf3, ⟨p969_leaf4, ⟨p969_leaf5, ⟨⟨p969_leaf6, p969_leaf7⟩, p969_leaf8⟩⟩⟩⟩⟩
+private def bernBasisRow (a m d i : ℕ) : List ℤ :=
+  elev1DN (d - i) (mulAff1DN (a : ℤ) i [((m : ℤ) ^ (d - i))])
+
+private def bernCols (a m d : ℕ) : List (List ℤ) :=
+  let rows := (List.range (d + 1)).map (bernBasisRow a m d)
+  (List.range (d + 1)).map (fun j => rows.map (fun r => r.getD j 0))
+
+private def listScaleAdd {α : Type} (sc : ℤ → α → α) (add : α → α → α) (c : ℤ) :
+    List α → List α → List α
+  | [], acc => acc
+  | xs, [] => xs.map (sc c)
+  | x :: xs, a :: acc => add (sc c x) a :: listScaleAdd sc add c xs acc
+
+private def pScaleInt : {n : ℕ} → ℤ → Poly n → Poly n
+  | 0, c, x => c * x
+  | n + 1, c, ps => ps.map (pScaleInt (n := n) c)
+
+private def pScaleAdd : {n : ℕ} → ℤ → Poly n → Poly n → Poly n
+  | 0, c, x, acc => c * x + acc
+  | n + 1, c, xs, acc => listScaleAdd (pScaleInt (n := n)) (pAdd (n := n)) c xs acc
+
+private def contractAxisGo {n : ℕ} : List (Poly n) → List ℤ → Poly n → Poly n
+  | [], _, acc => acc
+  | _, [], acc => acc
+  | p :: ps, c :: cs, acc =>
+    if c == 0 then contractAxisGo ps cs acc
+    else contractAxisGo ps cs (pScaleAdd (n := n) c p acc)
+
+private def contractAxis {n : ℕ} (ps : Poly (n + 1)) (col : List ℤ) : Poly n :=
+  contractAxisGo ps col (pZero (n := n))
+
+private def checkBernCols : {n : ℕ} → (Fin n → List (List ℤ)) → Poly n → Bool
+  | 0, _, c => decide (0 < c)
+  | n + 1, cols, p =>
+    (cols 0).all (fun col =>
+      checkBernCols (n := n) (fun i => cols i.succ) (contractAxis (n := n) p col))
+
+private def fin4 {α : Type} (a0 a1 a2 a3 : α) : Fin 4 → α
+  | ⟨0, _⟩ => a0
+  | ⟨1, _⟩ => a1
+  | ⟨2, _⟩ => a2
+  | ⟨3, _⟩ => a3
+
+private def bernCols4 (a0 m0 a1 m1 a2 m2 a3 m3 : ℕ) : Fin 4 → List (List ℤ) :=
+  fin4 (bernCols a0 m0 7) (bernCols a1 m1 7) (bernCols a2 m2 7) (bernCols a3 m3 4)
+
+private def degs4 : Fin 4 → ℕ := fin4 7 7 7 4
+
+private theorem elev1D_length (u : List ℤ) : (elev1D u).length = u.length + 1 := by
+  simp [elev1D]
+
+private theorem elev1DN_length (k : ℕ) (u : List ℤ) : (elev1DN k u).length = u.length + k := by
+  induction k generalizing u with
+  | zero => simp [elev1DN]
+  | succ k ih => simp [elev1DN, ih, elev1D_length]; omega
+
+private theorem mulAff1DGo_length (a prev : ℤ) (xs : List ℤ) :
+    (mulAff1DGo a prev xs).length = xs.length + 1 := by
+  induction xs generalizing prev with
+  | nil => rfl
+  | cons x xs ih => simp [mulAff1DGo, ih]
+
+private theorem mulAff1D_length (a : ℤ) (u : List ℤ) (hne : u ≠ []) :
+    (mulAff1D a u).length = u.length + 1 := by
+  cases u with
+  | nil => exact absurd rfl hne
+  | cons x xs => simp [mulAff1D, mulAff1DGo_length]
+
+private theorem mulAff1DN_length (a : ℤ) (k : ℕ) (u : List ℤ) (hne : u ≠ []) :
+    (mulAff1DN a k u).length = u.length + k := by
+  induction k generalizing u with
+  | zero => simp [mulAff1DN]
+  | succ k ih =>
+    have hne' : mulAff1D a u ≠ [] := by
+      cases u with
+      | nil => exact absurd rfl hne
+      | cons x xs => simp [mulAff1D]
+    simp only [mulAff1DN, ih _ hne', mulAff1D_length a u hne]
+    omega
+
+private theorem bernBasisRow_length (a m d i : ℕ) (hi : i ≤ d) :
+    (bernBasisRow a m d i).length = d + 1 := by
+  unfold bernBasisRow
+  rw [elev1DN_length, mulAff1DN_length _ _ _ (List.cons_ne_nil _ _)]
+  simp only [List.length_singleton]
+  omega
+
+private theorem evalListUB_elev1D (s : ℝ) (u : List ℤ) :
+    evalListUB (fun c : ℤ => (c : ℝ)) s (elev1D u) = evalListUB (fun c : ℤ => (c : ℝ)) s u := by
+  have hzip : ∀ (x y : List ℤ), x.length = y.length →
+      evalListUB (fun c : ℤ => (c : ℝ)) s (List.zipWith (· + ·) x y) =
+        evalListUB (fun c : ℤ => (c : ℝ)) s x + evalListUB (fun c : ℤ => (c : ℝ)) s y := by
+    intro x
+    induction x with
+    | nil => intro y hy; cases y <;> simp_all [evalListUB]
+    | cons x0 xs ih =>
+      intro y hy
+      cases y with
+      | nil => simp at hy
+      | cons y0 ys =>
+        simp only [List.length_cons, Nat.succ.injEq] at hy
+        simp only [List.zipWith_cons_cons, evalListUB, List.length_zipWith, hy, Nat.min_self,
+          Int.cast_add, ih ys hy]
+        ring
+  have hsnoc : ∀ (v : List ℤ),
+      evalListUB (fun c : ℤ => (c : ℝ)) s (v ++ [0]) =
+        (1 - s) * evalListUB (fun c : ℤ => (c : ℝ)) s v := by
+    intro v
+    induction v with
+    | nil => simp [evalListUB]
+    | cons v0 vs ih => simp [List.cons_append, evalListUB, ih, pow_succ]; ring
+  unfold elev1D
+  rw [hzip _ _ (by simp), hsnoc]
+  simp only [evalListUB, Int.cast_zero, zero_mul, zero_add]
+  ring
+
+private theorem evalListUB_elev1DN (s : ℝ) (k : ℕ) (u : List ℤ) :
+    evalListUB (fun c : ℤ => (c : ℝ)) s (elev1DN k u) =
+      evalListUB (fun c : ℤ => (c : ℝ)) s u := by
+  induction k generalizing u with
+  | zero => rfl
+  | succ k ih => simp only [elev1DN, ih, evalListUB_elev1D]
+
+private theorem evalListUB_mulAff1DGo (a : ℤ) (s : ℝ) (prev : ℤ) (xs : List ℤ) :
+    evalListUB (fun c : ℤ => (c : ℝ)) s (mulAff1DGo a prev xs) =
+      ((a : ℝ) + 1) * (prev : ℝ) * (1 - s) ^ xs.length +
+        ((a : ℝ) + s) * evalListUB (fun c : ℤ => (c : ℝ)) s xs := by
+  induction xs generalizing prev with
+  | nil => simp [mulAff1DGo, evalListUB]
+  | cons x xs ih =>
+    simp only [mulAff1DGo, evalListUB, mulAff1DGo_length, Int.cast_add, Int.cast_mul, Int.cast_one,
+      ih, List.length_cons, pow_succ]
+    ring
+
+private theorem evalListUB_mulAff1D (a : ℤ) (s : ℝ) (u : List ℤ) :
+    evalListUB (fun c : ℤ => (c : ℝ)) s (mulAff1D a u) =
+      ((a : ℝ) + s) * evalListUB (fun c : ℤ => (c : ℝ)) s u := by
+  cases u with
+  | nil => simp [mulAff1D, evalListUB]
+  | cons x xs =>
+    simp only [mulAff1D, evalListUB, mulAff1DGo_length, Int.cast_mul,
+      evalListUB_mulAff1DGo, pow_succ]
+    ring
+
+private theorem evalListUB_mulAff1DN (a : ℤ) (s : ℝ) (k : ℕ) (u : List ℤ) :
+    evalListUB (fun c : ℤ => (c : ℝ)) s (mulAff1DN a k u) =
+      ((a : ℝ) + s) ^ k * evalListUB (fun c : ℤ => (c : ℝ)) s u := by
+  induction k generalizing u with
+  | zero => simp [mulAff1DN]
+  | succ k ih => simp only [mulAff1DN, ih, evalListUB_mulAff1D, pow_succ]; ring
+
+private theorem evalListUB_bernBasisRow (a m d i : ℕ) (s : ℝ) :
+    evalListUB (fun c : ℤ => (c : ℝ)) s (bernBasisRow a m d i) =
+      (m : ℝ) ^ (d - i) * ((a : ℝ) + s) ^ i := by
+  unfold bernBasisRow
+  rw [evalListUB_elev1DN, evalListUB_mulAff1DN]
+  simp [evalListUB]
+  ring
+
+private theorem evalListUB_eq_sum (s : ℝ) :
+    ∀ (d : ℕ) (r : List ℤ), r.length = d + 1 →
+      evalListUB (fun c : ℤ => (c : ℝ)) s r =
+        ∑ j ∈ Finset.range (d + 1), (r.getD j 0 : ℝ) * (1 - s) ^ (d - j) * s ^ j
+  | 0, r, hr => by
+    cases r with
+    | nil => simp at hr
+    | cons c rs =>
+      cases rs with
+      | nil => simp [evalListUB]
+      | cons _ _ => simp at hr
+  | d + 1, r, hr => by
+    cases r with
+    | nil => simp at hr
+    | cons c rs =>
+      simp only [List.length_cons, Nat.succ.injEq] at hr
+      rw [evalListUB, hr, evalListUB_eq_sum s d rs hr, Finset.mul_sum]
+      conv_rhs => rw [Finset.sum_range_succ']
+      simp only [List.getD_cons_zero, List.getD_cons_succ, Nat.sub_zero, pow_zero, mul_one]
+      rw [add_comm]
+      congr 1
+      refine Finset.sum_congr rfl fun j _ => ?_
+      have hsub : d + 1 - (j + 1) = d - j := by omega
+      rw [hsub, pow_succ]
+      ring
+
+private theorem evalPoly_pScaleInt {n : ℕ} (c : ℤ) (p : Poly n) (x : Fin n → ℝ) :
+    evalPoly (pScaleInt c p) x = (c : ℝ) * evalPoly p x := by
+  induction n with
+  | zero => simp [pScaleInt, evalPoly]
+  | succ m ih =>
+    change evalListPoly (fun q => evalPoly q (fun i => x i.succ)) (x 0) (p.map (pScaleInt (n := m) c)) =
+      (c : ℝ) * evalListPoly (fun q => evalPoly q (fun i => x i.succ)) (x 0) p
+    induction p with
+    | nil => simp [evalListPoly]
+    | cons p0 ps ihp => simp only [List.map_cons, evalListPoly, ih, ihp]; ring
+
+private theorem evalPoly_pScaleAdd {n : ℕ} (c : ℤ) (p acc : Poly n) (x : Fin n → ℝ) :
+    evalPoly (pScaleAdd c p acc) x = (c : ℝ) * evalPoly p x + evalPoly acc x := by
+  cases n with
+  | zero => simp [pScaleAdd, evalPoly]
+  | succ m =>
+    change evalListPoly (fun q => evalPoly q (fun i => x i.succ)) (x 0)
+        (listScaleAdd (pScaleInt (n := m)) (pAdd (n := m)) c p acc) =
+      (c : ℝ) * evalListPoly (fun q => evalPoly q (fun i => x i.succ)) (x 0) p +
+        evalListPoly (fun q => evalPoly q (fun i => x i.succ)) (x 0) acc
+    induction p generalizing acc with
+    | nil => simp [listScaleAdd, evalListPoly]
+    | cons p0 ps ihp =>
+      cases acc with
+      | nil =>
+        have hmap : ∀ (l : List (Poly m)),
+            evalListPoly (fun q => evalPoly q (fun i => x i.succ)) (x 0)
+              (l.map (pScaleInt (n := m) c)) =
+              (c : ℝ) * evalListPoly (fun q => evalPoly q (fun i => x i.succ)) (x 0) l := by
+          intro l
+          induction l with
+          | nil => simp [evalListPoly]
+          | cons q qs ihq => simp only [List.map_cons, evalListPoly, evalPoly_pScaleInt, ihq]; ring
+        simp only [listScaleAdd, evalListPoly, List.map_cons, evalPoly_pScaleInt, hmap]
+        ring
+      | cons a0 as =>
+        simp only [listScaleAdd, evalListPoly, evalPoly_add, evalPoly_pScaleInt, ihp as]
+        ring
+
+private theorem evalPoly_contractAxisGo {n : ℕ} (x : Fin n → ℝ) :
+    ∀ (ps : List (Poly n)) (col : List ℤ) (acc : Poly n), ps.length ≤ col.length →
+      evalPoly (contractAxisGo ps col acc) x =
+        evalPoly acc x + ∑ i ∈ Finset.range ps.length,
+          (col.getD i 0 : ℝ) * evalPoly (ps.getD i (pZero (n := n))) x
+  | [], _, acc, _ => by simp [contractAxisGo]
+  | _ :: _, [], _, hlen => by simp at hlen
+  | p :: ps, c :: cs, acc, hlen => by
+    simp only [List.length_cons] at hlen
+    have hlen' : ps.length ≤ cs.length := by omega
+    rw [contractAxisGo]
+    split_ifs with hc
+    · have hc0 : c = 0 := beq_iff_eq.mp hc
+      subst hc0
+      rw [evalPoly_contractAxisGo x ps cs acc hlen', List.length_cons, Finset.sum_range_succ']
+      simp only [List.getD_cons_zero, List.getD_cons_succ, Int.cast_zero, zero_mul, add_zero]
+    · rw [evalPoly_contractAxisGo x ps cs (pScaleAdd c p acc) hlen', evalPoly_pScaleAdd,
+        List.length_cons, Finset.sum_range_succ']
+      simp only [List.getD_cons_zero, List.getD_cons_succ]
+      ring
+
+private theorem evalPoly_contractAxis {n : ℕ} (ps : Poly (n + 1)) (col : List ℤ) (x : Fin n → ℝ)
+    (hlen : ps.length ≤ col.length) :
+    evalPoly (contractAxis ps col) x =
+      ∑ i ∈ Finset.range ps.length,
+        (col.getD i 0 : ℝ) * evalPoly (ps.getD i (pZero (n := n))) x := by
+  unfold contractAxis
+  rw [evalPoly_contractAxisGo x ps col (pZero (n := n)) hlen, evalPoly_zero, zero_add]
+
+private theorem evalListPoly_eq_sum {α : Type} (ev : α → ℝ) (z : α) (t : ℝ) (ps : List α) :
+    evalListPoly ev t ps = ∑ i ∈ Finset.range ps.length, t ^ i * ev (ps.getD i z) := by
+  induction ps with
+  | nil => simp [evalListPoly]
+  | cons p ps ih =>
+    rw [evalListPoly, ih, List.length_cons, Finset.sum_range_succ', Finset.mul_sum]
+    simp only [List.getD_cons_zero, List.getD_cons_succ, pow_zero, one_mul]
+    rw [add_comm]
+    congr 1
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [pow_succ]; ring
+
+private theorem contractAxis_pDegsOK {n : ℕ} (degs : Fin n → ℕ) (ps : Poly (n + 1))
+    (col : List ℤ) (h : ps.all (pDegsOK degs) = true) :
+    pDegsOK degs (contractAxis ps col) = true := by
+  have hzero : pDegsOK degs (pZero (n := n)) = true := by
+    cases n with
+    | zero => rfl
+    | succ m => simp [pZero, pDegsOK]
+  have hscale : ∀ (k : ℕ) (d : Fin k → ℕ) (c : ℤ) (q : Poly k),
+      pDegsOK d q = true → pDegsOK d (pScaleInt c q) = true := by
+    intro k
+    induction k with
+    | zero => intro _ _ _ _; rfl
+    | succ m ih =>
+      intro d c q hq
+      simp only [pScaleInt, pDegsOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true,
+        List.length_map, List.mem_map] at hq ⊢
+      exact ⟨hq.1, fun a ⟨b, hb, hba⟩ => hba ▸ ih _ c b (hq.2 b hb)⟩
+  have hadd : ∀ (k : ℕ) (d : Fin k → ℕ) (u v : Poly k),
+      pDegsOK d u = true → pDegsOK d v = true → pDegsOK d (pAdd u v) = true := by
+    intro k
+    induction k with
+    | zero => intro _ _ _ _ _; rfl
+    | succ m ih =>
+      intro d u v hu hv
+      simp only [pAdd, pDegsOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hu hv ⊢
+      have hlist : ∀ (a b : List (Poly m)),
+          a.length - 1 ≤ d 0 → b.length - 1 ≤ d 0 →
+          (∀ x ∈ a, pDegsOK (fun i => d i.succ) x = true) →
+          (∀ y ∈ b, pDegsOK (fun i => d i.succ) y = true) →
+          (listAdd pAdd a b).length - 1 ≤ d 0 ∧
+            ∀ z ∈ listAdd pAdd a b, pDegsOK (fun i => d i.succ) z = true := by
+        intro a
+        induction a with
+        | nil => intro b _ hb _ hbm; exact ⟨hb, hbm⟩
+        | cons a0 as iha =>
+          intro b ha hb ham hbm
+          cases b with
+          | nil => exact ⟨ha, ham⟩
+          | cons b0 bs =>
+            simp only [listAdd]
+            have hlen : ∀ (l1 l2 : List (Poly m)), (listAdd pAdd l1 l2).length = max l1.length l2.length := by
+              intro l1; induction l1 with
+              | nil => intro l2; simp [listAdd]
+              | cons _ l1s ih1 => intro l2; cases l2 with
+                | nil => simp [listAdd]
+                | cons _ l2s => simp [listAdd, ih1]
+            refine ⟨by rw [List.length_cons, hlen]; simp only [List.length_cons] at ha hb; omega, ?_⟩
+            intro z hz
+            simp only [List.mem_cons] at hz
+            rcases hz with rfl | hz
+            · exact ih _ a0 b0 (ham a0 (List.mem_cons_self ..)) (hbm b0 (List.mem_cons_self ..))
+            · exact (iha bs (by simp at ha; omega) (by simp at hb; omega)
+                (fun x hx => ham x (List.mem_cons_of_mem _ hx))
+                (fun y hy => hbm y (List.mem_cons_of_mem _ hy))).2 z hz
+      have hres := hlist u v hu.1 hv.1 hu.2 hv.2
+      exact ⟨decide_eq_true hres.1, hres.2⟩
+  have hsadd : ∀ (c : ℤ) (q acc : Poly n),
+      pDegsOK degs q = true → pDegsOK degs acc = true →
+        pDegsOK degs (pScaleAdd c q acc) = true := by
+    intro c q acc hq hacc
+    cases n with
+    | zero => rfl
+    | succ m =>
+      simp only [pScaleAdd, pDegsOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hq hacc ⊢
+      have hl : ∀ (a b : List (Poly m)),
+          a.length - 1 ≤ degs 0 → b.length - 1 ≤ degs 0 →
+          (∀ x ∈ a, pDegsOK (fun i => degs i.succ) x = true) →
+          (∀ y ∈ b, pDegsOK (fun i => degs i.succ) y = true) →
+          (listScaleAdd (pScaleInt (n := m)) (pAdd (n := m)) c a b).length - 1 ≤ degs 0 ∧
+            ∀ z ∈ listScaleAdd (pScaleInt (n := m)) (pAdd (n := m)) c a b,
+              pDegsOK (fun i => degs i.succ) z = true := by
+        intro a
+        induction a with
+        | nil => intro b _ hb _ hbm; exact ⟨hb, hbm⟩
+        | cons a0 as iha =>
+          intro b ha hb ham hbm
+          cases b with
+          | nil =>
+            simp only [listScaleAdd, List.length_map, List.mem_map]
+            exact ⟨ha, fun z ⟨x, hx, hxz⟩ => hxz ▸ hscale m _ c x (ham x hx)⟩
+          | cons b0 bs =>
+            have hlen : ∀ (l1 l2 : List (Poly m)),
+                (listScaleAdd (pScaleInt (n := m)) (pAdd (n := m)) c l1 l2).length = max l1.length l2.length := by
+              intro l1; induction l1 with
+              | nil => intro l2; simp [listScaleAdd]
+              | cons _ l1s ih1 => intro l2; cases l2 with
+                | nil => simp [listScaleAdd]
+                | cons _ l2s => simp [listScaleAdd, ih1]
+            simp only [listScaleAdd]
+            refine ⟨by rw [List.length_cons, hlen]; simp only [List.length_cons] at ha hb; omega, ?_⟩
+            intro z hz
+            simp only [List.mem_cons] at hz
+            rcases hz with rfl | hz
+            · exact hadd m _ _ _ (hscale m _ c a0 (ham a0 (List.mem_cons_self ..)))
+                (hbm b0 (List.mem_cons_self ..))
+            · exact (iha bs (by simp at ha; omega) (by simp at hb; omega)
+                (fun x hx => ham x (List.mem_cons_of_mem _ hx))
+                (fun y hy => hbm y (List.mem_cons_of_mem _ hy))).2 z hz
+      have hres := hl q acc hq.1 hacc.1 hq.2 hacc.2
+      exact ⟨decide_eq_true hres.1, hres.2⟩
+  have hgo : ∀ (l : List (Poly n)) (cs : List ℤ) (acc : Poly n),
+      l.all (pDegsOK degs) = true → pDegsOK degs acc = true →
+      pDegsOK degs (contractAxisGo l cs acc) = true := by
+    intro l
+    induction l with
+    | nil => intro _ acc _ hacc; exact hacc
+    | cons q qs ih =>
+      intro cs acc hq hacc
+      cases cs with
+      | nil => exact hacc
+      | cons c cs' =>
+        simp only [List.all_cons, Bool.and_eq_true] at hq
+        rw [contractAxisGo]
+        split_ifs
+        · exact ih cs' acc hq.2 hacc
+        · exact ih cs' (pScaleAdd c q acc) hq.2 (hsadd c q acc hq.1 hacc)
+  exact hgo ps col (pZero (n := n)) h hzero
+
+private theorem checkBernCols_sound :
+    ∀ {n : ℕ} (box : Fin n → ℕ × ℕ) (degs : Fin n → ℕ) (p : Poly n),
+      pDegsOK degs p = true →
+      (∀ i, (box i).2 ≠ 0) →
+      checkBernCols (fun i => bernCols (box i).1 (box i).2 (degs i)) p = true →
+      ∀ (x : Fin n → ℝ),
+        (∀ i, ((box i).1 : ℝ) / (box i).2 ≤ x i ∧ x i ≤ ((box i).1 + 1 : ℝ) / (box i).2) →
+        0 < evalPoly p x
+  | 0, _, _, c, _, _, hchk, _, _ => by
+    simp only [checkBernCols, decide_eq_true_eq] at hchk
+    simp only [evalPoly]
+    exact Int.cast_pos.mpr hchk
+  | n + 1, box, degs, ps, hdeg, hm, hchk, x, hx => by
+    simp only [pDegsOK, Bool.and_eq_true, decide_eq_true_eq] at hdeg
+    simp only [checkBernCols, List.all_eq_true] at hchk
+    set a0 := (box 0).1
+    set m0 := (box 0).2
+    set d0 := degs 0
+    have hm0 : m0 ≠ 0 := hm 0
+    have hm0R : (0 : ℝ) < (m0 : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hm0)
+    set s0 : ℝ := (m0 : ℝ) * x 0 - (a0 : ℝ)
+    have hs0_lo : 0 ≤ s0 := by
+      have h1 := (div_le_iff₀ hm0R).mp (hx 0).1
+      dsimp [s0]; linarith
+    have hs0_hi : s0 ≤ 1 := by
+      have h2 := (le_div_iff₀ hm0R).mp (hx 0).2
+      dsimp [s0]; linarith
+    have hx0_eq : x 0 = ((a0 : ℝ) + s0) / (m0 : ℝ) := by
+      have hm0ne : (m0 : ℝ) ≠ 0 := ne_of_gt hm0R
+      dsimp [s0]; field_simp [hm0ne]; ring
+    have hps_le : ps.length ≤ d0 + 1 := by omega
+    -- Each slice j ∈ 0..d0 gives a strictly positive contracted polynomial at x.succ
+    have hcol_pos : ∀ j < d0 + 1,
+        0 < evalPoly (contractAxis ps ((bernCols a0 m0 d0).getD j [])) (fun i => x i.succ) := by
+      intro j hj
+      have hj_mem : (bernCols a0 m0 d0).getD j [] ∈ bernCols a0 m0 d0 := by
+        have hlen : (bernCols a0 m0 d0).length = d0 + 1 := by simp [bernCols]
+        have hj' : j < (bernCols a0 m0 d0).length := hlen ▸ hj
+        rw [List.getD_eq_getElem _ _ hj']
+        exact List.getElem_mem hj'
+      have hsub := hchk _ hj_mem
+      exact checkBernCols_sound (fun i => box i.succ) (fun i => degs i.succ)
+        (contractAxis ps ((bernCols a0 m0 d0).getD j []))
+        (contractAxis_pDegsOK _ ps _ hdeg.2) (fun i => hm i.succ) hsub
+        (fun i => x i.succ) (fun i => hx i.succ)
+    -- Express m0^d0 * evalPoly ps x as the Bernstein linear combination of the slices
+    have hcol_len : ∀ j < d0 + 1, ((bernCols a0 m0 d0).getD j []).length = d0 + 1 := by
+      intro j hj
+      have hlen : (bernCols a0 m0 d0).length = d0 + 1 := by simp [bernCols]
+      rw [List.getD_eq_getElem _ _ (hlen ▸ hj)]
+      simp [bernCols]
+    have hcol_entry : ∀ j < d0 + 1, ∀ i < d0 + 1,
+        ((bernCols a0 m0 d0).getD j []).getD i 0 = (bernBasisRow a0 m0 d0 i).getD j 0 := by
+      intro j hj i hi
+      have h1 : (bernCols a0 m0 d0).getD j [] =
+          ((List.range (d0 + 1)).map (bernBasisRow a0 m0 d0)).map (fun r => r.getD j 0) := by
+        rw [List.getD_eq_getElem _ _ (by simp [bernCols, hj])]
+        simp [bernCols]
+      rw [h1, List.getD_eq_getElem _ _ (by simp [hi])]
+      simp
+    have hcomb : (m0 : ℝ) ^ d0 * evalPoly ps x =
+        ∑ j ∈ Finset.range (d0 + 1),
+          (1 - s0) ^ (d0 - j) * s0 ^ j *
+            evalPoly (contractAxis ps ((bernCols a0 m0 d0).getD j [])) (fun i => x i.succ) := by
+      simp only [evalPoly]
+      rw [evalListPoly_eq_sum _ (pZero (n := n)), Finset.mul_sum]
+      have hstep1 :
+          ∑ i ∈ Finset.range ps.length, (m0 : ℝ) ^ d0 * (x 0 ^ i * evalPoly (ps.getD i (pZero (n := n))) (fun k => x k.succ)) =
+          ∑ i ∈ Finset.range ps.length,
+            (∑ j ∈ Finset.range (d0 + 1),
+              ((bernBasisRow a0 m0 d0 i).getD j 0 : ℝ) * (1 - s0) ^ (d0 - j) * s0 ^ j) *
+            evalPoly (ps.getD i (pZero (n := n))) (fun k => x k.succ) := by
+        refine Finset.sum_congr rfl fun i hi => ?_
+        have hid : i ≤ d0 := by simp only [Finset.mem_range] at hi; omega
+        rw [← evalListUB_eq_sum s0 d0 _ (bernBasisRow_length a0 m0 d0 i hid),
+          evalListUB_bernBasisRow, hx0_eq, div_pow]
+        have hm0ne : (m0 : ℝ) ≠ 0 := ne_of_gt hm0R
+        have hpow : (m0 : ℝ) ^ d0 = (m0 : ℝ) ^ (d0 - i) * (m0 : ℝ) ^ i := by
+          rw [← pow_add, Nat.sub_add_cancel hid]
+        rw [hpow]
+        field_simp [hm0ne]
+      rw [hstep1]
+      simp_rw [Finset.sum_mul]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun j hj => ?_
+      have hj' : j < d0 + 1 := Finset.mem_range.mp hj
+      rw [evalPoly_contractAxis ps _ _ (by rw [hcol_len j hj']; exact hps_le), Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i hi => ?_
+      have hi' : i < d0 + 1 := by simp only [Finset.mem_range] at hi; omega
+      rw [hcol_entry j hj' i hi']
+      ring
+    -- Every term in the sum is ≥ 0, and at least one (j = 0 if s0 = 0, j = d0 if s0 > 0) is > 0
+    have hsum_pos :
+        0 < ∑ j ∈ Finset.range (d0 + 1),
+          (1 - s0) ^ (d0 - j) * s0 ^ j *
+            evalPoly (contractAxis ps ((bernCols a0 m0 d0).getD j [])) (fun i => x i.succ) := by
+      refine Finset.sum_pos' (fun j hj => ?_) ?_
+      · have hj' : j < d0 + 1 := Finset.mem_range.mp hj
+        exact mul_nonneg (mul_nonneg (pow_nonneg (by linarith) _) (pow_nonneg hs0_lo _))
+          (hcol_pos j hj').le
+      · rcases eq_or_lt_of_le hs0_lo with hs0_eq | hs0_gt
+        · refine ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ d0), ?_⟩
+          rw [← hs0_eq]
+          simp only [sub_zero, one_pow, pow_zero, mul_one, one_mul]
+          exact hcol_pos 0 (Nat.zero_lt_succ d0)
+        · refine ⟨d0, Finset.mem_range.mpr (Nat.lt_succ_self d0), ?_⟩
+          simp only [Nat.sub_self, pow_zero, one_mul]
+          exact mul_pos (pow_pos hs0_gt d0) (hcol_pos d0 (Nat.lt_succ_self d0))
+    rw [← hcomb] at hsum_pos
+    exact pos_of_mul_pos_right hsum_pos (pow_nonneg hm0R.le d0)
+
+private def mkCombPoly (s0 s1 : ℕ) : Poly 4 :=
+  if s1 == 0 then pNegTD2_lit else pAdd (pScale s0 pNegTD2_lit) (pScale s1 pDGt15_lit)
+
+private def checkSlice4 (a0 m0 a1 m1 a2 m2 a3 m3 : ℕ) (s0 s1 lo hi : ℕ) : Bool :=
+  let p := mkCombPoly s0 s1
+  let cols0 := ((bernCols a0 m0 7).drop lo).take (hi - lo)
+  let rest : Fin 3 → List (List ℤ) := fun i =>
+    match i with
+    | ⟨0, _⟩ => bernCols a1 m1 7
+    | ⟨1, _⟩ => bernCols a2 m2 7
+    | ⟨2, _⟩ => bernCols a3 m3 4
+  cols0.all (fun col => checkBernCols (n := 3) rest (contractAxis (n := 3) p col))
+
+private theorem checkBernCols4_of_halves (a0 m0 a1 m1 a2 m2 a3 m3 s0 s1 : ℕ)
+    (hsplit : bernCols a0 m0 7 =
+      ((bernCols a0 m0 7).drop 0).take 4 ++ ((bernCols a0 m0 7).drop 4).take 4)
+    (h1 : checkSlice4 a0 m0 a1 m1 a2 m2 a3 m3 s0 s1 0 4 = true)
+    (h2 : checkSlice4 a0 m0 a1 m1 a2 m2 a3 m3 s0 s1 4 8 = true) :
+    checkBernCols (bernCols4 a0 m0 a1 m1 a2 m2 a3 m3) (mkCombPoly s0 s1) = true := by
+  unfold checkBernCols bernCols4 fin4
+  change (bernCols a0 m0 7).all _ = true
+  rw [hsplit, List.all_append, Bool.and_eq_true]
+  exact ⟨h1, h2⟩
+
+private theorem bernCols_split_01 :
+    bernCols 0 1 7 = ((bernCols 0 1 7).drop 0).take 4 ++ ((bernCols 0 1 7).drop 4).take 4 := by
+  decide +kernel
+private theorem bernCols_split_02 :
+    bernCols 0 2 7 = ((bernCols 0 2 7).drop 0).take 4 ++ ((bernCols 0 2 7).drop 4).take 4 := by
+  decide +kernel
+private theorem bernCols_split_12 :
+    bernCols 1 2 7 = ((bernCols 1 2 7).drop 0).take 4 ++ ((bernCols 1 2 7).drop 4).take 4 := by
+  decide +kernel
+
+private theorem pNegTD2_degs : pDegsOK degs4 pNegTD2_lit = true := by decide +kernel
+private theorem pDGt15_degs : pDegsOK degs4 pDGt15_lit = true := by decide +kernel
+
+private theorem mkCombPoly_degs (s0 s1 : ℕ) : pDegsOK degs4 (mkCombPoly s0 s1) = true := by
+  unfold mkCombPoly
+  split_ifs
+  · exact pNegTD2_degs
+  · have hsc : ∀ {k : ℕ} (d : Fin k → ℕ) (c : ℕ) (q : Poly k),
+        pDegsOK d q = true → pDegsOK d (pScale c q) = true := by
+      intro k; induction k with
+      | zero => intro _ _ _ _; rfl
+      | succ m ih =>
+        intro d c q hq
+        simp only [pScale, pDegsOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true,
+          List.length_map, List.mem_map] at hq ⊢
+        exact ⟨hq.1, fun a ⟨b, hb, hba⟩ => hba ▸ ih _ c b (hq.2 b hb)⟩
+    have hadd : ∀ {k : ℕ} (d : Fin k → ℕ) (u v : Poly k),
+        pDegsOK d u = true → pDegsOK d v = true → pDegsOK d (pAdd u v) = true := by
+      intro k; induction k with
+      | zero => intro _ _ _ _ _; rfl
+      | succ m ih =>
+        intro d u v hu hv
+        simp only [pAdd, pDegsOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hu hv ⊢
+        have hl : ∀ (a b : List (Poly m)),
+            a.length - 1 ≤ d 0 → b.length - 1 ≤ d 0 →
+            (∀ x ∈ a, pDegsOK (fun i => d i.succ) x = true) →
+            (∀ y ∈ b, pDegsOK (fun i => d i.succ) y = true) →
+            (listAdd pAdd a b).length - 1 ≤ d 0 ∧
+              ∀ z ∈ listAdd pAdd a b, pDegsOK (fun i => d i.succ) z = true := by
+          intro a; induction a with
+          | nil => intro b _ hb _ hbm; exact ⟨hb, hbm⟩
+          | cons a0 as iha =>
+            intro b ha hb ham hbm
+            cases b with
+            | nil => exact ⟨ha, ham⟩
+            | cons b0 bs =>
+              have hlen : ∀ (l1 l2 : List (Poly m)), (listAdd pAdd l1 l2).length = max l1.length l2.length := by
+                intro l1; induction l1 with
+                | nil => intro l2; simp [listAdd]
+                | cons _ l1s ih1 => intro l2; cases l2 with
+                  | nil => simp [listAdd]
+                  | cons _ l2s => simp [listAdd, ih1]
+              simp only [listAdd]
+              refine ⟨by rw [List.length_cons, hlen]; simp only [List.length_cons] at ha hb; omega, ?_⟩
+              intro z hz; simp only [List.mem_cons] at hz
+              rcases hz with rfl | hz
+              · exact ih _ a0 b0 (ham a0 (List.mem_cons_self ..)) (hbm b0 (List.mem_cons_self ..))
+              · exact (iha bs (by simp at ha; omega) (by simp at hb; omega)
+                  (fun x hx => ham x (List.mem_cons_of_mem _ hx))
+                  (fun y hy => hbm y (List.mem_cons_of_mem _ hy))).2 z hz
+        have hres := hl u v hu.1 hv.1 hu.2 hv.2
+        exact ⟨decide_eq_true hres.1, hres.2⟩
+    exact hadd degs4 _ _ (hsc degs4 s0 _ pNegTD2_degs) (hsc degs4 s1 _ pDGt15_degs)
+
+private theorem p969_l1a : checkSlice4 0 1 0 1 0 1 0 4 4 6681489865281135 0 4 = true := by decide +kernel
+private theorem p969_l1b : checkSlice4 0 1 0 1 0 1 0 4 4 6681489865281135 4 8 = true := by decide +kernel
+private theorem p969_l2a : checkSlice4 0 1 0 1 0 1 1 4 8 18003527961914189 0 4 = true := by decide +kernel
+private theorem p969_l2b : checkSlice4 0 1 0 1 0 1 1 4 8 18003527961914189 4 8 = true := by decide +kernel
+private theorem p969_l3a : checkSlice4 0 2 0 1 0 1 1 2 8 5122760093705197 0 4 = true := by decide +kernel
+private theorem p969_l3b : checkSlice4 0 2 0 1 0 1 1 2 8 5122760093705197 4 8 = true := by decide +kernel
+private theorem p969_l4a : checkSlice4 1 2 0 2 0 1 1 2 128 166967611471674291 0 4 = true := by decide +kernel
+private theorem p969_l4b : checkSlice4 1 2 0 2 0 1 1 2 128 166967611471674291 4 8 = true := by decide +kernel
+private theorem p969_l5a : checkSlice4 1 2 1 2 0 2 1 2 2048 2671481783546788651 0 4 = true := by decide +kernel
+private theorem p969_l5b : checkSlice4 1 2 1 2 0 2 1 2 2048 2671481783546788651 4 8 = true := by decide +kernel
+private theorem p969_l6a : checkSlice4 1 2 1 2 1 2 4 8 32768 70405586697111506569 0 4 = true := by decide +kernel
+private theorem p969_l6b : checkSlice4 1 2 1 2 1 2 4 8 32768 70405586697111506569 4 8 = true := by decide +kernel
+private theorem p969_l7a : checkSlice4 1 2 1 2 1 2 5 8 32768 68279889745213710147 0 4 = true := by decide +kernel
+private theorem p969_l7b : checkSlice4 1 2 1 2 1 2 5 8 32768 68279889745213710147 4 8 = true := by decide +kernel
+private theorem p969_l8a : checkSlice4 1 2 1 2 1 2 3 4 1 0 0 4 = true := by decide +kernel
+private theorem p969_l8b : checkSlice4 1 2 1 2 1 2 3 4 1 0 4 8 = true := by decide +kernel
+
+private theorem evalPoly_pScale_local {n : ℕ} (k : ℕ) (p : Poly n) (x : Fin n → ℝ) :
+    evalPoly (pScale k p) x = (k : ℝ) * evalPoly p x := by
+  induction n with
+  | zero => simp [pScale, evalPoly]
+  | succ m ih =>
+    change evalListPoly (fun q => evalPoly q (fun i => x i.succ)) (x 0) (p.map (pScale (n := m) k)) =
+      (k : ℝ) * evalListPoly (fun q => evalPoly q (fun i => x i.succ)) (x 0) p
+    induction p with
+    | nil => simp [evalListPoly]
+    | cons p0 ps ihp => simp only [List.map_cons, evalListPoly, ih, ihp]; ring
+
+private theorem disj_of_mkCombPoly {s0 s1 : ℕ} {t : Fin 4 → ℝ}
+    (hpos : 0 < evalPoly (mkCombPoly s0 s1) t) :
+    0 < evalPoly pNegTD2_lit t ∨ 0 < evalPoly pDGt15_lit t := by
+  unfold mkCombPoly at hpos
+  split_ifs at hpos
+  · exact Or.inl hpos
+  · rw [evalPoly_add, evalPoly_pScale_local, evalPoly_pScale_local] at hpos
+    by_contra h
+    push Not at h
+    have h1 : (s0 : ℝ) * evalPoly pNegTD2_lit t ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg _) h.1
+    have h2 : (s1 : ℝ) * evalPoly pDGt15_lit t ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg _) h.2
+    linarith
+
+private theorem p969_cover (t : Fin 4 → ℝ) (ht : ∀ i : Fin 4, 0 ≤ t i ∧ t i ≤ 1) :
+    0 < evalPoly pNegTD2_lit t ∨ 0 < evalPoly pDGt15_lit t := by
+  have ht0 := ht 0; have ht1 := ht 1; have ht2 := ht 2; have ht3 := ht 3
+  have runLeaf : ∀ (a0 m0 a1 m1 a2 m2 a3 m3 s0 s1 : ℕ),
+      m0 ≠ 0 → m1 ≠ 0 → m2 ≠ 0 → m3 ≠ 0 →
+      checkBernCols (bernCols4 a0 m0 a1 m1 a2 m2 a3 m3) (mkCombPoly s0 s1) = true →
+      ((a0 : ℝ) / m0 ≤ t 0 ∧ t 0 ≤ ((a0 : ℝ) + 1) / m0) →
+      ((a1 : ℝ) / m1 ≤ t 1 ∧ t 1 ≤ ((a1 : ℝ) + 1) / m1) →
+      ((a2 : ℝ) / m2 ≤ t 2 ∧ t 2 ≤ ((a2 : ℝ) + 1) / m2) →
+      ((a3 : ℝ) / m3 ≤ t 3 ∧ t 3 ≤ ((a3 : ℝ) + 1) / m3) →
+      0 < evalPoly pNegTD2_lit t ∨ 0 < evalPoly pDGt15_lit t := by
+    intro a0 m0 a1 m1 a2 m2 a3 m3 s0 s1 hm0 hm1 hm2 hm3 hchk h0 h1 h2 h3
+    refine disj_of_mkCombPoly (checkBernCols_sound (fin4 (a0, m0) (a1, m1) (a2, m2) (a3, m3))
+      degs4 (mkCombPoly s0 s1) (mkCombPoly_degs s0 s1)
+      (fun i => by fin_cases i <;> assumption) ?_ t
+      (fun i => by fin_cases i <;> simpa [fin4] using (by assumption)))
+    exact hchk
+  rcases le_or_gt (t 3) (1 / 2 : ℝ) with h3_lo | h3_hi
+  · rcases le_or_gt (t 3) (1 / 4 : ℝ) with h3_0 | h3_1
+    · exact runLeaf 0 1 0 1 0 1 0 4 4 6681489865281135 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+        (checkBernCols4_of_halves _ _ _ _ _ _ _ _ _ _ bernCols_split_01 p969_l1a p969_l1b)
+        (by norm_num; exact ht0) (by norm_num; exact ht1) (by norm_num; exact ht2)
+        ⟨by norm_num; linarith, by norm_num; linarith⟩
+    · exact runLeaf 0 1 0 1 0 1 1 4 8 18003527961914189 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+        (checkBernCols4_of_halves _ _ _ _ _ _ _ _ _ _ bernCols_split_01 p969_l2a p969_l2b)
+        (by norm_num; exact ht0) (by norm_num; exact ht1) (by norm_num; exact ht2)
+        ⟨by norm_num; linarith, by norm_num; linarith⟩
+  · rcases le_or_gt (t 0) (1 / 2 : ℝ) with h0_lo | h0_hi
+    · exact runLeaf 0 2 0 1 0 1 1 2 8 5122760093705197 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+        (checkBernCols4_of_halves _ _ _ _ _ _ _ _ _ _ bernCols_split_02 p969_l3a p969_l3b)
+        ⟨by norm_num; linarith, by norm_num; linarith⟩ (by norm_num; exact ht1) (by norm_num; exact ht2)
+        ⟨by norm_num; linarith, by norm_num; linarith⟩
+    · rcases le_or_gt (t 1) (1 / 2 : ℝ) with h1_lo | h1_hi
+      · exact runLeaf 1 2 0 2 0 1 1 2 128 166967611471674291 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+          (checkBernCols4_of_halves _ _ _ _ _ _ _ _ _ _ bernCols_split_12 p969_l4a p969_l4b)
+          ⟨by norm_num; linarith, by norm_num; linarith⟩ ⟨by norm_num; linarith, by norm_num; linarith⟩
+          (by norm_num; exact ht2) ⟨by norm_num; linarith, by norm_num; linarith⟩
+      · rcases le_or_gt (t 2) (1 / 2 : ℝ) with h2_lo | h2_hi
+        · exact runLeaf 1 2 1 2 0 2 1 2 2048 2671481783546788651 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+            (checkBernCols4_of_halves _ _ _ _ _ _ _ _ _ _ bernCols_split_12 p969_l5a p969_l5b)
+            ⟨by norm_num; linarith, by norm_num; linarith⟩ ⟨by norm_num; linarith, by norm_num; linarith⟩
+            ⟨by norm_num; linarith, by norm_num; linarith⟩ ⟨by norm_num; linarith, by norm_num; linarith⟩
+        · rcases le_or_gt (t 3) (3 / 4 : ℝ) with h3_mid | h3_top
+          · rcases le_or_gt (t 3) (5 / 8 : ℝ) with h3_a | h3_b
+            · exact runLeaf 1 2 1 2 1 2 4 8 32768 70405586697111506569 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+                (checkBernCols4_of_halves _ _ _ _ _ _ _ _ _ _ bernCols_split_12 p969_l6a p969_l6b)
+                ⟨by norm_num; linarith, by norm_num; linarith⟩ ⟨by norm_num; linarith, by norm_num; linarith⟩
+                ⟨by norm_num; linarith, by norm_num; linarith⟩ ⟨by norm_num; linarith, by norm_num; linarith⟩
+            · exact runLeaf 1 2 1 2 1 2 5 8 32768 68279889745213710147 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+                (checkBernCols4_of_halves _ _ _ _ _ _ _ _ _ _ bernCols_split_12 p969_l7a p969_l7b)
+                ⟨by norm_num; linarith, by norm_num; linarith⟩ ⟨by norm_num; linarith, by norm_num; linarith⟩
+                ⟨by norm_num; linarith, by norm_num; linarith⟩ ⟨by norm_num; linarith, by norm_num; linarith⟩
+          · exact runLeaf 1 2 1 2 1 2 3 4 1 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+              (checkBernCols4_of_halves _ _ _ _ _ _ _ _ _ _ bernCols_split_12 p969_l8a p969_l8b)
+              ⟨by norm_num; linarith, by norm_num; linarith⟩ ⟨by norm_num; linarith, by norm_num; linarith⟩
+              ⟨by norm_num; linarith, by norm_num; linarith⟩ ⟨by norm_num; linarith, by norm_num; linarith⟩
 
 theorem mainEstimate_9692636487_proved : mainEstimate_9692636487 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
@@ -465,10 +1100,7 @@ theorem mainEstimate_9692636487_proved : mainEstimate_9692636487 := by
     intro i; fin_cases i <;> dsimp [t] <;> constructor <;>
       linarith [h1l, h1h, h2l, h2h, h3l, h3h, hx4.1, hx4.2]
   have hctx : EvalCtx y1 y2 y3 y4 t := mkCtx y1 y2 y3 y4
-  obtain ⟨p, hp, hpos⟩ :=
-    checkBoxTree_sound [pNegTD2_lit, pDGt15_lit] degs969 tree969 p969_degs_ok p969_box_ok t ht
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
-  rcases hp with rfl | rfl
+  rcases p969_cover t ht with hpos | hpos
   · left; left
     rw [eval_pNegTD2_lit (by linarith) (by linarith) (by linarith) hctx] at hpos
     linarith

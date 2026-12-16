@@ -850,9 +850,11 @@ def build_wave_d4_poly():
             sname = f"Lp989Shard{si:02d}"
             shard_mods.append(sname)
             box_s = fin_ctor(6, [f"({a}, {m})" for a, m in box])
+            scales989 = meta['LP9893763499']['scales']
+            nleaves = count_leaves(node)
             slines = [
                 hdr.rstrip("\n"),
-                f"/- {PKG}.{sname} — Zero-Mathlib BernPoly shard for LP_9893763499 ({count_leaves(node)} leaves). -/",
+                f"/- {PKG}.{sname} — Zero-Mathlib BernPoly shard for LP_9893763499 ({nleaves} leaves). -/",
                 f"import {PKG}.LpPolyCore",
                 "",
                 f"namespace {PKG}.{sname}",
@@ -866,11 +868,59 @@ def build_wave_d4_poly():
                 "set_option maxHeartbeats 0",
                 "",
                 f"noncomputable def subBox : Fin 6 → Nat × Nat := {box_s}",
-                f"noncomputable def subTree : BernTree 6 := {fmt_tree(node, meta['LP9893763499']['scales'])}",
-                "theorem sub_ok : checkBoxTree ps_LP9893763499 degs_LP9893763499 subBox subTree = true := by decide +kernel",
+                f"noncomputable def subTree : BernTree 6 := {fmt_tree(node, scales989)}",
+            ]
+            if nleaves <= 1:
+                slines.append("theorem sub_ok : checkBoxTree ps_LP9893763499 degs_LP9893763499 subBox subTree = true := by decide +kernel")
+            else:
+                slines.extend([
+                    "",
+                    "private theorem fin6_ext {α : Type} {f g : Fin 6 → α}",
+                    "    (h0 : f 0 = g 0) (h1 : f 1 = g 1) (h2 : f 2 = g 2)",
+                    "    (h3 : f 3 = g 3) (h4 : f 4 = g 4) (h5 : f 5 = g 5) : f = g := by",
+                    "  funext ⟨i, hi⟩",
+                    "  match i, hi with",
+                    "  | 0, _ => exact h0 | 1, _ => exact h1 | 2, _ => exact h2",
+                    "  | 3, _ => exact h3 | 4, _ => exact h4 | 5, _ => exact h5",
+                    "",
+                    "private theorem checkBoxTree_split_eq {ps : List (Poly 6)} {degs : List (Fin 6 → Nat)}",
+                    "    {b bL bR : Fin 6 → Nat × Nat} {ax : Fin 6} {l r : BernTree 6}",
+                    "    (hl : checkBoxTree ps degs bL l = true) (hr : checkBoxTree ps degs bR r = true)",
+                    "    (hL : boxLeft b ax = bL := by exact fin6_ext rfl rfl rfl rfl rfl rfl)",
+                    "    (hR : boxRight b ax = bR := by exact fin6_ext rfl rfl rfl rfl rfl rfl) :",
+                    "    checkBoxTree ps degs b (.split ax l r) = true := by",
+                    "  simp only [checkBoxTree, Bool.and_eq_true, hL, hR]; exact ⟨hl, hr⟩",
+                    "",
+                ])
+                leaf_ctr = [0]
+
+                def emit_leaf_rec(nd: dict, bx: list[tuple[int, int]]) -> str:
+                    bx_s = fin_ctor(6, [f"({x}, {y})" for x, y in bx])
+                    if nd["kind"] == "leaf":
+                        li = leaf_ctr[0]; leaf_ctr[0] += 1
+                        lt_s = fmt_tree(nd, scales989)
+                        slines.append(
+                            f"private theorem leaf_{li} : checkBoxTree ps_LP9893763499 degs_LP9893763499 ({bx_s}) ({lt_s}) = true := by decide +kernel"
+                        )
+                        return f"leaf_{li}"
+                    dd = nd["dim"]
+                    aa, mm = bx[dd]
+                    bxl = list(bx); bxl[dd] = (2 * aa, 2 * mm)
+                    bxr = list(bx); bxr[dd] = (2 * aa + 1, 2 * mm)
+                    bxl_s = fin_ctor(6, [f"({x}, {y})" for x, y in bxl])
+                    bxr_s = fin_ctor(6, [f"({x}, {y})" for x, y in bxr])
+                    pl_e = emit_leaf_rec(nd["l"], bxl)
+                    pr_e = emit_leaf_rec(nd["r"], bxr)
+                    return f"(checkBoxTree_split_eq (b := {bx_s}) (bL := {bxl_s}) (bR := {bxr_s}) (ax := {dd}) {pl_e} {pr_e})"
+
+                proof_e = emit_leaf_rec(node, box)
+                slines.append("")
+                slines.append("theorem sub_ok : checkBoxTree ps_LP9893763499 degs_LP9893763499 subBox subTree = true :=")
+                slines.append(f"  {proof_e}")
+            slines.extend([
                 "",
                 f"end {PKG}.{sname}\n",
-            ]
+            ])
             emit.write_lean_file(OUT_SRC / f"{sname}.lean", "\n".join(slines), forbid_heavy_imports=True)
             return f"{PKG}.{sname}.subTree", f"{PKG}.{sname}.subBox", f"{PKG}.{sname}.sub_ok"
         d = node["dim"]
