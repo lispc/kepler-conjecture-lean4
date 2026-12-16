@@ -820,7 +820,7 @@ noncomputable def quotientHypermap (H : Hypermap α) {NF : Set (Loop α)}
       exact (H.fQuotient_permutes hnf).1 s h
     comp_eq_one := by
       have e : (H.fQuotientPerm hnf)⁻¹ * (H.nQuotientPerm hnf)⁻¹ =
-          (H.nQuotientPerm hnf * H.fQuotientPerm hnf)⁻¹ := mul_inv_rev _ _
+          (H.nQuotientPerm hnf * H.fQuotientPerm hnf)⁻¹ := (mul_inv_rev _ _).symm
       rw [e, mul_assoc, inv_mul_cancel] }
 
 /-- `hypermap.hl`:9344 `lemma_quotient`。 -/

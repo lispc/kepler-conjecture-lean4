@@ -30,7 +30,7 @@ module
 
 public import Kepler.LP.Model.SemKit
 public import Kepler.LP.Model.Families
-public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Rat.Cast.Lemmas
 
 @[expose] public section

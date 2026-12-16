@@ -59,7 +59,7 @@ theorem partial2_eq_fderiv_fderiv {n : ℕ} {f : (Fin n → ℝ) → ℝ} {x : F
   have happ := congrArg (fun L : (Fin n → ℝ) →L[ℝ] ℝ => L (coord j)) h
   simpa only [partial2, partial1, fderiv_const_apply, Pi.zero_apply, zero_apply, map_zero,
     ContinuousLinearMap.zero_comp, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.add_apply, ContinuousLinearMap.flip_apply, zero_add] using happ
+    add_apply, ContinuousLinearMap.flip_apply, zero_add] using happ
 
 theorem partial2_comm {n : ℕ} {f : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ}
     (hf : ContDiffAt ℝ 2 f x) (j i : Fin n) :
@@ -86,7 +86,7 @@ theorem partial1_mul {n : ℕ} {f g : (Fin n → ℝ) → ℝ} {x : Fin n → �
     partial1 i (fun y => f y * g y) x = f x * partial1 i g x + g x * partial1 i f x := by
   unfold partial1
   rw [fderiv_fun_mul (hf.differentiableAt one_ne_zero) (hg.differentiableAt one_ne_zero)]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  simp only [add_apply, smul_apply, smul_eq_mul]
 
 theorem partial1_comp {n : ℕ} {u : ℝ → ℝ} {f : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ}
     (hu : ContDiffAt ℝ 1 u (f x)) (hf : ContDiffAt ℝ 1 f x) (i : Fin n) :
@@ -136,7 +136,7 @@ theorem partial2_mul {n : ℕ} {f g : (Fin n → ℝ) → ℝ} {x : Fin n → �
       (g x • fderiv ℝ (fun y => partial1 i f y) x + partial1 i f x • fderiv ℝ g x)) x at hder
   unfold partial2
   rw [he.fderiv_eq, hder.fderiv]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  simp only [add_apply, smul_apply, smul_eq_mul]
   rfl
 
 theorem partial2_comp {n : ℕ} {u : ℝ → ℝ} {f : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ}

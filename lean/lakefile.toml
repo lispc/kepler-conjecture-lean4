@@ -8,7 +8,7 @@ linter.style.numericProjection = false
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0"
+rev = "v4.37.0"
 
 # Text-only default target (post-5-pillar path: Kepler.Text.Capstone, 615 modules)
 [[lean_lib]]
