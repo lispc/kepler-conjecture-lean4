@@ -21,7 +21,8 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 module
 
 public import Kepler.Nli.Engines.LpCompact.CoreSound
-public import Kepler.Nli.Certs.Kc.Kit.TaumSlotKitDirty
+public import Kepler.Nli.Certs.Kc.Kit.TaumSlotKitExt
+
 public import Kepler.Text.Packing.Gamma4.Gamma4Deriv4
 public import Kepler.Text.Trig.EulerAssembly
 

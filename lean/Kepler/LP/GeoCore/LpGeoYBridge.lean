@@ -13,7 +13,8 @@
 module
 
 public import Kepler.LP.GeoCore.LpGeoOrbitSums
-public import Kepler.Text.Local.LocalAuto38Bridge
+public import Kepler.Text.Local.DihedralBridge
+
 
 @[expose] public section
 

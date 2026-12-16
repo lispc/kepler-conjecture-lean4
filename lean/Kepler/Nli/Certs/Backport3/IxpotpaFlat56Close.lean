@@ -11,7 +11,8 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 -/
 module
 
-public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Text.Packing.PA21.Tsk034Capstone
+
 public import Kepler.Nli.Banks.Rest.NliBanks17
 public import Kepler.Nli.Certs.Backport3.IxpotpaFlat56Fold
 

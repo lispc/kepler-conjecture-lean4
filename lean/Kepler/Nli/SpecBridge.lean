@@ -10,7 +10,10 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 import Kepler.Nli.Spec
 import Kepler.Text.Packing.PA21.Defs
-import Kepler.Text.Local.LocalAuto1
+import Kepler.Text.Local.Scs.MainEstimate
+
+import Kepler.Text.Local.Scs.AppendixConcl
+
 
 set_option autoImplicit false
 

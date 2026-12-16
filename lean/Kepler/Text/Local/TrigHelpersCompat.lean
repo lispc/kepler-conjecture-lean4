@@ -1,6 +1,6 @@
 /-
-Kepler.Text.Local.LegacyUtilsCompat — `namespace Kepler.Text` compatibility re-exports
-of the 14 standalone utility declarations from `Kepler.Text.Local.PentHexDirect.LegacyUtils`.
+Kepler.Text.Local.TrigHelpersCompat — `namespace Kepler.Text` compatibility re-exports
+of the 14 standalone utility declarations from `Kepler.Text.Local.PentHexDirect.TrigHelpers`.
 
 Now that legacy `LocalAuto11/19/22/38` are retired, this tiny shim preserves exact
 `Kepler.Text.<name>` constant resolution for all transitive downstream consumers
@@ -11,7 +11,8 @@ Trust: True Standard Three (`[propext, Classical.choice, Quot.sound]`), zero `so
 -/
 module
 
-public import Kepler.Text.Local.PentHexDirect.LegacyUtils
+public import Kepler.Text.Local.PentHexDirect.TrigHelpers
+
 
 @[expose] public section
 

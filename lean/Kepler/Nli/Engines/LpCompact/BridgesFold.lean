@@ -1,5 +1,5 @@
 /-
-Kepler.Nli.Engines.LpCompact.BridgesDirty — Split DAG Fold Soundness for `LpCompact`.
+Kepler.Nli.Engines.LpCompact.BridgesFold — Split DAG Fold Soundness for `LpCompact`.
 Trust: no `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 module

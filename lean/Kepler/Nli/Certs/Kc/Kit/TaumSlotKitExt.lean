@@ -1,5 +1,5 @@
 /-
-Kepler.Nli.Kc.TaumSlotKit.KitDirty — lane `taum-kit-a-slots-w1` (2026-12-09).
+Kepler.Nli.Certs.Kc.Kit.TaumSlotKitExt — lane `taum-kit-a-slots-w1` (2026-12-09).
 
 DIRTY-slot (`y1`/`y3`) a-parameterized derivative lemmas for the
 `taum + a·dihY` combo.  Unlike the clean slots `y4`/`y5`/`y6` (single `xrr`

@@ -12,7 +12,8 @@ public import Kepler.Nli.Certs.OxCompact.Masters.MasterM3
 public import Kepler.Nli.Certs.OxCompact.Masters.MasterM4
 public import Kepler.Nli.Certs.OxCompact.Masters.Shards.BernAll184
 public import Kepler.Nli.Banks.Rest.NliBanks17
-public import Kepler.Text.Packing.PackingAuto25
+public import Kepler.Text.Packing.Ox3q1h.RealModel
+
 
 @[expose] public section
 

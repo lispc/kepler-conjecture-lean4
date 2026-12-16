@@ -15,7 +15,8 @@ module
 public import Kepler.Nli.Certs.Backport3.Backport3PolyCore
 public import Kepler.Nli.Certs.Tier1Diet.BernPolyHelpersSound
 public import Kepler.LP.StaticBridge.LpIneqProps
-public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Text.Packing.PA21.Tsk034Capstone
+
 public import Kepler.Nli.Banks.Rest.NliBanks17
 
 @[expose] public section

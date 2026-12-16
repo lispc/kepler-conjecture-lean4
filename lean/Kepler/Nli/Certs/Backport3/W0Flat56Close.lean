@@ -16,7 +16,8 @@ module
 public import Kepler.LP.StaticBridge.LpIneqProps
 public import Kepler.Nli.Certs.Backport3.Backport3PolyClose
 public import Kepler.Nli.Engines.LpCompact.FlatCoreSound
-public import Kepler.Nli.Engines.LpCompact.BridgesDirty
+public import Kepler.Nli.Engines.LpCompact.BridgesFold
+
 public import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
 public import Kepler.Nli.Certs.Backport3.W0.Cert3862621143Side
 public import Kepler.Nli.Certs.Backport3.W0.Cert4667071578

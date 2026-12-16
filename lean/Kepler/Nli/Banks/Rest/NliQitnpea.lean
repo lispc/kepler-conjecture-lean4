@@ -27,7 +27,8 @@ and `16u − 4u² + 4tu − 2t²` is concave in `t` with vertex at `t = u`, so i
 -/
 module
 
-public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Text.Packing.PA21.Tsk034Capstone
+
 public import Kepler.Nli.Banks.Rest.NliBanks3
 
 @[expose] public section

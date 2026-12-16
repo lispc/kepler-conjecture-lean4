@@ -15,7 +15,8 @@ public import Kepler.Text.Local.QuadDirect.CertCoreQuad
 public import Kepler.Text.Local.QuadDirect.CertSoundAnalytic
 public import Kepler.Nli.Engines.LpCompact.FlatCoreSound
 public import Kepler.Nli.Engines.LpCompact.Bridges
-public import Kepler.Nli.Engines.LpCompact.BridgesDirty
+public import Kepler.Nli.Engines.LpCompact.BridgesFold
+
 public import Kepler.Nli.Engines.LpCompact.BridgesEulerCos
 
 @[expose] public section

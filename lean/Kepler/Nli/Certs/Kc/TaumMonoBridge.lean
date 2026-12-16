@@ -30,8 +30,10 @@ module
 public import Kepler.Text.Trig.SphereKit
 public import Kepler.Text.Packing.Gamma4.Gamma4Deriv2
 public import Kepler.Text.Packing.Gamma4.Gamma4Val
-public import Kepler.Text.Local.LegacyUtilsCompat
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Local.TrigHelpersCompat
+
+public import Kepler.Text.Packing.PackDefs.DuunhorOapvion
+
 public import Kepler.Nli.Certs.Slim.C549Bridge
 
 @[expose] public section

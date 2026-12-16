@@ -10,7 +10,10 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 module
 
 public import Kepler.Nli.Engines.BernPoly.Box
-public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Local.Scs.MainEstimate
+
+public import Kepler.Text.Local.Scs.AppendixConcl
+
 
 @[expose] public section
 

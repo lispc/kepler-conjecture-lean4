@@ -7,7 +7,8 @@ module
 
 public import Kepler.Nli.Certs.Tier1Diet.IntervalPolyCore
 public import Kepler.Nli.Certs.Tier1Diet.BernPolyHelpersSound
-public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Text.Packing.PA21.Tsk034Capstone
+
 public import Kepler.Nli.Banks.Rest.NliBanks17
 
 @[expose] public section

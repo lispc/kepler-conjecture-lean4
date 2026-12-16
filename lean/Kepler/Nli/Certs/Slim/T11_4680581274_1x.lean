@@ -23,7 +23,10 @@ module
 public import Kepler.Nli.Engines.BernPoly.Core
 public import Kepler.Text.Packing.Gamma4.Gamma4Val
 public import Kepler.Text.Trig.SphereKit
-public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Local.Scs.MainEstimate
+
+public import Kepler.Text.Local.Scs.AppendixConcl
+
 
 @[expose] public section
 

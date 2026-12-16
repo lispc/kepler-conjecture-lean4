@@ -22,7 +22,8 @@ the kepler-g4e `defs.json` ASTs (see docs/ineq-closure-155.md header).
 module
 
 public import Kepler.Text.Trig.SphereKit
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.DuunhorOapvion
+
 public import Mathlib.Topology.UniformSpace.CompareReals
 
 @[expose] public section

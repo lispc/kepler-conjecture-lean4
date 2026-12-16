@@ -11,7 +11,10 @@ module
 
 public import Kepler.Nli.Certs.Tier1Diet.LpDisjExtSound
 public import Kepler.Nli.Certs.Tier1Diet.L2Omk.OmkCert
-public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Local.Scs.MainEstimate
+
+public import Kepler.Text.Local.Scs.AppendixConcl
+
 public import Kepler.Text.Trig.TaumAtRegular
 
 @[expose] public section

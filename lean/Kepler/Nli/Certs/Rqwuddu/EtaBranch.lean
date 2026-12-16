@@ -31,7 +31,8 @@ No `axiom` / `sorry` / `admit` / `native_decide`.
 -/
 module
 
-public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Text.Packing.PA21.Tsk034Capstone
+
 public import Kepler.Nli.Kernels.TextBridges.IneqClosureDefs
 public import Kepler.Nli.Banks.Rest.NliBanks3
 

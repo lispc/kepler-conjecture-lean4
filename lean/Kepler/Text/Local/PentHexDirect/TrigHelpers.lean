@@ -1,5 +1,5 @@
 /-
-  Kepler.Text.Local.PentHexDirect.LegacyUtils:
+  Kepler.Text.Local.PentHexDirect.TrigHelpers:
   Clean standalone extraction of the exact 14 tiny utility lemmas from
   LocalAuto11/19/22/38 consumed outside `Local*` (by TaumMonoBridge,
   LpGeoIneq106, LpModelSatXYapexIvt). Zero imports of LocalAuto2..38.

@@ -21,7 +21,8 @@
 module
 
 public import Kepler.Nli.Certs.Tier1Diet.IntervalPolyClose
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.DuunhorOapvion
+
 public import Kepler.Text.Trig.SphereKit
 
 @[expose] public section

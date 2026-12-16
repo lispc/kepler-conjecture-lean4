@@ -54,7 +54,7 @@ GENERATED_MOD_PREFIX_MAP: tuple[tuple[str, str], ...] = tuple(
 # Exact tracked-module renames referenced by generated shard imports
 EXTRA_EXACT_MOD_MAP: dict[str, str] = {
     "Kepler.Assembly.LpIneqProps": "Kepler.LP.StaticBridge.LpIneqProps",
-    "Kepler.Text.PackingAuto21": "Kepler.Text.Packing.PackingAuto21",
+    "Kepler.Text.PackingAuto21": "Kepler.Text.Packing.PA21.Tsk034Capstone",
 }
 
 IMPORT_LINE_RE = re.compile(

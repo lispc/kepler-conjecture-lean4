@@ -43,8 +43,10 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`; no `set_option`.
 module
 
 public import Kepler.Text.Trig.SphereKit
-public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto20
+public import Kepler.Text.Packing.PackDefs.DuunhorOapvion
+
+public import Kepler.Text.Packing.Tskajxy.Cell3Gamma
+
 public import Kepler.Nli.Banks.Rest.NliBanks17
 
 @[expose] public section

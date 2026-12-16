@@ -47,7 +47,8 @@ module
 
 public import Kepler.LP.GeoCore.LpCrossdiagFanSupply
 public import Kepler.LP.M25.DeltaY3
-public import Kepler.Text.Local.LocalAuto38Bridge
+public import Kepler.Text.Local.DihedralBridge
+
 public import Kepler.LP.StaticBridge.LpIneqProps
 
 @[expose] public section

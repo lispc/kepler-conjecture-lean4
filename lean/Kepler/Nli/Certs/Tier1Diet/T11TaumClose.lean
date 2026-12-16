@@ -15,7 +15,10 @@ public import Kepler.Nli.Certs.Tier1Diet.LpDisjExtSound
 public import Kepler.Nli.Engines.FlatJet56.Sound
 public import Kepler.Nli.Certs.Tier1Diet.L2T11_6762.MainCert
 public import Kepler.Nli.Certs.Tier1Diet.L2T11_2468.MainCert
-public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Local.Scs.MainEstimate
+
+public import Kepler.Text.Local.Scs.AppendixConcl
+
 
 @[expose] public section
 

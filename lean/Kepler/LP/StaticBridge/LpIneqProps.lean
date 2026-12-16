@@ -36,8 +36,10 @@ module
 
 public import Kepler.Nli.Kernels.TextBridges.IneqClosureDefs
 public import Kepler.Text.Trig.SphereKit
-public import Kepler.Text.Packing.PackingAuto2
-public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Text.Packing.PackDefs.DuunhorOapvion
+
+public import Kepler.Text.Packing.PA21.Tsk034Capstone
+
 public import Kepler.LP.StaticBridge.IdLists
 public import Kepler.Nli.Assembly.IneqPilot
 

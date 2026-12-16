@@ -28,7 +28,8 @@
 module
 
 public import Kepler.Text.Local.TameLp.ConvexLocalAssembly
-public import Kepler.Text.Local.LocalAuto38Bridge
+public import Kepler.Text.Local.DihedralBridge
+
 public import Kepler.Text.Trig.EulerAtn2Kit
 
 @[expose] public section

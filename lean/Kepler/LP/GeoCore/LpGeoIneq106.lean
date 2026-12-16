@@ -20,7 +20,8 @@
 module
 
 public import Kepler.LP.GeoCore.LpGeoStdNonlin
-public import Kepler.Text.Local.LegacyUtilsCompat
+public import Kepler.Text.Local.TrigHelpersCompat
+
 
 @[expose] public section
 

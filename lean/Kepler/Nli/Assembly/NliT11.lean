@@ -5,7 +5,10 @@
 -/
 module
 
-public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Local.Scs.MainEstimate
+
+public import Kepler.Text.Local.Scs.AppendixConcl
+
 public import Kepler.Nli.Banks.Rest.Nli5691615370
 public import Kepler.Nli.Banks.Rest.Nli8673686234
 public import Kepler.Nli.Certs.Tier1Diet.IntervalClose

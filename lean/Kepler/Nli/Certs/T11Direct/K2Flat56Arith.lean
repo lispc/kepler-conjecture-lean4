@@ -15,8 +15,12 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 module
 
 public import Kepler.Nli.Engines.LpCompact.FlatCore
-public import Kepler.Text.Local.LocalAuto1
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Local.Scs.MainEstimate
+
+public import Kepler.Text.Local.Scs.AppendixConcl
+
+public import Kepler.Text.Packing.PackDefs.DuunhorOapvion
+
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension

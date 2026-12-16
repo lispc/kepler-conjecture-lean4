@@ -8,7 +8,8 @@ module
 
 public import Kepler.Nli.Certs.TskCell3.Cell3Core
 public import Kepler.Nli.Certs.Tier1Diet.W64b5b.MatanSound
-public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Text.Packing.PA21.Tsk034Capstone
+
 
 @[expose] public section
 

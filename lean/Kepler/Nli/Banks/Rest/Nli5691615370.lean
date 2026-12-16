@@ -40,7 +40,10 @@ The 4 ordering disjuncts never appear. No `sorry`, `axiom`, or `native_decide`.
 module
 
 public import Kepler.Text.Trig.SphereKit
-public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Local.Scs.MainEstimate
+
+public import Kepler.Text.Local.Scs.AppendixConcl
+
 public import Kepler.LP.StaticBridge.LpIneqProps
 
 @[expose] public section

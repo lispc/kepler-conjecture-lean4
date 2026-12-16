@@ -17,7 +17,8 @@ public import Kepler.Nli.Certs.TskCell3.Shards.QPadeAll
 public import Kepler.Nli.Certs.TskCell3.Shards.Xll2DAll
 public import Kepler.Nli.Certs.TskCell3.Shards.Wkg2DAll
 public import Kepler.Nli.Certs.RestCompact.SharedW0
-public import Kepler.Text.Packing.PackingAuto21
+public import Kepler.Text.Packing.PA21.Tsk034Capstone
+
 
 @[expose] public section
 

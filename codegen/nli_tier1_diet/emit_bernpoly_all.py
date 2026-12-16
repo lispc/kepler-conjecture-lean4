@@ -367,7 +367,7 @@ def build_wave_d2_poly():
         f"/- {PKG}.IntervalPolyClose — Exact-type drop-in replacements for ALL 25 polynomial Interval/Cases targets. -/",
         f"import {PKG}.IntervalPolyCore",
         f"import {PKG}.BernPolyHelpersSound",
-        "import Kepler.Text.PackingAuto21",
+        "import Kepler.Text.Packing.PA21.Tsk034Capstone",
         "import Kepler.Nli.Banks.Rest.NliBanks17",
         "",
         f"namespace {PKG}.IntervalPolyClose",

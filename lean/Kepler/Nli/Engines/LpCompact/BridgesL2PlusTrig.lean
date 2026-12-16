@@ -1,7 +1,8 @@
 module
 
 public import Kepler.Nli.Engines.LpCompact.BridgesL2PlusBlocks
-public import Kepler.Nli.Engines.LpCompact.BridgesDirty
+public import Kepler.Nli.Engines.LpCompact.BridgesFold
+
 
 @[expose] public section
 

@@ -15,7 +15,10 @@ module
 public import Kepler.Nli.Certs.T11Direct.BernBoxSound
 public import Kepler.Nli.Certs.T11Direct.CertTaud134All
 public import Kepler.Nli.Certs.T11Direct.CertTaud687All
-public import Kepler.Text.Local.LocalAuto1
+public import Kepler.Text.Local.Scs.MainEstimate
+
+public import Kepler.Text.Local.Scs.AppendixConcl
+
 
 @[expose] public section
 

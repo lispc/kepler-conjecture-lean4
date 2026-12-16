@@ -21,7 +21,8 @@ module
 
 public import Kepler.Nli.Engines.BernPoly.Core
 public import Kepler.Text.Trig.SphereKit
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.DuunhorOapvion
+
 
 @[expose] public section
 

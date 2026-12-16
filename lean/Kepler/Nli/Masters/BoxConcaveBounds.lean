@@ -11,7 +11,8 @@ Trust: Standard Three (`[propext, Classical.choice, Quot.sound]`), 0 `sorry`, 0 
 -/
 module
 
-public import Kepler.Text.Packing.PackingAuto2
+public import Kepler.Text.Packing.PackDefs.DuunhorOapvion
+
 public import Kepler.Nli.Masters.RestDagDeriv
 
 @[expose] public section
