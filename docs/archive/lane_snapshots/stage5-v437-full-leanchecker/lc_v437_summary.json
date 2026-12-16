@@ -1,0 +1,18 @@
+{
+  "roots": [
+    "Kepler.Spec"
+  ],
+  "checker_bin": "~/.elan/toolchains/leanprover--lean4---v4.37.0/bin/leanchecker",
+  "max_workers": 6,
+  "dag_total_modules": 2848,
+  "selected_modules": 2848,
+  "sample_mode": false,
+  "passed": 2848,
+  "failed": 0,
+  "unchecked": 0,
+  "complete_100pct": true,
+  "wall_clock_s": 8032.94,
+  "sum_module_wall_s": 48006.65,
+  "max_module_peak_rss_mib": 10509.5,
+  "failed_modules": []
+}

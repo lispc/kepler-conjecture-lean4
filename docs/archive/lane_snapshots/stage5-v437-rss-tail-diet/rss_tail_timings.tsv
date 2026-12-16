@@ -1,0 +1,31 @@
+module	wall_s	peak_rss_mib	leanchecker_s	leanchecker_rss_mib	rc
+Kepler.Nli.Certs.Tier1Diet.Lp989Shard00	13.15	1094.20	20.44	1034.08	0
+Kepler.Nli.Certs.Tier1Diet.Lp989Shard01	16.54	1092.10	23.86	1046.36	0
+Kepler.Nli.Certs.Tier1Diet.Lp989Shard02	24.82	1059.50	31.90	1046.58	0
+Kepler.Nli.Certs.Tier1Diet.Lp989Shard03			10.28	1004.09	0
+Kepler.Nli.Certs.Tier1Diet.Lp989Shard04	23.70	1059.10	28.10	1006.55	0
+Kepler.Nli.Certs.Tier1Diet.Lp989Shard05			7.97	1003.83	0
+Kepler.Nli.Certs.Tier1Diet.Lp989Shard06			5.61	243.17	0
+Kepler.Nli.Certs.Tier1Diet.Lp989Shard07	4.83	983.00	10.80	941.06	0
+Kepler.Nli.Certs.TskCell3.Shards.Cell3Certs	60.15	831.30	65.74	722.12	0
+Kepler.Nli.Engines.BernPoly.Taud969	32.13	2109.00	38.01	1966.02	0
+Kepler.Nli.Banks.Rest.Nli8673686234	16.36	1953.80	8.03	1439.77	0
+Kepler.Nli.Certs.Tier1Diet.LpPolyClose	49.84	1728.14			0
+Kepler.Nli.Certs.Tier1Diet.LpTaumClose	24.26	2091.95			0
+Kepler.Nli.Certs.Tier1Diet.LpWhalesClose	0.87	1210.97			0
+Kepler.Nli.Certs.TskCell3.Cell3Close	3.38	1302.19			0
+Kepler.Nli.Assembly.NliRest	23.29	1461.41			0
+Kepler.Nli.Assembly.NliT11	40.93	1888.42			0
+Kepler.Nli.Assembly.NliTskCell3	26.44	1497.62			0
+Kepler.Nli.Certs.Kc.AzimBridge	2.19	1292.17			0
+Kepler.Nli.Assembly.NliLp	5.75	1517.91			0
+Kepler.Nli.Assembly.Nli	1.77	1492.92			0
+Kepler.Graphs.StaticPeel.Tight.StarAtoms	2.09	1368.17			0
+Kepler.Graphs.StaticPeel.Tight.NodeStar	4.98	1538.44			0
+Kepler.Graphs.StaticPeel.Tight.StarAgg	5.67	1475.06			0
+Kepler.Graphs.StaticPeel.Tight.VertexStarCert	4.98	1522.14			0
+Kepler.Graphs.StaticPeel.Tight.VertexStarLP	15.28	2293.86			0
+Kepler.Graphs.StaticPeel.StaticCapstoneBridge	1.48	1390.92			0
+Kepler.Assembly	1.40	1520.34			0
+Kepler.Final	1.19	1507.64	8.39	1751.70	0
+Kepler.Spec	1.25	1517.50	6.51	1751.12	0
