@@ -25,28 +25,29 @@ The mathematical blueprint is Hales' *Dense Sphere Packings* (Cambridge, 2012), 
 
 | Dimension | Original Flyspeck (Hales et al., 2014 / *Forum Math. Pi* 2017) | This Lean 4 Proof (`kepler-conjecture-lean4`, 2026) |
 |---|---|---|
-| **Proof Assistant & Architecture** | Split across **two** provers: **HOL Light** (text, LP, NLI) + **Isabelle/HOL** (tame graph enumeration `Flyspeck-Tame`) | **Single unified prover (Lean 4 + Mathlib)** covering all 4 pillars (Text, Graphs, LP, NLI) + 3-in-1 external statement bridges |
-| **Soundness / TCB** | • HOL Light OCaml kernel + Isabelle/HOL kernel<br>• **Cross-prover interface assumption** (`import_tame_classification`) importing Isabelle's result into HOL Light<br>• Isabelle archive check relies on reflection / SML code evaluation | • **Single Lean 4 kernel**: `[propext, Classical.choice, Quot.sound]`<br>• **Zero `sorryAx`**, **zero `native_decide`**, **zero custom or cross-prover axioms**<br>• Bare C++ `leanchecker` full-DAG replay (Stage 5 adds independent Rust `nanoda` + Lean `lean4lean` kernels) |
-| **Codebase Size (LOC)** | • **~701.6k LOC** hand-written formal code (`686.4k` LOC HOL Light `.hl` across `403` core files: `text_formalization` `620.0k` + `formal_ineqs` `43.3k` + `formal_lp` `21.2k` + `formal_graph` `1.9k`; plus `15.1k` LOC Isabelle `Flyspeck-Tame` `.thy` across `35` files)<br>• Plus `~586.7k` LOC `.ml` archive/cloud glue (`formal_graph` `404.8k`, `azure` `178.4k`) & external C++/GLPK scripts | • **479.6k LOC** tracked Lean 4 proof (`791` live files in `Kepler.Spec` / `Kepler.Final` closure — **`~32%` smaller** than Flyspeck's hand-written formal codebase)<br>• Plus **47.1k LOC** untrusted certificate generators (`75` files in `codegen/` + `39.3 MiB` seeds)<br>• Materializes **1.36M LOC** (`3,575` gitignored zero-Mathlib certificate shards) from seeds in `2m 45s` on a clean clone |
-| **Total Verification Speed (Cold Build)** | **~5,000+ CPU·hours** (dominated by nonlinear inequalities on Microsoft Azure) | **~23–28 CPU·hours** *(excl. prebuilt Mathlib; ~4–6 h wall on 6–12 cores — **>180× faster**)* |
-| **Phase 2: Tame Graph Enumeration** | Bauer–Nipkow `PlaneGraphs` executable generator in Isabelle/HOL (`19,715` tame graphs; `23,509` pre-symmetry) | Pure-kernel Route B2 **`StaticPeel`** Iso-DAG + **`TameTight S7`** tighter admissibility filter (**`19,715 → 3,129` graphs, `6.3×` fewer**; `1,953` zero-Mathlib shards across Tri/Quad/Hex/Pent), 0 `native_decide`, 0 `PlaneGraphs`/`JCAJYDU` imports |
-| **Phase 3: Linear Programming (`hLP`)** | ~50,000 GLPK LPs verified in HOL Light over `19,715` tame graphs (~30–100+ CPU·h) | Zero-Mathlib **`DenseCore`** exact integer Farkas dual checker + Strong Branching (`Mixed16` Track 2A): all **`3,129` `S7` graphs / `8,603` leaves** verified in **`2.87 CPU·h`** (0 `native_decide`) |
-| **Phase 4: Nonlinear Inequalities (`NLI`)** | Uniform **1st-order affine Taylor intervals** (`m_taylor_interval`) with full-box Hessian bounds in HOL Light (~985 inequalities, millions of subdivision leaves, ~5,000 CPU·h) | **Multi-paradigm certificate stack** matched to mathematical structure:<br>• **`BernPoly`**: 0-leaf exact integer multivariate Bernstein tensor positivity<br>• **`FlatCore (flat56)`**: 56-bit fixed-point flat-array kernel Taylor evaluator (`4×–18×` faster than 96-bit rationals)<br>• **Parametric Master Theorems**: collapse `230` `OXLZLEZ` cases → **`4` masters** (`48×` smaller), `31` `Rest+T11` cases → `7` masters (`34×` smaller)<br>• **Dimension reduction / Schläfli / Möbius / `Has140` / `K2T`**, plus direct 4/5/6-gon **`QuadDirect` / `PentHexDirect`** replacing ~190k LOC of legacy variational code |
-| **Representative NLI Head-to-Head** | • `8293089898`: `598.3 CPU·h` / `2.79M` leaves<br>• `WKGUESB`: `383.3 CPU·h` / `636,861` leaves<br>• `OXLZLEZ` (230 cases): `1.60M` leaves<br>• `QITNPEA3725403817`: `1.17M` leaves | • `8293089898`: **`23.8 min`** / `1,356` leaves (**`1,500×` faster**)<br>• `WKGUESB`: **`44.6 s`** / `330` leaves (**`30,900×` faster**)<br>• `OXLZLEZ`: **4 parametric masters** (`55.8 MiB` `.olean`)<br>• `QITNPEA3725403817` + `FWGKMBZ`: **`2` `BernPoly` leaves** |
+| **Proof Assistant & Architecture** | Split across **two** provers: **HOL Light** (text, LP, NLI) + **Isabelle/HOL** (tame graph enumeration `Flyspeck-Tame`) | **Single unified prover (Lean 4 + Mathlib, `module` system, 5-pillar layout)** covering all 4 pillars (Text, Graphs, LP, NLI) + 3-in-1 external statement bridges |
+| **Soundness / TCB** | • HOL Light OCaml kernel + Isabelle/HOL kernel<br>• **Cross-prover interface assumption** (`import_tame_classification`) importing Isabelle's result into HOL Light<br>• Isabelle archive check relies on reflection / SML code evaluation | • **Single Lean 4 kernel**: `[propext, Classical.choice, Quot.sound]`<br>• **Zero `sorryAx`**, **zero `native_decide`**, **zero custom or cross-prover axioms**<br>• Bare C++ `leanchecker` full-DAG replay + `SafeVerify` (Stage 5 adds optional Rust `nanoda` / Lean `lean4lean`) |
+| **Codebase Size (LOC)** | • **~701.6k LOC** hand-written formal code (`686.4k` LOC HOL Light `.hl` across `403` core files: `text_formalization` `620.0k` + `formal_ineqs` `43.3k` + `formal_lp` `21.2k` + `formal_graph` `1.9k`; plus `15.1k` LOC Isabelle `Flyspeck-Tame` `.thy` across `35` files)<br>• Plus `~586.7k` LOC `.ml` archive/cloud glue (`formal_graph` `404.8k`, `azure` `178.4k`) & external C++/GLPK scripts | • **499.2k LOC** tracked Lean 4 proof (`708` files: `Text` `199.9k`, `Nli` `164.7k`, `LP` `75.3k`, `Graphs` `52.2k`, `Geom` `5.6k`, `Apex` `1.3k` — **`~29%` smaller** than Flyspeck's hand-written formal codebase)<br>• **`0`** `*Auto*` / `LP/Legacy` / `*Dirty*` files, **`0`** blanket `import Mathlib`, **`0`** non-table files `> 2,000` LOC<br>• Materializes **935.2k LOC** (`2,152` gitignored zero-Mathlib shards; `2,170/2,170` manifest SHA-256 verified) from **`41.3 MiB`** in-git `codegen/` seeds in `< 2 min` |
+| **Total Verification Speed (Cold Build)** | **~5,000+ CPU·hours** (dominated by nonlinear inequalities on Microsoft Azure) | **~11.3 CPU·hours** *(excl. prebuilt Mathlib; ~2–2.5 h wall on 5–6 cores — **>400× faster**; **4.0× faster** than our initial `v4.36.0` baseline `45.24 CPU·h`)* |
+| **Peak Single-File RAM & `.olean`** | Multi-GB HOL Light / Isabelle images | **Peak single-file RSS `≤ 3.3 GiB`** (down from `17.9 GiB`, cleanly runnable on 16–32 GB workstations); **`500.6 MiB`** public `.olean` (down `7.4×` from pre-`module` `3.70 GiB`) |
+| **Phase 2: Tame Graph Enumeration** | Bauer–Nipkow `PlaneGraphs` executable generator in Isabelle/HOL (`19,715` tame graphs; `23,509` pre-symmetry) | Pure-kernel Route B2 **`StaticPeel`** Iso-DAG + **`TameTight S7`** tighter admissibility filter (**`19,715 → 3,129` graphs, `6.3×` fewer**; `529` zero-Mathlib shards with O(1) `minVertexWeight` tables + fused pruning in **`3.87 CPU·h`**), 0 `native_decide`, 0 `PlaneGraphs`/`JCAJYDU` imports |
+| **Phase 3: Linear Programming (`hLP`)** | ~50,000 GLPK LPs verified in HOL Light over `19,715` tame graphs (~30–100+ CPU·h) | Zero-Mathlib **`DenseCore`** limb-aligned `BigNat` exact integer Farkas dual checker + Strong Branching (`Mixed16` Track 2A): all **`3,129` `S7` graphs / `8,603` leaves** (`282` shards) verified in **`0.99 CPU·h`** (peak `≤ 1.02 GiB`, 0 `native_decide`) |
+| **Phase 4: Nonlinear Inequalities (`NLI`)** | Uniform **1st-order affine Taylor intervals** (`m_taylor_interval`) with full-box Hessian bounds in HOL Light (~985 inequalities, millions of subdivision leaves, ~5,000 CPU·h) | **Multi-paradigm certificate stack** matched to mathematical structure:<br>• **`FlatCoreV2`**: sign-tagged pure-`Nat` `SI` + 3-tier sparse `SJet56` + 4-ary radix `Tree4` + half-range `atan` (`1,178` shards in **`7.81 CPU·h`**, `3.27×` over v1)<br>• **`FermatPoly` v2**: sparse flat-`Int` pre-shifted polynomial certifier (`26` shards in **`0.28 CPU·h`**, `6.24×`, peak `1.00 GiB`)<br>• **`BernPoly` + `CertTaud687Core`**: exact integer multivariate Bernstein positivity (`0.037 CPU·h`)<br>• **Parametric Master Theorems**: collapse `230` `OXLZLEZ` cases → **`4` masters**, `31` `Rest+T11` cases → `7` masters; **Direct `SJet56` `QuadDirect` / `PentHexDirect`** (`405` shards in **`1.36 CPU·h`**, replacing ~190k LOC of legacy variational code) |
+| **Representative NLI Head-to-Head** | • `8293089898`: `598.3 CPU·h` / `2.79M` leaves<br>• `WKGUESB`: `383.3 CPU·h` / `636,861` leaves<br>• `OXLZLEZ` (230 cases): `1.60M` leaves<br>• `QITNPEA3725403817`: `1.17M` leaves | • `8293089898`: **`~7 min`** / `1,356` leaves (**`>5,000×` faster**)<br>• `WKGUESB`: **`< 15 s`** / `330` leaves (**`>90,000×` faster**)<br>• `OXLZLEZ`: **4 parametric masters** (all `M2D_*` & `Wing_*` on `FlatCoreV2`)<br>• `QITNPEA3725403817` + `FWGKMBZ`: **`2` `BernPoly` leaves** |
 | **Top-Level Statement Coverage** | Flyspeck counting inequality (`the_kepler_conjecture`) | **3-in-1** ([`lean/Kepler/Spec.lean`](lean/Kepler/Spec.lean)): Flyspeck `the_kepler_conjecture_e2e` + **SAIR / `Sphere-Packing-Lean`** (`SpherePackingConstant 3 = ENNReal.ofReal (π / √18)`, with unconditional FCC lower bound) + **`lean-eval`** (`Δ 3 = π / √18`) |
 
 ---
 
-## Proof Architecture & Pillar Status
+## Proof Architecture & 5-Pillar Status
 
-| Pillar | Scope | Verified Implementation (`v1.0-std3`) |
+| Pillar | Scope | Verified Implementation (`main`, `2,848` modules) |
 |---|---|---|
-| **1. Statement & Bridges** | Core statement & external benchmarks | [`Kepler/Statement.lean`](lean/Kepler/Statement.lean) (Flyspeck-aligned, audited in [`docs/statement-fidelity.md`](docs/statement-fidelity.md)), [`Kepler/DensityBridge.lean`](lean/Kepler/DensityBridge.lean) (SAIR + `lean-eval` + unconditional FCC lower bound), and single-page [`Kepler/Spec.lean`](lean/Kepler/Spec.lean) (`rfl`-checked) |
-| **2. Tame Plane Graphs** | Enumeration & classification | Pure-kernel Route B2 `StaticPeel` Iso-DAG (`Kepler/Graphs/StaticPeel/` + `StaticCert/`) + `TameTight S7` (`3,129` graphs, `1,953` zero-Mathlib shards, 0 `native_decide`) |
-| **3. Linear Programming** | Contradiction for all `S7` graphs | Zero-Mathlib `DenseCore` exact integer Farkas dual checker + `Mixed16` Track 2A (`3,129` graphs, `8,603` leaves, `282` shards, `2.87 CPU·h`) |
-| **4. Nonlinear Inequalities** | All Flyspeck nonlinear inequalities | Golden-4 zero-Mathlib certificate engines (`BernPoly`, `FlatCore`/`FlatJet56`, `Has140`, `OxCompact`/`K2T`) + Parametric Masters (`Nli/Engines/`, `Nli/Masters/`, `Nli/Certs/`, `Nli/Banks/`) |
-| **5. Text Formalization** | Geometry, packing, fans, local optimality | `Kepler.Assembly.textCapstoneTight` (`Kepler/Geom/`, `Kepler/Text/`), including compact `QuadDirect` / `PentHexDirect` (zero legacy `LocalAuto11..38` / `TaylorSecond` / `TaylorCert`) |
-| **6. Assembly & Reproducibility** | End-to-end root & clean-clone build | [`Kepler/Assembly.lean`](lean/Kepler/Assembly.lean) → [`Kepler/Final.lean`](lean/Kepler/Final.lean) (`4,367` modules + `Spec`; `3,593/3,593` SHA-256 clean-clone `materialize_certs.py --all --verify` in `165.0s`; [`docs/AUDIT.md`](docs/AUDIT.md)) |
+| **Apex & Bridges** | Core statement & external benchmarks | [`Kepler/Statement.lean`](lean/Kepler/Statement.lean) (Flyspeck-aligned, audited in [`docs/statement-fidelity.md`](docs/statement-fidelity.md)), [`Kepler/DensityBridge.lean`](lean/Kepler/DensityBridge.lean) (SAIR + `lean-eval` + unconditional FCC lower bound), [`Kepler/Assembly.lean`](lean/Kepler/Assembly.lean), [`Kepler/Final.lean`](lean/Kepler/Final.lean), and single-page [`Kepler/Spec.lean`](lean/Kepler/Spec.lean) (`rfl`-checked) |
+| **1. `Kepler/Geom/`** | 3D Euclidean & spherical geometry | `10` modules (`5.6k` LOC): volumes, solid angles, dihedral angles, lunes, wedges, Cayley–Menger simplices |
+| **2. `Kepler/Text/`** | Hypermaps, fans, trig, packing, local optimality | `211` tracked modules (`199.9k` LOC): clean thematic chapters (`Hypermap/`, `Fan/GaussBonnet/`, `Trig/`, `Packing/`, `Local/{LocalFan,TameLp,QuadDirect,PentHexDirect}/`), `0` `*Auto*`/`*Part*` files, `0` files `> 2,000` LOC |
+| **3. `Kepler/Graphs/`** | Tame plane graph classification | Pure-kernel Route B2 `StaticPeel` Jordan-peeling + `StaticCert` Iso-DAG (`529` shards, `3.87 CPU·h`) + zero-Mathlib `GoodList` (`19` shards, `0.048 CPU·h`), 0 `native_decide` |
+| **4. `Kepler/LP/`** | Linear programming contradiction | Zero-Mathlib `DenseCore` exact integer Farkas dual checker (`282` shards, `0.99 CPU·h`, `≤ 1.02 GiB`) + clean `Model/`, `Tables/`, `Farkas/`, `GeoCore/`, `StaticBridge/` (`0` `LP/Legacy/`) |
+| **5. `Kepler/Nli/`** | Nonlinear inequalities | Unified zero-Mathlib engines (`FlatCoreV2`, `FermatPoly` v2, `BernPoly`, `FlatJet56`, `Has140`), Parametric Masters, and certificate shards (`0` legacy `2^-96` stragglers, `0` `Taylor*` engines) |
 
 ---
 
@@ -57,16 +58,16 @@ kepler-conjecture-lean4/
 ├── README.md / README.zh.md
 ├── AGENTS.md                        # Contributor & verification rules
 ├── DECISIONS.md                     # Active ADRs & decision history
-├── codegen/                         # Certificate emitters + 39.3 MiB seeds + SHA-256 manifests
+├── codegen/                         # Certificate emitters + 41.3 MiB seeds + SHA-256 manifests
 ├── scripts/
 │   ├── materialize_certs.py         # Regenerate & SHA-256-verify all 24 active shard families
 │   ├── verify.py                    # RAM-bounded DAG builder & axiom audit
-│   ├── run_leanchecker.py           # 6-slot RAM-guarded bare C++ `leanchecker` replay
-│   ├── check_acceptance_targets.py  # Static acceptance closure check
+│   ├── run_leanchecker.py           # 3-tier bin-packed RAM-guarded bare C++ `leanchecker` replay
+│   ├── check_acceptance_targets.py  # Static acceptance closure check (2,847 Final / 2,848 Spec)
 │   ├── check_antipatterns.py        # Trust-hygiene static gate (0 sorry/axiom/native_decide)
 │   └── check_codegen.py             # Codegen registry & manifest check
 ├── lean/
-│   ├── lean-toolchain               # Pinned Lean release (v4.32.2 on v1.0-std3)
+│   ├── lean-toolchain               # Pinned Lean release (v4.36.0 on main; v4.37.0 upgrade in flight)
 │   ├── lakefile.toml / lake-manifest.json
 │   ├── Kepler/
 │   │   ├── Statement.lean           # Flyspeck counting statement
@@ -74,14 +75,14 @@ kepler-conjecture-lean4/
 │   │   ├── Spec.lean                # Single-page human-auditable specification
 │   │   ├── Assembly.lean / Final.lean
 │   │   ├── Geom/                    # 3D Euclidean & spherical geometry foundations
-│   │   ├── Graphs/                  # StaticPeel Jordan-peeling & pure-kernel StaticCert Iso-DAG
-│   │   ├── LP/                      # DenseCore Farkas dual checker & geometric LP bridges
-│   │   ├── Nli/                     # Engines (BernPoly/Flat56/Has140/OxCompact), Masters, Certs, Banks
-│   │   └── Text/                    # Packing, Fan, Hypermap, Tame, Local (QuadDirect/PentHexDirect)
+│   │   ├── Text/                    # Hypermap, Fan, Trig, Packing, Local (QuadDirect/PentHexDirect)
+│   │   ├── Graphs/                  # StaticPeel Jordan-peeling, StaticCert Iso-DAG, GoodList
+│   │   ├── LP/                      # DenseCore Farkas dual checker, Model, Tables, GeoCore, StaticBridge
+│   │   └── Nli/                     # Engines (FlatCoreV2/FermatPoly/BernPoly/Has140), Masters, Certs, Banks
 │   └── scripts/AxiomAudit.lean      # Standard-Three `#print axioms` audit script
 └── docs/
     ├── AUDIT.md                     # Clean-clone audit dossier & reproducibility evidence
-    ├── statement-fidelity.md        # Line-by-line Flyspeck statement audit
+    ├── statement-fidelity.md        # Flyspeck line-by-line statement audit
     ├── priority-queue.md            # Live engineering ledger & roadmap status
     └── polishing-roadmap.md         # Post-Standard-Three optimization & release plan
 ```
@@ -92,11 +93,11 @@ kepler-conjecture-lean4/
 
 Requirements: [elan](https://github.com/leanprover/elan) (reads `lean/lean-toolchain` automatically) and Python 3.
 
-> **Do NOT run raw `lake build` on workstations with ≤ 36 GB RAM.** `lake` fans out across all cores without a memory cap; compiling heavy certificate shards simultaneously can exhaust RAM. `make build` / `make check` are intentionally gated; use the RAM-bounded DAG scripts below instead.
+> **Do NOT run raw `lake build` on workstations with ≤ 36 GB RAM.** `lake` fans out across all cores without a memory cap; `make build` / `make check` are intentionally gated. Use the RAM-bounded DAG scripts below instead.
 
 ```sh
-# 1. Materialize all 24 active certificate families from 39.3 MiB in-git seeds (~2m 45s)
-#    and verify 3,593 / 3,593 SHA-256 digests
+# 1. Materialize all 24 active certificate families from 41.3 MiB in-git seeds (< 2 min)
+#    and verify 2,170 / 2,170 SHA-256 digests
 python3 scripts/materialize_certs.py --all --verify
 
 # 2. Run all static governance & trust-hygiene gates (0 Lean)
@@ -104,27 +105,26 @@ python3 scripts/check_codegen.py
 python3 scripts/check_acceptance_targets.py
 python3 scripts/check_antipatterns.py
 
-# 3. RAM-bounded DAG build + live Standard-Three `#print axioms` verification
-python3 scripts/verify.py --max-jobs 4 --max-ram-gb 24 --check-axioms
+# 3. RAM-bounded DAG build (~11.3 CPU·h, peak ≤ 3.3 GiB/proc) + Standard-Three `#print axioms` audit
+python3 scripts/verify.py --max-jobs 5 --max-ram-gb 24 --check-axioms
 
-# 4. Independent bare C++ kernel replay across the full DAG
-python3 scripts/run_leanchecker.py --max-workers 6 --max-ram-gb 24 --resume --state-file /tmp/lc_final.json
+# 4. Independent bare C++ kernel replay across all 2,848 modules
+python3 scripts/run_leanchecker.py --root Kepler.Spec --max-workers 6 --max-ram-gb 22 --resume --state-file /tmp/lc_final.json
 ```
 
-See [`docs/AUDIT.md`](docs/AUDIT.md) for the complete clean-clone verification dossier and [`AGENTS.md`](AGENTS.md) §4–5 for the slot/memory compilation protocol.
+See [`docs/AUDIT.md`](docs/AUDIT.md) for the clean-clone verification dossier and [`AGENTS.md`](AGENTS.md) §4–5 for the slot/memory compilation protocol.
 
 ---
 
-## Toolchain & Active Roadmap
+## Toolchain & Active Stage 5 Status
 
-- **Current `main` release (`v1.0-std3`)**: pinned to **Lean `v4.32.2`** (`lean/lean-toolchain` + `lean/lake-manifest.json`), 100% clean-clone reproducible and verified Standard Three (`4,367` modules + `Kepler.Spec`).
-- **Imminent `v2.0` landing (Stage 4 — Lean `v4.36.0` + `module` + 5-Pillar Consolidation)**:
-  - All `4,366 / 4,366` modules (`Kepler.Final` + `Kepler.Spec`) have already compiled cleanly and passed `9 / 9` Standard-Three `#print axioms` verification on formal **Lean `v4.36.0`** with Lean 4's `module` system (shrinking public `.olean` footprint `5.1×` from `3.70 GiB → 0.72 GiB` and eliminating all `leanchecker` prefix collisions: `0` collisions).
-  - Full `4,366`-module bare C++ `leanchecker` replay and clean release-repo export (~50 MiB, archiving this full development history) are currently finishing before landing.
-- **Next engineering priorities** (tracked in [`docs/priority-queue.md`](docs/priority-queue.md)):
-  1. **Pareto Top-20 slowest-file optimization** — target cutting cold build time from ~23–28 CPU·h toward `< 10 CPU·h`.
-  2. **Core theory readability polish** — refactor legacy `Auto*` HOL-split modules into clean, mathematician-readable chapters and absorb the final 20 `LP/Legacy` glue files.
-  3. **Stage 5 ecosystem & triple-kernel audit** — independent Rust (`nanoda`) & Lean (`lean4lean`) kernel replays, `leanblueprint`, and upstreaming reusable geometry / interval-certificate libraries.
+- **Current `main` (`v4.36.0` + `module` + 5-pillar layout)**:
+  - All **`2,848 / 2,848`** modules (`Kepler.Final` `2,847` + `Kepler.Spec`) pass `9 / 9` True Standard Three `#print axioms`, `2,170 / 2,170` SHA-256 manifest checks, and `6 / 6` static antipattern checks (`0` violations).
+  - Full Pareto speed optimization (**Track A**: `45.24 → ~11.3 CPU·h`, peak RSS `17.9 → ≤ 3.3 GiB`, modules `4,366 → 2,848`) and full core-theory readability & hygiene refactoring (**Track B + C0–C2 + B-Final**: `0` `*Auto*`, `0` `Text/*Part*`, `0` `LP/Legacy`, `0` `*Dirty*`/`*Legacy*`, `0` blanket `import Mathlib`, `0` non-table files `> 2,000` LOC, `0` CJK `/-!` headers, `0` stray `#print axioms`) are **100% complete on `main`**.
+- **In progress right now (Stage 5 release finalization)**:
+  1. **Formal `Lean + Mathlib v4.37.0` upgrade & full cold-build telemetry**: compiling all `2,848` modules from scratch on formal `v4.37.0` with exact per-module wall time, CPU time, and peak RSS profiling (`v437_cold_build.tsv`).
+  2. **Final independent kernel audits**: full `2,848`-module bare C++ `leanchecker` replay on `v4.37.0` + `SafeVerify` on `Kepler/Spec.lean` (plus optional Rust `nanoda` / Lean `lean4lean` cross-checks).
+  3. **Clean ~50 MiB release repository export**: exporting a pristine release repository (archiving this full development history repo), accompanied by updated `docs/AUDIT.md`, `LICENSE`, `CITATION.cff`, and CI / prebuilt `.olean` cache.
 
 ---
 
