@@ -26,13 +26,13 @@
 | 维度 | 原版 Flyspeck（Hales 等, 2014 / *Forum Math. Pi* 2017） | 本项目 Lean 4 重证（`kepler-conjecture-lean4`, 2026） |
 |---|---|---|
 | **证明助手与系统架构** | 拆分为**两个**证明助手：**HOL Light**（文字证明、LP、NLI）+ **Isabelle/HOL**（tame 图枚举 `Flyspeck-Tame`） | **单一统一证明助手（Lean 4 + Mathlib、`module` 系统、五支柱目录架构）**，四大支柱（Text、Graphs、LP、NLI）与三合一外部陈述桥全部同核闭环 |
-| **可靠性（Soundness）/ TCB** | • HOL Light OCaml 内核 + Isabelle/HOL 内核<br>• **跨系统接口假设**（`import_tame_classification`）将 Isabelle 结论导入 HOL Light<br>• Isabelle 图档核验依赖反射 / SML 代码求值 | • **单一 Lean 4 内核**：`[propext, Classical.choice, Quot.sound]`<br>• **零 `sorryAx`**、**零 `native_decide`**、**零自定义或跨系统公理**<br>• 全库裸 C++ `leanchecker` 独立复核 + `SafeVerify`（Stage 5 可选叠加 Rust `nanoda` / Lean `lean4lean`） |
-| **代码行数（LOC）** | • **~70.16 万行**手写形式化代码（HOL Light 核心 `.hl` `403` 文件共 **68.64 万行**：`text_formalization` `62.00 万` + `formal_ineqs` `4.33 万` + `formal_lp` `2.12 万` + `formal_graph` `0.19 万`；另含 Isabelle/HOL `Flyspeck-Tame` `.thy` `35` 文件共 **1.51 万行**）<br>• 另含 **~58.67 万行** `.ml` 图档/云端胶水（`formal_graph` `40.48 万`、`azure` `17.84 万`）及外部 C++/GLPK 脚本 | • **49.92 万行**入库 Lean 4 证明代码（`708` 文件：`Text` `19.99 万`、`Nli` `16.47 万`、`LP` `7.53 万`、`Graphs` `5.22 万`、`Geom` `0.56 万`、`Apex` `0.13 万`——比原版手写形式化代码**缩减 ~29%**）<br>• **`0`** 个 `*Auto*` / `LP/Legacy` / `*Dirty*` 文件、**`0`** 处裸 `import Mathlib`、**`0`** 个非数据表文件 `> 2,000` 行<br>• 全新克隆 `< 2 分钟` 从 **`41.3 MiB`** 入库 `codegen/` 种子物化 **93.52 万行**（`2,152` 个 `.gitignore` 零 Mathlib 分片，`2,170/2,170` 清单 SHA-256 校验通过） |
-| **全量冷编译验证速度** | **~5,000+ CPU·小时**（主要为非线性不等式，依赖 Microsoft Azure 云集群） | **~11.3 CPU·小时** *(不含预编译 Mathlib；5–6 核工作站约 2–2.5 小时墙钟——**提速 >400×**；较本项目 Stage 4 `v4.36.0` 基线 `45.24 CPU·h` 再**提速 `4.0×`**)* |
-| **单文件峰值内存与 `.olean`** | 数 GB HOL Light / Isabelle 镜像 | **单文件峰值 RSS `≤ 3.3 GiB`**（从 `17.9 GiB` 压降，16–32 GB 笔记本即可从容复现）；公有 `.olean` 仅 **`500.6 MiB`**（较 `module` 化前 `3.70 GiB` **瘦身 `7.4×`**） |
-| **Phase 2：tame 平面图枚举** | Isabelle/HOL 中运行 Bauer–Nipkow `PlaneGraphs` 生成器（`19,715` 张 tame 图；去对称前 `23,509` 张） | 纯内核 Route B2 **`StaticPeel`** Iso-DAG + **`TameTight S7`** 紧化筛（**`19,715 → 3,129` 图，缩减 `6.3×`**；O(1) `minVertexWeight` 查表 + 融合剪枝，`529` 个零 Mathlib 分片仅需 **`3.87 CPU·h`**），零 `native_decide`，零 `PlaneGraphs`/`JCAJYDU` 导入 |
-| **Phase 3：线性规划（`hLP`）** | ~50,000 道 GLPK 线性规划在 HOL Light 中逐一核验，覆盖 `19,715` 张图（~30–100+ CPU·h） | 零-Mathlib **`DenseCore`** limb 对齐 `BigNat` 精确整数 Farkas 对偶检查器 + Strong Branching（`Mixed16` Track 2A）：全部 **`3,129` 张 `S7` 图 / `8,603` 叶**（`282` 分片）仅需 **`0.99 CPU·h`**（峰值 `≤ 1.02 GiB`，零 `native_decide`） |
-| **Phase 4：非线性不等式（`NLI`）** | HOL Light 统一采用**一阶仿射 Taylor 区间**（`m_taylor_interval` + 全箱 Hessian 界），~985 道不等式、数百万细分叶、~5,000 CPU·h | 按数学结构分治的**多范式证书引擎栈**：<br>• **`FlatCoreV2`**：带符号纯 `Nat` 区间 `SI` + 三层稀疏 `SJet56` + 四叉基数树 `Tree4` + 半区间 `atan`（`1,178` 分片仅 **`7.81 CPU·h`**，较 v1 快 `3.27×`）<br>• **`FermatPoly` v2**：预平移稀疏 `Int` 多项式引擎（`26` 分片仅 **`0.28 CPU·h`**，快 `6.24×`，峰值 `1.00 GiB`）<br>• **`BernPoly` + `CertTaud687Core`**：精确整数多元 Bernstein 张量正性（`0.037 CPU·h`）<br>• **参数化母定理（Masters）**：`230` 道 `OXLZLEZ` 坍缩为 **`4` 条母定理**，`31` 道 `Rest+T11` 坍缩为 `7` 条母定理；直连 `SJet56` 的 **`QuadDirect` / `PentHexDirect`**（`405` 分片 **`1.36 CPU·h`**，彻底退役 ~19 万行传统变分框架） |
+| **可靠性（Soundness）/ TCB** | • HOL Light OCaml 内核 + Isabelle/HOL 内核<br>• **跨系统接口假设**（`import_tame_classification`）将 Isabelle 结论导入 HOL Light<br>• Isabelle 图档核验依赖反射 / SML 代码求值 | • **单一 Lean 4 内核（`v4.37.0`）**：`[propext, Classical.choice, Quot.sound]`<br>• **零 `sorryAx`**、**零 `native_decide`**、**零自定义或跨系统公理**<br>• **全库 `2,848 / 2,848`（100%）裸 C++ `leanchecker` 重验全绿（`0` FAIL）**：6 并发 `2h 14m`（`13.34 CPU·h`；`Kepler.Final` 与 `Kepler.Spec` 仅 `~4.1s / 1.71 GiB`） |
+| **代码行数（LOC）** | • **~70.16 万行**手写形式化代码（HOL Light 核心 `.hl` `403` 文件共 **68.64 万行**：`text_formalization` `62.00 万` + `formal_ineqs` `4.33 万` + `formal_lp` `2.12 万` + `formal_graph` `0.19 万`；另含 Isabelle/HOL `Flyspeck-Tame` `.thy` `35` 文件共 **1.51 万行**）<br>• 另含 **~58.67 万行** `.ml` 图档/云端胶水（`formal_graph` `40.48 万`、`azure` `17.84 万`）及外部 C++/GLPK 脚本 | • **49.98 万行**入库 Lean 4 证明代码（`708` 文件：`Text` `19.99 万`、`Nli` `16.54 万`、`LP` `7.53 万`、`Graphs` `5.22 万`、`Geom` `0.56 万`、`Apex` `0.13 万`——比原版手写形式化代码**缩减 ~29%**）<br>• **`0`** 个 `*Auto*` / `LP/Legacy` / `*Dirty*` 文件、**`0`** 处裸 `import Mathlib`、**`0`** 个非数据表文件 `> 2,000` 行<br>• 全新克隆 `< 2 分钟` 从 **`41.3 MiB`** 入库 `codegen/`（去重种子 `39.3 MiB`）物化 **93.54 万行**（`2,152` 个 `.gitignore` 零 Mathlib 分片，`2,170/2,170` 清单 SHA-256 校验通过） |
+| **全量冷编译验证速度** | **~5,000+ CPU·小时**（主要为非线性不等式，依赖 Microsoft Azure 云集群） | **正式版 `Lean + Mathlib v4.37.0` 实测 `13.40 CPU·小时`** *(不含预编译 Mathlib；5 槽约 `2h 50m` 墙钟——**提速 >370×**；较本项目初期 `v4.36.0` 基线 `45.24 CPU·h` 再**提速 `3.38×`**)* |
+| **单文件峰值内存与 `.olean`** | 数 GB HOL Light / Isabelle 镜像 | **全库 `2,848` 模块单文件编译峰值 RSS `≤ 3.35 GiB`**（`2,842/2,848 < 3.0 GiB`，从 `17.9 GiB` 压降，16–32 GB 笔记本即可从容复现）；公有 `.olean` 仅 **`530.7 MiB`**（较 `module` 化前 `3.70 GiB` **瘦身 `7.0×`**） |
+| **Phase 2：tame 平面图枚举** | Isabelle/HOL 中运行 Bauer–Nipkow `PlaneGraphs` 生成器（`19,715` 张 tame 图；去对称前 `23,509` 张） | 纯内核 Route B2 **`StaticPeel`** Iso-DAG + **`TameTight S7`** 紧化筛（**`19,715 → 3,129` 图，缩减 `6.3×`**；O(1) `minVertexWeight` 查表 + 融合剪枝，`529` 个零 Mathlib 分片在 `v4.37.0` 上仅需 **`3.29 CPU·h`**），零 `native_decide`，零 `PlaneGraphs`/`JCAJYDU` 导入 |
+| **Phase 3：线性规划（`hLP`）** | ~50,000 道 GLPK 线性规划在 HOL Light 中逐一核验，覆盖 `19,715` 张图（~30–100+ CPU·h） | 零-Mathlib **`DenseCore`** limb 对齐 `BigNat` 精确整数 Farkas 对偶检查器 + Strong Branching（`Mixed16` Track 2A）：全部 **`3,129` 张 `S7` 图 / `8,603` 叶**（`282` 分片）仅需 **`0.82 CPU·h`**（`LP` 支柱总计 `1.06 CPU·h`，峰值 `≤ 1.02 GiB`，零 `native_decide`） |
+| **Phase 4：非线性不等式（`NLI`）** | HOL Light 统一采用**一阶仿射 Taylor 区间**（`m_taylor_interval` + 全箱 Hessian 界），~985 道不等式、数百万细分叶、~5,000 CPU·h | 按数学结构分治的**多范式证书引擎栈**（`Nli` 支柱在 `v4.37.0` 上总计 **`7.18 CPU·h`**）：<br>• **`FlatCoreV2`**：带符号纯 `Nat` 区间 `SI` + 三层稀疏 `SJet56` + 四叉基数树 `Tree4` + 半区间 `atan`（较 v1 快 `3.27×`）<br>• **`FermatPoly` v2**：预平移稀疏 `Int` 多项式引擎（`26` 分片，快 `6.24×`，峰值 `1.00 GiB`）<br>• **`BernPoly` + `CertTaud687Core`**：精确整数多元 Bernstein 张量正性（`0.033 CPU·h`）<br>• **参数化母定理（Masters）**：`230` 道 `OXLZLEZ` 坍缩为 **`4` 条母定理**，`31` 道 `Rest+T11` 坍缩为 `7` 条母定理；直连 `SJet56` 的 **`QuadDirect` / `PentHexDirect`**（`405` 分片 **`1.44 CPU·h`**，彻底退役 ~19 万行传统变分框架） |
 | **代表性 NLI 单题实测对比** | • `8293089898`：`598.3 CPU·h` / `279 万` 叶<br>• `WKGUESB`：`383.3 CPU·h` / `636,861` 叶<br>• `OXLZLEZ`（230 题）：`160 万` 叶<br>• `QITNPEA3725403817`：`117 万` 叶 | • `8293089898`：**`~7 分钟`** / `1,356` 叶（**快 `>5,000×`**）<br>• `WKGUESB`：**`< 15 秒`** / `330` 叶（**快 `>90,000×`**）<br>• `OXLZLEZ`：**4 条参数化母定理**（全部 `M2D_*` 与 `Wing_*` 均跑在 `FlatCoreV2`）<br>• `QITNPEA3725403817` + `FWGKMBZ`：**`2` 张 `BernPoly` 叶** |
 | **顶层定理陈述覆盖** | Flyspeck 计数形式（`the_kepler_conjecture`） | **三合一**（[`lean/Kepler/Spec.lean`](lean/Kepler/Spec.lean)）：Flyspeck `the_kepler_conjecture_e2e` + **SAIR / `Sphere-Packing-Lean`**（`SpherePackingConstant 3 = ENNReal.ofReal (π / √18)`，含无条件 FCC 下界）+ **`lean-eval`**（`Δ 3 = π / √18`） |
 
@@ -45,9 +45,9 @@
 | **顶层入口与外部桥** | 核心定理与主流基准对齐 | [`Kepler/Statement.lean`](lean/Kepler/Statement.lean)（与 Flyspeck 逐条对齐，审计见 [`docs/statement-fidelity.md`](docs/statement-fidelity.md)）、[`Kepler/DensityBridge.lean`](lean/Kepler/DensityBridge.lean)（SAIR + `lean-eval` + 无条件 FCC 下界）、[`Kepler/Assembly.lean`](lean/Kepler/Assembly.lean)、[`Kepler/Final.lean`](lean/Kepler/Final.lean) 及单页 [`Kepler/Spec.lean`](lean/Kepler/Spec.lean)（`rfl` 精确对齐） |
 | **1. `Kepler/Geom/`** | 三维欧氏与球面几何基础 | `10` 模块（`5.6k` 行）：体积、立体角、二面角、球面月牙/楔形、Cayley–Menger 单纯形 |
 | **2. `Kepler/Text/`** | 超图、Fan、三角、堆积、局部最优 | `211` 追踪模块（`199.9k` 行）：按数学主题分章（`Hypermap/`、`Fan/GaussBonnet/`、`Trig/`、`Packing/`、`Local/{LocalFan,TameLp,QuadDirect,PentHexDirect}/`），`0` 个 `*Auto*`/`*Part*` 文件，`0` 个超 `2,000` 行文件 |
-| **3. `Kepler/Graphs/`** | tame 平面图分类 | 纯内核 Route B2 `StaticPeel` Jordan 剥皮 + `StaticCert` Iso-DAG（`529` 分片、`3.87 CPU·h`）+ 零 Mathlib `GoodList`（`19` 分片、`0.048 CPU·h`），0 `native_decide` |
-| **4. `Kepler/LP/`** | 线性规划（hLP）矛盾证书 | 零 Mathlib `DenseCore` 精确整数 Farkas 对偶检查器（`282` 分片、`0.99 CPU·h`、`≤ 1.02 GiB`）+ 整洁的 `Model/`、`Tables/`、`Farkas/`、`GeoCore/`、`StaticBridge/`（`0` `LP/Legacy/`） |
-| **5. `Kepler/Nli/`** | 非线性不等式 | 统一零 Mathlib 认证引擎栈（`FlatCoreV2`、`FermatPoly` v2、`BernPoly`、`FlatJet56`、`Has140`）、参数化母定理与证书分片（`0` 旧 `2^-96` 尾数、`0` `Taylor*` 引擎） |
+| **3. `Kepler/Graphs/`** | tame 平面图分类 | 纯内核 Route B2 `StaticPeel` Jordan 剥皮 + `StaticCert` Iso-DAG（`529` 分片、`v4.37.0` `3.29 CPU·h`）+ 零 Mathlib `GoodList`（`19` 分片、`0.049 CPU·h`），0 `native_decide` |
+| **4. `Kepler/LP/`** | 线性规划（hLP）矛盾证书 | 零 Mathlib `DenseCore` 精确整数 Farkas 对偶检查器（`282` 分片、`v4.37.0` `0.82 CPU·h`、`≤ 1.02 GiB`）+ 整洁的 `Model/`、`Tables/`、`Farkas/`、`GeoCore/`、`StaticBridge/`（`0` `LP/Legacy/`） |
+| **5. `Kepler/Nli/`** | 非线性不等式 | 统一零 Mathlib 认证引擎栈（`FlatCoreV2`、`FermatPoly` v2、`BernPoly`、`FlatJet56`、`Has140`）、参数化母定理与证书分片（`v4.37.0` 共 `7.18 CPU·h`；`0` 旧 `2^-96` 尾数、`0` `Taylor*` 引擎） |
 
 ---
 
@@ -67,7 +67,7 @@ kepler-conjecture-lean4/
 │   ├── check_antipatterns.py        # 可信卫生静态闸（0 sorry/axiom/native_decide）
 │   └── check_codegen.py             # codegen 登记表与清单校验
 ├── lean/
-│   ├── lean-toolchain               # 锁定 Lean 正式版（main 为 v4.36.0；v4.37.0 升级进行中）
+│   ├── lean-toolchain               # 锁定 Lean 正式版（leanprover/lean4:v4.37.0）
 │   ├── lakefile.toml / lake-manifest.json
 │   ├── Kepler/
 │   │   ├── Statement.lean           # Flyspeck 计数形式陈述
@@ -105,10 +105,10 @@ python3 scripts/check_codegen.py
 python3 scripts/check_acceptance_targets.py
 python3 scripts/check_antipatterns.py
 
-# 3. 内存受控 DAG 编译（~11.3 CPU·h，单进程峰值 ≤ 3.3 GiB）+ 标准三 `#print axioms` 验收
+# 3. 内存受控 DAG 编译（v4.37.0 实测 13.40 CPU·h，单进程峰值 ≤ 3.35 GiB）+ 标准三 `#print axioms` 验收
 python3 scripts/verify.py --max-jobs 5 --max-ram-gb 24 --check-axioms
 
-# 4. 独立裸 C++ 内核全库重验（全部 2,848 模块）
+# 4. 独立裸 C++ 内核全库重验（全部 2,848 模块；6 并发 2h 14m，2,848/2,848 PASS）
 python3 scripts/run_leanchecker.py --root Kepler.Spec --max-workers 6 --max-ram-gb 22 --resume --state-file /tmp/lc_final.json
 ```
 
@@ -116,15 +116,15 @@ python3 scripts/run_leanchecker.py --root Kepler.Spec --max-workers 6 --max-ram-
 
 ---
 
-## 工具链与 Stage 5 实时进展
+## 工具链与验收状态（`Lean + Mathlib v4.37.0`）
 
-- **当前 `main`（`v4.36.0` + `module` + 五支柱目录架构）**：
-  - 全库 **`2,848 / 2,848`** 模块（`Kepler.Final` `2,847` + `Kepler.Spec`）通过 `9 / 9` 真·标准三 `#print axioms`、`2,170 / 2,170` manifest SHA-256 校验以及 `6 / 6` 静态反模式闸门（0 违规）。
-  - 全套二八定律提速优化（**Track A**：冷编译 `45.24 → ~11.3 CPU·h`、峰值内存 `17.9 → ≤ 3.3 GiB`、模块数 `4,366 → 2,848`）与核心理论层可读性/卫生打磨（**Track B + C0–C2 + B-Final**：`0` `*Auto*`、`0` `Text/*Part*`、`0` `LP/Legacy`、`0` `*Dirty*`/`*Legacy*`、`0` 裸 `import Mathlib`、`0` 非数据表超 `2,000` 行、`0` 中文 `/-!` 模块头、`0` 散落 `#print axioms`）已 **100% 完成落库**。
-- **正在推进的 Stage 5 收官步骤**：
-  1. **正式版 `Lean + Mathlib v4.37.0` 升级与全库冷编实测**：在正式版 `v4.37.0` 上从零冷编全部 `2,848` 模块并逐模块精确记录耗时、峰值内存与 `.olean` 体积（`v437_cold_build.tsv`）。
-  2. **最终独立内核复核**：直接在 `v4.37.0` 上跑通全库 `2,848` 模块裸 C++ `leanchecker` 通检与 `SafeVerify` 陈述防篡改校验（并视兼容度评估 Rust `nanoda` / Lean `lean4lean`）。
-  3. **干净 ~50 MiB 发布仓导出**：保留本完整研发历史仓作归档，另导出一份清爽的 ~50 MiB 正式发布仓，配齐新版 `docs/AUDIT.md`、`LICENSE`、`CITATION.cff` 与 CI / 预编译 `.olean` 缓存。
+- **已验收 `main`（`Lean v4.37.0` + `mathlib4 v4.37.0` + `module` 系统 + 五支柱目录架构）**：
+  - **100% 全量冷编译实测通过**：全部 **`2,848 / 2,848`** 模块（`Kepler.Final` `2,847` + `Kepler.Spec`）在正式版 `v4.37.0` 上从零冷编耗时 **`13.40 CPU·h`**（5 槽约 `2h 50m` 墙钟），全库单文件编译峰值内存 **`≤ 3.35 GiB`**（`2,842 / 2,848 < 3.0 GiB`，从 `17.9 GiB` 压降），公有 `.olean` **`530.7 MiB`**（`.olean.private` `2.65 GiB`）。
+  - **100% 独立内核全库重验通过**：裸 C++ **`leanchecker`（`v4.37.0`）**全库 **`2,848 / 2,848` PASS（`0` FAIL）**，6 并发墙钟 **`2h 13m 53s`**（模块累加 `13.34 CPU·h`；`Kepler.Final` 与 `Kepler.Spec` 各自 `~4.1s / 1.71 GiB`）。
+  - **零泄漏可信卫生**：`9 / 9` 导出顶层定理均满足真·标准三（`[propext, Classical.choice, Quot.sound]`），`2,170 / 2,170` 清单 SHA-256 校验通过，`6 / 6` 静态反模式闸门零违规，全库可读性与卫生重构 **100% 完结**（`0` `*Auto*`、`0` `Text/*Part*`、`0` `LP/Legacy`、`0` `*Dirty*`/`*Legacy*`、`0` 裸 `import Mathlib`、`0` 非数据表超 `2,000` 行、`0` 中文 `/-!` 模块头、`0` 散落 `#print axioms`）。
+- **待执行的 Stage 5 发布收官**：
+  1. **`SafeVerify` 陈述防篡改校验**（针对 `Kepler/Spec.lean`）及可选 Rust `nanoda` / Lean `lean4lean` 跨内核复核。
+  2. **干净 ~50 MiB 发布仓导出**：保留本完整研发历史仓作归档，另导出一份清爽的正式发布仓，补齐 `LICENSE`、`CITATION.cff` 与轻量静态门禁 CI / 预编译 `.olean` 缓存。
 
 ---
 

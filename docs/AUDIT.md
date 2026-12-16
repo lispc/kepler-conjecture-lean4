@@ -1,14 +1,14 @@
-# Independent Audit & Reproducibility Dossier (`v1.0-std3` / SAIR Mathathon P15)
+# Independent Audit & Reproducibility Dossier (`v2.0` — `Lean + Mathlib v4.37.0`)
 
-> **Audited Base Commit**: `fd0610885` (Post-Extinction: `0` `TaylorSecond`, `0` `TaylorCert`, `0` `LocalConcl`, `0` `LocalAuto11..38`, `0` `CellSound`, `0` `M05/T*`)
-> **Toolchain**: `leanprover/lean4:v4.32.2` + pinned `mathlib@v4.32.2` (`905b95818eb32af7874a58b427f50c1711a5e96c`, committed in `lean/lake-manifest.json`)
+> **Audited Commit**: `1d1835eda` (`Lean + Mathlib v4.37.0` Release + `module` system + 5-pillar layout + post-Track-A/B/C/B-Final + Option A RSS diet)
+> **Toolchain**: `leanprover/lean4:v4.37.0` + pinned `mathlib@v4.37.0` (`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`, committed in `lean/lake-manifest.json`)
 > **External Benchmarks**: Flyspeck (`1ce0353`), **Caltech × SAIR Mathathon P15 (`Sphere-Packing-Lean`)**, **`lean-eval`**
 
 ---
 
 ## 1. Executive Attestation & Trusted Computing Base (TCB)
 
-The full end-to-end formal proof of the **Kepler Conjecture** in `lean/Kepler/Final.lean` (re-exported in `lean/Kepler/Spec.lean` once landed by Stage 2 Lean lane) is verified in a **single Lean 4 kernel** under **True Standard Three**:
+The full end-to-end formal proof of the **Kepler Conjecture** in [`lean/Kepler/Final.lean`](../lean/Kepler/Final.lean) and the standalone single-page specification entrypoint [`lean/Kepler/Spec.lean`](../lean/Kepler/Spec.lean) is verified in a **single Lean 4 kernel (`v4.37.0`)** under **True Standard Three**:
 
 ```lean
 #print axioms Kepler.the_kepler_conjecture_e2e
@@ -24,28 +24,19 @@ The full end-to-end formal proof of the **Kepler Conjecture** in `lean/Kepler/Fi
 -- 'Kepler.leanEval_delta_three_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-### TCB Audit Checklist
+*(All 5 theorems in `lean/scripts/AxiomAudit.lean` and all 4 re-exported theorems in `lean/Kepler/Spec.lean` — `9 / 9` — depend strictly on `[propext, Classical.choice, Quot.sound]`.)*
 
-| TCB Property | Status (`fd0610885`) | Verification Method |
+### TCB Audit Checklist (`1d1835eda`, `Lean v4.37.0`)
+
+| TCB Property | Verified Status (`1d1835eda`) | Verification Method |
 |---|---|---|
-| **Standard Axioms Only** | `propext`, `Classical.choice`, `Quot.sound` ONLY | Live `#print axioms` on all 4 root theorems (`lean/Kepler/Final.lean`, `lean/scripts/AxiomAudit.lean`) |
-| **Zero `sorryAx` / `admit`** | **0** across all `801` tracked `lean/Kepler/**/*.lean` & `Kepler.Final` closure | `#print axioms` + `scripts/check_antipatterns.py` (`0` violations) |
+| **Standard Axioms Only** | `propext`, `Classical.choice`, `Quot.sound` ONLY (`9 / 9` root theorems) | Live `#print axioms` via `lean/scripts/AxiomAudit.lean` & `lean/Kepler/Spec.lean` |
+| **Zero `sorryAx` / `admit`** | **0** across all `708` tracked `lean/Kepler/**/*.lean` & `2,848`-module `Kepler.Spec` closure | `#print axioms` + `scripts/check_antipatterns.py` (`0` violations) |
 | **Zero `native_decide` (`Lean.ofReduceBool` / `Lean.trustCompiler`)** | **0** (all 585 historical graph shards replaced by pure-kernel `StaticPeel`/`StaticCert` Iso-DAG) | `#print axioms` + `scripts/check_antipatterns.py` (`0` violations) |
 | **Zero Custom / Cross-Prover Axioms** | **0** (single Lean 4 prover; no Isabelle cross-prover import axiom) | `#print axioms` + `scripts/check_antipatterns.py` (`0` violations) |
-| **Zero `unsafe` / `implemented_by` / `@[extern]` Soundness Escapes** | **0** across all `801` tracked `lean/Kepler/**/*.lean` | `scripts/check_antipatterns.py` (`0` violations) + bare-kernel `leanchecker` replay |
-| **Untrusted External Generators** | Generators & solvers (Python / C / C++17 / GLPK) are **100% outside TCB** | Lean's kernel re-checks every emitted certificate via `decide +kernel` / `rfl` / soundness theorems |
-| **Independent Bare-Kernel `.olean` Replay** | `[PENDING_REPLAY]` (`4,367` modules in `Kepler.Final`; 6-slot runner dry-run verified with `5` auto-isolated prefix collisions) | `python3 scripts/run_leanchecker.py --max-workers 6 --resume` (`Lean.Environment.replay`) |
-
-### Comparison with Original Flyspeck (Hales et al., 2014 / *Forum Math. Pi* 2017)
-
-| Property | Original Flyspeck (2014) | This Lean 4 Proof (`fd0610885` / `v1.0-std3`, 2026) |
-|---|---|---|
-| Proof assistant(s) | Two provers (HOL Light + Isabelle/HOL) with external cross-prover assumption `import_tame_classification` | **Single prover (Lean 4 + Mathlib)**, zero cross-prover axioms |
-| Tame graph enumeration | Isabelle `by eval` (SML codegen evaluation; `19,715` tame graphs) | **Pure-kernel `decide +kernel`** `StaticPeel` Iso-DAG + `TameTight S7` (`3,129` graphs, `6.3×` fewer; `1,953` zero-Mathlib shards) |
-| Linear programming (`hLP`) | ~50k LPs in HOL Light (~30–100+ CPU·h) | Zero-Mathlib **`DenseCore`** exact integer Farkas checker (`3,129` `S7` graphs / `8,603` leaves, **`2.87 CPU·h`**) |
-| Nonlinear inequalities (`NLI`) | Uniform 1st-order Taylor intervals (~5,000 CPU·h) | Multi-paradigm pure-kernel stack (`BernPoly`, `FlatCore`/`FlatJet56`, `FermatPoly`, `FhbM0Core`, `Has140`, Parametric Masters, `QuadDirect`, `PentHexDirect`) |
-| Legacy surface | — | **0** `TaylorSecond`, **0** `TaylorCert`, **0** `LocalConcl`, **0** `LocalAuto11..38`, **0** `CellSound`, **0** `M05/T*` |
-| Compiled `.olean` footprint (excl. Mathlib) | — | **`3.61 GiB`** (`Kepler/**/*.olean`, `4,375` files; `3.78 GiB` total incl. top-level `Lp*.olean`) |
+| **Zero `unsafe` / `implemented_by` / `@[extern]` Escapes** | **0** across all `708` tracked `lean/Kepler/**/*.lean` | `scripts/check_antipatterns.py` (`0` violations) + bare-kernel `leanchecker` replay |
+| **Untrusted External Generators** | Generators & solvers (Python / C / C++17 / GLPK) are **100% outside TCB** | Lean 4 kernel re-checks every emitted certificate via `decide +kernel` / `rfl` / soundness proofs |
+| **Independent Bare-Kernel `.olean` Replay (`leanchecker`)** | **PASS: `2,848 / 2,848` (`100%`, `0` FAIL, `0` UNCHECKED)** on `leanprover/lean4:v4.37.0` | `scripts/run_leanchecker.py --root Kepler.Spec --max-workers 6 --max-ram-gb 22` (`2h 13m 53s` wall, `13.34 CPU·h` module sum; `Kepler.Final` `4.09s / 1.71 GiB`, `Kepler.Spec` `4.07s / 1.71 GiB`) |
 
 ---
 
@@ -60,10 +51,10 @@ The full end-to-end formal proof of the **Kepler Conjecture** in `lean/Kepler/Fi
          ((V ∩ Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) r).ncard : ℝ) ≤
            Real.pi * r ^ 3 / Real.sqrt 18 + c * r ^ 2
      ```
-   - Item-by-item correspondence with `reference/flyspeck` (`1ce0353`, `text_formalization/general/the_main_statement.hl:19-24`) is audited in [`docs/statement-fidelity.md`](statement-fidelity.md), including the unconditional finiteness lemma `Kepler.Packing.finite_inter_ball` eliminating any `Set.ncard`-on-infinite-set degeneracy.
+   - Line-by-line correspondence with `reference/flyspeck` (`1ce0353`, `text_formalization/general/the_main_statement.hl:19-24`) is audited in [`docs/statement-fidelity.md`](statement-fidelity.md), including the unconditional finiteness lemma `Kepler.Packing.finite_inter_ball` ruling out any `Set.ncard`-on-infinite-set degeneracy.
 2. **SAIR Mathathon P15 / `Sphere-Packing-Lean` (`Kepler.spherePackingConstant_three_eq`)**:
-   - Proves `SpherePackingBridge.SpherePackingConstant 3 = ENNReal.ofReal (Real.pi / Real.sqrt 18)` (`lean/Kepler/DensityBridge.lean`).
-   - Combines the upper bound from `the_kepler_conjecture_e2e` (via scaling invariance of `SpherePacking 3`) with an **unconditional FCC lattice lower bound** (`fcc_density_ge`) proved directly via elementary brick-covering without extra lattice axioms.
+   - Proves `SpherePackingBridge.SpherePackingConstant 3 = ENNReal.ofReal (Real.pi / Real.sqrt 18)` ([`lean/Kepler/DensityBridge.lean`](../lean/Kepler/DensityBridge.lean)).
+   - Combines the upper bound from `the_kepler_conjecture_e2e` with an **unconditional FCC lattice lower bound** (`fcc_density_ge`) proved directly without extra lattice axioms.
 3. **`lean-eval` (`Kepler.leanEval_delta_three_eq`)**:
    - Proves `LeanEvalBridge.Δ 3 = Real.pi / Real.sqrt 18` directly from `the_kepler_conjecture_e2e` + `fcc_density_ge`.
 
@@ -72,10 +63,10 @@ The full end-to-end formal proof of the **Kepler Conjecture** in `lean/Kepler/Fi
 ## 3. Clean-Clone 100% Deterministic Reproduction
 
 ### Prerequisites
-- [elan](https://github.com/leanprover/elan) (automatically installs `leanprover/lean4:v4.32.2` from `lean/lean-toolchain`)
+- [elan](https://github.com/leanprover/elan) (automatically installs `leanprover/lean4:v4.37.0` from `lean/lean-toolchain`)
 - Python `>= 3.11` (stdlib only — zero pip dependencies)
 - C / C++17 compiler (`clang`/`clang++` or `gcc`/`g++`) + **GLPK** (`brew install glpk` on macOS / `apt install libglpk-dev` on Ubuntu/Debian) for regenerating `StaticPeel` and `PentHexDirect` certificate shards
-- Recommended hardware: `>= 16 GiB` RAM (32–36 GiB for 4–6 concurrent workers), ~20 GiB free disk (including Mathlib `.olean` cache)
+- Recommended hardware: `>= 16 GiB` RAM (32–36 GiB for 5–6 concurrent workers), ~20 GiB free disk (including Mathlib `.olean` cache)
 
 ### Step-by-Step Verification Protocol
 
@@ -84,11 +75,11 @@ The full end-to-end formal proof of the **Kepler Conjecture** in `lean/Kepler/Fi
 git clone <REPO_URL> kepler-conjecture-lean4
 cd kepler-conjecture-lean4
 
-# 2. Fetch prebuilt v4.32.2 Mathlib .olean cache (deterministic via committed lean/lake-manifest.json)
+# 2. Fetch prebuilt v4.37.0 Mathlib .olean cache (deterministic via committed lean/lake-manifest.json)
 (cd lean && lake exe cache get)
 
-# 3. Materialize ALL 24 active gitignored certificate families from compact in-git seeds (39.3 MiB total)
-#    and verify 100% bit-for-bit SHA-256 compliance against every manifest*.sha256 (~2m 45s on Apple Silicon)
+# 3. Materialize ALL 24 active gitignored certificate families from compact in-git seeds (39.3 MiB dedup / 41.3 MiB codegen/)
+#    and verify 100% bit-for-bit SHA-256 compliance against every manifest*.sha256 (< 2 min)
 python3 scripts/materialize_certs.py --all --verify
 
 # 4. Run all 3 static governance & trust-hygiene gates (0 Lean, < 2s)
@@ -96,17 +87,19 @@ python3 scripts/check_codegen.py
 python3 scripts/check_acceptance_targets.py
 python3 scripts/check_antipatterns.py
 
-# 5. Compile the complete Kepler.Final DAG (4,367 modules) under bounded RAM & run Standard-Three axiom gate
+# 5. Compile the complete Kepler.Spec DAG (2,848 modules) under bounded RAM & run Standard-Three axiom gate
 #    (NOTE: do NOT run raw `lake build`, which spawns unrestricted workers and can OOM 32 GiB machines)
-python3 scripts/verify.py --max-jobs 4 --max-ram-gb 24 --check-axioms \
+#    Measured on v4.37.0: 13.40 CPU·h (~2h 50m wall on 5 slots), global single-file peak RSS <= 3.35 GiB
+python3 scripts/verify.py --max-jobs 5 --max-ram-gb 24 --check-axioms \
   --theorem Kepler.the_kepler_conjecture_e2e \
   --theorem Kepler.the_kepler_conjecture \
   --theorem Kepler.spherePackingConstant_three_eq \
   --theorem Kepler.leanEval_delta_three_eq \
   --log-tsv verify_build.tsv
 
-# 6. Independent bare-kernel replay of 100% of Kepler.Final .olean modules via leanchecker
-python3 scripts/run_leanchecker.py --max-workers 6 --max-ram-gb 24 --resume \
+# 6. Independent bare-kernel replay of 100% of Kepler.Spec .olean modules via leanchecker
+#    Measured on v4.37.0: 2,848 / 2,848 PASS (0 FAIL) in 2h 13m 53s wall (13.34 CPU·h on 6 workers)
+python3 scripts/run_leanchecker.py --root Kepler.Spec --max-workers 6 --max-ram-gb 22 --resume \
   --state-file leanchecker_state.json \
   --progress-jsonl leanchecker_progress.jsonl \
   --report-tsv leanchecker_report.tsv \
@@ -115,53 +108,69 @@ python3 scripts/run_leanchecker.py --max-workers 6 --max-ram-gb 24 --resume \
 
 ---
 
-## 4. Certificate Seed Inventory (100% In-Git, `39.3 MiB` Budget)
+## 4. Certificate Seed Inventory (100% In-Git, `39.3 MiB` Dedup Seeds)
 
-All `3,575` `.gitignore`d Lean certificate shards in `Kepler.Final` are regenerated offline by `scripts/materialize_certs.py --all --verify` from compact in-git seeds (`39.3 MiB` deduplicated total across `24` active families — **`39.3%` of the `100 MiB` budget**, `2.5×` headroom, zero external clones or network access):
+All `2,152` `.gitignore`d Lean certificate shards in `Kepler.Spec` (`2,170` total manifest entries incl. `18` tracked files) are regenerated offline by `scripts/materialize_certs.py --all --verify` from compact in-git seeds (`39.3 MiB` deduplicated across `24` active families; `41.26 MiB` total tracked `codegen/`):
 
-| Pillar | Family | Generator | In-Git Seed Size | Manifest Entries | Clean-Clone Time | Manifest |
-|---|---|---|---:|---:|---:|---|
-| Graphs | `graphs_static_peel_s7` | `codegen/static_peel/gen_static_peel_cert.cc` | `309.2 KiB` | `589` | `18.2s` | `codegen/static_peel/manifest_tri_quad_static_s7.sha256` |
-| Graphs | `graphs_static_peel_hex_s7` | `codegen/static_peel/{gen_arch_trees.py,gen_static_peel_cert.cc}` | `555.4 KiB` | `417` | `11.8s` | `codegen/static_peel/manifest_hex_static_s7.sha256` |
-| Graphs | `graphs_static_peel_pent_s7` | `codegen/static_peel/{gen_arch_trees.py,gen_static_peel_cert.cc}` | `3.7 MiB` | `947` | `28.8s` | `codegen/static_peel/manifest_pent_static_s7.sha256` |
-| hLP | `lp_densecore_s7` | `codegen/lp_densecore/gen_dense_fleet.py` | `28.3 MiB` | `282` | `37.5s` | `codegen/lp_densecore/manifest_dense_s7.sha256` |
-| NLI | `nli_has140` | `codegen/nli_has140/emit_has140.py` | `26.9 KiB` | `18` | `8.1s` | `codegen/nli_has140/manifest_has140.sha256` |
-| NLI | `nli_has140_has1` | `codegen/nli_has140/emit_has140_has1.py` | `19.6 KiB` *(shared)* | `15` | `4.4s` | `codegen/nli_has140/manifest_has140_has1.sha256` |
-| NLI | `nli_t11_direct` | `codegen/nli_t11_direct/gen_all.py` | `60.1 KiB` | `121` | `32.0s` | `codegen/nli_t11_direct/manifest_t11_direct.sha256` |
-| NLI | `nli_ox_4masters` | `codegen/nli_ox_4masters/emit_ox_4masters.py` | `1.2 MiB` | `151` | `0.5s` | `codegen/nli_ox_4masters/manifest_ox_4masters.sha256` |
-| NLI | `nli_tier1_diet` | `codegen/nli_tier1_diet/emit_*.py` | `222.4 KiB` | `72` *(54 ign + 18 trk)* | `0.4s` | `codegen/nli_tier1_diet/manifest_tier1_diet.sha256` |
-| NLI | `nli_tier1_w64b5b` | `codegen/nli_tier1_w64b5b/{emit_w6,emit_w4b_w5b}.py` | `651.7 KiB` | `47` | `0.3s` | `codegen/nli_tier1_w64b5b/manifest_tier1_w64b5b.sha256` |
-| NLI | `nli_masters_rest_t11` | `codegen/nli_masters/emit_all.py` | `883.7 KiB` | `83` | `0.5s` | `codegen/nli_masters/manifest_nli_masters.sha256` |
-| NLI | `nli_backport3` | `codegen/nli_backport3/emit_*.py` | `1.1 MiB` | `17` | `0.5s` | `codegen/nli_backport3/manifest_backport3.sha256` |
-| NLI | `nli_tsk_cell3` | `codegen/nli_tsk_cell3/emit_tsk_cell3.py` | `58.8 KiB` | `26` | `0.2s` | `codegen/nli_tsk_cell3/manifest_tsk_cell3.sha256` |
-| NLI | `nli_lp_w1` / `w2` / `w3` | `codegen/nli_lp_compact/emit_lp_l2plus.py` | `1.4 MiB` *(shared)* | `52 + 78 + 49 = 179` | `3.0s` | `codegen/nli_lp_compact/manifest_lp_w{1,2,3}.sha256` |
-| NLI | `nli_lp_fermat_r3` | `codegen/nli_lp_compact/emit_fermat_poly.py` | `20.9 KiB` | `21` | `0.1s` | `codegen/nli_lp_compact/manifest_lp_r3.sha256` |
-| NLI | `nli_lp_fermat_nextwave` | `codegen/nli_lp_compact/emit_fermat_poly.py` | `3.8 KiB` | `3` | `0.1s` | `codegen/nli_lp_compact/manifest_lp_nextwave.sha256` |
-| NLI | `nli_lp_w3_7863_fermat` | `codegen/nli_lp_compact/emit_fermat_poly.py` | `4.0 KiB` | `2` | `0.1s` | `codegen/nli_lp_compact/manifest_lp_w3_7863_fermat.sha256` |
-| NLI | `nli_lp_w3_7863_flat56` | `codegen/nli_lp_compact/emit_w3_7863_y4_3.py` | `75.3 KiB` | `19` | `0.1s` | `codegen/nli_lp_compact/manifest_lp_w3_7863_flat56.sha256` |
-| NLI | `nli_rest_compact` | `codegen/nli_rest_compact/emit_rest_all36.py` | `197.4 KiB` | `153` | `9.4s` | `codegen/nli_rest_compact/manifest_rest_all36.sha256` |
-| NLI | `nli_rest_fhb_m0` | `codegen/nli_rest_compact/emit_fhb_m0.py` | `131.1 KiB` | `26` | `0.1s` | `codegen/nli_rest_compact/manifest_fhb_m0.sha256` |
-| Local | `local_quad_direct` | `codegen/quad_direct/emit_quad_direct.py` | `425.4 KiB` | `90` | `0.4s` | `codegen/quad_direct/manifest_quad_direct.sha256` |
-| Local | `penthex_direct` | `codegen/penthex_direct/emit_penthex_direct.py` | `56.3 KiB` | `315` | `8.4s` | `codegen/penthex_direct/manifest_penthex_direct.sha256` |
-| **Total** | **24 active families** | **Offline Python + C/C++17/GLPK** | **`39.3 MiB`** *(dedup)* | **`3,593`** (`3,575` ign + `18` trk) | **`165.0s`** (`2m 45s`) | **100% SHA-256 PASS (`0` mismatches)** |
+| Pillar | Family | Manifest Entries | In-Git Seed Size | Manifest |
+|---|---|---:|---:|---|
+| Graphs | `graphs_static_peel_s7` | `170` | `309.3 KiB` | `codegen/static_peel/manifest_tri_quad_static_s7.sha256` |
+| Graphs | `graphs_static_peel_hex_s7` | `119` | `555.4 KiB` | `codegen/static_peel/manifest_hex_static_s7.sha256` |
+| Graphs | `graphs_static_peel_pent_s7` | `240` | `3.7 MiB` | `codegen/static_peel/manifest_pent_static_s7.sha256` |
+| hLP | `lp_densecore_s7` | `282` | `28.4 MiB` | `codegen/lp_densecore/manifest_dense_s7.sha256` |
+| NLI | `nli_has140` / `nli_has140_has1` | `18 + 15` | `26.9 KiB` | `codegen/nli_has140/manifest_has140{,_has1}.sha256` |
+| NLI | `nli_t11_direct` | `122` | `60.1 KiB` | `codegen/nli_t11_direct/manifest_t11_direct.sha256` |
+| NLI | `nli_ox_4masters` | `151` | `1.2 MiB` | `codegen/nli_ox_4masters/manifest_ox_4masters.sha256` |
+| NLI | `nli_tier1_diet` | `72` *(54 ign + 18 trk)* | `222.4 KiB` | `codegen/nli_tier1_diet/manifest_tier1_diet.sha256` |
+| NLI | `nli_tier1_w64b5b` | `47` | `651.7 KiB` | `codegen/nli_tier1_w64b5b/manifest_tier1_w64b5b.sha256` |
+| NLI | `nli_masters_rest_t11` | `83` | `883.7 KiB` | `codegen/nli_masters/manifest_nli_masters.sha256` |
+| NLI | `nli_backport3` | `17` | `1.1 MiB` | `codegen/nli_backport3/manifest_backport3.sha256` |
+| NLI | `nli_tsk_cell3` | `26` | `58.8 KiB` | `codegen/nli_tsk_cell3/manifest_tsk_cell3.sha256` |
+| NLI | `nli_lp_w1` / `w2` / `w3` | `52 + 78 + 49` | `1.4 MiB` *(shared)* | `codegen/nli_lp_compact/manifest_lp_w{1,2,3}.sha256` |
+| NLI | `nli_lp_fermat_{r3,nextwave,w3_7863}` | `21 + 3 + 2` | `28.7 KiB` | `codegen/nli_lp_compact/manifest_lp_{r3,nextwave,w3_7863_fermat}.sha256` |
+| NLI | `nli_lp_w3_7863_flat56` | `19` | `75.3 KiB` | `codegen/nli_lp_compact/manifest_lp_w3_7863_flat56.sha256` |
+| NLI | `nli_rest_compact` / `nli_rest_fhb_m0` | `153 + 26` | `328.5 KiB` | `codegen/nli_rest_compact/manifest_rest_{all36,fhb_m0}.sha256` |
+| Local | `local_quad_direct` | `90` | `425.4 KiB` | `codegen/quad_direct/manifest_quad_direct.sha256` |
+| Local | `penthex_direct` | `315` | `56.3 KiB` | `codegen/penthex_direct/manifest_penthex_direct.sha256` |
+| **Total** | **24 active families** | **`2,170`** (`2,152` ign + `18` trk) | **`39.3 MiB`** *(dedup)* | **100% SHA-256 PASS (`2,170 / 2,170`)** |
 
 ---
 
-## 5. Measured Post-Extinction Baseline (`fd0610885`) & Release Gates
+## 5. Measured `Lean + Mathlib v4.37.0` Attestation Telemetry (`1d1835eda`)
 
-| Metric | Measured Value (`fd0610885`) |
+### Cold-Build Telemetry (100% From Scratch, 5-Slot Guarded)
+
+| Pillar | Tracked Files / LOC | Total Modules (incl. Shards) | `v4.37.0` Cold Build (`CPU·h`) | Share |
+|---|---:|---:|---:|---:|
+| **`Kepler/Nli/`** | `277` / `165,371` | `1,203` | **`7.181 CPU·h`** | `53.6%` |
+| **`Kepler/Graphs/`** | `84` / `52,189` | `612` | **`3.423 CPU·h`** | `25.5%` |
+| **`Kepler/Text/`** | `211` / `199,931` | `616` *(incl. `405` `QuadDirect`/`PentHexDirect` shards)* | **`1.720 CPU·h`** *(core Text: `0.28 CPU·h`)* | `12.8%` |
+| **`Kepler/LP/`** | `121` / `75,301` | `402` *(incl. `282` `DenseCore` shards)* | **`1.062 CPU·h`** | `7.9%` |
+| **`Kepler/Geom/`** | `10` / `5,645` | `10` | **`0.009 CPU·h`** (`33.4s`) | `0.1%` |
+| **Apex (`Final`/`Spec`/Bridges)** | `5` / `1,338` | `5` | **`0.003 CPU·h`** (`12.3s`) | `<0.1%` |
+| **Total (`Kepler.Spec` DAG)** | **`708` / `499,775` LOC** | **`2,848` modules** *(+ `935,374` LOC shards)* | **`13.399 CPU·h`** (`~2h 50m` on 5 slots) | **`100%`** |
+
+### Full-DAG Bare C++ `leanchecker` Replay Telemetry (`v4.37.0`)
+
+- **Checker**: `leanprover/lean4:v4.37.0` `bin/leanchecker` (`Lean.Environment.replay`)
+- **Coverage**: **`2,848 / 2,848` PASS (`100.00%`), `0` FAIL, `0` UNCHECKED**
+- **Wall Clock / CPU**: **`2h 13m 53s`** (`8,032.94 s`) on 6 workers; sum module wall **`48,006.65 s` (`13.335 CPU·h`)**, `5.98×` effective parallel efficiency
+- **Root Entrypoints**: `Kepler.Final` (`4.09s`, `1.71 GiB`), `Kepler.Spec` (`4.07s`, `1.71 GiB`), `Kepler.Assembly` (`4.12s`, `1.71 GiB`), `Kepler.Text.Capstone` (`4.12s`, `1.35 GiB`)
+- **Peak RSS Notes**:
+  - Single-file compile peak RSS across all `2,848` modules: **`3.35 GiB`** (`L2Omk.OmkCert`; `2,842 / 2,848` modules `< 3.0 GiB`).
+  - `leanchecker` single-module peak RSS: `Has140Align` (`5.15 GiB`), `L2Omk.OmkCert` (`3.34 GiB`), `K2Align` (`3.29 GiB`), `Taud660` (`3.15 GiB`), and all remaining `2,842` single-module checks `< 2.8 GiB`.
+  - Two prefix-collision modules (`Kepler.Text.Fan.ContraFan` `10.26 GiB` / `6.04s` and `Kepler.Text.Fan.Polytope` `3.49 GiB` / `5.05s`) cause `leanchecker` to replay `4` and `2` child submodules in a single process respectively; `scripts/run_leanchecker.py` automatically detects and schedules them exclusively.
+
+### Disk Footprint & Governance Gates (`1d1835eda`)
+
+| Metric | Verified Value |
 |---|---|
-| Audited commit SHA | `fd0610885623e2b39863405b03137ef6a80f44fa` |
-| Tracked `lean/Kepler*.lean` (`Kepler.lean` + `Kepler/**`) | **`802` files**, **`478,464` LOC** |
-| `Kepler.Final` DAG total modules (`tracked / generated`) | **`4,367` total** = **`792` tracked** (`484,411` LOC, incl. `20` top-level `Lp*.lean`) + **`3,575` generated** (`1,356,735` LOC) = **`1,841,146` total LOC** (depth `86`) |
-| Legacy extinction status (`lean/Kepler/`) | **`0` `TaylorSecond`**, **`0` `TaylorCert`**, **`0` `LocalConcl`**, **`0` `LocalAuto11..38`**, **`0` `CellSound`**, **`0` `M05/T*`** |
-| Compiled `.olean` disk size (excl. Mathlib) | **`3.61 GiB`** (`Kepler/**/*.olean`, `4,375` files) / **`3.78 GiB`** (total `4,470` `.olean`s) |
-| Registered codegen families (`codegen/REGISTRY.tsv`) | **`58` families** (`scripts/check_codegen.py`: **PASS**, `0` failures) |
-| Pristine clean-clone `materialize_certs.py --all --verify` | **`3,593 / 3,593` (100% SHA-256 PASS)** in **`165.0s` (`2m 45s`)**, **`0` missing `Kepler.Final` sources**, **`0` dirty tracked files**, `shasum -a 256 -c` **24/24 PASS** |
-| `scripts/check_antipatterns.py` (`801` tracked `lean/Kepler/**/*.lean`) | **PASS (`0` violations)**: `0` forbidden trust tokens, `0` stray `-/`, `0` author-local paths |
-| `scripts/check_acceptance_targets.py` | **PASS (`0` failures)** (`Kepler.Final = 4,367`, `TextCapstone = 615`) |
-| `#print axioms` on all 4 root theorems (`Kepler.Final`) | `[propext, Classical.choice, Quot.sound]` (4/4 exact) |
-| `scripts/run_leanchecker.py --max-workers 6` full-DAG bare-kernel replay | **`[PENDING_REPLAY]`** *(dry-run verified: `4,367` DAG modules, `5` prefix-colliding modules auto-isolated; live 6-slot replay runs immediately after Stage 2 Lean lane `S2-A` lands)* |
+| Public `.olean` (`2,848` modules, excl. Mathlib) | **`530.66 MiB`** (down `7.0×` from pre-`module` `3.70 GiB`) |
+| Private `.olean.private` (`2,848` modules) | **`2,715.64 MiB`** (`2.65 GiB`) |
+| `scripts/materialize_certs.py --list` | **`2,170 / 2,170` OK** across `24` active families (`39.3 MiB` dedup seeds) |
+| `scripts/check_codegen.py` | **PASS** (`58` registered families, `0` failures) |
+| `scripts/check_acceptance_targets.py` | **PASS** (`Kepler.Final = 2,847`, `Kepler.Spec = 2,848`, `0` missing) |
+| `scripts/check_antipatterns.py` (`708` tracked files) | **PASS** (`0` violations across all 6 static gates; `0` `*Auto*`, `0` `Text/*Part*`, `0` `LP/Legacy`, `0` `*Dirty*`/`*Legacy*`, `0` blanket `import Mathlib`, `0` non-table files `> 2,000` LOC) |
 
-### Independent Multi-Kernel Roadmap (Stage 5)
-`scripts/run_leanchecker.py` accepts `--checker-bin <path>`, making it drop-in compatible with external Lean 4 kernels sharing `leanchecker`'s CLI (such as `lean4lean`) once the repository upgrades to Lean `4.37+` in Stage 4, followed by independent Rust (`nanoda_lib`) kernel verification.
+### Independent Multi-Kernel Next Steps
+`scripts/run_leanchecker.py` supports `--checker-bin <path>`, enabling drop-in replay with external Lean 4 kernels sharing `leanchecker`'s CLI (such as `lean4lean`), alongside `SafeVerify` on `Kepler/Spec.lean` and Rust `nanoda_lib` cross-checks as their `v4.37.0` support becomes available.
