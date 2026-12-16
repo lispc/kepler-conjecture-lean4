@@ -137,7 +137,7 @@ def cgU2 (n : LpSplitNode) (i : Nat) (g : GraphData) : GraphData :=
   | .hex, sf => u2hexKids sf g i
   | _, _ => g
 
-/-! ## §3 Toy sanity（全 rfl；非真实图，仅核对 §1/§2 定义逐字可计算） -/
+/-! ## §3 Toy Sanity Check (All `rfl`; Not a Real Graph, Only Verifies Computability of §1/§2 Definitions) -/
 
 section ToyChecks
 

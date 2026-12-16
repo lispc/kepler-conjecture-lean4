@@ -36,11 +36,15 @@ def famx_expr(nm: str) -> str:
 
 
 def load_mx_d3_meta(repo: Path) -> dict[str, tuple[str, bool, bool]]:
-    txt = (repo / "lean/Kepler/Text/LP/GeoCore/LpModelSatXM2d3.lean").read_text()
+    txt = (
+        (repo / "lean/Kepler/LP/DenseCore/MxD3A.lean").read_text(encoding="utf-8")
+        + "\n"
+        + (repo / "lean/Kepler/LP/DenseCore/MxD3B.lean").read_text(encoding="utf-8")
+    )
     out: dict[str, tuple[str, bool, bool]] = {}
     for nm in G.MX_KEPT:
         if nm.startswith("ineq"):
-            m = re.search(rf"theorem mSatRX_{nm}_guarded\b(.*?):= by", txt, re.S)
+            m = re.search(rf"theorem mSatRX_{nm}_gen\b(.*?):= by", txt, re.S)
             assert m, nm
             sig = m.group(1)
             box = re.search(r"Dart3BoxSat[^\n]+(Box\w+)", sig).group(1)

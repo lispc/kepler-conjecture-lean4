@@ -29,7 +29,7 @@ set_option maxHeartbeats 5000000
 
 namespace Kepler.Geom
 
-/-! ## `arcV` 与 `dihV`（HOL `sphere.hl:375`、`flyspeck.ml:2995`） -/
+/-! ## `arcV` and `dihV` (HOL `sphere.hl:375`, `flyspeck.ml:2995`) -/
 
 /-- HOL `arcV u v w = acs ((v-u)·(w-u) / (‖v-u‖ ‖w-u‖))`。 -/
 noncomputable def arcV (u v w : V3) : ℝ :=
@@ -45,10 +45,9 @@ noncomputable def dihV (w0 w1 w2 w3 : V3) : ℝ :=
   let vbp := (vc ⬝ᵥ vc) • vb - (vb ⬝ᵥ vc) • vc
   arcV 0 vap vbp
 
-/-! ## 标架下的投影夹角（`AZIM_DIHV_SAME` 的解析核心）
+/-! ## Projected Frame Angle (Analytic Core of `AZIM_DIHV_SAME`)
 
-与 `Kepler/Text/PlanarityAuto16.lean:328` 的私有
-`azim_eq_arcVFan_proj` 同证明，此处用局部 `arcV`。 -/
+Same proof as the private `azim_eq_arcVFan_proj` in `Kepler/Text/PlanarityAuto16.lean:328`, using the local `arcV`. -/
 
 private theorem smul_dot (t : ℝ) (a b : V3) : (t • a) ⬝ᵥ b = t * (a ⬝ᵥ b) :=
   smul_dotProduct t (a : Fin 3 → ℝ) (b : Fin 3 → ℝ)
@@ -231,15 +230,16 @@ theorem azim_dihv_compl {v w v1 v2 : V3} (h1 : ¬ Collinear3 v w v1)
       Real.arccos_cos (by linarith) (by linarith)]
   linarith
 
-/-! ## `wedge = affGt`（HOL `WEDGE_LUNE_GT`，`flyspeck.ml:3805`）
+/-! ## `wedge = affGt` (HOL `WEDGE_LUNE_GT`, `flyspeck.ml:3805`)
 
-证明路线（替代 HOL 的二维降维 + `AFF_GT_LEMMA`）：
-- `zOf`（到轴正交补的投影，视为 ℂ）把楔形与 `affGt` 都化为
-  「`zOf (z-v)` 是 `zOf (w1-v)`、`zOf (w2-v)` 的正实系数组合」。
-- `affGt` 侧由 `Affsign` 展开（`mem_affGt_two_pairs_iff`）+ 轴方向判别
-  （`zOf_eq_zero_iff_axis`）。
-- `azim` 侧由 `azim_frame_spec` 的极坐标表示 + 二维锥分解
-  （`exp_pos_combo`）或 `azim_cone_of_combo` 的解析计算。 -/
+Proof route (replacing HOL's 2D dimension reduction + `AFF_GT_LEMMA`):
+- `zOf` (projection onto the orthogonal complement of the axis, viewed in `ℂ`) reduces both
+  the wedge and `affGt` to "`zOf (z - v)` is a positive real linear combination of `zOf (w1 - v)`
+  and `zOf (w2 - v)`".
+- On the `affGt` side, expand `Affsign` (`mem_affGt_two_pairs_iff`) together with the axis
+  characterization (`zOf_eq_zero_iff_axis`).
+- On the `azim` side, use the polar representation `azim_frame_spec` together with 2D cone
+  decomposition (`exp_pos_combo`) or the analytic computation in `azim_cone_of_combo`. -/
 
 /-- `zOf` 对减法线性。 -/
 private theorem zOf_sub (e1 e2 p q : V3) :
@@ -381,9 +381,9 @@ private theorem exp_pos_combo {θ φ ψ : ℝ} (hφ0 : 0 < φ) (hφθ : φ < θ)
   rw [hL, h, hR]
   ring
 
-/-! ### 解析锥引理（HOL `WEDGE_LUNE_GT` 的核心）
+/-! ### Analytic Cone Lemma (Core of HOL `WEDGE_LUNE_GT`)
 
-与 `Kepler/Text/PlanarityNotCut.lean:2069` 的私有 `azim_cone_of_combo` 同证明。 -/
+Same proof as the private `azim_cone_of_combo` in `Kepler/Text/PlanarityNotCut.lean:2069`. -/
 
 set_option maxHeartbeats 0 in
 /-- 锥引理：`0 < azim x u w v < π` 时，`y - x` 是 `v - x`、`w - x`（正系数）
@@ -655,7 +655,7 @@ theorem wedge_eq_affGt {v0 v1 w1 w2 : V3} (h1 : ¬ Collinear3 v0 v1 w1)
     wedge v0 v1 w1 w2 = affGt ({v0, v1} : Set V3) {w1, w2} :=
   wedge_eq_affGt_aux h1 h2 h0 hπ
 
-/-! ## 球与 `affGt` 交的体积（HOL `HAS_MEASURE_LUNE`，`flyspeck.ml:5529`） -/
+/-! ## Volume of `ball ∩ affGt` (HOL `HAS_MEASURE_LUNE`, `flyspeck.ml:5529`) -/
 
 /-- 两个向量张成的子空间维数 ≤ 2。 -/
 private theorem finrank_span_pair_le_two (a b : V3) :
@@ -809,7 +809,7 @@ theorem volume_ball_affGt {z w w1 w2 : V3} {r : ℝ} (hr : 0 ≤ r)
       ← hwedge, hdihv]
     exact volume_ball_wedge hr
 
-/-! ## 不共面情形（HOL `HAS_MEASURE_LUNE_SIMPLE`，`flyspeck.ml:5614`） -/
+/-! ## Non-Coplanar Case (HOL `HAS_MEASURE_LUNE_SIMPLE`, `flyspeck.ml:5614`) -/
 
 /-- 两点 collinear ↔ 仿射包成员（两点互异时）。 -/
 private theorem collinear3_iff_mem_affineSpan {v0 v1 y : V3} (hv0v1 : v0 ≠ v1) :

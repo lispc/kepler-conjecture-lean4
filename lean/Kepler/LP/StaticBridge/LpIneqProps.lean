@@ -47,7 +47,7 @@ namespace Kepler.Assembly
 
 open Kepler.Text
 
-/-! ## 0. 转写所需的 sphere.hl / nonlin_def.hl 定义（逐字） -/
+/-! ## 0. Supporting Definitions from `sphere.hl` / `nonlin_def.hl` (Verbatim Transcription) -/
 
 /-- HOL `delta_x1`（nonlin_def.hl:418-421）：
 `-- x1*x4 + x2*x5 - x3*x5 - x2*x6 + x3*x6 + x4*(--x1+x2+x3-x4+x5+x6)`。 -/
@@ -70,7 +70,7 @@ noncomputable def delta4SquaredY (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
 noncomputable def x1DeltaY (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   yOfX x1DeltaX y1 y2 y3 y4 y5 y6
 
-/-! ## 1. 127 条命題（HOL `lp_ineqs` 字面转写） -/
+/-! ## 1. 127 Propositions (Literal Transcription of HOL `lp_ineqs`) -/
 
 
 /-- HOL `lp_ineqs` 第 0 条 `6184614449`（main_estimate_ineq.hl:1066）。 -/
@@ -1470,7 +1470,7 @@ def lpIneqStatement_126 : Prop :=
     ((8 : ℝ) ≤ x6 ∧ x6 ≤ (((4 : ℝ) * h0) ^ (2 : ℕ))) →
     ((deltaX4 x1 x2 x3 x4 x5 x6) > (0 : ℝ))
 
-/-! ## 2. 注册表与查表 -/
+/-! ## 2. Registry and Lookup Table -/
 
 
 /-- `lp_ineqs` 注册表：HOL id → 该 id 的字面量化不等式命题。 -/

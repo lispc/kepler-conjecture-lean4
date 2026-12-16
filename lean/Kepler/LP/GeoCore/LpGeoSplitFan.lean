@@ -23,7 +23,7 @@ module
 
 public import Kepler.Text.Fan.GaussBonnet.SplitFanDiag
 public import Kepler.Text.Local.FullySurroundedSlice
-public import Kepler.Text.Local.TameLp.Part01
+public import Kepler.Text.Local.TameLp.ListHypermap
 public import Kepler.Text.Fan.AzimBridge
 
 @[expose] public section

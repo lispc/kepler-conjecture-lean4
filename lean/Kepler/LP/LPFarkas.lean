@@ -33,7 +33,7 @@ public import Mathlib.Tactic.Ring
 
 namespace Kepler.Text.LP
 
-/-! ## §1 内核数据载体与 checker（四步路径 ①） -/
+/-! ## §1 Kernel Data Carrier and Checker (Four-Step Path Step 1) -/
 
 /-- **Farkas 证书核**：解析后的缩放整数行系统 + 非负乘子（语义见模块头
 「语义定形」；行 = constraints ∪ bounds ∪ targets，列 = 展开侧平坦
@@ -77,9 +77,9 @@ def farkasCheck (d : LpFarkasCore) : Bool :=
     (List.range d.nvars).all (fun i => coreColSum d.rows d.mults i == 0) &&
     coreRhsSum d.rhs d.mults < 0
 
-/-! ## §2 正确性（纯 ℤ/ℚ 线性代数；Finset 求和与 Σ 交换） -/
+/-! ## §2 Soundness (Pure `ℤ`/`ℚ` Linear Algebra; `Finset` Summation and Sum Exchange) -/
 
-/-! ### List.getD 备件（自证，零 API 依赖） -/
+/-! ### `List.getD` Helpers (Self-Contained, Zero Extra API Dependencies) -/
 
 private theorem getD_cons_zero' {α : Type u} (a : α) (l : List α) (d : α) :
     (a :: l).getD 0 d = a := rfl
@@ -87,7 +87,7 @@ private theorem getD_cons_zero' {α : Type u} (a : α) (l : List α) (d : α) :
 private theorem getD_cons_succ' {α : Type u} (a : α) (l : List α) (d : α) (k : Nat) :
     (a :: l).getD (k + 1) d = l.getD k d := rfl
 
-/-! ### 桥引理（递归内核 ↔ Finset 和，ℚ 口径） -/
+/-! ### Bridge Lemmas (Recursive Kernel ↔ `Finset` Sums Over `ℚ`) -/
 
 /-- 列和桥：内核列和 = 非负乘子加权的列 Finset 和。 -/
 theorem coreColSum_cast (rows : List (List Int)) (ms : List Nat) (h : rows.length = ms.length)
@@ -136,7 +136,7 @@ theorem coreRhsSum_cast (b : List Int) (ms : List Nat) (h : b.length = ms.length
       simp only [getD_cons_succ', getD_cons_zero']
       ring
 
-/-! ### 主组合定理 -/
+/-! ### Main Combination Theorems -/
 
 /-- **Farkas 组合求值**：形状良好的系统（三表平行）在任何 ℚ 赋值与
 可行假设（每行 ≤ rhs）下，非负乘子组合的行和 = 加权列和的点积
@@ -230,7 +230,7 @@ theorem farkasCheck_sound (d : LpFarkasCore) (h : farkasCheck d = true) (w : Nat
   rw [hzero] at hcombo
   exact absurd hrhsQ (not_lt.mpr hcombo)
 
-/-! ### 10^p 缩放的精确性论证 -/
+/-! ### Exactness of `10^p` Decimal Scaling -/
 
 /-- **缩放精确性**：DECIMAL 十进制系数系统（系数 `a/10^p`）与缩放整数
 系统（系数 `a`）逐不等式等价——两边同乘 `10^p > 0` 保序。HOL 侧对应
@@ -265,27 +265,25 @@ theorem farkasCheck_scaled_sound (d : LpFarkasCore) (h : farkasCheck d = true) (
 
 end Kepler.Text.LP
 
-/-! ## §3 列主序内核（C1.7 B087 修复件，2026-10-16）
+/-! ## §3 Column-Major Kernel (C1.7 B087 Fix)
 
-**动机（求值结构病，非证书肥大）**：行主序 `coreColSum`（§1）对每列 i 遍历
-全部行、并在每行做 `r.getD i 0` 行内位置游走——C1.7 批 189 条中 B087
-（hard_1.dat #0 t0998，prec p4，327 行 × 230 列，75,210 cells）在干净机器上
-内核检查内存爆炸（物理足迹 65.8GB > 36GB RAM + 30GB swap；B086 同病但
-侥幸 4h22m 跑完）。本章给出**列主序**镜像：系数按列存储（`cols`：恰
-`nvars` 列、每列等长 = 行数），第 i 列一次定位后整列一趟乘加
-`∑ⱼ mⱼ·cols[i][j]`，全检查 O(cells)；数学量与 §1 逐点相同（转置不改线性
-代数），正确性经桥引理（照 `coreColSum_cast` 的归纳法逐字镜像列版）接到
-既有 §2 的 ℚ 层同一汇合点（`farkasCheckCol_sound` 与 `farkasCheck_sound`
-同形，`farkasCheckCol_scaled_sound` 同样复用 §2 `decimal_scale_le_iff`
-承接 10^p 口径）。
+**Motivation**: Row-major `coreColSum` (§1) traverses all rows for each column `i` and walks
+within each row via `r.getD i 0`. On dense instances such as B087 (327 rows × 230 columns,
+75,210 cells), kernel checking blew up in memory. This section provides a **column-major**
+mirror: coefficients are stored by column (`cols`: `nvars` columns of uniform length equal
+to the row count), so each column `i` is located once and multiplied-accumulated in a single
+pass `∑ⱼ mⱼ · cols[i][j]`, giving `O(cells)` total work. The mathematical values agree
+pointwise with §1 (transposition preserves linear algebra), and soundness bridges into the
+same `ℚ`-layer theorems of §2 (`farkasCheckCol_sound` mirrors `farkasCheck_sound`, and
+`farkasCheckCol_scaled_sound` reuses `decimal_scale_le_iff` for `10^p` scaling).
 
-**追加方式**：既有 def/theorem 语句冻结（DEF-FIX 章程，§1-§2 一行不改），
-本章整章在文件末尾纯追加并重开 namespace；下游消费者零感知。内核探针的
-axiom 审计目标与 §1 相同（decide 探针 `#print axioms` = [propext]）。 -/
+**Append-only structure**: Existing §1–§2 definitions and theorems remain frozen; this
+section appends a column-major mirror in the same namespace with zero impact on existing
+consumers, targeting the same pure-kernel axiom audit (`[propext]`). -/
 
 namespace Kepler.Text.LP
 
-/-! ### 列主序数据载体与 checker（四步路径 ① 的列版） -/
+/-! ### Column-Major Data Carrier and Checker (Column-Major Variant of Step 1) -/
 
 /-- **Farkas 证书核（列主序）**：`LpFarkasCore`（行主序）的转置存储。
 `cols` = 按列存储的系数表（恰 `nvars` 列，每列等长 = 行数）；
@@ -332,7 +330,7 @@ def farkasCheckCol (d : LpFarkasCoreCol) : Bool :=
     (List.range d.nvars).all (fun i => coreColSumCol d.cols d.mults i == 0) &&
     coreRhsSum d.rhs d.mults < 0
 
-/-! ### List.getD 备件（列主序版；自证，零 API 依赖） -/
+/-! ### `List.getD` Helpers (Column-Major Variant; Self-Contained) -/
 
 private theorem getD_mem_self' {α : Type u} :
     ∀ (l : List α) (i : Nat) (d : α), i < l.length → l.getD i d ∈ l
@@ -341,8 +339,7 @@ private theorem getD_mem_self' {α : Type u} :
   | a :: t, k + 1, d, hi =>
       List.Mem.tail a (getD_mem_self' t k d (Nat.le_of_succ_le_succ hi))
 
-/-! ### 桥引理（递归内核 ↔ Finset 和，ℚ 口径；§2 `coreRhsSum_cast`/
-`coreColSum_cast` 的列主序逐字镜像） -/
+/-! ### Bridge Lemmas (Recursive Kernel ↔ `Finset` Sums Over `ℚ`; Column-Major Mirror of `coreRhsSum_cast` / `coreColSum_cast`) -/
 
 /-- 列乘加桥：内核列乘加 = 非负乘子加权的 Finset 和（无条件成立——
 两侧越界读 0 使 range 取列长即精确）。 -/
@@ -380,7 +377,7 @@ theorem coreColSumCol_cast (cols : List (List Int)) (ms : List Nat) (i : Nat) :
   simp only [coreColSumCol]
   exact coreColDot_cast _ ms
 
-/-! ### 主组合定理（列主序） -/
+/-! ### Main Combination Theorems (Column-Major) -/
 
 /-- **Farkas 组合求值（列主序）**：`farkas_combo_eval` 的列主序镜像——
 形状良好的列主序系统（rhs/mults 平行、每列长 = rhs 长）在任何 ℚ 赋值与

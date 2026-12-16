@@ -70,7 +70,7 @@ open Kepler.Text.LP.GeoCore.ModelX.Debt
 open Kepler.Text.LP.GeoCore.FanAzimKit
 open Kepler.Text.LP.GeoCore.FanDeleteKit
 
-/-! ## §1 HOL `crossdiag_fan` 的 5 条 guard（fan 字形） -/
+/-! ## §1 Five Guards of HOL `crossdiag_fan` (Fan Form) -/
 
 /-- **HOL `crossdiag_fan` 的 5 条 guard**（`lp_ineqs_proofs2.vhl:1093`）：
 `diag_le`（对角比较）、`diag_lo`/`diag_hi`（`√8 ≤ y4′ ≤ 3`）、
@@ -93,7 +93,7 @@ def CrossdiagGuard (ctx : LpGeoCtx) (i : Nat) : Prop :=
   y6Fan (fFanPairExt 0 ctx.V ctx.E
     (eFanPairExt ctx.V ctx.E (ctx.g (dk ctx.gdata 3 i)))) ≤ 2.52
 
-/-! ## §2 数值核的 r 形（`Ineq 1085358243` 的 `min (y4',3)` 实例） -/
+/-! ## §2 `r`-Form of the Numeric Core (`min (y4', 3)` Instance of `Ineq 1085358243`) -/
 
 /-- **r 形数值核**：`r = min (y4pFan E2 d2) 3` 同时占据 `dihY` 的 y4 槽与
 线性项 `(y4 − √8)` —— 这正是 `lpIneqStatement_055` 的六槽实例字形
@@ -124,7 +124,7 @@ def CrossdiagNumCoreG (ctx : LpGeoCtx) (i : Nat) : Prop :=
           (fFanPairExt 0 ctx.V ctx.E
             (eFanPairExt ctx.V ctx.E (ctx.g (dk ctx.gdata 3 i))))) 3 - sqrt8)
 
-/-! ## §3 盒 `[2,2.52]^5 × [√8,3]` 上的 `deltaY > 0` -/
+/-! ## §3 Positivity `deltaY > 0` on the Box `[2, 2.52]^5 × [√8, 3]` -/
 
 /-- `deltaX` 对 `x4` 的精确弦恒等式（`x4 ∈ [8,9]` 上的凹二次）：
 `Δ(x4) = (9−x4)·Δ(8) + (x4−8)·Δ(9) + x1·(x4−8)·(9−x4)`。 -/
@@ -206,7 +206,7 @@ theorem deltaY_pos_sqrt8_3 {y1 y2 y3 y4 y5 y6 : ℝ}
     mul_nonneg (mul_nonneg hx1nn (sub_nonneg.mpr q4lo)) (sub_nonneg.mpr q4hi)
   nlinarith [hchord, hc8, hc9, hcx]
 
-/-! ## §4 HOL `fan_delta_y_pos`（fan 上的 `0 ≤ delta_y`） -/
+/-! ## §4 HOL `fan_delta_y_pos` (`0 ≤ delta_y` on a Fan) -/
 
 /-- **HOL `fan_delta_y_pos`**（`lp_ineqs_proofs2.vhl:143`）：dart1 的六个
 y 值 `(y1,y2,y3,y4',y5,y6)` 满足 `0 ≤ delta_y`（`DELTA_Y_POS_4POINTS_B`
@@ -220,7 +220,7 @@ theorem deltaY_fan_nonneg {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
   have h := DELTA_Y_POS_4POINTS_B (0 : V3) v w (sigmaFan 0 V E v w)
   simpa only [dist_zero_left, hy1, hy2, hy3, hy4, hy5, hy6] using h
 
-/-! ## §5 `hlpineq` 供给 r 形数值核 -/
+/-! ## §5 `hlpineq` Supplies the `r`-Form Numeric Core -/
 
 /-- `1085358243` 在 LP 注册表内（`IdLists.lean:540`）。 -/
 theorem crossdiag_id_mem : "1085358243" ∈ Kepler.Assembly.idsLpIneqs := by
@@ -295,7 +295,7 @@ theorem crossdiagNumCoreG_of_lpIneqs (ctx : LpGeoCtx)
     ⟨two_le_of_lit hy5lo, hy5u⟩ ⟨two_le_of_lit hy6lo, hy6u⟩
   linarith
 
-/-! ## §6 r 形 + guard ⇒ 已落库 `CrossdiagNumCore`（r → y4' 单调提升） -/
+/-! ## §6 `r`-Form + Guards Imply `CrossdiagNumCore` (Monotone Lift `r → y4'`) -/
 
 /-- **r 形 + 5 guard ⇒ 无条件 `CrossdiagNumCore`**：HOL `dih_y_mono_le4`
 的 Lean 重放——`dih_y_mono_p22` 把 `dihY(r)` 提升到 `dihY(y4′)`
@@ -424,7 +424,7 @@ theorem crossdiagNumCore_of_numCoreG (ctx : LpGeoCtx) {i : Nat}
   have hy4lin : y4Fan ctx.V ctx.E d' ≤ r := le_min hle hhi
   linarith
 
-/-! ## §7 消费接口 -/
+/-! ## §7 Consumer Interface -/
 
 /-- **fan core 从 `hlpineq` + 5 guard**：`LpIneqs` 的 `1085358243` 条目
 + `CrossdiagGuard` ⇒ `CrossdiagFanCore`（内部经 §5/§6 + 已落库

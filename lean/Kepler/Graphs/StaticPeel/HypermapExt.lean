@@ -8,7 +8,7 @@
 -/
 module
 
-public import Kepler.Text.Hypermap.Part01
+public import Kepler.Text.Hypermap.Quotient
 
 @[expose] public section
 

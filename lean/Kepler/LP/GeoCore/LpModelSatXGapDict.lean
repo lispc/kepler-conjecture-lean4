@@ -41,7 +41,7 @@
 module
 
 public import Kepler.LP.GeoCore.LpModelSatXDebt
-public import Kepler.Text.Local.TameLp.Part02
+public import Kepler.Text.Local.TameLp.ConvexLocalAssembly
 
 @[expose] public section
 

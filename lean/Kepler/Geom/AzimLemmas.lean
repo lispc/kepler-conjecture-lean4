@@ -24,7 +24,7 @@ open Complex
 
 namespace Kepler.Geom
 
-/-! ## zOf 的线性性 -/
+/-! ## Linearity of `zOf` -/
 
 theorem zOf_add (e1 e2 p q : V3) :
     zOf e1 e2 (p + q) = zOf e1 e2 p + zOf e1 e2 q := by
@@ -51,7 +51,7 @@ theorem zOf_axis {v w e1 e2 e3 : V3} (hax : (w - v : V3) = dist w v • e3)
   push_cast
   ring
 
-/-! ## 指数周期工具 -/
+/-! ## Exponential Periodicity Tools -/
 
 theorem exp_unit_norm (t : ℝ) : ‖Complex.exp (t * I)‖ = 1 := by
   rw [Complex.norm_exp,
@@ -115,7 +115,7 @@ theorem exp_add_I (a b : ℝ) :
   push_cast
   rw [add_mul, Complex.exp_add]
 
-/-! ## azim 的标架极表示 -/
+/-! ## Polar Frame Representation of `azim` -/
 
 /-- AzimSpec 在标架处的极坐标展开（z₁ = r₁ e^{iψ}，z₂ = r₂ e^{i(ψ+azim)}）。 -/
 theorem azim_frame_spec (h1 : ¬ Collinear3 v w w1) (h2 : ¬ Collinear3 v w w2)
@@ -163,7 +163,7 @@ theorem rep_smul_of_zOf (he : Orthonormal3 e1 e2 e3)
   module
 
 
-/-! ## AZIM_EQ 引理族 -/
+/-! ## `AZIM_EQ` Lemma Family -/
 
 theorem collinear3_pair_left {v0 v1 x : V3} (h : x = v0) : Collinear3 v0 v1 x := by
   show Collinear ℝ ({v0, v1, x} : Set V3)

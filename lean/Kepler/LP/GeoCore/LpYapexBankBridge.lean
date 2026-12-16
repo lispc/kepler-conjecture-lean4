@@ -45,7 +45,7 @@ open Kepler.Text.LP.GeoCore.ModelX
 open Kepler.Text.LP.GeoCore.ModelX.Debt
 open Kepler.Text.LP.GeoCore.ModelX.GapDict
 
-/-! ## §1 `delta_x1` 两份转写的桥 -/
+/-! ## §1 Bridge Between the Two Transcriptions of `delta_x1` -/
 
 /-- `Assembly.deltaX1` 与 `deltaX1f_p11` 是同一多项式（`ring`）。 -/
 theorem deltaX1_bridge : Kepler.Assembly.deltaX1 = deltaX1f_p11 := by
@@ -53,7 +53,7 @@ theorem deltaX1_bridge : Kepler.Assembly.deltaX1 = deltaX1f_p11 := by
   simp only [Kepler.Assembly.deltaX1, deltaX1f_p11]
   ring
 
-/-! ## §2 守卫形 ⇒ `ineq_p11` 形 + `3.0`/`3` 字形桥 -/
+/-! ## §2 Guarded Form to `ineq_p11` Form and `3.0`/`3` Literal Bridge -/
 
 /-- 六条守卫的蕴含式（逐条）⇒ `ineq_p11` 列表形（`ineq_p11_six_p11` 的逆）。 -/
 theorem ineq_p11_of_guards_p11
@@ -89,7 +89,7 @@ theorem ge_30_of_ge_3 {x : ℝ} (h : 3 ≤ x) : (3.0 : ℝ) ≤ x := by
 theorem le_3_of_le_30 {x : ℝ} (h : (3.0 : ℝ) ≤ x) : 3 ≤ x := by
   rw [show (3.0 : ℝ) = 3 from by norm_num] at h; exact h
 
-/-! ## §3 `YapexBankEntries` 从 `LpIneqs` -/
+/-! ## §3 `YapexBankEntries` From `LpIneqs` -/
 
 /-- **4 条数据库条目从 `LpIneqs`**：`6170936724`（118）、`8673686234 a`
 （121）、`b`（120）、`c`（119）。 -/
@@ -130,7 +130,7 @@ theorem YapexBankEntries_of_lpIneqs (hlpineq : Kepler.Assembly.LpIneqs) :
         hst y1 y2 y3 y4 y5 y6 ⟨g1, le_30_of_le_3 g1'⟩ ⟨g2, g2'⟩ ⟨g3, g3'⟩
           ⟨g4, le_30_of_le_3 g4'⟩ ⟨g5, g5'⟩ ⟨g6, g6'⟩)
 
-/-! ## §4 row 供给（`LpIneqs` + 3 条几何前提） -/
+/-! ## §4 Row Supply (`LpIneqs` + Three Geometric Premises) -/
 
 /-- **`YapexFanCore` 从 `LpIneqs` + 几何前提**。 -/
 theorem YapexFanCore_of_lpIneqs_guard (ctx : Kepler.Text.LP.GeoCore.Bridge.LpGeoCtx)

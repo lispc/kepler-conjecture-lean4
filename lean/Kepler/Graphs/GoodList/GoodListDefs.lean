@@ -31,7 +31,7 @@ open Kepler.Graphs
 
 namespace Kepler.Assembly
 
-/-! ### list_hypermap 机器（`formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl`） -/
+/-! ### `list_hypermap` Machinery (`formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl`) -/
 
 /-- HOL `list_pairs`（list_hypermap-compiled.hl:19）：`list_pairs list = zip list (rot 1 list)`，
 其中 ssreflect `rot n s = drop n s ++ take n s`（已内联 `n = 1`）。 -/
@@ -85,7 +85,7 @@ the_kepler_conjecture.hl:40）的 Lean 侧数据形态：Phase 2 archive 的底�
 （`Archive` 的数据部分，RelativeCompleteness.lean:110）。 -/
 noncomputable def tameArchiveLists : List (fgraph ℕ) := TriData ++ QuadData ++ PentData ++ HexData
 
-/-! ### Bool 反射层（P6-C 量产机器） -/
+/-! ### Boolean Reflection Layer (P6-C Bulk Verification Machinery) -/
 
 /-- `GoodList` 的 Bool 检查器（`GoodList` 是 `def`，TC 合成不展开它，
 故不能直接在 `List.all` 里 `decide (GoodList L)`；三合取项各自的

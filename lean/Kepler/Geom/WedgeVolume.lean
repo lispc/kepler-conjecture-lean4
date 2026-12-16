@@ -59,7 +59,7 @@ noncomputable section
 
 namespace Kepler.Geom
 
-/-! ## 平移不变性 -/
+/-! ## Translation Invariance -/
 
 private theorem collinear3_zero_sub {x a b : V3} :
     Collinear3 x a b ↔ Collinear3 0 (a - x) (b - x) := by
@@ -144,7 +144,7 @@ theorem volume_ball_wedge_sub (z w w1 w2 : V3) (r : ℝ) :
       Set.image_inter (f := fun y => z + y) (fun a b h => add_left_cancel h)]
   rw [hset, volume_image_add_left]
 
-/-! ## 连续幅角 `ang`（把 `Complex.arg ∈ (-π, π]` 映到 `[0, 2π)`） -/
+/-! ## Continuous Argument `ang` (Mapping `Complex.arg ∈ (-π, π]` to `[0, 2π)`) -/
 
 /-- `[0, 2π)` 幅角：`arg < 0` 时加 `2π`。 -/
 def angArg (t : ℝ) : ℝ := if t < 0 then t + 2 * Real.pi else t
@@ -210,7 +210,7 @@ theorem ang_ofReal_mul_of_pos {c : ℝ} (hc : 0 < c) (z : ℂ) :
     rw [Complex.arg_mul hc0 hz hmem, Complex.arg_ofReal_of_nonneg hc.le, zero_add]
   rw [ang, ang, harg]
 
-/-! ## 二维扇形面积（角度可达 `2π`） -/
+/-! ## 2D Sector Area (Angles up to `2π`) -/
 
 /-- 参数幅角集合（开区间，避免 `polarCoord` 的负实轴割线）。 -/
 def angSet (θ : ℝ) : Set ℝ :=
@@ -375,7 +375,7 @@ theorem sector_area_ang {ρ θ : ℝ} (hρ : 0 ≤ ρ) (_hθ0 : 0 ≤ θ) (hθ2�
   congr 1
   ring
 
-/-! ## 标架等距同构 `V3 ≃ₗᵢ[ℝ] WithLp 2 (ℝ × ℂ)` -/
+/-! ## Frame Linear Isometry `V3 ≃ₗᵢ[ℝ] WithLp 2 (ℝ × ℂ)` -/
 
 private theorem zOf_norm_sq (e1 e2 : V3) (x : V3) :
     ‖zOf e1 e2 x‖ ^ 2 = (x ⬝ᵥ e1) ^ 2 + (x ⬝ᵥ e2) ^ 2 := by
@@ -498,7 +498,7 @@ theorem measurePreserving_proj (e1 e2 e3 : V3) (he : Orthonormal3 e1 e2 e3) :
   rw [← hv]
   exact h3
 
-/-! ## 单位复数旋转 -/
+/-! ## Unit Complex Rotations -/
 
 /-- 单位复数乘法 `z ↦ u * z` 作为实线性等距同构。 -/
 noncomputable def cplxRot (u : ℂ) (hu : ‖u‖ = 1) : ℂ ≃ₗᵢ[ℝ] ℂ where
@@ -595,7 +595,7 @@ theorem volume_sector_rot {a : ℂ} (ha : a ≠ 0) {R θ : ℝ}
   rw [hset, volume_image_cplx (cplxRot u hu) _ hS]
   exact sector_area_ang hR hθ0 hθ2π
 
-/-! ## `azim` 与平面幅角 `ang` 的桥接 -/
+/-! ## Bridge Between `azim` and Planar Argument `ang` -/
 
 /-- 在轴向标架下，`azim 0 w w1 y` 等于平面投影 `zOf` 的连续幅角差。 -/
 theorem azim_eq_ang_of_frame {w w1 y : V3} (e1 e2 e3 : V3)
@@ -614,7 +614,7 @@ theorem azim_eq_ang_of_frame {w w1 y : V3} (e1 e2 e3 : V3)
   rw [hdiv, ang_ofReal_mul_of_pos (div_pos hry hr1),
     ang_exp_mul_I (azim_nonneg _ _ _ _) (azim_lt_two_pi _ _ _ _)]
 
-/-! ## 投影下的球∩楔形 -/
+/-! ## Projected `ball ∩ wedge` -/
 
 private theorem dot_e3_rep (e1 e2 e3 : V3) (he : Orthonormal3 e1 e2 e3) (t : ℝ) (ζ : ℂ) :
     ((t • e3 + ζ.re • e1 + ζ.im • e2 : V3) ⬝ᵥ e3) = t := by
@@ -683,7 +683,7 @@ theorem image_proj_ball_wedge {w w1 w2 : V3} (e1 e2 e3 : V3)
       exact hp
     · exact proj_rep e1 e2 e3 he p
 
-/-! ## 积分计算 -/
+/-! ## Integral Evaluation -/
 
 private theorem norm_lt_sqrt_iff (R : ℝ) (ζ : ℂ) :
     ‖ζ‖ < Real.sqrt R ↔ ‖ζ‖ ^ 2 < R := by
@@ -750,7 +750,7 @@ theorem lintegral_parabola {r θ : ℝ} (hr : 0 ≤ r) (hθ : 0 ≤ θ) :
     · exact Continuous.intervalIntegrable (by fun_prop) _ _
   rw [hint]
 
-/-! ## 主定理 -/
+/-! ## Main Theorem -/
 
 /-- `z = 0` 情形。 -/
 theorem volume_ball_wedge_zero {w w1 w2 : V3} {r : ℝ} (hr : 0 ≤ r) :

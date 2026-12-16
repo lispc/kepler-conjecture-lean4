@@ -114,7 +114,7 @@ namespace Kepler.Text.LP
 
 open Kepler.LP
 
-/-! ## §0 记录 id 的规范形（canonical record id） -/
+/-! ## §0 Canonical Record Identifiers -/
 
 /-- 左补零到至少 4 位（fuel 版；`ti < 43078 < 2^16`，fuel 8 富余）。 -/
 def lpPad4Aux : Nat → String → String
@@ -184,7 +184,7 @@ theorem lpRecordId_demo_infeas : lpRecordId "234511714565" 0 = "234511714565_t00
 /-- 对账演示：`lpHypermapId` 的分词与去下划线语义。 -/
 theorem lpHypermapId_demo : lpHypermapId "123456789 12_34 5" = "123456789" := rfl
 
-/-! ## §1 缺口 (c)：split 树数据 schema（HOL lp_certificate.hl 直译） -/
+/-! ## §1 Gap (c): Split-Tree Data Schema (Direct Port of HOL `lp_certificate.hl`) -/
 
 /-- 不等式族实例 = HOL `constraint_type = string * int list * int64 list`
 的直译：族名 + 实例下标 + int64×10^p 精确整数乘子（`Int` ⊇ int64 无损；
@@ -318,10 +318,10 @@ structure LpGraphCert where
   /-- 根 case（终端或 split 树） -/
   rootCase : LpCaseTree
 
-/-! ### §1 树 schema 演示（全 rfl；玩具 quad，不对应任何真实图）
+/-! ### §1 Tree Schema Demo (All `rfl`; Toy Quad, Not a Real Graph)
 
-HOL `split4_lemma` 五析取形 → quad 节点挂 5 终端支，第 4 支（ti=3）
-infeasible——对账面 = 计数 / 旗标表 / 越序取载 / 规范 id 全链。 -/
+Five-way disjunction form of HOL `split4_lemma`: a quad node with five terminal branches
+(branch `ti = 3` infeasible), checking counts, flags, indexed access, and canonical IDs. -/
 
 section TreeSchemaDemo
 
@@ -347,7 +347,7 @@ theorem toyQuad_flags_length : toyQuad.flags.length = toyQuad.countTerminals := 
 
 end TreeSchemaDemo
 
-/-! ## §2 缺口 (b)：记录级钉定（id 索引的认证包装） -/
+/-! ## §2 Gap (b): Record-Level Pinning (ID-Indexed Certified Wrapper) -/
 
 /-- **单条 bound 终端记录的认证包装**（缺口 (b) 钉定机制；LPCert :52-59
 在案缺口的 schema 消解）。记录 id 是类型的索引位：跨记录借见证 = 产物
@@ -406,12 +406,12 @@ theorem AllLpTerminalCertifiedPinned.toCertified {ids : List String}
     (h : AllLpTerminalCertifiedPinned ids) : AllLpTerminalCertified ids :=
   fun id hid => (h id hid).toCertified
 
-/-! ### §2 灌装模板演示（1 叶样例改写演示，scout C1-②）
+/-! ### §2 Pin-Template Demo (Single-Leaf Toy Example)
 
-用 ColMajor 的 `exCM` 小样（9 行玩具 LP + 已证内核 checker）走通
-「pin 构造 → 叶转发」全链——这是强机器日产物模块第 6 件（`def pin`）+
-叶单行闭合的逐字段样板。`"toy_t0000"` 是显式玩具 id，不对应任何真实
-记录；真实灌装的 `check`/`bound` 来自产物模块的 `dual_check`/`gamma_lt`。 -/
+Exercises the full pin-construction to leaf-forwarding pipeline on the small column-major
+toy LP `exCM` (9 rows + kernel checker). `"toy_t0000"` is an explicit toy identifier not
+corresponding to any real archive record; real records supply `check` and `bound` from
+their generated `dual_check` / `gamma_lt` proofs. -/
 
 section PinSchemaDemo
 
@@ -432,7 +432,7 @@ theorem toyPin_demo : LpTerminalCertified "toy_t0000" := toyPin.toCertified
 
 end PinSchemaDemo
 
-/-! ## §3 缺口 (b) 的 infeasible 支外壳（C1b 接口预制件，189 条） -/
+/-! ## §3 Gap (b): Infeasible-Branch Shell (189 Records) -/
 
 /-- **infeasible 记录的钉定外壳**（C1b 波 = scout G1 通道的 id 机制
 预制件）。Farkas 形 checker 在 Lean 侧是新机制，其谓词形状由 C1b 定形后

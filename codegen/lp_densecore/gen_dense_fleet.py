@@ -242,14 +242,7 @@ def parse_inductive_fams(path: Path, ind_name: str) -> list[str]:
 
 
 def load_d3_boxes(repo: Path) -> dict[str, str]:
-    txt = (repo / "lean/Kepler/LP/GeoCore/LpModelSatXM2d3.lean").read_text(encoding="utf-8")
-    out: dict[str, str] = {}
-    for m in re.finditer(r"theorem mSatRX_(\w+)_guarded\b(.*?):= by", txt, re.S):
-        nm, sig = m.group(1), m.group(2)
-        bm = re.search(r"Dart3BoxSat[^\n]+(Box\w+)", sig)
-        if bm:
-            out[nm] = bm.group(1)
-    return out
+    return json.loads((repo / "codegen/lp_densecore/m2d3_boxes.json").read_text(encoding="utf-8"))
 
 
 # ---------------------------------------------------------------------------

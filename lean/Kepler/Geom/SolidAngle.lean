@@ -39,7 +39,7 @@ noncomputable section
 
 namespace Kepler.Geom
 
-/-! ## 凸性与可测性（HOL `MEASURABLE_BALL_AFF_GT`，flyspeck.ml:5637） -/
+/-! ## Convexity and Measurability (HOL `MEASURABLE_BALL_AFF_GT`, `flyspeck.ml:5637`) -/
 
 /-- HOL `CONVEX_AFF_GT`：`affGt s t` 是凸集。 -/
 private theorem convex_affGt (s t : Set V3) : Convex ℝ (affGt s t) := by
@@ -65,7 +65,7 @@ private theorem nullMeasurableSet_ball_inter_affGt (z : V3) (r : ℝ) (s t : Set
     NullMeasurableSet (Metric.ball z r ∩ affGt s t) volume :=
   ((convex_ball z r).inter (convex_affGt s t)).nullMeasurableSet volume
 
-/-! ## 不共面 ⟹ 线性无关（HOL `NOT_COPLANAR_0_4_IMP_INDEPENDENT`） -/
+/-! ## Non-Coplanarity Implies Linear Independence (HOL `NOT_COPLANAR_0_4_IMP_INDEPENDENT`) -/
 
 /-- 由 `a • v1 + b • v2 + c • v3 = 0` 且 `a ≠ 0` 得 `v1 ∈ span{v2,v3}`。 -/
 private theorem mem_span_pair_of_combo {v1 v2 v3 : V3} {a b c : ℝ}
@@ -149,10 +149,11 @@ private theorem coeff_unique {v1 v2 v3 : V3}
   have h2 : r - r' = 0 := by simpa using hg 2
   exact ⟨sub_eq_zero.mp h0, sub_eq_zero.mp h1, sub_eq_zero.mp h2⟩
 
-/-! ## `affGt` 在源含 `0` 时的显式刻画
+/-! ## Explicit Characterization of `affGt` When the Source Contains `0`
 
-HOL 用 `AFFINE_HULL_FINITE_STEP_GEN` 消去 `0` 的系数；此处直接对
-`{0} ∪ t` 的有限和展开，得到「`0` 的系数自由、`t` 上严格正」的刻画。 -/
+HOL uses `AFFINE_HULL_FINITE_STEP_GEN` to eliminate the coefficient of `0`; here we expand the
+finite sum over `{0} ∪ t` directly to obtain the characterization with a free coefficient on `0`
+and strictly positive coefficients on `t`. -/
 
 private lemma sum4_s (f : V3 → ℝ) {a b c d : V3}
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
@@ -322,7 +323,7 @@ private theorem mem_affGt_zero_pair {w1 w2 y : V3}
         if_neg (Ne.symm hw20), if_true, if_false]
       ring
 
-/-! ## 特殊 `AFF_GT_SHUFFLE`（`s = {0}`） -/
+/-! ## Special `AFF_GT_SHUFFLE` (`s = {0}`) -/
 
 /-- `AFF_GT_SHUFFLE` 在 `s = {0}` 时的特例：
 `affGt {v,0} {w1,w2} = affGt {0}{v,w1,w2} ∪ affGt {0}{-v,w1,w2} ∪ affGt {0}{w1,w2}`。
@@ -357,7 +358,7 @@ private theorem affGt_insert_zero_shuffle {v w1 w2 : V3}
     · exact ⟨-p, q, r, hq, hr, by rw [h]; module⟩
     · exact ⟨0, q, r, hq, hr, by rw [zero_smul, zero_add]⟩
 
-/-! ## 中间项（二维锥）零测 -/
+/-! ## Null Measure of the Middle Term (2D Cone) -/
 
 private theorem finrank_span_pair_le_two (a b : V3) :
     finrank ℝ (Submodule.span ℝ ({a, b} : Set V3)) ≤ 2 := by
@@ -399,7 +400,7 @@ private theorem volume_affGt_zero_pair (w1 w2 : V3) :
   measure_mono_null (affGt_zero_pair_subset_span w1 w2)
     (MeasureTheory.Measure.addHaar_submodule volume _ (span_pair_ne_top w1 w2))
 
-/-! ## 四点不共面的互异性 -/
+/-! ## Distinctness of Four Non-Coplanar Points -/
 
 private theorem not_coplanar_distinct {v1 v2 v3 : V3}
     (hcop : ¬ Coplanar ({0, v1, v2, v3} : Set V3)) :
@@ -460,7 +461,7 @@ private theorem neg_not_mem_of_not_coplanar {v1 v2 v3 : V3}
     have h0 := hlin ![1, 0, 1] (by simpa [Fin.sum_univ_three] using hrel) 0
     norm_num at h0
 
-/-! ## 三个八分体的两两不交 -/
+/-! ## Pairwise Disjointness of the Three Octants -/
 
 private theorem disjoint_octants_aux {v1 v2 v3 : V3}
     (hlin : LinearIndependent ℝ ![v1, v2, v3])
@@ -579,7 +580,7 @@ private theorem measure_lune_decomposition {v1 v2 v3 : V3} {r : ℝ}
     rw [measure_union₀ hmeas2 haedis12]
   rw [← hcalc, hwedge]
 
-/-! ## 取负等距（HOL `SOLID_TRIANGLE_CONGRUENT_NEG`，flyspeck.ml:5855） -/
+/-! ## Negation Isometry (HOL `SOLID_TRIANGLE_CONGRUENT_NEG`, `flyspeck.ml:5855`) -/
 
 private theorem volume_image_neg (S : Set V3) :
     volume ((fun x : V3 => -x) '' S) = volume S := by
@@ -651,7 +652,7 @@ private theorem dihV_zero_neg_right (v1 v2 v3 : V3) :
   rw [hb]
   exact arcV_zero_neg _ _
 
-/-! ## 取负不改变共面性 -/
+/-! ## Negation Preserves Coplanarity -/
 
 private theorem not_coplanar_neg_right {v1 v2 v3 : V3}
     (hcop : ¬ Coplanar ({0, v1, v2, v3} : Set V3)) :
@@ -676,13 +677,13 @@ private theorem not_coplanar_neg_right {v1 v2 v3 : V3}
     have := AffineSubspace.vadd_mem_of_mem_direction hdir h0
     simpa using this
 
-/-! ## `dihV` 的非负性 -/
+/-! ## Nonnegativity of `dihV` -/
 
 private theorem dihV_nonneg (a b c d : V3) : 0 ≤ dihV a b c d := by
   unfold dihV
   exact Real.arccos_nonneg _
 
-/-! ## 一般顶点 `v0` 的平移归约 -/
+/-! ## Translation Reduction for a General Vertex `v0` -/
 
 private lemma toFinset_single_union_triple {v0 v1 v2 v3 : V3}
     (h : ({v0} ∪ ({v1, v2, v3} : Set V3)).Finite) :
@@ -804,7 +805,7 @@ private theorem coplanar_translate (v0 : V3) {s : Set V3} (h : Coplanar s) :
   rw [hspan] at hmem
   exact hmem
 
-/-! ## `v0 = 0` 版本的 `VOLUME_SOLID_TRIANGLE` -/
+/-! ## `v0 = 0` Version of `VOLUME_SOLID_TRIANGLE` -/
 
 private theorem volume_solid_triangle_zero {v1 v2 v3 : V3} {r : ℝ}
     (hr : 0 < r) (hcop : ¬ Coplanar ({0, v1, v2, v3} : Set V3)) :
@@ -873,7 +874,7 @@ private theorem volume_solid_triangle_zero {v1 v2 v3 : V3} {r : ℝ}
       from (ENNReal.ofReal_toReal (hfin _)).symm]
   exact congrArg ENNReal.ofReal (hA1.symm.trans hx)
 
-/-! ## 最终定理 `VOLUME_SOLID_TRIANGLE`（flyspeck.ml:5883） -/
+/-! ## Final Theorem `VOLUME_SOLID_TRIANGLE` (`flyspeck.ml:5883`) -/
 
 theorem volume_solid_triangle {v0 v1 v2 v3 : V3} {r : ℝ}
     (hr : 0 < r) (hcop : ¬ Coplanar ({v0, v1, v2, v3} : Set V3)) :

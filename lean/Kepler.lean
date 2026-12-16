@@ -59,5 +59,5 @@ import Kepler.Graphs.ListAux
 import Kepler.Graphs.Rotation
 -- Phase 2 (Route B2 StaticPeel): pure-kernel static planar graph classification
 -- replacing legacy Bauer-Nipkow PlaneGraphs, ProdCert/*IsoCert, Hypermap.Part02, and TameSpine.
-import Kepler.Text.Hypermap.Part01
+import Kepler.Text.Hypermap.Quotient
 import Kepler.Graphs.StaticPeel.StaticCapstoneBridge

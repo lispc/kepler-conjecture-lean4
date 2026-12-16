@@ -117,7 +117,7 @@ theorem y6Fan_ge_2 {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     (2 : ℝ) ≤ y6Fan d :=
   y6_lo hfan hpack hd
 
-/-! ## §3 `ye_fan (FST d, FST d2) ≤ 4h0`（三角不等式） -/
+/-! ## §3 `ye_fan (FST d, FST d2) ≤ 4h0` (Triangle Inequality) -/
 
 /-- `ye_fan (FST d, FST d2) = dist d.1 d2.1 ≤ 4h0`（两个端点都在
 `ballAnnulus` 内；同 `y4pFan_le_4h0` 的路线）。 -/
@@ -137,7 +137,7 @@ theorem yapexYe_le_4h0 (ctx : LpGeoCtx) {i : Nat}
     _ ≤ 2 * h0 + 2 * h0 := add_le_add h1 h2
     _ = 4 * h0 := by ring
 
-/-! ## §4 数据库银行条目（4 条，显式前提） -/
+/-! ## §4 Database Bank Entries (Four Entries, Explicit Premises) -/
 
 /-- HOL `LEMMA_8673686234` 前件的四条数据库条目（`6170936724`、
 `8673686234 a/b/c`），与 `LEMMA_8673686234_p11` 的 `h1`–`h4` 逐字同型。 -/
@@ -164,7 +164,7 @@ def YapexBankEntries : Prop :=
         > 2.75 * ((y1 + y4) / 2 - Real.sqrt 8) ∨
       deltaY y1 y2 y3 y4 y5 y6 < 0))
 
-/-! ## §5 三条显式几何前提 + `YapexFanCore` 供给 -/
+/-! ## §5 Three Explicit Geometric Premises and `YapexFanCore` Supply -/
 
 /-- `yapex_sup_flat_fan` 剩下的三条几何前提（每条都带闭包计划，见 REPORT §3）：
 

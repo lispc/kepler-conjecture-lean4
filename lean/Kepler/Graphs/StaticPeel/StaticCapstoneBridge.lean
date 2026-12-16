@@ -109,7 +109,4 @@ theorem static_tame_classification_s7 : StaticTameClassification tameArchiveList
     contravening_staticFgraph_s7 V hfanV hcV hlpineq hmain
   exact ⟨L, hL, HL L hL, hisoList, hisoFan, hinS7⟩
 
-#print axioms contravening_staticFgraph_s7
-#print axioms static_tame_classification_s7
-
 end Kepler.Graphs.StaticPeel

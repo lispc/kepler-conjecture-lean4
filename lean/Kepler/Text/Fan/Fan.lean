@@ -21,7 +21,7 @@ module
 
 public import Kepler.Geom.AzimLemmas
 public import Kepler.Geom.Aff
-public import Kepler.Text.Hypermap.Part01
+public import Kepler.Text.Hypermap.Quotient
 public import Mathlib.Topology.Connected.Basic
 
 @[expose] public section

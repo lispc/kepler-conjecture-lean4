@@ -47,7 +47,7 @@ open Kepler.Text.LP.GeoCore.ModelX
 open Kepler.Text.LP.GeoCore.ModelX.Debt
 open Kepler.Text.LP.GeoCore.ModelX.GapDict
 
-/-! ## §1 两件 fan 原语：`f d` 与 `f⁻¹ d` 的 3-face 显式形 -/
+/-! ## §1 Two Fan Primitives: Explicit 3-Face Forms of `f d` and `f⁻¹ d` -/
 
 /-- 3 面 dart 上 `f (v,w) = (w, σ_v w)`（`wk_fan3` 第二合取 +
 `faceMapTl_apply`）。 -/
@@ -66,7 +66,7 @@ theorem invFunFFanPairExt_apply' {V : Set V3} {E : Set (Set V3)}
     Function.invFun (fFanPairExt 0 V E) (v, w) = (sigmaFan 0 V E v w, v) := by
   rw [yk_invFunFFanPairExt_apply hfan (v, w), if_pos hd]
 
-/-! ## §2 `d2` 槽位 + 3-face 闭合步 `σ_u w' = w` -/
+/-! ## §2 `d2` Slot and 3-Face Closure Step `σ_u w' = w` -/
 
 /-- **`d2` 槽位与 3-face 闭合步**。`d = (v,w)` 是 3 面 dart
 （`w' = σ_v w`）；若相邻面 `face (w', w)` 也是 3 面（HOL 的
@@ -107,7 +107,7 @@ theorem yapex_d2_slot {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     (wk_fan3 hfan hd' h3').2.2.2.2.2.2.2
   exact ⟨hfeq, by rw [he, hinv], hσ, hdwu, hduw'⟩
 
-/-! ## §3 六值槽位对齐 + `0 ≤ delta_y` -/
+/-! ## §3 Six-Slot Alignment and `0 ≤ delta_y` -/
 
 /-- **槽位恒等式**：六个 `yapex` y 值正是一个四元组
 `(p0,p1,p2,p3) = (w, w', u, v)` 的 `(d01,d02,d03,d23,d13,d12)`。 -/
@@ -190,7 +190,7 @@ theorem yapex_deltaY_nonneg {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     (sigmaFan 0 V E (sigmaFan 0 V E v w) w) v
   simpa only [dist_comm] using hpos
 
-/-! ## §4 `YapexGuardCore₂` + row 升级接口 -/
+/-! ## §4 `YapexGuardCore₂` and Row Upgrade Interface -/
 
 /-- `YapexGuardCore` 的降级形：只余 2 条 apex-split 假设
 （`sqrt8 ≤ y4_fan d` 与 `y4_fan d ≤ ye_fan`），`0 ≤ delta_y` 已无条件。 -/

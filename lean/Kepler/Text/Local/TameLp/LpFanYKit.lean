@@ -1,6 +1,6 @@
 module
 
-public import Kepler.Text.Local.TameLp.Part01
+public import Kepler.Text.Local.TameLp.ListHypermap
 
 @[expose] public section
 

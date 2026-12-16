@@ -642,21 +642,15 @@ def kcblrqcIneqDefIds : List String :=
 set_option maxRecDepth 2048 in
 theorem kcblrqcIneqDefIds_length : kcblrqcIneqDefIds.length = 28 := rfl
 
-/-! ## 接线说明（P6-E 接口侧；**不改 Assembly.lean 本体**）
+/-! ## Wiring Notes (P6-E Interface Side)
 
-`TheNonlinearInequalities`（Assembly.lean:190-193）填入六清单后的展开形态。
-接线时（G4 粘合量产）把六个清单常量代入 Assembly.lean:171-183 的对应
-PLACEHOLDER 字段，并将 `CertifiedIneqHolds` 填实为按 id 查表展开
-（量产样板 = IneqPilot.lean `certifiedIneqHolds_pilot`）。
+This module provides the canonical ID lists instantiated into `TheNonlinearInequalities`
+in `Assembly.lean`, where `CertifiedIneqHolds` dispatches by inequality ID.
 
-**2026-11-06 卫生波删除（不要再加回来）**：此处原有
-`CertifiedIneqHoldsMirror (_id) := True` / `AllCertifiedMirror` /
-`TheNonlinearInequalitiesFilled` 三件，以及一条
-`theNonlinearInequalitiesFilled_placeholder`（用 `exact True.intro`
-"证完"六分量合取）。它们与原型 `weaklySaturatedP22 := True` 属同一类假绿：
-把 `True` 硬编码进镜像定义，再"证明"它。零消费者、零收益，走 DEF-FIX
-章程 `docs/def-fix-charters/hygiene-probe-axiom/` 删除。
-接口的展开形态应当直接讨论 Assembly 侧的真定义，不做本地 `True` 镜像。 -/
+**Hygiene note**: Previous local `True`-mirror stubs (`CertifiedIneqHoldsMirror`,
+`AllCertifiedMirror`, `TheNonlinearInequalitiesFilled`, and its trivial placeholder proof)
+were permanently removed; the interface is stated directly against the real definitions in
+`Assembly.lean` without local `True` mirrors. -/
 
 /-- **清单 = 查表定义域** 不变量（IneqPilot.lean:72-76 警告的 else-True 静默
 退化防线）：查表定义域 = 六清单并集；`CertifiedIneqHolds` 填实时其查表分支

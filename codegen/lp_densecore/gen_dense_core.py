@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate ultra-fast ZERO-Mathlib pure-Init `Kepler/Text/LP/DenseCore/Checker.lean`
-directly from `lean/LpLitP3.lean`..`lean/LpLitP7.lean` and `LpModelSatXM2d3.lean`.
+"""Generate ultra-fast ZERO-Mathlib pure-Init `Kepler/LP/DenseCore/Checker.lean`
+directly from `lean/Kepler/LP/Tables/LitRowsP3.lean`..`LitRowsP7.lean` and `m2d3_boxes.json`.
 
 Kepler 2.0 Unified `DenseCore` Engine (covers M3 S7 + M2.5 S7 + Mixed16 Track 2A):
 - ZERO imports (pure Lean 4 Init: 0 Mathlib, 0 Batteries, 0 legacy M3/M25/Mixed cores)
@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import re
 import sys
@@ -124,15 +125,14 @@ def fam_domain(nm: str) -> str:
 
 
 def load_d3_boxes_mx(repo: Path) -> dict[str, str]:
-    txt = (repo / "lean/Kepler/Text/LP/GeoCore/LpModelSatXM2d3.lean").read_text(encoding="utf-8")
+    all_boxes: dict[str, str] = json.loads(
+        (repo / "codegen/lp_densecore/m2d3_boxes.json").read_text(encoding="utf-8")
+    )
     out: dict[str, str] = {}
     for nm in MX_KEPT:
         if nm.startswith("ineq"):
-            m = re.search(rf"theorem mSatRX_{nm}_guarded\b(.*?):= by", txt, re.S)
-            assert m, f"Missing {nm} in LpModelSatXM2d3.lean"
-            bm = re.search(r"Dart3BoxSat[^\n]+(Box\w+)", m.group(1))
-            assert bm, f"Missing Box for {nm}"
-            out[nm] = bm.group(1)
+            assert nm in all_boxes, f"Missing {nm} in codegen/lp_densecore/m2d3_boxes.json"
+            out[nm] = all_boxes[nm]
     assert len(out) == 52
     return out
 
@@ -492,7 +492,7 @@ def generate_checker(repo: Path, out_path: Path) -> None:
     h = hashlib.sha256()
     for p in range(3, 8):
         h.update((repo / f"lean/LpLitP{p}.lean").read_bytes())
-    h.update((repo / "lean/Kepler/Text/LP/GeoCore/LpModelSatXM2d3.lean").read_bytes())
+    h.update((repo / "codegen/lp_densecore/m2d3_boxes.json").read_bytes())
     in_sha = h.hexdigest()
 
     ctors_m3 = "\n".join(f"  | {nm}" for nm in M3_KEPT)

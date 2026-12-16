@@ -67,9 +67,9 @@ noncomputable def azim (v w w1 w2 : V3) : ℝ :=
 def wedge (v0 v1 w1 w2 : V3) : Set V3 :=
   {y | ¬ Collinear3 v0 v1 y ∧ 0 < azim v0 v1 w1 y ∧ azim v0 v1 w1 y < azim v0 v1 w1 w2}
 
-/-! ## Pi 型桥接（`EuclideanSpace` 与 `Fin 3 → ℝ`）
+/-! ## Pi-Type Bridge (`EuclideanSpace` and `Fin 3 → ℝ`)
 
-本节把 V3 上的点积（`⬝ᵥ`，实际定义在 Pi 侧）、内积与 crossProduct 统一起来。 -/
+Unifies the dot product (`⬝ᵥ`, defined on the Pi side), inner product, and `crossProduct` on `V3`. -/
 
 theorem inner_eq_dot (x y : V3) : inner ℝ x y = x ⬝ᵥ y := by
   rw [EuclideanSpace.inner_eq_star_dotProduct]
@@ -85,7 +85,7 @@ theorem inner_toLp (p q : Fin 3 → ℝ) :
     inner ℝ (WithLp.toLp 2 p : V3) (WithLp.toLp 2 q : V3) = p ⬝ᵥ q := by
   rw [inner_eq_dot, coe_toLp, coe_toLp]
 
-/-! ## 三点共线特征 -/
+/-! ## Three-Point Collinearity Characterization -/
 
 theorem collinear3_iff_smul (hw : w ≠ v) :
     Collinear3 v w w1 ↔ ∃ c : ℝ, w1 - v = c • (w - v) := by
@@ -156,7 +156,7 @@ theorem dot_self_pos_iff {m : Type} [Fintype m] (v : m → ℝ) :
     rw [hvi]
     rfl
 
-/-! ## ON 标架基本性质 -/
+/-! ## Basic Properties of Orthonormal Frames -/
 
 theorem on3_linearIndependent (h : Orthonormal3 e1 e2 e3) :
     LinearIndependent ℝ (![e1, e2, e3] : Fin 3 → V3) := by
@@ -231,7 +231,7 @@ theorem on3_expand (h : Orthonormal3 e1 e2 e3) (u : V3) :
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.tail_cons, Matrix.head_cons]
 
-/-! ## 右手标架的 cross 恒等式 -/
+/-! ## Cross-Product Identities for Right-Handed Frames -/
 
 /-- ON 右手标架满足 `e1 × e2 = e3`（Pi 侧）。 -/
 theorem on3_cross (h : Orthonormal3 e1 e2 e3) :
@@ -388,7 +388,7 @@ theorem exists_on3_eq_smul (u : V3) (hu : u ≠ 0) :
   refine ⟨e1, e2, e3, ⟨he11, he22, he33, he12, he13, he23, hpos⟩, ?_⟩
   rw [he3, smul_smul, mul_inv_cancel₀ hnorm.ne', one_smul]
 
-/-! ## 标架变换与 ℂ 坐标 -/
+/-! ## Frame Changes and `ℂ` Coordinates -/
 
 private theorem crossAdd (p q r : Fin 3 → ℝ) :
     crossProduct (p + q) r = crossProduct p r + crossProduct q r := by
@@ -550,7 +550,7 @@ theorem on3_axis_change (he : Orthonormal3 e1 e2 e3) (hf : Orthonormal3 f1 f2 f3
       ring
 
 
-/-! ## ℂ 角差主值 -/
+/-! ## Principal Value of Complex Angle Differences -/
 
 /-- 标架平面坐标的 ℂ 像。 -/
 def zOf (a b x : V3) : ℂ := (x ⬝ᵥ a) + (x ⬝ᵥ b) * I
@@ -618,7 +618,7 @@ private theorem exp_mul_polar (E : ℂ) (t : ℝ) (z : ℂ) (n : ℝ)
   ring
 
 
-/-! ## AzimSpec 的满足性 -/
+/-! ## Satisfaction of `AzimSpec` -/
 
 /-- 轴向量的平面分量正交性。 -/
 theorem axis_perp (hax : (w - v : V3) = dist w v • e3) (he : Orthonormal3 e1 e2 e3) :

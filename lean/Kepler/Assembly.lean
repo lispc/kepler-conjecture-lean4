@@ -8,7 +8,7 @@
   3. `goodListArchiveS7 : AllGoodList tameArchiveListsS7` (`Kepler.LP.StaticBridge.S7FilterFgraph`)
   4. `static_tame_classification_s7 : StaticTameClassification tameArchiveListsS7`
      (`Kepler.Graphs.StaticPeel.StaticCapstoneBridge`, all 4 families `Tri ∪ Quad ∪ Pent ∪ Hex S7`)
-  5. `textCapstone : TextCapstone` (`Kepler.TextCapstone`)
+  5. `textCapstone : TextCapstone` (`Kepler.Text.Capstone`)
 
   into `Kepler.Assembly.the_kepler_conjecture_from_interfaces : TheKeplerConjecture`.
 
@@ -33,9 +33,6 @@ public import Kepler.Nli.Assembly.Nli
 
 open Classical Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
-
-attribute [-instance] Kepler.Text.dartDecEq3
-attribute [local instance 0] dartDecEq2
 
 namespace Kepler.Assembly
 
@@ -122,16 +119,6 @@ True Standard Three, ZERO `sorryAx`, ZERO `native_decide`, ZERO legacy `JCAJYDU`
 theorem the_kepler_conjecture_from_interfaces : TheKeplerConjecture :=
   assemblyS7 nonlinearInequalities linearProgrammingResultsTightS7 textCapstone
 
-/-! ## 4. Axiom Probes -/
-
-#print axioms linearProgrammingResultsTightS7
-#print axioms assemblyS7
-#print axioms contraveningFan
-#print axioms the_kepler_conjecture_from_interfaces
-
 end Kepler.Assembly
-
-#print axioms Kepler.Assembly.nliCell3CIHTIUM
-#print axioms Kepler.Assembly.nliRestJSPEVYT
 
 end

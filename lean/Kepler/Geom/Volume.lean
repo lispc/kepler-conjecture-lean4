@@ -59,7 +59,7 @@ noncomputable def sol (x : V3) (C : Set V3) : ℝ := by
       (Classical.choose h) ^ 3
     else 0
 
-/-! ## 平移与标度下的实值测度 -/
+/-! ## Real-Valued Measure Under Translation and Scaling -/
 
 theorem volume_real_add_left (x : V3) (S : Set V3) :
     volume.real ((fun y : V3 => x + y) '' S) = volume.real S := by
@@ -91,7 +91,7 @@ theorem volume_real_smul (c : ℝ) (S : Set V3) :
     simp [V3, finrank_euclideanSpace]
   rw [hfr, abs_pow]
 
-/-! ## 径向体积标度（vol1.hl:458 `lemma_r_r'`） -/
+/-! ## Radial Volume Scaling (`vol1.hl:458`, `lemma_r_r'`) -/
 
 theorem radialNorm.volume_scaling {x : V3} {C : Set V3} {r s : ℝ}
     (hC : radialNorm r x C) (hs : 0 < s) (hsr : s < r) :
@@ -162,7 +162,7 @@ theorem radialNorm.volume_scaling {x : V3} {C : Set V3} {r s : ℝ}
     abs_of_pos hsrpos]
   ring
 
-/-! ## `sol` 的规格（vol1.hl:651） -/
+/-! ## Specification of `sol` (`vol1.hl:651`) -/
 
 /-- 任意两个满足可测/径向条件的半径给出相同的体积密度。 -/
 theorem sol_radius_independent {x : V3} {C : Set V3} {r₁ r₂ : ℝ}

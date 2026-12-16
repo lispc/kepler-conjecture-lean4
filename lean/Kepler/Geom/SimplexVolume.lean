@@ -75,7 +75,7 @@ namespace Kepler.Geom
 open MeasureTheory Measure Set Classical
 open scoped Pointwise InnerProductSpace
 
-/-! ## 公共小件 -/
+/-! ## Shared Helpers -/
 
 /-- 内积的半和公式（极化恒等式的实形式）。 -/
 private theorem inner_eq_halfof (x y : V3) :
@@ -99,7 +99,7 @@ private theorem ofLp_sum {ι : Type*} [Fintype ι] (s : Finset ι) (g : ι → V
 private theorem toLp_eq (x : Fin 3 → ℝ) :
     (WithLp.toLp 2 x : V3) = (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)) x := rfl
 
-/-! ## V3：Gram 代数 — `deltaX`（六距离平方）= 4 × Gram 行列式 -/
+/-! ## V3: Gram Algebra — `deltaX` (Six Squared Edge Lengths) = 4 × Gram Determinant -/
 
 /-- 纯代数核：以六距离 y1..y6（PA20 约定）为变量的 `Kepler.Text.deltaX` 恰为
 半和型 Gram 矩阵（对角 `y_i²`，非对角半和 `(y_i² + y_j² - y_k²)/2`）的行列式的
@@ -176,7 +176,7 @@ theorem det_sq_eq_deltaX_div_four (v1 v2 v3 : V3)
     exact hsq
   rw [hsq2, hgram, deltaX_eq_four_mul_det_gram]
 
-/-! ## V1：`Fin n → ℝ` 上的标准单形测度（Fubini 切片） -/
+/-! ## V1: Measure of the Standard Simplex on `Fin n → ℝ` (Fubini Slicing) -/
 
 /-- 标准单形 `{x | ∀ i, 0 ≤ x i ∧ ∑ i, x i ≤ 1}`（`Fin n → ℝ` 上）。 -/
 def piSimplex (n : ℕ) : Set (Fin n → ℝ) := {x | ∀ i, 0 ≤ x i ∧ ∑ i, x i ≤ 1}
@@ -449,7 +449,7 @@ theorem measure_piSimplex (n : ℕ) :
     push_cast [Nat.factorial_succ]
     ring
 
-/-! ## V1'：标准四面体（V3）= 1/6 -/
+/-! ## V1': Standard Tetrahedron in `V3` Has Volume `1/6` -/
 
 /-- 标准四面体：0 与三个单位坐标向量的凸包。 -/
 noncomputable def stdTetra : Set V3 :=
@@ -591,7 +591,7 @@ theorem volume_real_stdTetra : volume.real stdTetra = 1 / 6 := by
   rw [stdTetra_eq_image, Measure.real_def, himg, measure_piSimplex]
   norm_num [Nat.factorial]
 
-/-! ## V2：平移与线性 |det| 迁移 -/
+/-! ## V2: Translation and Linear `|det|` Transport -/
 
 /-- 平移仿射映射 `q ↦ p + q`。 -/
 def transMap (p : V3) : V3 →ᵃ[ℝ] V3 where
@@ -613,7 +613,7 @@ theorem volume_real_transMap_image (p : V3) (s : Set V3) :
     volume.real ((transMap p : V3 → V3) '' s) = volume.real s :=
   volume_real_add_left p s
 
-/-! ## V4：装配 — 四面体凸包体积 = volY 六距离 -/
+/-! ## V4: Assembly — Convex Hull Volume of a Tetrahedron = `volY` -/
 
 /-- **V4 主定理**：四面体凸包的实体积 = `√(deltaX 六距离²)/12`，即 PA20 `volY`
 六距离（`volY y1..y6 = volXf (y1²)…(y6²) = √(deltaX (y1²)…)/12`，PackingAuto20.lean:99-104，

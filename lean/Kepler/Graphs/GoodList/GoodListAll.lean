@@ -54,13 +54,9 @@ private theorem all_goodListB_of_all_goodListFastB {l : List (fgraph ℕ)}
 theorem allGoodTri : TriData.all goodListB = true :=
   all_goodListB_of_all_goodListFastB goodListTriFast
 
-#print axioms allGoodTri
-
 /-- Quad 类闭合：1253 图，1 零-Mathlib 分片。 -/
 theorem allGoodQuad : QuadData.all goodListB = true :=
   all_goodListB_of_all_goodListFastB goodListQuadFast
-
-#print axioms allGoodQuad
 
 private theorem allGoodPentFast : PentData.all goodListFastB = true := by
   unfold PentData
@@ -86,13 +82,9 @@ private theorem allGoodPentFast : PentData.all goodListFastB = true := by
 theorem allGoodPent : PentData.all goodListB = true :=
   all_goodListB_of_all_goodListFastB allGoodPentFast
 
-#print axioms allGoodPent
-
 /-- Hex 类闭合：2373 图，1 零-Mathlib 分片。 -/
 theorem allGoodHex : HexData.all goodListB = true :=
   all_goodListB_of_all_goodListFastB goodListHexFast
-
-#print axioms allGoodHex
 
 /-- HOL `ALL good_list tame_archive_lists`：全 archive 逐图 `good_list`。 -/
 theorem goodListArchiveAll : AllGoodList tameArchiveLists := by
@@ -105,7 +97,5 @@ theorem goodListArchiveAll : AllGoodList tameArchiveLists := by
       | inr hQ => exact good_of_all allGoodQuad L hQ
     | inr hP => exact good_of_all allGoodPent L hP
   | inr hH => exact good_of_all allGoodHex L hH
-
-#print axioms goodListArchiveAll
 
 end Kepler.Assembly

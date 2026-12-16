@@ -37,7 +37,7 @@
 -/
 module
 
-public import Kepler.Text.Local.TameLp.Part02
+public import Kepler.Text.Local.TameLp.ConvexLocalAssembly
 public import Kepler.LP.GeoCore.LpFanAzimKit
 public import Kepler.Text.Trig.EulerAtn2Kit
 
@@ -49,7 +49,7 @@ namespace Kepler.Text.LP.GeoCore.FanDeleteKit
 
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Text.TameLp
 
-/-! ## §0 展开方程（`rfl`；参数全显式，便于 `rw` 定点） -/
+/-! ## §0 Unfolding Equations (`rfl`; All Parameters Explicit for Targeted `rw`) -/
 
 theorem azimFan_eq (x : V3) (V : Set V3) (E : Set (Set V3)) (v w : V3) :
     azimFan x V E v w =
@@ -96,7 +96,7 @@ theorem fanDeleteEdge_pair (hfan : FAN x V E) (v w : V3) :
     FAN x V (E \ {{v, w}}) :=
   fanDeleteEdge hfan {v, w}
 
-/-! ## §2 `set_of_edge` 删边律 (HOL :264/:273/:283) -/
+/-! ## §2 `set_of_edge` Edge-Deletion Laws (HOL :264/:273/:283) -/
 
 /-- 对合边 `{v,x} = {v,w}` 在 `v ≠ w` 时给 `x = w`。 -/
 private theorem pair_eq_snd {v x w : V3} (hvw : v ≠ w)
@@ -153,7 +153,7 @@ theorem ncard_setOfEdge_delete (hfan : FAN x V E) {v w : V3}
     exact hfinE.subset Set.sdiff_subset
   rw [setOfEdge_delete_insert hfan hvw, Set.ncard_insert_of_notMem hnot hfin]
 
-/-! ## §3 `azim_sum_sigma_fan` (HOL :218) + 2-圈排除 -/
+/-! ## §3 `azim_sum_sigma_fan` (HOL :218) + 2-Cycle Exclusion -/
 
 /-- HOL `azim_sum_sigma_fan`（`lp_ineqs_proofs2-compiled.hl:218`）：
 `x ∈ set_of_edge w V E`、`x ≠ v` 时顶角在 `σ_w v` 处分裂

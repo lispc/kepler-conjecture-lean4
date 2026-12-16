@@ -16,7 +16,13 @@ public import Kepler.Text.Fan.GaussBonnet.ConformingBridge
 public import Kepler.Text.Fan.ContraFan
 public import Kepler.Geom.LuneVolume
 
-public import Kepler.Text.Local.TameLp.Part01
-public import Kepler.Text.Local.TameLp.Part02
+public import Kepler.Text.Local.TameLp.FanHypermap
+public import Kepler.Text.Local.TameLp.Jgtdebu
+public import Kepler.Text.Local.TameLp.Crttxat
+public import Kepler.Text.Local.TameLp.ListHypermap
+public import Kepler.Text.Local.TameLp.LpFanYKit
+public import Kepler.Text.Local.TameLp.RestrictedCycle
+public import Kepler.Text.Local.TameLp.RestrictedDih2k
+public import Kepler.Text.Local.TameLp.ConvexLocalAssembly
 
 @[expose] public section

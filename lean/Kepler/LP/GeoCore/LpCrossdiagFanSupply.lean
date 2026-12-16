@@ -53,7 +53,7 @@ open Kepler.Text.LP.GeoCore.ModelX
 open Kepler.Text.LP.GeoCore.FanAzimKit
 open Kepler.Text.LP.GeoCore.FanDeleteKit
 
-/-! ## §1 `eFanPairExt` / `fFanPairExt` 展开方程（`rfl`） -/
+/-! ## §1 Unfolding Equations for `eFanPairExt` / `fFanPairExt` (`rfl`) -/
 
 theorem eFanPairExt_eq' (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
     eFanPairExt V E d = if d ∈ dart1OfFan V E then (d.2, d.1) else d := by
@@ -66,7 +66,7 @@ theorem fFanPairExt_eq' (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) 
   classical
   rfl
 
-/-! ## §2 numeric core（HOL `Ineq 1085358243` 的 dih_y 数值命题） -/
+/-! ## §2 Numeric Core (`dih_y` Inequality of HOL `Ineq 1085358243`) -/
 
 /-- **`crossdiag` numeric core**：HOL `crossdiag_fan` 证明中
 `Ineq.getexact "1085358243"` 所证的数值不等式（`s ≥ 0`），写在
@@ -103,7 +103,7 @@ def CrossdiagNumCore (ctx : LpGeoCtx) (i : Nat) : Prop :=
           (Function.invFun (fFanPairExt 0 ctx.V ctx.E)
             (ctx.g (dk ctx.gdata 3 i))) - sqrt8)
 
-/-! ## §3 `CrossdiagFanCore` 从 numeric core 的归约 -/
+/-! ## §3 Reduction of `CrossdiagFanCore` to the Numeric Core -/
 
 /-- **`crossdiag` fan core 供给**：`CrossdiagNumCore` ⇒ `CrossdiagFanCore`
 （消费落库 `GapDict` 接口与 row 探针；几何链全部已证，零公理）：

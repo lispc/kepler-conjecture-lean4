@@ -15,7 +15,7 @@ zero `admit`, zero `axiom`, zero `native_decide`.
 -/
 module
 
-public import Kepler.Text.Hypermap.Part01
+public import Kepler.Text.Hypermap.Quotient
 public import Kepler.Graphs.GoodList.GoodListDefs
 
 @[expose] public section

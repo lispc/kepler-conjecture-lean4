@@ -73,7 +73,7 @@ namespace Kepler.Text.LP.Cover
 open Kepler.Text.LP Kepler.Text.LP.G5
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Graphs
 
-/-! ## §1 ℝ 语义层 -/
+/-! ## §1 Real Semantic Layer -/
 
 /-- LP 变量的实数赋值（几何点；HOL 侧 = lp_cond 的 g,h 诱导赋值，
 lp_ineqs_proofs-compiled.hl:14-22）。 -/
@@ -91,7 +91,7 @@ def lsumR : List ℝ → ℝ
 def mSatR (P : LpPoint) (m : ModelRow) : Prop :=
   lsumR (m.lc.map (fun t => (t.2 : ℝ) * P t.1)) ≤ (m.rhs : ℝ)
 
-/-! ## §2 模型实例集与全模型满足 -/
+/-! ## §2 Model Instance Set and Full Model Satisfaction -/
 
 /-- 节点族实例集（`list_of_elements` 序；HOL `list_of_elements` 的
 keep-last 语义已在 G5 W1 层钉死）。 -/
@@ -142,7 +142,7 @@ def LnSum (g : GraphData) (P : LpPoint) : ℝ :=
 `scriptL V > 12` 经 BIJ h 的折算；每个终端 LP 由生成器追加该行）。 -/
 def MainSat (g : GraphData) (P : LpPoint) : Prop := 12 ≤ LnSum g P
 
-/-! ## §3 终端树行走 -/
+/-! ## §3 Terminal Tree Walk -/
 
 /-- **树证书谓词**：证书树在每个 split 节点有子支覆盖、在每个终端叶
 有反驳。`bc n i` = 节点 n 第 i 子的分支条件（HOL split 引理的析取支
@@ -191,7 +191,7 @@ theorem TreeOK.terminalRefuted {bc cg g acc term}
     (h : TerminalRefuted g acc) : TreeOK bc cg g acc (.terminal term) :=
   TreeOK.terminal h
 
-/-! ## §4 逐图证书语义与根形装配 -/
+/-! ## §4 Per-Graph Certificate Semantics and Root-Form Assembly -/
 
 /-- **逐图 LP 证书语义**：不存在同时满足全模型行与主行的非负实点。
 这是 W6Data 一张证书树（经 TreeOK 行走）最终供给的命题形，
@@ -204,7 +204,7 @@ theorem lpGraphCertified_of_treeOK (bc cg) (g t)
     (h : TreeOK bc cg g (fun P => MainSat g P) t) : LpGraphCertified g :=
   fun P hP hM hMn => treeWalk bc cg h P hP hM hMn
 
-/-! ## §5 演示（玩具二层树；验证 TreeOK/treeWalk 可用性，非真实图） -/
+/-! ## §5 Toy Demo (Two-Level Tree Verifying `TreeOK`/`treeWalk`, Not a Real Graph) -/
 
 section Demo
 
@@ -242,7 +242,7 @@ theorem demo_certified :
 
 end Demo
 
-/-! ## §6 冻结语句桥 -/
+/-! ## §6 Frozen Statement Bridge -/
 
 /-- **几何核**（供给前提 ①；HOL 移植目标 =
 `Lp_ineqs_proofs.contravening_lp_cond_alt`（lp_ineqs_proofs-compiled.hl:

@@ -39,7 +39,7 @@ open Classical
 -- 无假设主件 lpCondAssembly_nf / iso_of_lpCondAssembly_nf 追加于
 -- LpCondLayer 尾部，原假设型主件原样保留（下游应消费 _nf 版）。
 
-/-! ## 件 1：逐点 surrounded ⇒ 全 dart surrounded -/
+/-! ## Part 1: Pointwise Surrounded Implies All-Dart Surrounded -/
 
 /-- fan 前提下，`surroundedNode` 逐点成立即 `FullySurrounded`：
 dart 的第一分量必在 `V` 中（`dartOfFan_fst_mem`，fan 的 `⋃₀ E ⊆ V` 两支
@@ -50,7 +50,7 @@ theorem fullySurrounded_of_surroundedNode {V : Set V3} {E : Set (Set V3)}
     FullySurrounded V E := fun d hd =>
   hsurr d.1 (dartOfFan_fst_mem hfan hd) d hd rfl
 
-/-! ## 件 2：`contravening_lp_fan` 直译 -/
+/-! ## Part 2: Direct Port of `contravening_lp_fan` -/
 
 /-- HOL `contravening_lp_fan`（`lp_ineqs_proofs-compiled.hl:385-400`）：
 反例构型给出 LP 扇。五合取：FAN（`CONTRAVENING_FAN`，经 ContraFan 的
@@ -71,17 +71,17 @@ theorem contraveningLpFan (V : Set V3) (hc : Contravening V) : LpFan V (ESTD V) 
       by linarith [ContraFan.two_h0, hcon]⟩
   exact hnotE hmem
 
-/-! ## 件 3：`lp_cond_lemma` 装配层（LP W6-B 第二件）
+/-! ## Part 3: `lp_cond_lemma` Assembly Layer (LP W6-B, Part 2)
 
-HOL 原件（`lp_ineqs_proofs-compiled.hl:186-327`）从 `lp_fan + good_list +
-good_list_nodes + hyp_iso f (hypermap_of_fan, hypermap_of_list)` 装配出
-`?g h. lp_cond (L, g, h) (V, E)`。其上游深件
-`fan_list_nodes_iso_BIJ`（节点双射）与 `hyp_iso_eq_fan_list_iso`（dart 同构
-的节点对分解）依赖 σ-orbit 覆盖论证，Lean 侧 sigmaFan 轨道件未移植——本件
-把这两步以具名假设（`hbijNode` / `hdecomp`）提出，其余全部就地闭合：
-`res_inv` 逆构造、`BIJ_pair` 运输、iso 取逆、junk-0 语义与成员 iff。
-深件落地后本件即自动成为 `lp_cond_lemma` 的完整直译（假设备注已逐字锚定
-HOL 引理名）。 -/
+The HOL original (`lp_ineqs_proofs-compiled.hl:186-327`) assembles
+`∃ g h, lp_cond (L, g, h) (V, E)` from `lp_fan`, `good_list`, `good_list_nodes`, and
+`hyp_iso f (hypermap_of_fan, hypermap_of_list)`. Its upstream deep lemmas
+`fan_list_nodes_iso_BIJ` (node bijection) and `hyp_iso_eq_fan_list_iso` (node-pair
+decomposition of the dart isomorphism) rely on the `σ`-orbit covering argument; here those
+two steps are factored out as named hypotheses (`hbijNode` / `hdecomp`), while the rest is
+closed in place (`res_inv` inverse construction, `BIJ_pair` transport, isomorphism inversion,
+junk-0 semantics, and membership iff). Once the deep lemmas are plugged in, this yields the
+full port of `lp_cond_lemma`. -/
 
 open Kepler.Assembly (listPairs listOfDarts GoodList)
 open Kepler.Graphs (fgraph)
@@ -195,21 +195,22 @@ theorem exists_nodeInverse {L : fgraph ℕ} {h' : V3 → ℕ}
   · intro x hx
     exact dif_neg hx
 
-/-! ### 节点计数链（HOL `fan_list_nodes_iso_BIJ`，list_hypermap_iso-compiled.hl:777-787）
+/-! ### Node Cardinality Chain (HOL `fan_list_nodes_iso_BIJ`, `list_hypermap_iso-compiled.hl:777-787`)
 
-HOL 原证 = `finite_surj_eq_bij`：SURJ（`fan_list_nodes_iso_surj` :719）+ 两侧有限
-（`fan_imp_finite_set` :42 / `FINITE_SET_OF_LIST`）+ 基数链 `CARD V =
-number_of_nodes(hypermap_of_fan) = number_of_nodes(hypermap_of_list) =
-sizel(list_of_elements) = CARD(elements_of_list)`（`fan_number_of_nodes` :59 ←
-`NODE_SET_AS_IMAGE`；`iso_number_of_nodes`；`good_list_nodes_condition`；
-`card_set_of_list_uniq`+`uniq_list_of_elements`）。
+HOL proof structure (`finite_surj_eq_bij`): surjectivity (`fan_list_nodes_iso_surj` :719),
+finiteness on both sides (`fan_imp_finite_set` :42 / `FINITE_SET_OF_LIST`), and the
+cardinality chain `CARD V = number_of_nodes(hypermap_of_fan) = number_of_nodes(hypermap_of_list)
+= sizel(list_of_elements) = CARD(elements_of_list)` (`fan_number_of_nodes` :59 via
+`NODE_SET_AS_IMAGE`; `iso_number_of_nodes`; `good_list_nodes_condition`;
+`card_set_of_list_uniq` + `uniq_list_of_elements`).
 
-Lean 侧结构对应：SURJ 两支对 `hyp_iso_eq_fan_list_iso` 的消费只是
-`FST(f d) = h'(FST d)`——装配里即 `hdecomp` 假设，σ-orbit 内容零消费；
-fan 侧基数走 `nFanPair` 定义性保 FST + `nFanPair_iterate`（Fan.lean:1045）的
-注入（`NODE_SET_AS_IMAGE` 镜像）；iso 侧走 nodeMap 迭代交换的像运输
-（`iso_number_of_nodes` 镜像）；list 侧基数由 `hnodes`（= HOL
-`good_list_nodes` 的 nodeSet 等式形态）+ 覆盖件注入完成。-/
+Lean structural correspondence: both surjectivity branches consume only
+`FST (f d) = h' (FST d)` from `hyp_iso_eq_fan_list_iso` (the `hdecomp` hypothesis, with
+no direct `σ`-orbit content); the fan cardinality uses `nFanPair` preserving `FST` together
+with injectivity of `nFanPair_iterate` (`Fan.lean:1045`, mirroring `NODE_SET_AS_IMAGE`); the
+isomorphism step transports images via `nodeMap` commutation (mirroring `iso_number_of_nodes`);
+and the list cardinality uses `hnodes` (the `nodeSet` equality form of HOL `good_list_nodes`)
+plus covering injectivity. -/
 
 /-- elements 投影覆盖（converse 支）：`elementsOfList L` 的每个元素都是某个
 dart 的第一分量。witness 取循环 zip 第二表 `l₀.drop 1 ++ l₀.take 1` 的第 i 项
@@ -763,21 +764,21 @@ theorem iso_of_lpCondAssembly_nf {V : Set V3} {E : Set (Set V3)} {L : fgraph ℕ
     (lpBijOnNodeOfIso hlpfan hnodes hdecomp hisoDart hisoComm) hdecomp hisoDart hisoComm
 
 
-/-! ## 件 4：`hdecomp` 深件（LP W6-B 第四件）
+/-! ## Part 4: `hdecomp` Deep Lemma (LP W6-B, Part 4)
 
-HOL `hyp_iso_eq_fan_list_iso`（list_hypermap_iso.vhl:647）的完整直译。缺口 =
-σ_v 的**单循环性**（方位角序下降论证，NODE_HYPERMAP_OF_FAN_ALT
-hypermap_and_fan.hl:1545 的证明核）。本波重构比 HOL 链更短：绕开
-CYCLIC_SET_EDGE_FAN/PSUBSET/CARD 机制，直接用「方位角序 + 环回极小性」
-两案例矛盾（见 lpSigmaOrbitCovers 的 docstring）。依赖链：
-lpMonoAzimSigma（MONO_AZIM_SIGMA_FAN）→ lpSigmaFirstReturn（首回极小）→
-lpSigmaCycleDistinct → lpSigmaOrbitCovers（覆盖）→ lpFanNodeEqSetOfEdge
-（NODE_HYPERMAP_OF_FAN_ALT）→ lpExistsHdecomp（hdecomp）→
-contraveningLpCond（contravening_lp_cond，lp_ineqs_proofs.vhl:348）。
+Complete port of HOL `hyp_iso_eq_fan_list_iso` (`list_hypermap_iso.vhl:647`). The core step
+is single-cyclicity of `σ_v` (the azimuth-order descent core of `NODE_HYPERMAP_OF_FAN_ALT`,
+`hypermap_and_fan.hl:1545`), refactored here without `CYCLIC_SET_EDGE_FAN`/`PSUBSET`/`CARD`
+via a two-case contradiction from azimuth ordering and minimal first return (see
+`lpSigmaOrbitCovers`). Dependency chain:
+`lpMonoAzimSigma` (`MONO_AZIM_SIGMA_FAN`) → `lpSigmaFirstReturn` → `lpSigmaCycleDistinct` →
+`lpSigmaOrbitCovers` → `lpFanNodeEqSetOfEdge` (`NODE_HYPERMAP_OF_FAN_ALT`) →
+`lpExistsHdecomp` (`hdecomp`) → `contraveningLpCond` (`contravening_lp_cond`,
+`lp_ineqs_proofs.vhl:348`).
 
-list 侧 = lpPrevSndOfPairs / lpNListFst（n_list_ext_fst 的核心：face 表循环
-prevEl 保第二分量）→ lpNodeMapListFst（fst_n_list_ext_power，
-list_hypermap.vhl:742）。 -/
+List side: `lpPrevSndOfPairs` / `lpNListFst` (core of `n_list_ext_fst`: cyclic `prevEl`
+preserves the second component) → `lpNodeMapListFst` (`fst_n_list_ext_power`,
+`list_hypermap.vhl:742`). -/
 
 open Kepler.Assembly (findFaceDarts nList prevEl)
 set_option maxHeartbeats 1000000 in
@@ -1319,13 +1320,13 @@ theorem lpExistsHdecomp {V : Set V3} {E : Set (Set V3)} {L : fgraph ℕ}
   show f d = ((f (d.1, w d.1)).1, (f (d.2, w d.2)).1)
   rw [← h1, ← h2]
 
-/-! ### 终装配：`contravening_lp_cond`（lp_ineqs_proofs.vhl:348）
+/-! ### Final Assembly: `contravening_lp_cond` (`lp_ineqs_proofs.vhl:348`)
 
-HOL `contravening_lp_cond L f: good_list L /\ good_list_nodes L /\
-hyp_iso f (hypermap_of_fan (V,ESTD V), hypermap_of_list L) ==> ?g h. lp_cond
-(L,g,h) (V,ESTD V)`：`contraveningLpFan`（件 2）+ `lpCondAssembly_nf`（件 3
-的无假设主件）+ `lpExistsHdecomp`（件 4，hdecomp 消掉）三步装配。结论与
-`lpCondAssembly_nf` 逐字同型（∃ g h 十一合取）。 -/
+HOL `contravening_lp_cond L f : good_list L /\ good_list_nodes L /\
+hyp_iso f (hypermap_of_fan (V, ESTD V), hypermap_of_list L) ==> ∃ g h, lp_cond (L, g, h) (V, ESTD V)`:
+three-step assembly combining `contraveningLpFan` (Part 2), `lpCondAssembly_nf` (Part 3),
+and `lpExistsHdecomp` (Part 4, discharging `hdecomp`). The conclusion matches
+`lpCondAssembly_nf` verbatim (the 11-way conjunction under `∃ g h`). -/
 theorem contraveningLpCond {V : Set V3} (hc : Contravening V) {L : fgraph ℕ}
     {hL : GoodList L} {hnodes : GoodListNodesTl L hL} {f : V3 × V3 → ℕ × ℕ}
     (hisoDart : Set.BijOn f
