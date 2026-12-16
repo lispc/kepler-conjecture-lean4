@@ -36,7 +36,8 @@ The full end-to-end formal proof of the **Kepler Conjecture** in [`lean/Kepler/F
 | **Zero Custom / Cross-Prover Axioms** | **0** (single Lean 4 prover; no Isabelle cross-prover import axiom) | `#print axioms` + `scripts/check_antipatterns.py` (`0` violations) |
 | **Zero `unsafe` / `implemented_by` / `@[extern]` Escapes** | **0** across all `708` tracked `lean/Kepler/**/*.lean` | `scripts/check_antipatterns.py` (`0` violations) + bare-kernel `leanchecker` replay |
 | **Untrusted External Generators** | Generators & solvers (Python / C / C++17 / GLPK) are **100% outside TCB** | Lean 4 kernel re-checks every emitted certificate via `decide +kernel` / `rfl` / soundness proofs |
-| **Independent Bare-Kernel `.olean` Replay (`leanchecker`)** | **PASS: `2,848 / 2,848` (`100%`, `0` FAIL, `0` UNCHECKED)** on `leanprover/lean4:v4.37.0` | `scripts/run_leanchecker.py --root Kepler.Spec --max-workers 6 --max-ram-gb 22` (`2h 13m 53s` wall, `13.34 CPU·h` module sum; `Kepler.Final` `4.09s / 1.71 GiB`, `Kepler.Spec` `4.07s / 1.71 GiB`) |
+| **Independent Bare-Kernel `.olean` Replay (`leanchecker`)** | **PASS: `2,848 / 2,848` (`100%`, `0` FAIL, `0` UNCHECKED)** on `leanprover/lean4:v4.37.0` | `scripts/run_leanchecker.py --root Kepler.Spec --max-workers 6 --max-ram-gb 22` (`2h 13m 53s` wall, `13.34 CPU·h` module sum; `Kepler.Final` `4.09s / 1.71 GiB`, `Kepler.Spec` `4.07s / 1.71 GiB`; `leanchecker-paranoid Kepler.Spec` PASS `6.29s / 1.64 GiB`) |
+| **Independent Statement Anti-Tampering (`SafeVerify`)** | **PASS (`rc = 0`) on both 4-theorem target & zero-`Kepler`-import pure-Mathlib target** | `GasStationManager/SafeVerify` (adapted 2 lines to `v4.37.0` `Lean.collectAxioms`, `--disallow-partial`): `KeplerSpecTarget.olean` (4/4 theorems) & `PureMathlibTarget.olean` (0 `Kepler.*` imports, `the_kepler_conjecture_e2e`) vs `Kepler/Spec.olean` |
 
 ---
 
@@ -172,5 +173,10 @@ All `2,152` `.gitignore`d Lean certificate shards in `Kepler.Spec` (`2,170` tota
 | `scripts/check_acceptance_targets.py` | **PASS** (`Kepler.Final = 2,847`, `Kepler.Spec = 2,848`, `0` missing) |
 | `scripts/check_antipatterns.py` (`708` tracked files) | **PASS** (`0` violations across all 6 static gates; `0` `*Auto*`, `0` `Text/*Part*`, `0` `LP/Legacy`, `0` `*Dirty*`/`*Legacy*`, `0` blanket `import Mathlib`, `0` non-table files `> 2,000` LOC) |
 
-### Independent Multi-Kernel Next Steps
-`scripts/run_leanchecker.py` supports `--checker-bin <path>`, enabling drop-in replay with external Lean 4 kernels sharing `leanchecker`'s CLI (such as `lean4lean`), alongside `SafeVerify` on `Kepler/Spec.lean` and Rust `nanoda_lib` cross-checks as their `v4.37.0` support becomes available.
+### Independent Multi-Kernel & `SafeVerify` Status (`Lean v4.37.0`)
+- **`SafeVerify` (`GasStationManager/SafeVerify`, adapted to `v4.37.0` `Lean.collectAxioms`)**: **PASS (`--disallow-partial`)** on both:
+  1. Full 4-theorem target (`the_kepler_conjecture_e2e`, `the_kepler_conjecture`, `spherePackingConstant_three_eq`, `leanEval_delta_three_eq`) vs `Kepler/Spec.olean`;
+  2. **Zero-`Kepler`-import pure-Mathlib target** (`PureMathlibTarget.lean` importing only Mathlib `PiL2` / `Trigonometric.Basic` / `Set.Card`) vs `Kepler/Spec.olean`.
+- **`leanchecker-paranoid` (bundled in `v4.37.0`)**: **PASS** on `Kepler.Spec` (`6.29s`, `1.64 GiB` RSS).
+- **Rust `nanoda_bin 0.4.31` + `leanexport 3.1.0` (both bundled in `v4.37.0`)**: **Format & pipeline verified** (`Kepler.Statement` exported & checked `19,863` declarations with `0` typechecker errors in `5.30s` under `permitted_axioms = [propext, Classical.choice, Quot.sound]`). Full-DAG export of all `2,848` modules into a single stream requires large-RAM single-process export.
+- **`lean4lean` (`digama0/lean4lean`)**: The `v4.37.0` toolchain binary reports an `incompatible header` (`4.35.0-nightly-2026-09-06`) on `v4.37.0` `.olean`s, and upstream `digama0/lean4lean` currently targets `v4.36.0`; `scripts/run_leanchecker.py --checker-bin <path>` is ready for drop-in replay once upstream bumps to `v4.37.0`.

@@ -120,11 +120,10 @@ python3 scripts/run_leanchecker.py --root Kepler.Spec --max-workers 6 --max-ram-
 
 - **已验收 `main`（`Lean v4.37.0` + `mathlib4 v4.37.0` + `module` 系统 + 五支柱目录架构）**：
   - **100% 全量冷编译实测通过**：全部 **`2,848 / 2,848`** 模块（`Kepler.Final` `2,847` + `Kepler.Spec`）在正式版 `v4.37.0` 上从零冷编耗时 **`13.40 CPU·h`**（5 槽约 `2h 50m` 墙钟），全库单文件编译峰值内存 **`≤ 3.35 GiB`**（`2,842 / 2,848 < 3.0 GiB`，从 `17.9 GiB` 压降），公有 `.olean` **`530.7 MiB`**（`.olean.private` `2.65 GiB`）。
-  - **100% 独立内核全库重验通过**：裸 C++ **`leanchecker`（`v4.37.0`）**全库 **`2,848 / 2,848` PASS（`0` FAIL）**，6 并发墙钟 **`2h 13m 53s`**（模块累加 `13.34 CPU·h`；`Kepler.Final` 与 `Kepler.Spec` 各自 `~4.1s / 1.71 GiB`）。
-  - **零泄漏可信卫生**：`9 / 9` 导出顶层定理均满足真·标准三（`[propext, Classical.choice, Quot.sound]`），`2,170 / 2,170` 清单 SHA-256 校验通过，`6 / 6` 静态反模式闸门零违规，全库可读性与卫生重构 **100% 完结**（`0` `*Auto*`、`0` `Text/*Part*`、`0` `LP/Legacy`、`0` `*Dirty*`/`*Legacy*`、`0` 裸 `import Mathlib`、`0` 非数据表超 `2,000` 行、`0` 中文 `/-!` 模块头、`0` 散落 `#print axioms`）。
-- **待执行的 Stage 5 发布收官**：
-  1. **`SafeVerify` 陈述防篡改校验**（针对 `Kepler/Spec.lean`）及可选 Rust `nanoda` / Lean `lean4lean` 跨内核复核。
-  2. **干净 ~50 MiB 发布仓导出**：保留本完整研发历史仓作归档，另导出一份清爽的正式发布仓，补齐 `LICENSE`、`CITATION.cff` 与轻量静态门禁 CI / 预编译 `.olean` 缓存。
+  - **100% 独立内核与防篡改校验通过**：裸 C++ **`leanchecker`（`v4.37.0`）**全库 **`2,848 / 2,848` PASS（`0` FAIL）**（6 并发 `2h 13m 53s`，`13.34 CPU·h`；`Kepler.Final` / `Kepler.Spec` 各自 `~4.1s / 1.71 GiB`；`leanchecker-paranoid Kepler.Spec` PASS）；**`SafeVerify`**（`--disallow-partial`）在 4 定理目标与**零 `Kepler.*` 导入纯 Mathlib 目标**上双双 **PASS**；Rust **`nanoda_bin 0.4.31` + `leanexport 3.1.0`**（`v4.37.0` 内置）流水线已验证（`Kepler.Statement` `19,863` 条声明 0 错误）。
+  - **零泄漏可信卫生与开源元数据**：`9 / 9` 导出顶层定理均满足真·标准三（`[propext, Classical.choice, Quot.sound]`），`2,170 / 2,170` 清单 SHA-256 校验通过，`6 / 6` 静态反模式闸门零违规，已配齐 MIT [`LICENSE`](LICENSE)、[`CITATION.cff`](CITATION.cff) 与零 Lean 静态门禁 CI。
+- **下一步发布里程碑**：
+  - **干净 ~30–50 MiB 正式发布仓导出**：保留本完整研发历史仓作归档，另导出一份清爽的正式发布仓（剔除历史战役日志与草稿脚本），并视需要配发预编译 `.olean` 缓存。
 
 ---
 

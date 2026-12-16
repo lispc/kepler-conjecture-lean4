@@ -120,11 +120,10 @@ See [`docs/AUDIT.md`](docs/AUDIT.md) for the clean-clone verification dossier an
 
 - **Verified `main` (`Lean v4.37.0` + `mathlib4 v4.37.0` + `module` system + 5-pillar layout)**:
   - **100% Cold-Build Verified**: All **`2,848 / 2,848`** modules (`Kepler.Final` `2,847` + `Kepler.Spec`) compiled cleanly from scratch on formal `v4.37.0` in **`13.40 CPU·h`** (`~2h 50m` wall on 5 slots), with global single-file compile peak RSS **`≤ 3.35 GiB`** (`2,842 / 2,848 < 3.0 GiB`, down from `17.9 GiB`) and **`530.7 MiB`** public `.olean` (`2.65 GiB` `.olean.private`).
-  - **100% Independent Kernel Replay Verified**: Bare C++ **`leanchecker` (`v4.37.0`)** passed **`2,848 / 2,848` (`100%`, `0` FAIL)** in **`2h 13m 53s`** (`13.34 CPU·h` across 6 workers; `Kepler.Final` & `Kepler.Spec` each `~4.1s / 1.71 GiB`).
-  - **Zero-Trust-Leak Hygiene**: `9 / 9` exported root theorems satisfy True Standard Three (`[propext, Classical.choice, Quot.sound]`), `2,170 / 2,170` manifest SHA-256 checks pass, `6 / 6` static antipattern gates pass (`0` violations), and codebase refactoring is **100% complete** (`0` `*Auto*`, `0` `Text/*Part*`, `0` `LP/Legacy`, `0` `*Dirty*`/`*Legacy*`, `0` blanket `import Mathlib`, `0` non-table files `> 2,000` LOC, `0` CJK `/-!` headers, `0` stray `#print axioms`).
-- **Remaining Stage 5 Release Packaging**:
-  1. **`SafeVerify` on `Kepler/Spec.lean`** (independent statement anti-tampering verification) and optional Rust `nanoda` / Lean `lean4lean` cross-kernel checks.
-  2. **Clean ~50 MiB release repository export**: archive this full development history repo and publish a clean release repository with `LICENSE`, `CITATION.cff`, and lightweight static-gate CI / prebuilt `.olean` cache.
+  - **100% Independent Kernel & Anti-Tampering Verified**: Bare C++ **`leanchecker` (`v4.37.0`)** passed **`2,848 / 2,848` (`100%`, `0` FAIL)** in **`2h 13m 53s`** (`13.34 CPU·h` across 6 workers; `Kepler.Final` & `Kepler.Spec` each `~4.1s / 1.71 GiB`; `leanchecker-paranoid Kepler.Spec` PASS); **`SafeVerify`** (`--disallow-partial`) **PASSED** against both a 4-theorem target and a **zero-`Kepler`-import pure-Mathlib target**; Rust **`nanoda_bin 0.4.31` + `leanexport 3.1.0`** (`v4.37.0`) pipeline verified (`Kepler.Statement`, `19,863` decls, `0` errors).
+  - **Zero-Trust-Leak Hygiene**: `9 / 9` exported root theorems satisfy True Standard Three (`[propext, Classical.choice, Quot.sound]`), `2,170 / 2,170` manifest SHA-256 checks pass, `6 / 6` static antipattern gates pass (`0` violations), MIT [`LICENSE`](LICENSE), [`CITATION.cff`](CITATION.cff), and automated zero-Lean static-gate CI are in place.
+- **Next Release Milestone**:
+  - **Clean ~30–50 MiB release repository export**: archive this full development history repo and publish a clean release repository (without historical campaign logs/scratch scripts), optionally accompanied by prebuilt `.olean` cache releases.
 
 ---
 
