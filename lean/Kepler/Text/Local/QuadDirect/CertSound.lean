@@ -19,6 +19,7 @@ public import Kepler.Text.Local.QuadDirect.CertCore
 public import Kepler.Text.Local.QuadDirect.CertCoreQuad
 public import Kepler.Text.Local.QuadDirect.CertSoundAnalytic
 public import Kepler.Text.Local.QuadDirect.CertSoundFolds
+public import Kepler.Text.Local.QuadDirect.CertSoundDirect
 public import Kepler.Text.Local.QuadDirect.CertSmall
 public import Kepler.Text.Local.QuadDirect.Shards.CertIneq2
 public import Kepler.Text.Local.QuadDirect.Shards.CertIneq4a
@@ -210,190 +211,36 @@ private theorem cond_dirty_y1_std3 : LpDeltaCond box_dirty_y1_std3 := by
         (two_y_sqrt_ge h2.1 hDx (by norm_num) (by norm_num))
     | _ + 3 => omega
 
-private theorem cond_ineq2 : LpDeltaCondQuad box_ineq2_std4_lo := by
-  have hc : ∀ x, (tBox box_ineq2_std4_lo).mem x →
-      (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
-      (63 / 25 ≤ x 3 ∧ x 3 ≤ 3) ∧ (x 4 = 2) ∧ (x 5 = 2) := by
-    intro x hx
-    have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-    simp only [tBox, box_ineq2_std4_lo, vec6, tqr_val_2, tqr_val_3, tqr_val_63_24] at h0 h1 h2 h3 h4 h5
-    exact ⟨h0, h1, h2, h3, by linarith, by linarith⟩
-  refine ⟨fun x hx i => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx; fin_cases i <;> simp only [fin6_0, fin6_1, fin6_2, fin6_3, fin6_4, fin6_5] <;> linarith,
-          fun x hx => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-                         exact lt_trans (by norm_num) (deltaY_gt_qdiag_box h0 h1 h2 h3 (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩),
-          ?_, ?_, ?_⟩
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (37 : ℝ) < deltaXY x := deltaY_gt_qdiag_box h0 h1 h2 h3 (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩
-    have hlt : deltaX4 (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5) < (24 : ℝ) :=
-      deltaX4_lt_of_allCorners 10000 51752 24 40000 63504 40000 63504 40000 63504 63504 90000 40000 40000 40000 40000
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact neg_one_lt_neg_div_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h0.1 hD (by norm_num) (by norm_num))
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (37 : ℝ) < deltaXY x := deltaY_gt_qdiag_box h0 h1 h2 h3 (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩
-    have hlt : -deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3) < (24 : ℝ) :=
-      negDeltaX4_lt_of_allCorners 10000 24 40000 63504 40000 63504 40000 63504 40000 40000 40000 40000 63504 90000
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact div_lt_one_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h1.1 hD (by norm_num) (by norm_num))
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (37 : ℝ) < deltaXY x := deltaY_gt_qdiag_box h0 h1 h2 h3 (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩
-    have hlt : -deltaX4 (x 2 * x 2) (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) (x 3 * x 3) (x 4 * x 4) < (24 : ℝ) :=
-      negDeltaX4_lt_of_allCorners 10000 24 40000 63504 40000 63504 40000 63504 40000 40000 63504 90000 40000 40000
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact div_lt_one_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h2.1 hD (by norm_num) (by norm_num))
+private theorem qr_val_zero : (qrToQ ⟨(0 : Int), 0⟩ : ℝ) = 0 := by norm_num [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+private theorem qr_val_half : (qrToQ ⟨(1 : Int), 1⟩ : ℝ) = 1 / 2 := by norm_num [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
 
-private theorem cond_ineq4a : LpDeltaCondQuad box_ineq4a_qpro_std := by
-  have hc : ∀ x, (tBox box_ineq4a_qpro_std).mem x →
-      (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
-      (7071 / 2500 ≤ x 3 ∧ x 3 ≤ 61 / 20) ∧ (x 4 = 2) ∧ (x 5 = 2) := by
-    intro x hx
-    have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-    simp only [tBox, box_ineq4a_qpro_std, vec6, tqr_val_2, tqr_val_63_24, tqr_val_61_19, tqr_val_7071] at h0 h1 h2 h3 h4 h5
-    exact ⟨h0, h1, h2, h3, by linarith, by linarith⟩
-  refine ⟨fun x hx i => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx; fin_cases i <;> simp only [fin6_0, fin6_1, fin6_2, fin6_3, fin6_4, fin6_5] <;> linarith,
-          fun x hx => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-                         exact lt_trans (by norm_num) (deltaY_gt_lo_box h0 h1 h2 ⟨by linarith, h3.2⟩ (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩),
-          ?_, ?_, ?_⟩
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (20 : ℝ) < deltaXY x := deltaY_gt_lo_box h0 h1 h2 ⟨by linarith, h3.2⟩ (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩
-    have hlt : deltaX4 (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5) < (17 : ℝ) :=
-      deltaX4_lt_of_allCorners 10000 51752 17 40000 63504 40000 63504 40000 63504 79998 93025 40000 40000 40000 40000
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact neg_one_lt_neg_div_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h0.1 hD (by norm_num) (by norm_num))
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (20 : ℝ) < deltaXY x := deltaY_gt_lo_box h0 h1 h2 ⟨by linarith, h3.2⟩ (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩
-    have hlt : -deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3) < (17 : ℝ) :=
-      negDeltaX4_lt_of_allCorners 10000 17 40000 63504 40000 63504 40000 63504 40000 40000 40000 40000 79998 93025
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact div_lt_one_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h1.1 hD (by norm_num) (by norm_num))
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (20 : ℝ) < deltaXY x := deltaY_gt_lo_box h0 h1 h2 ⟨by linarith, h3.2⟩ (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩
-    have hlt : -deltaX4 (x 2 * x 2) (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) (x 3 * x 3) (x 4 * x 4) < (17 : ℝ) :=
-      negDeltaX4_lt_of_allCorners 10000 17 40000 63504 40000 63504 40000 63504 40000 40000 79998 93025 40000 40000
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact div_lt_one_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h2.1 hD (by norm_num) (by norm_num))
+private theorem siMem_halfSubQuadLag :
+    V2Sound.siMem cHalfSubQuadLag ((1 / 2 : ℝ) - (qrToQ ⟨(7 : Int), 39⟩ : ℝ)) := by
+  have heq : (1 / 2 : ℝ) - (qrToQ ⟨(7 : Int), 39⟩ : ℝ) = (qrToQ ⟨(13 : Int), 39⟩ : ℝ) := by
+    norm_num [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  rw [heq]; exact V2Sound.siMem_packQR56 ⟨13, 39⟩
 
-private theorem cond_ineq4b : LpDeltaCondQuad box_ineq4b_qpro_pro := by
-  have hc : ∀ x, (tBox box_ineq4b_qpro_pro).mem x →
-      (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
-      (7071 / 2500 ≤ x 3 ∧ x 3 ≤ 61 / 20) ∧ (x 4 = 2) ∧ (x 5 = 63 / 25) := by
-    intro x hx
-    have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-    simp only [tBox, box_ineq4b_qpro_pro, vec6, tqr_val_2, tqr_val_63_24, tqr_val_61_19, tqr_val_7071] at h0 h1 h2 h3 h4 h5
-    exact ⟨h0, h1, h2, h3, by linarith, by linarith⟩
-  refine ⟨fun x hx i => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx; fin_cases i <;> simp only [fin6_0, fin6_1, fin6_2, fin6_3, fin6_4, fin6_5] <;> linarith,
-          fun x hx => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-                         exact lt_trans (by norm_num) (deltaY_gt_qpro_box h0 h1 h2 h3 (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩),
-          ?_, ?_, ?_⟩
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (137 : ℝ) < deltaXY x := deltaY_gt_qpro_box h0 h1 h2 h3 (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩
-    have hlt : deltaX4 (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5) < (40 : ℝ) :=
-      deltaX4_lt_of_allCorners 10000 51752 40 40000 63504 40000 63504 40000 63504 79998 93025 40000 40000 63504 63504
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact neg_one_lt_neg_div_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h0.1 hD (by norm_num) (by norm_num))
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (137 : ℝ) < deltaXY x := deltaY_gt_qpro_box h0 h1 h2 h3 (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩
-    have hlt : -deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3) < (40 : ℝ) :=
-      negDeltaX4_lt_of_allCorners 10000 40 40000 63504 40000 63504 40000 63504 40000 40000 63504 63504 79998 93025
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact div_lt_one_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h1.1 hD (by norm_num) (by norm_num))
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (137 : ℝ) < deltaXY x := deltaY_gt_qpro_box h0 h1 h2 h3 (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩
-    have hlt : -deltaX4 (x 2 * x 2) (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) (x 3 * x 3) (x 4 * x 4) < (40 : ℝ) :=
-      negDeltaX4_lt_of_allCorners 10000 40 40000 63504 40000 63504 40000 63504 63504 63504 79998 93025 40000 40000
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact div_lt_one_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h2.1 hD (by norm_num) (by norm_num))
+private theorem siMem_twoDihQuadLag :
+    V2Sound.siMem cTwoDihQuadLag (2 * (qrToQ ⟨(7 : Int), 39⟩ : ℝ)) := by
+  have heq : 2 * (qrToQ ⟨(7 : Int), 39⟩ : ℝ) = (qrToQ ⟨(7 : Int), 19⟩ : ℝ) := by
+    norm_num [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  rw [heq]; exact V2Sound.siMem_packQR56 ⟨7, 19⟩
 
-private theorem cond_ineq3 : LpDeltaCondQuad box_ineq3_qdiag := by
-  have hc : ∀ x, (tBox box_ineq3_qdiag).mem x →
-      (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
-      (x 3 = 3) ∧ (2 ≤ x 4 ∧ x 4 ≤ 63 / 25) ∧ (2 ≤ x 5 ∧ x 5 ≤ 63 / 25) := by
-    intro x hx
-    have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-    simp only [tBox, box_ineq3_qdiag, vec6, tqr_val_2, tqr_val_3, tqr_val_63_24] at h0 h1 h2 h3 h4 h5
-    exact ⟨h0, h1, h2, by linarith, h4, h5⟩
-  refine ⟨fun x hx i => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx; fin_cases i <;> simp only [fin6_0, fin6_1, fin6_2, fin6_3, fin6_4, fin6_5] <;> linarith,
-          fun x hx => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-                         exact lt_trans (by norm_num) (deltaY_gt_qdiag_box h0 h1 h2 (y4 := x 3) ⟨by linarith, by linarith⟩ h4 h5),
-          ?_, ?_, ?_⟩
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (37 : ℝ) < deltaXY x := deltaY_gt_qdiag_box h0 h1 h2 (y4 := x 3) ⟨by linarith, by linarith⟩ h4 h5
-    have hlt : deltaX4 (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5) < (24 : ℝ) :=
-      deltaX4_lt_of_allCorners 10000 51752 24 40000 63504 40000 63504 40000 63504 90000 90000 40000 63504 40000 63504
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact neg_one_lt_neg_div_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h0.1 hD (by norm_num) (by norm_num))
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (37 : ℝ) < deltaXY x := deltaY_gt_qdiag_box h0 h1 h2 (y4 := x 3) ⟨by linarith, by linarith⟩ h4 h5
-    have hlt : -deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3) < (24 : ℝ) :=
-      negDeltaX4_lt_of_allCorners 10000 24 40000 63504 40000 63504 40000 63504 40000 63504 40000 63504 90000 90000
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact div_lt_one_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h1.1 hD (by norm_num) (by norm_num))
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (37 : ℝ) < deltaXY x := deltaY_gt_qdiag_box h0 h1 h2 (y4 := x 3) ⟨by linarith, by linarith⟩ h4 h5
-    have hlt : -deltaX4 (x 2 * x 2) (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) (x 3 * x 3) (x 4 * x 4) < (24 : ℝ) :=
-      negDeltaX4_lt_of_allCorners 10000 24 40000 63504 40000 63504 40000 63504 40000 63504 90000 90000 40000 63504
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact div_lt_one_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h2.1 hD (by norm_num) (by norm_num))
-
-private theorem cond_ineq5 : LpDeltaCondQuad box_ineq5_qpro_hi := by
-  have hc : ∀ x, (tBox box_ineq5_qpro_hi).mem x →
-      (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
-      (x 3 = 61 / 20) ∧ (2 ≤ x 4 ∧ x 4 ≤ 63 / 25) ∧ (63 / 25 ≤ x 5 ∧ x 5 ≤ 5657 / 2000) := by
-    intro x hx
-    have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4 := hx 4; have h5 := hx 5
-    simp only [tBox, box_ineq5_qpro_hi, vec6, tqr_val_2, tqr_val_63_24, tqr_val_61_19, tqr_val_5657] at h0 h1 h2 h3 h4 h5
-    exact ⟨h0, h1, h2, by linarith, h4, h5⟩
-  refine ⟨fun x hx i => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx; fin_cases i <;> simp only [fin6_0, fin6_1, fin6_2, fin6_3, fin6_4, fin6_5] <;> linarith,
-          fun x hx => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-                         exact lt_trans (by norm_num) (deltaY_gt_qpro_box h0 h1 h2 (y4 := x 3) ⟨by linarith, by linarith⟩ h4 h5),
-          ?_, ?_, ?_⟩
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (137 : ℝ) < deltaXY x := deltaY_gt_qpro_box h0 h1 h2 (y4 := x 3) ⟨by linarith, by linarith⟩ h4 h5
-    have hlt : deltaX4 (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5) < (40 : ℝ) :=
-      deltaX4_lt_of_allCorners 10000 51752 40 40000 63504 40000 63504 40000 63504 93025 93025 40000 63504 63504 80005
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact neg_one_lt_neg_div_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h0.1 hD (by norm_num) (by norm_num))
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (137 : ℝ) < deltaXY x := deltaY_gt_qpro_box h0 h1 h2 (y4 := x 3) ⟨by linarith, by linarith⟩ h4 h5
-    have hlt : -deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3) < (40 : ℝ) :=
-      negDeltaX4_lt_of_allCorners 10000 40 40000 63504 40000 63504 40000 63504 40000 63504 63504 80005 93025 93025
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact div_lt_one_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h1.1 hD (by norm_num) (by norm_num))
-  · intro x hx; obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hc x hx
-    have hD : (137 : ℝ) < deltaXY x := deltaY_gt_qpro_box h0 h1 h2 (y4 := x 3) ⟨by linarith, by linarith⟩ h4 h5
-    have hlt : -deltaX4 (x 2 * x 2) (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) (x 3 * x 3) (x 4 * x 4) < (40 : ℝ) :=
-      negDeltaX4_lt_of_allCorners 10000 40 40000 63504 40000 63504 40000 63504 63504 80005 93025 93025 40000 63504
-        (by norm_num) (by decide +kernel) ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-        ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩ ⟨by nlinarith, by nlinarith⟩
-    have hsq : 0 < Real.sqrt (deltaXY x) := Real.sqrt_pos.mpr (by linarith)
-    exact div_lt_one_of_bound (mul_pos (by linarith) (by positivity)) hlt (two_y_sqrt_ge h2.1 hD (by norm_num) (by norm_num))
+private theorem siMem_c0EffLag (c0 : OxI.QR) :
+    V2Sound.siMem
+      (siAdd (siSub (siSub .zero (siMul56 qSiSol0 (siPackQR56 ⟨1, 1⟩)))
+                    (siMul56 qSiPi (siPackQR56 ⟨7, 39⟩)))
+             (siPackQR56 c0))
+      (-(sol0 * (1 / 2 : ℝ)) - Real.pi * (qrToQ ⟨(7 : Int), 39⟩ : ℝ) + (qrToQ c0 : ℝ)) := by
+  have h := V2Sound.siMem_add
+    (V2Sound.siMem_sub
+      (V2Sound.siMem_sub V2Sound.siMem_zero
+        (V2Sound.siMem_mul56 q_siMem_sol0 (V2Sound.siMem_packQR56 ⟨1, 1⟩)))
+      (V2Sound.siMem_mul56 q_siMem_pi (V2Sound.siMem_packQR56 ⟨7, 39⟩)))
+    (V2Sound.siMem_packQR56 c0)
+  have hhalf : (V2Sound.qrToQ ⟨(1 : Int), 1⟩ : ℝ) = 1 / 2 := by
+    norm_num [V2Sound.qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+  rw [hhalf, zero_sub] at h; exact h
 
 /-! ## 3. The Six Certified Real-Variable Inequalities -/
 
@@ -542,9 +389,20 @@ theorem taum_ge_std4_lo {y1 y2 y3 y4 y5 y6 : ℝ}
     · rw [← taum_swap23 y1 y2 y3 y4 2 2] at h6
       exact le_trans (hbase y3 y2 hy3 hy2 h32) (le_trans h6 h5)
   intro a2 a3 ha2 ha3 h23
-  have hres := eulerTaum_pos_flat56_quad ⟨0, 0⟩ ⟨-103, 999⟩
-    (vec6 ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩) mkIneq2G (fun _ _ => rfl)
-    box_ineq2_std4_lo [(1, 2)] tree_ineq2_std4_lo cond_ineq2
+  have hres := eulerTaum_pos_direct_quad ⟨-103, 999⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩
+    c0EffIneq2 .zero .zero .zero
+    (V2Sound.siMem_sub (V2Sound.siMem_packQR56 _) q_siMem_sol0)
+    (by rw [qr_val_zero]; exact V2Sound.siMem_zero)
+    (by rw [qr_val_zero]; exact V2Sound.siMem_zero)
+    (by rw [qr_val_zero]; exact V2Sound.siMem_zero)
+    box_ineq2_std4_lo [(1, 2)] tree_ineq2_std4_lo
+    (fun x hx i => by
+      have hi := hx i; fin_cases i <;>
+        (simp only [tBox, box_ineq2_std4_lo, vec6, tqr_val_2, tqr_val_3, tqr_val_63_24] at hi; linarith))
+    (fun x hx => by
+      have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4' := hx 4; have h5' := hx 5
+      simp only [tBox, box_ineq2_std4_lo, vec6, tqr_val_2, tqr_val_3, tqr_val_63_24] at h0 h1 h2 h3 h4' h5'
+      exact lt_trans (by norm_num) (deltaY_gt_qdiag_box h0 h1 h2 h3 (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩))
     (fun x hx => by
       have h0 := hx 0; have h1 := hx 1; have h5' := hx 5
       simp only [tBox, box_ineq2_std4_lo, vec6, tqr_val_2, tqr_val_63_24] at h0 h1 h5'
@@ -569,7 +427,7 @@ theorem taum_ge_std4_lo {y1 y2 y3 y4 y5 y6 : ℝ}
                   (by simp [box_ineq2_std4_lo, vec6, qr_val_2])
                   (by simp [box_ineq2_std4_lo, vec6, qr_val_2]))
     (by intro p hp; simp at hp; subst hp; exact h23)
-  simp only [eulerTaumTarget, vec6, Fin.sum_univ_six, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hres
+  simp only [vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hres
   norm_num at hres
   linarith
 
@@ -587,9 +445,18 @@ theorem taum_ge_qpro_std_lo {y1 y2 y3 y4 y5 y6 : ℝ}
     · rw [← taum_swap23 y1 y2 y3 y4 2 2] at h6
       linarith [hbase y3 y2 hy3 hy2 h32]
   intro a2 a3 ha2 ha3 h23
-  have hres := eulerTaum_pos_flat56_quad ⟨0, 0⟩ ⟨-159408, 999999⟩
-    (vec6 ⟨0, 0⟩ ⟨-3, 39⟩ ⟨-3, 39⟩ ⟨3, 24⟩ ⟨0, 0⟩ ⟨0, 0⟩) mkIneq4aG (fun _ _ => rfl)
-    box_ineq4a_qpro_std [(1, 2)] tree_ineq4a_qpro_std cond_ineq4a
+  have hres := eulerTaum_pos_direct_quad ⟨-159408, 999999⟩ ⟨-3, 39⟩ ⟨-3, 39⟩ ⟨3, 24⟩
+    c0EffIneq4a (siPackQR56 ⟨-3, 39⟩) (siPackQR56 ⟨-3, 39⟩) (siPackQR56 ⟨3, 24⟩)
+    (V2Sound.siMem_sub (V2Sound.siMem_packQR56 _) q_siMem_sol0)
+    (V2Sound.siMem_packQR56 _) (V2Sound.siMem_packQR56 _) (V2Sound.siMem_packQR56 _)
+    box_ineq4a_qpro_std [(1, 2)] tree_ineq4a_qpro_std
+    (fun x hx i => by
+      have hi := hx i; fin_cases i <;>
+        (simp only [tBox, box_ineq4a_qpro_std, vec6, tqr_val_2, tqr_val_63_24, tqr_val_61_19, tqr_val_7071] at hi; linarith))
+    (fun x hx => by
+      have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4' := hx 4; have h5' := hx 5
+      simp only [tBox, box_ineq4a_qpro_std, vec6, tqr_val_2, tqr_val_63_24, tqr_val_61_19, tqr_val_7071] at h0 h1 h2 h3 h4' h5'
+      exact lt_trans (by norm_num) (deltaY_gt_lo_box h0 h1 h2 ⟨by linarith, h3.2⟩ (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩))
     (fun x hx => by
       have h0 := hx 0; have h1 := hx 1; have h5' := hx 5
       simp only [tBox, box_ineq4a_qpro_std, vec6, tqr_val_2, tqr_val_63_24] at h0 h1 h5'
@@ -614,7 +481,7 @@ theorem taum_ge_qpro_std_lo {y1 y2 y3 y4 y5 y6 : ℝ}
                   (by simp [box_ineq4a_qpro_std, vec6, qr_val_2])
                   (by simp [box_ineq4a_qpro_std, vec6, qr_val_2]))
     (by intro p hp; simp at hp; subst hp; exact h23)
-  simp only [eulerTaumTarget, vec6, Fin.sum_univ_six, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hres
+  simp only [vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hres
   norm_num at hres
   linarith
 
@@ -625,9 +492,18 @@ theorem taum_ge_qpro_pro_lo {y1 y2 y3 y4 y5 y6 : ℝ}
     (0 : ℝ) ≤ taum y1 y2 y3 y4 y5 y6 - 317592 / 1000000 + (3 / 40) * (y2 + y3) - (3 / 25) * y4 := by
   have h5 := taum_pin_y5_lo hy1 hy2 hy3 ⟨by linarith, hy4.2⟩ hy5 ⟨by linarith, hy6.2⟩
   have h6 := taum_pin_y6_lo hy1 hy2 hy3 ⟨by linarith, hy4.2⟩ (by norm_num) hy6.1 hy6.2
-  have hres := eulerTaum_pos_flat56_quad ⟨0, 0⟩ ⟨-317592, 999999⟩
-    (vec6 ⟨0, 0⟩ ⟨3, 39⟩ ⟨3, 39⟩ ⟨-3, 24⟩ ⟨0, 0⟩ ⟨0, 0⟩) mkIneq4bG (fun _ _ => rfl)
-    box_ineq4b_qpro_pro [] tree_ineq4b_qpro_pro cond_ineq4b
+  have hres := eulerTaum_pos_direct_quad ⟨-317592, 999999⟩ ⟨3, 39⟩ ⟨3, 39⟩ ⟨-3, 24⟩
+    c0EffIneq4b (siPackQR56 ⟨3, 39⟩) (siPackQR56 ⟨3, 39⟩) (siPackQR56 ⟨-3, 24⟩)
+    (V2Sound.siMem_sub (V2Sound.siMem_packQR56 _) q_siMem_sol0)
+    (V2Sound.siMem_packQR56 _) (V2Sound.siMem_packQR56 _) (V2Sound.siMem_packQR56 _)
+    box_ineq4b_qpro_pro [] tree_ineq4b_qpro_pro
+    (fun x hx i => by
+      have hi := hx i; fin_cases i <;>
+        (simp only [tBox, box_ineq4b_qpro_pro, vec6, tqr_val_2, tqr_val_63_24, tqr_val_61_19, tqr_val_7071] at hi; linarith))
+    (fun x hx => by
+      have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4' := hx 4; have h5' := hx 5
+      simp only [tBox, box_ineq4b_qpro_pro, vec6, tqr_val_2, tqr_val_63_24, tqr_val_61_19, tqr_val_7071] at h0 h1 h2 h3 h4' h5'
+      exact lt_trans (by norm_num) (deltaY_gt_qpro_box h0 h1 h2 h3 (y5 := x 4) ⟨by linarith, by linarith⟩ (y6 := x 5) ⟨by linarith, by linarith⟩))
     (fun x hx => by
       have h0 := hx 0; have h1 := hx 1; have h5' := hx 5
       simp only [tBox, box_ineq4b_qpro_pro, vec6, tqr_val_2, tqr_val_63_24] at h0 h1 h5'
@@ -652,7 +528,7 @@ theorem taum_ge_qpro_pro_lo {y1 y2 y3 y4 y5 y6 : ℝ}
                   (by simp [box_ineq4b_qpro_pro, vec6, qr_val_2])
                   (by simp [box_ineq4b_qpro_pro, vec6, qr_val_63_24]))
     (by simp)
-  simp only [eulerTaumTarget, vec6, Fin.sum_univ_six, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hres
+  simp only [vec6, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hres
   norm_num at hres
   linarith
 
@@ -685,8 +561,17 @@ theorem lagrangeF_ge_qdiag {y1 y2 y3 y4 y5 y6 : ℝ}
       (2 ≤ a5 ∧ a5 ≤ 63 / 25) → (2 ≤ a6 ∧ a6 ≤ 63 / 25) →
       (467 / 4000 : ℝ) ≤ lagrangeF y1 a2 a3 3 a5 a6 := by
     intro a2 a3 a5 a6 ha2 ha3 h23 ha5 ha6
-    have hres := lagrangeTaum_pos_flat56_quad ⟨7, 39⟩ ⟨-3, 19⟩ ⟨-467, 3999⟩ mkIneq3G (fun _ _ => rfl)
-      box_ineq3_qdiag [(1, 2)] tree_ineq3_qdiag cond_ineq3
+    have hres := lagrangeTaum_pos_direct_quad ⟨7, 39⟩ ⟨-3, 19⟩ ⟨-467, 3999⟩
+      cHalfSubQuadLag cTwoDihQuadLag cR1QuadLag c0EffIneq3
+      siMem_halfSubQuadLag siMem_twoDihQuadLag (V2Sound.siMem_packQR56 _) (siMem_c0EffLag ⟨-467, 3999⟩)
+      box_ineq3_qdiag [(1, 2)] tree_ineq3_qdiag
+      (fun x hx i => by
+        have hi := hx i; fin_cases i <;>
+          (simp only [tBox, box_ineq3_qdiag, vec6, tqr_val_2, tqr_val_3, tqr_val_63_24] at hi; linarith))
+      (fun x hx => by
+        have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4' := hx 4; have h5' := hx 5
+        simp only [tBox, box_ineq3_qdiag, vec6, tqr_val_2, tqr_val_3, tqr_val_63_24] at h0 h1 h2 h3 h4' h5'
+        exact lt_trans (by norm_num) (deltaY_gt_qdiag_box h0 h1 h2 (y4 := x 3) ⟨by linarith, by linarith⟩ h4' h5'))
       (fun x hx => by
         have h0 := hx 0; have h1 := hx 1; have h5' := hx 5
         simp only [tBox, box_ineq3_qdiag, vec6, tqr_val_2, tqr_val_63_24] at h0 h1 h5'
@@ -749,8 +634,17 @@ theorem lagrangeF_ge_qpro_hi {y1 y2 y3 y4 y5 y6 : ℝ}
     have hq : (qrToQ ⟨(7 : Int), 39⟩ : ℝ) = 7 / 40 := by norm_num [qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
     simpa only [lagrangeNum1Target, vec6, hq] using hres
   have hF0 : (487 / 4000 : ℝ) ≤ lagrangeF y1 y2 y3 (61 / 20) y5 y6 := by
-    have hres := lagrangeTaum_pos_flat56_quad ⟨7, 39⟩ ⟨-3, 19⟩ ⟨-487, 3999⟩ mkIneq5G (fun _ _ => rfl)
-      box_ineq5_qpro_hi [] tree_ineq5_qpro_hi cond_ineq5
+    have hres := lagrangeTaum_pos_direct_quad ⟨7, 39⟩ ⟨-3, 19⟩ ⟨-487, 3999⟩
+      cHalfSubQuadLag cTwoDihQuadLag cR1QuadLag c0EffIneq5
+      siMem_halfSubQuadLag siMem_twoDihQuadLag (V2Sound.siMem_packQR56 _) (siMem_c0EffLag ⟨-487, 3999⟩)
+      box_ineq5_qpro_hi [] tree_ineq5_qpro_hi
+      (fun x hx i => by
+        have hi := hx i; fin_cases i <;>
+          (simp only [tBox, box_ineq5_qpro_hi, vec6, tqr_val_2, tqr_val_63_24, tqr_val_61_19, tqr_val_5657] at hi; linarith))
+      (fun x hx => by
+        have h0 := hx 0; have h1 := hx 1; have h2 := hx 2; have h3 := hx 3; have h4' := hx 4; have h5' := hx 5
+        simp only [tBox, box_ineq5_qpro_hi, vec6, tqr_val_2, tqr_val_63_24, tqr_val_61_19, tqr_val_5657] at h0 h1 h2 h3 h4' h5'
+        exact lt_trans (by norm_num) (deltaY_gt_qpro_box h0 h1 h2 (y4 := x 3) ⟨by linarith, by linarith⟩ h4' h5'))
       (fun x hx => by
         have h0 := hx 0; have h1 := hx 1; have h5' := hx 5
         simp only [tBox, box_ineq5_qpro_hi, vec6, tqr_val_2, tqr_val_63_24, tqr_val_5657] at h0 h1 h5'

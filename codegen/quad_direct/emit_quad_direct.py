@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -34,6 +35,52 @@ DEFAULT_MANIFEST = SCRIPT_DIR / "manifest_quad_direct.sha256"
 
 BASE_NS = "Kepler.Text.Local.QuadDirect"
 SHARD_NS = "Kepler.Text.Local.QuadDirect.Shards"
+
+DAG_TO_DIRECT_EV = {
+    "mkIneq2G": "evIneq2",
+    "mkIneq4aG": "evIneq4a",
+    "mkIneq4bG": "evIneq4b",
+    "mkIneq3G": "evIneq3",
+    "mkIneq5G": "evIneq5",
+}
+
+_SQRT_SCALE = 1 << 20  # 1048576: tight (1e-6) single-word outward-rounded sqrt hints
+_RE_QR = re.compile(r"⟨\((-?\d+)\s*:\s*Int\),\s*(\d+)⟩")
+_RE_LEAF_TAGS_SQRTS = re.compile(
+    r"(\.(?:k2t|quad|dualChol)\s+|"
+    r"\.monoPin\s+\d+\s+(?:true|false)\s+|"
+    r"\.concaveSplit\s+\d+\s+)"
+    r"(\d+)\s*(\[[^\]]*\])"
+)
+
+
+def _shrink_sqrt_list(lst_str: str) -> str:
+    pairs = _RE_QR.findall(lst_str)
+    if len(pairs) != 4:
+        return lst_str
+    out = []
+    for idx, (n_s, d_s) in enumerate(pairs):
+        n = int(n_s)
+        d = int(d_s)
+        if d <= _SQRT_SCALE - 1:
+            out.append(f"⟨({n} : Int), {d}⟩")
+            continue
+        den = d + 1
+        # Indices 0, 2 are lower bounds (floor); indices 1, 3 are upper bounds (ceil)
+        if idx in (0, 2):
+            m = (n * _SQRT_SCALE) // den
+        else:
+            m = -((-n * _SQRT_SCALE) // den)
+        out.append(f"⟨({m} : Int), {_SQRT_SCALE - 1}⟩")
+    return "[" + ", ".join(out) + "]"
+
+
+def rewrite_tree_direct(tree_str: str) -> str:
+    """Shrink 10^12 sqrt hints to tight outward-rounded 2^20 single-word hints (preserving tags)."""
+    def _sub(m: re.Match[str]) -> str:
+        prefix, tags, sqrts = m.group(1), m.group(2), m.group(3)
+        return f"{prefix}{tags} {_shrink_sqrt_list(sqrts)}"
+    return _RE_LEAF_TAGS_SQRTS.sub(_sub, tree_str)
 
 
 def fmt_qr(pair: list[int]) -> str:
@@ -55,6 +102,7 @@ def render_module(mod: dict, seed_sha: str) -> str:
         else:
             imp_lines.append(f"import {SHARD_NS}.{imp}")
     dag = mod["dag"]
+    ev = DAG_TO_DIRECT_EV[dag]
     sym = mod["sym"]
 
     body = [
@@ -80,19 +128,19 @@ def render_module(mod: dict, seed_sha: str) -> str:
         tname = it["t"]
         cname = it["c"]
         body.append(f"{prefix}noncomputable def {bname} : CBox6 := {fmt_box(it['box'])}")
-        body.append(f"{prefix}noncomputable def {tname} : LpTreeL2Plus := {it['tree']}")
+        body.append(f"{prefix}noncomputable def {tname} : LpTreeL2Plus := {rewrite_tree_direct(it['tree'])}")
         proof = it["p"]
         if proof[0] == "leaf":
             body.append(
-                f"{prefix}theorem {cname} : checkLpTreeFlat56 [{dag}] none {sym} {bname} {tname} = true := by decide +kernel"
+                f"{prefix}theorem {cname} : checkQuadTreeDirect {ev} {sym} {bname} {tname} = true := by decide +kernel"
             )
         elif proof[0] == "bisect":
             b1, b2, c1, c2 = proof[1]
             body.append(
-                f"{prefix}theorem {cname} : checkLpTreeFlat56 [{dag}] none {sym} {bname} {tname} = true :="
+                f"{prefix}theorem {cname} : checkQuadTreeDirect {ev} {sym} {bname} {tname} = true :="
             )
             body.append(
-                f"  checkLpTreeFlat56_bisect_eq {b1} {b2} (by decide +kernel) {c1} {c2}"
+                f"  checkQuadTreeDirect_bisect_eq {b1} {b2} (by decide +kernel) {c1} {c2}"
             )
         else:
             raise ValueError(f"Unknown proof kind: {proof[0]}")

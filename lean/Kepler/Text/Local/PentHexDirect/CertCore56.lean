@@ -16,7 +16,7 @@ public import Kepler.Nli.Engines.LpCompact.FlatCore
 namespace Kepler.Text.Local.PentHexDirect
 
 open OxI
-open Kepler.Nli.Engines.OxCompact (CBox6 vec6 mk2 mkc mks mk7)
+open Kepler.Nli.Engines.OxCompact (CBox6 vec6 mk2 mkc mks mk7 boxValidB boxSplitLeft boxSplitRight)
 open Kepler.Nli.Engines.LpCompact
 
 set_option autoImplicit false
@@ -402,5 +402,576 @@ def mkPh6T1Mid (b0 b1 b2 : Nat) (cGoal : QR) (tags : Nat) (sqrts : List QR) : Li
           cGoal (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) 0 s0 s1 s2 s3
     | _ => []
   else []
+
+/-! ## 4. Direct `SJet56` Evaluators & Multi-Evaluator Tree Checker (Zero `NNode`/`Tree4`) -/
+
+/-- Exact `2^56`-scaled `SI` integer constants (`2, 3, 4`). -/
+def phSiTwo : SI := .pos 144115188075855872 144115188075855872
+def phSiThree : SI := .pos 216172782113783808 216172782113783808
+def phSiFour : SI := .pos 288230376151711744 288230376151711744
+
+/-- Pre-packed `2^56`-scaled `SI` transcendental constants matching `lpLit7S56`. -/
+def phSiPi2 : SI := .pos 113187804032455044 113187804032455045
+def phSiPi4 : SI := .pos 56593902016227522 56593902016227523
+noncomputable def phSiThreePi4 : SI := siMul56 phSiThree phSiPi4
+def phSiPi : SI := .pos 226375608064910088 226375608064910089
+def phSiSol0 : SI := .pos 39724313675525148 39724313963755525
+def phSiRhoSlope : SI := .pos 24316618734433944 24316619011578537
+def phSiHalfRhoSlope : SI := .pos 12158309367216972 12158309505789269
+noncomputable def phSiPiPlusSol0 : SI := siAdd phSiPi phSiSol0
+
+/-- Fast multiplication of 1-variable affine jet `av + s * (y_0 - c_0)` by `B : SJet56`. -/
+noncomputable def phMulAff0 (box : SBox56) (av s : SI) (B : SJet56) : SJet56 :=
+  let VA := siInflate av (natCeilShift56 (wAbs box.w.w0 s))
+  match B with
+  | .const .zero => .const .zero
+  | .const bv => .lin (siMul56 av bv) ⟨siMul56 s bv, .zero, .zero, .zero, .zero, .zero⟩
+  | .lin bv bg =>
+      let sg0 := siMul56 s bg.p0
+      .full (siMul56 av bv)
+        ⟨siAdd (siMul56 bg.p0 av) (siMul56 s bv), siMul56 bg.p1 av, siMul56 bg.p2 av,
+         siMul56 bg.p3 av, siMul56 bg.p4 av, siMul56 bg.p5 av⟩
+        ⟨⟨siAdd sg0 sg0, siMul56 s bg.p1, .zero, siMul56 s bg.p2, .zero, .zero⟩,
+         if box.a.a3 then some ⟨siMul56 s bg.p3, .zero, .zero, .zero⟩ else none,
+         if box.a.a4 then some ⟨siMul56 s bg.p4, .zero, .zero, .zero, .zero⟩ else none,
+         if box.a.a5 then some ⟨siMul56 s bg.p5, .zero, .zero, .zero, .zero, .zero⟩ else none⟩
+  | .full bv bg be =>
+      let PB := sPB56 box B; let b0 := be.r012; let sp0 := siMul56 s PB.p0
+      .full (siMul56 av bv)
+        ⟨siAdd (siMul56 bg.p0 av) (siMul56 s bv), siMul56 bg.p1 av, siMul56 bg.p2 av,
+         siMul56 bg.p3 av, siMul56 bg.p4 av, siMul56 bg.p5 av⟩
+        ⟨⟨siAdd (siAdd (siMul56 b0.e00 VA) sp0) sp0,
+          siAdd (siMul56 b0.e10 VA) (siMul56 s PB.p1), siMul56 b0.e11 VA,
+          siAdd (siMul56 b0.e20 VA) (siMul56 s PB.p2), siMul56 b0.e21 VA, siMul56 b0.e22 VA⟩,
+         if box.a.a3 then
+           let rb := be.r3.getD sRow3Zero
+           some ⟨siAdd (siMul56 rb.e30 VA) (siMul56 s PB.p3), siMul56 rb.e31 VA, siMul56 rb.e32 VA, siMul56 rb.e33 VA⟩
+         else none,
+         if box.a.a4 then
+           let rb := be.r4.getD sRow4Zero
+           some ⟨siAdd (siMul56 rb.e40 VA) (siMul56 s PB.p4), siMul56 rb.e41 VA, siMul56 rb.e42 VA, siMul56 rb.e43 VA, siMul56 rb.e44 VA⟩
+         else none,
+         if box.a.a5 then
+           let rb := be.r5.getD sRow5Zero
+           some ⟨siAdd (siMul56 rb.e50 VA) (siMul56 s PB.p5), siMul56 rb.e51 VA, siMul56 rb.e52 VA, siMul56 rb.e53 VA, siMul56 rb.e54 VA, siMul56 rb.e55 VA⟩
+         else none⟩
+
+/-- Fast multiplication of 1-variable affine jet `av + s * (y_1 - c_1)` by `B : SJet56`. -/
+noncomputable def phMulAff1 (box : SBox56) (av s : SI) (B : SJet56) : SJet56 :=
+  let VA := siInflate av (natCeilShift56 (wAbs box.w.w1 s))
+  match B with
+  | .const .zero => .const .zero
+  | .const bv => .lin (siMul56 av bv) ⟨.zero, siMul56 s bv, .zero, .zero, .zero, .zero⟩
+  | .lin bv bg =>
+      let sg1 := siMul56 s bg.p1
+      .full (siMul56 av bv)
+        ⟨siMul56 bg.p0 av, siAdd (siMul56 bg.p1 av) (siMul56 s bv), siMul56 bg.p2 av,
+         siMul56 bg.p3 av, siMul56 bg.p4 av, siMul56 bg.p5 av⟩
+        ⟨⟨.zero, siMul56 s bg.p0, siAdd sg1 sg1, .zero, siMul56 s bg.p2, .zero⟩,
+         if box.a.a3 then some ⟨.zero, siMul56 s bg.p3, .zero, .zero⟩ else none,
+         if box.a.a4 then some ⟨.zero, siMul56 s bg.p4, .zero, .zero, .zero⟩ else none,
+         if box.a.a5 then some ⟨.zero, siMul56 s bg.p5, .zero, .zero, .zero, .zero⟩ else none⟩
+  | .full bv bg be =>
+      let PB := sPB56 box B; let b0 := be.r012; let sp1 := siMul56 s PB.p1
+      .full (siMul56 av bv)
+        ⟨siMul56 bg.p0 av, siAdd (siMul56 bg.p1 av) (siMul56 s bv), siMul56 bg.p2 av,
+         siMul56 bg.p3 av, siMul56 bg.p4 av, siMul56 bg.p5 av⟩
+        ⟨⟨siMul56 b0.e00 VA,
+          siAdd (siMul56 b0.e10 VA) (siMul56 s PB.p0),
+          siAdd (siAdd (siMul56 b0.e11 VA) sp1) sp1,
+          siMul56 b0.e20 VA,
+          siAdd (siMul56 b0.e21 VA) (siMul56 s PB.p2),
+          siMul56 b0.e22 VA⟩,
+         if box.a.a3 then
+           let rb := be.r3.getD sRow3Zero
+           some ⟨siMul56 rb.e30 VA, siAdd (siMul56 rb.e31 VA) (siMul56 s PB.p3), siMul56 rb.e32 VA, siMul56 rb.e33 VA⟩
+         else none,
+         if box.a.a4 then
+           let rb := be.r4.getD sRow4Zero
+           some ⟨siMul56 rb.e40 VA, siAdd (siMul56 rb.e41 VA) (siMul56 s PB.p4), siMul56 rb.e42 VA, siMul56 rb.e43 VA, siMul56 rb.e44 VA⟩
+         else none,
+         if box.a.a5 then
+           let rb := be.r5.getD sRow5Zero
+           some ⟨siMul56 rb.e50 VA, siAdd (siMul56 rb.e51 VA) (siMul56 s PB.p5), siMul56 rb.e52 VA, siMul56 rb.e53 VA, siMul56 rb.e54 VA, siMul56 rb.e55 VA⟩
+         else none⟩
+
+/-- Fast multiplication of 1-variable affine jet `av + s * (y_2 - c_2)` by `B : SJet56`. -/
+noncomputable def phMulAff2 (box : SBox56) (av s : SI) (B : SJet56) : SJet56 :=
+  let VA := siInflate av (natCeilShift56 (wAbs box.w.w2 s))
+  match B with
+  | .const .zero => .const .zero
+  | .const bv => .lin (siMul56 av bv) ⟨.zero, .zero, siMul56 s bv, .zero, .zero, .zero⟩
+  | .lin bv bg =>
+      let sg2 := siMul56 s bg.p2
+      .full (siMul56 av bv)
+        ⟨siMul56 bg.p0 av, siMul56 bg.p1 av, siAdd (siMul56 bg.p2 av) (siMul56 s bv),
+         siMul56 bg.p3 av, siMul56 bg.p4 av, siMul56 bg.p5 av⟩
+        ⟨⟨.zero, .zero, .zero, siMul56 s bg.p0, siMul56 s bg.p1, siAdd sg2 sg2⟩,
+         if box.a.a3 then some ⟨.zero, .zero, siMul56 s bg.p3, .zero⟩ else none,
+         if box.a.a4 then some ⟨.zero, .zero, siMul56 s bg.p4, .zero, .zero⟩ else none,
+         if box.a.a5 then some ⟨.zero, .zero, siMul56 s bg.p5, .zero, .zero, .zero⟩ else none⟩
+  | .full bv bg be =>
+      let PB := sPB56 box B; let b0 := be.r012; let sp2 := siMul56 s PB.p2
+      .full (siMul56 av bv)
+        ⟨siMul56 bg.p0 av, siMul56 bg.p1 av, siAdd (siMul56 bg.p2 av) (siMul56 s bv),
+         siMul56 bg.p3 av, siMul56 bg.p4 av, siMul56 bg.p5 av⟩
+        ⟨⟨siMul56 b0.e00 VA, siMul56 b0.e10 VA, siMul56 b0.e11 VA,
+          siAdd (siMul56 b0.e20 VA) (siMul56 s PB.p0),
+          siAdd (siMul56 b0.e21 VA) (siMul56 s PB.p1),
+          siAdd (siAdd (siMul56 b0.e22 VA) sp2) sp2⟩,
+         if box.a.a3 then
+           let rb := be.r3.getD sRow3Zero
+           some ⟨siMul56 rb.e30 VA, siMul56 rb.e31 VA, siAdd (siMul56 rb.e32 VA) (siMul56 s PB.p3), siMul56 rb.e33 VA⟩
+         else none,
+         if box.a.a4 then
+           let rb := be.r4.getD sRow4Zero
+           some ⟨siMul56 rb.e40 VA, siMul56 rb.e41 VA, siAdd (siMul56 rb.e42 VA) (siMul56 s PB.p4), siMul56 rb.e43 VA, siMul56 rb.e44 VA⟩
+         else none,
+         if box.a.a5 then
+           let rb := be.r5.getD sRow5Zero
+           some ⟨siMul56 rb.e50 VA, siMul56 rb.e51 VA, siAdd (siMul56 rb.e52 VA) (siMul56 s PB.p5), siMul56 rb.e53 VA, siMul56 rb.e54 VA, siMul56 rb.e55 VA⟩
+         else none⟩
+
+/-- Direct `SJet56` Euler-Gram `deltaX` returning `(delta, a1, a2, a3)`. -/
+noncomputable def evalPhDeltaDirect56 (box : SBox56) (x0 x1 x2 x3 x4 x5 : SJet56) :
+    SJet56 × SJet56 × SJet56 × SJet56 :=
+  let a1 := sSubJet56 (sAddJet56 x1 x2) x3
+  let a2 := sSubJet56 (sAddJet56 x0 x2) x4
+  let a3 := sSubJet56 (sAddJet56 x0 x1) x5
+  let xa1 := sMulJetS56 box x0 (sSqrJet56 box a1)
+  let xa2 := sMulJetS56 box x1 (sSqrJet56 box a2)
+  let xa3 := sMulJetS56 box x2 (sSqrJet56 box a3)
+  let t4x := sMulJetS56 box (sMulJetK56 x0 phSiFour) (sMulJetS56 box x1 x2)
+  let ta123 := sMulJetS56 box (sMulJetS56 box a1 a2) a3
+  let delta := sSubJet56 (sAddJet56 t4x ta123) (sAddJet56 (sAddJet56 xa1 xa2) xa3)
+  (delta, a1, a2, a3)
+
+/-- Direct `SJet56` solid angle `2 * atan(sqrtD / twoEulerAY)`. -/
+noncomputable def evalPhSolDirect56 (box : SBox56) (y2 a1 a2 a3 sqrtD : SJet56) :
+    Option SJet56 :=
+  let o0 := if box.a.a0 then siOne56 else .zero
+  let o1 := if box.a.a1 then siOne56 else .zero
+  let o2 := if box.a.a2 then siOne56 else .zero
+  let y012 := phMulAff0 box box.c.c0 o0 (phMulAff1 box box.c.c1 o1 y2)
+  let eA2 := sAddJet56 (sMulJetK56 y012 phSiTwo)
+               (sAddJet56 (sAddJet56 (phMulAff0 box box.c.c0 o0 a1)
+                                     (phMulAff1 box box.c.c1 o1 a2))
+                          (phMulAff2 box box.c.c2 o2 a3))
+  match sInvJet56 true box eA2 with
+  | none => none
+  | some invEA2 =>
+    match sAtanJet56 box (sMulJetS56 box sqrtD invEA2) with
+    | none => none
+    | some atSol => some (sMulJetK56 atSol phSiTwo)
+
+/-- Direct `SJet56` dihedral angle (`tag = 0`: pole-free `pi/2 + atan(t)`,
+`tag = 1`: `pi/4 + atan((t+1)/(1-t))`, `tag = 2`: `3*pi/4 + atan((t-1)/(t+1))`). -/
+noncomputable def evalPhDihDirect56 (box : SBox56) (tag : Nat) (S yTwoSqrtD xk xb xc xd xe xf : SJet56) :
+    Option SJet56 :=
+  let d4 := sAddJet56 (sMulJetS56 box (sSubJet56 xe xc) (sSubJet56 xb xf))
+              (sMulJetS56 box xk (sSubJet56 (sSubJet56 S (sMulJetK56 xk phSiTwo)) (sMulJetK56 xd phSiThree)))
+  match sInvJet56 true box yTwoSqrtD with
+  | none => none
+  | some invDen =>
+    let t := sMulJetS56 box (sSubJet56 (.const .zero) d4) invDen
+    if tag == 0 then
+      match sAtanJet56 box t with
+      | none => none
+      | some atT => some (sAddJet56 (.const phSiPi2) atT)
+    else if tag == 1 then
+      match sInvJet56 true box (sSubJet56 (.const siOne56) t) with
+      | none => none
+      | some inv1mt =>
+        match sAtanJet56 box (sMulJetS56 box (sAddJet56 t (.const siOne56)) inv1mt) with
+        | none => none
+        | some atT => some (sAddJet56 (.const phSiPi4) atT)
+    else
+      match sInvJet56 true box (sAddJet56 t (.const siOne56)) with
+      | none => none
+      | some invtp1 =>
+        match sAtanJet56 box (sMulJetS56 box (sSubJet56 t (.const siOne56)) invtp1) with
+        | none => none
+        | some atT => some (sAddJet56 (.const phSiThreePi4) atT)
+
+/-- Direct `SJet56` tetrahedron geometry `(sol, dih0, dih1, dih2)`. -/
+noncomputable def evalPhTetraGeom56 (box : SBox56) (tags : Nat) (s0 s1 s2 s3 : QR) :
+    Option (SJet56 × SJet56 × SJet56 × SJet56) :=
+  let t0 := tags % 4
+  let t1 := (tags / 4) % 4
+  let t2 := (tags / 16) % 4
+  let y0 : SJet56 := if box.a.a0 then .lin box.c.c0 ⟨siOne56, .zero, .zero, .zero, .zero, .zero⟩ else .const box.c.c0
+  let y1 : SJet56 := if box.a.a1 then .lin box.c.c1 ⟨.zero, siOne56, .zero, .zero, .zero, .zero⟩ else .const box.c.c1
+  let y2 : SJet56 := if box.a.a2 then .lin box.c.c2 ⟨.zero, .zero, siOne56, .zero, .zero, .zero⟩ else .const box.c.c2
+  let y3 : SJet56 := if box.a.a3 then .lin box.c.c3 ⟨.zero, .zero, .zero, siOne56, .zero, .zero⟩ else .const box.c.c3
+  let y4 : SJet56 := if box.a.a4 then .lin box.c.c4 ⟨.zero, .zero, .zero, .zero, siOne56, .zero⟩ else .const box.c.c4
+  let y5 : SJet56 := if box.a.a5 then .lin box.c.c5 ⟨.zero, .zero, .zero, .zero, .zero, siOne56⟩ else .const box.c.c5
+  let x0 := sSqrJet56 box y0; let x1 := sSqrJet56 box y1; let x2 := sSqrJet56 box y2
+  let x3 := sSqrJet56 box y3; let x4 := sSqrJet56 box y4; let x5 := sSqrJet56 box y5
+  let (delta, a1, a2, a3) := evalPhDeltaDirect56 box x0 x1 x2 x3 x4 x5
+  match sSqrtJet56 box s0 s1 s2 s3 delta with
+  | none => none
+  | some sqrtD =>
+    let S := sAddJet56 (sAddJet56 (sAddJet56 x0 x1) x2) (sAddJet56 (sAddJet56 x3 x4) x5)
+    let twoSqrtD := sMulJetK56 sqrtD phSiTwo
+    match evalPhSolDirect56 box y2 a1 a2 a3 sqrtD with
+    | none => none
+    | some sol =>
+      match evalPhDihDirect56 box t0 S (phMulAff0 box box.c.c0 (if box.a.a0 then siOne56 else .zero) twoSqrtD) x0 x1 x2 x3 x4 x5 with
+      | none => none
+      | some dih0 =>
+        match evalPhDihDirect56 box t1 S (phMulAff1 box box.c.c1 (if box.a.a1 then siOne56 else .zero) twoSqrtD) x1 x2 x0 x4 x5 x3 with
+        | none => none
+        | some dih1 =>
+          match evalPhDihDirect56 box t2 S (phMulAff2 box box.c.c2 (if box.a.a2 then siOne56 else .zero) twoSqrtD) x2 x0 x1 x5 x3 x4 with
+          | none => none
+          | some dih2 => some (sol, dih0, dih1, dih2)
+
+/-- Optional linear term accumulation helper (zero-cost when `cS = .zero`). -/
+noncomputable def phOptAddLin (acc yJ : SJet56) (cS : SI) : SJet56 :=
+  match cS with
+  | .zero => acc
+  | _ => sAddJet56 acc (sMulJetK56 yJ cS)
+
+/-- Direct `SJet56` Euler-factored `taum + c0 + sum_i cy_i * y_i`. -/
+noncomputable def evalPhEulerDirect56 (c0Eff cy0 cy1 cy2 cy3 cy4 cy5 : SI)
+    (box : SBox56) (tags : Nat) (sqrts : List QR) : Option SJet56 :=
+  match sqrts with
+  | [s0, s1, s2, s3] =>
+    match evalPhTetraGeom56 box tags s0 s1 s2 s3 with
+    | none => none
+    | some (sol, dih0, dih1, dih2) =>
+      let s0' := if box.a.a0 then phSiRhoSlope else .zero
+      let s1' := if box.a.a1 then phSiRhoSlope else .zero
+      let s2' := if box.a.a2 then phSiRhoSlope else .zero
+      let v0 := siMul56 (siSub box.c.c0 phSiTwo) phSiRhoSlope
+      let v1 := siMul56 (siSub box.c.c1 phSiTwo) phSiRhoSlope
+      let v2 := siMul56 (siSub box.c.c2 phSiTwo) phSiRhoSlope
+      let main := sAddJet56 sol
+                    (sAddJet56 (sAddJet56 (phMulAff0 box v0 s0' dih0) (phMulAff1 box v1 s1' dih1))
+                               (phMulAff2 box v2 s2' dih2))
+      let acc := sAddJet56 main (.const c0Eff)
+      let y0 : SJet56 := if box.a.a0 then .lin box.c.c0 ⟨siOne56, .zero, .zero, .zero, .zero, .zero⟩ else .const box.c.c0
+      let y1 : SJet56 := if box.a.a1 then .lin box.c.c1 ⟨.zero, siOne56, .zero, .zero, .zero, .zero⟩ else .const box.c.c1
+      let y2 : SJet56 := if box.a.a2 then .lin box.c.c2 ⟨.zero, .zero, siOne56, .zero, .zero, .zero⟩ else .const box.c.c2
+      let y3 : SJet56 := if box.a.a3 then .lin box.c.c3 ⟨.zero, .zero, .zero, siOne56, .zero, .zero⟩ else .const box.c.c3
+      let y4 : SJet56 := if box.a.a4 then .lin box.c.c4 ⟨.zero, .zero, .zero, .zero, siOne56, .zero⟩ else .const box.c.c4
+      let y5 : SJet56 := if box.a.a5 then .lin box.c.c5 ⟨.zero, .zero, .zero, .zero, .zero, siOne56⟩ else .const box.c.c5
+      let acc := phOptAddLin acc y0 cy0
+      let acc := phOptAddLin acc y1 cy1
+      let acc := phOptAddLin acc y2 cy2
+      let acc := phOptAddLin acc y3 cy3
+      let acc := phOptAddLin acc y4 cy4
+      let acc := phOptAddLin acc y5 cy5
+      some acc
+  | _ => none
+
+/-- Direct `SJet56` Lagrange-factored `0.5*taum + cDih*(dih1 - dih2 - dih3) + r1*(2*y0 - y1 - y2) + c0`. -/
+noncomputable def evalPhLagrangeDirect56 (cHalfSub cTwoDih cR1 c0Eff : SI)
+    (box : SBox56) (tags : Nat) (sqrts : List QR) : Option SJet56 :=
+  match sqrts with
+  | [s0, s1, s2, s3] =>
+    match evalPhTetraGeom56 box tags s0 s1 s2 s3 with
+    | none => none
+    | some (sol, dih0, dih1, dih2) =>
+      let s0' := if box.a.a0 then phSiHalfRhoSlope else .zero
+      let s1' := if box.a.a1 then phSiHalfRhoSlope else .zero
+      let s2' := if box.a.a2 then phSiHalfRhoSlope else .zero
+      let v0 := siAdd (siMul56 (siSub box.c.c0 phSiTwo) phSiHalfRhoSlope) cTwoDih
+      let v1 := siMul56 (siSub box.c.c1 phSiTwo) phSiHalfRhoSlope
+      let v2 := siMul56 (siSub box.c.c2 phSiTwo) phSiHalfRhoSlope
+      let main := sAddJet56 (sMulJetK56 sol cHalfSub)
+                    (sAddJet56 (sAddJet56 (phMulAff0 box v0 s0' dih0) (phMulAff1 box v1 s1' dih1))
+                               (phMulAff2 box v2 s2' dih2))
+      let y0 : SJet56 := if box.a.a0 then .lin box.c.c0 ⟨siOne56, .zero, .zero, .zero, .zero, .zero⟩ else .const box.c.c0
+      let y1 : SJet56 := if box.a.a1 then .lin box.c.c1 ⟨.zero, siOne56, .zero, .zero, .zero, .zero⟩ else .const box.c.c1
+      let y2 : SJet56 := if box.a.a2 then .lin box.c.c2 ⟨.zero, .zero, siOne56, .zero, .zero, .zero⟩ else .const box.c.c2
+      let lin := sMulJetK56 (sSubJet56 (sMulJetK56 y0 phSiTwo) (sAddJet56 y1 y2)) cR1
+      some (sAddJet56 (sAddJet56 main (.const c0Eff)) lin)
+  | _ => none
+
+@[inline] noncomputable def phLin3DJet3 (box : SBox56) (d3_0 s3_0 s3_1 : SI) : SJet56 :=
+  match s3_0, s3_1 with
+  | .zero, .zero => .const d3_0
+  | _, _ =>
+    let v3 := siAdd (siAdd d3_0 (siMul56 s3_0 box.c.c0)) (siMul56 s3_1 (siAdd box.c.c1 box.c.c2))
+    .lin v3 ⟨if box.a.a0 then s3_0 else .zero, if box.a.a1 then s3_1 else .zero,
+             if box.a.a2 then s3_1 else .zero, .zero, .zero, .zero⟩
+
+@[inline] noncomputable def phLin3DJet4 (box : SBox56) (d4_0 s4 : SI) : SJet56 :=
+  match s4 with
+  | .zero => .const d4_0
+  | _ =>
+    let v4 := siAdd d4_0 (siMul56 s4 (siAdd box.c.c0 box.c.c2))
+    .lin v4 ⟨if box.a.a0 then s4 else .zero, .zero, if box.a.a2 then s4 else .zero, .zero, .zero, .zero⟩
+
+@[inline] noncomputable def phLin3DJet5 (box : SBox56) (d5_0 s5 : SI) : SJet56 :=
+  match s5 with
+  | .zero => .const d5_0
+  | _ =>
+    let v5 := siAdd d5_0 (siMul56 s5 (siAdd box.c.c0 box.c.c1))
+    .lin v5 ⟨if box.a.a0 then s5 else .zero, if box.a.a1 then s5 else .zero, .zero, .zero, .zero, .zero⟩
+
+/-- Direct 3D `SJet56` `taum(y0, y1, y2, d3, d4, d5) + c0 + cy0*y0 + cy1*y1 + cy2*y2 + c3*d3`
+(computes `rho0*dih0 + rho1*dih1 + rho2*dih2 - (pi + sol0)` directly without `sol`!). -/
+noncomputable def evalPhLin3DDirect56
+    (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 c0Eff cy0 cy1 cy2 c3 : SI)
+    (box : SBox56) (tags : Nat) (sqrts : List QR) : Option SJet56 :=
+  match sqrts with
+  | [s0, s1, s2, s3] =>
+    let t0 := tags % 4
+    let t1 := (tags / 4) % 4
+    let t2 := (tags / 16) % 4
+    let y0 : SJet56 := if box.a.a0 then .lin box.c.c0 ⟨siOne56, .zero, .zero, .zero, .zero, .zero⟩ else .const box.c.c0
+    let y1 : SJet56 := if box.a.a1 then .lin box.c.c1 ⟨.zero, siOne56, .zero, .zero, .zero, .zero⟩ else .const box.c.c1
+    let y2 : SJet56 := if box.a.a2 then .lin box.c.c2 ⟨.zero, .zero, siOne56, .zero, .zero, .zero⟩ else .const box.c.c2
+    let d3 : SJet56 := phLin3DJet3 box d3_0 s3_0 s3_1
+    let d4 : SJet56 := phLin3DJet4 box d4_0 s4
+    let d5 : SJet56 := phLin3DJet5 box d5_0 s5
+    let x0 := sSqrJet56 box y0; let x1 := sSqrJet56 box y1; let x2 := sSqrJet56 box y2
+    let x3 := sSqrJet56 box d3; let x4 := sSqrJet56 box d4; let x5 := sSqrJet56 box d5
+    let delta := (evalPhDeltaDirect56 box x0 x1 x2 x3 x4 x5).1
+    match sSqrtJet56 box s0 s1 s2 s3 delta with
+    | none => none
+    | some sqrtD =>
+      let S := sAddJet56 (sAddJet56 (sAddJet56 x0 x1) x2) (sAddJet56 (sAddJet56 x3 x4) x5)
+      let twoSqrtD := sMulJetK56 sqrtD phSiTwo
+      match evalPhDihDirect56 box t0 S (phMulAff0 box box.c.c0 (if box.a.a0 then siOne56 else .zero) twoSqrtD) x0 x1 x2 x3 x4 x5 with
+      | none => none
+      | some dih0 =>
+        match evalPhDihDirect56 box t1 S (phMulAff1 box box.c.c1 (if box.a.a1 then siOne56 else .zero) twoSqrtD) x1 x2 x0 x4 x5 x3 with
+        | none => none
+        | some dih1 =>
+          match evalPhDihDirect56 box t2 S (phMulAff2 box box.c.c2 (if box.a.a2 then siOne56 else .zero) twoSqrtD) x2 x0 x1 x5 x3 x4 with
+          | none => none
+          | some dih2 =>
+            let r0 := siAdd siOne56 (siMul56 (siSub box.c.c0 phSiTwo) phSiRhoSlope)
+            let r1 := siAdd siOne56 (siMul56 (siSub box.c.c1 phSiTwo) phSiRhoSlope)
+            let r2 := siAdd siOne56 (siMul56 (siSub box.c.c2 phSiTwo) phSiRhoSlope)
+            let sr0 := if box.a.a0 then phSiRhoSlope else .zero
+            let sr1 := if box.a.a1 then phSiRhoSlope else .zero
+            let sr2 := if box.a.a2 then phSiRhoSlope else .zero
+            let sumRD := sAddJet56 (sAddJet56 (phMulAff0 box r0 sr0 dih0) (phMulAff1 box r1 sr1 dih1))
+                                   (phMulAff2 box r2 sr2 dih2)
+            let acc := sAddJet56 sumRD (.const c0Eff)
+            let acc := phOptAddLin acc y0 cy0
+            let acc := phOptAddLin acc y1 cy1
+            let acc := phOptAddLin acc y2 cy2
+            let acc := phOptAddLin acc d3 c3
+            some acc
+  | _ => none
+
+/-- Direct O(1) `SJet56` linear guard `c0 + c1*y0 + ... + c6*y5`. -/
+noncomputable def evalPhLinearDirect56 (c0 c1 c2 c3 c4 c5 c6 : SI)
+    (box : SBox56) (_tags : Nat) (_sqrts : List QR) : Option SJet56 :=
+  let v := siAdd
+    (siAdd (siAdd c0 (siMul56 c1 box.c.c0))
+           (siAdd (siMul56 c2 box.c.c1) (siMul56 c3 box.c.c2)))
+    (siAdd (siAdd (siMul56 c4 box.c.c3) (siMul56 c5 box.c.c4))
+           (siMul56 c6 box.c.c5))
+  let g : SVec6 :=
+    ⟨if box.a.a0 then c1 else .zero,
+     if box.a.a1 then c2 else .zero,
+     if box.a.a2 then c3 else .zero,
+     if box.a.a3 then c4 else .zero,
+     if box.a.a4 then c5 else .zero,
+     if box.a.a5 then c6 else .zero⟩
+  some (.lin v g)
+
+/-! ### Concrete Pre-Packed Direct Adapters for All `PentHexDirect` Transcendental Families -/
+
+-- 1A pre-packed `c0Eff` constants
+noncomputable def c0EffPh1AEar     : SI := siSub (siPackQR56 (mkQ (-103) 1000))  phSiSol0
+noncomputable def c0EffPh1AEarDiag : SI := siSub (siPackQR56 (mkQ (-1135) 10000)) phSiSol0
+noncomputable def c0EffPh1AMid     : SI := siSub (siPackQR56 (mkQ (-2759) 10000)) phSiSol0
+noncomputable def c0EffPh1AMidDiag : SI := siSub (siPackQR56 (mkQ (-43) 100))   phSiSol0
+noncomputable def c0EffPh1AMidPro  : SI := siSub (siPackQR56 (mkQ (-44) 100))   phSiSol0
+
+noncomputable def evPh1AEar     : SBox56 → Nat → List QR → Option SJet56 := evalPhEulerDirect56 c0EffPh1AEar     .zero .zero .zero .zero .zero .zero
+noncomputable def evPh1AEarDiag : SBox56 → Nat → List QR → Option SJet56 := evalPhEulerDirect56 c0EffPh1AEarDiag .zero .zero .zero .zero .zero .zero
+noncomputable def evPh1AMid     : SBox56 → Nat → List QR → Option SJet56 := evalPhEulerDirect56 c0EffPh1AMid     .zero .zero .zero .zero .zero .zero
+noncomputable def evPh1AMidDiag : SBox56 → Nat → List QR → Option SJet56 := evalPhEulerDirect56 c0EffPh1AMidDiag .zero .zero .zero .zero .zero .zero
+noncomputable def evPh1AMidPro  : SBox56 → Nat → List QR → Option SJet56 := evalPhEulerDirect56 c0EffPh1AMidPro  .zero .zero .zero .zero .zero .zero
+
+-- 1B Lagrange pre-packed constants (`cDih = 11/80, r1 = -2/25`)
+noncomputable def cHalfSubPhLag : SI := siPackQR56 (mkQ 29 80)
+noncomputable def cTwoDihPhLag  : SI := siPackQR56 (mkQ 11 40)
+noncomputable def cR1PhLag      : SI := siPackQR56 (mkQ (-2) 25)
+noncomputable def cLagBasePh    : SI :=
+  siSub (siSub .zero (siMul56 phSiSol0 (siPackQR56 (mkQ 1 2))))
+        (siMul56 phSiPi (siPackQR56 (mkQ 11 80)))
+noncomputable def c0EffPh1BQStd     : SI := siAdd cLagBasePh (siPackQR56 (mkQ (-105) 1000))
+noncomputable def c0EffPh1BQCut     : SI := siAdd cLagBasePh (siPackQR56 (mkQ (-1285) 10000))
+noncomputable def c0EffPh1BQCutDiag : SI := siAdd cLagBasePh (siPackQR56 (mkQ (-1465) 10000))
+noncomputable def c0EffPh1BQProCut  : SI := siAdd cLagBasePh (siPackQR56 (mkQ (-152) 1000))
+
+noncomputable def evPh1BQStd     : SBox56 → Nat → List QR → Option SJet56 := evalPhLagrangeDirect56 cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQStd
+noncomputable def evPh1BQCut     : SBox56 → Nat → List QR → Option SJet56 := evalPhLagrangeDirect56 cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCut
+noncomputable def evPh1BQCutDiag : SBox56 → Nat → List QR → Option SJet56 := evalPhLagrangeDirect56 cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCutDiag
+noncomputable def evPh1BQProCut  : SBox56 → Nat → List QR → Option SJet56 := evalPhLagrangeDirect56 cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQProCut
+
+-- Generic QR-parameterized direct adapters (`5T1_Mid`, `5T1_Ear`, `6T1_Ear`, `6T1_Mid`, linear guards)
+noncomputable def evPhEulerMid5 (c0 : QR) (cy : Fin 6 → QR) : SBox56 → Nat → List QR → Option SJet56 :=
+  evalPhEulerDirect56 (siSub (siPackQR56 c0) phSiSol0)
+    (siPackQR56 (cy 0)) (siPackQR56 (cy 1)) (siPackQR56 (cy 2))
+    (siPackQR56 (cy 3)) (siPackQR56 (cy 4)) (siPackQR56 (cy 5))
+
+noncomputable def evPhEarLin3 (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : QR) :
+    SBox56 → Nat → List QR → Option SJet56 :=
+  evalPhLin3DDirect56
+    (siPackQR56 d3_0) (siPackQR56 s3_0) (siPackQR56 s3_1)
+    phSiTwo .zero phSiTwo .zero
+    (siSub (siPackQR56 c0) phSiPiPlusSol0)
+    (siPackQR56 cy0) (siPackQR56 cy1) (siPackQR56 cy2) (siPackQR56 c3)
+
+noncomputable def evPhLinear (c0 c1 c2 c3 c4 c5 c6 : QR) :
+    SBox56 → Nat → List QR → Option SJet56 :=
+  evalPhLinearDirect56
+    (siPackQR56 c0) (siPackQR56 c1) (siPackQR56 c2) (siPackQR56 c3)
+    (siPackQR56 c4) (siPackQR56 c5) (siPackQR56 c6)
+
+noncomputable def bk6SpecSI (b : Nat) : SI × SI :=
+  let (_, d0, sl) := bk6Spec b
+  (siPackQR56 d0, siPackQR56 sl)
+
+noncomputable def evPh6T1Mid (b0 b1 b2 : Nat) (cGoal : QR) :
+    SBox56 → Nat → List QR → Option SJet56 :=
+  let (d3_0, s3_1) := bk6SpecSI b0
+  let (d4_0, s4)   := bk6SpecSI b1
+  let (d5_0, s5)   := bk6SpecSI b2
+  evalPhLin3DDirect56 d3_0 .zero s3_1 d4_0 s4 d5_0 s5
+    (siSub (siPackQR56 cGoal) phSiPiPlusSol0) .zero .zero .zero .zero
+
+/-! ### Direct Multi-Evaluator Tree Checker (`checkPhTreeDirect`) -/
+
+noncomputable def checkPhLeafDirect (evs : List (SBox56 → Nat → List QR → Option SJet56))
+    (cur : CBox6) (idx : Nat) : LpTreeL2Plus → Bool
+  | .k2t tags sqrts =>
+      if boxValidB cur.lo cur.hi then
+        match evs[idx]? with
+        | some ev =>
+            let box := mkSBox56 cur
+            match ev box tags sqrts with
+            | some root => sSlackOk56 box root
+            | none => false
+        | none => false
+      else false
+  | .quad tags sqrts =>
+      if boxValidB cur.lo cur.hi then
+        match evs[idx]? with
+        | some ev =>
+            let box := mkSBox56 cur
+            match ev box tags sqrts with
+            | some root => pCheckQuadCert56 (mkFlatBox56 cur) (sJetToFlatJet6 root)
+            | none => false
+        | none => false
+      else false
+  | .dualChol tags sqrts lam =>
+      if boxValidB cur.lo cur.hi then
+        match evs[idx]? with
+        | some ev =>
+            let box := mkSBox56 cur
+            match ev box tags sqrts with
+            | some root => pCheckDualChol56 (mkFlatBox56 cur) (sJetToFlatJet6 root) lam
+            | none => false
+        | none => false
+      else false
+  | _ => false
+
+noncomputable def checkPhMonoStepDirect (ev : SBox56 → Nat → List QR → Option SJet56)
+    (cur : CBox6) (dim : Fin 6) (toHi : Bool) (tags : Nat) (sqrts : List QR) : Bool :=
+  if boxValidB cur.lo cur.hi then
+    let box := mkSBox56 cur
+    match ev box tags sqrts with
+    | some root => pCheckMonoDir56 (mkFlatBox56 cur) (sJetToFlatJet6 root) dim toHi
+    | none => false
+  else false
+
+noncomputable def checkPhConcaveStepDirect (ev : SBox56 → Nat → List QR → Option SJet56)
+    (cur : CBox6) (dim : Fin 6) (tags : Nat) (sqrts : List QR) : Bool :=
+  if boxValidB cur.lo cur.hi then
+    let box := mkSBox56 cur
+    match ev box tags sqrts with
+    | some root => pCheckConcave56 (mkFlatBox56 cur) (sJetToFlatJet6 root) dim
+    | none => false
+  else false
+
+noncomputable def checkPhTreeDirect (evs : List (SBox56 → Nat → List QR → Option SJet56))
+    (symPairs : List (Fin 6 × Fin 6)) : CBox6 → LpTreeL2Plus → Bool
+  | cur, .k2t t s => checkPhLeafDirect evs cur 0 (.k2t t s)
+  | cur, .quad t s => checkPhLeafDirect evs cur 0 (.quad t s)
+  | cur, .dualChol t s l => checkPhLeafDirect evs cur 0 (.dualChol t s l)
+  | cur, .disj idx leaf => checkPhLeafDirect evs cur idx leaf
+  | cur, .bisect dim cut l r =>
+      (cur.lo dim).le cut && cut.le (cur.hi dim) &&
+      checkPhTreeDirect evs symPairs (boxSplitLeft cur dim cut) l &&
+      checkPhTreeDirect evs symPairs (boxSplitRight cur dim cut) r
+  | cur, .monoPin dim toHi tags sqrts child =>
+      match evs with
+      | [ev] =>
+          if checkPhMonoStepDirect ev cur dim toHi tags sqrts then
+            let nsp := symPairs.filter (fun p => if toHi then p.1 != dim else p.2 != dim)
+            checkPhTreeDirect [ev] nsp (boxPinFace cur dim toHi) child
+          else false
+      | _ => false
+  | cur, .concaveSplit dim tags sqrts loChild hiChild =>
+      match evs with
+      | [ev] =>
+          if checkPhConcaveStepDirect ev cur dim tags sqrts then
+            let nspLo := symPairs.filter (fun p => p.2 != dim)
+            let nspHi := symPairs.filter (fun p => p.1 != dim)
+            checkPhTreeDirect [ev] nspLo (boxPinFace cur dim false) loChild &&
+            checkPhTreeDirect [ev] nspHi (boxPinFace cur dim true) hiChild
+          else false
+      | _ => false
+  | cur, .symPrune a b => memSymPair symPairs a b && (cur.hi b).lt (cur.lo a)
+  | _, _ => false
+
+theorem checkPhTreeDirect_bisect_eq
+    {evs : List (SBox56 → Nat → List QR → Option SJet56)}
+    {symPairs : List (Fin 6 × Fin 6)}
+    {cur : CBox6} {dim : Fin 6} {cut : QR} {l r : LpTreeL2Plus}
+    (bL bR : CBox6)
+    (hc : ((cur.lo dim).le cut && cut.le (cur.hi dim)) = true)
+    (hl : checkPhTreeDirect evs symPairs bL l = true)
+    (hr : checkPhTreeDirect evs symPairs bR r = true)
+    (hbL : bL = boxSplitLeft cur dim cut := by exact cbox_ext rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl)
+    (hbR : bR = boxSplitRight cur dim cut := by exact cbox_ext rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl) :
+    checkPhTreeDirect evs symPairs cur (.bisect dim cut l r) = true := by
+  subst hbL; subst hbR
+  simp only [checkPhTreeDirect, Bool.and_eq_true] at hc ⊢
+  exact ⟨⟨hc, hl⟩, hr⟩
+
+theorem checkPhTreeDirect_monoPin_eq
+    {ev : SBox56 → Nat → List QR → Option SJet56}
+    {symPairs : List (Fin 6 × Fin 6)}
+    {cur : CBox6} {dim : Fin 6} {toHi : Bool}
+    {tags : Nat} {sqrts : List QR} {child : LpTreeL2Plus}
+    (bC : CBox6)
+    (hstep : checkPhMonoStepDirect ev cur dim toHi tags sqrts = true)
+    (hch : checkPhTreeDirect [ev]
+      (symPairs.filter (fun p => if toHi then p.1 != dim else p.2 != dim)) bC child = true)
+    (hbC : bC = boxPinFace cur dim toHi := by exact cbox_ext rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl) :
+    checkPhTreeDirect [ev] symPairs cur (.monoPin dim toHi tags sqrts child) = true := by
+  subst hbC
+  unfold checkPhTreeDirect; dsimp only
+  simp only [hstep, ↓reduceIte]
+  exact hch
+
+theorem checkPhTreeDirect_concaveSplit_eq
+    {ev : SBox56 → Nat → List QR → Option SJet56}
+    {symPairs : List (Fin 6 × Fin 6)}
+    {cur : CBox6} {dim : Fin 6}
+    {tags : Nat} {sqrts : List QR} {loChild hiChild : LpTreeL2Plus}
+    (bLo bHi : CBox6)
+    (hstep : checkPhConcaveStepDirect ev cur dim tags sqrts = true)
+    (hlo : checkPhTreeDirect [ev] (symPairs.filter (fun p => p.2 != dim)) bLo loChild = true)
+    (hhi : checkPhTreeDirect [ev] (symPairs.filter (fun p => p.1 != dim)) bHi hiChild = true)
+    (hbLo : bLo = boxPinFace cur dim false := by exact cbox_ext rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl)
+    (hbHi : bHi = boxPinFace cur dim true := by exact cbox_ext rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl) :
+    checkPhTreeDirect [ev] symPairs cur (.concaveSplit dim tags sqrts loChild hiChild) = true := by
+  subst hbLo; subst hbHi
+  unfold checkPhTreeDirect; dsimp only
+  simp only [hstep, ↓reduceIte, Bool.and_eq_true]
+  exact ⟨hlo, hhi⟩
 
 end Kepler.Text.Local.PentHexDirect

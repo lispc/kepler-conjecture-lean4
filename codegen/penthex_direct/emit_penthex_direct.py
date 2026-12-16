@@ -297,32 +297,53 @@ def tree_eval_count(node: dict) -> int:
     raise ValueError(k)
 
 
-def format_tree(node: dict, indent: int = 2) -> str:
+_SQRT_SCALE = 1 << 20  # 1048576: tight single-word outward-rounded sqrt hints
+
+
+def shrink_sqrts(sqrts: list[F]) -> list[F]:
+    if len(sqrts) != 4:
+        return sqrts
+    out: list[F] = []
+    for idx, q in enumerate(sqrts):
+        if q.denominator <= _SQRT_SCALE:
+            out.append(q)
+        elif idx in (0, 2):
+            out.append(F((q.numerator * _SQRT_SCALE) // q.denominator, _SQRT_SCALE))
+        else:
+            out.append(F(-((-q.numerator * _SQRT_SCALE) // q.denominator), _SQRT_SCALE))
+    return out
+
+
+def format_tree(node: dict, indent: int = 2, direct: bool = False) -> str:
     pad = " " * indent
     k = node["kind"]
     if k == "k2t":
-        return f"{pad}.k2t {node['tags']} {E.qr_list_lit(node['sqrts'])}"
+        sq = shrink_sqrts(node["sqrts"]) if direct else node["sqrts"]
+        return f"{pad}.k2t {node['tags']} {E.qr_list_lit(sq)}"
     if k == "quad":
-        return f"{pad}.quad {node['tags']} {E.qr_list_lit(node['sqrts'])}"
+        sq = shrink_sqrts(node["sqrts"]) if direct else node["sqrts"]
+        return f"{pad}.quad {node['tags']} {E.qr_list_lit(sq)}"
     if k == "disj":
-        sub = format_tree(node["leaf"], 0)
+        sub = format_tree(node["leaf"], 0, direct=direct)
         return f"{pad}.disj {node['dagIdx']} ({sub})"
     if k == "symPrune":
         return f"{pad}.symPrune {node['a']} {node['b']}"
     if k == "monoPin":
         th = "true" if node["toHi"] else "false"
-        ch = format_tree(node["child"], indent + 1)
-        return f"{pad}.monoPin {node['dim']} {th} {node['tags']} {E.qr_list_lit(node['sqrts'])} (\n{ch})"
+        sq = shrink_sqrts(node["sqrts"]) if direct else node["sqrts"]
+        ch = format_tree(node["child"], indent + 1, direct=direct)
+        return f"{pad}.monoPin {node['dim']} {th} {node['tags']} {E.qr_list_lit(sq)} (\n{ch})"
     if k == "concaveSplit":
-        lo_s = format_tree(node["lo"], indent + 1)
-        hi_s = format_tree(node["hi"], indent + 1)
+        sq = shrink_sqrts(node["sqrts"]) if direct else node["sqrts"]
+        lo_s = format_tree(node["lo"], indent + 1, direct=direct)
+        hi_s = format_tree(node["hi"], indent + 1, direct=direct)
         return (
-            f"{pad}.concaveSplit {node['dim']} {node['tags']} {E.qr_list_lit(node['sqrts'])} (\n"
+            f"{pad}.concaveSplit {node['dim']} {node['tags']} {E.qr_list_lit(sq)} (\n"
             f"{lo_s}) (\n{hi_s})"
         )
     if k == "bisect":
-        l_s = format_tree(node["l"], indent + 1)
-        r_s = format_tree(node["r"], indent + 1)
+        l_s = format_tree(node["l"], indent + 1, direct=direct)
+        r_s = format_tree(node["r"], indent + 1, direct=direct)
         return f"{pad}.bisect {node['dim']} {E.qr_lit(node['cut'])} (\n{l_s}) (\n{r_s})"
     raise ValueError(k)
 
@@ -395,11 +416,15 @@ def emit_flat56_batched(
     prefix: str, adapters_expr: str, box_name: str, tree_name: str, thm_name: str,
     root_box: list[tuple[F, F]], tree: dict, sym_pairs: list[tuple[int, int]],
     max_batch_evals: int = 8,
+    direct: bool = False,
 ) -> str:
     decls: list[str] = []
     counter = [0]
     def fresh() -> int:
         i = counter[0]; counter[0] += 1; return i
+
+    chk_prefix = f"checkPhTreeDirect {adapters_expr}" if direct else f"checkLpTreeFlat56 {adapters_expr} none"
+    eq_prefix = "checkPhTreeDirect" if direct else "checkLpTreeFlat56"
 
     def rec(cur_box: list[tuple[F, F]], node: dict, cur_sp: list[tuple[int, int]], is_root: bool):
         ev = tree_eval_count(node)
@@ -411,9 +436,9 @@ def emit_flat56_batched(
             hname = thm_name if is_root else f"{prefix}_h{idx}"
             vis = "" if is_root else "private "
             decls.append(f"{vis}noncomputable def {xname} : CBox6 := {E.box_lit(cur_box)}")
-            decls.append(f"{vis}noncomputable def {tname} : LpTreeL2Plus :=\n{format_tree(node)}")
+            decls.append(f"{vis}noncomputable def {tname} : LpTreeL2Plus :=\n{format_tree(node, direct=direct)}")
             decls.append(
-                f"{vis}theorem {hname} : checkLpTreeFlat56 {adapters_expr} none {sp_s} {xname} {tname} = true := by decide +kernel"
+                f"{vis}theorem {hname} : {chk_prefix} {sp_s} {xname} {tname} = true := by decide +kernel"
             )
             return xname, tname, hname
 
@@ -432,14 +457,15 @@ def emit_flat56_batched(
             decls.append(f"{vis}noncomputable def {xname} : CBox6 := {E.box_lit(cur_box)}")
             decls.append(f"{vis}noncomputable def {tname} : LpTreeL2Plus := .bisect {dim} {E.qr_lit(cut)} {tL} {tR}")
             decls.append(
-                f"{vis}theorem {hname} : checkLpTreeFlat56 {adapters_expr} none {sp_s} {xname} {tname} = true :=\n"
-                f"  checkLpTreeFlat56_bisect_eq {xL} {xR} (by decide +kernel) {hL} {hR}"
+                f"{vis}theorem {hname} : {chk_prefix} {sp_s} {xname} {tname} = true :=\n"
+                f"  {eq_prefix}_bisect_eq {xL} {xR} (by decide +kernel) {hL} {hR}"
             )
             return xname, tname, hname
 
         if k == "monoPin":
             dim, to_hi = node["dim"], node["toHi"]
             th = "true" if to_hi else "false"
+            sq = shrink_sqrts(node["sqrts"]) if direct else node["sqrts"]
             bC = list(cur_box)
             v = cur_box[dim][1] if to_hi else cur_box[dim][0]
             bC[dim] = (v, v)
@@ -453,16 +479,17 @@ def emit_flat56_batched(
             decls.append(f"{vis}noncomputable def {xname} : CBox6 := {E.box_lit(cur_box)}")
             decls.append(
                 f"{vis}noncomputable def {tname} : LpTreeL2Plus := "
-                f".monoPin {dim} {th} {node['tags']} {E.qr_list_lit(node['sqrts'])} {tC}"
+                f".monoPin {dim} {th} {node['tags']} {E.qr_list_lit(sq)} {tC}"
             )
             decls.append(
-                f"{vis}theorem {hname} : checkLpTreeFlat56 {adapters_expr} none {sp_s} {xname} {tname} = true :=\n"
-                f"  checkLpTreeFlat56_monoPin_eq {xC} (by decide +kernel) {hC}"
+                f"{vis}theorem {hname} : {chk_prefix} {sp_s} {xname} {tname} = true :=\n"
+                f"  {eq_prefix}_monoPin_eq {xC} (by decide +kernel) {hC}"
             )
             return xname, tname, hname
 
         if k == "concaveSplit":
             dim = node["dim"]
+            sq = shrink_sqrts(node["sqrts"]) if direct else node["sqrts"]
             bLo = list(cur_box); bLo[dim] = (cur_box[dim][0], cur_box[dim][0])
             bHi = list(cur_box); bHi[dim] = (cur_box[dim][1], cur_box[dim][1])
             spLo = [p for p in cur_sp if p[1] != dim]
@@ -477,11 +504,11 @@ def emit_flat56_batched(
             decls.append(f"{vis}noncomputable def {xname} : CBox6 := {E.box_lit(cur_box)}")
             decls.append(
                 f"{vis}noncomputable def {tname} : LpTreeL2Plus := "
-                f".concaveSplit {dim} {node['tags']} {E.qr_list_lit(node['sqrts'])} {tLo} {tHi}"
+                f".concaveSplit {dim} {node['tags']} {E.qr_list_lit(sq)} {tLo} {tHi}"
             )
             decls.append(
-                f"{vis}theorem {hname} : checkLpTreeFlat56 {adapters_expr} none {sp_s} {xname} {tname} = true :=\n"
-                f"  checkLpTreeFlat56_concaveSplit_eq {xLo} {xHi} (by decide +kernel) {hLo} {hHi}"
+                f"{vis}theorem {hname} : {chk_prefix} {sp_s} {xname} {tname} = true :=\n"
+                f"  {eq_prefix}_concaveSplit_eq {xLo} {xHi} (by decide +kernel) {hLo} {hHi}"
             )
             return xname, tname, hname
 
@@ -524,9 +551,10 @@ class ShardEmitter:
         box_name: str, tree_name: str, thm_name: str,
         root_box: list[tuple[F, F]], tree: dict, sym_pairs: list[tuple[int, int]],
         max_shard_evals: int = 110,
+        direct: bool = False,
     ) -> list[str]:
         if tree_eval_count(tree) <= max_shard_evals:
-            body = emit_flat56_batched(prefix, adapters_expr, box_name, tree_name, thm_name, root_box, tree, sym_pairs)
+            body = emit_flat56_batched(prefix, adapters_expr, box_name, tree_name, thm_name, root_box, tree, sym_pairs, direct=direct)
             self.write_mod(base_mod, [], body)
             return [base_mod]
 
@@ -553,10 +581,13 @@ class ShardEmitter:
             body = emit_flat56_batched(
                 f"{prefix}s{sid}", adapters_expr,
                 f"{prefix}_sb{sid}", f"{prefix}_st{sid}", f"{prefix}_sh{sid}",
-                sh["box"], sh["node"], sh["sp"], max_batch_evals=8,
+                sh["box"], sh["node"], sh["sp"], max_batch_evals=8, direct=direct,
             )
             self.write_mod(smod, [], body)
             emitted.append(smod)
+
+        chk_prefix = f"checkPhTreeDirect {adapters_expr}" if direct else f"checkLpTreeFlat56 {adapters_expr} none"
+        eq_prefix = "checkPhTreeDirect" if direct else "checkLpTreeFlat56"
 
         decls: list[str] = []
         cnt = [0]
@@ -575,8 +606,8 @@ class ShardEmitter:
             decls.append(f"{vis}noncomputable def {xname} : CBox6 := {E.box_lit(node['box'])}")
             decls.append(f"{vis}noncomputable def {tname} : LpTreeL2Plus := .bisect {node['dim']} {E.qr_lit(node['cut'])} {tL} {tR}")
             decls.append(
-                f"{vis}theorem {hname} : checkLpTreeFlat56 {adapters_expr} none {sp_s} {xname} {tname} = true :=\n"
-                f"  checkLpTreeFlat56_bisect_eq {xL} {xR} (by decide +kernel) {hL} {hR}"
+                f"{vis}theorem {hname} : {chk_prefix} {sp_s} {xname} {tname} = true :=\n"
+                f"  {eq_prefix}_bisect_eq {xL} {xR} (by decide +kernel) {hL} {hR}"
             )
             return xname, tname, hname
 
@@ -609,7 +640,7 @@ def ch_lin3_ear(d3_0: F, s3_0: F, s3_1: F):
 
 def mk_ear_lin3_expr(d3_0: F, s3_0: F, s3_1: F, c0: F, cy0: F, cy1: F, cy2: F, c3: F) -> str:
     args = " ".join(mkQ_lit(v) for v in (d3_0, s3_0, s3_1, c0, cy0, cy1, cy2, c3))
-    return f"(mkPhEarLin3Taum {args})"
+    return f"(evPhEarLin3 {args})"
 
 
 def mk_lin3_delta_expr(d3_0: F, s3_0: F, s3_1: F, d4_0: F, s4: F, d5_0: F, s5: F, c_thr: F, neg: bool) -> str:
@@ -617,9 +648,10 @@ def mk_lin3_delta_expr(d3_0: F, s3_0: F, s3_1: F, d4_0: F, s4: F, d5_0: F, s5: F
     return f"(mkPhLin3DDelta {args} {'true' if neg else 'false'})"
 
 
-def mk_linear_expr(c0: F, cy: list[F]) -> str:
+def mk_linear_expr(c0: F, cy: list[F], direct: bool = False) -> str:
     args = " ".join(mkQ_lit(v) for v in [c0] + cy)
-    return f"(mkPhLinear {args})"
+    fn_name = "evPhLinear" if direct else "mkPhLinear"
+    return f"({fn_name} {args})"
 
 
 def main() -> int:
@@ -748,31 +780,31 @@ def main() -> int:
     em.write_mod("CertSmall6", [], "\n".join(small6_parts))
 
     # =========================================================================
-    # 3. 1A Certificates (5 families: std5, pent_diag, pent_pro)
+    # 3. 1A Certificates (5 families: std5, pent_diag, pent_pro) — Direct SJet56!
     # =========================================================================
     for mod, pfx, ad, nm, c0, box, chooser, sym in [
-        ("Cert1AEar",     "c1ae",  "[mkPh1AEar]",     "1AEar",     F(-103, 1000),  [(lo,hi),(lo,hi),(lo,hi),(hi,d301),(lo,lo),(lo,lo)],      ch_ear56, [(1,2)]),
-        ("Cert1AEarDiag", "c1aed", "[mkPh1AEarDiag]", "1AEarDiag", F(-1135, 10000),[(lo,hi),(lo,hi),(lo,hi),(d28284,d301),(lo,lo),(lo,lo)],  ch_ear56, [(1,2)]),
-        ("Cert1AMid",     "c1am",  "[mkPh1AMid]",     "1AMid",     F(-2759, 10000),[(lo,hi),(lo,hi),(lo,hi),(lo,lo),(hi,d301),(hi,d301)],    ch_mid5,  [(1,2)]),
-        ("Cert1AMidDiag", "c1amd", "[mkPh1AMidDiag]", "1AMidDiag", F(-43, 100),    [(lo,hi),(lo,hi),(lo,hi),(lo,lo),(d28284,d301),(d28284,d301)], ch_mid5, [(1,2)]),
-        ("Cert1AMidPro",  "c1amp", "[mkPh1AMidPro]",  "1AMidPro",  F(-44, 100),    [(lo,hi),(lo,hi),(lo,hi),(hi,hi),(hi,d301),(hi,d301)],    ch_mid5,  [(1,2)]),
+        ("Cert1AEar",     "c1ae",  "[evPh1AEar]",     "1AEar",     F(-103, 1000),  [(lo,hi),(lo,hi),(lo,hi),(hi,d301),(lo,lo),(lo,lo)],      ch_ear56, [(1,2)]),
+        ("Cert1AEarDiag", "c1aed", "[evPh1AEarDiag]", "1AEarDiag", F(-1135, 10000),[(lo,hi),(lo,hi),(lo,hi),(d28284,d301),(lo,lo),(lo,lo)],  ch_ear56, [(1,2)]),
+        ("Cert1AMid",     "c1am",  "[evPh1AMid]",     "1AMid",     F(-2759, 10000),[(lo,hi),(lo,hi),(lo,hi),(lo,lo),(hi,d301),(hi,d301)],    ch_mid5,  [(1,2)]),
+        ("Cert1AMidDiag", "c1amd", "[evPh1AMidDiag]", "1AMidDiag", F(-43, 100),    [(lo,hi),(lo,hi),(lo,hi),(lo,lo),(d28284,d301),(d28284,d301)], ch_mid5, [(1,2)]),
+        ("Cert1AMidPro",  "c1amp", "[evPh1AMidPro]",  "1AMidPro",  F(-44, 100),    [(lo,hi),(lo,hi),(lo,hi),(hi,hi),(hi,d301),(hi,d301)],    ch_mid5,  [(1,2)]),
     ]:
         t, ev = solve1(lambda sig, _c0=c0: E.py_mk_euler_taum_nodes(F(0), _c0, [F(0)]*6, sig), chooser, box, sym)
         print(f"  {nm}: {ev} evals")
-        em.emit_sharded(mod, pfx, ad, f"boxPh{nm}", f"treePh{nm}", f"certPh{nm}", box, t, sym)
+        em.emit_sharded(mod, pfx, ad, f"boxPh{nm}", f"treePh{nm}", f"certPh{nm}", box, t, sym, direct=True)
 
     # =========================================================================
-    # 4. 1B Lagrange Certificates (`cDih = 11/80, r1 = -2/25`)
+    # 4. 1B Lagrange Certificates (`cDih = 11/80, r1 = -2/25`) — Direct SJet56!
     # =========================================================================
     for mod, pfx, ad, nm, c0, box, sym in [
-        ("Cert1BQStd",     "cqs",  "[mkPh1BQStd]",     "1BQStd",     F(-105, 1000),  [(lo,hi),(lo,hi),(lo,hi),(d301,d301),(lo,hi),(lo,hi)],       [(1,2)]),
-        ("Cert1BQCut",     "cqc",  "[mkPh1BQCut]",     "1BQCut",     F(-1285, 10000),[(lo,hi),(lo,hi),(lo,hi),(d301,d301),(lo,hi),(hi,d301)],     []),
-        ("Cert1BQCutDiag", "cqcd", "[mkPh1BQCutDiag]", "1BQCutDiag", F(-1465, 10000),[(lo,hi),(lo,hi),(lo,hi),(d301,d301),(lo,hi),(d28284,d301)], []),
-        ("Cert1BQProCut",  "cqpc", "[mkPh1BQProCut]",  "1BQProCut",  F(-152, 1000),  [(lo,hi),(lo,hi),(lo,hi),(d301,d301),(hi,d301),(hi,d301)],   [(1,2)]),
+        ("Cert1BQStd",     "cqs",  "[evPh1BQStd]",     "1BQStd",     F(-105, 1000),  [(lo,hi),(lo,hi),(lo,hi),(d301,d301),(lo,hi),(lo,hi)],       [(1,2)]),
+        ("Cert1BQCut",     "cqc",  "[evPh1BQCut]",     "1BQCut",     F(-1285, 10000),[(lo,hi),(lo,hi),(lo,hi),(d301,d301),(lo,hi),(hi,d301)],     []),
+        ("Cert1BQCutDiag", "cqcd", "[evPh1BQCutDiag]", "1BQCutDiag", F(-1465, 10000),[(lo,hi),(lo,hi),(lo,hi),(d301,d301),(lo,hi),(d28284,d301)], []),
+        ("Cert1BQProCut",  "cqpc", "[evPh1BQProCut]",  "1BQProCut",  F(-152, 1000),  [(lo,hi),(lo,hi),(lo,hi),(d301,d301),(hi,d301),(hi,d301)],   [(1,2)]),
     ]:
         t, ev = solve1(lambda sig, _c0=c0: py_mk_lag_taum(cd, r1, _c0, sig), ch_ear56, box, sym)
         print(f"  {nm}: {ev} evals")
-        em.emit_sharded(mod, pfx, ad, f"boxPh{nm}", f"treePh{nm}", f"certPh{nm}", box, t, sym)
+        em.emit_sharded(mod, pfx, ad, f"boxPh{nm}", f"treePh{nm}", f"certPh{nm}", box, t, sym, direct=True)
 
     # =========================================================================
     # 5. 5T1_Ear1 (deltaY >= 20, min(A1, A2)) & 5T1_Ear2 (deltaY >= 0, min(B1, B2))
@@ -798,9 +830,9 @@ def main() -> int:
         ex = mk_ear_lin3_expr(d3_0, s3_0, s3_1, c0, cy0, cy1, cy2, c3)
         return fn, ch_lin3_ear(d3_0, s3_0, s3_1), ex
 
-    def lin_dag(c0, cy):
+    def lin_dag(c0, cy, direct: bool = False):
         fn = lambda _, _c0=c0, _cy=cy: py_mk_linear56(_c0, _cy[0], _cy[1], _cy[2], _cy[3], _cy[4], _cy[5])
-        ex = mk_linear_expr(c0, cy)
+        ex = mk_linear_expr(c0, cy, direct=direct)
         return fn, ch0, ex
 
     def del_dag(d3_0, s3_0, s3_1, c_thr, neg):
@@ -823,36 +855,37 @@ def main() -> int:
 
     b_cor225 = [(F(225, 100), hi), (lo, F(232, 100)), (lo, F(232, 100)), (lo, lo), (lo, lo), (lo, lo)]
     b_cor234 = [(F(234, 100), hi), (lo, F(232, 100)), (lo, F(232, 100)), (lo, lo), (lo, lo), (lo, lo)]
-    g_s32_gt = lin_dag(F(-432, 100), [F(0), F(1), F(1), F(0), F(0), F(0)])
-    g_s32_lt = lin_dag(F(432, 100),  [F(0), F(-1), F(-1), F(0), F(0), F(0)])
+    g_s32_gt = lin_dag(F(-432, 100), [F(0), F(1), F(1), F(0), F(0), F(0)], direct=False)
+    g_s32_gt_dir = lin_dag(F(-432, 100), [F(0), F(1), F(1), F(0), F(0), F(0)], direct=True)
+    g_s32_lt_dir = lin_dag(F(432, 100),  [F(0), F(-1), F(-1), F(0), F(0), F(0)], direct=True)
 
     ear_jobs = [
-        # 5T1_Ear1 (7 faces)
-        ("Cert5E1_301",  "e1_301", "5T1Ear1_301",   [ear_dag(d301, F(0), F(0), A1_args)], b3d, [(1, 2)], True),
-        ("Cert5E1_Kink", "e1_knk", "5T1Ear1_Kink",  [ear_dag(dkA_0, F(0), dkA_1, A1_args), lin_dag(F(-4423, 1000), [F(0), F(1), F(1), F(0), F(0), F(0)])], b3d, [(1, 2)], False),
-        ("Cert5E1_32A",  "e1_32a", "5T1Ear1_3237A", [ear_dag(d3237, F(0), F(0), A1_args), ear_dag(d3237, F(0), F(0), A2_args)], [(lo, F(225, 100)), (lo, hi), (lo, hi), (lo, lo), (lo, lo), (lo, lo)], [(1, 2)], False),
-        ("Cert5E1_32B",  "e1_32b", "5T1Ear1_3237B", [ear_dag(d3237, F(0), F(0), A1_args), ear_dag(d3237, F(0), F(0), A2_args), g_s32_lt], [(F(225, 100), hi), (lo, hi), (lo, hi), (lo, lo), (lo, lo), (lo, lo)], [(1, 2)], False),
-        ("Cert5E1_L20D1","e1_ld1", "5T1Ear1_L20D1", [del_dag(L20_0, L20_s0, L20_s1, F(1), False), g_s32_gt], b_cor225, [(1, 2)], False),
-        ("Cert5E1_L20D2","e1_ld2", "5T1Ear1_L20D2", [del_dag(L20_0, L20_s0, L20_s1, F(20), True), g_s32_gt], b_cor225, [(1, 2)], False),
-        ("Cert5E1_L20T", "e1_lt",  "5T1Ear1_L20T",  [ear_dag(L20_0, L20_s0, L20_s1, A2_args), ear_dag(L20_0, L20_s0, L20_s1, A1_args), g_s32_gt], b_cor225, [(1, 2)], False),
-        # 5T1_Ear2 (5 faces with ycut = 2.34!)
-        ("Cert5E2_301",  "e2_301", "5T1Ear2_301",   [ear_dag(d301, F(0), F(0), B1_args)], b3d, [(1, 2)], True),
-        ("Cert5E2_Kink", "e2_knk", "5T1Ear2_Kink",  [ear_dag(dkB_0, F(0), dkB_1, B1_args), lin_dag(F(-4355, 1000), [F(0), F(1), F(1), F(0), F(0), F(0)])], b3d, [(1, 2)], False),
-        ("Cert5E2_32A",  "e2_32a", "5T1Ear2_3237A", [ear_dag(d3237, F(0), F(0), B1_args), ear_dag(d3237, F(0), F(0), B2_args)], [(lo, F(234, 100)), (lo, hi), (lo, hi), (lo, lo), (lo, lo), (lo, lo)], [(1, 2)], False),
-        ("Cert5E2_32B",  "e2_32b", "5T1Ear2_3237B", [ear_dag(d3237, F(0), F(0), B1_args), ear_dag(d3237, F(0), F(0), B2_args), g_s32_lt], [(F(234, 100), hi), (lo, hi), (lo, hi), (lo, lo), (lo, lo), (lo, lo)], [(1, 2)], False),
-        ("Cert5E2_Flat", "e2_flt", "5T1Ear2_FlatB2",[del_dag(LB2_0, LB2_s0, LB2_s1, F(0), False), g_s32_gt], b_cor234, [(1, 2)], False),
+        # 5T1_Ear1 (7 faces: 5 transcendental Direct SJet56 + 2 pure-poly Flat56)
+        ("Cert5E1_301",  "e1_301", "5T1Ear1_301",   [ear_dag(d301, F(0), F(0), A1_args)], b3d, [(1, 2)], True, True),
+        ("Cert5E1_Kink", "e1_knk", "5T1Ear1_Kink",  [ear_dag(dkA_0, F(0), dkA_1, A1_args), lin_dag(F(-4423, 1000), [F(0), F(1), F(1), F(0), F(0), F(0)], direct=True)], b3d, [(1, 2)], False, True),
+        ("Cert5E1_32A",  "e1_32a", "5T1Ear1_3237A", [ear_dag(d3237, F(0), F(0), A1_args), ear_dag(d3237, F(0), F(0), A2_args)], [(lo, F(225, 100)), (lo, hi), (lo, hi), (lo, lo), (lo, lo), (lo, lo)], [(1, 2)], False, True),
+        ("Cert5E1_32B",  "e1_32b", "5T1Ear1_3237B", [ear_dag(d3237, F(0), F(0), A1_args), ear_dag(d3237, F(0), F(0), A2_args), g_s32_lt_dir], [(F(225, 100), hi), (lo, hi), (lo, hi), (lo, lo), (lo, lo), (lo, lo)], [(1, 2)], False, True),
+        ("Cert5E1_L20D1","e1_ld1", "5T1Ear1_L20D1", [del_dag(L20_0, L20_s0, L20_s1, F(1), False), g_s32_gt], b_cor225, [(1, 2)], False, False),
+        ("Cert5E1_L20D2","e1_ld2", "5T1Ear1_L20D2", [del_dag(L20_0, L20_s0, L20_s1, F(20), True), g_s32_gt], b_cor225, [(1, 2)], False, False),
+        ("Cert5E1_L20T", "e1_lt",  "5T1Ear1_L20T",  [ear_dag(L20_0, L20_s0, L20_s1, A2_args), ear_dag(L20_0, L20_s0, L20_s1, A1_args), g_s32_gt_dir], b_cor225, [(1, 2)], False, True),
+        # 5T1_Ear2 (5 faces: 4 transcendental Direct SJet56 + 1 pure-poly Flat56)
+        ("Cert5E2_301",  "e2_301", "5T1Ear2_301",   [ear_dag(d301, F(0), F(0), B1_args)], b3d, [(1, 2)], True, True),
+        ("Cert5E2_Kink", "e2_knk", "5T1Ear2_Kink",  [ear_dag(dkB_0, F(0), dkB_1, B1_args), lin_dag(F(-4355, 1000), [F(0), F(1), F(1), F(0), F(0), F(0)], direct=True)], b3d, [(1, 2)], False, True),
+        ("Cert5E2_32A",  "e2_32a", "5T1Ear2_3237A", [ear_dag(d3237, F(0), F(0), B1_args), ear_dag(d3237, F(0), F(0), B2_args)], [(lo, F(234, 100)), (lo, hi), (lo, hi), (lo, lo), (lo, lo), (lo, lo)], [(1, 2)], False, True),
+        ("Cert5E2_32B",  "e2_32b", "5T1Ear2_3237B", [ear_dag(d3237, F(0), F(0), B1_args), ear_dag(d3237, F(0), F(0), B2_args), g_s32_lt_dir], [(F(234, 100), hi), (lo, hi), (lo, hi), (lo, lo), (lo, lo), (lo, lo)], [(1, 2)], False, True),
+        ("Cert5E2_Flat", "e2_flt", "5T1Ear2_FlatB2",[del_dag(LB2_0, LB2_s0, LB2_s1, F(0), False), g_s32_gt], b_cor234, [(1, 2)], False, False),
     ]
-    for mod, pfx, nm, dags, box, sym, single in ear_jobs:
+    for mod, pfx, nm, dags, box, sym, single, is_dir in ear_jobs:
         ad_expr = "[" + ", ".join(d[2] for d in dags) + "]"
         if single:
             t, ev = solve1(dags[0][0], dags[0][1], box, sym)
         else:
             t, ev = solve_disj([(d[0], d[1]) for d in dags], box, sym)
         print(f"  {nm}: {ev} evals")
-        em.emit_sharded(mod, pfx, ad_expr, f"boxPh{nm}", f"treePh{nm}", f"certPh{nm}", box, t, sym)
+        em.emit_sharded(mod, pfx, ad_expr, f"boxPh{nm}", f"treePh{nm}", f"certPh{nm}", box, t, sym, direct=is_dir)
 
     # =========================================================================
-    # 6. 5T1_Mid (4 cases: A1B1, A1B2, A2B1, A2B2, sig <= 1)
+    # 6. 5T1_Mid (4 cases: A1B1, A1B2, A2B1, A2B2, sig <= 1) — Direct SJet56!
     # =========================================================================
     As = [(F(80, 1000), F(14, 100), F(-30, 100)), (F(90, 1000), F(46, 100), F(-94, 100))]
     Bs = [(F(15, 1000), F(14, 100), F(-10, 100)), (F(65, 1000), F(64, 100), F(-110, 100))]
@@ -869,18 +902,18 @@ def main() -> int:
             gc0 = (c0 - oc0) - 4 * (a - oa) - d301 * (b - ob)
             gcy = [F(0)] * 6
             gcy[ia] = a - oa; gcy[ib] = a - oa; gcy[idim] = b - ob
-            g_dags.append(lin_dag(gc0, gcy))
+            g_dags.append(lin_dag(gc0, gcy, direct=True))
         cy_vec = f"(vec6 {' '.join(mkQ_lit(v) for v in cy_tot)})"
-        m_expr = f"(mkPhEulerMid5 {mkQ_lit(c0_tot)} {cy_vec})"
+        m_expr = f"(evPhEulerMid5 {mkQ_lit(c0_tot)} {cy_vec})"
         m_fn = lambda sig, _c=c0_tot, _cy=cy_tot: E.py_mk_euler_taum_nodes(F(0), _c, _cy, sig)
         all_dags = [(m_fn, ch_mid5, m_expr)] + g_dags
         ad_expr = "[" + ", ".join(d[2] for d in all_dags) + "]"
         t, ev = solve_disj([(d[0], d[1]) for d in all_dags], b5m, [])
         print(f"  5T1_Mid_{tag}: {ev} evals")
-        em.emit_sharded(f"Cert5Mid{tag}", f"m5{tag}", ad_expr, f"boxPh5T1Mid{tag}", f"treePh5T1Mid{tag}", f"certPh5T1Mid{tag}", b5m, t, [])
+        em.emit_sharded(f"Cert5Mid{tag}", f"m5{tag}", ad_expr, f"boxPh5T1Mid{tag}", f"treePh5T1Mid{tag}", f"certPh5T1Mid{tag}", b5m, t, [], direct=True)
 
     # =========================================================================
-    # 7. 6T1_Ear (5 3D faces with y_cut trick)
+    # 7. 6T1_Ear (5 3D faces with y_cut trick) — Direct SJet56!
     # =========================================================================
     ear6_jobs = [
         ("Cert6Ear0",  "e6_0",  "6T1EarD301", d301,         F(0),       F(-40, 1000),  hi),
@@ -894,10 +927,10 @@ def main() -> int:
         fn, chf, ex = ear_dag(d3_0, F(0), s3_1, (c0, F(0), F(0), F(0), F(0)))
         t, ev = solve1(fn, chf, bx, [(1, 2)])
         print(f"  {nm}: {ev} evals")
-        em.emit_sharded(mod, pfx, f"[{ex}]", f"boxPh{nm}", f"treePh{nm}", f"certPh{nm}", bx, t, [(1, 2)])
+        em.emit_sharded(mod, pfx, f"[{ex}]", f"boxPh{nm}", f"treePh{nm}", f"certPh{nm}", bx, t, [(1, 2)], direct=True)
 
     # =========================================================================
-    # 8. 6T1_Mid (ALL 35 symmetric 3D buckets, tags = 0, bundled <= 110 evals/shard!)
+    # 8. 6T1_Mid (ALL 35 symmetric 3D buckets, tags = 0, bundled <= 110 evals/shard!) — Direct SJet56!
     # =========================================================================
     bks6 = [
         (F(40, 1000),   F(301, 100), F(0)),
@@ -921,11 +954,11 @@ def main() -> int:
                 )
                 t, ev = solve1(fn_m6, ch0, b3d, sym, max_leaves=1000)
                 mid6_tot += ev
-                ad_s = f"[mkPh6T1Mid {b0} {b1} {b2} {mkQ_lit(cg)}]"
+                ad_s = f"[evPh6T1Mid {b0} {b1} {b2} {mkQ_lit(cg)}]"
                 code = emit_flat56_batched(
                     f"m6_{b0}{b1}{b2}", ad_s,
                     f"boxPh6T1Mid_{b0}{b1}{b2}", f"treePh6T1Mid_{b0}{b1}{b2}", f"certPh6T1Mid_{b0}{b1}{b2}",
-                    b3d, t, sym, max_batch_evals=8,
+                    b3d, t, sym, max_batch_evals=8, direct=True,
                 )
                 mid6_decls.append((ev, code))
     print(f"  6T1_Mid (all 35 buckets): {mid6_tot} evals")

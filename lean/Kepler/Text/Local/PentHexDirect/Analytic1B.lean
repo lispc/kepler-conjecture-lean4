@@ -86,24 +86,11 @@ theorem ph_1BQStd_ge {y1 y2 y3 y4 y5 y6 : ℝ}
       0 ≤ deltaY a1 a2 a3 a4 a5 a6 → a2 ≤ a3 →
       (105 / 1000 : ℝ) ≤ lagrangeF56 a1 a2 a3 a4 a5 a6 := by
     intro a1 a2 a3 a4 a5 a6 ha1 ha2 ha3 ha4 ha5 ha6 haD h23
-    have hcond : LpDeltaCondQuad5 boxPh1BQStd := mk_lpCond_quad5_ph 10000 25 51752 20 20 20
-      40000 63504 40000 63504 40000 63504 90601 90601 40000 63504 40000 63504
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1BQStd, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨h0.1, h1.1, h2.1, by linarith, by linarith, by linarith⟩)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1BQStd, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨mem_std_y_ph h0, mem_std_y_ph h1, mem_std_y_ph h2, mem_eq301_4_ph h3, mem_std_y_ph h4, mem_std_y_ph h5⟩)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by norm_num [show Real.sqrt (25 : ℝ) = 5 by rw [show (25 : ℝ) = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
-      (by norm_num [show Real.sqrt (25 : ℝ) = 5 by rw [show (25 : ℝ) = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
-      (by norm_num [show Real.sqrt (25 : ℝ) = 5 by rw [show (25 : ℝ) = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
+    have hpos : ∀ z, (tBox boxPh1BQStd).mem z → ∀ i : Fin 6, 0 < z i := fun z hz i => by
+      have hi := mem_tBox_coord_ph hz i
+      match i with
+      | 0 | 1 | 2 | 3 | 4 | 5 =>
+        simp only [boxPh1BQStd, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at hi; linarith
     let x : Fin 6 → ℝ := ![a1, a2, a3, 301 / 100, a5, a6]
     have hx : (tBox boxPh1BQStd).mem x := mem_tBox_of_6_ph
       (by simpa [boxPh1BQStd, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, x] using ha1)
@@ -131,14 +118,17 @@ theorem ph_1BQStd_ge {y1 y2 y3 y4 y5 y6 : ℝ}
       exact twoEulerAY_pos_of_pent_ear h0 h1 h2 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
     have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), x p.1 ≤ x p.2 := by
       intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h23
-    have hres := lagrangeTaum_pos_flat56_quad5 (mkQ 11 80) (mkQ (-2) 25) (mkQ (-105) 1000)
-      mkPh1BQStd (fun _ _ => rfl) boxPh1BQStd [(1, 2)] treePh1BQStd hcond hu1 hu2 hu3 hea certPh1BQStd x hx hsym
+    have hres := lagrangeDirect_pos_ph (mkQ 11 80) (mkQ (-2) 25) (mkQ (-105) 1000)
+      cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQStd
+      ph_siMem_halfSubLag ph_siMem_twoDihLag (V2Sound.siMem_packQR56 _) (ph_siMem_c0EffLagPh _)
+      boxPh1BQStd [(1, 2)] treePh1BQStd hpos hu1 hu2 hu3 hea certPh1BQStd x hx hsym
     have hcd : (qrToQ (mkQ 11 80) : ℝ) = 11 / 80 := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
     have hr1 : (qrToQ (mkQ (-2) 25) : ℝ) = -(2 / 25 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
     have hc0 : (qrToQ (mkQ (-105) 1000) : ℝ) = -(105 / 1000 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
     simp only [hcd, hr1, hc0, x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres
     have hF0 : (105 / 1000 : ℝ) ≤ lagrangeF56 a1 a2 a3 (301 / 100) a5 a6 := by unfold lagrangeF56; linarith
-    have hD0 : 0 < deltaY a1 a2 a3 (301 / 100) a5 a6 := hcond.delta_pos x hx
+    have hD0 : 0 < deltaY a1 a2 a3 (301 / 100) a5 a6 :=
+      deltaY_pos_1AEar_full_ph ha1 ha2 ha3 ⟨by norm_num, le_rfl⟩ ha5 ha6
     exact lagrangeF56_ge_of_y4_lo ha1 ha2 ha3 (by norm_num) ha4 ⟨ha5.1, by linarith⟩ ⟨ha6.1, by linarith⟩ hD0 haD
       (ph_lagNum1_pos ha1 ha2 ha3 ⟨ha5.1, by linarith⟩ ⟨ha6.1, by linarith⟩) hF0 (by norm_num)
   rcases le_total y2 y3 with h23 | h32
@@ -154,24 +144,11 @@ theorem ph_1BQCut_ge {y1 y2 y3 y4 y5 y6 : ℝ}
     (h4 : 301 / 100 ≤ y4) (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 63 / 25 ≤ y6 ∧ y6 ≤ 301 / 100)
     (hD : 0 ≤ deltaY y1 y2 y3 y4 y5 y6) :
     (1285 / 10000 : ℝ) ≤ lagrangeF56 y1 y2 y3 y4 y5 y6 := by
-  have hcond : LpDeltaCondQuad5 boxPh1BQCut := mk_lpCond_quad5_ph 10000 100 51752 40 40 40
-    40000 63504 40000 63504 40000 63504 90601 90601 40000 63504 63504 90601
-    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    (fun z hz => by
-      have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-      have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-      simp only [boxPh1BQCut, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-      exact ⟨h0.1, h1.1, h2.1, by linarith, by linarith, by linarith⟩)
-    (fun z hz => by
-      have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-      have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-      simp only [boxPh1BQCut, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-      exact ⟨mem_std_y_ph h0, mem_std_y_ph h1, mem_std_y_ph h2, mem_eq301_4_ph h3, mem_std_y_ph h4, mem_d252_301_4_ph h5⟩)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    (by norm_num [show Real.sqrt (100 : ℝ) = 10 by rw [show (100 : ℝ) = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
-    (by norm_num [show Real.sqrt (100 : ℝ) = 10 by rw [show (100 : ℝ) = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
-    (by norm_num [show Real.sqrt (100 : ℝ) = 10 by rw [show (100 : ℝ) = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
+  have hpos : ∀ z, (tBox boxPh1BQCut).mem z → ∀ i : Fin 6, 0 < z i := fun z hz i => by
+    have hi := mem_tBox_coord_ph hz i
+    match i with
+    | 0 | 1 | 2 | 3 | 4 | 5 =>
+      simp only [boxPh1BQCut, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at hi; linarith
   let x : Fin 6 → ℝ := ![y1, y2, y3, 301 / 100, y5, y6]
   have hx : (tBox boxPh1BQCut).mem x := mem_tBox_of_6_ph
     (by simpa [boxPh1BQCut, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, x] using h1)
@@ -197,14 +174,18 @@ theorem ph_1BQCut_ge {y1 y2 y3 y4 y5 y6 : ℝ}
     have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
     simp only [boxPh1BQCut, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
     exact twoEulerAY_pos_of_pent_ear h0 h1 h2 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith, h5.2⟩
-  have hres := lagrangeTaum_pos_flat56_quad5 (mkQ 11 80) (mkQ (-2) 25) (mkQ (-1285) 10000)
-    mkPh1BQCut (fun _ _ => rfl) boxPh1BQCut [] treePh1BQCut hcond hu1 hu2 hu3 hea certPh1BQCut x hx (by simp)
+  have hres := lagrangeDirect_pos_ph (mkQ 11 80) (mkQ (-2) 25) (mkQ (-1285) 10000)
+    cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCut
+    ph_siMem_halfSubLag ph_siMem_twoDihLag (V2Sound.siMem_packQR56 _) (ph_siMem_c0EffLagPh _)
+    boxPh1BQCut [] treePh1BQCut hpos hu1 hu2 hu3 hea certPh1BQCut x hx (by simp)
   have hcd : (qrToQ (mkQ 11 80) : ℝ) = 11 / 80 := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
   have hr1 : (qrToQ (mkQ (-2) 25) : ℝ) = -(2 / 25 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
   have hc0 : (qrToQ (mkQ (-1285) 10000) : ℝ) = -(1285 / 10000 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
   simp only [hcd, hr1, hc0, x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres
   have hF0 : (1285 / 10000 : ℝ) ≤ lagrangeF56 y1 y2 y3 (301 / 100) y5 y6 := by unfold lagrangeF56; linarith
-  have hD0 : 0 < deltaY y1 y2 y3 (301 / 100) y5 y6 := hcond.delta_pos x hx
+  have hD0 : 0 < deltaY y1 y2 y3 (301 / 100) y5 y6 := by
+    have hrot : deltaY y1 y2 y3 (301 / 100) y5 y6 = deltaY y2 y3 y1 y5 y6 (301 / 100) := by unfold deltaY deltaX; ring
+    rw [hrot]; exact deltaY_pos_1AMid_full_ph h2 h3 h1 h5 h6 ⟨by norm_num, le_rfl⟩
   exact lagrangeF56_ge_of_y4_lo h1 h2 h3 (by norm_num) h4 ⟨h5.1, by linarith⟩ ⟨by linarith, h6.2⟩ hD0 hD
     (ph_lagNum1_pos h1 h2 h3 ⟨h5.1, by linarith⟩ ⟨by linarith, h6.2⟩) hF0 (by norm_num)
 
@@ -213,24 +194,11 @@ theorem ph_1BQCutDiag_ge {y1 y2 y3 y4 y5 y6 : ℝ}
     (h4 : 301 / 100 ≤ y4) (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 7071 / 2500 ≤ y6 ∧ y6 ≤ 301 / 100)
     (hD : 0 ≤ deltaY y1 y2 y3 y4 y5 y6) :
     (1465 / 10000 : ℝ) ≤ lagrangeF56 y1 y2 y3 y4 y5 y6 := by
-  have hcond : LpDeltaCondQuad5 boxPh1BQCutDiag := mk_lpCond_quad5_ph 10000 100 51752 40 40 40
-    40000 63504 40000 63504 40000 63504 90601 90601 40000 63504 79998 90601
-    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    (fun z hz => by
-      have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-      have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-      simp only [boxPh1BQCutDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_28284_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-      exact ⟨h0.1, h1.1, h2.1, by linarith, by linarith, by linarith⟩)
-    (fun z hz => by
-      have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-      have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-      simp only [boxPh1BQCutDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_28284_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-      exact ⟨mem_std_y_ph h0, mem_std_y_ph h1, mem_std_y_ph h2, mem_eq301_4_ph h3, mem_std_y_ph h4, mem_d28284_301_4_ph h5⟩)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    (by norm_num [show Real.sqrt (100 : ℝ) = 10 by rw [show (100 : ℝ) = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
-    (by norm_num [show Real.sqrt (100 : ℝ) = 10 by rw [show (100 : ℝ) = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
-    (by norm_num [show Real.sqrt (100 : ℝ) = 10 by rw [show (100 : ℝ) = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
+  have hpos : ∀ z, (tBox boxPh1BQCutDiag).mem z → ∀ i : Fin 6, 0 < z i := fun z hz i => by
+    have hi := mem_tBox_coord_ph hz i
+    match i with
+    | 0 | 1 | 2 | 3 | 4 | 5 =>
+      simp only [boxPh1BQCutDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_28284_ph, qr_val_301_ph] at hi; linarith
   let x : Fin 6 → ℝ := ![y1, y2, y3, 301 / 100, y5, y6]
   have hx : (tBox boxPh1BQCutDiag).mem x := mem_tBox_of_6_ph
     (by simpa [boxPh1BQCutDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, x] using h1)
@@ -256,14 +224,18 @@ theorem ph_1BQCutDiag_ge {y1 y2 y3 y4 y5 y6 : ℝ}
     have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
     simp only [boxPh1BQCutDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_28284_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
     exact twoEulerAY_pos_of_pent_ear h0 h1 h2 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith, h5.2⟩
-  have hres := lagrangeTaum_pos_flat56_quad5 (mkQ 11 80) (mkQ (-2) 25) (mkQ (-1465) 10000)
-    mkPh1BQCutDiag (fun _ _ => rfl) boxPh1BQCutDiag [] treePh1BQCutDiag hcond hu1 hu2 hu3 hea certPh1BQCutDiag x hx (by simp)
+  have hres := lagrangeDirect_pos_ph (mkQ 11 80) (mkQ (-2) 25) (mkQ (-1465) 10000)
+    cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCutDiag
+    ph_siMem_halfSubLag ph_siMem_twoDihLag (V2Sound.siMem_packQR56 _) (ph_siMem_c0EffLagPh _)
+    boxPh1BQCutDiag [] treePh1BQCutDiag hpos hu1 hu2 hu3 hea certPh1BQCutDiag x hx (by simp)
   have hcd : (qrToQ (mkQ 11 80) : ℝ) = 11 / 80 := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
   have hr1 : (qrToQ (mkQ (-2) 25) : ℝ) = -(2 / 25 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
   have hc0 : (qrToQ (mkQ (-1465) 10000) : ℝ) = -(1465 / 10000 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
   simp only [hcd, hr1, hc0, x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres
   have hF0 : (1465 / 10000 : ℝ) ≤ lagrangeF56 y1 y2 y3 (301 / 100) y5 y6 := by unfold lagrangeF56; linarith
-  have hD0 : 0 < deltaY y1 y2 y3 (301 / 100) y5 y6 := hcond.delta_pos x hx
+  have hD0 : 0 < deltaY y1 y2 y3 (301 / 100) y5 y6 := by
+    have hrot : deltaY y1 y2 y3 (301 / 100) y5 y6 = deltaY y2 y3 y1 y5 y6 (301 / 100) := by unfold deltaY deltaX; ring
+    rw [hrot]; exact deltaY_pos_1AMid_full_ph h2 h3 h1 h5 ⟨by linarith, h6.2⟩ ⟨by norm_num, le_rfl⟩
   exact lagrangeF56_ge_of_y4_lo h1 h2 h3 (by norm_num) h4 ⟨h5.1, by linarith⟩ ⟨by linarith, h6.2⟩ hD0 hD
     (ph_lagNum1_pos h1 h2 h3 ⟨h5.1, by linarith⟩ ⟨by linarith, h6.2⟩) hF0 (by norm_num)
 
@@ -278,24 +250,11 @@ theorem ph_1BQProCut_ge {y1 y2 y3 y4 y5 y6 : ℝ}
       0 ≤ deltaY a1 a2 a3 a4 a5 a6 → a2 ≤ a3 →
       (152 / 1000 : ℝ) ≤ lagrangeF56 a1 a2 a3 a4 a5 a6 := by
     intro a1 a2 a3 a4 a5 a6 ha1 ha2 ha3 ha4 ha5 ha6 haD h23
-    have hcond : LpDeltaCondQuad5 boxPh1BQProCut := mk_lpCond_quad5_ph 10000 144 51752 48 48 48
-      40000 63504 40000 63504 40000 63504 90601 90601 63504 90601 63504 90601
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1BQProCut, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨h0.1, h1.1, h2.1, by linarith, by linarith, by linarith⟩)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1BQProCut, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨mem_std_y_ph h0, mem_std_y_ph h1, mem_std_y_ph h2, mem_eq301_4_ph h3, mem_d252_301_4_ph h4, mem_d252_301_4_ph h5⟩)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by norm_num [show Real.sqrt (144 : ℝ) = 12 by rw [show (144 : ℝ) = 12 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
-      (by norm_num [show Real.sqrt (144 : ℝ) = 12 by rw [show (144 : ℝ) = 12 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
-      (by norm_num [show Real.sqrt (144 : ℝ) = 12 by rw [show (144 : ℝ) = 12 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
+    have hpos : ∀ z, (tBox boxPh1BQProCut).mem z → ∀ i : Fin 6, 0 < z i := fun z hz i => by
+      have hi := mem_tBox_coord_ph hz i
+      match i with
+      | 0 | 1 | 2 | 3 | 4 | 5 =>
+        simp only [boxPh1BQProCut, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at hi; linarith
     let x : Fin 6 → ℝ := ![a1, a2, a3, 301 / 100, a5, a6]
     have hx : (tBox boxPh1BQProCut).mem x := mem_tBox_of_6_ph
       (by simpa [boxPh1BQProCut, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, x] using ha1)
@@ -323,14 +282,17 @@ theorem ph_1BQProCut_ge {y1 y2 y3 y4 y5 y6 : ℝ}
       exact twoEulerAY_pos_of_pent_ear h0 h1 h2 ⟨by linarith, by linarith⟩ ⟨by linarith, h4.2⟩ ⟨by linarith, h5.2⟩
     have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), x p.1 ≤ x p.2 := by
       intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h23
-    have hres := lagrangeTaum_pos_flat56_quad5 (mkQ 11 80) (mkQ (-2) 25) (mkQ (-152) 1000)
-      mkPh1BQProCut (fun _ _ => rfl) boxPh1BQProCut [(1, 2)] treePh1BQProCut hcond hu1 hu2 hu3 hea certPh1BQProCut x hx hsym
+    have hres := lagrangeDirect_pos_ph (mkQ 11 80) (mkQ (-2) 25) (mkQ (-152) 1000)
+      cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQProCut
+      ph_siMem_halfSubLag ph_siMem_twoDihLag (V2Sound.siMem_packQR56 _) (ph_siMem_c0EffLagPh _)
+      boxPh1BQProCut [(1, 2)] treePh1BQProCut hpos hu1 hu2 hu3 hea certPh1BQProCut x hx hsym
     have hcd : (qrToQ (mkQ 11 80) : ℝ) = 11 / 80 := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
     have hr1 : (qrToQ (mkQ (-2) 25) : ℝ) = -(2 / 25 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
     have hc0 : (qrToQ (mkQ (-152) 1000) : ℝ) = -(152 / 1000 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
     simp only [hcd, hr1, hc0, x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres
     have hF0 : (152 / 1000 : ℝ) ≤ lagrangeF56 a1 a2 a3 (301 / 100) a5 a6 := by unfold lagrangeF56; linarith
-    have hD0 : 0 < deltaY a1 a2 a3 (301 / 100) a5 a6 := hcond.delta_pos x hx
+    have hD0 : 0 < deltaY a1 a2 a3 (301 / 100) a5 a6 :=
+      deltaY_pos_1AMidPro_full_ph ha1 ha2 ha3 ⟨by norm_num, le_rfl⟩ ha5 ha6
     exact lagrangeF56_ge_of_y4_lo ha1 ha2 ha3 (by norm_num) ha4 ⟨by linarith, ha5.2⟩ ⟨by linarith, ha6.2⟩ hD0 haD
       (ph_lagNum1_pos ha1 ha2 ha3 ⟨by linarith, ha5.2⟩ ⟨by linarith, ha6.2⟩) hF0 (by norm_num)
   rcases le_total y2 y3 with h23 | h32

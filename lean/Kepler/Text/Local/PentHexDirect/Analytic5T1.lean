@@ -483,14 +483,14 @@ theorem ph_5T1_ear1_ge {y1 y2 y3 d : ℝ}
       (by simp [boxPh5T1Ear1_301, vec6_3_ph, qr_val_2_ph, x])
       (by simp [boxPh5T1Ear1_301, vec6_4_ph, qr_val_2_ph, x])
       (by simp [boxPh5T1Ear1_301, vec6_5_ph, qr_val_2_ph, x])
-    have hsp := earLin3_spec_of_d3_ge_301 (root := boxPh5T1Ear1_301) (mkQ 301 100) (mkQ 0 1) (mkQ 0 1)
-      (mkQ (-423) 1000) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 3 10)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        simp only [boxPh5T1Ear1_301, vec6_0_ph, vec6_1_ph, vec6_2_ph, qr_val_2_ph, qr_val_252_ph] at h0 h1 h2
-        exact ⟨h0, h1, h2⟩)
-      (fun z _ => by simp only [lin3Dd3]; norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ])
-    have hres := checkLpTreeFlat56_single_sound _ _ none boxPh5T1Ear1_301 hsp.1 hsp.2 [(1, 2)] treePh5T1Ear1_301 certPh5T1Ear1_301 x hx hsym trivial
+    have hsp := earLin3Direct_spec_ph (mkQ 301 100) (mkQ 0 1) (mkQ 0 1)
+      (mkQ (-423) 1000) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 3 10) boxPh5T1Ear1_301
+      (fun z hz i => by
+        fin_cases i
+        · have := mem_tBox_coord_ph hz 0; simp only [boxPh5T1Ear1_301, vec6_0_ph, qr_val_2_ph] at this; dsimp; linarith
+        · have := mem_tBox_coord_ph hz 1; simp only [boxPh5T1Ear1_301, vec6_1_ph, qr_val_2_ph] at this; dsimp; linarith
+        · have := mem_tBox_coord_ph hz 2; simp only [boxPh5T1Ear1_301, vec6_2_ph, qr_val_2_ph] at this; dsimp; linarith)
+    have hres := checkPhTreeDirect_single_sound hsp [(1, 2)] treePh5T1Ear1_301 certPh5T1Ear1_301 x hx hsym
     have hD301 : 0 < deltaY a1 a2 a3 (301 / 100) 2 2 := ear_deltaY_pos_of_le_308 ha1 ha2 ha3 le_rfl (by linarith)
     simp only [lin3DDirectTaumTarget, lin3Dd3, lin3Dd4, lin3Dd5, x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres
     norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hres
@@ -534,18 +534,15 @@ theorem ph_5T1_ear1_ge {y1 y2 y3 d : ℝ}
             (by simp [boxPh5T1Ear1_Kink, vec6_3_ph, qr_val_2_ph, x])
             (by simp [boxPh5T1Ear1_Kink, vec6_4_ph, qr_val_2_ph, x])
             (by simp [boxPh5T1Ear1_Kink, vec6_5_ph, qr_val_2_ph, x])
-          have hsp0 := earLin3_spec_of_d3_ge_301 (root := boxPh5T1Ear1_Kink) (mkQ 1641 1600) (mkQ 0 1) (mkQ 1 2)
-            (mkQ (-423) 1000) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 3 10)
-            (fun z hz => by
-              have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-              simp only [boxPh5T1Ear1_Kink, vec6_0_ph, vec6_1_ph, vec6_2_ph, qr_val_2_ph, qr_val_252_ph] at h0 h1 h2
-              exact ⟨h0, h1, h2⟩)
-            (fun z hz => by
-              have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-              simp only [boxPh5T1Ear1_Kink, vec6_1_ph, vec6_2_ph, qr_val_2_ph, qr_val_252_ph] at h1 h2
-              simp only [lin3Dd3]; norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; linarith)
-          have hsp1 := linear_spec_56 boxPh5T1Ear1_Kink (mkQ (-4423) 1000) (mkQ 0 1) (mkQ 1 1) (mkQ 1 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1)
-          have hres := disj2_flat56_sound hsp0 hsp1 [(1, 2)] treePh5T1Ear1_Kink certPh5T1Ear1_Kink x hx hsym
+          have hsp0 := earLin3Direct_spec_ph (mkQ 1641 1600) (mkQ 0 1) (mkQ 1 2)
+            (mkQ (-423) 1000) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 3 10) boxPh5T1Ear1_Kink
+            (fun z hz i => by
+              fin_cases i
+              · have := mem_tBox_coord_ph hz 0; simp only [boxPh5T1Ear1_Kink, vec6_0_ph, qr_val_2_ph] at this; dsimp; linarith
+              · have := mem_tBox_coord_ph hz 1; simp only [boxPh5T1Ear1_Kink, vec6_1_ph, qr_val_2_ph] at this; dsimp; linarith
+              · have := mem_tBox_coord_ph hz 2; simp only [boxPh5T1Ear1_Kink, vec6_2_ph, qr_val_2_ph] at this; dsimp; linarith)
+          have hsp1 := linearDirect_spec_ph boxPh5T1Ear1_Kink (mkQ (-4423) 1000) (mkQ 0 1) (mkQ 1 1) (mkQ 1 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1)
+          have hres := disj2_direct56_sound hsp0 hsp1 [(1, 2)] treePh5T1Ear1_Kink certPh5T1Ear1_Kink x hx hsym
           rcases hres with h0 | h1
           · simp only [lin3DDirectTaumTarget, lin3Dd3, lin3Dd4, lin3Dd5, x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at h0
             norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h0
@@ -594,17 +591,14 @@ theorem ph_5T1_ear1_ge {y1 y2 y3 d : ℝ}
       (by simp [boxPh5T1Ear1_3237A, vec6_3_ph, qr_val_2_ph, x])
       (by simp [boxPh5T1Ear1_3237A, vec6_4_ph, qr_val_2_ph, x])
       (by simp [boxPh5T1Ear1_3237A, vec6_5_ph, qr_val_2_ph, x])
-    have hyb : ∀ z, (tBox boxPh5T1Ear1_3237A).mem z →
-        (2 ≤ z 0 ∧ z 0 ≤ 63 / 25) ∧ (2 ≤ z 1 ∧ z 1 ≤ 63 / 25) ∧ (2 ≤ z 2 ∧ z 2 ≤ 63 / 25) := fun z hz => by
-      have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-      simp only [boxPh5T1Ear1_3237A, vec6_0_ph, vec6_1_ph, vec6_2_ph, qr_val_2_ph, qr_val_225_ph, qr_val_252_ph] at h0 h1 h2
-      exact ⟨⟨h0.1, by linarith⟩, h1, h2⟩
-    have hd3b : ∀ z, (tBox boxPh5T1Ear1_3237A).mem z →
-        301 / 100 ≤ lin3Dd3 (qrToQ (mkQ 3237 1000) : ℝ) (qrToQ (mkQ 0 1) : ℝ) (qrToQ (mkQ 0 1) : ℝ) z :=
-      fun _ _ => by simp only [lin3Dd3]; norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-    have hsp0 := earLin3_spec_of_d3_ge_301 (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ (-423) 1000) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 3 10) hyb hd3b
-    have hsp1 := earLin3_spec_of_d3_ge_301 (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ (-5397) 5000) (mkQ 0 1) (mkQ (-23) 50) (mkQ (-23) 50) (mkQ 47 50) hyb hd3b
-    have hres := disj2_flat56_sound hsp0 hsp1 [(1, 2)] treePh5T1Ear1_3237A certPh5T1Ear1_3237A x hx hsym
+    have hposb : ∀ z, (tBox boxPh5T1Ear1_3237A).mem z → ∀ i : Fin 3, 0 < z ⟨i.val, by omega⟩ := fun z hz i => by
+      fin_cases i
+      · have := mem_tBox_coord_ph hz 0; simp only [boxPh5T1Ear1_3237A, vec6_0_ph, qr_val_2_ph] at this; dsimp; linarith
+      · have := mem_tBox_coord_ph hz 1; simp only [boxPh5T1Ear1_3237A, vec6_1_ph, qr_val_2_ph] at this; dsimp; linarith
+      · have := mem_tBox_coord_ph hz 2; simp only [boxPh5T1Ear1_3237A, vec6_2_ph, qr_val_2_ph] at this; dsimp; linarith
+    have hsp0 := earLin3Direct_spec_ph (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ (-423) 1000) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 3 10) boxPh5T1Ear1_3237A hposb
+    have hsp1 := earLin3Direct_spec_ph (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ (-5397) 5000) (mkQ 0 1) (mkQ (-23) 50) (mkQ (-23) 50) (mkQ 47 50) boxPh5T1Ear1_3237A hposb
+    have hres := disj2_direct56_sound hsp0 hsp1 [(1, 2)] treePh5T1Ear1_3237A certPh5T1Ear1_3237A x hx hsym
     apply hclose (3237 / 1000) he.2 hD32 (fun _ => le_rfl)
     rcases hres with h0 | h1
     · left
@@ -627,18 +621,15 @@ theorem ph_5T1_ear1_ge {y1 y2 y3 d : ℝ}
         (by simp [boxPh5T1Ear1_3237B, vec6_3_ph, qr_val_2_ph, x])
         (by simp [boxPh5T1Ear1_3237B, vec6_4_ph, qr_val_2_ph, x])
         (by simp [boxPh5T1Ear1_3237B, vec6_5_ph, qr_val_2_ph, x])
-      have hyb : ∀ z, (tBox boxPh5T1Ear1_3237B).mem z →
-          (2 ≤ z 0 ∧ z 0 ≤ 63 / 25) ∧ (2 ≤ z 1 ∧ z 1 ≤ 63 / 25) ∧ (2 ≤ z 2 ∧ z 2 ≤ 63 / 25) := fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        simp only [boxPh5T1Ear1_3237B, vec6_0_ph, vec6_1_ph, vec6_2_ph, qr_val_2_ph, qr_val_225_ph, qr_val_252_ph] at h0 h1 h2
-        exact ⟨⟨by linarith, h0.2⟩, h1, h2⟩
-      have hd3b : ∀ z, (tBox boxPh5T1Ear1_3237B).mem z →
-          301 / 100 ≤ lin3Dd3 (qrToQ (mkQ 3237 1000) : ℝ) (qrToQ (mkQ 0 1) : ℝ) (qrToQ (mkQ 0 1) : ℝ) z :=
-        fun _ _ => by simp only [lin3Dd3]; norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-      have hsp0 := earLin3_spec_of_d3_ge_301 (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ (-423) 1000) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 3 10) hyb hd3b
-      have hsp1 := earLin3_spec_of_d3_ge_301 (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ (-5397) 5000) (mkQ 0 1) (mkQ (-23) 50) (mkQ (-23) 50) (mkQ 47 50) hyb hd3b
-      have hsp2 := linear_spec_56 boxPh5T1Ear1_3237B (mkQ 108 25) (mkQ 0 1) (mkQ (-1) 1) (mkQ (-1) 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1)
-      have hres := disj3_flat56_sound hsp0 hsp1 hsp2 [(1, 2)] treePh5T1Ear1_3237B certPh5T1Ear1_3237B x hx hsym
+      have hposb : ∀ z, (tBox boxPh5T1Ear1_3237B).mem z → ∀ i : Fin 3, 0 < z ⟨i.val, by omega⟩ := fun z hz i => by
+        fin_cases i
+        · have := mem_tBox_coord_ph hz 0; simp only [boxPh5T1Ear1_3237B, vec6_0_ph, qr_val_225_ph] at this; dsimp; linarith
+        · have := mem_tBox_coord_ph hz 1; simp only [boxPh5T1Ear1_3237B, vec6_1_ph, qr_val_2_ph] at this; dsimp; linarith
+        · have := mem_tBox_coord_ph hz 2; simp only [boxPh5T1Ear1_3237B, vec6_2_ph, qr_val_2_ph] at this; dsimp; linarith
+      have hsp0 := earLin3Direct_spec_ph (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ (-423) 1000) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 3 10) boxPh5T1Ear1_3237B hposb
+      have hsp1 := earLin3Direct_spec_ph (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ (-5397) 5000) (mkQ 0 1) (mkQ (-23) 50) (mkQ (-23) 50) (mkQ 47 50) boxPh5T1Ear1_3237B hposb
+      have hsp2 := linearDirect_spec_ph boxPh5T1Ear1_3237B (mkQ 108 25) (mkQ 0 1) (mkQ (-1) 1) (mkQ (-1) 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1)
+      have hres := disj3_direct56_sound hsp0 hsp1 hsp2 [(1, 2)] treePh5T1Ear1_3237B certPh5T1Ear1_3237B x hx hsym
       apply hclose (3237 / 1000) he.2 hD32 (fun _ => le_rfl)
       rcases hres with h0 | h1 | h2
       · left
@@ -707,20 +698,15 @@ theorem ph_5T1_ear1_ge {y1 y2 y3 d : ℝ}
         (by simp [boxPh5T1Ear1_L20T, vec6_3_ph, qr_val_2_ph, x])
         (by simp [boxPh5T1Ear1_L20T, vec6_4_ph, qr_val_2_ph, x])
         (by simp [boxPh5T1Ear1_L20T, vec6_5_ph, qr_val_2_ph, x])
-      have hyb : ∀ z, (tBox boxPh5T1Ear1_L20T).mem z →
-          (2 ≤ z 0 ∧ z 0 ≤ 63 / 25) ∧ (2 ≤ z 1 ∧ z 1 ≤ 63 / 25) ∧ (2 ≤ z 2 ∧ z 2 ≤ 63 / 25) := fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        simp only [boxPh5T1Ear1_L20T, vec6_0_ph, vec6_1_ph, vec6_2_ph, qr_val_2_ph, qr_val_225_ph, qr_val_232_ph, qr_val_252_ph] at h0 h1 h2
-        exact ⟨⟨by linarith, h0.2⟩, ⟨h1.1, by linarith⟩, ⟨h2.1, by linarith⟩⟩
-      have hd3b : ∀ z, (tBox boxPh5T1Ear1_L20T).mem z →
-          301 / 100 ≤ lin3Dd3 (qrToQ (mkQ 6117 2500) : ℝ) (qrToQ (mkQ (-37) 50) : ℝ) (qrToQ (mkQ 31 50) : ℝ) z := fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        simp only [boxPh5T1Ear1_L20T, vec6_0_ph, vec6_1_ph, vec6_2_ph, qr_val_2_ph, qr_val_225_ph, qr_val_232_ph, qr_val_252_ph] at h0 h1 h2
-        simp only [lin3Dd3]; norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; linarith
-      have hsp0 := earLin3_spec_of_d3_ge_301 (mkQ 6117 2500) (mkQ (-37) 50) (mkQ 31 50) (mkQ (-5397) 5000) (mkQ 0 1) (mkQ (-23) 50) (mkQ (-23) 50) (mkQ 47 50) hyb hd3b
-      have hsp1 := earLin3_spec_of_d3_ge_301 (mkQ 6117 2500) (mkQ (-37) 50) (mkQ 31 50) (mkQ (-423) 1000) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 3 10) hyb hd3b
-      have hsp2 := linear_spec_56 boxPh5T1Ear1_L20T (mkQ (-108) 25) (mkQ 0 1) (mkQ 1 1) (mkQ 1 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1)
-      have hres := disj3_flat56_sound hsp0 hsp1 hsp2 [(1, 2)] treePh5T1Ear1_L20T certPh5T1Ear1_L20T x hx hsym
+      have hposb : ∀ z, (tBox boxPh5T1Ear1_L20T).mem z → ∀ i : Fin 3, 0 < z ⟨i.val, by omega⟩ := fun z hz i => by
+        fin_cases i
+        · have := mem_tBox_coord_ph hz 0; simp only [boxPh5T1Ear1_L20T, vec6_0_ph, qr_val_225_ph] at this; dsimp; linarith
+        · have := mem_tBox_coord_ph hz 1; simp only [boxPh5T1Ear1_L20T, vec6_1_ph, qr_val_2_ph] at this; dsimp; linarith
+        · have := mem_tBox_coord_ph hz 2; simp only [boxPh5T1Ear1_L20T, vec6_2_ph, qr_val_2_ph] at this; dsimp; linarith
+      have hsp0 := earLin3Direct_spec_ph (mkQ 6117 2500) (mkQ (-37) 50) (mkQ 31 50) (mkQ (-5397) 5000) (mkQ 0 1) (mkQ (-23) 50) (mkQ (-23) 50) (mkQ 47 50) boxPh5T1Ear1_L20T hposb
+      have hsp1 := earLin3Direct_spec_ph (mkQ 6117 2500) (mkQ (-37) 50) (mkQ 31 50) (mkQ (-423) 1000) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 3 10) boxPh5T1Ear1_L20T hposb
+      have hsp2 := linearDirect_spec_ph boxPh5T1Ear1_L20T (mkQ (-108) 25) (mkQ 0 1) (mkQ 1 1) (mkQ 1 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1)
+      have hres := disj3_direct56_sound hsp0 hsp1 hsp2 [(1, 2)] treePh5T1Ear1_L20T certPh5T1Ear1_L20T x hx hsym
       apply hclose dL he_le_dL hDL1 (fun h => absurd h (by linarith))
       have heq : (6117 / 2500 : ℝ) + -(37 / 50 * a1) + 31 / 50 * (a2 + a3) = dL := by dsimp only [dL]; ring
       rcases hres with h0 | h1 | h2
@@ -767,14 +753,14 @@ theorem ph_5T1_ear2_ge {y1 y2 y3 d : ℝ}
       (by simp [boxPh5T1Ear2_301, vec6_3_ph, qr_val_2_ph, x])
       (by simp [boxPh5T1Ear2_301, vec6_4_ph, qr_val_2_ph, x])
       (by simp [boxPh5T1Ear2_301, vec6_5_ph, qr_val_2_ph, x])
-    have hsp := earLin3_spec_of_d3_ge_301 (root := boxPh5T1Ear2_301) (mkQ 301 100) (mkQ 0 1) (mkQ 0 1)
-      (mkQ 61 250) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 1 10)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        simp only [boxPh5T1Ear2_301, vec6_0_ph, vec6_1_ph, vec6_2_ph, qr_val_2_ph, qr_val_252_ph] at h0 h1 h2
-        exact ⟨h0, h1, h2⟩)
-      (fun _ _ => by simp only [lin3Dd3]; norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ])
-    have hres := checkLpTreeFlat56_single_sound _ _ none boxPh5T1Ear2_301 hsp.1 hsp.2 [(1, 2)] treePh5T1Ear2_301 certPh5T1Ear2_301 x hx hsym trivial
+    have hsp := earLin3Direct_spec_ph (mkQ 301 100) (mkQ 0 1) (mkQ 0 1)
+      (mkQ 61 250) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 1 10) boxPh5T1Ear2_301
+      (fun z hz i => by
+        fin_cases i
+        · have := mem_tBox_coord_ph hz 0; simp only [boxPh5T1Ear2_301, vec6_0_ph, qr_val_2_ph] at this; dsimp; linarith
+        · have := mem_tBox_coord_ph hz 1; simp only [boxPh5T1Ear2_301, vec6_1_ph, qr_val_2_ph] at this; dsimp; linarith
+        · have := mem_tBox_coord_ph hz 2; simp only [boxPh5T1Ear2_301, vec6_2_ph, qr_val_2_ph] at this; dsimp; linarith)
+    have hres := checkPhTreeDirect_single_sound hsp [(1, 2)] treePh5T1Ear2_301 certPh5T1Ear2_301 x hx hsym
     have hD301 : 0 < deltaY a1 a2 a3 (301 / 100) 2 2 := ear_deltaY_pos_of_le_308 ha1 ha2 ha3 le_rfl (by linarith)
     simp only [lin3DDirectTaumTarget, lin3Dd3, lin3Dd4, lin3Dd5, x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres
     norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at hres
@@ -792,18 +778,15 @@ theorem ph_5T1_ear2_ge {y1 y2 y3 d : ℝ}
       (by simp [boxPh5T1Ear2_Kink, vec6_3_ph, qr_val_2_ph, x])
       (by simp [boxPh5T1Ear2_Kink, vec6_4_ph, qr_val_2_ph, x])
       (by simp [boxPh5T1Ear2_Kink, vec6_5_ph, qr_val_2_ph, x])
-    have hsp0 := earLin3_spec_of_d3_ge_301 (root := boxPh5T1Ear2_Kink) (mkQ 53 50) (mkQ 0 1) (mkQ 1 2)
-      (mkQ 61 250) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 1 10)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        simp only [boxPh5T1Ear2_Kink, vec6_0_ph, vec6_1_ph, vec6_2_ph, qr_val_2_ph, qr_val_252_ph] at h0 h1 h2
-        exact ⟨h0, h1, h2⟩)
-      (fun z hz => by
-        have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        simp only [boxPh5T1Ear2_Kink, vec6_1_ph, vec6_2_ph, qr_val_2_ph, qr_val_252_ph] at h1 h2
-        simp only [lin3Dd3]; norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]; linarith)
-    have hsp1 := linear_spec_56 boxPh5T1Ear2_Kink (mkQ (-871) 200) (mkQ 0 1) (mkQ 1 1) (mkQ 1 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1)
-    have hres := disj2_flat56_sound hsp0 hsp1 [(1, 2)] treePh5T1Ear2_Kink certPh5T1Ear2_Kink x hx hsym
+    have hsp0 := earLin3Direct_spec_ph (mkQ 53 50) (mkQ 0 1) (mkQ 1 2)
+      (mkQ 61 250) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 1 10) boxPh5T1Ear2_Kink
+      (fun z hz i => by
+        fin_cases i
+        · have := mem_tBox_coord_ph hz 0; simp only [boxPh5T1Ear2_Kink, vec6_0_ph, qr_val_2_ph] at this; dsimp; linarith
+        · have := mem_tBox_coord_ph hz 1; simp only [boxPh5T1Ear2_Kink, vec6_1_ph, qr_val_2_ph] at this; dsimp; linarith
+        · have := mem_tBox_coord_ph hz 2; simp only [boxPh5T1Ear2_Kink, vec6_2_ph, qr_val_2_ph] at this; dsimp; linarith)
+    have hsp1 := linearDirect_spec_ph boxPh5T1Ear2_Kink (mkQ (-871) 200) (mkQ 0 1) (mkQ 1 1) (mkQ 1 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1)
+    have hres := disj2_direct56_sound hsp0 hsp1 [(1, 2)] treePh5T1Ear2_Kink certPh5T1Ear2_Kink x hx hsym
     rcases hres with h0 | h1
     · simp only [lin3DDirectTaumTarget, lin3Dd3, lin3Dd4, lin3Dd5, x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at h0
       norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h0
@@ -868,17 +851,14 @@ theorem ph_5T1_ear2_ge {y1 y2 y3 d : ℝ}
       (by simp [boxPh5T1Ear2_3237A, vec6_3_ph, qr_val_2_ph, x])
       (by simp [boxPh5T1Ear2_3237A, vec6_4_ph, qr_val_2_ph, x])
       (by simp [boxPh5T1Ear2_3237A, vec6_5_ph, qr_val_2_ph, x])
-    have hyb : ∀ z, (tBox boxPh5T1Ear2_3237A).mem z →
-        (2 ≤ z 0 ∧ z 0 ≤ 63 / 25) ∧ (2 ≤ z 1 ∧ z 1 ≤ 63 / 25) ∧ (2 ≤ z 2 ∧ z 2 ≤ 63 / 25) := fun z hz => by
-      have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-      simp only [boxPh5T1Ear2_3237A, vec6_0_ph, vec6_1_ph, vec6_2_ph, qr_val_2_ph, qr_val_234_ph, qr_val_252_ph] at h0 h1 h2
-      exact ⟨⟨h0.1, by linarith⟩, h1, h2⟩
-    have hd3b : ∀ z, (tBox boxPh5T1Ear2_3237A).mem z →
-        301 / 100 ≤ lin3Dd3 (qrToQ (mkQ 3237 1000) : ℝ) (qrToQ (mkQ 0 1) : ℝ) (qrToQ (mkQ 0 1) : ℝ) z :=
-      fun _ _ => by simp only [lin3Dd3]; norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-    have hsp0 := earLin3_spec_of_d3_ge_301 (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ 61 250) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 1 10) hyb hd3b
-    have hsp1 := earLin3_spec_of_d3_ge_301 (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ (-102) 125) (mkQ 0 1) (mkQ (-16) 25) (mkQ (-16) 25) (mkQ 11 10) hyb hd3b
-    have hres := disj2_flat56_sound hsp0 hsp1 [(1, 2)] treePh5T1Ear2_3237A certPh5T1Ear2_3237A x hx hsym
+    have hposb : ∀ z, (tBox boxPh5T1Ear2_3237A).mem z → ∀ i : Fin 3, 0 < z ⟨i.val, by omega⟩ := fun z hz i => by
+      fin_cases i
+      · have := mem_tBox_coord_ph hz 0; simp only [boxPh5T1Ear2_3237A, vec6_0_ph, qr_val_2_ph] at this; dsimp; linarith
+      · have := mem_tBox_coord_ph hz 1; simp only [boxPh5T1Ear2_3237A, vec6_1_ph, qr_val_2_ph] at this; dsimp; linarith
+      · have := mem_tBox_coord_ph hz 2; simp only [boxPh5T1Ear2_3237A, vec6_2_ph, qr_val_2_ph] at this; dsimp; linarith
+    have hsp0 := earLin3Direct_spec_ph (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ 61 250) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 1 10) boxPh5T1Ear2_3237A hposb
+    have hsp1 := earLin3Direct_spec_ph (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ (-102) 125) (mkQ 0 1) (mkQ (-16) 25) (mkQ (-16) 25) (mkQ 11 10) boxPh5T1Ear2_3237A hposb
+    have hres := disj2_direct56_sound hsp0 hsp1 [(1, 2)] treePh5T1Ear2_3237A certPh5T1Ear2_3237A x hx hsym
     apply hclose32 hD32
     rcases hres with h0 | h1
     · left
@@ -901,18 +881,15 @@ theorem ph_5T1_ear2_ge {y1 y2 y3 d : ℝ}
         (by simp [boxPh5T1Ear2_3237B, vec6_3_ph, qr_val_2_ph, x])
         (by simp [boxPh5T1Ear2_3237B, vec6_4_ph, qr_val_2_ph, x])
         (by simp [boxPh5T1Ear2_3237B, vec6_5_ph, qr_val_2_ph, x])
-      have hyb : ∀ z, (tBox boxPh5T1Ear2_3237B).mem z →
-          (2 ≤ z 0 ∧ z 0 ≤ 63 / 25) ∧ (2 ≤ z 1 ∧ z 1 ≤ 63 / 25) ∧ (2 ≤ z 2 ∧ z 2 ≤ 63 / 25) := fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        simp only [boxPh5T1Ear2_3237B, vec6_0_ph, vec6_1_ph, vec6_2_ph, qr_val_2_ph, qr_val_234_ph, qr_val_252_ph] at h0 h1 h2
-        exact ⟨⟨by linarith, h0.2⟩, h1, h2⟩
-      have hd3b : ∀ z, (tBox boxPh5T1Ear2_3237B).mem z →
-          301 / 100 ≤ lin3Dd3 (qrToQ (mkQ 3237 1000) : ℝ) (qrToQ (mkQ 0 1) : ℝ) (qrToQ (mkQ 0 1) : ℝ) z :=
-        fun _ _ => by simp only [lin3Dd3]; norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-      have hsp0 := earLin3_spec_of_d3_ge_301 (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ 61 250) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 1 10) hyb hd3b
-      have hsp1 := earLin3_spec_of_d3_ge_301 (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ (-102) 125) (mkQ 0 1) (mkQ (-16) 25) (mkQ (-16) 25) (mkQ 11 10) hyb hd3b
-      have hsp2 := linear_spec_56 boxPh5T1Ear2_3237B (mkQ 108 25) (mkQ 0 1) (mkQ (-1) 1) (mkQ (-1) 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1)
-      have hres := disj3_flat56_sound hsp0 hsp1 hsp2 [(1, 2)] treePh5T1Ear2_3237B certPh5T1Ear2_3237B x hx hsym
+      have hposb : ∀ z, (tBox boxPh5T1Ear2_3237B).mem z → ∀ i : Fin 3, 0 < z ⟨i.val, by omega⟩ := fun z hz i => by
+        fin_cases i
+        · have := mem_tBox_coord_ph hz 0; simp only [boxPh5T1Ear2_3237B, vec6_0_ph, qr_val_234_ph] at this; dsimp; linarith
+        · have := mem_tBox_coord_ph hz 1; simp only [boxPh5T1Ear2_3237B, vec6_1_ph, qr_val_2_ph] at this; dsimp; linarith
+        · have := mem_tBox_coord_ph hz 2; simp only [boxPh5T1Ear2_3237B, vec6_2_ph, qr_val_2_ph] at this; dsimp; linarith
+      have hsp0 := earLin3Direct_spec_ph (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ 61 250) (mkQ 0 1) (mkQ (-7) 50) (mkQ (-7) 50) (mkQ 1 10) boxPh5T1Ear2_3237B hposb
+      have hsp1 := earLin3Direct_spec_ph (mkQ 3237 1000) (mkQ 0 1) (mkQ 0 1) (mkQ (-102) 125) (mkQ 0 1) (mkQ (-16) 25) (mkQ (-16) 25) (mkQ 11 10) boxPh5T1Ear2_3237B hposb
+      have hsp2 := linearDirect_spec_ph boxPh5T1Ear2_3237B (mkQ 108 25) (mkQ 0 1) (mkQ (-1) 1) (mkQ (-1) 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1)
+      have hres := disj3_direct56_sound hsp0 hsp1 hsp2 [(1, 2)] treePh5T1Ear2_3237B certPh5T1Ear2_3237B x hx hsym
       apply hclose32 hD32
       rcases hres with h0 | h1 | h2
       · left
@@ -971,30 +948,20 @@ theorem ph_5T1_mid_ge {y0 y1 y2 d1 d2 : ℝ}
     (hd1 : 301 / 100 ≤ d1 ∧ d1 ≤ 3237 / 1000) (hd2 : 301 / 100 ≤ d2 ∧ d2 ≤ 3237 / 1000) :
     (616 / 1000 : ℝ) - min (ph5A1 y0 y1 d2) (ph5A2 y0 y1 d2) - min (ph5B1 y0 y2 d1) (ph5B2 y0 y2 d1) ≤
       taum y0 y1 y2 2 d1 d2 := by
-  -- Shared `LpDeltaCondSigLe1` + `upsX`/`twoEulerAY` builder for all 4 `5T1_Mid` boxes (identical box!)
+  -- Shared direct `PhDirectSpec` builder for all 4 `5T1_Mid` boxes (identical box, zero `LpDeltaCond`!)
   have mkMid : ∀ (box : CBox6) (c0 : OxI.QR) (cy : Fin 6 → OxI.QR),
       box = boxPh5T1MidA1B1 →
-      Flat56DagSpec box (mkPhEulerMid5 c0 cy)
+      PhDirectSpec box (evPhEulerMid5 c0 cy)
         (eulerTaumTarget 0 (qrToQ c0 : ℝ) (fun i => (qrToQ (cy i) : ℝ))) := by
     intro box c0 cy hbeq; subst hbeq
-    have hcond : LpDeltaCondSigLe1 boxPh5T1MidA1B1 := mk_lpCond_sigLe1_ph 1000000 144 0
-      4000000 6350400 4000000 6350400 4000000 6350400 4000000 4000000 9060100 10478169 9060100 10478169
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (fun z hz => by
-        have z0 := mem_tBox_coord_ph hz 0; have z1 := mem_tBox_coord_ph hz 1; have z2 := mem_tBox_coord_ph hz 2
-        have z3 := mem_tBox_coord_ph hz 3; have z4 := mem_tBox_coord_ph hz 4; have z5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh5T1MidA1B1, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph, qr_val_3237_ph] at z0 z1 z2 z3 z4 z5
-        exact ⟨z0.1, z1.1, z2.1, by linarith, by linarith, by linarith⟩)
-      (fun z hz => by
-        have z0 := mem_tBox_coord_ph hz 0; have z1 := mem_tBox_coord_ph hz 1; have z2 := mem_tBox_coord_ph hz 2
-        have z3 := mem_tBox_coord_ph hz 3; have z4 := mem_tBox_coord_ph hz 4; have z5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh5T1MidA1B1, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph, qr_val_3237_ph] at z0 z1 z2 z3 z4 z5
-        refine ⟨by push_cast; constructor <;> nlinarith, by push_cast; constructor <;> nlinarith,
-          by push_cast; constructor <;> nlinarith, by push_cast; constructor <;> nlinarith,
-          by push_cast; constructor <;> nlinarith, by push_cast; constructor <;> nlinarith⟩)
-      (by decide +kernel) (by decide +kernel)
-      (by norm_num [show Real.sqrt (144 : ℝ) = 12 by rw [show (144 : ℝ) = 12 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
+    have hpos : ∀ z, (tBox boxPh5T1MidA1B1).mem z → ∀ i : Fin 6, 0 < z i := fun z hz i => by
+      fin_cases i
+      · have := mem_tBox_coord_ph hz 0; simp only [boxPh5T1MidA1B1, vec6_0_ph, qr_val_2_ph] at this; dsimp; linarith
+      · have := mem_tBox_coord_ph hz 1; simp only [boxPh5T1MidA1B1, vec6_1_ph, qr_val_2_ph] at this; dsimp; linarith
+      · have := mem_tBox_coord_ph hz 2; simp only [boxPh5T1MidA1B1, vec6_2_ph, qr_val_2_ph] at this; dsimp; linarith
+      · have := mem_tBox_coord_ph hz 3; simp only [boxPh5T1MidA1B1, vec6_3_ph, qr_val_2_ph] at this; dsimp; linarith
+      · have := mem_tBox_coord_ph hz 4; simp only [boxPh5T1MidA1B1, vec6_4_ph, qr_val_301_ph] at this; dsimp; linarith
+      · have := mem_tBox_coord_ph hz 5; simp only [boxPh5T1MidA1B1, vec6_5_ph, qr_val_301_ph] at this; dsimp; linarith
     have hu1 : ∀ z, (tBox boxPh5T1MidA1B1).mem z → 0 < upsX (z 0 * z 0) (z 1 * z 1) (z 5 * z 5) := fun z hz => by
       have z0 := mem_tBox_coord_ph hz 0; have z1 := mem_tBox_coord_ph hz 1; have z5 := mem_tBox_coord_ph hz 5
       simp only [boxPh5T1MidA1B1, vec6_0_ph, vec6_1_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph, qr_val_3237_ph] at z0 z1 z5
@@ -1012,9 +979,7 @@ theorem ph_5T1_mid_ge {y0 y1 y2 d1 d2 : ℝ}
       have z3 := mem_tBox_coord_ph hz 3; have z4 := mem_tBox_coord_ph hz 4; have z5 := mem_tBox_coord_ph hz 5
       simp only [boxPh5T1MidA1B1, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph, qr_val_3237_ph] at z0 z1 z2 z3 z4 z5
       exact twoEulerAY_pos_of_pent_mid z0 z1 z2 ⟨by linarith, by linarith⟩ ⟨by linarith, z4.2⟩ ⟨by linarith, z5.2⟩
-    have hsp := eulerTaum_spec_sigLe1 (mkQ 0 1) c0 cy (mkPhEulerMid5 c0 cy) (fun _ _ => rfl) boxPh5T1MidA1B1 hcond hu1 hu2 hu3 hea
-    have h0q : (qrToQ (mkQ 0 1) : ℝ) = 0 := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-    rwa [h0q] at hsp
+    exact eulerMid5Direct_spec_ph c0 cy boxPh5T1MidA1B1 hpos hu1 hu2 hu3 hea
   let x : Fin 6 → ℝ := ![y0, y1, y2, 2, d1, d2]
   have hx : (tBox boxPh5T1MidA1B1).mem x := mem_tBox_of_6_ph
     (by simpa [boxPh5T1MidA1B1, vec6_0_ph, qr_val_2_ph, qr_val_252_ph, x] using h0)
@@ -1027,10 +992,10 @@ theorem ph_5T1_mid_ge {y0 y1 y2 d1 d2 : ℝ}
   rcases le_total (ph5B1 y0 y2 d1) (ph5B2 y0 y2 d1) with hB | hB
   · -- A1B1
     rw [min_eq_left hA, min_eq_left hB]
-    have hres := disj3_flat56_sound
+    have hres := disj3_direct56_sound
       (mkMid boxPh5T1MidA1B1 (mkQ (-437) 1000) (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 7 25) (mkQ 7 50) (mkQ 7 50) (mkQ 0 1) (mkQ (-1) 10) (mkQ (-3) 10)) rfl)
-      (linear_spec_56 boxPh5T1MidA1B1 (mkQ (-1641) 2500) (mkQ (-8) 25) (mkQ (-8) 25) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 16 25))
-      (linear_spec_56 boxPh5T1MidA1B1 (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 0 1) (mkQ 1 1) (mkQ 0 1))
+      (linearDirect_spec_ph boxPh5T1MidA1B1 (mkQ (-1641) 2500) (mkQ (-8) 25) (mkQ (-8) 25) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 16 25))
+      (linearDirect_spec_ph boxPh5T1MidA1B1 (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 0 1) (mkQ 1 1) (mkQ 0 1))
       [] treePh5T1MidA1B1 certPh5T1MidA1B1 x hx (by simp)
     rcases hres with h0' | h1' | h2'
     · simp only [eulerTaumTarget, Fin.sum_univ_six, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at h0'
@@ -1041,10 +1006,10 @@ theorem ph_5T1_mid_ge {y0 y1 y2 d1 d2 : ℝ}
       norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h2'; unfold ph5B1 ph5B2 at hB; linarith
   · -- A1B2
     rw [min_eq_left hA, min_eq_right hB]
-    have hres := disj3_flat56_sound
+    have hres := disj3_direct56_sound
       (mkMid boxPh5T1MidA1B2 (mkQ 623 1000) (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 39 50) (mkQ 7 50) (mkQ 16 25) (mkQ 0 1) (mkQ (-11) 10) (mkQ (-3) 10)) rfl)
-      (linear_spec_56 boxPh5T1MidA1B2 (mkQ (-1641) 2500) (mkQ (-8) 25) (mkQ (-8) 25) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 16 25))
-      (linear_spec_56 boxPh5T1MidA1B2 (mkQ 53 50) (mkQ 1 2) (mkQ 0 1) (mkQ 1 2) (mkQ 0 1) (mkQ (-1) 1) (mkQ 0 1))
+      (linearDirect_spec_ph boxPh5T1MidA1B2 (mkQ (-1641) 2500) (mkQ (-8) 25) (mkQ (-8) 25) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 16 25))
+      (linearDirect_spec_ph boxPh5T1MidA1B2 (mkQ 53 50) (mkQ 1 2) (mkQ 0 1) (mkQ 1 2) (mkQ 0 1) (mkQ (-1) 1) (mkQ 0 1))
       [] treePh5T1MidA1B2 certPh5T1MidA1B2 x hx (by simp)
     rcases hres with h0' | h1' | h2'
     · simp only [eulerTaumTarget, Fin.sum_univ_six, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at h0'
@@ -1055,10 +1020,10 @@ theorem ph_5T1_mid_ge {y0 y1 y2 d1 d2 : ℝ}
       norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h2'; unfold ph5B1 ph5B2 at hB; linarith
   · -- A2B1
     rw [min_eq_right hA, min_eq_left hB]
-    have hres := disj3_flat56_sound
+    have hres := disj3_direct56_sound
       (mkMid boxPh5T1MidA2B1 (mkQ 1097 5000) (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ 0 1) (mkQ (-1) 10) (mkQ (-47) 50)) rfl)
-      (linear_spec_56 boxPh5T1MidA2B1 (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25))
-      (linear_spec_56 boxPh5T1MidA2B1 (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 0 1) (mkQ 1 1) (mkQ 0 1))
+      (linearDirect_spec_ph boxPh5T1MidA2B1 (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25))
+      (linearDirect_spec_ph boxPh5T1MidA2B1 (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 0 1) (mkQ 1 1) (mkQ 0 1))
       [] treePh5T1MidA2B1 certPh5T1MidA2B1 x hx (by simp)
     rcases hres with h0' | h1' | h2'
     · simp only [eulerTaumTarget, Fin.sum_univ_six, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at h0'
@@ -1069,10 +1034,10 @@ theorem ph_5T1_mid_ge {y0 y1 y2 d1 d2 : ℝ}
       norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ] at h2'; unfold ph5B1 ph5B2 at hB; linarith
   · -- A2B2
     rw [min_eq_right hA, min_eq_right hB]
-    have hres := disj3_flat56_sound
+    have hres := disj3_direct56_sound
       (mkMid boxPh5T1MidA2B2 (mkQ 6397 5000) (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 11 10) (mkQ 23 50) (mkQ 16 25) (mkQ 0 1) (mkQ (-11) 10) (mkQ (-47) 50)) rfl)
-      (linear_spec_56 boxPh5T1MidA2B2 (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25))
-      (linear_spec_56 boxPh5T1MidA2B2 (mkQ 53 50) (mkQ 1 2) (mkQ 0 1) (mkQ 1 2) (mkQ 0 1) (mkQ (-1) 1) (mkQ 0 1))
+      (linearDirect_spec_ph boxPh5T1MidA2B2 (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25))
+      (linearDirect_spec_ph boxPh5T1MidA2B2 (mkQ 53 50) (mkQ 1 2) (mkQ 0 1) (mkQ 1 2) (mkQ 0 1) (mkQ (-1) 1) (mkQ 0 1))
       [] treePh5T1MidA2B2 certPh5T1MidA2B2 x hx (by simp)
     rcases hres with h0' | h1' | h2'
     · simp only [eulerTaumTarget, Fin.sum_univ_six, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at h0'

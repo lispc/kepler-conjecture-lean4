@@ -14,6 +14,7 @@
 module
 
 public import Kepler.Text.Local.PentHexDirect.CertSoundFolds56A
+public import Kepler.Text.Local.PentHexDirect.CertSoundDirect56
 public import Kepler.Text.Local.PentHexDirect.Shards.CertSmall
 public import Kepler.Text.Local.PentHexDirect.Shards.Cert1AEar
 public import Kepler.Text.Local.PentHexDirect.Shards.Cert1AEarDiag
@@ -344,24 +345,11 @@ private theorem ph_1AEar_base_ge {y1 y2 y3 y4 : ℝ}
       (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
       (63 / 25 ≤ a4 ∧ a4 ≤ 301 / 100) → a2 ≤ a3 → (103 / 1000 : ℝ) ≤ taum a1 a2 a3 a4 2 2 := by
     intro a1 a2 a3 a4 ha1 ha2 ha3 ha4 h23
-    have hcond : LpDeltaCondQuad5 boxPh1AEar := mk_lpCond_quad5_ph 10000 25 51752 20 20 20
-      40000 63504 40000 63504 40000 63504 63504 90601 40000 40000 40000 40000
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1AEar, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨h0.1, h1.1, h2.1, by linarith, by linarith, by linarith⟩)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1AEar, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨mem_std_y_ph h0, mem_std_y_ph h1, mem_std_y_ph h2, mem_d252_301_4_ph h3, mem_eq2_4_ph h4, mem_eq2_4_ph h5⟩)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by norm_num [show Real.sqrt (25 : ℝ) = 5 by rw [show (25 : ℝ) = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
-      (by norm_num [show Real.sqrt (25 : ℝ) = 5 by rw [show (25 : ℝ) = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
-      (by norm_num [show Real.sqrt (25 : ℝ) = 5 by rw [show (25 : ℝ) = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
+    have hpos : ∀ z, (tBox boxPh1AEar).mem z → ∀ i : Fin 6, 0 < z i := fun z hz i => by
+      have hi := mem_tBox_coord_ph hz i
+      match i with
+      | 0 | 1 | 2 | 3 | 4 | 5 =>
+        simp only [boxPh1AEar, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at hi; linarith
     let x : Fin 6 → ℝ := ![a1, a2, a3, a4, 2, 2]
     have hx : (tBox boxPh1AEar).mem x := mem_tBox_of_6_ph
       (by simpa [boxPh1AEar, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, x] using ha1)
@@ -389,14 +377,11 @@ private theorem ph_1AEar_base_ge {y1 y2 y3 y4 : ℝ}
       exact twoEulerAY_pos_of_pent_ear h0 h1 h2 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
     have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), x p.1 ≤ x p.2 := by
       intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h23
-    have hres := eulerTaum_pos_flat56_quad5 (mkQ 0 1) (mkQ (-103) 1000)
-      (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1))
-      mkPh1AEar (fun _ _ => rfl) boxPh1AEar [(1, 2)] treePh1AEar hcond hu1 hu2 hu3 hea certPh1AEar x hx hsym
-    have h0q : (qrToQ (mkQ 0 1) : ℝ) = 0 := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    have hres := euler1ADirect_pos_ph (mkQ (-103) 1000) c0EffPh1AEar
+      (V2Sound.siMem_sub (V2Sound.siMem_packQR56 _) ph_siMem_sol0)
+      boxPh1AEar [(1, 2)] treePh1AEar hpos hu1 hu2 hu3 hea certPh1AEar x hx hsym
     have hc0 : (qrToQ (mkQ (-103) 1000) : ℝ) = -(103 / 1000 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-    have hcy : (fun i => (qrToQ (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) i) : ℝ)) = fun _ => 0 := by
-      funext i; fin_cases i <;> exact h0q
-    rw [h0q, hc0, hcy, eulerTaum_zero_eq] at hres
+    rw [hc0] at hres
     simp only [x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres; linarith
   rcases le_total y2 y3 with h23 | h32
   · exact hmain y1 y2 y3 y4 h1 h2 h3 h4 h23
@@ -428,24 +413,11 @@ private theorem ph_1AEarDiag_base_ge {y1 y2 y3 y4 : ℝ}
       (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
       (7071 / 2500 ≤ a4 ∧ a4 ≤ 301 / 100) → a2 ≤ a3 → (1135 / 10000 : ℝ) ≤ taum a1 a2 a3 a4 2 2 := by
     intro a1 a2 a3 a4 ha1 ha2 ha3 ha4 h23
-    have hcond : LpDeltaCondQuad5 boxPh1AEarDiag := mk_lpCond_quad5_ph 10000 25 51752 20 20 20
-      40000 63504 40000 63504 40000 63504 79998 90601 40000 40000 40000 40000
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1AEarDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_28284_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨h0.1, h1.1, h2.1, by linarith, by linarith, by linarith⟩)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1AEarDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_28284_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨mem_std_y_ph h0, mem_std_y_ph h1, mem_std_y_ph h2, mem_d28284_301_4_ph h3, mem_eq2_4_ph h4, mem_eq2_4_ph h5⟩)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by norm_num [show Real.sqrt (25 : ℝ) = 5 by rw [show (25 : ℝ) = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
-      (by norm_num [show Real.sqrt (25 : ℝ) = 5 by rw [show (25 : ℝ) = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
-      (by norm_num [show Real.sqrt (25 : ℝ) = 5 by rw [show (25 : ℝ) = 5 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
+    have hpos : ∀ z, (tBox boxPh1AEarDiag).mem z → ∀ i : Fin 6, 0 < z i := fun z hz i => by
+      have hi := mem_tBox_coord_ph hz i
+      match i with
+      | 0 | 1 | 2 | 3 | 4 | 5 =>
+        simp only [boxPh1AEarDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_28284_ph, qr_val_301_ph] at hi; linarith
     let x : Fin 6 → ℝ := ![a1, a2, a3, a4, 2, 2]
     have hx : (tBox boxPh1AEarDiag).mem x := mem_tBox_of_6_ph
       (by simpa [boxPh1AEarDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, x] using ha1)
@@ -473,14 +445,11 @@ private theorem ph_1AEarDiag_base_ge {y1 y2 y3 y4 : ℝ}
       exact twoEulerAY_pos_of_pent_ear h0 h1 h2 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
     have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), x p.1 ≤ x p.2 := by
       intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h23
-    have hres := eulerTaum_pos_flat56_quad5 (mkQ 0 1) (mkQ (-1135) 10000)
-      (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1))
-      mkPh1AEarDiag (fun _ _ => rfl) boxPh1AEarDiag [(1, 2)] treePh1AEarDiag hcond hu1 hu2 hu3 hea certPh1AEarDiag x hx hsym
-    have h0q : (qrToQ (mkQ 0 1) : ℝ) = 0 := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    have hres := euler1ADirect_pos_ph (mkQ (-1135) 10000) c0EffPh1AEarDiag
+      (V2Sound.siMem_sub (V2Sound.siMem_packQR56 _) ph_siMem_sol0)
+      boxPh1AEarDiag [(1, 2)] treePh1AEarDiag hpos hu1 hu2 hu3 hea certPh1AEarDiag x hx hsym
     have hc0 : (qrToQ (mkQ (-1135) 10000) : ℝ) = -(1135 / 10000 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-    have hcy : (fun i => (qrToQ (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) i) : ℝ)) = fun _ => 0 := by
-      funext i; fin_cases i <;> exact h0q
-    rw [h0q, hc0, hcy, eulerTaum_zero_eq] at hres
+    rw [hc0] at hres
     simp only [x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres; linarith
   rcases le_total y2 y3 with h23 | h32
   · exact hmain y1 y2 y3 y4 h1 h2 h3 h4 h23
@@ -514,22 +483,11 @@ private theorem ph_1AMid_base_ge {y1 y2 y3 y5 y6 : ℝ}
       (63 / 25 ≤ a5 ∧ a5 ≤ 301 / 100) → (63 / 25 ≤ a6 ∧ a6 ≤ 301 / 100) → a2 ≤ a3 →
       (2759 / 10000 : ℝ) ≤ taum a1 a2 a3 2 a5 a6 := by
     intro a1 a2 a3 a5 a6 ha1 ha2 ha3 ha5 ha6 h23
-    have hcond : LpDeltaCondSigLe1 boxPh1AMid := mk_lpCond_sigLe1_ph 10000 100 0
-      40000 63504 40000 63504 40000 63504 40000 40000 63504 90601 63504 90601
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1AMid, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨h0.1, h1.1, h2.1, by linarith, by linarith, by linarith⟩)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1AMid, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨mem_std_y_ph h0, mem_std_y_ph h1, mem_std_y_ph h2, mem_eq2_4_ph h3, mem_d252_301_4_ph h4, mem_d252_301_4_ph h5⟩)
-      (by decide +kernel) (by decide +kernel)
-      (by norm_num [show Real.sqrt (100 : ℝ) = 10 by rw [show (100 : ℝ) = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
+    have hpos : ∀ z, (tBox boxPh1AMid).mem z → ∀ i : Fin 6, 0 < z i := fun z hz i => by
+      have hi := mem_tBox_coord_ph hz i
+      match i with
+      | 0 | 1 | 2 | 3 | 4 | 5 =>
+        simp only [boxPh1AMid, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at hi; linarith
     let x : Fin 6 → ℝ := ![a1, a2, a3, 2, a5, a6]
     have hx : (tBox boxPh1AMid).mem x := mem_tBox_of_6_ph
       (by simpa [boxPh1AMid, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, x] using ha1)
@@ -557,14 +515,11 @@ private theorem ph_1AMid_base_ge {y1 y2 y3 y5 y6 : ℝ}
       exact twoEulerAY_pos_of_pent_mid h0 h1 h2 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
     have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), x p.1 ≤ x p.2 := by
       intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h23
-    have hres := eulerTaum_pos_flat56_sigLe1 (mkQ 0 1) (mkQ (-2759) 10000)
-      (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1))
-      mkPh1AMid (fun _ _ => rfl) boxPh1AMid [(1, 2)] treePh1AMid hcond hu1 hu2 hu3 hea certPh1AMid x hx hsym
-    have h0q : (qrToQ (mkQ 0 1) : ℝ) = 0 := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    have hres := euler1ADirect_pos_ph (mkQ (-2759) 10000) c0EffPh1AMid
+      (V2Sound.siMem_sub (V2Sound.siMem_packQR56 _) ph_siMem_sol0)
+      boxPh1AMid [(1, 2)] treePh1AMid hpos hu1 hu2 hu3 hea certPh1AMid x hx hsym
     have hc0 : (qrToQ (mkQ (-2759) 10000) : ℝ) = -(2759 / 10000 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-    have hcy : (fun i => (qrToQ (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) i) : ℝ)) = fun _ => 0 := by
-      funext i; fin_cases i <;> exact h0q
-    rw [h0q, hc0, hcy, eulerTaum_zero_eq] at hres
+    rw [hc0] at hres
     simp only [x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres; linarith
   rcases le_total y2 y3 with h23 | h32
   · exact hmain y1 y2 y3 y5 y6 h1 h2 h3 h5 h6 h23
@@ -590,22 +545,11 @@ private theorem ph_1AMidDiag_base_ge {y1 y2 y3 y5 y6 : ℝ}
       (7071 / 2500 ≤ a5 ∧ a5 ≤ 301 / 100) → (7071 / 2500 ≤ a6 ∧ a6 ≤ 301 / 100) → a2 ≤ a3 →
       (43 / 100 : ℝ) ≤ taum a1 a2 a3 2 a5 a6 := by
     intro a1 a2 a3 a5 a6 ha1 ha2 ha3 ha5 ha6 h23
-    have hcond : LpDeltaCondSigLe1 boxPh1AMidDiag := mk_lpCond_sigLe1_ph 10000 100 0
-      40000 63504 40000 63504 40000 63504 40000 40000 79998 90601 79998 90601
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1AMidDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_28284_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨h0.1, h1.1, h2.1, by linarith, by linarith, by linarith⟩)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1AMidDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_28284_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨mem_std_y_ph h0, mem_std_y_ph h1, mem_std_y_ph h2, mem_eq2_4_ph h3, mem_d28284_301_4_ph h4, mem_d28284_301_4_ph h5⟩)
-      (by decide +kernel) (by decide +kernel)
-      (by norm_num [show Real.sqrt (100 : ℝ) = 10 by rw [show (100 : ℝ) = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
+    have hpos : ∀ z, (tBox boxPh1AMidDiag).mem z → ∀ i : Fin 6, 0 < z i := fun z hz i => by
+      have hi := mem_tBox_coord_ph hz i
+      match i with
+      | 0 | 1 | 2 | 3 | 4 | 5 =>
+        simp only [boxPh1AMidDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_28284_ph, qr_val_301_ph] at hi; linarith
     let x : Fin 6 → ℝ := ![a1, a2, a3, 2, a5, a6]
     have hx : (tBox boxPh1AMidDiag).mem x := mem_tBox_of_6_ph
       (by simpa [boxPh1AMidDiag, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, x] using ha1)
@@ -633,14 +577,11 @@ private theorem ph_1AMidDiag_base_ge {y1 y2 y3 y5 y6 : ℝ}
       exact twoEulerAY_pos_of_pent_mid h0 h1 h2 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
     have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), x p.1 ≤ x p.2 := by
       intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h23
-    have hres := eulerTaum_pos_flat56_sigLe1 (mkQ 0 1) (mkQ (-43) 100)
-      (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1))
-      mkPh1AMidDiag (fun _ _ => rfl) boxPh1AMidDiag [(1, 2)] treePh1AMidDiag hcond hu1 hu2 hu3 hea certPh1AMidDiag x hx hsym
-    have h0q : (qrToQ (mkQ 0 1) : ℝ) = 0 := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    have hres := euler1ADirect_pos_ph (mkQ (-43) 100) c0EffPh1AMidDiag
+      (V2Sound.siMem_sub (V2Sound.siMem_packQR56 _) ph_siMem_sol0)
+      boxPh1AMidDiag [(1, 2)] treePh1AMidDiag hpos hu1 hu2 hu3 hea certPh1AMidDiag x hx hsym
     have hc0 : (qrToQ (mkQ (-43) 100) : ℝ) = -(43 / 100 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-    have hcy : (fun i => (qrToQ (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) i) : ℝ)) = fun _ => 0 := by
-      funext i; fin_cases i <;> exact h0q
-    rw [h0q, hc0, hcy, eulerTaum_zero_eq] at hres
+    rw [hc0] at hres
     simp only [x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres; linarith
   rcases le_total y2 y3 with h23 | h32
   · exact hmain y1 y2 y3 y5 y6 h1 h2 h3 h5 h6 h23
@@ -668,22 +609,11 @@ private theorem ph_1AMidPro_base_ge {y1 y2 y3 y5 y6 : ℝ}
       (63 / 25 ≤ a5 ∧ a5 ≤ 301 / 100) → (63 / 25 ≤ a6 ∧ a6 ≤ 301 / 100) → a2 ≤ a3 →
       (44 / 100 : ℝ) ≤ taum a1 a2 a3 (63 / 25) a5 a6 := by
     intro a1 a2 a3 a5 a6 ha1 ha2 ha3 ha5 ha6 h23
-    have hcond : LpDeltaCondSigLe1 boxPh1AMidPro := mk_lpCond_sigLe1_ph 10000 144 0
-      40000 63504 40000 63504 40000 63504 63504 63504 63504 90601 63504 90601
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1AMidPro, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨h0.1, h1.1, h2.1, by linarith, by linarith, by linarith⟩)
-      (fun z hz => by
-        have h0 := mem_tBox_coord_ph hz 0; have h1 := mem_tBox_coord_ph hz 1; have h2 := mem_tBox_coord_ph hz 2
-        have h3 := mem_tBox_coord_ph hz 3; have h4 := mem_tBox_coord_ph hz 4; have h5 := mem_tBox_coord_ph hz 5
-        simp only [boxPh1AMidPro, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at h0 h1 h2 h3 h4 h5
-        exact ⟨mem_std_y_ph h0, mem_std_y_ph h1, mem_std_y_ph h2, mem_eq252_4_ph h3, mem_d252_301_4_ph h4, mem_d252_301_4_ph h5⟩)
-      (by decide +kernel) (by decide +kernel)
-      (by norm_num [show Real.sqrt (144 : ℝ) = 12 by rw [show (144 : ℝ) = 12 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]])
+    have hpos : ∀ z, (tBox boxPh1AMidPro).mem z → ∀ i : Fin 6, 0 < z i := fun z hz i => by
+      have hi := mem_tBox_coord_ph hz i
+      match i with
+      | 0 | 1 | 2 | 3 | 4 | 5 =>
+        simp only [boxPh1AMidPro, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, qr_val_301_ph] at hi; linarith
     let x : Fin 6 → ℝ := ![a1, a2, a3, 63 / 25, a5, a6]
     have hx : (tBox boxPh1AMidPro).mem x := mem_tBox_of_6_ph
       (by simpa [boxPh1AMidPro, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph, vec6_5_ph, qr_val_2_ph, qr_val_252_ph, x] using ha1)
@@ -711,14 +641,11 @@ private theorem ph_1AMidPro_base_ge {y1 y2 y3 y5 y6 : ℝ}
       exact twoEulerAY_pos_of_pent_mid h0 h1 h2 ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
     have hsym : ∀ p ∈ ([(1, 2)] : List (Fin 6 × Fin 6)), x p.1 ≤ x p.2 := by
       intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact h23
-    have hres := eulerTaum_pos_flat56_sigLe1 (mkQ 0 1) (mkQ (-44) 100)
-      (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1))
-      mkPh1AMidPro (fun _ _ => rfl) boxPh1AMidPro [(1, 2)] treePh1AMidPro hcond hu1 hu2 hu3 hea certPh1AMidPro x hx hsym
-    have h0q : (qrToQ (mkQ 0 1) : ℝ) = 0 := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
+    have hres := euler1ADirect_pos_ph (mkQ (-44) 100) c0EffPh1AMidPro
+      (V2Sound.siMem_sub (V2Sound.siMem_packQR56 _) ph_siMem_sol0)
+      boxPh1AMidPro [(1, 2)] treePh1AMidPro hpos hu1 hu2 hu3 hea certPh1AMidPro x hx hsym
     have hc0 : (qrToQ (mkQ (-44) 100) : ℝ) = -(44 / 100 : ℝ) := by norm_num [mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]
-    have hcy : (fun i => (qrToQ (Kepler.Nli.Engines.OxCompact.vec6 (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) (mkQ 0 1) i) : ℝ)) = fun _ => 0 := by
-      funext i; fin_cases i <;> exact h0q
-    rw [h0q, hc0, hcy, eulerTaum_zero_eq] at hres
+    rw [hc0] at hres
     simp only [x, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hres; linarith
   rcases le_total y2 y3 with h23 | h32
   · exact hmain y1 y2 y3 y5 y6 h1 h2 h3 h5 h6 h23
