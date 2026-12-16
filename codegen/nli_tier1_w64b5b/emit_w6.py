@@ -89,7 +89,7 @@ def format_matan_tree(node: dict, indent: int = 2) -> str:
 
 def emit_batched_matan_section(
     prefix: str,
-    nodes_expr: str,
+    wt_args: str,
     root_box: list[tuple[F, F]],
     sym_pairs: list[tuple[int, int]],
     tree: dict,
@@ -117,7 +117,7 @@ def emit_batched_matan_section(
             decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
             decls.append(f"{vis}noncomputable def {tname} : MatanTree :=\n{format_matan_tree(node)}")
             decls.append(
-                f"{vis}theorem {hname} : checkMatanTree {nodes_expr} {sp_s} {xname} {tname} = true := by decide +kernel"
+                f"{vis}theorem {hname} : checkWtTreeFlat56 {wt_args} {sp_s} {xname} {tname} = true := by decide +kernel"
             )
             return xname, tname, hname
 
@@ -138,8 +138,8 @@ def emit_batched_matan_section(
             decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
             decls.append(f"{vis}noncomputable def {tname} : MatanTree := .bisect {dim} {qr_lit(cut)} {tL} {tR}")
             decls.append(
-                f"{vis}theorem {hname} : checkMatanTree {nodes_expr} {sp_s} {xname} {tname} = true :=\n"
-                f"  checkMatanTree_bisect_eq {xL} {xR} (by decide +kernel) {hL} {hR}"
+                f"{vis}theorem {hname} : checkWtTreeFlat56 {wt_args} {sp_s} {xname} {tname} = true :=\n"
+                f"  checkWtTreeFlat56_bisect_eq {xL} {xR} (by decide +kernel) {hL} {hR}"
             )
             return xname, tname, hname
 
@@ -158,8 +158,8 @@ def emit_batched_matan_section(
             decls.append(f"{vis}noncomputable def {xname} : CBox6 := {box_lit(cur_box)}")
             decls.append(f"{vis}noncomputable def {tname} : MatanTree := .monoPin {dim} {bool_lit(to_hi)} {tC}")
             decls.append(
-                f"{vis}theorem {hname} : checkMatanTree {nodes_expr} {sp_s} {xname} {tname} = true :=\n"
-                f"  checkMatanTree_monoPin_eq {xC} (by decide +kernel) {hC}"
+                f"{vis}theorem {hname} : checkWtTreeFlat56 {wt_args} {sp_s} {xname} {tname} = true :=\n"
+                f"  checkWtTreeFlat56_monoPin_eq {xC} (by decide +kernel) {hC}"
             )
             return xname, tname, hname
 
@@ -220,17 +220,15 @@ def emit_matan_seed(seed_path: Path, out_file: Path, mod_label: str, max_batch_e
     for st in data["stages"]:
         sid = st["stage_id"]
         pfx = f"{mod_label}_{sid}"
-        nodes_nm = f"nodes_{pfx}"
+        wt_args = f"{bool_lit(st['m4'])} {bool_lit(st['sub008'])}"
         box = [(parse_q(a), parse_q(b)) for a, b in st["box"]]
         sp = [tuple(x) for x in st["sym_pairs"]]
         sections.append(
-            f"noncomputable def {nodes_nm} : List (NNode 6) := "
-            f"mkWtDivSqrtDeltaNodes {bool_lit(st['m4'])} {bool_lit(st['sub008'])}\n\n"
-            + emit_batched_matan_section(pfx, nodes_nm, box, sp, st["tree"], max_batch_evals=max_batch_evals)
+            emit_batched_matan_section(pfx, wt_args, box, sp, st["tree"], max_batch_evals=max_batch_evals)
         )
     src = (
-        make_hdr(in_sha, f"Zero-Mathlib W6 Matan cert for {data['theorem']}")
-        + "import Kepler.Nli.Tier1Diet.W64b5b.MatanCore\n\n"
+        make_hdr(in_sha, f"Zero-Mathlib W6 FlatCoreV2 Matan cert for {data['theorem']}")
+        + "import Kepler.Nli.Certs.Tier1Diet.W64b5b.W6Flat56Core\n\n"
         + "namespace Kepler.Nli.Tier1Diet.W64b5b.Shards\n\n"
         + "open OxI\n"
         + "open Kepler.Nli.Engines.OxCompact (vec6 CBox6)\n"
@@ -276,11 +274,11 @@ def emit_qitnpea_seed(seed_path: Path, out_file: Path, batch_size: int = 8) -> d
                 + "\n]"
             )
             decls.append(
-                f"theorem {tname} : checkLeafBatch cfg_qit_{bn} root_qit_{bn} {bname} = true := by decide +kernel"
+                f"theorem {tname} : checkQitBatchFlat56 cfg_qit_{bn} root_qit_{bn} {bname} = true := by decide +kernel"
             )
         decls.append(f"noncomputable def batches_qit_{bn} : List (List CompactLeaf) := [{', '.join(batch_names)}]")
         decls.append(
-            f"theorem batches_qit_{bn}_ok : ∀ b ∈ batches_qit_{bn}, checkLeafBatch cfg_qit_{bn} root_qit_{bn} b = true := by\n"
+            f"theorem batches_qit_{bn}_ok : ∀ b ∈ batches_qit_{bn}, checkQitBatchFlat56 cfg_qit_{bn} root_qit_{bn} b = true := by\n"
             + "  intro b hb; simp only [batches_qit_" + bn + ", List.mem_cons, List.not_mem_nil, or_false] at hb\n"
             + "  rcases hb with " + " | ".join(["rfl"] * len(batch_thms)) + "\n"
             + "\n".join(f"  · exact {tn}" for tn in batch_thms)
@@ -294,11 +292,12 @@ def emit_qitnpea_seed(seed_path: Path, out_file: Path, batch_size: int = 8) -> d
         sections.append("\n\n".join(decls))
 
     src = (
-        make_hdr(in_sha, f"Zero-Mathlib W6 OxCompact cert for {data['theorem']}")
-        + "import Kepler.Nli.Engines.OxCompact.Core\n\n"
+        make_hdr(in_sha, f"Zero-Mathlib W6 FlatCoreV2 OxCompact cert for {data['theorem']}")
+        + "import Kepler.Nli.Certs.Tier1Diet.W64b5b.W6Flat56Core\n\n"
         + "namespace Kepler.Nli.Tier1Diet.W64b5b.Shards\n\n"
         + "open OxI\n"
-        + "open Kepler.Nli.Engines.OxCompact\n\n"
+        + "open Kepler.Nli.Engines.OxCompact\n"
+        + "open Kepler.Nli.Tier1Diet.W64b5b\n\n"
         + "set_option autoImplicit false\n"
         + "set_option maxRecDepth 200000\n"
         + "set_option maxHeartbeats 8000000\n\n"
