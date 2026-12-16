@@ -1,4 +1,6 @@
-# 开普勒猜想：Lean 4 形式化重证
+# 开普勒猜想：Lean 4 形式化重证 *（完整研发历史归档仓）*
+
+> **寻找精简清爽的正式发布仓？** 请移步 [**`lispc/kepler-lean4`**](https://github.com/lispc/kepler-lean4)（`~25 MiB` 干净仓库，包含已验收的 `v4.37.0` 证明代码、证书生成器与审计脚本）。本仓库（`lispc/kepler-conjecture-lean4`）完整保留全部研发提交历史、分阶段战役日志与工程演进档案，供考古与参考。
 
 [English README](README.md)
 

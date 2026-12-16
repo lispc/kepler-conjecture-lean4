@@ -1,4 +1,6 @@
-# The Kepler Conjecture in Lean 4
+# The Kepler Conjecture in Lean 4 *(Development History Archive)*
+
+> **Looking for the clean release repository?** See [**`lispc/kepler-lean4`**](https://github.com/lispc/kepler-lean4) (`~25 MiB` clean clone with the verified `v4.37.0` proof, certificate emitters, and audit scripts). This repository (`lispc/kepler-conjecture-lean4`) preserves the complete engineering history, campaign logs, and research artifacts for archival reference.
 
 [中文版 README](README.zh.md)
 
