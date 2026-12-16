@@ -641,15 +641,4 @@ theorem deltaY_pos_box {y1 y2 y3 y4 y5 y6 : ℝ}
   unfold deltaY
   linarith
 
-#print axioms taumComboTarget_eq_add
-#print axioms taumCombo_eq_xrr
-#print axioms comboG_hasDerivAt
-#print axioms taumCombo_hasDerivAt_y4
-#print axioms taumCombo_hasDerivAt_y5
-#print axioms taumCombo_deriv_pos_y4
-#print axioms taumCombo_deriv_pos_y5
-#print axioms taumCombo_wing
-#print axioms upsX_pos_box
-#print axioms deltaY_pos_box
-
 end Kepler.Nli.Kc

@@ -432,7 +432,4 @@ theorem nliRestZTGIJCF4_0_1_1_1 : bank_ZTGIJCF4_0_1_1_1 := by
   unfold yOfX rad2X
   exact hfin
 
-#print axioms Kepler.NliBanks5.nliRestMKFKQWUhalfwt
-#print axioms Kepler.NliBanks5.nliRestZTGIJCF4_0_1_1_1
-
 end Kepler.NliBanks5

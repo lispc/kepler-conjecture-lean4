@@ -703,6 +703,4 @@ theorem checkBoxTree_sound {n : Nat} (ps : List (Poly n)) (degs : List (Fin n â†
   checkBoxTree_aux ps degs hdegs (unitBox n) T hcert (fun _ => by simp [unitBox]) x
     (fun i => by simp [unitBox, hx i])
 
-#print axioms checkBoxTree_sound
-
 end Kepler.Nli.T11Direct.BernBoxSound

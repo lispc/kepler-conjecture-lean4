@@ -310,9 +310,4 @@ theorem lpIneqStatement_106_proved : lpIneqStatement_106 := by
     rw [heval] at hpos
     exact hpos
 
-#print axioms lpIneqStatement_094_proved
-#print axioms lpIneqStatement_118_proved
-#print axioms lpIneqStatement_121_proved
-#print axioms lpIneqStatement_106_proved
-
 end Kepler.Nli.Engines.BernPoly.GroupALP

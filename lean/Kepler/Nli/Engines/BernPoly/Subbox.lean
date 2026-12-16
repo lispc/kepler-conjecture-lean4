@@ -672,8 +672,4 @@ theorem sol0_lt_5513 : Kepler.Text.sol0 < (5513 : ℝ) / 10000 := by
       (5513 : ℝ) / 10000 := by norm_num
   linarith
 
-#print axioms checkTree_sound
-#print axioms sol0_gt_5512
-#print axioms sol0_lt_5513
-
 end Kepler.Nli.Engines.BernPoly.Subbox

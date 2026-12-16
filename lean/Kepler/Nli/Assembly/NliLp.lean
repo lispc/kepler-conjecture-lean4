@@ -31,14 +31,13 @@ open Kepler.Geom Kepler.Text Kepler.Text.Fan
 
 namespace Kepler.Assembly
 
-/-! #### 分量 4/6 `LpIneqs`（127 条；the_main_statement.hl:29-45） -/
+/-! #### Component 4/6 `LpIneqs` (127 entries; `the_main_statement.hl:29-45`) -/
 
-/-! **直挂债拆条（direct-split-w1，2026-11-30）——分量 4/6 `nliLpIneqs` 的
-127 条 per-id 子债。陈述 = `CertifiedIneqHolds "<id>"`（= `lpIneqProp`，查表
-`lpIneqTable`（LpIneqProps.lean:1471，127 键 rfl 钉死）命中键；
-`lpIneqs_domain_covered` 真证 `False` 回落对 LP 域不可达——每条都是注册表真实
-语句，禁 True 占位）。id 顺序 = `lpIneqsIds`（IdLists.lean:484-611）。28 条
-kcblrqc 共享 id（IdLists.lean:680-684）亦在本块内逐键具名。 -/
+/-! Per-ID decomposition of Component 4/6 `nliLpIneqs` (127 inequalities).
+Each entry proves `CertifiedIneqHolds "<id>"` (= `lpIneqProp`, matching the 127-key
+`lpIneqTable` in `LpIneqProps.lean`; `lpIneqs_domain_covered` guarantees the fallback
+branch is unreachable on the LP domain). Entries follow the order of `lpIneqsIds`
+(`IdLists.lean`), including the 28 IDs shared with `kcblrqc`. -/
 /-- lpIneqTable 键 "<id>"（lpIneqsIds[0]）。 -/
 theorem nliLp_6184614449 : CertifiedIneqHolds "6184614449" := by
   unfold CertifiedIneqHolds lpIneqProp

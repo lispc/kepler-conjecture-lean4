@@ -473,9 +473,4 @@ theorem mainEstimate_7823243247S3 : mainEstimate_7823243247 := by
       · exact disj_swap12 (disj_swap01 (disj_swap12 (mainEstimate_7823243247_ordered x3 x2 x1 x6 x5 x4
           h5 h6 h3 h4 h1 h2 h11 h12 h9 h10 h7 h8 h65 h54)))
 
-#print axioms mainEstimate_7823243247S3
-#print axioms nc_root_c0
-#print axioms nc_root_c15
-#print axioms nc_corrupted_leaf
-
 end Kepler.Nli.Slim.T11_7823243247S3

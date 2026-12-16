@@ -333,10 +333,5 @@ theorem nliRestZTGIJCF4_1_0_1_0 : bank_ZTGIJCF4_1_0_1_0 := by
     nlinarith
   unfold yOfX rad2X
   exact hfin
-#print axioms Kepler.NliBanks4.nliRestZTGIJCF4_1_1_1_1
-#print axioms Kepler.NliBanks4.nliRestZTGIJCF4_1_1_1_0
-#print axioms Kepler.NliBanks4.nliRestZTGIJCF4_1_1_0_1
-#print axioms Kepler.NliBanks4.nliRestZTGIJCF4_1_0_1_1
-#print axioms Kepler.NliBanks4.nliRestZTGIJCF4_1_0_1_0
 
 end Kepler.NliBanks4

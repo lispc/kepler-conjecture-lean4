@@ -83,8 +83,9 @@ theorem mainEstimate_7439076204_proved : mainEstimate_7439076204 := by
     have hsq2 : Real.sqrt (y2 * y2) = y2 := Real.sqrt_mul_self (by linarith)
     have hsq3 : Real.sqrt (y3 * y3) = y3 := Real.sqrt_mul_self (by linarith)
     have heval : evalPoly p743_eu t = 2 * (200 : ℝ) ^ 3 * yOfX eulerAX_t11 y1 y2 y3 y4 y5 y6 := by
+      unfold yOfX eulerAX_t11
       simp only [p743_eu, evalPoly_add, evalPoly_sub, evalPoly_mul, evalPoly_const,
-        evalPoly_pSq, evalPoly_pLin, t, yOfX, eulerAX_t11, hsq1, hsq2, hsq3]
+        evalPoly_pSq, evalPoly_pLin, t, hsq1, hsq2, hsq3]
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
       push_cast; ring
     rw [heval] at hpos
@@ -175,8 +176,5 @@ theorem mainEstimate_7175074394_proved : mainEstimate_7175074394 := by
       push_cast; ring
     rw [heval] at hpos
     nlinarith [show (0 : ℝ) < (500000 : ℝ) * (1000000 : ℝ) ^ 4 by norm_num]
-
-#print axioms mainEstimate_7439076204_proved
-#print axioms mainEstimate_7175074394_proved
 
 end Kepler.Nli.Engines.BernPoly.GroupAT11

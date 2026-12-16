@@ -267,7 +267,6 @@ theorem H_mono_6 (a b x1 x2 x3 x4 x5 : ℝ)
     linarith [hG, mul_nonneg hA hsum]
   nlinarith [mul_nonneg hba hfac]
 
-
 /-- W2-1: `nliRestQITNPEA1_2_2` (rad2 branch; `QITNPEA1` i3=i4=2). -/
 theorem nliRestQITNPEA1_2_2 : bank_QITNPEA1_2_2 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
@@ -438,9 +437,5 @@ theorem nliRestMKFKQWU : bank_MKFKQWU := by
     nlinarith
   unfold yOfX rad2X
   exact hfin
-
-#print axioms Kepler.NliBanks3.nliRestQITNPEA1_2_2
-#print axioms Kepler.NliBanks3.nliRestQITNPEA1_2_1
-#print axioms Kepler.NliBanks3.nliRestMKFKQWU
 
 end Kepler.NliBanks3

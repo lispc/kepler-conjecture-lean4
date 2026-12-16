@@ -508,7 +508,4 @@ theorem arctan_le_poly9 {x : ℝ} (hx : 0 ≤ x) :
   dsimp only [f] at hnn
   linarith
 
-#print axioms evalPoly_pos_of_bern
-#print axioms arctan_le_poly9
-
 end Kepler.Nli.Engines.BernPoly

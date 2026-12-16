@@ -36,7 +36,7 @@ namespace Kepler.Assembly
 theorem nliPackNonlinearNonOx3q1h : pack_nonlinear_non_ox3q1h :=
   ⟨nliCell3Bank, nliTskBank, nliGrkBank, nliPackNonlinearRest⟩
 
-/-! #### 分量 5/5 `PackIneqDefA`（5 条；YSSKQOY.hl:24-28） -/
+/-! #### Component 5/5 `PackIneqDefA` (5 entries; `YSSKQOY.hl:24-28`) -/
 
 /-- 中层骨架 5：HOL `pack_ineq_def_a` 接口分量（三项组件全部在库真证，纯接线）。 -/
 theorem nliPackIneqDefA : PackIneqDefA :=

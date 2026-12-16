@@ -294,14 +294,6 @@ theorem nb13_continuousOn_matan : ContinuousOn matan (Set.Ioi (-1)) := by
   intro t ht
   exact (nb13_continuousAt_matan ht).continuousWithinAt
 
-
 /-! ## 6. Axiom audit -/
-
-#print axioms nb13_hasDerivAt_matan_zero
-#print axioms nb13_hasDerivAt_matan_pos
-#print axioms nb13_hasDerivAt_matan_neg
-#print axioms nb13_hasDerivAt_matan
-#print axioms nb13_continuousAt_matan
-#print axioms nb13_continuousOn_matan
 
 end Kepler.NliBanks13

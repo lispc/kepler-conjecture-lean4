@@ -300,11 +300,6 @@ theorem xOxF_sq (y1 y2 y3 y4 y5 y6 : ℝ)
   field_simp
   ring
 
-#print axioms solYSum_eq
-#print axioms vol4f_eq
-#print axioms gchi_eq_lin
-#print axioms xOxF_sq
-
 end
 
 end Kepler.Text

@@ -292,9 +292,4 @@ theorem rqwudduClosed : bank_RQWUDDU := by
           exact Or.inl (dihY_gt_corner hy1l hy1h h2l (by linarith) h3l (by linarith)
             h4l h4h h5l (by linarith) h6l (by linarith))
 
-#print axioms Kepler.Nli.Rqwuddu.etaY_comm
-#print axioms Kepler.Nli.Rqwuddu.dihP_pos_corner
-#print axioms Kepler.Nli.Rqwuddu.dihY_gt_corner
-#print axioms Kepler.Nli.Rqwuddu.rqwudduClosed
-
 end Kepler.Nli.Rqwuddu

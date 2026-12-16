@@ -965,13 +965,4 @@ theorem taum_eq_compact {y1 y2 y3 y4 y5 y6 : ℝ}
   field_simp [hpi]
   ring
 
-#print axioms boxB_taum_mono_y5
-#print axioms boxB_taum_sub_lin_anti_y5
-#print axioms box126_taum_lower_y5
-#print axioms box135_taum_lower_y6
-#print axioms edge2FlatDX1_ge_of_deltaX_ge
-#print axioms taum_eq_compact
-#print axioms nc_delta_gt_200
-#print axioms nc_num1_gt_300
-
 end Kepler.Nli.Slim.BoxBMono

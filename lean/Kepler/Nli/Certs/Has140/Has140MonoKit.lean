@@ -715,13 +715,4 @@ theorem deltaX_swap13 (x1 x2 x3 x4 x5 x6 : ℝ) :
     deltaX x3 x2 x1 x6 x5 x4 = deltaX x1 x2 x3 x4 x5 x6 := by
   unfold deltaX; ring
 
-#print axioms targetP3d_pos_of_deltaEar_nonneg
-#print axioms flatten_all3_ears
-#print axioms flatTermX_edge2_ge
-#print axioms route_slot4
-#print axioms route_slot3_m2
-#print axioms route_slot2_m3
-#print axioms route_slot0_m3
-#print axioms taum_swap12
-
 end Kepler.Nli.Has140

@@ -60,8 +60,4 @@ theorem neg_control_3_wrong_weight_743 :
     checkTree ([neg3_d4, neg3_eu].map (fun p => polyToUB (pTrim p))) (.leaf [(0, 1), (1, 1)]) = false := by
   decide
 
-#print axioms neg_control_1_unsplit_409
-#print axioms neg_control_2_corrupt_box_094
-#print axioms neg_control_3_wrong_weight_743
-
 end Kepler.Nli.Engines.BernPoly.NegControls

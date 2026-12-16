@@ -307,17 +307,4 @@ theorem dihXf_gt_of_sq_lt {p x1 x2 x3 x4 x5 x6 : ℝ}
 
 /-! ## 4. Axiom audit -/
 
-#print axioms Kepler.Nli.Gamma23.dihRadicand_pos
-#print axioms Kepler.Nli.Gamma23.atn2_eq_arctan
-#print axioms Kepler.Nli.Gamma23.atn2_le_arctan_iff
-#print axioms Kepler.Nli.Gamma23.arctan_le_atn2_iff
-#print axioms Kepler.Nli.Gamma23.arctan_le_iff_tan
-#print axioms Kepler.Nli.Gamma23.le_arctan_iff_tan
-#print axioms Kepler.Nli.Gamma23.abs_le_sqrt_of_sq_le
-#print axioms Kepler.Nli.Gamma23.dihXf_abs_le_of_sq
-#print axioms Kepler.Nli.Gamma23.dihXf_le_of_sq_ge
-#print axioms Kepler.Nli.Gamma23.dihXf_ge_of_sq_le
-#print axioms Kepler.Nli.Gamma23.dihXf_lt_of_sq_gt
-#print axioms Kepler.Nli.Gamma23.dihXf_gt_of_sq_lt
-
 end Kepler.Nli.Gamma23

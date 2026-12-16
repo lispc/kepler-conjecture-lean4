@@ -265,23 +265,4 @@ theorem gamma23X_lb {m x1 x2 x3 x4 x5 x6 L1 L2 hi126 hi135 : ℝ}
 
 /-! ## 6. Axiom audit -/
 
-#print axioms Kepler.Nli.Gamma23.deltaX_222
-#print axioms Kepler.Nli.Gamma23.deltaX_U2W2V2
-#print axioms Kepler.Nli.Gamma23.deltaX_V2U2W2
-#print axioms Kepler.Nli.Gamma23.deltaX_W2V2U2
-#print axioms Kepler.Nli.Gamma23.deltaX_2UVW22
-#print axioms Kepler.Nli.Gamma23.deltaX_2VWU22
-#print axioms Kepler.Nli.Gamma23.deltaX_2WUV22
-#print axioms Kepler.Nli.Gamma23.deltaX4_A
-#print axioms Kepler.Nli.Gamma23.deltaX4_B
-#print axioms Kepler.Nli.Gamma23.deltaX4_C
-#print axioms Kepler.Nli.Gamma23.deltaX4_a1
-#print axioms Kepler.Nli.Gamma23.deltaX4_a2
-#print axioms Kepler.Nli.Gamma23.deltaX4_a3
-#print axioms Kepler.Nli.Gamma23.dihXf_UV222W
-#print axioms Kepler.Nli.Gamma23.gamma3X_000_eq
-#print axioms Kepler.Nli.Gamma23.gamma23X_eq
-#print axioms Kepler.Nli.Gamma23.gamma3X_000_lb
-#print axioms Kepler.Nli.Gamma23.gamma23X_lb
-
 end Kepler.Nli.Gamma23

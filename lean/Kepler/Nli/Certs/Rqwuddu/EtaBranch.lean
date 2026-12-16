@@ -176,8 +176,4 @@ theorem etaY_sq_gt_two_of_cell {y1 ya yb : ℝ}
   unfold etaP at hP
   linarith
 
-#print axioms Kepler.Nli.Rqwuddu.upsX_cell_gt
-#print axioms Kepler.Nli.Rqwuddu.etaP_cell_pos
-#print axioms Kepler.Nli.Rqwuddu.etaY_sq_gt_two_of_cell
-
 end Kepler.Nli.Rqwuddu

@@ -30,7 +30,7 @@ namespace Kepler.Assembly
 
 open Kepler.Text
 
-/-! ## 1. 语义命题（HOL 字面镜像）与闭合 -/
+/-! ## 1. Semantic Statement (Literal HOL Mirror) and Closure -/
 
 /-- HOL 案例 3397113841（ineq.hl:2056）的字面量化命题：
 `!y1..y6. (&2 <= y1 /\ y1 <= &2*h0) /\ … /\ (y4 = #3.36) /\ …
@@ -50,7 +50,7 @@ def ineqProp_3397113841 : Prop :=
 theorem ineq_3397113841 : ineqProp_3397113841 :=
   Kepler.Nli.Tier1Diet.IntervalPolyClose.ineq_3397113841_proved
 
-/-! ## 2. `CertifiedIneqHolds` 目标形态：按 id 查表展开 -/
+/-! ## 2. Target Shape of `CertifiedIneqHolds`: Lookup by ID -/
 
 /-- **目标形态（量产样板）**：按 id 查表展开为对应的字面量化不等式命题
 （对照 Assembly.lean:163-165 的填实说明）。量产版 = 993 条分支的查表；
@@ -75,8 +75,5 @@ def idsPilot : List String := ["3397113841"]
 /-- 与 Assembly.lean `AllCertified`（:168）同形的注册表量化闭合。 -/
 theorem allCertified_pilot : ∀ id ∈ idsPilot, certifiedIneqHolds_pilot id :=
   fun id _ => certifiedIneqHolds_pilot_holds id
-
-#print axioms ineq_3397113841
-#print axioms certifiedIneqHolds_pilot_holds
 
 end Kepler.Assembly

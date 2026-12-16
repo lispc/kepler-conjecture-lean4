@@ -341,6 +341,4 @@ theorem nliRestGCKBQEA : bank_GCKBQEA := by
       rw [heq]
       exact harc
 
-#print axioms Kepler.NliBanks8.nliRestGCKBQEA
-
 end Kepler.NliBanks8

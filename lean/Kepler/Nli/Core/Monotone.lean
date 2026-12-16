@@ -93,6 +93,3 @@ end Kepler.Text
 
 /-! ## Audit -/
 
-#print axioms Kepler.NliBanks12.nb12_nonneg_of_deriv
-#print axioms Kepler.NliBanks12.nb12_arctan_ge_sub
-#print axioms Kepler.Text.hasDerivAt_quad

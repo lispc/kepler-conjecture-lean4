@@ -168,6 +168,4 @@ theorem mainEstimate_4680581274_delta_issue_cayleyR_proved :
     rw [heval] at hpos
     nlinarith [show (0 : ℝ) < (250000 : ℝ) ^ 3 by norm_num]
 
-#print axioms mainEstimate_4680581274_delta_issue_cayleyR_proved
-
 end Kepler.Nli.Engines.BernPoly.CayleyR468

@@ -199,10 +199,4 @@ theorem nb17_two_hminus_lt_two_h0 : 2 * hminus < 2 * h0 := by
 
 /-! ## Axiom audit (house style) -/
 
-#print axioms nb17_marchal_gt_lmfun
-#print axioms nb17_hminus_le_123176
-#print axioms nb17_hminus_bounds
-#print axioms nb17_two_hminus_bounds
-#print axioms nb17_two_hminus_lt_two_h0
-
 end Kepler.NliBanks17

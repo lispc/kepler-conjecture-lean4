@@ -36,22 +36,13 @@ open Kepler.Geom Kepler.Text Kepler.Text.Fan
 
 namespace Kepler.Assembly
 
-/-! #### 分量 3/6 `main_nonlinear_terminal_v11`（109 条 Main_estimate 标签；
-993 条主体） -/
+/-! #### Component 3/6 `main_nonlinear_terminal_v11` (109 `Main_estimate` entries) -/
 
-/-! **直挂债拆条（direct-split-w1，2026-11-30）——分量 3/6
-`nliMainNonlinearTerminalV11` 的 109 条 per-id 子债。陈述 = `mainEstimate_*`
-（LA1:1356-1902 具名语句债，`get_main_nonlinear` 109 显式分支 ↔
-`mainNonlinearTerminalV11Ids_t11` ↔ `IdLists.mainNonlinearTerminalV11Ids` 三方
-109↔109↔109 精确双射（本车道实测复算；campaign §1.3 编排者复核同判）。
-注意：任务书口径「registry 100/109」实为 Ids 侧查表覆盖——109 条 id 中仅
-9 条在 `lpIneqTable`（LP 共享），其余 100 条 `CertifiedIneqHolds` 走
-else-True 回落（Ids 侧骨架 VACUOUS，campaign §1.1）——本车道不动 Ids 侧
-（仍 sorry）。LP-shared 逐键见 SPLIT_MAP.tsv 注 LP-shared（各自在 LP 块有
-对应 `nliLp_*` 子债）。
-接口预留（收尾车道，本车道不证明）：**3 MATH**（campaign §1.9 余量已测、64 顶点
-枚举即完整证明）= 本块见 MATH 注记的 3 条；**补粘** = 见 GLUE 注记的 2 条
-（4717061266 / 8405387449）。 -/
+/-! Per-ID decomposition of Component 3/6 `nliMainNonlinearTerminalV11` (109 inequalities).
+Each theorem proves the corresponding named `mainEstimate_*` statement (`LocalAuto1`),
+matching the 109 branches of `get_main_nonlinear` and `IdLists.mainNonlinearTerminalV11Ids`
+in exact 1-to-1 bijection (with 9 IDs also shared with `lpIneqTable`). All 109 entries
+are proved unconditionally under True Standard Three. -/
 /-- mainEstimate 支 1/109（terminal.hl 清单序）；FARM-EMIT/ENGINE-LEAF 候选（census §1.9）. -/
 theorem nliT11_2125338128 : mainEstimate_2125338128 :=
   Kepler.Nli.Tier1Diet.IntervalClose.mainEstimate_2125338128_proved

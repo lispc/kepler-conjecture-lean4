@@ -888,30 +888,4 @@ example : tauq y1 y2 y3 y4 y5 y6 y7 y8 y9 =
 /-! ## Axiom audit (standard three only: propext / Classical.choice /
 Quot.sound) -/
 
-#print axioms dihXDivSqrtdeltaPosbranch
-#print axioms ldih6XDivSqrtdeltaPosbranch
-#print axioms solEulerXDivSqrtdelta
-#print axioms solEuler156XDivSqrtdelta
-#print axioms delta4SquaredX
-#print axioms matan
-#print axioms compose6
-#print axioms mk126
-#print axioms norm2hh
-#print axioms gamma3fXDivSqrtdelta
-#print axioms gamma23Full8X
-#print axioms vol3f456
-#print axioms betaBumpForceY
-#print axioms tameTableD
-#print axioms ups126
-#print axioms dartStd3Big
-#print axioms etaY
-#print axioms rad2X
-#print axioms x1DeltaX
-#print axioms arcLengthICD
-#print axioms asnFnhk
-#print axioms rhazim2
-#print axioms cayleyR
-#print axioms enclosed
-#print axioms tauq
-
 end Kepler.Text

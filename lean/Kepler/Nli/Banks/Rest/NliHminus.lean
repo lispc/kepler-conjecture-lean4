@@ -284,8 +284,4 @@ theorem dX_box_ge (x1 x2 x3 x4 x5 x6 : ℝ)
   all_goals (refine le_min ?_ ?_)
   all_goals (norm_num [deltaX])
 
-
-#print axioms Kepler.NliHminus.hminus_ge_12313664
-#print axioms Kepler.NliHminus.four_hminus_sq_ge
-
 end Kepler.NliHminus

@@ -527,14 +527,4 @@ theorem tan076_lt : Real.tan (0.76:ℝ) < 0.953 := by
   rw [show (0.76:ℝ) = 4*0.19 by norm_num, h4]
   exact hfin
 
-#print axioms Kepler.Nli.DihT2.dihP_ge_dihPd
-#print axioms Kepler.Nli.DihT2.dihP_concave_2
-#print axioms Kepler.Nli.DihT2.dihP_concave_3
-#print axioms Kepler.Nli.DihT2.dihP_concave_4
-#print axioms Kepler.Nli.DihT2.dihP_concave_5
-#print axioms Kepler.Nli.DihT2.dihP_concave_6
-#print axioms Kepler.Nli.DihT2.dihXf_eq_of_nonneg_le
-#print axioms Kepler.Nli.DihT2.dihXf_gt_of_dihP
-#print axioms Kepler.Nli.DihT2.tan076_lt
-
 end Kepler.Nli.DihT2

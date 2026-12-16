@@ -323,10 +323,4 @@ theorem nb12_matan_bracket {t : ℝ} (ht : -(1 / 4) ≤ t) (ht' : t ≤ 1 / 4) :
 
 /-! ## 3. Axiom audit -/
 
-#print axioms nb12_arctan_le_sub5
-#print axioms nb12_artanh_ge
-#print axioms nb12_artanh_le
-#print axioms nb12_matan_bracket
-#print axioms nb12_hasDerivAt_artanh
-
 end Kepler.NliBanks12

@@ -1048,14 +1048,4 @@ theorem close_from_flat3
   have hm := hstrip y1 y2 y3 h1 h2 h3 h4 h5 h6 heulF hDF
   linarith
 
-#print axioms cert_U1_208
-#print axioms cert_L0_208
-#print axioms cert_P3915_Lmin_3374
-#print axioms cert_eulerAX_C4
-#print axioms nc_bad_P3915_full
-#print axioms earLower_slot0_m4
-#print axioms flatten_slot1_y4_of_Lmin
-#print axioms push_slot1_y4_C4_negP
-#print axioms stripHoldsC4_of_cert_ord23
-
 end Kepler.Nli.Has140.Slot1Kit

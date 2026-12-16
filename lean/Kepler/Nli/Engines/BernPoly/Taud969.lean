@@ -474,6 +474,4 @@ theorem mainEstimate_9692636487_proved : mainEstimate_9692636487 := by
     push_cast at hpos
     linarith
 
-#print axioms mainEstimate_9692636487_proved
-
 end Kepler.Nli.Engines.BernPoly.Taud969

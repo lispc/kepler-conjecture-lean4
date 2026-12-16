@@ -679,6 +679,4 @@ theorem hleaf549 : ∀ x, C549Bridge.xBoxMem x → 0 < C549Bridge.F549 x := by
     (Real.pi / 2 + Real.arctan (qArg (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)))
   linarith [corner_dih_lt]
 
-#print axioms hleaf549
-
 end Kepler.Nli.Slim.C549Close

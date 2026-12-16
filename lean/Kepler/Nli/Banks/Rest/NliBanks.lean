@@ -7,7 +7,7 @@ public import Kepler.Text.Packing.PackingAuto21
 namespace Kepler.NliBanks
 open Kepler.Text
 
-/-! ## 服务件：`deltaX` 对每个变量单独凹（二次系数 = −配对变量） -/
+/-! ## Helpers: Separate Concavity of `deltaX` in Each Variable (Quadratic Coefficient = Opposite Variable) -/
 
 private theorem dX_concave_1 (x2 x3 x4 x5 x6 : ℝ) (hx4 : 0 < x4)
     (a b t : ℝ) (hat : a ≤ t) (htb : t ≤ b) (hab : a < b) :
@@ -211,5 +211,4 @@ theorem nliRestBIXPCGWb : bank_BIXPCGWb := by
   unfold deltaY
   linarith
 
-#print axioms Kepler.NliBanks.nliRestBIXPCGWb
 end Kepler.NliBanks

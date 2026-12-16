@@ -316,10 +316,4 @@ theorem c4717061266_certD_pos (x1 x2 x3 x4 x5 x6 : ℝ)
     ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast; linarith⟩
     ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast; linarith⟩
 
-#print axioms neg_ctrl_deltaXZ
-#print axioms cqitnpea_certD_pos
-#print axioms cfwgkmbz_certD_pos
-#print axioms c2125338128m_certD_pos
-#print axioms c4717061266_certD_pos
-
 end Kepler.Nli.Slim.DeltaXCorners

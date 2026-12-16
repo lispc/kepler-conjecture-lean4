@@ -222,7 +222,6 @@ theorem slot6 (x1 x2 x3 x4 x5 x6 : ℝ) (hlo : (4 : ℝ) ≤ x6) (hhi : x6 ≤ 6
     deltaX_quad_6 x1 x2 x3 x4 x5 6.3504]
   exact quadMin2 (a := -x3) (by linarith) hlo hhi
 
-
 /-- HOL `delta_x_pos` final stage: all 64 corners give `delta_x ≥ 128`
 (exact `norm_num`; corner minimum 128 = 128.0000). -/
 theorem corner128 (v1 v2 v3 v4 v5 v6 : ℝ)
@@ -435,13 +434,5 @@ theorem c549_bank_bridge_089 (hleaf : ∀ x, xBoxMem x → 0 < F549 x) :
   fin_cases i <;>
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_fin_one, Fin.isValue] <;> assumption
-
-#print axioms xBoxMem_sq
-#print axioms deltaX_ge_128
-#print axioms deltaX_ge_128_fun
-#print axioms c549sb_atn2_eq_arctan
-#print axioms dihAtn_sq_eq_dihY
-#print axioms c549_bank_bridge
-#print axioms c549_bank_bridge_089
 
 end Kepler.Nli.Slim.C549Bridge

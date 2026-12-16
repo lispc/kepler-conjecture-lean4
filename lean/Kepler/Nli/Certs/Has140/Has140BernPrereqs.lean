@@ -721,8 +721,4 @@ theorem p3dParam_dPdx5_pos {cLy y2 y3 : ℝ}
       mul_pos (by linarith) hhi
     linarith
 
-#print axioms nc_bad_L4_16
-#print axioms deltaEar4_neg_at_U
-#print axioms p3dParam_hi_pos
-
 end Kepler.Nli.Has140

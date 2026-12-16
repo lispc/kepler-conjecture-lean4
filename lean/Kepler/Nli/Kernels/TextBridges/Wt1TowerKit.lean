@@ -704,25 +704,4 @@ theorem nb12w_matan_strictAntiOn : StrictAntiOn matan (Set.Ioi (-1)) := by
 
 /-! ## 7. Axiom audit -/
 
-#print axioms matanD_zero
-#print axioms matanD_of_ne
-#print axioms matanDD_zero
-#print axioms matanDD_of_ne
-#print axioms matanD_eq_deriv
-#print axioms matan_hasDerivAt
-#print axioms nb12w_arctan_ge_sub7
-#print axioms nb12w_artanh_ge_sub5
-#print axioms nb12w_artanh_le_sub7
-#print axioms nb12w_matan_pos_bracket3
-#print axioms nb12w_matan_neg_bracket3
-#print axioms nb12w_matan_bracket3
-#print axioms nb12w_matanD_slope
-#print axioms matanD_hasDerivAt_zero
-#print axioms matanD_hasDerivAt_of_ne
-#print axioms matanD_hasDerivAt
-#print axioms nb12w_arctan_gt_div
-#print axioms nb12w_artanh_lt_div
-#print axioms matanD_neg
-#print axioms nb12w_matan_strictAntiOn
-
 end Kepler.Text

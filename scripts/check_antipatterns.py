@@ -42,7 +42,6 @@ LOCAL_PATH_NEEDLES = ("/Us" + "ers/", "c17_" + "backup")
 # Frozen post-extinction baseline allowlists (shrink-only; never grow!)
 GRANDFATHERED_OVER_2000_LOC: frozenset[str] = frozenset({
     "lean/Kepler/Graphs/ArchiveData/Hex.lean",
-    "lean/Kepler/Nli/Interval/Trans.lean",
     "lean/Kepler/Nli/Engines/LpCompact/Bridges.lean",
     "lean/Kepler/Nli/Engines/LpCompact/FlatCoreSound.lean",
     "lean/Kepler/Nli/Engines/OxCompact/Y4Mono.lean",
@@ -63,7 +62,6 @@ GRANDFATHERED_ALL_GOALS: dict[str, int] = {
     "lean/Kepler/Nli/Banks/Rest/NliHminus.lean": 1,
     "lean/Kepler/Nli/Masters/RM1_RestQ6.lean": 1,
     "lean/Kepler/Nli/Certs/RestCompact/CloseW1BPartE.lean": 1,
-    "lean/Kepler/Nli/Certs/Tier1Diet/LpTaumClose.lean": 1,
     # Consolidated from Kepler/LP/Legacy/LpLitP*.lean into Kepler/LP/Tables/LitRowsP*.lean
     "lean/Kepler/LP/Tables/LitRowsP3.lean": 2,
     "lean/Kepler/LP/Tables/LitRowsP4.lean": 2,

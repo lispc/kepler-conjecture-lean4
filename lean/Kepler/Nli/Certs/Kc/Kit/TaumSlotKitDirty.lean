@@ -662,36 +662,4 @@ theorem taumCombo_antiOn_y1 (a y1 y2 y3 p q y4 y5 y6 : ℝ)
     rw [div_lt_iff₀ hyxp, zero_mul] at h2
     linarith
 
-#print axioms taumCombo_hasDerivAt_y1
-#print axioms taumCombo_hasDerivAt_y3
-#print axioms taumCombo_deriv_eq_y1
-#print axioms taumCombo_deriv_eq_y3
-
-#print axioms const1_pos
-#print axioms rho_hasDerivAt
-#print axioms rho_slope_pos
-#print axioms dxrrFst_def'
-#print axioms xrr_hasDerivAt_fst
-#print axioms deltaX_eq_dP2_56
-#print axioms deltaX_eq_dP2_45
-#print axioms deltaX_eq_dP2_46
-#print axioms deltaX4_eq_dQ56
-#print axioms deltaX4_eq_dQ45
-#print axioms deltaX4_eq_dQ46
-#print axioms dihXf_twoChain_56
-#print axioms dihXf_twoChain_45
-#print axioms dihXf_twoChain_46
-#print axioms slotDerivY1
-#print axioms slotDerivY3
-#print axioms taumCombo_hasDerivAt_y1
-#print axioms taumCombo_hasDerivAt_y3
-#print axioms taumCombo_deriv_eq_y1
-#print axioms taumCombo_deriv_eq_y3
-#print axioms taumCombo_deriv_abs_le_y1
-#print axioms taumCombo_deriv_abs_le_y3
-#print axioms taumCombo_diffOn_y1
-#print axioms taumCombo_diffOn_y3
-#print axioms taumCombo_monoOn_y1
-#print axioms taumCombo_antiOn_y1
-
 end Kepler.Nli.Kc

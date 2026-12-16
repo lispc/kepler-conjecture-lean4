@@ -670,28 +670,4 @@ theorem taumCombo_antiOn_y6 (a y1 y2 y3 y4 y5 p q : ℝ)
     rw [div_lt_iff₀ hyx, zero_mul] at hn
     linarith
 
-
-
-#print axioms taumCombo_hasDerivAt_y6
-#print axioms taumCombo_deriv_pos_y6
-#print axioms taumCombo_deriv_neg_y4
-#print axioms taumCombo_deriv_neg_y5
-#print axioms taumCombo_deriv_neg_y6
-#print axioms taumCombo_deriv_eq_y4
-#print axioms taumCombo_deriv_eq_y5
-#print axioms taumCombo_deriv_eq_y6
-#print axioms taumCombo_deriv_abs_le_y4
-#print axioms taumCombo_deriv_abs_le_y5
-#print axioms taumCombo_deriv_abs_le_y6
-#print axioms abs_image_le_of_deriv_abs_le
-#print axioms taumCombo_diffOn_y4
-#print axioms taumCombo_diffOn_y5
-#print axioms taumCombo_diffOn_y6
-#print axioms taumCombo_monoOn_y4
-#print axioms taumCombo_monoOn_y5
-#print axioms taumCombo_monoOn_y6
-#print axioms taumCombo_antiOn_y4
-#print axioms taumCombo_antiOn_y5
-#print axioms taumCombo_antiOn_y6
-
 end Kepler.Nli.Kc

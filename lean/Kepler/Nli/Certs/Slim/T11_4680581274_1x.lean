@@ -290,8 +290,4 @@ theorem mainEstimate_4680581274_1x_proved : mainEstimate_4680581274_1x := by
         (by norm_num) (by norm_num) cert_leaf2 (y1 := Real.sqrt x1)
         (by norm_num; linarith) (by norm_num; linarith) hy2l hy2h hy3l hy3h)
 
-#print axioms mainEstimate_4680581274_1x_proved
-#print axioms nc_unsplit_c0
-#print axioms nc_leaf2_wrong_c
-
 end Kepler.Nli.Slim.T11_4680581274_1x

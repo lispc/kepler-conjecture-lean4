@@ -320,7 +320,6 @@ theorem iys_deltaY_pos {y1 y2 y3 y4 y5 y6 : ℝ} (hb : iysInBox y1 y2 y3 y4 y5 y
     mul_nonpos_of_nonneg_of_nonpos h4pos hnn
   linarith [hkey]
 
-
 /-! ## 3. `lmfun` branch facts on the box -/
 
 /-- The affine-branch `lmfun` derivative value used for the narrow and `y4`
@@ -750,17 +749,5 @@ theorem bank_TSKAJXYIYOUOBFsharpv2_of_slots
   bank_TSKAJXYIYOUOBFsharpv2_of_reduce (iys_hmono hS2 hS3 hS5 hS6) (iys_h2d hS1 hS4 hL1 hL23)
 
 /-! ## Axiom audit (house style) -/
-
-#print axioms iys_deltaY_pos
-#print axioms iys_mono_y2
-#print axioms iys_mono_y3
-#print axioms iys_mono_y5
-#print axioms iys_mono_y6
-#print axioms iys_hmono
-#print axioms iys_zone_anti_y1
-#print axioms iys_edge_mono_y4
-#print axioms iys_zone_nonneg
-#print axioms iys_h2d
-#print axioms bank_TSKAJXYIYOUOBFsharpv2_of_slots
 
 end Kepler.Text

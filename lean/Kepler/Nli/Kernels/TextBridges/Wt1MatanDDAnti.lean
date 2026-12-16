@@ -185,11 +185,4 @@ theorem matanDD_mem_Icc_of_pos {l t u : ℝ} (hl : 0 < l) (hlt : l ≤ t) (htu :
   · exact matanDD_strictAntiOn_pos.antitoneOn ht hu htu
   · exact matanDD_strictAntiOn_pos.antitoneOn hl ht hlt
 
-#print axioms wt1_arctan_gt_matanDDD_bound
-#print axioms matanDD_eq_matanD_of_ne
-#print axioms matanDD_hasDerivAt_of_pos
-#print axioms matanDD_deriv_neg_of_pos
-#print axioms matanDD_strictAntiOn_pos
-#print axioms matanDD_mem_Icc_of_pos
-
 end Kepler.Text

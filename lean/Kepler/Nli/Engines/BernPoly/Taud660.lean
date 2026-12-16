@@ -357,6 +357,4 @@ theorem mainEstimate_6601228004_proved : mainEstimate_6601228004 := by
     rw [heval] at hpos
     linarith
 
-#print axioms mainEstimate_6601228004_proved
-
 end Kepler.Nli.Engines.BernPoly.Taud660

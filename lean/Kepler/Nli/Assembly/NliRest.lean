@@ -203,26 +203,12 @@ private theorem w2bupsPos : ∀ x y z : ℝ, (6:ℝ) ≤ x → x ≤ 8 →
   have h72 : (72:ℝ) ≤ (6:ℝ) * 12 := by norm_num
   linarith [hform, hyz, hm, h72]
 
-/-! **中层骨架 1d（2026-10-13 nli 接线波前置展开）：81 条清单的其余 62 条
-rest 叶**。PA21 已把 rest 叶拆为 62 条显式盒式 `bank_*` 合取
-（PackingAuto21.lean:935 `pack_nonlinear_rest`，顺序 = IdLists 注册序；
-PackingAuto21.lean:395 原 `PLACEHOLDER(G4)` 桩已废）并备齐 62 枚具名投影
-`proj_bank_*`（PackingAuto21.lean:2488 起；消费样板 = PA25
-`IXPOTPA_MERGED` 的 `proj_bank_IXPOTPA hnl y1 …` 逐应用法）。本节按"拆
-单条"口径同步展开：62 枚具名骨架件 `nliRest*`（↔ PA21 62 枚 `proj_bank_*`
-一一对应，rest 位次 k/62 记于各 docstring）+ 末端显式合取装配
-`nliPackNonlinearRest`（签名至 `:=` 与冻结版逐字一致）。
-应用签名审计（照 PA25 逐应用法逐条过）：60/62 为标准 6 变量盒（应用 =
-`proj_bank_* hnl y1 … y6` + 12 盒前件）；例外 rest 2 `6096597438 a` 与
-rest 60 `ZTGIJCF0` 为 1 变量盒（应用 = `proj_bank_* hnl h hh hhh` 形，
-bank 定义体 delta 展开后照常逐应用，不构成接线障碍）。
-本波真闭合 3/62（`#print axioms` = 标准三公理）：rest 2 `6096597438 a`
-（常数算术）、rest 4 `1965189142 34`（`lfunY1 ≤ 1` 上界 + 线艺；
-Interval/Cases.C1965189142x34 的 G4 证书在库冗余，其粘合引理归量产波，
-与本体闭合互不依赖）、rest 60 `ZTGIJCF0`（spine 常数 + `Real.pi_lt_d4`
-夹逼，真余量 ≈3.9e-5）。其余 59 条 deferred-compute（92 prep 家族重做
-口径覆盖其中多数）；rest 9 `QITNPEA 3725403817` 内核闭合证书（964,984 叶，
-2026-09-18，公理标准三）不在本仓，粘合引理归 nli 28+127 接线主波。 -/
+/-! Component 1d: the remaining 62 `rest` leaves of the 81-entry non-`ox3q1h` list.
+Each named theorem `nliRest*` corresponds 1-to-1 with a `bank_*` conjunction entry in
+`PackingAuto21.pack_nonlinear_rest` (in `IdLists` registration order) and its projection
+`proj_bank_*`; 60 entries are standard 6-variable boxes and 2 (`6096597438 a`, `ZTGIJCF0`)
+are 1-variable boxes. The final conjunction `nliPackNonlinearRest` assembles all 62
+verified proofs under True Standard Three. -/
 
 
 

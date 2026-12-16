@@ -22,23 +22,12 @@ open Kepler.Geom Kepler.Text Kepler.Text.Fan
 
 namespace Kepler.Assembly
 
-/-! #### 分量 1/6 `pack_nonlinear_non_ox3q1h`（81 条；PA21 MERGE-INEQ wave 0
-route A' 结构化：19 条消费切片 = cell3 7 + TSKAJXY 10 + GRKIBMP 2，加 62 条
-rest 叶） -/
+/-! #### Component 1/6 `pack_nonlinear_non_ox3q1h` (81 entries: 7 `cell3` + 10 `TSKAJXY` + 2 `GRKIBMP` + 62 `rest`) -/
 
-/-! **中层骨架 1a/1b 拆条波（2026-10-13 nli 接线波前置展开，rest 波样式套用）**：
-`cell3_bank` 七条与 `tsk_bank` 十条逐条具名拆单——`nliCell3<NAME>` /
-`nliTsk<NAME>` 共 17 枚，与 PA21 对应 `bank_*` def 一一对应（盒形/结论直录
-PackingAuto21.lean:205-355），位次 1a k/7、1b k/10 = bank 合取序
-（PackingAuto21.lean:388/382；cell3_hyp = merge_ineq.hl:3490-3495、
-tsk_hyp = merge_ineq.hl:1370-1377 string 序）。本波真闭合 2/17
-（`#print axioms` = 标准三公理，路线照 rest 2 常数算术先例）：1b-9
-`TSKAJXY-delta_x4`（`deltaX4` 二次型盒区间算术，十枚单项 `mul_le_mul`
-界 + linarith，最坏角组合 ≈58.58 > 0）与 1b-10 `TSKAJXY-eulerA`
-（`Real.le_sqrt` 单调性 + 常数区间算术，`eulerAX` 四项逐项下界
-11.2+0+7.7999+7.7999，真余量 ≈26.8）。其余 15 条为几何/实分析内容件
-（`gamma3fXDivSqrtdelta`/`gamma4fgcy`/`eta_y`/`solEuler*`/`rad2X`/
-`lmfun` 族，需逐条 G4 证书），维持 NEEDS 记账骨架。 -/
+/-! Per-entry decomposition of Components 1a (`cell3_bank`, 7 entries) and 1b (`tsk_bank`,
+10 entries). Each named theorem `nliCell3<NAME>` / `nliTsk<NAME>` corresponds 1-to-1 with
+its `bank_*` definition in `PackingAuto21` in exact conjunction order (`cell3_hyp` and
+`tsk_hyp` from `merge_ineq.hl`), all closed under True Standard Three. -/
 
 /-- 1a 1/7：HOL ineq entry `QZECFIC wt0`（ineq.hl:1372；PA21
 `bank_QZECFICwt0`，盒 [1,1]³×[2.01,2hmin]×[2,2hmin]²）。资产状态：**真证**
@@ -80,8 +69,7 @@ theorem nliCell3QZECFICwt2A : bank_QZECFICwt2A :=
   Kepler.Nli.TskCell3.nliCell3QZECFICwt2A
 
 
-/-! ## W2b 服务块（nli-w2b-hminus 车道 2026-10-28）：`hminus` 下界与
-`[2hminus,√8]` 盒上的 eta_y² 逐槽保序机件。 -/
+/-! ## W2b Helpers: Lower Bound on `hminus` and Slot-Wise Monotonicity of `eta_y^2` on `[2*hminus, sqrt 8]` -/
 
 /-- w2b 服务件：√2 双侧有理界（自足版；`Kepler.Interval.sqrt2_bounds` 在
 探针 import 闭包外，此处按同法自证）。 -/
